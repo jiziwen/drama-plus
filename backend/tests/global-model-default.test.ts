@@ -12,7 +12,7 @@ process.env.STORAGE_PATH = path.join(root, 'static')
 process.env.MYSQL_AUTO_IMPORT = 'false'
 const { db, schema } = await import('../src/db/index.js')
 const { default: routes } = await import('../src/routes/aiConfigs.js')
-const { getActiveConfig, getActiveConfigId, getConfigById, getGlobalDefaultModel } = await import('../src/services/ai.js')
+const { getActiveConfig, getActiveConfigId, getConfigById, getGlobalDefaultModel, getTextProviderBaseUrl } = await import('../src/services/ai.js')
 const { projectModelOptions } = await import('../src/services/project-model-options.js')
 const { resolveAssetImageRequest } = await import('../src/services/media-selection.js')
 const { videoPromptModelLabel } = await import('../src/services/video-prompts.js')
@@ -91,4 +91,20 @@ test('image-mode filtering preserves a usable option when the global image model
   assert.ok(references.every(option => option.model !== 'dall-e-3'))
   assert.equal(references[0].model, 'gpt-image-2')
   await assert.rejects(resolveAssetImageRequest({ generation_mode: 'reference', reference_images: ['/static/uploads/ref.png'], edit_prompt: '修改' }, {}), /DALL-E/)
+})
+
+test('AICost text configuration can be saved and used as a global default', async () => {
+  const response = await routes.request('/', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ service_type: 'text', provider: 'aicost', base_url: 'https://www.aicost.me', api_key: 'test', model: ['example-model'] }),
+  })
+  assert.equal(response.status, 201)
+  const row = (await response.json() as any).data
+  assert.equal((await set('text', row.id, 'example-model')).status, 200)
+  const config = await getActiveConfig('text')
+  assert.equal(config?.provider, 'aicost')
+  assert.equal(config?.model, 'example-model')
+  assert.equal(getTextProviderBaseUrl(config!), 'https://www.aicost.me/v1')
+  assert.equal(getTextProviderBaseUrl({ ...config!, baseUrl: 'https://www.aicost.me/v1/' }), 'https://www.aicost.me/v1')
+  assert.ok(projectModelOptions().some(option => option.kind === 'text' && option.model === 'example-model'))
 })

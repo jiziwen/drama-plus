@@ -131,7 +131,8 @@ test('第六镜独立出现的笑声附上吴良声音，收住笑声的描述�
   const delivery = buildScriptVideoDelivery(card, [...assets, crowd], { provider: 'libtv', model: 'star-video2.5' })
   assert.deepEqual(delivery.voices.map(v => v.asset.voiceAudio?.url), ['/static/uploads/wu.wav'])
   assert.match(delivery.prompt, /对白／音效：〈@图片1吴良 @音频1短促仰头发笑，身侧@图片3家丁跟着哄笑；笑声随@图片1吴良低头收住。〉/u)
-  assert.match(delivery.prompt, /家丁由模型生成音色/u)
+  assert.deepEqual(delivery.missingVoices, [])
+  assert.doesNotMatch(delivery.prompt, /由模型生成音色/u)
   assert.doesNotMatch(delivery.prompt, /是本镜画内发声者|\{吴良短促|吴良的对白音色/u)
 })
 

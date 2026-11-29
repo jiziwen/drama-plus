@@ -1,6 +1,9 @@
 import { registerScriptVideoQueueRoutes } from './script-video-queue.js'
+import { registerCodexImportRoutes } from './script-video-codex-import.js'
 import { registerScriptVideoProjectExportRoutes } from './script-video-project-export.js'
-import { registerScriptVideoAssetExtractionRoutes } from './script-video-asset-extraction.js'
+import { mergeProjectAssets, registerScriptVideoAssetExtractionRoutes } from './script-video-asset-extraction.js'
+import { extractScriptVideoAssets } from '../services/script-video-asset-extraction.js'
+import { episodeAssetSourceDigest } from '../services/script-video-episode-assets.js'
 import { createScriptVideoAssetImages } from './script-video-asset-images.js'
 import { registerScriptVideoVoiceGenerationRoutes } from './script-video-voice-generation.js'
 import { Hono } from 'hono'
@@ -20,6 +23,7 @@ import {
   scriptVideoSession,
   scriptVideoReferencedAssetIds,
   scriptVideoVisualAssetInput,
+  refreshScriptVideoAssetPlan,
   type ScriptVideoJob,
   type ScriptVideoProject,
 } from '../services/script-video-store.js'
@@ -44,11 +48,13 @@ import {
   type ScriptVideoGenerationStatus,
 } from '../services/script-video-generation.js'
 import { getScriptVideoMissingVoices, getScriptVideoVoiceInputs } from '../services/script-video-delivery.js'
-import { isScriptVideoGenerationDuration } from '../services/script-video-capabilities.js'
+import { scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration } from '../services/script-video-capabilities.js'
 import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../services/script-video-resolution.js'
 import { isSeedance25Model } from '../services/seedance-models.js'
 import { assertScriptVideoFormal, getScriptVideoContentWarnings, ScriptVideoAIError, type ScriptVideoCard, type ScriptVideoInput } from '../services/script-video-types.js'
 import { scriptVideoAssetBindingIssues } from '../services/script-video-asset-bindings.js'
+import { planScriptVideoEpisodeAssets } from '../services/script-video-asset-plan.js'
+import { annotateScriptVideoAssets } from '../services/script-video-mentions.js'
 import { hasScriptVideoPromptBody, scriptVideoPromptStylePrefix } from '../services/script-video-style.js'
 import { getCurrentScriptVideoStylePresets } from '../services/script-video-style-source.js'
 import { DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE, isScriptVideoStoryboardMode, type ScriptVideoStoryboardMode } from '../services/script-video-storyboard-mode.js'
@@ -56,7 +62,6 @@ import { legacyScriptVideoInnerOs } from '../services/script-video-inner-os.js'
 import {
   generateScriptVideoOutline,
   generateScriptVideoCards,
-  reviewScriptVideoEpisode,
   reviseScriptVideoCard,
 } from '../services/script-video-ai.js'
 import { getScriptVideoContinuationScene } from '../services/script-video-scene-boundary.js'
@@ -71,7 +76,7 @@ import { getScriptVideoMerge, mergeScriptVideoClips } from '../services/ffmpeg-m
 import { resolveStoredVideo } from '../utils/video-poster.js'
 import { latestScriptVideoTaskUrls, listScriptVideoVersions, officialScriptVideoUrl, selectScriptVideoPlayback, type ScriptVideoVersion } from '../services/script-video-versions.js'
 
-type Action = 'outline' | 'storyboard' | 'revisions' | 'review'
+type Action = 'outline' | 'storyboard' | 'revisions'
 const SESSION_HEADER = 'X-Script-Video-Session'
 const safeError = (error: unknown) =>
   error instanceof ScriptVideoStoreError
@@ -172,7 +177,7 @@ function digest(
     const voiceInputs = getScriptVideoVoiceInputs(card, voiceAssets, {
       model: video?.videoModel, provider: video?.videoProvider, promptMode: video?.videoPromptMode, cast, stylePreset,
     })
-    const assetIds = new Set([...scriptVideoReferencedAssetIds(card), ...voiceInputs.keys()])
+    const assetIds = new Set([...scriptVideoReferencedAssetIds(card, project.assets), ...voiceInputs.keys()])
     const assets = project.assets.filter(asset => assetIds.has(asset.id))
       .sort((a, b) => a.id.localeCompare(b.id))
       .map(asset => [scriptVideoVisualAssetInput(asset), voiceInputs.get(asset.id)])
@@ -234,6 +239,7 @@ function digest(
     confirmed: ep.confirmed,
     outlineConfirmed: ep.outlineConfirmed,
     outlineDurationPolicy: ep.outlineDurationPolicy,
+    ...(action === 'storyboard' && { allowedAssetIds: ep.allowedAssetIds, assetSourceDigest: ep.assetSourceDigest }),
     characterAppearanceNotes: ep.characterAppearanceNotes,
     production: ep.production,
     cards: digestCards,
@@ -251,7 +257,7 @@ function digest(
 /** Bind a checkpoint to the exact project snapshot and effective text options.
  * A change to any active text configuration invalidates reuse conservatively.
  * API keys only contribute through the final digest and are never stored. */
-function storyboardResumeKey(project: ScriptVideoProject, episodeId: string, body: any, mode: ScriptVideoStoryboardMode, legacyText = false): string {
+function storyboardResumeKey(project: ScriptVideoProject, episodeId: string, body: any, mode: ScriptVideoStoryboardMode): string {
   const ep = episodeOf(project, episodeId)
   const configs = db.select().from(schema.aiServiceConfigs)
     .where(eq(schema.aiServiceConfigs.serviceType, 'text')).all()
@@ -262,13 +268,12 @@ function storyboardResumeKey(project: ScriptVideoProject, episodeId: string, bod
     systemPrompt: body.systemPrompt ?? project.settings?.systemPrompt,
     combatEnabled: body.combatEnabled ?? project.settings?.combatEnabled,
     autoSelectCharacterBases: body.autoSelectCharacterBases ?? project.settings?.autoSelectCharacterBases,
-    // Existing original-mode checkpoints were recorded without a mode field.
-    ...(mode === 'cultivation' && { storyboardMode: mode }),
+    storyboardMode: mode,
     configs,
   }
   return createHash('sha256').update(JSON.stringify({
-    schema: 'script-video-storyboard-resume-v1',
-    projectDigest: digest(project, episodeId, 'storyboard', undefined, undefined, legacyText),
+    schema: 'script-video-direct-storyboard-v1',
+    projectDigest: digest(project, episodeId, 'storyboard'),
     textOptions,
   })).digest('hex')
 }
@@ -277,8 +282,8 @@ async function storyboardBatchSize(configId: number | undefined, job: ScriptVide
   const partial = checkpoint?.partialRaw
   // A legacy attempt can use the current batching rule when it stopped before receiving any draft.
   if (checkpoint && (
-    progress?.batchSize !== undefined || progress?.phase !== 'generating' || progress.completed ||
-    progress.repairAttempts || progress.segmentRepairAttempts ||
+    progress?.batchSize !== undefined || progress?.phase === 'repairing' || progress?.phase === 'validating' || progress?.completed ||
+    progress?.repairAttempts || progress?.segmentRepairAttempts ||
     checkpoint.cards.length || checkpoint.production || checkpoint.timingPlan || checkpoint.candidate ||
     partial?.cards.length || partial?.production !== undefined || partial?.placement?.length ||
     checkpoint.repairAttempts || checkpoint.segmentRepairAttempts || checkpoint.repairFeedback?.length ||
@@ -295,18 +300,9 @@ async function storyboardBatchSize(configId: number | undefined, job: ScriptVide
   const host = URL.parse(baseUrl)?.hostname
   if (provider === '302ai' || host === 'api.302.ai' || host === 'api.302ai.com' || isAicostHost(baseUrl)) return 1
 }
-function requireConfirmed(ep: any, action: Action) {
+function requireConfirmed(ep: any) {
   if (!ep.confirmed || !String(ep.confirmedScript || '').trim())
     throw new ScriptVideoStoreError('请先确认剧本')
-  if (action === 'storyboard' && (!ep.outlineConfirmed || !ep.cards.length))
-    throw new ScriptVideoStoreError('请先确认分段大纲')
-  if (action === 'storyboard' && ep.outlineDurationPolicy === OUTLINE_DURATION_POLICY)
-    assertOutlineDurationPolicy(ep.cards)
-  if (action === 'review') {
-    if (!ep.outlineConfirmed || !ep.production || !ep.cards.length || ep.cards.some((card: any) => !card.shots?.length || !card.prompt?.trim()))
-      throw new ScriptVideoStoreError('请先生成整集正式分镜，再进行 AI 复核', 422, 'STORYBOARD_REQUIRED')
-    requireSynchronized(ep.cards)
-  }
 }
 function requireSynchronized(cards: any[]) {
   if (cards.some(card => card.promptNeedsSync)) throw new ScriptVideoStoreError('镜头已修改，请先同步视频提示词后再交付或生成', 422, 'PROMPT_NEEDS_SYNC')
@@ -359,9 +355,9 @@ function errorInfo(error: any) {
 }
 
 type ScriptVideoDependencies = {
+  extractScriptVideoAssets?: typeof extractScriptVideoAssets
   generateScriptVideoOutline: typeof generateScriptVideoOutline
   generateScriptVideoCards: typeof generateScriptVideoCards
-  reviewScriptVideoEpisode: typeof reviewScriptVideoEpisode
   reviseScriptVideoCard: typeof reviseScriptVideoCard
   assertScriptVideoFormal: typeof assertScriptVideoFormal
   startScriptVideoGeneration: typeof startScriptVideoGeneration
@@ -369,9 +365,9 @@ type ScriptVideoDependencies = {
   recoverVideoTask: typeof recoverVideoTask
 }
 const defaultDependencies: ScriptVideoDependencies = {
+  extractScriptVideoAssets,
   generateScriptVideoOutline,
   generateScriptVideoCards,
-  reviewScriptVideoEpisode,
   reviseScriptVideoCard,
   assertScriptVideoFormal,
   startScriptVideoGeneration,
@@ -396,8 +392,9 @@ export function createScriptVideoRoutes(
   const app = new Hono()
   const queue = store.queue
   registerScriptVideoQueueRoutes(app, store, queue)
+  registerCodexImportRoutes(app, store, respondError)
   registerScriptVideoProjectExportRoutes(app, store, respondError)
-  registerScriptVideoAssetExtractionRoutes(app, store, respondError)
+  registerScriptVideoAssetExtractionRoutes(app, store, respondError, dependencies.extractScriptVideoAssets)
   registerScriptVideoVoiceGenerationRoutes(app, store, respondError)
   const assetImages = createScriptVideoAssetImages(store)
   app.route('/', assetImages.routes)
@@ -661,7 +658,7 @@ export function createScriptVideoRoutes(
       const user = trustedSiteUser(c)
       if (body?.expectedUser !== undefined && body.expectedUser !== user)
         throw new ScriptVideoStoreError('当前账号已切换，请用原账号打开草稿', 403, 'DRAFT_ACCOUNT_CHANGED')
-      return success(c, await store.applyChanges(c.req.param('id'), body, user))
+      return success(c, await store.applyChanges(c.req.param('id'), body, user, scriptVideoSession(c.req.header(SESSION_HEADER))))
     } catch (e) { return respondError(c, e) }
   })
   app.put('/projects/:id', async (c) => {
@@ -949,7 +946,8 @@ export function createScriptVideoRoutes(
           typeof body.aspectRatio !== 'string' || (body.resolution !== undefined && typeof body.resolution !== 'string'))) {
         throw new ScriptVideoStoreError('视频模型配置或分镜版本无效')
       }
-      if (body.duration !== undefined && !isScriptVideoGenerationDuration(body.duration)) {
+      const duration = scriptVideoDurationOverride(body.duration)
+      if (body.duration !== undefined && duration === undefined) {
         throw new ScriptVideoStoreError('生成时长须为 1–30 的整数秒')
       }
       const { project, jobs } = await store.episodeSnapshot(id, episodeId, true)
@@ -959,7 +957,8 @@ export function createScriptVideoRoutes(
       if (card.version !== body.cardVersion) throw new ScriptVideoStoreError('分镜已更新，请刷新后重试', 409, 'CONFLICT')
       const stylePreset = episode.production?.stylePreset || project.settings?.stylePreset
       if (card.manuallyAdded) {
-        if (!hasScriptVideoPromptBody(card.prompt, stylePreset)) throw new ScriptVideoStoreError('请先输入本段视频提示词', 422, 'PROMPT_REQUIRED')
+        if (!card.finalPromptEdit && !hasScriptVideoPromptBody(card.prompt, stylePreset))
+          throw new ScriptVideoStoreError('请先输入本段视频提示词', 422, 'PROMPT_REQUIRED')
       } else {
         requireSynchronized([card])
         if (!card.prompt?.trim() || !Array.isArray(card.shots) || !card.shots.length)
@@ -968,7 +967,7 @@ export function createScriptVideoRoutes(
       const cast = episode.production?.characters
       const warnings = new Set<string>()
       if (hasSelection) {
-        requireConfirmed(episode, 'revisions')
+        requireConfirmed(episode)
         if (!card.manuallyAdded) {
           try {
             dependencies.assertScriptVideoFormal({ production: episode.production, script: episode.confirmedScript,
@@ -999,7 +998,7 @@ export function createScriptVideoRoutes(
             configId: body.configId, model: body.model, aspectRatio: body.aspectRatio,
             resolution: body.resolution ?? episodeVideoResolution(project, episode, { cardId: card.id, model: body.model }),
           } : undefined,
-          duration: body.duration,
+          duration,
           promptMode,
           continuationSource: continuationSourceForPreview,
           lightingRanges: lighting.ranges.map(({ source, sceneKey, ...range }) => range),
@@ -1056,7 +1055,7 @@ export function createScriptVideoRoutes(
     try {
       const { project } = await store.episodeSnapshot(c.req.param('id'), c.req.param('episodeId'))
       const episode = episodeOf(project, c.req.param('episodeId'))
-      requireConfirmed(episode, 'revisions')
+      requireConfirmed(episode)
       const body = await c.req.json()
       const promptMode = readVideoPromptMode(body.promptMode)
       if (
@@ -1102,7 +1101,7 @@ export function createScriptVideoRoutes(
         ? episode.cards.filter((card: ScriptVideoCard) => body.cardIds.includes(card.id))
         : episode.cards
       const warnings = getScriptVideoContentWarnings({
-        production: episode.production, script: episode.confirmedScript,
+        production: episode.production, script: episode.confirmedScript, episodeNumber: episode.number,
         assets: project.assets, cards: selectedCards, scope: body.cardIds ? 'card' : 'episode',
       })
       if (body.prepareReferenceImages && (!episode.modelName || isSeedance25Model(episode.modelName))) {
@@ -1125,7 +1124,7 @@ export function createScriptVideoRoutes(
     }
   })
   app.post(
-    '/projects/:id/episodes/:episodeId/:action{outline|storyboard|revisions|review}',
+    '/projects/:id/episodes/:episodeId/:action{outline|storyboard|revisions}',
     async (c) => {
       try {
         const id = c.req.param('id'),
@@ -1133,10 +1132,10 @@ export function createScriptVideoRoutes(
           action = c.req.param('action') as Action
         const session = scriptVideoSession(c.req.header(SESSION_HEADER))
         const body = await c.req.json()
-        const storyboardMode = action === 'storyboard'
+        const requestedMode = action === 'storyboard'
           ? body.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE
           : undefined
-        if (storyboardMode !== undefined && !isScriptVideoStoryboardMode(storyboardMode))
+        if (requestedMode !== undefined && !isScriptVideoStoryboardMode(requestedMode))
           throw new ScriptVideoStoreError('分镜模式无效，请选择修仙分镜或原有分镜')
         if (
           action === 'revisions' &&
@@ -1160,8 +1159,9 @@ export function createScriptVideoRoutes(
           )
         const prepared = await store.mutateEpisode(id, episodeId, (record) => {
           const ep = episodeOf(record.project, episodeId)
+          const storyboardMode = requestedMode ?? (action !== 'outline' && isScriptVideoStoryboardMode(ep.storyboardMode) ? ep.storyboardMode : undefined)
 
-          requireConfirmed(ep, action)
+          requireConfirmed(ep)
           const autoSelectCharacterBases = body.autoSelectCharacterBases ?? record.project.settings?.autoSelectCharacterBases
           if (autoSelectCharacterBases !== undefined && (!Array.isArray(autoSelectCharacterBases) || autoSelectCharacterBases.length >= 100 || autoSelectCharacterBases.some((name: unknown) => typeof name !== 'string' || !name.trim() || name.length > 100)))
             throw new ScriptVideoStoreError('允许模型选择造型的人物名单无效')
@@ -1179,14 +1179,11 @@ export function createScriptVideoRoutes(
               'AI_ACTIVE',
             )
           const base = digest(record.project, episodeId, action, body.cardId)
-          const resumeKey = storyboardMode ? storyboardResumeKey(record.project, episodeId, body, storyboardMode) : undefined
+          const resumeKey = action === 'storyboard' && storyboardMode ? storyboardResumeKey(record.project, episodeId, body, storyboardMode) : undefined
           const resumable = resumeKey ? record.jobs.slice().reverse().filter(item =>
             item.action === 'storyboard' && item.episodeId === episodeId && item.resumeKey &&
-            (item.status === 'canceled' || (item.status === 'failed' && item.checkpoint))) : []
-          // Existing unfinished checkpoints used the full unprojected text digest.
-          const legacyKey = storyboardMode === 'original' && resumable.length
-            ? storyboardResumeKey(record.project, episodeId, body, storyboardMode, true) : undefined
-          const lastResume = resumable.find(item => item.resumeKey === resumeKey || item.resumeKey === legacyKey)
+            (item.status === 'canceled' || (item.status === 'failed' && (item.checkpoint || item.assetExtractionCheckpoint)))) : []
+          const lastResume = resumable.find(item => item.resumeKey === resumeKey)
           const previous = lastResume?.status === 'failed' ? lastResume : undefined
           const retryCurrentSegment = previous?.code === 'STORYBOARD_REPAIRS_EXHAUSTED' &&
             previous.progress?.batchSize === 1 &&
@@ -1194,12 +1191,12 @@ export function createScriptVideoRoutes(
           if (action === 'storyboard' && body.resumeFromJobId !== undefined &&
               (!previous || previous.id !== body.resumeFromJobId ||
                 (previous.code === 'STORYBOARD_REPAIRS_EXHAUSTED' && !retryCurrentSegment))) {
-            throw new ScriptVideoStoreError('当前剧本、大纲或设置已变化，原任务无法续写。请确认后重新生成整集。', 409, 'RESUME_MISMATCH')
+            throw new ScriptVideoStoreError('当前剧本、素材或设置已变化，请重新生成整集。', 409, 'RESUME_MISMATCH')
           }
           if (body.retryCurrentSegment === true && !retryCurrentSegment)
             throw new ScriptVideoStoreError('当前没有可继续修复的失败片段，请刷新任务状态。', 409, 'RESUME_MISMATCH')
-          const freshAfterFailure = previous?.code === 'STORYBOARD_REPAIRS_EXHAUSTED' &&
-            body.restartAfterRepairs === true && !retryCurrentSegment
+          const freshAfterFailure = body.restartFromScript === true || previous?.code === 'STORYBOARD_SKILL_CHANGED' ||
+            previous?.code === 'STORYBOARD_REPAIRS_EXHAUSTED' && body.restartAfterRepairs === true && !retryCurrentSegment
           const checkpoint = previous?.checkpoint && !freshAfterFailure ? structuredClone(previous.checkpoint) : undefined
           if (checkpoint && retryCurrentSegment) {
             // Explicitly retry only the pending segment, retaining all accepted cards
@@ -1209,7 +1206,7 @@ export function createScriptVideoRoutes(
             checkpoint.repairFeedback = []
           }
           const now = new Date().toISOString()
-          const job: ScriptVideoJob = {
+          const job: ScriptVideoJob & { action: Action } = {
             id: `job-${randomUUID()}`,
             projectId: id,
             episodeId,
@@ -1222,9 +1219,11 @@ export function createScriptVideoRoutes(
             ...(resumeKey ? {
               resumeKey,
               ...(checkpoint ? { checkpoint } : {}),
+              ...(previous?.assetExtractionCheckpoint && !freshAfterFailure && { assetExtractionCheckpoint: structuredClone(previous.assetExtractionCheckpoint) }),
               progress: checkpoint && previous?.progress
                 ? { ...structuredClone(previous.progress), ...(retryCurrentSegment && { segmentRepairAttempts: 0 }) }
-                : { phase: 'generating' as const, completed: 0, total: ep.cards.length },
+                : { phase: dependencies.extractScriptVideoAssets && ep.assetSourceDigest !== episodeAssetSourceDigest(ep.confirmedScript)
+                    ? 'extracting' as const : 'planning' as const, completed: 0, total: 0 },
             } : {}),
           }
           record.jobs.push(job)
@@ -1248,7 +1247,7 @@ export function createScriptVideoRoutes(
     },
   )
   async function runAIJob(
-    job: ScriptVideoJob,
+    job: ScriptVideoJob & { action: Action },
     project: ScriptVideoProject,
     base: string,
     body: any,
@@ -1264,18 +1263,88 @@ export function createScriptVideoRoutes(
       })
       if (!started || signal.aborted) return
       const ep = episodeOf(project, job.episodeId)
+      const extract = dependencies.extractScriptVideoAssets
+      if (job.action === 'storyboard' && extract && !job.checkpoint) {
+        const sourceDigest = episodeAssetSourceDigest(ep.confirmedScript)
+        if (ep.assetSourceDigest !== sourceDigest) {
+          const extracted = await extract({
+            sources: [{ title: (ep.title || `第${ep.number}集`).slice(0, 400), script: ep.confirmedScript, episodeNumber: ep.number }],
+            existingAssets: project.assets,
+            configId: body.configId ?? ep.textConfigId,
+            model: body.model ?? ep.textModel,
+            signal,
+            checkpoint: job.assetExtractionCheckpoint,
+            onCheckpoint: async checkpoint => {
+              signal.throwIfAborted()
+              await store.mutateEpisode(job.projectId, job.episodeId, record => {
+                const current = record.jobs.find(item => item.id === job.id)
+                if (current?.status !== 'running' || signal.aborted)
+                  throw new ScriptVideoStoreError('文字任务已停止', 409, 'CANCELED')
+                current.assetExtractionCheckpoint = checkpoint
+                current.updatedAt = new Date().toISOString()
+                return { result: null }
+              })
+            },
+          })
+          signal.throwIfAborted()
+          const updated = await store.mutateEpisode(job.projectId, job.episodeId, record => {
+            const current = record.jobs.find(item => item.id === job.id)
+            if (current?.status !== 'running' || signal.aborted)
+              throw new ScriptVideoStoreError('文字任务已停止', 409, 'CANCELED')
+            if (digest(record.project, job.episodeId, 'storyboard') !== base || !job.storyboardMode ||
+                storyboardResumeKey(record.project, job.episodeId, body, job.storyboardMode) !== current.resumeKey)
+              throw new ScriptVideoStoreError('提取期间剧本、资产或模型设置已更新，请重新生成。', 409, 'STALE')
+            const target = episodeOf(record.project, job.episodeId)
+            record.project.assets = mergeProjectAssets(record.project.assets, extracted).assets
+            target.assetSourceDigest = sourceDigest
+            delete current.assetExtractionCheckpoint
+            if (target.storyboardMode) refreshScriptVideoAssetPlan(target, record.project.assets)
+            current.progress = { phase: 'planning', completed: 0, total: 0 }
+            current.resumeKey = storyboardResumeKey(record.project, job.episodeId, body, job.storyboardMode)
+            current.updatedAt = new Date().toISOString()
+            return { result: { assets: record.project.assets, resumeKey: current.resumeKey,
+              base: digest(record.project, job.episodeId, 'storyboard') }, documentChanged: true }
+          })
+          project.assets = updated.assets
+          ep.assetSourceDigest = sourceDigest
+          job.resumeKey = updated.resumeKey
+          base = updated.base
+        }
+      }
       const defaultVideo = ep.modelKey === '' ? await getActiveConfig('video') : undefined
       const videoModel = defaultVideo?.model ?? ep.modelName
+      const episodeAssetIds = planScriptVideoEpisodeAssets({
+        script: ep.confirmedScript, episodeNumber: ep.number, assets: project.assets, allowedAssetIds: ep.allowedAssetIds,
+      }).assetIds
+      const revisionCard: ScriptVideoCard | undefined = job.action === 'revisions'
+        ? ep.cards.find((card: ScriptVideoCard) => card.id === body.cardId) : undefined
+      if (job.action === 'revisions' && !revisionCard) throw new ScriptVideoStoreError('分镜不存在', 404, 'NOT_FOUND')
+      const explicitRefs = (prompt?: string) => prompt?.includes('@')
+        ? annotateScriptVideoAssets(prompt, project.assets, [], { autoBind: true }).mentions
+          .filter(hit => hit.explicit && !hit.literal).map(hit => hit.id)
+        : []
+      const priorReferences = revisionCard && body.sourcePrompt !== undefined ? new Set(explicitRefs(revisionCard.prompt)) : undefined
+      const editedReferences = revisionCard && body.sourcePrompt !== undefined && body.sourcePrompt !== revisionCard.prompt
+        ? explicitRefs(body.sourcePrompt).filter(id => !priorReferences?.has(id)) : []
+      const revisionReferenceIds = revisionCard
+        ? [...new Set([...(revisionCard.manualReferenceAssetIds ?? []), ...editedReferences, ...explicitRefs(body.instruction.trim())])]
+        : []
+      const intentionalAssets = revisionCard ? [
+        ...(revisionCard.manualAssetIds ?? (revisionCard.manuallyAdded ? revisionCard.assetIds : [])), ...(revisionCard.manualReferenceAssetIds ?? []),
+        ...(revisionCard.assetBindingRequirements ?? []).flatMap(item => item.confirmed && item.assetId ? [item.assetId] : []),
+        ...(revisionCard.assetOverrides ?? []).map(item => item.assetId),
+      ] : []
       const input: ScriptVideoInput = {
         projectTitle: project.title,
         episodeNumber: ep.number,
         script: ep.confirmedScript,
         assets: project.assets,
+        episodeAssetIds: [...new Set([...episodeAssetIds, ...intentionalAssets, ...revisionReferenceIds])],
         signal,
         configId: body.configId ?? ep.textConfigId,
         model: body.model ?? ep.textModel,
         production: ep.production,
-        stylePreset: job.action === 'revisions' || job.action === 'review' ? ep.production?.stylePreset : project.settings?.stylePreset,
+        stylePreset: job.action === 'revisions' ? ep.production?.stylePreset : project.settings?.stylePreset,
         deliverySpecs: {
           aspectRatio: ep.aspectRatio, videoModel,
           resolution: episodeVideoResolution(project, ep, { cardId: job.cardId, model: videoModel, provider: defaultVideo?.provider }),
@@ -1290,20 +1359,16 @@ export function createScriptVideoRoutes(
         job.action === 'outline'
           ? await dependencies.generateScriptVideoOutline(input)
           : job.action === 'storyboard'
-            ? await dependencies.generateScriptVideoCards({
-                ...input,
-                outline: ep.cards,
-              }, undefined, {
+            ? await dependencies.generateScriptVideoCards(input, undefined, {
                 batchSize: await storyboardBatchSize(input.configId, job),
                 checkpoint: job.checkpoint,
                 onProgress: async (progress, checkpoint) => {
                   signal.throwIfAborted()
-                await store.mutateEpisode(job.projectId, job.episodeId, (record) => {
+                  await store.mutateEpisode(job.projectId, job.episodeId, (record) => {
                     const current = record.jobs.find(item => item.id === job.id)
-                  if (!current || current.status !== 'running')
-                    throw new ScriptVideoStoreError('文字任务已停止', 409, 'CANCELED')
-                  // Keep the original snapshot's checkpoint. The completion check
-                  // below preserves newer edits and stores outdated output on the job.
+                    if (!current || current.status !== 'running')
+                      throw new ScriptVideoStoreError('文字任务已停止', 409, 'CANCELED')
+                    // Commit checkpoints against the job snapshot. The final write checks for concurrent edits.
                     current.progress = structuredClone(progress)
                     current.checkpoint = structuredClone(checkpoint)
                     current.updatedAt = new Date().toISOString()
@@ -1311,12 +1376,11 @@ export function createScriptVideoRoutes(
                   })
                 },
               })
-            : job.action === 'review'
-              ? await dependencies.reviewScriptVideoEpisode({ ...input, cards: ep.cards, production: ep.production })
-              : await dependencies.reviseScriptVideoCard({
+            : await dependencies.reviseScriptVideoCard({
                 ...input,
                 card: {
-                  ...ep.cards.find((item: any) => item.id === body.cardId),
+                  ...revisionCard!,
+                  ...(revisionReferenceIds.length && { manualReferenceAssetIds: revisionReferenceIds }),
                   ...(body.sourcePrompt !== undefined
                     ? { prompt: body.sourcePrompt }
                     : {}),
@@ -1341,7 +1405,7 @@ export function createScriptVideoRoutes(
           removesPendingCard = queue.list(job.projectId, job.episodeId).some(item => !proposed.has(item.cardId))
         }
         if (
-          removedTarget || removesPendingCard || digest(record.project, job.episodeId, job.action as Action, body.cardId) !== base
+          removedTarget || removesPendingCard || digest(record.project, job.episodeId, job.action, body.cardId) !== base
           || (job.action === 'storyboard' && job.resumeKey !== storyboardResumeKey(record.project, job.episodeId, body, job.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE))
         ) {
           current.status = 'failed'
@@ -1352,16 +1416,7 @@ export function createScriptVideoRoutes(
           current.updatedAt = new Date().toISOString()
           return { result: null }
         }
-        if (job.action === 'review') {
-          const report = result as Awaited<ReturnType<typeof reviewScriptVideoEpisode>>
-          current.result = {
-            ...report,
-            issues: report.issues.map(issue => ({
-              ...issue,
-              segmentNumber: ep.cards.findIndex((card: any) => card.id === issue.cardId) + 1,
-            })),
-          }
-        } else if (job.action === 'revisions') {
+        if (job.action === 'revisions') {
           current.result = {
             ...result,
             card: { ...(result as any).card, promptNeedsSync: false },
@@ -1414,7 +1469,10 @@ export function createScriptVideoRoutes(
             delete target.production
           } else {
             target.production = structuredClone((result as any).production)
+            target.storyboardMode = job.storyboardMode
+            target.outlineConfirmed = true
             target.stage = 'production'
+            refreshScriptVideoAssetPlan(target, record.project.assets)
             if (retimed) target.outlineDurationPolicy = OUTLINE_DURATION_POLICY
             current.progress = { phase: 'validating', completed: cards.length, total: cards.length, repairAttempts: current.progress?.repairAttempts || 0 }
           }
@@ -1473,13 +1531,15 @@ export function createScriptVideoRoutes(
           (body.resolution !== undefined && typeof body.resolution !== 'string')
         )
           throw new ScriptVideoStoreError('视频模型配置或分镜版本无效')
-        if (body.duration !== undefined && !isScriptVideoGenerationDuration(body.duration)) {
+        const duration = scriptVideoDurationOverride(body.duration)
+        if (body.duration !== undefined && duration === undefined) {
           throw new ScriptVideoStoreError('生成时长须为 1–30 的整数秒')
         }
         const promptMode = readVideoPromptMode(body.promptMode) ?? getVideoPromptMode()
         const configs = schema.aiServiceConfigs
         const config = db.select({ provider: configs.provider, videoCliAccountId: configs.videoCliAccountId })
           .from(configs).where(eq(configs.id, body.configId)).get()
+        const wholeSeconds = config?.provider ? scriptVideoCapabilities(config.provider, body.model.trim())?.wholeSeconds : undefined
         if (config?.provider === 'jimeng') {
           try { requireJimengPrivateAccess(c) }
           catch (error) { throw new ScriptVideoStoreError((error as Error).message, 403, 'FORBIDDEN') }
@@ -1526,7 +1586,7 @@ export function createScriptVideoRoutes(
               JSON.stringify(prior?.episode) !== JSON.stringify(snapshotPrior?.episode)) {
             throw new ScriptVideoStoreError('上一集刚刚更新，请重试生成', 409, 'CONFLICT')
           }
-          requireConfirmed(episode, 'revisions')
+          requireConfirmed(episode)
           const card = episode.cards.find((item: any) => item.id === cardId)
           if (!card)
             throw new ScriptVideoStoreError('分镜不存在', 404, 'NOT_FOUND')
@@ -1544,11 +1604,14 @@ export function createScriptVideoRoutes(
           }
           const cast = episode.production?.characters
           const stylePreset = episode.production?.stylePreset || record.project.settings?.stylePreset
-          const assetBindingIssues = scriptVideoAssetBindingIssues(card, record.project.assets)
+          const assetBindingIssues = card.assetPlan?.issues ?? scriptVideoAssetBindingIssues(card, record.project.assets)
           if (assetBindingIssues.length)
-            throw new ScriptVideoStoreError(assetBindingIssues.map(issue => issue.message).join('\n'), 422, 'ASSET_BINDING_REQUIRED')
+            throw new ScriptVideoStoreError(assetBindingIssues.map((issue: { message: string }) => issue.message).join('\n'), 422, 'ASSET_BINDING_REQUIRED')
+          if (card.finalPromptEdit && !card.finalPromptEdit.text.trim())
+            throw new ScriptVideoStoreError('请先输入本段视频提示词', 422, 'PROMPT_REQUIRED')
           if (card.manuallyAdded) {
-            if (!hasScriptVideoPromptBody(card.prompt, stylePreset)) throw new ScriptVideoStoreError('请先输入本段视频提示词', 422, 'PROMPT_REQUIRED')
+            if (!hasScriptVideoPromptBody(card.finalPromptEdit?.text ?? card.prompt, stylePreset))
+              throw new ScriptVideoStoreError('请先输入本段视频提示词', 422, 'PROMPT_REQUIRED')
           } else {
             requireSynchronized([card])
             const missingVoices = getScriptVideoMissingVoices(card, record.project.assets, { cast, stylePreset, promptMode })
@@ -1631,7 +1694,7 @@ export function createScriptVideoRoutes(
             videoModel: body.model.trim(),
             videoProvider: episode.modelName === body.model.trim() ? episode.modelProvider : undefined,
             videoPromptMode: promptMode,
-            videoDuration: body.duration ?? card.duration,
+            videoDuration: scriptVideoModelDuration(duration ?? card.duration, wholeSeconds),
             action: 'video',
             status: 'queued',
             createdAt: time,
@@ -1673,7 +1736,7 @@ export function createScriptVideoRoutes(
           model: body.model,
           aspectRatio: body.aspectRatio,
           resolution: prepared.resolution,
-          duration: body.duration,
+          duration,
           promptMode,
           allowJimeng: config?.provider === 'jimeng',
           allowLibTV: hasLoopbackAccess(c) || hasPrivateGatewayAccess(c),

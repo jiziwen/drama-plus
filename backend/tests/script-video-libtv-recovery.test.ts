@@ -42,7 +42,7 @@ test('LibTV 结果待确认时保留原任务查询能力，恢复接口实时�
   let queried: number[] = [], recovered: number[] = [], starts = 0
   const unavailable = () => { throw new Error('不可调用其他生成服务') }
   const app = createScriptVideoRoutes(store, {
-    generateScriptVideoOutline: unavailable, generateScriptVideoCards: unavailable, reviewScriptVideoEpisode: unavailable,
+    generateScriptVideoOutline: unavailable, generateScriptVideoCards: unavailable,
     reviseScriptVideoCard: unavailable, assertScriptVideoFormal: unavailable,
     async startScriptVideoGeneration() { starts++; return { taskId: 999, status: 'processing' } },
     async getScriptVideoGeneration(taskId) {

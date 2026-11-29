@@ -1,6 +1,6 @@
 <template>
   <div class="base-select" :class="{ 'base-select-inspector': variant === 'inspector' }">
-    <AppMenu v-model:open="isOpen" :disabled="disabled" block match-width :min-width="132" :max-height="380">
+    <AppMenu v-model:open="isOpen" :disabled="disabled" :teleport-to="teleportTo" :panel-class="menuClass" block match-width :min-width="132" :max-height="380">
       <template #trigger>
         <button :id="inputId || undefined" ref="triggerEl" type="button" class="base-select-trigger" :class="{ open: isOpen }" :disabled="disabled" :aria-label="ariaLabel || undefined" :aria-describedby="inspectorValueId" :aria-expanded="isOpen" aria-haspopup="menu" @keydown="onTriggerKeydown">
           <span :id="inspectorValueId" :class="selectedLabel ? '' : 'placeholder'" class="base-select-label" :title="selectedLabel || effectivePlaceholder">
@@ -28,25 +28,26 @@
         <template v-if="flatOptions.length">
           <template v-for="(group, gi) in filteredGroups" :key="gi">
             <div v-if="group.label" class="app-menu-group-label">{{ group.label }}</div>
-            <button
-              v-for="(opt, oi) in group.options"
-              :key="opt.value"
-              type="button"
-              class="app-menu-item"
-              :class="{ selected: opt.value === modelValue, highlighted: highlightedIdx === getGlobalIdx(gi, oi) }"
-              :role="variant === 'inspector' ? 'menuitemradio' : 'menuitem'"
-              :aria-checked="variant === 'inspector' ? opt.value === modelValue : undefined"
-              :disabled="opt.disabled"
-              :tabindex="opt.disabled || (!searchable && highlightedIdx !== getGlobalIdx(gi, oi)) ? -1 : 0"
-              @click="pick(opt)"
-              @mousemove="!opt.disabled && (highlightedIdx = getGlobalIdx(gi, oi))"
-            >
-              <span v-if="variant === 'inspector'" class="base-select-inspector-option">
-                <slot name="label" :option="opt.source">{{ opt.label }}</slot>
-              </span>
-              <slot v-else name="label" :option="opt.source">{{ opt.label }}</slot>
-              <Check v-if="variant === 'inspector'" :size="12" class="app-menu-item-check" aria-hidden="true" />
-            </button>
+            <div v-for="(opt, oi) in group.options" :key="opt.value" role="none" class="base-select-option-row" :class="{ 'has-action': $slots['option-action'] }">
+              <button
+                type="button"
+                class="app-menu-item base-select-option"
+                :class="{ selected: opt.value === modelValue, highlighted: highlightedIdx === getGlobalIdx(gi, oi) }"
+                :role="variant === 'inspector' ? 'menuitemradio' : 'menuitem'"
+                :aria-checked="variant === 'inspector' ? opt.value === modelValue : undefined"
+                :disabled="opt.disabled"
+                :tabindex="opt.disabled || (!searchable && highlightedIdx !== getGlobalIdx(gi, oi)) ? -1 : 0"
+                @click="pick(opt)"
+                @mousemove="!opt.disabled && (highlightedIdx = getGlobalIdx(gi, oi))"
+              >
+                <span v-if="variant === 'inspector'" class="base-select-inspector-option">
+                  <slot name="label" :option="opt.source">{{ opt.label }}</slot>
+                </span>
+                <slot v-else name="label" :option="opt.source">{{ opt.label }}</slot>
+                <Check v-if="variant === 'inspector'" :size="12" class="app-menu-item-check" aria-hidden="true" />
+              </button>
+              <slot name="option-action" :option="opt.source" :tab-index="highlightedIdx === getGlobalIdx(gi, oi) ? 0 : -1" :close="closeMenu" />
+            </div>
           </template>
         </template>
         <div v-else class="base-select-empty">{{ t('components.baseSelect.noMatch') }}</div>
@@ -69,6 +70,8 @@ const props = defineProps({
   ariaLabel: { type: String, default: '' },
   inputId: { type: String, default: '' },
   disabled: { type: Boolean, default: false },
+  teleportTo: { type: [String, Object], default: 'body' },
+  menuClass: { type: String, default: '' },
   variant: { type: String, default: 'default' },
 })
 const emit = defineEmits(['update:modelValue', 'open'])
@@ -135,12 +138,22 @@ const selectedLabel = computed(() => selectedOption.value?.label || '')
 function pick(opt) {
   if (props.disabled || opt.disabled) return
   emit('update:modelValue', opt.value)
+  closeMenu()
+}
+
+function closeMenu() {
   isOpen.value = false
   triggerEl.value?.focus()
 }
 
+function highlightedOption() {
+  return optionsEl.value?.querySelectorAll(
+    '.base-select-option[role="menuitem"], .base-select-option[role="menuitemradio"]',
+  )[highlightedIdx.value]
+}
+
 function focusOption() {
-  optionsEl.value?.querySelectorAll('[role="menuitem"], [role="menuitemradio"]')[highlightedIdx.value]?.focus()
+  highlightedOption()?.focus()
 }
 function onTriggerKeydown(event) {
   if (props.disabled) return
@@ -166,8 +179,7 @@ function onOptionsKeydown(event) {
 function closeFromKeyboard(event) {
   event.preventDefault()
   event.stopPropagation()
-  isOpen.value = false
-  triggerEl.value?.focus()
+  closeMenu()
 }
 
 function moveHighlight(key) {
@@ -195,7 +207,7 @@ watch(isOpen, async (val) => {
     }
     if (props.openHighlightValue !== undefined) {
       const options = optionsEl.value
-      const option = options?.querySelectorAll('[role="menuitem"], [role="menuitemradio"]')[highlightedIdx.value]
+      const option = highlightedOption()
       if (option) options.scrollTop = option.offsetTop - (options.clientHeight - option.offsetHeight) / 2
     }
   } else {
@@ -370,6 +382,14 @@ function onSearchKeydown(e) {
   overflow-y: auto;
   max-height: 260px;
 }
+
+.base-select-option-row { display: contents; }
+.base-select-option-row.has-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.base-select-option-row.has-action > .base-select-option { flex: 1; min-width: 0; }
 
 .base-select-empty {
   padding: 16px 12px;

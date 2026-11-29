@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { isScriptVideoChibiAppearance, scriptVideoCharacterBase, scriptVideoCharacterName } from '../src/services/script-video-asset-identity'
 import { buildScriptVideoDelivery, getScriptVideoMissingVoices } from '../src/services/script-video-delivery'
-import { annotateScriptVideoAssets as scan, type MentionAsset } from '../src/services/script-video-mentions'
+import { annotateScriptVideoAssets as scan, withoutContradictedScriptVideoAssets, type MentionAsset } from '../src/services/script-video-mentions'
 
 const character = (name: string, id = name): MentionAsset => ({ name, id, kind: 'character' })
 const cast = [character('顾凌天'), character('顾凌天_龙袍'), character('顾凌天_夜行'), character('火枪卫小旗_飞鱼服'), character('王禄')]
@@ -97,6 +97,104 @@ test('a generic title needs a specific role in the shot or an established cast o
   assert.deepEqual(scan(text, [fang], [fang.id], { ...scanOptions,
     characters: '@方闲（掌柜）：临时照看客栈。',
   }).assetIds, [fang.id])
+})
+
+test('a catalog title cannot attach a different character to a qualified name or ordinary prose', () => {
+  const lu = { ...character('陆学真', 'lu'), aliases: ['老人', '师傅', '伯伯', '国师'] }
+  const actual = character('无骨老人', 'actual')
+  const text = [
+    '镜头 01（0–5秒）',
+    '画面与动作：无骨老人上前，向师傅和伯伯点头。',
+    '对白／音效：无骨老人：“有人在找国师。”',
+  ].join('\n')
+  const card = { shots: [{ visualAssetIds: [lu.id], speakerAssetIds: [lu.id] }] }
+  const missing = scan(text, [lu], [lu.id], { autoBind: true, detectUnboundSpeakers: true, card })
+  assert.equal(missing.text, text)
+  assert.deepEqual(missing.assetIds, [])
+  assert.deepEqual(missing.problems, [])
+  assert.deepEqual(missing.unboundSpeakers, ['无骨老人'])
+  const known = scan(text, [lu, actual], [lu.id, actual.id], { autoBind: true, card: {
+    shots: [{ visualAssetIds: [lu.id, actual.id], speakerAssetIds: [lu.id, actual.id] }],
+  } })
+  assert.deepEqual(known.assetIds, [actual.id])
+  assert.deepEqual(known.mentions.map(hit => [hit.id, hit.usage]), [[actual.id, 'visual'], [actual.id, 'speaker']])
+  assert.deepEqual(scan('画面与动作：@陆学真到场。', [lu], [], { autoBind: true }).assetIds, [lu.id])
+})
+
+test('a real generic character name and a declared local alias are still available', () => {
+  const official = { ...character('陆学真', 'lu'), aliases: ['老人'] }
+  const original = character('老人', 'original')
+  const costume = { ...character('老人_冬装', 'winter'), assetIdentity: '老人｜冬装' }
+  const text = '镜头 01（0–5秒）\n画面与动作：老人上前。\n对白／音效：老人：“且慢。”'
+  assert.deepEqual(scan(text, [official, original], [official.id], { autoBind: true }).assetIds, [original.id])
+  assert.deepEqual(scan(text, [costume], [], { autoBind: true }).assetIds, [costume.id])
+  assert.deepEqual(scan('画面与动作：@老人走进门。', [official, original], []).assetIds, [original.id])
+  assert.deepEqual(scan('画面与动作：只见老人走进门。', [original], [], { autoBind: true }).assetIds, [original.id])
+  assert.deepEqual(scan('画面与动作：无骨老人推门。', [original, character('无骨老人', 'actual')], [],
+    { autoBind: true }).assetIds, ['actual'])
+  assert.deepEqual(scan('画面与动作：老人家摇头。', [original], [], { autoBind: true }).assetIds, [])
+  assert.deepEqual(scan(text, [official], [], { autoBind: true, characters: '@陆学真（老人）：乔装。' }).assetIds, [official.id])
+})
+
+test('an explicit speaker suffix resolves when its prefix completes the actual asset name', () => {
+  const elder = { ...character('听雪楼大长老', 'elder'), aliases: ['大长老'], image: '/elder.png',
+    voiceAudio: { url: '/elder.wav', name: '大长老.wav' } }
+  const other = { ...character('归云门大长老', 'other'), aliases: ['大长老'] }
+  const prompt = '镜头 01（0–5秒）\n画面与动作：@听雪楼大长老抬眼。\n对白／音效：听雪楼@大长老：“且慢。”'
+  const card = { prompt, assetIds: [elder.id], shots: [{ visualAssetIds: [elder.id] }] }
+  const result = scan(prompt, [elder, other], [], { autoBind: true, detectUnboundSpeakers: true, card })
+  assert.equal(result.text, prompt.replace('听雪楼@大长老', '@听雪楼大长老'))
+  const speaker = result.mentions.find(hit => hit.usage === 'speaker')
+  assert.ok(speaker)
+  assert.equal(speaker.id, elder.id)
+  assert.equal(prompt.slice(speaker.start, speaker.end), '@大长老')
+  assert.deepEqual(result.unboundSpeakers, [])
+  assert.deepEqual(result.problems, [])
+  assert.match(buildScriptVideoDelivery(card, [elder, other]).prompt, /听雪楼@图片1大长老 @音频1：“且慢。”/u)
+  assert.deepEqual(scan(prompt.replace('听雪楼@大长老', '其他门派@大长老'), [elder, other], [], {
+    autoBind: true, detectUnboundSpeakers: true,
+  }).unknown, ['@大长老'])
+})
+
+test('a manually selected asset uses its standalone generic alias only with the same shot evidence', () => {
+  const lu = { ...character('陆学真', 'lu'), aliases: ['老人'] }
+  const card = { manualAssetIds: [lu.id], shots: [{ visualAssetIds: [lu.id], speakerAssetIds: [lu.id] }] }
+  const title = '镜头 01（0–5秒）'
+  const text = [title, '画面与动作：老人走到窗边。', '对白／音效：老人：“且慢。”'].join('\n')
+  const isolated = scan(text, [lu], [lu.id], { autoBind: true, detectUnboundSpeakers: true, card })
+  assert.deepEqual(isolated.mentions.map(hit => [hit.id, hit.usage]), [[lu.id, 'visual'], [lu.id, 'speaker']])
+  assert.deepEqual(isolated.unboundSpeakers, [])
+  const compound = text.replaceAll('老人', '无骨老人')
+  assert.equal(scan(compound, [lu], [lu.id], { autoBind: true, card }).text, compound)
+  assert.deepEqual(scan(text, [lu], [lu.id], { autoBind: true, card: { ...card, shots: [{}] } }).assetIds, [])
+})
+
+test('visual contradictions only invalidate the matching shot and preserve positive and manual evidence', () => {
+  const assets = [
+    character('赵峰', 'guard'),
+    { id: 'sword', name: '佩剑', kind: 'prop' },
+    { id: 'garden', name: '内院', kind: 'scene' },
+    { id: 'legacy', name: '灰袍', kind: 'prop' },
+  ]
+  const body = [
+    '镜头 01（0–5秒）',
+    '画面与动作：没有拍到赵峰，寻找佩剑未果，尚未到达内院。',
+    '镜头 02（5–10秒）',
+    '画面与动作：赵峰已走进内院。他寻找佩剑，终于找到。镜头随后没有拍到赵峰。',
+  ].join('\n')
+  const ids = assets.map(asset => asset.id)
+  const card = { assetIds: ids, manualAssetIds: ['garden'], shots: [
+    { visualAssetIds: ids, speakerAssetIds: ['guard'] },
+    { visualAssetIds: ['guard', 'sword', 'garden'] },
+  ] }
+  const result = withoutContradictedScriptVideoAssets(card, body, scan(body, assets, ids, { card }))
+  assert.deepEqual(result.shots[0].visualAssetIds, ['garden', 'legacy'])
+  assert.deepEqual(result.shots[0].speakerAssetIds, ['guard'])
+  assert.equal(result.shots[1], card.shots[1])
+  assert.deepEqual(result.assetIds, ids)
+  const clear = body.replace('没有拍到赵峰，寻找佩剑未果，尚未到达内院。', '赵峰拿起佩剑。')
+    .replace('镜头随后没有拍到赵峰。', '')
+  assert.equal(withoutContradictedScriptVideoAssets(card, clear, scan(clear, assets, ids, { card })), card)
 })
 
 test('reference problems identify candidate IDs and preserve exact source ranges outside quoted dialogue', () => {
@@ -241,6 +339,42 @@ test('shared aliases use known or same-shot bindings while exact explicit names 
   assert.equal(scan('镜头 01（0–5秒）\n画面与动作：@小陆走近。', [guard], [], emptyShot).mentions[0]?.usage, 'visual')
 })
 
+test('a complete character name wins over another character catalog alias and stale IDs', () => {
+  const elder = { ...character('无骨老人', 'elder'), aliases: ['燕庆'] }
+  const yan = character('燕庆', 'yan')
+  const assets = [elder, yan]
+  const body = '镜头 01（0–5秒）\n画面与动作：燕庆推门。\n对白／音效：燕庆：“进来。”'
+  const shots = [{ visualAssetIds: [elder.id], speakerAssetIds: [elder.id] }]
+  const expected = [[yan.id, 'visual'], [yan.id, 'speaker']]
+  for (const options of [{ autoBind: true }, { autoBind: true, card: { shots } }]) {
+    const result = scan(body, assets, options.card ? [elder.id] : [], options)
+    assert.deepEqual(result.problems, [])
+    assert.deepEqual(result.mentions.map(hit => [hit.id, hit.usage]), expected)
+  }
+  const deliberate = { autoBind: true, card: { shots, manualAssetIds: [elder.id] } }
+  assert.deepEqual(scan(body, assets, [elder.id], deliberate).assetIds, [elder.id])
+  assert.deepEqual(scan(body.replaceAll('燕庆', '@燕庆'), assets, [elder.id], deliberate).assetIds, [yan.id])
+  assert.deepEqual(scan(body, assets, [elder.id], { ...deliberate, card: { ...deliberate.card, shots: [{}] } }).assetIds, [yan.id])
+  const declared = scan(body, assets, [], { autoBind: true, characters: '@无骨老人（燕庆）：当面报出化名。' })
+  assert.deepEqual(declared.assetIds, [elder.id])
+  const confirmed = scan(body, assets, [], { autoBind: true, card: { shots, assetBindingRequirements: [{
+    key: 'alternate-name', kind: 'character', label: '燕庆', assetId: elder.id, candidateIds: [elder.id], confirmed: true,
+  }] } })
+  assert.deepEqual(confirmed.assetIds, [elder.id])
+})
+
+test('the actual character name still has shot-scoped costume choices', () => {
+  const elder = { ...character('无骨老人', 'elder'), aliases: ['燕庆'] }
+  const main = character('燕庆', 'main')
+  const coat = { ...character('燕庆_外袍', 'coat'), assetIdentity: '燕庆｜外袍' }
+  const body = '镜头 01（0–5秒）\n画面与动作：燕庆推门。'
+  const assets = [elder, main, coat]
+  const unresolved = scan(body, assets, [], { autoBind: true })
+  assert.deepEqual(unresolved.problems[0]?.candidateIds, [main.id, coat.id])
+  const shot = { visualAssetIds: [coat.id] }
+  assert.deepEqual(scan(body, assets, [elder.id], { autoBind: true, card: { shots: [shot] } }).assetIds, [coat.id])
+})
+
 test('structured identities preserve editable display names and separate a Q form from its live subject', () => {
   const live = { ...character('白衣妇人', 'live'), assetIdentity: '陆宁' }
   const q = { ...character('章纹小人偶', 'q'), assetIdentity: '陆宁｜3DＱ版', aliases: ['陆宁', '袖珍阿宁'] }
@@ -287,6 +421,18 @@ test('景别、机位和运镜字段里的参照不参与解析，后续画面�
       .map(item => [item.id, item.usage]), [['司琴', 'visual'], ['司琴', 'speaker']], heading)
     assert.deepEqual(result.problems, [], heading)
   }
+})
+
+test('机位行只把手写 @ 的上传图片和音频识别为素材', () => {
+  const picture = { id: 'picture', name: '微信图片_20251230_7_6', kind: 'prop', sourcePath: '微信图片_20251230_7_6.png' }
+  const audio = { id: 'audio', name: '门响', kind: 'audio', requiresPromptMention: true as const }
+  const landmark = { id: 'landmark', name: '木桌', kind: 'prop', sourcePath: '道具/木桌.png', originalName: '木桌' }
+  const assets = [picture, audio, landmark]
+  const text = `景别／机位／运动：从@木桌侧后拍，补充 @${picture.name} 和 @${audio.name}。`
+  const result = scan(text, assets, [], { autoBind: true })
+  assert.deepEqual(result.mentions.map(hit => [hit.id, hit.usage, text.slice(hit.start, hit.end)]),
+    [[picture.id, 'visual', '@' + picture.name], [audio.id, 'audio', '@' + audio.name]])
+  assert.deepEqual(scan(`画面与动作：${picture.name}。\n机位：${audio.name}。`, assets, ['picture', 'audio'], { autoBind: true }).assetIds, [])
 })
 
 test('sources, unbound variants, ambiguous bare roles and deliberate unbinding cannot fall back to a shorter or different costume', () => {

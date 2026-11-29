@@ -65,7 +65,7 @@ process.exitCode = 1;
   })
   const unused = () => { throw new Error('不应调用其他生成服务') }
   const app = createScriptVideoRoutes(store, {
-    generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviewScriptVideoEpisode: unused,
+    generateScriptVideoOutline: unused, generateScriptVideoCards: unused,
     reviseScriptVideoCard: unused, assertScriptVideoFormal: unused, recoverVideoTask: unused,
     startScriptVideoGeneration: (input, control) => startScriptVideoGeneration({ ...input, allowLibTV: true }, control),
     getScriptVideoGeneration,

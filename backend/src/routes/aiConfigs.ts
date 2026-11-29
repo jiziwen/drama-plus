@@ -6,6 +6,8 @@ import { toSnakeCase } from '../utils/transform.js'
 import { joinProviderUrl } from '../services/adapters/url.js'
 import { isMidjourneyImageConfig, midjourneyBaseUrl } from '../services/adapters/midjourney-image.js'
 import { getGlobalDefaultModel, isGlobalDefaultEligible, isOfficialProvider, parseConfigTemperature, setGlobalDefaultModel, type ServiceType } from '../services/ai.js'
+import { claudeMessagesBaseUrl, claudeMessagesHeaders, isClaudeModel } from '../services/claude-messages.js'
+import { normalizeTextModelJson } from '../services/text-model-structured-output.js'
 import { redactUrl, logTaskError, logTaskProgress, logTaskSuccess } from '../utils/task-logger.js'
 import { checkComfyWorkflow, parseComfySettings, validateComfySettings } from '../services/comfyui.js'
 import { recordedFetch as fetch, withApiCallContext } from '../services/api-call-log.js'
@@ -94,9 +96,41 @@ function geminiHeaders(apiKey?: string, withJson = false) {
   return headers
 }
 
+function claudeProbeAnswer(text: string): string {
+  try {
+    const message = JSON.parse(text) as { type?: string; stop_reason?: string; content?: unknown } | null
+    if (message?.type !== 'message' || message.stop_reason === 'refusal' || !Array.isArray(message.content)) return ''
+    const content = message.content.flatMap(block => block?.type === 'text' && typeof block.text === 'string' ? [block.text] : []).join('')
+    const payload = JSON.parse(normalizeTextModelJson(content))
+    return typeof payload?.answer === 'string' && Object.keys(payload).length === 1 ? payload.answer.trim() : ''
+  } catch {
+    return ''
+  }
+}
+
 function buildProbe(serviceType: string, provider: string, baseUrl: string, model?: string, apiKey?: string) {
   const p = provider.toLowerCase()
   const m = model || ''
+
+  if (serviceType === 'text' && typeof model === 'string' && isClaudeModel(model)) {
+    const messagesBase = claudeMessagesBaseUrl(baseUrl)
+    return {
+      kind: 'claude' as const,
+      method: 'POST',
+      url: joinProviderUrl(messagesBase, '/v1', '/messages'),
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...claudeMessagesHeaders(messagesBase, apiKey) },
+      body: {
+        model,
+        messages: [{ role: 'user', content: 'Return only {"answer":"OK"}.' }],
+        max_tokens: 128,
+        stream: false,
+        output_config: { format: {
+          type: 'json_schema',
+          schema: { type: 'object', properties: { answer: { type: 'string' } }, required: ['answer'], additionalProperties: false },
+        } },
+      },
+    }
+  }
 
   if (p === 'gemini') {
     // 探针统一走 generateContent:文本运行时(AI SDK)走的就是它,官方与中转站都支持;
@@ -109,7 +143,15 @@ function buildProbe(serviceType: string, provider: string, baseUrl: string, mode
       method: 'POST',
       url: url.toString(),
       headers: geminiHeaders(apiKey, true),
-      body: { contents: [{ parts: [{ text: 'hi' }] }] },
+      body: {
+        contents: [{ parts: [{ text: 'hi' }] }],
+        ...(serviceType === 'text' && { generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT', properties: { answer: { type: 'STRING' } }, required: ['answer'],
+          },
+        } }),
+      },
     }
   }
 
@@ -337,6 +379,10 @@ app.post('/test', async (c) => {
       return success(c, { ok: false, reachable: false, method: 'GET', url: body.base_url, message: error.message, response_preview: '' })
     }
   }
+  if (body.service_type === 'text' && isClaudeModel(model) && !URL.canParse(body.base_url)) {
+    return success(c, { ok: false, reachable: false, method: 'POST', url: '',
+      message: 'Base URL 无效，请填写完整的 Claude 接口地址', response_preview: '' })
+  }
   const probe = buildProbe(body.service_type, body.provider, body.base_url, model, body.api_key)
   const probeUrl = redactUrl(probe.url)
 
@@ -361,30 +407,37 @@ app.post('/test', async (c) => {
     const isMidjourneyProbe = body.service_type === 'image'
       && isMidjourneyImageConfig({ provider: body.provider, baseUrl: body.base_url, model })
     const is302Probe = body.provider.toLowerCase() === '302ai'
-    const successMessage = is302Probe ? '连接与 API Key 验证通过（只读查询；模型生成权限尚未验证）'
+    const isClaudeProbe = probe.kind === 'claude'
+    const claudeAnswer = isClaudeProbe && resp.ok ? claudeProbeAnswer(text) : ''
+    const ok = resp.ok && (!isClaudeProbe || !!claudeAnswer)
+    const successMessage = isClaudeProbe ? '连接与 API Key 验证通过，Claude 已返回可用正文'
+      : is302Probe ? '连接与 API Key 验证通过（只读查询；模型生成权限尚未验证）'
       : isMidjourneyProbe ? '连接与 API Key 验证通过（只读查询，未提交绘图）'
       : isVideoListProbe ? '连接与 API Key 验证通过（只读查询，未生成视频；模型生成权限尚未验证）'
         : '端点可访问，认证与路径基本正常'
     const payload = {
-      ok: resp.ok,
+      ok,
       reachable,
       status: resp.status,
       status_text: resp.statusText,
       method: probe.method,
       url: probeUrl,
-      message: resp.ok
+      message: ok
         ? successMessage
-        : resp.status === 401
-          ? '认证失败，请检查 API Key；Agent Plan 需使用专属 API Key'
-          : resp.status === 403
-            ? '访问被拒绝，请检查 API Key 权限和套餐权限'
-            : resp.status === 400
-              ? '请求被拒绝，请查看接口返回的具体错误'
-              : '测试未通过，请检查 Base URL、代理、额度或接口返回的错误',
+        : isClaudeProbe && resp.ok
+          ? 'Claude 接口可访问，但未返回符合格式的有效正文'
+          : resp.status === 401
+            ? '认证失败，请检查 API Key；Agent Plan 需使用专属 API Key'
+            : resp.status === 403
+              ? '访问被拒绝，请检查 API Key 权限和套餐权限'
+              : resp.status === 400
+                ? '请求被拒绝，请查看接口返回的具体错误'
+                : '测试未通过，请检查 Base URL、代理、额度或接口返回的错误',
       // 查询结果可能包含历史任务和媒体地址，连接成功时无需展示。
-      response_preview: resp.ok && (isVideoListProbe || isMidjourneyProbe || is302Probe) ? '' : text.slice(0, 240),
+      response_preview: isClaudeProbe && resp.ok ? claudeAnswer.slice(0, 240)
+        : resp.ok && (isVideoListProbe || isMidjourneyProbe || is302Probe) ? '' : text.slice(0, 240),
     }
-    if (resp.ok) {
+    if (ok) {
       logTaskSuccess('AIConfig', 'probe-done', {
         provider: body.provider,
         status: resp.status,

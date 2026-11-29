@@ -1,5 +1,40 @@
 export type ScriptVideoDialogueBoundary = { line: number; endCue?: string }
 
+function hasValidBoundaryLine(boundary: ScriptVideoDialogueBoundary, lineCount: number) {
+  return Number.isInteger(boundary.line) && boundary.line >= 0 && boundary.line <= lineCount &&
+    (boundary.line > 0 || boundary.endCue === undefined)
+}
+
+function dialogueBoundaryEnd(text: string, endCue?: string) {
+  if (endCue === undefined) return text.length
+  if (typeof endCue !== 'string') return -1
+  const cue = endCue.trim()
+  const start = cue ? text.indexOf(cue) : -1
+  return start >= 0 && text.lastIndexOf(cue) === start ? start + cue.length : -1
+}
+
+export function withoutInvalidSpeechBoundaries<T extends { dialogueThrough?: ScriptVideoDialogueBoundary }>(
+  lines: ReadonlyArray<{ text: string }>,
+  cards: readonly T[],
+): T[] {
+  let previousLine = 0
+  let previousEnd = 0
+  return cards.map(card => {
+    const boundary = card.dialogueThrough
+    if (boundary === undefined) return card
+    if (boundary && hasValidBoundaryLine(boundary, lines.length)) {
+      const end = boundary.line ? dialogueBoundaryEnd(lines[boundary.line - 1].text, boundary.endCue) : 0
+      if (end >= 0 && (boundary.line > previousLine || (boundary.line === previousLine && end >= previousEnd))) {
+        previousLine = boundary.line
+        previousEnd = end
+        const endCue = boundary.endCue?.trim()
+        return endCue === boundary.endCue ? card : { ...card, dialogueThrough: { ...boundary, endCue } }
+      }
+    }
+    return { ...card, dialogueThrough: undefined }
+  })
+}
+
 export function outlineSpeechIssues(
   lines: ReadonlyArray<{ text: string }>,
   cards: ReadonlyArray<{ dialogueThrough?: ScriptVideoDialogueBoundary }>,
@@ -19,19 +54,17 @@ export function outlineSpeechIssues(
   for (const [i, card] of cards.entries()) {
     const boundary = card.dialogueThrough
     const label = `第${i + 1}段`
-    if (!boundary || !Number.isInteger(boundary.line) || boundary.line < 0 || boundary.line > lines.length || (!boundary.line && boundary.endCue)) {
+    if (!boundary || !hasValidBoundaryLine(boundary, lines.length)) {
       return [{ code: 'OUTLINE_SPEECH_BOUNDARY', message: `${label}需要有效的 dialogueThrough，按原文人声清单从1编号，开场尚无人声用0。` }]
     }
     let position = 0
     if (boundary.line) {
       const index = boundary.line - 1
-      const line = lines[index].text
-      const cue = boundary.endCue?.trim()
-      const found = cue ? line.indexOf(cue) : line.length
-      if (found < 0 || (cue && line.lastIndexOf(cue) !== found)) {
+      const end = dialogueBoundaryEnd(lines[index].text, boundary.endCue)
+      if (end < 0) {
         return [{ code: 'OUTLINE_SPEECH_BOUNDARY', message: `${label}的人声落点需用第${boundary.line}句内唯一一处原文短语作为 endCue；整句说完可省略 endCue。` }]
       }
-      position = offsets[index] + found + (cue?.length ?? 0)
+      position = offsets[index] + end
     }
     if (position < previous) return [{ code: 'OUTLINE_SPEECH_ORDER', message: `${label}的人声落点早于上段，请按原剧本顺序分配。` }]
     previous = position

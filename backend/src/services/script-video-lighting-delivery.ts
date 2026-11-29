@@ -32,7 +32,7 @@ export function bindScriptVideoLighting(
   const remaining = Math.min(limits?.maxReferences ?? Infinity, (limits?.maxTotalReferences ?? Infinity) - voiceCount) - used
   const reserved = new Set(manualScriptVideoLightingRanges(ranges, settings).map(range => range.imageUrl).filter(url => !referenceByUrl.has(url)))
   const lightingImages: string[] = [], lightingRanges: ScriptVideoLightingRange[] = [], instructions: string[] = []
-  for (const range of ranges) {
+  for (const range of [...ranges].sort((a, b) => a.startShot - b.startShot)) {
     const wholeClip = shotCount === 0 && range.startShot === 1 && range.endShot === 1 && settings?.lighting?.[1]?.mode === 'manual'
     if (!Number.isInteger(range.startShot) || !Number.isInteger(range.endShot) || range.startShot < 1 ||
         range.endShot < range.startShot || (!wholeClip && range.endShot > shotCount) || !range.sceneName.trim()) continue

@@ -2,12 +2,13 @@
   <span ref="anchorEl" class="app-menu-anchor" :class="{ block }" @click="onTriggerClick">
     <slot name="trigger" :open="isOpen" />
   </span>
-  <Teleport to="body">
+  <Teleport :to="teleportTo">
     <Transition name="app-menu">
       <div
         v-if="isOpen"
         ref="panelEl"
         class="app-menu"
+        :class="panelClass"
         :style="panelStyle"
         :data-placement="placement"
         role="menu"
@@ -35,6 +36,8 @@ const props = withDefaults(defineProps<{
   maxHeight?: number
   block?: boolean
   disabled?: boolean
+  teleportTo?: string | HTMLElement
+  panelClass?: string
 }>(), {
   open: undefined,
   placement: 'bottom-start',
@@ -43,6 +46,7 @@ const props = withDefaults(defineProps<{
   maxHeight: 320,
   block: false,
   disabled: false,
+  teleportTo: 'body',
 })
 const emit = defineEmits<{ 'update:open': [boolean] }>()
 

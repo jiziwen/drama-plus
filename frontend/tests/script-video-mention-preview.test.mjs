@@ -53,6 +53,17 @@ test('完整资产名在原始文本匹配后转义，特殊字符可预览且�
   app.dispose()
 })
 
+test('引用高亮按资产类型区分场景、角色、道具和生物', () => {
+  const options = [
+    { ...role('山道'), kind: 'scene' }, role('侍卫'),
+    { ...role('油灯'), kind: 'prop' }, { ...role('黄狗'), kind: 'creature' },
+  ]
+  const app = controller({ modelValue: '@山道、@侍卫、@油灯、@黄狗', options })
+  const kinds = [...app.highlightedHtml.value.matchAll(/data-reference-asset-kind="([^"]+)"/gu)].map(match => match[1])
+  assert.deepEqual(kinds, ['scene', 'role', 'prop', 'creature'])
+  app.dispose()
+})
+
 test('悬停命中真实 token 图片，不改提示词、光标或发送编辑事件，移出即关闭', () => {
   const app = controller()
   const original = app.text.value

@@ -82,7 +82,7 @@ function imageUpdate(task: ImageTask | undefined): ImagePatch {
   return { imageTaskId: task.id, imageStatus: 'failed', imageError: task.error ? safeTaskError(task.error) : '图片生成失败。' }
 }
 
-const defaults = { generateImage, recoverImageTask, readImageTask, selectTextImageModel, rewriteScriptVideoMidjourneyScene, pollIntervalMs: 1500, workers: 3 }
+const defaults = { generateImage, recoverImageTask, readImageTask, selectTextImageModel, rewriteScriptVideoMidjourneyScene, pollIntervalMs: 1500, workers: 10 }
 
 export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summary' | 'mutateAssets'>, overrides: Partial<typeof defaults> = {}) {
   const dependencies = { ...defaults, ...overrides }
@@ -167,15 +167,24 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       if (Object.entries(patch).every(([key, value]) => asset[key as keyof ImagePatch] === value)) continue
       updates.set(asset.id, { requestId: owner.requestId, previous: asset.imageStatus, patch })
     }
-    if (!updates.size) return false
+    if (!updates.size && !project.assets.some(asset => asset.imageStatus === 'generating' && !asset.imageBatchId)) return false
 
     return store.mutateAssets(projectId, assets => {
       let changed = false
+      const batchId = assets.find((asset: ImageAsset) => asset.imageStatus === 'generating' && asset.imageBatchId)?.imageBatchId
+        || assets.find((asset: ImageAsset) => asset.imageBatchId)?.imageBatchId || randomUUID()
       const next = assets.map((asset: ImageAsset) => {
         const update = updates.get(asset.id)
-        if (!update || asset.imageStatus !== update.previous || asset.imageRequestId !== update.requestId) return asset
-        changed = true
-        return { ...asset, ...update.patch }
+        let nextAsset = asset
+        if (update && asset.imageStatus === update.previous && asset.imageRequestId === update.requestId) {
+          nextAsset = { ...nextAsset, ...update.patch }
+          changed = true
+        }
+        if (nextAsset.imageStatus === 'generating' && !nextAsset.imageBatchId) {
+          nextAsset = { ...nextAsset, imageBatchId: batchId }
+          changed = true
+        }
+        return nextAsset
       })
       return { assets: next, result: changed }
     })
@@ -214,7 +223,14 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     try {
       const work = await store.mutateAssets(projectId, assets => {
         const items: ImageRequest[] = []
+        const eligible = assets.filter((asset: ImageAsset) => requests.has(asset.id) && asset.imageStatus !== 'generating' &&
+          (!midjourney || asset.kind === 'scene') && asset.imagePrompt?.trim() && Object.hasOwn(imageAspect, asset.kind))
+        if (!eligible.length) return { assets, result: items }
+        const running = assets.filter((asset: ImageAsset) => asset.imageStatus === 'generating')
+        const batchId = running.find((asset: ImageAsset) => asset.imageBatchId)?.imageBatchId || randomUUID()
         const next = assets.map((asset: ImageAsset) => {
+          if (!running.length && asset.imageBatchId) asset = { ...asset, imageBatchId: undefined }
+          if (asset.imageStatus === 'generating' && !asset.imageBatchId) asset = { ...asset, imageBatchId: batchId }
           const requestId = requests.get(asset.id)
           if (!requestId || asset.imageStatus === 'generating' || (midjourney && asset.kind !== 'scene')) return asset
           const prompt = asset.imagePrompt?.trim()
@@ -225,7 +241,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
             prompt: midjourney ? prompt : scriptVideoAssetImagePrompt(asset.kind, prompt, asset.name),
             selection, aspect, midjourney,
           })
-          return { ...asset, imageTaskId: undefined, imageError: undefined, imageStatus: 'generating', imageRequestId: requestId }
+          return { ...asset, imageTaskId: undefined, imageError: undefined, imageStatus: 'generating', imageRequestId: requestId, imageBatchId: batchId }
         })
         return { assets: next, result: items }
       })

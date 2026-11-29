@@ -9,7 +9,7 @@ type ExtractionStage = { title: string; episodeNumber?: number }
 export type AssetExtractionProgress = { completed: number; total: number; stage?: ExtractionStage }
 export type AssetExtractionJob = AssetExtractionProgress & {
   id: string
-  status: 'running' | 'completed' | 'failed'
+  status: 'running' | 'completed' | 'failed' | 'canceled'
   added?: number
   reused?: number
   error?: string
@@ -34,12 +34,17 @@ type JobRow = {
   reused: number | null
   error: string | null
   lease_until: number | null
+  has_input: 0 | 1
 }
 
 const jobChanged = () => new ScriptVideoAssetExtractionJobError('资产提取任务已更新，请刷新后重试。', 409, 'ASSET_EXTRACTION_JOB_CHANGED')
 
 export class ScriptVideoAssetExtractionJobError extends Error {
   constructor(message: string, public status: number, public code: string) { super(message) }
+}
+
+function canResume(row: JobRow) {
+  return row.status === 'failed' && row.has_input === 1
 }
 
 function visibleJob(row: JobRow): AssetExtractionJob {
@@ -50,7 +55,7 @@ function visibleJob(row: JobRow): AssetExtractionJob {
     ...(added !== null && { added }),
     ...(reused !== null && { reused }),
     ...(error && { error }),
-    ...(status === 'failed' && { resumable: true }),
+    ...(canResume(row) && { resumable: true }),
   }
 }
 
@@ -85,7 +90,9 @@ export class ScriptVideoAssetExtractionJobs {
   }
 
   private current(projectId: string, now: number): JobRow | undefined {
-    const read = this.db.prepare<[string], JobRow>('SELECT * FROM asset_extraction_jobs WHERE project_id=?')
+    const read = this.db.prepare<[string], JobRow>(`SELECT job.*, EXISTS (
+      SELECT 1 FROM asset_extraction_payloads WHERE project_id=job.project_id AND kind='input'
+    ) AS has_input FROM asset_extraction_jobs job WHERE job.project_id=?`)
     const row = read.get(projectId)
     if (!row || row.status !== 'running' || row.lease_until === null || row.lease_until > now) return row
     this.db.prepare(`UPDATE asset_extraction_jobs SET status='failed', error=?, owner=NULL, lease_until=NULL
@@ -111,7 +118,7 @@ export class ScriptVideoAssetExtractionJobs {
       const row = this.current(projectId, now)
       if (row?.status === 'running') return { job: visibleJob(row) }
       if (restartJobId !== undefined && restartJobId !== row?.id) throw jobChanged()
-      if (row?.status === 'failed' && restartJobId !== row.id)
+      if (row && canResume(row) && restartJobId !== row.id)
         throw new ScriptVideoAssetExtractionJobError('上次提取仍可继续，请继续或确认重新开始。', 409, 'ASSET_EXTRACTION_RESUME_REQUIRED')
       if (!this.db.prepare('SELECT 1 FROM projects WHERE id=?').get(projectId))
         throw new ScriptVideoAssetExtractionJobError('项目不存在。', 404, 'NOT_FOUND')
@@ -131,7 +138,7 @@ export class ScriptVideoAssetExtractionJobs {
       const now = this.now()
       const row = this.current(projectId, now)
       if (row?.id !== jobId) throw jobChanged()
-      if (row.status !== 'failed') return { job: visibleJob(row) }
+      if (!canResume(row)) return { job: visibleJob(row) }
       const read = this.db.prepare<[string, string], { document: string }>(
         'SELECT document FROM asset_extraction_payloads WHERE project_id=? AND kind=?')
       const saved = read.get(projectId, 'input')
@@ -149,6 +156,18 @@ export class ScriptVideoAssetExtractionJobs {
       this.db.prepare("UPDATE asset_extraction_jobs SET status='running', error=NULL, owner=?, lease_until=? WHERE project_id=?")
         .run(owner, now + this.leaseMs, projectId)
       return { job: visibleJob({ ...row, status: 'running', error: null }), run: { projectId, jobId, owner, input, checkpoint } }
+    }).immediate()
+  }
+
+  cancel(projectId: string, jobId: string): AssetExtractionJob {
+    return this.db.transaction(() => {
+      const row = this.current(projectId, this.now())
+      if (row?.id !== jobId) throw jobChanged()
+      if (row.status !== 'running' && !canResume(row)) return visibleJob(row)
+      this.db.prepare(`UPDATE asset_extraction_jobs SET status='canceled', stage=NULL, error=NULL, owner=NULL, lease_until=NULL
+        WHERE project_id=? AND id=? AND status IN ('running', 'failed')`).run(projectId, jobId)
+      this.db.prepare('DELETE FROM asset_extraction_payloads WHERE project_id=?').run(projectId)
+      return visibleJob({ ...row, status: 'canceled', stage: null, error: null, lease_until: null })
     }).immediate()
   }
 

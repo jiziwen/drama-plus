@@ -1,5 +1,6 @@
 <template>
-  <section class="sv-frame-list" aria-label="成片参考帧">
+  <section class="sv-frame-list" :class="{ 'sv-frame-list-compact': compact }" aria-label="成片参考帧">
+    <h3 v-if="compact" class="sv-frame-heading">连续性参考</h3>
     <p v-if="loading" class="sv-frame-status" role="status">正在准备参考帧…</p>
     <p v-if="error" class="sv-frame-error" role="alert">{{ error }}
       <button type="button" class="btn btn-sm btn-ghost" :disabled="busy" @click="$emit('retry')">重新读取</button>
@@ -22,7 +23,7 @@
       <div v-if="pickedKey === keyOf(row)" class="sv-frame-picker">
         <div v-if="sourceOptions.length" class="sv-frame-source">
           <span>来源成片（全部分集）</span>
-          <BaseSelect aria-label="选帧来源成片" :model-value="sourceKey(pickedSource, pickedSourceCardId, pickedSourceEpisodeId)" :options="sourceOptions"
+          <BaseSelect aria-label="选帧来源成片" menu-class="vp-workspace-menu" :model-value="sourceKey(pickedSource, pickedSourceCardId, pickedSourceEpisodeId)" :options="sourceOptions"
             :open-highlight-value="previousSourceKey" placeholder="选择来源成片" searchable :disabled="busy" @update:model-value="changeSource" />
         </div>
         <video v-if="pickedSource" ref="videos" :key="sourceKey(pickedSource, pickedSourceCardId, pickedSourceEpisodeId)" :src="pickedSource" controls playsinline preload="metadata"
@@ -47,6 +48,7 @@ import type { FrameSelection, FrameSource } from '~/composables/useScriptVideoRe
 
 const props = defineProps<{
   frames?: ScriptVideoReferenceFrames
+  compact?: boolean
   loading: boolean
   changing: boolean
   error: string
@@ -55,7 +57,8 @@ const props = defineProps<{
 const emit = defineEmits<{ retry: []; preview: [name: string, url: string] }>()
 const emptyTail: Row = { kind: 'tail', mode: 'auto', state: 'missing' }
 const emptyStyle: Row = { kind: 'lighting', mode: 'auto', state: 'missing' }
-const rows = computed(() => [props.frames?.tail ?? emptyTail, ...(props.frames?.lighting.length ? props.frames.lighting : [emptyStyle])])
+const rows = computed(() => [props.frames?.tail ?? emptyTail, ...(props.frames?.lighting.length
+  ? [...props.frames.lighting].sort((a, b) => (a.startShot ?? Infinity) - (b.startShot ?? Infinity)) : [emptyStyle])])
 const busy = computed(() => props.loading || props.changing)
 const pickedKey = ref(''), pickedSource = ref(''), ready = ref(false), seconds = ref<number>(), playbackError = ref('')
 const pickedSourceCardId = ref<string>()
@@ -165,10 +168,10 @@ function useFrame(row: Row) {
 
 <style scoped>
 .sv-frame-list { display: grid; gap: 8px; margin-top: 10px; }
-.sv-frame-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; }
-.sv-frame-preview { display: block; flex-shrink: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; cursor: zoom-in; }
+.sv-frame-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--vp-corner-radius, 7px); }
+.sv-frame-preview { display: block; flex-shrink: 0; padding: 0; border: 0; border-radius: var(--vp-corner-radius, 7px); background: transparent; cursor: zoom-in; }
 .sv-frame-preview:is(:hover, :focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.sv-frame-thumb { display: block; width: 76px; height: 46px; border-radius: 4px; object-fit: contain; background: var(--surface-input); }
+.sv-frame-thumb { display: block; width: 76px; height: 46px; border-radius: var(--vp-corner-radius, 7px); object-fit: contain; background: var(--surface-input); }
 .sv-frame-placeholder { border: 1px dashed var(--border); }
 .sv-frame-details { display: grid; gap: 3px; margin-right: auto; font-size: 13px; }
 .sv-frame-details span, .sv-frame-status, .sv-frame-picker span { color: var(--text-3); font-size: 12px; }
@@ -177,5 +180,24 @@ function useFrame(row: Row) {
 .sv-frame-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .sv-frame-picker { flex-basis: 100%; display: grid; justify-items: start; gap: 7px; }
 .sv-frame-source { width: min(100%, 520px); display: grid; gap: 4px; }
-.sv-frame-picker video { width: min(100%, 520px); max-height: 36vh; background: black; border-radius: 6px; }
+.sv-frame-picker video { width: min(100%, 520px); max-height: 36vh; background: black; border-radius: var(--vp-corner-radius, 7px); }
+.sv-frame-list-compact { gap: 5px; margin-top: 0; }
+.sv-frame-heading { margin: 3px 0 0; font-size: 12px; color: var(--text-1); }
+.sv-frame-list-compact .sv-frame-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 3px 6px;
+  padding: 4px 6px;
+}
+.sv-frame-list-compact .sv-frame-thumb { width: 54px; height: 34px; }
+.sv-frame-list-compact .sv-frame-details { gap: 1px; margin: 0; font-size: 11px; overflow-wrap: anywhere; }
+.sv-frame-list-compact :is(.sv-frame-details span, .sv-frame-status, .sv-frame-picker span) { font-size: 10px; }
+.sv-frame-list-compact .sv-frame-row > .sv-frame-actions { justify-content: flex-end; max-width: 95px; }
+.sv-frame-list-compact .sv-frame-picker { grid-column: 1 / -1; min-width: 0; }
+.sv-frame-list-compact .sv-frame-actions { gap: 4px; }
+.sv-frame-list-compact .sv-frame-actions .btn { padding: 2px 4px; min-height: 25px; font-size: 11px; }
+@media (max-width: 350px) {
+  .sv-frame-list-compact .sv-frame-thumb { width: 40px; height: 30px; }
+  .sv-frame-list-compact .sv-frame-row > .sv-frame-actions { max-width: 70px; }
+}
 </style>

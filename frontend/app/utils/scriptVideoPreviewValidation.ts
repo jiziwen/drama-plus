@@ -1,28 +1,68 @@
 import type { validateStoryboard } from "../../../backend/workspace/skills/script-to-video/scripts/validation";
 import {
+  getPreviewCardBoundAssetIds,
   type PreviewAsset,
   type PreviewCard,
 } from "./scriptVideoPreview";
 import {
   annotateScriptVideoAssets,
   describeScriptVideoReferenceProblem,
+  isScriptVideoPromptUpload,
   withoutCameraOnlyScriptVideoAssets,
 } from "../../../backend/src/services/script-video-mentions";
 import { scriptVideoPromptStylePrefix } from "../../../backend/src/services/script-video-style";
 import { scriptVideoStoryboardBody } from "../../../backend/src/services/script-video-format";
 import { getScriptVideoMaterialUse, type ScriptVideoDeliveryOptions } from "../../../backend/src/services/script-video-delivery";
-import { assertScriptVideoCards, getScriptVideoContentWarnings, hasInvalidScriptVideoTimeline, ScriptVideoAIError, type ScriptVideoProduction } from "../../../backend/src/services/script-video-types";
+import { scriptVideoFinalPromptAssetIds } from "../../../backend/src/services/script-video-final-prompt-edit";
+import { isCompleteScriptVideoCultivationShot } from "../../../backend/src/services/script-video-cultivation";
+import type { ScriptVideoStoryboardMode } from "../../../backend/src/services/script-video-storyboard-mode";
+import { getScriptVideoSourceCoverageIssues } from "../../../backend/src/services/script-video-source-coverage";
+import { assertScriptVideoCards, getScriptVideoContentWarnings, hasInvalidScriptVideoTimeline, ScriptVideoAIError, type ScriptVideoIssue, type ScriptVideoProduction } from "../../../backend/src/services/script-video-types";
 
 export type PreviewValidation = ReturnType<typeof validateStoryboard> & {
   cardCount: number;
-  warnings: { code: string; message: string }[];
+  warnings: ScriptVideoIssue[];
 };
 
 export type PreviewAssetContext = Pick<ScriptVideoDeliveryOptions, "stylePreset" | "cast" | "promptMode"> & {
   script?: string;
+  episodeNumber?: number;
   production?: ScriptVideoProduction;
+  storyboardMode?: ScriptVideoStoryboardMode;
   scope?: "episode" | "card" | "prefix";
+  episodeAssetIds?: readonly string[];
 };
+
+export function previewAssetsInEpisode(card: PreviewCard, assets: PreviewAsset[], context: PreviewAssetContext) {
+  if (!context.episodeAssetIds) return assets;
+  const editedIds = card.finalPromptEdit ? scriptVideoFinalPromptAssetIds(card.finalPromptEdit, assets) : [];
+  const ids = new Set([...context.episodeAssetIds, ...getPreviewCardBoundAssetIds(card), ...editedIds]);
+  return assets.filter(asset => ids.has(asset.id));
+}
+
+export function inspectPreviewPromptEdit(
+  card: PreviewCard,
+  prompt: string,
+  assets: PreviewAsset[],
+  context: PreviewAssetContext,
+  pendingReferenceIds: readonly string[] = [],
+) {
+  const draft = { ...card, prompt, assetPlan: undefined, assetIds: getPreviewCardBoundAssetIds(card) };
+  const available = previewAssetsInEpisode(card, assets, context);
+  const availableIds = new Set(available.map(asset => asset.id));
+  const explicitOutsideIds = (text: string) => !text.includes("@") ? [] : annotateScriptVideoAssets(text, assets, draft.assetIds, {
+    card: draft, characters: card.characters, cast: context.cast,
+    protectedPrefix: context.stylePreset && scriptVideoPromptStylePrefix(context.stylePreset),
+  }).mentions.filter(hit => hit.explicit && !hit.literal && hit.usage !== "context" && !availableIds.has(hit.id)).map(hit => hit.id);
+  const outside = available.length < assets.length ? explicitOutsideIds(prompt) : [];
+  const previous = new Set(outside.length ? explicitOutsideIds(card.prompt) : []);
+  const pending = new Set(pendingReferenceIds);
+  const newIds = [...new Set(outside.filter(id => !previous.has(id) || pending.has(id)))];
+  const newAssets = new Set(newIds);
+  const referenceAssets = newIds.length ? assets.filter(asset => availableIds.has(asset.id) || newAssets.has(asset.id)) : available;
+  draft.assetIds.push(...newIds);
+  return { ...inspectPreviewCardAssets(draft, referenceAssets, context), pendingReferenceIds: newIds, referenceAssets };
+}
 
 export function getPreviewMaterialUse(
   card: PreviewCard,
@@ -30,7 +70,7 @@ export function getPreviewMaterialUse(
   context: PreviewAssetContext,
 ) {
   const current = card.promptNeedsSync ? { ...card, prompt: scriptVideoStoryboardBody(card) } : card;
-  return getScriptVideoMaterialUse(current, assets, context);
+  return getScriptVideoMaterialUse(current, previewAssetsInEpisode(card, assets, context), context);
 }
 
 export function inspectPreviewCardAssets(
@@ -38,14 +78,38 @@ export function inspectPreviewCardAssets(
   assets: PreviewAsset[],
   context: PreviewAssetContext = {},
 ) {
+  assets = previewAssetsInEpisode(card, assets, context);
   const prompt = typeof card.prompt === "string" ? card.prompt : "";
+  const protectedPrefix = context.stylePreset && scriptVideoPromptStylePrefix(context.stylePreset);
+  if (card.assetPlan) {
+    const plan = card.assetPlan;
+    const ids = new Set(getPreviewCardBoundAssetIds(card));
+    const available = assets.filter(asset => ids.has(asset.id) ||
+      isScriptVideoPromptUpload(asset) && prompt.includes('@' + asset.name));
+    const plannedShots = new Map(plan.shots.map(shot => [shot.shotId, shot]));
+    const shots = card.shots.map(shot => ({ ...shot,
+      visualAssetIds: plannedShots.get(shot.id)?.visualAssetIds ?? [],
+      speakerAssetIds: plannedShots.get(shot.id)?.speakerAssetIds ?? [],
+    }));
+    const references = annotateScriptVideoAssets(prompt, available, [...ids], {
+      card: { ...card, shots }, characters: card.characters, cast: context.cast,
+      excludedIds: card.excludedAssetIds, protectedPrefix,
+    });
+    const byId = new Map(assets.map(asset => [asset.id, asset]));
+    const materialUse = getPreviewMaterialUse(card, assets, context);
+    const warnings: { code: string; message: string }[] = plan.issues.map(({code, message}) => ({code, message}));
+    for (const id of materialUse.imageIds) {
+      if (!byId.get(id)?.image) warnings.push({ code: "ASSET_GAP", message: `缺少「${byId.get(id)?.name || id}」的配图，请补齐素材。` });
+    }
+    return { ...references, problems: [], selectedAssetIds: [...ids], materialUse, issues: [], warnings };
+  }
   const references = annotateScriptVideoAssets(prompt, assets, card.assetIds, {
     card,
     characters: card.characters,
     cast: context.cast,
     excludedIds: card.excludedAssetIds,
     autoBind: true,
-    protectedPrefix: context.stylePreset && scriptVideoPromptStylePrefix(context.stylePreset),
+    protectedPrefix,
   });
   const effectiveCard = withoutCameraOnlyScriptVideoAssets({ ...card, shots: Array.isArray(card.shots) ? card.shots : [] }, assets, references);
   const shots = effectiveCard.shots;
@@ -128,23 +192,27 @@ export function validatePreviewCards(
     result.issues.push({ level: "ERROR", code, message });
   if (!cards.length) error("NO_CARDS", "本集尚无分镜片段。");
   const cardIds = new Set<string>();
+  const displayedPlanWarnings = new Set<string>();
+  const warningKey = ({ cardId, code, message }: ScriptVideoIssue) => JSON.stringify(
+    cardId && (code === "PROMPT_DURATION" || code === "PROMPT_TIMELINE") ? [cardId, code] : [cardId, code, message],
+  );
   for (const [index, card] of cards.entries()) {
     const prefix = `「${card.title}」`;
     if (typeof card.id !== "string" || !card.id.trim() || cardIds.has(card.id)) error("CARD_ID_DUPLICATE", `${prefix}片段标识无效或重复。`);
     cardIds.add(card.id);
     if (card.promptNeedsSync)
       error("PROMPT_STALE", `${prefix}分镜已修改，请先让 AI 同步提示词，或完成提示词修改。`);
-    if (typeof card.prompt !== "string" || !card.prompt.trim()) {
+    if (typeof card.prompt !== "string" || !card.prompt.trim() || (card.finalPromptEdit && !card.finalPromptEdit.text.trim())) {
       error("EMPTY_PROMPT", `${prefix}视频提示词为空。`);
       continue;
     }
     if ([card.opening, card.scene, card.characters, card.independentGeneration, card.ending].some(value => typeof value !== "string" || !value.trim()))
-      result.warnings.push({ code: "FORMAL_METADATA_MISSING", message: `${prefix}部分场景、人物或衔接说明未填写，请按需要核对。` });
+      result.warnings.push({ code: "FORMAL_METADATA_MISSING", cardId: card.id, message: `${prefix}部分场景、人物或衔接说明未填写，请按需要核对。` });
     const declared = card.prompt.match(/(?:全段|本段总时长|总时长)\s*[:：]?\s*([0-9]+(?:\.[0-9]+)?)\s*秒/u);
     if (declared && Number(declared[1]) !== card.duration)
-      result.warnings.push({ code: "PROMPT_DURATION", message: `${prefix}提示词写了 ${declared[1]} 秒，实际片段为 ${card.duration} 秒，请核对文案。` });
+      result.warnings.push({ code: "PROMPT_DURATION", cardId: card.id, message: `${prefix}提示词写了 ${declared[1]} 秒，实际片段为 ${card.duration} 秒，请核对文案。` });
     if (hasInvalidScriptVideoTimeline(card.prompt, card.duration))
-      result.warnings.push({ code: "PROMPT_TIMELINE", message: `${prefix}提示词时码与片段时长可能不一致，请核对镜头安排。` });
+      result.warnings.push({ code: "PROMPT_TIMELINE", cardId: card.id, message: `${prefix}提示词时码与片段时长可能不一致，请核对镜头安排。` });
     if (!Number.isFinite(card.duration) || card.duration <= 0 || card.duration > 30)
       error("DUR008", `${prefix}片段时长须大于 0 秒且不超过 30 秒。`);
     if (!Array.isArray(card.shots) || !card.shots.length) {
@@ -168,6 +236,13 @@ export function validatePreviewCards(
       error("SHOT_FORMAT", `${prefix}镜头字段格式无效。`);
       continue;
     }
+    if (context?.storyboardMode === "cultivation" && !card.manuallyAdded) {
+      const incomplete = card.shots.flatMap((shot, index) => isCompleteScriptVideoCultivationShot(shot) ? [] : [index + 1]);
+      if (incomplete.length) result.warnings.push({
+        code: "CULTIVATION_SHOT_FORMAT", cardId: card.id,
+        message: `${prefix}镜头 ${incomplete.join("、")} 需要完整的配音指令、音效和情绪提示。`,
+      });
+    }
     const references = [card.assetIds, card.openingAssetIds, card.manualAssetIds, card.excludedAssetIds,
       ...card.shots.flatMap(shot => [shot.visualAssetIds, shot.speakerAssetIds])];
     if (!Array.isArray(card.assetIds) || references.some(ids => ids !== undefined &&
@@ -176,21 +251,39 @@ export function validatePreviewCards(
       continue;
     }
     const materials = inspectPreviewCardAssets(card, assets, context);
-    result.warnings.push(...materials.warnings.map(issue => ({ ...issue, message: prefix + issue.message })));
+    for (const issue of materials.warnings) {
+      const warning = { ...issue, cardId: card.id };
+      if (card.assetPlan && issue.code.startsWith("ASSET_PLAN_")) displayedPlanWarnings.add(warningKey(warning));
+      result.warnings.push({ ...warning, message: prefix + warning.message });
+    }
   }
-  if (!result.issues.length) {
+  let canCheckStaleCoverage = context?.script !== undefined && result.issues.length > 0 &&
+    result.issues.every(issue => issue.code === "PROMPT_STALE");
+  if (!result.issues.length || canCheckStaleCoverage) {
     try {
       assertScriptVideoCards({ script: context?.script ?? "", assets, cards, production: context?.production });
     } catch (failure) {
       if (!(failure instanceof ScriptVideoAIError)) throw failure;
-      for (const issue of failure.issues) error(issue.code, issue.message);
+      if (canCheckStaleCoverage) canCheckStaleCoverage = false;
+      else for (const issue of failure.issues) error(issue.code, issue.message);
     }
   }
   result.ok = !result.issues.some((issue) => issue.level === "ERROR");
-  if (result.ok && context?.script !== undefined)
-    result.warnings.push(...getScriptVideoContentWarnings({
-      script: context.script, assets, cards, production: context.production, scope: context.scope ?? "card",
-    }));
-  result.warnings = result.warnings.filter((issue, index, all) => all.findIndex(prior => prior.code === issue.code && prior.message === issue.message) === index);
+  if (context?.script !== undefined) {
+    const input = {
+      script: context.script, episodeNumber: context.episodeNumber, assets, cards,
+      production: context.production, scope: context.scope ?? "card",
+    };
+    if (result.ok) result.warnings.push(...getScriptVideoContentWarnings(input)
+      .filter(issue => !displayedPlanWarnings.has(warningKey(issue))));
+    else if (canCheckStaleCoverage) result.warnings.push(...getScriptVideoSourceCoverageIssues(input));
+  }
+  const displayedWarnings = new Set<string>();
+  result.warnings = result.warnings.filter(issue => {
+    const key = warningKey(issue);
+    if (displayedWarnings.has(key)) return false;
+    displayedWarnings.add(key);
+    return true;
+  });
   return result;
 }

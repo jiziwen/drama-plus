@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { eq } from 'drizzle-orm'
+import { z } from 'zod'
 import type { NovelChapter, NovelCommand, NovelProject, NovelSegment } from '../src/services/novel-storyboard-types.js'
 import type { ProjectModelOption, ProjectModelSelection } from '../src/services/project-model-options.js'
 
@@ -23,7 +24,9 @@ test('小说分章、定时分镜、单章重生成与跨章资产出图', async
   const temp = await mkdtemp(join(tmpdir(), 'novel-storyboard-'))
   const previousPath = process.env.SQLITE_PATH
   process.env.SQLITE_PATH = join(temp, 'app.sqlite')
+  let closeDatabase: (() => void) | undefined
   t.after(async () => {
+    closeDatabase?.()
     if (previousPath === undefined) delete process.env.SQLITE_PATH
     else process.env.SQLITE_PATH = previousPath
     await rm(temp, { recursive: true, force: true })
@@ -34,6 +37,7 @@ test('小说分章、定时分镜、单章重生成与跨章资产出图', async
       import('../src/services/novel-storyboard-agent.js'),
       import('../src/db/index.js'),
     ])
+  closeDatabase = () => db.$client.close()
 
   const longText = '长河入海。'.repeat(2000)
   assert.equal(splitNovelChapters(longText).map(item => item.source).join(''), longText)
@@ -62,11 +66,12 @@ test('小说分章、定时分镜、单章重生成与跨章资产出图', async
     }).run()
   }
   const app = createNovelStoryboardRoutes({
-    createTextRunner: async selection => async ({ instructions, message, signal }) => {
+    createTextRunner: async selection => async ({ instructions, message, schema, signal }) => {
       usedTextModel = selection
       const data = JSON.parse(message)
       if (hold) await delay(20_000, null, { signal })
       if (instructions.includes('一次提交整章的正式逐镜分镜')) {
+        assert.deepEqual(z.toJSONSchema(schema).required, ['summary', 'visualStyle', 'voices', 'screens', 'segments'])
         phases.push('draft:' + data.title)
         assert.equal(instructions.includes(FAST_PACE_INSTRUCTION), !data.notes)
         assert.equal(data.adaptationNotes, '保留故事主线')
@@ -86,6 +91,7 @@ test('小说分章、定时分镜、单章重生成与跨章资产出图', async
         return JSON.stringify({ ...chapterFields, segments })
       }
       if (instructions.includes('正在复核已经写出的')) {
+        assert.deepEqual(z.toJSONSchema(schema).required, ['review', 'blocked', 'changes'])
         assert.match(instructions, /Screenplay Logic Optimizer/u)
         phases.push('review:' + data.title)
         const blocked = replan ? '原文的关键对白需要额外镜头。' : ''
@@ -93,6 +99,7 @@ test('小说分章、定时分镜、单章重生成与跨章资产出图', async
         return JSON.stringify({ review: '承接清楚。', blocked, changes: [{ segment: 1, shot: 2, sound: '阿岚（低声）：“有人吗？”' }] })
       }
       assert.ok(instructions.includes('从这章最终采用的全部分镜提取'))
+      assert.deepEqual(z.toJSONSchema(schema).required, ['assets'])
       assert.match(instructions, /人物美术精修/u)
       assert.match(data.storyboard.segments[0].shots[1].sound, /有人吗/u)
       phases.push('assets:' + data.title)

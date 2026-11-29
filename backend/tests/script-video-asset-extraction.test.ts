@@ -3,9 +3,12 @@ import test from 'node:test'
 import {
   extractScriptVideoAssets,
   isScriptVideoAssetExtractionResultUnknown,
+  scriptVideoSceneAssetsFromHeadings,
   type ScriptVideoAssetExtractionCheckpoint,
   type ScriptVideoAssetExtractionRunner,
 } from '../src/services/script-video-asset-extraction.js'
+import { buildScriptVideoAssetPackage } from '../src/services/script-video-asset-package.js'
+import { scanScriptVideoSourceEvidence } from '../src/services/script-video-source-evidence.js'
 import { mergeScriptVideoVoiceDrafts, scriptVideoVoiceProfileDraftSchema } from '../src/services/script-video-voice-profile.js'
 
 const asset = (
@@ -33,7 +36,7 @@ test('资产分段提取记住前段，用别名和项目已存在资产去重�
   let calls = 0
   const extracted = await extractScriptVideoAssets({
     sources: [
-      { title: '首集', episodeNumber: 1, script: '第1场 日 内 小店\n陆宁提着木盒进门检修。\n'.repeat(20) },
+      { title: '首集', episodeNumber: 1, script: '第1场 内 小店\n陆宁提着木盒进门检修。\n'.repeat(20) },
       { title: '次集', episodeNumber: 2, script: '深夜，小陆带着同一只木盒回到小店，换上夜行衣。附近的黑猫跟了进来。' },
     ],
     existingAssets: [existing],
@@ -77,8 +80,8 @@ test('资产分段提取记住前段，用别名和项目已存在资产去重�
       ],
     })
   })
-  assert.equal(calls, 4)
-  assert.deepEqual(progress, [[0, 2], [0, 3], [1, 3], [2, 3], [3, 3]])
+  assert.equal(calls, 3)
+  assert.deepEqual(progress, [[0, 2], [1, 2], [2, 2]])
   assert.equal(extracted.length, 5)
   const regular = extracted.find(item => item.name === '陆宁')
   assert.deepEqual(regular?.sourceEpisodes, [1, 2])
@@ -116,15 +119,59 @@ test('资产分段提取记住前段，用别名和项目已存在资产去重�
   assert.deepEqual(prop?.sourceEpisodes, [1, 2])
 })
 
-test('长文件按输入长度切分，输入空间不足时继续缩小单批范围', async () => {
+test('场头中的夜、次日清晨和白天为同一地点的夜间和日间子资产，保留各自证据', async () => {
+  const place = '红尘客栈·夏叶客房'
+  const night = `场景：${place}，夜，内`
+  const morning = `场景：${place}（次日清晨，内）`
+  const day = `场景：${place}，日，内`
+  const sources = [{
+    title: '第3集', episodeNumber: 3,
+    script: ['场次：3-02', night, '方闲打开门。', '场次：3-03', morning, '夏叶起身。', '场次：3-04', day, '夏叶望向窗外。'].join('\n'),
+  }]
+  const oldNight = { id: 'night-existing', name: '红尘客栈夏叶客房-夜景', kind: 'scene', aliases: [place] }
+  const oldDay = { id: 'day-existing', name: `${place}-日景`, kind: 'scene' }
+  const results = await extractScriptVideoAssets({ sources, existingAssets: [oldNight, oldDay] }, async ({ message }) => {
+    assert.deepEqual(JSON.parse(message).sceneHeadings.map((heading: { sourceTime: string }) => heading.sourceTime), ['夜', '次日清晨', '日'])
+    return JSON.stringify({ assets: [asset('scene', `${place}-夜`, {
+      identity: `${place}｜夜`, reuseId: 'existing-day-existing',
+      occurrences: [{ label: place, quote: day }],
+      prompt: '深色横梁、帘外月光，纯空镜。',
+    })] })
+  })
+  assert.deepEqual(results.map(item => item.existingAssetId), [oldNight.id, oldDay.id])
+  assert.deepEqual(results.map(item => item.assetIdentity), [`${place}｜夜间`, `${place}｜日间`])
+  assert.deepEqual(results.map(item => item.occurrences?.map(occurrence => occurrence.sceneId)), [['3-02'], ['3-03', '3-04']])
+  assert.match(results[0].imagePrompt, /帘外月光/u)
+  assert.match(results[1].imagePrompt, /次日清晨/u)
+  assert.doesNotMatch(results[1].imagePrompt, /月光/u)
+  const offline = scriptVideoSceneAssetsFromHeadings(sources)
+  assert.deepEqual(offline.map(item => [item.name, item.occurrences?.map(occurrence => occurrence.quote)]), [
+    [`${place}-夜`, [night]], [`${place}-日`, [morning, day]],
+  ])
+
+  const packages = buildScriptVideoAssetPackage([
+    oldNight, oldDay,
+    { id: 'role-normal', name: '方闲', kind: 'character' },
+    { id: 'role-variant', name: '方闲（渡劫后人形）', assetIdentity: '方闲（渡劫后人形）', kind: 'character' },
+    { id: 'prop', name: '金腰牌', kind: 'prop' },
+  ]).subjects
+  assert.deepEqual(packages.map(subject => [subject.kind, subject.versions.map(item => item.assetId)]), [
+    ['scene', [oldNight.id, oldDay.id]], ['character', ['role-normal', 'role-variant']], ['prop', ['prop']],
+  ])
+})
+
+test('长文件先发送完整原文，接口报输入空间不足后才切分', async () => {
   const script = '在老街的小店里，陆宁反复检查柜台上的木盒。\n'.repeat(390)
+  const requested: string[] = []
+  let initialCheckpoint: ScriptVideoAssetExtractionCheckpoint | undefined
   let limited = 0
   let processed = 0
+  const input = { sources: [{ title: '长剧本', script }], existingAssets: [] }
   const result = await extractScriptVideoAssets({
-    sources: [{ title: '长剧本', script }], existingAssets: [],
+    ...input, onCheckpoint: checkpoint => { initialCheckpoint ??= checkpoint },
   }, async ({ message }) => {
     const { script: part, known } = JSON.parse(message)
-    assert.ok(part.length <= 4800)
+    requested.push(part)
     if (part.length > 2600) {
       limited++
       throw Object.assign(new Error('上下文超过模型上限'), { code: 'context_length_exceeded' })
@@ -133,10 +180,36 @@ test('长文件按输入长度切分，输入空间不足时继续缩小单批�
     if (processed > 1) assert.ok(known.some((item: { name: string }) => item.name === '陆宁'))
     return JSON.stringify({ assets: [asset('character', '陆宁')] })
   })
+  assert.equal(requested[0], script.trim())
   assert.ok(limited >= 1)
   assert.ok(processed >= 4)
   assert.equal(result.length, 1)
   assert.deepEqual(result[0].sourceTitles, ['长剧本'])
+  assert.ok(initialCheckpoint)
+  assert.equal(initialCheckpoint.pending.length, 1)
+  const resumed = await extractScriptVideoAssets({ ...input, checkpoint: initialCheckpoint }, async ({ message }) => {
+    assert.equal(JSON.parse(message).script, script.trim())
+    return JSON.stringify({ assets: [asset('character', '陆宁')] })
+  })
+  assert.equal(resumed[0].name, '陆宁')
+})
+
+test('返回半截 JSON 或主动标注不完整时，在原段补试而不拆段', async () => {
+  const script = '小禾走进房间，拾起木盒。'.repeat(27)
+  for (const response of ['{"assets":[', JSON.stringify({ assets: [], incomplete: true })]) {
+    const requested: string[] = []
+    const progress: number[][] = []
+    const extracted = await extractScriptVideoAssets({
+      sources: [{ title: '试读', script }], existingAssets: [],
+      onProgress: (done, total) => progress.push([done, total]),
+    }, async ({ message }) => {
+      requested.push(JSON.parse(message).script)
+      return requested.length === 1 ? response : JSON.stringify({ assets: [asset('prop', '木盒')] })
+    })
+    assert.deepEqual(requested, [script, script])
+    assert.deepEqual(progress, [[0, 1], [1, 1]])
+    assert.deepEqual(extracted.map(item => item.name), ['木盒'])
+  }
 })
 
 test('沿用原有提取调用合并同一人物的换装声线，年龄明确不同的造型分别保留', async () => {
@@ -320,6 +393,91 @@ test('从同一轮提取保存逐字出现证据，按原文章节边界定位�
   assert.equal(extracted[1].occurrences, undefined)
 })
 
+test('原稿证据区分静默出场、人物表、台词点名和无引号的画外音', () => {
+  const script = [
+    '**人物**：王禄、韩远、顾和、沈迟',
+    '剧情概要：赵峰稍后到门房。',
+    '△ 韩远站在门边，紧握门闩。',
+    '王禄：顾和留在家中。',
+    '赵峰（VO／画外）：把门关上。',
+    '杜明（画外）：门外有人。',
+  ].join('\r\n')
+  const assets = [
+    { id: 'guard', kind: 'character', name: '韩远' },
+    { id: 'mentioned', kind: 'character', name: '顾和' },
+    { id: 'speaker', kind: 'character', name: '王禄' },
+    { id: 'casual', kind: 'character', name: '赵峰_便装' },
+    { id: 'uniform', kind: 'character', name: '赵峰_官服' },
+  ]
+  const result = scanScriptVideoSourceEvidence(script, assets)
+  assert.deepEqual(result.declaredRoles, ['王禄', '韩远', '顾和', '沈迟'])
+  assert.deepEqual(result.speakers, ['王禄', '赵峰', '杜明'])
+  assert.deepEqual(result.mentions.filter(mention => mention.usage !== 'context').map(({ id, name, usage, start, end }) =>
+    [id, name, usage, script.slice(start, end)]), [
+    ['guard', '韩远', 'visual', '韩远'], ['speaker', '王禄', 'speaker', '王禄'],
+  ])
+  assert.deepEqual(result.problems.map(({ start, end, usage, candidateIds }) => [start, script.slice(start, end), usage, candidateIds]),
+    [[script.lastIndexOf('赵峰'), '赵峰', 'speaker', ['casual', 'uniform']]])
+})
+
+test('提取不把台词点名和错指的泛称写入资产，保留静默入画和纯画外发声', async () => {
+  const action = '韩远走向门口，无骨老人留在院内。'
+  const dialogue = '王禄：顾和留在家中。'
+  const voice = '杜明（画外）：留在这里。'
+  const falseRole = '蚀骨殿老人放下杯子。'
+  const script = ['场次：20-01', '场景：门房', '人物：韩远', action, dialogue, voice, falseRole].join('\n')
+  const existingAssets = [{ id: 'lu', kind: 'character', name: '陆学真' }]
+  const [guard, actor, offscreen, elder, legacy] = await extractScriptVideoAssets({
+    sources: [{ title: '第二十集', episodeNumber: 20, script }], existingAssets,
+  }, async () => JSON.stringify({ assets: [
+    asset('character', '陆学真', { aliases: ['老人'], occurrences: [{ label: '老人', quote: falseRole }] }),
+    asset('character', '顾和', { occurrences: [{ label: '顾和', quote: dialogue }] }),
+    asset('character', '韩远', { occurrences: [{ label: '韩远', quote: action }] }),
+    asset('character', '王禄', { occurrences: [{ label: '王禄', quote: dialogue }] }),
+    asset('character', '杜明', { occurrences: [{ label: '杜明', quote: voice }] }),
+    asset('character', '无骨老人', { aliases: ['老人'], occurrences: [{ label: '无骨老人', quote: action }, { label: '老人', quote: falseRole }] }),
+    asset('character', '旧版模型返回'),
+  ] }))
+  assert.deepEqual([guard, actor, offscreen, elder, legacy].map(item => item.name), ['韩远', '王禄', '杜明', '无骨老人', '旧版模型返回'])
+  assert.deepEqual([guard, actor, offscreen, elder].map(item => item.occurrences?.map(({ quote, offset, sceneId }) => [quote, offset, sceneId])),
+    [action, dialogue, voice, action].map(quote => [[quote, script.indexOf(quote), '20-01']]))
+  assert.deepEqual(elder.aliases, [])
+  assert.equal(legacy.occurrences, undefined)
+})
+
+test('模型没有引文时，只有台词点名或明确没出场的人物不记入本集', async () => {
+  const source = [
+    '人物：王禄、沈迟',
+    '剧情概要：“陆衡日后会来。”',
+    '王禄：顾和留在家中，赵峰和韩远已经知道了。',
+    '林末本场未出场。门口没有拍到方明。王禄抬手。',
+    '韩远留在门边，扶住门闩。',
+    '陈流（画外）：先别开门。',
+  ].join('\n')
+  const extracted = await extractScriptVideoAssets({
+    sources: [
+      { title: '首集', episodeNumber: 1, script: '顾和走进偏殿。' },
+      { title: '次集', episodeNumber: 2, script: source },
+    ],
+    existingAssets: [{ id: 'resident', name: '顾和', kind: 'character' }],
+  }, async ({ message }) => JSON.stringify({ assets: JSON.parse(message).episode === 1 ? [asset('character', '顾和')] : [
+    asset('character', '顾和', { aliases: ['没有依据的绰号'] }),
+    asset('character', '赵峰_便装', { identity: '赵峰｜便装' }),
+    asset('character', '赵峰_官服', { identity: '赵峰｜官服', occurrences: [] }),
+    asset('character', '林末'), asset('character', '方明'),
+    asset('character', '王禄'), asset('character', '韩远'),
+    asset('character', '陈流_便装', { identity: '陈流｜便装' }),
+    asset('character', '陈流_官服', { identity: '陈流｜官服' }),
+    asset('character', '沈迟'), asset('character', '陆衡'), asset('character', '旧版候选'),
+  ] }))
+  assert.deepEqual(extracted.map(item => [item.name, item.sourceEpisodes]), [
+    ['顾和', [1]], ['王禄', [2]], ['韩远', [2]], ['陈流_便装', [2]], ['陈流_官服', [2]],
+    ['沈迟', [2]], ['陆衡', [2]], ['旧版候选', [2]],
+  ])
+  assert.equal(extracted[0].existingAssetId, 'resident')
+  assert.deepEqual(extracted[0].aliases, [])
+})
+
 test('从持久化分段恢复，保留拆分顺序、资产记忆和此前声音依据', async () => {
   const opening = '三十岁的陆宁一字一顿地报出姓名。'
   const later = '小陆一字一顿地告诉同伴约定。'
@@ -344,7 +502,7 @@ test('从持久化分段恢复，保留拆分顺序、资产记忆和此前声�
       } }),
       asset('scene', '小店', { reuseId: 'existing-store', prompt: scenePrompt }),
     ] })
-    if (script.length > 360) return JSON.stringify({ assets: [], incomplete: true })
+    if (script.length > 360) throw Object.assign(new Error('上下文超过模型上限'), { code: 'context_length_exceeded' })
     if (!script.includes(later)) return JSON.stringify({ assets: [asset('prop', '货箱')] })
     const remembered = known.find((item: { name: string }) => item.name === '陆宁')
     assert.deepEqual(remembered.aliases, ['小陆'])
@@ -375,7 +533,7 @@ test('从持久化分段恢复，保留拆分顺序、资产记忆和此前声�
   }), error => error === disconnected)
 
   assert.equal(acceptedParts, 2)
-  assert.deepEqual(progress, [[0, 2], [1, 2], [1, 3], [2, 3]])
+  assert.deepEqual(progress, [[0, 2], [1, 2], [1, 2], [1, 2], [1, 3], [2, 3]])
   assert.equal(snapshots[0].pending.length, 2)
   const stopped = snapshots.at(-1)
   assert.ok(stopped && failedRequest)
@@ -508,6 +666,14 @@ test('一键提取使用所选模型的流式文本响应，整段完成后才�
   })
   const { db, schema } = await import('../src/db/index.js')
   const baseUrl = 'https://asset-extraction.invalid'
+  const aicostBaseUrl = 'https://www.aicost.me'
+  const aicostBareUrl = 'https://aicost.me'
+  const geminiBaseUrl = 'https://gemini-extraction.invalid'
+  const wolfBaseUrl = 'https://wolfai.top'
+  const provider302BaseUrls = ['https://api.302ai.com', 'https://api.302.ai']
+  const claude302 = 'claude-haiku-5-5'
+  const claudeAicost = 'claude-opus-5-5'
+  const olderClaude = 'claude-3-haiku-20240307'
   const now = new Date().toISOString()
   const { id: configId } = db.insert(schema.aiServiceConfigs).values({
     name: '资产流式测试', serviceType: 'text', provider: 'openai', apiKey: 'fixture',
@@ -515,29 +681,77 @@ test('一键提取使用所选模型的流式文本响应，整段完成后才�
   }).returning().get()
   const input = { configId, model: 'large-asset-model', sources: [{ title: '试读', script: '小禾拾起木盒。' }], existingAssets: [] }
   const candidate = JSON.stringify({ assets: [asset('prop', '木盒')] })
-  const requests: Array<{ model: string; stream: boolean; max_tokens: number; messages: { role: string; content: string }[] }> = []
+  type AssetResponseSchema = {
+    type: string
+    properties: Record<string, AssetResponseSchema>
+    items?: AssetResponseSchema
+    required?: string[]
+    additionalProperties?: false
+    maxLength?: number
+  }
+  const requests: Array<{ model: string; stream: boolean; temperature?: number; messages: { role: string; content: string }[];
+    response_format: { type: string; json_schema: { name: string; schema: AssetResponseSchema } } }> = []
+  const geminiRequests: Array<{ generationConfig?: { responseMimeType?: string; responseSchema?: AssetResponseSchema } }> = []
+  const nativeRequests: Array<{ origin: string; model: string; stream: boolean; max_tokens: number; system: string | { text: string }[];
+    output_config: { format: { type: string; schema: AssetResponseSchema } };
+    messages: { role: string; content: string | { type: string; text: string }[] }[] }> = []
   const replies: Response[] = []
+  const nativeReplies: Response[] = []
   const sseHeaders = { 'content-type': 'text/event-stream' }
   const delta = (content: string, finish: 'stop' | 'length' | null = null) => 'data: ' + JSON.stringify({
     id: 'extraction', created: 1, model: input.model,
     choices: [{ index: 0, delta: { content }, finish_reason: finish }],
   }) + '\n\n'
   const done = 'data: [DONE]\n\n'
+  function claudeNativeReply(content: string, stopReason: 'end_turn' | 'max_tokens', model = claude302) {
+    const parts = [content.slice(0, 27), content.slice(27)]
+    const events = [
+      { type: 'message_start', message: { id: 'msg-fixture', type: 'message', role: 'assistant', model,
+        content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 18, output_tokens: 0 } } },
+      { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+      ...parts.map(text => ({ type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text } })),
+      { type: 'content_block_stop', index: 0 },
+      { type: 'message_delta', delta: { stop_reason: stopReason, stop_sequence: null }, usage: { output_tokens: 100 } },
+      { type: 'message_stop' },
+    ]
+    return new Response(events.map(event => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(''), { headers: sseHeaders })
+  }
   t.mock.method(globalThis, 'fetch', async (raw: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(raw instanceof Request ? raw.url : String(raw))
-    assert.equal(url.origin, baseUrl)
+    assert.ok([baseUrl, aicostBaseUrl, aicostBareUrl, geminiBaseUrl, wolfBaseUrl, ...provider302BaseUrls].includes(url.origin))
     if (init?.method === 'GET') {
       const model = url.pathname.split('/').at(-1)!
-      return Response.json({ id: model, max_output_tokens: model === input.model ? 64000 : 4096, max_input_tokens: 99000 })
+      const maxOutputTokens = model === claude302 && url.origin === provider302BaseUrls[0] ? 128_000
+        : model === claude302 || model === input.model ? 64_000 : 4_096
+      return Response.json({ id: model, max_output_tokens: maxOutputTokens, max_input_tokens: 99_000 })
+    }
+    if (url.origin === geminiBaseUrl) {
+      assert.equal(url.pathname, '/v1beta/models/gemini-extraction-model:streamGenerateContent')
+      geminiRequests.push(JSON.parse(String(init?.body)))
+      const chunk = { candidates: [{ index: 0, content: { role: 'model', parts: [{ text: candidate }] }, finishReason: 'STOP' }] }
+      return new Response('data: ' + JSON.stringify(chunk) + '\n\n', { headers: sseHeaders })
+    }
+    const request = JSON.parse(String(init?.body))
+    if ([claude302, claudeAicost, olderClaude].includes(request.model)) {
+      assert.equal(url.pathname, '/v1/messages')
+      assert.equal(init?.method, 'POST')
+      const headers = new Headers(init?.headers)
+      assert.equal(headers.get('authorization'), 'Bearer fixture')
+      assert.equal(headers.get('anthropic-version'), '2023-06-01')
+      for (const key of ['temperature', 'top_p', 'top_k', 'response_format', 'tools']) assert.ok(!(key in request), key)
+      nativeRequests.push({ ...request, origin: url.origin })
+      const reply = nativeReplies.shift()
+      assert.ok(reply, 'unexpected Anthropic Messages request')
+      return reply
     }
     assert.equal(url.pathname, '/v1/chat/completions')
-    requests.push(JSON.parse(String(init?.body)))
+    requests.push(request)
     const reply = replies.shift()
     assert.ok(reply, 'unexpected generation request')
     return reply
   })
 
-  await t.test('单个流式请求拼接文本并遵守提取预算', async () => {
+  await t.test('单个流式请求拼接文本，出站请求省略输出上限', async () => {
     const body = new TransformStream<Uint8Array, Uint8Array>()
     const writer = body.writable.getWriter()
     replies.push(new Response(body.readable, { headers: sseHeaders }))
@@ -554,9 +768,20 @@ test('一键提取使用所选模型的流式文本响应，整段完成后才�
     assert.deepEqual(snapshots.map(s => [s.done, s.known.length]), [[0, 0], [1, 1]])
     assert.equal(requests.length, 1)
     assert.equal(requests[0].stream, true)
-    assert.equal(requests[0].max_tokens, 12000)
+    assert.equal('max_tokens' in requests[0], false)
+    assert.equal('max_completion_tokens' in requests[0], false)
     assert.equal(requests[0].model, input.model)
+    assert.equal(requests[0].temperature, 0)
     assert.deepEqual(requests[0].messages.map(m => m.role), ['system', 'user'])
+    const format = requests[0].response_format
+    assert.equal(format?.type, 'json_schema')
+    assert.equal(format.json_schema.name, 'asset_extraction')
+    const output = format.json_schema.schema
+    assert.deepEqual(output.required, ['assets'])
+    const assetSchema = output.properties.assets.items!
+    assert.deepEqual(assetSchema.required, ['kind', 'name', 'assetIdentity', 'imagePrompt'])
+    assert.equal(assetSchema.properties.voice.properties.design.properties.timbre.type, 'string')
+    assert.deepEqual(assetSchema.properties.occurrences.items?.required, ['label', 'quote'])
   })
 
   await t.test('可解析的清单遇到提前结束仍保留原检查点并等待显式续跑', async () => {
@@ -586,14 +811,14 @@ test('一键提取使用所选模型的流式文本响应，整段完成后才�
     await assert.rejects(extractScriptVideoAssets(input), error => {
       assert.ok(error instanceof Error)
       assert.equal(error.message, failure.message)
-      assert.deepEqual(error.cause, failure)
+      assert.deepEqual(error.cause ?? ('data' in error ? error.data : undefined), failure)
       assert.equal(isScriptVideoAssetExtractionResultUnknown(error), false)
       return true
     })
     assert.equal(requests.length, start + 1)
   })
 
-  await t.test('明确的长度截断拆成较短两段，模型上限低于提取预算时取模型上限', async () => {
+  await t.test('元数据中的模型上限不进入请求，接口明确返回长度截断后才拆段', async () => {
     const start = requests.length
     const script = '小禾走进房间，拾起木盒。'.repeat(27)
     const discarded = JSON.stringify({ assets: [asset('prop', '废稿')] })
@@ -603,10 +828,143 @@ test('一键提取使用所选模型的流式文本响应，整段完成后才�
     assert.deepEqual(result.map(item => item.name), ['木盒'])
     const sent = requests.slice(start)
     assert.equal(sent.length, 3)
-    assert.ok(sent.every(r => r.stream && r.max_tokens === 4096 && r.model === 'small-asset-model'))
+    assert.ok(sent.every(r => r.stream && r.model === 'small-asset-model' && !('max_tokens' in r) && !('max_completion_tokens' in r)))
     const parts = sent.map(r => JSON.parse(r.messages.find(m => m.role === 'user')!.content).script)
     assert.equal(parts[0], script)
     assert.ok(parts[1].length > 0 && parts[2].length > 0)
     assert.equal(parts[1] + parts[2], script)
+  })
+
+  await t.test('Gemini 原生提取请求也省略输出上限', async () => {
+    const model = 'gemini-extraction-model'
+    const { id } = db.insert(schema.aiServiceConfigs).values({
+      name: 'Gemini 提取测试', serviceType: 'text', provider: 'gemini', apiKey: 'fixture',
+      baseUrl: geminiBaseUrl, model: JSON.stringify([model]), isActive: true, createdAt: now, updatedAt: now,
+    }).returning().get()
+    const result = await extractScriptVideoAssets({ ...input, configId: id, model })
+    assert.deepEqual(result.map(item => item.name), ['木盒'])
+    assert.equal(geminiRequests.length, 1)
+    assert.equal('maxOutputTokens' in (geminiRequests[0].generationConfig ?? {}), false)
+    assert.equal(geminiRequests[0].generationConfig?.responseMimeType, 'application/json')
+    assert.deepEqual(geminiRequests[0].generationConfig?.responseSchema?.required, ['assets'])
+  })
+
+  await t.test('Wolf Claude 资产提取使用非流式 Messages 并处理空正文', async t => {
+    const { id } = db.insert(schema.aiServiceConfigs).values({
+      name: 'Wolf 资产提取测试', serviceType: 'text', provider: 'openai', apiKey: 'fixture',
+      baseUrl: wolfBaseUrl + '/v1', model: JSON.stringify([claude302]), isActive: true, createdAt: now, updatedAt: now,
+    }).returning().get()
+    const options = { ...input, configId: id, model: claude302 }
+    const reply = (content: { type: string; text: string }[]) => Response.json({
+      id: 'msg-wolf-fixture', type: 'message', role: 'assistant', model: claude302,
+      content, stop_reason: 'end_turn', stop_sequence: null,
+      usage: { input_tokens: 18, output_tokens: content.length ? 100 : 0 },
+    })
+
+    await t.test('有效资产清单只发送一次非流式请求', async () => {
+      const start = nativeRequests.length
+      nativeReplies.push(reply([{ type: 'text', text: candidate }]))
+      const result = await extractScriptVideoAssets(options)
+      assert.deepEqual(result.map(item => item.name), ['木盒'])
+      assert.equal(nativeRequests.length, start + 1)
+      assert.equal(nativeRequests[start].origin, wolfBaseUrl)
+      assert.notEqual(nativeRequests[start].stream, true)
+      assert.equal(nativeRequests[start].output_config.format.type, 'json_schema')
+    })
+
+    await t.test('空正文保留断点并明确报错，不自动再次请求', async () => {
+      const start = nativeRequests.length
+      nativeReplies.push(reply([]), reply([]))
+      const snapshots: ScriptVideoAssetExtractionCheckpoint[] = []
+      await assert.rejects(extractScriptVideoAssets({ ...options, onCheckpoint(state) { snapshots.push(state) } }), /未返回.*资产清单/u)
+      assert.equal(nativeRequests.length, start + 1)
+      assert.notEqual(nativeRequests[start].stream, true)
+      assert.deepEqual(snapshots.map(state => [state.done, state.known.length, state.pending.length]), [[0, 0, 1]])
+      nativeReplies.length = 0
+    })
+  })
+
+  await t.test('302 和 AICost 的 Claude 提取使用共用原生 Messages', async t => {
+    const otherModel = 'gemini-4-carbon'
+    const cases = [
+      { baseUrl: provider302BaseUrls[0] + '/v1', provider: '302ai', model: claude302, maxTokens: 125_000, settings: '{}' },
+      { baseUrl: provider302BaseUrls[1], provider: '302ai', model: claude302, maxTokens: 64_000, settings: '{"temperature":0.7}' },
+      { baseUrl: aicostBaseUrl, provider: 'aicost', model: claudeAicost, maxTokens: 4_096, settings: '{"temperature":0.7}' },
+      { baseUrl: aicostBareUrl + '/v1', provider: 'aicost', model: olderClaude, maxTokens: 4_096, settings: '{}' },
+    ]
+    const configs = cases.map(spec => {
+      const { id } = db.insert(schema.aiServiceConfigs).values({
+        name: 'Claude 资产提取测试', serviceType: 'text', provider: spec.provider, apiKey: 'fixture',
+        baseUrl: spec.baseUrl, model: JSON.stringify([spec.model, otherModel]), settings: spec.settings,
+        isActive: true, createdAt: now, updatedAt: now,
+      }).returning().get()
+      return { id, ...spec }
+    })
+    const options = { ...input, configId: configs[0].id, model: claude302 }
+    function sentScript(request: (typeof nativeRequests)[number]) {
+      const user = request.messages.find(m => m.role === 'user')?.content
+      const text = typeof user === 'string' ? user : user?.filter(block => block.type === 'text').map(block => block.text).join('')
+      return JSON.parse(text ?? '').script
+    }
+
+    await t.test('Bearer 原生流式请求拼接完整结果', async () => {
+      for (const { id, baseUrl, model, maxTokens } of configs) {
+        const start = nativeRequests.length
+        nativeReplies.push(claudeNativeReply(candidate, 'end_turn', model))
+        const result = await extractScriptVideoAssets({ ...options, configId: id, model })
+        assert.deepEqual(result.map(item => item.name), ['木盒'])
+        assert.equal(nativeRequests.length, start + 1)
+        const request = nativeRequests[start]
+        assert.equal(request.origin, new URL(baseUrl!).origin)
+        assert.equal(request.model, model)
+        assert.equal(request.stream, true)
+        assert.equal(request.max_tokens, maxTokens)
+        assert.ok(request.system?.length)
+        assert.deepEqual(request.messages.map(message => message.role), ['user'])
+        assert.equal(sentScript(request), options.sources[0].script)
+        const format = request.output_config?.format
+        assert.equal(format?.type, 'json_schema')
+        assert.equal(format.schema.additionalProperties, false)
+        assert.deepEqual(format.schema.required, ['assets'])
+        const asset = format.schema.properties.assets.items!
+        assert.deepEqual(asset.required, ['kind', 'name', 'assetIdentity', 'imagePrompt'])
+        assert.equal(asset.additionalProperties, false)
+        assert.equal(asset.properties.imagePrompt.maxLength, undefined)
+        const voice = asset.properties.voice
+        assert.equal(voice.additionalProperties, false)
+        assert.equal(voice.properties.design.additionalProperties, false)
+        assert.equal(voice.properties.clues.items?.additionalProperties, false)
+        assert.deepEqual(asset.properties.occurrences.items?.required, ['label', 'quote'])
+      }
+    })
+
+    await t.test('原生 max_tokens 结束仍按原规则拆段', async () => {
+      const start = nativeRequests.length
+      const script = '小禾走进房间，拾起木盒。'.repeat(27)
+      nativeReplies.push(claudeNativeReply(candidate, 'max_tokens'),
+        claudeNativeReply(candidate, 'end_turn'), claudeNativeReply(candidate, 'end_turn'))
+      const result = await extractScriptVideoAssets({ ...options, sources: [{ title: '长段', script }] })
+      assert.deepEqual(result.map(item => item.name), ['木盒'])
+      const sent = nativeRequests.slice(start)
+      assert.equal(sent.length, 3)
+      assert.ok(sent.every(request => request.stream && request.max_tokens === 125_000))
+      const [whole, first, second] = sent.map(sentScript)
+      assert.equal(whole, script)
+      assert.ok(first.length && second.length)
+      assert.equal(first + second, script)
+    })
+
+    await t.test('302 和 AICost 非 Claude 保留兼容接口且省略输出上限', async () => {
+      for (const config of [configs[0], configs[2]]) {
+        const start = requests.length
+        replies.push(new Response(delta(candidate, 'stop') + done, { headers: sseHeaders }))
+        const result = await extractScriptVideoAssets({ ...options, configId: config.id, model: otherModel })
+        assert.deepEqual(result.map(item => item.name), ['木盒'])
+        assert.equal(requests.length, start + 1)
+        assert.equal(requests[start].model, otherModel)
+        assert.ok(!('max_tokens' in requests[start]) && !('max_completion_tokens' in requests[start]))
+        assert.equal(requests[start].response_format?.type, 'json_schema')
+      }
+    })
   })
 })

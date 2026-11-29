@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, shallowRef } from 'vue'
 import ts from 'typescript'
+import { formatJimengScriptPrompt } from '../../backend/src/services/jimeng-reference-labels.ts'
+import { scriptVideoModelDuration } from '../../backend/src/services/script-video-capabilities.ts'
 import { officialScriptVideoUrl } from '../../backend/src/services/script-video-versions.ts'
 import { buildScriptVideoDelivery, scriptVideoDeliveryTags } from '../../backend/src/services/script-video-delivery.ts'
 import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../../backend/src/services/script-video-resolution.ts'
@@ -13,11 +15,12 @@ import { DEFAULT_VIDEO_PROMPT_MODE } from '../../backend/src/services/video-prom
 
 const source = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
 const promptModeStart = source.indexOf('const videoPromptModes =')
-const promptModeEnd = source.indexOf('const currentReview =', promptModeStart)
+const promptModeEnd = source.indexOf('\n})', promptModeStart) + 3
 const resolutionStart = source.indexOf('function effectiveVideoResolution(')
 const resolutionEnd = source.indexOf('\n}', resolutionStart) + 2
 const start = source.indexOf('const taskActions =')
 const end = source.indexOf('function sourceChapterCount(', start)
+assert.ok(promptModeStart >= 0 && promptModeEnd > promptModeStart && resolutionStart >= 0 && resolutionEnd > resolutionStart && start >= 0 && end > start)
 const controllerSource = ts.transpileModule([
   source.slice(promptModeStart, promptModeEnd), source.slice(resolutionStart, resolutionEnd), source.slice(start, end),
 ].join('\n'), {
@@ -35,7 +38,7 @@ class ScriptVideoRequestError extends Error {
 const failed = (id, cardId, code, taskId) => ({ id, cardId, code, taskId, status: 'failed', error: '通道不可用' })
 
 function controller(initialTasks = [], {
-  onLookup, onSubmit, onFinalPrompt, onContinuations, onExport, clipboardWrite, onSave, onRefresh, missingVoices = () => [],
+  onLookup, onSubmit, onFinalPrompt, onContinuations, onExport, onSave, onRefresh, missingVoices = () => [],
   pendingAudioEdits = () => undefined,
   connections = [], lightingScenes = {}, cardIds = ['a', 'b'],
   remoteActiveIds = [], queueTimer = setInterval, previousEpisodes = [],
@@ -51,9 +54,10 @@ function controller(initialTasks = [], {
   const leaseActive = ref(true)
   const dialog = ref(null)
   const toasts = []
-  const copied = []
   const currentProject = ref(project), currentEpisode = ref(episode), projects = ref([project])
   const selectedProjectId = ref(project.id), selectedEpisodeId = ref(episode.id)
+  const selectedCardId = ref(cardIds[0])
+  const selectedCard = computed(() => currentEpisode.value.cards.find(card => card.id === selectedCardId.value))
   const episodeKey = computed(() => `${selectedProjectId.value}/${selectedEpisodeId.value}`)
   const refreshes = []
   function navigate(otherProject = false) {
@@ -73,13 +77,12 @@ function controller(initialTasks = [], {
     selectedProjectId.value = project.id
     selectedEpisodeId.value = episode.id
   }
-  const value = runInNewContext(controllerSource + '\n;({ requestVideoGeneration, cancelVideoGeneration, confirmVideoRetry, pendingVideoRetry, videoTaskError, showFinalPrompt, copyPromptPreview, promptPreview, batchVideoVoiceWarning, videoVoiceWarningForCard, activeVideoRun, activeVideoRequests, videoTailWaiting, deliveryContinuations, exportCards, videoPromptMode })', {
-    ref, computed, reactive, dialog, activeCardIds: ref(remoteActiveIds), requestActivityRefresh: () => {}, setInterval: queueTimer, clearInterval, ScriptVideoRequestError, alive: true, AbortController, AbortSignal, requestController: new AbortController(),
+  const value = runInNewContext(controllerSource + '\n;({ requestVideoGeneration, cancelVideoGeneration, confirmVideoRetry, pendingVideoRetry, videoTaskError, resolveCurrentFinalPrompt, batchVideoVoicesByCard, batchVideoBlocked, videoVoiceWarningForCard, activeVideoRun, activeVideoRequests, videoTailWaiting, deliveryContinuations, exportCards, videoPromptMode })', {
+    ref, shallowRef, computed, reactive, dialog, activeCardIds: ref(remoteActiveIds), requestActivityRefresh: () => {}, setInterval: queueTimer, clearInterval, ScriptVideoRequestError, alive: true, AbortController, AbortSignal, requestController: new AbortController(),
     officialScriptVideoUrl, previousScriptVideoCard,
     resolveScriptVideoResolution, scriptVideoModelResolutions,
     watch: () => {}, // The batch asset watcher has its own test harness.
     videoModelLoading: ref(false), videoSelectionPending: ref(false),
-    promptReturnFocus: null,
     episodeKey, previewId: () => 'video-request-fixture',
     setTimeout: done => queueMicrotask(done), clearTimeout,
     episodeLock: { owns: (projectId, episodeId) => leaseActive.value && projectId === selectedProjectId.value && episodeId === selectedEpisodeId.value },
@@ -92,15 +95,12 @@ function controller(initialTasks = [], {
     cards: computed(() => currentEpisode.value.cards), assets: computed(() => currentProject.value.assets),
     saveProjectNow: async id => { await onSave?.(id) }, pendingAudioEdits,
     refreshProject: async (projectId, episodeId) => { refreshes.push({ projectId, episodeId }); await onRefresh?.(projectId, episodeId) },
-    selectedProjectId, selectedEpisodeId,
-    navigator: { onLine: true, clipboard: { writeText: async text => {
-      await clipboardWrite?.(text)
-      copied.push(text)
-    } } },
+    selectedProjectId, selectedEpisodeId, selectedCard,
+    navigator: { onLine: true },
     validatePreviewCards: () => ({ ok: true }),
     getScriptVideoMissingVoices: missingVoices,
     buildScriptVideoDelivery: (card, assets, options) => options.preview ? buildScriptVideoDelivery(card, assets, options) : { voices: [] },
-    scriptVideoDeliveryTags, hasScriptVideoPromptBody, splitScriptVideoPromptStyle,
+    scriptVideoDeliveryTags, hasScriptVideoPromptBody, splitScriptVideoPromptStyle, scriptVideoModelDuration, formatJimengScriptPrompt,
     toast: { error: message => toasts.push(message), success: () => {}, info: message => toasts.push(message) },
     scriptVideoRequest: async (path, method = 'GET', body) => {
       calls.push({ path, method, body })
@@ -116,7 +116,7 @@ function controller(initialTasks = [], {
       return onSubmit?.(path, body, episode) || { taskId: 21 }
     },
   })
-  return { ...value, dialog, calls, episode, project, toasts, copied, leaseActive, navigate, navigateBack, refreshes, selectedEpisodeId,
+  return { ...value, dialog, calls, episode, project, toasts, leaseActive, navigate, navigateBack, refreshes, selectedEpisodeId, selectedCardId,
     get submissions() { return calls.filter(call => call.method === 'POST' && /\/cards\/[^/]+\/video$/.test(call.path)) },
   }
 }
@@ -207,7 +207,7 @@ test('即梦直接提交生成，保留选定时长且不请求前端报价', as
 test('批量使用每段自己的出片时长，预览和提交默认素材说明置前', async () => {
   const app = controller()
   app.episode.videoDurations = { a: 12 }
-  await app.showFinalPrompt({ cardId: 'a', title: '片段 A' })
+  await app.resolveCurrentFinalPrompt()
   const preview = app.calls.find(call => call.path.endsWith('/final-prompt')).body
   assert.equal(preview.duration, 12)
   assert.equal(preview.promptMode, 'reference-guide')
@@ -493,7 +493,9 @@ test('当前生成中任务优先于可查询的历史原任务', async () => {
 
 test('批量警告标明缺少音频的片段，单段生成独立检查', async () => {
   const app = controller([], { missingVoices: card => card.id === 'b' ? ['阿离'] : [] })
-  assert.match(app.batchVideoVoiceWarning.value, /批量生成需要补齐第 2 段（阿离）的角色参考音频/u)
+  assert.equal(app.batchVideoBlocked.value, true)
+  assert.deepEqual(Array.from(app.batchVideoVoicesByCard.value.keys()), ['b'])
+  assert.deepEqual(app.batchVideoVoicesByCard.value.get('b'), ['阿离'])
   assert.match(app.videoVoiceWarningForCard('b'), /缺少角色参考音频：阿离/u)
   assert.equal(app.videoVoiceWarningForCard('a'), '')
   await app.requestVideoGeneration(['a', 'b'])
@@ -586,37 +588,22 @@ test('连续镜头重试读取正片，导出重新查询尾帧和光线而非�
   assert.equal(references.lightingRanges.b, undefined)
 })
 
-test('当前预览和任务记录都在弹框内按显示文字原样复制', async () => {
-  const task = { id: 'next', cardId: 'b', cardVersion: 1, status: 'processing', taskId: 22, modelLabel: 'custom-model' }
+test('准备当前片段的最终提示词时使用实际模型、片段分辨率和提示词模式', async () => {
   const images = [{ index: 7, name: '上一段尾帧', url: '/static/continuations/accepted.jpg' }]
-  const app = controller([task], { onFinalPrompt: body => body.jobId
-    ? finalDelivery({ prompt: '以@图片7作为本段首帧。\n\n原提示词', images, source: 'submitted' })
-    : finalDelivery() })
+  const prompt = '以@图片7作为本段首帧。\n\n原提示词'
+  const app = controller([], { onFinalPrompt: () => finalDelivery({ prompt, images }) })
   app.project.settings = { defaultVideoResolution: '1080P' }
   app.episode.videoResolutions = { b: '480P' }
   app.videoPromptMode.value = 'inline'
-  await app.showFinalPrompt({ cardId: 'b', title: '当前分镜' })
-  assert.equal(app.dialog.value, 'prompt-preview')
-  assert.equal(app.calls[0].body.cardId, 'b')
-  assert.equal(app.calls[0].body.cardVersion, 1)
-  assert.equal(app.calls[0].body.model, 'custom-model')
-  assert.equal(app.calls[0].body.resolution, '480P')
-  assert.equal(app.calls[0].body.promptMode, 'inline')
-  assert.equal(app.promptPreview.value.delivery.prompt, '原提示词')
-  assert.equal(app.copied.length, 0)
-  await app.copyPromptPreview()
-  assert.equal(app.copied[0], '原提示词')
-  await app.showFinalPrompt({ cardId: task.cardId, title: '任务记录', task })
-  assert.equal(app.calls[1].body.jobId, task.id)
-  assert.equal('resolution' in app.calls[1].body, false)
-  assert.equal('promptMode' in app.calls[1].body, false)
-  assert.equal(app.copied.length, 1)
-  assert.match(app.promptPreview.value.delivery.prompt, /^以@图片7作为本段首帧。/u)
-  assert.equal(app.promptPreview.value.delivery.images[0].url, images[0].url)
-  await app.copyPromptPreview()
-  assert.equal(app.copied[1], app.promptPreview.value.delivery.prompt)
-  assert.equal(app.promptPreview.value.copied, true)
-  assert.equal(app.calls.length, 2)
+  app.selectedCardId.value = 'b'
+  const delivery = await app.resolveCurrentFinalPrompt()
+  assert.equal(app.calls.length, 1)
+  assert.equal(app.calls[0].path, '/projects/project/episodes/episode/final-prompt')
+  assert.deepEqual({ ...app.calls[0].body }, {
+    cardId: 'b', cardVersion: 1, configId: 1, model: 'custom-model', aspectRatio: '16:9', resolution: '480P', promptMode: 'inline',
+  })
+  assert.equal(delivery.prompt, prompt)
+  assert.equal(delivery.images[0].url, images[0].url)
   assert.equal(app.submissions.length, 0)
 })
 
@@ -631,61 +618,47 @@ test('更换角色音频进行中，当前预览和视频提交等待新声音�
     onFinalPrompt: () => finalDelivery({ audios: [{ index: 1, name: '侍卫', url: currentAudio }] }),
     onSubmit() { heard.push(currentAudio) },
   })
-  const preview = app.showFinalPrompt({ cardId: 'a', title: '当前分镜' })
+  const preview = app.resolveCurrentFinalPrompt()
   const generation = app.requestVideoGeneration(['a'])
   await new Promise(resolve => setImmediate(resolve))
   assert.equal(app.calls.length, 0)
   finishReplacement()
-  await Promise.all([preview, generation])
-  assert.equal(app.promptPreview.value.delivery.audios[0].url, '/static/uploads/new.wav')
+  const [delivery] = await Promise.all([preview, generation])
+  assert.equal(delivery.audios[0].url, '/static/uploads/new.wav')
   assert.deepEqual(heard, ['/static/uploads/new.wav'])
 })
 
-test('素材引用警告与最终提示词一起返回，仍可原样复制正文且不提交生成', async () => {
+test('素材引用警告与服务端最终提示词原样返回，且不提交生成', async () => {
   const warnings = ['请确认本段引用的角色「吴良」。', '折扇缺少参考图。']
   const prompt = '画面与动作：吴良展开折扇。\n对白／音效：〈折扇轻响〉'
   const app = controller([], { onFinalPrompt: () => finalDelivery({ prompt, warnings }) })
-  await app.showFinalPrompt({ cardId: 'a', title: '当前分镜' })
-  const preview = app.promptPreview.value
-  assert.equal(app.dialog.value, 'prompt-preview')
-  assert.equal(preview.context, '待补齐素材 · custom-model')
-  assert.deepEqual([...preview.delivery.warnings], warnings)
-  assert.equal(preview.delivery.prompt, prompt)
-  assert.equal(preview.pending, false)
-  assert.equal(preview.error, '')
-  await app.copyPromptPreview()
-  assert.deepEqual(app.copied, [prompt])
+  const delivery = await app.resolveCurrentFinalPrompt()
+  assert.deepEqual([...delivery.warnings], warnings)
+  assert.equal(delivery.prompt, prompt)
   assert.deepEqual(app.calls.map(call => call.path), ['/projects/project/episodes/episode/final-prompt'])
   assert.equal(app.submissions.length, 0)
 })
 
-test('准备尾帧和光线参考时立即显示分镜正文，服务端核对后才可复制最终提示词', async () => {
+test('先保存当前编辑，等服务端核对尾帧和光线后再返回最终提示词', async () => {
   let completeSave, completePreview, requested
   const saving = new Promise(resolve => { completeSave = resolve })
   const preparing = new Promise(resolve => { completePreview = resolve })
   const previewRequested = new Promise(resolve => { requested = resolve })
   const app = controller([], { onSave: () => saving, onFinalPrompt: () => { requested(); return preparing } })
   app.episode.cards[0].prompt = '画面与动作：@吴良展开折扇。'
-  const opened = app.showFinalPrompt({ cardId: 'a', title: '当前分镜' })
-  assert.equal(app.dialog.value, 'prompt-preview')
-  assert.equal(app.promptPreview.value.draft, app.episode.cards[0].prompt)
-  assert.equal(app.promptPreview.value.pending, true)
+  let settled = false
+  const waiting = app.resolveCurrentFinalPrompt().then(delivery => { settled = true; return delivery })
   assert.equal(app.calls.length, 0)
   completeSave()
   await previewRequested
-  await app.copyPromptPreview()
-  assert.deepEqual(app.copied, [])
+  assert.equal(settled, false)
 
   const final = finalDelivery({ prompt: '以@图片1作为尾帧参考。@吴良展开折扇。' })
   completePreview(final)
-  await opened
-  assert.equal(app.promptPreview.value.pending, false)
-  assert.equal(app.promptPreview.value.delivery.prompt, final.prompt)
-  await app.copyPromptPreview()
-  assert.deepEqual(app.copied, [final.prompt])
+  assert.equal((await waiting).prompt, final.prompt)
 })
 
-test('保存遇到已删除素材时直接预览和复制本机当前草稿，保留现存素材编号', async () => {
+test('保存遇到已删除素材时返回本机草稿，按类别为现存素材编号', async () => {
   const message = '引用的素材已移除，请更新本地草稿后再保存'
   const app = controller([], {
     connections: ['a/b'],
@@ -705,23 +678,20 @@ test('保存遇到已删除素材时直接预览和复制本机当前草稿，�
     prompt: '镜头 01（0–30秒）\n画面与动作：' + action + '\n对白／音效：' + dialogue,
   })
   const before = structuredClone(card)
-  await app.showFinalPrompt({ cardId: 'b', title: '待同步分镜' })
-  const preview = app.promptPreview.value
-  assert.equal(preview.context, '本机草稿 · 尚未同步')
-  assert.equal(preview.error, '')
-  assert.ok(preview.delivery.warnings.includes(message))
-  assert.ok(preview.delivery.warnings.some(item => item.includes('removed')))
-  assert.match(preview.delivery.prompt, /这句只有本机草稿有/u)
-  assert.deepEqual(Array.from(preview.delivery.images, ref => [ref.index, ref.tag, ref.url]), [
-    [1, '<Picture 1>', '/static/uploads/fan.png'], [2, '<Picture 2>', '/static/uploads/wu.png'],
+  app.selectedCardId.value = 'b'
+  const delivery = await app.resolveCurrentFinalPrompt()
+  assert.equal(delivery.source, 'draft')
+  assert.ok(delivery.warnings.includes(message))
+  assert.ok(delivery.warnings.some(item => item.includes('removed')))
+  assert.match(delivery.prompt, /这句只有本机草稿有/u)
+  assert.deepEqual(Array.from(delivery.images, ref => [ref.index, ref.tag, ref.url]), [
+    [1, '<Picture 1>', '/static/uploads/wu.png'], [2, '<Picture 2>', '/static/uploads/fan.png'],
   ])
-  assert.deepEqual(Array.from(preview.delivery.audios, ref => [ref.index, ref.tag, ref.name, ref.url]), [
+  assert.deepEqual(Array.from(delivery.audios, ref => [ref.index, ref.tag, ref.name, ref.url]), [
     [1, '<Audio 1>', '吴良', '/static/uploads/wu.wav'],
   ])
-  assert.match(preview.delivery.pending, /尾帧/u)
-  assert.equal(preview.delivery.firstFrame, undefined)
-  await app.copyPromptPreview()
-  assert.deepEqual(app.copied, [preview.delivery.prompt])
+  assert.match(delivery.pending, /尾帧/u)
+  assert.equal(delivery.firstFrame, undefined)
   assert.deepEqual(card, before)
   assert.equal(app.calls.length, 0)
 })
@@ -733,27 +703,18 @@ test('登录、普通保存冲突和网络错误仍然中止预览，不用本�
     new Error('网络断开'),
   ]) {
     const app = controller([], { onSave() { throw error } })
-    await app.showFinalPrompt({ cardId: 'a', title: '当前分镜' })
-    assert.equal(app.promptPreview.value.delivery, null)
-    assert.ok(app.promptPreview.value.error)
+    await assert.rejects(app.resolveCurrentFinalPrompt(), actual => actual === error)
     assert.equal(app.calls.length, 0)
   }
 })
 
-test('历史任务可单独查看首帧，当前设置可显示等待及缺音频状态', async () => {
-  const firstFrame = { name: '上一段尾帧', url: '/static/continuations/first.jpg' }
-  const task = { id: 'old', cardId: 'b', cardVersion: 0, status: 'completed', taskId: 22, modelLabel: 'custom-model' }
-  const app = controller([task], { onFinalPrompt: body => body.jobId
-    ? finalDelivery({ firstFrame, source: 'submitted' })
-    : finalDelivery({ pending: '上一段出片后会带入尾帧', missingVoices: ['赵峰'] }) })
-  await app.showFinalPrompt({ cardId: task.cardId, title: '上一版', task })
-  assert.equal(app.promptPreview.value.delivery.firstFrame.url, firstFrame.url)
-  assert.equal(app.promptPreview.value.context, '任务记录 · custom-model')
-  await app.showFinalPrompt({ cardId: 'b', title: '当前分镜' })
-  assert.match(app.promptPreview.value.delivery.pending, /上一段/u)
-  assert.equal(app.promptPreview.value.delivery.missingVoices[0], '赵峰')
-  assert.equal(app.promptPreview.value.delivery.firstFrame, undefined)
-  assert.equal(app.promptPreview.value.pending, false)
+test('当前最终提示词保留等待尾帧及缺音频的状态', async () => {
+  const app = controller([], { onFinalPrompt: () => finalDelivery({ pending: '上一段出片后会带入尾帧', missingVoices: ['赵峰'] }) })
+  app.selectedCardId.value = 'b'
+  const delivery = await app.resolveCurrentFinalPrompt()
+  assert.match(delivery.pending, /上一段/u)
+  assert.deepEqual(delivery.missingVoices, ['赵峰'])
+  assert.equal(delivery.firstFrame, undefined)
   assert.equal(app.submissions.length, 0)
 })
 
@@ -761,50 +722,26 @@ test('预览发送保存后的分镜版本，未选模型时仍可预览', async
   const app = controller([], { onSave() { app.episode.cards[0].version = 2 } })
   app.episode.modelConfigId = undefined
   app.episode.modelName = ''
-  await app.showFinalPrompt({ cardId: 'a', title: '当前分镜' })
+  const delivery = await app.resolveCurrentFinalPrompt()
   assert.match(app.calls[0].path, /\/final-prompt$/)
-  assert.equal(app.calls[0].body.cardVersion, 2)
-  assert.equal(app.calls[0].body.configId, undefined)
-  assert.match(app.promptPreview.value.context, /未选择视频模型/u)
+  assert.deepEqual({ ...app.calls[0].body }, { cardId: 'a', cardVersion: 2, promptMode: 'reference-guide' })
+  assert.equal(delivery.prompt, '原提示词')
 })
 
-test('剪贴板被拒绝时保留最终文本和重试状态，再次复制无需重新准备', async () => {
-  let denyClipboard = true
-  const app = controller([], { clipboardWrite: () => {
-    if (denyClipboard) throw new Error('Clipboard denied')
-  } })
-  await app.showFinalPrompt({ cardId: 'a', title: '当前分镜' })
-  await app.copyPromptPreview()
-  assert.equal(app.dialog.value, 'prompt-preview')
-  assert.equal(app.promptPreview.value.delivery.prompt, '原提示词')
-  assert.equal(app.promptPreview.value.error, '')
-  assert.equal(app.promptPreview.value.copied, false)
-  assert.match(source, /promptPreview\.copied === false \? '可点击复制重试，或选中文本手动复制'/u)
-  assert.equal(app.copied.length, 0)
-
-  denyClipboard = false
-  await app.copyPromptPreview()
-  assert.equal(app.copied[0], app.promptPreview.value.delivery.prompt)
-  assert.equal(app.promptPreview.value.copied, true)
-  assert.equal(app.promptPreview.value.error, '')
+for (const [scope, change] of [
+  ['片段', app => { app.selectedCardId.value = 'b' }],
+  ['提示词模式', app => { app.videoPromptMode.value = 'inline' }],
+  ['项目', app => { app.navigate(true) }],
+]) test(`等待最终提示词期间切换${scope}，忽略迟到的结果`, async () => {
+  const prepared = Promise.withResolvers()
+  const requested = Promise.withResolvers()
+  const app = controller([], { onFinalPrompt: () => { requested.resolve(); return prepared.promise } })
+  const viewing = app.resolveCurrentFinalPrompt()
+  await requested.promise
+  change(app)
+  prepared.resolve(finalDelivery())
+  assert.equal(await viewing, undefined)
   assert.equal(app.submissions.length, 0)
-})
-
-test('等待预览请求期间关闭弹框，忽略迟到的结果', async () => {
-  let finish
-  let started
-  const prepared = new Promise(resolve => { finish = resolve })
-  const requested = new Promise(resolve => { started = resolve })
-  const app = controller([], { onFinalPrompt: () => { started(); return prepared } })
-  const viewing = app.showFinalPrompt({ cardId: 'b', title: '当前分镜' })
-  await requested
-  assert.equal(app.promptPreview.value.pending, true)
-  app.dialog.value = null
-  finish(finalDelivery())
-  await viewing
-  assert.equal(app.dialog.value, null)
-  assert.equal(app.promptPreview.value.delivery, null)
-  assert.equal(app.copied.length, 0)
 })
 
 test('同场换机位的批量任务等待实际成片，另一场可先提交', async () => {

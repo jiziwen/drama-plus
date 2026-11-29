@@ -1,63 +1,109 @@
 <template>
   <div ref="workspace" class="video-preview-page">
-    <header class="vp-heading">
-      <div class="vp-title">
-        <span class="vp-title-icon"><Clapperboard :size="23" /></span>
-        <div>
-          <div class="vp-title-line">
-            <h1>剧本转视频</h1>
-            <span class="vp-preview-label">AI 制作</span>
-          </div>
-          <p>从一场戏，到每一个可生成的镜头。</p>
-        </div>
-      </div>
-      <div class="vp-heading-actions">
-        <button class="btn" :disabled="!episodeOpen" @click="dialog = 'skills'">
-          <SlidersHorizontal :size="14" /> Agent 与 Skills</button
-        ><button
-          class="btn"
-          :disabled="
-            !episodeOpen || exporting || !hasStoryboard || !currentEpisode.outlineConfirmed
-          "
-          @click="exportCards(cards)"
-        >
-          <Download :size="14" />{{ exporting ? '打包中…' : '导出本集' }}
-        </button>
-        <button v-if="!episodeOpen && !noProjects" type="button" class="btn" aria-haspopup="dialog" @click="openProjectVideoExport">
-          <Download :size="14" />导出全部视频
-        </button>
-      </div>
-    </header>
-
+    <h1 class="vp-page-title">剧本转视频</h1>
     <ScriptVideoPreviewProjectBar
       :projects="projects"
       :project-id="selectedProjectId"
       :deleting-project-id="deletingProjectId"
-      :style-name="currentProject.settings?.stylePreset?.name"
       :episodes="episodeOptions"
       :episode-id="episodeOpen ? selectedEpisodeId : ''"
+      :deleting-episode-id="deletingEpisodeId"
       :occupied-episode-ids="occupiedEpisodeIds"
       :selecting-episode="episodeNavigationBusy"
       @project="selectProject"
       @delete-project="deleteProject"
       @episode="selectEpisode"
+      @delete-episode="requestEpisodeDeletion"
       @inspect-episodes="episodeLock.refresh()"
-      @create-project="openProjectDialog"
-      @edit-style="openStyleDialog"
       @add-episode="addEpisode"
-      @import-episodes="scriptInput?.click()"
     >
-      <template #storyboard-mode>
-        <div v-if="selectedProjectId" class="vp-storyboard-mode">
-          <span>分镜模式</span>
-          <BaseSelect
-            v-model="storyboardMode"
-            :options="storyboardModeOptions"
-            :searchable="false"
-            :disabled="busy || !!currentTextRun"
-            variant="inspector"
-            aria-label="分镜模式"
-          />
+      <template #workflow>
+        <nav v-if="episodeOpen" class="vp-workflow" aria-label="剧本转视频流程">
+          <button v-for="item in stages" :key="item.id" type="button" :class="{ active: stage === item.id }"
+            :aria-current="stage === item.id ? 'step' : undefined" @click="navigateStage(item.id)">
+            <Images v-if="item.id === 'materials'" :size="14" aria-hidden="true" />
+            <MonitorPlay v-else :size="14" aria-hidden="true" />{{ item.label }}
+          </button>
+        </nav>
+      </template>
+      <template #actions>
+        <div class="vp-workspace-actions">
+          <div v-if="episodeOpen" class="vp-preview-notice"
+            :class="{ 'vp-preview-notice--running': noticeMotionKey, 'vp-preview-notice--error': currentAIError && !currentTextRun }">
+            <LoaderCircle v-if="loadingProjects || savingProjects.has(currentProject.id) || busy || currentTextRun"
+              :size="13" class="animate-spin" aria-hidden="true" />
+            <ShieldCheck v-else :size="13" aria-hidden="true" />
+            <span class="vp-notice-copy">
+              <span role="status" :title="workspaceStatus">{{ workspaceStatus }}</span>
+              <i v-if="noticeMotionKey" :key="noticeMotionKey" class="vp-notice-sweep" aria-hidden="true" />
+            </span>
+            <button v-if="currentSaveError" type="button" @click="retrySave">重试同步</button>
+            <button v-if="currentAIError && !loadingProjects && !loadError" type="button" @click="dialog = 'ai-error'">查看错误详情</button>
+            <button v-if="currentTextRun && !(stage === 'production' && editorTab === 'revise' && activeRevisionState)"
+              type="button" :disabled="currentTextRun.cancelRequested" @click="cancelTextGeneration">
+              {{ currentTextRun.cancelRequested ? '正在取消…' : '取消生成' }}
+            </button>
+          </div>
+          <button v-if="!episodeOpen" type="button" class="btn btn-sm vp-quick-import"
+            :disabled="loadingProjects || episodeNavigationBusy || !!loadError" aria-haspopup="dialog" @click="openCodexImport">
+            <Package :size="14" />导入 Codex 制作包
+          </button>
+          <button v-if="episodeOpen" type="button" class="btn btn-sm vp-project-assets"
+            aria-label="项目资产" title="项目资产" aria-haspopup="dialog" @click="dialog = 'assets'">
+            <Images :size="14" aria-hidden="true" /><span>项目资产</span>
+          </button>
+          <AppMenu v-model:open="workspaceActionsOpen" placement="bottom-end" panel-class="vp-workspace-menu" :min-width="205" :max-height="430">
+            <template #trigger="{ open }">
+              <button ref="workspaceActionsTrigger" type="button" class="btn btn-sm" aria-haspopup="menu" :aria-expanded="open">更多 <ChevronDown :size="13" aria-hidden="true" /></button>
+            </template>
+            <AppMenuItem @click="workspaceActionsOpen = false; openProjectDialog()">新建项目</AppMenuItem>
+            <AppMenuItem :disabled="loadingProjects || episodeNavigationBusy || !!loadError"
+              @click="openCodexImport($event, workspaceActionsTrigger)">导入 Codex 制作包</AppMenuItem>
+            <AppMenuItem v-if="projects.length" @click="workspaceActionsOpen = false; openStyleDialog()">
+              设置项目统一风格
+              <template v-if="currentProject.settings?.stylePreset?.name" #trailing>{{ currentProject.settings.stylePreset.name }}</template>
+            </AppMenuItem>
+            <AppMenuItem v-if="episodeOpen && stage === 'production'" @click="workspaceActionsOpen = false; dialog = 'script'">查看原文</AppMenuItem>
+            <AppMenuItem v-if="!noProjects && !loadingProjects" aria-haspopup="dialog" @click="openProjectVideoExport">导出全部视频</AppMenuItem>
+            <template v-if="episodeOpen">
+              <AppMenuItem v-if="stage === 'materials'" @click="workspaceActionsOpen = false; navigateStage('production')">项目内生成</AppMenuItem>
+              <AppMenuItem :disabled="exporting || !hasStoryboard" @click="workspaceActionsOpen = false; exportCards(cards)">
+                {{ exporting ? '打包中…' : '导出本集分镜包' }}
+              </AppMenuItem>
+              <AppMenuItem :disabled="episodeNavigationBusy" @click="workspaceActionsOpen = false; leaveEpisode()">退出分集</AppMenuItem>
+            </template>
+            <details v-if="projects.length" class="vp-status-setting">
+              <summary class="vp-status-trigger">
+                <span>项目分辨率</span>
+                <strong>{{ projectResolution || projectResolutionOptions[0].label }}</strong>
+                <ChevronDown :size="13" aria-hidden="true" />
+              </summary>
+              <div class="vp-status-options" role="group" aria-label="项目分辨率选项">
+                <AppMenuItem v-for="option in projectResolutionOptions" :key="option.value" role="menuitemradio"
+                  :aria-checked="option.value === projectResolution" :selected="option.value === projectResolution"
+                  :aria-selected="undefined" :disabled="!canEditSharedProject"
+                  @click="projectResolution = option.value; workspaceActionsOpen = false; workspaceActionsTrigger?.focus()">{{ option.label }}</AppMenuItem>
+              </div>
+            </details>
+            <template v-if="episodeOpen">
+              <details ref="episodeProgressMenu" class="vp-status-setting">
+                <summary class="vp-status-trigger">
+                  <span>修改分集状态</span>
+                  <strong>{{ episodeProgressLabel }}</strong>
+                  <ChevronDown :size="13" aria-hidden="true" />
+                </summary>
+                <div class="vp-status-options" role="group" aria-label="分集状态选项">
+                  <AppMenuItem v-for="option in episodeProgressOptions" :key="option.value" role="menuitemradio"
+                    :aria-checked="option.value === episodeProgressSelection" :selected="option.value === episodeProgressSelection"
+                    @click="chooseEpisodeProgress(option.value)">{{ option.label }}</AppMenuItem>
+                </div>
+              </details>
+              <div v-if="currentEpisode.storyboardMode || occupiedEpisodeIds.includes(selectedEpisodeId)" class="vp-menu-context">
+                <span v-if="currentEpisode.storyboardMode">分镜模式 · {{ currentEpisode.storyboardMode === 'cultivation' ? '修仙分镜' : '原有分镜' }}</span>
+                <span v-if="occupiedEpisodeIds.includes(selectedEpisodeId)">另一个页面也在编辑本集</span>
+              </div>
+            </template>
+          </AppMenu>
         </div>
       </template>
     </ScriptVideoPreviewProjectBar>
@@ -66,104 +112,8 @@
       <h2>暂无项目</h2>
     </div>
     <div v-else-if="!episodeOpen" class="vp-empty vp-panel" role="status">
-      <p>{{ loadingProjects ? '正在加载项目…' : loadError || (selectingEpisode ? '正在进入分集…' : episodeAccessNotice || (episodeOptions.length ? '请选择要制作的分集。' : '暂无分集，请新增分集或批量导入剧本。')) }}</p>
+      <p>{{ loadingProjects ? '正在加载项目…' : loadError || (selectingEpisode ? '正在进入分集…' : episodeAccessNotice || (episodeOptions.length ? '请选择要制作的分集。' : '暂无分集。可新增分集或导入 Codex 制作包。')) }}</p>
     </div>
-    <div v-else class="vp-workflow">
-      <nav aria-label="剧本转视频流程">
-        <button
-          v-for="(item, index) in stages"
-          :key="item.id"
-          :class="{ active: stage === item.id }"
-          :aria-current="stage === item.id ? 'step' : undefined"
-          @click="navigateStage(item.id)"
-        >
-          <span
-            ><Check
-              v-if="index < stages.findIndex((s) => s.id === stage)"
-              :size="12"
-            /><template v-else>{{ index + 1 }}</template></span
-          >{{ item.label }}<ChevronRight v-if="index < 2" :size="13" />
-        </button>
-      </nav>
-      <div class="vp-output-switch" aria-label="项目操作">
-        <div v-if="stage === 'production'" class="vp-workflow-setting">
-          <label for="vp-project-resolution">项目分辨率</label>
-          <BaseSelect
-            v-model="projectResolution"
-            input-id="vp-project-resolution"
-            :options="projectResolutionOptions"
-            :searchable="false"
-            variant="inspector"
-            aria-label="项目分辨率"
-          />
-        </div>
-        <div class="vp-workflow-setting">
-          <span>修改状态</span>
-          <BaseSelect
-            v-model="episodeProgressSelection"
-            :options="episodeProgressOptions"
-            :searchable="false"
-            variant="inspector"
-            aria-label="修改分集状态"
-          />
-        </div>
-        <button v-if="stage === 'production'" type="button" aria-haspopup="dialog" @click="dialog = 'script'">
-          <FileText :size="14" />查看原文
-        </button>
-        <button class="vp-workflow-assets" type="button" aria-haspopup="dialog" @click="dialog = 'assets'">
-          <Images :size="14" />项目资产
-        </button>
-        <button type="button" :class="{ active: stage === 'production' }" @click="navigateStage('production')">
-          <MonitorPlay :size="14" />项目内生成
-        </button>
-        <button type="button" aria-haspopup="dialog" @click="openProjectVideoExport">
-          <Download :size="14" />导出全部视频
-        </button>
-      </div>
-    </div>
-    <div v-if="episodeOpen" class="vp-preview-notice">
-      <LoaderCircle
-        v-if="loadingProjects || savingProjects.has(currentProject.id) || busy || currentTextRun"
-        :size="13"
-        class="animate-spin"
-      /><ShieldCheck v-else :size="13" />
-      <span role="status">{{
-        loadingProjects
-          ? '正在加载项目…'
-          : loadError ||
-            currentSaveError ||
-            currentTextStatus ||
-            ([currentAIError && summarizeAIError(currentAIError), currentProgressText].filter(Boolean).join(' ')) ||
-            (savingProjects.has(currentProject.id)
-              ? '正在同步…'
-              : pendingEdits.has(currentProject.id) ? (locallySaved.has(currentProject.id) ? '已保存到本机，等待同步' : '正在保存本机草稿…') : '项目已同步')
-      }}</span>
-      <button v-if="currentSaveError" @click="retrySave">重试同步</button>
-      <span v-if="occupiedEpisodeIds.includes(selectedEpisodeId)" class="vp-muted">另一个页面也在编辑本集</span>
-      <button v-if="currentAIError && !loadingProjects && !loadError" @click="dialog = 'ai-error'">查看错误详情</button>
-      <button
-        v-if="currentTextRun && !(stage === 'production' && editorTab === 'revise' && activeRevisionState)"
-        type="button"
-        :disabled="currentTextRun.cancelRequested"
-        @click="cancelTextGeneration"
-      >{{ currentTextRun.cancelRequested ? '正在取消…' : '取消生成' }}</button>
-      <ModelSelect
-        v-model="textSelection"
-        label="编排文字模型"
-        :options="textOptions"
-        :default-label="textDefaultLabel"
-        :show-config="true"
-        :disabled="!canEditSharedProject"
-      />
-      <button type="button" :disabled="episodeNavigationBusy" @click="leaveEpisode">退出分集</button>
-    </div>
-
-    <details v-if="episodeOpen && stage === 'production' && editingWarnings.length" class="vp-editing-warnings">
-      <summary>分镜提示 · {{ editingWarnings.length }} 项</summary>
-      <p>以下提示可在分镜中修改，不影响继续编辑。出片前请补齐实际使用的素材。</p>
-      <ul><li v-for="issue in editingWarnings" :key="issue.code + issue.message">{{ issue.message }}</li></ul>
-    </details>
-
     <div
       v-if="episodeOpen && stage === 'materials'"
       class="vp-materials vp-panel"
@@ -173,10 +123,6 @@
         <div class="vp-section-header">
           <div>
             <h2>第 {{ currentEpisode.number }} 集剧本</h2>
-            <p>
-              多选剧本文件或导入 ZIP。有场次编号时按集归并（如 6-01 归入第 6 集），无场次标记的续文接到上一场。
-              整批无场次时按分集文件导入。
-            </p>
           </div>
         </div>
         <input
@@ -188,28 +134,24 @@
           :disabled="busy"
           class="textarea vp-script-textarea"
           aria-label="剧本内容"
-          placeholder="粘贴剧本，或导入 TXT / Markdown 文件…"
+          placeholder="粘贴本集剧本，或导入 Codex 制作包…"
         />
         <div class="vp-editor-foot">
-          <span
-            >{{ script.length }} 字 ·
-            {{ currentEpisode.confirmed ? '剧本已确认' : '待确认' }}
+          <span>
+            {{ script.length }} 字 ·
+            {{ currentEpisode.confirmed ? '剧本已确认' : '待导入制作包' }}
             <template v-if="currentEpisode.sourceChapters?.length"> · 来源 {{ sourceChapterCount(currentEpisode.sourceChapters) }} 章</template>
-            · 主干剧情优先排入 2 分钟，台词需要时自动延长</span
-          >
+          </span>
         </div>
-        <ScriptVideoPreviewImportReport
-          v-if="episodeImportReport"
-          v-bind="episodeImportReport"
-        />
       </section>
       <section class="vp-material-assets">
         <div class="vp-section-header">
           <div>
-            <h2>项目资产包</h2>
-            <p>识别背景、道具、角色、生物目录，各集共用，按名称 @ 引用。</p>
+            <h2>本集资产</h2>
+            <p v-if="currentEpisode.assetPlan?.issues.length && currentEpisode.confirmed && !currentTextRun">
+              {{ currentEpisode.assetPlan.issues.length }} 项资产关联待核对
+            </p>
           </div>
-          <span class="tag">{{ assets.length }} 项</span>
         </div>
         <div class="vp-dropzone" @dragover.prevent @drop.prevent="dropAssets">
           <FolderOpen :size="24" /><strong>{{
@@ -238,222 +180,103 @@
             >
               选择图片
             </button>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm"
-              :disabled="!canEditSharedProject"
-              @click="openAssetExtraction"
-            >
-              <LoaderCircle v-if="activeAssetExtraction?.status === 'running'" :size="13" class="animate-spin" />
-              <Sparkles v-else :size="13" />
-              {{ assetExtractionButtonLabel }}
-            </button>
           </div>
         </div>
         <ScriptVideoPreviewImportReport
           v-if="assetImportReport"
           v-bind="assetImportReport"
         />
-        <div class="vp-material-grid">
-          <div v-for="asset in assets.slice(0, 24)" :key="asset.id" class="vp-material-card">
-            <button
-              v-if="asset.image"
-              type="button"
-              class="vp-material-thumb vp-asset-preview-trigger"
-              :aria-label="`查看${asset.name}大图`"
-              aria-haspopup="dialog"
-              title="点击查看大图"
-              @click="assetImagePreview?.open(asset.image, asset.name, $event.currentTarget)"
-            >
-              <ScriptVideoPreviewAssetImage :asset="asset" />
-            </button>
-            <button type="button" class="vp-material-edit" aria-haspopup="dialog" @click="editAsset(asset.id)">
-              <span v-if="!asset.image" class="vp-material-thumb"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
-              <strong>{{ asset.name }}</strong>
-              <small>{{ kindLabel(asset.kind) }}<template v-if="asset.imageStatus === 'delivery_pending' || (asset.imagePrompt && (!asset.image || assetImageRunning(asset)))"> · {{ assetImageStatusLabel(asset) }}</template></small>
-            </button>
+        <div class="vp-asset-manage-tabs vp-episode-asset-tabs" role="tablist" aria-label="本集资产分类">
+          <button
+            v-for="(kind, index) in episodeAssetTabs"
+            :id="`vp-episode-asset-tab-${kind.value}`"
+            :key="kind.value"
+            type="button"
+            role="tab"
+            :aria-selected="episodeAssetKind === kind.value"
+            aria-controls="vp-episode-assets"
+            :tabindex="episodeAssetKind === kind.value ? 0 : -1"
+            :class="{ active: episodeAssetKind === kind.value }"
+            @click="episodeAssetKind = kind.value"
+            @keydown="onAssetTabKeydown($event, index, kind => episodeAssetKind = kind)"
+          >{{ kind.label }}<span>{{ kind.count }}</span></button>
+        </div>
+        <div
+          id="vp-episode-assets"
+          role="tabpanel"
+          :aria-labelledby="`vp-episode-asset-tab-${episodeAssetKind}`"
+          :tabindex="visibleEpisodeAssetPackages.length ? undefined : 0"
+        >
+          <div v-if="visibleEpisodeAssetPackages.length" class="vp-material-grid">
+            <section v-for="subject in visibleEpisodeAssetPackages" :key="subject.id" class="vp-episode-asset-package">
+              <button type="button" class="vp-asset-package-toggle vp-episode-asset-package-toggle"
+                :aria-expanded="expandedEpisodeAssetPackages.has(subject.id)" @click="toggleEpisodeAssetPackage(subject.id)">
+                <span class="vp-asset-package-cover" aria-hidden="true">
+                  <ScriptVideoPreviewAssetImage :asset="subject.versions[0]!.asset" />
+                </span>
+                <span class="vp-asset-package-heading">
+                  <strong>{{ subject.name }}</strong>
+                  <small>{{ kindLabel(subject.kind) }} · {{ subject.versions.length }} 项</small>
+                </span>
+                <ChevronRight :size="14" class="vp-asset-package-chevron" aria-hidden="true" />
+              </button>
+              <div v-if="expandedEpisodeAssetPackages.has(subject.id)" class="vp-asset-package-items">
+                <div v-for="{ asset, label } in subject.versions" :key="asset.id" class="vp-material-card">
+                  <button
+                    v-if="asset.image"
+                    type="button"
+                    class="vp-material-thumb vp-asset-preview-trigger"
+                    :aria-label="`查看${asset.name}大图`"
+                    aria-haspopup="dialog"
+                    title="点击查看大图"
+                    @click="assetImagePreview?.open(asset.image, asset.name, $event.currentTarget)"
+                  >
+                    <ScriptVideoPreviewAssetImage :asset="asset" />
+                  </button>
+                  <button type="button" class="vp-material-edit" :aria-label="`管理${asset.name}`" :title="asset.name" aria-haspopup="dialog" @click="editAsset(asset.id)">
+                    <span v-if="!asset.image" class="vp-material-thumb"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
+                    <strong>{{ asset.name }}</strong>
+                    <small v-if="label !== '默认' && label !== asset.name">{{ label }}</small>
+                    <small v-if="asset.imageStatus === 'delivery_pending' || (asset.imagePrompt && (!asset.image || assetImageRunning(asset)))">{{ assetImageStatusLabel(asset) }}</small>
+                  </button>
+                </div>
+              </div>
+            </section>
           </div>
+          <p v-else-if="episodeAssets.length" class="vp-field-hint">本集暂无此类资产。</p>
+          <p v-else class="vp-field-hint">本集暂无关联资产。可导入 Codex 制作包。</p>
         </div>
         <button class="btn vp-wide" @click="dialog = 'assets'">
-          <Images :size="14" />管理全部 {{ assets.length }} 项资产
+          <Images :size="14" />管理全部 {{ projectAssetPackages.length }} 个资产包
         </button>
       </section>
-      <footer class="vp-material-footer">
-        <span><ShieldCheck :size="14" />分段大纲保留原文台词与剧情</span>
-        <button
-          class="btn btn-primary"
-          :disabled="outlineButtonDisabled"
-          @click="makeOutline"
-        >
-          <LoaderCircle v-if="busy" class="animate-spin" :size="15" /><Sparkles
-            v-else
-            :size="15"
-          />{{ busy ? '正在编排…' : '确认本集剧本，生成大纲'
-          }}<ArrowRight :size="15" />
-        </button>
-      </footer>
-    </div>
-
-    <div
-      v-else-if="episodeOpen && stage === 'outline'"
-      class="vp-outline vp-panel"
-      :inert="busy"
-    >
-      <div class="vp-section-header">
-        <div>
-          <h2>分段大纲</h2>
-          <p>
-            {{ cards.length }} 段 · 共 {{ totalDuration }} 秒（优先控制在 120 秒内） · 内容与素材问题仅提示，可在分镜中修改
-          </p>
-        </div>
-        <button class="btn btn-sm" :disabled="outlineButtonDisabled" @click="makeOutline">
-          <RefreshCw :size="13" />重新编排
-        </button>
-      </div>
-      <nav v-if="outlineRows.length > 1" class="vp-outline-index" aria-label="跳转片段">
-        <button
-          v-for="({ card, range }, index) in outlineRows"
-          :key="card.id"
-          class="btn btn-sm"
-          :title="card.title"
-          @click="jumpToOutlineCard(card.id)"
-        >
-          <strong>第 {{ index + 1 }} 段</strong><span>{{ range }}</span>
-        </button>
-      </nav>
-      <div class="vp-outline-list">
-        <article
-          v-for="({ card, range, sections }, index) in outlineRows"
-          :id="`outline-card-${card.id}`"
-          :key="card.id"
-          class="vp-outline-card"
-          :aria-labelledby="`outline-title-${card.id}`"
-          tabindex="-1"
-        >
-          <header class="vp-outline-heading">
-            <div>
-              <div class="vp-outline-time">
-                <Clock3 :size="13" />{{ range }} · {{ card.duration }} 秒
-                <span v-if="card.combat" class="vp-combat"><Swords :size="12" />高燃打斗 Skill</span>
-              </div>
-              <h3 :id="`outline-title-${card.id}`">{{ card.title || `第 ${index + 1} 段` }}</h3>
-            </div>
-            <button class="btn btn-sm" :aria-expanded="editingOutlineCardId === card.id" @click="toggleOutlineEdit(card.id)">
-              <Check v-if="editingOutlineCardId === card.id" :size="13" />
-              <Pencil v-else :size="13" />
-              {{ editingOutlineCardId === card.id ? '完成编辑' : '编辑大纲' }}
-            </button>
-          </header>
-          <div v-if="editingOutlineCardId === card.id" class="vp-outline-form">
-            <div class="vp-outline-fields">
-              <label>片段标题
-                <input
-                  v-model="card.title"
-                  class="input"
-                  @input="currentEpisode.outlineConfirmed = false"
-                />
-              </label>
-              <label>时长（秒）
-                <input
-                  class="input"
-                  type="number"
-                  :value="card.duration"
-                  min="2"
-                  max="30"
-                  step="any"
-                  @input="
-                    resizeCard(
-                      card,
-                      Number(($event.target as HTMLInputElement).value),
-                    )
-                  "
-                />
-              </label>
-            </div>
-            <textarea
-              :id="`outline-summary-${card.id}`"
-              v-model="card.summary"
-              @input="currentEpisode.outlineConfirmed = false"
-              rows="8"
-              aria-label="片段事件大纲"
-              placeholder="写下本段的情节、关键台词和承接"
-            />
-          </div>
-          <div v-else class="vp-outline-body">
-            <div
-              v-for="(section, sectionIndex) in sections"
-              :key="sectionIndex"
-              class="vp-outline-section"
-              :class="{ 'vp-outline-section-labeled': section.label }"
-            >
-              <h4 v-if="section.label">{{ section.label }}</h4>
-              <p v-if="section.text">{{ section.text }}</p>
-            </div>
-            <p v-if="!sections.length" class="vp-outline-empty">这段还没有填写大纲。</p>
-          </div>
-          <footer class="vp-outline-footer">
-            <div class="vp-outline-tags">
-              <button
-                class="btn btn-ghost btn-sm"
-                @click="openBindingDialog(card.id)"
-              >
-                <Images :size="12" />选择本段资产
-              </button>
-              <span
-                v-for="asset in assets.filter((a) =>
-                  card.assetIds.includes(a.id),
-                )"
-                :key="asset.id"
-                >@{{ asset.name }}</span
-              >
-            </div>
-            <div class="vp-outline-tools">
-              <button
-                class="btn btn-icon btn-sm"
-                :disabled="index === 0"
-                aria-label="上移片段"
-                @click="moveCard(index, -1)"
-              >
-                <ArrowUp :size="13" />
-              </button>
-              <button
-                class="btn btn-icon btn-sm"
-                aria-label="删除片段"
-                @click="removeCard(card.id)"
-              >
-                <Trash2 :size="13" />
-              </button>
-            </div>
-          </footer>
-        </article>
-        <button class="vp-add-outline" @click="addCard">
-          <Plus :size="15" />添加一个片段
-        </button>
-      </div>
-      <footer class="vp-material-footer">
-        <button class="btn" @click="stage = 'materials'">
-          <ArrowLeft :size="14" />返回剧本与资产
-        </button>
-        <button class="btn btn-primary" :disabled="busy || !!currentTextRun || !cards.length" @click="confirmOutline">
-          <LoaderCircle v-if="busy" class="animate-spin" :size="14" /><Check v-else :size="14" />
-          {{ busy ? '编排任务进行中…' : storyboardAction.label }}
-        </button>
-      </footer>
     </div>
 
     <div v-else-if="episodeOpen" class="vp-production">
-      <div class="vp-workbench" :inert="busy">
-        <div class="vp-editor-panel vp-panel">
+      <div
+        ref="workbench"
+        class="vp-workbench"
+        :class="{ 'vp-workbench--resizing': resizingWorkbench }"
+        :style="inspectorWidth === undefined ? undefined : { '--vp-inspector-width': `${usedInspectorWidth}px` }"
+        :inert="busy"
+      >
+        <div ref="editingWarningEditor" class="vp-editor-panel vp-panel" tabindex="-1">
           <ScriptVideoPreviewEditor
             v-if="selectedCard"
+            ref="segmentCheckEditor"
             :key="`${currentEpisode.id}:${selectedCard.id}`"
             v-model:tab="editorTab"
+            v-model:editing-prompt="editingVideoPrompt"
             :card="selectedCard"
+            :final-prompt="currentFinalPrompt"
+            :resolve-final-prompt="resolveCurrentFinalPrompt"
             :frame-editor="frameEditor"
+            :reference-panel-target="referencePanelTarget"
             :completed-task-video-url="latestCompletedVideoUrls.get(selectedCard.id)"
             :video-versions="selectedVideoVersions"
             :promoting-video-version="promotingVideoVersion"
             :assets="assets"
+            :episode-asset-ids="episodeAssetIds"
             :production="currentEpisode.production"
             :style-preset="currentProject.settings?.stylePreset"
             :video-provider="currentEpisode.modelProvider"
@@ -487,7 +310,7 @@
             @cancel-video="cancelVideoGeneration(selectedVideoTask, selectedCard!.id)"
             @promote-video-version="promoteVideoVersion(selectedCard!.id, $event)"
             @export="exportCards([selectedCard!])"
-            @preview-final-prompt="showFinalPrompt({ cardId: selectedCard!.id, title: selectedCard!.title, event: $event })"
+            @retry-final-prompt="finalPromptRefresh++"
           />
           <div v-else class="vp-empty">
             <Clapperboard :size="35" />
@@ -496,82 +319,131 @@
           </div>
         </div>
 
-        <aside class="vp-inspector vp-panel">
-          <div class="vp-section-header">
-            <h2>生成设置</h2>
-            <span class="vp-live-dot" />
+        <div
+          class="vp-workbench-divider"
+          role="separator"
+          tabindex="0"
+          aria-label="调整参考素材栏宽度"
+          aria-orientation="vertical"
+          :aria-controls="inspectorId"
+          :aria-valuemin="INSPECTOR_MIN_WIDTH"
+          :aria-valuemax="inspectorMaxWidth"
+          :aria-valuenow="usedInspectorWidth"
+          :aria-valuetext="`${usedInspectorWidth} 像素`"
+          @pointerdown="startWorkbenchResize"
+          @lostpointercapture="endWorkbenchResize"
+          @keydown="resizeWorkbenchWithKey"
+        />
+        <aside :id="inspectorId" class="vp-inspector vp-panel" aria-label="本段参考与生成设置">
+          <div ref="referenceScroller" class="vp-reference-scroll">
+            <div ref="referencePanelTarget" class="vp-reference-target" />
+            <details v-if="episodeMaterialChecks.length || storyboardAdviceGroups.length" class="vp-episode-checks">
+              <summary id="vp-episode-checks-summary">
+                整集检查
+                <span v-if="batchVideoBlocked">批量生成待处理</span>
+                <span v-else-if="episodeMaterialChecks.length">{{ episodeMaterialChecks.length }} 段素材待核对</span>
+                <span v-else>{{ storyboardAdviceGroups.length }} 组分镜建议</span>
+              </summary>
+              <ul v-if="episodeMaterialChecks.length" class="vp-episode-material-checks" aria-label="分段素材检查">
+                <li v-for="row in episodeMaterialChecks" :key="row.cardId">
+                  <div>
+                    <strong>第 {{ row.number }} 段</strong>
+                    <span v-if="row.confirmAssets">待确认参考素材</span>
+                    <span v-else-if="row.advisoryAssets">参考素材待核对</span>
+                    <span v-if="row.missingVoices.length">缺少角色音频（{{ row.missingVoices.join('、') }}）</span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" :aria-label="`查看第 ${row.number} 段检查`" @click="openSegmentCheck(row.cardId)">查看本段</button>
+                </li>
+              </ul>
+              <div v-if="storyboardAdviceGroups.length" class="vp-storyboard-advice">
+                <h3>分镜建议</h3>
+                <details v-for="group in storyboardAdviceGroups" :key="group.cardId ?? ''">
+                  <summary>{{ group.segmentNumber ? `第 ${group.segmentNumber} 段` : '整集' }} · {{ group.warnings.length }} 项</summary>
+                  <ul>
+                    <li v-for="issue in group.warnings" :key="JSON.stringify([issue.code, issue.message])">{{ issue.message }}</li>
+                  </ul>
+                  <button v-if="group.cardId" type="button" class="btn btn-ghost btn-sm" :disabled="busy" :aria-label="`查看第 ${group.segmentNumber} 段分镜`" @click="openWarningCard(group.cardId)">查看分镜</button>
+                </details>
+              </div>
+            </details>
           </div>
-          <ScriptVideoPreviewModelSelect :key="episodeKey" v-model="videoModel" @change="setVideoModel" @loading="videoModelLoading = $event" />
-          <div class="vp-two-fields">
-            <div class="vp-field">
-              <span>画幅</span>
-              <BaseSelect v-model="aspectRatio" :options="aspectRatioOptions" :searchable="false" variant="inspector" aria-label="画幅" />
+          <details class="vp-generation-settings">
+            <summary>
+              <strong>生成设置</strong>
+              <span class="vp-settings-selection" :title="videoSettingsSummary">{{ videoSettingsSummary }}</span>
+              <ChevronDown :size="15" aria-hidden="true" />
+            </summary>
+            <div class="vp-settings-fields">
+              <ScriptVideoPreviewModelSelect :key="episodeKey" v-model="videoModel" @change="setVideoModel" @loading="videoModelLoading = $event" />
+              <div class="vp-two-fields">
+                <div class="vp-field">
+                  <span>画幅</span>
+                  <BaseSelect v-model="aspectRatio" :options="aspectRatioOptions" :searchable="false" variant="inspector" aria-label="画幅" menu-class="vp-workspace-menu" />
+                </div>
+                <div class="vp-field">
+                  <label for="vp-generation-resolution">分辨率</label>
+                  <BaseSelect
+                    v-model="videoResolution"
+                    input-id="vp-generation-resolution"
+                    aria-label="分辨率"
+                    menu-class="vp-workspace-menu"
+                    variant="inspector"
+                    :options="videoResolutionOptions"
+                    :searchable="false"
+                    :disabled="!selectedCard || videoModelLoading || videoSelectionPending || videoRequestPending"
+                  />
+                  <p v-if="videoResolutionHint" class="vp-field-hint">{{ videoResolutionHint }}</p>
+                </div>
+              </div>
+              <div v-if="selectedCard" class="vp-field">
+                <label for="vp-generation-duration">生成时长</label>
+                <BaseSelect
+                  v-model="videoDuration"
+                  input-id="vp-generation-duration"
+                  aria-label="生成时长"
+                  menu-class="vp-workspace-menu"
+                  variant="inspector"
+                  :options="videoDurationOptions"
+                  :searchable="false"
+                  :disabled="!currentEpisode.modelMaxDuration || videoRequestPending"
+                />
+                <p v-if="videoDurationHint" class="vp-field-hint" :class="{ 'vp-duration-warning': selectedVideoDurationIssue }">
+                  {{ videoDurationHint }}
+                </p>
+              </div>
+              <div class="vp-field">
+                <label for="vp-video-prompt-mode">{{ t('settings.promptMode.title') }}</label>
+                <BaseSelect
+                  v-model="videoPromptMode"
+                  input-id="vp-video-prompt-mode"
+                  menu-class="vp-workspace-menu"
+                  :aria-label="t('settings.promptMode.title')"
+                  variant="inspector"
+                  :options="[
+                    { value: DEFAULT_VIDEO_PROMPT_MODE, label: t('settings.promptMode.referenceGuideName') },
+                    { value: 'inline', label: t('settings.promptMode.inline') },
+                  ]"
+                  :searchable="false"
+                />
+                <p class="vp-field-hint">
+                  {{ t(videoPromptMode === 'inline' ? 'settings.promptMode.inlineDesc' : 'settings.promptMode.referenceGuideDesc') }}
+                </p>
+              </div>
             </div>
-            <div class="vp-field">
-              <label for="vp-generation-resolution">分辨率</label>
-              <BaseSelect
-                v-model="videoResolution"
-                input-id="vp-generation-resolution"
-                aria-label="分辨率"
-                variant="inspector"
-                :options="videoResolutionOptions"
-                :searchable="false"
-                :disabled="!selectedCard || videoModelLoading || videoSelectionPending || videoRequestPending"
-              />
-              <p v-if="videoResolutionHint" class="vp-field-hint">{{ videoResolutionHint }}</p>
-            </div>
-          </div>
-          <div v-if="selectedCard" class="vp-field">
-            <label for="vp-generation-duration">生成时长</label>
-            <BaseSelect
-              v-model="videoDuration"
-              input-id="vp-generation-duration"
-              aria-label="生成时长"
-              variant="inspector"
-              :options="videoDurationOptions"
-              :searchable="false"
-              :disabled="!currentEpisode.modelMaxDuration || videoRequestPending"
-            />
-            <p v-if="videoDurationHint" class="vp-field-hint" :class="{ 'vp-duration-warning': selectedVideoDurationIssue }">
-              {{ videoDurationHint }}
-            </p>
-          </div>
-          <div class="vp-field">
-            <label for="vp-video-prompt-mode">{{ t('settings.promptMode.title') }}</label>
-            <BaseSelect
-              v-model="videoPromptMode"
-              input-id="vp-video-prompt-mode"
-              :aria-label="t('settings.promptMode.title')"
-              variant="inspector"
-              :options="[
-                { value: DEFAULT_VIDEO_PROMPT_MODE, label: t('settings.promptMode.referenceGuideName') },
-                { value: 'inline', label: t('settings.promptMode.inline') },
-              ]"
-              :searchable="false"
-            />
-            <p class="vp-field-hint">
-              {{ t(videoPromptMode === 'inline' ? 'settings.promptMode.inlineDesc' : 'settings.promptMode.referenceGuideDesc') }}
-            </p>
-          </div>
+          </details>
           <div class="vp-inspector-actions">
             <p v-if="videoTailWaiting" class="vp-field-hint" role="status">
               等待上一段出片，出片后接续生成。
             </p>
-            <p v-if="batchVideoVoiceWarning" id="vp-batch-video-voice" class="vp-video-voice-warning" role="status">
-              {{ batchVideoVoiceWarning }}
-            </p>
-            <p v-if="batchVideoAssetBindingCheck.checking || batchVideoAssetBindingCheck.warning" id="vp-batch-video-assets"
-              :class="batchVideoAssetBindingCheck.checking ? 'vp-field-hint' : 'vp-video-voice-warning'" role="status">
-              {{ batchVideoAssetBindingCheck.checking ? '正在检查本集参考素材…' : batchVideoAssetBindingCheck.warning }}
-            </p>
+            <p v-if="batchVideoAssetBindingCheck.checking" id="vp-batch-video-checking" class="vp-field-hint" role="status">正在检查本集参考素材…</p>
             <button v-if="activeVideoRun || videoCanceling" class="btn vp-wide" type="button" :disabled="videoCanceling" @click="cancelVideoGeneration()">
               <X :size="13" />{{ videoCanceling ? '正在取消…' : '取消本集视频生成' }}
             </button>
             <button v-else
               class="btn vp-wide"
               type="button"
-              :disabled="!cards.length || running || !!activeCardIds.length || !!batchVideoVoiceWarning || batchVideoAssetBindingCheck.checking || !!batchVideoAssetBindingCheck.warning"
-              :aria-describedby="[batchVideoVoiceWarning && 'vp-batch-video-voice', (batchVideoAssetBindingCheck.checking || batchVideoAssetBindingCheck.warning) && 'vp-batch-video-assets'].filter(Boolean).join(' ') || undefined"
+              :disabled="!cards.length || running || !!activeCardIds.length || batchVideoBlocked || batchVideoAssetBindingCheck.checking"
+              :aria-describedby="[batchVideoBlocked && 'vp-episode-checks-summary', batchVideoAssetBindingCheck.checking && 'vp-batch-video-checking'].filter(Boolean).join(' ') || undefined"
               @click="requestVideoGeneration(cards.map(card => card.id))"
             >
               <Layers :size="13" />批量生成视频
@@ -582,7 +454,7 @@
 
       <section class="vp-rail vp-panel">
         <div class="vp-rail-head">
-          <div>
+          <div class="vp-rail-summary">
             <strong>分镜片段</strong
             ><span>{{ cards.length }} 段 / {{ totalDuration }} 秒</span
             ><span class="vp-rail-ready"
@@ -592,66 +464,73 @@
               段已就绪</span
             >
           </div>
-          <div>
+          <div class="vp-rail-actions">
             <button type="button" class="btn vp-segment-export" @click="episodePreview?.open()">
               <MonitorPlay :size="13" aria-hidden="true" />查看本集样片
             </button>
             <button type="button" class="btn btn-primary vp-segment-export" :disabled="!cards.length" @click="openSegmentExport">
               <Download :size="13" />一键导出
             </button>
-            <button v-if="hasStoryboard" class="vp-link" :disabled="busy || !!currentTextRun" @click="dialog = 'review'">
-              <ShieldCheck :size="13" />整集 AI 复核
-            </button>
-            <button class="vp-link" @click="stage = 'outline'">
-              调整大纲 <ArrowUpRight :size="12" /></button
-            ><button class="vp-link" @click="addCard">
+            <button type="button" class="vp-link" @click="addCard">
               <Plus :size="13" />添加片段
             </button>
+            <button
+              type="button" class="btn vp-segment-export vp-rail-view"
+              :aria-pressed="!segmentRailCompact" :aria-controls="segmentTrackId"
+              @click="toggleSegmentRail"
+            >缩略图</button>
           </div>
         </div>
-        <div class="vp-card-track">
-          <div v-for="(card, index) in cards" :key="card.id" class="vp-segment-item">
+        <div :id="segmentTrackId" ref="segmentTrack" class="vp-card-track" :class="{ 'vp-card-track--compact': segmentRailCompact }">
+          <div v-for="{ card, number, status, label, cover, description, playable } in segmentRailItems" :key="card.id" class="vp-segment-item" :class="{ 'vp-segment-item--playable': playable }">
             <button
               type="button"
               class="vp-segment-card"
               :class="{ selected: selectedCardId === card.id }"
+              :data-status="status"
+              :aria-pressed="selectedCardId === card.id"
+              :aria-label="description"
+              :title="description"
               @click="openSegmentCard(card, $event)"
             >
-              <div class="vp-segment-art">
-                <ScriptVideoPreviewAssetImage v-if="coverAsset(card)" :asset="coverAsset(card)!" />
-                <span v-if="['queued', 'generating'].includes(segmentDisplayStatus(card))" class="vp-segment-loading" role="status">
-                  <LoaderCircle :size="16" class="animate-spin" aria-hidden="true" />
-                  {{ statusLabel(segmentDisplayStatus(card)) }}
-                </span>
-                <span v-if="segmentPlayback.get(card.id)" class="vp-segment-play" title="播放成片">
-                  <Play :size="18" fill="currentColor" />
-                </span>
-                <span class="vp-segment-number">{{ String(index + 1).padStart(2, '0') }}</span>
-                <span class="vp-segment-duration">{{ card.duration }}s</span>
-                <span v-if="card.combat" class="vp-segment-combat"><Swords :size="12" /></span>
-              </div>
-              <div class="vp-segment-copy">
-                <strong>{{ card.title }}</strong>
-                <small>
-                  <i :class="segmentDisplayStatus(card)" />{{ statusLabel(segmentDisplayStatus(card)) }}
-                  <span>{{ card.shots.length }} 镜</span>
+              <span v-if="!segmentRailCompact" class="vp-segment-art" aria-hidden="true">
+                <ScriptVideoPreviewAssetImage v-if="cover" :asset="cover" kind-icon-fallback />
+                <Images v-else :size="14" :stroke-width="1.7" class="vp-segment-placeholder" />
+              </span>
+              <span v-if="status === 'generating'" class="vp-segment-edge-light" aria-hidden="true" />
+              <span class="vp-segment-meta" aria-hidden="true">
+                <span class="vp-segment-number">{{ String(number).padStart(2, '0') }}</span>
+                <span v-if="!segmentRailCompact" class="vp-segment-duration">{{ card.duration }}s</span>
+              </span>
+              <span class="vp-segment-copy" aria-hidden="true">
+                <strong v-if="!segmentRailCompact">{{ card.title }}</strong>
+                <small class="vp-segment-status">
+                  <span class="vp-segment-state">
+                    <Check v-if="status === 'ready'" :size="11" :stroke-width="3" />
+                    <i v-else :class="status" />
+                    <span>{{ label }}</span>
+                  </span>
+                  <span v-if="!segmentRailCompact && card.combat" class="vp-segment-combat" title="高燃打斗"><Swords :size="10" /></span>
+                  <span v-if="!segmentRailCompact" class="vp-segment-shot-count">{{ card.shots.length }} 镜</span>
                 </small>
-              </div>
+              </span>
             </button>
-            <button
-              type="button"
-              class="vp-segment-delete"
-              :disabled="busy || videoRequestPending || segmentDisplayStatus(card) === 'generating'"
-              :aria-label="`删除第 ${index + 1} 段 ${card.title}`"
-              title="删除片段"
-              @click="openSegmentDeletion(card)"
-            >
-              <Trash2 :size="13" />
-            </button>
+            <div class="vp-segment-actions">
+              <button v-if="playable" type="button" class="vp-segment-play" :aria-label="`播放第 ${number} 段 ${card.title}`" title="播放成片" @click="openSegmentCard(card, $event, true)">
+                <Play :size="12" fill="currentColor" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                class="vp-segment-delete"
+                :disabled="busy || videoRequestPending || status === 'generating'"
+                :aria-label="`删除第 ${number} 段 ${card.title}`"
+                title="删除片段"
+                @click="openSegmentDeletion(card)"
+              >
+                <Trash2 :size="12" aria-hidden="true" />
+              </button>
+            </div>
           </div>
-          <button class="vp-add-segment" @click="addCard">
-            <Plus :size="22" /><span>添加片段</span>
-          </button>
         </div>
       </section>
       <ScriptVideoEpisodePreview
@@ -663,13 +542,6 @@
     </div>
 
     <input
-      ref="scriptInput"
-      type="file"
-      accept=".txt,.md,.markdown,.zip,text/plain,text/markdown,application/zip"
-      multiple
-      hidden
-      @change="importScript"
-    /><input
       ref="assetFolderInput"
       type="file"
       webkitdirectory
@@ -694,14 +566,14 @@
     <AssetImagePreview ref="assetImagePreview" />
     <Teleport to="body"
       ><div
-        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export')"
+        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'codex-import')"
         class="vp-modal-overlay"
-        @click.self="dialog = null"
-        @keydown.esc="dialog = null"
+        @click.self="closeWorkspaceDialog"
+        @keydown.esc="closeWorkspaceDialog"
       >
         <section
           class="vp-modal"
-          :class="{ 'vp-assets-modal': dialog === 'assets', 'vp-final-prompt-modal': dialog === 'prompt-preview' }"
+          :class="{ 'vp-assets-modal': dialog === 'assets' }"
           role="dialog"
           aria-modal="true"
           :aria-label="dialogTitle"
@@ -709,12 +581,22 @@
         >
           <header>
             <div>
-              <span class="vp-modal-eyebrow">{{
-                dialog === 'skills' ? 'AGENT CONFIGURATION' : 'SCRIPT TO VIDEO'
-              }}</span>
+              <span class="vp-modal-eyebrow">SCRIPT TO VIDEO</span>
               <h2>{{ dialogTitle }}</h2>
             </div>
             <div class="vp-modal-header-actions">
+              <div v-if="dialog === 'assets' && assetImageProgress" class="vp-asset-image-progress" role="status">
+                <div class="vp-asset-image-progress-heading">
+                  <span>{{ assetImageProgress.total ? '生图总进度' : '正在处理图片…' }}</span>
+                  <strong v-if="assetImageProgress.total">{{ assetImageProgress.settled }} / {{ assetImageProgress.total }}</strong>
+                </div>
+                <progress v-if="assetImageProgress.total" :value="assetImageProgress.settled" :max="assetImageProgress.total" aria-label="资产生图总进度" />
+                <div v-if="assetImageProgress.settled" class="vp-asset-image-progress-results">
+                  <span v-if="assetImageProgress.succeeded">成功 {{ assetImageProgress.succeeded }}</span>
+                  <span v-if="assetImageProgress.failed" class="vp-asset-error">失败 {{ assetImageProgress.failed }}</span>
+                  <span v-if="assetImageProgress.waitingForImage">待取回 {{ assetImageProgress.waitingForImage }}</span>
+                </div>
+              </div>
               <button v-if="dialog === 'assets'" type="button" class="btn vp-confirm-delete" :disabled="!canEditSharedProject || !assets.length || deletingAssets" aria-haspopup="dialog" @click="requestAllAssetDeletion">
                 <Trash2 :size="14" />删除全部资产
               </button>
@@ -722,13 +604,18 @@
                 ref="modalClose"
                 class="btn btn-icon"
                 aria-label="关闭对话框"
-                @click="dialog = null"
+                :disabled="codexImportCommitting"
+                @click="closeWorkspaceDialog"
               >
                 <X :size="17" />
               </button>
             </div>
           </header>
-          <template v-if="dialog === 'script'">
+          <ScriptVideoCodexImport v-if="dialog === 'codex-import'"
+            :project-id="selectedProjectId" :project-title="currentProject.title"
+            :before-request="flushCodexImportEdits" :after-import="showCodexImport"
+            @committing="codexImportCommitting = $event" @close="closeWorkspaceDialog" />
+          <template v-else-if="dialog === 'script'">
             <div class="vp-modal-body">
               <div class="vp-script-lock">
                 <ShieldCheck :size="15" />第 {{ currentEpisode.number }} 集 ·
@@ -747,40 +634,6 @@
               ><button class="btn btn-primary" @click="dialog = null">
                 关闭原文
               </button>
-            </footer>
-          </template>
-          <template v-else-if="dialog === 'prompt-preview' && promptPreview">
-            <div class="vp-modal-body">
-              <p class="vp-final-prompt-meta">
-                <strong>{{ promptPreview.title }}</strong>
-                <span>{{ promptPreview.context }}</span>
-                <span v-if="promptPreview.delivery" class="vp-final-prompt-count">{{ promptPreview.delivery.prompt.length }} 字</span>
-              </p>
-              <template v-if="promptPreview.pending">
-                <p class="vp-muted" role="status">{{ promptPreview.draft
-                  ? '当前分镜正文。正在核对最终提示词与参考素材…'
-                  : '正在准备提示词…' }}</p>
-                <pre v-if="promptPreview.draft" class="vp-final-prompt-draft" tabindex="0" aria-label="当前分镜正文">{{ promptPreview.draft }}</pre>
-              </template>
-              <p v-else-if="promptPreview.error" class="vp-ai-error-detail" role="alert">{{ promptPreview.error }}</p>
-              <template v-else-if="promptPreview.delivery">
-                <p v-if="promptPreview.delivery.pending" class="vp-final-prompt-warning" role="status">{{ promptPreview.delivery.pending }}</p>
-                <p v-if="promptPreview.delivery.missingVoices.length" class="vp-final-prompt-warning" role="status">{{ missingVideoVoiceMessage(promptPreview.delivery.missingVoices) }}</p>
-                <p v-for="warning in promptPreview.delivery.warnings" :key="warning" class="vp-final-prompt-warning" role="status">{{ warning }}</p>
-                <ScriptVideoFinalPrompt
-                  :prompt="promptPreview.delivery.prompt"
-                  :style-section="promptPreview.delivery.style"
-                  :images="promptPreview.delivery.images"
-                  :audios="promptPreview.delivery.audios"
-                  :first-frame="promptPreview.delivery.firstFrame"
-                />
-              </template>
-            </div>
-            <footer v-if="promptPreview.delivery">
-              <span class="vp-muted" role="status">{{ promptPreview.copied === true
-                ? '已复制到剪贴板'
-                : promptPreview.copied === false ? '可点击复制重试，或选中文本手动复制' : '' }}</span>
-              <button type="button" class="btn btn-primary" @click="copyPromptPreview()">复制提示词</button>
             </footer>
           </template>
           <template v-else-if="dialog === 'project'">
@@ -911,83 +764,9 @@
               >确认生成</button>
             </footer>
           </template>
-          <template v-else-if="dialog === 'asset-extract'">
-            <div class="vp-modal-body">
-              <div v-if="assetExtractionPollState === 'checking'" class="vp-asset-extraction-progress" role="status">正在读取提取进度…</div>
-              <div v-else-if="assetExtractionPollState === 'unavailable' || assetExtractionPollState === 'missing'" class="vp-asset-extraction-progress" role="status">
-                <span>{{ assetExtractionPollState === 'missing' ? '服务器找不到上次的提取任务，请检查资产清单。' : '暂时无法读取提取进度。页面会自动重新连接。' }}</span>
-                <button type="button" class="btn btn-ghost btn-sm" @click="requestAssetExtractionStatus?.()">重新读取进度</button>
-              </div>
-              <div v-if="activeAssetExtraction" class="vp-asset-extraction-progress" role="status">
-                <span v-if="activeAssetExtraction.status === 'running'">{{ activeAssetExtraction.total ? '正在提取资产' : '正在准备剧本分段' }}</span>
-                <span v-else-if="assetExtractionFailedJob">提取中断</span>
-                <span v-else>提取已完成 · 新增 {{ activeAssetExtraction.added ?? 0 }} 项，复用 {{ activeAssetExtraction.reused ?? 0 }} 项</span>
-                <span v-if="activeAssetExtraction.total">已处理 {{ activeAssetExtraction.completed }} / {{ activeAssetExtraction.total }} 段</span>
-                <progress v-if="activeAssetExtraction.total" :value="activeAssetExtraction.completed" :max="activeAssetExtraction.total" aria-label="资产提取进度" />
-                <span v-if="activeAssetExtraction.stage?.title && activeAssetExtraction.status !== 'completed'">{{ assetExtractionFailedJob ? '中断位置' : '当前处理' }}：{{ activeAssetExtraction.stage.title }}</span>
-              </div>
-              <p v-if="assetExtractionFailedJob?.error" class="vp-asset-extraction-errors" role="alert">{{ assetExtractionFailedJob.error }}</p>
-              <p v-if="assetExtractionError" class="vp-asset-extraction-errors" role="alert">{{ assetExtractionError }}</p>
-              <p v-if="assetExtractionFailedJob?.resumable && !assetExtractionRestarting" class="vp-modal-description">已保存完成的分段。继续提取将使用上次的剧本处理剩余部分。</p>
-              <p v-if="assetExtractionRestarting" class="vp-modal-description">从头提取会替换上次的待续任务，并重新处理所有分段。</p>
-              <template v-if="assetExtractionSourceForm">
-                <p v-if="!assetExtractionRestarting" class="vp-modal-description">导入剧本，提取角色、场景、道具和生物，以及每项资产的生图提示词。</p>
-                <div class="vp-dropzone" @dragover.prevent @drop.prevent="dropAssetScripts">
-                  <FileText :size="23" aria-hidden="true" />
-                  <strong>导入剧本</strong>
-                  <span>支持多个 TXT、Markdown 或 ZIP 文件</span>
-                  <button type="button" class="btn btn-sm" :disabled="assetExtractionBusy" @click="assetScriptInput?.click()">
-                    <Upload :size="13" />{{ readingAssetScripts ? '正在读取…' : '选择剧本文件' }}
-                  </button>
-                  <input
-                    ref="assetScriptInput"
-                    type="file"
-                    accept=".txt,.md,.markdown,.zip,text/plain,text/markdown,application/zip"
-                    multiple hidden
-                    @change="chooseAssetScripts"
-                  />
-                </div>
-                <div v-if="assetScriptSources.length" class="vp-asset-extraction-source-details">
-                  <div class="vp-asset-extraction-sources">
-                    <span>已导入 {{ assetScriptSources.length }} 份剧本 · {{ assetScriptSourceSize.toLocaleString('zh-CN') }} 字</span>
-                    <button type="button" class="btn btn-ghost btn-sm" :disabled="assetExtractionBusy" @click="clearAssetScripts">清空</button>
-                  </div>
-                  <ul class="vp-asset-extraction-source-list" aria-label="已导入的剧本文件" tabindex="0">
-                    <li v-for="(source, index) in assetScriptSources" :key="index">
-                      <strong>{{ source.title }}</strong>
-                      <span v-if="source.sourcePath">{{ source.sourcePath }}</span>
-                    </li>
-                  </ul>
-                </div>
-                <ul v-if="assetScriptErrors.length" class="vp-asset-extraction-errors" role="status">
-                  <li v-for="(error, index) in assetScriptErrors" :key="index">{{ error }}</li>
-                </ul>
-              </template>
-            </div>
-            <footer>
-              <button type="button" class="btn" @click="dialog = null">{{ activeAssetExtraction?.status === 'running' ? '后台继续' : '关闭' }}</button>
-              <div v-if="assetExtractionFailedJob?.resumable && !assetExtractionRestarting" class="vp-import-actions">
-                <button type="button" class="btn btn-ghost btn-sm" :disabled="assetExtractionBusy" @click="assetExtractionRestartJobId = assetExtractionFailedJob.id">从头提取…</button>
-                <button type="button" class="btn btn-primary" :disabled="assetExtractionBusy" @click="resumeAssetExtraction">
-                  <LoaderCircle v-if="submittingAssetExtraction" :size="14" class="animate-spin" />继续提取
-                </button>
-              </div>
-              <div v-else-if="assetExtractionSourceForm" class="vp-import-actions">
-                <button v-if="assetExtractionRestarting" type="button" class="btn btn-ghost btn-sm" :disabled="assetExtractionBusy" @click="assetExtractionRestartJobId = ''">返回继续提取</button>
-                <button type="button" class="btn btn-sm" :disabled="assetExtractionBusy" @click="startAssetExtraction(true)">{{ assetExtractionRestarting ? '使用项目剧本从头提取' : '使用项目已导入的剧本' }}</button>
-                <button type="button" class="btn btn-primary" :disabled="assetExtractionBusy || !assetScriptSources.length" @click="startAssetExtraction(false)">
-                  <LoaderCircle v-if="submittingAssetExtraction" :size="14" class="animate-spin" />
-                  <Sparkles v-else :size="14" />{{ assetExtractionRestarting ? '使用导入剧本从头提取' : '提取资产' }}
-                </button>
-              </div>
-            </footer>
-          </template>
           <template v-else-if="dialog === 'assets'">
             <div class="vp-modal-body vp-assets-body">
               <div class="vp-assets-toolbar">
-                <p v-if="occupiedEpisodeIds.length" class="vp-modal-description" style="color: #b77429;" role="status">
-                  还有其他页面在编辑本项目。共享资产以最后保存的修改为准。
-                </p>
                 <div class="vp-assets-import-bar">
                   <p class="vp-modal-description">
                     目录自动分类，完整文件名用于 @ 引用。不同造型分别保留，同名图片自动消歧。
@@ -1014,9 +793,6 @@
                     >
                       <Upload :size="13" />选择图片
                     </button>
-                    <button type="button" class="btn btn-sm" :disabled="!canEditSharedProject" @click="openAssetExtraction">
-                      <Sparkles :size="13" />{{ assetExtractionButtonLabel }}
-                    </button>
                   </div>
                 </div>
                 <p v-if="occupiedEpisodeIds.includes(selectedEpisodeId)" class="vp-muted">另一个页面也在编辑本集。</p>
@@ -1038,7 +814,7 @@
                   </button>
                   <button v-if="selectedAssetImages.size" type="button" class="btn btn-ghost btn-sm" @click="selectedAssetImages.clear()">清除选中</button>
                 </div>
-                <p v-if="assetImageModelsError" class="vp-asset-extraction-errors" role="status">{{ assetImageModelsError }} <button type="button" class="btn btn-ghost btn-sm" @click="loadAssetImageModels">重试</button></p>
+                <p v-if="assetImageModelsError" class="vp-asset-error" role="status">{{ assetImageModelsError }} <button type="button" class="btn btn-ghost btn-sm" @click="loadAssetImageModels">重试</button></p>
                 <div class="vp-search">
                   <Search :size="13" /><input
                     v-model="assetManageSearch"
@@ -1075,163 +851,36 @@
                   v-bind="assetImportReport"
                 />
                 <div class="vp-asset-edit-grid">
-                  <div
-                    v-for="asset in managedAssets"
-                    :key="asset.id"
-                    class="vp-asset-edit-row"
-                    :class="{ focused: editingAssetId === asset.id }"
-                    :title="asset.sourcePath || asset.name"
-                  >
+                  <section v-for="subject in managedAssetPackages" :key="subject.id" class="vp-managed-asset-package">
                     <button
-                      v-if="asset.image"
                       type="button"
-                      class="vp-asset-edit-image vp-asset-preview-trigger"
-                      :aria-label="`查看${asset.name}大图`"
+                      class="vp-managed-asset-main"
                       aria-haspopup="dialog"
-                      title="点击查看大图"
-                      @click="assetImagePreview?.open(asset.image, asset.name, $event.currentTarget)"
+                      :aria-label="`编辑主资产 ${subject.primary.asset.name}`"
+                      @click="selectManagedAsset(subject.primary.assetId, $event)"
                     >
-                      <ScriptVideoPreviewAssetImage :asset="asset" />
+                      <span class="vp-managed-asset-cover"><ScriptVideoPreviewAssetImage :asset="subject.primary.asset" /></span>
+                      <span class="vp-asset-package-heading">
+                        <strong :title="subject.name">{{ subject.name }}</strong>
+                        <small v-if="subject.primary.label !== '默认'">{{ subject.primary.label }}</small>
+                        <small v-else>{{ kindLabel(subject.kind) }}</small>
+                      </span>
+                      <ChevronRight :size="15" aria-hidden="true" />
                     </button>
-                    <span v-else class="vp-asset-edit-image"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
-                    <div class="vp-asset-edit-fields">
-                      <ScriptVideoAssetNameInput
-                        :name="asset.name"
-                        :disabled="!canEditSharedProject"
-                        :commit="value => renameAsset(asset, value)"
-                      />
-                      <div class="vp-asset-edit-meta">
-                        <BaseSelect
-                          v-if="asset.kind !== 'audio'"
-                          :model-value="asset.kind"
-                          :options="assetKindOptions"
-                          :searchable="false"
-                          class="vp-asset-kind-select"
-                          :aria-label="`资产类型 ${asset.name}`"
-                          :disabled="!canEditSharedProject"
-                          @update:model-value="changeAssetKind(asset, $event)"
-                        />
-                        <span v-else>音频</span>
-                        <span v-if="asset.kind === 'audio' && asset.voiceAudio" class="vp-asset-source" :title="asset.voiceAudio.name">{{ asset.voiceAudio.name }}</span>
-                        <span v-else-if="asset.sourcePath" class="vp-asset-source" :title="asset.sourcePath">{{ asset.sourcePath }}</span>
-                      </div>
-                      <span v-if="asset.sourceEpisodes?.length" class="vp-asset-source" :title="asset.sourceTitles?.join('、')">第 {{ asset.sourceEpisodes.join('、') }} 集</span>
-                      <span v-else-if="asset.sourceTitles?.length" class="vp-asset-source" :title="asset.sourceTitles.join('、')">{{ asset.sourceTitles.join('、') }}</span>
-                    </div>
-                    <div v-if="asset.kind !== 'audio' && (asset.imagePrompt !== undefined || asset.assetIdentity || asset.imageStatus || editingAssetImagePromptId === asset.id)" class="vp-asset-image-prompt">
-                      <label>
-                        <span>生图提示词</span>
-                        <textarea
-                          v-model="asset.imagePrompt"
-                          class="textarea"
-                          rows="3"
-                          maxlength="16000"
-                          placeholder="填写生图提示词后再生成图片"
-                          :aria-label="`${asset.name}的生图提示词`"
-                          :disabled="!canEditSharedProject || assetImageRunning(asset)"
-                        />
-                      </label>
-                      <div v-if="asset.imagePrompt || asset.imageStatus" class="vp-asset-image-state">
-                        <label v-if="asset.imagePrompt?.trim() && asset.imageStatus !== 'delivery_pending'" class="vp-asset-image-selection">
-                          <input v-model="selectedAssetImages" type="checkbox" :value="asset.id" :disabled="!canEditSharedProject || assetImageRunning(asset)" :aria-label="`选择${asset.name}批量生成`" />
-                          <span>加入批量</span>
-                        </label>
-                        <span :class="{ 'vp-asset-extraction-errors': asset.imageStatus === 'failed' }" role="status">{{ assetImageStatusLabel(asset) }}</span>
-                      </div>
-                      <p v-if="asset.imageError && (asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending')" class="vp-asset-extraction-errors" role="status">{{ asset.imageError }}</p>
-                    </div>
-                    <div class="vp-asset-edit-actions">
-                      <button
-                        v-if="canRetryAssetImageDelivery(asset)"
-                        type="button" class="btn btn-primary btn-sm"
-                        :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id)"
-                        @click="retryAssetImageDelivery(asset)"
-                      >
-                        <LoaderCircle v-if="assetImageRunning(asset)" :size="13" class="animate-spin" />
-                        <Download v-else :size="13" />
-                        {{ assetImageRunning(asset) ? '正在取回…' : '重试取图' }}
-                      </button>
-                      <button
-                        v-if="asset.kind !== 'audio'"
-                        type="button" class="btn btn-sm"
-                        :class="{ 'btn-primary': !canRetryAssetImageDelivery(asset) }"
-                        :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id)"
-                        @click="requestAssetImageGeneration(asset, $event)"
-                      >
-                        <LoaderCircle v-if="assetImageRunning(asset) && !canRetryAssetImageDelivery(asset)" :size="13" class="animate-spin" />
-                        <RefreshCw v-else-if="asset.image || asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending'" :size="13" />
-                        <Sparkles v-else :size="13" />
-                        {{ assetImageRunning(asset) && !canRetryAssetImageDelivery(asset) ? '生成中…' : asset.image || asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending' ? '重新生成图片' : '生成图片' }}
-                      </button>
-                      <button
-                        v-if="asset.kind === 'scene'"
-                        type="button" class="btn btn-sm"
-                        :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id)"
-                        @click="requestAssetImageGeneration(asset, $event, 'midjourney')"
-                      >
-                        MJ 出图
-                      </button>
-                      <label v-if="asset.kind === 'audio'" class="btn btn-sm vp-asset-replace">
-                        <Upload :size="13" aria-hidden="true" />
-                        {{ voiceEdits.has(asset.id) ? '正在替换…' : '替换音频' }}
-                        <input
-                          type="file"
-                          accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav"
-                          class="vp-replace-file"
-                          :aria-label="`替换音频 ${asset.name}`"
-                          :disabled="!canEditSharedProject || voiceEdits.has(asset.id)"
-                          @change="replacePromptAudio(asset.id, $event)"
-                        />
-                      </label>
-                      <label v-else class="btn btn-sm vp-asset-replace">
-                        <Upload :size="13" aria-hidden="true" />
-                        {{ replacingImages.has(asset.id) ? '正在替换…' : '替换图片' }}
-                        <input
-                          type="file"
-                          accept="image/png,image/jpeg,image/webp"
-                          class="vp-replace-file"
-                          :aria-label="`替换图片 ${asset.name}`"
-                          :disabled="!canEditSharedProject || replacingImages.has(asset.id) || assetImageRunning(asset)"
-                          @change="replaceAssetImage(asset.id, $event)"
-                        />
-                      </label>
-                      <button
-                        type="button"
-                        class="btn btn-icon vp-asset-delete"
-                        :aria-label="`删除资产 ${asset.name}`"
-                        aria-haspopup="dialog"
-                        title="删除资产"
-                        :disabled="!canEditSharedProject || deletingAssets || assetImageRunning(asset)"
-                        @click="requestAssetDeletion(asset)"
-                      >
-                        <Trash2 :size="14" />
-                      </button>
-                    </div>
-                    <ScriptVideoCharacterVoice
-                      v-if="asset.kind === 'character'"
-                      :key="`${currentProject.id}/${currentEpisode.id}/${asset.id}`"
-                      class="vp-asset-voice"
-                      :asset="asset"
-                      :disabled="!episodeOpen || !!voiceEditForAsset(asset)"
-                      :uploading="voiceEditForAsset(asset)?.operation === 'upload'"
-                      :confirming-age="voiceEdits.get(asset.id)?.operation === 'age'"
-                      :generating="voiceIsGenerating(asset)"
-                      :shared-voice-present="sharedVoicePresent(asset)"
-                      :already-generated="voiceWasGenerated(asset)"
-                      :generation-error="voiceGenerationError(asset.id)"
-                      :video-url="voiceJobs.get(asset.id)?.videoUrl"
-                      :generation-options="voiceGenerationOptions"
-                      :generation-message="voiceGenerationMessage"
-                      :generation-loading="voiceOptionsLoading"
-                      @upload="uploadCharacterVoice(asset.id, $event)"
-                      @remove="removeCharacterVoice(asset.id)"
-                      @model-voice="setCharacterModelVoice(asset.id, $event)"
-                      @confirm-age="confirmCharacterVoiceAge(asset.id, $event)"
-                      @generate="generateCharacterVoice(asset.id, $event)"
-                    />
-                    <audio v-else-if="asset.kind === 'audio' && asset.voiceAudio?.url" class="vp-asset-voice"
-                      :key="asset.voiceAudio.url" :src="asset.voiceAudio.url" :aria-label="`试听音频 ${asset.name}`" controls preload="none" />
-                  </div>
+                    <ul v-if="subject.children.length" class="vp-managed-asset-children" :aria-label="`${subject.name}的子资产`">
+                      <li v-for="{ asset } in subject.children" :key="asset.id">
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          :aria-label="`编辑子资产 ${asset.name}`"
+                          :data-asset-name="asset.name"
+                          @click="selectManagedAsset(asset.id, $event)"
+                        >
+                          <span class="vp-managed-asset-child-cover" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
+                        </button>
+                      </li>
+                    </ul>
+                  </section>
                 </div>
                 <div v-if="!managedAssets.length" class="vp-assets-empty" role="status">
                   <Images :size="28" />
@@ -1242,57 +891,10 @@
             </div>
             <footer>
               <span class="vp-muted">
-                共 {{ assets.length }} 项资产<span v-if="managedAssets.length !== assets.length"> · 当前显示 {{ managedAssets.length }} 项</span>
+                共 {{ projectAssetPackages.length }} 个资产包 · {{ assets.length }} 项资产<span v-if="managedAssets.length !== assets.length"> · 当前显示 {{ managedAssets.length }} 项</span>
               </span>
               <button class="btn btn-primary" @click="dialog = null">
                 完成<Check :size="14" />
-              </button>
-            </footer>
-          </template>
-          <template v-else-if="dialog === 'bindings'">
-            <div class="vp-modal-body">
-              <p class="vp-modal-description">
-                {{ selectedCard?.title }} ·
-                选择完整资产名，确认人物造型与本段配图。
-              </p>
-              <div class="vp-search">
-                <Search :size="13" /><input
-                  v-model="bindingSearch"
-                  placeholder="搜索角色、造型或道具名"
-                  aria-label="搜索本段资产"
-                />
-              </div>
-              <label class="vp-check-label"
-                ><input
-                  v-model="bindCharacterToEpisode"
-                  type="checkbox"
-                />角色造型同时应用到本集未另行绑定该人物的片段</label
-              >
-              <div class="vp-binding-grid">
-                <button
-                  v-for="asset in bindingAssets"
-                  :key="asset.id"
-                  class="vp-library-asset"
-                  :class="{ used: selectedCard?.assetIds.includes(asset.id) }"
-                  :aria-pressed="selectedCard?.assetIds.includes(asset.id)"
-                  @click="chooseBinding(asset)"
-                >
-                  <span class="vp-library-image"
-                    ><ScriptVideoPreviewAssetImage :asset="asset" /></span
-                  ><span class="vp-library-copy"
-                    ><strong>{{ asset.name }}</strong
-                    ><small>{{ kindLabel(asset.kind) }}</small></span
-                  ><Check
-                    v-if="selectedCard?.assetIds.includes(asset.id)"
-                    :size="13"
-                  /><Plus v-else :size="13" />
-                </button>
-              </div>
-            </div>
-            <footer>
-              <span class="vp-muted">只有已选择的素材会绑定到对应片段</span
-              ><button class="btn btn-primary" @click="dialog = null">
-                完成关联
               </button>
             </footer>
           </template>
@@ -1300,34 +902,6 @@
             <div class="vp-modal-body">
               <pre class="vp-ai-error-detail">{{ currentAIError }}</pre>
             </div>
-          </template>
-          <template v-else-if="dialog === 'review'">
-            <div class="vp-modal-body">
-              <p class="vp-modal-description">对照本集原剧本，检查剧情、人物站位和片段衔接。每次复核单独调用一次文字模型。</p>
-              <p v-if="currentReview" class="vp-muted">上次复核 · {{ new Date(currentReview.updatedAt).toLocaleString() }}</p>
-              <template v-if="currentReview">
-                <strong>{{ currentReview.passed ? '复核通过' : '发现需要调整的片段' }}</strong>
-                <p class="vp-modal-description">{{ currentReview.continuityReview }}</p>
-                <ul v-if="currentReview.issues.length" class="vp-validation-issues">
-                  <li v-for="(issue, index) in currentReview.issues" :key="index" class="error">
-                    <span>第 {{ issue.segmentNumber }} 段</span><p>{{ issue.message }}</p>
-                  </li>
-                </ul>
-              </template>
-              <p v-if="currentAIError" class="vp-ai-error-detail">{{ currentAIError }}</p>
-            </div>
-            <footer>
-              <button class="btn" @click="dialog = null">返回制作</button>
-              <button
-                v-if="currentTextRun?.action === 'review'"
-                class="btn"
-                :disabled="currentTextRun.cancelRequested"
-                @click="cancelTextGeneration"
-              >{{ currentTextRun.cancelRequested ? '正在取消…' : '取消生成' }}</button>
-              <button class="btn btn-primary" :disabled="busy || !!currentTextRun || !hasStoryboard" @click="runAI('review')">
-                {{ currentTextRun?.action === 'review' ? '正在复核…' : currentReview ? '重新复核 · 1 次调用' : '开始复核 · 1 次调用' }}
-              </button>
-            </footer>
           </template>
           <template v-else-if="dialog === 'validation'">
             <div class="vp-modal-body">
@@ -1380,120 +954,243 @@
               </button>
             </footer>
           </template>
-          <template v-else
-            ><div class="vp-modal-body">
-              <div class="vp-agent-identity">
-                <span><Clapperboard :size="23" /></span>
-                <div>
-                  <h3>剧本转视频</h3>
-                  <p>读取剧本与资产，编排分镜并生成可引用资产的视频提示词。</p>
-                </div>
-                <span class="vp-preview-label">编排 Agent</span>
-              </div>
-              <nav class="vp-config-tabs">
-                <button
-                  :class="{ active: configTab === 'rules' }"
-                  @click="configTab = 'rules'"
-                >
-                  System Prompt</button
-                ><button
-                  :class="{ active: configTab === 'skills' }"
-                  @click="configTab = 'skills'"
-                >
-                  技能
-                </button>
-              </nav>
-              <template v-if="configTab === 'rules'"
-                ><label class="vp-field"
-                  >编排指令<textarea
-                    v-model="agentPrompt"
-                    class="textarea vp-agent-prompt"
-                  />
-                </label>
-                <div class="vp-config-rule-grid">
-                  <span>原文台词保持锁定</span><span>先确认分段大纲</span
-                  ><span>继承人物与末帧状态</span
-                  ><label
-                    ><input
-                      v-model="combatEnabled"
-                      type="checkbox"
-                      :disabled="!canEditSharedProject"
-                    />原有分镜的打戏按需调用高燃技能</label
-                  >
-                </div>
-                <p class="vp-modal-description">
-                  编排指令对当前项目的后续 AI
-                  请求生效。正式分镜按本次生成所选的分镜模式加载技能。
-                </p></template
-              ><template v-else
-                ><article class="vp-config-skill">
-                  <div>
-                    <Clapperboard :size="17" /><strong>连续三维动漫分镜</strong>
-                    <span class="tag">修仙分镜</span>
-                  </div>
-                  <p>从确认大纲编排连续动作和空间衔接，逐镜填写配音指令、声效和情绪。交付文稿附本段人物声音统计。</p>
-                </article>
-                <article class="vp-config-skill">
-                  <div>
-                    <Clapperboard :size="17" /><strong
-                      >SD2.5 短剧分镜智能体 v2.1</strong
-                     ><span class="tag">原有分镜</span>
-                  </div>
-                  <p>
-                    按内容加载 v2.1 分镜包的总规则、正式输出模板、题材和五维镜头资料，从已确认大纲生成五列分镜。
-                  </p>
-                  <ul>
-                    <li>主干剧情优先排入 120 秒，通常分 4 段，尾段按剧情收束</li>
-                    <li>合并次要动作，保留原文台词。台词拥挤时自动跨段，仍说不完再延长</li>
-                    <li>逐镜时长之和等于本段目标时长</li>
-                  </ul>
-                  <p class="vp-skill-path">
-                    backend/workspace/skills/script-to-video/SKILL.md
-                  </p>
-                  <p>
-                    使用已配置文字模型真实编排，按阶段读取完整资料。分镜和候选输出后自动执行
-                    TypeScript 检查，通过后才能采用或交付。
-                  </p>
-                </article>
-                <article class="vp-config-skill">
-                  <div>
-                    <Swords :size="17" /><strong>高燃打斗</strong
-                    ><label class="vp-check-label"
-                      ><input
-                        v-model="combatEnabled"
-                        type="checkbox"
-                        :disabled="!canEditSharedProject"
-                      />启用</label
-                    >
-                  </div>
-                  <p>
-                    这个子 Skill
-                    沿用已有的完整「高燃打斗」规则与资料，供打戏按镜头查阅攻防、兵器、受击反馈和特效。招式与胜负以本场剧本为准。
-                  </p>
-                  <p class="vp-skill-path">
-                    backend/workspace/skills/script-to-video/fight-choreography/SKILL.md
-                  </p>
-                  <div class="vp-config-tags">
-                    <span>攻防拆招</span><span>武器动作</span
-                    ><span>受击反馈</span><span>打斗运镜</span>
-                  </div>
-                </article></template
-              >
-            </div>
-            <footer>
-              <button class="btn" @click="agentPrompt = defaultAgentPrompt">
-                恢复默认指令</button
-              ><button class="btn btn-primary" :disabled="!canEditSharedProject" @click="savePreviewConfig">
-                <Check :size="14" />保存编排设置
-              </button>
-            </footer></template
-          >
         </section>
       </div>
       <dialog
         v-if="dialog === 'assets' && episodeOpen"
+        ref="managedAssetEditor"
+        class="vp-managed-asset-editor"
+        :aria-label="managedAssetChildDraft ? '添加子资产' : editingManagedAsset?.asset.name ? `编辑资产 ${editingManagedAsset.asset.name}` : '编辑资产'"
+        @cancel="onManagedAssetEditorCancel"
+        @keydown.esc="onManagedAssetEditorCancel"
+        @close="onManagedAssetEditorClose"
+      >
+        <header>
+          <h2>{{ managedAssetChildDraft ? '添加子资产' : editingManagedAsset?.asset.name }}</h2>
+          <div class="vp-modal-header-actions">
+            <button
+              v-if="editingManagedAsset?.primary && !managedAssetChildDraft"
+              ref="managedAssetAddButton"
+              type="button"
+              class="btn btn-sm"
+              :disabled="!canEditSharedProject"
+              @click="beginManagedAssetChild(editingManagedAsset.asset)"
+            ><Plus :size="14" />添加子资产</button>
+            <button type="button" class="btn btn-icon" aria-label="关闭资产编辑" @click="managedAssetEditor?.close()">
+              <X :size="17" />
+            </button>
+          </div>
+        </header>
+        <form v-if="managedAssetChildDraft" class="vp-managed-asset-child-form" @submit.prevent="createManagedAssetChild">
+          <label>
+            <span>完整资产名</span>
+            <input ref="managedAssetChildName" v-model="managedAssetChildDraft.name" class="input" required maxlength="180" />
+          </label>
+          <label>
+            <span>版本名称</span>
+            <input v-model="managedAssetChildDraft.versionLabel" class="input" required maxlength="180" />
+          </label>
+          <div class="vp-modal-header-actions">
+            <button type="button" class="btn btn-sm" @click="cancelManagedAssetChild">取消</button>
+            <button
+              type="submit" class="btn btn-primary btn-sm"
+              :disabled="!canEditSharedProject || !managedAssetChildDraft.name.trim() || !managedAssetChildDraft.versionLabel.trim()"
+            >创建子资产</button>
+          </div>
+        </form>
+        <div
+          v-for="{ asset, label } in editingManagedAsset && !managedAssetChildDraft ? [editingManagedAsset] : []"
+          :key="asset.id"
+          class="vp-asset-edit-row"
+          :title="asset.sourcePath || asset.name"
+          tabindex="-1"
+        >
+          <button
+            v-if="asset.image"
+            type="button"
+            class="vp-asset-edit-image vp-asset-preview-trigger"
+            :aria-label="`查看${asset.name}大图`"
+            aria-haspopup="dialog"
+            title="点击查看大图"
+            @click="assetImagePreview?.open(asset.image, asset.name, $event.currentTarget)"
+          >
+            <ScriptVideoPreviewAssetImage :asset="asset" />
+          </button>
+          <span v-else class="vp-asset-edit-image"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
+          <div class="vp-asset-edit-fields">
+            <ScriptVideoAssetNameInput
+              :name="asset.name"
+              :disabled="!canEditSharedProject"
+              :commit="value => renameAsset(asset, value)"
+            />
+            <label class="vp-asset-version-input">
+              <span>版本</span>
+              <input
+                class="input"
+                :value="asset.versionLabel ?? (label !== '默认' && label !== asset.name ? label : '')"
+                placeholder="填写版本名称"
+                maxlength="180"
+                :disabled="!canEditSharedProject"
+                @change="renameManagedAssetVersion(asset, $event)"
+              />
+            </label>
+            <div class="vp-asset-edit-meta">
+              <BaseSelect
+                v-if="asset.kind !== 'audio'"
+                :model-value="asset.kind"
+                :options="assetKindOptions"
+                :searchable="false"
+                :teleport-to="managedAssetEditor"
+                class="vp-asset-kind-select"
+                :aria-label="`资产类型 ${asset.name}`"
+                :disabled="!canEditSharedProject"
+                @update:model-value="changeAssetKind(asset, $event)"
+              />
+              <span v-else>音频</span>
+              <span v-if="label !== '默认' && label !== asset.name" class="vp-asset-version-label">{{ label }}</span>
+              <span v-if="asset.kind === 'audio' && asset.voiceAudio" class="vp-asset-source" :title="asset.voiceAudio.name">{{ asset.voiceAudio.name }}</span>
+              <span v-else-if="asset.sourcePath" class="vp-asset-source" :title="asset.sourcePath">{{ asset.sourcePath }}</span>
+            </div>
+            <span v-if="asset.sourceEpisodes?.length" class="vp-asset-source" :title="asset.sourceTitles?.join('、')">第 {{ asset.sourceEpisodes.join('、') }} 集</span>
+            <span v-else-if="asset.sourceTitles?.length" class="vp-asset-source" :title="asset.sourceTitles.join('、')">{{ asset.sourceTitles.join('、') }}</span>
+          </div>
+          <div v-if="asset.kind !== 'audio' && (asset.imagePrompt !== undefined || asset.assetIdentity || asset.imageStatus || editingAssetImagePromptId === asset.id)" class="vp-asset-image-prompt">
+            <label>
+              <span>生图提示词</span>
+              <textarea
+                v-model="asset.imagePrompt"
+                class="textarea"
+                rows="3"
+                maxlength="16000"
+                placeholder="填写生图提示词后再生成图片"
+                :aria-label="`${asset.name}的生图提示词`"
+                :disabled="!canEditSharedProject || assetImageRunning(asset)"
+              />
+            </label>
+            <div v-if="asset.imagePrompt || asset.imageStatus" class="vp-asset-image-state">
+              <label v-if="asset.imagePrompt?.trim() && asset.imageStatus !== 'delivery_pending'" class="vp-asset-image-selection">
+                <input v-model="selectedAssetImages" type="checkbox" :value="asset.id" :disabled="!canEditSharedProject || assetImageRunning(asset)" :aria-label="`选择${asset.name}批量生成`" />
+                <span>加入批量</span>
+              </label>
+              <span :class="{ 'vp-asset-error': asset.imageStatus === 'failed' }" role="status">{{ assetImageStatusLabel(asset) }}</span>
+            </div>
+            <p v-if="asset.imageError && (asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending')" class="vp-asset-error" role="status">{{ asset.imageError }}</p>
+          </div>
+          <div class="vp-asset-edit-actions">
+            <button
+              v-if="canRetryAssetImageDelivery(asset)"
+              type="button" class="btn btn-primary btn-sm"
+              :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id)"
+              @click="retryAssetImageDelivery(asset)"
+            >
+              <LoaderCircle v-if="assetImageRunning(asset)" :size="13" class="animate-spin" />
+              <Download v-else :size="13" />
+              {{ assetImageRunning(asset) ? '正在取回…' : '重试取图' }}
+            </button>
+            <button
+              v-if="asset.kind !== 'audio'"
+              type="button" class="btn btn-sm"
+              :class="{ 'btn-primary': !canRetryAssetImageDelivery(asset) }"
+              :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id)"
+              @click="requestAssetImageGeneration(asset, $event)"
+            >
+              <LoaderCircle v-if="assetImageRunning(asset) && !canRetryAssetImageDelivery(asset)" :size="13" class="animate-spin" />
+              <RefreshCw v-else-if="asset.image || asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending'" :size="13" />
+              <Sparkles v-else :size="13" />
+              {{ assetImageRunning(asset) && !canRetryAssetImageDelivery(asset) ? '生成中…' : asset.image || asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending' ? '重新生成图片' : '生成图片' }}
+            </button>
+            <button
+              v-if="asset.kind === 'scene'"
+              type="button" class="btn btn-sm"
+              :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id)"
+              @click="requestAssetImageGeneration(asset, $event, 'midjourney')"
+            >
+              MJ 出图
+            </button>
+            <label v-if="asset.kind === 'audio'" class="btn btn-sm vp-asset-replace">
+              <Upload :size="13" aria-hidden="true" />
+              {{ voiceEdits.has(asset.id) ? '正在替换…' : '替换音频' }}
+              <input
+                type="file"
+                accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav"
+                class="vp-replace-file"
+                :aria-label="`替换音频 ${asset.name}`"
+                :disabled="!canEditSharedProject || voiceEdits.has(asset.id)"
+                @change="replacePromptAudio(asset.id, $event)"
+              />
+            </label>
+            <label v-else class="btn btn-sm vp-asset-replace">
+              <Upload :size="13" aria-hidden="true" />
+              {{ replacingImages.has(asset.id) ? '正在替换…' : '替换图片' }}
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                class="vp-replace-file"
+                :aria-label="`替换图片 ${asset.name}`"
+                :disabled="!canEditSharedProject || replacingImages.has(asset.id) || assetImageRunning(asset)"
+                @change="replaceAssetImage(asset.id, $event)"
+              />
+            </label>
+            <button
+              type="button"
+              class="btn btn-icon vp-asset-delete"
+              :aria-label="`删除资产 ${asset.name}`"
+              aria-haspopup="dialog"
+              title="删除资产"
+              :disabled="!canEditSharedProject || deletingAssets || assetImageRunning(asset)"
+              @click="requestAssetDeletion(asset)"
+            >
+              <Trash2 :size="14" />
+            </button>
+          </div>
+          <ScriptVideoCharacterVoice
+            v-if="asset.kind === 'character'"
+            :key="`${currentProject.id}/${currentEpisode.id}/${asset.id}`"
+            class="vp-asset-voice"
+            :asset="asset"
+            :disabled="!episodeOpen || !!voiceEditForAsset(asset)"
+            :uploading="voiceEditForAsset(asset)?.operation === 'upload'"
+            :confirming-age="voiceEdits.get(asset.id)?.operation === 'age'"
+            :generating="voiceIsGenerating(asset)"
+            :shared-voice-present="sharedVoicePresent(asset)"
+            :already-generated="voiceWasGenerated(asset)"
+            :generation-error="voiceGenerationError(asset.id)"
+            :video-url="voiceJobs.get(asset.id)?.videoUrl"
+            :generation-options="voiceGenerationOptions"
+            :generation-message="voiceGenerationMessage"
+            :generation-loading="voiceOptionsLoading"
+            @upload="uploadCharacterVoice(asset.id, $event)"
+            @remove="removeCharacterVoice(asset.id)"
+            @model-voice="setCharacterModelVoice(asset.id, $event)"
+            @confirm-age="confirmCharacterVoiceAge(asset.id, $event)"
+            @generate="generateCharacterVoice(asset.id, $event)"
+          />
+          <audio v-else-if="asset.kind === 'audio' && asset.voiceAudio?.url" class="vp-asset-voice"
+            :key="asset.voiceAudio.url" :src="asset.voiceAudio.url" :aria-label="`试听音频 ${asset.name}`" controls preload="none" />
+        </div>
+      </dialog>
+      <dialog
+        ref="episodeDeleteDialog"
+        class="vp-delete-dialog"
+        :aria-labelledby="episodeDeleteTitleId"
+        :aria-describedby="episodeDeleteMessageId"
+        @cancel="deletingEpisodeId && $event.preventDefault()"
+        @close="pendingEpisodeDeletion = undefined"
+      >
+        <h2 :id="episodeDeleteTitleId">删除分集</h2>
+        <p :id="episodeDeleteMessageId">确定删除「{{ pendingEpisodeDeletion?.label }}」吗？本集的剧本、分镜和生成记录将被移除，项目资产会保留。</p>
+        <p v-if="episodeDeleteError" class="vp-delete-error" role="alert">{{ episodeDeleteError }}</p>
+        <div class="vp-delete-actions">
+          <button type="button" class="btn" autofocus :disabled="!!deletingEpisodeId" @click="episodeDeleteDialog?.close()">取消</button>
+          <button type="button" class="btn vp-confirm-delete" :disabled="!!deletingEpisodeId" @click="confirmEpisodeDeletion">
+            {{ deletingEpisodeId ? '删除中…' : '确认删除' }}
+          </button>
+        </div>
+      </dialog>
+      <dialog
+        v-if="dialog === 'assets' && episodeOpen"
         ref="assetDeleteDialog"
-        class="vp-asset-delete-dialog"
+        class="vp-delete-dialog"
         :aria-labelledby="assetDeleteTitleId"
         :aria-describedby="assetDeleteMessageId"
         @close="pendingAssetDeletion = undefined"
@@ -1503,7 +1200,7 @@
           <template v-if="pendingAssetDeletion?.kind === 'all'">确定删除本项目的全部 {{ pendingAssetDeletion.ids.length }} 项资产吗？包含所有分类和当前未显示的资产。使用了它们的片段可能需要重新选择素材。</template>
           <template v-else>确定从项目资产中删除「{{ pendingAssetDeletion?.name }}」吗？使用了它的片段可能需要重新选择素材。</template>
         </p>
-        <div class="vp-asset-delete-actions">
+        <div class="vp-delete-actions">
           <button type="button" class="btn" autofocus @click="assetDeleteDialog?.close()">取消</button>
           <button type="button" class="btn vp-confirm-delete" @click="confirmAssetDeletion">确认删除</button>
         </div>
@@ -1516,30 +1213,22 @@
 // Script-to-video production workspace using the existing studio design tokens.
 definePageMeta({ alias: ['/script-to-video'] })
 import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
   Check,
+  ChevronDown,
   ChevronRight,
   Clapperboard,
-  Clock3,
   Download,
-  FileText,
   FolderOpen,
-  FlaskConical,
   Images,
   Layers,
   LoaderCircle,
   MonitorPlay,
   Package,
-  Pencil,
   Play,
   Plus,
   RefreshCw,
   Search,
   ShieldCheck,
-  SlidersHorizontal,
   Sparkles,
   Swords,
   Trash2,
@@ -1551,6 +1240,7 @@ import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave } from 'vue-router'
 import AssetImagePreview from '~/components/AssetImagePreview.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
+import { useScriptVideoAssetImageProgress } from '~/composables/useScriptVideoAssetImageProgress'
 import { useScriptVideoEpisodeLock } from '~/composables/useScriptVideoEpisodeLock'
 import { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
 import { usesJimengVideo } from '~/utils/jimengVideo'
@@ -1565,16 +1255,17 @@ import {
   type ScriptVideoStylePreset,
 } from '../../../../backend/src/services/script-video-style'
 import { buildScriptVideoDelivery, getScriptVideoMissingVoices, scriptVideoDeliveryTags, type ScriptVideoContinuation, type ScriptVideoLightingRange } from '../../../../backend/src/services/script-video-delivery'
+import { scriptVideoModelDuration } from '../../../../backend/src/services/script-video-capabilities'
 import { buildScriptVideoEpisodeLightingPlan } from '../../../../backend/src/services/script-video-lighting-plan'
 import { previousScriptVideoCard } from '../../../../backend/src/services/script-video-predecessor'
 import { DEFAULT_VIDEO_PROMPT_MODE, type ScriptVideoPromptMode } from '../../../../backend/src/services/video-prompt-mode'
-import { DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE, SCRIPT_VIDEO_STORYBOARD_MODES, type ScriptVideoStoryboardMode } from '../../../../backend/src/services/script-video-storyboard-mode'
+import type { ScriptVideoStoryboardMode } from '../../../../backend/src/services/script-video-storyboard-mode'
 import { latestScriptVideoTaskUrls, officialScriptVideoUrl } from '../../../../backend/src/services/script-video-versions'
 import { AICOST_VIDEO_RATIOS, aicostVideoModelCapabilities } from '../../../../backend/src/services/aicost-video-models'
 import { seedanceModelLimits } from '../../../../backend/src/services/seedance-models'
-import { isScriptVideoChibiAppearance, scriptVideoCharacterBase, scriptVideoCharacterName } from '../../../../backend/src/services/script-video-asset-identity'
 import { scriptVideoAssetBindingIssues } from '../../../../backend/src/services/script-video-asset-bindings'
-import { getScriptVideoOutlineDurationIssues } from '../../../../backend/src/services/script-video-types'
+import type { ScriptVideoAssetPlan } from '../../../../backend/src/services/script-video-asset-plan'
+import { buildScriptVideoAssetPackage } from '../../../../backend/src/services/script-video-asset-package'
 import { isScriptVideoEpisodeProgress, SCRIPT_VIDEO_EPISODE_PROGRESS_OPTIONS, type ScriptVideoEpisodeProgress } from '../../../../backend/src/services/script-video-episode-progress'
 import { getScriptVideoContinuationScene } from '../../../../backend/src/services/script-video-scene-boundary'
 import {
@@ -1582,8 +1273,6 @@ import {
   scriptVideoCardPlayback,
   listScriptVideoVersions,
   scriptVideoEpisodeProgress,
-  scriptVideoTimecode,
-  splitScriptVideoOutlineSummary,
   type PreviewCard,
   type PreviewAsset,
   type PreviewProduction,
@@ -1591,14 +1280,9 @@ import {
   type PreviewVoiceGenerationRequest,
 } from '~/utils/scriptVideoPreview'
 import { exportPreviewPackage } from '~/utils/scriptVideoPreviewExport'
-import {
-  readEpisodeFile,
-  groupImportedEpisodes,
-  type ImportedEpisode,
-} from '~/utils/scriptVideoPreviewEpisodes'
+import { scriptVideoAssetsForEpisode, scriptVideoVisibleAssetPackages } from '~/utils/scriptVideoEpisodeAssets'
 import {
   importPreviewAssets,
-  readScriptVideoZip,
   resolvePreviewAssetNames,
 } from '~/utils/scriptVideoPreviewAssets'
 import {
@@ -1606,7 +1290,7 @@ import {
   type PreviewValidation,
 } from '~/utils/scriptVideoPreviewValidation'
 
-import { aiConfigAPI, galleryAssetAPI, uploadAPI } from '~/composables/useApi'
+import { galleryAssetAPI, uploadAPI } from '~/composables/useApi'
 import type { ProjectModelOption } from '../../../../backend/src/services/project-model-options'
 import {
   scriptVideoRequest,
@@ -1615,6 +1299,8 @@ import {
   waitScriptVideoJob,
   ScriptVideoRequestError,
   createScriptVideoUuid,
+  type FinalPromptDelivery,
+  type FinalPromptReference,
   type ScriptVideoClientJob,
   type ScriptVideoJobProgress,
   type ScriptVideoRevisionCandidate,
@@ -1638,7 +1324,6 @@ import {
 const { t } = useI18n()
 const stages: Array<{ id: Stage; label: string }> = [
   { id: 'materials', label: '剧本与资产' },
-  { id: 'outline', label: '分段大纲' },
   { id: 'production', label: '视频制作' },
 ]
 type Task = {
@@ -1673,15 +1358,16 @@ type PreviewEpisode = {
   number: number
   title: string
   script: string
-  sourceChapters?: ImportedEpisode['sourceChapters']
-  sceneEstimates?: ImportedEpisode['sceneEstimates']
-  expectedDuration?: number
+  sourceChapters?: { title: string; sourcePath?: string }[]
   confirmedScript: string
   confirmed: boolean
   outlineConfirmed: boolean
   outlineDurationPolicy?: '30-except-tail-v1'
-  stage: Stage
+  stage: Stage | 'outline'
   cards: PreviewCard[]
+  assetPlan?: Omit<ScriptVideoAssetPlan, 'cards'>
+  allowedAssetIds?: string[]
+  storyboardMode?: ScriptVideoStoryboardMode
   production?: PreviewProduction
   selectedCardId: string
   tasks: Task[]
@@ -1706,15 +1392,13 @@ type PreviewProject = {
   id: string
   revision: number
   settings?: {
-    systemPrompt?: string
-    combatEnabled?: boolean
-    textSelection?: string
     defaultVideoResolution?: string
     stylePreset?: ScriptVideoStylePreset
     customStylePresets?: Record<string, ScriptVideoStylePreset>
   }
   title: string
   assets: PreviewAsset[]
+  assetPackage?: ReturnType<typeof buildScriptVideoAssetPackage>
   episodes: PreviewEpisode[]
   episodeId: string
 }
@@ -1722,16 +1406,12 @@ let nextPreviewId = 0
 function previewId(kind: string) {
   return `${kind}-${Date.now()}-${++nextPreviewId}-${Math.random().toString(36).slice(2, 10)}`
 }
-function makeEpisode(
-  title: string,
-  number: number,
-  source = '',
-): PreviewEpisode {
+function makeEpisode(title: string, number: number): PreviewEpisode {
   return {
     id: previewId('episode'),
     number,
     title,
-    script: source,
+    script: '',
     confirmedScript: '',
     confirmed: false,
     outlineConfirmed: false,
@@ -1763,10 +1443,8 @@ type TextRun = {
 }
 const textRuns = ref<Record<string, TextRun>>({})
 const restoredRevisions = ref<Record<string, ScriptVideoRevisionCandidate>>({})
-type AIProgress = {status: ScriptVideoClientJob['status']; progress: ScriptVideoJobProgress; jobId?: string; code?: string; storyboardMode?: ScriptVideoStoryboardMode}
+type AIProgress = {status: ScriptVideoClientJob['status']; progress: ScriptVideoJobProgress; jobId: string; code?: string}
 const aiProgress = ref<Record<string, AIProgress>>({})
-type EpisodeReview = {passed: boolean; continuityReview: string; issues: {segmentNumber: number; message: string}[]; updatedAt: string}
-const episodeReviews = ref<Record<string, EpisodeReview>>({})
 const placeholderEpisode = makeEpisode('未命名分集', 1)
 const placeholderProject: PreviewProject = {
   id: 'loading',
@@ -1781,12 +1459,103 @@ const selectedProjectId = ref('')
 const selectedEpisodeId = ref('')
 const selectingEpisode = ref(false)
 const workspace = ref<HTMLElement | null>(null)
+const workbench = ref<HTMLElement | null>(null)
+const inspectorId = useId()
+const INSPECTOR_MIN_WIDTH = 256
+const INSPECTOR_WIDTH_KEY = 'script-video-inspector-width'
+const inspectorWidth = ref<number>()
+const workbenchWidth = ref(0)
+const resizingWorkbench = ref(false)
+let workbenchDrag: { pointerId: number; x: number; width: number } | undefined
+const inspectorMaxWidth = computed(() => Math.max(INSPECTOR_MIN_WIDTH, Math.min(640, workbenchWidth.value - 428)))
+function limitInspectorWidth(width: number) {
+  return Math.round(Math.min(inspectorMaxWidth.value, Math.max(INSPECTOR_MIN_WIDTH, width)))
+}
+const usedInspectorWidth = computed(() =>
+  limitInspectorWidth(inspectorWidth.value ?? Math.min(352, Math.max(272, workbenchWidth.value * .24))),
+)
+onMounted(() => {
+  try {
+    const stored = Number(localStorage.getItem(INSPECTOR_WIDTH_KEY))
+    if (Number.isFinite(stored) && stored > 0) inspectorWidth.value = stored
+  } catch { /* The divider remains available without storage. */ }
+})
+watch(workbench, (panel, _, onCleanup) => {
+  if (!panel) return
+  const measure = () => { workbenchWidth.value = panel.clientWidth }
+  measure()
+  const observer = new ResizeObserver(measure)
+  observer.observe(panel)
+  onCleanup(() => {
+    observer.disconnect()
+    finishWorkbenchResize()
+  })
+}, { flush: 'post' })
+function saveInspectorWidth() {
+  if (inspectorWidth.value === undefined) return
+  try { localStorage.setItem(INSPECTOR_WIDTH_KEY, String(inspectorWidth.value)) } catch { /* The current width is still applied. */ }
+}
+function startWorkbenchResize(event: PointerEvent) {
+  if (event.button !== 0 || !event.isPrimary || workbenchDrag) return
+  const divider = event.currentTarget as HTMLElement
+  event.preventDefault()
+  divider.focus({ preventScroll: true })
+  workbenchDrag = { pointerId: event.pointerId, x: event.clientX, width: usedInspectorWidth.value }
+  resizingWorkbench.value = true
+  window.addEventListener('pointermove', moveWorkbenchResize, true)
+  window.addEventListener('pointerup', endWorkbenchResize, true)
+  window.addEventListener('pointercancel', endWorkbenchResize, true)
+  window.addEventListener('blur', finishWorkbenchResize)
+  try { divider.setPointerCapture(event.pointerId) } catch { /* The window still tracks the drag. */ }
+}
+function moveWorkbenchResize(event: PointerEvent) {
+  if (workbenchDrag?.pointerId !== event.pointerId) return
+  inspectorWidth.value = limitInspectorWidth(workbenchDrag.width + workbenchDrag.x - event.clientX)
+}
+function endWorkbenchResize(event: PointerEvent) {
+  if (workbenchDrag?.pointerId !== event.pointerId) return
+  finishWorkbenchResize()
+}
+function finishWorkbenchResize() {
+  if (!workbenchDrag) return
+  workbenchDrag = undefined
+  resizingWorkbench.value = false
+  window.removeEventListener('pointermove', moveWorkbenchResize, true)
+  window.removeEventListener('pointerup', endWorkbenchResize, true)
+  window.removeEventListener('pointercancel', endWorkbenchResize, true)
+  window.removeEventListener('blur', finishWorkbenchResize)
+  saveInspectorWidth()
+}
+function resizeWorkbenchWithKey(event: KeyboardEvent) {
+  const widths: Record<string, number> = {
+    ArrowLeft: usedInspectorWidth.value + 24,
+    ArrowRight: usedInspectorWidth.value - 24,
+    Home: INSPECTOR_MIN_WIDTH,
+    End: inspectorMaxWidth.value,
+  }
+  if (!Object.hasOwn(widths, event.key)) return
+  event.preventDefault()
+  inspectorWidth.value = limitInspectorWidth(widths[event.key])
+  saveInspectorWidth()
+}
+const referencePanelTarget = ref<HTMLElement | null>(null)
+const referenceScroller = ref<HTMLElement | null>(null)
+const workspaceActionsOpen = ref(false)
+const workspaceActionsTrigger = ref<HTMLButtonElement | null>(null)
+const episodeProgressMenu = ref<HTMLDetailsElement | null>(null)
 const editorTab = ref<ScriptVideoEditorTab>('prompt')
+const editingVideoPrompt = ref(false)
 const restoredStage = ref<Stage>()
 let restoringView = true
 let lastViewPosition: ScriptVideoViewPosition | undefined
 const episodeAccessNotice = ref('')
 const deletingProjectId = ref('')
+const deletingEpisodeId = ref('')
+const episodeDeleteDialog = ref<HTMLDialogElement>()
+const episodeDeleteTitleId = useId()
+const episodeDeleteMessageId = useId()
+const episodeDeleteError = ref('')
+const pendingEpisodeDeletion = ref<{ projectId: string; id: string; label: string }>()
 const noProjects = computed(() => !loadingProjects.value && !loadError.value && !projects.value.length)
 const currentProject = computed(
   () =>
@@ -1799,6 +1568,7 @@ const currentEpisode = computed(
       (episode) => episode.id === selectedEpisodeId.value,
     ) || placeholderEpisode,
 )
+const hasStoryboard = computed(() => hasScriptVideoStoryboard(currentEpisode.value))
 const episodeOptions = computed(() =>
   projects.value.length ? currentProject.value.episodes.map((episode) => ({
     id: episode.id,
@@ -1836,9 +1606,17 @@ const episodeProgressSelection = computed({
     else if (isScriptVideoEpisodeProgress(value)) currentEpisode.value.progressOverride = value
   },
 })
+const episodeProgressLabel = computed(() => episodeProgressOptions.find(option => option.value === episodeProgressSelection.value)?.label)
+function chooseEpisodeProgress(value: string) {
+  episodeProgressSelection.value = value
+  const menu = episodeProgressMenu.value
+  if (!menu) return
+  menu.open = false
+  menu.querySelector('summary')?.focus()
+}
 const projectTitle = computed(() => currentProject.value.title)
 const stage = computed({
-  get: () => restoredStage.value ?? currentEpisode.value.stage,
+  get: (): Stage => restoredStage.value ?? (currentEpisode.value.stage === 'production' && hasStoryboard.value ? 'production' : 'materials'),
   set: (value: Stage) => {
     restoredStage.value = undefined
     currentEpisode.value.stage = value
@@ -1866,30 +1644,18 @@ const videoPromptMode = computed<ScriptVideoPromptMode>({
   get: () => videoPromptModes.get(episodeKey.value) ?? DEFAULT_VIDEO_PROMPT_MODE,
   set: mode => { videoPromptModes.set(episodeKey.value, mode) },
 })
-const currentReview = computed(() => episodeReviews.value[episodeKey.value])
-const currentProgress = computed(() => aiProgress.value[episodeKey.value])
-const currentProgressText = computed(() => storyboardProgressText(currentProgress.value))
+const currentProgressText = computed(() => storyboardProgressText(aiProgress.value[episodeKey.value]))
 const currentTextRun = computed(() => textRuns.value[episodeKey.value])
 const currentTextStatus = computed(() => {
   const run = currentTextRun.value
   if (!run) return ''
   if (run.cancelRequested) return '正在取消生成…'
-  return currentProgressText.value || {
+  return (run.action === 'storyboard' ? currentProgressText.value : '') || {
     outline: '正在生成分段大纲…',
-    storyboard: '正在生成分镜…',
+    storyboard: '正在启动分镜生成…',
     review: '正在复核分镜…',
     revisions: '正在生成修改候选…',
   }[run.action]
-})
-const storyboardMode = ref<ScriptVideoStoryboardMode>(DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE)
-const storyboardModeOptions = SCRIPT_VIDEO_STORYBOARD_MODES.map(value => ({
-  value, label: value === 'cultivation' ? '修仙分镜' : '原有分镜',
-}))
-const storyboardAction = computed(() => {
-  const progress = currentProgress.value
-  const action = storyboardActionFor((progress?.storyboardMode ?? 'original') === storyboardMode.value ? progress : undefined)
-  return hasStoryboard.value && !Object.keys(action.body).length
-    ? { ...action, label: '重新生成分镜与提示词' } : action
 })
 const cards = computed({
   get: () => currentEpisode.value.cards,
@@ -1897,12 +1663,30 @@ const cards = computed({
     currentEpisode.value.cards = value
   },
 })
-const hasStoryboard = computed(() => hasScriptVideoStoryboard(currentEpisode.value))
 const assets = computed({
   get: () => currentProject.value.assets,
   set: (value: PreviewAsset[]) => {
     currentProject.value.assets = value
   },
+})
+const projectAssetPackage = computed(() => buildScriptVideoAssetPackage(assets.value))
+const projectAssetPackages = computed(() => scriptVideoVisibleAssetPackages(projectAssetPackage.value, assets.value))
+const episodeAssets = computed(() => scriptVideoAssetsForEpisode(assets.value, currentEpisode.value))
+const episodeAssetIds = computed(() => episodeAssets.value.map(asset => asset.id))
+const episodeAssetKind = ref<AssetTabKind>('all')
+const episodeAssetPackages = computed(() => scriptVideoVisibleAssetPackages(projectAssetPackage.value, episodeAssets.value))
+const episodeAssetTabs = computed(() => assetTabsFor(episodeAssetPackages.value))
+const visibleEpisodeAssetPackages = computed(() => {
+  const kind = episodeAssetKind.value
+  return kind === 'all' ? episodeAssetPackages.value : episodeAssetPackages.value.filter(subject => subject.kind === kind)
+})
+const expandedEpisodeAssetPackages = ref(new Set<string>())
+function toggleEpisodeAssetPackage(id: string) {
+  if (!expandedEpisodeAssetPackages.value.delete(id)) expandedEpisodeAssetPackages.value.add(id)
+}
+watch(episodeKey, () => {
+  episodeAssetKind.value = 'all'
+  expandedEpisodeAssetPackages.value.clear()
 })
 const selectedCardId = computed({
   get: () => currentEpisode.value.selectedCardId,
@@ -1923,20 +1707,7 @@ const busy = computed({
     currentEpisode.value.busy = value
   },
 })
-const outlineButtonDisabled = computed(
-  () => busy.value || !!currentTextRun.value || (assets.value.length > 0 && !script.value.trim()),
-)
-const combatEnabled = computed({
-  get: () => currentProject.value.settings?.combatEnabled !== false,
-  set: (value: boolean) => {
-    if (canEditSharedProject.value) {
-      currentProject.value.settings = { ...currentProject.value.settings, combatEnabled: value }
-    }
-  },
-})
-const exporting = ref(false),
-  importing = ref(false),
-  assetImporting = ref(false)
+const exporting = ref(false), assetImporting = ref(false)
 type ImportReport = {
   title: string
   summary: string
@@ -1944,53 +1715,9 @@ type ImportReport = {
   errors: string[]
 }
 const assetReports = ref<Record<string, ImportReport>>({})
-const episodeReports = ref<Record<string, ImportReport>>({})
 const assetImportReport = computed(
   () => assetReports.value[currentProject.value.id],
 )
-const episodeImportReport = computed(
-  () => episodeReports.value[currentProject.value.id],
-)
-type AssetExtractionJob = {
-  id: string
-  status: 'running' | 'completed' | 'failed' | 'interrupted'
-  completed: number
-  total: number
-  resumable?: boolean
-  stage?: { title: string; episodeNumber?: number }
-  added?: number
-  reused?: number
-  error?: string
-}
-type AssetExtractionPollState = 'checking' | 'ready' | 'unavailable' | 'missing'
-const assetScriptInput = ref<HTMLInputElement>()
-const assetScriptSources = shallowRef<ImportedEpisode[]>([])
-const assetScriptErrors = ref<string[]>([])
-const assetScriptSourceSize = computed(() => assetScriptSources.value.reduce((total, source) => total + source.script.length, 0))
-const readingAssetScripts = ref(false)
-const assetExtractionSubmissions = reactive(new Set<string>())
-const submittingAssetExtraction = computed(() => assetExtractionSubmissions.has(currentProject.value.id))
-const assetExtractionErrors = reactive(new Map<string, string>())
-const assetExtractionError = computed(() => assetExtractionErrors.get(currentProject.value.id))
-let assetScriptSession = 0
-let assetScriptProjectId = ''
-const assetExtractionJobs = reactive(new Map<string, AssetExtractionJob>())
-const assetExtractionPollStates = reactive(new Map<string, AssetExtractionPollState>())
-const assetExtractionApplied = new Map<string, string>()
-let requestAssetExtractionStatus: (() => void) | undefined
-const activeAssetExtraction = computed(() => assetExtractionJobs.get(currentProject.value.id))
-const assetExtractionFailedJob = computed(() => {
-  const job = activeAssetExtraction.value
-  return job?.status === 'failed' || job?.status === 'interrupted' ? job : undefined
-})
-const assetExtractionButtonLabel = computed(() => activeAssetExtraction.value?.status === 'running' ? '查看提取进度' :
-  assetExtractionFailedJob.value?.resumable ? '继续提取' : '一键提取资产')
-const assetExtractionBusy = computed(() => readingAssetScripts.value || submittingAssetExtraction.value || activeAssetExtraction.value?.status === 'running')
-const assetExtractionPollState = computed(() => assetExtractionPollStates.get(currentProject.value.id) ?? 'checking')
-const assetExtractionRestartJobId = ref('')
-const assetExtractionRestarting = computed(() => assetExtractionFailedJob.value?.id === assetExtractionRestartJobId.value)
-const assetExtractionSourceForm = computed(() => activeAssetExtraction.value?.status !== 'running' &&
-  (!assetExtractionFailedJob.value?.resumable || assetExtractionRestarting.value))
 const assetImageModelKey = ref('')
 const assetImageModels = shallowRef<(ProjectModelOption & { key: string })[]>([])
 const assetImageModelsLoading = ref(false)
@@ -1999,28 +1726,45 @@ const editingAssetImagePromptId = ref('')
 const assetImagePreview = ref<InstanceType<typeof AssetImagePreview>>()
 const selectedAssetImages = ref(new Set<string>())
 const assetImageSubmissions = reactive(new Set<string>())
+const assetImageProgress = useScriptVideoAssetImageProgress(currentProject, assetImageSubmissions)
 const batchAssetImageTargets = computed(() => assets.value.filter(asset => asset.imageStatus !== 'delivery_pending' && canGenerateAssetImage(asset) && (
   selectedAssetImages.value.size ? selectedAssetImages.value.has(asset.id) : !asset.image || asset.imageStatus === 'failed'
 )))
 const assetManageSearch = ref('')
 const assetManageKind = ref('all')
-const managedAssets = computed(() =>
-  assets.value.filter((asset) =>
-    (assetManageKind.value === 'all' || asset.kind === assetManageKind.value) &&
-    `${asset.name}\n${asset.sourcePath || ''}`
-      .toLowerCase()
-      .includes(assetManageSearch.value.toLowerCase()),
-  ),
-)
+type ManagedAssetPackage = (typeof projectAssetPackages.value)[number]
+function managedAssetPrimary(subject: ManagedAssetPackage) {
+  return subject.versions.find(version => version.label === '默认' || version.asset.name === subject.name) ?? subject.versions[0]!
+}
+const managedAssetPackages = computed(() => {
+  const query = assetManageSearch.value.trim().toLowerCase()
+  return projectAssetPackages.value.flatMap(subject => {
+    if (assetManageKind.value !== 'all' && subject.kind !== assetManageKind.value) return []
+    const primary = managedAssetPrimary(subject)
+    const versions = !query || subject.name.toLowerCase().includes(query) ? subject.versions
+      : subject.versions.filter(({ asset, label }) =>
+        `${asset.name}\n${asset.sourcePath || ''}\n${asset.versionLabel ?? label}`.toLowerCase().includes(query),
+      )
+    const children = versions.filter(version => version.assetId !== primary.assetId)
+    return versions.length ? [{ ...subject, versions, primary, children }] : []
+  })
+})
+const managedAssets = computed(() => managedAssetPackages.value.flatMap(({ primary, children }) =>
+  [primary.asset, ...children.map(version => version.asset)],
+))
+const managedAssetEditor = ref<HTMLDialogElement>()
+const managedAssetAddButton = ref<HTMLButtonElement>()
+const managedAssetChildName = ref<HTMLInputElement>()
+const managedAssetChildDraft = ref<{ projectId: string; parentId: string; name: string; versionLabel: string }>()
+let managedAssetReturnFocus: HTMLElement | undefined
+const editingManagedAsset = computed(() => {
+  if (!editingAssetId.value) return
+  const subject = projectAssetPackages.value.find(group => group.versions.some(version => version.assetId === editingAssetId.value))
+  const version = subject?.versions.find(item => item.assetId === editingAssetId.value)
+  if (subject && version) return { ...version, primary: managedAssetPrimary(subject).assetId === version.assetId }
+})
 const validation = ref<PreviewValidation>()
 const validationScope = ref('')
-const bindingSearch = ref('')
-const bindCharacterToEpisode = ref(false)
-const bindingAssets = computed(() =>
-  assets.value.filter((asset) =>
-    asset.kind !== 'audio' && asset.name.toLowerCase().includes(bindingSearch.value.toLowerCase()),
-  ),
-)
 const newProjectTitle = ref('')
 const stylePresets = shallowRef<readonly ScriptVideoStylePreset[]>(SCRIPT_VIDEO_STYLE_PRESETS)
 const newProjectStyle = ref<ScriptVideoStylePreset>(getScriptVideoStylePreset('cool')!)
@@ -2192,31 +1936,71 @@ watch(() => selectedCard.value?.id, () => { editorTab.value = 'prompt' }, { flus
 const totalDuration = computed(() =>
   Number(cards.value.reduce((sum, card) => sum + card.duration, 0).toFixed(1)),
 )
+const editingWarningEditor = ref<HTMLElement>()
+const segmentCheckEditor = ref<{ openSegmentChecks: () => Promise<void> }>()
 const editingWarnings = computed(() => {
   const written = cards.value.filter(card => card.shots?.length && card.prompt?.trim())
   if (!written.length) return []
+  const segmentNumbers = new Map(cards.value.map((card, index) => [card.id, index + 1]))
   return validatePreviewCards(written, assets.value, {
     ...deliveryOptions(currentProject.value, currentEpisode.value, videoPromptMode.value),
-    script: confirmedScript.value, production: currentEpisode.value.production,
+    script: confirmedScript.value, episodeNumber: currentEpisode.value.number, production: currentEpisode.value.production,
+    storyboardMode: currentEpisode.value.storyboardMode,
     scope: written.length === cards.value.length ? 'episode' : 'prefix',
-  }).warnings
+  }).warnings.map(issue => ({ ...issue, segmentNumber: issue.cardId ? segmentNumbers.get(issue.cardId) : undefined }))
 })
-const editingOutlineCardId = ref('')
-const outlineRows = computed(() => {
-  let elapsed = 0
-  return cards.value.map((card) => {
-    const start = scriptVideoTimecode(elapsed)
-    elapsed += card.duration
-    return {
-      card,
-      range: `${start}–${scriptVideoTimecode(elapsed)}`,
-      sections: splitScriptVideoOutlineSummary(card.summary),
+const segmentMaterialWarningCodes = new Set([
+  'ASSET_GAP', 'UNKNOWN_ASSET_ID', 'AMBIGUOUS_ASSET', 'UNBOUND_ASSET', 'UNKNOWN_ASSET',
+  'DUPLICATE_ASSET', 'SPEAKER_ASSET_KIND', 'ASSET_UNKNOWN', 'ASSET_DUPLICATE', 'ASSET_SPEAKER_KIND',
+  'ASSET_MENTION_UNKNOWN', 'ASSET_AMBIGUOUS', 'ASSET_UNBOUND',
+])
+function isSegmentMaterialWarning(code: string) {
+  return code.startsWith('ASSET_PLAN_') || segmentMaterialWarningCodes.has(code)
+}
+const storyboardAdviceGroups = computed(() => {
+  const groups = new Map<string | undefined, {
+    cardId?: string; segmentNumber?: number; warnings: typeof editingWarnings.value
+  }>()
+  for (const issue of editingWarnings.value) {
+    if (isSegmentMaterialWarning(issue.code)) continue
+    const cardId = issue.segmentNumber ? issue.cardId : undefined
+    let group = groups.get(cardId)
+    if (!group) {
+      group = { cardId, segmentNumber: issue.segmentNumber, warnings: [] }
+      groups.set(cardId, group)
     }
+    group.warnings.push(issue)
+  }
+  return [...groups.values()].sort((left, right) => (left.segmentNumber ?? 0) - (right.segmentNumber ?? 0))
+})
+const episodeMaterialChecks = computed(() => {
+  const advisoryIds = new Set(editingWarnings.value.filter(issue => isSegmentMaterialWarning(issue.code)).map(issue => issue.cardId))
+  const blockedIds = new Set(batchVideoAssetBindingCheck.value.cardIds)
+  return cards.value.flatMap((card, index) => {
+    const confirmAssets = blockedIds.has(card.id)
+    const advisoryAssets = advisoryIds.has(card.id)
+    const missingVoices = batchVideoVoicesByCard.value.get(card.id) ?? []
+    return confirmAssets || advisoryAssets || missingVoices.length
+      ? [{ cardId: card.id, number: index + 1, confirmAssets, advisoryAssets, missingVoices }]
+      : []
   })
 })
-watch([() => currentEpisode.value.id, stage], () => {
-  editingOutlineCardId.value = ''
-})
+async function openWarningCard(cardId?: string) {
+  if (!cardId || !cards.value.some(card => card.id === cardId)) return
+  selectedCardId.value = cardId
+  editorTab.value = 'shots'
+  await nextTick()
+  editingWarningEditor.value?.focus()
+}
+async function openSegmentCheck(cardId: string) {
+  if (!cards.value.some(card => card.id === cardId)) return
+  const episode = episodeKey.value
+  selectedCardId.value = cardId
+  editorTab.value = 'prompt'
+  await nextTick()
+  if (episodeKey.value === episode && selectedCardId.value === cardId)
+    await segmentCheckEditor.value?.openSegmentChecks()
+}
 const assetKinds = [
   { value: 'all', label: '全部' },
   { value: 'character', label: '角色' },
@@ -2224,23 +2008,30 @@ const assetKinds = [
   { value: 'prop', label: '道具' },
   { value: 'creature', label: '生物' },
   { value: 'audio', label: '音频' },
-]
+] as const
+type AssetTabKind = typeof assetKinds[number]['value']
 const assetKindOptions = assetKinds.filter(kind => kind.value !== 'all' && kind.value !== 'audio')
-const assetManageTabs = computed(() => assetKinds.map(kind => ({
-  ...kind,
-  count: kind.value === 'all' ? assets.value.length : assets.value.filter(asset => asset.kind === kind.value).length,
-})))
-function onAssetManageTabKeydown(event: KeyboardEvent, index: number) {
+function assetTabsFor(list: readonly { kind: string }[]) {
+  return assetKinds.map(kind => ({
+    ...kind,
+    count: kind.value === 'all' ? list.length : list.filter(asset => asset.kind === kind.value).length,
+  }))
+}
+const assetManageTabs = computed(() => assetTabsFor(projectAssetPackages.value))
+function onAssetTabKeydown(event: KeyboardEvent, index: number, select: (kind: AssetTabKind) => void) {
   const lastIndex = assetKinds.length - 1
   const nextIndex = event.key === 'ArrowRight' ? (index + 1) % assetKinds.length
     : event.key === 'ArrowLeft' ? (index + lastIndex) % assetKinds.length
       : event.key === 'Home' ? 0 : event.key === 'End' ? lastIndex : -1
   if (nextIndex < 0) return
   event.preventDefault()
-  assetManageKind.value = assetKinds[nextIndex]!.value
+  select(assetKinds[nextIndex]!.value)
   const tab = event.currentTarget as HTMLButtonElement
   const nextTab = tab.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]
   nextTab?.focus()
+}
+function onAssetManageTabKeydown(event: KeyboardEvent, index: number) {
+  onAssetTabKeydown(event, index, kind => { assetManageKind.value = kind })
 }
 const kindLabel = (kind: string) =>
   ({ character: '角色', scene: '背景', prop: '道具', creature: '生物', audio: '音频' })[
@@ -2259,67 +2050,100 @@ const statusLabel = (status: string) =>
   })[status] || '待生成'
 const dialog = ref<
     | 'script'
+    | 'codex-import'
     | 'assets'
-    | 'asset-extract'
-    | 'skills'
     | 'project'
     | 'style'
     | 'video-retry'
     | 'video-export'
     | 'project-video-export'
     | 'segment-delete'
-    | 'prompt-preview'
     | 'validation'
     | 'ai-error'
-    | 'review'
-    | 'bindings'
     | null
   >(null),
-  editingAssetId = ref(''),
-  configTab = ref('skills')
-watch(dialog, value => { if (value === 'assets') { wakeVoicePoll?.(); void loadVoiceGenerationOptions() } })
+  editingAssetId = ref('')
+watch([dialog, () => editingManagedAsset.value?.assetId], async ([open, id]) => {
+  if (open !== 'assets') return
+  await nextTick()
+  const editor = managedAssetEditor.value
+  if (dialog.value !== open || !editor?.isConnected || editingManagedAsset.value?.assetId !== id) return
+  if (!id) {
+    if (editor.open) editor.close()
+    return
+  }
+  if (!editor.open) editor.showModal()
+  editor.querySelector<HTMLElement>('.vp-asset-edit-fields input')?.focus()
+})
+watch(selectedProjectId, () => { editingAssetId.value = ''; managedAssetChildDraft.value = undefined; managedAssetReturnFocus = undefined })
+watch(dialog, value => {
+  if (value === 'assets') { wakeVoicePoll?.(); void loadVoiceGenerationOptions() }
+  else { editingAssetId.value = ''; managedAssetChildDraft.value = undefined; managedAssetReturnFocus = undefined }
+})
 const dialogTitle = computed(
   () =>
     ({
       script: '已确认剧本原文',
+      'codex-import': '导入 Codex 制作包',
       project: '新建剧本转视频项目',
       style: '项目统一风格',
       'video-retry': '重新生成视频',
       'video-export': '一键导出',
       'project-video-export': '导出全部视频',
       'segment-delete': '删除片段',
-      'prompt-preview': '最终视频提示词',
       assets: '管理本次资产',
-      'asset-extract': '一键提取资产',
-      skills: 'Agent 与 Skills',
       validation: '分镜需要调整',
       'ai-error': 'AI 编排错误详情',
-      review: '整集 AI 复核',
-      bindings: '选择片段资产与人物造型',
     })[dialog.value || ''] || '',
 )
 const modalClose = ref<HTMLButtonElement | null>(null)
-let promptReturnFocus: HTMLElement | null = null
-let projectExportTrigger: HTMLElement | null = null
-let assetExtractionTrigger: HTMLElement | null = null
-function openProjectVideoExport(event: MouseEvent) {
-  projectExportTrigger = event.currentTarget as HTMLElement
+let codexImportTrigger: HTMLElement | null = null
+const codexImportCommitting = ref(false)
+function openCodexImport(event: MouseEvent, returnFocus?: HTMLElement | null) {
+  codexImportTrigger = returnFocus ?? (event.currentTarget as HTMLElement | null)
+  workspaceActionsOpen.value = false
+  dialog.value = 'codex-import'
+}
+function closeWorkspaceDialog() {
+  if (!codexImportCommitting.value) dialog.value = null
+}
+async function flushCodexImportEdits(targetProjectId?: string) {
+  if (targetProjectId) await saveProjectNow(targetProjectId)
+}
+async function showCodexImport(projectId: string, episodeIds: string[]) {
+  const current = projectId === selectedProjectId.value ? selectedEpisodeId.value : undefined
+  const episodeId = current && (!episodeIds.length || episodeIds.includes(current)) ? current : episodeIds[0]
+  await refreshProject(projectId, episodeId)
+  if (!alive) return
+  if (projectId !== selectedProjectId.value) {
+    await persistBeforeNavigation()
+    episodeLock.leave()
+    showProject(projectId, true)
+  }
+  if (episodeId) {
+    if (episodeId !== selectedEpisodeId.value) {
+      await selectEpisode(episodeId, undefined, true)
+      if (episodeId !== selectedEpisodeId.value)
+        throw new Error(episodeAccessNotice.value || '暂时无法进入该分集，请重新打开。')
+    }
+    restoredStage.value = undefined
+  }
+  dialog.value = null
+}
+function openProjectVideoExport() {
+  workspaceActionsOpen.value = false
   dialog.value = 'project-video-export'
 }
-const focusTrappedDialogs = ['prompt-preview', 'video-export', 'segment-delete', 'project-video-export', 'asset-extract']
+const focusTrappedDialogs = ['video-export', 'segment-delete', 'project-video-export', 'codex-import']
 watch(dialog, async (next, previous) => {
   if (next && focusTrappedDialogs.includes(next)) {
     await nextTick()
     modalClose.value?.focus()
-  } else if (previous === 'prompt-preview' && !next) {
-    promptReturnFocus?.focus()
-    promptReturnFocus = null
   } else if (previous === 'project-video-export' && !next) {
-    projectExportTrigger?.focus()
-    projectExportTrigger = null
-  } else if (previous === 'asset-extract') {
-    if (!next) assetExtractionTrigger?.focus()
-    assetExtractionTrigger = null
+    workspaceActionsTrigger.value?.focus()
+  } else if (previous === 'codex-import') {
+    if (!next) codexImportTrigger?.focus()
+    codexImportTrigger = null
   }
 })
 function keepDialogFocus(event: KeyboardEvent) {
@@ -2336,12 +2160,6 @@ function keepDialogFocus(event: KeyboardEvent) {
     first?.focus()
   }
 }
-const defaultAgentPrompt =
-  '你是剧本转视频编排 Agent。读取本集剧本与资产，先出大纲，确认后写正式分镜与视频提示词。把主干剧情优先排进 120 秒以内，通常安排 4 段，非尾段精确 30 秒，尾段按剧情收束。保持已确认事件的顺序、人物关系和结果，删减次要动作、走位和重复反应，把能并行的画面放在原对白、心声或画外音进行时。按自然语速逐字保留原台词。某一段拥挤时用相邻段余量，在自然停顿处跨段承接。全篇仍说不完时自动延长，只增加必要时间。模型自行决定时长和分段，保留用户的资产选择与跨段动作、声音衔接。原文中的预计时长不参与估算。按本段出镜资产写 @ 引用，按实际剧情读取题材资料。'
-const agentPrompt = ref(defaultAgentPrompt),
-  lockDialogue = ref(true),
-  requireOutline = ref(true),
-  keepContinuity = ref(true)
 const videoSelectionPending = ref(false)
 const videoModel = computed({
   get: () => currentEpisode.value.modelKey || '',
@@ -2418,6 +2236,10 @@ const videoResolutionHint = computed(() => {
   }
   return `出片使用 ${inheritedVideoResolution.value}。`
 })
+const videoSettingsSummary = computed(() => [
+  currentEpisode.value.modelLabel || currentEpisode.value.modelName || '选择视频模型',
+  videoResolution.value || inheritedVideoResolution.value,
+].filter(Boolean).join(' · '))
 const videoDuration = computed<number | string>({
   get: () => selectedCard.value ? (currentEpisode.value.videoDurations?.[selectedCard.value.id] ?? '') : '',
   set: (value) => {
@@ -2437,8 +2259,9 @@ const videoDurationOptions = computed(() => {
   const episode = currentEpisode.value
   const min = Math.max(1, Math.ceil(episode.modelMinDuration ?? 1))
   const max = Math.min(30, Math.floor(episode.modelMaxDuration))
+  const storyboardDuration = scriptVideoModelDuration(selectedCard.value?.duration ?? 0, episode.modelWholeSeconds)
   const options: { value: number | string; label: string; disabled?: boolean }[] = [
-    { value: '', label: `跟随分镜（${selectedCard.value?.duration ?? 0} 秒）` },
+    { value: '', label: `跟随分镜（${storyboardDuration} 秒）` },
   ]
   const selected = videoDuration.value
   if (typeof selected === 'number' && (selected < min || selected > max)) {
@@ -2453,12 +2276,11 @@ const videoDurationHint = computed(() => {
   const card = selectedCard.value
   if (!card) return ''
   if (selectedVideoDurationIssue.value) return selectedVideoDurationIssue.value
-  return typeof videoDuration.value === 'number'
-    ? `分镜 ${card.duration} 秒 · ${card.shots.length} 个镜头`
-    : '可单独设置当前片段的出片时长'
+  if (typeof videoDuration.value === 'number') return `分镜 ${card.duration} 秒 · ${card.shots.length} 个镜头`
+  const duration = scriptVideoModelDuration(card.duration, currentEpisode.value.modelWholeSeconds)
+  return duration === card.duration ? '可单独设置当前片段的出片时长' : `分镜 ${card.duration} 秒，提交模型时按 ${duration} 秒生成。`
 })
-const scriptInput = ref<HTMLInputElement>(),
-  assetInput = ref<HTMLInputElement>(),
+const assetInput = ref<HTMLInputElement>(),
   assetFolderInput = ref<HTMLInputElement>(),
   assetZipInput = ref<HTMLInputElement>()
 const running = computed(() =>
@@ -2476,39 +2298,33 @@ const saveTimers = new Map<string, ReturnType<typeof setTimeout>>()
 const saveQueues = new Map<string, Promise<void>>()
 const locallySaved = ref(new Set<string>())
 const pendingEdits = ref(new Set<string>())
+const workspaceStatus = computed(() =>
+  loadError.value || currentSaveError.value || currentTextStatus.value ||
+  [currentAIError.value && summarizeAIError(currentAIError.value), currentProgressText.value].filter(Boolean).join(' ') ||
+  (savingProjects.value.has(currentProject.value.id) ? '正在同步…'
+    : pendingEdits.value.has(currentProject.value.id)
+      ? (locallySaved.value.has(currentProject.value.id) ? '已保存到本机，等待同步' : '正在保存本机草稿…')
+      : occupiedEpisodeIds.value.includes(selectedEpisodeId.value) ? '其他页面也在编辑本集' : '项目已同步'),
+)
+const noticeMotionKey = computed(() => {
+  const run = currentTextRun.value
+  if (!run || run.cancelRequested || loadError.value || currentSaveError.value) return ''
+  const progress = aiProgress.value[episodeKey.value]
+  const phase = run.action === 'storyboard' && progress?.jobId === run.jobId ? progress?.progress.phase : undefined
+  return `${episodeKey.value}:${run.action}:${phase ?? 'starting'}`
+})
+watch([episodeKey, selectedCardId], () => {
+  if (referenceScroller.value) referenceScroller.value.scrollTop = 0
+}, { flush: 'post' })
 const serverSnapshots = new Map<string, PreviewProject>()
 const episodeLock = useScriptVideoEpisodeLock()
 const occupiedEpisodeIds = computed(() => Object.keys(episodeLock.occupied.value))
 const episodeOpen = computed(() => !selectingEpisode.value && !!selectedEpisodeId.value &&
   currentEpisode.value._loaded !== false && currentEpisode.value !== placeholderEpisode)
-const episodeNavigationBusy = computed(() => selectingEpisode.value || importing.value ||
+const episodeNavigationBusy = computed(() => selectingEpisode.value || codexImportCommitting.value ||
   assetImporting.value || savingStyle.value || voiceEdits.value.size > 0 || !!deletingProjectId.value ||
-  !!currentTextRun.value?.cancelRequested)
+  !!deletingEpisodeId.value || !!currentTextRun.value?.cancelRequested)
 const canEditSharedProject = computed(() => episodeOpen.value)
-const textOptions = ref<
-  {
-    key: string
-    model: string
-    provider: string
-    configId: number
-    configName: string
-    isGlobalDefault: boolean
-  }[]
->([])
-const textDefaultLabel = computed(() => {
-  const option = textOptions.value.find(item => item.isGlobalDefault)
-  return option ? `全局默认 · ${option.model} · ${option.configName}` : '全局默认（未配置）'
-})
-const textSelection = computed({
-  get: () => currentProject.value.settings?.textSelection || '',
-  set: (value: string) => {
-    if (!canEditSharedProject.value) return
-    currentProject.value.settings = {
-      ...currentProject.value.settings,
-      textSelection: value,
-    }
-  },
-})
 type EpisodeSummary = Pick<PreviewEpisode, 'id' | 'number' | 'title' | 'stage' | 'confirmed' | 'outlineConfirmed' | 'progressOverride'> &
   { progress?: PreviewEpisode['progress']; revision?: number }
 type ProjectSummary = Omit<PreviewProject, 'assets' | 'episodes'> & { assets?: PreviewAsset[]; episodes: EpisodeSummary[] }
@@ -2717,16 +2533,6 @@ async function persistBeforeNavigation(id = currentProject.value.id) {
   void saveProjectNow(id).catch(() => {})
 }
 
-function textRequestOptions(project = currentProject.value) {
-  const key = project.settings?.textSelection || ''
-  const selected = key ? textOptions.value.find(item => item.key === key) : textOptions.value.find(item => item.isGlobalDefault)
-  return {
-    configId: selected?.configId,
-    model: selected?.model,
-    systemPrompt: project.settings?.systemPrompt || defaultAgentPrompt,
-    combatEnabled: project.settings?.combatEnabled !== false,
-  }
-}
 const revisionRequester = computed(() => {
   const projectId = currentProject.value.id,
     episodeId = currentEpisode.value.id
@@ -2735,9 +2541,8 @@ const revisionRequester = computed(() => {
     if (!owner || !episodeLock.owns(projectId, episodeId)) throw new Error('请重新进入分集后再试')
     const run = beginTextRun(projectId, episodeId, 'revisions', card.id)
     if (!run) throw new Error('本集已有编排任务，请稍后重试')
-    const options = textRequestOptions(owner)
     try {
-      const completed = await submitTextRun(run, { ...options, cardId: card.id, instruction, sourcePrompt: card.prompt })
+      const completed = await submitTextRun(run, { cardId: card.id, instruction, sourcePrompt: card.prompt })
       return completed.result as ScriptVideoRevisionCandidate
     } finally {
       finishTextRun(run)
@@ -2855,7 +2660,6 @@ onMounted(async () => {
     } else {
       await enterFirstEpisode()
     }
-    agentPrompt.value = currentProject.value.settings?.systemPrompt || defaultAgentPrompt
     if (canSend && !directory.error) for (const id of pendingEdits.value) void saveProjectNow(id).catch(() => {})
   } catch (error) {
     syncing.value = false
@@ -2866,38 +2670,7 @@ onMounted(async () => {
     restoringView = false
     if (alive && episodeOpen.value) keepViewPosition()
   }
-  void loadTextModelOptions()
 })
-let textOptionsVersion = 0
-async function loadTextModelOptions() {
-  const version = ++textOptionsVersion
-  try {
-    const configs = await aiConfigAPI.list('text')
-    if (!alive || version !== textOptionsVersion) return
-    textOptions.value = (Array.isArray(configs) ? configs : [])
-      .filter((row: any) => row.is_active)
-      .flatMap((row: any) => {
-        let models: any = row.model
-        try {
-          models = JSON.parse(models)
-        } catch {}
-        return (Array.isArray(models) ? models : [models])
-          .filter((model: any) => typeof model === 'string' && model)
-          .map((model: string) => ({
-            key: `${row.id}:${model}`,
-            model,
-            provider: row.provider,
-            configId: Number(row.id),
-            configName: row.name || row.provider,
-            isGlobalDefault: row.global_default_model === model,
-          }))
-      })
-      .sort((a, b) => Number(b.isGlobalDefault) - Number(a.isGlobalDefault))
-  } catch (error) {
-    if (alive && version === textOptionsVersion) { textOptions.value = []; toast.error('文字模型配置读取失败，请检查设置') }
-  }
-}
-watch(voiceSettingsRevision, () => { void loadTextModelOptions() })
 function coverAsset(card: PreviewCard) {
   return (
     assets.value.find(
@@ -2909,7 +2682,6 @@ function updateCard(card: PreviewCard, targetEpisode?: PreviewEpisode) {
   const episode = targetEpisode ?? currentEpisode.value
   const index = episode.cards.findIndex((c) => c.id === card.id)
   if (index < 0) return
-  if (!targetEpisode && stage.value === 'outline') episode.outlineConfirmed = false
   const { referenceFrameSettings: _snapshotSettings, ...content } = card
   const settings = episode.cards[index].referenceFrameSettings
   episode.cards[index] = {
@@ -2919,101 +2691,15 @@ function updateCard(card: PreviewCard, targetEpisode?: PreviewEpisode) {
     version: episode.cards[index].version + 1,
   }
 }
-function openBindingDialog(cardId: string) {
-  selectedCardId.value = cardId
-  bindingSearch.value = ''
-  bindCharacterToEpisode.value = false
-  dialog.value = 'bindings'
-}
-function characterSummaryMatcher(characters: PreviewAsset[], keyFor: (asset: PreviewAsset) => string) {
-  const aliases = new Map<string, string | null>()
-  for (const asset of characters) {
-    const base = scriptVideoCharacterBase(asset)
-    if (!base) continue
-    const key = keyFor(asset)
-    const names = [scriptVideoCharacterName(asset), '@' + asset.name]
-    if (isScriptVideoChibiAppearance(asset)) names.push('Q版' + base, 'Q版小' + base, '3DQ版' + base, '3DQ版小' + base)
-    else names.push(base)
-    // 剧本通常用群体所在目录的完整称谓，如“阿勒图雅亲卫”。
-    if (base.endsWith('/群体')) names.push(base.slice(0, -'/群体'.length))
-    for (const name of names.filter(Boolean)) {
-      const previous = aliases.get(name)
-      aliases.set(name, previous === undefined || previous === key ? key : null)
-    }
-  }
-  const pattern = [...aliases.keys()]
-    .sort((left, right) => right.length - left.length)
-    .map(name => name.replace(/[.*+?^{}$()|[\]\\]/g, '\\$&'))
-    .join('|')
-  const matcher = pattern ? new RegExp(pattern, 'gu') : undefined
-  return (text: string) => new Set(
-    (matcher ? text.match(matcher) || [] : [])
-      .map(name => aliases.get(name))
-      .filter((name): name is string => Boolean(name)),
-  )
-}
-function chooseBinding(asset: PreviewAsset) {
-  const card = selectedCard.value
-  if (!card) return
-  const remove = card.assetIds.includes(asset.id)
-  const base = asset.kind === 'character' ? scriptVideoCharacterBase(asset) : ''
-  const characters = assets.value.filter(item => item.kind === 'character')
-  const keyFor = (item: PreviewAsset) => scriptVideoCharacterBase(item) + (isScriptVideoChibiAppearance(item) ? '/Q版' : '/真人')
-  const presentation = base ? keyFor(asset) : ''
-  const sameAppearance = characters.filter(item => presentation && keyFor(item) === presentation)
-  const sameAppearanceIds = new Set(sameAppearance.map(item => item.id))
-  const sameAppearanceNames = new Set(sameAppearance.map(item => item.name))
-  const mentionedAppearances = characterSummaryMatcher(characters, keyFor)
-  cards.value = cards.value.map((item) => {
-    if (item.id !== card.id) {
-      if (!base || !bindCharacterToEpisode.value) return item
-      if (item.assetBindingRequirements?.length) return item
-      if (remove && !item.assetIds.includes(asset.id)) return item
-      if (!remove && (item.assetIds.some(id => id !== asset.id && sameAppearanceIds.has(id)) ||
-        item.summary.split('\n').some(line => line.startsWith('【待确认造型') && mentionedAppearances(line).has(presentation)))) return item
-      if (!item.assetIds.some(id => sameAppearanceIds.has(id)) && !mentionedAppearances(item.summary).has(presentation)) return item
-    }
-    const ids = item.assetIds.filter(id => remove ? id !== asset.id : !sameAppearanceIds.has(id))
-    if (!remove) {
-      const replaced = item.assetIds.findIndex(id => sameAppearanceIds.has(id))
-      ids.splice(replaced < 0 ? ids.length : replaced, 0, asset.id)
-    }
-    let summary = item.summary
-    if (base) {
-      const lines = summary.split('\n').filter(line => {
-        if (line.startsWith('【已确认人物造型】')) {
-          const name = /绑定 @(.+?)。?$/u.exec(line)?.[1]
-          return !name || !sameAppearanceNames.has(name)
-        }
-        if (!remove && line.startsWith('【待确认造型')) {
-          const pending = mentionedAppearances(line)
-          return pending.size !== 1 || !pending.has(presentation)
-        }
-        return true
-      })
-      summary = lines.join('\n')
-      if (!remove) summary += (summary && !summary.endsWith('\n') ? '\n' : '') + `【已确认人物造型】${base} 绑定 @${asset.name}。`
-    }
-    return {
-      ...item,
-      assetIds: ids,
-      manualAssetIds: [...new Set([...(item.manualAssetIds ?? []).filter(id => ids.includes(id)), ...(!remove ? [asset.id] : [])])],
-      summary,
-      version: item.version + 1,
-      status: 'draft' as const,
-    }
-  })
-  currentEpisode.value.outlineConfirmed = false
-}
 function summarizeAIError(message: string) {
   const text = message.trim()
   if (/请确定[^\n：:]+的造型[：:]/u.test(text)) return '上次 AI 编排要求确认人物造型。'
   if (/台词无法在\s*\d+\s*秒内按自然语速完整说完/u.test(text) && /请确认处理方式/u.test(text)) {
-    return '上次分镜因台词超时暂停。再次生成时会自动调整分段。'
+    return '上次分镜因台词超时暂停。'
   }
   if (/(?:原稿预计|原文预计|预计时长)\s*[：:]?\s*\d+(?:\.\d+)?\s*秒/u.test(text) &&
       /请确认取舍[：:]\s*(?:[AＡ][.．、]\s*)?(?:按|采用|压到)\s*(?:约)?\s*\d+\s*秒/u.test(text)) {
-    return '上次编排因时长确认暂停，可重新生成。'
+    return '上次编排因时长确认暂停。'
   }
   const parts = text.split(/[；\n]/u).map(part => part.trim()).filter(Boolean)
   const reason = parts.length > 1 && parts[0].length < 20 && /失败|不完整|未完成|未通过/u.test(parts[0])
@@ -3024,19 +2710,21 @@ function summarizeAIError(message: string) {
 function storyboardProgressText(state?: AIProgress) {
   if (!state) return ''
   const { phase, completed, total, batchSize } = state.progress
+  if (state.status === 'completed' || state.status === 'canceled' || state.code === 'STALE' || state.code === 'STORYBOARD_SKILL_CHANGED') return ''
+  if (phase === 'extracting') return state.status === 'failed' ? '' : '正在提取本集资产…'
+  if (phase === 'planning') return state.status === 'failed' ? '' : '正在规划本集分镜与素材…'
   const repairAttempts = batchSize
     ? state.progress.segmentRepairAttempts ?? state.progress.repairAttempts ?? 0
     : state.progress.repairAttempts ?? 0
   if (state.status === 'failed') {
     if (state.code === 'STORYBOARD_REPAIRS_EXHAUSTED') return batchSize === 1
-      ? `当前段自动修复已达 3 次，已保存 ${completed}/${total} 段。点击继续可重试当前段。`
+      ? `当前段自动修复已达 3 次，已保存 ${completed}/${total} 段。`
       : '自动修复已达 3 次，任务已停止。请查看错误详情。'
-    if (state.code === 'STALE') return ''
     if (phase === 'repairing') return `本轮修复已中断，已用 ${repairAttempts}/3 次。草稿已保存。`
     if (!completed) return ''
-    return `已保存 ${completed}/${total} 段。点击继续可使用本次草稿。`
+    return `已保存 ${completed}/${total} 段草稿。`
   }
-  if (state.status === 'completed' || state.status === 'canceled' || !total) return ''
+  if (!total) return ''
   if (phase === 'repairing') return `正在${batchSize === 1 ? '修复当前段' : '自动修复'}（第 ${repairAttempts}/3 次），整集共 ${total} 段`
   if (phase === 'validating' && batchSize && completed + batchSize < total)
     return `正在校验当前批次，已保存 ${completed}/${total} 段`
@@ -3044,30 +2732,13 @@ function storyboardProgressText(state?: AIProgress) {
   if (completed === total) return `${total} 段已生成，等待整集校验…`
   return `正在${batchSize ? '分批' : '整集'}生成，已保存 ${completed}/${total} 段`
 }
-function storyboardActionFor(state?: AIProgress) {
-  if (state?.status === 'failed' && state.code !== 'STALE') {
-    if (state.code === 'STORYBOARD_REPAIRS_EXHAUSTED') {
-      if (state.progress.batchSize === 1 && state.jobId) {
-        return { label: '继续当前段', body: { resumeFromJobId: state.jobId, retryCurrentSegment: true } }
-      }
-      return { label: '重新生成整集', body: { restartAfterRepairs: true } }
-    }
-    if (state.jobId && (state.progress.completed || state.progress.repairAttempts || state.progress.segmentRepairAttempts)) {
-      const partial = state.progress.phase === 'generating' && state.progress.completed < state.progress.total
-      return { label: partial ? '续写剩余片段' : '继续处理已保存的分镜', body: { resumeFromJobId: state.jobId } }
-    }
-  }
-  return { label: '确认大纲，生成分镜与提示词', body: {} }
-}
-function showProject(id: string) {
+function showProject(id: string, keepDialog = false) {
   selectedEpisodeId.value = ''
   selectedProjectId.value = id
   restoredStage.value = undefined
   editorTab.value = 'prompt'
-  agentPrompt.value =
-    currentProject.value.settings?.systemPrompt || defaultAgentPrompt
   episodeAccessNotice.value = ''
-  dialog.value = null
+  if (!keepDialog) dialog.value = null
 }
 async function selectProject(id: string) {
   if (episodeNavigationBusy.value ||
@@ -3082,7 +2753,6 @@ async function selectProject(id: string) {
     episodeLock.leave()
     showProject(id)
     await refreshProject(id)
-    agentPrompt.value = currentProject.value.settings?.systemPrompt || defaultAgentPrompt
   } catch (error: any) {
     toast.error(error.message)
     return
@@ -3098,6 +2768,62 @@ async function enterFirstEpisode() {
     undefined,
   )
   if (alive && first) await selectEpisode(first.id)
+}
+async function requestEpisodeDeletion(id: string) {
+  const confirmation = episodeDeleteDialog.value
+  const project = currentProject.value
+  const episode = project.episodes.find(item => item.id === id)
+  if (!confirmation || confirmation.open || episodeNavigationBusy.value || !episode) return
+  if (occupiedEpisodeIds.value.includes(id)) {
+    toast.info('另一个页面正在编辑本集，请退出该页面后再删除')
+    return
+  }
+  pendingEpisodeDeletion.value = { projectId: project.id, id, label: `第${episode.number}集 · ${episode.title}` }
+  episodeDeleteError.value = ''
+  await nextTick()
+  if (confirmation.isConnected && !confirmation.open) confirmation.showModal()
+}
+async function confirmEpisodeDeletion() {
+  const pending = pendingEpisodeDeletion.value
+  const project = currentProject.value
+  if (!pending || pending.projectId !== project.id || episodeNavigationBusy.value) return
+  deletingEpisodeId.value = pending.id
+  episodeDeleteError.value = ''
+  let nextEpisodeId: string | undefined
+  try {
+    await saveProjectNow(project.id)
+    if (!alive) return
+    if (!canSend || !navigator.onLine) throw new Error('请恢复连接后再删除分集')
+    const state = writer(project.id)
+    const sequence = ++state.sequence
+    const saved = await scriptVideoRequest<SavedChanges>(`/projects/${encodeURIComponent(project.id)}/changes`, 'PATCH', {
+      clientId: `${state.clientId}-episode-delete`, sequence, expectedUser: draftAccount,
+      changes: [{ target: 'episode', id: pending.id, remove: true }],
+    }, AbortSignal.timeout(20_000))
+    if (!alive) return
+    if (saved.sequence !== sequence || saved.project.episodes.some(item => item.id === pending.id)) {
+      throw new Error('尚未收到分集删除确认，请重试')
+    }
+    const index = project.episodes.findIndex(item => item.id === pending.id)
+    const latest = serverSnapshots.get(project.id)
+    const updated = materialize(saved.project, saved.episodes, latest)
+    if (!updated.episodes.some(item => item.id === pending.id)) {
+      project.episodes = project.episodes.filter(item => item.id !== pending.id)
+    }
+    acceptProject(updated)
+    if (selectedEpisodeId.value === pending.id && !project.episodes.some(item => item.id === pending.id)) {
+      episodeLock.leave()
+      showProject(project.id)
+      nextEpisodeId = (project.episodes[index] || project.episodes.at(-1))?.id
+    }
+    episodeDeleteDialog.value?.close()
+    toast.success(`已删除「${pending.label}」`)
+  } catch (error) {
+    episodeDeleteError.value = error instanceof Error ? error.message : '分集删除失败，请重试'
+  } finally {
+    deletingEpisodeId.value = ''
+  }
+  if (nextEpisodeId && alive && selectedProjectId.value === project.id) await selectEpisode(nextEpisodeId)
 }
 async function deleteProject(projectId: string) {
   if (episodeNavigationBusy.value) return
@@ -3138,7 +2864,6 @@ async function deleteProject(projectId: string) {
       showProject(next?.id || '')
       if (next) {
         await refreshProject(next.id).catch(() => toast.error('下一项目的目录读取失败，请重新选择项目'))
-        agentPrompt.value = currentProject.value.settings?.systemPrompt || defaultAgentPrompt
       }
     }
     toast.success(`已删除《${project.title}》`)
@@ -3165,12 +2890,10 @@ async function selectEpisode(id: string, position?: ScriptVideoViewPosition, alr
     } else if (!alreadyFetched && navigator.onLine && serverSnapshots.get(projectId)?.episodes.some(ep => ep.id === id)) {
       void refreshProject(projectId, id, requestController.signal, !sharedLoaded.has(projectId)).catch(() => {})
     }
+    if (!alive || selectedProjectId.value !== projectId || !localProject(projectId)?.episodes.some(ep => ep.id === id)) return
     selectedEpisodeId.value = id
     episodeLock.enter(projectId, id)
-    restoredStage.value = restoreScriptVideoStage(position?.stage, {
-      confirmed: currentEpisode.value.confirmed, outlineConfirmed: currentEpisode.value.outlineConfirmed,
-      cardCount: cards.value.length, hasStoryboard: hasStoryboard.value,
-    })
+    restoredStage.value = restoreScriptVideoStage(position?.stage, { hasStoryboard: hasStoryboard.value })
     const cardId = position?.cardId
     if (cardId && cards.value.some(card => card.id === cardId)) {
       selectedCardId.value = cardId
@@ -3204,170 +2927,42 @@ async function leaveEpisode() {
   }
 }
 function navigateStage(next: Stage) {
-  if (
-    next !== 'materials' &&
-    (!currentEpisode.value.confirmed || !cards.value.length)
-  ) {
-    stage.value = 'materials'
-    toast.info('请先确认本集剧本并生成分段大纲')
-    return
-  }
-  if (next === 'production' && !currentEpisode.value.outlineConfirmed) {
-    stage.value = 'outline'
-    toast.info('请先确认本集分段大纲')
-    return
-  }
   if (next === 'production' && !hasStoryboard.value) {
-    stage.value = 'outline'
-    toast.info('整集分镜生成并通过校验后即可进入视频制作')
+    stage.value = 'materials'
+    if (!currentTextRun.value) toast.info('请先导入本集的 Codex 分镜包')
     return
   }
   stage.value = next
 }
 function editAsset(id: string) {
+  managedAssetChildDraft.value = undefined
   editingAssetId.value = id
   assetManageSearch.value = ''
   assetManageKind.value = assets.value.find(asset => asset.id === id)?.kind || 'all'
   dialog.value = 'assets'
 }
+function selectManagedAsset(id: string, event: MouseEvent) {
+  managedAssetChildDraft.value = undefined
+  managedAssetReturnFocus = event.currentTarget as HTMLElement
+  editingAssetId.value = id
+}
+function onManagedAssetEditorClose() {
+  if (managedAssetEditor.value?.open) return
+  managedAssetChildDraft.value = undefined
+  editingAssetId.value = ''
+  if (managedAssetReturnFocus?.isConnected) managedAssetReturnFocus.focus()
+  managedAssetReturnFocus = undefined
+}
+function onManagedAssetEditorCancel(event: Event) {
+  if (!managedAssetChildDraft.value) return
+  event.preventDefault()
+  event.stopPropagation()
+  cancelManagedAssetChild()
+}
 function requireSharedProjectEdit() {
   if (canEditSharedProject.value) return true
   toast.info('请先进入分集。')
   return false
-}
-function openAssetExtraction(event: MouseEvent) {
-  if (!requireSharedProjectEdit()) return
-  assetExtractionTrigger = event.currentTarget as HTMLElement
-  if (assetScriptProjectId !== currentProject.value.id) {
-    assetScriptProjectId = currentProject.value.id
-    assetScriptSession++
-    readingAssetScripts.value = false
-    clearAssetScripts()
-  }
-  assetExtractionRestartJobId.value = ''
-  dialog.value = 'asset-extract'
-  requestAssetExtractionStatus?.()
-}
-function clearAssetScripts() {
-  assetScriptSources.value = []
-  assetScriptErrors.value = []
-}
-async function chooseAssetScripts(event: Event) {
-  const input = event.target as HTMLInputElement
-  const files = Array.from(input.files ?? [])
-  input.value = ''
-  await readAssetScripts(files)
-}
-function dropAssetScripts(event: DragEvent) {
-  void readAssetScripts(Array.from(event.dataTransfer?.files ?? []))
-}
-async function readAssetScripts(selectedFiles: File[]) {
-  if (assetExtractionBusy.value || !selectedFiles.length) return
-  const session = assetScriptSession
-  const projectId = currentProject.value.id
-  readingAssetScripts.value = true
-  const imported = [...assetScriptSources.value]
-  const errors: string[] = []
-  try {
-    for (const source of selectedFiles) {
-      let files = [source]
-      if (/\.zip$/iu.test(source.name)) {
-        try {
-          const unpacked = await readScriptVideoZip(source)
-          files = unpacked.files.filter(file => /\.(?:txt|md|markdown)$/iu.test(file.name))
-          errors.push(...unpacked.errors)
-          if (!files.length && !unpacked.errors.length) errors.push(`${source.name} 没有可读取的剧本文件`)
-        } catch (error) {
-          errors.push(`${source.name}（${error instanceof Error ? error.message : '读取失败'}）`)
-          continue
-        }
-      }
-      for (const file of files) {
-        try {
-          if (!/\.(?:txt|md|markdown)$/iu.test(file.name)) throw new Error('请选择 TXT 或 Markdown 文件')
-          if (file.size > 5 * 1024 * 1024) throw new Error('文件超过 5MB')
-          const episode = await readEpisodeFile(file)
-          if (!episode) throw new Error('剧本内容为空')
-          const sourcePath = file.webkitRelativePath || file.name
-          if (!imported.some(item => item.sourcePath === sourcePath && item.script === episode.script)) imported.push({ ...episode, sourcePath })
-        } catch (error) {
-          errors.push(`${file.name}（${error instanceof Error ? error.message : '读取失败'}）`)
-        }
-      }
-    }
-    if (session !== assetScriptSession || !alive || currentProject.value.id !== projectId) return
-    assetScriptSources.value = imported
-    assetScriptErrors.value = errors
-    assetExtractionErrors.delete(projectId)
-  } finally {
-    if (session === assetScriptSession) readingAssetScripts.value = false
-  }
-}
-function assetExtractionPath(projectId: string) {
-  return `/projects/${encodeURIComponent(projectId)}/assets/extract`
-}
-function readAssetExtractionJob(value: unknown): AssetExtractionJob | null {
-  if (value === null) return null
-  if (value && typeof value === 'object') {
-    if ('data' in value && value.data === null && 'code' in value && (value.code === 200 || value.code === 0)) return null
-    const job = value as AssetExtractionJob
-    if (typeof job.id === 'string' && job.id && ['running', 'completed', 'failed', 'interrupted'].includes(job.status) &&
-      Number.isInteger(job.completed) && Number.isInteger(job.total) && job.completed >= 0 && job.completed <= job.total &&
-      (job.stage === undefined || typeof job.stage?.title === 'string')) return job
-  }
-  throw new Error('服务返回了无法识别的提取任务')
-}
-function startAssetExtraction(useProjectScripts: boolean) {
-  if (assetExtractionBusy.value || !assetExtractionSourceForm.value || !requireSharedProjectEdit()) return
-  const projectId = currentProject.value.id
-  const { configId, model } = textRequestOptions()
-  let sources
-  if (!useProjectScripts) {
-    const grouped = groupImportedEpisodes(assetScriptSources.value)
-    assetScriptErrors.value = [...assetScriptErrors.value, ...grouped.errors]
-    sources = grouped.episodes.map(episode => ({ title: episode.title, script: episode.script, episodeNumber: episode.number }))
-    if (!sources.length) {
-      assetExtractionErrors.set(projectId, '请导入包含正文的剧本')
-      return
-    }
-  }
-  const restartJobId = assetExtractionRestarting.value ? assetExtractionFailedJob.value?.id : undefined
-  return submitAssetExtraction(projectId, assetExtractionPath(projectId), { sources, configId, model, restartJobId }, () => saveProjectNow(projectId))
-}
-function resumeAssetExtraction() {
-  const job = assetExtractionFailedJob.value
-  if (assetExtractionBusy.value || !job?.resumable || !requireSharedProjectEdit()) return
-  const project = currentProject.value
-  const { configId, model } = project.settings?.textSelection ? textRequestOptions(project) : {}
-  return submitAssetExtraction(project.id, `${assetExtractionPath(project.id)}/${encodeURIComponent(job.id)}/resume`, { configId, model })
-}
-async function submitAssetExtraction(projectId: string, path: string, input: unknown, save?: () => Promise<void>) {
-  assetExtractionSubmissions.add(projectId)
-  assetExtractionErrors.delete(projectId)
-  try {
-    if (save) await save()
-    const job = readAssetExtractionJob(await scriptVideoRequest<unknown>(path, 'POST', input))
-    if (!job) throw new Error('服务未返回提取任务，请先重新读取进度。')
-    assetExtractionJobs.set(projectId, job)
-    if (job.status === 'completed') await completeAssetExtraction(projectId, job, true)
-  } catch (error) {
-    if (alive) {
-      assetExtractionErrors.set(projectId, error instanceof Error ? error.message : '请求提取失败，请先重新读取进度。')
-      assetExtractionPollStates.set(projectId, 'checking')
-    }
-  } finally {
-    assetExtractionSubmissions.delete(projectId)
-    if (currentProject.value.id === projectId) requestAssetExtractionStatus?.()
-  }
-}
-async function completeAssetExtraction(projectId: string, job: AssetExtractionJob, announce: boolean, signal?: AbortSignal) {
-  await refreshProject(projectId, undefined, signal)
-  if (!alive || signal?.aborted) return
-  assetExtractionApplied.set(projectId, job.id)
-  if (!announce || currentProject.value.id !== projectId) return
-  if (assetScriptProjectId === projectId) clearAssetScripts()
-  toast.success(`提取完成，新增 ${job.added ?? 0} 项，复用 ${job.reused ?? 0} 项`)
-  if (dialog.value === 'asset-extract') editAsset('')
 }
 async function loadAssetImageModels() {
   if (assetImageModelsLoading.value) return
@@ -3457,21 +3052,6 @@ async function retryAssetImageDelivery(asset: PreviewAsset) {
       requestActivityRefresh?.()
     }
     assetImageSubmissions.delete(key)
-  }
-}
-async function savePreviewConfig() {
-  if (!requireSharedProjectEdit()) return
-  currentProject.value.settings = {
-    ...currentProject.value.settings,
-    systemPrompt: agentPrompt.value,
-    combatEnabled: combatEnabled.value,
-  }
-  try {
-    await saveProjectNow()
-    dialog.value = null
-    toast.success('编排设置已保存')
-  } catch (error: any) {
-    toast.error(error.message)
   }
 }
 function openProjectDialog() {
@@ -3662,14 +3242,12 @@ async function monitorTextRun(run: TextRun, job: ScriptVideoClientJob) {
 async function monitorAIJob(projectId: string, episodeId: string, job: ScriptVideoClientJob, signal = requestController.signal) {
   const key = `${projectId}/${episodeId}`
   const update = (progress: ScriptVideoJobProgress, status: ScriptVideoClientJob['status'], current: ScriptVideoClientJob) => {
-    aiProgress.value[key] = {status, progress, code: current.code, jobId: current.id, storyboardMode: current.storyboardMode}
+    aiProgress.value[key] = {status, progress, code: current.code, jobId: current.id}
   }
   if (job.progress) update(job.progress, job.status, job)
   try {
     const completed = await waitScriptVideoJob(projectId, job.id, signal, update)
-    if (job.action === 'review') {
-      episodeReviews.value[key] = { ...completed.result, updatedAt: completed.updatedAt }
-    } else if (job.action !== 'revisions') {
+    if (job.action !== 'review' && job.action !== 'revisions') {
       await refreshProject(projectId, episodeId)
     }
     return completed
@@ -3693,13 +3271,11 @@ async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
   if (!episode || !episodeLock.owns(projectId, episodeId)) return
 
   const key = `${projectId}/${episodeId}`
-  const review = jobs.findLast(job => job.action === 'review' && job.status === 'completed')
-  if (review?.result) episodeReviews.value[key] = { ...review.result, updatedAt: review.updatedAt }
-  const last = jobs.findLast(job => job.action !== 'video')
+  const last = jobs.findLast(job => job.action !== 'video' && job.action !== 'review')
   if (textRuns.value[key]) return
   if (last?.status === 'failed' && last.code !== 'ASSET_VARIANT_REQUIRED') {
     aiErrors.value[episodeId] = scriptVideoJobError(last)
-    if (last.progress) aiProgress.value[key] = { status: last.status, progress: last.progress, code: last.code, jobId: last.id, storyboardMode: last.storyboardMode }
+    if (last.progress) aiProgress.value[key] = { status: last.status, progress: last.progress, code: last.code, jobId: last.id }
   }
   const active = jobs.findLast(job => job.action && job.action !== 'video' &&
     (job.status === 'queued' || job.status === 'running'))
@@ -3708,6 +3284,7 @@ async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
   if (!run) return
   try {
     const completed = await monitorTextRun(run, active)
+    if (run.action === 'storyboard' && episodeKey.value === key) restoredStage.value = undefined
     if (run.action === 'revisions') {
       const result = completed.result as ScriptVideoRevisionCandidate | undefined
       if (result?.card) restoredRevisions.value[`${key}/${result.card.id}`] = result
@@ -3721,112 +3298,13 @@ async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
     finishTextRun(run)
   }
 }
-async function runAI(action: 'outline' | 'storyboard' | 'review') {
-  const project = currentProject.value,
-    episode = currentEpisode.value
-  const options = textRequestOptions(project)
-  const storyboardOptions = action === 'storyboard' ? { ...storyboardAction.value.body, storyboardMode: storyboardMode.value } : {}
-  if (busy.value || !episode.script.trim()) return
-  const run = beginTextRun(project.id, episode.id, action)
-  if (!run) return
-  if (action === 'outline') {
-    episode.confirmedScript = episode.script
-    episode.confirmed = true
-  } else if (action === 'storyboard') episode.outlineConfirmed = true
-  try {
-    const completed = await submitTextRun(run, { ...options, ...storyboardOptions })
-    const timing = completed?.result?.timing
-    const message = {
-      outline: '分段大纲已生成',
-      review: '的 AI 复核已完成',
-      storyboard: timing
-        ? `分镜已生成，已自动调整为 ${timing.segments} 段，共 ${timing.seconds} 秒`
-        : '分镜与视频提示词已生成并完成自动检查',
-    }
-    toast.success(`第 ${episode.number} 集${message[action]}`)
-  } catch (error: any) {
-    if (alive && error.name !== 'AbortError') {
-      aiErrors.value[episode.id] = error.message || 'AI 生成失败，原版本已保留'
-      toast.error(summarizeAIError(aiErrors.value[episode.id]))
-    }
-  } finally {
-    finishTextRun(run)
-  }
-}
-async function makeOutline() {
-  if (outlineButtonDisabled.value) return
-  if (!assets.value.length) {
-    toast.info('请先生成并导入项目资产')
-    return
-  }
-  await runAI('outline')
-}
-function jumpToOutlineCard(cardId: string) {
-  const card = document.getElementById(`outline-card-${cardId}`)
-  card?.focus({ preventScroll: true })
-  card?.scrollIntoView({ block: 'start' })
-}
-async function toggleOutlineEdit(cardId: string) {
-  editingOutlineCardId.value = editingOutlineCardId.value === cardId ? '' : cardId
-  if (editingOutlineCardId.value) {
-    await nextTick()
-    document.getElementById(`outline-summary-${cardId}`)?.focus()
-  }
-}
-async function confirmOutline() {
-  const episode = currentEpisode.value
-  if (episode.outlineDurationPolicy === '30-except-tail-v1') {
-    const issues = getScriptVideoOutlineDurationIssues(episode.cards)
-    if (issues.length) {
-      toast.error(issues.map(issue => issue.message).join('；'))
-      return
-    }
-  }
-  await runAI('storyboard')
-}
-function resizeCard(card: PreviewCard, input: number) {
-  const duration = Math.max(
-      2,
-      Math.min(30, Number.isFinite(input) ? input : 30),
-    ),
-    old = card.shots.reduce((sum, shot) => sum + shot.duration, 0)
-  if (!card.shots.length) {
-    updateCard({ ...card, duration })
-    return
-  }
-  let elapsed = 0
-  const shots = card.shots.map((shot, index) => {
-    const seconds =
-      index === card.shots.length - 1
-        ? Number((duration - elapsed).toFixed(2))
-        : Number(((shot.duration / old) * duration).toFixed(2))
-    elapsed += seconds
-    return { ...shot, duration: seconds }
-  })
-  const next = { ...card, duration, shots }
-  updateCard({ ...next, promptNeedsSync: !card.manuallyAdded })
-}
-function moveCard(index: number, direction: number) {
-  if (stage.value === 'outline') currentEpisode.value.outlineConfirmed = false
-  const next = index + direction
-  if (next < 0 || next >= cards.value.length) return
-  ;[cards.value[index], cards.value[next]] = [
-    cards.value[next],
-    cards.value[index],
-  ]
-}
 function removeCard(id: string) {
-  if (stage.value === 'outline') currentEpisode.value.outlineConfirmed = false
-  if (editingOutlineCardId.value === id) editingOutlineCardId.value = ''
-  tasks.value = tasks.value.filter((task) => task.cardId !== id)
-  cards.value = cards.value.filter((card) => card.id !== id)
-  if (selectedCardId.value === id)
-    selectedCardId.value = cards.value[0]?.id || ''
+  tasks.value = tasks.value.filter(task => task.cardId !== id)
+  cards.value = cards.value.filter(card => card.id !== id)
+  if (selectedCardId.value === id) selectedCardId.value = cards.value[0]?.id || ''
 }
 function addCard() {
-  if (stage.value === 'outline') currentEpisode.value.outlineConfirmed = false
   const id = previewId('card')
-  const manuallyAdded = stage.value === 'production'
   const card: PreviewCard = {
     id,
     title: '新的片段',
@@ -3849,15 +3327,11 @@ function addCard() {
     combat: false,
     status: 'draft',
     version: 1,
-    ...(manuallyAdded && { manuallyAdded: true as const }),
+    manuallyAdded: true,
   }
   cards.value.push(card)
   selectedCardId.value = id
-  if (stage.value === 'outline') void toggleOutlineEdit(id)
-  if (manuallyAdded) editorTab.value = 'prompt'
-}
-function taskParts(card: PreviewCard) {
-  return [card.duration]
+  editorTab.value = 'prompt'
 }
 const processingSegmentIds = computed(() => new Set(tasks.value.filter(task => task.status === 'processing').map(task => task.cardId)))
 function segmentDisplayStatus(card: PreviewCard) {
@@ -4000,31 +3474,54 @@ async function exportSelectedSegments() {
   }
 }
 
-const taskActions = ref(new Set<string>())
-type FinalPromptMedia = { name: string; url: string }
-type FinalPromptReference = FinalPromptMedia & { index: number; tag?: string }
-type FinalPromptDelivery = {
-  prompt: string
-  style?: { name: string; text: string; bodyStart: number }
-  images: FinalPromptReference[]
-  audios: FinalPromptReference[]
-  firstFrame?: FinalPromptMedia
-  missingVoices: string[]
-  warnings?: string[]
-  source: 'preview' | 'submitted' | 'draft'
-  pending?: string
+const segmentTrack = ref<HTMLElement>()
+const segmentTrackId = useId()
+const segmentRailCompact = ref(false)
+const segmentRailStorageKey = 'script-video-segment-rail-compact'
+const segmentRailOffsets = new Map<string, { thumbnails?: number; compact?: number }>()
+const segmentRailItems = computed(() => cards.value.map((card, index) => {
+  const status = segmentDisplayStatus(card)
+  const label = statusLabel(status)
+  const number = index + 1
+  return {
+    card, number, status, label,
+    cover: segmentRailCompact.value ? undefined : coverAsset(card),
+    playable: !!segmentPlayback.value.get(card.id),
+    description: `第 ${number} 段 ${card.title}，${card.duration} 秒，${card.shots.length} 镜，${label}`,
+  }
+}))
+onMounted(() => {
+  try { segmentRailCompact.value = sessionStorage.getItem(segmentRailStorageKey) === '1' } catch { /* The rail remains usable without browser storage. */ }
+})
+async function toggleSegmentRail() {
+  const track = segmentTrack.value
+  const scope = episodeKey.value
+  const oldMode = segmentRailCompact.value ? 'compact' : 'thumbnails'
+  const newMode = segmentRailCompact.value ? 'thumbnails' : 'compact'
+  const offsets = segmentRailOffsets.get(scope) ?? {}
+  if (track) {
+    offsets[oldMode] = track.scrollLeft
+    segmentRailOffsets.set(scope, offsets)
+  }
+  segmentRailCompact.value = newMode === 'compact'
+  try { sessionStorage.setItem(segmentRailStorageKey, segmentRailCompact.value ? '1' : '0') } catch { /* This toggle is still applied. */ }
+  await nextTick()
+  if (track && segmentTrack.value === track && episodeKey.value === scope && segmentRailCompact.value === (newMode === 'compact')) {
+    const offset = offsets[newMode]
+    if (offset !== undefined) {
+      track.scrollLeft = offset
+    } else {
+      const card = track.querySelector('.vp-segment-card.selected')?.getBoundingClientRect()
+      const rail = track.getBoundingClientRect()
+      if (card && card.left < rail.left) track.scrollLeft -= rail.left - card.left
+      else if (card && card.right > rail.right) track.scrollLeft += card.right - rail.right
+    }
+  }
 }
-const promptPreview = ref<{
-  request: number
-  title: string
-  context: string
-  draft?: string
-  delivery: FinalPromptDelivery | null
-  pending: boolean
-  error: string
-  copied: boolean | null
-} | null>(null)
-let promptPreviewRequest = 0
+
+const taskActions = ref(new Set<string>())
+const currentFinalPrompt = shallowRef<{ delivery?: FinalPromptDelivery; error?: string }>({})
+const finalPromptRefresh = ref(0)
 type VideoGenerationRequest = {
   projectId: string
   episodeId: string
@@ -4119,10 +3616,9 @@ async function promoteVideoVersion(cardId: string, url: string) {
     promotingVideoVersion.value = ''
   }
 }
-function openSegmentCard(card: PreviewCard, event: MouseEvent) {
+function openSegmentCard(card: PreviewCard, event: MouseEvent, play = false) {
   selectedCardId.value = card.id
-  if (segmentPlayback.value.get(card.id) &&
-      (event.detail === 0 || (event.target instanceof Element && event.target.closest('.vp-segment-play')))) {
+  if (segmentPlayback.value.get(card.id) && (play || event.detail === 0)) {
     editorTab.value = 'preview'
   }
 }
@@ -4131,38 +3627,40 @@ const missingVideoVoicesByCard = computed(() => {
   return new Map(cards.value.map(card => [card.id, getScriptVideoMissingVoices(card, assets.value, context)]))
 })
 const videoVoiceHelp = '请检查角色绑定，在「项目资产」上传声音或允许模型配音。'
-const batchVideoVoiceWarning = computed(() => {
-  const segments = cards.value.flatMap((card, index) => {
-    const names = missingVoicesForCard(card.id)
-    return names.length ? [`第 ${index + 1} 段（${names.join('、')}）`] : []
-  })
-  return segments.length ? `批量生成需要补齐${segments.join('、')}的角色参考音频。${videoVoiceHelp}` : ''
-})
-const batchVideoAssetBindingCheck = ref({ checking: false, warning: '' })
+const batchVideoVoicesByCard = computed(() => new Map(cards.value.flatMap(card => {
+  const names = missingVoicesForCard(card.id)
+  return names.length ? [[card.id, names] as const] : []
+})))
+const batchVideoAssetBindingCheck = ref({ checking: false, cardIds: [] as string[] })
+const batchVideoBlocked = computed(() => !!(batchVideoVoicesByCard.value.size || batchVideoAssetBindingCheck.value.cardIds.length))
 watch(
   () => episodeOpen.value && stage.value === 'production' ? {
     episodeKey: episodeKey.value, cards: cards.value, assets: assets.value, tasks: videoGenerationTaskByCard.value,
   } : undefined,
   async (input, _, onCleanup) => {
     if (!input?.cards.length) {
-      batchVideoAssetBindingCheck.value = { checking: false, warning: '' }
+      batchVideoAssetBindingCheck.value = { checking: false, cardIds: [] }
       return
     }
 
     const controller = new AbortController()
     onCleanup(() => controller.abort())
-    batchVideoAssetBindingCheck.value = { checking: true, warning: '' }
-    const segments: string[] = []
-    for (const [index, card] of input.cards.entries()) {
+    batchVideoAssetBindingCheck.value = { checking: true, cardIds: [] }
+    const cardIds: string[] = []
+    for (const card of input.cards) {
       const task = input.tasks.get(card.id)
-      if (task?.status === 'processing' || isVideoDeliveryRecovery(task) || !card.assetBindingRequirements?.length) continue
+      if (task?.status === 'processing' || isVideoDeliveryRecovery(task)) continue
+      if (card.assetPlan) {
+        if (card.assetPlan.issues.length) cardIds.push(card.id)
+        continue
+      }
+      if (!card.assetBindingRequirements?.length) continue
       // Let the browser handle scrolling and input while checking the next segment.
       await new Promise<void>(resolve => setTimeout(resolve, 0))
       if (controller.signal.aborted) return
-      if (scriptVideoAssetBindingIssues(card, input.assets).length) segments.push(`第 ${index + 1} 段`)
+      if (scriptVideoAssetBindingIssues(card, input.assets).length) cardIds.push(card.id)
     }
-    const warning = segments.length ? `批量生成前，请先确认${segments.join('、')}的参考素材。` : ''
-    batchVideoAssetBindingCheck.value = { checking: false, warning }
+    batchVideoAssetBindingCheck.value = { checking: false, cardIds }
   },
   // Track card replacements and asset fields without traversing media and occurrence histories.
   { immediate: true, deep: 3 },
@@ -4190,6 +3688,7 @@ function indexVideoTasksForGeneration(tasks: Task[]) {
 function missingVideoVoiceMessage(names: readonly string[]) {
   return names.length ? `缺少角色参考音频：${names.join('、')}。${videoVoiceHelp}` : ''
 }
+
 function missingVoicesForCard(cardId: string) {
   const task = videoGenerationTaskByCard.value.get(cardId)
   if (task?.status === 'processing' || isVideoDeliveryRecovery(task)) return []
@@ -4526,9 +4025,9 @@ async function recoverFailedVideo(projectId: string, episodeId: string, task: Ta
 function videoDurationIssue(episode: PreviewEpisode, duration: number) {
   const max = Math.min(30, episode.modelMaxDuration)
   const min = episode.modelMinDuration ?? 0
-  if (duration > max) return `当前模型单次最多 ${max} 秒，请调整生成时长。`
-  if (duration <= 0 || duration < min) return `当前模型的最短生成时长为 ${Math.max(1, min)} 秒。`
-  if (episode.modelWholeSeconds && !Number.isInteger(duration)) return '当前模型需要整数秒，请调整生成时长。'
+  const seconds = scriptVideoModelDuration(duration, episode.modelWholeSeconds)
+  if (seconds > max) return `当前模型单次最多 ${max} 秒，请调整生成时长。`
+  if (!Number.isFinite(seconds) || seconds <= 0 || seconds < min) return `当前模型的最短生成时长为 ${Math.max(1, min)} 秒。`
   return ''
 }
 async function generateCard(
@@ -4545,8 +4044,11 @@ async function generateCard(
   const project = projects.value.find((item) => item.id === projectId)!
   const episode = project?.episodes.find((item) => item.id === episodeId)
   if (!project || !episode) return
-  if (!episode.confirmed || !episode.outlineConfirmed) {
-    if (episodeLock.owns(projectId, episodeId)) navigateStage('production')
+  if (!episode.confirmed) {
+    if (episodeLock.owns(projectId, episodeId)) {
+      navigateStage('materials')
+      toast.info('剧本已修改，请导入与当前剧本对应的分镜包')
+    }
     return
   }
   if (
@@ -4578,7 +4080,7 @@ async function generateCard(
     return
   }
   if (card.manuallyAdded) {
-    if (!hasScriptVideoPromptBody(card.prompt, options.stylePreset)) {
+    if (!hasScriptVideoPromptBody(card.finalPromptEdit?.text ?? card.prompt, options.stylePreset)) {
       reportVideoError(projectId, episodeId, '请先输入本段视频提示词')
       return
     }
@@ -4676,20 +4178,11 @@ async function deliveryContinuations(project: PreviewProject, episode: PreviewEp
   )
   return { continuations: prepared.continuations, lightingRanges: prepared.lightingRanges ?? {} }
 }
-async function copyPromptPreview() {
-  const preview = promptPreview.value
-  if (!preview?.delivery) return
-  let copied = false
-  try {
-    await navigator.clipboard.writeText(preview.delivery.prompt)
-    copied = true
-  } catch { /* The exact prompt remains selectable when clipboard access is denied. */ }
-  if (promptPreview.value?.request === preview.request) preview.copied = copied
-}
 function draftFinalPrompt(project: PreviewProject, episode: PreviewEpisode, card: PreviewCard, duration: number | undefined, saveWarning: string, promptMode: ScriptVideoPromptMode): FinalPromptDelivery {
   const options = deliveryOptions(project, episode, promptMode)
-  if (!hasScriptVideoPromptBody(card.prompt, options.stylePreset)) throw new Error('本段还没有视频提示词')
-  const delivery = buildScriptVideoDelivery(card, project.assets, { ...options, duration, preview: true })
+  if (!card.finalPromptEdit && !hasScriptVideoPromptBody(card.prompt, options.stylePreset)) throw new Error('本段还没有视频提示词')
+  const effectiveDuration = scriptVideoModelDuration(duration ?? card.duration, episode.modelWholeSeconds)
+  const delivery = buildScriptVideoDelivery(card, project.assets, { ...options, duration: effectiveDuration || undefined, preview: true })
   const { imageTag, audioTag } = scriptVideoDeliveryTags(options)
   const imageOffset = options.provider === 'jimeng' ? delivery.images.length : 0
   const prompt = options.provider === 'jimeng'
@@ -4703,7 +4196,7 @@ function draftFinalPrompt(project: PreviewProject, episode: PreviewEpisode, card
   return {
     source: 'draft', prompt,
     ...(style && { style: { ...style, bodyStart: prefix.length } }),
-    images: delivery.images.map((asset, i) => reference(i + 1, imageTag(i + 1), asset.name, asset.image)),
+    images: delivery.images.map((asset, i) => ({ ...reference(i + 1, imageTag(i + 1), asset.name, asset.image), key: `image:${asset.id}` })),
     audios: delivery.voices.map(({ asset, roles }, i) => {
       const index = imageOffset + i + 1
       return reference(index, audioTag(index), roles.map(role => role.name).join('、'), asset.voiceAudio!.url)
@@ -4714,65 +4207,51 @@ function draftFinalPrompt(project: PreviewProject, episode: PreviewEpisode, card
       { pending: '本机草稿未核对上一段的续接尾帧及同场光线参考图，需同步后确认。' }),
   }
 }
-async function showFinalPrompt({ cardId, title, task, event }: {
-  cardId: string; title: string; task?: Task; event?: MouseEvent
-}) {
-  const projectId = currentProject.value.id, episodeId = currentEpisode.value.id
-  const promptMode = videoPromptMode.value
-  const request = ++promptPreviewRequest
-  promptReturnFocus = (event?.currentTarget as HTMLElement | undefined) || null
-  const context = task ? ['任务记录', task.modelLabel].filter(Boolean).join(' · ') : '当前设置预览'
-  const draft = task ? undefined : currentEpisode.value.cards.find(item => item.id === cardId)?.prompt?.trim()
-  promptPreview.value = { request, title, context, draft, delivery: null, pending: true, error: '', copied: null }
-  dialog.value = 'prompt-preview'
-  const active = () => alive && dialog.value === 'prompt-preview' && promptPreview.value?.request === request &&
-    currentProject.value.id === projectId && currentEpisode.value.id === episodeId
-  try {
-    let saveWarning: ScriptVideoRequestError | undefined
-    if (!task) {
-      const voiceReplacement = pendingAudioEdits(projectId)
-      if (voiceReplacement) await voiceReplacement
-      if (!active()) return
-      try { await saveProjectNow(projectId) }
-      catch (error) {
-        if (!(error instanceof ScriptVideoRequestError && error.status === 409 && error.code === 'ASSET_REMOVED')) throw error
-        saveWarning = error
-      }
-    }
-    if (!active()) return
-    const episode = currentEpisode.value
-    const card = episode.cards.find(item => item.id === cardId)
-    if (!task && !card) throw new Error('分镜已变更，请重新选择片段')
-    const duration = episode.videoDurations?.[cardId]
-    if (saveWarning && card) {
-      const delivery = draftFinalPrompt(currentProject.value, episode, card, duration, saveWarning.message, promptMode)
-      if (active()) Object.assign(promptPreview.value!, { delivery, context: '本机草稿 · 尚未同步', pending: false })
-      return
-    }
-    const hasModel = episode.modelConfigId && episode.modelName
-    const body = task ? { cardId, jobId: task.id } : {
-      cardId, cardVersion: card!.version,
-      ...(hasModel && { configId: episode.modelConfigId, model: episode.modelName,
-        aspectRatio: episode.aspectRatio, resolution: effectiveVideoResolution(episode, currentProject.value, cardId) }),
-      ...(duration !== undefined && { duration }),
-      promptMode,
-    }
-    const delivery = await scriptVideoRequest<FinalPromptDelivery>(
-      `/projects/${projectId}/episodes/${episodeId}/final-prompt`, 'POST', body, requestController.signal,
-    )
-    if (!active()) return
-    if (!delivery.prompt) throw new Error('本段还没有视频提示词')
-    const modelLabel = hasModel ? episode.modelLabel || episode.modelName : '未选择视频模型'
-    const deliveryContext = delivery.pending || delivery.missingVoices.length || delivery.warnings?.length ? '待补齐素材' : context
-    Object.assign(promptPreview.value!, { delivery, context: task ? context : `${deliveryContext} · ${modelLabel}`, pending: false })
-  } catch (error: unknown) {
-    if (active()) Object.assign(promptPreview.value!, { pending: false, error: error instanceof Error ? error.message : '提示词准备失败' })
+async function loadFinalPrompt(
+  projectId: string, episodeId: string, cardId: string, promptMode: ScriptVideoPromptMode,
+  signal: AbortSignal, active: () => boolean,
+): Promise<FinalPromptDelivery | undefined> {
+  const path = `/projects/${projectId}/episodes/${episodeId}/final-prompt`
+  const voiceReplacement = pendingAudioEdits(projectId)
+  if (voiceReplacement) await voiceReplacement
+  if (!active()) return
+  let saveWarning: ScriptVideoRequestError | undefined
+  try { await saveProjectNow(projectId) }
+  catch (error) {
+    if (!(error instanceof ScriptVideoRequestError && error.status === 409 && error.code === 'ASSET_REMOVED')) throw error
+    saveWarning = error
   }
+  if (!active()) return
+  const episode = currentEpisode.value, project = currentProject.value
+  const card = episode.cards.find(item => item.id === cardId)
+  if (!card) throw new Error('分镜已变更，请重新选择片段')
+  const duration = episode.videoDurations?.[cardId]
+  if (saveWarning) return draftFinalPrompt(project, episode, card, duration, saveWarning.message, promptMode)
+  const hasModel = episode.modelConfigId && episode.modelName
+  const delivery = await scriptVideoRequest<FinalPromptDelivery>(path, 'POST', {
+    cardId, cardVersion: card.version,
+    ...(hasModel && { configId: episode.modelConfigId, model: episode.modelName,
+      aspectRatio: episode.aspectRatio, resolution: effectiveVideoResolution(episode, project, cardId) }),
+    ...(duration !== undefined && { duration }),
+    promptMode,
+  }, signal)
+  if (!delivery.prompt && !card.finalPromptEdit) throw new Error('本段还没有视频提示词')
+  return delivery
+}
+async function resolveCurrentFinalPrompt() {
+  const card = selectedCard.value
+  if (!card) return
+  const projectId = currentProject.value.id, episodeId = currentEpisode.value.id, cardId = card.id
+  const mode = videoPromptMode.value
+  const active = () => alive && currentProject.value.id === projectId && currentEpisode.value.id === episodeId &&
+    selectedCard.value?.id === cardId && videoPromptMode.value === mode
+  const delivery = await loadFinalPrompt(projectId, episodeId, cardId, mode, requestController.signal, active)
+  return active() ? delivery : undefined
 }
 function checkForAction(list: PreviewCard[], promptMode?: ScriptVideoPromptMode) {
   const result = validatePreviewCards(list, assets.value, {
     ...deliveryOptions(currentProject.value, currentEpisode.value, promptMode),
-    script: confirmedScript.value, production: currentEpisode.value.production,
+    script: confirmedScript.value, episodeNumber: currentEpisode.value.number, production: currentEpisode.value.production,
     scope: list.length === cards.value.length ? 'episode' : 'card',
   })
   if (result.ok) return true
@@ -4819,129 +4298,8 @@ async function exportCards(list: PreviewCard[]) {
     exporting.value = false
   }
 }
-function sourceChapterCount(chapters: NonNullable<ImportedEpisode['sourceChapters']>) {
+function sourceChapterCount(chapters: NonNullable<PreviewEpisode['sourceChapters']>) {
   return new Set(chapters.map(chapter => chapter.sourcePath || chapter.title)).size
-}
-async function importScript(event: Event) {
-  const input = event.target as HTMLInputElement
-  const selectedFiles = Array.from(input.files || [])
-  if (!selectedFiles.length || episodeNavigationBusy.value) {
-    input.value = ''
-    return
-  }
-  const files: File[] = []
-  const projectId = currentProject.value.id
-  let firstImportedId = ''
-  importing.value = true
-  const imported: ImportedEpisode[] = []
-  const errors: string[] = []
-  try {
-    for (const file of selectedFiles) {
-      if (/\.zip$/iu.test(file.name)) {
-        try {
-          const unpacked = await readScriptVideoZip(file)
-          files.push(...unpacked.files)
-          errors.push(...unpacked.errors)
-        } catch (error: any) {
-          errors.push(`${file.name}: ${error.message}`)
-        }
-      } else files.push(file)
-    }
-    for (const file of files) {
-      try {
-        if (file.size > 5 * 1024 * 1024) {
-          errors.push(`${file.name} 超过 5MB，未导入`)
-          continue
-        }
-        const episode = await readEpisodeFile(file)
-        if (episode) imported.push({ ...episode, sourcePath: file.webkitRelativePath || file.name })
-        else errors.push(`${file.name} 内容为空，未导入`)
-      } catch (error) {
-        errors.push(
-          `${file.name}：${error instanceof Error ? error.message : '读取失败'}`,
-        )
-      }
-    }
-    const project = projects.value.find(item => item.id === projectId)
-    if (!project || !alive) return
-    const grouped = groupImportedEpisodes(imported)
-    const rows = grouped.episodes
-    const notes = grouped.errors
-    if (!rows.length) {
-      episodeReports.value[project.id] = {
-        title: '分集导入结果',
-        summary: '没有导入剧本',
-        details: notes,
-        errors,
-      }
-      toast.info('文件中没有可导入的剧本')
-      return
-    }
-    const only = project.episodes.length === 1 ? project.episodes[0] : undefined
-    const blank = only && episodeLock.owns(projectId, only.id) && !only.script.trim() && !only.confirmedScript?.trim()
-      && !only.cards.length && !only.confirmed && !only.outlineConfirmed && !only.production && !only.busy ? only : undefined
-    const used = new Set(project.episodes.filter(episode => episode !== blank).map(episode => episode.number))
-    const reserved = new Set(
-      rows
-        .map((item) => item.number)
-        .filter((number): number is number => Boolean(number && number > 0)),
-    )
-    let next = Math.max(...used, ...reserved, 0) + 1
-    const details: string[] = [...notes]
-    const added = rows.map((item, index) => {
-      let number =
-        item.number && item.number > 0 && !used.has(item.number)
-          ? item.number
-          : next
-      while (
-        used.has(number) ||
-        (number !== item.number && reserved.has(number))
-      )
-        number++
-      used.add(number)
-      next = Math.max(next, number + 1)
-      const sources = [...new Set(item.sourceChapters?.map(chapter => chapter.title) || [])]
-      details.push(
-        `${sources.length ? sources.join('、') : item.title} → 第 ${number} 集${item.expectedDuration != null ? ` · 原文标注 ${item.expectedDuration} 秒（仅供查阅）` : ''}${item.number && item.number !== number ? `（原第 ${item.number} 集已存在，另建分集）` : ''}`,
-      )
-      const title =
-        item.title
-          .replace(/^#{1,6}\s*/u, '')
-          .replace(
-            /^(?:[【\[]\s*)?(?:第\s*[0-9零〇一二两三四五六七八九十百千万]+\s*集|(?:episode|ep)\.?\s*[0-9]+)\s*[】\]]?\s*[:：\-—|]?\s*/iu,
-            '',
-          )
-          .trim() || (sources.length ? sources.join('、') : item.title)
-      const episode = index === 0 && blank ? blank : makeEpisode(title, number)
-      return Object.assign(episode, {
-        number, title, script: item.script,
-        sourceChapters: item.sourceChapters,
-        sceneEstimates: item.sceneEstimates,
-        expectedDuration: item.expectedDuration,
-      })
-    })
-    project.episodes.push(...added.filter(episode => episode !== blank))
-    project.episodes.sort((a, b) => a.number - b.number)
-    await saveProjectNow(projectId)
-    firstImportedId = added[0].id
-    episodeReports.value[project.id] = {
-      title: '分集导入结果',
-      summary: [
-        `${grouped.sourceCount} 份来源剧本${grouped.sceneGrouped ? '按场次归为' : '导入为'} ${added.length} 集`,
-        ...(notes.length ? [`${notes.length} 条来源备注`] : []),
-        ...(errors.length ? [`${errors.length} 条文件读取提示`] : []),
-      ].join(' · '),
-      details,
-      errors,
-    }
-    toast.success(`已向《${project.title}》导入 ${added.length} 集剧本`)
-  } catch (error: any) {
-    toast.error(error.message || '分集导入失败')
-  } finally {
-    input.value = ''
-    importing.value = false
-  }
-  if (firstImportedId && currentProject.value.id === projectId) await selectEpisode(firstImportedId)
 }
 function uniqueName(name: string, except?: string, collection = assets.value) {
   let next = name,
@@ -4988,13 +4346,13 @@ async function uploadPromptMedia(file: File, kind: 'image' | 'audio') {
     const project = projects.value.find(item => item.id === projectId)
     if (!alive || !project) return
     const stem = file.name.replace(/\.[^.]+$/u, '').trim()
-    const name = uniqueName(kind === 'audio' ? promptAudioName(stem) : stem || '自定义图片', undefined, project.assets)
-    const asset: PreviewAsset = { id: previewId('asset'), name, sourcePath: file.name, ...media }
+    const name = uniqueName(kind === 'audio' ? promptAudioName(stem) : stem.replaceAll('@', '＠') || '自定义图片', undefined, project.assets)
+    const asset: PreviewAsset = { id: previewId('asset'), name, sourcePath: file.name, requiresPromptMention: true, ...media }
     project.assets.push(asset)
     const episode = project.episodes.find(item => item.id === episodeId)
     const card = episode?.cards.find(item => item.id === cardId)
     if (episode && card) updateCard({ ...card, assetIds: [...card.assetIds, asset.id],
-      ...(kind === 'image' && { manualAssetIds: [...(card.manualAssetIds ?? []), asset.id] }) }, episode)
+      manualAssetIds: [...(card.manualAssetIds ?? []), asset.id] }, episode)
     await saveProjectNow(projectId)
     toast.success(card ? `已加入本段参考素材，输入 @${name} 引用` : `${label}已保存到项目资产，输入 @${name} 引用`)
   } catch (error) {
@@ -5191,8 +4549,9 @@ function replacePromptAudio(assetId: string, event: Event) {
   }, '音频替换失败')
 }
 function changeAssetKind(asset: PreviewAsset, kind: string) {
-  if (!['character', 'scene', 'prop', 'creature'].includes(kind) || !requireSharedProjectEdit()) return
+  if (asset.kind === kind || !['character', 'scene', 'prop', 'creature'].includes(kind) || !requireSharedProjectEdit()) return
   asset.kind = kind as PreviewAsset['kind']
+  delete asset.subjectId
   if (asset.kind !== 'character') {
     delete asset.voiceAudio
     delete asset.voiceMode
@@ -5311,6 +4670,63 @@ function renameAsset(asset: PreviewAsset, value: string) {
   })
   return nextName
 }
+function renameManagedAssetVersion(asset: PreviewAsset, event: Event) {
+  if (!requireSharedProjectEdit()) return
+  const input = event.currentTarget as HTMLInputElement
+  const name = input.value.trim()
+  input.value = name
+  if (name === (asset.versionLabel ?? '')) return
+  if (name) asset.versionLabel = name
+  else delete asset.versionLabel
+  void saveProjectNow(currentProject.value.id).catch(error => {
+    toast.error(error instanceof Error ? error.message : '资产版本保存失败')
+  })
+}
+function beginManagedAssetChild(primary: PreviewAsset) {
+  if (!requireSharedProjectEdit()) return
+  const subject = projectAssetPackages.value.find(group => managedAssetPrimary(group).assetId === primary.id)
+  if (!subject) return
+  const usedLabels = new Set(subject.versions.map(({ label, asset }) => asset.versionLabel ?? label))
+  let versionLabel = '子资产'
+  for (let suffix = 2; usedLabels.has(versionLabel); suffix++) versionLabel = `子资产 ${suffix}`
+  managedAssetChildDraft.value = {
+    projectId: currentProject.value.id, parentId: primary.id, name: uniqueName(`${subject.name}-${versionLabel}`), versionLabel,
+  }
+  void nextTick(() => managedAssetChildName.value?.select())
+}
+function cancelManagedAssetChild() {
+  managedAssetChildDraft.value = undefined
+  void nextTick(() => managedAssetAddButton.value?.focus())
+}
+function createManagedAssetChild() {
+  const draft = managedAssetChildDraft.value
+  const project = currentProject.value
+  const selected = editingManagedAsset.value
+  if (!draft || draft.projectId !== project.id || !selected?.primary || selected.assetId !== draft.parentId || !requireSharedProjectEdit()) return
+  const name = draft.name.trim(), versionLabel = draft.versionLabel.trim()
+  if (!name || name.length > 180 || !versionLabel || versionLabel.length > 180) return
+  const primary = selected.asset
+  const subject = projectAssetPackages.value.find(group => managedAssetPrimary(group).assetId === primary.id)
+  if (!subject) return
+  managedAssetChildDraft.value = undefined
+  const subjectId = subject.id.length <= 180 ? subject.id : previewId('asset-subject')
+  if (subjectId !== subject.id) {
+    for (const version of subject.versions) version.asset.subjectId = subjectId
+  } else if (!primary.subjectId && !primary.assetIdentity) {
+    primary.subjectId = subjectId
+  }
+  const id = previewId('asset')
+  project.assets.push({
+    id, name: uniqueName(name), kind: primary.kind, subjectId, versionLabel, image: '',
+    assetIdentity: `${subject.name}｜${versionLabel}`,
+    ...(primary.kind !== 'audio' && { imagePrompt: '' }),
+  })
+  assetManageSearch.value = ''
+  editingAssetId.value = id
+  void saveProjectNow(project.id).catch(error => {
+    toast.error(error instanceof Error ? error.message : '新增子资产保存失败')
+  })
+}
 const assetDeleteDialog = ref<HTMLDialogElement>()
 const assetDeleteTitleId = useId()
 const assetDeleteMessageId = useId()
@@ -5394,6 +4810,72 @@ const frameEditor = useScriptVideoReferenceFrames(
   },
 )
 const pageVisible = ref(false)
+watch([episodeKey, stage, () => selectedCard.value?.id, editorTab], () => {
+  editingVideoPrompt.value = false
+}, { flush: 'sync' })
+watch([episodeKey, () => selectedCard.value?.id], () => {
+  currentFinalPrompt.value = {}
+}, { flush: 'sync' })
+
+const finalPromptAssets = computed(() => JSON.stringify(assets.value.map(asset => [
+  asset.id, asset.name, asset.kind, asset.image, asset.voiceMode, asset.voiceAudio, asset.voiceProfile?.id, asset.assetIdentity,
+  asset.requiresPromptMention, asset.originalName, asset.sourcePath, asset.versionLabel,
+])))
+const finalPromptKey = computed(() => {
+  const project = currentProject.value, episode = currentEpisode.value, card = selectedCard.value
+  if (!import.meta.client || !episodeOpen.value || stage.value !== 'production' ||
+    videoSelectionPending.value || !card || card.promptNeedsSync) return ''
+  const tab = editorTab.value
+  // The editor temporarily renders the prompt when a remembered video tab is unavailable.
+  const showingPrompt = tab === 'prompt' ||
+    (tab === 'preview' && !scriptVideoCardPlayback(card, latestCompletedVideoUrls.value.get(card.id))) ||
+    (tab === 'versions' && !selectedVideoVersions.value.length)
+  if (!showingPrompt) return ''
+  const style = episode.production?.stylePreset || project.settings?.stylePreset
+  if (!card.finalPromptEdit && !hasScriptVideoPromptBody(card.prompt, style)) return ''
+
+  const frames = frameEditor.frames.value
+  const activeFrames = [frames?.tail, ...(frames?.lighting || [])]
+    .filter(row => row && (row.state === 'ready' || row.state === 'pending'))
+  return JSON.stringify([
+    project.id, episode.id, card.id, card.version, card.prompt, card.finalPromptEdit, card.referenceFrameSettings,
+    style, episode.production?.characters, episode.modelConfigId, episode.modelName, episode.modelProvider,
+    episode.aspectRatio, effectiveVideoResolution(episode, project, card.id), episode.videoDurations?.[card.id],
+    videoPromptMode.value, finalPromptAssets.value, activeFrames, finalPromptRefresh.value,
+  ])
+})
+let loadedFinalPromptKey = ''
+watch([finalPromptKey, editingVideoPrompt], ([key, editing], _previous, onCleanup) => {
+  const card = selectedCard.value
+  if (!key || !card) {
+    if (card?.promptNeedsSync || !card?.prompt.trim()) currentFinalPrompt.value = {}
+    return
+  }
+  if (editing || (key === loadedFinalPromptKey && currentFinalPrompt.value.delivery)) return
+  const projectId = currentProject.value.id, episodeId = currentEpisode.value.id, cardId = card.id
+  const promptMode = videoPromptMode.value
+  const controller = new AbortController()
+  const signal = AbortSignal.any([controller.signal, requestController.signal])
+  const active = () => alive && !signal.aborted && !editingVideoPrompt.value && finalPromptKey.value === key
+  // Preparing final references can involve checking files or extracting a frame.
+  // Coalesce consecutive setting changes and wait until the author leaves edit mode.
+  const timer = setTimeout(async () => {
+    if (!active()) return
+    try {
+      const delivery = await loadFinalPrompt(projectId, episodeId, cardId, promptMode, signal, active)
+      if (active() && delivery) {
+        loadedFinalPromptKey = key
+        currentFinalPrompt.value = { delivery }
+      }
+    } catch (error) {
+      if (active()) currentFinalPrompt.value = {
+        ...currentFinalPrompt.value,
+        error: error instanceof Error ? error.message : '提示词准备失败',
+      }
+    }
+  }, 250)
+  onCleanup(() => { clearTimeout(timer); controller.abort() })
+}, { immediate: true, flush: 'post' })
 function refreshVisibleStyles() {
   if (document.visibilityState === 'visible') void loadStylePresets()
 }
@@ -5416,12 +4898,8 @@ watch(dialog, open => {
     return
   }
   void loadAssetImageModels()
-  if (assets.value.some(asset => asset.imageStatus === 'generating' ||
-    (asset.imageTaskId && (asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending')))) {
-    void refreshProject(currentProject.value.id).catch(() => {})
-  }
 })
-watch(() => pageVisible.value && dialog.value === 'assets' && assets.value.some(asset => asset.imageStatus === 'generating') ? currentProject.value.id : '',
+watch(() => pageVisible.value && dialog.value === 'assets' ? selectedProjectId.value : '',
   (projectId, _, onCleanup) => {
     if (!projectId) return
     const controller = new AbortController()
@@ -5431,67 +4909,12 @@ watch(() => pageVisible.value && dialog.value === 'assets' && assets.value.some(
         const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
         await refreshProject(projectId, undefined, signal)
       } catch { /* Leave the current image status visible until the next poll. */ }
-      if (!controller.signal.aborted) timer = setTimeout(() => { void poll() }, 2500)
+      if (!controller.signal.aborted) timer = setTimeout(() => { void poll() }, assetImageProgress.value?.running ? 2500 : 8000)
     }
-    timer = setTimeout(() => { void poll() }, 2500)
     onCleanup(() => { controller.abort(); clearTimeout(timer) })
+    void poll()
   },
 )
-watch(() => pageVisible.value && !loadingProjects.value ? selectedProjectId.value : '', (projectId, _, onCleanup) => {
-  if (!projectId) return
-  const controller = new AbortController()
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let polling = false
-  const active = () => alive && !controller.signal.aborted && selectedProjectId.value === projectId
-  assetExtractionPollStates.set(projectId, 'checking')
-  async function poll() {
-    if (!active() || polling) return
-    clearTimeout(timer)
-    polling = true
-    try {
-      if (assetExtractionSubmissions.has(projectId)) return
-      const prior = assetExtractionJobs.get(projectId)
-      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
-      const result = await scriptVideoRequest<unknown>(assetExtractionPath(projectId), 'GET', undefined, signal)
-      if (!active() || assetExtractionSubmissions.has(projectId) || assetExtractionJobs.get(projectId) !== prior) return
-      const job = readAssetExtractionJob(result)
-      if (job) {
-        const wasRunning = prior?.id === job.id && prior.status === 'running'
-        if (job.status === 'completed' && assetExtractionApplied.get(projectId) !== job.id) {
-          await completeAssetExtraction(projectId, job, wasRunning, signal)
-          if (!active() || assetExtractionSubmissions.has(projectId) || assetExtractionJobs.get(projectId) !== prior) return
-        }
-        if ((job.status === 'failed' || job.status === 'interrupted') && wasRunning && dialog.value !== 'asset-extract')
-          toast.error(job.resumable ? '资产提取中断，已保存进度，可继续提取。' : job.error || '资产提取中断，请查看详情。')
-        assetExtractionJobs.set(projectId, job)
-        assetExtractionPollStates.set(projectId, 'ready')
-        if (prior?.id !== job.id || prior.status !== job.status) assetExtractionErrors.delete(projectId)
-      } else {
-        assetExtractionJobs.delete(projectId)
-        if ((prior && prior.status !== 'completed') || assetExtractionPollStates.get(projectId) === 'missing')
-          assetExtractionPollStates.set(projectId, 'missing')
-        else assetExtractionPollStates.set(projectId, 'ready')
-      }
-    } catch {
-      if (active() && !assetExtractionSubmissions.has(projectId)) assetExtractionPollStates.set(projectId, 'unavailable')
-    } finally {
-      polling = false
-      const unavailable = assetExtractionPollStates.get(projectId) === 'unavailable'
-      if (active() && (unavailable || assetExtractionSubmissions.has(projectId) ||
-        dialog.value === 'asset-extract' || assetExtractionJobs.get(projectId)?.status === 'running')) {
-        timer = setTimeout(() => { void poll() }, unavailable ? 6000 : 2500)
-      }
-    }
-  }
-  const wake = () => { void poll() }
-  requestAssetExtractionStatus = wake
-  wake()
-  onCleanup(() => {
-    controller.abort()
-    clearTimeout(timer)
-    if (requestAssetExtractionStatus === wake) requestAssetExtractionStatus = undefined
-  })
-})
 let requestActivityRefresh: (() => void) | undefined
 type EpisodeActivity = {
   revision: number
@@ -5589,13 +5012,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.vp-binding-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  max-height: 420px;
-  overflow: auto;
-}
 .vp-import-actions {
   display: flex;
   flex-wrap: wrap;
@@ -5610,7 +5026,7 @@ onBeforeUnmount(() => {
   color: var(--error, #e86b68);
   padding: 15px;
   border: 1px solid var(--border-strong);
-  border-radius: 10px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-input);
 }
 .vp-validation-status.passed {
@@ -5631,7 +5047,7 @@ onBeforeUnmount(() => {
 .vp-validation-issues li {
   padding: 12px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--vp-corner-radius, 7px);
 }
 .vp-validation-issues li > span {
   color: var(--text-3);
@@ -5656,19 +5072,33 @@ onBeforeUnmount(() => {
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.vp-editing-warnings {
-  margin: 0 0 5px;
-  padding: 7px 16px;
+.vp-episode-checks {
+  flex: none;
+  padding: 5px 8px;
   border: 1px solid color-mix(in srgb, var(--warning, #b77429) 35%, transparent);
-  border-radius: 8px;
+  border-radius: var(--vp-corner-radius, 7px);
   color: var(--warning, #b77429);
   font-size: 12px;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
-.vp-editing-warnings summary { cursor: pointer; }
-.vp-editing-warnings p { margin: 8px 0; }
-.vp-editing-warnings ul { margin: 0; padding-left: 20px; }
+.vp-episode-checks summary { cursor: pointer; }
+.vp-episode-checks > summary > span { margin-inline-start: 4px; }
+.vp-episode-material-checks { margin: 4px 0 0; padding: 0; list-style: none; }
+.vp-episode-material-checks > li {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 0;
+  border-top: 1px solid var(--border);
+}
+.vp-episode-material-checks > li > div { min-width: 0; }
+.vp-episode-material-checks > li > div > * { display: block; }
+.vp-episode-material-checks .btn { flex: none; }
+.vp-storyboard-advice { margin-top: 4px; border-top: 1px solid var(--border); padding-top: 4px; }
+.vp-storyboard-advice h3 { margin: 0; font: inherit; font-weight: 650; }
+.vp-storyboard-advice ul { margin: 2px 0; padding-inline-start: 18px; }
 .vp-script-lock {
   display: flex;
   align-items: center;
@@ -5683,7 +5113,7 @@ onBeforeUnmount(() => {
   overflow-y: auto;
   padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-input);
   color: var(--text-1);
   font: 12px/2 var(--font-body);
@@ -5696,6 +5126,17 @@ onBeforeUnmount(() => {
   padding: 17px 26px;
   border-top: 1px solid var(--border);
 }
+.video-preview-page,
+.vp-modal-overlay,
+.vp-managed-asset-editor,
+.vp-delete-dialog,
+:global(.vp-workspace-menu) {
+  --vp-corner-radius: 7px;
+  --button-radius: var(--vp-corner-radius);
+  --radius: var(--vp-corner-radius);
+  --radius-sm: var(--vp-corner-radius);
+  --radius-lg: var(--vp-corner-radius);
+}
 .video-preview-page {
   display: flex;
   flex-direction: column;
@@ -5703,21 +5144,27 @@ onBeforeUnmount(() => {
   min-width: 0;
   height: 100%;
   min-height: 0;
-  padding: 14px 28px 20px;
-  gap: 5px;
+  padding: 8px 18px 12px;
+  gap: 8px;
   color: var(--text-0);
   overflow: hidden;
+}
+.video-preview-page :deep(.base-select-inspector .base-select-trigger) {
+  border-radius: var(--vp-corner-radius);
 }
 .video-preview-page:has(> .vp-production) {
   overflow-y: auto;
 }
-.vp-heading,
-.vp-title,
-.vp-title-line,
-.vp-heading-actions,
+.vp-page-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .vp-section-header,
-.vp-workflow,
-.vp-material-footer,
 .vp-rail-head,
 .vp-rail-head > div,
 .vp-editor-foot {
@@ -5726,155 +5173,136 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 12px;
 }
-.vp-heading {
-  flex-shrink: 0;
-}
-.vp-title {
-  justify-content: flex-start;
-  gap: 13px;
-}
-.vp-title-icon {
-  display: grid;
-  place-items: center;
-  width: 45px;
-  height: 45px;
-  border: 1px solid var(--border-strong);
-  border-radius: 14px;
-  color: var(--accent-text);
-  background: var(--accent-bg);
-}
-.vp-title-line {
-  justify-content: flex-start;
-}
-.vp-title h1 {
-  margin: 0;
-  font-size: 25px;
-  font-weight: 650;
-  letter-spacing: 0.02em;
-}
-.vp-title p {
-  margin: 5px 0 0;
-  color: var(--text-3);
-  font-size: 11px;
-}
-.vp-preview-label {
-  display: inline-flex;
-  padding: 4px 8px;
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  font-size: 10px;
-  color: var(--accent-text);
-  white-space: nowrap;
-}
 .vp-workflow {
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: var(--surface-raised);
-  flex-shrink: 0;
-}
-.vp-workflow nav {
   display: flex;
-  gap: 8px;
+  flex: none;
+  gap: 4px;
 }
-.vp-workflow nav button {
+.vp-workflow button {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 8px;
-  color: var(--text-3);
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  color: var(--text-2);
   background: transparent;
   font-size: 12px;
+  white-space: nowrap;
   cursor: pointer;
 }
-.vp-workflow nav button.active {
+.vp-workflow button.active {
   color: var(--text-0);
   background: var(--accent-bg);
+  border-color: var(--border-strong);
 }
-.vp-workflow nav button > span {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-  font-size: 10px;
-}
-.vp-workflow nav button.active > span {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
-}
-.vp-workflow nav button > svg {
-  margin-left: 12px;
-  color: var(--text-3);
-}
-.vp-output-switch {
+.vp-workspace-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-}
-.vp-workflow-setting {
-  display: flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: 6px;
-  margin-right: 5px;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+.vp-workspace-actions .btn {
+  white-space: nowrap;
+}
+.vp-status-setting {
+  margin: 5px 5px 3px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.vp-status-setting + .vp-status-setting {
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: 0;
+}
+.vp-status-trigger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 31px;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius);
+  background: var(--surface-input);
   color: var(--text-2);
   font-size: 11px;
-  white-space: nowrap;
-}
-.vp-workflow-setting :deep(.base-select-trigger) {
-  min-width: 106px;
-  min-height: 33px;
-  padding: 0 8px;
-  font-size: 11px;
-}
-.vp-output-switch button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 12px;
-  border: 0;
-  background: transparent;
-  color: var(--text-3);
+  list-style: none;
   cursor: pointer;
-  border-radius: 7px;
-  font-size: 11px;
-  white-space: nowrap;
 }
-.vp-output-switch .vp-workflow-assets {
-  margin-right: 5px;
+.vp-status-trigger::-webkit-details-marker { display: none; }
+.vp-status-trigger strong { color: var(--text-0); font-weight: 600; }
+.vp-status-trigger:hover,
+.vp-status-setting[open] .vp-status-trigger { border-color: var(--border-strong); }
+.vp-status-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.vp-status-setting[open] .vp-status-trigger svg { transform: rotate(180deg); }
+.vp-status-options {
+  margin-top: 4px;
+  padding: 2px;
   border: 1px solid var(--border);
-  color: var(--text-1);
+  border-radius: var(--vp-corner-radius);
 }
-.vp-output-switch .vp-workflow-assets:hover {
-  border-color: var(--accent);
-}
-.vp-output-switch button.active {
-  background: var(--button-bg);
-  color: var(--text-0);
+.vp-menu-context {
+  display: grid;
+  gap: 4px;
+  padding: 4px 8px;
+  color: var(--text-3);
+  font-size: 11px;
 }
 .vp-preview-notice {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 10px;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11px;
   color: var(--text-3);
   padding: 0 3px;
-  flex-shrink: 0;
 }
 .vp-preview-notice svg {
   color: var(--accent-text);
   flex-shrink: 0;
 }
+.vp-preview-notice--running {
+  color: var(--accent-text);
+}
+.vp-preview-notice--error,
+.vp-preview-notice--error svg {
+  color: var(--error);
+}
+.vp-notice-copy {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+}
+.vp-notice-sweep {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, var(--accent) 45%, transparent 82%);
+  pointer-events: none;
+  animation: vp-task-sweep 640ms ease-out both;
+}
+@keyframes vp-task-sweep {
+  from { transform: translateX(-90%); opacity: 0; }
+  25% { opacity: .9; }
+  to { transform: translateX(90%); opacity: 0; }
+}
 .vp-preview-notice [role='status'] {
   min-width: 0;
-  overflow-wrap: anywhere;
+  max-width: 15em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .vp-preview-notice button {
-  margin-left: auto;
+  flex: none;
+  padding: 4px 2px;
   background: none;
   border: none;
   color: var(--accent-text);
@@ -5882,26 +5310,9 @@ onBeforeUnmount(() => {
   cursor: pointer;
   white-space: nowrap;
 }
-.vp-storyboard-mode {
-  display: flex;
-  align-items: center;
-  flex: none;
-  gap: 6px;
-  color: var(--text-2);
-  font-size: 11px;
-  white-space: nowrap;
-}
-.vp-storyboard-mode :deep(.base-select-trigger) {
-  min-width: 90px;
-  min-height: 30px;
-  height: 30px;
-  padding: 0 8px;
-  border-radius: 7px;
-  font-size: 11px;
-}
 .vp-panel {
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-raised);
   box-shadow: var(--shadow-card);
   overflow: hidden;
@@ -5910,23 +5321,114 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-height: 590px;
-  gap: 14px;
+  min-height: 0;
+  gap: 8px;
 }
 .vp-workbench {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 235px;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) 8px var(--vp-inspector-width, clamp(272px, 24%, 352px));
+  grid-template-rows: minmax(0, 1fr);
   flex: 1;
-  min-height: 0;
+  min-height: 355px;
 }
+.vp-workbench-divider {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+.vp-workbench-divider::before {
+  content: '';
+  width: 3px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+.vp-workbench-divider:hover::before,
+.vp-workbench-divider:focus-visible::before,
+.vp-workbench--resizing .vp-workbench-divider::before {
+  background: var(--accent);
+}
+.vp-workbench-divider:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+}
+.vp-workbench--resizing { cursor: col-resize; user-select: none; }
 .vp-inspector {
-  padding: 17px 14px;
+  padding: 9px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-self: stretch;
+  gap: 7px;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.vp-reference-scroll {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+.vp-reference-scroll:has(.vp-reference-target:not(:empty), .vp-episode-checks) {
+  min-height: 72px;
+}
+.vp-reference-target {
+  min-width: 0;
+}
+.vp-reference-target:empty {
+  display: none;
+}
+.vp-generation-settings {
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-input);
+}
+.vp-generation-settings > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 5px 8px;
+  color: var(--text-1);
+  font-size: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+.vp-generation-settings > summary::-webkit-details-marker {
+  display: none;
+}
+.vp-generation-settings > summary strong,
+.vp-generation-settings > summary svg {
+  flex: none;
+}
+.vp-generation-settings[open] > summary svg {
+  transform: rotate(180deg);
+}
+.vp-settings-selection {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+.vp-settings-fields {
+  display: grid;
+  gap: 9px;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  max-height: min(38dvh, 290px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 .vp-section-header {
   flex-shrink: 0;
@@ -5949,7 +5451,7 @@ onBeforeUnmount(() => {
   padding: 9px;
   background: var(--surface-input);
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: var(--vp-corner-radius, 7px);
   color: var(--text-3);
 }
 .vp-search input {
@@ -5960,53 +5462,6 @@ onBeforeUnmount(() => {
   background: none;
   color: var(--text-1);
   font-size: 11px;
-}
-.vp-library-asset {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 7px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-2);
-  text-align: left;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.vp-library-asset.used {
-  border-color: var(--border-strong);
-  background: var(--accent-bg);
-}
-.vp-library-image {
-  width: 43px;
-  height: 42px;
-  overflow: hidden;
-  flex-shrink: 0;
-  border-radius: 5px;
-}
-.vp-library-copy {
-  flex: 1;
-  min-width: 0;
-}
-.vp-library-copy strong {
-  display: block;
-  font-size: 11px;
-  color: var(--text-1);
-  font-weight: 500;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.vp-library-copy small {
-  display: block;
-  margin-top: 5px;
-  font-size: 9px;
-  color: var(--text-3);
-}
-.vp-library-asset > svg {
-  flex-shrink: 0;
-  color: var(--accent-text);
 }
 .vp-wide {
   width: 100%;
@@ -6035,13 +5490,6 @@ onBeforeUnmount(() => {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
-.vp-live-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-  box-shadow: 0 0 9px var(--accent-glow);
-}
 .vp-field-hint {
   margin: 0;
   color: var(--text-2);
@@ -6053,9 +5501,7 @@ onBeforeUnmount(() => {
 }
 .vp-inspector-actions {
   display: grid;
-  grid-column: 1/-1;
   gap: 6px;
-  margin-top: auto;
   flex-shrink: 0;
 }
 .vp-link {
@@ -6069,22 +5515,34 @@ onBeforeUnmount(() => {
   font-size: 10px;
   cursor: pointer;
 }
-.vp-config-rule-grid input,
-.vp-check-label input {
-  accent-color: var(--accent);
-  width: 14px;
-  height: 14px;
-}
 .vp-muted {
   color: var(--warning, #b77429);
   font-size: 10px;
 }
 .vp-rail {
-  padding: 5px 16px;
+  --vp-segment-height: 72px;
+  padding: 6px 10px 7px;
   flex-shrink: 0;
+  min-width: 0;
+  border-radius: var(--vp-corner-radius, 7px);
 }
 .vp-rail-head {
-  margin-bottom: 5px;
+  min-width: 0;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.vp-rail-head > div {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.vp-rail-summary { white-space: nowrap; }
+.vp-rail-actions {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 2px;
 }
 .vp-rail-head strong {
   font-size: 12px;
@@ -6097,53 +5555,110 @@ onBeforeUnmount(() => {
 .vp-rail-head .vp-rail-ready {
   color: var(--accent-text);
 }
-.vp-segment-export {
+.vp-rail-actions :is(.btn, .vp-link) {
   flex-shrink: 0;
-  padding: 6px 10px;
+  min-height: 26px;
+  padding: 3px 8px;
+  border-radius: var(--vp-corner-radius, 7px);
   font-size: 11px;
+  white-space: nowrap;
+}
+.vp-workspace-actions .btn.vp-project-assets,
+.vp-rail-actions .btn.vp-segment-export:not(.vp-rail-view) {
+  font-size: 11px;
+}
+.vp-rail-view[aria-pressed='true'] {
+  color: var(--accent-text);
+  border-color: var(--accent);
 }
 .vp-card-track {
   display: flex;
-  gap: 11px;
+  gap: 8px;
   overflow-x: auto;
-  padding: 2px 2px 4px;
+  overscroll-behavior-x: contain;
+  padding: 2px;
 }
 .vp-segment-item {
+  --vp-segment-action-size: 24px;
+  --vp-segment-actions-width: var(--vp-segment-action-size);
   position: relative;
-  flex: 0 0 170px;
+  min-width: 0;
+  flex: 0 0 clamp(140px, 11vw, 155px);
+}
+.vp-segment-item--playable {
+  --vp-segment-actions-width: calc(2 * var(--vp-segment-action-size) + 4px);
 }
 .vp-segment-card {
+  position: relative;
   display: block;
   width: 100%;
-  height: 100%;
+  height: var(--vp-segment-height);
   padding: 0;
-  background: var(--surface-input);
-  color: var(--text-0);
+  background: #162636;
+  color: #f5fbff;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--vp-corner-radius, 7px);
   text-align: left;
   overflow: hidden;
   cursor: pointer;
 }
-.vp-segment-delete {
+.vp-segment-card[data-status='generating'] {
+  --vp-segment-running-edge: #64d9ed;
+  border-color: var(--vp-segment-running-edge);
+}
+.vp-segment-edge-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 2px;
+  border-radius: calc(var(--vp-corner-radius, 7px) - 1px);
+  pointer-events: none;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.vp-segment-edge-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(111deg, transparent 27%, var(--vp-segment-running-edge) 45%,
+    #e5fdff 50%, var(--vp-segment-running-edge) 55%, transparent 73%);
+  animation: vp-segment-edge-sweep 3s ease-in-out infinite;
+}
+@keyframes vp-segment-edge-sweep {
+  0% { transform: translateX(-90%); opacity: 0; }
+  24% { opacity: 1; }
+  72%, 100% { transform: translateX(90%); opacity: 0; }
+}
+@supports not (mask-composite: exclude) {
+  .vp-segment-edge-light { display: none; }
+}
+.vp-segment-actions {
   position: absolute;
   z-index: 2;
+  inset: 4px 4px auto auto;
+  display: flex;
+  gap: 4px;
+}
+.vp-segment-actions > button {
   display: grid;
   place-items: center;
-  top: 7px;
-  right: 7px;
-  width: 24px;
-  height: 24px;
+  width: var(--vp-segment-action-size);
+  height: var(--vp-segment-action-size);
   padding: 0;
   border: 1px solid #ffffff40;
-  border-radius: 5px;
-  background: #06121cd4;
+  border-radius: var(--vp-corner-radius, 7px);
+  background: #091827d9;
   color: #fff;
   cursor: pointer;
 }
-.vp-segment-delete:hover:not(:disabled),
-.vp-segment-delete:focus-visible {
+.vp-segment-play:hover { background: #274754; }
+.vp-segment-delete:hover:not(:disabled) {
   background: var(--color-danger, #b94c52);
+}
+.vp-segment-card:focus-visible,
+.vp-segment-actions > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 .vp-segment-delete:disabled {
   opacity: 0.45;
@@ -6154,133 +5669,147 @@ onBeforeUnmount(() => {
   box-shadow: 0 0 0 1px var(--accent);
 }
 .vp-segment-art {
-  height: 77px;
-  position: relative;
-  background: var(--bg-2);
+  --vp-segment-placeholder-color: #819bad8c;
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
 }
-.vp-segment-art:after {
+.vp-segment-art :deep(.preview-kind-icon) {
+  background: transparent;
+  color: var(--vp-segment-placeholder-color);
+}
+.vp-segment-placeholder {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--vp-segment-placeholder-color);
+}
+.vp-segment-art::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #06121ca0, transparent);
-}
-.vp-segment-art :deep(.preview-sprite) {
-  opacity: 0.72;
-}
-.vp-segment-loading {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: #06121c99;
-  color: #e2fffb;
-  font-size: 12px;
-  font-weight: 600;
-  pointer-events: none;
+  background: linear-gradient(180deg, #07152490 0%, #07152416 36%, #071524f5 100%);
 }
 @media (prefers-reduced-motion: reduce) {
-  .vp-segment-loading .animate-spin { animation: none; }
+  .vp-preview-notice .animate-spin,
+  .vp-notice-sweep,
+  .vp-segment-edge-light::before { animation: none; }
+  .vp-notice-sweep,
+  .vp-segment-edge-light { opacity: 0; }
+}
+.vp-segment-meta,
+.vp-segment-copy {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+}
+.vp-segment-meta {
+  inset: 5px 5px auto;
+  align-items: center;
+  gap: 4px;
 }
 .vp-segment-number,
 .vp-segment-duration,
-.vp-segment-combat,
-.vp-segment-play {
-  position: absolute;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 4px;
-  color: #fff;
-  background: #06121caa;
-  font-size: 9px;
-}
-.vp-segment-number {
-  top: 7px;
-  left: 7px;
-  padding: 3px 5px;
-}
-.vp-segment-duration {
-  right: 7px;
-  bottom: 7px;
-  padding: 3px 6px;
-}
 .vp-segment-combat {
-  right: 37px;
-  top: 7px;
-  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 16px;
+  padding: 0 4px;
+  border-radius: var(--vp-corner-radius, 7px);
+  color: #fff;
+  background: #071524c4;
+  font-size: 10px;
+  line-height: 1;
 }
-.vp-segment-play {
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  width: 31px;
-  height: 31px;
-}
-.vp-segment-loading + .vp-segment-play {
-  top: auto;
-  bottom: 7px;
-  left: 7px;
-  transform: none;
-  width: 21px;
-  height: 21px;
-}
-.vp-segment-loading + .vp-segment-play svg {
-  width: 12px;
-  height: 12px;
-}
+.vp-segment-number { font-variant-numeric: tabular-nums; }
+.vp-segment-combat { min-height: 10px; padding: 0 2px; }
 .vp-segment-copy {
-  padding: 9px 10px;
+  flex-direction: column;
+  gap: 3px;
+  inset: auto 7px 6px;
 }
 .vp-segment-copy strong {
-  font-weight: 500;
-  font-size: 11px;
+  overflow: hidden;
+  color: #f5fbff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.vp-segment-copy small {
+.vp-segment-status {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 7px;
-  font-size: 9px;
-  color: var(--text-3);
+  min-width: 0;
+  gap: 4px;
+  color: #dce6ed;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
-.vp-segment-copy small > span {
-  margin-left: auto;
+.vp-segment-state {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 4px;
 }
-.vp-segment-copy i {
-  width: 4px;
-  height: 4px;
-  background: var(--text-3);
+.vp-segment-state > :is(i, svg) { flex-shrink: 0; }
+.vp-segment-state > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vp-segment-card[data-status='ready'] .vp-segment-state {
+  color: #b9fbd7;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #071524;
+}
+.vp-segment-shot-count { flex-shrink: 0; margin-inline-start: auto; }
+.vp-segment-status i {
+  width: 5px;
+  height: 5px;
+  background: #bdceda;
   border-radius: 50%;
 }
-.vp-segment-copy i.ready {
-  background: var(--accent);
+.vp-segment-status i.generating {
+  background: var(--vp-segment-running-edge);
 }
-.vp-segment-copy i.generating,
-.vp-segment-copy i.queued,
-.vp-segment-copy i.awaitingResult,
-.vp-segment-copy i.previous {
+.vp-segment-status :is(i.queued, i.awaitingResult, i.previous) {
   background: var(--warning);
 }
-.vp-segment-copy i.failed {
+.vp-segment-status :is(i.failed, i.canceled) {
   background: var(--error, #e67579);
 }
-.vp-add-segment {
-  flex: 0 0 100px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 9px;
-  background: none;
-  color: var(--text-3);
-  cursor: pointer;
+.vp-card-track--compact .vp-segment-item { flex-basis: calc(116px + var(--vp-segment-actions-width)); }
+.vp-card-track--compact .vp-segment-card {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 10px;
+  gap: 6px;
+  height: 36px;
+  padding: 0 calc(var(--vp-segment-actions-width) + 9px) 0 6px;
+}
+.vp-card-track--compact .vp-segment-actions { top: 6px; }
+.vp-card-track--compact :is(.vp-segment-meta, .vp-segment-copy) {
+  position: static;
+  min-width: 0;
+}
+.vp-card-track--compact .vp-segment-meta { flex-shrink: 0; }
+@media (max-height: 900px) and (min-width: 851px) {
+  .vp-rail { --vp-segment-height: 65px; }
+  .vp-segment-copy { gap: 2px; inset-block-end: 4px; }
+}
+@media (max-height: 800px) and (min-width: 851px) {
+  .vp-rail { --vp-segment-height: 58px; }
+  .vp-segment-copy strong { font-size: 11px; }
+  .vp-segment-item { --vp-segment-action-size: 21px; }
+}
+@media (max-width: 650px) {
+  .vp-rail { --vp-segment-height: 68px; padding: 4px 8px; }
+  .vp-rail-head { row-gap: 3px; }
+  .vp-rail-actions { flex-basis: 100%; }
+  .vp-segment-item { --vp-segment-action-size: 30px; flex-basis: clamp(130px, 35vw, 145px); }
+  .vp-card-track--compact .vp-segment-card { height: 40px; }
+  .vp-card-track--compact .vp-segment-actions { top: 5px; }
 }
 .vp-empty {
   height: 100%;
@@ -6297,21 +5826,23 @@ onBeforeUnmount(() => {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
 }
 .vp-script-editor,
 .vp-material-assets {
+  min-width: 0;
   min-height: 0;
-  overflow: auto;
-  padding: 24px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 10px;
 }
 .vp-script-editor {
+  overflow: hidden;
   border-right: 1px solid var(--border);
 }
+.vp-material-assets { overflow-y: auto; }
 .vp-project-title {
   font-size: 14px;
   font-weight: 600;
@@ -6319,7 +5850,7 @@ onBeforeUnmount(() => {
 .vp-script-textarea {
   flex: 1;
   resize: none;
-  min-height: 230px;
+  min-height: 0;
   line-height: 2;
   font-size: 12px;
   padding: 18px;
@@ -6335,7 +5866,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   gap: 10px;
   border: 1px dashed var(--border-strong);
-  border-radius: 12px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--accent-bg);
   padding: 23px;
   color: var(--accent-text);
@@ -6351,8 +5882,74 @@ onBeforeUnmount(() => {
 }
 .vp-material-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: 15px;
+}
+.vp-episode-asset-package {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-input);
+}
+.vp-asset-package-toggle {
+  display: grid;
+  align-items: center;
+  column-gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.vp-asset-package-toggle:hover,
+.vp-asset-package-toggle[aria-expanded='true'] {
+  color: var(--accent-text);
+}
+.vp-asset-package-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.vp-asset-package-toggle[aria-expanded='true'] .vp-asset-package-chevron {
+  transform: rotate(90deg);
+}
+.vp-episode-asset-package-toggle {
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 7px;
+}
+.vp-asset-package-cover {
+  grid-column: 1 / -1;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--vp-corner-radius, 7px);
+}
+.vp-asset-package-heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vp-asset-package-heading strong {
+  display: block;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: normal;
+}
+.vp-asset-package-heading small {
+  display: block;
+  margin: 3px 0 0;
+  color: var(--text-3);
+  font-size: 10px;
+}
+.vp-asset-package-items {
+  display: grid;
+  gap: 10px;
+  padding: 8px;
+  border-top: 1px solid var(--border);
 }
 .vp-material-card {
   min-width: 0;
@@ -6371,225 +5968,21 @@ onBeforeUnmount(() => {
   display: block;
   height: 85px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--vp-corner-radius, 7px);
   overflow: hidden;
 }
-.vp-material-grid strong {
+.vp-material-card strong {
   display: block;
   font-size: 11px;
   font-weight: 500;
   margin-top: 7px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
-.vp-material-grid small {
+.vp-material-card small {
   display: block;
   font-size: 9px;
   color: var(--text-3);
   margin-top: 4px;
-}
-.vp-material-footer {
-  grid-column: 1/-1;
-  padding: 15px 24px;
-  border-top: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.vp-material-footer > span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  color: var(--text-3);
-}
-.vp-outline {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.vp-outline > .vp-section-header {
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--border);
-}
-.vp-outline > .vp-section-header h2 {
-  font-size: 17px;
-}
-.vp-outline-index {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 7px;
-  overflow-x: auto;
-  padding: 10px 24px;
-  border-bottom: 1px solid var(--border);
-}
-.vp-outline-index > button {
-  flex: 0 0 auto;
-  gap: 7px;
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-.vp-outline-index > button span {
-  color: var(--text-2);
-}
-.vp-outline-list {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  padding: 16px 24px;
-  scroll-padding-top: 16px;
-}
-.vp-outline-card {
-  border: 1px solid var(--border);
-  background: var(--surface-input);
-  border-radius: 12px;
-  max-width: 1080px;
-  margin: 0 auto 14px;
-}
-.vp-outline-card:focus-visible {
-  outline: 1px solid var(--accent-text);
-  outline-offset: -1px;
-}
-.vp-outline-heading,
-.vp-outline-footer {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
-}
-.vp-outline-heading h3 {
-  margin: 5px 0 0;
-  color: var(--text-0);
-  font-size: 16px;
-  font-weight: 650;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-.vp-outline-heading > button {
-  flex-shrink: 0;
-}
-.vp-outline-time {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent-text);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-.vp-outline-body,
-.vp-outline-form {
-  padding: 0 18px 15px;
-}
-.vp-outline-section-labeled {
-  display: grid;
-  grid-template-columns: minmax(95px, 110px) minmax(0, 1fr);
-  gap: 12px;
-}
-.vp-outline-section + .vp-outline-section {
-  margin-top: 8px;
-}
-.vp-outline-section h4,
-.vp-outline-section p,
-.vp-outline-empty {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.75;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-.vp-outline-section p {
-  color: var(--text-1);
-}
-.vp-outline-section h4 {
-  color: var(--accent-text);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 24.5px;
-}
-.vp-outline-empty {
-  color: var(--text-3);
-}
-.vp-outline-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 92px;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-.vp-outline-fields label {
-  display: grid;
-  min-width: 0;
-  gap: 5px;
-  color: var(--text-1);
-  font-size: 11px;
-}
-.vp-outline-fields input,
-.vp-outline-form textarea {
-  width: 100%;
-  min-width: 0;
-}
-.vp-outline-form textarea {
-  display: block;
-  min-height: 180px;
-  resize: vertical;
-  padding: 10px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--bg-2);
-  color: var(--text-1);
-  font: inherit;
-  font-size: 14px;
-  line-height: 1.75;
-}
-.vp-combat {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--warning);
-  font-size: 10px;
-}
-.vp-outline-footer {
-  align-items: center;
-  border-top: 1px solid var(--border);
-  padding-block: 10px;
-}
-.vp-outline-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-}
-.vp-outline-tags span {
-  padding: 4px 7px;
-  border-radius: 4px;
-  background: var(--accent-bg);
-  color: var(--accent-text);
-  font-size: 10px;
-  overflow-wrap: anywhere;
-}
-.vp-outline-tools {
-  display: flex;
-  flex-shrink: 0;
-  gap: 5px;
-}
-.vp-add-outline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  width: 100%;
-  max-width: 1080px;
-  margin-inline: auto;
-  border: 1px dashed var(--border-strong);
-  border-radius: 8px;
-  padding: 13px;
-  color: var(--text-2);
-  background: none;
-  font-size: 11px;
-  cursor: pointer;
 }
 .vp-modal-overlay {
   position: fixed;
@@ -6609,7 +6002,7 @@ onBeforeUnmount(() => {
   width: min(740px, 100%);
   background: var(--surface-raised);
   border: 1px solid var(--border-strong);
-  border-radius: 18px;
+  border-radius: var(--vp-corner-radius, 7px);
   box-shadow: var(--shadow-elevated);
   overflow: hidden;
   color: var(--text-0);
@@ -6618,13 +6011,8 @@ onBeforeUnmount(() => {
   width: min(1080px, 100%);
   height: min(800px, 88dvh);
 }
-.vp-final-prompt-modal {
-  width: min(930px, 100%);
-}
 .vp-assets-modal > header,
-.vp-assets-modal > footer,
-.vp-final-prompt-modal > header,
-.vp-final-prompt-modal > footer {
+.vp-assets-modal > footer {
   flex-shrink: 0;
 }
 .vp-modal > header {
@@ -6662,7 +6050,7 @@ onBeforeUnmount(() => {
   gap: 10px;
   padding: 9px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--vp-corner-radius, 7px);
   cursor: pointer;
 }
 .vp-export-clip:has(input:disabled) {
@@ -6713,8 +6101,6 @@ onBeforeUnmount(() => {
 .vp-assets-import-bar .vp-import-actions {
   justify-content: flex-end;
 }
-.vp-asset-extraction-progress,
-.vp-asset-extraction-sources,
 .vp-asset-generation-bar,
 .vp-asset-image-state {
   display: flex;
@@ -6722,56 +6108,11 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
 }
-.vp-asset-extraction-sources,
-.vp-asset-extraction-progress {
-  justify-content: space-between;
-  color: var(--text-2);
-  font-size: 12px;
-}
-.vp-asset-extraction-source-details {
-  display: grid;
-  gap: 6px;
-}
-.vp-asset-extraction-source-list {
-  max-block-size: min(10rem, 30vh);
-  overflow: auto;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  list-style: none;
-  overflow-wrap: anywhere;
-}
-.vp-asset-extraction-source-list:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.vp-asset-extraction-source-list li {
-  display: grid;
-  gap: 2px;
-  padding: 7px 10px;
-  font-size: 12px;
-}
-.vp-asset-extraction-source-list li + li {
-  border-top: 1px solid var(--border);
-}
-.vp-asset-extraction-source-list span {
-  color: var(--text-3);
-  font-size: 11px;
-}
-.vp-asset-extraction-progress progress {
-  width: 100%;
-  height: 6px;
-  accent-color: var(--accent);
-}
-.vp-asset-extraction-errors {
+.vp-asset-error {
   margin: 0;
   color: var(--error, #d58484);
   font-size: 12px;
   overflow-wrap: anywhere;
-}
-.vp-asset-extraction-errors li + li {
-  margin-block-start: 4px;
 }
 .vp-asset-manage-tabs {
   display: flex;
@@ -6796,7 +6137,7 @@ onBeforeUnmount(() => {
 .vp-asset-manage-tabs button span {
   min-width: 22px;
   padding: 2px 6px;
-  border-radius: 5px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-input);
   color: var(--text-2);
   font-size: 10px;
@@ -6818,6 +6159,15 @@ onBeforeUnmount(() => {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
+.vp-episode-asset-tabs {
+  flex-shrink: 0;
+  gap: 12px;
+  overscroll-behavior-x: contain;
+}
+.vp-episode-asset-tabs button {
+  min-height: 34px;
+  padding-bottom: 6px;
+}
 .vp-managed-assets {
   min-height: 0;
   flex: 1;
@@ -6831,6 +6181,110 @@ onBeforeUnmount(() => {
 }
 .vp-assets-import-report {
   margin-bottom: 16px;
+}
+.vp-managed-asset-package {
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-input);
+}
+.vp-managed-asset-main,
+.vp-managed-asset-children button {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--vp-corner-radius, 7px);
+  background: transparent;
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+}
+.vp-managed-asset-main {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.vp-managed-asset-main:hover,
+.vp-managed-asset-children button:hover { border-color: var(--border-strong); }
+.vp-managed-asset-main:focus-visible,
+.vp-managed-asset-children button:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.vp-managed-asset-cover,
+.vp-managed-asset-child-cover {
+  display: block;
+  width: 72px;
+  height: 54px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+}
+.vp-managed-asset-children {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px 0 0;
+  margin: 4px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+.vp-managed-asset-children button { display: block; width: auto; padding: 2px; }
+.vp-managed-asset-child-cover { width: 52px; height: 40px; }
+.vp-managed-asset-children button:is(:hover, :focus-visible)::after {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 0;
+  inset-block-end: calc(100% + 4px);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-raised);
+  color: var(--text-1);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  content: attr(data-asset-name);
+}
+.vp-managed-asset-children:has(button:hover) button:not(:hover)::after { content: none; }
+.vp-managed-asset-editor {
+  width: min(680px, calc(100vw - 26px));
+  max-height: calc(100dvh - 26px);
+  padding: 15px;
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-raised);
+  color: var(--text-1);
+}
+.vp-managed-asset-editor::backdrop { background: rgb(0 0 0 / 48%); }
+.vp-managed-asset-editor > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.vp-managed-asset-editor h2 { margin: 0; min-width: 0; font-size: 16px; overflow-wrap: anywhere; }
+.vp-managed-asset-editor .vp-modal-header-actions { flex-shrink: 0; }
+.vp-managed-asset-child-form {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-input);
+}
+.vp-managed-asset-child-form label { display: grid; gap: 5px; font-size: 12px; color: var(--text-2); }
+.vp-managed-asset-child-form .input { width: 100%; }
+.vp-managed-asset-child-form .vp-modal-header-actions { justify-content: flex-end; }
+.vp-asset-version-input { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.vp-asset-version-input > span { flex-shrink: 0; color: var(--text-3); }
+.vp-asset-version-label {
+  color: var(--accent-text);
 }
 .vp-asset-edit-grid {
   display: grid;
@@ -6867,6 +6321,39 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
 }
+.vp-asset-image-progress {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 106px;
+  max-inline-size: 190px;
+  margin-inline-end: 8px;
+  color: var(--text-2);
+  font-size: 11px;
+}
+.vp-asset-image-progress-heading,
+.vp-asset-image-progress-results {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.vp-asset-image-progress-heading { justify-content: space-between; }
+.vp-asset-image-progress-heading strong {
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.vp-asset-image-progress progress {
+  display: block;
+  inline-size: 100%;
+  block-size: 4px;
+  accent-color: var(--accent-text);
+}
+.vp-asset-image-progress-results { flex-wrap: wrap; gap: 2px 8px; }
+.vp-asset-image-progress-results .vp-asset-error { font-size: inherit; }
+@media (max-width: 600px) {
+  .vp-assets-modal > header:has(.vp-asset-image-progress) { flex-wrap: wrap; gap: 8px; }
+  .vp-assets-modal > header .vp-modal-header-actions { flex-wrap: wrap; }
+}
 .vp-modal-script {
   height: 320px;
   resize: vertical;
@@ -6888,41 +6375,6 @@ onBeforeUnmount(() => {
   line-height: 1.7;
   color: var(--text-1);
 }
-.vp-final-prompt-meta {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 13px;
-  margin: 0;
-  color: var(--text-3);
-  font-size: 12px;
-}
-.vp-final-prompt-meta strong {
-  color: var(--text-1);
-}
-.vp-final-prompt-count {
-  margin-inline-start: auto;
-}
-.vp-final-prompt-draft {
-  margin: 0;
-  padding: 14px;
-  border-radius: 10px;
-  background: var(--surface-input);
-  color: var(--text-2);
-  font: inherit;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.vp-final-prompt-warning {
-  margin: 0;
-  color: var(--warning);
-  font-size: 12px;
-  line-height: 1.6;
-}
-.vp-final-prompt-modal > footer > button {
-  flex-shrink: 0;
-}
 .vp-asset-edit-row {
   display: grid;
   grid-template-columns: 68px minmax(0, 1fr);
@@ -6930,7 +6382,7 @@ onBeforeUnmount(() => {
   align-items: center;
   padding: 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-input);
   transition: border-color 0.18s;
 }
@@ -6942,7 +6394,7 @@ onBeforeUnmount(() => {
   width: 68px;
   height: 76px;
   overflow: hidden;
-  border-radius: 7px;
+  border-radius: var(--vp-corner-radius, 7px);
   border: 1px solid var(--border);
 }
 button.vp-asset-preview-trigger {
@@ -6953,9 +6405,6 @@ button.vp-asset-preview-trigger {
 .vp-asset-preview-trigger:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-.vp-asset-edit-row.focused {
-  border-color: var(--accent);
 }
 .vp-asset-edit-fields {
   display: flex;
@@ -6969,7 +6418,7 @@ button.vp-asset-preview-trigger {
   height: 36px;
   font-size: 12px;
   padding: 8px 10px;
-  border-radius: 7px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-raised);
 }
 .vp-asset-edit-meta {
@@ -6985,7 +6434,7 @@ button.vp-asset-preview-trigger {
 .vp-asset-kind-select :deep(.base-select-trigger) {
   min-height: 28px;
   padding: 0 9px;
-  border-radius: 6px;
+  border-radius: var(--vp-corner-radius, 7px);
   border-color: var(--border);
   background: var(--surface-raised);
   box-shadow: none;
@@ -7085,31 +6534,34 @@ button.vp-asset-preview-trigger {
   border-color: var(--error);
   background: var(--error-bg);
 }
-.vp-asset-delete-dialog {
+.vp-delete-dialog {
   width: min(420px, calc(100% - 32px));
   margin: auto;
   padding: 24px;
   border: 1px solid var(--border-strong);
-  border-radius: 13px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-raised);
   color: var(--text-0);
   box-shadow: var(--shadow-elevated);
 }
-.vp-asset-delete-dialog::backdrop {
+.vp-delete-dialog::backdrop {
   background: var(--scrim);
 }
-.vp-asset-delete-dialog h2 {
+.vp-delete-dialog h2 {
   margin: 0;
   font-size: 17px;
 }
-.vp-asset-delete-dialog p {
+.vp-delete-dialog p {
   margin: 8px 0 16px;
   color: var(--text-2);
   font-size: 13px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-.vp-asset-delete-actions {
+.vp-delete-dialog .vp-delete-error {
+  color: var(--action-danger);
+}
+.vp-delete-actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
@@ -7119,210 +6571,19 @@ button.vp-asset-preview-trigger {
   padding-top: 10px;
   border-top: 1px solid var(--border);
 }
-.vp-agent-identity {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.vp-agent-identity > span:first-child {
-  display: grid;
-  place-items: center;
-  width: 49px;
-  height: 49px;
-  background: var(--accent-bg);
-  color: var(--accent-text);
-  border-radius: 13px;
-  flex-shrink: 0;
-}
-.vp-agent-identity h3 {
-  font-size: 15px;
-  margin: 0;
-}
-.vp-agent-identity p {
-  font-size: 10px;
-  color: var(--text-3);
-  line-height: 1.8;
-  margin: 6px 0 0;
-}
-.vp-agent-identity .vp-preview-label {
-  margin-left: auto;
-}
-.vp-config-tabs {
-  display: flex;
-  gap: 20px;
-  border-bottom: 1px solid var(--border);
-}
-.vp-config-tabs button {
-  border: 0;
-  background: none;
-  color: var(--text-3);
-  font-size: 12px;
-  padding: 12px 0;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-}
-.vp-config-tabs button.active {
-  color: var(--accent-text);
-  border-color: var(--accent);
-}
-.vp-config-tabs button span {
-  margin-left: 5px;
-  font-size: 10px;
-}
-.vp-agent-prompt {
-  padding: 14px;
-  font-size: 12px;
-  line-height: 1.9;
-  min-height: 150px;
-}
-.vp-config-rule-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  font-size: 11px;
-  color: var(--text-2);
-}
-.vp-config-rule-grid label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.vp-config-skill {
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  background: var(--surface-input);
-}
-.vp-config-skill > div:first-child {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--accent-text);
-}
-.vp-config-skill strong {
-  color: var(--text-0);
-  font-size: 13px;
-  font-weight: 600;
-}
-.vp-config-skill .tag {
-  margin-left: auto;
-  font-size: 9px;
-}
-.vp-config-skill p,
-.vp-config-skill li {
-  color: var(--text-2);
-  font-size: 11px;
-  line-height: 1.9;
-}
-.vp-config-skill ul {
-  margin-bottom: 0;
-  padding-left: 18px;
-}
-.vp-check-label {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 10px;
-}
-.vp-config-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.vp-config-tags span {
-  padding: 5px 8px;
-  border-radius: 5px;
-  font-size: 10px;
-  color: var(--text-3);
-  background: var(--bg-2);
-}
-@media (max-height: 850px) and (min-width: 851px) {
-  .video-preview-page {
-    overflow-y: auto;
-  }
-  .vp-production {
-    flex: none;
-  }
-  .vp-workbench {
-    height: 550px;
-    flex: none;
-  }
-  .vp-materials {
-    min-height: 600px;
-  }
-}
-@media (max-height: 850px), (max-width: 850px) {
-  .vp-outline {
-    flex: none;
-    overflow: clip;
-  }
-  .vp-outline-index {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    background: var(--bg-1);
-  }
-  .vp-outline-list {
-    flex: none;
-    overflow: visible;
-  }
-  .vp-outline-card {
-    scroll-margin-top: 84px;
-  }
-}
 @media (min-width: 1600px) {
   .video-preview-page {
-    padding-left: 40px;
-    padding-right: 40px;
-  }
-  .vp-workbench {
-    grid-template-columns: minmax(0, 1fr) 270px;
-  }
-  .vp-segment-item {
-    flex-basis: 200px;
-  }
-  .vp-segment-art {
-    height: 90px;
+    padding-inline: 22px;
   }
 }
 @media (max-width: 1100px) {
   .video-preview-page {
-    padding: 18px;
-    gap: 12px;
-  }
-  .vp-workbench {
-    grid-template-columns: minmax(0, 1fr) 200px;
-    gap: 10px;
+    padding-inline: 10px;
   }
   .vp-inspector {
-    padding: 14px 11px;
-    gap: 12px;
-  }
-  .vp-title h1 {
-    font-size: 22px;
-  }
-  .vp-heading-actions .btn {
-    padding: 0 11px;
-    font-size: 11px;
-  }
-  .vp-workflow nav {
-    gap: 2px;
-  }
-  .vp-workflow nav button {
     padding: 8px;
-    gap: 7px;
   }
-  .vp-workflow nav button > svg {
-    margin-left: 4px;
-  }
-  .vp-preview-notice {
-    font-size: 9px;
-  }
-  .vp-library-image {
-    width: 33px;
-    height: 36px;
-  }
+  .vp-preview-notice [role='status'] { max-width: 9em; }
 }
 @media (max-width: 850px) {
   .video-preview-page {
@@ -7339,21 +6600,23 @@ button.vp-asset-preview-trigger {
   }
   .vp-workbench {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 8px;
   }
+  .vp-workbench-divider { display: none; }
   .vp-inspector {
     grid-column: 1/-1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+    overflow: visible;
+  }
+  .vp-reference-scroll,
+  .vp-settings-fields {
+    flex: none;
+    max-height: none;
     overflow: visible;
   }
   .vp-production {
     overflow: visible;
-  }
-  .vp-workflow {
-    flex-wrap: wrap;
-  }
-  .vp-workflow nav {
-    flex: 1;
   }
   .vp-script-editor,
   .vp-material-assets {
@@ -7361,14 +6624,9 @@ button.vp-asset-preview-trigger {
     overflow: visible;
   }
   .vp-material-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .vp-material-footer {
-    padding: 15px;
-  }
-  .vp-title p {
-    display: none;
-  }
+  .vp-script-textarea { min-height: clamp(250px, 48dvh, 520px); }
 }
 @media (max-width: 760px), (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
   .vp-asset-edit-grid {
@@ -7384,7 +6642,6 @@ button.vp-asset-preview-trigger {
     overscroll-behavior-y: contain;
   }
   .vp-managed-assets,
-  .vp-binding-grid,
   .vp-confirmed-script {
     flex: none;
     max-height: none;
@@ -7429,119 +6686,38 @@ button.vp-asset-preview-trigger {
 }
 @media (max-width: 600px) {
   .video-preview-page {
-    --vp-field-label-width: 46px;
     padding: 10px 12px;
     gap: 10px;
     padding-bottom: max(16px, env(safe-area-inset-bottom));
-  }
-  .vp-heading {
-    flex-wrap: wrap;
-    gap: 5px 4px;
-  }
-  .vp-heading-actions {
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-inline-start: auto;
-  }
-  .vp-title-icon {
-    display: none;
-  }
-  .vp-title-line {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .vp-title h1 {
-    font-size: 18px;
-  }
-  .vp-preview-label { display: none; }
-  .vp-heading-actions .btn {
-    min-height: 34px;
-    padding-inline: 7px;
-    font-size: 11px;
   }
   .vp-workbench {
     display: flex;
     flex-direction: column;
   }
   .vp-inspector {
-    display: flex;
     padding: 10px;
     gap: 9px;
   }
   .vp-inspector .vp-field { gap: 4px; }
-  .vp-inspector .vp-section-header h2 { font-size: 12px; }
   .vp-inspector :deep(.sv-model-select) { gap: 4px; }
   .vp-inspector :deep(.sv-model-select .base-select-trigger) { padding-block: 3px; }
-  .vp-workflow nav,
-  .vp-output-switch {
-    display: grid;
-    flex: 1 0 100%;
-    min-width: 0;
-    gap: 4px;
-  }
-  .vp-workflow nav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .vp-workflow { padding: 10px; gap: 8px; }
-  .vp-output-switch {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .vp-output-switch:has(> button:nth-of-type(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vp-workflow-setting {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    margin: 0;
-  }
-  .vp-workflow-setting :deep(.base-select) {
-    flex: 1;
-    min-width: 0;
-  }
-  .vp-output-switch .vp-workflow-assets {
-    margin: 0;
-  }
-  .vp-storyboard-mode { min-width: 0; }
-  .vp-storyboard-mode :deep(.base-select) { min-width: 0; }
-  .vp-storyboard-mode :deep(.base-select-trigger) { min-width: 0; min-height: 34px; }
-  .vp-workflow nav button,
-  .vp-output-switch > button {
+  .vp-workflow button {
     justify-content: center;
     min-height: 34px;
-    padding: 4px 2px;
-    gap: 3px;
-  }
-  .vp-output-switch > button { white-space: normal; border: 1px solid var(--border); }
-  .vp-output-switch > button > svg { flex: none; width: 12px; }
-  .vp-workflow nav button {
+    padding: 4px 6px;
     font-size: 11px;
-    gap: 5px;
+    gap: 4px;
   }
-  .vp-workflow nav button > span {
-    flex: none;
+  .vp-workflow button svg { display: none; }
+  .vp-project-assets { padding-inline: 8px; }
+  .vp-project-assets > span { display: none; }
+  .vp-workspace-actions { gap: 4px; }
+  .vp-workspace-actions .btn { min-height: 34px; }
+  .vp-workspace-actions:has(.vp-preview-notice button) { flex-wrap: wrap; }
+  .vp-preview-notice:has(button) {
+    order: 1;
+    flex-basis: 100%;
   }
-  .vp-workflow nav button > svg {
-    display: none;
-  }
-  .vp-preview-notice {
-    flex-wrap: wrap;
-    padding-inline: 10px;
-    gap: 4px 6px;
-    font-size: 11px;
-    line-height: 1.7;
-  }
-  .vp-preview-notice [role='status'] {
-    flex: 1 0 calc(100% - 19px);
-  }
-  .vp-preview-notice button {
-    margin-left: 0;
-    min-height: 36px;
-  }
-  .vp-preview-notice > button:last-child { margin-inline-start: auto; }
-  .vp-preview-notice :deep(.model-select) { flex: 1 1 175px; min-width: 0; }
-  .vp-preview-notice :deep(.model-select-label) { white-space: nowrap; }
-  .vp-preview-notice :deep(.app-menu-anchor) { flex: 1; }
-  .vp-preview-notice :deep(.model-select-trigger) { width: 100%; }
   .vp-materials {
     display: flex;
     flex-direction: column;
@@ -7566,37 +6742,8 @@ button.vp-asset-preview-trigger {
   .vp-material-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .vp-material-footer {
-    flex-wrap: wrap;
-  }
-  .vp-material-footer > .btn {
-    width: 100%;
-    min-height: 34px;
-  }
-  .vp-outline > .vp-section-header,
-  .vp-outline-index,
-  .vp-outline-list {
-    padding-inline: 12px;
-  }
-  .vp-outline-heading,
-  .vp-outline-footer,
-  .vp-outline-body,
-  .vp-outline-form {
-    padding-inline: 12px;
-  }
-  .vp-outline-section-labeled {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
-  }
-  .vp-outline-footer {
-    flex-wrap: wrap;
-  }
-  .vp-outline-time {
-    flex-wrap: wrap;
-  }
   .vp-modal :is(.input, .textarea, input[type='search']),
-  .vp-script-editor .vp-project-title,
-  .vp-outline-form :is(input, textarea) {
+  .vp-script-editor .vp-project-title {
     font-size: 14px;
   }
   .vp-assets-toolbar {
@@ -7625,9 +6772,7 @@ button.vp-asset-preview-trigger {
     width: 52px;
     height: 54px;
   }
-  .vp-asset-edit-actions,
-  .vp-rail-head,
-  .vp-rail-head > div {
+  .vp-asset-edit-actions {
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: 6px;
@@ -7636,22 +6781,9 @@ button.vp-asset-preview-trigger {
     flex: 1 0 auto;
     justify-content: center;
   }
-  .vp-rail {
-    padding: 10px;
-  }
-  .vp-card-track,
-  .vp-outline-index,
   .vp-asset-manage-tabs {
     overscroll-behavior-x: contain;
   }
-  .vp-segment-item {
-    flex-basis: clamp(130px, 42vw, 170px);
-  }
-  .vp-segment-delete {
-    min-width: 36px;
-    min-height: 36px;
-  }
-  .vp-rail-head :is(.vp-link, .btn),
   .vp-modal > header .btn,
   .vp-modal > footer .btn {
     min-height: 34px;
@@ -7669,10 +6801,7 @@ button.vp-asset-preview-trigger {
   }
 }
 @media (max-width: 350px) {
-  .vp-heading-actions {
-    flex-basis: 100%;
-    margin-inline-start: 0;
-  }
-  .vp-heading-actions > button { flex: 1 1 auto; }
+  .vp-workflow button { padding-inline: 4px; }
+  .vp-preview-notice { font-size: 10px; }
 }
 </style>

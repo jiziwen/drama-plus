@@ -18,6 +18,16 @@ export function isScriptVideoGenerationDuration(value: unknown): value is number
   return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 30
 }
 
+export function scriptVideoModelDuration(duration: number, wholeSeconds?: boolean): number {
+  return wholeSeconds ? Math.min(30, Math.ceil(duration)) : duration
+}
+
+export function scriptVideoDurationOverride(value: unknown): number | undefined {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return undefined
+  const duration = scriptVideoModelDuration(value, true)
+  return isScriptVideoGenerationDuration(duration) ? duration : undefined
+}
+
 interface ComfyVideoSettings {
   workflow?: unknown
   outputNode?: string

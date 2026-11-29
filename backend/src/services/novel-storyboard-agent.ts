@@ -1,12 +1,12 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { Agent } from '@mastra/core/agent'
 import { z } from 'zod'
 import { resolveScriptVideoTextModel } from '../agents/index.js'
 import type { ProjectModelSelection } from './project-model-options.js'
 import { loadScriptVideoSkill } from './script-video-skill.js'
 import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
 import { isTextModelInputLimit } from './text-model-input-limit.js'
+import { textModelJsonOptions } from './text-model-structured-output.js'
 export { decodeTextFile as readNovelText } from './text-file.js'
 import type { NovelAsset, NovelPace, NovelSegment, NovelStoryboard } from './novel-storyboard-types.js'
 
@@ -179,29 +179,32 @@ function isNovelCapacityError(error: unknown) {
 }
 
 type TextRunner = (request: {
-  instructions: string; message: string; maxTokens: number; signal: AbortSignal
+  instructions: string; message: string; schema: z.ZodType; signal: AbortSignal
 }) => Promise<string>
 
 export async function createNovelTextRunner(selection?: ProjectModelSelection): Promise<TextRunner> {
   const resolved = await resolveScriptVideoTextModel(selection?.model, selection?.configId).catch(error => {
     throw new Error(selection ? '所选 LLM 不可用，请在项目中重新选择。' : '文字模型不可用，请在右上角设置启用文字服务。', { cause: error })
   })
-  return async ({ instructions, message, maxTokens, signal }) => {
-    const agent = new Agent({
-      id: 'novel-storyboard', name: '小说转剧本', model: resolved.model, maxRetries: 0, instructions,
+  return async ({ instructions, message, schema, signal }) => {
+    const abortSignal = AbortSignal.any([signal, AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)])
+    abortSignal.throwIfAborted()
+    const result = await resolved.model.doGenerate({
+      ...textModelJsonOptions(schema, 'novel_storyboard'),
+      prompt: [
+        { role: 'system', content: instructions + '\n\n直接返回符合 JSON Schema 的 JSON 对象，不加代码围栏。' },
+        { role: 'user', content: [{ type: 'text', text: message }] },
+      ],
+      abortSignal,
     })
-    const result = await agent.generate(message, {
-      abortSignal: AbortSignal.any([signal, AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)]),
-      maxSteps: 1,
-      modelSettings: { maxOutputTokens: Math.min(maxTokens, resolved.maxOutputTokens ?? maxTokens) },
-    })
-    signal.throwIfAborted()
-    if (result.finishReason === 'length') throw new NovelOutputLimitError()
-    if (result.error) throw result.error
-    if (!result.text?.trim() || ['error', 'content-filter'].includes(result.finishReason ?? '')) {
+    abortSignal.throwIfAborted()
+    const finish = result.finishReason.unified
+    if (finish === 'length') throw new NovelOutputLimitError()
+    const text = result.content.flatMap(part => part.type === 'text' ? [part.text] : []).join('')
+    if (!text.trim() || finish === 'error' || finish === 'content-filter') {
       throw new Error('文字模型没有返回可用内容，请重试。')
     }
-    return result.text
+    return text
   }
 }
 
@@ -220,12 +223,12 @@ function firstFrame(segment: NovelSegment | undefined) {
 }
 
 export function novelStoryboardAgent(run: TextRunner, signal: AbortSignal, phase: (label: string) => void) {
-  async function ask<T>(task: string, input: unknown, schema: z.ZodType<T>, maxTokens: number): Promise<T> {
+  async function ask<T>(task: string, input: unknown, schema: z.ZodType<T>): Promise<T> {
     let repair = ''
     const message = JSON.stringify(input)
     for (let attempt = 0; attempt < 2; attempt++) {
       signal.throwIfAborted()
-      const raw = await run({ instructions: system + '\n\n' + task + repair, message, maxTokens, signal })
+      const raw = await run({ instructions: system + '\n\n' + task + repair, message, schema, signal })
       signal.throwIfAborted()
       const json = raw.trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/giu, '')
       let value: unknown
@@ -295,7 +298,7 @@ export function novelStoryboardAgent(run: TextRunner, signal: AbortSignal, phase
         { ...context, sourceParts }, planSchema.refine(plan => plan.segments.every((section, index) =>
           section.sourceStart <= sourceParts.length && (index === 0 ? section.sourceStart === 1
             : section.sourceStart > plan.segments[index - 1]!.sourceStart),
-        ), '各段 sourceStart 必须从 1 开始，严格递增且引用现有原文编号'), 5000)
+        ), '各段 sourceStart 必须从 1 开始，严格递增且引用现有原文编号'))
 
         const segments: NovelSegment[] = []
         const sourceOffset = (index: number) => plan.segments[index] ? plan.segments[index]!.sourceStart - 1 : sourceParts.length
@@ -313,7 +316,7 @@ export function novelStoryboardAgent(run: TextRunner, signal: AbortSignal, phase
             voices: plan.voices, screens: plan.screens, chapterSummary: plan.summary,
             firstSegment: start + 1, segmentCount: plan.segments.length, sections, upcoming: plan.segments[end],
             previousFrame: lastFrame(segments.at(-1) || previous?.segments.at(-1)),
-          }, z.object({ segments: z.array(segmentSchema).length(sections.length) }), sections.length * 4400)
+          }, z.object({ segments: z.array(segmentSchema).length(sections.length) }))
           segments.push(...batch.segments.map((segment, index) => ({ ...segment, combat: sections[index]!.combat })))
         }
 
@@ -329,7 +332,7 @@ export function novelStoryboardAgent(run: TextRunner, signal: AbortSignal, phase
       try {
         draft = await ask(await draftSkillInstructions(wholeSkill) + '\n\n【小说转剧本步骤】先自行梳理剧情并划分段落，然后一次提交整章的正式逐镜分镜。无需单独提交大纲或等确认。' +
           chapterRules + draftRules + '同一章内，每段开头顺接本次稿件里实际上一段的最后一镜。' +
-          rulesAndFormat(chapterFormat + formats.segment + ']}'), draftContext, chapterDraftSchema, 24_000)
+          rulesAndFormat(chapterFormat + formats.segment + ']}'), draftContext, chapterDraftSchema)
       } catch (error) {
         signal.throwIfAborted()
         if (!isNovelCapacityError(error)) throw error
@@ -356,7 +359,7 @@ export function novelStoryboardAgent(run: TextRunner, signal: AbortSignal, phase
           ...(end < segments.length && { followingCut: firstFrame(segments[end]) }),
         }, reviewSchema.refine(review => review.changes.every(change => change.segment > start &&
           change.segment <= end && !!segments[change.segment - 1]?.shots[change.shot - 1]),
-        '复核必须引用当前批次存在的分镜段和镜号'), whole && !compact ? 5800 : Math.min(5800, 1600 + (end - start) * 1000))
+        '复核必须引用当前批次存在的分镜段和镜号'))
         reviews.push(review)
       }
 
@@ -411,7 +414,7 @@ export function novelStoryboardAgent(run: TextRunner, signal: AbortSignal, phase
         '\n输出 JSON：' + formats.assets, { title, storyboard, known },
       z.object({ assets: z.array(assetSchema).max(120) }).refine(
         extraction => extraction.assets.every(asset => asset.segments.every(number => number <= storyboard.segments.length)),
-        '资产引用了不存在的分镜段'), 7200)
+        '资产引用了不存在的分镜段'))
       return result.assets
     },
   }

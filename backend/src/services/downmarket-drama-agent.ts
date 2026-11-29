@@ -1,10 +1,10 @@
-import { Agent } from '@mastra/core/agent'
 import { z } from 'zod'
 import { resolveScriptVideoTextModel } from '../agents/index.js'
 import { analyzeDramaReference, dramaReferenceBudgets } from './downmarket-drama-reference.js'
 import { DRAMA_INLINE_REFERENCE_CHARACTERS, DRAMA_REFERENCE_PREVIEW_CHARACTERS } from './downmarket-drama-types.js'
 import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
 import type { TextModelLimits } from './script-video-output-limit.js'
+import { textModelJsonOptions } from './text-model-structured-output.js'
 import type { DownmarketDrama, DramaChapter, DramaModelSelection, DramaOutline } from './downmarket-drama-types.js'
 
 const required = (max: number) => z.string().trim().min(1).max(max)
@@ -63,7 +63,7 @@ function withChapterContext(drama: DownmarketDrama, chapter: number) {
   }
 }
 
-export type DramaTextRequest = { instructions: string; message: string; signal: AbortSignal }
+export type DramaTextRequest = { instructions: string; message: string; schema: z.ZodType; signal: AbortSignal }
 export type DramaTextRunner = ((request: DramaTextRequest) => Promise<string>) & { limits?: TextModelLimits }
 
 export async function createDramaTextRunner(
@@ -76,26 +76,25 @@ export async function createDramaTextRunner(
   } catch (error) {
     throw new Error(selection ? '所选 LLM 不可用，请在项目中重新选择。' : '文字模型不可用，请在右上角检查设置。', { cause: error })
   }
-  const run: DramaTextRunner = async ({ instructions, message, signal }) => {
-    const agent = new Agent({
-      id: 'downmarket-drama',
-      name: '下沉剧智能体',
-      model: resolved.model,
-      maxRetries: 0,
-      instructions,
+  const run: DramaTextRunner = async ({ instructions, message, schema, signal }) => {
+    const abortSignal = AbortSignal.any([signal, AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)])
+    abortSignal.throwIfAborted()
+    const result = await resolved.model.doGenerate({
+      ...textModelJsonOptions(schema, 'downmarket_drama'),
+      prompt: [
+        { role: 'system', content: instructions + '\n\n直接返回符合 JSON Schema 的 JSON 对象，不加代码围栏。' },
+        { role: 'user', content: [{ type: 'text', text: message }] },
+      ],
+      abortSignal,
     })
-    const result = await agent.generate(message, {
-      abortSignal: AbortSignal.any([signal, AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)]),
-      maxSteps: 1,
-      modelSettings: resolved.maxOutputTokens ? { maxOutputTokens: resolved.maxOutputTokens } : {},
-    })
-    signal.throwIfAborted()
-    if (result.error) throw result.error
-    if (result.finishReason === 'length') throw new Error('模型输出达到长度上限，请缩小本次篇幅或切换文字模型。')
-    if (!result.text?.trim() || ['error', 'content-filter'].includes(result.finishReason ?? '')) {
+    abortSignal.throwIfAborted()
+    const finish = result.finishReason.unified
+    if (finish === 'length') throw new Error('模型输出达到长度上限，请缩小本次篇幅或切换文字模型。')
+    const text = result.content.flatMap(part => part.type === 'text' ? [part.text] : []).join('')
+    if (!text.trim() || finish === 'error' || finish === 'content-filter') {
       throw new Error('文字模型未返回可用内容，请重试。')
     }
-    return result.text
+    return text
   }
   run.limits = resolved
   return run
@@ -108,6 +107,7 @@ export function downmarketDramaAgent(run: DramaTextRunner, signal: AbortSignal, 
     const raw = await run({
       instructions: system + '\n\n' + task,
       message: JSON.stringify(input),
+      schema,
       signal,
     })
     signal.throwIfAborted()

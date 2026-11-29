@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
-import { ScriptVideoDatabase, type ScriptVideoRecord, type ProjectRow } from './script-video-database.js'
+import { ScriptVideoDatabase, SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY, type ScriptVideoRecord, type ProjectRow } from './script-video-database.js'
 import { ScriptVideoAssetExtractionJobs } from './script-video-asset-extraction-jobs.js'
+import type { ScriptVideoAssetExtractionCheckpoint } from './script-video-asset-extraction.js'
 import { ScriptVideoQueue } from './script-video-queue.js'
 import { ScriptVideoMediaRetention } from './script-video-media-retention.js'
 import { applyScriptVideoChanges, validateScriptVideoChanges, type ScriptVideoChange } from './script-video-sync.js'
@@ -9,18 +10,24 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 import 'dotenv/config'
-import { SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT, isScriptVideoCustomStyleId, isScriptVideoStylePreset, scriptVideoPromptStylePrefix, styleVisualSpecs, type ScriptVideoStylePreset } from './script-video-style.js'
+import { SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT, isScriptVideoCustomStyleId, isScriptVideoStylePreset, replaceScriptVideoFinalPromptStyle, scriptVideoPromptStylePrefix, styleVisualSpecs, type ScriptVideoStylePreset } from './script-video-style.js'
 import { getCurrentScriptVideoStyleRevision, resolveBuiltinStyleSnapshot } from './script-video-style-source.js'
-import { annotateScriptVideoAssets, scriptVideoAudioReferences, scriptVideoMaterialIds, withoutCameraOnlyScriptVideoAssets, type MentionAsset } from './script-video-mentions.js'
+import { annotateScriptVideoAssets, scriptVideoAudioReferences, scriptVideoMaterialIds, withoutCameraOnlyScriptVideoAssets, withoutContradictedScriptVideoAssets, type MentionAsset } from './script-video-mentions.js'
 import { annotateScriptVideoInnerOs } from './script-video-inner-os.js'
 import { hasScriptVideoShotHeadings, plainScriptVideoCameraFields } from './script-video-asset-scope.js'
 import { replaceScriptVideoPromptStyle } from './script-video-format.js'
-import { getScriptVideoOutlineDurationIssues, scriptVideoAssetImageStatuses, scriptVideoVoiceDescriptionSchema, type ScriptVideoVoiceAudio, type ScriptVideoVoiceDescription } from './script-video-types.js'
+import { normalizeScriptVideoFinalPromptEdit, SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT, scriptVideoFinalPromptAssetIds } from './script-video-final-prompt-edit.js'
+import { getScriptVideoOutlineDurationIssues, scriptVideoAssetImageStatuses, scriptVideoVoiceDescriptionSchema, type ScriptVideoCard, type ScriptVideoProduction, type ScriptVideoVoiceAudio, type ScriptVideoVoiceDescription } from './script-video-types.js'
 import { confirmScriptVideoVoiceAge, scriptVideoVoiceProfileSchema, setScriptVideoProfileAudio } from './script-video-project-voices.js'
 import { scriptVideoVoiceAgeStageSchema, type ScriptVideoVoiceAgeStage } from './script-video-voice-profile.js'
 import { scriptVideoAssetBindingRequirementSchema, scriptVideoAssetOccurrenceSchema } from './script-video-asset-scenes.js'
 import { completeScriptVideoSceneReferences } from './script-video-asset-bindings.js'
+import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
+import { planScriptVideoEpisodeAssets } from './script-video-asset-plan.js'
+import { episodeAssetSourceDigest, scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
 import { getScriptVideoVoiceInputs, scriptVideoVoiceSource, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from './script-video-delivery.js'
+import { sceneGradedStyle } from './script-video-lighting-delivery.js'
+import { buildScriptVideoEpisodeLightingPlan } from './script-video-lighting-plan.js'
 import type { ScriptVideoStoryboardCheckpoint, ScriptVideoStoryboardProgress } from './script-video-ai.js'
 import type { LightingCheck } from './script-video-lighting.js'
 import type { ScriptVideoReferenceNames } from './script-video-generation.js'
@@ -30,6 +37,7 @@ import { normalizeScriptVideoResolution } from './script-video-resolution.js'
 import { listScriptVideoVersions } from './script-video-versions.js'
 import { scriptVideoReferenceSettings, type ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 import type { ScriptVideoStoryboardMode } from './script-video-storyboard-mode.js'
+import type { ScriptVideoCodexAssetPackage } from './script-video-codex-package.js'
 import { previousScriptVideoRender } from './script-video-predecessor.js'
 import { isScriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 
@@ -49,6 +57,7 @@ export type ScriptVideoJob = {
   code?: string
   /** 服务端确认可继续查询原视频任务；不发起新的生成提交。 */
   canRecover?: boolean
+  resumable?: boolean
   issues?: { code: string; message: string }[]
   cardId?: string
   cardVersion?: number
@@ -68,11 +77,13 @@ export type ScriptVideoJob = {
   progress?: ScriptVideoStoryboardProgress
   /** Server-owned resume data; stripped from public job responses. */
   checkpoint?: ScriptVideoStoryboardCheckpoint
+  assetExtractionCheckpoint?: ScriptVideoAssetExtractionCheckpoint
   resumeKey?: string
 }
 export function publicScriptVideoJob(job: ScriptVideoJob): ScriptVideoJob {
-  const { ownerSession: _ownerSession, requestId: _requestId, checkpoint: _checkpoint, resumeKey: _resumeKey, lightingChecks: _lightingChecks, videoReferenceNames: _videoReferenceNames, ...visible } = job
-  return visible
+  const { ownerSession: _ownerSession, requestId: _requestId, checkpoint: _checkpoint, assetExtractionCheckpoint: _assetCheckpoint, resumeKey: _resumeKey, lightingChecks: _lightingChecks, videoReferenceNames: _videoReferenceNames, ...visible } = job
+  return { ...visible, ...(job.action === 'storyboard' && job.status === 'failed' &&
+    { resumable: !!(_checkpoint || _assetCheckpoint) && job.code !== 'STORYBOARD_SKILL_CHANGED' }) }
 }
 export type ScriptVideoProject = {
   id: string
@@ -84,7 +95,29 @@ export type ScriptVideoProject = {
   settings?: { defaultVideoResolution?: string; [key: string]: any }
   [key: string]: any
 }
+
+export function refreshScriptVideoAssetPlan(episode: ScriptVideoProject['episodes'][number], assets: ScriptVideoProject['assets']) {
+  const { cards, ...episodePlan } = planScriptVideoEpisodeAssets({
+    script: episode.confirmedScript || episode.script || '', episodeNumber: episode.number, assets,
+    cards: episode.cards, allowedAssetIds: episode.allowedAssetIds,
+  })
+  const byCard = new Map(cards.map(card => [card.cardId, card]))
+  for (const card of episode.cards) card.assetPlan = byCard.get(card.id)
+  episode.assetPlan = episodePlan
+}
 type RecordFile = ScriptVideoRecord
+export type CodexImportLedger = {
+  assets: Record<string, { id: string; sourceHash: string; base?: CodexImportBase }>
+  episodes: Record<string, { id: string; sourceHash: string; base?: CodexImportBase;
+    boardHash?: string; boardBase?: CodexImportBase; boardRulesVersion?: string }>
+  catalog: Pick<ScriptVideoCodexAssetPackage, 'assets' | 'episodes' | 'subjects'>
+  storyboardMode?: ScriptVideoStoryboardMode
+  title?: string
+  genre?: string
+  rulesVersion?: string
+  lastCommit?: { revision: number; confirmation: string }
+}
+export type CodexImportBase = { source: Record<string, unknown>; local?: Record<string, unknown> }
 type Mutation<T> = { result: T; documentChanged?: boolean; recordChanged?: boolean }
 type MutateRecord<T> = (record: RecordFile) => Mutation<T> | Promise<Mutation<T>>
 type EpisodeLease = { session: string; expiresAt: number }
@@ -189,6 +222,9 @@ function validateAsset(asset: any) {
     !['character', 'scene', 'prop', 'creature', 'audio'].includes(asset.kind)
   )
     throw new ScriptVideoStoreError('资产信息无效')
+  if ((asset.subjectId !== undefined && (typeof asset.subjectId !== 'string' || !asset.subjectId.trim() || asset.subjectId.length > 180)) ||
+      (asset.versionLabel !== undefined && (typeof asset.versionLabel !== 'string' || !asset.versionLabel.trim() || asset.versionLabel.length > 180)))
+    throw new ScriptVideoStoreError('资产主体或版本信息无效')
   if (asset.imagePrompt !== undefined && (typeof asset.imagePrompt !== 'string' || asset.imagePrompt.length > 16000))
     throw new ScriptVideoStoreError('资产生图提示词无效或过长')
   if (asset.imageStatus !== undefined && !scriptVideoAssetImageStatuses.includes(asset.imageStatus))
@@ -239,7 +275,7 @@ function validateAsset(asset: any) {
   }
 }
 
-const imageJobFields = ['imageStatus', 'imageError', 'imageTaskId', 'imageRequestId'] as const
+const imageJobFields = ['imageStatus', 'imageError', 'imageTaskId', 'imageRequestId', 'imageBatchId'] as const
 
 function preserveServerAssetFields(input: any, previous: ScriptVideoProject) {
   if (!Array.isArray(input?.assets)) return input
@@ -275,6 +311,7 @@ function withoutCardMetadata(card: any) {
 
 function sameJson(a: unknown, b: unknown) {
   // Compare what can be persisted, without treating object key order or undefined fields as edits.
+  if (a === undefined || b === undefined) return a === b
   return isDeepStrictEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)))
 }
 
@@ -291,14 +328,19 @@ export function scriptVideoVisualAssetInput(asset: ScriptVideoDeliveryAsset | un
   if (asset) return [asset.id, asset.name, asset.kind, asset.image, asset.originalName, asset.sourcePath]
 }
 
-export function scriptVideoReferencedAssetIds(card: Partial<ScriptVideoDeliveryCard> | undefined) {
+export function scriptVideoReferencedAssetIds(
+  card: Partial<ScriptVideoDeliveryCard> | undefined,
+  assets: readonly MentionAsset[] = [],
+) {
   if (!card) return []
   const ids = (value?: readonly string[]) => Array.isArray(value) ? value : []
   return [
     ...ids(card.assetIds),
     ...ids(card.openingAssetIds),
+    ...ids(card.assetPlan?.assetIds),
     ...(Array.isArray(card.shots) ? card.shots.flatMap(shot =>
       [...ids(shot?.visualAssetIds), ...ids(shot?.speakerAssetIds)]) : []),
+    ...(card.finalPromptEdit ? scriptVideoFinalPromptAssetIds(card.finalPromptEdit, assets) : []),
   ]
 }
 
@@ -318,6 +360,11 @@ function scanCardReferences(card: ScriptVideoDeliveryCard, prompt: string, asset
   return annotateScriptVideoAssets(prompt, assets, card.assetIds, {
     card, characters: card.characters, cast, excludedIds: card.excludedAssetIds, protectedPrefix, autoBind: true,
   })
+}
+
+function editedPromptReferenceIds(card: ScriptVideoDeliveryCard, prompt: string, assets: MentionAsset[]) {
+  return new Set(scanCardReferences(card, prompt, assets).mentions
+    .filter(hit => hit.explicit && !hit.literal && hit.usage !== 'context').map(hit => hit.id))
 }
 
 function missingExplicitCardAssets(card: ScriptVideoDeliveryCard, prompt: string, scan: ReturnType<typeof scanCardReferences>) {
@@ -343,6 +390,7 @@ function restoreSavedPromptReferences(project: ScriptVideoProject, episodes = pr
     const prefix = validStyle(style) ? scriptVideoPromptStylePrefix(style) : undefined
     const speakers = [...characters.values()].map(asset => asset.name).concat(episode.production?.characters?.map((role: { name: string }) => role.name) ?? [])
     for (const card of episode.cards || []) {
+      if (card.assetPlan) continue
       const { prompt: savedPrompt } = card
       if (typeof savedPrompt !== 'string' || !savedPrompt.trim()) continue
       const referenceAudioNames = [...scriptVideoAudioReferences(project.assets, savedPrompt).keys()]
@@ -351,18 +399,28 @@ function restoreSavedPromptReferences(project: ScriptVideoProject, episodes = pr
       if (!project.assets.length || !Array.isArray(card.assetIds)) continue
       const scan = scanCardReferences(card, prompt, project.assets, episode.production?.characters, prefix)
       if (Array.isArray(card.shots)) Object.assign(card, withoutCameraOnlyScriptVideoAssets(card, project.assets, scan))
+      if (Array.isArray(card.shots) && !card.videoUrl && card.status !== 'ready') {
+        Object.assign(card, withoutContradictedScriptVideoAssets(card, prompt, scan))
+      }
       const { assetIds } = card
       const missing = missingExplicitCardAssets(card, prompt, scan)
       const excluded = new Set(card.excludedAssetIds)
       const references = scan.mentions.filter(hit => !hit.literal && characters.has(hit.id) && !excluded.has(hit.id))
       // Normalize live character references on reads without changing stored
       // revisions, quoted dialogue, historical prompts or other asset prose.
-      let cursor = 0, output = ''
-      for (const hit of references) {
-        output += prompt.slice(cursor, hit.start) + '@' + hit.name
-        cursor = hit.end
+      if (references.length) {
+        let cursor = 0, output = ''
+        const uploadOffsets = new Set<number>()
+        const replacements = new Set(references)
+        for (const hit of scan.mentions) {
+          if (!hit.cameraUpload && !replacements.has(hit)) continue
+          output += prompt.slice(cursor, hit.start)
+          if (hit.cameraUpload) uploadOffsets.add(output.length)
+          output += '@' + hit.name
+          cursor = hit.end
+        }
+        card.prompt = plainScriptVideoCameraFields(output + prompt.slice(cursor), undefined, uploadOffsets)
       }
-      if (references.length) card.prompt = plainScriptVideoCameraFields(output + prompt.slice(cursor))
       if (missing.length || references.length) card.assetIds = [...new Set([...assetIds, ...missing, ...references.map(hit => hit.id)])]
       if (!card.manuallyAdded && !card.promptNeedsSync && !card.videoUrl && card.status !== 'ready' && Array.isArray(card.shots)) {
         const completed = completeScriptVideoSceneReferences(card, { script: episode.confirmedScript, assets: project.assets })
@@ -386,7 +444,10 @@ function cardReferences(card: any, assets: MentionAsset[], production: any, styl
   })
   if (!assets.length) return { ...card, prompt }
   const result = scanCardReferences(card, prompt, assets, production?.characters, protectedPrefix)
-  if (Array.isArray(card.shots)) card = withoutCameraOnlyScriptVideoAssets({ ...card, prompt }, assets, result)
+  if (Array.isArray(card.shots)) {
+    card = withoutCameraOnlyScriptVideoAssets({ ...card, prompt }, assets, result)
+    if (!card.videoUrl && card.status !== 'ready') card = withoutContradictedScriptVideoAssets(card, prompt, result)
+  }
   const explicit = new Set(missingExplicitCardAssets(card, prompt, result))
   const references = result.mentions.filter(mention => (mention.usage !== 'context' || !mention.literal) &&
     (!mention.explicit || explicit.has(mention.id))).map(mention => mention.id)
@@ -395,7 +456,40 @@ function cardReferences(card: any, assets: MentionAsset[], production: any, styl
   const assigned = hasScriptVideoShotHeadings(prompt)
     ? card.assetIds
     : card.assetIds.filter((id: string) => !contextual.has(id) || used.has(id))
-  return { ...card, prompt: plainScriptVideoCameraFields(result.text), assetIds: [...new Set([...assigned, ...references])] }
+  return { ...card, prompt: plainScriptVideoCameraFields(result.text, undefined, result.cameraUploadOffsets),
+    assetIds: [...new Set([...assigned, ...references])] }
+}
+
+export function normalizeStoredScriptVideoCard(card: ScriptVideoCard, assets: ScriptVideoProject['assets'],
+  production?: ScriptVideoProduction, style?: ScriptVideoStylePreset, allowedAssetIds?: ReadonlySet<string>) {
+  if (validStyle(style) && typeof card.prompt === 'string' && card.prompt.trim())
+    card.prompt = replaceScriptVideoPromptStyle(card.prompt, style, style, production)
+  if (allowedAssetIds) {
+    // Only intentional bindings may extend a formal episode's reference scope.
+    const manualIds = new Set([
+      ...(card.manualAssetIds ?? (card.manuallyAdded ? card.assetIds : [])), ...(card.manualReferenceAssetIds ?? []),
+      ...(card.assetOverrides ?? []).map(override => override.assetId),
+      ...(card.assetBindingRequirements ?? []).flatMap(binding => binding.confirmed && binding.assetId ? [binding.assetId] : []),
+    ])
+    assets = assets.filter(asset => allowedAssetIds.has(asset.id) || manualIds.has(asset.id))
+  }
+  Object.assign(card, cardReferences(card, assets, production, validStyle(style) ? style : undefined))
+}
+
+function finalPromptStyleUpdates(
+  project: ScriptVideoProject, episodeId: string, style: ScriptVideoStylePreset, oldStyle?: ScriptVideoStylePreset,
+) {
+  let lightingPlan: ReturnType<typeof buildScriptVideoEpisodeLightingPlan> | undefined
+  return (card: Pick<ScriptVideoCard, 'id' | 'finalPromptEdit'>) => {
+    const edit = card.finalPromptEdit
+    if (!edit || typeof edit.text !== 'string') return edit
+    lightingPlan ??= buildScriptVideoEpisodeLightingPlan(project, episodeId)
+    const ranges = (lightingPlan[card.id] ?? []).map(range => ({
+      startShot: range.firstShot, endShot: range.lastShot, sceneName: range.sceneName, lighting: range.lighting,
+    }))
+    const text = replaceScriptVideoFinalPromptStyle(edit.text, style, oldStyle, prefix => sceneGradedStyle(prefix, ranges))
+    return text === edit.text || text.length > SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT ? edit : { ...edit, text }
+  }
 }
 
 /** Built-in presets follow the source; authored custom snapshots and archived
@@ -411,16 +505,19 @@ function syncBuiltinStyleSnapshots(project: ScriptVideoProject, updateVersions =
     const oldStyle = episode.production?.stylePreset || previousStyle
     const style = resolveBuiltinStyleSnapshot(oldStyle)
     if (!style || isDeepStrictEqual(style, oldStyle)) return episode
+    const updateFinalPrompt = finalPromptStyleUpdates(project, episode.id, style, oldStyle)
     const cards = episode.cards.map((card: any) => {
-      if (!card || typeof card.prompt !== 'string' || !card.prompt.trim()) return card
-      const prompt = replaceScriptVideoPromptStyle(card.prompt, style, oldStyle, episode.production)
-      if (prompt === card.prompt) return card
-      return { ...card, prompt,
-        promptVersions: [...(card.promptVersions || []), {
+      if (!card) return card
+      const result = typeof card.prompt === 'string' && card.prompt.trim()
+        ? replaceScriptVideoPromptStyle(card.prompt, style, oldStyle, episode.production) : card.prompt
+      const finalPromptEdit = updateFinalPrompt(card)
+      if (result === card.prompt && finalPromptEdit === card.finalPromptEdit) return card
+      return { ...card, prompt: result, ...(finalPromptEdit && { finalPromptEdit }),
+        ...(result !== card.prompt && { promptVersions: [...(card.promptVersions || []), {
           id: 'prompt-' + randomUUID(), prompt: card.prompt, assetIds: [...(card.assetIds || [])],
           ...(card.excludedAssetIds?.length && { excludedAssetIds: [...card.excludedAssetIds] }),
           createdAt: new Date().toISOString(), instruction: '同步内置风格预设', summary: '更新风格前的提示词',
-        }],
+        }] }),
         ...(updateVersions && { version: (Number(card.version) || 0) + 1, status: 'draft' }),
       }
     })
@@ -471,6 +568,10 @@ function sanitizeProject(
   const assets = input.assets as ScriptVideoDeliveryAsset[]
   const changedAssets = changedVisualAssetIds(previous?.assets || [], assets)
   const changedVoices = previous ? changedVoiceAssetIds(previous.assets, assets) : []
+  const assetPlanInputs = (items: ScriptVideoProject['assets']) => items.map(({ id, kind, name, originalName, sourcePath,
+    assetIdentity, aliases, sourceEpisodes, occurrences, subjectId, versionLabel, image }: any) =>
+    [id, kind, name, originalName, sourcePath, assetIdentity, aliases, sourceEpisodes, occurrences, subjectId, versionLabel, Boolean(image)])
+  const matchingAssetsChanged = previous && !sameJson(assetPlanInputs(previous.assets), assetPlanInputs(assets))
   const sanitizedEpisodes = input.episodes.map((episode: any) => {
     if (
       !episode ||
@@ -485,8 +586,9 @@ function sanitizeProject(
     episodes.add(episode.id)
     if (episode.production?.stylePreset !== undefined && !validStyle(episode.production.stylePreset)) throw new ScriptVideoStoreError('制作规格中的风格预设无效')
     const old = previous?.episodes.find((item) => item.id === episode.id)
-    const progressOverride = episode.progressOverride === undefined && !partialWrite
+    const incomingProgress = episode.progressOverride === undefined && !partialWrite
       ? old?.progressOverride : episode.progressOverride
+    const progressOverride = incomingProgress === '制作中-大纲' ? '制作中-分镜' : incomingProgress
     if (progressOverride != null && !isScriptVideoEpisodeProgress(progressOverride))
       throw new ScriptVideoStoreError('分集状态无效')
     const incomingNotes = episode.characterAppearanceNotes
@@ -517,6 +619,10 @@ function sanitizeProject(
       }
       if (card.manualAssetIds !== undefined && (!Array.isArray(card.manualAssetIds) || !card.manualAssetIds.every(validId)))
         throw new ScriptVideoStoreError('分镜的手选参考素材标识无效')
+      if (card.assetOverrides !== undefined && (!Array.isArray(card.assetOverrides) || card.assetOverrides.length > 1000 ||
+          card.assetOverrides.some((item: any) => !item || !validId(item.shotId) || !validId(item.assetId) || !assetIds.has(item.assetId) ||
+            !['shot', 'until-change'].includes(item.scope) || (item.usage !== undefined && !['visual', 'speaker', 'audio'].includes(item.usage)))))
+        throw new ScriptVideoStoreError('逐镜手选素材无效')
       if ((card.sourceSceneIds !== undefined && (!Array.isArray(card.sourceSceneIds) ||
           card.sourceSceneIds.some((id: unknown) => typeof id !== 'string' || !id || id.length > 80))) ||
           (card.assetBindingRequirements !== undefined && (!Array.isArray(card.assetBindingRequirements) ||
@@ -526,11 +632,6 @@ function sanitizeProject(
       const prior = old?.cards?.find((item: any) => item.id === card.id)
       if (prior?.assetBindingRequirements?.length && card.assetBindingRequirements === undefined)
         card = { ...card, assetBindingRequirements: prior.assetBindingRequirements, sourceSceneIds: card.sourceSceneIds ?? prior.sourceSceneIds }
-      if (previous) {
-        const oldReferences = new Set(scriptVideoReferencedAssetIds(prior))
-        if (scriptVideoReferencedAssetIds(card).some(id => !assetIds.has(id) && (!oldReferences.has(id) || oldAssetIds.has(id))))
-          throw new ScriptVideoStoreError('引用的素材已移除，请更新本地草稿后再保存', 409, 'ASSET_REMOVED')
-      }
       const normalizedPrompt = style && typeof card.prompt === 'string' && card.prompt.trim()
         ? replaceScriptVideoPromptStyle(card.prompt, style, previousStyle, production)
         : card.prompt
@@ -539,7 +640,8 @@ function sanitizeProject(
         : prior?.prompt
       // Only a new card added to an existing video-production episode can use
       // a free-form prompt. A snapshot edit cannot change a saved card's origin.
-      const { manuallyAdded, videoVersions: _incomingVersions, referenceFrameSettings, manualAssetIds, ...cardContent } = card
+      const { manuallyAdded, videoVersions: _incomingVersions, assetPlan: _incomingAssetPlan,
+        manualReferenceAssetIds: _incomingManualReferences, referenceFrameSettings, manualAssetIds, finalPromptEdit, ...cardContent } = card
       const manualImages = (manualAssetIds ?? (partialWrite ? undefined : prior?.manualAssetIds))?.filter((id: string) =>
         card.assetIds?.includes(id) && !card.excludedAssetIds?.includes(id))
       if (manualImages?.length) cardContent.manualAssetIds = [...new Set(manualImages)]
@@ -551,17 +653,45 @@ function sanitizeProject(
       } catch {
         throw new ScriptVideoStoreError('分镜参考帧设置无效')
       }
+      try {
+        const edit = normalizeScriptVideoFinalPromptEdit(finalPromptEdit === undefined && !partialWrite ? prior?.finalPromptEdit : finalPromptEdit)
+        if (edit && (normalizedPrompt === normalizedPriorPrompt || !sameJson(prior?.finalPromptEdit, edit)))
+          cardContent.finalPromptEdit = edit
+      } catch (error) {
+        throw new ScriptVideoStoreError(error instanceof Error ? error.message : '最终提示词编辑内容无效')
+      }
       const manual = prior?.manuallyAdded === true || !prior && manuallyAdded === true &&
         old?.outlineConfirmed === true && (old.stage === 'production' || episode.stage === 'production' || !!old.production)
-      const annotated = cardReferences({ ...cardContent, ...(manual && { manuallyAdded: true }), prompt: normalizedPrompt }, input.assets, production, style)
+      const normalizedCard = { ...cardContent, ...(manual && { manuallyAdded: true }), prompt: normalizedPrompt }
+      if (previous) {
+        const oldReferences = new Set(scriptVideoReferencedAssetIds(prior, previous.assets))
+        if (scriptVideoReferencedAssetIds(normalizedCard, assets).some(id => !assetIds.has(id) && (!oldReferences.has(id) || oldAssetIds.has(id))))
+          throw new ScriptVideoStoreError('引用的素材已移除，请更新本地草稿后再保存', 409, 'ASSET_REMOVED')
+      }
+      if (old?.storyboardMode && typeof normalizedPrompt === 'string') {
+        const saved = new Set<string>(prior?.manualReferenceAssetIds ?? [])
+        const references = normalizedPrompt !== normalizedPriorPrompt
+          ? editedPromptReferenceIds(normalizedCard, normalizedPrompt, input.assets) : saved
+        const oldReferences = prior && normalizedPrompt !== normalizedPriorPrompt
+          ? editedPromptReferenceIds(prior, normalizedPriorPrompt ?? '', previous?.assets ?? input.assets) : new Set<string>()
+        const ids = [...references].filter(id => (saved.has(id) || !oldReferences.has(id)) &&
+          assetIds.has(id) && !card.excludedAssetIds?.includes(id))
+        if (ids.length) normalizedCard.manualReferenceAssetIds = ids
+      }
+      if (Array.isArray(normalizedCard.assetOverrides)) {
+        const shotIds = new Set((card.shots || []).map((shot: any) => shot.id))
+        normalizedCard.assetOverrides = normalizedCard.assetOverrides.filter((item: any) => shotIds.has(item.shotId))
+      }
+      const annotated = old?.storyboardMode ? normalizedCard : cardReferences(normalizedCard, input.assets, production, style)
       const shotsChanged = prior && !sameJson(
         { shots: withoutShotReferences(prior.shots) },
         { shots: withoutShotReferences(card.shots) },
       )
       const promptChanged = prior && normalizedPriorPrompt !== annotated.prompt
       const promptNeedsSync = !manual && (!!card.promptNeedsSync || (!!prior && !promptChanged && (!!shotsChanged || !!prior.promptNeedsSync)))
-      const visualAssetChanged = changedAssets.size > 0 && [prior, annotated].some(card =>
-        scriptVideoReferencedAssetIds(card).some(id => changedAssets.has(id)))
+      const visualAssetChanged = changedAssets.size > 0 &&
+        (scriptVideoReferencedAssetIds(prior, previous?.assets).some(id => changedAssets.has(id)) ||
+          scriptVideoReferencedAssetIds(annotated, assets).some(id => changedAssets.has(id)))
       let voiceChanged = false
       // A completed render keeps its inputs. Check the next submission's voice
       // sources only for unfinished cards after a voice setting changes.
@@ -574,7 +704,7 @@ function sanitizeProject(
       const changed =
         !prior || promptNeedsSync !== !!prior.promptNeedsSync ||
         visualAssetChanged || voiceChanged ||
-        !sameJson(withoutCardMetadata(prior), withoutCardMetadata(annotated))
+        !sameJson(withoutCardMetadata(prior), withoutCardMetadata({ ...annotated, ...(prior?.assetPlan && { assetPlan: prior.assetPlan }) }))
       const videoVersions = prior?.videoVersions ??
         (changed && prior?.status === 'ready' && prior.videoUrl ? listScriptVideoVersions(prior) : undefined)
       return {
@@ -596,6 +726,8 @@ function sanitizeProject(
       return false
     })
     const { production: _incomingProduction, outlineDurationPolicy: _incomingPolicy, characterAppearanceNotes: _incomingNotes,
+      storyboardMode: _incomingMode, assetSourceDigest: _incomingAssetSource, assetPlan: _incomingAssetPlan,
+      assetExtractionReady: _incomingAssetReadiness,
       progressOverride: _incomingProgressOverride,
       videoDurations: incomingDurations, videoResolutions: incomingResolutions, ...episodeFields } = episode
     if (incomingDurations !== undefined && (!incomingDurations || typeof incomingDurations !== 'object' || Array.isArray(incomingDurations)))
@@ -607,11 +739,40 @@ function sanitizeProject(
       const resolution = normalizeScriptVideoResolution(value)
       return ids.has(cardId) && resolution ? [[cardId, resolution]] : []
     })
-    return { ...episodeFields, ...(production === undefined ? {} : { production }), ...(outlineDurationPolicy === undefined ? {} : { outlineDurationPolicy }), ...(characterAppearanceNotes ? { characterAppearanceNotes } : {}),
+    if (episode.allowedAssetIds !== undefined && (!Array.isArray(episode.allowedAssetIds) || !episode.allowedAssetIds.every((id: unknown) => typeof id === 'string' && assetIds.has(id))))
+      throw new ScriptVideoStoreError('本集可用素材标识无效')
+    const normalized = { ...episodeFields, ...(old?.storyboardMode && { storyboardMode: old.storyboardMode }),
+      ...(old?.assetSourceDigest && { assetSourceDigest: old.assetSourceDigest }),
+      ...(production === undefined ? {} : { production }), ...(outlineDurationPolicy === undefined ? {} : { outlineDurationPolicy }), ...(characterAppearanceNotes ? { characterAppearanceNotes } : {}),
       ...(progressOverride !== undefined && { progressOverride }),
       ...(videoDurations.length ? { videoDurations: Object.fromEntries(videoDurations) } : {}),
       ...(videoResolutions.length ? { videoResolutions: Object.fromEntries(videoResolutions) } : {}),
       cards, tasks: remainingTasks, generationsHistory: old?.generationsHistory || [], busy: false }
+    if (normalized.storyboardMode) {
+      const oldCards = new Map<string, any>(old.cards.map((card: any) => [card.id, card]))
+      const cardPlansChanged = cards.length !== old.cards.length || cards.some((card: any, index: number) => {
+        const prior = old.cards[index]
+        if (card.id !== prior?.id || !prior.assetPlan) return true
+        return !sameJson(withoutCardMetadata(prior), withoutCardMetadata({ ...card, assetPlan: prior.assetPlan }))
+      })
+      if (matchingAssetsChanged || cardPlansChanged || !old.assetPlan || normalized.confirmedScript !== old.confirmedScript ||
+          normalized.number !== old.number || !sameJson(normalized.allowedAssetIds, old.allowedAssetIds)) {
+        refreshScriptVideoAssetPlan(normalized, input.assets)
+      } else {
+        normalized.assetPlan = old.assetPlan
+        for (const card of cards) card.assetPlan = oldCards.get(card.id).assetPlan
+      }
+      for (const card of cards) {
+        const previousCard = oldCards.get(card.id)
+        if (previousCard && card.version === previousCard.version && !sameJson(previousCard.assetPlan, card.assetPlan)) {
+          if (previousCard.status === 'ready' && previousCard.videoUrl && !card.videoVersions?.length)
+            card.videoVersions = listScriptVideoVersions(previousCard)
+          card.version++
+          card.status = 'draft'
+        }
+      }
+    }
+    return normalized
   })
   if (input.episodeId && !episodes.has(input.episodeId))
     throw new ScriptVideoStoreError('当前分集不存在')
@@ -621,6 +782,7 @@ function sanitizeProject(
     title: input.title,
     settings,
     assets: input.assets,
+    assetPackage: buildScriptVideoAssetPackage(input.assets),
     episodes: sanitizedEpisodes,
     episodeId: input.episodeId || '',
     revision: previous?.revision || 0,
@@ -648,8 +810,11 @@ function propagateSharedEdits(before: ScriptVideoProject, after: ScriptVideoProj
   const rewriteMentions = renamed.size || removed.size || changedVoices.size
   if (!rewriteMentions && !applyStyle) return
   for (const episode of after.episodes) {
+    if (removed.size && Array.isArray(episode.allowedAssetIds))
+      episode.allowedAssetIds = episode.allowedAssetIds.filter((id: string) => !removed.has(id))
     const oldStyle = episode.production?.stylePreset || before.settings?.stylePreset
     const styleChanged = applyStyle && !isDeepStrictEqual(style, oldStyle)
+    const updateFinalPrompt = styleChanged ? finalPromptStyleUpdates(before, episode.id, style, oldStyle) : undefined
     for (const card of episode.cards) {
       const ids: string[] = card.assetIds || []
       const rewrite = (value: unknown, dialogue = false) => {
@@ -676,12 +841,15 @@ function propagateSharedEdits(before: ScriptVideoProject, after: ScriptVideoProj
       for (const key of ['assetIds', 'openingAssetIds', 'manualAssetIds', 'excludedAssetIds']) {
         if (removed.size && Array.isArray(card[key])) card[key] = card[key].filter((id: string) => !removed.has(id))
       }
+      if (removed.size && Array.isArray(card.assetOverrides))
+        card.assetOverrides = card.assetOverrides.filter((item: { assetId: string }) => !removed.has(item.assetId))
       for (const shot of card.shots || []) {
         for (const key of ['camera', 'action', 'dialogue']) if (typeof shot[key] === 'string') shot[key] = rewrite(shot[key], key === 'dialogue')
         for (const key of ['visualAssetIds', 'speakerAssetIds']) {
           if (removed.size && Array.isArray(shot[key])) shot[key] = shot[key].filter((id: string) => !removed.has(id))
         }
       }
+      if (updateFinalPrompt && card.finalPromptEdit) card.finalPromptEdit = updateFinalPrompt(card)
       if (styleChanged && typeof card.prompt === 'string' && card.prompt.trim()) {
         const prompt = replaceScriptVideoPromptStyle(card.prompt, style, oldStyle, episode.production)
         if (prompt !== card.prompt) {
@@ -699,8 +867,7 @@ function propagateSharedEdits(before: ScriptVideoProject, after: ScriptVideoProj
   }
 }
 
-function makeEpisode() {
-  const id = `episode-${randomUUID()}`
+export function makeScriptVideoEpisode(id = `episode-${randomUUID()}`) {
   return {
     id,
     number: 1,
@@ -729,7 +896,7 @@ export function defaultScriptVideoStoreDirectory() {
   )
   const dbPath =
     process.env.SQLITE_PATH || path.join(repoRoot, 'data/huobao.sqlite3')
-  return path.join(path.dirname(path.resolve(dbPath)), 'script-video/projects')
+  return path.join(path.dirname(path.resolve(dbPath)), SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY)
 }
 let defaultStore: ScriptVideoStore | undefined
 export function getDefaultScriptVideoStore(): ScriptVideoStore {
@@ -905,6 +1072,7 @@ export class ScriptVideoStore {
     ).map(job => [job.id, job]))
     for (const episode of episodes) {
       const style = episode.production?.stylePreset || record.project.settings?.stylePreset
+      const allowedAssetIds = episode.allowedAssetIds && new Set(episode.allowedAssetIds)
       const completedByCard = new Map<string, { cardVersion: number; videoUrl: string }>()
       for (const task of episode.tasks || []) {
         const job = completedJobs.get(task.id)
@@ -916,9 +1084,7 @@ export class ScriptVideoStore {
         }
       }
       for (const card of episode.cards || []) {
-        if (validStyle(style) && typeof card.prompt === 'string' && card.prompt.trim())
-          card.prompt = replaceScriptVideoPromptStyle(card.prompt, style, style, episode.production)
-        Object.assign(card, cardReferences(card, record.project.assets, episode.production, validStyle(style) ? style : undefined))
+        normalizeStoredScriptVideoCard(card, record.project.assets, episode.production, style, allowedAssetIds)
         // Older snapshots can retain the result only on the task. Recover a
         // matching render without promoting results from a changed card.
         const completed = completedByCard.get(card.id)
@@ -937,7 +1103,7 @@ export class ScriptVideoStore {
   private writeRecord(record: RecordFile) {
     const { project } = record
     // An adjacent episode can be loaded as read-only reference context.
-    const jobs = record.scope ? record.jobs.filter(job => job.episodeId === record.scope) : record.jobs
+    let jobs = record.scope ? record.jobs.filter(job => job.episodeId === record.scope) : record.jobs
     const db = this.catalog.db
     const cleanupNeeded = db.transaction(() => {
       const prior = this.catalog.project(project.id)
@@ -950,8 +1116,10 @@ export class ScriptVideoStore {
       this.catalog.putProject(project, ids, prior)
       if (!record.scope && prior) {
         const keep = new Set(ids)
-        for (const id of JSON.parse(prior.episode_order) as string[]) {
-          if (!keep.has(id)) db.prepare('DELETE FROM episodes WHERE project_id=? AND id=?').run(project.id, id)
+        const removed = new Set((JSON.parse(prior.episode_order) as string[]).filter(id => !keep.has(id)))
+        if (removed.size) {
+          for (const id of removed) this.catalog.deleteEpisode(project.id, id)
+          jobs = jobs.filter(job => !removed.has(job.episodeId))
         }
       }
       for (const episode of changedEpisodes) this.catalog.putEpisode(project.id, episode)
@@ -995,6 +1163,9 @@ export class ScriptVideoStore {
     const row = this.syncBuiltinStyles(this.projectRow(id))
     const project = { ...this.catalog.shared(row), episodes: this.catalog.allEpisodes(row) }
     restoreSavedPromptReferences(project)
+    for (const episode of project.episodes) {
+      if (episode.assetSourceDigest) episode.assetExtractionReady = scriptVideoEpisodeAssetsReady(episode)
+    }
     return project
   }
   async close() {
@@ -1031,6 +1202,7 @@ export class ScriptVideoStore {
       const result = this.catalog.episode(id, episodeId)
       if (!result) throw new ScriptVideoStoreError('分集不存在', 404, 'NOT_FOUND')
       restoreSavedPromptReferences(this.catalog.shared(row), [result.episode])
+      if (result.episode.assetSourceDigest) result.episode.assetExtractionReady = scriptVideoEpisodeAssetsReady(result.episode)
       return result
     })()
   }
@@ -1048,7 +1220,7 @@ export class ScriptVideoStore {
   async create(title: string, stylePreset?: ScriptVideoStylePreset): Promise<ScriptVideoProject> {
     if (typeof title !== 'string' || !title.trim())
       throw new ScriptVideoStoreError('项目名称必填')
-    const episode = makeEpisode(),
+    const episode = makeScriptVideoEpisode(),
       id = `project-${randomUUID()}`
     const project = sanitizeProject({
       id,
@@ -1074,7 +1246,7 @@ export class ScriptVideoStore {
     return this.exclusive(id, async () => this.catalog.db.transaction(() => {
       if (this.catalog.project(id)) return this.readProject(id)
       const episodes = input.episodes.map(({ title, script }, index) => ({
-        ...makeEpisode(), number: index + 1, title, script,
+        ...makeScriptVideoEpisode(), number: index + 1, title, script,
       }))
       const project = sanitizeProject({
         id, title: input.title, revision: 1, assets: input.assets, episodes,
@@ -1089,7 +1261,43 @@ export class ScriptVideoStore {
     return this.catalog.db.transaction(() => this.readProject(id))()
   }
 
-  // Presence is advisory. It never participates in a document write or reserves an episode.
+  /** A preview and a commit read the same snapshot. Only a successful commit advances the import ledger. */
+  async codexImport<T>(id: string, source: string, title: string, create: boolean, run: (state: {
+    project: ScriptVideoProject; exists: boolean; ledger: CodexImportLedger; jobs: ScriptVideoJob[]; extractionActive: boolean
+  }) => { result: T; commit?: boolean; afterWrite?: () => void }) {
+    return this.exclusive(id, async () => this.catalog.db.transaction(() => {
+      const exists = !!this.catalog.project(id)
+      if (!exists && !create) throw new ScriptVideoStoreError('目标项目不存在', 404, 'NOT_FOUND')
+      if (this.catalog.db.prepare('SELECT 1 FROM codex_import_sources WHERE project_id=? AND source_project<>? LIMIT 1').get(id, source))
+        throw new ScriptVideoStoreError('目标项目已绑定其他制作包来源，请选择同一来源的项目。', 409, 'CODEX_PROJECT_MISMATCH')
+      const record: RecordFile = exists ? this.readRecord(id) : {
+        project: { id, title, assets: [], episodes: [], episodeId: '', revision: 0, settings: {} }, jobs: [],
+      }
+      const priorEpisodeIds = new Set(record.project.episodes.map(episode => episode.id))
+      const prior = this.catalog.db.prepare<[string, string], { document: string }>(
+        'SELECT document FROM codex_import_sources WHERE project_id=? AND source_project=?',
+      ).get(id, source)
+      const ledger: CodexImportLedger = prior ? JSON.parse(prior.document) : { assets: {}, episodes: {}, catalog: { assets: [], episodes: [], subjects: [] } }
+      const { result, commit, afterWrite } = run({ project: record.project, exists, ledger, jobs: record.jobs,
+        extractionActive: exists && this.assetExtractionJobs.get(id)?.status === 'running' })
+      if (commit) {
+        for (const asset of record.project.assets) validateAsset(asset)
+        if (!record.project.episodes.length) record.project.episodes.push(makeScriptVideoEpisode())
+        record.project.episodeId ||= record.project.episodes[0].id
+        record.project.revision++
+        this.writeRecord(record)
+        for (const episode of record.project.episodes) {
+          if (!priorEpisodeIds.has(episode.id)) this.catalog.clearEpisodeDeletion(id, episode.id)
+        }
+        afterWrite?.()
+        this.catalog.db.prepare(`INSERT INTO codex_import_sources(project_id,source_project,document) VALUES(?,?,?)
+          ON CONFLICT(project_id,source_project) DO UPDATE SET document=excluded.document`).run(id, source, JSON.stringify(ledger))
+      }
+      return result
+    }).immediate())
+  }
+
+  // Presence permits edits in other tabs and prevents deleting an episode another tab is editing.
   private liveViewers(id: string) {
     const viewers = this.episodeLeases.get(id) ?? new Map<string, EpisodeLease>()
     for (const [key, entry] of viewers) if (entry.expiresAt <= Date.now()) viewers.delete(key)
@@ -1126,6 +1334,28 @@ export class ScriptVideoStore {
     this.liveViewers(id).delete(episodeId + '/' + session)
   }
 
+  private assertEpisodeDeletionAllowed(projectId: string, removed: readonly string[], session: string | null) {
+    if (!removed.length) return
+    if (this.assetExtractionJobs.get(projectId)?.status === 'running')
+      throw new ScriptVideoStoreError('项目正在提取资产，请等任务结束后再删除分集', 409, 'PROJECT_BUSY')
+    for (const [key, viewer] of this.liveViewers(projectId)) {
+      if (viewer.session !== session && removed.includes(key.split('/')[0]))
+        throw new ScriptVideoStoreError('另一个页面正在编辑该分集，请关闭该页面后重试', 409, 'EPISODE_OCCUPIED')
+    }
+  }
+
+  private clearDeletedEpisodeViewers(projectId: string, removed: readonly string[]) {
+    if (!removed.length) return
+    const viewers = this.liveViewers(projectId)
+    for (const key of viewers.keys()) if (removed.includes(key.split('/')[0])) viewers.delete(key)
+    if (!viewers.size) this.episodeLeases.delete(projectId)
+  }
+
+  private assertEpisodeNotDeleted(projectId: string, episodeId: string) {
+    if (this.catalog.episodeWasDeleted(projectId, episodeId))
+      throw new ScriptVideoStoreError('分集已被删除，草稿仍保留在本机', 409, 'CHANGE_CONFLICT')
+  }
+
   private assertRemovalsAllowed(before: ScriptVideoProject, afterEpisodes: ScriptVideoProject['episodes']) {
     const next = new Map(afterEpisodes.map(episode => [episode.id, episode]))
     for (const episode of before.episodes) {
@@ -1160,31 +1390,44 @@ export class ScriptVideoStore {
     id: string,
     input: unknown,
     expectedRevision: number,
-    session?: string | null,
+    session: string | null = null,
   ): Promise<ScriptVideoProject> {
-    return this.exclusive(id, async () => this.catalog.db.transaction(() => {
-      const record = this.readRecord(id)
-      if (
-        !Number.isSafeInteger(expectedRevision) ||
-        expectedRevision !== record.project.revision
-      )
-        throw new ScriptVideoStoreError(
-          '项目已更新，请刷新后重试',
-          409,
-          'CONFLICT',
+    return this.exclusive(id, async () => {
+      let removed: string[] = []
+      const project = this.catalog.db.transaction(() => {
+        const record = this.readRecord(id)
+        if (
+          !Number.isSafeInteger(expectedRevision) ||
+          expectedRevision !== record.project.revision
         )
-      if ((input as any)?.id !== id)
-        throw new ScriptVideoStoreError('项目标识不匹配')
-      const project = sanitizeProject(preserveServerAssetFields(input, record.project), record.project)
-      assertChangedReferenceSources(project, record.project, project.episodes.map(episode => episode.id))
-      this.assertRemovalsAllowed(record.project, project.episodes)
-      project.revision = record.project.revision + 1
-      record.project = project
-      this.writeRecord(record)
+          throw new ScriptVideoStoreError(
+            '项目已更新，请刷新后重试',
+            409,
+            'CONFLICT',
+          )
+        if ((input as any)?.id !== id)
+          throw new ScriptVideoStoreError('项目标识不匹配')
+        const project = sanitizeProject(preserveServerAssetFields(input, record.project), record.project)
+        const nextIds = new Set<string>(project.episodes.map(episode => episode.id))
+        const oldIds = new Set<string>(record.project.episodes.map(episode => episode.id))
+        removed = [...oldIds].filter(episodeId => !nextIds.has(episodeId))
+        for (const episodeId of nextIds) if (!oldIds.has(episodeId)) this.assertEpisodeNotDeleted(id, episodeId)
+        this.assertEpisodeDeletionAllowed(id, removed, session)
+        assertChangedReferenceSources(project, record.project, [...nextIds])
+        this.assertRemovalsAllowed(record.project, project.episodes)
+        project.revision = record.project.revision + 1
+        record.project = project
+        this.writeRecord(record)
+        for (const episode of project.episodes) {
+          if (episode.assetSourceDigest) episode.assetExtractionReady = scriptVideoEpisodeAssetsReady(episode)
+        }
+        return project
+      }).immediate()
+      this.clearDeletedEpisodeViewers(id, removed)
       return project
-    }).immediate())
+    })
   }
-  async applyChanges(id: string, body: { clientId: string; sequence: number; changes: ScriptVideoChange[]; loadedEpisodeIds?: string[] }, user = '') {
+  async applyChanges(id: string, body: { clientId: string; sequence: number; changes: ScriptVideoChange[]; loadedEpisodeIds?: string[] }, user = '', session: string | null = null) {
     if (!body || !validId(body.clientId) || !Number.isSafeInteger(body.sequence) || body.sequence < 1)
       throw new ScriptVideoStoreError('保存请求标识无效')
     if (body.loadedEpisodeIds !== undefined && (!Array.isArray(body.loadedEpisodeIds) || !body.loadedEpisodeIds.every(validId)))
@@ -1202,6 +1445,7 @@ export class ScriptVideoStore {
     return this.exclusive(id, async () => {
       const db = this.catalog.db
       let assetsChanged = false
+      let removed: string[] = []
       const result = db.transaction(() => {
         const row = this.syncBuiltinStyles(this.projectRow(id))
         const last = db.prepare<[string, string], { sequence: number }>('SELECT sequence FROM client_writes WHERE project_id=? AND client_id=?').get(id, client)
@@ -1209,6 +1453,9 @@ export class ScriptVideoStore {
         if (fresh && changes.length) {
           const before = this.catalog.shared(row)
           const order: string[] = JSON.parse(row.episode_order)
+          for (const change of changes) {
+            if (change.target === 'episode' && change.id && change.value) this.assertEpisodeNotDeleted(id, change.id)
+          }
           // Only edits whose meaning spans the whole project need to visit other episodes.
           const voiceModesOnly = changes.every(change => change.target === 'asset' && !change.order && !change.remove && !change.value &&
             [...Object.keys(change.fields || {}), ...(change.unset || [])].every(field => field === 'voiceMode'))
@@ -1225,7 +1472,7 @@ export class ScriptVideoStore {
           try { next = applyScriptVideoChanges(before, changes) }
           catch (error) { throw new ScriptVideoStoreError((error as Error).message, 409, 'CHANGE_CONFLICT') }
           for (const episode of next.episodes) if (!before.episodes.some(prior => prior.id === episode.id))
-            Object.assign(episode, { ...makeEpisode(), ...episode })
+            Object.assign(episode, { ...makeScriptVideoEpisode(), ...episode })
           if (whole) propagateSharedEdits(before, next, reapplyStyle)
           // Directory operations only need IDs, including when the new episode is inserted between unloaded ones.
           let nextOrder = order
@@ -1260,11 +1507,12 @@ export class ScriptVideoStore {
             }
           }
           next.episodeId = nextOrder.includes(before.episodeId) ? before.episodeId : nextOrder[0] || ''
-          const deletions = order.filter(eid => !nextOrder.includes(eid))
+          removed = order.filter(eid => !nextOrder.includes(eid))
+          this.assertEpisodeDeletionAllowed(id, removed, session)
           this.assertRemovalsAllowed(before, next.episodes)
           next.revision = row.revision + 1
           this.catalog.putProject(next, nextOrder, row)
-          for (const eid of deletions) db.prepare('DELETE FROM episodes WHERE project_id=? AND id=?').run(id, eid)
+          for (const eid of removed) this.catalog.deleteEpisode(id, eid)
           for (const episode of next.episodes) this.catalog.putEpisode(id, episode)
           assetsChanged = !isDeepStrictEqual(before.assets, next.assets)
           if (assetsChanged) this.media.replaceProjectAssets(id, before.assets, next.assets)
@@ -1274,8 +1522,12 @@ export class ScriptVideoStore {
         const project = this.catalog.summary(this.projectRow(id))
         const episodes = [...requested].map(eid => this.catalog.episode(id, eid)?.episode).filter(Boolean)
         restoreSavedPromptReferences(project, episodes)
+        for (const episode of episodes) {
+          if (episode.assetSourceDigest) episode.assetExtractionReady = scriptVideoEpisodeAssetsReady(episode)
+        }
         return { project, episodes, revision: project.revision, sequence }
       }).immediate()
+      this.clearDeletedEpisodeViewers(id, removed)
       if (assetsChanged) this.media.scheduleCleanup()
       return result
     })
@@ -1333,13 +1585,35 @@ export class ScriptVideoStore {
     })
   }
   mutateAssets<T>(id: string, update: (assets: ScriptVideoProject['assets'], project: ScriptVideoProject) => {
-    assets?: ScriptVideoProject['assets']; result: T
+    assets?: ScriptVideoProject['assets']; extractedSources?: readonly { episodeNumber?: number; script: string }[]; result: T
   }): Promise<T> {
     return this.mutate(id, record => {
-      const { assets, result } = update(record.project.assets, record.project)
-      if (!assets || isDeepStrictEqual(assets, record.project.assets)) return { result, recordChanged: false }
-      record.project = sanitizeProject({ ...record.project, assets }, record.project)
-      return { result, documentChanged: true }
+      const { assets, extractedSources, result } = update(record.project.assets, record.project)
+      const assetsChanged = !!assets && !isDeepStrictEqual(assets, record.project.assets)
+      if (assetsChanged) record.project = sanitizeProject({ ...record.project, assets }, record.project)
+      let extractionChanged = false
+      if (extractedSources?.length) {
+        const sourceKeys = new Set<string>(), unnumberedDigests = new Set<string>()
+        for (const source of extractedSources) {
+          const digest = episodeAssetSourceDigest(source.script)
+          if (source.episodeNumber !== undefined) sourceKeys.add(`${source.episodeNumber}:${digest}`)
+          else unnumberedDigests.add(digest)
+        }
+        const candidates = record.project.episodes.flatMap(episode => {
+          const script = scriptVideoEpisodeAssetScript(episode)
+          return script ? [{ episode, digest: episodeAssetSourceDigest(script) }] : []
+        })
+        const matchingCounts = new Map<string, number>()
+        for (const { digest } of candidates) {
+          if (unnumberedDigests.has(digest)) matchingCounts.set(digest, (matchingCounts.get(digest) ?? 0) + 1)
+        }
+        for (const { episode, digest } of candidates) {
+          if (episode.assetSourceDigest === digest || !sourceKeys.has(`${episode.number}:${digest}`) && matchingCounts.get(digest) !== 1) continue
+          episode.assetSourceDigest = digest
+          extractionChanged = true
+        }
+      }
+      return assetsChanged || extractionChanged ? { result, documentChanged: true } : { result, recordChanged: false }
     })
   }
   /** Server-only mutation under the project lock. Document changes bump revision;

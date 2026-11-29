@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import type Database from 'better-sqlite3'
 import { STORAGE_ROOT } from '../utils/paths.js'
+import { SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY } from './script-video-database.js'
 
 type AssetMedia = { image?: string; voiceAudio?: { url?: string } }
 type Options = { storageRoot?: string; taskDb?: Database.Database }
@@ -148,7 +149,7 @@ export class ScriptVideoMediaRetention {
     // Isolated stores used for importing/validating a snapshot do not own the
     // application's upload directory. Tests with dedicated media pass both roots.
     if (!this.options.storageRoot && path.dirname(path.resolve(catalog.name)) !==
-      path.resolve(path.dirname(taskDb.name), 'script-video/projects')) {
+      path.resolve(path.dirname(taskDb.name), SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY)) {
       this.dispose()
       return
     }

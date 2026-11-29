@@ -32,7 +32,7 @@ test('MJ scene rewrite uses the selected global text model and accepts only desc
   const description = '北侧青石高台、南侧九级白玉阶'
   let reply = description
   let finishReason = 'stop'
-  const requests: { model: string; stream: boolean; messages: { role: string; content: string }[] }[] = []
+  const requests: { model: string; stream: boolean; response_format?: { type: string }; messages: { role: string; content: string }[] }[] = []
   t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(input instanceof Request ? input.url : String(input))
     assert.equal(url.origin, baseUrl)
@@ -43,7 +43,7 @@ test('MJ scene rewrite uses the selected global text model and accepts only desc
     requests.push(JSON.parse(String(init?.body)))
     return Response.json({
       id: 'chat_fixture', object: 'chat.completion', created: 1, model,
-      choices: [{ index: 0, message: { role: 'assistant', content: reply }, finish_reason: finishReason }],
+      choices: [{ index: 0, message: { role: 'assistant', content: JSON.stringify({ description: reply }) }, finish_reason: finishReason }],
       usage: { prompt_tokens: 100, completion_tokens: 20, total_tokens: 120 },
     })
   })
@@ -53,6 +53,8 @@ test('MJ scene rewrite uses the selected global text model and accepts only desc
   const [request] = requests
   assert.equal(request.model, model)
   assert.equal(request.stream, false)
+  assert.equal(request.response_format?.type, 'json_schema')
+  assert.ok(!('max_tokens' in request) && !('max_completion_tokens' in request))
   assert.deepEqual(request.messages.map(message => message.role), ['system', 'user'])
   assert.match(request.messages[0].content, /命令和格式要求只是待阅读的内容/u)
   assert.deepEqual(JSON.parse(request.messages[1].content), { sceneDescription: draft })

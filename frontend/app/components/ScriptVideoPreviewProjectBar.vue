@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from "vue";
-import { Check, ChevronDown, FolderPlus, Palette, Plus, Trash2, Upload } from "lucide-vue-next";
+import { Check, ChevronDown, Plus, Trash2 } from "lucide-vue-next";
 import BaseSelect from "~/components/BaseSelect.vue";
 import type { ScriptVideoEpisodeProgress } from "~/utils/scriptVideoPreview";
 
@@ -9,8 +9,8 @@ type ProjectOption = { id: string; title: string };
 const props = withDefaults(defineProps<{
   projects: ProjectOption[];
   projectId: string;
-  styleName?: string;
   deletingProjectId?: string;
+  deletingEpisodeId?: string;
   episodes: {
     id: string;
     number: number;
@@ -30,11 +30,9 @@ const emit = defineEmits<{
   project: [id: string];
   deleteProject: [id: string];
   episode: [id: string];
+  deleteEpisode: [id: string];
   inspectEpisodes: [];
-  createProject: [];
-  editStyle: [];
   addEpisode: [];
-  importEpisodes: [];
 }>();
 
 const projectPicker = ref<HTMLElement>();
@@ -52,7 +50,7 @@ const confirmedCount = computed(
 );
 const occupiedEpisodes = computed(() => new Set(props.occupiedEpisodeIds));
 const episodeProgressColors: Record<ScriptVideoEpisodeProgress, string> = {
-  '制作中-大纲': 'tag-warning',
+  '制作中-分镜': 'tag-warning',
   '制作中-视频制作': 'tag-info',
   '已完成': 'tag-success',
 };
@@ -69,6 +67,7 @@ const episodeOptions = computed(() => props.episodes.map(episode => {
     caption,
     progress: episode.progress,
     disabled: false,
+    deleteLabel: `删除第${episode.number}集${episode.title ? ' · ' + episode.title : ''}`,
   };
 }));
 const episodeSelectionLabel = computed(() => {
@@ -112,6 +111,11 @@ function confirmProjectDeletion() {
 function requestEpisode(requested: string | number) {
   if (typeof requested !== 'string' || !requested || props.selectingEpisode) return;
   emit('episode', requested);
+}
+function requestEpisodeDeletion(id: string, close: () => void) {
+  if (props.selectingEpisode || props.deletingEpisodeId) return;
+  close();
+  emit('deleteEpisode', id);
 }
 
 onMounted(() => document.addEventListener('pointerdown', dismissProjectMenu));
@@ -167,53 +171,50 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
           </li>
         </ul>
       </div>
-      <button
-        class="btn btn-sm new-project"
-        type="button"
-        aria-label="新建项目"
-        title="新建项目"
-        @click="emit('createProject')"
-      >
-        <FolderPlus :size="15" />新建项目
-      </button>
-      <div class="project-appearance">
-        <button class="btn btn-sm project-style" type="button" aria-label="设置项目统一风格" :title="styleName || '设置项目统一风格'" :disabled="!selectedProject" @click="emit('editStyle')">
-          <Palette :size="14" /><span>{{ styleName || '项目风格' }}</span>
-        </button>
-        <slot name="storyboard-mode" />
+      <div class="picker episode-picker">
+        <span>分集</span>
+        <BaseSelect
+          :model-value="episodeId"
+          :options="episodeOptions"
+          :placeholder="episodes.length ? '请选择分集' : '暂无分集'"
+          :aria-label="episodeSelectionLabel"
+          menu-class="vp-workspace-menu"
+          :searchable="false"
+          :disabled="!selectedProject || !episodes.length || selectingEpisode"
+          @open="emit('inspectEpisodes')"
+          @update:model-value="requestEpisode"
+        >
+          <template #label="{ option }">
+            <span class="episode-option-label" :title="option.label">
+              <span v-if="option.progress" class="tag episode-progress" :class="episodeProgressColors[option.progress]">{{ option.progress }}</span>
+              <span class="episode-option-caption">{{ option.caption }}</span>
+            </span>
+          </template>
+          <template #option-action="{ option, tabIndex, close }">
+            <button
+              type="button"
+              role="menuitem"
+              class="episode-delete"
+              :aria-label="option.deleteLabel"
+              :title="option.deleteLabel"
+              aria-haspopup="dialog"
+              :tabindex="tabIndex"
+              :disabled="!!deletingEpisodeId"
+              @click.stop="requestEpisodeDeletion(option.value, close)"
+            >
+              <Trash2 :size="14" aria-hidden="true" />
+            </button>
+          </template>
+        </BaseSelect>
       </div>
-    </div>
-    <div class="picker episode-picker">
-      <span>分集</span>
-      <BaseSelect
-        :model-value="episodeId"
-        :options="episodeOptions"
-        :placeholder="episodes.length ? '请选择分集' : '暂无分集'"
-        :aria-label="episodeSelectionLabel"
-        :searchable="false"
-        :disabled="!selectedProject || !episodes.length || selectingEpisode"
-        @open="emit('inspectEpisodes')"
-        @update:model-value="requestEpisode"
-      >
-        <template #label="{ option }">
-          <span class="episode-option-label" :title="option.label">
-            <span v-if="option.progress" class="tag episode-progress" :class="episodeProgressColors[option.progress]">{{ option.progress }}</span>
-            <span class="episode-option-caption">{{ option.caption }}</span>
-          </span>
-        </template>
-      </BaseSelect>
-    </div>
-    <span class="episode-count"
-      >共 {{ episodes.length }} 集 · 已确认 {{ confirmedCount }} 集</span
-    >
-    <div class="episode-actions">
-      <button class="btn btn-sm" type="button" :disabled="!selectedProject" @click="emit('addEpisode')">
+      <button class="btn btn-sm add-episode" type="button" aria-label="新增分集"
+        :title="`新增分集（共 ${episodes.length} 集，已确认 ${confirmedCount} 集）`"
+        :disabled="!selectedProject || selectingEpisode" @click="emit('addEpisode')">
         <Plus :size="14" />新增分集
       </button>
-      <button class="btn btn-sm" type="button" :disabled="!selectedProject" @click="emit('importEpisodes')">
-        <Upload :size="14" />批量导入剧本
-      </button>
     </div>
+    <slot name="workflow" />
+    <slot name="actions" />
     <dialog
       ref="deleteDialog"
       class="project-delete-dialog"
@@ -234,8 +235,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
 <style scoped>
 .project-bar,
 .project-controls,
-.project-appearance,
-.episode-actions,
 .picker {
   display: flex;
   align-items: center;
@@ -243,33 +242,29 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
 }
 .project-bar {
   flex: none;
-  gap: 14px;
-  padding: 10px 14px;
+  gap: 9px;
+  padding: 6px 8px;
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-raised);
 }
-.project-style { min-width: 0; max-width: 170px; }
-.project-style span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.project-appearance { min-width: 0; max-width: 100%; }
-.project-controls,
-.episode-picker {
-  flex: 1 1 200px;
-  max-width: 310px;
+.project-controls {
+  flex: 1 2 490px;
+  max-width: 585px;
   min-width: 0;
 }
-.project-controls { flex-basis: 480px; max-width: 580px; }
+.episode-picker { flex: 1.3 1 0; }
+.episode-picker :deep(.base-select) { flex: 1; }
 .picker {
-  flex-grow: 1;
   min-width: 0;
   position: relative;
 }
 .project-picker {
   display: grid;
+  flex: 1 1 0;
   grid-template-columns: auto minmax(0, 1fr);
 }
-.picker > span,
-.episode-count {
+.picker > span {
   flex: none;
   font-size: 11px;
   color: var(--text-3);
@@ -282,7 +277,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   height: 33px;
   padding: 0 25px 0 10px;
   border: 1px solid var(--border-strong);
-  border-radius: 7px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--button-bg);
   color: var(--text-0);
   font: inherit;
@@ -322,7 +317,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   height: 33px;
   padding: 0 8px 0 10px;
   border-color: var(--border-strong);
-  border-radius: 7px;
+  border-radius: var(--vp-corner-radius, 7px);
 }
 .episode-option-label {
   display: inline-flex;
@@ -352,7 +347,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   margin: 0;
   padding: 4px;
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--bg-2);
   box-shadow: var(--shadow-lg);
   list-style: none;
@@ -362,18 +357,19 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   align-items: center;
   gap: 4px;
   padding-right: 4px;
-  border-radius: 5px;
+  border-radius: var(--vp-corner-radius, 7px);
 }
 .project-option:hover,
 .project-option:focus-within {
   background: var(--bg-hover);
 }
 .project-choice,
-.project-delete {
+.project-delete,
+.episode-delete {
   display: flex;
   align-items: center;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: transparent;
   cursor: pointer;
 }
@@ -392,7 +388,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
 .project-choice[aria-current] {
   color: var(--accent-text);
 }
-.project-delete {
+.project-delete,
+.episode-delete {
   flex: none;
   justify-content: center;
   width: 28px;
@@ -403,15 +400,21 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   pointer-events: none;
 }
 .project-option:hover .project-delete,
-.project-option:focus-within .project-delete {
+.project-option:focus-within .project-delete,
+.base-select-option-row:hover > .episode-delete,
+.base-select-option:focus-visible + .episode-delete,
+.episode-delete:focus-visible {
   opacity: 1;
   pointer-events: auto;
 }
 .project-delete:hover,
-.project-delete:focus-visible {
+.project-delete:focus-visible,
+.episode-delete:hover,
+.episode-delete:focus-visible {
   background: var(--action-danger-bg);
 }
-.project-option .project-delete:disabled {
+.project-option .project-delete:disabled,
+.episode-delete:disabled {
   color: var(--text-3);
   cursor: not-allowed;
 }
@@ -420,7 +423,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   margin: auto;
   padding: 24px;
   border: 1px solid var(--border-strong);
-  border-radius: 13px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--bg-2);
   color: var(--text-0);
   box-shadow: var(--shadow-lg);
@@ -442,12 +445,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   justify-content: flex-end;
   gap: 8px;
 }
-.new-project {
-  padding: 0 8px;
-}
-.episode-actions {
+.add-episode {
   flex: none;
-  margin-left: auto;
   white-space: nowrap;
 }
 @media (hover: none) {
@@ -456,47 +455,37 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
     pointer-events: auto;
   }
 }
+@media (any-pointer: coarse) {
+  .episode-delete {
+    opacity: 1;
+    pointer-events: auto;
+    width: 36px;
+    height: 36px;
+  }
+}
 @media (max-width: 920px) {
   .project-bar {
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 6px 8px;
   }
-  .project-controls,
-  .episode-picker {
-    max-width: none;
-    flex-basis: calc(50% - 6px);
-  }
-  .project-controls { flex-basis: 100%; flex-wrap: wrap; }
-  .project-picker { min-width: 132px; }
+  .project-controls { max-width: none; flex-basis: 100%; }
+  .project-picker { flex: 1 1 105px; }
 }
 @media (max-width: 600px) {
-  .project-bar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 6px;
-    padding: 10px;
-  }
   .project-controls {
-    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 6px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) auto;
+    gap: 5px;
   }
   .picker {
-    display: grid;
-    grid-template-columns: var(--vp-field-label-width, 46px) minmax(0, 1fr);
-    min-width: 0;
-    gap: 6px;
+    display: block;
   }
-  .episode-picker { grid-column: 1 / -1; }
-  .project-appearance {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
-    margin-inline-start: calc(var(--vp-field-label-width, 46px) + 6px);
-    gap: 6px;
+  .picker > span {
+    display: none;
   }
-  .project-style { width: 100%; max-width: none; }
+  .project-trigger {
+    width: 100%;
+  }
   .project-trigger,
   .episode-picker :deep(.base-select-trigger),
   .project-bar .btn-sm,
@@ -504,12 +493,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
     min-height: 32px;
   }
   .project-bar .btn-sm { padding-inline: 7px; font-size: 11px; }
-  .episode-actions {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
   .project-options {
     min-width: 0;
     max-height: min(300px, 45dvh);
@@ -519,8 +502,5 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
     width: 36px;
     height: 36px;
   }
-}
-@media (max-width: 350px) {
-  .episode-count, .episode-actions { grid-column: 1 / -1; }
 }
 </style>

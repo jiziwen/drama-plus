@@ -70,7 +70,8 @@ test('card and shot IDs are unique in their execution scope', () => {
   assert.throws(() => assertScriptVideoCards(input([duplicate])), hasIssue('SHOT_ID_DUPLICATE'))
   const duplicateCatalog = { ...input(), assets: [...assets, assets[0]] }
   assert.doesNotThrow(() => assertScriptVideoCards(duplicateCatalog))
-  assert.ok(getScriptVideoContentWarnings(duplicateCatalog).some(issue => issue.code === 'ASSET_CATALOG_DUPLICATE'))
+  assert.ok(getScriptVideoContentWarnings(duplicateCatalog).some(issue =>
+    issue.code === 'ASSET_CATALOG_DUPLICATE' && issue.cardId === undefined))
 })
 
 test('hard validation rejects an incorrect numeric shot sum', () => {
@@ -96,7 +97,7 @@ test('draft asset references produce actionable warnings without blocking editin
     const draft = card()
     mutate(draft)
     assert.doesNotThrow(() => assertScriptVideoCards(input([draft])))
-    assert.ok(getScriptVideoContentWarnings(input([draft])).some(issue => issue.code === code), code)
+    assert.ok(getScriptVideoContentWarnings(input([draft])).some(issue => issue.code === code && issue.cardId === draft.id), code)
   }
 })
 
@@ -104,10 +105,11 @@ test('deliberate prompt asset references warn while bare prose stays nonblocking
   const draft = card()
   draft.prompt = '画面与动作：@不存在的素材。'
   assert.doesNotThrow(() => assertScriptVideoCards(input([draft])))
-  assert.ok(getScriptVideoContentWarnings(input([draft])).some(issue => issue.code === 'ASSET_MENTION_UNKNOWN'))
+  assert.ok(getScriptVideoContentWarnings(input([draft])).some(issue =>
+    issue.code === 'ASSET_MENTION_UNKNOWN' && issue.cardId === draft.id))
   draft.prompt = '画面与动作：@乙 站在门外。'
   assert.doesNotThrow(() => assertScriptVideoCards(input([draft])))
-  assert.ok(getScriptVideoContentWarnings(input([draft])).some(issue => issue.code === 'ASSET_UNBOUND'))
+  assert.ok(getScriptVideoContentWarnings(input([draft])).some(issue => issue.code === 'ASSET_UNBOUND' && issue.cardId === draft.id))
   const variants = [
     { id: 'coat', name: '张浩_外套', kind: 'character' },
     { id: 'robe', name: '张浩_长袍', kind: 'character' },
@@ -118,6 +120,14 @@ test('deliberate prompt asset references warn while bare prose stays nonblocking
   const ambiguous = { ...input([draft]), assets: [...assets, ...variants] }
   assert.doesNotThrow(() => assertScriptVideoCards(ambiguous))
   assert.ok(getScriptVideoContentWarnings(ambiguous).some(issue => issue.code === 'ASSET_AMBIGUOUS'))
+})
+
+test('shared prompt duration and timeline advisories point to the affected segment', () => {
+  const first = card(), second = { ...card(), id: 'second' }
+  second.prompt = '总时长：12s\n镜头 01（2–40秒）\n画面与动作：@甲 站在门前。'
+  const warnings = getScriptVideoContentWarnings(input([first, second]))
+  for (const code of ['PROMPT_DURATION', 'PROMPT_TIMELINE'])
+    assert.deepEqual(warnings.filter(issue => issue.code === code).map(issue => issue.cardId), [second.id], code)
 })
 
 test('formal execution still requires its template and an explicitly synchronized prompt', () => {

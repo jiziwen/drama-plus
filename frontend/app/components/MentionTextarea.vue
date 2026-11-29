@@ -49,7 +49,7 @@
           @mousedown.prevent
           @click="chooseReference(opt)"
         >
-          <span :class="['mention-avatar', `mention-avatar-${mentionTokenGroup(opt.kind)}`]">
+          <span class="mention-avatar" :data-reference-asset-kind="mentionTokenGroup(opt.kind)">
             <img v-if="opt.image" :src="thumbOf(opt.image)" alt="" loading="lazy" decoding="async" />
             <component v-else :is="groupIcon(opt.kind)" :size="12" :stroke-width="2" />
           </span>
@@ -108,11 +108,12 @@
               type="button"
               tabindex="-1"
               :class="['mention-option', { highlighted: flatIndex(gi, oi) === highlightIdx }]"
+              :data-reference-asset-kind="mentionTokenGroup(opt.kind)"
               @mousedown.prevent
               @click="pick(opt)"
               @mousemove="highlightIdx = flatIndex(gi, oi)"
             >
-              <span :class="['mention-avatar', `mention-avatar-${opt.kind === 'scene' ? 'scene' : (opt.kind === 'prop' ? 'prop' : 'role')}`]">
+              <span class="mention-avatar">
                 <img v-if="opt.image" :key="opt.image" :src="thumbOf(opt.image)" alt="" loading="lazy" decoding="async" @error="$event.target.style.display = 'none'" />
                 <component v-else :is="groupIcon(opt.kind)" :size="12" :stroke-width="2" />
               </span>
@@ -138,7 +139,7 @@ const { t } = useI18n()
 
 // 无图资产在下拉中显示分组图标兜底（场景=定位、道具=包裹、角色=人物）——按 kind code 判断，不依赖显示文案
 const groupIcon = (kind) => (kind === 'scene' ? MapPin : kind === 'prop' ? Package : kind === 'audio' ? Headphones : User)
-const mentionTokenGroup = kind => kind === 'scene' || kind === 'prop' ? kind : 'role'
+const mentionTokenGroup = kind => kind === 'scene' || kind === 'prop' || kind === 'creature' ? kind : 'role'
 
 const props = defineProps({
   modelValue: { type: String, default: '' },
@@ -480,7 +481,7 @@ const highlightedHtml = computed(() => {
       if (index == null) continue
       const group = mentionTokenGroup(props.options[index].kind)
       html += escapeHtml(text.value.slice(last, hit.start))
-      html += `<span class="mention-token mention-token-${group}" data-mention-index="${index}">${escapeHtml(text.value.slice(hit.start, hit.end))}</span>`
+      html += `<span class="mention-token" data-reference-asset-kind="${group}" data-mention-index="${index}">${escapeHtml(text.value.slice(hit.start, hit.end))}</span>`
       last = hit.end
     }
   } else if (re) {
@@ -489,7 +490,7 @@ const highlightedHtml = computed(() => {
       // An unimported costume suffix must not preview a different base asset.
       if (/[A-Za-z0-9_-]/u.test(text.value[match.index + match[0].length] || '')) continue
       html += escapeHtml(text.value.slice(last, match.index))
-      html += `<span class="mention-token mention-token-${groupOf[match[1]]}" data-mention-index="${indexOf.get(match[1])}">${escapeHtml(match[0])}</span>`
+      html += `<span class="mention-token" data-reference-asset-kind="${groupOf[match[1]]}" data-mention-index="${indexOf.get(match[1])}">${escapeHtml(match[0])}</span>`
       last = match.index + match[0].length
     }
   }
@@ -921,6 +922,8 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
 .mention-backdrop :deep(.mention-token) {
   border-radius: 4px;
   font-weight: 600;
+  color: var(--mention-color, var(--accent-text));
+  background: var(--mention-background, var(--accent-bg));
 }
 .mention-hover-preview .mention-backdrop,
 .mention-hover-preview .mention-input {
@@ -928,18 +931,6 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
 }
 .mention-hover-preview .mention-backdrop :deep(.mention-token) {
   font-weight: inherit;
-}
-.mention-backdrop :deep(.mention-token-role) {
-  color: var(--accent-text);
-  background: var(--accent-bg);
-}
-.mention-backdrop :deep(.mention-token-scene) {
-  color: var(--tag-success-text);
-  background: var(--success-bg);
-}
-.mention-backdrop :deep(.mention-token-prop) {
-  color: var(--warning);
-  background: var(--warning-bg);
 }
 .mention-backdrop :deep(.mention-token-unresolved) {
   color: var(--warning);
@@ -1067,14 +1058,17 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
   text-align: left;
 }
 .mention-option.highlighted {
-  background: var(--accent-bg);
+  background: var(--mention-background, var(--accent-bg));
+}
+.mention-option.highlighted .mention-name {
+  color: var(--mention-color, var(--text-0));
 }
 .mention-avatar {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--bg-2);
-  color: var(--text-2);
+  background: var(--mention-background, var(--accent-bg));
+  color: var(--mention-color, var(--accent-text));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1089,10 +1083,6 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
   object-fit: cover;
   display: block;
 }
-/* 无图时按分组着色图标底色 */
-.mention-avatar-role { color: var(--accent-text); background: var(--accent-bg); }
-.mention-avatar-scene { color: var(--tag-success-text); background: var(--success-bg); }
-.mention-avatar-prop { color: var(--text-2); background: var(--bg-2); }
 .mention-name {
   flex: 1;
   min-width: 0;

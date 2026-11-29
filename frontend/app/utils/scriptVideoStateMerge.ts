@@ -1,7 +1,7 @@
 /** Three-way merge of a saved snapshot, local edits and a newer server snapshot.
  * Conflicts retain local data for review; callers must not save them automatically. */
 type ObjectValue = Record<string, unknown>
-type Context = 'project' | 'episode' | 'card' | 'other'
+type Context = 'project' | 'episode' | 'card' | 'asset' | 'other'
 const missing = Symbol('missing')
 type Value = unknown | typeof missing
 const object = (value: Value): value is ObjectValue =>
@@ -54,9 +54,10 @@ function clone(value: Value): Value {
 }
 function serverField(context: Context, key: string) {
   return (
-    (context === 'project' && key === 'revision') ||
-    (context === 'episode' && key === 'tasks') ||
-    (context === 'card' && ['version', 'status', 'videoUrl', 'videoVersions'].includes(key))
+    (context === 'project' && ['revision', 'assetPackage'].includes(key)) ||
+    (context === 'episode' && ['tasks', 'assetPlan', 'assetExtractionReady', 'assetSourceDigest', 'allowedAssetIds', 'storyboardMode'].includes(key)) ||
+    (context === 'card' && ['version', 'status', 'videoUrl', 'videoVersions', 'assetPlan'].includes(key)) ||
+    (context === 'asset' && ['imageBatchId', 'imageStatus', 'imageTaskId', 'imageRequestId', 'imageError'].includes(key))
   )
 }
 function localField(context: Context, key: string) {
@@ -66,6 +67,7 @@ function localField(context: Context, key: string) {
   )
 }
 function childContext(context: Context, key: string): Context {
+  if (context === 'project' && key === 'assets') return 'asset'
   return context === 'project' && key === 'episodes'
     ? 'episode'
     : context === 'episode' && key === 'cards'
@@ -126,6 +128,8 @@ export function mergeScriptVideoProject<T>(
     if (key && localField(context, key))
       return clone(localValue === missing ? remoteValue : localValue)
     if (context === 'project' && path === 'settings.stylePreset')
+      return mergeChoice(baseValue, localValue, remoteValue, path)
+    if (context === 'card' && key === 'finalPromptEdit')
       return mergeChoice(baseValue, localValue, remoteValue, path)
     if ((context === 'project' && path === 'settings.customStylePresets') ||
         (context === 'episode' && key === 'videoResolutions')) {

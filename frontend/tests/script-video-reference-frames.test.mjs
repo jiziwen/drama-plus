@@ -224,10 +224,18 @@ function framePlayer(t, frames, calls, choose = async () => true) {
     choose: (...params) => { calls.push(params); return choose(...params) } }
   const scope = effectScope()
   t.after(() => scope.stop())
-  return scope.run(() => runInNewContext(script + '\n;({ openPicker, metadata, useFrame, videos, canPick, pickedKey, pickedSource, sourceOptions, changeSource, previousSourceKey, ready, seconds })', {
+  return scope.run(() => runInNewContext(script + '\n;({ rows, openPicker, metadata, useFrame, videos, canPick, pickedKey, pickedSource, sourceOptions, changeSource, previousSourceKey, ready, seconds })', {
     URL, computed, ref, watch, defineProps: () => props, defineEmits: () => () => {},
   }))
 }
+
+test('续接帧优先，风格参考跟随各自起始镜头的顺序显示', t => {
+  const frames = rows()
+  frames.lighting.unshift({ ...frames.lighting[0], startShot: 5, endShot: 6 })
+  const picker = framePlayer(t, frames, [])
+  assert.deepEqual(Array.from(picker.rows.value, row => row.startShot ?? row.kind), ['tail', 2, 5])
+  assert.deepEqual(frames.lighting.map(row => row.startShot), [5, 2])
+})
 
 test('后台慢刷新和连续状态同步期间可保留并保存当前帧', async t => {
   const pending = Promise.withResolvers()
@@ -372,7 +380,7 @@ test('前面没有成片时，打开菜单不默认选中当前段或之后的�
 
 test('应用旧的AI正文或历史文本时沿用当前片段的参考帧设置', () => {
   const page = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
-  const body = page.slice(page.indexOf('function updateCard('), page.indexOf('function openBindingDialog('))
+  const body = page.slice(page.indexOf('function updateCard('), page.indexOf('function summarizeAIError('))
   const script = ts.transpileModule(body, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
   const current = { tail: { mode: 'off' } }, stale = { lighting: { 1: { mode: 'off' } } }
   for (const setting of [undefined, current]) {

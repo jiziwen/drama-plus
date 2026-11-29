@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { selectScriptVideoEpisodeAssets } from '../src/services/script-video-episode-assets.js'
+import { scriptVideoAssetBelongsToEpisode, selectScriptVideoEpisodeAssets } from '../src/services/script-video-episode-assets.js'
+
+test('只自动使用有本集来源的素材，保留无来源旧素材供原文匹配', () => {
+  assert.equal(scriptVideoAssetBelongsToEpisode({}, 3), true)
+  assert.equal(scriptVideoAssetBelongsToEpisode({ sourceEpisodes: [], occurrences: [{}] }, 3), true)
+  assert.equal(scriptVideoAssetBelongsToEpisode({ sourceEpisodes: [1, 2] }, 3), false)
+  assert.equal(scriptVideoAssetBelongsToEpisode({ occurrences: [{ episodeNumber: 2 }] }, 3), false)
+  assert.equal(scriptVideoAssetBelongsToEpisode({ sourceEpisodes: [1, 3] }, 3), true)
+  assert.equal(scriptVideoAssetBelongsToEpisode({ sourceEpisodes: [1], occurrences: [{ episodeNumber: 3 }] }, 3), true)
+  assert.equal(scriptVideoAssetBelongsToEpisode({ sourceEpisodes: [1] }), true)
+})
 
 test('episode assets include the approved bindings, the named crowd and source costume changes', () => {
   const crowd = (owner: string) => ({

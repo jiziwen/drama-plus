@@ -1,0 +1,34 @@
+import type { buildScriptVideoAssetPackage } from '../../../backend/src/services/script-video-asset-package'
+
+type AssetPackage = ReturnType<typeof buildScriptVideoAssetPackage>
+
+export function scriptVideoVisibleAssetPackages<T extends { id: string }>(assetPackage: AssetPackage, assets: readonly T[]) {
+  const assetById = new Map(assets.map(asset => [asset.id, asset]))
+  return assetPackage.subjects.flatMap(subject => {
+    const versions = subject.versions.flatMap(version => {
+      const asset = assetById.get(version.assetId)
+      return asset ? [{ ...version, asset }] : []
+    })
+    return versions.length ? [{ ...subject, versions }] : []
+  })
+}
+
+/** 项目资产共享存储，分集面板只展示与当前集有关联的资产。 */
+export function scriptVideoAssetsForEpisode<T extends { id: string; sourceEpisodes?: number[] }>(
+  assets: readonly T[],
+  episode: {
+    number: number
+    assetPlan?: { assetIds: readonly string[] }
+    allowedAssetIds?: readonly string[]
+    cards?: readonly { assetIds?: readonly string[]; manualAssetIds?: readonly string[] }[]
+  },
+): T[] {
+  const plannedIds = episode.assetPlan?.assetIds ?? episode.allowedAssetIds
+  if (plannedIds) {
+    const ids = new Set(plannedIds)
+    return assets.filter(asset => ids.has(asset.id))
+  }
+
+  const ids = new Set((episode.cards ?? []).flatMap(card => [...(card.assetIds ?? []), ...(card.manualAssetIds ?? [])]))
+  return assets.filter(asset => ids.has(asset.id) || asset.sourceEpisodes?.includes(episode.number))
+}

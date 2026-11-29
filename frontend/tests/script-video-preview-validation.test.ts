@@ -34,14 +34,28 @@ test('核对结构中的逐镜合计，提示词文案时长不触发自动阻�
   assert.ok(errors([{ ...card, shots: editedShots }], seedAssets).includes('DUR009'))
   const editedPrompt = card.prompt.replace('总时长：30秒', '总时长：12.5秒')
   assert.equal(validatePreviewCards([{ ...card, prompt: editedPrompt }], seedAssets).ok, true)
-  assert.ok(validatePreviewCards([{ ...card, prompt: editedPrompt }], seedAssets).warnings.some(issue => issue.code === 'PROMPT_DURATION'))
+  assert.ok(validatePreviewCards([{ ...card, prompt: editedPrompt }], seedAssets).warnings.some(issue =>
+    issue.code === 'PROMPT_DURATION' && issue.cardId === card.id))
   const natural = { ...card, opening: '', ending: '', scene: '', characters: '', independentGeneration: '',
     prompt: '先推进再切特写。\n镜头 01（2–40秒）\n对白／音效：甲：“不要说出（微顿）两个字。”' }
   const checked = validatePreviewCards([natural], seedAssets)
   assert.equal(checked.ok, true)
   assert.deepEqual(checked.issues, [])
-  assert.ok(checked.warnings.some(issue => issue.code === 'PROMPT_TIMELINE'))
-  assert.ok(checked.warnings.some(issue => issue.code === 'FORMAL_METADATA_MISSING'))
+  assert.ok(checked.warnings.some(issue => issue.code === 'PROMPT_TIMELINE' && issue.cardId === natural.id))
+  assert.ok(checked.warnings.some(issue => issue.code === 'FORMAL_METADATA_MISSING' && issue.cardId === natural.id))
+})
+
+test('同段时长和时码提示各显示一次，保留只有共享校验能识别的时长', () => {
+  const source = sampleCards()[0]!
+  const first = { ...source, id: 'first', prompt: '总时长：12秒\n镜头 01（2–40秒）\n画面与动作：院内无人。' }
+  const second = { ...source, id: 'second', prompt: '总时长：8s\n画面与动作：院内无人。' }
+  const result = validatePreviewCards([first, second], seedAssets, { script: '' })
+  assert.equal(result.ok, true)
+  const warnings = result.warnings.filter(issue => issue.code === 'PROMPT_DURATION' || issue.code === 'PROMPT_TIMELINE')
+  assert.deepEqual(warnings.map(({ cardId, code }) => [cardId, code]), [
+    ['first', 'PROMPT_DURATION'], ['first', 'PROMPT_TIMELINE'], ['second', 'PROMPT_DURATION'],
+  ])
+  assert.match(warnings[0].message, /写了 12 秒，实际片段为 30 秒/u)
 })
 
 test('不存在的名称、未绑定的素材和缺少配图只提示，可进入分镜修改', () => {
@@ -192,6 +206,37 @@ test('传入确认剧本时，改词与心声变化可提示但仍能进入分�
   assert.ok(result.warnings.some(issue => issue.code === 'DIALOGUE_CHANGED'))
 })
 
+test('原文漏角共享提示保留片段标识，提示词待同步时按当前镜头核对', () => {
+  const lead = seedAssets.find(asset => asset.id === 'emperor')!
+  const assets: PreviewAsset[] = [lead, { id: 'luo', name: '洛水', kind: 'character', image: 'blob:luo' }]
+  const context = { script: '20-1\n场景：门房\n人物：小皇帝、洛水\n△ 洛水推门拦住小皇帝。', episodeNumber: 20, scope: 'episode' as const }
+  const action = '小皇帝倚在门边。'
+  const card: PreviewCard = {
+    ...sampleCards()[0]!, scene: '门房｜20-01｜镜头1', sourceSceneIds: ['20-01'], characters: '小皇帝：倚在门边。',
+    opening: action, openingAssetIds: [lead.id], assetIds: [lead.id],
+    shots: [{ id: 'shot', duration: 30, camera: '中景', action, dialogue: '', visualAssetIds: [lead.id], speakerAssetIds: [] }],
+    prompt: '镜头 01（0–30秒）\n画面与动作：@小皇帝 倚在门边。\n对白／音效：衣料轻响。',
+  }
+  const coverage = (result: ReturnType<typeof validatePreviewCards>) =>
+    result.warnings.find(issue => issue.code === 'SOURCE_ROLE_MISSING_VISUAL')
+
+  const result = validatePreviewCards([card], assets, context)
+  assert.equal(result.ok, true)
+  assert.deepEqual(result.issues, [])
+  assert.equal(coverage(result)?.cardId, card.id)
+  assert.match(coverage(result)?.message ?? '', /20-01.*洛水.*推门/u)
+
+  const stale = { ...card, promptNeedsSync: true, prompt: card.prompt.replace('@小皇帝 倚在门边。', '@洛水 推门拦住小皇帝。') }
+  const staleResult = validatePreviewCards([stale], assets, context)
+  assert.equal(staleResult.ok, false)
+  assert.deepEqual(staleResult.issues.map(issue => issue.code), ['PROMPT_STALE'])
+  assert.deepEqual(coverage(staleResult), coverage(result))
+
+  const invalid = validatePreviewCards([{ ...stale, shots: [] }], assets, context)
+  assert.ok(invalid.issues.some(issue => issue.code === 'DUR007'))
+  assert.equal(coverage(invalid), undefined)
+})
+
 test('无法读写的镜头或引用数组格式仍会阻止操作，并给出错误', () => {
   const card = sampleCards()[0]!
   const invalidField = { ...card, shots: [{ ...card.shots[0]!, duration: 30, action: null }] } as unknown as PreviewCard
@@ -215,6 +260,35 @@ test('镜头标识须非空且卡内唯一，画面与机位须非空，空白�
   assert.ok(errors([absentDialogue], seedAssets).includes('SHOT_FORMAT'))
 })
 
+test('修仙格式问题只做分镜提示，提示词待同步时仍定位坏镜并在修正后消失', () => {
+  const source = sampleCards()[0]!
+  const baseShot = source.shots[0]!
+  const complete = { ...baseShot, id: 'complete', duration: source.duration / 2,
+    action: '阿明回头。\n情绪提示：眉头微皱。', dialogue: '无台词\n音效：风吹树叶。' }
+  const incomplete = { ...complete, id: 'incomplete', action: '阿明推开门。', dialogue: '' }
+  const card = { ...source, shots: [complete, incomplete] }
+  const formatWarnings = (result: ReturnType<typeof validatePreviewCards>) =>
+    result.warnings.filter(issue => issue.code === 'CULTIVATION_SHOT_FORMAT')
+  const cultivation = { storyboardMode: 'cultivation' as const }
+  const valid = validatePreviewCards([card], seedAssets, cultivation)
+  assert.equal(valid.ok, true)
+  assert.deepEqual(valid.issues, [])
+  const [warning] = formatWarnings(valid)
+  assert.equal(warning.cardId, card.id)
+  assert.match(warning.message, /镜头 2 需要完整的配音指令、音效和情绪提示/u)
+
+  const stale = { ...card, promptNeedsSync: true }
+  const staleValidation = validatePreviewCards([stale], seedAssets, cultivation)
+  assert.deepEqual(staleValidation.issues.map(issue => issue.code), ['PROMPT_STALE'])
+  assert.deepEqual(formatWarnings(staleValidation), [warning])
+  const repaired = { ...stale, shots: [complete, { ...complete, id: incomplete.id }] }
+  assert.deepEqual(formatWarnings(validatePreviewCards([repaired], seedAssets, cultivation)), [])
+
+  assert.deepEqual(formatWarnings(validatePreviewCards([card], seedAssets, { storyboardMode: 'original' })), [])
+  assert.deepEqual(formatWarnings(validatePreviewCards([card], seedAssets)), [])
+  assert.deepEqual(formatWarnings(validatePreviewCards([{ ...card, manuallyAdded: true }], seedAssets, cultivation)), [])
+})
+
 test('精确时长及基础字段共享后端执行规则，避免前端放行后才因结构被拦', () => {
   const card = sampleCards()[0]!
   const near = { ...card, duration: 0.6, shots: [{ ...card.shots[0]!, duration: 0.6000000001 }] }
@@ -222,4 +296,51 @@ test('精确时长及基础字段共享后端执行规则，避免前端放行�
   assert.ok(errors([{ ...card, title: ' ' }], seedAssets).includes('CARD_FORMAT'))
   const malformedCatalog = seedAssets.map(asset => ({ ...asset, name: '' }))
   assert.ok(errors([card], malformedCatalog).includes('ASSET_CATALOG_FORMAT'))
+})
+
+test('新卡素材预检以实际逐镜计划为准，记录真实缺图和逐镜问题', () => {
+  const assets: PreviewAsset[] = [
+    { id: 'lead', name: '守将', kind: 'character', image: '/lead.png' },
+    { id: 'noise', name: '别处长矛', kind: 'prop', image: '' },
+    { id: 'missing', name: '朱漆门', kind: 'scene', image: '' },
+  ]
+  const card: PreviewCard = {
+    ...sampleCards()[0]!, id: 'card', assetIds: ['noise'], openingAssetIds: [],
+    shots: [{ id: 'shot', duration: 30, camera: '近景', action: '守将转身。', dialogue: '无台词。', visualAssetIds: ['noise'] }],
+    prompt: '镜头 01（0–30秒）\n画面与动作：守将转身，@别处长矛。',
+    assetPlan: {
+      cardId: 'card', assetIds: ['lead', 'missing'], imageAssetIds: ['lead', 'missing'],
+      openingAssetIds: [], speakerAssetIds: [], audioAssetIds: [],
+      shots: [{ shotId: 'shot', visualAssetIds: ['lead'], speakerAssetIds: [], audioAssetIds: [], bindings: [] }],
+      issues: [{ code: 'ASSET_PLAN_AMBIGUOUS', name: '灯', message: '本镜灯的造型待确认。', candidateIds: [], evidence: [], shotId: 'shot' }],
+    },
+  }
+  const inspection = inspectPreviewCardAssets(card, assets)
+  assert.deepEqual(inspection.materialUse.imageIds, ['lead', 'missing'])
+  assert.deepEqual(inspection.selectedAssetIds, ['lead', 'missing'])
+  assert.deepEqual(inspection.problems, [])
+  assert.deepEqual(inspection.warnings.map(issue => issue.message), ['本镜灯的造型待确认。', '缺少「朱漆门」的配图，请补齐素材。'])
+})
+
+test('整集提示只汇总一次每段的素材计划问题，同名片段也能分别定位', () => {
+  const source = sampleCards()[0]!
+  const planIssues = [
+    { code: 'ASSET_PLAN_MISSING', name: '朱漆门', message: '请补齐「朱漆门」对应的素材。', candidateIds: [], evidence: [] },
+    { code: 'ASSET_PLAN_AMBIGUOUS', name: '灯', message: '本镜灯的造型待确认。', candidateIds: ['lamp-a', 'lamp-b'], evidence: [] },
+    { code: 'ASSET_PLAN_OUTSIDE_EPISODE', name: '银杯', message: '「银杯」不在本集可用素材中。', candidateIds: ['cup'], evidence: [] },
+  ] as const
+  const cards: PreviewCard[] = ['first', 'second'].map(id => ({
+    ...source, id, assetIds: [],
+    prompt: '镜头 01\n对白／音效：甲：“快走。”',
+    shots: [{ id: 'shot', duration: source.duration, camera: '近景', action: '甲站在原地。', dialogue: '甲：“快走。”' }],
+    assetPlan: {
+      cardId: id, assetIds: [], imageAssetIds: [], openingAssetIds: [], speakerAssetIds: [], audioAssetIds: [], shots: [],
+      issues: planIssues.map(issue => ({ ...issue, cardId: id, shotId: 'shot', candidateIds: [...issue.candidateIds], evidence: [] })),
+    },
+  }))
+  const result = validatePreviewCards(cards, [], { script: '甲（OS）：“不要走。”', scope: 'episode' })
+  assert.equal(result.ok, true)
+  assert.deepEqual(result.warnings.filter(issue => issue.code.startsWith('ASSET_PLAN_')), cards.flatMap(card =>
+    planIssues.map(({ code, message }) => ({ cardId: card.id, code, message: `「${card.title}」${message}` }))))
+  assert.ok(result.warnings.some(issue => issue.code === 'DIALOGUE_CHANGED'))
 })

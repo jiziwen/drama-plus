@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildScriptVideoDelivery, getScriptVideoMaterialUse, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from '../src/services/script-video-delivery'
+import { buildScriptVideoDelivery, getScriptVideoMaterialUse, sortScriptVideoReferenceAssets, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from '../src/services/script-video-delivery'
 
 const assets: ScriptVideoDeliveryAsset[] = [
   { id: 'lead', name: '顾凌天_青布长衫', kind: 'character', image: '/lead.png', voiceMode: 'model' },
@@ -52,6 +52,63 @@ test('旧自由提示词也提交回顾人物参考，且不把这些人物当�
   assert.deepEqual(result.missingVoices, [])
 })
 
+test('按素材类型和逐镜首次出现编号，旧稿与逐镜制作包都遵循相同顺序', () => {
+  const catalog: ScriptVideoDeliveryAsset[] = [
+    { id: 'key', name: '钥匙', kind: 'prop', image: '/key.png' },
+    { id: 'lead', name: '顾凌天', kind: 'character', image: '/lead.png' },
+    { id: 'court', name: '院落', kind: 'scene', image: '/court.png' },
+    { id: 'bird', name: '鹦鹉', kind: 'creature', image: '/bird.png' },
+    { id: 'guard', name: '赵峰', kind: 'character', image: '/guard.png' },
+    { id: 'hall', name: '大堂', kind: 'scene', image: '/hall.png' },
+    { id: 'cup', name: '铜杯', kind: 'prop', image: '/cup.png' },
+    { id: 'dog', name: '黑狗', kind: 'creature', image: '/dog.png' },
+    { id: 'merchant', name: '游商', kind: 'character', image: '/merchant.png' },
+  ]
+  const assetIds = catalog.map(asset => asset.id)
+  const shots = [
+    { duration: 5, action: '@赵峰把@铜杯递给@顾凌天，@黑狗趴在他们身后。',
+      visualAssetIds: ['lead', 'guard', 'cup', 'dog'] },
+    { duration: 5, action: '@黑狗冲进@院落，@鹦鹉跳上栏杆，@赵峰拾起@钥匙。',
+      visualAssetIds: ['court', 'bird', 'dog', 'guard', 'key'] },
+  ]
+  const prompt = [
+    '前镜回顾：@游商在摊位前驻足。',
+    '人物：@顾凌天、@赵峰。',
+    '场景一：@院落 | 镜头2',
+    '场景二：3-01｜@大堂 | 镜头1',
+    '镜头01（0–5秒）',
+    '画面与动作：' + shots[0].action,
+    '镜头02（5–10秒）',
+    '画面与动作：' + shots[1].action,
+  ].join('\n')
+  const current = { assetIds, duration: 10, prompt, shots }
+  const planned = { ...current, assetPlan: {
+    cardId: 'c', assetIds, imageAssetIds: assetIds, speakerAssetIds: [], audioAssetIds: [], openingAssetIds: [], issues: [],
+    shots: [
+      { shotId: 'one', visualAssetIds: ['hall', 'guard', 'cup', 'lead', 'dog'], speakerAssetIds: [], audioAssetIds: [], bindings: [] },
+      { shotId: 'two', visualAssetIds: ['dog', 'court', 'bird', 'guard', 'key'], speakerAssetIds: [], audioAssetIds: [], bindings: [] },
+    ],
+  } }
+  const expected = ['hall', 'court', 'guard', 'lead', 'merchant', 'dog', 'bird', 'cup', 'key']
+  for (const source of [current, planned]) {
+    for (const options of [
+      { provider: 'jimeng', model: 'jimeng-seedance-2.5', promptMode: 'reference-guide' as const },
+      { provider: 'minimax', model: 'wf-minimax-h3', promptMode: 'reference-guide' as const },
+    ]) {
+      const use = getScriptVideoMaterialUse(source, catalog, options)
+      const delivery = buildScriptVideoDelivery(source, catalog, options)
+      assert.deepEqual(sortScriptVideoReferenceAssets(use.imageIds, catalog, use.appearanceOrder), expected)
+      assert.deepEqual(delivery.images.map(asset => asset.id), expected)
+      assert.deepEqual(delivery.imageBindings, expected.map((assetId, i) => ({ assetId, index: i + 1 })))
+      const reference = options.provider === 'jimeng' ? '@图片' : '<Picture '
+      const close = options.provider === 'jimeng' ? '' : '>'
+      for (const [index, asset] of delivery.images.entries()) {
+        assert.ok(delivery.prompt.includes(`${reference}${index + 1}${close} 是 ${asset.name} 的`))
+      }
+    }
+  }
+})
+
 test('正式人物参考未绑定或缺图时不会静默漏传', () => {
   const explicit = { ...card, assetIds: ['lead'], prompt: card.prompt.replace('前镜回顾：赵峰', '前镜回顾：@赵峰_微服便装') }
   assert.throws(() => buildScriptVideoDelivery(explicit, assets), /赵峰_微服便装.*尚未绑定/u)
@@ -83,4 +140,22 @@ test('回顾中的同名人物多造型需要明确选择，不能无提示漏�
   const spokenOnly = { ...ambiguous,
     prompt: '镜头 01（0–5秒）\n画面与动作：顾凌天抬眼。\n对白／音效：顾凌天：“赵峰，过来。”' }
   assert.doesNotThrow(() => buildScriptVideoDelivery(spokenOnly, catalog))
+})
+
+test('逐镜正文否定旧素材时，交付不再安排角色出镜或附上道具和场景', () => {
+  const catalog = [...assets,
+    { id: 'sword', name: '佩剑', kind: 'prop', image: '/sword.png' },
+    { id: 'garden', name: '内院', kind: 'scene', image: '/garden.png' },
+  ]
+  const selected = ['lead', 'guard', 'sword', 'garden']
+  const action = '顾凌天_青布长衫抬眼，没有拍到赵峰_微服便装，寻找佩剑未果，尚未到达内院。'
+  const stale = { ...card, assetIds: selected, prompt: '镜头 01（0–5秒）\n画面与动作：' + action,
+    shots: [{ duration: 5, action, visualAssetIds: selected, speakerAssetIds: [] }] }
+  for (const options of [{}, { promptMode: 'reference-guide' as const }]) {
+    const result = buildScriptVideoDelivery(stale, catalog, options)
+    assert.deepEqual(new Set(result.images.map(asset => asset.id)), new Set(['lead', 'guard']))
+    assert.match(result.prompt, /赵峰_微服便装[^\n]*是否出镜以当前分镜为准/u)
+  }
+  const manual = buildScriptVideoDelivery({ ...stale, manualAssetIds: ['sword'] }, catalog)
+  assert.ok(manual.images.some(asset => asset.id === 'sword'))
 })

@@ -7,6 +7,7 @@ import { db, schema } from '../db/index.js'
 import { mastra } from '../mastra/index.js'
 import { buildAgentRequestContext } from '../agents/context.js'
 import { getActiveConfig, getConfigById } from './ai.js'
+import { generateStructuredAgent } from './structured-agent.js'
 import { logTaskError, logTaskProgress, logTaskStart, logTaskSuccess } from '../utils/task-logger.js'
 
 export interface VideoPromptBatchStatus {
@@ -82,7 +83,7 @@ export async function startVideoPromptBatch(
           const [config] = await db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, sb.videoConfigId))
           if (config) shotVideoLabel = `${sb.videoModel || ''} · ${config.name} (${config.provider})`
         }
-        await agent.generate([{
+        await generateStructuredAgent(agent, [{
           role: 'user',
           content: `请为分镜 #${sb.storyboardNumber}(ID:${sb.id})生成视频提示词(video_prompt)。视频模型:${shotVideoLabel},请根据该模型的特性和时长限制生成。
 请先调用 read_storyboard_context 获取该分镜的画面描述(含【镜头N】子镜头与台词/旁白)、氛围及时长，据此生成 video_prompt。第一行列出该分镜出场的人物与场景，用 @角色名/@场景名/@道具名 引用参考素材；按实际动作和台词安排时间区间，贴合已有 duration，切镜点对应 description 的【镜头N】结构，不跨场景、不新增台词。然后调用 update_storyboard 保存到分镜 ID:${sb.id}，参数只传 storyboard_id 和 video_prompt 两个键；保留已有 duration 和其他字段，不要重新拆分整集。`,

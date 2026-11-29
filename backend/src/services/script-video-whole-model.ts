@@ -1,21 +1,22 @@
 import { z } from 'zod'
 import { ScriptVideoAIError } from './script-video-types.js'
 import { isScriptVideoTimingQuestion } from './script-video-speech-planning.js'
-import { interruptedScriptVideoModelStream, receiveScriptVideoModelStream } from './script-video-model-stream.js'
+import { interruptedScriptVideoModelStream, receiveScriptVideoModelStream, ScriptVideoInterruptedStreamError } from './script-video-model-stream.js'
 import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
+import { textModelJsonOptions } from './text-model-structured-output.js'
 
 type ResolvedModel = Awaited<ReturnType<typeof import('../agents/index.js').resolveScriptVideoTextModel>>
-type Model = Pick<ResolvedModel['model'], 'doGenerate' | 'doStream'>
+type Model = Pick<ResolvedModel['model'], 'doGenerate' | 'doStream'> & Partial<Pick<ResolvedModel['model'], 'provider'>>
 type CallOptions = Parameters<Model['doGenerate']>[0]
-type ResolveModel = (model?: string, configId?: number) => Promise<{
-  model: Model
-  maxOutputTokens?: number
-}>
+type ModelContent = Awaited<ReturnType<Model['doGenerate']>>['content']
+type ResolveModel = (model?: string, configId?: number) => Promise<Pick<ResolvedModel, 'preferNonStreaming'> & { model: Model }>
 
-const submitDraftDescriptions = {
+const draftDescriptions = {
+  outline: '一次交付本次分段时间表 cards。',
   episode: '一次交付本次要求的完整内容。时间表调整时先写 timingPlan，然后写本次需要的 production 和 cards。',
   repair: '一次提交本轮定点修复。用 patches 填写指定片段的变更，制作规格有误时同时提交 production。',
   continuity_review: '一次提交整集衔接复核，填写 passed、continuityReview 和 issues。',
+  revision: '一次交付调整后的 card 和 summary。',
 }
 
 export type ScriptVideoWholeModelRequest = {
@@ -24,7 +25,8 @@ export type ScriptVideoWholeModelRequest = {
   signal?: AbortSignal
   stream?: boolean
   schema: z.ZodType
-  mode?: keyof typeof submitDraftDescriptions
+  claudeSchema?: z.ZodType
+  mode?: keyof typeof draftDescriptions
   model?: string
   configId?: number
   stylePrefix?: string
@@ -105,15 +107,56 @@ class DraftCheckpoints {
   }
 }
 
-const clarification = z.object({ question: z.string().trim().min(1).max(1200) })
+const clarification = z.strictObject({ question: z.string().trim().min(1).max(1200) })
+const clarificationDescription = '仅用于影响理解且原文无法解决的剧情事实或身份缺失。角色造型、对白时长、动作裁剪、跨段与增时均由编排完成。'
 
-// Zod types all supported JSON Schema drafts as one union.
-type ModelTools = NonNullable<Parameters<ResolvedModel['model']['doGenerate']>[0]['tools']>
-type InputSchema = Extract<ModelTools[number], { type: 'function' }>['inputSchema']
-const inputSchema = (schema: z.ZodType) =>
-  z.toJSONSchema(schema, { target: 'draft-7', io: 'input' }) as InputSchema
+function responseText(content: ModelContent) {
+  return content.flatMap(part => part.type === 'text' ? [part.text] : []).join('').trim()
+    .replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/gi, '')
+}
 
-/** Tools describe a single response and never execute or start another model step. */
+function compatibleToolDelivery(content: ModelContent) {
+  for (const part of content) {
+    if (part.type !== 'tool-call') continue
+    if (part.toolName === 'submit_draft') {
+      const draft = parseJson(part.input)
+      // Leave stage-specific validation and repair to the same path as JSON text.
+      if (isObject(draft) && Object.keys(draft).length) return draft
+    } else if (part.toolName === 'request_clarification') {
+      const parsed = clarification.safeParse(parseJson(part.input))
+      if (parsed.success) return parsed.data
+    }
+  }
+}
+
+function receivedDraftText(content: ModelContent) {
+  return responseText(content) || content.flatMap(part =>
+    part.type === 'tool-call' && part.toolName === 'submit_draft' && part.input ? [part.input] : [],
+  )[0] || ''
+}
+
+async function saveInterruptedDraft(request: ScriptVideoWholeModelRequest, signal: AbortSignal, content: ModelContent) {
+  const onTimingPlan = request.onTimingPlan
+  const checkpoints = new DraftCheckpoints({
+    ...request, signal,
+    onTimingPlan: onTimingPlan && (async (plan) => {
+      try {
+        await onTimingPlan(plan)
+      } catch (error) {
+        // A bad timing hint cannot turn an interrupted stream into a new
+        // paid timing-repair request. The other finished objects can still be checked.
+        if (!(error instanceof ScriptVideoAIError) || error.code !== 'TIMING_PLAN_INVALID') throw error
+      }
+    }),
+  })
+  await checkpoints.write(receivedDraftText(content))
+}
+
+function rejectsResponseSchema(error: unknown) {
+  return isObject(error) && (error.statusCode === 400 || error.statusCode === 422) &&
+    typeof error.message === 'string' && /response[_\s]?(?:format|schema)|json[_\s]?schema|structured\s+output/iu.test(error.message)
+}
+
 export async function runScriptVideoWholeModel(
   request: ScriptVideoWholeModelRequest,
   resolveModel: ResolveModel = resolveWholeModel,
@@ -131,53 +174,38 @@ export async function runScriptVideoWholeModel(
   const signal = AbortSignal.any([deadline, controller.signal, ...(request.signal ? [request.signal] : [])])
   try {
     signal.throwIfAborted()
+    const draftDescription = draftDescriptions[request.mode ?? 'episode']
+    const { model } = resolved
+    const draft = (model.provider === 'anthropic.messages' ? request.claudeSchema : undefined) ?? request.schema
+    const useObjectRoot = (model.provider === 'openai.chat' || model.provider === 'openai.responses') && draft instanceof z.ZodObject
+    // OpenAI-compatible endpoints expect an object root. Keep the stage fields at
+    // that level so streaming checkpoints and local validation share the same shape.
+    const responseSchema = useObjectRoot
+      ? draft.partial().extend({ question: clarification.shape.question.optional() })
+      : z.union([draft, clarification])
+    const clarify = useObjectRoot ? '无需澄清时提交该阶段所需的完整字段，省略 question。' : ''
+    const instructions = `${request.instructions}\n\n本次直接交付单个 JSON 对象，不调用工具，不加代码围栏。${draftDescription}${clarify}需要澄清时直接返回 {"question":"问题正文"}。${clarificationDescription}`
     const options: CallOptions = {
       prompt: [
-        { role: 'system', content: request.instructions },
+        { role: 'system', content: instructions },
         { role: 'user', content: [{ type: 'text', text: request.message }] },
         ...(request.stylePrefix ? [{
           role: 'user' as const, content: [{ type: 'text' as const, text: request.stylePrefix }],
         }] : []),
       ],
-      maxOutputTokens: resolved.maxOutputTokens,
       abortSignal: signal,
-      tools: [
-        {
-          type: 'function', name: 'submit_draft', strict: false,
-          description: submitDraftDescriptions[request.mode ?? 'episode'],
-          inputSchema: inputSchema(request.schema),
-        },
-        {
-          type: 'function', name: 'request_clarification', strict: false,
-          description: '仅用于影响理解且原文无法解决的剧情事实或身份缺失。角色造型、对白时长、动作裁剪、跨段与增时均由编排完成。',
-          inputSchema: inputSchema(clarification),
-        },
-      ],
-      toolChoice: { type: 'auto' },
+      ...textModelJsonOptions(responseSchema, 'storyboard'),
     }
-    const result = request.stream
-      ? await receiveScriptVideoModelStream(resolved.model, options)
-      : await resolved.model.doGenerate(options)
+    const result = request.stream && !resolved.preferNonStreaming
+      ? await receiveScriptVideoModelStream(model, options)
+      : await model.doGenerate(options)
     signal.throwIfAborted()
     const finish = result.finishReason.unified
-    const text: string[] = []
-    let draftArgs: string | undefined
-    let question = ''
-    for (const part of result.content) {
-      if (part.type === 'text') text.push(part.text)
-      if (part.type !== 'tool-call') continue
-      if (part.toolName === 'submit_draft') draftArgs ??= part.input
-      if (part.toolName === 'request_clarification') {
-        const parsed = clarification.safeParse(parseJson(part.input))
-        if (parsed.success) question = parsed.data.question
-      }
-    }
-    const answer = draftArgs ?? text.join('').trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/gi, '')
+    const answer = responseText(result.content)
     if (finish === 'length') {
-      await new DraftCheckpoints(request).write(answer)
+      await new DraftCheckpoints({ ...request, signal }).write(answer || receivedDraftText(result.content))
       const { total: outputTokens, reasoning: reasoningTokens } = result.usage.outputTokens
       const details = ['文字模型服务因长度限制停止了本次输出。']
-      if (resolved.maxOutputTokens) details.push(`本次请求的输出上限为 ${resolved.maxOutputTokens} 个 token。`)
       if (outputTokens !== undefined) details.push(`供应商报告已使用 ${outputTokens} 个输出 token。`)
       if (reasoningTokens !== undefined) details.push(`其中推理使用了 ${reasoningTokens} 个 token。`)
       throw new ScriptVideoAIError('OUTPUT_TRUNCATED', details.join(''))
@@ -185,10 +213,21 @@ export async function runScriptVideoWholeModel(
     if (finish === 'content-filter')
       throw new ScriptVideoAIError('MODEL_CONTENT_FILTER', '文字模型服务中断了本次输出，请检查剧本或模型设置。')
     if (finish !== 'stop' && finish !== 'tool-calls') throw interruptedScriptVideoModelStream()
-    if (question)
+    const compatibleDelivery = !answer || finish === 'tool-calls' ? compatibleToolDelivery(result.content) : undefined
+    if (!answer && finish === 'stop' && !compatibleDelivery) {
+      const usage = result.usage.outputTokens.total === 0 ? '供应商报告输出 0 个 token。' : ''
+      throw new ScriptVideoAIError('MODEL_FAILED', `文字模型服务已结束响应，但没有返回可读取的 JSON Schema 正文。${usage}`, [], 502)
+    }
+    if ((!answer || finish === 'tool-calls') && !compatibleDelivery)
+      throw new ScriptVideoAIError('MODEL_FAILED', '所选文字模型未返回可读取的 JSON Schema 交付数据。', [], 502)
+    const parsed = answer ? parseJson(answer) : compatibleDelivery
+    const structuredQuestion = clarification.safeParse(parsed)
+    if (structuredQuestion.success) {
+      const { question } = structuredQuestion.data
       throw new ScriptVideoAIError('USER_INPUT_REQUIRED', question, [{ code: 'USER_INPUT_REQUIRED', message: question }])
-    const parsed = parseJson(answer)
-    // Some compatible endpoints ignore tools and answer the timing question as prose.
+    }
+    // Some endpoints answer a timing question as prose. Let the existing
+    // automatic timing recovery handle it instead of treating it as a draft.
     if (parsed === undefined && request.onTimingPlan && isScriptVideoTimingQuestion(answer))
       throw new ScriptVideoAIError('USER_INPUT_REQUIRED', answer.slice(0, 1200))
     if (isObject(parsed)) {
@@ -207,8 +246,17 @@ export async function runScriptVideoWholeModel(
     signal.throwIfAborted()
     return parsed ?? null
   } catch (error) {
-    controller.abort()
-    request.signal?.throwIfAborted()
-    throw deadline.aborted ? deadline.reason : error
+    try {
+      signal.throwIfAborted()
+      if (error instanceof ScriptVideoInterruptedStreamError && error.partialResponse) {
+        await saveInterruptedDraft(request, signal, error.partialResponse)
+        signal.throwIfAborted()
+      }
+      if (rejectsResponseSchema(error))
+        throw new ScriptVideoAIError('MODEL_FAILED', '所选文字模型服务拒绝了分镜 JSON Schema，请检查模型与渠道是否支持结构化输出。', [], 502)
+      throw error
+    } finally {
+      controller.abort()
+    }
   }
 }

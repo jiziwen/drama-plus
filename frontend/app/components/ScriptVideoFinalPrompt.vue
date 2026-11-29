@@ -1,5 +1,11 @@
 <template>
-  <div class="sv-final-prompt">
+  <div class="sv-final-prompt" :class="{ 'sv-final-prompt--workspace': workspace }">
+    <details v-if="generationNotices.length" class="sv-generation-notices">
+      <summary>生成提示（{{ generationNotices.length }} 项）</summary>
+      <ul>
+        <li v-for="notice in generationNotices" :key="notice">{{ notice }}</li>
+      </ul>
+    </details>
     <section v-if="references.length" class="sv-prompt-media" aria-label="生成参考素材">
       <div ref="gallery" class="sv-reference-strip">
         <button
@@ -8,6 +14,7 @@
           type="button"
           class="sv-reference"
           :data-reference="reference.id"
+          :data-reference-asset-kind="reference.assetKind"
           :aria-label="`${reference.displayTag} ${reference.name}`"
           :aria-pressed="reference.kind === 'audio' ? selectedAudio?.id === reference.id : undefined"
           @mouseenter="showPreview(reference, $event)"
@@ -45,20 +52,21 @@
       />
     </section>
 
-    <ScriptVideoPromptStyle v-if="styleSection" :key="styleSection.name" :preset="styleSection" />
+    <ScriptVideoPromptStyle v-if="styleSection && !workspace" :key="styleSection.name" :preset="styleSection" />
     <div v-if="promptBody" class="sv-prompt-text" tabindex="0" role="region" aria-label="最终视频提示词">
       <template v-for="(part, index) in promptParts" :key="index">
         <button
           v-if="part.reference"
           type="button"
           class="sv-prompt-mention"
+          :data-reference-asset-kind="part.reference.assetKind"
           :aria-label="`${part.reference.displayTag} ${part.reference.name}`"
           @mouseenter="showPreview(part.reference, $event, true)"
           @mouseleave="leavePreview"
           @focus="showPreview(part.reference, $event)"
           @blur="closeImagePreview"
           @click="jumpToReference(part.reference)"
-        >{{ part.reference.displayTag }}</button>
+        >{{ workspace ? part.text : part.reference.displayTag }}</button>
         <template v-else>{{ part.text }}</template>
       </template>
     </div>
@@ -97,19 +105,25 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { Headphones, Image as ImageIcon } from 'lucide-vue-next'
 import { thumbOf } from '~/composables/useMedia'
 import { activateScriptVideoAudio, deactivateScriptVideoAudio, useScriptVideoAudioPreview } from '~/composables/useScriptVideoAudioPreview'
+import type { PreviewAsset } from '~/utils/scriptVideoPreview'
+import { finalPromptImageKind, type FinalPromptImage } from '~/utils/scriptVideoClient'
 
 type Media = { name: string; url: string }
 type NumberedMedia = Media & { index: number; tag?: string }
-type Reference = Media & { id: string; tag: string; displayTag: string; kind: 'image' | 'audio' }
+type Reference = Media & { id: string; tag: string; displayTag: string; kind: 'image' | 'audio'; assetKind?: PreviewAsset['kind'] }
 
 const props = defineProps<{
   prompt: string
+  workspace?: boolean
+  notices?: readonly string[]
   styleSection?: { name: string; text: string; bodyStart: number }
-  images: readonly NumberedMedia[]
+  images: readonly FinalPromptImage[]
   audios: readonly NumberedMedia[]
+  assets?: readonly PreviewAsset[]
   firstFrame?: Media
 }>()
 
+const generationNotices = computed(() => [...new Set((props.notices ?? []).map(notice => notice.trim()).filter(Boolean))])
 const gallery = ref<HTMLElement>()
 const audioId = ref<string>()
 const brokenImages = reactive(new Set<string>())
@@ -120,19 +134,25 @@ let previewDismissal: ReturnType<typeof setTimeout> | undefined
 const numberedReferences = computed<Reference[]>(() => [
   ...props.images.map(asset => {
     const tag = asset.tag || `@图片${asset.index}`
-    return { ...asset, id: `image-${asset.index}`, tag, displayTag: tag, kind: 'image' as const }
+    return { ...asset, id: `image-${asset.index}`, tag, displayTag: tag, kind: 'image' as const,
+      assetKind: finalPromptImageKind(asset, props.assets ?? []) }
   }),
   ...props.audios.map(asset => {
     const displayTag = `@音频${asset.index}`
-    return { ...asset, id: `audio-${asset.index}`, tag: asset.tag || displayTag, displayTag, kind: 'audio' as const }
+    const tag = asset.tag || displayTag
+    return { ...asset, id: `audio-${asset.index}`, tag, displayTag: props.workspace ? tag : displayTag, kind: 'audio' as const }
   }),
 ])
-const references = computed<Reference[]>(() => props.firstFrame ? [
-  { ...props.firstFrame, id: 'first-frame', tag: '首帧', displayTag: '首帧', kind: 'image' },
-  ...numberedReferences.value,
-] : numberedReferences.value)
+const references = computed<Reference[]>(() => {
+  if (!props.firstFrame) return numberedReferences.value
+  const firstStyle = props.images.findIndex(image => image.category === 'style')
+  const frameIndex = firstStyle < 0 ? props.images.length : firstStyle
+  const references = [...numberedReferences.value]
+  references.splice(frameIndex, 0, { ...props.firstFrame, id: 'first-frame', tag: '首帧', displayTag: '首帧', kind: 'image' })
+  return references
+})
 const selectedAudio = computed(() => numberedReferences.value.find(reference => reference.id === audioId.value))
-const promptBody = computed(() => props.prompt.slice(props.styleSection?.bodyStart ?? 0))
+const promptBody = computed(() => props.workspace ? props.prompt : props.prompt.slice(props.styleSection?.bodyStart ?? 0))
 const promptParts = computed(() => {
   const prompt = promptBody.value
   const byTag = new Map(numberedReferences.value.map(reference => [reference.tag, reference]))
@@ -234,6 +254,25 @@ onBeforeUnmount(() => {
   gap: 10px;
   min-width: 0;
 }
+.sv-generation-notices {
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-input, var(--bg-2));
+  color: var(--warning, var(--text-2));
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sv-generation-notices > summary { padding: 5px 0; cursor: pointer; }
+.sv-generation-notices > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.sv-generation-notices > ul {
+  margin: 0;
+  padding: 0 0 7px 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sv-generation-notices li + li { margin-top: 4px; }
 .sv-reference-strip {
   display: flex;
   gap: 7px;
@@ -273,7 +312,7 @@ onBeforeUnmount(() => {
   padding: 1px 4px;
   border-radius: 3px;
   background: var(--surface-raised);
-  color: var(--accent-text);
+  color: var(--mention-color, var(--accent-text));
   font-size: 10px;
   line-height: 15px;
 }
@@ -300,13 +339,19 @@ onBeforeUnmount(() => {
   font-size: 13px;
   line-height: 1.85;
 }
+.sv-final-prompt--workspace .sv-prompt-text {
+  max-height: none;
+  overflow: visible;
+  scrollbar-gutter: auto;
+  border-radius: var(--vp-corner-radius, 7px);
+}
 .sv-prompt-mention {
   display: inline;
   padding: 0 2px;
   border: 0;
   border-radius: 4px;
-  background: var(--accent-bg);
-  color: var(--accent-text);
+  background: var(--mention-background, var(--accent-bg));
+  color: var(--mention-color, var(--accent-text));
   font: inherit;
   cursor: pointer;
   user-select: text;

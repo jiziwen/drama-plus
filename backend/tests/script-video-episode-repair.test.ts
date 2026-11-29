@@ -3,10 +3,9 @@ import test from 'node:test'
 import {
   generateScriptVideoCards,
   ScriptVideoAIError,
-  type ScriptVideoModelRequest,
   type ScriptVideoStoryboardCheckpoint,
 } from '../src/services/script-video-ai.js'
-import type { EpisodeIssue } from '../src/services/script-video-episode-repair.js'
+import { buildScriptVideoDelivery } from '../src/services/script-video-delivery.js'
 import type { ScriptVideoCard } from '../src/services/script-video-types.js'
 
 const outline: ScriptVideoCard[] = ['到门前', '看向院中', '推门'].map((title, index) => ({
@@ -106,64 +105,50 @@ test('cultivation repairs just the missing characters field when visual bindings
   assert.equal(result.cards[0].shots[0].dialogue, draft.shots[0].dialogue)
 })
 
-test('cultivation reports missing characters and every malformed shot in the same repair request', async () => {
-  const shotCounts = [5, 5, 4, 4]
-  const plan = [...outline, { ...outline[2], id: 'courtyard-4', title: '走入房中', summary: '走入房中' }].map((segment, index) => ({
-    ...segment,
-    duration: shotCounts[index] * 2,
+test('cultivation saves incomplete voice, sound and emotion text without requesting a repair', async () => {
+  const generated = drafts.map(draft => ({
+    ...draft,
+    shots: [{ ...draft.shots[0], duration: draft.duration }],
   }))
-  const lines = ['我到了。', '院里很安静。', '房门没锁。', '我进来了。']
-  const generated = plan.map((segment, index) => ({
-    ...drafts[2],
-    ...segment,
-    characters: undefined,
-    shots: Array.from({ length: shotCounts[index] }, (_, shotIndex) => ({
-      duration: 2,
-      camera: shotIndex === 0 ? '近景固定' : '中景固定',
-      action: shotIndex === 0 ? `阿明${segment.title}。` : '阿明停下脚步。',
-      dialogue: shotIndex === 0 ? `阿明【轻声】：“${lines[index]}”` : '无台词',
-    })),
-  }))
-  const fixedShots = generated.map((segment, index) => segment.shots.map((shot, shotIndex) => ({
-    ...shot,
-    action: shot.action + '\n情绪提示：神情平静。',
-    dialogue: (shotIndex === 0
-      ? `阿明【男｜青年感｜清朗｜平静｜轻声｜正常｜对白（1/1）｜普通话】：「${lines[index]}」`
-      : '无台词') + '\n音效：院里的风声。',
-  })))
-  const repairs: ScriptVideoModelRequest[] = []
-  const result = await generateScriptVideoCards({
-    ...input,
-    script: plan.map((segment, index) => `阿明${segment.title}。\n阿明：“${lines[index]}”`).join('\n'),
-    outline: plan,
-    storyboardMode: 'cultivation',
-  }, async request => {
-    if (request.mode === 'episode') return { production, cards: generated }
-    repairs.push(request)
-    return {
-      production: { ...production, visualSpecs: '正午逆光' },
-      patches: plan.map((segment, index) => ({
-        id: segment.id,
-        fields: { characters: `阿明在本段${segment.title}并轻声说话。` },
-        shots: fixedShots[index].map(({ action, dialogue }, shotIndex) => ({ index: shotIndex + 1, action, dialogue })),
-      })),
-    }
-  })
+  const calls: string[] = []
+  const result = await generateScriptVideoCards({ ...input, storyboardMode: 'cultivation' }, async request => {
+    assert.equal(request.mode, 'episode')
+    const [id] = JSON.parse(request.message).targetCardIds as string[]
+    const card = generated.find(draft => draft.id === id)
+    assert.ok(card)
+    calls.push(id)
+    return { ...(calls.length === 1 && { production }), cards: [card] }
+  }, { batchSize: 1 })
+  assert.deepEqual(calls, outline.map(card => card.id))
+  assert.deepEqual(result.cards.map(card => card.shots[0].dialogue), generated.map(card => card.shots[0].dialogue))
+  assert.ok(result.cards.every(card => card.prompt.includes('静默。')))
+})
 
-  assert.equal(repairs.length, 1)
-  const repair: { targetCardIds: string[]; issues: EpisodeIssue[] } = JSON.parse(repairs[0].message)
-  assert.deepEqual(repair.targetCardIds, plan.map(segment => segment.id))
-  for (const [index, segment] of plan.entries()) {
-    const issues = repair.issues.filter(issue => issue.cardId === segment.id)
-    assert.ok(issues.some(issue => issue.code === 'OUTPUT_FORMAT' && /\bcharacters\b/u.test(issue.message)))
-    const shotNumbers = issues.flatMap(issue =>
-      issue.code === 'CULTIVATION_SHOT_FORMAT' ? issue.message.match(/\d+/gu) ?? [] : [])
-    assert.deepEqual([...new Set(shotNumbers)], Array.from({ length: shotCounts[index] }, (_, shotIndex) => String(shotIndex + 1)))
+test('cultivation still renders delivery-style voice and sound lines as the established prompt format', async () => {
+  const spoken = '【配音指令】：阿明｜男｜青年感｜清朗｜平静｜轻声｜正常｜对白（1/1）｜普通话｜「到了。」'
+  const silent = '【配音指令】：无台词'
+  const segment = outline[2]
+  const first = { duration: 1, camera: '近景固定', action: '阿明推开木门。', dialogue: '' }
+  const second = { duration: 2, camera: '中景固定', action: '阿明望向院内。', dialogue: '' }
+  const draft = {
+    ...drafts[2],
+    shots: [
+      { ...first, action: first.action + '\n情绪提示：略感疲惫。', dialogue: spoken + '\n音效：门轴作响。' },
+      { ...second, action: second.action + '\n情绪提示：神情平静。', dialogue: silent + '\n声效：微弱风声。' },
+    ],
   }
-  assert.deepEqual(result.production, production)
-  assert.deepEqual(result.cards.map(({ id, duration }) => ({ id, duration })), plan.map(({ id, duration }) => ({ id, duration })))
-  assert.deepEqual(result.cards.map(card => card.characters), plan.map(segment => `阿明在本段${segment.title}并轻声说话。`))
-  assert.deepEqual(result.cards.map(card => card.shots.map(({ duration, camera, action, dialogue }) => ({ duration, camera, action, dialogue }))), fixedShots)
+  const result = await generateScriptVideoCards({ ...input, script: '阿明推开木门。\n阿明：“到了。”',
+    outline: [segment], storyboardMode: 'cultivation' }, async request => {
+    assert.equal(request.mode, 'episode')
+    return { production, cards: [draft] }
+  })
+  assert.equal(result.attempts, 1)
+  const [card] = result.cards
+  assert.match(card.shots[0].dialogue, /^阿明【男｜青年感｜清朗.+】：「到了。」\n音效：门轴作响。$/u)
+  assert.equal(card.shots[1].dialogue, '无台词\n音效：微弱风声。')
+  const delivery = buildScriptVideoDelivery(card, input.assets)
+  assert.ok(delivery.prompt.includes([spoken, '声效：门轴作响。', '情绪提示：略感疲惫。'].join('\n')))
+  assert.ok(delivery.prompt.includes([silent, '声效：微弱风声。', '情绪提示：神情平静。'].join('\n')))
 })
 
 test('resume keeps received segments after a TS failure and writes only the missing suffix', async () => {
@@ -208,6 +193,31 @@ test('resume keeps received segments after a TS failure and writes only the miss
     result.cards.map((card) => card.shots[0].action),
     drafts.map((card) => card.shots[0].action),
   )
+})
+
+test('an interrupted single-card batch preserves its received candidate and validates it on resume', async () => {
+  const generated = outline.map((segment, index) => ({
+    ...drafts[index], shots: [{ ...drafts[index].shots[0], duration: segment.duration }],
+  }))
+  let saved: ScriptVideoStoryboardCheckpoint | undefined
+  await assert.rejects(generateScriptVideoCards(input, async request => {
+    await request.onProduction?.(production)
+    await request.onCard?.(generated[0], 0)
+    throw new ScriptVideoAIError('MODEL_STREAM_INTERRUPTED', '模拟正文交付后缺少结束事件。')
+  }, { batchSize: 1, onProgress: (_, checkpoint) => { saved = structuredClone(checkpoint) } }), {
+    code: 'MODEL_STREAM_INTERRUPTED',
+  })
+  assert.deepEqual(saved?.candidate?.cards, [generated[0]])
+  assert.deepEqual(saved?.candidate?.production, production)
+  const requested: string[] = []
+  const result = await generateScriptVideoCards(input, async request => {
+    assert.equal(request.mode, 'episode')
+    const [id] = JSON.parse(request.message).targetCardIds
+    requested.push(id)
+    return { cards: [generated.find(card => card.id === id)] }
+  }, { checkpoint: saved, batchSize: 1 })
+  assert.deepEqual(requested, outline.slice(1).map(card => card.id))
+  assert.deepEqual(result.cards.map(card => card.id), outline.map(card => card.id))
 })
 
 test('a timeout in the third paid repair reports the original TS issue and exhausts the budget on resume', async () => {

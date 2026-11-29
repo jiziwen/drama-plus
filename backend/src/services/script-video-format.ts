@@ -168,7 +168,8 @@ export function renderScriptVideoCardReferences(
   const annotated = annotateScriptVideoAssets(prompt, assets, card.assetIds, {
     card, characters: card.characters, cast: production?.characters, excludedIds: card.excludedAssetIds, autoBind,
   })
-  return { prompt: prependStyle(annotated.text, style), usedIds: annotated.assetIds, contextAssetIds: annotated.contextAssetIds }
+  return { prompt: prependStyle(annotated.text, style), usedIds: annotated.assetIds, contextAssetIds: annotated.contextAssetIds,
+    body: prompt, scan: annotated }
 }
 
 export function renderScriptVideoPrompt(

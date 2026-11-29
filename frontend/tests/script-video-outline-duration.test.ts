@@ -4,84 +4,59 @@ import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import { parse } from '@vue/compiler-sfc'
 import ts from 'typescript'
-import { getScriptVideoOutlineDurationIssues } from '../../backend/src/services/script-video-types'
 
 const page = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
 const setupScript = parse(page).descriptor.scriptSetup!.content
 const tree = ts.createSourceFile('script-to-video.ts', setupScript, ts.ScriptTarget.Latest)
-const runHandlers = ['confirmOutline', 'runAI', 'monitorAIJob', 'textRequestOptions',
-  'beginTextRun', 'finishTextRun', 'submitTextRun', 'monitorTextRun']
+const runHandlers = ['monitorAIJob',
+  'beginTextRun', 'finishTextRun', 'submitTextRun', 'monitorTextRun', 'summarizeAIError']
 const handlers = tree.statements.filter(node => {
   if (ts.isFunctionDeclaration(node)) return runHandlers.includes(node.name?.text || '')
-  return ts.isVariableStatement(node) && node.declarationList.declarations.some(declaration => declaration.name.getText(tree) === 'defaultAgentPrompt')
+  return ts.isVariableStatement(node) && node.declarationList.declarations.some(declaration => declaration.name.getText(tree) === 'revisionRequester')
 })
 assert.equal(handlers.length, runHandlers.length + 1)
 const { outputText } = ts.transpileModule(handlers.map(node => node.getText(tree)).join('\n'), {
   compilerOptions: {target: ts.ScriptTarget.ES2022},
 })
 
-async function confirm(durations: number[], versioned: boolean) {
+function createEpisode() {
+  const card = { id: 'card-1', duration: 30, prompt: '守卫推开木门。' }
   const episode = {
-    id: 'episode-1', number: 1, script: '【本场预计时长】：120秒\n守卫开门。', expectedDuration: 120, outlineConfirmed: false, busy: false,
-    cards: durations.map(duration => ({duration})),
-    ...(versioned ? {outlineDurationPolicy: '30-except-tail-v1'} : {}),
+    id: 'episode-1', number: 1, script: '守卫开门。', confirmedScript: '', confirmed: false,
+    cards: [card], stage: 'production',
   }
-  const project = {id: 'project-1', episodes: [episode]}
-  const requests: string[] = [], errors: string[] = [], prompts: string[] = []
+  const project = {id: 'project-1', settings: {systemPrompt: '旧项目指令', textSelection: '2:review-model', combatEnabled: false}}
+  const requests: string[] = [], errors: string[] = []
+  const payloads: unknown[] = []
+  const aiErrors: Record<string, string> = {}
+  const revision = { card: { ...card, prompt: '从门轴特写开始。' }, summary: '调整景别' }
   const context = {
-    currentEpisode: {value: episode}, currentProject: {value: project}, projects: {value: [project]},
-    getScriptVideoOutlineDurationIssues,
+    currentEpisode: {value: episode}, currentProject: {value: project},
+    projects: {value: [project]}, episodeLock: {owns: () => true}, computed: (get: () => unknown) => ({get value() { return get() }}),
     textRuns: {value: {}}, reactive: (run: object) => run, AbortController, AbortSignal,
-    busy: {value: false}, aiErrors: {value: {}}, aiProgress: {value: {}}, alive: true, requestController: new AbortController(),
-    storyboardAction: {value: {body: {}}},
-    textOptions: {value: []}, saveProjectNow: async () => {},
-    waitScriptVideoJob: async () => ({result: {}}), refreshProject: async (pid: string, eid: string) => { requests.push('GET /projects/' + pid + '/episodes/' + eid) },
-    scriptVideoRequest: async (path: string, method = 'GET', options?: {systemPrompt: string}) => {
+    busy: {value: false}, aiErrors: {value: aiErrors}, aiProgress: {value: {}}, alive: true, requestController: new AbortController(),
+    saveProjectNow: async (projectId: string) => { requests.push('保存 ' + projectId) },
+    waitScriptVideoJob: async (_projectId: string, jobId: string) => {
+      return {result: jobId === 'revisions' ? revision : {summary: '对白完整'}, updatedAt: '2026-11-29'}
+    },
+    scriptVideoRequest: async (path: string, method: string, options: unknown) => {
       requests.push(method + ' ' + path)
-      if (options) prompts.push(options.systemPrompt)
-      return method === 'POST' ? {id: 'test-job'} : project
+      payloads.push(JSON.parse(JSON.stringify(options)))
+      const action = path.split('/').at(-1)
+      return {id: action, action}
     },
     toast: {success: () => {}, error: (message: string) => errors.push(message)},
   }
-  await runInNewContext(outputText + '\nconfirmOutline()', context)
-  return {episode, requests, errors, prompts}
+  const actions = runInNewContext(outputText + '\n;({revisionRequester})', context)
+  return {actions, episode, card, revision, requests, errors, payloads, aiErrors, runs: context.textRuns.value}
 }
 
-test('多个短前段属于可编辑的编排选择，允许确认并生成正文', async () => {
-  const result = await confirm([24, 22, 26, 24, 24], true)
-  assert.equal(result.episode.outlineConfirmed, true)
-  assert.deepEqual(result.requests, ['POST /projects/project-1/episodes/episode-1/storyboard', 'GET /projects/project-1/episodes/episode-1'])
-  assert.deepEqual(result.errors, [])
-})
-
-test('确认大纲后使用两分钟内保留主干、跨段后仍说不完自动延长的编排规则', async () => {
-  for (const durations of [[30, 30, 30, 28], [30, 11], [30, 30, 30, 30, 30, 30, 29]]) {
-    const result = await confirm(durations, true)
-    assert.equal(result.episode.outlineConfirmed, true)
-    assert.deepEqual(result.requests, ['POST /projects/project-1/episodes/episode-1/storyboard', 'GET /projects/project-1/episodes/episode-1'])
-    assert.deepEqual(result.errors, [])
-    assert.equal(result.prompts.length, 1)
-    assert.match(result.prompts[0], /主干剧情优先排进 120 秒以内，通常安排 4 段/)
-    assert.match(result.prompts[0], /删减次要动作/)
-    assert.match(result.prompts[0], /按自然语速逐字保留原台词/)
-    assert.match(result.prompts[0], /在自然停顿处跨段承接。全篇仍说不完时自动延长/)
-    assert.match(result.prompts[0], /非尾段精确 30 秒，尾段按剧情收束/)
-    assert.match(result.prompts[0], /原文中的预计时长不参与估算/)
-  }
-})
-
-test('尾段为0或超过30秒时不确认、不发起生成请求', async () => {
-  for (const tail of [0, 30.1]) {
-    const result = await confirm([30, tail], true)
-    assert.equal(result.episode.outlineConfirmed, false)
-    assert.deepEqual(result.requests, [])
-    assert.match(result.errors.join(' '), /第2段/)
-  }
-})
-
-test('无新版时长标记的旧大纲可沿用原有短片段', async () => {
-  const result = await confirm([24, 22, 26, 24, 24], false)
-  assert.equal(result.episode.outlineConfirmed, true)
-  assert.equal(result.requests[0], 'POST /projects/project-1/episodes/episode-1/storyboard')
-  assert.deepEqual(result.errors, [])
+test('单段修订只提交目标片段、修改要求和原提示词，随后返回候选版本', async () => {
+  const result = createEpisode()
+  const candidate = await result.actions.revisionRequester.value(result.card, '从特写开始')
+  assert.deepEqual(result.requests, ['保存 project-1', 'POST /projects/project-1/episodes/episode-1/revisions'])
+  assert.deepEqual(result.payloads, [{cardId: 'card-1', instruction: '从特写开始', sourcePrompt: '守卫推开木门。'}])
+  assert.equal(candidate, result.revision)
+  assert.equal(result.episode.cards[0].prompt, '守卫推开木门。')
+  assert.deepEqual(result.runs, {})
 })

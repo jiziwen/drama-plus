@@ -72,7 +72,7 @@ test('任意片段手选全项目各集成片，自动来源仍限原相邻片�
   const unused = () => { throw new Error('不应调用文本生成或真实视频服务') }
   const app = createScriptVideoRoutes(store, {
     generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviseScriptVideoCard: unused,
-    reviewScriptVideoEpisode: unused, recoverVideoTask: unused, assertScriptVideoFormal() {},
+    recoverVideoTask: unused, assertScriptVideoFormal() {},
     async getScriptVideoGeneration(taskId) {
       return { taskId, status: 'completed', stage: 'completed', videoUrl: url('result') }
     },

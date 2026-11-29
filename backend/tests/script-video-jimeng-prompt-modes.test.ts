@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { buildScriptVideoDelivery, getScriptVideoMaterialUse, getScriptVideoPromptVoices, getScriptVideoVoiceInputs,
   type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from '../src/services/script-video-delivery.js'
+import { getScriptVideoStylePreset, scriptVideoPromptStylePrefix } from '../src/services/script-video-style.js'
+import { sceneGradedStyle } from '../src/services/script-video-lighting-delivery.js'
 
 const assets: ScriptVideoDeliveryAsset[] = [
   { id: 'yard', name: '北城门', kind: 'scene', image: '/static/uploads/yard.jpg' },
@@ -62,6 +64,87 @@ test('逐处引用模式保留原来的图片和声音插入方式，切换不�
   assert.deepEqual(guide.missingVoices, inline.missingVoices)
 })
 
+test('提示词编辑器上传的图片与音频只按正文显式引用交付，保留正式素材和既有手选图', () => {
+  const uploaded = { id: 'uploaded', kind: 'prop', name: '构图稿', image: '/static/uploads/uploaded.png', requiresPromptMention: true as const }
+  const audio = { id: 'uploaded-audio', kind: 'audio', name: '空间底音', image: '', requiresPromptMention: true as const,
+    voiceAudio: { url: '/static/uploads/uploaded.wav', name: '空间底音.wav' } }
+  const picked = { id: 'picked', kind: 'prop', name: '手选图片', image: '/static/uploads/picked.png' }
+  const catalog = [...assets, uploaded, picked, audio]
+  const materialIds = catalog.map(asset => asset.id)
+  const shotPlans = card.shots.map((shot, index) => ({ shotId: 'shot-' + index,
+    visualAssetIds: ['yard', 'gu', 'xiao', 'sword'], speakerAssetIds: shot.speakerAssetIds ?? [], audioAssetIds: [], bindings: [] }))
+  const plan = { cardId: 'fixture', assetIds: materialIds, imageAssetIds: materialIds.filter(id => id !== audio.id),
+    openingAssetIds: ['yard'], speakerAssetIds: ['gu', 'xiao'], audioAssetIds: [audio.id], shots: shotPlans, issues: [] }
+  const stalePlanIds = materialIds.filter(id => id !== uploaded.id && id !== audio.id)
+  const stalePlan = { ...plan, assetIds: stalePlanIds, imageAssetIds: stalePlanIds, audioAssetIds: [] }
+  for (const assetPlan of [undefined, plan, stalePlan]) {
+    const selected = { ...card, assetPlan, assetIds: materialIds, manualAssetIds: [uploaded.id, audio.id, picked.id] }
+    for (const promptMode of ['inline', 'reference-guide'] as const) {
+      const settings = { ...options, promptMode }
+      const bare = { ...selected, prompt: selected.prompt.replace('按住', '参考构图稿与空间底音，按住') }
+      const untouched = buildScriptVideoDelivery(bare, catalog, settings)
+      assert.ok(untouched.images.some(asset => asset.id === picked.id))
+      assert.ok(untouched.images.some(asset => asset.id === 'yard'))
+      assert.ok(!untouched.images.some(asset => asset.id === uploaded.id))
+      assert.deepEqual(untouched.voices.map(voice => voice.asset.id), ['gu', 'xiao'])
+      const quoted = { ...selected, prompt: selected.prompt.replace('退下。', '别在台词中使用@构图稿或@空间底音。') }
+      const quotedDelivery = buildScriptVideoDelivery(quoted, catalog, settings)
+      assert.ok(!quotedDelivery.images.some(asset => asset.id === uploaded.id))
+      assert.ok(!quotedDelivery.voices.some(voice => voice.asset.id === audio.id))
+
+      const camera = { ...selected, prompt: selected.prompt.replace('镜头 01（0–3秒）',
+        '镜头 01（0–3秒）\n景别／机位／运动：低机位，按@构图稿，参考@空间底音，加长焦观察@绣春刀。') }
+      const delivery = buildScriptVideoDelivery(camera, catalog, settings)
+      const preview = buildScriptVideoDelivery(camera, catalog, { ...settings, preview: true })
+      assert.deepEqual(preview, delivery)
+      assert.doesNotMatch(delivery.prompt, /用于镜头/u)
+      const index = delivery.imageBindings.find(binding => binding.assetId === uploaded.id)?.index
+      assert.ok(index)
+      assert.deepEqual(delivery.voices.map(voice => voice.asset.id), ['gu', 'xiao', audio.id])
+      assert.ok(!delivery.prompt.includes('@绣春刀。'), '普通素材仍按机位说明处理')
+      if (promptMode === 'inline') {
+        assert.match(delivery.prompt, new RegExp('按@图片' + index + '构图稿', 'u'))
+        assert.match(delivery.prompt, /参考@音频3/u)
+      }
+      else {
+        assert.match(delivery.prompt, new RegExp('@图片' + index + ' 是 构图稿', 'u'))
+        assert.match(delivery.prompt, /@音频3 是 空间底音/u)
+        assert.doesNotMatch(bodyOf(delivery.prompt), /@构图稿|@图片\d+构图稿|@空间底音|@音频3/u)
+      }
+    }
+  }
+})
+
+test('显式上传音频独立用作音效或选定该句音色，原角色声音仍服务其他台词', () => {
+  const sound = { id: 'uploaded-bell', name: '门铃声', kind: 'audio', image: '', requiresPromptMention: true as const,
+    voiceAudio: { url: '/static/uploads/bell.wav', name: '门铃声.wav' } }
+  const take = { id: 'uploaded-take', name: '新录音', kind: 'audio', image: '', requiresPromptMention: true as const,
+    voiceAudio: { url: '/static/uploads/take.wav', name: '新录音.wav' } }
+  const ids = [...card.assetIds, sound.id, take.id]
+  const spoken = ['@顾凌天_黑色锦袍 @新录音：“旧话一。”', '@顾凌天_黑色锦袍：“旧话二。”']
+  const selected = { ...card, assetIds: ids, manualAssetIds: [sound.id, take.id],
+    shots: spoken.map(dialogue => ({ duration: 3, dialogue, speakerAssetIds: ['gu'], visualAssetIds: ['gu'] })),
+    prompt: ['镜头 01（0–3秒）', '画面与动作：@顾凌天_黑色锦袍抬手。', `对白／音效：${spoken[0]}；音效：@门铃声。`,
+      '镜头 02（3–6秒）', '画面与动作：@顾凌天_黑色锦袍放下手。', `对白／音效：${spoken[1]}`].join('\n') }
+  const stalePlan = { cardId: 'fixture', assetIds: ['gu'], imageAssetIds: ['gu'], speakerAssetIds: ['gu'], openingAssetIds: [], audioAssetIds: [], issues: [],
+    shots: selected.shots.map((shot, index) => ({ shotId: 'shot-' + index, visualAssetIds: shot.visualAssetIds,
+      speakerAssetIds: shot.speakerAssetIds, audioAssetIds: [], bindings: [] })) }
+  for (const assetPlan of [undefined, stalePlan]) for (const promptMode of ['inline', 'reference-guide'] as const) {
+    const built = buildScriptVideoDelivery({ ...selected, assetPlan }, [...assets, sound, take], { ...options, promptMode })
+    assert.deepEqual(new Set(built.voices.map(group => group.asset.id)), new Set(['gu', sound.id, take.id]))
+    assert.match(built.prompt, /旧话一。/u)
+    assert.match(built.prompt, /旧话二。/u)
+    if (promptMode === 'reference-guide') {
+      assert.match(built.prompt, /是 门铃声 的声音参考/u)
+      assert.match(built.prompt, /顾凌天_黑色锦袍 的配音音色参考（声音素材：新录音）/u)
+      assert.match(bodyOf(built.prompt), /使用新录音音色.*旧话一。/u)
+    } else {
+      assert.match(bodyOf(built.prompt), /顾凌天_黑色锦袍 @音频\d+：“旧话一。”/u)
+      assert.match(bodyOf(built.prompt), /音效：@音频\d+。/u)
+    }
+  }
+})
+
 test('最终提示词和提交保留续接对白手改的内心 OS，沿用心声与音色归属', () => {
   const providerOptions = [options,
     { provider: 'libtv', model: 'star-video2.5' },
@@ -113,6 +196,146 @@ test('续接和光线帧编号与专用语义集中在正文前，语音和素�
   assert.deepEqual(guide.openingFrame, inline.openingFrame)
   assert.deepEqual(guide.lightingImages, inline.lightingImages)
   assert.deepEqual(guide.lightingRanges, inline.lightingRanges)
+})
+
+test('手改最终提示词会补上后来出图的绑定素材，并保留手改正文', () => {
+  const actor: ScriptVideoDeliveryAsset = {
+    id: 'actor', name: '方闲·常服', kind: 'character', image: '/static/uploads/actor.png',
+  }
+  const scene: ScriptVideoDeliveryAsset = {
+    id: 'scene', name: '客栈大堂', kind: 'scene', image: '/static/uploads/scene.png',
+  }
+  const text = '画面保持暖色，方闲走进大堂。'
+  const clip: ScriptVideoDeliveryCard = {
+    duration: 5, assetIds: [actor.id, scene.id],
+    prompt: '镜头 01（0–5秒）\n画面与动作：@方闲·常服走进@客栈大堂。',
+    shots: [{ duration: 5, visualAssetIds: [actor.id, scene.id] }],
+    finalPromptEdit: { text, references: [] },
+  }
+  const settings = { ...options, preview: true as const }
+  const afterActorImage = buildScriptVideoDelivery(clip, [actor, { ...scene, image: '' }], settings)
+  assert.deepEqual(afterActorImage.images.map(asset => asset.id), ['actor'])
+  assert.match(afterActorImage.prompt, /^参考素材：\n@图片1 是 方闲·常服 的人物造型参考图。/u)
+  assert.ok(afterActorImage.prompt.endsWith('\n\n' + text))
+
+  const saved = {
+    ...clip,
+    finalPromptEdit: {
+      text: afterActorImage.prompt.replace('的人物造型参考图', '的手改造型说明'),
+      references: [{ tag: '@图片1', key: 'image:actor', name: actor.name }],
+    },
+  }
+  const afterSceneImage = buildScriptVideoDelivery(saved, [actor, scene], settings)
+  assert.deepEqual(afterSceneImage.images.map(asset => asset.id), ['scene', 'actor'])
+  assert.equal(afterSceneImage.prompt, '参考素材：\n@图片1 是 客栈大堂 的场景布局参考图。\n@图片2 是 方闲·常服 的手改造型说明。\n\n' + text)
+
+  const removedTag = { ...saved, finalPromptEdit: { ...saved.finalPromptEdit, text } }
+  assert.equal(buildScriptVideoDelivery(removedTag, [actor, { ...scene, image: '' }], settings).prompt, text)
+})
+
+test('旧的手改提示词去掉参考图镜头编号和模型音色说明，保留正文', () => {
+  const body = '\r\n\r\n音效：钟声用于镜头 2。\r\n画面与动作：保留自定义构图。\r\n配音指导：由模型生成音色时压低嗓音。'
+  const references = [
+    { tag: '@图片1', key: 'image:yard', name: '北城门' },
+    { tag: '@图片2', key: 'image:gu', name: '顾凌天_黑色锦袍' },
+  ]
+  const examples = [
+    ['reference-guide', '参考素材：\r\n@图片1 是 北城门 的场景布局参考图，用于镜头 1、2。\r\n@图片2 是 顾凌天_黑色锦袍 的人物造型参考图，用于镜头 2',
+      '参考素材：\r\n@图片1 是 北城门 的场景布局参考图。\r\n@图片2 是 顾凌天_黑色锦袍 的人物造型参考图'],
+    ['inline', '@图片1 北城门（场景布局，用于镜头 1、2），@图片2 顾凌天_黑色锦袍（人物造型，用于镜头 2）',
+      '@图片1 北城门（场景布局），@图片2 顾凌天_黑色锦袍（人物造型）'],
+  ] as const
+  const assetIds = ['yard', 'gu']
+  const selected = { ...card, assetIds, shots: [{ duration: 6, visualAssetIds: assetIds }],
+    prompt: '镜头 01（0–6秒）\n画面与动作：@顾凌天_黑色锦袍站在@北城门。' }
+  for (const [promptMode, original, expected] of examples) {
+    const request = { ...options, promptMode }
+    const prefix = promptMode === 'inline' ? '@图片2' : ''
+    const obsoleteVoiceNote = prefix + '顾凌天_黑色锦袍由模型生成音色，遵循本段的角色和表演设定，各镜保持同一音色。'
+    const edited = { ...selected, finalPromptEdit: { text: original + '\r\n' + obsoleteVoiceNote + body, references } }
+    const delivery = buildScriptVideoDelivery(edited, assets, request)
+    assert.equal(delivery.prompt, expected + body)
+    assert.equal(buildScriptVideoDelivery(edited, assets, { ...request, preview: true }).prompt, delivery.prompt)
+    assert.deepEqual(delivery.imageBindings, [{ assetId: 'yard', index: 1 }, { assetId: 'gu', index: 2 }])
+  }
+})
+
+test('已切换项目风格的旧手改提示词更新前置风格段并保留手改文字', () => {
+  const previous = getScriptVideoStylePreset('warm')!
+  const next = getScriptVideoStylePreset('cool')!
+  const lightingRanges = [{ startShot: 1, endShot: 1, sceneName: '客栈大堂', lighting: '清晨，窗向冷灰天光掠过木桌' }]
+  const styleBlock = (preset: typeof previous) => sceneGradedStyle(scriptVideoPromptStylePrefix(preset), lightingRanges).replaceAll('\r\n', '\n')
+  const lead = '分镜光线与影调（各条仅用于标明的镜头）：\n镜头1「客栈大堂」：清晨，窗向冷灰天光掠过木桌。\n\n'
+  const body = '\n\n←承上：客栈大堂。\n镜头01（0–5秒）\n画面与动作：手改的窗边构图。'
+  const clip: ScriptVideoDeliveryCard = {
+    duration: 5, assetIds: [], prompt: '镜头 01（0–5秒）\n画面与动作：窗边。', shots: [{ duration: 5 }],
+    finalPromptEdit: { text: lead + styleBlock(previous) + body, references: [] },
+  }
+  const delivery = buildScriptVideoDelivery(clip, [], { ...options, stylePreset: next, lightingRanges })
+  assert.equal(delivery.prompt, lead + styleBlock(next) + body)
+})
+
+test('上传角色音色后把新音频补入手改稿的素材说明', () => {
+  const actor: ScriptVideoDeliveryAsset = {
+    id: 'actor', name: '方闲·常服', kind: 'character', image: '/static/uploads/actor.png',
+    voiceAudio: { url: '/static/uploads/actor.wav', name: '方闲.wav' },
+  }
+  const dialogue = '方闲·常服：“两间客房。”'
+  const guide = '@图片1 是 方闲·常服 的手改造型说明。'
+  const text = '画面保持暖色，方闲走进大堂。'
+  const clip: ScriptVideoDeliveryCard = {
+    duration: 5, assetIds: [actor.id],
+    prompt: '镜头 01（0–5秒）\n画面与动作：@方闲·常服走进大堂。\n对白：' + dialogue,
+    shots: [{ duration: 5, visualAssetIds: [actor.id], speakerAssetIds: [actor.id], dialogue }],
+    finalPromptEdit: {
+      text: `参考素材：\n${guide}\n\n${text}`,
+      references: [{ tag: '@图片1', key: 'image:actor', name: actor.name }],
+    },
+  }
+  const delivered = buildScriptVideoDelivery(clip, [actor], options)
+  assert.deepEqual(delivered.voices.map(({asset}) => asset.id), ['actor'])
+  assert.equal(delivered.prompt, `参考素材：\n${guide}\n@音频1 是 方闲·常服 的配音音色参考，只参考音色，不照搬音频中的内容。\n\n${text}`)
+
+  const references = [...clip.finalPromptEdit!.references, { tag: '@音频2', key: 'audio:actor', name: actor.name }]
+  const kept = { ...clip, finalPromptEdit: { text: clip.finalPromptEdit!.text, references } }
+  assert.equal(buildScriptVideoDelivery(kept, [actor], options).prompt, kept.finalPromptEdit.text)
+})
+
+test('手改最终提示词按素材身份重新编号，并去掉手改稿未引用的上传件', () => {
+  const upload = { id: 'upload', name: '旧构图稿', kind: 'prop', image: '/static/uploads/old.png', requiresPromptMention: true as const }
+  const sound = { id: 'sound', name: '旧环境音', kind: 'audio', image: '', requiresPromptMention: true as const,
+    voiceAudio: { url: '/static/uploads/old.wav', name: '旧环境音.wav' } }
+  const detail = { id: 'detail', name: '绣春刀局部', kind: 'prop', image: assets[3].image }
+  const excluded = { id: 'exclude', name: '无用道具', kind: 'prop', image: '/static/uploads/excluded.png' }
+  const catalog = [...assets, upload, sound, detail, excluded]
+  const edited = {
+    ...card, assetIds: [...card.assetIds, upload.id, sound.id], manualAssetIds: [upload.id, sound.id], excludedAssetIds: [excluded.id],
+    prompt: card.prompt.replace('按住', '参考@旧构图稿与@旧环境音，按住'),
+    finalPromptEdit: {
+      text: '从@图片8接戏，光线跟随@图片9。看@绣春刀局部，演员声音参考@音频10。保留@图片7旧纸伞和@无用道具的文字说明。',
+      references: [
+        ...assets.map((asset, i) => ({ tag: `@图片${i + 1}`, key: `image:${asset.id}`, name: asset.name })),
+        { tag: '@图片8', key: 'continuation', name: '上一段成片尾帧' },
+        { tag: '@图片9', key: 'lighting:1', name: '北城门光线参考图' },
+        { tag: '@音频10', key: 'audio:gu', name: '顾凌天_黑色锦袍' },
+        { tag: '@音频11', key: 'audio:xiao', name: '萧天策_将军盔甲' },
+        { tag: '@图片7', key: 'image:removed', name: '旧纸伞' },
+      ],
+    },
+  }
+  const frames = {
+    stylePreset, continuation: { previousCardId: 'prior', imageUrl: '/static/videos/tail.jpg', mode: 'reference' as const },
+    lightingRanges: [{ startShot: 1, endShot: 2, sceneName: '北城门', imageUrl: '/static/videos/light.jpg' }],
+  }
+  for (const promptMode of ['inline', 'reference-guide'] as const) {
+    const delivery = buildScriptVideoDelivery(edited, catalog, { ...options, ...frames, promptMode })
+    assert.deepEqual(delivery.images.map(asset => asset.id), assets.map(asset => asset.id))
+    assert.deepEqual(delivery.voices.map(voice => voice.asset.id), ['gu', 'xiao'])
+    const detailIndex = delivery.imageBindings.find(binding => binding.assetId === detail.id)?.index
+    assert.equal(detailIndex, delivery.imageBindings.find(binding => binding.assetId === 'sword')?.index)
+    assert.equal(delivery.prompt, `从@图片5接戏，光线跟随@图片6。看@图片${detailIndex}绣春刀局部，演员声音参考@音频1。保留旧纸伞和无用道具的文字说明。`)
+    assert.deepEqual(delivery.warnings, ['最终提示词中的参考素材「旧纸伞」当前不可用。', '最终提示词中的参考素材「无用道具」当前不可用。'])
+  }
 })
 
 test('独立手选声音在前置区明确对应说话角色，正文去掉音色标记', () => {
@@ -230,9 +453,9 @@ test('素材说明上传本段已绑定但正文未提到的图片，不扩展�
     shots: [{ duration: 6, dialogue: '顾凌天：“退下。”', speakerAssetIds: ['gu'] }],
     prompt: '镜头 01（0–6秒）\n画面与动作：@顾凌天_黑色锦袍抬眼。\n对白／音效：@顾凌天_黑色锦袍：“退下。”' }
   const built = buildScriptVideoDelivery(selected, [...assets, ...additions], options)
-  assert.deepEqual(built.images.map(asset => asset.id), ['gu', 'sword', 'xiao', 'horse'])
-  assert.match(built.prompt, /@图片2 是 绣春刀 的道具形态参考图（是否出镜以当前分镜为准）。/u)
-  assert.match(built.prompt, /@图片4 是 白马 的生物外形参考图（是否出镜以当前分镜为准）。/u)
+  assert.deepEqual(built.images.map(asset => asset.id), ['gu', 'xiao', 'horse', 'sword'])
+  assert.match(built.prompt, /@图片3 是 白马 的生物外形参考图（是否出镜以当前分镜为准）。/u)
+  assert.match(built.prompt, /@图片4 是 绣春刀 的道具形态参考图（是否出镜以当前分镜为准）。/u)
   assert.doesNotMatch(built.prompt, /已排除玉佩|库中长枪/u)
   assert.deepEqual(built.voices.map(group => group.asset.id), ['gu'], '补全沉默角色图片不能附带其声音')
   assert.deepEqual(getScriptVideoMaterialUse(selected, [...assets, ...additions], options).imageIds, ['gu', 'sword', 'xiao', 'horse'])

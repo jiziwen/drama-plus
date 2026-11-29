@@ -1,9 +1,12 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { createHash, randomUUID } from 'node:crypto'
-import { db, schema, getInsertId } from '../db/index.js'
+import { mkdir, open } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
+import { db, dbPath, schema, getInsertId } from '../db/index.js'
 import { eq, sql } from 'drizzle-orm'
 import { redactUrl } from '../utils/task-logger.js'
 import { requestFingerprint, requestParameters } from '../utils/api-call-request.js'
+import { isClaudeModel } from './claude-messages.js'
 
 interface CallContext { provider?: string; category?: string; model?: string; taskId?: number; dramaId?: number }
 const context = new AsyncLocalStorage<CallContext>()
@@ -33,10 +36,12 @@ export function sanitizeCallData(value: any, key = '', depth = 0): any {
   return value
 }
 
-function serialize(value: unknown) {
+type RawResponseDetails = { rawResponseFile: string; rawResponseIncomplete?: true }
+
+function serialize(value: unknown, raw?: RawResponseDetails) {
   const safe = sanitizeCallData(value)
-  const json = JSON.stringify(safe)
-  return json.length <= LIMIT ? json : JSON.stringify({ truncated: true, preview: json.slice(0, LIMIT), message: '详情超过 1MB，已截断' })
+  const json = JSON.stringify(raw ? { ...safe, ...raw } : safe)
+  return json.length <= LIMIT ? json : JSON.stringify({ ...raw, truncated: true, preview: json.slice(0, LIMIT), message: '详情超过 1MB，已截断' })
 }
 
 function safeWrite(job: () => void) {
@@ -91,33 +96,99 @@ function withResponseMetadata(response: Response, original: Response): Response 
   })
 }
 
-function observeEventStream(response: Response, body: ReadableStream<Uint8Array>, contentType: string) {
+function logRawResponseFailure(error: unknown) {
+  console.warn('[ApiCallLog] 原始文字响应写入失败', error instanceof Error ? error.name : 'UnknownError')
+}
+
+async function openRawResponse(logId: number) {
+  const directory = join(dirname(dbPath), 'api-call-responses')
+  const filename = `${logId}.response`
+  const rawResponseFile = `api-call-responses/${filename}`
+  try {
+    await mkdir(directory, { recursive: true, mode: 0o700 })
+    const file = await open(join(directory, filename), 'wx', 0o600)
+    safeWrite(() => {
+      db.update(schema.apiCallLogs).set({ response: serialize({}, { rawResponseFile, rawResponseIncomplete: true }) })
+        .where(eq(schema.apiCallLogs.id, logId)).run()
+    })
+    return { file, rawResponseFile }
+  } catch (error) {
+    logRawResponseFailure(error)
+    return undefined
+  }
+}
+
+type ObservedResponse = { summary: unknown; raw?: RawResponseDetails; failure?: { reason: unknown } }
+
+// Only classify the specific complete empty stream seen from a Messages gateway.
+// A bounded preview, unknown event, or partial response is insufficient evidence.
+function isEmptyClaudeStream(summary: unknown): boolean {
+  if (!summary || typeof summary !== 'object') return false
+  const body = summary as { truncated?: boolean; events?: unknown[] }
+  if (body.truncated || !Array.isArray(body.events)) return false
+  let start = 0, delta = 0, stop = 0
+  for (const event of body.events) {
+    if (!event || typeof event !== 'object' || Array.isArray(event)) return false
+    const value = event as Record<string, any>
+    if (value.type === 'ping') continue
+    if (value.type === 'message_start' && !delta && !stop && ++start === 1 &&
+        Array.isArray(value.message?.content) && value.message.content.length === 0) continue
+    if (value.type === 'message_delta' && !stop && ++delta === 1 &&
+        value.delta?.stop_reason === 'end_turn' && value.usage?.output_tokens === 0) continue
+    if (value.type === 'message_stop' && delta === 1 && ++stop === 1) continue
+    return false
+  }
+  return delta === 1 && stop === 1
+}
+
+function observeResponse(response: Response, body: ReadableStream<Uint8Array>, contentType: string, sse: boolean, rawLogId?: number) {
   const decoder = new TextDecoder()
+  const previewsText = sse || /json|text|xml|event-stream/i.test(contentType)
+  const file = rawLogId === undefined ? undefined : openRawResponse(rawLogId)
+  let fileFailed = false
   let text = '', retained = 0, truncated = false
-  // Observe the SDK's own stream. Draining a clone ahead of a slow consumer
-  // would queue the entire remaining response on the consumer's branch.
+  // A single consumer path preserves backpressure for both the SDK and storage.
   const tap = new TransformStream<Uint8Array, Uint8Array>({
-    transform(chunk, controller) {
-      if (!truncated) {
+    async transform(chunk, controller) {
+      if (previewsText && !truncated) {
         const prefix = chunk.subarray(0, LIMIT - retained)
         text += decoder.decode(prefix, { stream: true })
         retained += prefix.byteLength
         truncated = prefix.byteLength < chunk.byteLength
       }
+      if (file && !fileFailed) {
+        try { await (await file)?.file.writeFile(chunk) }
+        catch (error) { fileFailed = true; logRawResponseFailure(error) }
+      }
       controller.enqueue(chunk)
     },
   })
   const observed = withResponseMetadata(new Response(tap.readable, response), response)
-  const summary = body.pipeTo(tap.writable).then(() => {
+  function summarize() {
+    if (!previewsText) return { contentType, size: response.headers.get('content-length'), message: '二进制响应，仅记录文件元信息' }
     text += decoder.decode()
     if (truncated) return { truncated: true, contentType, text, message: '响应超过 1MB，已截断' }
+    if (!sse) {
+      try { return JSON.parse(text) } catch { return text }
+    }
     const events = text.split(/\r?\n/).filter(line => line.startsWith('data:')).map(line => {
       const data = line.slice(5).trim()
       try { return JSON.parse(data) } catch { return data }
     })
     return { contentType, events }
-  })
-  return { response: observed, summary }
+  }
+  async function finish(failure?: { reason: unknown }): Promise<ObservedResponse> {
+    const opened = await file
+    if (opened) {
+      try { await opened.file.close() }
+      catch (error) { fileFailed = true; logRawResponseFailure(error) }
+    }
+    const raw = opened ? { rawResponseFile: opened.rawResponseFile,
+      ...(failure || fileFailed ? { rawResponseIncomplete: true as const } : {}) } : undefined
+    return { summary: summarize(), raw, failure }
+  }
+  const result = body.pipeTo(tap.writable).then(() => finish(), reason => finish({ reason }))
+  return { response: observed, result }
 }
 
 async function responseSummary(response: Response) {
@@ -174,16 +245,22 @@ export const recordedFetch: typeof globalThis.fetch = async (input, init) => {
     if (id) {
       safeWrite(() => { db.update(schema.apiCallLogs).set({ statusCode: response.status }).where(eq(schema.apiCallLogs.id, id!)).run() })
       const contentType = response.headers.get('content-type') || ''
-      const sse = response.body && /^text\/event-stream\b/i.test(contentType)
-        ? observeEventStream(response, response.body, contentType) : undefined
-      const summaryPromise = sse?.summary ?? responseSummary(response.clone())
-      void summaryPromise.then(summary => safeWrite(() => {
-        db.update(schema.apiCallLogs).set({ status: response.ok ? 'success' : 'error', durationMs: Date.now() - started,
-          response: serialize({ headers: Object.fromEntries(response.headers), body: summary }) }).where(eq(schema.apiCallLogs.id, id!)).run()
+      const sse = /^text\/event-stream\b/i.test(contentType)
+      const observed = response.body && (sse || category === 'text')
+        ? observeResponse(response, response.body, contentType, sse, category === 'text' && dbPath !== ':memory:' ? id : undefined)
+        : undefined
+      const result: Promise<ObservedResponse> = observed?.result ?? responseSummary(response.clone()).then(summary => ({ summary }))
+      void result.then(({ summary, raw, failure }) => safeWrite(() => {
+        const emptyClaude = !failure && sse && isClaudeModel(model) && /\/v1\/messages\/?(?:\?|$)/i.test(rawUrl) && isEmptyClaudeStream(summary)
+        db.update(schema.apiCallLogs).set({ status: response.ok && !failure && !emptyClaude ? 'success' : 'error', durationMs: Date.now() - started,
+          ...(!failure || category === 'text' ? { response: serialize({ headers: Object.fromEntries(response.headers), body: summary }, raw) } : {}),
+          ...(failure ? { error: String((failure.reason as Error | undefined)?.message ?? failure.reason ?? '响应读取已取消') }
+            : emptyClaude ? { error: 'Claude 接口返回空响应，未生成正文或工具调用' } : {}),
+        }).where(eq(schema.apiCallLogs.id, id!)).run()
       })).catch(error => safeWrite(() => {
         db.update(schema.apiCallLogs).set({ status: 'error', durationMs: Date.now() - started, error: String(error?.message ?? error ?? '响应读取已取消') }).where(eq(schema.apiCallLogs.id, id!)).run()
       }))
-      if (sse) return sse.response
+      if (observed) return observed.response
     }
     return response
   } catch (error: any) {

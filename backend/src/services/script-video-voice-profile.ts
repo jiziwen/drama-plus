@@ -73,6 +73,9 @@ const modelVoice = z.object({
   disguise: voiceDisguise.optional().catch(undefined),
 })
 const modelClue = z.object({ ...clueFields, quote: evidence.shape.quote.trim().min(1) })
+export const scriptVideoVoiceObservationResponseSchema = modelVoice.extend({
+  clues: z.array(modelClue).optional(),
+})
 const explicitHabit = /一向|向来|总是|始终|惯常|说话习惯|平时|常年|素来|习惯于/u
 const transientDelivery = /情急之下|一时激动|气急败坏|压住怒火|咬牙切齿|泣不成声|哽咽着|哭喊|怒吼|惊呼|吓得|压低声音|提高嗓门|捏着嗓子/u
 const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, '')

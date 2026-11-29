@@ -5,7 +5,10 @@ import { runInNewContext } from 'node:vm'
 import { compileScript, parse } from '@vue/compiler-sfc'
 import * as vue from 'vue'
 import ts from 'typescript'
+import { buildScriptVideoAssetPackage } from '../../backend/src/services/script-video-asset-package.ts'
+import { useScriptVideoAssetImageProgress } from '../app/composables/useScriptVideoAssetImageProgress.ts'
 import { thumbOf } from '../app/composables/useMedia.ts'
+import { scriptVideoVisibleAssetPackages } from '../app/utils/scriptVideoEpisodeAssets.ts'
 
 const { computed, ref } = vue
 const source = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
@@ -16,31 +19,79 @@ function section(startMarker, endMarker) {
   return source.slice(start, end)
 }
 const controller = ts.transpileModule([
+  section('const projectAssetPackage =', 'const episodeAssets ='),
   section('const assetManageSearch =', 'const validation ='),
   section('const assetKinds =', 'const kindLabel ='),
   section('function editAsset(', 'function requireSharedProjectEdit('),
+  section('function uniqueName(', 'function promptAudioName('),
+  section('function changeAssetKind(', 'function saveCharacterVoiceAudio('),
+  section('function renameManagedAssetVersion(', 'const assetDeleteDialog'),
 ].join('\n'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText
+const episodeController = ts.transpileModule(section('const episodeAssetKind =', 'const selectedCardId ='), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+}).outputText
 
-function manager() {
+function manager(extraAssets = []) {
   const assets = ref([
     { id: 'guard', kind: 'character', name: 'Gatekeeper', sourcePath: 'Characters/守卫.png' },
     { id: 'hero', kind: 'character', name: '顾凌天', sourcePath: '角色/顾凌天_黑衣.png' },
     { id: 'gate', kind: 'scene', name: '北城门', sourcePath: 'Scenes/Gate.png' },
     { id: 'cup', kind: 'prop', name: '毒酒碗' },
     { id: 'beast', kind: 'creature', name: '妖兽', sourcePath: '生物/妖兽.png' },
+    ...extraAssets,
   ])
+  const episodeAssets = ref([assets.value[1], assets.value[2]])
+  const episodeKey = ref('project/episode-1')
   const dialog = ref(null)
   const editingAssetId = ref('')
-  const state = runInNewContext(controller + '\n;({ assetManageSearch, assetManageKind, managedAssets, assetManageTabs, onAssetManageTabKeydown, editAsset })', {
-    computed, ref, assets, dialog, editingAssetId,
+  const saved = []
+  let nextAssetId = 0
+  const state = runInNewContext(controller + episodeController + `\n;({
+    assetManageSearch, assetManageKind, managedAssets, assetManageTabs, onAssetManageTabKeydown, editAsset,
+    episodeAssetKind, episodeAssetTabs, visibleEpisodeAssetPackages, expandedEpisodeAssetPackages, toggleEpisodeAssetPackage,
+    managedAssetPackages, editingManagedAsset, selectManagedAsset, managedAssetChildDraft,
+    beginManagedAssetChild, cancelManagedAssetChild, createManagedAssetChild, onManagedAssetEditorCancel, renameManagedAssetVersion, changeAssetKind,
+  })`, {
+    computed, ref, watch: vue.watch, nextTick: vue.nextTick, assets, episodeAssets, episodeKey, dialog, editingAssetId,
+    buildScriptVideoAssetPackage, scriptVideoVisibleAssetPackages, currentProject: computed(() => ({ id: 'project', assets: assets.value })),
+    requireSharedProjectEdit: () => true, previewId: kind => `${kind}-${++nextAssetId}`,
+    saveProjectNow: async id => saved.push(id), toast: { error: assert.fail },
   })
-  return { ...state, assets, dialog, editingAssetId }
+  return { ...state, assets, episodeAssets, episodeKey, dialog, editingAssetId, saved }
 }
 
 const visibleIds = manager => Array.from(manager.managedAssets.value, asset => asset.id)
 const tabCounts = manager => Object.fromEntries(Array.from(manager.assetManageTabs.value, tab => [tab.value, tab.count]))
+
+test('不同页面从服务端共享同轮生图总数和已完成结果', () => {
+  const initial = { id: 'project', assets: [
+    { id: 'hero', imageStatus: 'completed', imageBatchId: 'batch' },
+    { id: 'gate', imageStatus: 'failed', imageBatchId: 'batch' },
+    { id: 'cup', imageStatus: 'generating', imageBatchId: 'batch' },
+    { id: 'unrelated', imageStatus: 'completed' },
+  ] }
+  const project = ref(structuredClone(initial))
+  const otherPage = ref(structuredClone(initial))
+  const submissions = vue.reactive(new Set())
+  const progress = useScriptVideoAssetImageProgress(project, submissions)
+  const otherProgress = useScriptVideoAssetImageProgress(otherPage, new Set())
+  assert.deepEqual(progress.value, { total: 3, settled: 2, running: 1, succeeded: 1, failed: 1, waitingForImage: 0, submitting: 0 })
+  assert.deepEqual(otherProgress.value, progress.value)
+
+  otherPage.value.assets[2].imageStatus = 'delivery_pending'
+  assert.deepEqual(otherProgress.value, { total: 3, settled: 3, running: 0, succeeded: 1, failed: 1, waitingForImage: 1, submitting: 0 })
+
+  otherPage.value = { id: 'other-project', assets: [{ id: 'unrelated', imageStatus: 'completed' }] }
+  assert.equal(otherProgress.value, null)
+  otherPage.value = { id: 'project', assets: [
+    { id: 'hero', imageStatus: 'completed' },
+    { id: 'gate', imageStatus: 'generating', imageBatchId: 'next-batch' },
+  ] }
+  assert.equal(otherProgress.value.total, 1)
+  assert.equal(otherProgress.value.running, 1)
+})
 
 test('资产缩略图加载失败时只尝试一次原图，换图后重置预览', (t) => {
   const filename = 'ScriptVideoPreviewAssetImage.vue'
@@ -114,6 +165,145 @@ test('Tab 数量不受搜索限制，修改资产类型、导入和删除后实�
   assert.deepEqual(tabCounts(app), { ...initial, character: 1, scene: 3, prop: 0 })
 })
 
+test('本集分类按本集资产统计与筛选，切集后回到全部且项目分类独立', async () => {
+  const app = manager()
+  const counts = () => Object.fromEntries(Array.from(app.episodeAssetTabs.value, tab => [tab.value, tab.count]))
+  const episodeIds = () => Array.from(app.visibleEpisodeAssetPackages.value.flatMap(subject => subject.versions), version => version.assetId)
+  assert.deepEqual(counts(), { all: 2, character: 1, scene: 1, prop: 0, creature: 0, audio: 0 })
+
+  app.assetManageKind.value = 'prop'
+  app.episodeAssetKind.value = 'character'
+  assert.deepEqual(episodeIds(), ['hero'])
+  assert.deepEqual(visibleIds(app), ['cup'])
+
+  app.episodeAssets.value = [app.assets.value[3]]
+  app.episodeKey.value = 'project/episode-2'
+  await vue.nextTick()
+  assert.equal(app.episodeAssetKind.value, 'all')
+  assert.deepEqual(episodeIds(), ['cup'])
+  assert.equal(counts().character, 0)
+  assert.equal(counts().prop, 1)
+})
+
+test('本集和项目按资产包展示场景日夜与角色形态，跨类型同名各自独立', async () => {
+  const night = { id: 'inn-night', kind: 'scene', name: '红尘客栈·夏叶客房-夜', imageStatus: 'delivery_pending' }
+  const day = { id: 'inn-day', kind: 'scene', name: '红尘客栈·夏叶客房-日' }
+  const singleScene = { id: 'office-day', kind: 'scene', name: '府衙-日' }
+  const human = { id: 'fang-human', kind: 'character', name: '方闲（人形）' }
+  const spirit = { id: 'fang-spirit', kind: 'character', name: '方闲（灵体）' }
+  const prop = { id: 'fang-prop', kind: 'prop', name: '方闲', assetIdentity: '方闲' }
+  const app = manager([night, day, singleScene, human, spirit, prop])
+  app.episodeAssets.value = [night, day, human, spirit, prop]
+
+  const packages = app.visibleEpisodeAssetPackages.value
+  const versionsOf = subject => Array.from(subject.versions, version => [version.assetId, version.label])
+  const room = packages.find(subject => subject.kind === 'scene')
+  assert.equal(room.name, '红尘客栈·夏叶客房')
+  assert.deepEqual(versionsOf(room), [['inn-night', '夜间'], ['inn-day', '日间']])
+  assert.equal(room.versions[0].asset.imageStatus, 'delivery_pending')
+  assert.deepEqual(Array.from(packages.filter(subject => subject.name === '方闲'), subject =>
+    [subject.kind, Array.from(subject.versions, version => version.assetId)]), [
+    ['character', ['fang-human', 'fang-spirit']], ['prop', ['fang-prop']],
+  ])
+  assert.deepEqual(versionsOf(packages.find(subject => subject.kind === 'prop')), [['fang-prop', '默认']])
+  assert.equal(app.episodeAssetTabs.value.find(tab => tab.value === 'scene').count, 1)
+  app.toggleEpisodeAssetPackage(room.id)
+  assert.ok(app.expandedEpisodeAssetPackages.value.has(room.id))
+  app.episodeAssets.value = [night]
+  app.episodeKey.value = 'project/episode-2'
+  await vue.nextTick()
+  assert.equal(app.expandedEpisodeAssetPackages.value.size, 0)
+  assert.deepEqual(versionsOf(app.visibleEpisodeAssetPackages.value[0]), [['inn-night', '夜间']])
+
+  const office = app.managedAssetPackages.value.find(subject => subject.name === '府衙')
+  assert.equal(office.primary.assetId, singleScene.id)
+  assert.equal(office.children.length, 0)
+  app.assetManageSearch.value = '夏叶客房'
+  const managedRoom = app.managedAssetPackages.value[0]
+  assert.deepEqual(versionsOf(managedRoom), [['inn-night', '夜间'], ['inn-day', '日间']])
+  assert.equal(managedRoom.primary.assetId, 'inn-night')
+  assert.deepEqual(Array.from(managedRoom.children, v => v.assetId), ['inn-day'])
+  app.editAsset('inn-day')
+  assert.equal(app.dialog.value, 'assets')
+  assert.equal(app.editingAssetId.value, 'inn-day')
+  assert.equal(app.editingManagedAsset.value.primary, false)
+  assert.equal(app.assetManageKind.value, 'scene')
+  assert.equal(app.assetManageSearch.value, '')
+  app.assetManageSearch.value = '夜间'
+  assert.deepEqual(visibleIds(app), ['inn-night'])
+  assert.equal(app.managedAssetPackages.value[0].children.length, 0)
+  app.assetManageSearch.value = '日间'
+  assert.deepEqual(visibleIds(app), ['inn-night', 'inn-day', 'office-day'])
+})
+
+test('主图添加子资产先填写草稿，取消不保存，确认后打开独立子资产', () => {
+  const app = manager()
+  const parent = app.assets.value.find(asset => asset.id === 'cup')
+  parent.image = '/static/uploads/original.webp'
+  parent.imagePrompt = '原有生图提示词'
+  app.editAsset(parent.id)
+  assert.equal(app.editingManagedAsset.value.primary, true)
+  assert.equal(app.managedAssetPackages.value.find(subject => subject.primary.assetId === parent.id).children.length, 0)
+  app.beginManagedAssetChild(parent)
+  assert.equal(app.managedAssetChildDraft.value.name, '毒酒碗-子资产')
+  assert.equal(app.assets.value.length, 5)
+  assert.equal(parent.subjectId, undefined)
+  app.cancelManagedAssetChild()
+  assert.equal(app.managedAssetChildDraft.value, undefined)
+  assert.equal(app.editingManagedAsset.value.assetId, parent.id)
+  app.beginManagedAssetChild(parent)
+  app.onManagedAssetEditorCancel({ preventDefault() {}, stopPropagation() {} })
+  assert.equal(app.managedAssetChildDraft.value, undefined)
+  assert.equal(app.assets.value.length, 5)
+  assert.deepEqual(app.saved, [])
+
+  app.beginManagedAssetChild(parent)
+  app.managedAssetChildDraft.value.name = '毒酒碗-特写'
+  app.managedAssetChildDraft.value.versionLabel = '近景'
+  app.createManagedAssetChild()
+  app.createManagedAssetChild()
+
+  const child = app.editingManagedAsset.value.asset
+  assert.equal(app.managedAssetChildDraft.value, undefined)
+  assert.equal(app.assets.value.length, 6)
+  assert.equal(child.name, '毒酒碗-特写')
+  assert.equal(child.versionLabel, '近景')
+  assert.equal(child.assetIdentity, '毒酒碗｜近景')
+  assert.notEqual(child.id, parent.id)
+  assert.equal(child.kind, parent.kind)
+  assert.equal(child.subjectId, parent.subjectId)
+  assert.ok(child.subjectId)
+  assert.equal(child.image, '')
+  assert.equal(child.imagePrompt, '')
+  assert.equal(parent.image, '/static/uploads/original.webp')
+  assert.equal(parent.imagePrompt, '原有生图提示词')
+  assert.equal(app.editingManagedAsset.value.primary, false)
+  const group = app.managedAssetPackages.value.find(subject => subject.primary.assetId === parent.id)
+  assert.deepEqual(Array.from(group.children, version => version.assetId), [child.id])
+  app.renameManagedAssetVersion(child, { currentTarget: { value: '  特写  ' } })
+  assert.equal(child.versionLabel, '特写')
+  assert.equal(parent.versionLabel, undefined)
+  assert.deepEqual(app.saved, ['project', 'project'])
+
+  app.changeAssetKind(child, 'scene')
+  assert.equal(child.subjectId, undefined)
+  app.assetManageKind.value = 'all'
+  assert.equal(app.managedAssetPackages.value.find(subject => subject.primary.assetId === child.id).kind, 'scene')
+})
+
+test('项目资产的子项横排缩略图，悬停或键盘聚焦可看全名，点击打开共享编辑表单', () => {
+  const thumbnails = section('<ul v-if="subject.children.length" class="vp-managed-asset-children"', '</ul>')
+  assert.match(thumbnails, /ScriptVideoPreviewAssetImage :asset="asset"/u)
+  assert.match(thumbnails, /:aria-label="`编辑子资产 \$\{asset\.name\}`"/u)
+  assert.match(thumbnails, /:data-asset-name="asset\.name"/u)
+  assert.match(thumbnails, /@click="selectManagedAsset\(asset\.id, \$event\)"/u)
+  assert.doesNotMatch(thumbnails, /<(?:strong|small)\b|\{\{/u)
+
+  const styles = section('\n.vp-managed-asset-children {', '\n.vp-managed-asset-editor {')
+  assert.match(styles, /display: flex;\s*flex-wrap: wrap;/u)
+  assert.match(styles, /button:is\(:hover, :focus-visible\)::after \{[\s\S]*?content: attr\(data-asset-name\);/u)
+})
+
 test('分类 Tab 支持左右循环及 Home、End，并把焦点移到新分类', () => {
   const app = manager()
   const focused = []
@@ -178,7 +368,8 @@ test('资产弹框在已有生图提示词和后台更新出图状态时都能�
   const assets = ref([{ id: 'gate', kind: 'scene', imagePrompt: '北城门' }])
   const { batchAssetImageTargets, replacingImages } = runInNewContext(
     imageGenerationController + '\n;({ batchAssetImageTargets, replacingImages })',
-    { assets, currentProject: ref({ id: 'project' }), computed, ref, reactive: vue.reactive },
+    { assets, currentProject: computed(() => ({ id: 'project', assets: assets.value })), computed, ref,
+      reactive: vue.reactive, useScriptVideoAssetImageProgress },
   )
 
   const targetIds = () => Array.from(batchAssetImageTargets.value, asset => asset.id)
@@ -196,7 +387,7 @@ test('资产弹框在已有生图提示词和后台更新出图状态时都能�
 })
 
 test('旧导入图片资产始终有生图入口，音频不显示该按钮', () => {
-  const assetManager = section('<div class="vp-asset-edit-grid">', '<div class="vp-binding-grid">')
+  const assetManager = section('class="vp-managed-asset-editor"', 'ref="assetDeleteDialog"')
   const button = assetManager.match(/<button\b[^>]*@click="requestAssetImageGeneration\(asset, \$event\)"[^>]*>[\s\S]*?<\/button>/u)?.[0]
   assert.ok(button, '资产卡片有生图按钮')
   assert.match(button, /v-if="asset\.kind !== 'audio'"/u)
@@ -242,12 +433,12 @@ test('只有场景卡片有 MJ 出图，保存提示词后直接提交 MJ 请求
   const actions = section('<div class="vp-asset-edit-actions">', '<label v-if="asset.kind === \'audio\'" class="btn btn-sm vp-asset-replace">')
   assert.match(actions, /requestAssetImageGeneration\(asset, \$event\)"[\s\S]*?<\/button>\s*<button\s+v-if="asset\.kind === 'scene'"[\s\S]*?@click="requestAssetImageGeneration\(asset, \$event, 'midjourney'\)"[\s\S]*?MJ 出图/u)
   const generationController = ts.transpileModule(
-    section('function assetImageRunning(', 'async function savePreviewConfig('),
+    section('function assetImageRunning(', 'function openProjectDialog('),
     { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } },
   ).outputText
   const submissions = new Set()
   const calls = []
-  const request = runInNewContext(generationController + '\nrequestAssetImageGeneration', {
+  const { request } = runInNewContext(generationController + '\n;({ request: requestAssetImageGeneration })', {
     currentProject: ref({ id: 'project' }),
     assetImageModels: ref([{ key: 'other', configId: 7, model: 'other-image-model' }]),
     assetImageModelKey: ref('other'),
@@ -279,12 +470,12 @@ test('只有场景卡片有 MJ 出图，保存提示词后直接提交 MJ 请求
 })
 
 test('待取回的场景显示重试入口，点击只请求取回原图', async () => {
-  const assetManager = section('<div class="vp-asset-edit-grid">', '<div class="vp-binding-grid">')
+  const assetManager = section('class="vp-managed-asset-editor"', 'ref="assetDeleteDialog"')
   assert.match(assetManager, /v-if="canRetryAssetImageDelivery\(asset\)"[\s\S]*?@click="retryAssetImageDelivery\(asset\)"[\s\S]*?重试取图/u)
   assert.match(assetManager, /asset\.imageError && \(asset\.imageStatus === 'failed' \|\| asset\.imageStatus === 'delivery_pending'\)/u)
   const recoveryController = ts.transpileModule([
     section('function assetImageRunning(', 'async function requestAssetImageGeneration('),
-    section('async function retryAssetImageDelivery(', 'async function savePreviewConfig('),
+    section('async function retryAssetImageDelivery(', 'function openProjectDialog('),
   ].join('\n'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText
   const asset = { kind: 'scene', id: 'gate', imageStatus: 'delivery_pending', imageTaskId: 63 }
   const submissions = new Set()
@@ -343,6 +534,7 @@ function deletionManager(initialAssets, afterSave = () => {}) {
     requestAllAssetDeletion, confirmAssetDeletion,
   })`, {
     computed, ref, assets, currentProject, selectedAssetImages, Error,
+    buildScriptVideoAssetPackage, scriptVideoVisibleAssetPackages,
     useId: () => 'confirmation', nextTick: vue.nextTick,
     alive: true, episodeOpen: ref(true), requireSharedProjectEdit: () => true,
     URL: { revokeObjectURL: url => released.push(url) },
@@ -578,7 +770,7 @@ for (const [kind, file, name, url] of [
   const pending = new Promise(resolve => { finishUpload = resolve })
   const saved = []
   const uploadController = ts.transpileModule([
-    section('function updateCard(', 'function openBindingDialog('),
+    section('function updateCard(', 'function summarizeAIError('),
     section('function uniqueName(', 'async function importAssetFiles('),
   ].join('\n'), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
@@ -598,6 +790,7 @@ for (const [kind, file, name, url] of [
 
   assert.equal(project.assets[0].name, name)
   assert.equal(project.assets[0].kind, kind === 'audio' ? 'audio' : 'prop')
+  assert.equal(project.assets[0].requiresPromptMention, true)
   assert.equal(kind === 'audio' ? project.assets[0].voiceAudio.url : project.assets[0].image, url)
   assert.deepEqual(Array.from(episode.cards[0].assetIds), ['existing', 'new-asset'])
   assert.equal(episode.cards[0].prompt, first.prompt)

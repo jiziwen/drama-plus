@@ -13,6 +13,19 @@ export type MentionAsset = {
   sourcePath?: string
   assetIdentity?: string
   aliases?: readonly string[]
+  requiresPromptMention?: true
+}
+
+export function isScriptVideoPromptUpload(asset: MentionAsset) {
+  if (asset.kind !== 'prop' && asset.kind !== 'audio') return false
+  if (asset.requiresPromptMention === true) return true
+  // Older editor uploads saved the original filename without the library import metadata.
+  if (!asset.sourcePath || asset.originalName || asset.assetIdentity || /[/\\]/u.test(asset.sourcePath)) return false
+  if (asset.kind === 'audio') return /\.(?:wav|mp3)$/iu.test(asset.sourcePath)
+  const match = /^(.*)\.(?:png|jpe?g|webp)$/iu.exec(asset.sourcePath)
+  if (!match) return false
+  const stem = match[1].trim() || '自定义图片'
+  return asset.name === stem || asset.name.startsWith(stem + '-') && /^\d+$/u.test(asset.name.slice(stem.length + 1))
 }
 export type AssetMention = {
   id: string
@@ -23,6 +36,8 @@ export type AssetMention = {
   literal: boolean
   explicit: boolean
   usage: 'visual' | 'speaker' | 'audio' | 'context'
+  cameraUpload?: true
+  contradictsVisual?: true
   vocalization?: true
   manualAudioId?: string
 }
@@ -77,7 +92,7 @@ const soundHeading = /^\s*(?:对白\s*[/／]\s*音效|对白|台词|画外音|�
 const chineseWords = new Intl.Segmenter('zh', { granularity: 'word' })
 const collectiveRole = /(?:兵|卫|士|军|卒|众|队|臣|官|民|百姓|侍从)$/u
 const individualRole = /(?:小旗|侍卫长|指挥使|太医)$/u
-const genericCharacterRole = /(?:掌柜|老板娘|老板|店主|店家|店小二|小二|伙计|账房|客人|路人|捕头|捕快|衙役|官差|大夫|郎中|护卫|侍卫|丫鬟|仆人)$/u
+const genericCharacterRole = /^(?:掌柜|老板娘|老板|店主|店家|店小二|小二|伙计|账房|客人|路人|捕头|捕快|衙役|官差|大夫|郎中|护卫|侍卫|丫鬟|仆人|老人|老者|师父|师傅|师尊|伯伯|叔叔|大叔|大婶|国师|国师大人|掌门|掌门人|长老|[大二三四五六七八九十]长老)$/u
 const qQualifier = /(?:3D)?Q版[ \t]*小?[ \t]*$/iu
 const foley = /^\s*(?:物理音效|背景音效|音效|环境音|环境声|背景音|动作音|拟音|音乐|配乐|BGM|SFX)\s*[:：]/iu
 const visualField = /^[ \t]*(?:←承上|→衔接|末镜停在|开场画面|场景(?:[一二三四五六七八九十\d]+)?|人物|角色设定|画面与动作)[ \t]*[:：]/u
@@ -177,7 +192,7 @@ function speakerLabels(
   byName: ReadonlyMap<string, MentionAsset[]>,
   selectedSpeakersAt: (position: number) => readonly MentionAsset[],
 ) {
-  const labels = new Map<number, { name: string; end: number; attributionStart?: number; selectedAsset?: MentionAsset; vocalization?: true }>()
+  const labels = new Map<number, { name: string; end: number; attributionStart?: number; prefixStart?: number; selectedAsset?: MentionAsset; vocalization?: true }>()
   const ignoredBareRanges: ReferenceRange[] = []
   for (const line of lines) {
     if (storyboardField(line.value) && !line.headingLength) continue
@@ -245,8 +260,9 @@ function speakerLabels(
           }
         }
         // The prefix identifies the role in prose, while @ locates the actual asset.
+        if (marker > 0) ignoredBareRanges.push({ start: partStart, end: partStart + marker })
         labels.set(partStart + Math.max(marker, 0), { name, end: partStart + raw.length,
-          ...(marker > 0 && { attributionStart: position }) })
+          ...(marker > 0 && { attributionStart: position, prefixStart: partStart }) })
       }
     }
   }
@@ -306,7 +322,17 @@ export function isScriptVideoSingleHanName(name: string) {
 }
 
 export function isScriptVideoGenericCharacterRole(name: string) {
-  return genericCharacterRole.exec(name)?.[0] === name
+  return genericCharacterRole.test(name.normalize('NFKC').trim())
+}
+
+const characterRoleBase = (asset: MentionAsset) =>
+  scriptVideoCharacterBase({ ...asset, assetIdentity: undefined }).normalize('NFKC')
+
+export function isScriptVideoCharacterRoleName(asset: MentionAsset, label: string) {
+  const name = label.normalize('NFKC').trim()
+  return (!asset.kind || asset.kind === 'character') && (
+    asset.name.normalize('NFKC') === name || characterRoleBase(asset) === name
+  )
 }
 
 function assetNames(asset: MentionAsset) {
@@ -342,11 +368,9 @@ function assetNames(asset: MentionAsset) {
   // underlying display name, a declared cast alias, or a confirmed selection
   // can establish the role without trusting an unrelated extracted alias.
   const character = !asset.kind || asset.kind === 'character'
-  const roleName = character && !chibiSubject
-    ? scriptVideoCharacterBase({ ...asset, assetIdentity: undefined })
-    : undefined
+  const roleName = character && !chibiSubject ? characterRoleBase(asset) : undefined
   const usableAlias = (name: string) => name && name !== '群体' && name.normalize('NFKC') !== chibiSubject &&
-    (!character || !isScriptVideoGenericCharacterRole(name) || roleName?.endsWith(name))
+    (!character || !isScriptVideoGenericCharacterRole(name) || roleName?.endsWith(name.normalize('NFKC')))
   const resolvedNames = [...names].filter(name => name === asset.name || name.length > 1 && usableAlias(name))
   for (const saved of asset.aliases ?? []) {
     const alias = saved.trim()
@@ -401,13 +425,16 @@ export function annotateScriptVideoAssets(
   const declaredRoles = new Map<string, Set<string>>()
   const declareRole = (name: string, asset: MentionAsset) => {
     register(name, asset)
-    if (!isScriptVideoGenericCharacterRole(name)) return
     const declared = declaredRoles.get(name)
     if (declared) declared.add(asset.id)
     else declaredRoles.set(name, new Set([asset.id]))
   }
+  const manual = new Set(options.card?.manualAssetIds)
   for (const asset of assets) {
-    if (asset.name) for (const name of assetNames(asset)) register(name, asset)
+    if (!asset.name) continue
+    for (const name of assetNames(asset)) register(name, asset)
+    if (manual.has(asset.id) && (!asset.kind || asset.kind === 'character') && !isScriptVideoChibiAppearance(asset))
+      for (const alias of asset.aliases ?? []) if (isScriptVideoGenericCharacterRole(alias)) register(alias.trim(), asset)
   }
   // A card's established item/location gives meaning to shorthand that is
   // also the title of a different project asset: 金算盘 can refer to the
@@ -464,7 +491,7 @@ export function annotateScriptVideoAssets(
     if (binding.kind !== 'character' || !binding.confirmed || !binding.assetId ||
       binding.sceneId && (card?.sourceSceneIds?.length !== 1 || card.sourceSceneIds[0] !== binding.sceneId)) continue
     const asset = assets.find(item => item.id === binding.assetId && item.kind === 'character')
-    if (asset && isScriptVideoGenericCharacterRole(binding.label)) declareRole(binding.label, asset)
+    if (asset) declareRole(binding.label, asset)
   }
   // A shot may call its foreground lead “家丁” while the household servants
   // laugh together. The crowd shorthand belongs only to a sound attribution.
@@ -477,6 +504,8 @@ export function annotateScriptVideoAssets(
   const audioAt = new Map<number, MentionAsset>()
   const cameraRanges = options.dialogue ? [] : scriptVideoCameraRanges(text)
   const cameraMentions: { id: string; start: number }[] = []
+  const promptUploads = new Set(assets.filter(isScriptVideoPromptUpload).map(asset => asset.id))
+  const cameraUploadOffsets = new Set<number>()
   let cameraEnd = 0, withoutCamera = ''
   for (const { start, end } of cameraRanges) {
     withoutCamera += text.slice(cameraEnd, start) + ' '.repeat(end - start)
@@ -546,6 +575,7 @@ export function annotateScriptVideoAssets(
   }
   const visibleIds = [...new Set([...(card?.openingAssetIds || []), ...shots.flatMap(shot => shot?.visualAssetIds || [])])]
   const hasCompleteVisuals = shots.length > 0 && shots.every(shot => Array.isArray(shot?.visualAssetIds))
+  let segmentedText: Intl.Segments | undefined
   const prefix = options.protectedPrefix?.trim().replace(/\r\n?/gu, '\n')
   if (prefix) {
     const match = new RegExp('^' + prefix.split('\n').map(escaped).join('(?:\\r\\n|\\r|\\n)')).exec(text)
@@ -556,17 +586,33 @@ export function annotateScriptVideoAssets(
     const start = match.index, end = matcher.lastIndex
     const name = match[1]
     const label = labels.get(start)
-    const namedCandidates = label && label.name === name && label.selectedAsset ? [label.selectedAsset]
+    const candidatesForName = label && label.name === name && label.selectedAsset ? [label.selectedAsset]
       : byName.get(name) ?? (label?.name === name ? speakerAliases.get(name) : undefined)
     const explicit = text[start] === '@'
+    const namedCandidates = explicit || !promptUploads.size ? candidatesForName
+      : candidatesForName?.filter(asset => !promptUploads.has(asset.id))
     if (!explicit && name && isScriptVideoSingleHanName(name)) continue
     while ((cameraRanges[cameraIndex]?.end ?? Infinity) <= start) cameraIndex++
     const camera = cameraRanges[cameraIndex]
     if (camera && camera.start <= start) {
       if (namedCandidates?.length && !wordEnd.test(text[end] || '')) {
+        const exactUploads = namedCandidates.filter(asset => asset.name === name)
+        if (explicit && exactUploads.length === 1 && promptUploads.has(exactUploads[0].id) &&
+            !quoted.some(([from, to]) => from <= start && start < to)) {
+          const { id, kind } = exactUploads[0]
+          mentions.push({ id, name, start, end, explicit, spoken: false, literal: false,
+            usage: kind === 'audio' ? 'audio' : 'visual', cameraUpload: true })
+          assetIds.add(id)
+          output += text.slice(previous, end)
+          cameraUploadOffsets.add(output.length - (end - start))
+          previous = end
+          continue
+        }
         // Do not guess which asset an ambiguous camera landmark meant.
-        const exact = namedCandidates.filter(asset => asset.name === name)
-        const candidates = exact.length ? exact : namedCandidates
+        const candidatesForCamera = isScriptVideoGenericCharacterRole(name) ? namedCandidates.filter(asset =>
+          asset.kind && asset.kind !== 'character' || isScriptVideoCharacterRoleName(asset, name)) : namedCandidates
+        const exact = candidatesForCamera.filter(asset => asset.name === name)
+        const candidates = exact.length ? exact : candidatesForCamera
         const selected = candidates.length === 1 ? candidates : candidates.filter(asset => bound.has(asset.id))
         if (selected.length === 1) cameraMentions.push({ id: selected[0].id, start })
       }
@@ -592,10 +638,11 @@ export function annotateScriptVideoAssets(
     const attribution = label?.end === referenceEnd || line && isSpeakerAt(speakerText, label?.attributionStart ?? start, referenceEnd, line, turnEnds)
     // In a full prompt an explicit @ can add an image even on a sound line.
     // Actual speech and sound effects have their own protected spans.
-    let contextual = !vocalization && (spoken || scope === 'handoff' || scope === 'sound' ||
+    const inContext = spoken || scope === 'handoff' || scope === 'sound' ||
       scope === 'summary' && (!explicit || namedCandidates?.every(asset => asset.kind === 'character')) ||
-      line && !attribution && (options.dialogue || !explicit && (line.inDialogue || !line.inVisual)) ||
-      isScriptVideoNonvisualMention(text, start, referenceEnd))
+      line && !attribution && (options.dialogue || !explicit && (line.inDialogue || !line.inVisual))
+    const nonvisual = !vocalization && !inContext && isScriptVideoNonvisualMention(text, start, referenceEnd)
+    let contextual = !vocalization && (inContext || nonvisual)
     if (!namedCandidates || invalidEnd) {
       if (explicit) {
         if (!contextual) addUnknown(token, start, referenceEnd)
@@ -624,21 +671,50 @@ export function annotateScriptVideoAssets(
     const shot = heading && heading.start > (section?.index ?? -1) ? shots[heading.index] : undefined
     const speakers = !contextual && attribution ? visualCandidates.filter(asset => !asset.kind || asset.kind === 'character') : []
     let candidates = speakers.length ? speakers : visualCandidates
-    // A general title is meaningful if the specific role is in this shot or
-    // it has been declared for this card. Legacy cards can use their own
-    // selection when they have no shot list for that use.
+    let sourceStart = start
+    let matchName = name
+    // A qualified alias requires evidence from this shot or an explicit cast
+    // declaration. An old card-level asset ID might itself be a bad match.
     const usageIds = attribution ? shot?.speakerAssetIds : shot?.visualAssetIds
-    if (isScriptVideoGenericCharacterRole(name)) {
-      candidates = candidates.filter(asset =>
-        asset.kind && asset.kind !== 'character' || asset.name === name ||
-        usageIds?.includes(asset.id) || declaredRoles.get(name)?.has(asset.id) ||
-        usageIds === undefined && bound.has(asset.id))
+    const genericRole = isScriptVideoGenericCharacterRole(name)
+    if (genericRole) {
+      if (speakers.length && label?.prefixStart !== undefined && !candidates.some(asset => asset.name === name)) {
+        const fullName = text.slice(label.prefixStart, start) + name
+        const qualified = candidates.filter(asset => isScriptVideoCharacterRoleName(asset, fullName))
+        if (qualified.length) {
+          candidates = qualified
+          sourceStart = label.prefixStart
+          matchName = fullName
+        }
+      }
+      const words = !explicit && !attribution ? segmentedText ??= chineseWords.segment(text) : undefined
+      const finalWord = words?.containing(end - 1)
+      const standalone = !words || (words.containing(start)?.index === start &&
+        finalWord && finalWord.index + finalWord.segment.length === end)
+      const separateRole = !/[\p{Script=Han}A-Za-z0-9]/u.test(text[start - 1] || '')
+      if (sourceStart === start) candidates = candidates.filter(asset =>
+        asset.kind && asset.kind !== 'character' || standalone && (
+          isScriptVideoCharacterRoleName(asset, name) ||
+          usageIds?.includes(asset.id) && (characterRoleBase(asset).endsWith(name) || separateRole && manual.has(asset.id)) ||
+          separateRole && declaredRoles.get(name)?.has(asset.id)))
       if (!candidates.length) {
         if (explicit && !contextual) addUnknown(name, start, end)
         continue
       }
     }
-    const explicitMatches = explicit ? candidates.filter(asset => asset.name === name) : []
+    // A directory alias cannot replace another character's actual name.
+    // Resolve outfits inside that identity with the usual shot bindings.
+    if (candidates.length > 1 && !genericRole && name !== '群体') {
+      const named = candidates.filter(asset => isScriptVideoCharacterRoleName(asset, matchName))
+      if (named.length) {
+        const families = new Set(named.map(asset => scriptVideoCharacterBase(asset).normalize('NFKC')))
+        const local = !explicit ? candidates.filter(asset => (!asset.kind || asset.kind === 'character') && !excluded.has(asset.id) &&
+          (declaredRoles.get(name)?.has(asset.id) || manual.has(asset.id) && usageIds?.includes(asset.id))) : []
+        candidates = local.length ? local : candidates.filter(asset => asset.kind && asset.kind !== 'character' ||
+          families.has(scriptVideoCharacterBase(asset).normalize('NFKC')))
+      }
+    }
+    const explicitMatches = explicit ? candidates.filter(asset => asset.name === matchName) : []
     if (explicitMatches.length > 1) candidates = explicitMatches
     let scoped: MentionAsset[] | undefined
     const exactSelection = explicitMatches.length === 1
@@ -668,7 +744,7 @@ export function annotateScriptVideoAssets(
     }
     const usage = contextual || attribution && !speakers.length ? 'context' : speakers.length ? 'speaker' : 'visual'
     if (scoped) candidates = scoped
-    const exact = candidates.filter(a => a.name === name)
+    const exact = candidates.filter(a => a.name === matchName)
     const selected = candidates.filter(a => bound.has(a.id))
     if (usage === 'context') for (const asset of selected) contextAssetIds.add(asset.id)
     if (!explicit && exact.some(a => excluded.has(a.id)) && !exact.some(a => bound.has(a.id))) continue
@@ -703,7 +779,7 @@ export function annotateScriptVideoAssets(
         const key = JSON.stringify([explicit, name, [...candidateIds].sort()])
         ambiguous.add(name)
         addProblem(key, {
-          type: 'ambiguous', name, start, end, candidateIds, candidates: [...new Set(available.map(asset => asset.name))],
+          type: 'ambiguous', name: matchName, start: sourceStart, end, candidateIds, candidates: [...new Set(available.map(asset => asset.name))],
         })
       }
       continue
@@ -721,16 +797,17 @@ export function annotateScriptVideoAssets(
       (spoken && !soundDirection || usage === 'context' && asset.kind !== 'character')
     const manualAudioId = usage === 'speaker' ? audioAt.get(end + (/^[ \t]*/u.exec(text.slice(end))?.[0].length ?? 0))?.id : undefined
     mentions.push({ id: asset.id, name: asset.name, start, end, explicit, spoken, literal, usage,
+      ...(nonvisual && !spoken && !scope && !attribution && line?.inVisual && { contradictsVisual: true }),
       ...(manualAudioId && { manualAudioId }),
       ...(vocalization && { vocalization: true }) })
     if (usage !== 'context' || !literal) assetIds.add(asset.id)
     if (usage === 'context') contextAssetIds.add(asset.id)
     if (literal) continue
-    output += text.slice(previous, start) + '@' + asset.name
+    output += text.slice(previous, sourceStart) + '@' + asset.name
     previous = end
   }
   const resolvedSpeakers = new Set(mentions.filter(mention => mention.usage === 'speaker' || mention.usage === 'audio').map(mention => mention.start))
-  return { text: output + text.slice(previous), mentions, cameraMentions, assetIds: [...assetIds], contextAssetIds: [...contextAssetIds],
+  return { text: output + text.slice(previous), mentions, cameraMentions, cameraUploadOffsets, assetIds: [...assetIds], contextAssetIds: [...contextAssetIds],
     unboundSpeakers: options.detectUnboundSpeakers ? [...new Set([...labels].filter(([start, { name }]) =>
       !resolvedSpeakers.has(start) && !ambiguous.has(name) &&
       (!isScriptVideoSingleHanName(name) || text[start] === '@')).map(([, { name }]) => name))] : [],
@@ -788,7 +865,10 @@ export function withoutCameraOnlyScriptVideoAssets<T extends CameraReferenceCard
   const prompt = card.prompt ?? ''
   const ranges = scriptVideoCameraRanges(prompt)
   if (!ranges.length && !card.shots.some(shot => shot.camera?.trim())) return card
-  const nextPrompt = plainScriptVideoCameraFields(prompt, ranges)
+  const promptScan = scan ?? (ranges.length && prompt.includes('@') && assets.some(isScriptVideoPromptUpload)
+    ? annotateScriptVideoAssets(prompt, assets, card.assetIds, { card }) : undefined)
+  const uploadOffsets = new Set(promptScan?.mentions.filter(hit => hit.cameraUpload).map(hit => hit.start))
+  const nextPrompt = plainScriptVideoCameraFields(prompt, ranges, uploadOffsets)
   const shots = card.shots.map(shot => {
     const camera = shot.camera && plainScriptVideoCameraText(shot.camera)
     return camera === shot.camera ? shot : { ...shot, camera }
@@ -798,7 +878,7 @@ export function withoutCameraOnlyScriptVideoAssets<T extends CameraReferenceCard
   if (card.manuallyAdded) return normalized
 
   const body = evidenceText ?? scriptVideoMaterialEvidenceText(prompt, card.shots)
-  const evidence = evidenceScan ?? (body === prompt ? scan : undefined) ?? annotateScriptVideoAssets(body, assets, card.assetIds, { card })
+  const evidence = evidenceScan ?? (body === prompt ? promptScan : undefined) ?? annotateScriptVideoAssets(body, assets, card.assetIds, { card })
   const cameraById = new Map<string, Set<number>>()
   const headings = scriptVideoShotHeadings(body)
   const recordCameraAsset = (id: string, index: number) => {
@@ -853,43 +933,84 @@ export function withoutCameraOnlyScriptVideoAssets<T extends CameraReferenceCard
     ? { ...shot, visualAssetIds: shot.visualAssetIds.filter(keep) } : shot) }
 }
 
-export function scriptVideoMaterialIds(
-  card: {
-    assetIds: readonly string[]
-    excludedAssetIds?: readonly string[]
-    openingAssetIds?: readonly string[]
-    manualAssetIds?: readonly string[]
-    shots: ReadonlyArray<{ dialogue?: string; visualAssetIds?: readonly string[]; speakerAssetIds?: readonly string[] }>
-  },
+export function* scriptVideoMaterialScopes(body: string, shots: ReturnType<typeof scriptVideoShotHeadings>, mentions: readonly AssetMention[]) {
+  const sections = [...body.matchAll(cardSection)]
+  let shotIndex = -1, sectionIndex = -1
+  for (const hit of mentions) {
+    while ((shots[shotIndex + 1]?.start ?? Infinity) <= hit.start) shotIndex++
+    while ((sections[sectionIndex + 1]?.index ?? Infinity) <= hit.start) sectionIndex++
+    const shot = shots[shotIndex]
+    const section = sections[sectionIndex]
+    yield { hit, index: shot && shot.start > (section?.index ?? -1) ? shot.index : undefined, section }
+  }
+}
+
+/** A contextual reference can still describe identity. Only a cue in the
+ * current visual text can invalidate that shot's previously assigned picture. */
+export function withoutContradictedScriptVideoAssets<T extends CameraReferenceCard>(
+  card: T, body: string, scan: { mentions: readonly AssetMention[] },
+): T {
+  if (card.manuallyAdded || !scan.mentions.some(hit => hit.contradictsVisual)) return card
+  const headings = scriptVideoShotHeadings(body)
+  if (!headings.length) return card
+  const evidenceByShot = new Map<number, { contradicted: Set<string>; visible: Set<string> }>()
+  for (const { hit, index } of scriptVideoMaterialScopes(body, headings, scan.mentions)) {
+    if (index === undefined || !hit.contradictsVisual && hit.usage !== 'visual') continue
+    const evidence = evidenceByShot.get(index) ?? { contradicted: new Set<string>(), visible: new Set<string>() }
+    if (hit.contradictsVisual) evidence.contradicted.add(hit.id)
+    else if (!hit.literal) evidence.visible.add(hit.id)
+    evidenceByShot.set(index, evidence)
+  }
+  const confirmed = new Set([
+    ...(card.manualAssetIds ?? []),
+    ...(card.assetBindingRequirements ?? []).flatMap(item => item.confirmed && item.assetId ? [item.assetId] : []),
+  ])
+  const contradicted = new Set<string>()
+  const shots = card.shots.map((shot, index) => {
+    const evidence = evidenceByShot.get(index)
+    if (!evidence?.contradicted.size) return shot
+    const hidden = new Set([...evidence.contradicted].filter(id => !evidence.visible.has(id) && !confirmed.has(id)))
+    for (const id of hidden) contradicted.add(id)
+    if (!shot.visualAssetIds?.some(id => hidden.has(id))) return shot
+    return { ...shot, visualAssetIds: shot.visualAssetIds.filter(id => !hidden.has(id)) }
+  })
+  if (!contradicted.size) return card
+  const retained = new Set([
+    ...confirmed, ...(card.openingAssetIds ?? []),
+    ...shots.flatMap(shot => [...(shot.visualAssetIds ?? []), ...(shot.speakerAssetIds ?? [])]),
+    ...scan.mentions.filter(hit => !hit.literal).map(hit => hit.id),
+  ])
+  const assetIds = card.assetIds.filter(id => !contradicted.has(id) || retained.has(id))
+  if (assetIds.length === card.assetIds.length && shots.every((shot, index) => shot === card.shots[index])) return card
+  return { ...card, assetIds, shots }
+}
+
+export function scriptVideoMaterialIds<T extends CameraReferenceCard & { excludedAssetIds?: readonly string[] }>(
+  card: T,
   body: string,
   scan: { mentions: readonly AssetMention[]; contextAssetIds: readonly string[] },
 ) {
+  card = withoutContradictedScriptVideoAssets(card, body, scan)
   const shots = scriptVideoShotHeadings(body)
   const excluded = new Set(card.excludedAssetIds)
   const pictures = new Set([...(card.openingAssetIds ?? []), ...(card.manualAssetIds ?? [])])
   const speakers = new Set<string>()
   if (!shots.length) {
     return {
+      card,
       imageIds: [...new Set([...scriptVideoVisualAssetIds(scan, card.assetIds), ...(card.manualAssetIds ?? [])])].filter(id => !excluded.has(id)),
       speakerIds: scan.mentions.filter(hit => hit.usage === 'speaker').map(hit => hit.id),
     }
   }
-  const sections = [...body.matchAll(cardSection)]
   for (const { index } of shots) {
     const shot = card.shots[index]
     for (const id of shot?.visualAssetIds ?? []) pictures.add(id)
     if (shot?.dialogue?.trim() && !/^(?:无|无对白|无台词|沉默|静默)[。！!]?$/u.test(shot.dialogue.trim()))
       for (const id of shot.speakerAssetIds ?? []) speakers.add(id)
   }
-  let shotIndex = -1, sectionIndex = -1
-  for (const hit of scan.mentions) {
+  for (const { hit, index, section } of scriptVideoMaterialScopes(body, shots, scan.mentions)) {
     if (hit.usage !== 'visual' && hit.usage !== 'speaker') continue
-    while ((shots[shotIndex + 1]?.start ?? Infinity) <= hit.start) shotIndex++
-    while ((sections[sectionIndex + 1]?.index ?? Infinity) <= hit.start) sectionIndex++
-    const shot = shots[shotIndex]
-    const section = sections[sectionIndex]
-    const inShot = shot && shot.start > (section?.index ?? -1)
-    if (inShot) {
+    if (index !== undefined) {
       if (hit.usage === 'speaker') speakers.add(hit.id)
       else pictures.add(hit.id)
     } else if (hit.usage === 'visual' && (section?.[2] || section?.[1] && (hit.explicit || !card.openingAssetIds) ||
@@ -898,6 +1019,7 @@ export function scriptVideoMaterialIds(
     }
   }
   return {
+    card,
     imageIds: [...pictures].filter(id => !excluded.has(id)),
     speakerIds: [...speakers].filter(id => !excluded.has(id)),
   }

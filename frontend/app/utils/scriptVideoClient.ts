@@ -1,11 +1,36 @@
-import type { PreviewCard } from './scriptVideoPreview'
+import type { PreviewAsset, PreviewCard } from './scriptVideoPreview'
 import type { ScriptVideoStoryboardMode } from '../../../backend/src/services/script-video-storyboard-mode'
+
+type FinalPromptMedia = { name: string; url: string }
+export type FinalPromptReference = FinalPromptMedia & { index: number; tag?: string; key?: string }
+export type FinalPromptImage = FinalPromptReference & { category?: 'continuation' | 'style' }
+export type FinalPromptDelivery = {
+  prompt: string
+  style?: { name: string; text: string; bodyStart: number }
+  images: FinalPromptImage[]
+  audios: FinalPromptReference[]
+  firstFrame?: FinalPromptMedia
+  missingVoices: string[]
+  warnings?: string[]
+  source: 'preview' | 'submitted' | 'draft'
+  pending?: string
+}
+
+export function finalPromptImageKind(image: FinalPromptImage, assets: readonly PreviewAsset[]) {
+  if (image.category) return
+  const key = image.key
+  const source = image.url.replace(/^\//u, '')
+  const asset = key ? assets.find(item => key === 'image:' + item.id)
+    : source ? assets.find(item => item.name === image.name && item.image.replace(/^\//u, '') === source) : undefined
+  if (asset?.kind !== 'audio') return asset?.kind
+}
 
 export class ScriptVideoRequestError extends Error {
   constructor(
     message: string,
     public status: number,
     public code?: string,
+    public issues?: { code: string; path: string; message: string }[],
   ) {
     super(message)
   }
@@ -146,10 +171,6 @@ export function scriptVideoSession(): string | Promise<string> | undefined {
   return state.pending
 }
 
-export function canReconnectScriptVideoSession() {
-  return typeof window !== 'undefined' && !!browserSessions.get(window)?.active?.release
-}
-
 export async function scriptVideoRequest<T = any>(
   path: string,
   method = 'GET',
@@ -177,11 +198,12 @@ export async function scriptVideoRequest<T = any>(
       json.message || '请求失败',
       response.status,
       json.errorCode || json.data?.code,
+      Array.isArray(json.issues) ? json.issues : undefined,
     )
   return json.data ?? json
 }
 export type ScriptVideoJobProgress = {
-  phase: 'generating' | 'validating' | 'repairing'
+  phase: 'extracting' | 'planning' | 'generating' | 'validating' | 'repairing'
   completed: number
   total: number
   currentCardId?: string
@@ -197,6 +219,7 @@ export type ScriptVideoClientJob = {
   updatedAt?: string
   status: 'queued' | 'running' | 'completed' | 'failed' | 'canceled'
   progress?: ScriptVideoJobProgress
+  resumable?: boolean
   result?: any
   error?: string
   code?: string

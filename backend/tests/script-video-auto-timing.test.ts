@@ -204,6 +204,45 @@ test('one-card batches keep the model timing plan and pass the accepted shot and
   assert.equal(completedCounts.at(-1), 3)
 })
 
+test('a legacy timing checkpoint retains durations and only sends dialogue anchors grounded in the numbered script', async () => {
+  const lines = ['我把信带过来了。', '看看门口。看看门口。', '晚上读这封信。', '收到。']
+  const original = anchoredInput(lines, [30, 30, 30, 6])
+  original.outline[1].dialogueThrough = { line: 2, endCue: '看看门口。' }
+  original.outline[2].dialogueThrough = { line: 3, endCue: '收到。' }
+  const timingPlan = {
+    durations: [30, 30, 30, 7],
+    reason: '最后留出一秒停顿。',
+    dialogueThrough: [{ line: 1 }, { line: 9 }, { line: 3 }, { line: 2 }],
+  }
+  const requests: Array<{
+    confirmedOutline: ScriptVideoCard[]
+    currentOutline: ScriptVideoCard[]
+    targetCardIds: string[]
+    sourceSpokenLines: Array<{ line: number; text: string }>
+    timing: { currentPlan: typeof timingPlan; lockedSegmentCount: number; nextSpokenLines?: Array<{ text: string }>; correction?: string }
+  }> = []
+  const result = await generateScriptVideoCards(original, async request => {
+    const data = JSON.parse(request.message)
+    requests.push(data)
+    const index = data.timing.lockedSegmentCount
+    return {
+      ...(index === 0 && { production }),
+      cards: [draft(data.targetCardIds[0], timingPlan.durations[index], lines[index])],
+    }
+  }, { batchSize: 1, checkpoint: { cards: [], timingPlan } })
+
+  const first = requests[0]
+  assert.deepEqual(first.sourceSpokenLines.map(({ line, text }) => [line, text]), [[1, lines[0]], [2, lines[1]], [3, lines[2]], [4, lines[3]]])
+  assert.deepEqual(first.confirmedOutline.map(card => card.dialogueThrough), [{ line: 1 }, undefined, undefined, { line: 4 }])
+  assert.deepEqual(first.currentOutline.map(card => card.dialogueThrough), [{ line: 1 }, undefined, { line: 3 }, undefined])
+  assert.deepEqual(first.timing.currentPlan, { durations: [30, 30, 30, 7], reason: timingPlan.reason })
+  assert.match(first.timing.correction ?? '', /按 sourceSpokenLines 自动补排/u)
+  assert.equal(requests[2].timing.nextSpokenLines?.[0]?.text, lines[2])
+  assert.deepEqual(requests.flatMap(request => request.targetCardIds), ['mail-1', 'mail-2', 'mail-3', 'mail-4'])
+  assert.deepEqual(result.cards.map(card => card.duration), timingPlan.durations)
+  assert.equal(result.attempts, 4)
+})
+
 test('HTTP 524 during batched generation saves the accepted prefix and resumes with its next original line', async () => {
   const lines = ['我把信带过来了。', '请把它收好。', '今晚再读。']
   const original = anchoredInput(lines, [30, 30, 6])
@@ -218,7 +257,7 @@ test('HTTP 524 during batched generation saves the accepted prefix and resumes w
   }, {
     batchSize: 1,
     onProgress: (_, checkpoint) => { saved = structuredClone(checkpoint) },
-  }), { code: 'MODEL_TIMEOUT', message: '第2段分镜的文字模型服务返回 HTTP 524（网关等待上游响应超时）。' })
+  }), { code: 'MODEL_TIMEOUT', message: /第2段分镜的文字模型服务返回 HTTP 524.*本站没有收到本次生成内容.*再试会发起新请求/u })
   assert.deepEqual(requested, [['mail-1'], ['mail-2']])
   assert.deepEqual(saved?.cards.map(card => card.id), ['mail-1'])
   assert.equal(saved?.repairAttempts, 0)

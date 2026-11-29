@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
+import { z } from 'zod'
 import type { DramaChapter, DownmarketDrama, DramaCommand, DramaModelSelection } from '../src/services/downmarket-drama-types.js'
 import { DRAMA_REFERENCE_UPLOAD_BYTES } from '../src/services/downmarket-drama-types.js'
 import { analyzeDramaReference, dramaReferenceBudgets } from '../src/services/downmarket-drama-reference.js'
@@ -19,6 +20,7 @@ test('逐章写作、修订确认、单图资产和幂等制作交接', async t 
   const store = new ScriptVideoStore(join(dir, 'video'))
   t.after(async () => {
     await store.close()
+    db.$client.close()
     if (oldPath === undefined) delete process.env.SQLITE_PATH
     else process.env.SQLITE_PATH = oldPath
     await rm(dir, { recursive: true, force: true })
@@ -49,11 +51,12 @@ test('逐章写作、修订确认、单图资产和幂等制作交接', async t 
     }).run()
   }
   const app = createDownmarketDramaRoutes(store, {
-    createTextRunner: async selection => async ({ instructions, message, signal }) => {
+    createTextRunner: async selection => async ({ instructions, message, schema, signal }) => {
       lastTextModel = selection
       const data = JSON.parse(message)
       if (holding) await delay(10_000, null, { signal })
       if (instructions.includes('同一对标文的连续片段')) {
+        assert.deepEqual(z.toJSONSchema(schema).required, ['notes'])
         analyzedSlices.push(data.reference)
         return JSON.stringify({ notes: '分段笔记 ' + data.number })
       }
@@ -63,8 +66,14 @@ test('逐章写作、修订确认、单图资产和幂等制作交接', async t 
         })),
       })
       if (instructions.includes('建立故事规则')) return JSON.stringify({ world: outline.world, characters: outline.characters })
-      if (instructions.includes('章大纲，规划约')) return JSON.stringify(outline)
+      if (instructions.includes('章大纲，规划约')) {
+        const chapters = z.toJSONSchema(schema).properties?.chapters
+        assert.equal(chapters?.minItems, 2)
+        assert.equal(chapters?.maxItems, 2)
+        return JSON.stringify(outline)
+      }
       if (instructions.includes('沿用前文人物现状')) {
+        assert.deepEqual(z.toJSONSchema(schema).required, ['title', 'text', 'summary', 'continuity', 'dialogueNotes'])
         writes++
         if (data.chapter === 2) {
           assert.equal(data.previous[0].continuity, '账本留在方桌上。')
@@ -123,8 +132,8 @@ test('逐章写作、修订确认、单图资产和幂等制作交接', async t 
   const catalog = (await (await app.request('/models')).json()).data
   assert.deepEqual(catalog, [
     { kind: 'text', configId: 21, model: 'same-writer', configName: '文字服务一' },
-    { kind: 'text', configId: 22, model: 'same-writer', configName: '文字服务二' },
     { kind: 'image', configId: 23, model: 'image-first', configName: '生图服务' },
+    { kind: 'text', configId: 22, model: 'same-writer', configName: '文字服务二' },
     { kind: 'image', configId: 23, model: 'image-picked', configName: '生图服务' },
   ])
   const projectPath = '/' + state.id

@@ -7,10 +7,14 @@ import { hasScriptVideoInnerOs } from './script-video-inner-os.js'
 import { projectScriptVideoSpokenText, scriptVideoSpokenText, withoutScriptVideoPauseCues } from './script-video-spoken-text.js'
 import { parseScriptVideoPromptDialogue } from './script-video-prompt-dialogue.js'
 import { getScriptVideoSceneContinuityIssues } from './script-video-scene-continuity.js'
+import { getScriptVideoSourceCoverageIssues } from './script-video-source-coverage.js'
+import { scriptVideoCharacterBase } from './script-video-asset-identity.js'
 import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem } from './script-video-mentions.js'
-import type { ScriptVideoAssetBindingRequirement, ScriptVideoAssetOccurrence } from './script-video-asset-scenes.js'
+import { scriptVideoAssetSourceScenes, type ScriptVideoAssetBindingRequirement, type ScriptVideoAssetOccurrence } from './script-video-asset-scenes.js'
 import type { ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
+import type { ScriptVideoFinalPromptEdit } from './script-video-final-prompt-edit.js'
 import type { ScriptVideoStoryboardMode } from './script-video-storyboard-mode.js'
+import type { ScriptVideoAssetOverride, ScriptVideoAssetPlan } from './script-video-asset-plan.js'
 
 export type ScriptVideoVoiceAudio = {
   url: string
@@ -30,6 +34,7 @@ export type ScriptVideoAssetImageFields = {
   imageStatus?: typeof scriptVideoAssetImageStatuses[number]
   imageError?: string
   imageTaskId?: number
+  imageBatchId?: string
 }
 export type ScriptVideoAssetExtractionFields = {
   assetIdentity?: string
@@ -42,8 +47,11 @@ export type ScriptVideoAsset = ScriptVideoAssetExtractionFields & {
   id: string
   name: string
   kind: string
+  subjectId?: string
+  versionLabel?: string
   sourcePath?: string
   originalName?: string
+  requiresPromptMention?: true
   image?: string
   voiceAudio?: ScriptVideoVoiceAudio
   voiceMode?: ScriptVideoVoiceMode
@@ -53,6 +61,7 @@ export type ScriptVideoInput = {
   episodeNumber?: number
   script: string
   assets: ScriptVideoAsset[]
+  episodeAssetIds?: readonly string[]
   signal?: AbortSignal
   configId?: number
   model?: string
@@ -125,7 +134,10 @@ export type ScriptVideoCard = z.infer<typeof outlineFields> &
   Partial<z.infer<typeof formalContext>> & {
     excludedAssetIds?: string[]
     manualAssetIds?: string[]
+    manualReferenceAssetIds?: string[]
     assetBindingRequirements?: ScriptVideoAssetBindingRequirement[]
+    assetOverrides?: ScriptVideoAssetOverride[]
+    assetPlan?: ScriptVideoAssetPlan['cards'][number]
     manuallyAdded?: true
     referenceFrameSettings?: ScriptVideoReferenceSettings
     promptNeedsSync?: boolean
@@ -133,10 +145,11 @@ export type ScriptVideoCard = z.infer<typeof outlineFields> &
     id: string
     shots: ScriptVideoShot[]
     prompt: string
+    finalPromptEdit?: ScriptVideoFinalPromptEdit
     status: 'draft' | 'queued' | 'generating' | 'ready'
     version: number
   }
-export type ScriptVideoIssue = { code: string; message: string }
+export type ScriptVideoIssue = { code: string; message: string; cardId?: string }
 export class ScriptVideoAIError extends Error {
   constructor(
     public code: string,
@@ -253,8 +266,9 @@ function attributedSpeech(
   const utterance: Utterance = { speaker, text }
   if (!withVoice) return utterance
   const suffix = name.slice(speaker.length)
-  if (hasScriptVideoInnerOs(cue) || hasScriptVideoInnerOs(suffix)) utterance.voiceMode = '心声'
-  else if (/[（(【\[]\s*(?:OV|VO|V\.O\.|画外音)\s*[）)】\]]/iu.test(cue) || /画外/u.test(suffix))
+  const voiceSlot = /[｜|][ \t]*(OS|画外对白)[（(]\d+\/\d+[）)][ \t]*[｜|]/iu.exec(cue)?.[1]
+  if (voiceSlot?.toUpperCase() === 'OS' || hasScriptVideoInnerOs(cue) || hasScriptVideoInnerOs(suffix)) utterance.voiceMode = '心声'
+  else if (voiceSlot === '画外对白' || /[（(【\[]\s*(?:OV|VO|V\.O\.|画外音)\s*[）)】\]]/iu.test(cue) || /画外/u.test(suffix))
     utterance.voiceMode = '画外音'
   return utterance
 }
@@ -374,8 +388,10 @@ function linesOfSpeech(
   const utterance = (name: string, text: string, cue: string) =>
     attributedSpeech(name, text, cue, declared, withVoice)
   const lines: Utterance[] = []
-  for (const line of text.split(/\r\n|[\r\n]/)) {
-    if (isScriptVideoEstimateLine(line)) continue
+  const sceneStarts = new Set(scriptVideoAssetSourceScenes(text).map(scene => scene.start))
+  for (const match of text.matchAll(/^[^\r\n]+/gmu)) {
+    const [line] = match
+    if (sceneStarts.has(match.index) || isScriptVideoEstimateLine(line)) continue
     const trimmed = line
       .trim()
       .replace(/\*\*/g, '')
@@ -452,6 +468,7 @@ function checkDialogue(
   script: string,
   cards: ScriptVideoCard[],
   scope: 'episode' | 'card' | 'prefix',
+  assets: ScriptVideoAsset[],
   production?: ScriptVideoProduction,
 ) {
   const wholeEpisode = scope !== 'card'
@@ -462,6 +479,22 @@ function checkDialogue(
   // script and the production cast table; this never chooses an asset binding.
   const baseName = (s: string) => s.split('_')[0].trim()
   const originalSpeakers = new Set(source.map((line) => line.speaker))
+  const speakerKey = (name: string) => name.normalize('NFKC').trim()
+  const assetSpeakerNames = new Set<string>()
+  const speakerSubjects = new Map<string, Set<string>>()
+  for (const asset of assets) {
+    if (asset.kind !== 'character') continue
+    const subject = asset.subjectId ? 'subject:' + asset.subjectId : 'asset:' + asset.id
+    const display = speakerKey(asset.name)
+    if (asset.subjectId || asset.assetIdentity) assetSpeakerNames.add(display)
+    for (const label of [asset.name, scriptVideoCharacterBase(asset), ...(asset.aliases ?? [])]) {
+      const name = speakerKey(label)
+      if (!name) continue
+      const subjects = speakerSubjects.get(name) ?? new Set<string>()
+      subjects.add(subject)
+      speakerSubjects.set(name, subjects)
+    }
+  }
   const castNames = (production?.characters || []).map((role) =>
     role.name
       .split(/\s+[／/]\s+|[（(）)]/u)
@@ -471,6 +504,15 @@ function checkDialogue(
   const sameSpeaker = (spoken: string, original: string) => {
     if (spoken === original || baseName(original) === spoken) return true
     if (!spoken || originalSpeakers.has(spoken)) return false
+    // Stored prompts can replace a speaker label with the display name of a
+    // bound character asset. Only a unique shared subject proves equivalence.
+    const spokenKey = speakerKey(spoken)
+    const originalSubjects = speakerSubjects.get(speakerKey(original))
+    if (assetSpeakerNames.has(spokenKey) && originalSubjects) {
+      const spokenSubjects = speakerSubjects.get(spokenKey)!
+      return spokenSubjects.size === 1 && originalSubjects.size === 1 &&
+        originalSubjects.has([...spokenSubjects][0])
+    }
     if (
       script.includes(spoken) &&
       castNames.some(
@@ -819,15 +861,20 @@ function assetReferenceWarnings(input: Parameters<typeof assertScriptVideoCards>
     issues.push({ code: 'ASSET_CATALOG_DUPLICATE', message: '项目资产 ID 重复，无法唯一定位素材。' })
   const assetById = new Map(assets.map(asset => [asset.id, asset]))
   for (const card of cards) {
-    issues.push(...checkAssetIds(card.assetIds, assets))
-    if (card.excludedAssetIds) issues.push(...checkAssetIds(card.excludedAssetIds, assets))
+    const forCard = ({ code, message }: ScriptVideoIssue) => ({ code, message, cardId: card.id })
+    if (card.assetPlan) {
+      issues.push(...card.assetPlan.issues.map(forCard))
+      continue
+    }
+    issues.push(...checkAssetIds(card.assetIds, assets).map(forCard))
+    if (card.excludedAssetIds) issues.push(...checkAssetIds(card.excludedAssetIds, assets).map(forCard))
     const references = [card.openingAssetIds, ...card.shots.flatMap(shot => [shot.visualAssetIds, shot.speakerAssetIds])]
     for (const ids of references) {
       if (ids && new Set(ids).size !== ids.length)
-        issues.push({ code: 'ASSET_DUPLICATE', message: card.title + '的素材引用 ID 重复。' })
+        issues.push({ code: 'ASSET_DUPLICATE', cardId: card.id, message: card.title + '的素材引用 ID 重复。' })
     }
     const bound = new Set(card.assetIds)
-    issues.push(...declaredReferenceIssues(card, assetById, bound))
+    issues.push(...declaredReferenceIssues(card, assetById, bound).map(forCard))
     // Strip system style text and recaps before resolving deliberate @asset references.
     // The shared resolver limits bare mentions to active shot references.
     const prompt = omitScriptVideoRecapQuotes(
@@ -840,12 +887,13 @@ function assetReferenceWarnings(input: Parameters<typeof assertScriptVideoCards>
     for (const problem of annotated.problems) {
       issues.push({
         code: problem.type === 'unknown' ? 'ASSET_MENTION_UNKNOWN' : 'ASSET_AMBIGUOUS',
+        cardId: card.id,
         message: card.title + ' ' + describeScriptVideoReferenceProblem(prompt, problem),
       })
     }
     for (const mention of annotated.mentions) {
       if (mention.explicit && mention.usage !== 'context' && !bound.has(mention.id))
-        issues.push({ code: 'ASSET_UNBOUND', message: card.title + '尚未绑定 @' + mention.name })
+        issues.push({ code: 'ASSET_UNBOUND', cardId: card.id, message: card.title + '尚未绑定 @' + mention.name })
     }
   }
   return issues
@@ -853,7 +901,7 @@ function assetReferenceWarnings(input: Parameters<typeof assertScriptVideoCards>
 
 /** Advisory content findings never reject a draft or spend automatic repair attempts. */
 export function getScriptVideoContentWarnings(
-  input: Parameters<typeof assertScriptVideoCards>[0],
+  input: Parameters<typeof assertScriptVideoCards>[0] & { episodeNumber?: number },
 ): ScriptVideoIssue[] {
   const cards = input.cards.map(card => ({
     ...card,
@@ -866,16 +914,17 @@ export function getScriptVideoContentWarnings(
   for (const card of cards) {
     for (const target of card.prompt.matchAll(/(?:全段|本段总时长|总时长)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(?:秒|s\b)/giu)) {
       if (Number(target[1]) !== card.duration)
-        timing.push({ code: 'PROMPT_DURATION', message: card.title + '的提示词文案时长与卡片不同，可在分镜中核对。' })
+        timing.push({ code: 'PROMPT_DURATION', cardId: card.id, message: card.title + '的提示词文案时长与卡片不同，可在分镜中核对。' })
     }
     if (hasInvalidScriptVideoTimeline(card.prompt, card.duration))
-      timing.push({ code: 'PROMPT_TIMELINE', message: card.title + '的提示词时码可能存在空档、重叠或越界，可在分镜中核对。' })
+      timing.push({ code: 'PROMPT_TIMELINE', cardId: card.id, message: card.title + '的提示词时码可能存在空档、重叠或越界，可在分镜中核对。' })
   }
   return [
     ...assetReferenceWarnings(input),
     ...timing,
     ...getScriptVideoSceneContinuityIssues(input.script, cards, input.assets),
-    ...checkDialogue(input.script, cards, input.scope ?? 'episode', input.production).issues,
+    ...getScriptVideoSourceCoverageIssues(input),
+    ...checkDialogue(input.script, cards, input.scope ?? 'episode', input.assets, input.production).issues,
   ]
 }
 

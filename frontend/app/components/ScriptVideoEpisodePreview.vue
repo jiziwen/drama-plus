@@ -165,7 +165,7 @@ defineExpose({ open })
   color: var(--text-0);
   background: var(--surface-raised);
   border: 1px solid var(--border-strong);
-  border-radius: 16px;
+  border-radius: var(--vp-corner-radius, 7px);
   box-shadow: var(--shadow-elevated);
 }
 .sample-dialog::backdrop {
@@ -207,7 +207,7 @@ defineExpose({ open })
   aspect-ratio: 16 / 9;
   max-height: 59dvh;
   background: #050a0e;
-  border-radius: 10px;
+  border-radius: var(--vp-corner-radius, 7px);
   object-fit: contain;
 }
 .sample-player-footer {
@@ -254,7 +254,7 @@ defineExpose({ open })
   color: var(--text-1);
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--vp-corner-radius, 7px);
   cursor: pointer;
 }
 .sample-clip:focus-visible,

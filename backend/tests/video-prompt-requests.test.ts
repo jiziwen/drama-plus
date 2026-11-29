@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import ts from 'typescript'
 import { buildAgentRequestContext } from '../src/agents/context.js'
+import { generateStructuredAgent } from '../src/services/structured-agent.js'
 
 // Execute the real batch service with in-memory collaborators; no app DB, model call or network is used.
 const source = readFileSync(new URL('../src/services/video-prompts.ts', import.meta.url), 'utf8')
@@ -18,17 +19,21 @@ test('batch prompt generation keeps each shot duration, honors its model label a
   const requests: any[] = []
   let rejectShot: number | undefined
   const schema = {
-    storyboards: { table: 'storyboards', id: 'id', episodeId: 'episodeId', storyboardNumber: 'storyboardNumber' },
+    storyboards: { table: 'storyboards', id: 'id', episodeId: 'episodeId', storyboardNumber: 'storyboardNumber', deletedAt: 'deletedAt' },
     episodes: { table: 'episodes', id: 'id' }, aiServiceConfigs: { table: 'configs', id: 'id' },
   }
   const rows: Record<string, any[]> = { storyboards: shots, episodes: [{ id: 7, videoConfigId: 8 }], configs }
   const context: any = {
-    schema, eq: (field: string, value: any) => ({ field, value }),
+    schema, eq: (field: string, value: any) => (row: any) => row[field] === value,
+    isNull: (field: string) => (row: any) => row[field] == null,
+    and: (...conditions: ((row: any) => boolean)[]) => (row: any) => conditions.every(matches => matches(row)),
+    getConfigById: async (id: number) => ({ id, model: 'episode-video', provider: 'cloud' }),
     db: { select: () => ({ from: (table: any) => {
       let result = rows[table.table]
       const query = {
-        where: (condition: any) => { result = result.filter(row => row[condition.field] === condition.value); return query },
+        where: (condition: (row: any) => boolean) => { result = result.filter(condition); return query },
         orderBy: () => query,
+        get: () => result[0],
         then: (resolve: any, reject: any) => Promise.resolve(result).then(resolve, reject),
       }
       return query
@@ -40,8 +45,9 @@ test('batch prompt generation keeps each shot duration, honors its model label a
         throw new Error('upstream unavailable')
       }
       shots.find(shot => shot.id === id)!.videoPrompt = 'generated'
+      return { object: { answer: '已保存' }, finishReason: 'stop' }
     } }) },
-    buildAgentRequestContext,
+    buildAgentRequestContext, generateStructuredAgent,
     logTaskError() {}, logTaskProgress() {}, logTaskStart() {}, logTaskSuccess() {},
   }
   runInNewContext(script, context)
@@ -54,7 +60,7 @@ test('batch prompt generation keeps each shot duration, honors its model label a
   assert.deepEqual(shots.map(shot => shot.duration), [4, 7.5])
   assert.equal(requests.length, 2)
   assert.match(requests[0].messages[0].content, /视频模型:wf-minimax-h3 · local \(comfyui\)/)
-  assert.match(requests[1].messages[0].content, /视频模型:episode default \(cloud\)/)
+  assert.match(requests[1].messages[0].content, /视频模型:episode-video · episode default \(cloud\)/)
   for (const request of requests) {
     assert.equal(request.options.requestContext.get('modelOverride'), 'writer')
     assert.equal(request.options.requestContext.get('textConfigId'), 3)

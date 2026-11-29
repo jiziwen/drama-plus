@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync } from 'nod
 import { join } from 'node:path'
 import Database from 'better-sqlite3'
 import { tmpdir } from 'node:os'
-import { OUTLINE_DURATION_POLICY, ScriptVideoStore, ScriptVideoStoreError } from '../src/services/script-video-store'
+import { OUTLINE_DURATION_POLICY, refreshScriptVideoAssetPlan, ScriptVideoStore, ScriptVideoStoreError } from '../src/services/script-video-store'
 import { getScriptVideoStylePreset, scriptVideoPromptStylePrefix, SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT } from '../src/services/script-video-style'
 import { getCurrentScriptVideoStylePreset } from '../src/services/script-video-style-source'
 import { diffScriptVideoChanges } from '../src/services/script-video-sync'
@@ -171,7 +171,7 @@ test('逐集保存手动状态，未出片仍可标记完成并恢复自动判�
   assert.equal((await store.summary(project.id)).episodes[0].progress, '已完成')
 
   await assert.rejects(setProgress('其他文字', 3), /分集状态无效/)
-  assert.equal((await setProgress('制作中-大纲', 3)).project.episodes[0].progress, '制作中-大纲')
+  assert.equal((await setProgress('制作中-分镜', 3)).project.episodes[0].progress, '制作中-分镜')
   const automatic = await setProgress(null, 4)
   assert.equal(automatic.episodes[0].progressOverride, null)
   assert.equal(automatic.project.episodes[0].progress, '制作中-视频制作')
@@ -675,14 +675,12 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
     const video = new Promise(resolve => { finishVideo = resolve })
     let revisionSource = '', revisionProduction: any, revisionStyle: any, outlineStyle: any, outlineNotes: string | undefined, recovered = 0
     let videoState: any = { taskId: 123, status: 'failed', stage: 'delivery_failed', code: 'DELIVERY_FAILED', error: '保存失败' }
-    let reviewCalls = 0
+    const plannedCards = structuredClone(project.episodes[0].cards)
     const dependencies: any = {
       generateScriptVideoOutline: (input: any) => { outlineCalls++; outlineStyle = input.stylePreset; outlineNotes = input.characterAppearanceNotes; return outline },
-      generateScriptVideoCards: async ({ outline }: any) => ({ cards: outline.map((card: any) => ({ ...card, prompt: 'AI更新后的提示词' })), production: newProduction, skillReads: [], attempts: 1 }),
-      reviewScriptVideoEpisode: async ({ cards, script }: any) => {
-        assert.equal(script, '甲推开门。')
-        reviewCalls++
-        return { passed: false, issues: [{ cardId: cards[0].id, message: '请核对开门方向' }], continuityReview: '开门方向存在歧义' }
+      generateScriptVideoCards: async (input: any) => {
+        assert.equal(input.outline, undefined)
+        return { cards: plannedCards.map((card: any) => ({ ...card, prompt: 'AI更新后的提示词' })), production: newProduction, skillReads: [], attempts: 1 }
       },
       reviseScriptVideoCard: async ({ card, production, stylePreset }: any) => { revisionSource = card.prompt; revisionProduction = production; revisionStyle = stylePreset; return { card: { ...card, prompt: '候选' }, summary: '调整', skillReads: [], attempts: 1 } },
       assertScriptVideoFormal: ({ production }: any) => { if (!production) throw new Error('missing production') },
@@ -806,16 +804,6 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
     assert.equal(afterStoryboard.episodes[0].cards[0].promptNeedsSync, false)
     assert.ok(afterStoryboard.episodes[0].cards[0].prompt.endsWith('AI更新后的提示词'))
     assert.equal(afterStoryboard.episodes[0].script, '用户已更新剧本')
-    assert.equal(reviewCalls, 0)
-    const manualReview = await post(`${root}/review`, {})
-    assert.equal(manualReview.status, 201)
-    const reviewId = ((await manualReview.json()) as any).data.id
-    let reviewJob = await store.getJob(project.id, reviewId)
-    for (let i = 0; i < 100 && !['completed', 'failed'].includes(reviewJob.status); i++) { await new Promise(resolve => setTimeout(resolve, 10)); reviewJob = await store.getJob(project.id, reviewId) }
-    assert.equal(reviewCalls, 1)
-    assert.equal(reviewJob.status, 'completed')
-    assert.deepEqual((reviewJob.result as any).issues, [{ cardId: 'card-1', message: '请核对开门方向', segmentNumber: 1 }])
-    assert.deepEqual(await store.get(project.id), afterStoryboard)
     // A stale-shaped client snapshot cannot clear server-owned history or tasks.
     const clientSnapshot = structuredClone(afterStoryboard)
     clientSnapshot.episodes[0].generationsHistory = []
@@ -842,17 +830,6 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
     assert.equal(afterOutline.episodes[0].production, undefined)
     assert.equal(afterOutline.episodes[0].cards[0].id, 'fake')
     assert.equal(afterOutline.episodes[0].outlineDurationPolicy, '30-except-tail-v1')
-    assert.equal((await post(`${root}/review`, {})).status, 422)
-    assert.equal(reviewCalls, 1)
-    await store.mutate(project.id, record => {
-      const ep = record.project.episodes[0]
-      ep.outlineConfirmed = true
-      ep.cards = [{id:'out-of-range',duration:31},{id:'tail',duration:5}]
-      return { result:null, documentChanged:true }
-    })
-    const rejectedStoryboard = await post(`${root}/storyboard`, {})
-    assert.equal(rejectedStoryboard.status, 422)
-    assert.equal(((await rejectedStoryboard.json()) as any).errorCode, 'OUTLINE_DURATION')
     await store.mutate(project.id, record => {
       record.project.episodes[0].cards = structuredClone(afterOutline.episodes[0].cards)
       record.project.episodes[0].outlineConfirmed = false
@@ -906,7 +883,8 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
     const attempts: Array<{model:string;resumed:number;autoSelectCharacterBases?:string[]}> = []
     const checkpointProduction = { coreRhythm:'连续', characters:[] }
     const partialApp = createScriptVideoRoutes(store, { ...dependencies,
-      generateScriptVideoCards: async ({outline, model, autoSelectCharacterBases}:any, _runner:any, options:any) => {
+      generateScriptVideoCards: async ({model, autoSelectCharacterBases}:any, _runner:any, options:any) => {
+        const outline = partial.episodes[0].cards
         attempts.push({model,resumed:options.checkpoint?.cards.length || 0,autoSelectCharacterBases})
         const firstCard = {...outline[0],shots:[{duration:30}],prompt:'已验证第一段'}
         await options.onProgress({phase:'generating',completed:1,total:2,currentCardId:'segment-b'}, {production:checkpointProduction,cards:[firstCard]})
@@ -1043,7 +1021,7 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
       generateScriptVideoCards: async (input, _runner, options) => {
         received.push(input.systemPrompt!)
         if (input.systemPrompt === oldDefault) {
-          await options!.onProgress!({phase:'generating', completed:0, total:input.outline.length, repairAttempts:0}, {
+          await options!.onProgress!({phase:'generating', completed:0, total:plannedCards.length, repairAttempts:0}, {
             cards: [], attempts:1, repairAttempts:0, partialRaw:{cards:[]},
           })
           throw Object.assign(new Error('请确认时长处理方式'), {name:'ScriptVideoAIError', code:'USER_INPUT_REQUIRED'})
@@ -1100,9 +1078,9 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
 
     const legacy302App = createScriptVideoRoutes(restarted, { ...dependencies,
       generateScriptVideoCards: async (input, _runner, options) => {
-        const cards = input.systemPrompt === '旧任务已收到分镜' ? input.outline.slice(0, 1) : []
+        const cards = input.systemPrompt === '旧任务已收到分镜' ? plannedCards.slice(0, 1) : []
         await options!.onProgress!({
-          phase: 'generating', completed: cards.length, total: input.outline.length,
+          phase: 'generating', completed: cards.length, total: plannedCards.length,
         }, { cards: [], attempts: 1, partialRaw: { cards } })
         throw Object.assign(new Error('整集分镜超时'), { name: 'ScriptVideoAIError', code: 'MODEL_TIMEOUT' })
       },
@@ -1233,11 +1211,18 @@ test('custom styles are isolated by project and update the selected project styl
   assert.deepEqual(added.episodes[0].production.stylePreset, first)
   assert.equal(added.episodes[0].cards[0].prompt, first.prefix + '\n\n' + body)
   assert.equal((await store.get(other.id)).settings.customStylePresets, undefined)
+  const manualHead = '分镜光线与影调：\n镜头1「客栈」：清晨。\n\n'
+  const manualBody = '\n\n镜头01（0–3秒）\n画面与动作：手改的推门动作。'
+  await store.applyChanges(project.id, { clientId: randomUUID(), sequence: 1, changes: [
+    { target: 'card', episodeId: episode.id, id: 'card',
+      fields: { finalPromptEdit: { text: manualHead + first.prefix + manualBody, references: [] } } },
+  ] })
 
   const edited = { ...first, name: '淡墨', prefix: '淡墨纸本，留白。' }
   await save(2, { [field(first)]: edited, 'settings.stylePreset': edited })
   const active = await store.get(project.id)
   assert.equal(active.episodes[0].cards[0].prompt, edited.prefix + '\n\n' + body)
+  assert.equal(active.episodes[0].cards[0].finalPromptEdit?.text, manualHead + edited.prefix + manualBody)
   await assert.rejects(save(3, {}, [field(first)]), { code: 'STYLE_PRESET_CHANGED', status: 409 })
   await assert.rejects(save(3, { [field(second)]: { ...first, prefix: '无效的条目标识' } }), /自定义风格无效/u)
   await assert.rejects(save(3, { [field(second)]: { ...second, prefix: '   ' } }), /自定义风格无效/u)
@@ -1256,6 +1241,7 @@ test('custom styles are isolated by project and update the selected project styl
     assert.deepEqual(saved.settings.customStylePresets, { [second.id]: second })
     assert.deepEqual(saved.settings.stylePreset, second)
     assert.equal(saved.episodes[0].cards[0].prompt, second.prefix + '\n\n' + body)
+    assert.equal(saved.episodes[0].cards[0].finalPromptEdit?.text, manualHead + second.prefix + manualBody)
     assert.ok(saved.episodes[0].cards[0].promptVersions.some((version: { prompt: string }) => version.prompt.startsWith(edited.prefix)))
   } finally {
     await reopened.close()
@@ -1510,8 +1496,8 @@ test('reading a saved SQLite draft restores visible @ assets missed on a sound l
     const { project: snapshot } = await store.episodeSnapshot(project.id, episode.id)
     const { buildScriptVideoDelivery } = await import('../src/services/script-video-delivery.js')
     const delivery = buildScriptVideoDelivery(snapshot.episodes[0].cards[0], snapshot.assets)
-    assert.deepEqual(delivery.images.map(asset => asset.id), ['bird', 'hall'])
-    assert.match(delivery.prompt, /@图片2京兆府-大堂/u)
+    assert.deepEqual(delivery.images.map(asset => asset.id), ['hall', 'bird'])
+    assert.match(delivery.prompt, /@图片1京兆府-大堂/u)
     assert.equal(db.prepare("SELECT json_extract(document,'$.cards[0].assetIds') FROM episodes WHERE project_id=?")
       .pluck().get(project.id), '["bird"]')
   } finally {
@@ -1638,6 +1624,32 @@ test('当前集旧稿读取与生成快照使用同一场景补齐，保留手�
   }
 }))
 
+test('旧草稿读取跳过镜头明确未拍到的自动素材，保留手选、历史和存储原文', async () => fixture(async (store, directory) => {
+  const project = await store.create('旧分镜道具参考')
+  project.assets = [{ id: 'sword', kind: 'prop', name: '佩剑', image: '/static/uploads/sword.png' }]
+  const [episode] = project.episodes
+  await store.update(project.id, project, project.revision)
+  const action = '停在门边，寻找佩剑未果。'
+  const prompt = `镜头 01（0–5秒）\n画面与动作：${action}`
+  const card = { id: 'draft', assetIds: ['sword'], prompt, duration: 5, version: 4, status: 'draft',
+    shots: [{ id: 'shot', duration: 5, camera: '中景', action, dialogue: '', visualAssetIds: ['sword'] }] }
+  const db = new Database(join(directory, 'workspace.sqlite3'))
+  try {
+    db.prepare("UPDATE episodes SET document=json_set(document,'$.cards',json(?)) WHERE project_id=?").run(JSON.stringify([
+      card, { ...card, id: 'manual', manualAssetIds: ['sword'] },
+      { ...card, id: 'rendered', status: 'ready', videoUrl: '/static/videos/kept.mp4' },
+    ]), project.id)
+    const disk = db.prepare('SELECT document FROM episodes WHERE project_id=?').pluck().get(project.id)
+    const read = (await store.episode(project.id, episode.id)).episode.cards
+    assert.deepEqual(read.map(card => card.shots[0].visualAssetIds), [[], ['sword'], ['sword']])
+    assert.deepEqual(read.map(card => card.assetIds), [[], ['sword'], ['sword']])
+    assert.equal(read[0].prompt, prompt)
+    assert.equal(db.prepare('SELECT document FROM episodes WHERE project_id=?').pluck().get(project.id), disk)
+  } finally {
+    db.close()
+  }
+}))
+
 test('保存旧长 OS 时只保留短 OS，原有音频与表演提示及对白不变', async () => fixture(async store => {
   const project = await store.create('短心声标注')
   const longOs = '（内心 OS，角色闭口，嘴唇不动，不对口型）'
@@ -1671,6 +1683,107 @@ test('手工编辑的简短内心 OS 标注在自动保存、后台读取和重�
   const reopened = new ScriptVideoStore(directory)
   try {
     assert.equal((await reopened.episode(project.id, episode.id)).episode.cards[0].prompt, prompt)
+  } finally { await reopened.close() }
+}))
+
+test('旧分镜保存和重开都保留机位行明确引用的上传图片与音频', async () => fixture(async (store, directory) => {
+  const project = await store.create('提示词上传引用')
+  const episode = project.episodes[0]
+  project.assets = [
+    { id: 'lead', name: '方闲', kind: 'character', image: '/static/uploads/lead.png' },
+    { id: 'picture', name: '现场参考_1', kind: 'prop', sourcePath: '现场参考_1.png', image: '/static/uploads/picture.png' },
+    { id: 'audio', name: '风声实录', kind: 'audio', image: '', requiresPromptMention: true,
+      voiceAudio: { name: '风声实录.wav', url: '/static/uploads/wind.wav' } },
+  ]
+  const prompt = '人物：方闲。\n镜头 01（0–3秒）\n景别／机位／运动：从@方闲身后拍，参考 @现场参考_1 和 @风声实录。'
+  episode.cards = [{ id: 'card', title: '固定镜头', duration: 3, summary: '', assetIds: ['lead', 'picture', 'audio'],
+    manualAssetIds: ['picture', 'audio'], shots: [{ id: 'shot', duration: 3, camera: '固定', action: '方闲起身。', dialogue: '无对白' }],
+    prompt, combat: false, status: 'draft', version: 1 }]
+  const saved = await store.update(project.id, project, project.revision)
+  const expected = '人物：@方闲。\n镜头 01（0–3秒）\n景别／机位／运动：从方闲身后拍，参考 @现场参考_1 和 @风声实录。'
+  assert.equal(saved.episodes[0].cards[0].prompt, expected)
+  const reopened = new ScriptVideoStore(directory)
+  try {
+    const restored = (await reopened.episode(project.id, episode.id)).episode
+    assert.equal(restored.cards[0].prompt, expected)
+    assert.deepEqual(restored.cards[0].manualAssetIds, ['picture', 'audio'])
+  } finally { await reopened.close() }
+}))
+
+test('正式分镜仅保存本卡新写的画面 @ 集外资产，删掉 @ 后清除引用', async () => fixture(async (store, directory) => {
+  const project = await store.create('分镜集外手动引用')
+  const episodeId = project.episodeId
+  const script = '场次：4-01\n方闲走进房内。\n场次：4-02\n方闲走到门外后回头。'
+  const previousPrompt = [
+    '镜头 01（0–3秒）',
+    '景别／机位／运动：中景固定。',
+    '画面与动作：@方闲 走进房内，旧案后有@玉屏风。',
+    '对白／音效：@方闲：“谁在外面？”',
+  ].join('\n')
+  const editedPrompt = previousPrompt
+    .replace('中景固定。', '绕着@云纹烛台推近。')
+    .replace('旧案后有@玉屏风。', '旧案后有@玉屏风，他抬手拿起@青铜令牌。')
+    .replace('谁在外面？', '别动@朱红画轴。')
+  const makeCard = (id: string, sceneId: string, action: string, prompt: string) => ({
+    id, title: id, duration: 3, summary: action, combat: false,
+    assetIds: ['lead'], sourceSceneIds: [sceneId], status: 'draft', version: 1, prompt,
+    shots: [{ id: id + '-shot', duration: 3, camera: '中景固定', action, dialogue: '无台词' }],
+  })
+  await store.mutate(project.id, record => {
+    record.project.assets = [
+      { id: 'lead', kind: 'character', name: '方闲', sourceEpisodes: [4], image: '/static/uploads/lead.png' },
+      ...[
+        ['foreign', '青铜令牌'], ['old-ai', '玉屏风'], ['camera', '云纹烛台'],
+        ['quoted', '朱红画轴'], ['ordinary', '黑釉茶盏'],
+      ].map(([id, name]) => ({ id, name, kind: 'prop', sourceEpisodes: [5], image: `/static/uploads/${id}.png` })),
+    ]
+    const episode = record.project.episodes.find(item => item.id === episodeId)
+    Object.assign(episode, {
+      number: 4, script, confirmedScript: script, confirmed: true, outlineConfirmed: true,
+      stage: 'production', storyboardMode: 'original',
+      cards: [
+        makeCard('first', '4-01', '方闲走进房内。', previousPrompt),
+        makeCard('second', '4-02', '方闲走到门外后回头。', [
+          '镜头 01（0–3秒）',
+          '画面与动作：@方闲 走出门后回头，望向案上的@青铜令牌和@黑釉茶盏。',
+        ].join('\n')),
+      ],
+    })
+    refreshScriptVideoAssetPlan(episode, record.project.assets)
+    return { result: null, documentChanged: true }
+  })
+  const initial = (await store.episode(project.id, episodeId)).episode
+  assert.deepEqual(initial.cards.map((card: any) => card.assetPlan.imageAssetIds), [['lead'], ['lead']])
+  assert.deepEqual(initial.cards.map((card: any) => card.manualReferenceAssetIds), [undefined, undefined])
+
+  const clientId = randomUUID()
+  const saved = await store.applyChanges(project.id, {
+    clientId, sequence: 1,
+    changes: [{ target: 'card', episodeId, id: 'first',
+      fields: { prompt: editedPrompt, assetIds: ['lead', 'ordinary'], manualAssetIds: ['ordinary'] } }],
+  })
+  assert.deepEqual(saved.episodes[0].cards[0].manualReferenceAssetIds, ['foreign'])
+  const reopened = new ScriptVideoStore(directory)
+  try {
+    const restored = (await reopened.episode(project.id, episodeId)).episode
+    assert.deepEqual(restored.assetPlan.assetIds, ['lead'])
+    assert.deepEqual(restored.cards[0].manualReferenceAssetIds, ['foreign'])
+    assert.deepEqual(restored.cards[0].manualAssetIds, ['ordinary'])
+    assert.deepEqual([...restored.cards[0].assetPlan.imageAssetIds].sort(), ['foreign', 'lead', 'ordinary'])
+    assert.deepEqual([...restored.cards[0].assetPlan.shots[0].visualAssetIds].sort(), ['foreign', 'lead'])
+    assert.deepEqual(restored.cards[1].assetPlan.imageAssetIds, ['lead'])
+    assert.equal(restored.cards[1].manualReferenceAssetIds, undefined)
+    assert.equal(restored.cards[1].manualAssetIds, undefined)
+
+    await reopened.applyChanges(project.id, { clientId, sequence: 2, changes: [
+      { target: 'card', episodeId, id: 'first', fields: { prompt: editedPrompt.replace('@青铜令牌', '青铜令牌') } },
+    ] })
+    const removed = (await store.episode(project.id, episodeId)).episode
+    assert.equal(removed.cards[0].manualReferenceAssetIds, undefined)
+    assert.deepEqual(removed.cards[0].assetPlan.shots[0].visualAssetIds, ['lead'])
+    assert.deepEqual([...removed.cards[0].assetPlan.imageAssetIds].sort(), ['lead', 'ordinary'])
+    assert.deepEqual(removed.cards[1].assetPlan.imageAssetIds, ['lead'])
+    assert.deepEqual(removed.assetPlan.assetIds, ['lead'])
   } finally { await reopened.close() }
 }))
 
@@ -2240,6 +2353,54 @@ test('pending server reservations protect deletion and allow normal edits until 
   assert.equal((await store.applyChanges(project.id, {    clientId, sequence: 2, changes: [
       { target: 'card', episodeId, id: 'c', remove: true },
     ]  })).episodes[0].cards.length, 0)
+}))
+
+test('episode deletion removes its jobs and presence and keeps project assets when the last episode is deleted', async () => fixture(async store => {
+  const project = await store.create('删除分集')
+  const first = project.episodeId, second = 'other-episode'
+  const clientId = randomUUID(), viewer = randomUUID(), otherViewer = randomUUID()
+  const asset = { id: 'shared-asset', name: '共用道具', kind: 'prop', image: '/static/shared.png' }
+  project.assets = [asset]
+  project.episodes.push({ ...project.episodes[0], id: second, number: 2 })
+  await store.update(project.id, project, project.revision)
+  await store.acquireEpisodeLease(project.id, first, viewer, false)
+  await store.acquireEpisodeLease(project.id, second, viewer, false)
+  await store.acquireEpisodeLease(project.id, first, otherViewer, false)
+  await store.mutate(project.id, record => {
+    for (const [episodeId, id] of [[first, 'done-first'], [second, 'done-second']]) {
+      record.jobs.push({ id, projectId: project.id, episodeId, action: 'storyboard', status: 'completed', createdAt: '', updatedAt: '' })
+    }
+    return { result: undefined }
+  })
+
+  const command = { clientId, sequence: 1, changes: [{ target: 'episode' as const, id: first, remove: true }] }
+  await assert.rejects(store.applyChanges(project.id, command, '', viewer), { code: 'EPISODE_OCCUPIED' })
+  await store.releaseEpisodeLease(project.id, first, otherViewer)
+  const extraction = await store.assetExtractionJobsFor(project.id)
+  const { job } = extraction.start(project.id, { sources: [{ title: '第一集', script: '测试剧本' }], existingAssets: [] })
+  await assert.rejects(store.applyChanges(project.id, command, '', viewer), { code: 'PROJECT_BUSY' })
+  extraction.cancel(project.id, job.id)
+  const deleted = await store.applyChanges(project.id, command, '', viewer)
+  assert.deepEqual(deleted.project.episodes.map(episode => episode.id), [second])
+  assert.equal(deleted.project.episodeId, second)
+  assert.deepEqual(deleted.project.assets, [asset])
+  await assert.rejects(store.episode(project.id, first), { code: 'NOT_FOUND' })
+  assert.deepEqual((await store.listJobs(project.id)).map(job => job.id), ['done-second'])
+  assert.deepEqual(Object.keys(await store.listEpisodeLeases(project.id, null)), [second])
+  assert.equal((await store.applyChanges(project.id, command, '', viewer)).revision, deleted.revision)
+  await assert.rejects(store.applyChanges(project.id, {
+    clientId: randomUUID(), sequence: 1,
+    changes: [{ target: 'episode', id: first, value: { id: first, title: '由旧草稿恢复' } }],
+  }), { code: 'CHANGE_CONFLICT' })
+
+  const remaining = await store.get(project.id)
+  remaining.episodes = []
+  remaining.episodeId = ''
+  const empty = await store.update(project.id, remaining, remaining.revision, viewer)
+  assert.equal(empty.episodeId, '')
+  assert.deepEqual(empty.assets, [asset])
+  assert.deepEqual(await store.listJobs(project.id), [])
+  assert.deepEqual(Object.keys(await store.listEpisodeLeases(project.id, null)), [])
 }))
 
 test('single-episode writes and directory edits never decode an unloaded episode', async () => fixture(async (store, directory) => {

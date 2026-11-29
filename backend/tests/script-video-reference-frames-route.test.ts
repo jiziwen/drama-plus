@@ -57,7 +57,7 @@ test('参考帧后台预处理、按时间替换、移除和恢复在预览、�
   const unused = () => { throw new Error('unexpected provider request') }
   const app = createScriptVideoRoutes(store, {
     generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviseScriptVideoCard: unused,
-    reviewScriptVideoEpisode: unused, recoverVideoTask: unused,
+    recoverVideoTask: unused,
     async getScriptVideoGeneration(taskId) { return { taskId, status: 'completed', stage: 'completed', videoUrl: '/static/videos/result.mp4' } },
     assertScriptVideoFormal() {},
     async startScriptVideoGeneration(input) {

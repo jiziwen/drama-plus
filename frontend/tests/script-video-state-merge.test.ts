@@ -27,6 +27,16 @@ test('merges server video completion with local prompt edit and keeps remote met
   assert.equal(result.project.revision,2)
 })
 
+test('保留本地资产说明修改，生图批次和状态使用服务端数据', () => {
+  const asset = { id: 'cup', name: '茶杯', imagePrompt: '旧描述', imageBatchId: 'old-batch', imageStatus: 'failed', imageError: '旧错误' }
+  const saved = { ...base(), assets: [asset] }
+  const local = { ...saved, assets: [{ ...asset, imagePrompt: '新描述', imageBatchId: 'stale', imageStatus: 'pending' }] }
+  const remote = { ...saved, assets: [{ ...asset, imageBatchId: 'current-batch', imageStatus: 'generating', imageError: undefined }] }
+  const merged = mergeScriptVideoProject(saved, local, remote)
+  assert.deepEqual(merged.conflicts, [])
+  assert.deepEqual(merged.project.assets, [{ ...remote.assets[0], imagePrompt: '新描述' }])
+})
+
 test('merges AI update in one episode and local edits in another', () => {
   const b=base(), l=structuredClone(b), r=structuredClone(b)
   l.episodes[1]!.cards[0]!.prompt='第二集本地修改'

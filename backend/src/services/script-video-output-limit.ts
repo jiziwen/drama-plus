@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { claudeMessagesHeaders, isClaudeModel } from './claude-messages.js'
 
 type ModelEndpoint = { provider: string; baseURL: string; model: string; apiKey: string }
 export type TextModelLimits = { maxOutputTokens?: number; maxInputTokens?: number; contextWindow?: number }
@@ -80,7 +81,8 @@ async function readModelMetadata(response: Response): Promise<unknown> {
 }
 
 async function lookup(config: ModelEndpoint, transport: typeof fetch): Promise<TextModelLimits> {
-  const gemini = config.provider.toLowerCase() === 'gemini'
+  const claude = isClaudeModel(config.model)
+  const gemini = !claude && config.provider.toLowerCase() === 'gemini'
   const url = new URL(config.baseURL)
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return {}
   const basePath = url.pathname.replace(/\/+$/, '')
@@ -91,8 +93,11 @@ async function lookup(config: ModelEndpoint, transport: typeof fetch): Promise<T
     : 'models/' + encodeURIComponent(config.model)
   const catalogFirst = !gemini && ['openrouter.ai', 'eu.openrouter.ai', 'api.deepseek.com'].includes(url.hostname)
   const signal = AbortSignal.timeout(2_000)
-  const headers: Record<string, string> = { Accept: 'application/json' }
-  if (config.apiKey) {
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    ...(claude && claudeMessagesHeaders(config.baseURL, config.apiKey)),
+  }
+  if (!claude && config.apiKey) {
     if (gemini) headers['x-goog-api-key'] = config.apiKey
     else headers.Authorization = 'Bearer ' + config.apiKey
   }

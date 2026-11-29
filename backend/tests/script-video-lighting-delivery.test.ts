@@ -39,10 +39,11 @@ test('延续尾帧和音色占用额度，剩余位置按镜头顺序分配，�
     { ...ranges[0], startShot: 2, endShot: 2 },
     { ...ranges[1], imageUrl: '/static/videos/second.jpg' },
   ]
-  const built = buildScriptVideoDelivery(card, assets, { ...options, continuation: tail, lightingRanges: extra,
+  const built = buildScriptVideoDelivery(card, assets, { ...options, continuation: tail, lightingRanges: [...extra].reverse(),
     referenceLimits: { maxReferences: 5, maxTotalReferences: 5 } })
   assert.deepEqual(built.lightingImages, [frame])
   assert.equal(built.openingFrame?.imageIndex, 3)
+  assert.deepEqual(built.lightingRanges.map(range => range.startShot), [1, 2, 3])
   assert.equal(built.lightingRanges[2].imageUrl, undefined)
   assert.match(built.prompt, /以@图片3作为本段首帧/u)
   assert.equal(built.prompt.match(/@图片4参考同场/g)?.length, 2)

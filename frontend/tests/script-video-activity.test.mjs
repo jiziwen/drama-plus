@@ -12,6 +12,39 @@ const poll = ts.transpileModule(source.slice(start, end), {
   compilerOptions: { target: ts.ScriptTarget.ES2022 },
 }).outputText
 
+test('资产弹窗空闲时也会发现另一个页面提交的生图任务', async () => {
+  const start = source.indexOf("watch(() => pageVisible.value && dialog.value === 'assets' ?")
+  assert.ok(start >= 0)
+  const poll = ts.transpileModule(source.slice(start, source.indexOf('let requestActivityRefresh:', start)), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  const assetImageProgress = ref(null)
+  const refreshes = []
+  let scheduled, cleanup, signal
+  runInNewContext(poll, {
+    AbortController, AbortSignal, assetImageProgress, pageVisible: ref(true), dialog: ref('assets'), selectedProjectId: ref('project'),
+    watch: (scope, callback) => callback(scope(), undefined, value => { cleanup = value }),
+    refreshProject: async (projectId, _, currentSignal) => {
+      refreshes.push(projectId)
+      signal = currentSignal
+      if (refreshes.length === 2) assetImageProgress.value = { running: 1 }
+    },
+    setTimeout: (callback, interval) => { scheduled = { callback, interval }; return scheduled },
+    clearTimeout: () => { scheduled = undefined },
+  })
+  const flush = () => new Promise(resolve => setImmediate(resolve))
+  await flush()
+  assert.deepEqual(refreshes, ['project'])
+  const idleInterval = scheduled.interval
+  scheduled.callback()
+  await flush()
+  assert.deepEqual(refreshes, ['project', 'project'])
+  assert.ok(scheduled.interval < idleInterval)
+  cleanup()
+  assert.equal(scheduled, undefined)
+  assert.equal(signal.aborted, true)
+})
+
 test('分集活动轮询保留有效状态并在收到无效响应后继续同步', async () => {
   const activity = { revision: 1, episodeRevision: 1, jobs: [], activeCardIds: ['active'], queuedCardIds: ['queued'] }
   const responses = [

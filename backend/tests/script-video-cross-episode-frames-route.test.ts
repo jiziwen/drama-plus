@@ -69,7 +69,7 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
   const unused = () => { throw new Error('不应调用文本生成或恢复服务') }
   const app = createScriptVideoRoutes(store, {
     generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviseScriptVideoCard: unused,
-    reviewScriptVideoEpisode: unused, recoverVideoTask: unused, assertScriptVideoFormal() {},
+    recoverVideoTask: unused, assertScriptVideoFormal() {},
     async getScriptVideoGeneration(taskId) {
       return { taskId, status: 'completed', stage: 'completed',
         videoUrl: taskId === 101 ? videoUrl : taskId === 501 ? '/static/videos/result.mp4' : '/static/videos/result-next.mp4' }
@@ -300,7 +300,7 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
     const refreshedInputs: ScriptVideoGenerationInput[] = []
     const refreshApp = createScriptVideoRoutes(store, {
       generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviseScriptVideoCard: unused,
-      reviewScriptVideoEpisode: unused, recoverVideoTask: unused, assertScriptVideoFormal() {},
+      recoverVideoTask: unused, assertScriptVideoFormal() {},
       async getScriptVideoGeneration(taskId) {
         return taskId === 701 && sourceCompleted
           ? { taskId, status: 'completed', stage: 'completed', videoUrl }
@@ -361,7 +361,7 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
     let completed = false
     const simultaneousApp = createScriptVideoRoutes(store, {
       generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviseScriptVideoCard: unused,
-      reviewScriptVideoEpisode: unused, recoverVideoTask: unused, assertScriptVideoFormal() {},
+      recoverVideoTask: unused, assertScriptVideoFormal() {},
       async getScriptVideoGeneration(taskId) {
         return completed
           ? { taskId, status: 'completed', stage: 'completed', videoUrl: taskId === 801 ? newerUrl : '/static/videos/result-next.mp4' }

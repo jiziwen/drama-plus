@@ -9,16 +9,20 @@
     decoding="async"
     @error="onImageError"
   />
+  <span v-else-if="kindIconFallback" class="preview-kind-icon" aria-hidden="true">
+    <component :is="kindIcons[asset.kind]" :size="14" :stroke-width="1.7" />
+  </span>
   <span v-else-if="asset.image" class="preview-initial preview-unavailable" role="img" :aria-label="`${asset.name} 图片暂不可用`">图片暂不可用</span>
   <span v-else-if="asset.kind === 'audio'" class="preview-initial"><Headphones :size="22" aria-hidden="true" /></span>
   <span v-else class="preview-initial">{{ asset.name.slice(0, 1) }}</span>
 </template>
 <script setup lang="ts">
-import { Headphones } from 'lucide-vue-next'
+import { Box, Headphones, MapPin, PawPrint, UserRound } from 'lucide-vue-next'
 import { thumbOf } from '~/composables/useMedia'
 import type { PreviewAsset } from '~/utils/scriptVideoPreview'
 
-const props = defineProps<{ asset: PreviewAsset }>()
+const props = defineProps<{ asset: PreviewAsset; kindIconFallback?: boolean }>()
+const kindIcons = { character: UserRound, scene: MapPin, prop: Box, creature: PawPrint, audio: Headphones }
 const failedSrc = ref<string>()
 
 watch(() => props.asset.image, () => { failedSrc.value = undefined }, { flush: 'sync' })
@@ -37,7 +41,8 @@ function onImageError(event: Event) {
 </script>
 <style scoped>
 .preview-uploaded,
-.preview-initial {
+.preview-initial,
+.preview-kind-icon {
   display: block;
   width: 100%;
   height: 100%;
@@ -51,6 +56,12 @@ function onImageError(event: Event) {
   background: var(--accent-bg);
   color: var(--accent-text);
   font-size: 22px;
+}
+.preview-kind-icon {
+  display: grid;
+  place-items: center;
+  background: var(--surface-soft, var(--bg-hover));
+  color: var(--text-2);
 }
 .preview-unavailable {
   padding: 4px;

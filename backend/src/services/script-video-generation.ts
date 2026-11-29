@@ -18,7 +18,7 @@ import type { TailShotRange } from '../utils/video-tail-frame.js'
 import { resolveMediaConfig } from './media-selection.js'
 import { getVideoPromptMode } from './app-settings.js'
 import type { ScriptVideoPromptMode } from './video-prompt-mode.js'
-import { isScriptVideoGenerationDuration, scriptVideoCapabilities, type ScriptVideoCapabilities } from './script-video-capabilities.js'
+import { scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration, type ScriptVideoCapabilities } from './script-video-capabilities.js'
 import { buildScriptVideoDelivery, scriptVideoDeliveryTags, type ScriptVideoContinuation, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard, type ScriptVideoDeliveryOptions, type ScriptVideoLightingRange } from './script-video-delivery.js'
 import { scriptVideoCultivationFinalShot } from './script-video-cultivation.js'
 import { safeTaskError } from './video-download.js'
@@ -255,14 +255,21 @@ async function prepareCardDelivery(
 }
 
 type CardDelivery = Awaited<ReturnType<typeof prepareCardDelivery>>['delivery']
-type PromptReference = { name: string; url: string }
+type PromptReferenceCategory = 'continuation' | 'style'
+type PromptReference = { name: string; url: string; category?: PromptReferenceCategory; key?: string }
 
-export type ScriptVideoReferenceNames = { images: string[]; audios: string[] }
+export type ScriptVideoReferenceNames = {
+  images: string[]
+  audios: string[]
+  imageCategories?: (PromptReferenceCategory | null)[]
+  imageKeys?: (string | null)[]
+  audioKeys?: (string | null)[]
+}
 
-function promptReference(url: string, name: string): PromptReference {
+function promptReference(url: string, name: string, category?: PromptReferenceCategory, key?: string): PromptReference {
   // Only expose application-owned media paths. Provider URLs and inline payloads are private.
   const local = /^\/?static\/[^?#%\\\0]+$/u.test(url) && !url.split('/').some(part => part === '.' || part === '..')
-  return { name, url: local ? '/' + url.replace(/^\//u, '') : '' }
+  return { name, url: local ? '/' + url.replace(/^\//u, '') : '', ...(category && { category }), ...(key && { key }) }
 }
 
 const tailFrameName = '上一段成片尾帧'
@@ -272,14 +279,26 @@ function lightingReferenceName(ranges: readonly ScriptVideoLightingRange[], url:
   return scene ? `${scene}光线参考图` : '同场光线参考图'
 }
 
+function supplementaryImageReferences(delivery: CardDelivery): (PromptReference & { category: PromptReferenceCategory })[] {
+  return [
+    ...(delivery.openingFrame?.imageIndex
+      ? [{ url: delivery.openingFrame.imageUrl, name: tailFrameName, key: 'continuation', category: 'continuation' as const }] : []),
+    ...delivery.lightingImages.map(url => {
+      const range = delivery.lightingRanges.find(range => range.imageUrl === url)
+      return { url, name: lightingReferenceName(delivery.lightingRanges, url), category: 'style' as const,
+        ...(range && { key: `lighting:${range.startShot}` }) }
+    }),
+  ]
+}
+
 function deliveryReferences(delivery: CardDelivery) {
   return {
     images: [
-      ...delivery.images.map(asset => promptReference(asset.image, asset.name)),
-      ...(delivery.openingFrame?.imageIndex ? [promptReference(delivery.openingFrame.imageUrl, tailFrameName)] : []),
-      ...delivery.lightingImages.map(url => promptReference(url, lightingReferenceName(delivery.lightingRanges, url))),
+      ...delivery.images.map(asset => promptReference(asset.image, asset.name, undefined, `image:${asset.id}`)),
+      ...supplementaryImageReferences(delivery).map(({ url, name, category, key }) => promptReference(url, name, category, key)),
     ],
-    audios: delivery.voices.map(({ asset, roles }) => promptReference(asset.voiceAudio!.url, roles.map(role => role.name).join('、'))),
+    audios: delivery.voices.map(({ asset, roles }) =>
+      promptReference(asset.voiceAudio!.url, roles.map(role => role.name).join('、'), undefined, `audio:${asset.id}`)),
   }
 }
 
@@ -313,14 +332,14 @@ type PromptPreviewInput = Omit<ScriptVideoGenerationInput, 'configId' | 'model' 
 }
 
 function resolveGenerationDuration(input: Pick<ScriptVideoGenerationInput, 'card' | 'duration'>, limits?: ScriptVideoCapabilities) {
-  const duration = input.duration ?? input.card.duration
-  if (input.duration !== undefined && !isScriptVideoGenerationDuration(input.duration)) throw new Error('生成时长须为 1–30 的整数秒')
+  const duration = input.duration === undefined ? scriptVideoModelDuration(input.card.duration, limits?.wholeSeconds) : scriptVideoDurationOverride(input.duration)
+  if (duration === undefined) throw new Error('生成时长须为 1–30 的整数秒')
   if (!limits) return duration
   if (duration > limits.maxDuration) {
     const guidance = input.duration === undefined ? '请调整生成时长，或在镜头切点拆分本段，再分别生成。' : '请调整生成时长。'
     throw new Error(`所选模型单次最多 ${limits.maxDuration} 秒。${guidance}`)
   }
-  if (duration < limits.minDuration || (limits.wholeSeconds && !Number.isInteger(duration))) {
+  if (duration < limits.minDuration) {
     throw new Error(`所选模型需要 ${limits.minDuration}–${limits.maxDuration} 的${limits.wholeSeconds ? '整数秒' : '时长（秒）'}，请调整生成时长`)
   }
   return duration
@@ -341,13 +360,16 @@ export async function previewScriptVideoPrompt(input: PromptPreviewInput) {
   const { card, selection, cast, stylePreset, continuationSource, lightingRanges } = input
   const config = selection && await resolveMediaConfig('video', selection)
   const limits = config && scriptVideoCapabilities(config.provider, config.model, config.comfyui)
+  const duration = input.duration === undefined
+    ? scriptVideoModelDuration(card.duration, limits?.wholeSeconds) || undefined
+    : resolveGenerationDuration(input, limits ?? undefined)
   const options: ScriptVideoDeliveryOptions = { preview: true, provider: config?.provider, model: config?.model, cast, stylePreset, lightingRanges,
     promptMode: input.promptMode ?? getVideoPromptMode(),
-    referenceLimits: limits ?? undefined, duration: input.duration === undefined ? undefined : resolveGenerationDuration(input, limits ?? undefined) }
+    referenceLimits: limits ?? undefined, duration }
 
   let assets = input.assets
   let baseline = buildScriptVideoDelivery(card, assets, options)
-  const warnings = new Set(baseline.warnings)
+  const warnings = new Set<string>()
   const invalidImages = new Set<string>(), invalidAudios = new Set<string>()
   // Check only files used by this card. Image conversion, audio decoding and
   // provider request validation are submission work and cannot gate reading.
@@ -402,12 +424,22 @@ export function getScriptVideoSubmissionPrompt(
   const stringUrls = (value: unknown) => Array.isArray(value)
     ? value.map(url => typeof url === 'string' ? url : '')
     : []
-  const images = stringUrls(params.referenceImageUrls).map((url, index) => promptReference(url, names?.images[index] ||
-    (continuation?.imageUrl === url ? tailFrameName : undefined) ||
-    (lightingRanges.some(range => range.imageUrl === url) ? lightingReferenceName(lightingRanges, url) : undefined) ||
-    assets.find(asset => asset.image === url)?.name || `参考图 ${index + 1}`))
+  const images = stringUrls(params.referenceImageUrls).map((url, index) => {
+    const savedName = names?.images[index]
+    const matchesContinuation = continuation?.imageUrl === url
+    const lightingName = lightingRanges.some(range => range.imageUrl === url) ? lightingReferenceName(lightingRanges, url) : undefined
+    const assetName = assets.find(asset => asset.image === url)?.name
+    // Prefer recorded roles to inference. An ordinary picture can also have
+    // served as a lighting reference, without occupying an extra attachment.
+    const inferredCategory = matchesContinuation && continuation.mode === 'reference' ? 'continuation'
+      : lightingName && !assetName && (!savedName || savedName === lightingName) ? 'style' : undefined
+    const category = names?.imageCategories ? names.imageCategories[index] ?? undefined : inferredCategory
+    return promptReference(url, savedName || (matchesContinuation ? tailFrameName : undefined) ||
+      lightingName || assetName || `参考图 ${index + 1}`, category, names?.imageKeys?.[index] ?? undefined)
+  })
   const audios = stringUrls(params.referenceAudioUrls).map((url, index) => promptReference(url, names?.audios[index] ||
-    assets.filter(asset => asset.voiceAudio?.url === url).map(asset => asset.name).join('、') || `参考音频 ${index + 1}`))
+    assets.filter(asset => asset.voiceAudio?.url === url).map(asset => asset.name).join('、') || `参考音频 ${index + 1}`,
+    undefined, names?.audioKeys?.[index] ?? undefined))
   const firstFrame = typeof params.firstFrameUrl === 'string' ? params.firstFrameUrl : undefined
   return { ...formatScriptVideoPrompt(task.prompt, { provider: task.provider ?? undefined, model: task.model ?? undefined },
     images, audios, firstFrame, stylePreset, lightingRanges), missingVoices: [], source: 'submitted' as const }
@@ -416,11 +448,12 @@ export function getScriptVideoSubmissionPrompt(
 async function prepareSubmission(input: ScriptVideoGenerationInput) {
   const { card, assets, configId, model, aspectRatio, resolution } = input
   if (!input.projectId || !input.episodeId || !card?.id || !Array.isArray(assets)) throw new Error('项目、分集或分镜无效')
+  if (card.finalPromptEdit && !card.finalPromptEdit.text.trim()) throw new Error('请先输入本段视频提示词')
   const assetIssues = scriptVideoAssetBindingIssues(card, assets)
   if (assetIssues.length) throw new Error(assetIssues.map(issue => issue.message).join('\n'))
   if (!Number.isSafeInteger(configId) || configId <= 0 || typeof model !== 'string' || !model.trim()) throw new Error('请先选择已启用的视频服务与模型')
   if (card.manuallyAdded) {
-    if (!hasScriptVideoPromptBody(card.prompt, input.stylePreset)) throw new Error('请先输入本段视频提示词')
+    if (!hasScriptVideoPromptBody(card.finalPromptEdit?.text ?? card.prompt, input.stylePreset)) throw new Error('请先输入本段视频提示词')
     if (!Array.isArray(card.shots) || card.shots.some(shot => !shot || typeof shot !== 'object')) throw new Error('分镜数据无效')
     if (!Number.isFinite(card.duration) || card.duration <= 0 || card.duration > 30) throw new Error('片段时长须大于 0 秒且不超过 30 秒')
   } else {
@@ -453,15 +486,14 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
     lightingRanges: input.lightingRanges, referenceLimits: capabilities, promptMode: input.promptMode ?? getVideoPromptMode(), duration, requireVoices: true }
   const { delivery, continuation } = await prepareCardDelivery(card, assets, options, input.continuationSource)
   const firstFrameUrl = continuation?.mode === 'first-frame' ? continuation.imageUrl : undefined
-  const tailReference = continuation?.mode === 'reference' ? continuation.imageUrl : undefined
-  const imageCount = delivery.images.length + Number(!!tailReference) + delivery.lightingImages.length
-  const limitIssue = referenceLimitWarnings(capabilities, imageCount, delivery.voices.length, !!tailReference)[0]
+  const supplements = supplementaryImageReferences(delivery)
+  const imageCount = delivery.images.length + supplements.length
+  const limitIssue = referenceLimitWarnings(capabilities, imageCount, delivery.voices.length, !!delivery.openingFrame?.imageIndex)[0]
   if (limitIssue) throw new Error(limitIssue)
   const urls = await Promise.all(delivery.images.map(asset => checkedReference(asset, config.provider, config.model, size)))
   const sourceUploadUrls = delivery.images.flatMap((asset, i) => asset.image !== urls[i] ? [asset.image] : [])
-  if (tailReference) urls.push(tailReference)
-  for (const image of delivery.lightingImages) {
-    urls.push(await checkedReference({ image, name: '同场影调参考' }, config.provider, config.model, size))
+  for (const { url, category } of supplements) {
+    urls.push(category === 'continuation' ? url : await checkedReference({ image: url, name: '同场影调参考' }, config.provider, config.model, size))
   }
   const references = await Promise.all(delivery.voices.map(item => checkedVoiceAudio(item.asset)))
   if (capabilities.maxAudioDuration > 0) {
@@ -509,7 +541,13 @@ export async function startScriptVideoGeneration(input: ScriptVideoGenerationInp
     throw error
   }
   return { taskId, status: 'processing' as const, continuation: prepared.continuation,
-    referenceNames: { images: prepared.references.images.map(item => item.name), audios: prepared.references.audios.map(item => item.name) },
+    referenceNames: {
+      images: prepared.references.images.map(item => item.name),
+      audios: prepared.references.audios.map(item => item.name),
+      imageCategories: prepared.references.images.map(item => item.category ?? null),
+      imageKeys: prepared.references.images.map(item => item.key ?? null),
+      audioKeys: prepared.references.audios.map(item => item.key ?? null),
+    },
     ...(prepared.lightingRanges.length && { lightingRanges: prepared.lightingRanges }) }
 }
 

@@ -50,6 +50,31 @@ test('旧素材的同名多造型保留待选，制作阶段选定后才允许�
   assert.match(scriptVideoAssetBindingIssues(fixed, old.filter(asset => asset.id !== 'white'))[0].message, /请选择/u)
 })
 
+test('同一客房的日夜子资产按原场次分别送给模型并写入镜头', () => {
+  const script = '3-2\n场景：红尘客栈夏叶客房，夜，内\n门外有敲门声。\n3-6\n场景：红尘客栈夏叶客房，日，内\n门内亮起来。'
+  const scenes: ScriptVideoAsset[] = [
+    { id: 'room', kind: 'scene', name: '红尘客栈夏叶客房', image: '/room.png' },
+    { id: 'room-night', kind: 'scene', name: '红尘客栈·夏叶客房-夜', assetIdentity: '红尘客栈·夏叶客房｜夜间' },
+    { id: 'room-day', kind: 'scene', name: '红尘客栈·夏叶客房-日', assetIdentity: '红尘客栈·夏叶客房｜日间' },
+  ]
+  const scoped = { script, assets: scenes, episodeNumber: 3 }
+  const locationId = (id: string) => scriptVideoSourceAssetMap(scoped).requirements.filter(item => item.sceneId === id)
+    .flatMap(item => item.kind === 'scene' ? item.candidateIds : [])
+  assert.deepEqual(locationId('3-02'), ['room-night'])
+  assert.deepEqual(locationId('3-06'), ['room-day'])
+  const plan = planScriptVideoCardBindings(board({
+    scene: '场景一：红尘客栈夏叶客房｜3-2｜镜头1\n场景二：红尘客栈夏叶客房｜3-6｜镜头2',
+    assetIds: ['room-day', 'room'], shots: [
+      { ...shot('@红尘客栈·夏叶客房-日 的门外有敲门声。', 'room-day'), dialogue: '', speakerAssetIds: [] },
+      { ...shot('@红尘客栈夏叶客房 的门内亮起来。', 'room'), dialogue: '', speakerAssetIds: [] },
+    ],
+  }), scoped)
+  assert.deepEqual(plan.shots.map(item => item.visualAssetIds), [['room-night'], ['room-day']])
+  assert.match(plan.shots[0].action, /@红尘客栈·夏叶客房-夜/)
+  assert.match(plan.shots[1].action, /@红尘客栈·夏叶客房-日/)
+  assert.deepEqual(new Set(plan.assetIds), new Set(['room-night', 'room-day']))
+})
+
 test('两场换装按镜头范围切换，缺少范围或手改提示词填错会阻塞视频', () => {
   const draft = board({ scene: '东院｜场次 4-01｜镜头1\n正殿｜场次 4-02｜镜头2', duration: 20,
     assetIds: ['white', 'formal'], shots: [shot('阿宁_礼服走进东院。', 'formal'), { ...shot('阿宁_白斗篷落座。', 'white'), id: 'shot-2' }] })
@@ -314,6 +339,111 @@ test('来源不接受从词中误提取的单字或角色泛称，原文角色�
   ]
   assert.deepEqual(scriptVideoSourceAssetMap({ script: raw, assets, episodeNumber: 3 }).requirements.filter(item => ['店小二', '艾', '头', '铜'].includes(item.label))
     .map(({ label, candidateIds }) => [label, candidateIds]), [['店小二', ['right']], ['艾', ['ai']]])
+})
+
+const elderScene = '场次：20-01\n场景：偏殿\n人物：无骨老人\n无骨老人推门入场。蚀骨殿老人走到案旁。\n无骨老人：先坐下。'
+const elderEvidence = (label: string, quote: string) => ({
+  label, quote, offset: elderScene.indexOf(quote), sourceTitle: '第二十集', episodeNumber: 20, sceneId: '20-01',
+})
+const elderAssets: ScriptVideoAsset[] = [
+  { id: 'wugu', kind: 'character', name: '无骨老人', image: '/wugu.png', voiceMode: 'model',
+    occurrences: [elderEvidence('无骨老人', '无骨老人推门入场。')] },
+  { id: 'lu', kind: 'character', name: '陆学真', image: '/lu.png', aliases: ['老人'],
+    occurrences: [elderEvidence('老人', '蚀骨殿老人走到案旁。')] },
+]
+const elderInput = { script: elderScene, episodeNumber: 20, assets: elderAssets }
+
+test('第20集原文的泛称和误提取引文不会把陆学真作为分段候选', async () => {
+  const source = scriptVideoSourceAssetMap(elderInput)
+  const candidates = source.requirements.filter(item => item.kind === 'character')
+  assert.deepEqual(candidates.map(item => [item.label, item.candidateIds]), [['无骨老人', ['wugu']]])
+
+  let modelAssetIds: string[] = []
+  let modelSceneCandidateIds: string[] = []
+  const { cards } = await generateScriptVideoOutline(elderInput, async request => {
+    const message = JSON.parse(request.message)
+    modelAssetIds = message.assets.map((asset: ScriptVideoAsset) => asset.id)
+    modelSceneCandidateIds = message.sourceSceneAssets[0].assets.flatMap((item: { candidateIds: string[] }) => item.candidateIds)
+    return { cards: [{ title: '推门入场', summary: '蚀骨殿老人走到案旁。', duration: 30,
+      assetIds: ['wugu', 'lu'], sourceSceneIds: ['20-01'], combat: false }] }
+  })
+  assert.deepEqual(modelAssetIds, ['wugu'])
+  assert.deepEqual(modelSceneCandidateIds, ['wugu'])
+  assert.deepEqual(cards[0].assetIds, ['wugu'])
+})
+
+test('第20集正式分镜剔除模型串绑的陆学真，保留无骨老人和前镜原话', async () => {
+  const outline = board({ title: '偏殿来客', summary: '无骨老人推门。', assetIds: ['wugu'], sourceSceneIds: ['20-01'], shots: [] })
+  const previousDialogue = '无骨老人上一镜说：“别惊动老人。”'
+  const dialogue = '无骨老人：“先坐下。”'
+  const production = {
+    coreRhythm: '入场。', visualSpecs: '偏殿自然光。', shotRhythm: '推门后切中景。', dialogueRules: '保留原词。',
+    interfaceRules: '本场无界面。', costumeRules: '沿用造型。', sceneAndCamera: '门靠画左。', soundAndEditing: '先见人后听声。',
+    continuityReview: '承接上一镜。', characters: [{ name: '无骨老人', appearance: '蚀骨殿老人。', voice: '原声。' }],
+  }
+  const { cards: [formal] } = await generateScriptVideoCards({ ...elderInput, outline: [outline] }, async () => ({
+    production,
+    cards: [{
+      ...outline, openingRecap: previousDialogue, opening: '无骨老人推门。', openingAssetIds: ['wugu', 'lu'],
+      scene: '偏殿｜20-01｜镜头1', characters: '无骨老人：蚀骨殿老人。',
+      independentGeneration: '来客走近案旁。', ending: '无骨老人站定。', assetIds: ['wugu', 'lu'],
+      shots: [{ ...shot('无骨老人推门，蚀骨殿老人走到案旁。', 'wugu'), dialogue,
+        visualAssetIds: ['wugu', 'lu'], speakerAssetIds: ['wugu', 'lu'] }],
+    }],
+  }))
+  assert.deepEqual(formal.assetIds, ['wugu'])
+  assert.deepEqual(formal.openingAssetIds, ['wugu'])
+  assert.deepEqual(formal.shots.map(({ visualAssetIds, speakerAssetIds }) => [visualAssetIds, speakerAssetIds]), [[['wugu'], ['wugu']]])
+  assert.equal(formal.openingRecap, previousDialogue)
+  assert.equal(formal.shots[0].dialogue, dialogue)
+  assert.match(formal.prompt, /蚀骨殿老人/u)
+  assert.doesNotMatch(formal.prompt, /@陆学真/u)
+  assert.deepEqual(buildScriptVideoDelivery(formal, elderAssets, { preview: true, promptMode: 'reference-guide' }).images.map(asset => asset.id), ['wugu'])
+})
+
+test('第20集原文明示名为老人的角色与单独手选的资产保留', () => {
+  const speech = '老人：“请稍等。”'
+  const source = '场次：20-01\n场景：偏殿\n人物：老人\n老人推开门。\n' + speech
+  const matching = [elderAssets[1], { id: 'elder', kind: 'character' as const, name: '老人', image: '/elder.png',
+    occurrences: [{ label: '老人', quote: '老人推开门。', offset: source.indexOf('老人推开门。'),
+      sourceTitle: '第二十集', episodeNumber: 20, sceneId: '20-01' }] }]
+  const card = board({ scene: '偏殿｜20-01｜镜头1', sourceSceneIds: ['20-01'],
+    assetIds: ['elder', 'lu'], manualAssetIds: ['lu'], shots: [{ ...shot('老人推开门。', 'elder'), dialogue: speech }] })
+  const planned = planScriptVideoCardBindings(card, { script: source, assets: matching, episodeNumber: 20 })
+  assert.deepEqual(planned.assetIds, ['elder', 'lu'])
+  assert.deepEqual(planned.manualAssetIds, ['lu'])
+  assert.deepEqual(planned.shots[0].visualAssetIds, ['elder'])
+  assert.deepEqual(planned.shots[0].speakerAssetIds, ['elder'])
+  assert.equal(planned.shots[0].dialogue, speech)
+})
+
+test('原文直接写明本名为泛称的角色时，没有人物表也能提供素材', async () => {
+  const matching = [...elderAssets, { id: 'elder', kind: 'character', name: '老人' }]
+  const original = { script: '20-01 偏殿\n无骨老人进门。\n20-02 后院\n△ 老人走到树下。\n老人：“请稍等。”',
+    assets: matching, episodeNumber: 20 }
+  const source = scriptVideoSourceAssetMap(original)
+  assert.deepEqual(source.requirements.filter(item => item.candidateIds.includes('elder')).map(item => item.sceneId), ['20-02'])
+  let modelAssetIds: string[] = []
+  await generateScriptVideoOutline(original, async request => {
+    modelAssetIds = JSON.parse(request.message).assets.map((asset: ScriptVideoAsset) => asset.id)
+    return { cards: [{ title: '走到树下', summary: '老人等人。', duration: 30, assetIds: ['elder'], sourceSceneIds: ['20-02'], combat: false }] }
+  })
+  assert.ok(modelAssetIds.includes('elder'))
+  assert.ok(!modelAssetIds.includes('lu'))
+})
+
+test('重编当前片段保留已经确认的称呼和完整姓名的显式引用', () => {
+  const approved = board({ sourceSceneIds: ['20-01'], shots: [], assetBindingRequirements: [
+    { key: 'chosen', label: '老人', kind: 'character', sceneId: '20-01', assetId: 'lu', candidateIds: ['lu'], confirmed: true },
+  ] })
+  const draft = board({ sourceSceneIds: ['20-01'], assetIds: ['wugu', 'lu'], openingAssetIds: ['lu'],
+    shots: [shot('@陆学真站在门内。', 'lu')] })
+  const planned = planScriptVideoCardBindings(draft, elderInput, approved)
+  assert.ok(planned.assetBindingRequirements?.some(item => item.key === 'chosen' && item.confirmed))
+  const edited = planScriptVideoCardBindings(draft, elderInput)
+  assert.ok(edited.assetIds.includes('lu'))
+  assert.deepEqual(edited.openingAssetIds, ['lu'])
+  assert.deepEqual(edited.shots[0].visualAssetIds, ['lu'])
 })
 
 test('大纲把实际场次、别名和候选 ID 提供给模型，素材待确认仍可返回大纲', async () => {

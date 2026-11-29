@@ -6,10 +6,26 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { setTimeout as pause } from 'node:timers/promises'
 import { Hono } from 'hono'
-import { registerScriptVideoAssetExtractionRoutes } from '../src/routes/script-video-asset-extraction.js'
-import { extractScriptVideoAssets } from '../src/services/script-video-asset-extraction.js'
+import { mergeProjectAssets, registerScriptVideoAssetExtractionRoutes } from '../src/routes/script-video-asset-extraction.js'
+import { extractScriptVideoAssets, scriptVideoSceneAssetsFromHeadings } from '../src/services/script-video-asset-extraction.js'
 import { mergeScriptVideoProjectVoices, type ScriptVideoVoiceAssignment, type ScriptVideoVoiceProfile } from '../src/services/script-video-project-voices.js'
 import { ScriptVideoStore, ScriptVideoStoreError } from '../src/services/script-video-store.js'
+
+test('场景日夜资产分别复用旧版本 ID，丢弃错时段的复用建议', async () => {
+  const place = '红尘客栈·夏叶客房'
+  const existing = { id: 'saved-night', kind: 'scene', name: '红尘客栈夏叶客房-夜景', image: '/static/uploads/night.png', imagePrompt: '人工已确认夜景' }
+  const [day, night] = scriptVideoSceneAssetsFromHeadings([{
+    title: '第3集', episodeNumber: 3,
+    script: `3-01 ${place}，日，内\n3-02 ${place}，夜，内`,
+  }])
+  const { assets, result } = mergeProjectAssets([existing], [{ ...day, existingAssetId: existing.id }, night])
+  assert.deepEqual(result, { added: 1, reused: 1 })
+  assert.deepEqual(assets.map(item => item.assetIdentity), [`${place}｜夜间`, `${place}｜日间`])
+  assert.equal(assets[0].id, existing.id)
+  assert.equal(assets[0].image, existing.image)
+  assert.equal(assets[0].imagePrompt, existing.imagePrompt)
+  assert.deepEqual(assets.map(item => item.occurrences?.map((occurrence: { sceneId: string }) => occurrence.sceneId)), [['3-02'], ['3-01']])
+})
 
 test('一键提取把场景四宫格写入项目资产，保留已有角色的编辑和跨集来源', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'script-video-asset-extract-'))
@@ -83,6 +99,131 @@ test('一键提取把场景四宫格写入项目资产，保留已有角色的�
     assert.match(scene.imagePrompt, /\[5\.四宫格多机位排版\]/u)
     assert.match(scene.imagePrompt, /左上【医院诊室-正视（朝内）】/u)
     assert.equal((await store.get(project.id)).episodes.length, 1)
+  } finally {
+    await store.close()
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+
+test('提取成功即记录匹配的完整剧本，空资产结果也能复用', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'script-video-extract-sources-'))
+  const store = new ScriptVideoStore(directory)
+  try {
+    const project = await store.create('来源核对')
+    const [first] = project.episodes
+    first.script = '画面渐暗。'
+    project.episodes.push({ ...first, id: 'episode-two', number: 2, script: '画面渐亮。' })
+    await store.update(project.id, project, project.revision)
+
+    const app = new Hono()
+    registerScriptVideoAssetExtractionRoutes(app, store,
+      (c, error) => c.json({ message: String(error) }, error instanceof ScriptVideoStoreError ? error.status : 500),
+      async () => [],
+    )
+    const route = `/projects/${project.id}/assets/extract`
+    const started = await app.request(route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      sources: [{ title: '独立剧本', script: ' 画面渐暗。 ' }, { title: '旧版第二集', script: '这是旧稿。', episodeNumber: 2 }],
+    }) })
+    assert.equal(started.status, 201)
+    let job = (await started.json()).data
+    for (let i = 0; job.status === 'running' && i < 50; i++) {
+      await pause(10)
+      job = (await (await app.request(route)).json()).data
+    }
+    assert.deepEqual([job.status, job.added, job.reused], ['completed', 0, 0])
+    const { assets, episodes } = await store.get(project.id)
+    assert.deepEqual(assets, [])
+    assert.deepEqual(episodes.map(episode => episode.assetExtractionReady), [true, undefined])
+  } finally {
+    await store.close()
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+
+test('项目默认提取跳过已就绪分集，显式选稿和从头提取可以重提', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'script-video-extract-missing-'))
+  const store = new ScriptVideoStore(directory)
+  try {
+    const project = await store.create('按剧本提取')
+    const [first] = project.episodes
+    first.script = '天色转暗。'
+    project.episodes.push(
+      { ...first, id: 'episode-two', number: 2, script: '小巷起雾。' },
+      { ...first, id: 'episode-three', number: 3, script: '院门推开。' },
+    )
+    await store.update(project.id, project, project.revision)
+
+    const calls: [number, string][] = []
+    const app = new Hono()
+    registerScriptVideoAssetExtractionRoutes(app, store,
+      (c, error) => c.json({ message: String(error) }, error instanceof ScriptVideoStoreError ? error.status : 500),
+      input => extractScriptVideoAssets(input, async ({ message }) => {
+        const { episode, script } = JSON.parse(message)
+        calls.push([episode, script])
+        if (input.model === 'interrupted-fixture') throw Object.assign(new Error('other side closed'), { code: 'UND_ERR_SOCKET' })
+        return JSON.stringify({ assets: [] })
+      }),
+    )
+    const route = `/projects/${project.id}/assets/extract`
+    const post = (body: unknown) => app.request(route, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+    })
+    const readJob = async () => (await (await app.request(route)).json()).data
+    async function finishJob(response: Response) {
+      assert.equal(response.status, 201, await response.clone().text())
+      const { id } = (await response.json()).data
+      for (let attempt = 0; attempt < 80; attempt++) {
+        const job = await readJob()
+        if (job?.id === id && job.status !== 'running') return job
+        await pause(10)
+      }
+      throw new Error('没有读到提取结果')
+    }
+    const explicitSources = project.episodes.slice(0, 2).map(({ number, script }) => ({
+      title: `第 ${number} 集`, episodeNumber: number, script,
+    }))
+    const seeded = await finishJob(await post({ sources: explicitSources }))
+    assert.equal(seeded.status, 'completed')
+    const saved = await store.get(project.id)
+    assert.deepEqual(saved.episodes.map(episode => episode.assetExtractionReady), [true, true, undefined])
+    saved.episodes[1].script = '小巷下起小雨。'
+    await store.update(saved.id, saved, saved.revision)
+
+    await t.test('默认只提取已改稿和从未提取的分集，保留原集号', async () => {
+      const start = calls.length
+      const completed = await finishJob(await post({}))
+      assert.deepEqual(calls.slice(start), [[2, '小巷下起小雨。'], [3, '院门推开。']])
+      assert.deepEqual([completed.status, completed.completed, completed.total], ['completed', 2, 2])
+      const updated = await store.get(project.id)
+      assert.deepEqual(updated.episodes.map(episode => episode.assetExtractionReady), [true, true, true])
+    })
+
+    await t.test('全部就绪时返回 up-to-date，保留旧任务且不调用模型', async () => {
+      const before = await readJob()
+      const start = calls.length
+      const response = await post({})
+      if (response.status === 201) await finishJob(response.clone())
+      assert.equal(response.status, 200)
+      assert.deepEqual((await response.json()).data, { status: 'up-to-date' })
+      assert.equal(calls.length, start)
+      assert.deepEqual(await readJob(), before)
+    })
+
+    await t.test('显式选稿可以重提就绪分集，确认从头提取仍覆盖整部项目', async () => {
+      const start = calls.length
+      const [source] = explicitSources
+      const explicit = await finishJob(await post({ sources: [source] }))
+      assert.equal(explicit.status, 'completed')
+      assert.deepEqual(calls.slice(start), [[1, source.script]])
+
+      const failed = await finishJob(await post({ sources: [source], model: 'interrupted-fixture' }))
+      assert.deepEqual([failed.status, failed.resumable], ['failed', true])
+      const restart = calls.length
+      const restarted = await finishJob(await post({ restartJobId: failed.id }))
+      assert.equal(restarted.status, 'completed')
+      assert.notEqual(restarted.id, failed.id)
+      assert.deepEqual(calls.slice(restart), [[1, source.script], [2, '小巷下起小雨。'], [3, '院门推开。']])
+    })
   } finally {
     await store.close()
     await rm(directory, { recursive: true, force: true })
@@ -366,6 +507,75 @@ test('最后保存资产出错时，继续任务只重试合并，不再调用�
     const completed = await wait()
     assert.deepEqual([completed.status, completed.added, calls], ['completed', 1, 1], completed.error)
   } finally {
+    await store.close()
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+
+test('取消提取立即中止当前请求，迟到的响应不会写回且可立即新建任务', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'script-video-extract-cancel-'))
+  const store = new ScriptVideoStore(directory)
+  const started = Promise.withResolvers<AbortSignal>()
+  const release = Promise.withResolvers<void>()
+  const returned = Promise.withResolvers<void>()
+  try {
+    const project = await store.create('资产取消')
+    const app = new Hono()
+    let calls = 0
+    registerScriptVideoAssetExtractionRoutes(app, store,
+      (c, error) => c.json({ message: String(error) }, error instanceof ScriptVideoStoreError ? error.status : 500),
+      async input => {
+        const first = ++calls === 1
+        if (first) {
+          assert.ok(input.signal)
+          started.resolve(input.signal)
+          await release.promise
+          returned.resolve()
+        }
+        const name = first ? '旧铜铃' : '新木盒'
+        return [{ kind: 'prop', name, assetIdentity: name, aliases: [], imagePrompt: name,
+          sourceTitles: ['第一集'], sourceEpisodes: [1] }]
+      },
+    )
+    const route = `/projects/${project.id}/assets/extract`
+    const post = (suffix = '', script?: string) => app.request(route + suffix, {
+      method: 'POST',
+      ...(script && { headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sources: [{ title: '第一集', script, episodeNumber: 1 }] }) }),
+    })
+    const first = await post('', '发现旧铜铃。')
+    assert.equal(first.status, 201)
+    const original = (await first.json()).data
+    const signal = await started.promise
+    assert.equal(signal.aborted, false)
+    const canceled = await post(`/${original.id}/cancel`)
+    assert.equal(canceled.status, 200)
+    const state = (await canceled.json()).data
+    assert.equal(state.id, original.id)
+    assert.equal(state.status, 'canceled')
+    assert.equal(signal.aborted, true)
+    const resume = await post(`/${original.id}/resume`)
+    assert.equal(resume.status, 200)
+    assert.deepEqual((await resume.json()).data, state)
+    assert.equal(calls, 1)
+
+    const next = await post('', '发现新木盒。')
+    assert.equal(next.status, 201)
+    const replacement = (await next.json()).data
+    assert.notEqual(replacement.id, original.id)
+    assert.equal((await post(`/${original.id}/cancel`)).status, 409)
+    release.resolve()
+    await returned.promise
+    let latest = replacement
+    for (let attempt = 0; latest.status === 'running' && attempt < 80; attempt++) {
+      await pause(10)
+      latest = (await (await app.request(route)).json()).data
+    }
+    assert.equal(latest.status, 'completed', latest.error)
+    assert.deepEqual((await (await post(`/${replacement.id}/cancel`)).json()).data, latest)
+    assert.deepEqual((await store.get(project.id)).assets.map(asset => asset.name), ['新木盒'])
+  } finally {
+    release.resolve()
     await store.close()
     await rm(directory, { recursive: true, force: true })
   }

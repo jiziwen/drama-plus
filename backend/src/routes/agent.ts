@@ -7,6 +7,7 @@ import { validAgentTypes } from '../agents/index.js'
 import { buildAgentRequestContext, type AgentRequestContextValues } from '../agents/context.js'
 import { db, schema } from '../db/index.js'
 import { mastra } from '../mastra/index.js'
+import { generateStructuredAgent } from '../services/structured-agent.js'
 import { success, badRequest, now } from '../utils/response.js'
 import { logTaskError, logTaskPayload, logTaskProgress, logTaskStart, logTaskSuccess } from '../utils/task-logger.js'
 
@@ -97,13 +98,13 @@ app.post('/:type/chat', async (c) => {
       textConfigId: body.config_id || undefined,
       scriptRevision,
     })
-    const result = await agent.generate(
+    const result = await generateStructuredAgent(agent,
       [{ role: 'user', content: userMessage }],
       { maxSteps: 20, requestContext },
     )
 
     if (scriptRevision) {
-      if (!scriptRevision.revisedContent || ['error', 'length', 'content-filter'].includes(result.finishReason ?? '')) {
+      if (!scriptRevision.revisedContent) {
         throw new Error('未能完成剧本改写，请重试')
       }
       const previousScript = savedScript === null ? isNull(episodes.scriptContent) : eq(episodes.scriptContent, savedScript)

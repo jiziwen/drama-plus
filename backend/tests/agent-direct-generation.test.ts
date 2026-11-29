@@ -16,6 +16,7 @@ const { db, schema } = await import('../src/db/index.js')
 const { buildAgentRequestContext } = await import('../src/agents/context.js')
 const { storyboardTools } = await import('../src/agents/tools/storyboard-tools.js')
 const { scriptTools } = await import('../src/agents/tools/script-tools.js')
+const { generateStructuredAgent } = await import('../src/services/structured-agent.js')
 const { success, badRequest, now } = await import('../src/utils/response.js')
 const source = readFileSync(new URL('../src/routes/agent.ts', import.meta.url), 'utf8')
 const compiled = ts.transpileModule(source.replace(/^import .*$/gm, '').replace('export default app', 'globalThis.route = app'), {
@@ -27,7 +28,7 @@ db.insert(schema.episodes).values({ id: 1, dramaId: 1, episodeNumber: 1, title: 
 function route(generate: (context: any, messages: any[]) => Promise<any>) {
   const context: any = {
     Hono, performance, console: { error() {} }, validAgentTypes: ['storyboard_breaker', 'script_rewriter'],
-    and, eq, isNull, db, schema, buildAgentRequestContext, success, badRequest, now,
+    and, eq, isNull, db, schema, buildAgentRequestContext, generateStructuredAgent, success, badRequest, now,
     mastra: { getAgent: () => ({ generate: async (messages: any[], options: any) => generate(options.requestContext, messages) }) },
     logTaskStart() {}, logTaskPayload() {}, logTaskError() {}, logTaskProgress() {}, logTaskSuccess() {},
   }
@@ -48,7 +49,7 @@ test('the actual route reads and saves directly without any timing plan, word co
       { shot_number: 2, duration: 110, description: '人物转身离开，结束本场戏。' },
     ] }, context)
     assert.equal(saved.total_duration, 140, JSON.stringify(saved))
-    return { text: 'saved', toolCalls: [], toolResults: [] }
+    return { object: { answer: '已保存' }, finishReason: 'stop', toolCalls: [], toolResults: [] }
   })
   const response = await app.request('/storyboard_breaker/chat', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -57,6 +58,7 @@ test('the actual route reads and saves directly without any timing plan, word co
   const result = await response.json()
   assert.equal(response.status, 200, JSON.stringify(result))
   assert.equal(result.data.type, 'done')
+  assert.equal(result.data.text, '已保存')
   assert.equal(generations, 1)
 })
 
@@ -86,10 +88,10 @@ test('custom revision reads the current editor draft and commits only the comple
     const rewrite = await (scriptTools.rewriteToScreenplay.execute as any)({}, context)
     assert.equal(read.content, draft)
     assert.equal(rewrite.source_content, draft)
-    await (scriptTools.saveScript.execute as any)({ content: output }, context)
+    const receipt = await (scriptTools.saveScript.execute as any)({ content: output }, context)
     const episode = db.select().from(schema.episodes).where(eq(schema.episodes.id, 2)).get()!
     assert.equal(episode.scriptContent, saved)
-    return { finishReason: 'stop' }
+    return { object: { answer: ' ' }, finishReason: 'stop', toolResults: [{ payload: { toolName: 'save_script', result: receipt } }] }
   })
   const response = await app.request('/script_rewriter/chat', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -98,6 +100,7 @@ test('custom revision reads the current editor draft and commits only the comple
   const result = await response.json()
   assert.equal(response.status, 200, JSON.stringify(result))
   assert.equal(result.data.script_content, output)
+  assert.equal(result.data.text, '已保存。')
   const episode = db.select().from(schema.episodes).where(eq(schema.episodes.id, 2)).get()!
   assert.equal(episode.scriptContent, output)
   assert.equal(episode.content, '原文')
@@ -120,13 +123,19 @@ test('custom revision preserves the saved screenplay when the model fails, skips
   })
   assert.equal((await failed.request('/script_rewriter/chat', request)).status, 400)
   assert.equal(db.select().from(schema.episodes).where(episodeWhere).get()!.scriptContent, saved)
-  const unsaved = route(async () => ({ text: 'Agent text without tool submission', finishReason: 'stop' }))
+  const unsaved = route(async () => ({ object: { answer: '没有提交工具结果的回复' }, finishReason: 'stop' }))
   assert.equal((await unsaved.request('/script_rewriter/chat', request)).status, 400)
+  assert.equal(db.select().from(schema.episodes).where(episodeWhere).get()!.scriptContent, saved)
+  const incomplete = route(async requestContext => {
+    await (scriptTools.saveScript.execute as any)({ content: '暂存结果' }, { requestContext })
+    return { object: { answer: ' ' }, finishReason: 'stop' }
+  })
+  assert.equal((await incomplete.request('/script_rewriter/chat', request)).status, 400)
   assert.equal(db.select().from(schema.episodes).where(episodeWhere).get()!.scriptContent, saved)
   const overlapping = route(async requestContext => {
     await (scriptTools.saveScript.execute as any)({ content: '暂存结果' }, { requestContext })
     db.update(schema.episodes).set({ scriptContent: '改写期间的编辑' }).where(episodeWhere).run()
-    return { finishReason: 'stop' }
+    return { object: { answer: '已改写' }, finishReason: 'stop' }
   })
   const conflict = await overlapping.request('/script_rewriter/chat', request)
   assert.equal(conflict.status, 400)
@@ -142,7 +151,7 @@ test('ordinary screenplay rewrite still reads the raw source and saves through i
     const read = await (scriptTools.readEpisodeScript.execute as any)({}, context)
     assert.equal(read.content, '原始素材')
     await (scriptTools.saveScript.execute as any)({ content: '格式化后的原文' }, context)
-    return { finishReason: 'stop' }
+    return { object: { answer: '已格式化' }, finishReason: 'stop' }
   })
   const response = await app.request('/script_rewriter/chat', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },

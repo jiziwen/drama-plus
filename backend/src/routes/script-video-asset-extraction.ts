@@ -17,7 +17,9 @@ import {
   type ScriptVideoAssetExtractionJobs,
 } from '../services/script-video-asset-extraction-jobs.js'
 import { mergeScriptVideoProjectVoices, type ScriptVideoVoiceAssignment } from '../services/script-video-project-voices.js'
+import { isSameScriptVideoSceneAssetVersion, scriptVideoSceneAssetVersionKey } from '../services/script-video-asset-package.js'
 import { ScriptVideoStoreError, type ScriptVideoProject, type ScriptVideoStore } from '../services/script-video-store.js'
+import { scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from '../services/script-video-episode-assets.js'
 import { safeTaskError } from '../services/video-download.js'
 
 const MAX_SCRIPT_BYTES = 16 * 1024 * 1024
@@ -36,7 +38,7 @@ const extractionInput = modelOptions.extend({
 
 const normalizedName = (s: string) => s.normalize('NFKC').trim().toLowerCase()
 
-function mergeProjectAssets(current: ScriptVideoProject['assets'], items: ScriptVideoExtractedAsset[]) {
+export function mergeProjectAssets(current: ScriptVideoProject['assets'], items: ScriptVideoExtractedAsset[]) {
   const assets = [...current]
   const ids = new Map(assets.map((asset, index) => [asset.id, index]))
   const identities = new Map(assets.flatMap((asset, index) =>
@@ -45,6 +47,10 @@ function mergeProjectAssets(current: ScriptVideoProject['assets'], items: Script
   const legacyNames = new Map(assets.flatMap((asset, index) =>
     !asset.assetIdentity ? [[scriptVideoAssetIdentityKey(asset.kind, asset.name), index] as const] : [],
   ))
+  const sceneVersions = new Map(assets.flatMap((asset, index) => {
+    const version = asset.kind === 'scene' && scriptVideoSceneAssetVersionKey(asset)
+    return version ? [[version, index] as const] : []
+  }))
   const displayNames = new Set(assets.map(asset => normalizedName(asset.name)))
   const added = new Set<string>()
   const reused = new Set<string>()
@@ -53,8 +59,12 @@ function mergeProjectAssets(current: ScriptVideoProject['assets'], items: Script
     const { existingAssetId, voiceProfile, observedVoiceAge, ...fields } = item
     const identity = scriptVideoAssetIdentityKey(item.kind, item.assetIdentity)
     const requestedIndex = existingAssetId ? ids.get(existingAssetId) : undefined
-    const index = (requestedIndex !== undefined && assets[requestedIndex].kind === item.kind ? requestedIndex : undefined)
-      ?? identities.get(identity) ?? legacyNames.get(scriptVideoAssetIdentityKey(item.kind, item.name))
+    const version = item.kind === 'scene' && scriptVideoSceneAssetVersionKey(item)
+    const matchingRequest = requestedIndex !== undefined && assets[requestedIndex].kind === item.kind &&
+      (!version || isSameScriptVideoSceneAssetVersion(item, assets[requestedIndex]))
+      ? requestedIndex : undefined
+    const index = matchingRequest ?? (version ? sceneVersions.get(version)
+      : identities.get(identity) ?? legacyNames.get(scriptVideoAssetIdentityKey(item.kind, item.name)))
     if (index !== undefined) {
       const previous = assets[index]
       const occurrences = mergeScriptVideoAssetOccurrences(previous.occurrences, item.occurrences)
@@ -69,6 +79,7 @@ function mergeProjectAssets(current: ScriptVideoProject['assets'], items: Script
       }
       if (voiceProfile) voiceProfiles.set(previous.id, { draft: voiceProfile, observedAge: observedVoiceAge })
       identities.set(identity, index)
+      if (version) sceneVersions.set(version, index)
       if (!added.has(previous.id)) reused.add(previous.id)
       continue
     }
@@ -77,6 +88,7 @@ function mergeProjectAssets(current: ScriptVideoProject['assets'], items: Script
     displayNames.add(normalizedName(name))
     const id = randomUUID()
     identities.set(identity, assets.length)
+    if (version) sceneVersions.set(version, assets.length)
     ids.set(id, assets.length)
     assets.push({ ...fields, id, name, image: '', imageStatus: 'pending', ...(name !== item.name && { originalName: item.name }) })
     if (voiceProfile) voiceProfiles.set(id, { draft: voiceProfile, observedAge: observedVoiceAge })
@@ -92,11 +104,13 @@ export function registerScriptVideoAssetExtractionRoutes(
   extract = extractScriptVideoAssets,
 ) {
   const route = '/projects/:id/assets/extract'
+  const controllers = new Map<string, AbortController>()
   const handleError = (c: Context, error: unknown) => respondError(c,
     error instanceof ScriptVideoAssetExtractionJobError ? new ScriptVideoStoreError(error.message, error.status, error.code) : error)
 
   function runExtraction(jobs: ScriptVideoAssetExtractionJobs, claim: AssetExtractionClaim) {
     const controller = new AbortController()
+    controllers.set(claim.jobId, controller)
     const loseClaim = () => controller.abort(new Error('提取任务已交还，请从已保存的进度继续。'))
     const heartbeat = setInterval(() => {
       try { if (!jobs.renew(claim)) loseClaim() }
@@ -126,7 +140,7 @@ export function registerScriptVideoAssetExtractionRoutes(
           if (!jobs.owns(claim)) return { result: undefined }
           const merged = mergeProjectAssets(assets, items)
           if (!jobs.complete(claim, merged.result)) return { result: undefined }
-          return merged
+          return { ...merged, extractedSources: claim.input.sources }
         })
       } catch (error) {
         if (!controller.signal.aborted) {
@@ -139,7 +153,10 @@ export function registerScriptVideoAssetExtractionRoutes(
           }
           catch { loseClaim() }
         }
-      } finally { clearInterval(heartbeat) }
+      } finally {
+        clearInterval(heartbeat)
+        if (controllers.get(claim.jobId) === controller) controllers.delete(claim.jobId)
+      }
     })()
   }
 
@@ -163,19 +180,26 @@ export function registerScriptVideoAssetExtractionRoutes(
       const previous = jobs.get(id)
       if (previous?.status === 'running') return success(c, previous)
       const project = await store.get(id)
-      const sources = input.data.sources?.length ? input.data.sources : project.episodes.flatMap(episode => {
-        const script = (episode.script || episode.confirmedScript || '').trim()
-        return script ? [{ title: episode.title || `第 ${episode.number} 集`, script, episodeNumber: episode.number }] : []
-      })
-      if (!sources.length) throw new ScriptVideoStoreError('请先导入或保存剧本。')
+      const { model, configId, restartJobId } = input.data
+      let sources = input.data.sources
+      if (!sources?.length) {
+        sources = project.episodes.flatMap(episode => {
+          const script = scriptVideoEpisodeAssetScript(episode)
+          if (!script || (!restartJobId && scriptVideoEpisodeAssetsReady(episode))) return []
+          return [{ title: episode.title || `第 ${episode.number} 集`, script, episodeNumber: episode.number }]
+        })
+        if (!sources.length) {
+          if (!project.episodes.some(scriptVideoEpisodeAssetScript)) throw new ScriptVideoStoreError('请先导入或保存剧本。')
+          return success(c, previous?.resumable ? previous : { status: 'up-to-date' as const })
+        }
+      }
       if (sources.reduce((bytes, source) => bytes + Buffer.byteLength(source.script), 0) > MAX_SCRIPT_BYTES)
         throw new ScriptVideoStoreError('本次导入的剧本超过 16 MB，请分批提取。', 413)
-      const { model, configId, restartJobId } = input.data
       const { job, run } = jobs.start(id, {
         sources, model, configId,
         existingAssets: project.assets.filter(asset => ['character', 'scene', 'prop', 'creature'].includes(asset.kind)).map(asset => ({
           id: asset.id, name: asset.name, kind: asset.kind, assetIdentity: asset.assetIdentity,
-          aliases: asset.aliases, originalName: asset.originalName, sourcePath: asset.sourcePath, imagePrompt: asset.imagePrompt,
+          aliases: asset.aliases, originalName: asset.originalName, versionLabel: asset.versionLabel, sourcePath: asset.sourcePath, imagePrompt: asset.imagePrompt,
           voiceProfile: asset.voiceProfile,
           voiceLocked: Boolean(asset.voiceAudio || asset.voiceProfile?.generatedOutputId || asset.voiceDescription?.sourceLabel === '手动编辑'),
         })),
@@ -205,6 +229,17 @@ export function registerScriptVideoAssetExtractionRoutes(
       if (!run) return success(c, job)
       runExtraction(jobs, run)
       return created(c, job)
+    } catch (error) { return handleError(c, error) }
+  })
+
+  app.post(`${route}/:jobId/cancel`, async c => {
+    try {
+      const { id, jobId } = c.req.param()
+      if (!z.uuid().safeParse(jobId).success) throw new ScriptVideoStoreError('提取任务不存在。', 404, 'NOT_FOUND')
+      const jobs = await store.assetExtractionJobsFor(id)
+      const job = jobs.cancel(id, jobId)
+      if (job.status === 'canceled') controllers.get(jobId)?.abort()
+      return success(c, job)
     } catch (error) { return handleError(c, error) }
   })
 }

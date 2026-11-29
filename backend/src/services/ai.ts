@@ -33,7 +33,7 @@ export function parseConfigTemperature(settingsRaw: string | null | undefined): 
 }
 
 export const officialProviders: Record<ServiceType, readonly string[]> = {
-  text: ['openai', 'gemini', 'volcengine', '302ai'],
+  text: ['openai', 'gemini', 'volcengine', '302ai', 'aicost'],
   image: ['openai', 'gemini', 'volcengine', 'comfyui', 'midjourney', '302ai'],
   video: ['volcengine', 'minimax', 'aliyun', 'comfyui', 'aicost', 'jimeng', 'libtv', '302ai'],
 }
@@ -98,7 +98,7 @@ export function setGlobalDefaultModel(type: ServiceType, selection: GlobalModelS
 export function getTextProviderBaseUrl(config: AIConfig) {
   const provider = config.provider.toLowerCase()
 
-  if (provider === 'openai' || provider === '302ai') {
+  if (provider === 'openai' || provider === '302ai' || provider === 'aicost') {
     return joinProviderUrl(config.baseUrl, '/v1', '')
   }
 

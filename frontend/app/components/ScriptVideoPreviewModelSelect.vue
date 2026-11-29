@@ -9,6 +9,7 @@
       :searchable="options.length > 8"
       variant="inspector"
       aria-label="视频模型"
+      menu-class="vp-workspace-menu"
       @update:model-value="selectModel"
     >
       <template #label="{ option }">

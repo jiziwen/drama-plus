@@ -65,6 +65,7 @@ const chapters = [
   '17-20-output',
 ]
 const chapterPath = (name: string) => ref + name + '.md'
+const projectAdapters = new Set([files.adapter, files.cultivationAdapter, files.validation])
 const templateDirectory = fileURLToPath(
   new URL('../../workspace/skills/script-to-video/', import.meta.url),
 )
@@ -82,6 +83,7 @@ export async function loadScriptVideoSkill(
     reviewing?: boolean
     sharedOutline?: boolean
     storyboardMode?: ScriptVideoStoryboardMode
+    complete?: boolean
   },
 ) {
   if (stage === 'outline' && context.sharedOutline) {
@@ -89,18 +91,19 @@ export async function loadScriptVideoSkill(
     if (/心声|内心独白|旁白|系统|手机|屏幕|弹窗|界面|\bOS\b/iu.test(context.scene)) requested.push(files.screen)
     return readScriptVideoSkillDocuments(requested, new Set([...requested, files.screen]))
   }
-  if (stage !== 'outline' && context.storyboardMode === 'cultivation' && !context.reviewing) {
+  if (stage !== 'outline' && context.storyboardMode === 'cultivation' && (context.complete || !context.reviewing)) {
     const requested = [files.cultivation, files.cultivationAdapter, files.validation]
-    return readScriptVideoSkillDocuments(requested, new Set(requested))
+    return readScriptVideoSkillDocuments(requested, new Set(requested), context.complete)
   }
+  const text = context.scene
+  const forSeedance = !context.videoModel || isSeedance25Model(context.videoModel)
+  const isFight =
+    !!context.hasCombat ||
+    /打斗|战斗|搏斗|激战|交手|攻防|缠斗|决斗|挥拳|出拳|踢向|反击|拔刀|挥刀|劈砍|刺向|扭打|躲闪|挥剑|格挡|对砍|擒拿|交锋|厮杀|射击|开枪|扣动扳机|斩向|击中|袭来/u.test(text)
   const requested = new Set<string>([files.main, files.adapter, files.rules])
   const add = (...names: string[]) =>
     names.forEach((name) => requested.add(name))
-  const text = context.scene
-  // An unconfigured project can already export for Seedance 2.5. References for
-  // video editing and troubleshooting are selected by the user's request only.
-  const forSeedance = !context.videoModel || isSeedance25Model(context.videoModel)
-  const writingForSeedance = forSeedance && stage !== 'outline' && !context.reviewing
+  const writingForSeedance = forSeedance && stage !== 'outline' && (context.complete || !context.reviewing)
   const request = context.instruction || ''
   const seedanceDocs: string[] = []
   if (writingForSeedance) {
@@ -113,13 +116,8 @@ export async function loadScriptVideoSkill(
       seedanceDocs.push(files.troubleshoot25)
     add(...seedanceDocs)
   }
-  const isFight =
-    !!context.hasCombat ||
-    /打斗|战斗|搏斗|激战|交手|攻防|缠斗|决斗|挥拳|出拳|踢向|反击|拔刀|挥刀|劈砍|刺向|扭打|躲闪|挥剑|格挡|对砍|擒拿|交锋|厮杀|射击|开枪|扣动扳机|斩向|击中|袭来/u.test(
-      text,
-    )
-  if (stage === 'outline') add(files.setting)
-  else add(files.template, files.checklist, files.validation)
+  add(files.setting)
+  if (stage !== 'outline') add(files.template, files.checklist, files.validation)
   if (isFight || /高武|武道|机甲|修仙/u.test(text)) add(files.fantasy)
   if (/校园|学长|校花|班主任|恋爱|谈恋爱|表白|告白/u.test(text))
     add(files.romance)
@@ -135,11 +133,15 @@ export async function loadScriptVideoSkill(
     add(files.fiveGuide, files.fiveMain, files.fiveCore)
   }
   // Platform and director choices must originate from requested project settings, never a character's line.
-  if (/SD2[.]?5|SD25/i.test(context.instruction || '')) add(files.sd25)
-  if (/SD2[.]?0|SD20/i.test(context.instruction || '')) add(files.sd20)
-  if (/AUTO-HYBRID/i.test(context.instruction || ''))
-    add(files.sd25, files.hybrid)
-  const directorRequested = /DIR-PR-001/i.test(context.instruction || '')
+  const requested25 = /(?:SD2[.]?5|Seedance\s*2[.]5)/iu.test(request)
+  const requested20 = /(?:SD2[.]?0|Seedance\s*2[.]0)/iu.test(request)
+  const hybrid = /AUTO-HYBRID/iu.test(request)
+  if (requested20 && (!requested25 || !forSeedance)) add(files.sd20)
+  else if (requested25 || hybrid) {
+    add(files.sd25)
+    if (hybrid) add(files.hybrid)
+  }
+  const directorRequested = /DIR-PR-001/iu.test(request)
   if (directorRequested)
     add(files.fiveGuide, files.fiveMain, files.fiveCore, files.director)
   if (isFight && context.combatEnabled !== false) {
@@ -152,7 +154,7 @@ export async function loadScriptVideoSkill(
       add(chapterPath('12-01-finisher-structure'))
     // The episode writer makes a single request. Resolve the relevant chapter
     // here so it needn't call a tool and send the script a second time.
-    if (stage === 'storyboard') {
+    if (stage === 'storyboard' || stage === 'revision' && context.complete) {
       if (/特写/u.test(text)) add(chapterPath('13-close-ups'))
       if (/边打边说|交手时喊|边打边喊/u.test(text)) add(chapterPath('14-dialogue'))
       if (/多段打斗|连续打斗|追逐战/u.test(text)) add(chapterPath('15-16-sequences'))
@@ -168,6 +170,7 @@ export async function loadScriptVideoSkill(
         if (match.test(text)) add(chapterPath(chapter))
     }
   }
+  if (context.complete) return readScriptVideoSkillDocuments(requested, requested, true)
   const allowed = new Set<string>(Object.values(files).filter(name =>
     name !== files.outline && name !== files.cultivation && name !== files.cultivationAdapter))
   for (const doc of [files.prompt25, files.text25, files.reference25, files.troubleshoot25])
@@ -198,7 +201,7 @@ function workspaceStoryboardInstructions(name: string, text: string) {
   return text
 }
 
-async function readScriptVideoSkillDocuments(requested: Iterable<string>, allowed: Set<string>) {
+async function readScriptVideoSkillDocuments(requested: Iterable<string>, allowed: Set<string>, complete = false) {
   const roots = process.env.WORKSPACE_PATH
     ? [
         path.resolve(process.env.WORKSPACE_PATH, 'skills/script-to-video'),
@@ -211,7 +214,7 @@ async function readScriptVideoSkillDocuments(requested: Iterable<string>, allowe
       throw new Error('只能读取当前 Skill 目录中列出的参考文件')
     const existing = documents.get(name)
     if (existing !== undefined) return existing
-    for (const root of roots) {
+    for (const root of complete && !projectAdapters.has(name) ? [templateDirectory] : roots) {
       try {
         const parent = await realpath(root)
         const full = await realpath(path.join(parent, name))

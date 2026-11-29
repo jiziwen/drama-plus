@@ -138,7 +138,6 @@ export function createAiChatRoutes(deps: AiChatRouteDeps = {}) {
         session,
         runner,
         budget: budgets.proactiveInputBudget,
-        maxOutputTokens: budgets.maxOutputTokens,
         signal: c.req.raw.signal,
         aggressive: false,
       })

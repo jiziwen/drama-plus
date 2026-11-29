@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "projectKey": "codex-import-sample",
+  "rulesVersion": "sample-cultivation-v1",
+  "kind": "codex-storyboard",
+  "episodeId": "e04",
+  "scriptDigest": "6b0e77c7331db543ea7e32a23b5d0cc5b67c718b16b1e248feed327f161b23fd",
+  "dependencies": [
+    {
+      "assetId": "study-day",
+      "digest": "989d2b07cfca57c0bfd75b49ed7ae6a38a2e24ab0ff1eeca898efad6b9a494b8"
+    },
+    {
+      "assetId": "keeper-default",
+      "digest": "dcaa8659cdffd97a59a549ee50f1f9e611f9fde42d0858828b1400cd54fd08a5"
+    },
+    {
+      "assetId": "ledger-old",
+      "digest": "06dceef6739e6f29acbb9d2f74127aeb570538d495405bfe4fddef03ef7c4fd8"
+    }
+  ],
+  "production": {
+    "coreRhythm": "客栈掌柜找到需要的账本。",
+    "visualSpecs": "16:9，写实修仙风格。",
+    "shotRhythm": "单镜覆盖动作和短对白。",
+    "dialogueRules": "台词依原文，包内标明画外声。",
+    "interfaceRules": "以原剧本开场定位。",
+    "costumeRules": "按资产版本锁定造型。",
+    "sceneAndCamera": "4-01 书房 日 内",
+    "soundAndEditing": "保留本场必要物理音效。",
+    "continuityReview": "段内人物站位和道具保持一致。",
+    "characters": [
+      {
+        "name": "客栈掌柜",
+        "appearance": "深褐长衫",
+        "voice": "微哑男声"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "账本",
+      "duration": 5,
+      "summary": "客栈掌柜找到需要的账本。",
+      "sourceSceneIds": [
+        "4-01"
+      ],
+      "assetIds": [
+        "study-day",
+        "keeper-default",
+        "ledger-old"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "账本",
+      "duration": 5,
+      "summary": "客栈掌柜找到需要的账本。",
+      "sourceSceneIds": [
+        "4-01"
+      ],
+      "assetIds": [
+        "study-day",
+        "keeper-default",
+        "ledger-old"
+      ],
+      "combat": false,
+      "opening": "书房日内，客栈掌柜在书桌前。",
+      "openingAssetIds": [
+        "study-day",
+        "keeper-default",
+        "ledger-old"
+      ],
+      "scene": "4-01 书房 日 内",
+      "characters": "客栈掌柜。",
+      "independentGeneration": "依开场站位和本场照明起镜。",
+      "ending": "客栈掌柜把手停在翻开的账本上。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "中景，平视固定镜头。",
+          "action": "客栈掌柜在书房整理账本，手指停在翻开的账本上。",
+          "dialogue": "客栈掌柜：“找到了。”",
+          "sceneId": "4-01",
+          "visualAssetIds": [
+            "study-day",
+            "keeper-default",
+            "ledger-old"
+          ],
+          "speakerAssetIds": [
+            "keeper-default"
+          ],
+          "soundNotes": [
+            "纸张翻动"
+          ],
+          "evidence": [
+            {
+              "assetId": "study-day",
+              "usage": "visual",
+              "label": "书房",
+              "quote": "4-01 书房 日 内",
+              "offset": 0,
+              "sceneId": "4-01"
+            },
+            {
+              "assetId": "keeper-default",
+              "usage": "visual",
+              "label": "客栈掌柜",
+              "quote": "客栈掌柜在书房整理账本。",
+              "offset": 14,
+              "sceneId": "4-01"
+            },
+            {
+              "assetId": "ledger-old",
+              "usage": "visual",
+              "label": "账本",
+              "quote": "整理账本。",
+              "offset": 21,
+              "sceneId": "4-01"
+            },
+            {
+              "assetId": "keeper-default",
+              "usage": "speaker",
+              "label": "客栈掌柜",
+              "quote": "客栈掌柜：找到了。",
+              "offset": 27,
+              "sceneId": "4-01"
+            }
+          ]
+        }
+      ],
+      "prompt": "场景：4-01 书房 日 内\n镜头 1\n画面与动作：客栈掌柜在书房整理账本，手指停在翻开的账本上。\n对白：客栈掌柜：“找到了。”\n音效：纸张翻动"
+    }
+  ]
+}

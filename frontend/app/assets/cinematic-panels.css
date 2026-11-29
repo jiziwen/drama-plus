@@ -736,7 +736,7 @@ html:root[data-studio-preview='cinematic'] body .app-menu {
   color: var(--text-2);
   background: #102037f5;
   border: 1px solid #bdd7ef3d;
-  border-radius: 12px;
+  border-radius: var(--vp-corner-radius, 12px);
   box-shadow: 0 16px 52px #00000070;
   backdrop-filter: blur(18px);
 }

@@ -1,11 +1,11 @@
-export type ScriptVideoStage = 'materials' | 'outline' | 'production'
+export type ScriptVideoStage = 'materials' | 'production'
 export type ScriptVideoEditorTab = 'shots' | 'prompt' | 'revise' | 'continuity' | 'preview' | 'versions'
 
 type ScrollOffset = { top: number; left: number }
 export type ScriptVideoViewPosition = {
   projectId: string
   episodeId?: string
-  stage?: ScriptVideoStage
+  stage?: ScriptVideoStage | 'outline'
   cardId?: string
   tab?: ScriptVideoEditorTab
   scroll?: Record<string, ScrollOffset>
@@ -36,20 +36,18 @@ export function writeScriptVideoViewPosition(position: ScriptVideoViewPosition) 
 }
 
 export function restoreScriptVideoStage(
-  stage: ScriptVideoStage | undefined,
-  episode: { confirmed: boolean; outlineConfirmed: boolean; cardCount: number; hasStoryboard: boolean },
+  stage: ScriptVideoViewPosition['stage'],
+  episode: { hasStoryboard: boolean },
 ): ScriptVideoStage | undefined {
   if (!stage || stage === 'materials') return stage
-  if (!episode.confirmed || !episode.cardCount) return 'materials'
-  if (stage === 'production' && (!episode.outlineConfirmed || !episode.hasStoryboard)) return 'outline'
-  return stage
+  return stage === 'production' && episode.hasStoryboard ? 'production' : 'materials'
 }
 
 const scrollTargets = {
   script: '.vp-script-textarea',
-  outline: '.vp-outline-list',
   editor: '.sv-body',
   prompt: 'textarea.sv-prompt-input',
+  references: '.vp-reference-scroll',
   segments: '.vp-card-track',
 }
 

@@ -75,7 +75,7 @@ test('换机位使用最近成片重取光线，出片记下跳光镜号，换�
   const unused = () => { throw new Error('unexpected call outside the video generation route') }
   const app = createScriptVideoRoutes(store, {
     generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviseScriptVideoCard: unused,
-    reviewScriptVideoEpisode: unused, recoverVideoTask: unused,
+    recoverVideoTask: unused,
     assertScriptVideoFormal() {},
     startScriptVideoGeneration: async (input: ScriptVideoGenerationInput) => {
       accepted.push(input)

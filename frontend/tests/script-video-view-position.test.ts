@@ -64,15 +64,12 @@ test('无效和损坏的存储回到可用的选择', () => {
 })
 
 test('恢复时按当前分集前置条件选择可用的制作步骤', () => {
-  const ready = { confirmed: true, outlineConfirmed: true, cardCount: 2, hasStoryboard: true }
+  const ready = { hasStoryboard: true }
   assert.equal(restoreScriptVideoStage(undefined, ready), undefined)
   assert.equal(restoreScriptVideoStage('materials', ready), 'materials')
   assert.equal(restoreScriptVideoStage('production', ready), 'production')
-  assert.equal(restoreScriptVideoStage('outline', ready), 'outline')
-  assert.equal(restoreScriptVideoStage('outline', { ...ready, confirmed: false }), 'materials')
-  assert.equal(restoreScriptVideoStage('production', { ...ready, cardCount: 0 }), 'materials')
-  assert.equal(restoreScriptVideoStage('production', { ...ready, outlineConfirmed: false }), 'outline')
-  assert.equal(restoreScriptVideoStage('production', { ...ready, hasStoryboard: false }), 'outline')
+  assert.equal(restoreScriptVideoStage('outline', ready), 'materials')
+  assert.equal(restoreScriptVideoStage('production', { hasStoryboard: false }), 'materials')
 })
 
 function panels(values: Record<string, { scrollTop: number; scrollLeft: number }>) {
@@ -96,7 +93,7 @@ test('独立还原提示词及片段轨道的滚动，并忽略无效坐标', ()
   restoreScriptVideoScroll(panels(target), {
     ...offsets,
     editor: { top: -2, left: -3 },
-    outline: { top: Number.NaN, left: 0 },
+    outline: { top: 30, left: 0 },
     script: { top: 99, left: 99 },
   })
   assert.deepEqual(target, {
@@ -117,15 +114,18 @@ const controller = ts.transpileModule(page.slice(start, end), {
 test('进入分集后按服务端最新片段恢复，已移除的片段保留分集默认选项', async () => {
   const episode = { id: 'ep54', confirmed: true, outlineConfirmed: true }
   async function open(cardId: string) {
+    let loaded = false
     const state = {
+      alive: true,
       currentProject: { value: { id: 'seven', episodes: [episode] } }, currentEpisode: { value: episode },
       episodeNavigationBusy: { value: false }, selectingEpisode: { value: false },
-      episodeAccessNotice: { value: '' }, selectedEpisodeId: { value: '' }, selectedCardId: { value: '' },
+      episodeAccessNotice: { value: '' }, selectedProjectId: { value: 'seven' }, selectedEpisodeId: { value: '' }, selectedCardId: { value: '' },
       cards: { value: [{ id: 'removed' }] }, hasStoryboard: { value: true }, restoredStage: { value: undefined },
       editorTab: { value: 'prompt' }, dialog: { value: null },
       episodeLock: { owns: () => false, enter: () => {}, leave: () => {} }, persistBeforeNavigation: async () => {},
-      localProject: () => undefined, sharedLoaded: new Set(), navigator: { onLine: true },
+      localProject: () => loaded ? { episodes: [episode] } : undefined, sharedLoaded: new Set(), navigator: { onLine: true },
       refreshProject: async () => {
+        loaded = true
         const cards = [{ id: 'first' }, { id: 'second' }]
         state.cards.value = cards
         state.selectedCardId.value = cards[0]!.id

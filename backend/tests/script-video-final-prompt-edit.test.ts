@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { normalizeScriptVideoFinalPromptEdit, resolveScriptVideoFinalPromptEdit } from '../src/services/script-video-final-prompt-edit'
+import { ScriptVideoStore, scriptVideoReferencedAssetIds } from '../src/services/script-video-store'
+import { diffScriptVideoChanges } from '../src/services/script-video-sync'
+
+test('最终提示词编号按快照识别，声明后缀或未确认的编号保留原文', () => {
+  const text = '  @图片1灯亮起，@图片10回头。@图片100；@图片11。镜头扫过图3墙面。图30；[步声.wav]。\n'
+  const references = [
+    { tag: '@图片1', key: 'image:lamp', name: '灯' },
+    { tag: '@图片10', key: 'image:visitor', name: '过客' },
+    { tag: '图3', key: 'lighting:1', name: '首镜影调' },
+    { tag: '[步声.wav]', key: 'audio:steps', name: '步声' },
+  ]
+  const result = resolveScriptVideoFinalPromptEdit({ text, references }, [{ id: 'coincidence', name: '图片1灯', kind: 'prop' }])
+  assert.equal(result.parts.map(part => part.text).join(''), text)
+  assert.deepEqual([...result.keys], ['image:lamp', 'image:visitor', 'lighting:1', 'audio:steps'])
+  assert.deepEqual(result.parts.filter(part => part.binding).map(part => [part.text, part.named]), [
+    ['@图片1', undefined], ['@图片10', undefined], ['图3', undefined], ['[步声.wav]', undefined],
+  ])
+})
+
+test('最终提示词解析手输图片、音频及角色音色，歧义名称和未知音色后缀不绑定', () => {
+  const text = '@灯罩 @灯塔 @门铃 @音色[阿明]-2 @音色[阿明]-22 @布景 @Guarded @无此资产'
+  const assets = [
+    { id: 'light', name: '灯', kind: 'prop' },
+    { id: 'shade', name: '纸灯罩', aliases: ['灯罩'], kind: 'prop' },
+    { id: 'tower', name: '灯塔', kind: 'scene' },
+    { id: 'bell', name: '门铃', kind: 'audio' },
+    { id: 'ming-first', name: '阿明', kind: 'character' },
+    { id: 'ming-second', name: '阿明', kind: 'character' },
+    { id: 'cloth', name: '布', kind: 'prop' },
+    { id: 'house', name: '布景', kind: 'scene' },
+    { id: 'same-name-prop', name: '布景', kind: 'prop' },
+    { id: 'guard', name: 'Guard', kind: 'character' },
+  ]
+  const result = resolveScriptVideoFinalPromptEdit({ text, references: [] }, assets)
+  assert.equal(result.parts.map(part => part.text).join(''), text)
+  assert.deepEqual(result.parts.filter(part => part.binding), [
+    { text: '@灯罩', binding: { key: 'image:shade', name: '灯罩' }, named: true },
+    { text: '@灯塔', binding: { key: 'image:tower', name: '灯塔' }, named: true },
+    { text: '@门铃', binding: { key: 'audio:bell', name: '门铃' }, named: true },
+    { text: '@音色[阿明]-2', binding: { key: 'audio:ming-second', name: '音色[阿明]-2' }, named: true },
+  ])
+})
+
+test('最终提示词校验区分未设置和错误内容，保留正文原样', () => {
+  const entry = { tag: '@图片1', key: 'image:lamp', name: '灯' }
+  const text = '  镜头从@图片1摇开。\r\n'
+  assert.equal(normalizeScriptVideoFinalPromptEdit(undefined), undefined)
+  assert.deepEqual(normalizeScriptVideoFinalPromptEdit({ text, references: [entry] }), { text, references: [entry] })
+  assert.deepEqual(normalizeScriptVideoFinalPromptEdit({ text: '', references: [] }), { text: '', references: [] })
+  assert.deepEqual(normalizeScriptVideoFinalPromptEdit({ text: ' ', references: [] }), { text: ' ', references: [] })
+  for (const invalid of [null, { text: 'x'.repeat(50_001), references: [] },
+    { text, references: [entry, { ...entry, key: 'image:shade' }] },
+    { text, references: [entry, { ...entry, tag: '@图片2' }] },
+    { text, references: [{ ...entry, key: 'image:../../invalid' }] }]) {
+    assert.throws(() => normalizeScriptVideoFinalPromptEdit(invalid), /最终提示词/u)
+  }
+})
+
+test('最终提示词和引用快照整体持久化，原始提示词更换时清除旧覆盖', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'script-video-final-prompt-'))
+  let store = new ScriptVideoStore(directory)
+  try {
+    const project = await store.create('最终提示词测试')
+    const episode = project.episodes[0]
+    project.assets = [{ id: 'lamp', name: '灯', kind: 'prop', image: '/static/uploads/lamp.png' }]
+    episode.cards = [{ id: 'card', title: '片段', summary: '', duration: 5, prompt: '室内有人走动。', assetIds: [], shots: [], status: 'draft' }]
+    const original = await store.update(project.id, project, project.revision)
+    const edit = { text: '光线掠过@图片1。\n原有内容。', references: [{ tag: '@图片1', key: 'image:lamp', name: '灯' }] }
+    const next = structuredClone(original)
+    next.episodes[0].cards[0].finalPromptEdit = edit
+    const changes = diffScriptVideoChanges(original, next)
+    assert.deepEqual(changes[0].fields, { finalPromptEdit: edit })
+    await store.applyChanges(project.id, { clientId: 'editor', sequence: 1, changes })
+    await store.close()
+    store = new ScriptVideoStore(directory)
+    const saved = await store.get(project.id)
+    const card = saved.episodes[0].cards[0]
+    assert.deepEqual(card.finalPromptEdit, edit)
+    assert.deepEqual(scriptVideoReferencedAssetIds(card), ['lamp'])
+    assert.ok(card.version > original.episodes[0].cards[0].version)
+    await assert.rejects(store.applyChanges(project.id, { clientId: 'editor', sequence: 2,
+      changes: [{ target: 'card', episodeId: episode.id, id: 'card', fields: { 'finalPromptEdit.text': '部分写入' } }],
+    }), /一起保存/u)
+    const modified = structuredClone(saved)
+    modified.episodes[0].cards[0].finalPromptEdit = { ...edit, text: '@灯发亮。' }
+    const updated = diffScriptVideoChanges(saved, modified)
+    assert.deepEqual(updated[0].fields, { finalPromptEdit: modified.episodes[0].cards[0].finalPromptEdit })
+    await store.applyChanges(project.id, { clientId: 'editor', sequence: 2, changes: updated })
+    const named = await store.get(project.id)
+    assert.deepEqual(scriptVideoReferencedAssetIds(named.episodes[0].cards[0], named.assets), ['lamp'])
+    await store.applyChanges(project.id, { clientId: 'editor', sequence: 3,
+      changes: [{ target: 'card', episodeId: episode.id, id: 'card', fields: { finalPromptEdit: { ...edit, text: '' } } }],
+    })
+    const blank = (await store.get(project.id)).episodes[0].cards[0]
+    assert.deepEqual(blank.finalPromptEdit, { ...edit, text: '' })
+    assert.deepEqual(scriptVideoReferencedAssetIds(blank), [])
+    await store.applyChanges(project.id, { clientId: 'editor', sequence: 4,
+      changes: [{ target: 'card', episodeId: episode.id, id: 'card', fields: { finalPromptEdit: edit } }],
+    })
+    await store.applyChanges(project.id, { clientId: 'editor', sequence: 5,
+      changes: [{ target: 'card', episodeId: episode.id, id: 'card', fields: { prompt: '场面换到室外。' } }],
+    })
+    const replaced = await store.get(project.id)
+    assert.equal(replaced.episodes[0].cards[0].finalPromptEdit, undefined)
+  } finally {
+    await store.close()
+    await rm(directory, { recursive: true, force: true })
+  }
+})

@@ -121,7 +121,7 @@ test('settings page offers the supported official provider presets', () => {
   assert.doesNotMatch(settingsPage, /audio:\s*\{/)
 })
 
-test('AICost is offered only for video and its preset starts without models', () => {
+test('AICost is offered for text and video and its presets start without models', () => {
   const providers = settingsPage.slice(settingsPage.indexOf('const providers ='), settingsPage.indexOf('const serviceMeta ='))
   const presets = settingsPage.slice(settingsPage.indexOf('const providerPresets ='), settingsPage.indexOf('function byType(t)'))
   const applyPreset = settingsPage.slice(settingsPage.indexOf('function applyProviderPreset('), settingsPage.indexOf('async function loadCfgs('))
@@ -141,10 +141,19 @@ test('AICost is offered only for video and its preset starts without models', ()
   context.applyProviderPreset('video', 'libtv')
   assert.equal(cfgForm.base_url, '')
   assert.deepEqual(Array.from(cfgForm.models), libtvVideoModels)
+  cfgForm.service_type = 'text'
+  assert.equal(context.providerSelectOptions().find(option => option.value === 'aicost')?.label, 'AICost')
+  context.applyProviderPreset('text', 'aicost')
+  assert.equal(cfgForm.provider, 'aicost')
+  assert.equal(cfgForm.base_url, 'https://www.aicost.me')
+  assert.equal(cfgForm.models.length, 0)
   for (const type of ['text', 'image']) {
     cfgForm.service_type = type
-    assert.ok(!context.providerSelectOptions().some(option => ['aicost', 'libtv'].includes(option.value)))
-    assert.equal(context.providerPresets[type].aicost, undefined)
+    assert.ok(!context.providerSelectOptions().some(option => option.value === 'libtv'))
+    if (type === 'image') {
+      assert.ok(!context.providerSelectOptions().some(option => option.value === 'aicost'))
+      assert.equal(context.providerPresets[type].aicost, undefined)
+    }
     assert.equal(context.providerSelectOptions().find(option => option.value === '302ai')?.label, '302.AI')
     context.applyProviderPreset(type, '302ai')
     assert.equal(cfgForm.provider, '302ai')

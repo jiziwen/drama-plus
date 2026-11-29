@@ -59,7 +59,7 @@ test('相邻段因输入变化只保留历史成片时，下一段仍可明确�
   const unused = () => { throw new Error('读取参考帧不应调用模型或生成服务') }
   const app = createScriptVideoRoutes(store, {
     generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviseScriptVideoCard: unused,
-    reviewScriptVideoEpisode: unused, recoverVideoTask: unused,
+    recoverVideoTask: unused,
     getScriptVideoGeneration: unused, startScriptVideoGeneration: unused, assertScriptVideoFormal() {},
   })
   const base = '/projects/' + id + '/episodes/' + episodeId, framesRoute = '/cards/target/reference-frames'

@@ -41,7 +41,7 @@ test('reopening an episode checks a timed-out original video and attaches its la
   const checkedOriginal: number[] = []
   const unused = () => { throw new Error('unexpected generation') }
   const app = createScriptVideoRoutes(store, {
-    generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviewScriptVideoEpisode: unused,
+    generateScriptVideoOutline: unused, generateScriptVideoCards: unused,
     reviseScriptVideoCard: unused, assertScriptVideoFormal: () => 0, recoverVideoTask: unused,
     startScriptVideoGeneration: async () => { submissions++; return { taskId, status: 'processing' } },
     getScriptVideoGeneration: async (id, options) => {

@@ -23,7 +23,7 @@ process.env.FFPROBE_BIN = createRequire(import.meta.url)('ffprobe-static').path
 const { db, schema } = await import('../src/db/index.js')
 const { startScriptVideoGeneration, getScriptVideoGeneration, getScriptVideoSubmissionPrompt, previewScriptVideoPrompt,
   prepareScriptVideoArchiveImages, prepareScriptVideoContinuations, prepareScriptVideoDeliveryReferences } = await import('../src/services/script-video-generation.js')
-const { scriptVideoCapabilities } = await import('../src/services/script-video-capabilities.js')
+const { scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration } = await import('../src/services/script-video-capabilities.js')
 const { getScriptVideoStylePreset, scriptVideoPromptStylePrefix } = await import('../src/services/script-video-style.js')
 const { buildScriptVideoDelivery } = await import('../src/services/script-video-delivery.js')
 const { getVideoPromptMode, setVideoPromptMode } = await import('../src/services/app-settings.js')
@@ -230,8 +230,8 @@ test('按所选配置、模型、参考图和绑定序号提交，经服务商�
   assert.equal(polls, 1)
   const [body] = submissions
   assert.deepEqual([body.model, body.ratio, body.resolution, body.duration], [model, '9:16', '480p', 5])
-  assert.equal(body.content[0].text, '全段 5 秒\n@图片2侍卫 挥动 @图片1长剑，@图片2侍卫 收剑。')
-  assert.deepEqual(body.content.slice(1).map(item => item.image_url?.url), [png2, png].map(b => 'data:image/png;base64,' + b.toString('base64')))
+  assert.equal(body.content[0].text, '全段 5 秒\n@图片1侍卫 挥动 @图片2长剑，@图片1侍卫 收剑。')
+  assert.deepEqual(body.content.slice(1).map(item => item.image_url?.url), [png, png2].map(b => 'data:image/png;base64,' + b.toString('base64')))
   const record = db.select().from(schema.sysTask).where(eq(schema.sysTask.id, submitted.taskId)).get()!
   assert.deepEqual([record.configId, record.taskId, record.storyboardId, record.dramaId], [configId, 'accepted-1', null, null])
 })
@@ -247,8 +247,8 @@ test('拒绝无效模型、时长、绑定或本地参考图，且不创建任�
   await check({configId: createConfig(true, 'image')}, /不是视频/)
   await check({model: 'not-configured'}, /不在/)
   await check({model: 'unsupported'}, /尚未配置/)
-  await check({duration: 31}, /1–30 的整数秒/)
-  await check({duration: 4.5}, /1–30 的整数秒/)
+  await check({duration: 0}, /1–30 的整数秒/)
+  await check({duration: 31}, /最多 15 秒/)
   await check({duration: 16}, /最多 15 秒/)
   await check({duration: 3}, /4–15 的整数秒/)
   await check({card: {...card, duration: 30, shots: [{duration: 30}], prompt: '全段 30 秒'}}, /最多 15 秒.*拆分/)
@@ -263,6 +263,33 @@ test('拒绝无效模型、时长、绑定或本地参考图，且不创建任�
   }, /侍卫.*上传角色参考音频/u)
   assert.equal(db.select().from(schema.sysTask).all().length, before)
   assert.equal(submissions.length, priorSubmits)
+})
+
+test('生成时长向上取整，预览与实际请求一致且不修改分镜', async () => {
+  const card = { ...input.card, duration: 5.9, assetIds: [], shots: [{ duration: 2.9 }, { duration: 3 }],
+    prompt: '全段 5.9 秒\n镜头 01（0–2.9秒）\n画面与动作：无人庭院里树影轻晃。\n镜头 02（2.9–5.9秒）\n画面与动作：薄雾缓慢移动。' }
+  const request = { ...input, assets: [], card }
+  for (const [override, expected] of [[undefined, 6], [4.5, 5]] as const) {
+    const args = { ...request, ...(override === undefined ? {} : { duration: override }) }
+    const preview = await previewScriptVideoPrompt({ ...args, selection: args })
+    const submitted = await startScriptVideoGeneration(args)
+    const result = await finish(submitted.taskId)
+    assert.equal(result.status, 'completed', result.error)
+    const sent = submissions.at(-1)!
+    assert.equal(sent.duration, expected)
+    assert.equal(sent.content[0].text, preview.prompt)
+    assert.match(preview.prompt, new RegExp(`全段 ${expected} 秒`, 'u'))
+    assert.equal(card.duration, 5.9)
+    assert.deepEqual(card.shots.map(shot => shot.duration), [2.9, 3])
+  }
+})
+
+test('整秒时长最多取到 30 秒，允许小数的模型保留原分镜时长', () => {
+  assert.equal(scriptVideoModelDuration(29.5, true), 30)
+  assert.equal(scriptVideoModelDuration(30.5, true), 30)
+  assert.equal(scriptVideoDurationOverride(30.5), 30)
+  assert.equal(scriptVideoDurationOverride(Infinity), undefined)
+  assert.equal(scriptVideoModelDuration(29.5, false), 29.5)
 })
 
 test('提示词的文字时长与时码不阻断提交，实际请求使用结构中的时长', async () => {
@@ -283,7 +310,8 @@ test('服务商拒绝时保留实际失败状态，未生成播放地址', async
   })
   const result = await finish(submitted.taskId)
   const lastSubmission = submissions.at(-1)!
-  assert.match(lastSubmission.content[0].text!, /侍卫由模型生成音色/u)
+  assert.match(lastSubmission.content[0].text!, /服务端拒绝。/u)
+  assert.doesNotMatch(lastSubmission.content[0].text!, /由模型生成音色/u)
   assert.equal(lastSubmission.content.some(item => item.audio_url), false)
   assert.equal(result.status, 'failed')
   assert.equal(result.code, 'VIDEO_FAILED')
@@ -300,7 +328,7 @@ test('发送旧原始风格快照时去掉标签与冗余空行并保留手改�
   const sent = submissions.at(-1)!.content[0].text!
   assert.ok(sent.startsWith(scriptVideoPromptStylePrefix(style)))
   assert.ok(!sent.startsWith('冷色调'))
-  assert.ok(sent.endsWith('←承上：@图片2侍卫 开门\n\n\n手改正文'))
+  assert.ok(sent.endsWith('←承上：@图片1侍卫 开门\n\n\n手改正文'))
   assert.doesNotMatch(sent, /(?:\r?\n){3,}←承上/)
 })
 
@@ -344,7 +372,7 @@ function wav(seconds: number): Buffer {
   return buffer
 }
 
-test('火山方舟按原顺序发送公网角色图和音频，依资产去重，风格原文保持在首位', async () => {
+test('火山方舟按角色出镜顺序发送公网图片，保留音频顺序、素材去重和原始风格', async () => {
   await fs.writeFile(path.join(root, 'static/uploads/voice.wav'), wav(3))
   await fs.writeFile(path.join(root, 'static/uploads/voice2.wav'), wav(4))
   process.env.PUBLIC_BASE_URL = 'https://media.example.test'
@@ -361,12 +389,12 @@ test('火山方舟按原顺序发送公网角色图和音频，依资产去重�
   assert.equal(result.status, 'completed', result.error)
   const body = submissions.at(-1)!
   assert.ok(body.content[0].text!.startsWith('冷色调\r\n\r\n'))
-  assert.match(body.content[0].text!, /@图片1长剑的对白音色参考音频1/)
-  assert.match(body.content[0].text!, /@图片2侍卫的对白音色参考音频2/)
-  assert.match(body.content[0].text!, /@图片2同音角色的对白音色参考音频2/)
+  assert.match(body.content[0].text!, /@图片2长剑的对白音色参考音频1/)
+  assert.match(body.content[0].text!, /@图片1侍卫的对白音色参考音频2/)
+  assert.match(body.content[0].text!, /@图片1同音角色的对白音色参考音频2/)
   assert.deepEqual(body.content.filter(item => item.image_url).map(item => [item.image_url!.url, item.role]), [
-    ['https://media.example.test/static/uploads/b.png', 'reference_image'],
     ['https://media.example.test/static/uploads/a.png', 'reference_image'],
+    ['https://media.example.test/static/uploads/b.png', 'reference_image'],
   ])
   assert.deepEqual(body.content.filter(item => item.audio_url).map(item => [item.audio_url!.url,item.role]), [
     ['https://media.example.test/static/uploads/voice2.wav','reference_audio'],
@@ -643,25 +671,53 @@ test('黑屏尾帧回退至末镜稳定画面，按所选服务商协议提交�
   assert.equal(native.content[0].text!, finalPrompt.prompt)
   assert.match(native.content[0].text!, /镜头1至2「北廊」：廊下散射光/u)
   assert.deepEqual(native.content.slice(1), [{ type: 'image_url', role: 'first_frame', image_url: { url: 'https://media.example.test' + frame.imageUrl } }])
+  const submittedFirstFrame = getScriptVideoSubmissionPrompt(firstFrame.taskId, [], firstFrame.referenceNames,
+    firstFrame.continuation, firstFrame.lightingRanges)
+  assert.deepEqual(submittedFirstFrame?.firstFrame, finalPrompt.firstFrame)
+  assert.deepEqual(submittedFirstFrame?.images, [])
 
   // A deliberately chosen lighting frame must accompany even a same-camera opening.
-  const manual = { ...onlyFrame, continuationSource: { ...source, manualSeconds: 0.5 }, card: {
-    ...onlyFrame.card, referenceFrameSettings: { lighting: { '1': { mode: 'manual' as const, videoUrl: source.videoUrl, seconds: 0.25 } } },
+  const referenceProp = { ...assets[1], kind: 'prop' }
+  const manual = { ...onlyFrame, assets: [referenceProp], continuationSource: { ...source, manualSeconds: 0.5 }, card: {
+    ...onlyFrame.card, assetIds: [referenceProp.id],
+    prompt: onlyFrame.card.prompt.replace('沿用原机位继续动作。', '拿起@长剑 继续动作。'),
+    referenceFrameSettings: { lighting: { '1': { mode: 'manual' as const, videoUrl: source.videoUrl, seconds: 0.25 } } },
   } }
   const chosen = await previewScriptVideoPrompt({ ...manual, selection: onlyFrame })
   assert.equal(chosen.firstFrame, undefined)
-  assert.equal(chosen.images.length, 2)
-  assert.equal(chosen.images[1].url, onlyFrame.lightingRanges[0].imageUrl)
+  assert.deepEqual(chosen.images.map(({ index, name, category }) => [index, name, category]), [
+    [1, '长剑', undefined], [2, '上一段成片尾帧', 'continuation'], [3, '北廊光线参考图', 'style'],
+  ])
+  assert.equal(chosen.images[2].url, onlyFrame.lightingRanges[0].imageUrl)
+  assert.match(chosen.prompt, /以@图片2作为本段首帧/u)
+  assert.match(chosen.prompt, /用@图片3参考同场人物受光/u)
   assert.match(chosen.prompt, /从上一段成片手动选取的续接画面/u)
   const exportedManual = await prepareScriptVideoDeliveryReferences([{ card: manual.card, source: manual.continuationSource }],
-    [], onlyFrame, { [manual.card.id]: manual.lightingRanges })
+    manual.assets, onlyFrame, { [manual.card.id]: manual.lightingRanges })
   assert.equal(exportedManual.continuations[manual.card.id].mode, 'reference')
   assert.deepEqual(exportedManual.lightingRanges[manual.card.id], manual.lightingRanges)
   const actualManual = await startScriptVideoGeneration(manual)
   assert.equal((await finish(actualManual.taskId)).status, 'completed')
   assert.deepEqual(actualManual.continuation, exportedManual.continuations[manual.card.id])
   assert.deepEqual(actualManual.lightingRanges, manual.lightingRanges)
-  assert.deepEqual(submissions.at(-1)!.content.slice(1).map(item => item.role), ['reference_image', 'reference_image'])
+  const actualAttachments = submissions.at(-1)!.content.slice(1)
+  assert.deepEqual(actualAttachments.map(item => item.role), ['reference_image', 'reference_image', 'reference_image'])
+  const savedReferences = actualManual.referenceNames!
+  assert.deepEqual(savedReferences.imageCategories, [null, 'continuation', 'style'])
+  const submittedManual = getScriptVideoSubmissionPrompt(actualManual.taskId, manual.assets, savedReferences,
+    actualManual.continuation, actualManual.lightingRanges)!
+  const numbered = (refs: typeof chosen.images) => refs.map(({ index, tag, name, category }) => [index, tag, name, category])
+  assert.deepEqual(numbered(submittedManual.images), numbered(chosen.images))
+  assert.deepEqual(actualAttachments.map(item => item.image_url?.url),
+    submittedManual.images.map(item => 'https://media.example.test' + item.url))
+  assert.equal(submittedManual.prompt, chosen.prompt)
+  assert.equal(submittedManual.firstFrame, undefined)
+
+  const legacyReferences = { images: savedReferences.images, audios: savedReferences.audios }
+  const legacy = getScriptVideoSubmissionPrompt(actualManual.taskId, manual.assets, legacyReferences,
+    actualManual.continuation, actualManual.lightingRanges)!
+  assert.deepEqual(legacy.images.map(({ index, tag, name }) => [index, tag, name]),
+    chosen.images.map(({ index, tag, name }) => [index, tag, name]))
 })
 
 test('供应商参考图不足时预览提示缺少的手选镜头，提交及导出均阻止静默降级', async () => {
@@ -736,4 +792,97 @@ test('回顾和独立生成的人物参考随模型实际请求一起发送，�
   assert.match(sent.content[0].text!, /“赵峰，过来。”/u)
   assert.deepEqual(sent.content.slice(1).map(item => item.image_url?.url),
     [png, png2].map(data => 'data:image/png;base64,' + data.toString('base64')))
+})
+
+test('最终提示词与真实出站请求都只提交正文 @ 的编辑器上传图片和音频', async () => {
+  const image = { ...assets[1], name: '构图稿', kind: 'prop', requiresPromptMention: true as const }
+  const sound = { id: 'upload-audio', name: '风声混音', kind: 'audio', image: '', requiresPromptMention: true as const,
+    voiceAudio: { url: '/static/uploads/prompt-upload.wav', name: '风声混音.wav' } }
+  await fs.writeFile(path.join(root, 'static/uploads/prompt-upload.wav'), wav(3))
+  const savedPublicBase = process.env.PUBLIC_BASE_URL
+  process.env.PUBLIC_BASE_URL = 'https://media.example.test'
+  try {
+    const start = submissions.length
+    const runs: { taskId: number; prompt: string; cited: boolean }[] = []
+    for (const promptMode of ['inline', 'reference-guide'] as const) {
+      for (const cited of [false, true]) {
+        const camera = cited ? '沿@构图稿推近，参考@风声混音。' : '沿构图稿推近，参考风声混音。'
+        const card = { ...input.card, id: `upload-test-${runs.length}`, duration: 5,
+          assetIds: ['a', image.id, sound.id], manualAssetIds: [image.id, sound.id],
+          shots: [{ duration: 5, camera, visualAssetIds: ['a'] }],
+          prompt: `镜头 01（0–5秒）\n景别／机位／运动：${camera}\n画面与动作：@侍卫转身。` }
+        const request = { ...input, assets: [{ ...assets[0], kind: 'character', voiceMode: 'model' as const }, image, sound], card, promptMode }
+        const preview = await previewScriptVideoPrompt({ ...request, selection: request })
+        assert.deepEqual(preview.images.map(item => item.name), cited ? ['侍卫', '构图稿'] : ['侍卫'])
+        assert.deepEqual(preview.audios.map(item => item.name), cited ? ['风声混音'] : [])
+        const submitted = await startScriptVideoGeneration(request)
+        runs.push({ taskId: submitted.taskId, prompt: preview.prompt, cited })
+      }
+    }
+    const results = await Promise.all(runs.map(run => finish(run.taskId)))
+    for (const result of results) assert.equal(result.status, 'completed', result.error)
+    const sent = submissions.slice(start)
+    assert.equal(sent.length, runs.length)
+    const url = 'https://media.example.test/static/uploads/'
+    for (const { prompt, cited } of runs) {
+      const body = sent.find(item => item.content[0].text === prompt)
+      assert.ok(body, '预览提示词与送达服务商的提示词一致')
+      assert.deepEqual(body.content.flatMap(item => item.image_url ? [item.image_url.url] : []),
+        cited ? [url + 'a.png', url + 'b.png'] : [url + 'a.png'])
+      assert.deepEqual(body.content.flatMap(item => item.audio_url ? [item.audio_url.url] : []),
+        cited ? [url + 'prompt-upload.wav'] : [])
+    }
+  } finally {
+    if (savedPublicBase === undefined) delete process.env.PUBLIC_BASE_URL
+    else process.env.PUBLIC_BASE_URL = savedPublicBase
+  }
+})
+
+test('直接编辑最终提示词会同步更新预览、参考附件、视频请求和实际提交记录', async () => {
+  const guard = { ...assets[0], kind: 'character', voiceMode: 'model' as const }
+  const oldUpload = { ...assets[1], name: '原构图稿', kind: 'prop', requiresPromptMention: true as const }
+  const replacement = { id: 'new-photo', name: '新构图稿', kind: 'prop', image: '/static/uploads/final-prompt-photo.png', requiresPromptMention: true as const }
+  const sound = { id: 'new-audio', name: '新增环境音', kind: 'audio', image: '', requiresPromptMention: true as const,
+    voiceAudio: { url: '/static/uploads/final-prompt-audio.wav', name: '新增环境音.wav' } }
+  await fs.writeFile(path.join(root, 'static/uploads/final-prompt-photo.png'), png2)
+  await fs.writeFile(path.join(root, 'static/uploads/final-prompt-audio.wav'), wav(3))
+  const request = { ...input, assets: [guard, oldUpload, replacement, sound], promptMode: 'reference-guide' as const,
+    card: { ...input.card, id: 'final-prompt-edit', assetIds: ['a', 'b'], manualAssetIds: ['b'],
+      prompt: '镜头 01（0–5秒）\n画面与动作：@侍卫按@原构图稿转身。',
+      finalPromptEdit: { text: '保留@图片1，改用@新构图稿和@新增环境音。@图片2已经遗失。', references: [
+        { tag: '@图片1', key: 'image:a', name: '侍卫' },
+        { tag: '@图片2', key: 'image:old-removed', name: '旧参考' },
+      ] },
+    },
+  }
+  const savedPublicBase = process.env.PUBLIC_BASE_URL
+  process.env.PUBLIC_BASE_URL = 'https://media.example.test'
+  try {
+    const before = submissions.length
+    const cleared = { ...request, card: { ...request.card, finalPromptEdit: { text: '', references: [] } } }
+    assert.equal((await previewScriptVideoPrompt({ ...cleared, selection: cleared })).prompt, '')
+    await assert.rejects(startScriptVideoGeneration(cleared), /请先输入本段视频提示词/u)
+    assert.equal(submissions.length, before)
+
+    const preview = await previewScriptVideoPrompt({ ...request, selection: request })
+    assert.equal(preview.prompt, '保留@图片1，改用@图片2新构图稿和音频1。旧参考已经遗失。')
+    assert.deepEqual(preview.images.map(item => [item.key, item.tag]), [['image:a', '@图片1'], ['image:new-photo', '@图片2']])
+    assert.deepEqual(preview.audios.map(item => [item.key, item.tag]), [['audio:new-audio', '音频1']])
+    assert.deepEqual(preview.warnings, ['最终提示词中的参考素材「旧参考」当前不可用。'])
+
+    const submitted = await startScriptVideoGeneration(request)
+    const result = await finish(submitted.taskId)
+    assert.equal(result.status, 'completed', result.error)
+    assert.equal(submissions.length, before + 1)
+    const body = submissions.at(-1)!.content
+    assert.equal(body[0]?.text, preview.prompt)
+    assert.deepEqual(body.flatMap(item => item.image_url ? [item.image_url.url] : []),
+      [guard.image, replacement.image].map(url => process.env.PUBLIC_BASE_URL + url))
+    assert.deepEqual(body.flatMap(item => item.audio_url ? [item.audio_url.url] : []), [process.env.PUBLIC_BASE_URL + sound.voiceAudio.url])
+    const persisted = getScriptVideoSubmissionPrompt(submitted.taskId, request.assets, submitted.referenceNames)
+    assert.deepEqual(persisted, { prompt: preview.prompt, images: preview.images, audios: preview.audios, missingVoices: [], source: 'submitted' })
+  } finally {
+    if (savedPublicBase === undefined) delete process.env.PUBLIC_BASE_URL
+    else process.env.PUBLIC_BASE_URL = savedPublicBase
+  }
 })

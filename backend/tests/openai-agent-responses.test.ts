@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createOpenAI } from '@ai-sdk/openai'
-import { adaptAicostTextFetch, adaptOfficialOpenAIFetch, selectAgentOpenAIModel } from '../src/agents/openai-model.js'
+import { adapt302JsonObjectFetch, adaptOfficialOpenAIFetch, requires302JsonObject, selectAgentOpenAIModel } from '../src/agents/openai-model.js'
+import { receiveScriptVideoModelStream } from '../src/services/script-video-model-stream.js'
 
 test('official agent serializes tool calls and results using Responses', async () => {
   const requests: { url: string; body: any }[] = []
@@ -60,36 +61,42 @@ test('302 chat sends the selected model and bearer key to the chat completions e
   assert.equal(request?.body.messages[0].content, 'hello')
 })
 
-test('only Haiku 5.5 on AICost uses the provider sampling defaults', async () => {
-  for (const [host, model, stripsSampling] of [
-    ['aicost.me', 'claude-haiku-5-5', true],
-    ['www.aicost.me', 'anthropic/claude-haiku-5.5', true],
-    ['www.aicost.me', 'anthropic.claude-haiku-5-5', true],
-    ['www.aicost.me', 'claude-haiku-5-5-custom', false],
-    ['www.aicost.me', 'deepseek-v4.1-flash', false],
-    ['api.302ai.com', 'claude-haiku-5-5', false],
-    ['www.aicost.me.example.com', 'claude-haiku-5-5', false],
-  ] as const) {
-    const baseURL = 'https://' + host + '/v1'
-    const payload = {
-      model,
-      stream: false,
-      max_tokens: 128_000,
-      messages: [{ role: 'user', content: '读取剧本' }],
-      tool_choice: { type: 'function', function: { name: 'submit_draft' } },
-    }
-    const sampling = { temperature: 0, top_p: 0.6, top_k: 32 }
-    const fetch = adaptAicostTextFetch(async (url, init) => {
-      assert.equal(String(url), baseURL + '/chat/completions')
-      assert.deepEqual(Object.fromEntries(new Headers(init?.headers)), { 'content-type': 'application/json' })
-      assert.deepEqual(JSON.parse(String(init?.body)), stripsSampling ? payload : { ...payload, ...sampling })
-      return Response.json({ ok: true })
-    }, baseURL)
-    const result = await fetch(baseURL + '/chat/completions', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...payload, ...sampling }),
-    })
-    assert.deepEqual(await result.json(), { ok: true })
-  }
+test('302 uses JSON mode only for the models verified to need it', () => {
+  assert.ok(requires302JsonObject('deepseek-flash'))
+  assert.ok(requires302JsonObject('gemini-3.8-flash'))
+  for (const model of ['gemini-4-carbon', 'gemini-4-hydrogen', 'gpt-6.2-sol', 'claude-haiku-5-5'])
+    assert.ok(!requires302JsonObject(model))
+})
+
+test('302 JSON mode retains the schema instructions and makes one streaming request', async () => {
+  const requests: any[] = []
+  const schema = { type: 'object' as const, properties: { answer: { type: 'string' as const } }, required: ['answer'] }
+  const provider = createOpenAI({
+    apiKey: 'test-key', baseURL: 'https://api.302ai.com/v1',
+    fetch: adapt302JsonObjectFetch(async (url, init) => {
+      assert.equal(String(url), 'https://api.302ai.com/v1/chat/completions')
+      const body = JSON.parse(String(init?.body))
+      requests.push(body)
+      assert.deepEqual(body.response_format, { type: 'json_object' })
+      const common = { id: 'fixture', object: 'chat.completion.chunk', created: 1, model: 'deepseek-flash' }
+      const frames = [
+        { ...common, choices: [{ index: 0, delta: { reasoning_content: '内部推理' }, finish_reason: null }] },
+        { ...common, choices: [{ index: 0, delta: { content: '{"answer":"OK"}' }, finish_reason: 'stop' }] },
+      ]
+      return new Response(frames.map(frame => 'data: ' + JSON.stringify(frame) + '\n\n').join('') + 'data: [DONE]\n\n',
+        { headers: { 'Content-Type': 'text/event-stream' } })
+    }),
+  })
+  const result = await receiveScriptVideoModelStream(provider.chat('deepseek-flash'), {
+    prompt: [{ role: 'system', content: '模型任务说明' }, { role: 'user', content: [{ type: 'text', text: '测试' }] }],
+    responseFormat: { type: 'json', schema },
+  })
+  assert.equal(result.finishReason.unified, 'stop')
+  assert.deepEqual(result.content, [{ type: 'text', text: '{"answer":"OK"}' }])
+  assert.equal(requests.length, 1)
+  assert.equal(requests[0].stream, true)
+  assert.equal(requests[0].messages[0].role, 'system')
+  assert.ok(requests[0].messages[0].content.startsWith('模型任务说明'))
+  assert.ok(requests[0].messages[0].content.includes(JSON.stringify(schema)))
+  assert.ok(!('max_completion_tokens' in requests[0]) && !('max_tokens' in requests[0]))
 })

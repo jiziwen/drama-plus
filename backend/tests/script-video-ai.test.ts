@@ -124,13 +124,14 @@ test('outline consumes shared planning instructions and emits editable outline c
     assert.equal(request.model, 'actual-text-model')
     const modelData = JSON.parse(request.message)
     assert.deepEqual(modelData.sourceSpokenLines, [
-      { speaker: '小禾', text: '我回来了。' },
-      { speaker: '小白', text: '等等我！' },
+      { line: 1, speaker: '小禾', text: '我回来了。' },
+      { line: 2, speaker: '小白', text: '等等我！' },
     ])
     assert.deepEqual(modelData.assets, [{ id: 'yuan', name: '旧院 门-清晨', kind: 'scene' }])
     assert.ok(!request.message.includes('blob:') && !request.message.includes('/Users/'))
     assert.match(request.instructions, /剧本转视频分段大纲/u)
     assert.match(request.instructions, /大纲包含每段目标时长/u)
+    assert.match(request.instructions, /dialogueThrough\.line 直接复制 sourceSpokenLines/u)
     assert.ok(
       request.instructions.includes(
         await request.readSkill('分段大纲.md'),
@@ -321,7 +322,7 @@ test('corrects an unambiguous model ID locally and preserves the confirmed costu
   )
   assert.deepEqual(result.cards[0].assetIds, ['a'])
 })
-test('single-card revision receives preceding end and only applicable combat/ref chapters, protects source and timing', async () => {
+test('single-card revision receives the preceding end and full applicable combat chapters, protects source and timing', async () => {
   const inputCard = { ...card, combat: true }
   const changed = {
     ...inputCard,
@@ -329,12 +330,13 @@ test('single-card revision receives preceding end and only applicable combat/ref
     prompt: card.prompt + ' 侧方移轨。',
   }
   const result = await reviseScriptVideoCard(
-    { ...input, card: inputCard, previousCard: card, instruction: '细化拔刀动作和运镜' },
+    { ...input, card: inputCard, previousCard: card, instruction: '细化拔刀动作、特写和运镜' },
     async (req) => {
       assert.deepEqual(JSON.parse(req.message).previousEnding, card.shots[1])
-      assert.match(req.instructions, /现场对白可正常张口.*VO／OV保留为画外音/u)
+      assert.match(req.instructions, /旁白和VO／OV保留为画外音/u)
       const content = await req.readSkill('fight-choreography/references/13-close-ups.md')
       assert.ok(content.length > 100)
+      assert.ok(req.instructions.includes(content))
       return { card: changed, summary: '将首镜改为侧方移轨。' }
     },
   )
@@ -468,32 +470,61 @@ test('single episode request keeps camera text and marks action, costume and OS 
   assert.equal(draft.shots[0].dialogue, dialogue)
 })
 
-test('outline confirmation streams draft and repair calls, preserves tools and limits, and cancels stalled requests', async (t) => {
+test('outline confirmation uses JSON Schema for drafts and repairs and cancels stalled requests', async (t) => {
   const { createServer } = await import('node:http')
   const dir = await mkdtemp(path.join(tmpdir(), 'script-video-provider-'))
   const old = { db: process.env.SQLITE_PATH, mysql: process.env.MYSQL_AUTO_IMPORT }
   process.env.SQLITE_PATH = path.join(dir, 'fixture.sqlite3')
   process.env.MYSQL_AUTO_IMPORT = 'false'
-  type ToolParameters = {
+  let closeDatabase: (() => void) | undefined
+  type DraftSchema = {
+    type?: string
     description?: string
-    properties?: Record<string, ToolParameters>
+    properties?: Record<string, DraftSchema>
     required?: string[]
-    items?: ToolParameters
+    items?: DraftSchema
+    anyOf?: DraftSchema[]
   }
-  const messages: Array<{
+  type ProviderRequest = {
     model: string
     stream?: boolean
-    tools: { function: { name: string; description?: string; parameters?: ToolParameters } }[]
+    response_format?: { type: string; json_schema?: { name: string; schema: DraftSchema } }
     max_tokens?: number
     max_completion_tokens?: number
     messages: { role: string; content: string }[]
-  }> = []
+  }
+  type ClaudeRequest = Omit<ProviderRequest, 'messages'> & {
+    output_config: { format: { type: string; schema: DraftSchema } }
+    messages: { role: string; content: { text: string }[] }[]
+    system: { text: string }[]
+  }
+  const messages: ProviderRequest[] = []
+  const claudeReply = (model: string, text: string, stopReason: string | null) => ({
+    id: 'msg_test', type: 'message', role: 'assistant', model,
+    content: text ? [{ type: 'text', text }] : [], stop_reason: stopReason, stop_sequence: null,
+    usage: { input_tokens: 100, output_tokens: 50 },
+  })
+  const draftSchema = (request: ProviderRequest) => {
+    assert.equal(request.response_format?.type, 'json_schema')
+    const schema = request.response_format.json_schema?.schema
+    assert.ok(schema)
+    assert.equal(schema.type, 'object')
+    assert.equal(schema.anyOf, undefined)
+    assert.equal(schema.properties?.question?.type, 'string')
+    assert.ok(!schema.required?.includes('question'))
+    assert.ok(!('tools' in request) && !('tool_choice' in request))
+    return schema
+  }
+  const draftFields = (request: ProviderRequest) => Object.keys(draftSchema(request).properties ?? {}).filter(key => key !== 'question')
   const fixtureMaxOutput = 96_000
   const queriedModels: string[] = []
   const queuedDrafts: unknown[] = []
   let scenario:
     | 'outline'
     | 'formal'
+    | 'directPlan'
+    | 'interruptedPlan'
+    | 'limitedPlan'
     | 'truncated'
     | 'legacy'
     | 'timeout'
@@ -545,30 +576,42 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
       res.end('fixture private HTML')
       return
     }
-    const read = messages.length === 1
-    const normalDraft = read
-      ? { path: extraResource }
-      : scenario === 'formal'
-        ? { production, cards: [card] }
-        : { cards: [outline] }
-    const args = queuedDrafts.length ? queuedDrafts.shift() : normalDraft
-    const finish =
-      scenario === 'truncated' ? 'length' : scenario === 'legacy' ? 'stop' : 'tool_calls'
-    const name = read ? 'read_skill' : 'submit_draft'
-    const call = {
-      id: 'call' + messages.length,
-      type: 'function',
-      function: {
-        name,
-        arguments: scenario === 'truncated' ? '{"production":' : JSON.stringify(args),
-      },
-    }
-    const base = { id: 'test', created: 1, model: 'fixture-text' }
+    const normalDraft = scenario === 'formal' ? { production, cards: [card] } : { cards: [outline] }
+    const draft = queuedDrafts.length ? queuedDrafts.shift() : normalDraft
+    const finish = scenario === 'truncated' || scenario === 'limitedPlan' ? 'length' : 'stop'
+    const content = scenario === 'truncated' ? '{"production":'
+      : scenario === 'legacy' ? JSON.stringify({ answer: '收到。' }) : JSON.stringify(draft)
+    const base = { id: 'test', created: 1, model: received.model }
     const usage = { prompt_tokens: 100, completion_tokens: 50, total_tokens: 150 }
-    if (received.stream) {
+    if (req.url === '/v1/messages') {
+      const stopReason = finish === 'length' ? 'max_tokens' : 'end_turn'
       res.writeHead(200, { 'content-type': contentType })
-      res.write(event({ ...base, choices: [{ index: 0, delta: { tool_calls: [{ index: 0, ...call }] } }] }))
-      res.end(event({ ...base, choices: [{ index: 0, delta: {}, finish_reason: finish }], usage }) + 'data: [DONE]\n\n')
+      res.end(received.stream ? [
+        { type: 'message_start', message: claudeReply(received.model, '', null) },
+        { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+        { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: content } },
+        { type: 'content_block_stop', index: 0 },
+        { type: 'message_delta', delta: { stop_reason: stopReason, stop_sequence: null }, usage: { output_tokens: 50 } },
+        { type: 'message_stop' },
+      ].map(event).join('') : JSON.stringify(claudeReply(received.model, content, stopReason)))
+      return
+    }
+    if (received.stream) {
+      res.writeHead(200, { 'content-type': 'text/event-stream' })
+      const chunk = { ...base, object: 'chat.completion.chunk' }
+      const textDelta = (text: string) => event({ ...chunk, choices: [{ index: 0, delta: { content: text }, finish_reason: null }] })
+      if (scenario === 'directPlan') {
+        const split = Math.floor(content.length / 2)
+        res.write(textDelta(content.slice(0, split)))
+        res.write(textDelta(content.slice(split)))
+      } else {
+        res.write(textDelta(content))
+      }
+      if (scenario === 'interruptedPlan') {
+        res.end()
+        return
+      }
+      res.end(event({ ...chunk, choices: [{ index: 0, delta: {}, finish_reason: finish }], usage }) + 'data: [DONE]\n\n')
       return
     }
     res.writeHead(200, { 'content-type': 'application/json' })
@@ -577,9 +620,7 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
       object: 'chat.completion',
       choices: [{
         index: 0,
-        message: scenario === 'legacy'
-          ? { role: 'assistant', content: '收到。' }
-          : { role: 'assistant', content: null, tool_calls: [call] },
+        message: { role: 'assistant', content },
         finish_reason: finish,
       }],
       usage,
@@ -588,6 +629,7 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
   try {
     const { db, schema } = await import('../src/db/index.js')
+    closeDatabase = () => db.$client.close()
     const baseUrl = 'http://127.0.0.1:' + (server.address() as import('node:net').AddressInfo).port
     const date = new Date().toISOString()
     const row = db
@@ -605,35 +647,27 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
       })
       .returning()
       .get()
-    const result = await generateScriptVideoOutline({
-      ...input,
-      configId: row.id,
-      model: 'fixture-text',
+    const config = { ...input, configId: row.id, model: 'fixture-text' }
+    const planningInput = { ...config, systemPrompt: '按原文核对心声与界面。' }
+    const planningSkill = await loadScriptVideoSkill('outline', {
+      scene: planningInput.script + '\n' + planningInput.systemPrompt, sharedOutline: true,
     })
+    const fullResource = await planningSkill.readSkill(extraResource)
+    const result = await generateScriptVideoOutline(planningInput)
     assert.equal(result.cards[0].title, outline.title)
-    assert.equal(messages.length, 2)
-    assert.ok(messages.every(message => message.stream === false), 'read_skill and submit_draft explicitly request complete JSON replies')
+    assert.equal(messages.length, 1)
+    assert.equal(messages[0].stream, false)
     assert.equal(messages[0].model, 'fixture-text')
-    assert.ok(messages[0].tools.some((tool) => tool.function.name === 'submit_draft'))
-    assert.ok(
-      messages[1].messages.some(
-        (m) => m.role === 'tool' && JSON.stringify(m.content).includes('心声'),
-      ),
-    )
+    assert.deepEqual(draftFields(messages[0]), ['cards'])
+    assert.ok(messages[0].messages.some(message => message.role === 'system' && message.content.includes(fullResource)))
+    const systemContent = messages[0].messages.filter(message => message.role === 'system').map(message => message.content).join('\n')
+    assert.equal(systemContent.split(fullResource).length - 1, 1)
     assert.ok(result.skillReads.includes(extraResource))
     await assert.rejects(
       generateScriptVideoOutline({ ...input, configId: row.id, model: 'outside-config' }),
       (e) => e instanceof ScriptVideoAIError && e.code === 'TEXT_MODEL_UNAVAILABLE',
     )
-    assert.equal(messages.length, 2)
-    const defaultBudget = Number(process.env.AI_MAX_TOKENS || 16384)
-    assert.equal(messages[0].max_tokens, fixtureMaxOutput)
-    assert.equal(
-      messages[1].max_tokens,
-      fixtureMaxOutput,
-      'outline retains the same allowance after reading a chapter',
-    )
-    const config = { ...input, configId: row.id, model: 'fixture-text' }
+    assert.equal(messages.length, 1)
     scenario = 'formal'
     const chosenStyle = getScriptVideoStylePreset('cool')!
     const complete = await generateScriptVideoCards({
@@ -642,10 +676,10 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
       outline: [outline],
     })
     assert.equal(complete.cards.length, 1)
-    assert.equal(messages.length, 3)
-    assert.equal(messages[2].stream, true)
-    assert.equal(messages[2].max_tokens, fixtureMaxOutput)
-    const formalMessages = messages[2].messages
+    assert.equal(messages.length, 2)
+    assert.equal(messages[1].stream, true)
+    assert.deepEqual(draftFields(messages[1]), ['timingPlan', 'production', 'cards'])
+    const formalMessages = messages[1].messages
     assert.equal(
       formalMessages.filter(
         (m) => m.role === 'user' && m.content === scriptVideoPromptStylePrefix(chosenStyle),
@@ -671,16 +705,14 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
     )
     assert.equal(
       messages.length,
-      4,
-      'truncated tool arguments must not start another call or repair',
+      3,
+      'truncated JSON must not start another call or repair',
     )
-    assert.equal(messages[3].max_tokens, fixtureMaxOutput)
     await assert.rejects(
       generateScriptVideoOutline(config),
       (e) => e instanceof ScriptVideoAIError && e.code === 'OUTPUT_TRUNCATED',
     )
-    assert.equal(messages.length, 5, 'an outline reaching its cap stops after one provider call')
-    assert.equal(messages[4].max_tokens, fixtureMaxOutput)
+    assert.equal(messages.length, 4, 'an outline truncated by the provider stops after one call')
     scenario = 'legacy'
     const { agentRegistry } = await import('../src/agents/index.js')
     const { RequestContext } = await import('@mastra/core/request-context')
@@ -690,15 +722,9 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
     await agentRegistry.storyboard_breaker.generate('本地测试，无需调用工具。', {
       requestContext,
       maxSteps: 1,
-      modelSettings: { maxOutputTokens: 32768 },
     })
-    assert.equal(messages.length, 6)
-    assert.ok(!messages[5].stream, 'other agents keep their existing nonstreaming transport')
-    assert.equal(
-      messages[5].max_tokens,
-      defaultBudget,
-      'existing agents retain their configured transport override',
-    )
+    assert.equal(messages.length, 5)
+    assert.ok(!messages[4].stream, 'other agents keep their existing nonstreaming transport')
     scenario = 'timeout'
     await assert.rejects(
       generateScriptVideoCards({ ...config, outline: [outline] }),
@@ -708,7 +734,7 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
         e.message.includes('整集') &&
         !e.message.includes('private'),
     )
-    assert.equal(messages.length, 7, 'one 524 must not start a second paid attempt')
+    assert.equal(messages.length, 6, 'one 524 must not start a second paid attempt')
     scenario = 'stalled'
     const nativeTimeout = AbortSignal.timeout.bind(AbortSignal)
     const scheduled: number[] = []
@@ -730,19 +756,19 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
       await closed
       assert.equal(
         messages.length,
-        8,
-        'a deadline-induced tripwire must never be repaired as an empty candidate',
+        7,
+        'a deadline must never be repaired as an empty candidate',
       )
       assert.equal(scheduled.filter((ms) => ms === 600_000).length, 1)
-      assert.equal(messages[7].stream, true, 'the deadline cancels the stalled storyboard stream')
+      assert.equal(messages[6].stream, true, 'the deadline cancels the stalled storyboard stream')
       const outlineClosed = new Promise<void>((resolve) => {
         deadlineClosed = resolve
       })
       await assert.rejects(generateScriptVideoOutline(config), { code: 'MODEL_TIMEOUT' })
       await outlineClosed
       assert.equal(scheduled.filter((ms) => ms === 600_000).length, 2)
-      assert.equal(messages.length, 9, 'the outline deadline cancels the candidate without starting another')
-      assert.equal(messages[8].stream, false)
+      assert.equal(messages.length, 8, 'the outline deadline cancels the candidate without starting another')
+      assert.equal(messages[7].stream, false)
     } finally {
       stub.mock.restore()
     }
@@ -756,12 +782,12 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
     )
     assert.equal(
       messages.length,
-      10,
+      9,
       'an error inside HTTP 200 JSON must not be retried as an incomplete draft',
     )
     await assert.rejects(generateScriptVideoCards({ ...config, outline: [outline] }),
       (e) => e instanceof ScriptVideoAIError && e.code === 'MODEL_FAILED' && !e.message.includes('private'))
-    assert.equal(messages.length, 11, 'a provider error in the stream must not replay the draft')
+    assert.equal(messages.length, 10, 'a provider error in the stream must not replay the draft')
     scenario = 'formal'
     const start = messages.length
     queuedDrafts.push(
@@ -771,14 +797,27 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
     const repaired = await generateScriptVideoCards({ ...config, outline: [outline] })
     assert.equal(repaired.attempts, 2)
     assert.deepEqual(messages.slice(start).map(m => m.stream), [true, true])
-    assert.deepEqual(messages.slice(start).map(m => m.max_tokens), [fixtureMaxOutput, fixtureMaxOutput])
-    const repairTool = messages[start + 1].tools.find(tool => tool.function.name === 'submit_draft')?.function
-    assert.ok(repairTool?.parameters?.properties?.patches)
-    assert.equal(repairTool.parameters.properties.production, undefined)
+    const repairSchema = draftSchema(messages[start + 1])
+    assert.ok(repairSchema.properties?.patches)
+    assert.equal(repairSchema.properties.production, undefined)
     assert.equal(queriedModels.filter(id => id === 'fixture-text').length, 1)
 
-    await generateScriptVideoCards({ ...config, model: 'claude-haiku-5-5', outline: [outline] })
-    assert.equal(messages.at(-1)?.max_tokens, 128_000)
+    const claudeStart = messages.length
+    queuedDrafts.push(
+      { production, timingPlan: null, cards: [{ ...card, shots: [{ ...card.shots[0], duration: 2.1 }, card.shots[1]] }] },
+      { patches: [{ id: card.id, fields: {}, shots: [{ index: 1, duration: card.shots[0].duration }] }] },
+    )
+    const claudeResult = await generateScriptVideoCards({ ...config, model: 'claude-haiku-5-5', outline: [outline] })
+    assert.equal(claudeResult.attempts, 2)
+    const [claudeStoryboard, claudeRepair] = messages.slice(claudeStart) as unknown as ClaudeRequest[]
+    assert.equal(claudeStoryboard.model, 'claude-haiku-5-5')
+    assert.equal(claudeStoryboard.stream, true)
+    assert.equal(claudeStoryboard.max_tokens, 125_000)
+    assert.equal(claudeRepair.max_tokens, 125_000)
+    assert.equal(claudeStoryboard.output_config.format.type, 'json_schema')
+    assert.equal(claudeStoryboard.output_config.format.schema.anyOf?.[0].required?.[0], 'timingPlan')
+    assert.deepEqual(claudeRepair.output_config.format.schema.anyOf?.[0].properties?.patches.items?.anyOf?.map(patch => patch.required),
+      [['id', 'replacement'], ['id', 'fields', 'shots']])
     const unknown = { ...config, model: 'unknown-allowance' }
     const beforeUnknown = messages.length
     await generateScriptVideoCards({ ...unknown, outline: [outline] })
@@ -787,7 +826,6 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
     assert.equal(messages.length, beforeUnknown + 2)
     for (const sent of messages.slice(beforeUnknown)) {
       assert.equal(sent.model, unknown.model)
-      assert.ok(!('max_tokens' in sent) && !('max_completion_tokens' in sent))
     }
     const beforeRevision = messages.length
     const revisionCamera = '侧方移轨'
@@ -795,11 +833,13 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
     const revision = await reviseScriptVideoCard({ ...config, card, instruction: '第一镜改为侧方移轨。' })
     assert.equal(revision.card.shots[0].camera, revisionCamera)
     assert.equal(messages.length, beforeRevision + 1)
+    assert.ok(draftSchema(messages[beforeRevision]).properties?.card)
     queuedDrafts.push({ passed: true, issues: [], continuityReview: '镜头沿河岸的同一侧衔接。' })
     const review = await reviewScriptVideoEpisode({ ...config, cards: complete.cards, production: complete.production })
     assert.equal(review.passed, true)
     assert.equal(messages.length, beforeRevision + 2)
     assert.deepEqual(messages.slice(beforeRevision).map(m => m.stream), [false, false])
+    assert.ok(draftSchema(messages[beforeRevision + 1]).properties?.continuityReview)
 
     const beforeCultivation = messages.length
     queuedDrafts.push({ production, cards: [{
@@ -817,11 +857,9 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
     assert.equal(cultivation.attempts, 1)
     assert.equal(messages.length, beforeCultivation + 1)
     const cultivationRequest = messages[beforeCultivation]
-    const cultivationTool = cultivationRequest.tools.find(tool => tool.function.name === 'submit_draft')?.function
-    assert.match(cultivationTool?.description ?? '', /production.*cards/u)
-    const cultivationParameters = cultivationTool?.parameters
-    assert.ok(cultivationParameters?.required?.includes('production'))
-    assert.ok(cultivationParameters.required.includes('cards'))
+    const cultivationParameters = draftSchema(cultivationRequest)
+    assert.ok(cultivationParameters.properties?.production)
+    assert.ok(cultivationParameters.properties.cards)
     const cardParameters = cultivationParameters.properties?.cards?.items
     assert.ok(cardParameters?.required?.includes('characters'))
     const shotParameters = cardParameters.properties?.shots?.items
@@ -830,12 +868,60 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
     assert.match(shotParameters.properties?.action?.description ?? '', /情绪提示/u)
     assert.match(shotParameters.properties?.dialogue?.description ?? '', /音效/u)
     const cultivationInstructions = cultivationRequest.messages.find(message => message.role === 'system')?.content ?? ''
-    assert.match(cultivationInstructions, /正式返回格式：调用 submit_draft 一次/u)
+    assert.match(cultivationInstructions, /直接交付单个 JSON 对象.*不调用工具/u)
     assert.match(cultivationInstructions, /cards 每项必填/u)
     assert.match(cultivationInstructions, /shots 每项必填/u)
     assert.equal(cultivationRequest.stream, true)
 
-    await t.test('AICost Haiku submits the outline with the named structured tool', async (t) => {
+    await t.test('一键分镜预载完整 Skill，一次流式请求保存内部大纲', async () => {
+      const beforePlan = messages.length
+      scenario = 'directPlan'
+      queuedDrafts.push({ cards: [outline] })
+      let plannedId: string | undefined
+      const direct = await generateScriptVideoCards({ ...planningInput, storyboardMode: 'original' }, undefined, {
+        onProgress(_progress, checkpoint) {
+          const plan = checkpoint.directOutline
+          if (plannedId || !plan) return
+          assert.deepEqual(plan.map(item => [item.title, item.duration]), [[outline.title, outline.duration]])
+          plannedId = plan[0].id
+          scenario = 'formal'
+          queuedDrafts.push({ production, cards: [{ ...card, id: plannedId }] })
+        },
+      })
+      assert.ok(plannedId)
+      const requests = messages.slice(beforePlan)
+      assert.deepEqual(requests.map(request => request.stream), [true, true])
+      assert.deepEqual(draftFields(requests[0]), ['cards'])
+      assert.deepEqual(draftFields(requests[1]), ['timingPlan', 'production', 'cards'])
+      assert.ok(requests[0].messages.some(message => message.role === 'system' && message.content.includes(fullResource)))
+      assert.ok(direct.skillReads.includes(extraResource))
+      assert.deepEqual(direct.cards.map(item => item.id), [plannedId])
+    })
+
+    const incompletePlans = [
+      { title: '内部分段正文 JSON 完整但缺结束事件时，不保存大纲',
+        response: 'interruptedPlan', draft: { cards: [outline] }, code: 'MODEL_STREAM_INTERRUPTED' },
+      { title: '内部分段收到供应商长度截断时，拒绝完整 JSON 并停止',
+        response: 'limitedPlan', draft: { cards: [outline] }, code: 'OUTPUT_TRUNCATED' },
+    ] as const
+    for (const { title, response, draft, code } of incompletePlans) {
+      await t.test(title, async () => {
+        const beforePlan = messages.length
+        scenario = response
+        queuedDrafts.push(draft)
+        const checkpoints: ScriptVideoStoryboardCheckpoint[] = []
+        await assert.rejects(generateScriptVideoCards({ ...config, storyboardMode: 'original' }, undefined, {
+          onProgress(_progress, checkpoint) { checkpoints.push(checkpoint) },
+        }), { code })
+        assert.deepEqual(messages.slice(beforePlan).map(request => request.stream), [true])
+        assert.deepEqual(checkpoints, [{ cards: [] }])
+      })
+    }
+
+    assert.ok(messages.filter(message => message.model !== 'claude-haiku-5-5').every(message =>
+      !('max_tokens' in message) && !('max_completion_tokens' in message) && !('max_output_tokens' in message)))
+
+    await t.test('AICost Haiku submits the outline as schema-constrained JSON', async (t) => {
       const aicostConfig = db.insert(schema.aiServiceConfigs).values({
         serviceType: 'text',
         name: 'AICost outline fixture',
@@ -848,35 +934,22 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
         createdAt: date,
         updatedAt: date,
       }).returning().get()
-      const requests: Array<(typeof messages)[number] & { tool_choice?: unknown; temperature?: number }> = []
+      const requests: ClaudeRequest[] = []
       let proseOnly = false
       t.mock.method(globalThis, 'fetch', async (url: string, init?: RequestInit) => {
         const endpoint = new URL(url)
         assert.equal(endpoint.origin, 'https://www.aicost.me')
         if (endpoint.pathname === '/v1/models/claude-haiku-5-5') {
-          return Response.json({ id: 'claude-haiku-5-5', max_output_tokens: 128_000 })
+          return Response.json({ id: 'claude-haiku-5-5', max_output_tokens: 128_000, max_input_tokens: 200_000 })
         }
-        assert.equal(endpoint.pathname, '/v1/chat/completions')
+        assert.equal(endpoint.pathname, '/v1/messages')
         assert.equal(init?.method, 'POST')
+        assert.equal(new Headers(init?.headers).get('authorization'), 'Bearer fixture')
         requests.push(JSON.parse(String(init?.body)))
-        const message = proseOnly
-          ? { role: 'assistant', content: '# 第 2 集大纲\n\n## 第一段\n小禾推门，小白追上。\n\n请确认后再生成分镜。' }
-          : {
-              role: 'assistant',
-              content: null,
-              tool_calls: [{
-                id: 'outline',
-                type: 'function',
-                function: { name: 'submit_draft', arguments: JSON.stringify({ cards: [{ ...outline, assetIds: ['A1'] }] }) },
-              }],
-            }
-        return Response.json({
-          id: 'completion-outline',
-          created: 1,
-          model: 'claude-haiku-5-5',
-          choices: [{ index: 0, message, finish_reason: proseOnly ? 'stop' : 'tool_calls' }],
-          usage: { prompt_tokens: 100, completion_tokens: 50, total_tokens: 150 },
-        })
+        const content = proseOnly
+          ? '# 第 2 集大纲\n\n## 第一段\n小禾推门，小白追上。\n\n请确认后再生成分镜。'
+          : JSON.stringify({ cards: [{ ...outline, assetIds: ['A1'] }] })
+        return Response.json(claudeReply('claude-haiku-5-5', content, 'end_turn'))
       })
       const options = { ...input, configId: aicostConfig.id, model: 'claude-haiku-5-5' }
       const drafted = await generateScriptVideoOutline(options)
@@ -886,11 +959,9 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
       assert.equal(requests.length, 1)
       const stageSkill = await loadScriptVideoSkill('outline', { scene: input.script, sharedOutline: true })
       const rules = await stageSkill.readSkill('分段大纲.md')
-      assert.ok(requests[0].messages.some(message =>
-        message.role === 'system' && message.content.includes('剧本转视频分段大纲') &&
-        message.content.includes(rules),
-      ))
-      const outlineInput = JSON.parse(requests[0].messages.find(message => message.role === 'user')!.content)
+      const systemText = requests[0].system.map(part => part.text).join('\n')
+      assert.ok(systemText.includes('剧本转视频分段大纲') && systemText.includes(rules))
+      const outlineInput = JSON.parse(requests[0].messages.find(message => message.role === 'user')!.content[0].text)
       assert.deepEqual(outlineInput.assets.map((asset: { id: string }) => asset.id), ['A1'])
       assert.deepEqual(outlineInput.sourceSpokenLines.map((line: { line: number }) => line.line), [1, 2])
 
@@ -901,11 +972,13 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
       })
       assert.equal(requests.length, 4, 'the prose-only reply uses the existing maximum of three attempts')
       for (const request of requests) {
-        assert.deepEqual(request.tool_choice, { type: 'function', function: { name: 'submit_draft' } })
-        assert.ok(!request.stream)
+        assert.equal(request.output_config.format.type, 'json_schema')
+        assert.deepEqual(request.output_config.format.schema.anyOf?.[0].required, ['cards'])
+        assert.notEqual(request.stream, true)
         assert.ok(!('temperature' in request))
-        assert.deepEqual(request.tools.map(tool => tool.function.name), ['submit_draft', 'request_clarification'])
-        assert.ok(request.messages.every(message => !message.content.includes('上一候选：\nnull')))
+        assert.equal(request.max_tokens, 125_000)
+        assert.ok(!('max_completion_tokens' in request))
+        assert.ok(request.messages.every(message => message.content.every(part => !part.text.includes('上一候选：\nnull'))))
       }
     })
   } finally {
@@ -916,6 +989,7 @@ test('outline confirmation streams draft and repair calls, preserves tools and l
     else process.env.SQLITE_PATH = old.db
     if (old.mysql === undefined) delete process.env.MYSQL_AUTO_IMPORT
     else process.env.MYSQL_AUTO_IMPORT = old.mysql
+    closeDatabase?.()
     await rm(dir, { recursive: true, force: true })
   }
 })
@@ -968,6 +1042,27 @@ test('a later single-card speaker can repeat an earlier character verbatim', () 
         cards: [{ ...later, prompt: later.prompt.replace('小白', '小禾') }],
         scope: 'card',
       }, 'PROMPT_DIALOGUE_SPEAKER')
+})
+
+test('对白提醒按稳定主体识别已绑定的造型及称呼，保留同名歧义', () => {
+  const seller = { id: 'seller', name: '糕点摊主·常服', kind: 'character', subjectId: 'pastry-seller',
+    assetIdentity: '糕点摊主', aliases: ['摊主'] }
+  const secondCostume = { ...seller, id: 'seller-night', name: '糕点摊主·夜服' }
+  const otherSeller = { ...seller, id: 'tea-seller', name: '茶摊主·常服', subjectId: 'tea-seller', assetIdentity: '茶摊主' }
+  const speech = '摊主：“刚出炉的。”'
+  const warnings = (name: string, assets: typeof seller[]) => getScriptVideoContentWarnings({
+    script: speech,
+    assets,
+    cards: [{
+      ...card,
+      assetIds: assets.map(asset => asset.id),
+      prompt: '镜头 01（0–4.5秒）\n画面与动作：摊主把糕饼摆上案。\n对白／音效：@' + name + '：“刚出炉的。”',
+      shots: [{ ...card.shots[0], duration: 4.5, dialogue: speech }],
+    }],
+  }).some(issue => issue.code === 'PROMPT_DIALOGUE_SPEAKER')
+  assert.equal(warnings(secondCostume.name, [seller, secondCostume]), false)
+  assert.equal(warnings(secondCostume.name, [seller, secondCostume, otherSeller]), true)
+  assert.equal(warnings(otherSeller.name, [seller, { ...otherSeller, aliases: [] }]), true)
 })
 
 test('formal schema requires the full production document and every per-card field, including the sound column', async () => {
@@ -1710,7 +1805,7 @@ test('text-model input omits timing metadata but preserves original speech, stag
       ['**场次**：1-01', spoken, '', '**场次**：1-02', action].join('\r\n'),
     )
     assert.deepEqual(data.sourceSpokenLines, [
-      { speaker: '小禾', text: '屏幕上的预计时长：120秒，就是我等你的时间。' },
+      { line: 1, speaker: '小禾', text: '屏幕上的预计时长：120秒，就是我等你的时间。' },
     ])
     assert.equal(data.speechPlanning, undefined)
     assert.equal(data.projectPreferences, timingPref)

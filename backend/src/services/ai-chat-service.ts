@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { Agent } from '@mastra/core/agent'
 import { and, desc, eq, inArray } from 'drizzle-orm'
+import { z } from 'zod'
 import { resolveScriptVideoTextModel } from '../agents/index.js'
 import { db, schema } from '../db/index.js'
 import { getActiveConfig, isOfficialProvider } from './ai.js'
@@ -18,6 +18,8 @@ import { projectModelOptions } from './project-model-options.js'
 import type { TextModelLimits } from './script-video-output-limit.js'
 import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
 import { isTextModelInputLimit } from './text-model-input-limit.js'
+import { TextModelJsonStringStream } from './text-model-json-string.js'
+import { normalizeTextModelJson, textModelJsonOptions } from './text-model-structured-output.js'
 import { safeTaskError } from './video-download.js'
 import { now } from '../utils/response.js'
 
@@ -25,7 +27,9 @@ const DEFAULT_SYSTEM_PROMPT = `你是小李短剧工作台内置的 AI 助手。
 
 const UNKNOWN_INPUT_BUDGET = 96_000
 const MIN_CHUNK_TOKENS = 800
-const DEFAULT_MAX_OUTPUT_TOKENS = 8_192
+const DEFAULT_CONTEXT_OUTPUT_RESERVE = 8_192
+const answerSchema = z.strictObject({ answer: z.string().min(1) })
+const summarySchema = z.strictObject({ summary: z.string().trim().min(1) })
 
 export type ChatPromptMessage =
   | { role: 'user'; content: string }
@@ -46,7 +50,6 @@ export type ChatRunner = {
     request: {
       instructions: string
       messages: ChatPromptMessage[]
-      maxOutputTokens: number
       signal: AbortSignal
     },
     callbacks: {
@@ -57,7 +60,6 @@ export type ChatRunner = {
   summarize: (request: {
     instructions: string
     prompt: string
-    maxOutputTokens: number
     signal: AbortSignal
   }) => Promise<string>
 }
@@ -94,25 +96,25 @@ export function estimateConversationTokens(instructions: string, messages: ChatP
 }
 
 export function computeChatBudgets(limits: TextModelLimits = {}) {
-  const maxOutputTokens = Math.min(
-    DEFAULT_MAX_OUTPUT_TOKENS,
-    limits.maxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS,
+  const contextOutputReserve = Math.min(
+    DEFAULT_CONTEXT_OUTPUT_RESERVE,
+    limits.maxOutputTokens ?? DEFAULT_CONTEXT_OUTPUT_RESERVE,
     limits.contextWindow ? Math.max(512, Math.floor(limits.contextWindow / 4)) : Infinity,
   )
   const reportedInput = Math.min(
     limits.maxInputTokens ?? Infinity,
-    (limits.contextWindow ?? Infinity) - maxOutputTokens,
+    (limits.contextWindow ?? Infinity) - contextOutputReserve,
   )
   const rawInputLimit = Number.isFinite(reportedInput) && reportedInput > 0
     ? reportedInput
     : UNKNOWN_INPUT_BUDGET
   const contextWindow = limits.contextWindow ?? (
     Number.isFinite(reportedInput) && reportedInput > 0
-      ? reportedInput + maxOutputTokens
+      ? reportedInput + contextOutputReserve
       : undefined
   )
   const proactiveInputBudget = Math.max(MIN_CHUNK_TOKENS, Math.floor(rawInputLimit * 0.85))
-  return { maxOutputTokens, rawInputLimit, proactiveInputBudget, contextWindow }
+  return { rawInputLimit, proactiveInputBudget, contextWindow }
 }
 
 export function listChatModels(): { models: ChatModelOption[]; defaultModel: ChatModelSelection | null } {
@@ -147,6 +149,44 @@ export async function getDefaultChatModelInfo(): Promise<{ configId?: number; mo
   return { configId: active.id, model: active.model }
 }
 
+type TextModel = Awaited<ReturnType<typeof resolveScriptVideoTextModel>>['model']
+type ChatModelPrompt = Parameters<TextModel['doStream']>[0]['prompt']
+type ModelUsage = Awaited<ReturnType<TextModel['doGenerate']>>['usage']
+
+function chatModelPrompt(instructions: string, messages: ChatPromptMessage[]): ChatModelPrompt {
+  return [
+    { role: 'system', content: instructions },
+    ...messages.map(({ role, content }) => ({ role, content: [{ type: 'text' as const, text: content }] })),
+  ]
+}
+
+function parseChatOutput<T extends z.ZodType>(schema: T, text: string, message: string): z.output<T> {
+  try {
+    const result = schema.safeParse(JSON.parse(normalizeTextModelJson(text)))
+    if (result.success) return result.data
+  } catch { /* the provider did not complete a JSON object */ }
+  throw new Error(message)
+}
+
+const emptyReply = '文字模型未返回回复正文。'
+const invalidReply = '文字模型未返回有效的结构化回复。'
+
+function completeChatAnswer(raw: string, finishReason: string | undefined) {
+  if (finishReason === 'length') throw new Error('文字模型因长度限制停止回复。')
+  if (finishReason === 'content-filter') throw new Error('文字模型服务中断了本次回复。')
+  if (finishReason !== 'stop') throw new Error('文字模型回复在完成前中断。')
+  if (!raw.trim()) throw new Error(emptyReply)
+  const { answer } = parseChatOutput(answerSchema, raw, invalidReply)
+  if (!answer.trim()) throw new Error(emptyReply)
+  return answer
+}
+
+function chatReplyUsage(usage: ModelUsage): ChatRunnerResult['usage'] {
+  const inputTokens = usage.inputTokens.total
+  const outputTokens = usage.outputTokens.total
+  return { inputTokens, outputTokens, totalTokens: inputTokens === undefined || outputTokens === undefined ? undefined : inputTokens + outputTokens }
+}
+
 export async function createChatRunner(selection?: ChatModelSelection | null): Promise<ChatRunner> {
   let resolved
   try {
@@ -175,87 +215,86 @@ export async function createChatRunner(selection?: ChatModelSelection | null): P
     limits: resolved,
     modelName,
     configName,
-    async stream({ instructions, messages, maxOutputTokens, signal }, callbacks) {
-      const agent = new Agent({
-        id: 'ai-chat',
-        name: 'AI 聊天助手',
-        model: resolved.model,
-        maxRetries: 0,
-        instructions,
-      })
-      const output = await agent.stream(messages, {
-        abortSignal: AbortSignal.any([signal, AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)]),
-        maxSteps: 1,
-        modelSettings: { maxOutputTokens: Math.min(maxOutputTokens, resolved.maxOutputTokens ?? maxOutputTokens) },
-      })
-
+    async stream({ instructions, messages, signal }, callbacks) {
+      const abortSignal = AbortSignal.any([signal, AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)])
+      abortSignal.throwIfAborted()
+      const options = {
+        prompt: chatModelPrompt(instructions + '\n\n最终回复仅交付一个 JSON 对象，把完整回答放入 answer 字符串，保留用户要求的语言和格式。', messages),
+        abortSignal,
+        ...textModelJsonOptions(answerSchema, 'chat_answer'),
+      }
+      if (resolved.preferNonStreaming) {
+        const result = await resolved.model.doGenerate(options)
+        abortSignal.throwIfAborted()
+        const raw = result.content.flatMap(part => part.type === 'text' ? [part.text] : []).join('')
+        const reasoning = result.content.flatMap(part => part.type === 'reasoning' ? [part.text] : []).join('')
+        const finishReason = result.finishReason.unified
+        const text = completeChatAnswer(raw, finishReason)
+        if (reasoning) callbacks.onReasoning?.(reasoning)
+        callbacks.onDelta(text)
+        return { text, ...(reasoning ? { reasoning } : {}), usage: chatReplyUsage(result.usage), finishReason }
+      }
+      const { stream } = await resolved.model.doStream(options)
+      const answer = new TextModelJsonStringStream('answer')
       let text = ''
       let reasoning = ''
       let usage: ChatRunnerResult['usage']
       let finishReason: string | undefined
-      const reader = output.fullStream.getReader()
+      const emitAnswer = (delta: string) => {
+        if (!delta) return
+        text += delta
+        callbacks.onDelta(delta)
+      }
+      const reader = stream.getReader()
       try {
         while (true) {
           const { done, value: chunk } = await reader.read()
+          abortSignal.throwIfAborted()
           if (done) break
-          if (!chunk || typeof chunk !== 'object') continue
-          if (chunk.type === 'text-delta' && chunk.payload?.text) {
-            text += chunk.payload.text
-            callbacks.onDelta(chunk.payload.text)
-          } else if (chunk.type === 'reasoning-delta' && chunk.payload?.text) {
-            reasoning += chunk.payload.text
-            callbacks.onReasoning?.(chunk.payload.text)
+          if (chunk.type === 'text-delta') {
+            emitAnswer(answer.append(chunk.delta))
+          } else if (chunk.type === 'reasoning-delta' && chunk.delta) {
+            reasoning += chunk.delta
+            callbacks.onReasoning?.(chunk.delta)
           } else if (chunk.type === 'error') {
-            throw chunk.payload?.error instanceof Error
-              ? chunk.payload.error
-              : new Error(typeof chunk.payload?.error === 'string' ? chunk.payload.error : JSON.stringify(chunk.payload?.error || '模型流式返回错误'))
+            throw chunk.error instanceof Error ? chunk.error
+              : new Error(typeof chunk.error === 'string' ? chunk.error : '模型流式返回错误。', { cause: chunk.error })
           } else if (chunk.type === 'finish') {
-            finishReason = chunk.payload?.stepResult?.reason
-            usage = chunk.payload?.output?.usage
+            finishReason = chunk.finishReason.unified
+            usage = chatReplyUsage(chunk.usage)
           }
         }
+      } catch (error) {
+        void reader.cancel(error).catch(() => {})
+        abortSignal.throwIfAborted()
+        throw error
       } finally {
         reader.releaseLock()
       }
 
-      signal.throwIfAborted()
-      if (output.error) throw output.error
-      if (!usage) {
-        try { usage = await output.usage } catch { /* usage optional */ }
-      }
-      if (!finishReason) {
-        try { finishReason = await output.finishReason } catch { /* finishReason optional */ }
-      }
-      if (!text.trim() && ['error', 'content-filter'].includes(finishReason ?? '')) {
-        throw new Error('文字模型未返回可用内容，请重试。')
-      }
-      if (!text.trim() && !reasoning.trim()) {
-        throw new Error('文字模型未返回任何内容，请重试。')
-      }
+      const finalText = completeChatAnswer(answer.json, finishReason)
+      if (!finalText.startsWith(text)) throw new Error(invalidReply)
+      emitAnswer(finalText.slice(text.length))
       return {
-        text,
+        text: finalText,
         ...(reasoning ? { reasoning } : {}),
         usage,
         finishReason,
       }
     },
-    async summarize({ instructions, prompt, maxOutputTokens, signal }) {
-      const agent = new Agent({
-        id: 'ai-chat-compressor',
-        name: '对话上下文压缩器',
-        model: resolved.model,
-        maxRetries: 0,
-        instructions,
+    async summarize({ instructions, prompt, signal }) {
+      const abortSignal = AbortSignal.any([signal, AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)])
+      abortSignal.throwIfAborted()
+      const result = await resolved.model.doGenerate({
+        prompt: chatModelPrompt(instructions + '\n\n仅交付一个 JSON 对象，把摘要正文放入 summary 字符串。', [{ role: 'user', content: prompt }]),
+        abortSignal,
+        ...textModelJsonOptions(summarySchema, 'chat_summary'),
       })
-      const result = await agent.generate(prompt, {
-        abortSignal: AbortSignal.any([signal, AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)]),
-        maxSteps: 1,
-        modelSettings: { maxOutputTokens: Math.min(maxOutputTokens, resolved.maxOutputTokens ?? maxOutputTokens) },
-      })
-      signal.throwIfAborted()
-      if (result.error) throw result.error
-      if (!result.text?.trim()) throw new Error('压缩历史上下文失败，模型未返回有效摘要。')
-      return result.text.trim()
+      abortSignal.throwIfAborted()
+      const invalidSummary = '压缩历史上下文失败，模型未返回有效的结构化摘要。'
+      if (result.finishReason.unified !== 'stop') throw new Error(invalidSummary)
+      const text = result.content.flatMap(part => part.type === 'text' ? [part.text] : []).join('')
+      return parseChatOutput(summarySchema, text, invalidSummary).summary
     },
   }
 }
@@ -429,7 +468,6 @@ async function summarizeTextInChunks(
   existingSummary: string | undefined,
   textToFold: string,
   chunkBudget: number,
-  maxOutputTokens: number,
   signal: AbortSignal,
   focus?: string,
 ): Promise<string> {
@@ -442,7 +480,6 @@ async function summarizeTextInChunks(
   let currentSummary = existingSummary?.trim() || ''
   let offset = 0
   let budget = Math.max(MIN_CHUNK_TOKENS, chunkBudget)
-  const summaryOutputLimit = Math.min(2_048, maxOutputTokens)
 
   while (offset < textToFold.length) {
     signal.throwIfAborted()
@@ -461,7 +498,6 @@ async function summarizeTextInChunks(
       currentSummary = await runner.summarize({
         instructions: compressInstructions,
         prompt,
-        maxOutputTokens: summaryOutputLimit,
         signal,
       })
       offset += chunkText.length
@@ -473,7 +509,6 @@ async function summarizeTextInChunks(
         currentSummary = await runner.summarize({
           instructions: '请将以下对话摘要进一步精简压缩，只保留最核心事实、设定和未完事项，控制在 500 字以内。',
           prompt: currentSummary,
-          maxOutputTokens: Math.min(1024, summaryOutputLimit),
           signal,
         })
         continue
@@ -508,7 +543,6 @@ export async function compressChatContext(params: {
   session: ChatSession
   runner: ChatRunner
   budget: number
-  maxOutputTokens: number
   signal: AbortSignal
   aggressive?: boolean
   overrideTail?: string
@@ -518,7 +552,7 @@ export async function compressChatContext(params: {
   compression: ChatCompressionNotice
   overrideTail?: string
 }> {
-  const { session, runner, budget, maxOutputTokens, signal, aggressive = false } = params
+  const { session, runner, budget, signal, aggressive = false } = params
   const attachments = params.attachments ?? loadChatAttachmentText(session)
   const previousPrompt = buildPromptMessages(session.messages, session.compressedUntil, attachments, params.overrideTail)
   const beforeTokens = estimateConversationTokens(buildSystemInstructions(session.summary), previousPrompt)
@@ -536,7 +570,6 @@ export async function compressChatContext(params: {
       session.summary,
       foldedText,
       chunkBudget,
-      maxOutputTokens,
       signal,
       latest?.role === 'user' && sliceToCompress.some(message => attachments.has(message.id)) ? attachmentQuestion(latest) : undefined,
     )
@@ -572,9 +605,7 @@ export async function compressChatContext(params: {
   const files = attachments.get(latest.id)
   if (files && (params.overrideTail === undefined || estimateChatTokens(params.overrideTail) > Math.floor(budget * 0.75))) {
     const question = attachmentQuestion(latest)
-    const fileSummary = await summarizeTextInChunks(
-      runner, undefined, files, chunkBudget, Math.min(maxOutputTokens, Math.max(256, Math.floor(budget * 0.15))), signal, question,
-    )
+    const fileSummary = await summarizeTextInChunks(runner, undefined, files, chunkBudget, signal, question)
     const names = latest.attachments?.map(file => file.name).join('、')
     const overrideTail = `【附件分段摘要：${names}】\n${fileSummary}\n\n【用户的问题】\n${question}`
     const prompt = buildPromptMessages(session.messages, session.compressedUntil, attachments, overrideTail)
@@ -602,14 +633,12 @@ export async function compressChatContext(params: {
       nextSummary,
       headText,
       chunkBudget,
-      maxOutputTokens,
       signal,
     )
   } else if (nextSummary) {
     nextSummary = await runner.summarize({
       instructions: '请将以下对话摘要进一步压缩提炼，只保留核心事实与未完问题，控制在 400 字以内。',
       prompt: nextSummary,
-      maxOutputTokens: Math.min(1024, maxOutputTokens),
       signal,
     })
   }
@@ -708,7 +737,6 @@ export async function runChatTurn(params: {
       session,
       runner,
       budget: currentBudget,
-      maxOutputTokens: budgets.maxOutputTokens,
       signal,
       aggressive: false,
       overrideTail,
@@ -748,7 +776,6 @@ export async function runChatTurn(params: {
         {
           instructions,
           messages: promptMessages,
-          maxOutputTokens: budgets.maxOutputTokens,
           signal,
         },
         {
@@ -764,7 +791,9 @@ export async function runChatTurn(params: {
           },
         },
       )
-      assistantText = result.text || streamedText
+      const reply = result.text || streamedText
+      if (!reply.trim()) throw new Error('文字模型未返回有效正文。')
+      assistantText = reply
       assistantReasoning = result.reasoning || streamedReasoning
       lastUsage = result.usage
       if (lastUsage?.inputTokens == null) lastInputEstimate = estimateConversationTokens(instructions, promptMessages)
@@ -826,7 +855,6 @@ export async function runChatTurn(params: {
         session,
         runner,
         budget: currentBudget,
-        maxOutputTokens: budgets.maxOutputTokens,
         signal,
         aggressive: true,
         overrideTail,

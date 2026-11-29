@@ -12,10 +12,13 @@ import { CHINESE_PROMPT_RULE } from '../services/prompt-language.js'
 import type { RequestContext } from '@mastra/core/request-context'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createOpenAI } from '@ai-sdk/openai'
+import type { LanguageModelV3 } from '@ai-sdk/provider'
 import { Agent as HttpAgent, EnvHttpProxyAgent } from 'undici'
-import { adaptAicostTextFetch, adaptOfficialOpenAIFetch, isAicostHaiku55, selectAgentOpenAIModel, withExplicitOpenAIStream } from './openai-model.js'
+import { adapt302JsonObjectFetch, adaptOfficialOpenAIFetch, requires302JsonObject, selectAgentOpenAIModel, withExplicitOpenAIStream } from './openai-model.js'
+import { createClaudeMessagesModel } from './anthropic-model.js'
 import { configModels, getTextConfig, getTextProviderBaseUrl, getConfigById } from '../services/ai.js'
-import { resolveTextModelLimits } from '../services/script-video-output-limit.js'
+import { claudeMessagesBaseUrl, isClaudeModel } from '../services/claude-messages.js'
+import { resolveTextModelLimits, type TextModelLimits } from '../services/script-video-output-limit.js'
 import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from '../services/script-video-text-timeout.js'
 import { logTaskProgress } from '../utils/task-logger.js'
 import { scriptTools } from './tools/script-tools.js'
@@ -258,44 +261,8 @@ function createTemperatureFetch(providerName: string, temperature: number, inner
   }
 }
 
-/**
- * 在请求体中注入输出上限
- *
- * 背景：Agent 输出可能包含大段规划文本 + 工具调用（尤其分批保存时），
- * 而服务商默认 max_tokens 很小（如 DeepSeek 默认 4096/8192），
- * 模型写作到一半被截断、工具调用从未生成，表现为「Agent 正常结束但什么都没保存」。
- * 这里显式抬高输出上限，给足模型完整生成工具调用的空间。
- * AI_MAX_TOKENS 可覆盖默认值（如某些中转站限制更严）。
- *
- * 官方 OpenAI 端点不注入：reasoning 模型（o 系/gpt-5 系）拒绝 max_tokens
- * （要求 max_completion_tokens），且官方默认输出上限足够大，
- * 截断问题主要出现在中转站/DeepSeek 类端点。
- */
-const defaultMaxTokens = Number(process.env.AI_MAX_TOKENS || 16384)
-
 function isOfficialOpenAIHost(baseURL: string) {
   return /api\.openai\.com/.test(baseURL)
-}
-
-function createMaxTokensFetch(providerName: string, inner?: typeof fetch): typeof fetch {
-  const base = inner || fetch
-  return async (input: any, init?: any) => {
-    try {
-      if (init?.body && typeof init.body === 'string') {
-        const body = JSON.parse(init.body)
-        if (providerName === 'gemini' && Array.isArray(body?.contents)) {
-          // Gemini 原生格式
-          body.generationConfig = { ...(body.generationConfig || {}), maxOutputTokens: defaultMaxTokens }
-          init = { ...init, body: JSON.stringify(body) }
-        } else if (Array.isArray(body?.messages)) {
-          // OpenAI 兼容格式
-          body.max_tokens = defaultMaxTokens
-          init = { ...init, body: JSON.stringify(body) }
-        }
-      }
-    } catch { /* 解析失败则原样透传 */ }
-    return base(input, init)
-  }
 }
 
 // The native fetch dispatcher otherwise times out at five minutes while the
@@ -312,23 +279,30 @@ const fetchScriptVideoText: typeof fetch = (input, init) => {
   return fetch(input, options)
 }
 
-async function getModel(fileModel: string | undefined, modelOverride?: string, textConfigId?: number, retryTls = false, standardParameters = false) {
+type ResolvedTextModel = TextModelLimits & { model: LanguageModelV3; preferNonStreaming?: true }
+
+async function readTextModelConfig(modelOverride?: string, textConfigId?: number, requireActive = false) {
   // An explicit account must never fall through to a different billing provider.
-  let textConfig
-  if (textConfigId !== undefined) {
-    if (!Number.isSafeInteger(textConfigId) || textConfigId < 1) throw new Error('文字模型配置无效')
-    const row = db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, textConfigId)).get()
-    textConfig = row?.serviceType === 'text' ? await getConfigById(textConfigId) : null
-    if (!textConfig || !row) throw new Error('所选文字模型配置不可用，请重新选择')
-    if (modelOverride && !configModels(row.model).includes(modelOverride)) throw new Error('所选文字模型不属于该配置')
-  } else {
-    textConfig = await getTextConfig()
-  }
-  const modelName = modelOverride || fileModel || textConfig.model
+  if (textConfigId === undefined) return getTextConfig()
+  if (!Number.isSafeInteger(textConfigId) || textConfigId < 1) throw new Error('文字模型配置无效')
+  const row = db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, textConfigId)).get()
+  if (row?.serviceType !== 'text' || (requireActive && !row.isActive)) throw new Error('所选文字模型配置不可用，请重新选择')
+  const textConfig = await getConfigById(textConfigId)
+  if (!textConfig) throw new Error('所选文字模型配置不可用，请重新选择')
+  if (modelOverride && !configModels(row.model).includes(modelOverride)) throw new Error('所选文字模型不属于该配置')
+  return textConfig
+}
+
+async function getModel(fileModel: string | undefined, modelOverride?: string, textConfigId?: number, retryTls = false, standardParameters = false) {
+  const config = await readTextModelConfig(modelOverride, textConfigId, standardParameters)
+  return createTextModel(config, modelOverride || fileModel || config.model, retryTls, standardParameters)
+}
+
+async function createTextModel(textConfig: Awaited<ReturnType<typeof readTextModelConfig>>, modelName: string, retryTls: boolean, standardParameters: boolean): Promise<ResolvedTextModel> {
   const providerName = textConfig.provider.toLowerCase()
-  const resolvedBaseURL = getTextProviderBaseUrl(textConfig)
-  const aicostHaiku55 = providerName !== 'gemini' && isAicostHaiku55(resolvedBaseURL, modelName)
-  const temperature = aicostHaiku55 ? null : textConfig.temperature ?? null
+  const claude = isClaudeModel(modelName)
+  const resolvedBaseURL = claude ? claudeMessagesBaseUrl(textConfig.baseUrl) : getTextProviderBaseUrl(textConfig)
+  const temperature = claude ? null : textConfig.temperature ?? null
   const endpointKey = `${providerName}|${resolvedBaseURL}|${modelName}|t=${temperature ?? 'default'}`
   if (endpointKey !== lastLoggedTextEndpointKey) {
     lastLoggedTextEndpointKey = endpointKey
@@ -340,27 +314,34 @@ async function getModel(fileModel: string | undefined, modelOverride?: string, t
     })
   }
 
-  // 叠加请求补丁：thinking-off（非官方端点）+ 配置温度 + 输出上限（非官方 OpenAI）
-  // The new workflow uses the standard provider schema. Several gateways reject
-  // speculative thinking/enable_thinking/reasoning_effort combinations before
-  // running the model; existing agents retain their configured legacy behavior.
   const loggedFetch = standardParameters ? fetchScriptVideoText : fetch
-  const baseFetch = aicostHaiku55 ? adaptAicostTextFetch(loggedFetch, resolvedBaseURL) : loggedFetch
-  const thinkingOffFetch = standardParameters
-    ? baseFetch
-    : createThinkingOffFetch(providerName, resolvedBaseURL, baseFetch) ?? baseFetch
-  const tempFetch = temperature !== null
-    ? createTemperatureFetch(providerName, temperature, thinkingOffFetch)
-    : thinkingOffFetch
-  // The script-to-video writer gives the SDK the selected model's output
-  // capability, so the SDK chooses the correct parameter for its API dialect.
-  const fetchImpl = standardParameters || providerName === '302ai' || isOfficialOpenAIHost(resolvedBaseURL)
-    ? tempFetch
-    : createMaxTokensFetch(providerName, tempFetch)
   const limits = standardParameters
     ? await resolveTextModelLimits({ provider: providerName, baseURL: resolvedBaseURL, model: modelName, apiKey: textConfig.apiKey })
     : {}
-  const transport = retryTls ? retryBeforeTlsHandshake(fetchImpl) : fetchImpl
+  if (claude) {
+    const transport = retryTls ? retryBeforeTlsHandshake(loggedFetch) : loggedFetch
+    return {
+      ...limits,
+      // Wolf can close a Messages stream successfully without sending any content.
+      ...(URL.parse(resolvedBaseURL)?.hostname === 'wolfai.top' && { preferNonStreaming: true as const }),
+      model: createClaudeMessagesModel({
+        model: modelName, baseUrl: resolvedBaseURL, apiKey: textConfig.apiKey,
+        providerMaxOutputTokens: limits.maxOutputTokens,
+        fetch: bindApiCallFetch({ provider: providerName, model: modelName, category: 'text' }, transport),
+      }),
+    }
+  }
+
+  // The new workflow uses the standard provider schema. Several gateways reject
+  // speculative thinking/enable_thinking/reasoning_effort combinations before
+  // running the model; existing agents retain their configured legacy behavior.
+  const thinkingOffFetch = standardParameters
+    ? loggedFetch
+    : createThinkingOffFetch(providerName, resolvedBaseURL, loggedFetch) ?? loggedFetch
+  const tempFetch = temperature !== null
+    ? createTemperatureFetch(providerName, temperature, thinkingOffFetch)
+    : thinkingOffFetch
+  const transport = retryTls ? retryBeforeTlsHandshake(tempFetch) : tempFetch
 
   if (providerName === 'gemini') {
     const googleProvider = createGoogleGenerativeAI({
@@ -368,34 +349,26 @@ async function getModel(fileModel: string | undefined, modelOverride?: string, t
       baseURL: resolvedBaseURL,
       fetch: bindApiCallFetch({ provider: providerName, model: modelName, category: 'text' }, isOfficialOpenAIHost(resolvedBaseURL) ? adaptOfficialOpenAIFetch(transport) : transport),
     })
-    return { model: googleProvider(modelName), ...limits, aicostHaiku55: false }
+    return { model: googleProvider(modelName), ...limits }
   }
 
-  const openaiTransport = isOfficialOpenAIHost(resolvedBaseURL) ? adaptOfficialOpenAIFetch(transport) : transport
+  const providerTransport = isOfficialOpenAIHost(resolvedBaseURL) ? adaptOfficialOpenAIFetch(transport) : transport
+  const openaiTransport = providerName === '302ai' && requires302JsonObject(modelName)
+    ? adapt302JsonObjectFetch(providerTransport) : providerTransport
   const provider = createOpenAI({
     baseURL: resolvedBaseURL,
     apiKey: textConfig.apiKey,
     fetch: bindApiCallFetch({ provider: providerName, model: modelName, category: 'text' }, withExplicitOpenAIStream(openaiTransport)),
   } as any)
-  return { model: selectAgentOpenAIModel(provider, modelName, resolvedBaseURL), ...limits, aicostHaiku55 }
+  return { model: selectAgentOpenAIModel(provider, modelName, resolvedBaseURL), ...limits }
 }
 
-/** Resolve the actual configuration and model before choosing its output budget. */
+/** Resolve the actual configuration and its model protocol. */
 export async function resolveScriptVideoTextModel(modelOverride?: string, textConfigId?: number, retryTls = true) {
-  if (textConfigId !== undefined) {
-    if (!Number.isSafeInteger(textConfigId) || textConfigId < 1) throw new Error('文字模型配置无效')
-    const row = db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, textConfigId)).get()
-    if (!row || !row.isActive || row.serviceType !== 'text' || !(await getConfigById(textConfigId))) {
-      throw new Error('所选文字模型配置不可用，请重新选择')
-    }
-    let models: string[] = []
-    try { const parsed = JSON.parse(row.model || '[]'); models = Array.isArray(parsed) ? parsed : [parsed] } catch { models = row.model ? [row.model] : [] }
-    if (modelOverride && !models.includes(modelOverride)) throw new Error('所选文字模型不属于该配置')
-  }
   return getModel(undefined, modelOverride, textConfigId, retryTls, true)
 }
 
-export async function resolveAgentTextModel(modelOverride?: string, textConfigId?: number, retryTls = true) {
+export async function resolveAgentTextModel(modelOverride?: string, textConfigId?: number, retryTls = true): Promise<LanguageModelV3> {
   return (await resolveScriptVideoTextModel(modelOverride, textConfigId, retryTls)).model
 }
 

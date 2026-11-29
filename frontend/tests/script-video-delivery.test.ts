@@ -212,15 +212,15 @@ test('说明、镜头外视线和道具归属里的同名造型不会覆盖逐�
     ].join('\n'),
   })
   const reported = buildScriptVideoDelivery(current(), projectAssets, options)
-  assert.deepEqual(reported.images.map(asset => asset.id), ['xiao', 'badge', 'zhao'])
+  assert.deepEqual(reported.images.map(asset => asset.id), ['xiao', 'zhao', 'badge'])
   assert.deepEqual(reported.voices.map(voice => voice.asset.id), ['xiao'])
   assert.match(reported.prompt, /赵峰赵大人来了！/u)
   assert.match(reported.prompt, /赵峰留下的@图片\d+腰牌/u)
-  assert.match(reported.prompt, /@图片3 赵峰（人物外观参考，是否出镜以当前分镜为准）/u)
-  assert.match(reported.prompt, /@图片3赵峰只在话中被提及，不入画、不发声/u)
+  assert.match(reported.prompt, /@图片2 赵峰（人物外观参考，是否出镜以当前分镜为准）/u)
+  assert.match(reported.prompt, /@图片2赵峰只在话中被提及，不入画、不发声/u)
 
   const inFrame = buildScriptVideoDelivery(current(['casual']), projectAssets, options)
-  assert.deepEqual(inFrame.images.map(asset => asset.id), ['xiao', 'badge', 'casual', 'zhao', 'uniform'])
+  assert.deepEqual(inFrame.images.map(asset => asset.id), ['xiao', 'casual', 'zhao', 'uniform', 'badge'])
   assert.deepEqual(inFrame.voices.map(voice => voice.asset.id), ['xiao', 'uniform'])
   assert.match(inFrame.prompt, /画面与动作：@图片\d+赵峰进门/u)
   assert.throws(() => buildScriptVideoDelivery(current(['casual', 'uniform']), projectAssets, options), /镜头 02的「赵峰」有多个匹配/u)
@@ -478,11 +478,11 @@ test('当前项目的 ComfyUI、火山 2.0 与外部交付均使用所选模型�
   for (const model of ['wf-minimax-h3', 'doubao-seedance-2-0-fast', 'wan3.0-video']) {
     const delivery = buildScriptVideoDelivery(card, assets, {model})
     assert.equal(portableDeliveryCard(card,assets,{model}).prompt,delivery.prompt)
-    if (model === 'wf-minimax-h3') assert.ok(delivery.prompt.includes('<Picture 2>顾凌天'))
+    if (model === 'wf-minimax-h3') assert.ok(delivery.prompt.includes('<Picture 1>顾凌天'))
     if (model === 'doubao-seedance-2-0-fast') assert.ok(delivery.prompt.includes('镜头01\n'))
     if (model === 'wan3.0-video') {
       assert.match(delivery.prompt, /^景别／机位／运动：跟随顾凌天。$/mu)
-      assert.match(delivery.prompt, /画面与动作：图2顾凌天_龙袍转身。/u)
+      assert.match(delivery.prompt, /画面与动作：图1顾凌天_龙袍转身。/u)
     }
   }
 })

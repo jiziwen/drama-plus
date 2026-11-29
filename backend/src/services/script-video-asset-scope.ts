@@ -75,14 +75,15 @@ export function scriptVideoCameraRanges(text: string): { start: number; end: num
   return ranges
 }
 
-export function plainScriptVideoCameraText(text: string) {
-  return text.replace(/(?<![A-Za-z0-9_.-])@(?=[\p{L}\p{N}])/gu, '')
+export function plainScriptVideoCameraText(text: string, preserveAtOffsets?: ReadonlySet<number>, start = 0) {
+  return text.replace(/(?<![A-Za-z0-9_.-])@(?=[\p{L}\p{N}])/gu,
+    (marker, offset: number) => preserveAtOffsets?.has(start + offset) ? marker : '')
 }
 
-export function plainScriptVideoCameraFields(text: string, ranges = scriptVideoCameraRanges(text)) {
+export function plainScriptVideoCameraFields(text: string, ranges = scriptVideoCameraRanges(text), preserveAtOffsets?: ReadonlySet<number>) {
   let cursor = 0, output = ''
   for (const { start, end } of ranges) {
-    output += text.slice(cursor, start) + plainScriptVideoCameraText(text.slice(start, end))
+    output += text.slice(cursor, start) + plainScriptVideoCameraText(text.slice(start, end), preserveAtOffsets, start)
     cursor = end
   }
   return output + text.slice(cursor)
@@ -233,15 +234,17 @@ export function scriptVideoAssetScopeRanges(text: string, dialogue = false): Scr
 const movement = '(?:返回(?:到)?|回到|回|移驾(?:到|去|至)?|移步(?:到|去|至)?|前往|到达|抵达|走进|走入|进入|进|去往|去|转场(?:到|至)|转(?:到|入|至)|切(?:换)?(?:到|入|至))'
 const notVisiting = new RegExp(`(?:并未|尚未|未曾|没有|还没|没|未|避免|禁止|不(?:要|许|得|必|能|会|愿意|愿|肯|想)?)[ \\t]*(?:再|实际|真正|立即|马上)?[ \\t]*${movement}[ \\t]*$`, 'u')
 const proposedDestination = new RegExp(`(?:劝(?:说|请|其|他|她|陛下|娘娘|殿下|对方)?|建议|提议|请求|请|让|命令|吩咐|商议|商量|讨论|打算|计划|想要|想|准备|设想|考虑|拒绝|想起要)(?:其|他|她|陛下|娘娘|殿下|对方)?[ \\t]*(?:下(?:一)?(?:段|场)|之后|稍后|次日|明日)?[ \\t]*(?:先|暂且|暂时|暂|马上|立即|一同|一起)?[ \\t]*${movement}[ \\t]*$`, 'u')
-const unseenReference = /(?:(?:禁止|避免|未|没有|没|无需|不(?:要|得|许|会|再)?)[ \t]*(?:出现|展示|呈现|拍摄|拍到)|看不见|看不到|不在|镜头外的?)[ \t]*$/u
+const unseenReference = /(?:(?:禁止|避免|未|没有|没|无需|不(?:要|得|许|会|再)?)[ \t]*(?:出现|展示|呈现|拍摄|拍到)|看不见|看不到|不在|(?:镜头外|取景外|画外)的?)[ \t]*$/u
+const staysOffscreen = /^[ \t]*(?:仍|还|一直)?(?:留|站|坐)?在(?:镜头外|取景外|画外)(?=[，,、。；;！？!?\r\n]|$)/u
 const searchOrRecall = /(?:寻找|找寻|搜寻|寻觅)(?:失踪的?|遗失的?|消失的?|尚未现身的?)?[ \t]*$|(?:回想(?:起)?|回忆(?:起)?|想起|记起|提及|说起|谈到)(?:当年|那年|曾经的?|往日的?|之前的?|先前的?)?[ \t]*$/u
 const realizedTarget = /^[ \t]*(?:[，,][ \t]*)?(?:并|且|然后|随后|最终|终于|随即|后|接着)*(?:找到|找出|寻得|拿起|捡起|握住|抽出|取出)(?:了)?(?=$|[，。；;！？、]|它|并|且)/u
 
-/** Only a local grammatical cue can make a location mention nonvisual. */
+/** Only a local grammatical cue can make a mention nonvisual. */
 export function isScriptVideoNonvisualMention(text: string, start: number, end: number): boolean {
   const before = text.slice(Math.max(0, start - 90), start).split(/[\r\n，。！？、；：,.!?;:]/u).at(-1) || ''
   if (notVisiting.test(before) || proposedDestination.test(before) || unseenReference.test(before)) return true
   const after = text.slice(end, end + 32)
   if (searchOrRecall.test(before) && !realizedTarget.test(after)) return true
-  return /^[ \t]*(?:[（(](?:仅(?:提及|对白提及|台词提及)|未到达|不出镜|不入画|不拍摄)[）)]|[只仅](?:在(?:对白|台词|谈话|话)中)?(?:被)?提(?:及|到)|[，,][ \t]*(?:不入画|不出镜|没有出镜)(?=[，,、。；;]|$))/u.test(after)
+  if (staysOffscreen.test(after)) return true
+  return /^[ \t]*(?:[（(](?:仅(?:提及|对白提及|台词提及)|未到达|不出镜|不入画|不拍摄)[）)]|[只仅](?:在(?:对白|台词|谈话|话)中)?(?:被)?提(?:及|到)|[，,][ \t]*(?:不入画|不出镜|没有出镜|未入镜)(?=[，,、。；;]|$))/u.test(after)
 }

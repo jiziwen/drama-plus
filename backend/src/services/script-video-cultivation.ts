@@ -33,12 +33,28 @@ function voiceLines(text: string) {
   return voices.every(voice => voice !== undefined) ? voices : undefined
 }
 
+/** Convert the Skill's delivery notation to the internal shot dialogue format. */
+export function normalizeScriptVideoCultivationDialogue(dialogue: string): string {
+  if (!dialogue.includes('【配音指令】')) return dialogue
+  const lines = dialogue.trim().split(/\r?\n/u)
+  const sound = lines.pop()?.replace(/^声效(?=[：:])/u, '音效')
+  if (!sound || !effect.test(sound)) return dialogue
+  const speech = lines.map(line => {
+    const delivery = /^【配音指令】[：:][ \t]*(.+)$/u.exec(line.trim())?.[1]
+    if (!delivery) return line
+    if (delivery === '无台词') return delivery
+    const voice = /^([^｜]+)｜([^「]+)｜(「.+」)$/u.exec(delivery)
+    return voice ? `${voice[1].trim()}【${voice[2]}】：${voice[3]}` : line
+  }).join('\n')
+  return voiceLines(speech) !== undefined ? speech + '\n' + sound : dialogue
+}
+
 export function hasScriptVideoCultivationShots(shots: readonly Shot[]) {
   return shots.some(isCompleteScriptVideoCultivationShot)
 }
 
 export function isCompleteScriptVideoCultivationShot(shot: Shot) {
-  const sound = (shot.dialogue ?? '').trim().split(/\r?\n/u)
+  const sound = normalizeScriptVideoCultivationDialogue(shot.dialogue ?? '').trim().split(/\r?\n/u)
   return emotion.test(shot.action?.trimEnd() ?? '') && effect.test(sound.pop() ?? '') && voiceLines(sound.join('\n')) !== undefined
 }
 

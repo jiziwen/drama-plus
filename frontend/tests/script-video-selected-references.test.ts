@@ -5,12 +5,15 @@ import { runInNewContext } from 'node:vm'
 import { compileScript, parse } from '@vue/compiler-sfc'
 import * as vue from 'vue'
 import ts from 'typescript'
+import { finalPromptImageKind, type FinalPromptDelivery } from '../app/utils/scriptVideoClient'
+import * as checkMessages from '../app/utils/scriptVideoCheckMessages'
 import * as preview from '../app/utils/scriptVideoPreview'
 import * as promptVoiceView from '../app/utils/scriptVideoPromptVoiceView'
 import * as validation from '../app/utils/scriptVideoPreviewValidation'
 import * as assetBindings from '../../backend/src/services/script-video-asset-bindings'
-import { buildScriptVideoDelivery, getScriptVideoPromptVoices } from '../../backend/src/services/script-video-delivery'
-import { scriptVideoAudioReferences } from '../../backend/src/services/script-video-mentions'
+import { buildScriptVideoDelivery, getScriptVideoPromptVoices, sortScriptVideoReferenceAssets } from '../../backend/src/services/script-video-delivery'
+import * as finalPromptEdit from '../../backend/src/services/script-video-final-prompt-edit'
+import { isScriptVideoPromptUpload, scriptVideoAudioReferences } from '../../backend/src/services/script-video-mentions'
 import { getScriptVideoStylePreset, scriptVideoPromptStylePrefix, splitScriptVideoPromptStyle } from '../../backend/src/services/script-video-style'
 import { officialScriptVideoUrl } from '../../backend/src/services/script-video-versions'
 
@@ -24,14 +27,17 @@ let nextId = 0
 const modules: Record<string, unknown> = {
   vue: { ...vue, useId: () => `editor-${++nextId}`, resolveComponent: (name: string) => name, withDirectives: (node: unknown) => node,
     onMounted() {}, onBeforeUnmount() {} },
-  'lucide-vue-next': { Eye: 'Eye', Headphones: 'Headphones', Maximize2: 'Maximize2', Minimize2: 'Minimize2', Sparkles: 'Sparkles', Upload: 'Upload', X: 'X' },
+  'lucide-vue-next': { Headphones: 'Headphones', Upload: 'Upload', X: 'X' },
   './MentionTextarea.vue': { default: menu },
+  '~/utils/scriptVideoClient': { finalPromptImageKind },
+  '~/utils/scriptVideoCheckMessages': checkMessages,
   '~/utils/scriptVideoPreview': preview,
   '~/utils/scriptVideoPromptVoiceView': promptVoiceView,
   '~/utils/scriptVideoPreviewValidation': validation,
-  '../../../backend/src/services/script-video-delivery': { getScriptVideoPromptVoices },
+  '../../../backend/src/services/script-video-delivery': { getScriptVideoPromptVoices, sortScriptVideoReferenceAssets },
+  '../../../backend/src/services/script-video-final-prompt-edit': finalPromptEdit,
   '../../../backend/src/services/script-video-asset-bindings': assetBindings,
-  '../../../backend/src/services/script-video-mentions': { scriptVideoAudioReferences },
+  '../../../backend/src/services/script-video-mentions': { isScriptVideoPromptUpload, scriptVideoAudioReferences },
   '../../../backend/src/services/script-video-style': { splitScriptVideoPromptStyle },
   '../../../backend/src/services/script-video-versions': { officialScriptVideoUrl },
 }
@@ -44,23 +50,27 @@ function flatten(node: any): any[] {
 const makeAsset = (id: string, name: string): preview.PreviewAsset => ({id, name, kind:'character', image: '/static/' + id + '.png'})
 const assets = [makeAsset('guard','侍卫'), makeAsset('night','侍卫_夜行'), makeAsset('other','第三人')]
 type EditorTab = 'shots' | 'prompt' | 'revise' | 'continuity' | 'preview'
-function setup(ids: string[], { tab, openPrompt = true, completedTaskVideoUrl, assetList = assets }: {
-  tab?: EditorTab; openPrompt?: boolean; completedTaskVideoUrl?: string; assetList?: preview.PreviewAsset[]
+function setup(ids: string[], { tab, openPrompt = true, completedTaskVideoUrl, assetList = assets, episodeAssetIds, referencePanelTarget, finalPrompt, videoVoiceWarning }: {
+  tab?: EditorTab; openPrompt?: boolean; completedTaskVideoUrl?: string; assetList?: preview.PreviewAsset[]; episodeAssetIds?: string[]; referencePanelTarget?: HTMLElement
+  finalPrompt?: { delivery?: FinalPromptDelivery; error?: string }; videoVoiceWarning?: string
 } = {}) {
   const card: preview.PreviewCard = {id:'c', title:'片段', summary:'', duration:3, assetIds:ids, shots:[], prompt:'@侍卫_夜行 入场。', status:'draft', version:1, combat:false}
-  const props = vue.reactive({card, assets: assetList, tab, completedTaskVideoUrl})
+  const props = vue.reactive({card, assets: assetList, tab, completedTaskVideoUrl, episodeAssetIds, referencePanelTarget, finalPrompt, videoVoiceWarning,
+    canUploadPromptMedia: false, uploadingPromptMedia: undefined as 'image' | 'audio' | undefined})
   const tabChanges: EditorTab[] = []
-  const draw = component.default.setup(props, {expose() {}, emit(event: string, next: preview.PreviewCard | EditorTab) {
-    if (event === 'update' && typeof next !== 'string') props.card = next
+  const uploadedMedia: { file: File; kind: 'image' | 'audio' }[] = []
+  const draw = component.default.setup(props, {expose() {}, emit(event: string, next: preview.PreviewCard | EditorTab | File, kind?: 'image' | 'audio') {
+    if (event === 'update' && typeof next !== 'string' && 'id' in next) props.card = next
     if (event === 'update:tab' && typeof next === 'string') {
       tabChanges.push(next)
       if (props.tab !== undefined) props.tab = next
     }
+    if (event === 'upload-prompt-media' && next instanceof File && kind) uploadedMedia.push({ file: next, kind })
   }})
   function nodes() { return flatten(draw({}, [])) }
   function tabButtons() { return flatten(nodes().find(n => n.type === 'nav')).filter(n => n.type === 'button') }
   if (openPrompt) tabButtons().find(n => n.children === '视频提示词').props.onClick()
-  return {props, nodes, tabButtons, tabChanges, names: () => nodes().filter(n => n.type === 'button' && n.props?.['aria-label']?.startsWith('移除参考素材')).map(n => n.props['aria-label'])}
+  return {props, nodes, tabButtons, tabChanges, uploadedMedia, names: () => nodes().filter(n => n.type === 'button' && n.props?.['aria-label']?.startsWith('移除参考素材')).map(n => n.props['aria-label'])}
 }
 
 function editPrompt(textarea: any, text: string) {
@@ -89,6 +99,17 @@ test('直接打开本地旧稿时，参考素材列表排除只出现在机位�
   assert.deepEqual(editor.names(), ['移除参考素材 侍卫', '移除参考素材 茶铺喝茶看客群'])
 })
 
+test('最终稿手动引用的本集外道具会出现在右栏，移除时保留正文', () => {
+  const lamp: preview.PreviewAsset = { id: 'final-lamp', kind: 'prop', name: '新灯笼', image: '/static/final-lamp.png' }
+  const editor = setup([], { assetList: [lamp], episodeAssetIds: [] })
+  editor.props.card.prompt = '灯笼照亮前路。'
+  editor.props.card.finalPromptEdit = { text: '提起@新灯笼。继续前行。', references: [] }
+  assert.deepEqual(editor.names(), ['移除参考素材 新灯笼'])
+  editor.nodes().find(node => node.props?.['aria-label'] === '移除参考素材 新灯笼').props.onClick()
+  assert.equal(editor.props.card.finalPromptEdit?.text, '提起新灯笼。继续前行。')
+  assert.deepEqual(editor.names(), [])
+})
+
 test('待确认素材按钮悬停和键盘聚焦显示原图，只有点击提交选择', async () => {
   const wooden: preview.PreviewAsset = { id: 'wooden', kind: 'prop', name: '县衙待客木椅', image: '/static/wooden.png', originalName: '木椅' }
   const rocking: preview.PreviewAsset = { id: 'rocking', kind: 'prop', name: '客房木摇椅', image: '/static/rocking.png', originalName: '木椅' }
@@ -100,7 +121,7 @@ test('待确认素材按钮悬停和键盘聚焦显示原图，只有点击提�
     assetBindingRequirements: [{ key: 'chair', kind: 'prop', label: '木椅', candidateIds: [wooden.id, rocking.id] }],
   }
   await vue.nextTick()
-  const buttons = editor.nodes().filter(node => node.type === 'button' && node.props?.onPointerenter)
+  const buttons = editor.nodes().filter(node => node.type === 'button' && node.props?.onPointerenter && node.props.class !== 'sv-reference-view')
   const figure = () => editor.nodes().find(node => node.type === 'figure' && node.props?.class === 'sv-binding-candidate-preview')
   const image = () => flatten(figure()).find(node => node.type === 'img')
   const event = { currentTarget: { getBoundingClientRect: () => ({ left: 330, top: 225, bottom: 255 }) } }
@@ -155,8 +176,9 @@ test('没有候选的场景和未知显式引用只显示状态，仍可手工�
   const field = editor.nodes().find(node => node.type === menu)
   const display = field.props['model-value']
   assert.equal(field.props['resolve-preview-ranges'](display).filter((hit: { resolve?: boolean }) => hit.resolve).length, 0)
-  assert.ok(editor.nodes().some(node => node.type === 'p' && typeof node.children === 'string' && /缺少「客栈堂内」的场景参考图/u.test(node.children)))
-  assert.ok(editor.nodes().some(node => node.type === 'p' && typeof node.children === 'string' && /找不到素材 @未知道具/u.test(node.children)))
+  const messages = editor.nodes().find(node => node.props?.class === 'sv-check-messages')
+  assert.match(renderedText(messages), /缺少「客栈堂内」的场景参考图/u)
+  assert.match(renderedText(messages), /找不到素材 @未知道具/u)
   assert.ok(!editor.nodes().some(node => node.type === 'button' && node.children === '定位待确认素材'))
   editPrompt(field, display.replace('客栈堂内', `@${background.name}`).replace('，手持@未知道具', ''))
   assert.ok(editor.props.card.assetIds.includes(background.id))
@@ -185,9 +207,11 @@ test('候选只剩一个真实资产时，保留补齐入口而不打开冲突�
     { key: 'guard', kind: 'character', label: '侍卫', assetId: 'deleted', confirmed: true, candidateIds: ['guard', 'guard', 'deleted'] },
   ] }
   await vue.nextTick()
-  assert.ok(editor.nodes().some(node => node.type === 'h3' && node.children === '补齐本片段素材'))
-  assert.ok(editor.nodes().some(node => node.type === 'button' && node.children === '补齐素材'))
-  assert.ok(!editor.nodes().some(node => node.type === 'button' && node.props?.onPointerenter))
+  const checks = editor.nodes().find(node => node.props?.class === 'sv-segment-checks')
+  assert.match(renderedText(checks), /补齐本片段素材/u)
+  assert.ok(editor.nodes().some(node => node.type === 'button' && node.children === '查看本段问题'))
+  assert.ok(editor.nodes().some(node => node.props?.role === 'status' && /补齐本片段需要的参考素材/u.test(node.children)))
+  assert.ok(!editor.nodes().some(node => node.type === 'button' && node.props?.onPointerenter && node.props.class !== 'sv-reference-view'))
   const details = editor.nodes().find(node => node.type === 'details' && node.props?.class === 'sv-asset-binding-other')
   assert.equal(details?.props.open, false)
   const chooser = flatten(details).find(node => node.type === 'BaseSelect')
@@ -196,9 +220,166 @@ test('候选只剩一个真实资产时，保留补齐入口而不打开冲突�
   assert.equal(editor.props.card.assetBindingRequirements?.[0].assetId, 'guard')
 })
 
-test('参考素材列表保留已绑定素材的选择顺序', () => {
+test('同类参考素材没有出镜先后时保留已绑定素材的选择顺序', () => {
   const editor = setup(['night','guard'])
+  editor.props.card.prompt = '镜头 01（0–3秒）\n画面与动作：风掠过空地。'
   assert.deepEqual(editor.names(), ['移除参考素材 侍卫_夜行', '移除参考素材 侍卫'])
+})
+
+test('本段参考素材和最终图片编号先按类别、再按各类的出场顺序排列', () => {
+  const assetList: preview.PreviewAsset[] = [
+    { ...makeAsset('late-prop', '印章'), kind: 'prop' },
+    { ...makeAsset('late-scene', '客栈'), kind: 'scene' },
+    makeAsset('late-role', '掌柜'),
+    { ...makeAsset('creature', '黄狗'), kind: 'creature' },
+    { ...makeAsset('early-prop', '油灯'), kind: 'prop' },
+    makeAsset('early-role', '店小二'),
+    { ...makeAsset('early-scene', '山道'), kind: 'scene' },
+  ]
+  const ids = assetList.map(asset => asset.id)
+  const editor = setup(ids, { assetList })
+  const firstAction = '@店小二 在 @山道 拿着 @油灯 ，@黄狗 跟在身边。'
+  const secondAction = '@掌柜 在 @客栈 拿起 @印章 。'
+  Object.assign(editor.props.card, {
+    duration: 6,
+    manualAssetIds: ids,
+    prompt: `人物：@掌柜 、@店小二 。\n镜头 01（0–3秒）\n画面与动作：${firstAction}\n镜头 02（3–6秒）\n画面与动作：${secondAction}`,
+    shots: [
+      { id: '1', duration: 3, camera: '固定', action: firstAction, dialogue: '', visualAssetIds: ['early-role', 'early-scene', 'early-prop', 'creature'] },
+      { id: '2', duration: 3, camera: '固定', action: secondAction, dialogue: '', visualAssetIds: ['late-role', 'late-scene', 'late-prop'] },
+    ],
+  })
+  const expected = ['山道', '客栈', '店小二', '掌柜', '黄狗', '油灯', '印章']
+  assert.deepEqual(editor.names(), expected.map(name => `移除参考素材 ${name}`))
+  const result = buildScriptVideoDelivery(editor.props.card, assetList)
+  assert.deepEqual(result.images.map(asset => asset.name), expected)
+  assert.match(result.prompt, /@图片3店小二.*@图片1山道.*@图片6油灯.*@图片5黄狗/u)
+  assert.match(result.prompt, /@图片4掌柜.*@图片2客栈.*@图片7印章/u)
+  assert.deepEqual(editor.props.card.assetIds, ids)
+})
+
+test('编辑最终提示词时按资产引用身份为图片编号分类，音频保留独立类型', () => {
+  const scene = { ...makeAsset('road', '山道'), kind: 'scene' } as const
+  const actor = makeAsset('actor', '过路人')
+  const creature = { ...makeAsset('dog', '黄狗'), kind: 'creature' } as const
+  const prop = { ...makeAsset('lamp', '油灯'), kind: 'prop', image: 'static/lamp.png' } as const
+  const assetList = [scene, actor, creature, prop]
+  const prompt = '@图片1 山道、@图片2 过路人、@图片3 黄狗、@图片4 油灯、@音频5 脚步声。'
+  const editor = setup(assetList.map(asset => asset.id), { assetList, finalPrompt: { delivery: {
+    source: 'preview', prompt, missingVoices: [],
+    images: assetList.map((asset, index) => ({
+      index: index + 1, tag: `@图片${index + 1}`, name: asset.name,
+      ...(asset.id === 'lamp' ? { url: '/static/lamp.png' } : { key: `image:${asset.id}`, url: '' }),
+    })),
+    audios: [{ index: 5, tag: '@音频5', key: 'audio:steps', name: '脚步声', url: '/static/steps.wav' }],
+  } } })
+  const textarea = editor.nodes().find(node => node.type === menu)
+  const ranges = textarea.props['resolve-preview-ranges'](prompt) as Array<{ id: string }>
+  const options = textarea.props.options as Array<{ id: string; kind: string }>
+  assert.deepEqual(Array.from(ranges, ({ id }) => options.find(option => option.id === id)?.kind),
+    ['scene', 'character', 'creature', 'prop', 'audio'])
+})
+
+test('最终提示词保留附件编号和首帧顺序，生成提示去重且默认折叠', () => {
+  const filename = 'ScriptVideoFinalPrompt.vue'
+  const source = readFileSync(new URL('../app/components/' + filename, import.meta.url), 'utf8')
+  const script = compileScript(parse(source, { filename }).descriptor, { id: 'final-prompt', inlineTemplate: true })
+  const { outputText } = ts.transpileModule(script.content, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } })
+  const component: any = {}
+  const finalPromptModules: Record<string, unknown> = {
+    vue: modules.vue,
+    'lucide-vue-next': { Headphones: 'Headphones', Image: 'Image' },
+    '~/utils/scriptVideoClient': { finalPromptImageKind },
+    '~/composables/useMedia': { thumbOf: (url: string) => url },
+    '~/composables/useScriptVideoAudioPreview': { useScriptVideoAudioPreview: () => ({ stopAudioPreview() {} }) },
+  }
+  runInNewContext(outputText, { exports: component, clearTimeout, require: (id: string) => finalPromptModules[id] })
+  const images = [
+    { index: 1, name: '山道', url: '/road.png', key: 'image:road' },
+    { index: 2, name: '油灯', url: '/lamp.png' },
+    { index: 3, name: '风格参考', url: '/style.png', category: 'style' },
+  ] as const
+  const props = vue.reactive({
+    prompt: '@图片1山道，@图片2油灯，@图片3风格参考，@音频4脚步。',
+    workspace: false,
+    notices: [] as string[],
+    styleSection: undefined as { name: string; text: string; bodyStart: number } | undefined,
+    images: [...images],
+    assets: [
+      { id: 'road', name: '山道', kind: 'scene', image: '/road.png' },
+      { id: 'lamp', name: '油灯', kind: 'prop', image: 'lamp.png' },
+      { id: 'same-path', name: '风格参考', kind: 'scene', image: '/style.png' },
+    ],
+    firstFrame: { name: '上一段尾帧', url: '/frame.png' },
+    audios: [{ index: 4, name: '脚步', url: '/steps.wav', tag: '@音频4' }],
+  })
+  const draw = component.default.setup(props, { expose() {} })
+  function nodes() { return flatten(draw({}, [])) }
+  function galleryReferences() {
+    return nodes().filter(node => node.props?.['data-reference']).map(node => [node.props['data-reference'], node.props['aria-label']])
+  }
+  assert.deepEqual(galleryReferences(), [
+    ['image-1', '@图片1 山道'], ['image-2', '@图片2 油灯'], ['first-frame', '首帧 上一段尾帧'],
+    ['image-3', '@图片3 风格参考'], ['audio-4', '@音频4 脚步'],
+  ])
+  assert.deepEqual(nodes().filter(node => node.props?.class === 'sv-prompt-mention').map(node => node.props['aria-label']),
+    ['@图片1 山道', '@图片2 油灯', '@图片3 风格参考', '@音频4 脚步'])
+  assert.deepEqual(nodes().filter(node => node.props?.class === 'sv-prompt-mention')
+    .map(node => node.props['data-reference-asset-kind']), ['scene', 'prop', undefined, undefined])
+  assert.deepEqual(nodes().filter(node => node.props?.['data-reference'])
+    .map(node => node.props['data-reference-asset-kind']), ['scene', 'prop', undefined, undefined, undefined])
+  props.images = images.filter(image => !('category' in image))
+  assert.deepEqual(galleryReferences().map(([id]) => id), ['image-1', 'image-2', 'first-frame', 'audio-4'])
+
+  function textOf(node: any): string {
+    if (typeof node === 'string') return node
+    if (typeof node?.children === 'string') return node.children
+    return Array.isArray(node?.children) ? node.children.map(textOf).join('') : ''
+  }
+  const renderedPrompt = () => textOf(nodes().find(node => node.props?.class === 'sv-prompt-text'))
+  const prefix = '【风格】\n柔和自然光。\n\n'
+  const body = '以@图片1作为山道参考。\n音效：[steps.wav]。'
+  props.prompt = prefix + body
+  props.styleSection = { name: '自然风格', text: prefix, bodyStart: prefix.length }
+  props.audios[0].tag = '[steps.wav]'
+
+  assert.ok(nodes().some(node => node.type === 'ScriptVideoPromptStyle'))
+  assert.equal(renderedPrompt(), body.replace('[steps.wav]', '@音频4'))
+  props.workspace = true
+  assert.ok(!nodes().some(node => node.type === 'ScriptVideoPromptStyle'))
+  assert.equal(renderedPrompt(), props.prompt)
+  assert.ok(nodes().some(node => node.props?.class === 'sv-prompt-mention' && node.children === '[steps.wav]'))
+  assert.deepEqual(galleryReferences().at(-1), ['audio-4', '[steps.wav] 脚步'])
+  nodes().find(node => node.props?.['data-reference'] === 'audio-4').props.onClick({})
+  assert.equal(nodes().find(node => node.type === 'audio').props.src, '/steps.wav')
+
+  const noticePanel = () => nodes().find(node => node.props?.class === 'sv-generation-notices')
+  assert.equal(noticePanel(), undefined)
+  props.notices = ['缺少参考图。', '  缺少参考图。 ', '', '尾帧正在准备。']
+  const panel = noticePanel()
+  assert.equal(panel.type, 'details')
+  assert.equal(panel.props.open, undefined)
+  assert.equal(flatten(panel).find(node => node.type === 'summary').children, '生成提示（2 项）')
+  assert.deepEqual(flatten(panel).filter(node => node.type === 'li').map(node => node.children), ['缺少参考图。', '尾帧正在准备。'])
+  const displayed = nodes()
+  const panelIndex = displayed.findIndex(node => node.props?.class === 'sv-generation-notices')
+  assert.ok(panelIndex < displayed.findIndex(node => node.props?.class === 'sv-prompt-media'))
+  assert.ok(panelIndex < displayed.findIndex(node => node.props?.class === 'sv-prompt-text'))
+})
+
+test('右栏参考在切换编辑标签后仍可展开本段全部素材', () => {
+  const assetList = [...assets, ...Array.from({ length: 6 }, (_, index) => makeAsset(`extra-${index}`, `额外素材${index}`))]
+  const referencePanelTarget = vue.markRaw({}) as HTMLElement
+  const editor = setup(assetList.map(asset => asset.id), { assetList, referencePanelTarget })
+  const referencePanel = () => editor.nodes().find(node => node.type === vue.Teleport && node.props?.to === referencePanelTarget)
+
+  assert.equal(referencePanel().props.disabled, false)
+  assert.equal(editor.names().length, 8)
+  editor.tabButtons().find(node => node.children === '连续性').props.onClick()
+  assert.equal(referencePanel().props.disabled, false)
+  assert.equal(editor.names().length, 8)
+  editor.nodes().find(node => node.type === 'button' && node.children === '展开全部 9 项素材').props.onClick()
+  assert.equal(editor.names().length, 9)
 })
 
 test('点参考图打开预览，只有独立的移除按钮改变素材绑定', async () => {
@@ -213,6 +394,45 @@ test('点参考图打开预览，只有独立的移除按钮改变素材绑定',
 
   editor.nodes().find(node => node.props?.['aria-label'] === '移除参考素材 侍卫_夜行').props.onClick()
   assert.deepEqual(Array.from(editor.props.card.assetIds), ['guard'])
+})
+
+test('本段参考图可悬停或键盘预览，切段和打开大图时关闭浮层', async () => {
+  const missing = { ...assets[0]!, image: '' }
+  const picture = assets[1]!
+  const audio: preview.PreviewAsset = { id: 'rain', name: '雨声', kind: 'audio', image: '/static/cover.png',
+    voiceAudio: { url: '/static/rain.wav', name: '雨声.wav' } }
+  const editor = setup([missing.id, picture.id, audio.id], { assetList: [missing, picture, audio] })
+  editor.props.card.prompt += '\n音效：@雨声'
+  const assetButton = (label: string) => editor.nodes().find(node => node.props?.['aria-label'] === label)
+  const reference = assetButton('查看参考图 侍卫_夜行')
+  const figure = () => editor.nodes().find(node => node.props?.class === 'sv-binding-candidate-preview')
+  const image = () => flatten(figure()).find(node => node.type === 'img')
+  const currentTarget = { getBoundingClientRect: () => ({ left: 330, top: 225, bottom: 255 }), matches: () => true }
+
+  assetButton('查看参考图 侍卫').props.onPointerenter({ currentTarget, pointerType: 'mouse' })
+  assetButton('试听音频 雨声').props.onPointerenter({ currentTarget, pointerType: 'mouse' })
+  reference.props.onPointerenter({ currentTarget, pointerType: 'touch' })
+  reference.props.onFocus({ type: 'focus', currentTarget: { ...currentTarget, matches: () => false } })
+  assert.equal(figure(), undefined)
+
+  reference.props.onPointerenter({ currentTarget, pointerType: 'mouse' })
+  assert.equal(image().props.src, picture.image)
+  reference.props.onPointerleave()
+  assert.equal(figure(), undefined)
+  reference.props.onFocus({ type: 'focus', currentTarget })
+  assert.equal(image().props.src, picture.image)
+  reference.props.onBlur()
+  assert.equal(figure(), undefined)
+
+  reference.props.onFocus({ type: 'focus', currentTarget })
+  editor.props.card = { ...editor.props.card, id: 'another-segment' }
+  await vue.nextTick()
+  assert.equal(figure(), undefined)
+
+  reference.props.onPointerenter({ currentTarget, pointerType: 'mouse' })
+  await reference.props.onClick()
+  assert.equal(figure(), undefined)
+  assert.equal(flatten(editor.nodes().find(node => node.type === 'dialog')).find(node => node.type === 'img').props.src, picture.image)
 })
 
 test('编辑正式镜头后配图随画面更新，保留候选和未修改的发声角色', () => {
@@ -405,6 +625,56 @@ test('空片段可通过全项目 @ 菜单新增素材，移除后不影响同�
   assert.equal(editor.props.card.prompt, '@第三人 离开。@侍卫_夜行 与 侍卫 留下。')
 })
 
+test('正式分镜只显示本段参考，手写的新 @ 可以加入本集外素材', async () => {
+  const editor = setup(['guard', 'other'], { episodeAssetIds: ['guard', 'night'] })
+  const card = editor.props.card
+  card.prompt = '镜头 01（0–3秒）\n画面与动作：@侍卫 守门。'
+  card.shots = [{ id: 'shot', duration: 3, camera: '', action: '@侍卫 守门。', dialogue: '', visualAssetIds: ['guard'] }]
+  card.assetPlan = { cardId: card.id, assetIds: ['guard'], imageAssetIds: ['guard'], openingAssetIds: [],
+    speakerAssetIds: [], audioAssetIds: [], issues: [],
+    shots: [{ shotId: 'shot', visualAssetIds: ['guard'], speakerAssetIds: [], audioAssetIds: [], bindings: [] }],
+  }
+  const textarea = () => editor.nodes().find(node => node.type === menu)
+  const outside = textarea().props.options.find((option: { value: string }) => option.value === '第三人')
+  assert.equal(outside?.menuGroup, '本集外素材')
+  assert.deepEqual(editor.names(), ['移除参考素材 侍卫'])
+
+  const text = card.prompt + '第三人从门外经过。'
+  await editPrompt(textarea(), text)
+  assert.deepEqual(editor.names(), ['移除参考素材 侍卫'])
+  assert.doesNotMatch(editor.props.card.prompt, /@第三人/u)
+
+  const camera = '镜头 01（0–3秒）\n景别／机位／运动：绕过@第三人取景。\n画面与动作：@侍卫 守门。'
+  await editPrompt(textarea(), camera)
+  assert.deepEqual(editor.names(), ['移除参考素材 侍卫'])
+
+  const manual = '镜头 01（0–3秒）\n画面与动作：@侍卫 跟 @第三人 一起守门。'
+  await editPrompt(textarea(), manual)
+  assert.ok(editor.names().includes('移除参考素材 第三人'))
+  assert.equal(editor.props.card.manualReferenceAssetIds, undefined, '手写引用的持久化记录由服务端更新')
+  const view = textarea()
+  const hit = view.props['resolve-preview-ranges'](view.props['model-value']).find((item: { id: string }) => item.id === 'other')
+  assert.equal(view.props['model-value'].slice(hit.start, hit.end), '@第三人')
+
+  await editPrompt(textarea(), manual.replace('@第三人', '第三人'))
+  assert.deepEqual(editor.names(), ['移除参考素材 侍卫'])
+})
+
+test('给旧提示词补标点时，已有的集外自动标注不会被当成本次手写选择', () => {
+  const card = setup(['guard']).props.card
+  card.prompt = '画面与动作：@侍卫 和 @第三人 停下。'
+  const result = validation.inspectPreviewPromptEdit(card, card.prompt.replace('停下。', '停下！'), assets, { episodeAssetIds: ['guard'] })
+  assert.deepEqual(result.pendingReferenceIds, [])
+  assert.ok(!result.mentions.some(hit => hit.id === 'other'))
+})
+
+function renderedText(node: any): string {
+  if (typeof node === 'string') return node
+  if (node?.type === vue.Comment) return ''
+  if (Array.isArray(node?.children)) return node.children.map(renderedText).join('')
+  return typeof node?.children === 'string' ? node.children : ''
+}
+
 test('生成按钮说明资产、时长和提示词阻塞原因，切换标签也可见', () => {
   const editor = setup(['night'])
   const card = editor.props.card
@@ -417,10 +687,14 @@ test('生成按钮说明资产、时长和提示词阻塞原因，切换标签�
     const footer = nodes.find(n => n.type === 'footer')
     const reason = flatten(footer).find(n => n.props?.role === 'status')
     const action = flatten(footer).find(n => n.type === 'button' && n.props?.class === 'sv-button sv-primary')
-    const message = flatten(reason).filter(n => n.type === 'p').map(n => n.children).join('\n')
+    const details = nodes.find(n => n.type === 'details' && n.props?.class === 'sv-segment-checks')
+    const message = renderedText(details)
     assert.match(message, /找不到素材 @没有登记的资产/)
     assert.match(message, /超过单段 30 秒上限/)
     assert.match(message, /视频提示词待同步/)
+    assert.equal(reason.props.class, 'sr-only')
+    assert.match(reason.children, /超过单段 30 秒上限/)
+    assert.equal(flatten(footer).find(n => n.type === 'button' && n.children === '查看本段问题').props['aria-controls'], details.props.id)
     assert.equal(action.props.disabled, true)
     assert.equal(action.props['aria-describedby'], reason.props.id)
     assert.equal(nodes.filter(n => n.props?.id === reason.props.id).length, 1)
@@ -432,6 +706,62 @@ test('生成按钮说明资产、时长和提示词阻塞原因，切换标签�
   const nodes = editor.nodes()
   assert.equal(nodes.find(n => n.type === 'button' && n.props?.class === 'sv-button sv-primary').props.disabled, false)
   assert.ok(!nodes.some(n => n.props?.id === 'editor-validation'))
+})
+
+test('本段检查把同一缺图合为一项并标注两镜，保留逐镜候选和重试入口', async () => {
+  const scene: preview.PreviewAsset = { id: 'scene', name: '庭院', kind: 'scene', image: '' }
+  const missing = '请补齐「庭院」对应的素材。'
+  const ambiguous = '请选择「侍卫」的具体版本。'
+  const editor = setup(['scene', 'guard'], {
+    assetList: [scene, ...assets],
+    videoVoiceWarning: '缺少角色参考音频：侍卫。请上传角色声音。',
+    finalPrompt: {
+      error: '参考素材准备失败',
+      delivery: { source: 'preview', prompt: '侍卫入场。', images: [], audios: [], missingVoices: ['侍卫'],
+        pending: '等待上一段尾帧。', warnings: [missing, ambiguous, '找不到分镜绑定的资产或图片：庭院'] },
+    },
+  })
+  const card = editor.props.card
+  card.shots = ['first', 'second'].map(id => ({ id, duration: 3, camera: '', action: '', dialogue: '' }))
+  card.assetPlan = {
+    cardId: card.id, assetIds: ['scene', 'guard'], imageAssetIds: ['scene', 'guard'],
+    openingAssetIds: [], speakerAssetIds: [], audioAssetIds: [],
+    shots: card.shots.map(({ id }) => ({ shotId: id, sceneId: '1-01', visualAssetIds: ['scene'], speakerAssetIds: [], audioAssetIds: [], bindings: [] })),
+    issues: [
+      ...card.shots.map(({ id }) => ({ code: 'ASSET_PLAN_MISSING' as const, usage: 'visual' as const, shotId: id, name: '庭院',
+        candidateIds: ['scene'], message: missing, evidence: [] })),
+      { code: 'ASSET_PLAN_AMBIGUOUS', usage: 'visual', shotId: 'second', name: '侍卫',
+        candidateIds: ['guard', 'night'], message: ambiguous, evidence: [] },
+    ],
+  }
+  const nodes = editor.nodes()
+  const checks = nodes.find(n => n.props?.class === 'sv-segment-checks')
+  const checksText = renderedText(checks)
+  assert.equal(checks.props.open, undefined)
+  assert.equal(checksText.match(/「庭院」缺少参考图/g)?.length, 1)
+  assert.match(checksText, /「庭院」缺少参考图。[^第]*第 1、2 镜/u)
+  assert.equal(checksText.match(/缺少角色参考音频/g)?.length, 1)
+  assert.match(checksText, /等待上一段尾帧/u)
+  assert.match(checksText, /参考素材准备失败/u)
+  assert.match(checksText, /重新加载/u)
+  const byShot = flatten(checks).find(n => n.props?.class === 'sv-shot-materials')
+  assert.match(renderedText(byShot), /第 1 镜.*第 2 镜/u)
+  assert.doesNotMatch(renderedText(byShot), /缺少参考图|缺少图片|请补齐/u)
+  assert.equal(checksText.match(/请选择「侍卫」的具体版本/g)?.length, 1)
+  const candidates = flatten(byShot).find(n => n.props?.role === 'group')
+  assert.deepEqual(flatten(candidates).filter(n => n.type === 'button').map(renderedText), ['侍卫', '侍卫_夜行'])
+  const primary = nodes.find(n => n.type === 'button' && n.props?.class === 'sv-button sv-primary')
+  assert.equal(primary.props.disabled, true)
+  const navigation: string[] = []
+  const panel = { open: false, querySelector: () => ({ focus: () => navigation.push('focus'), scrollIntoView: () => navigation.push('scroll') }) }
+  checks.ref.r.value = panel
+  const footerJump = nodes.find(n => n.type === 'button' && n.children === '查看本段问题')
+  await footerJump.props.onClick()
+  assert.equal(panel.open, true)
+  assert.deepEqual(navigation, ['focus', 'scroll'])
+  panel.open = false
+  await nodes.find(n => n.props?.class?.includes?.('sv-reference-jump')).props.onClick()
+  assert.equal(panel.open, true)
 })
 
 test('编辑器只绑定当前镜头和说话者，保留正文引用的缩略图位置', async () => {
@@ -922,20 +1252,53 @@ test('无外部状态时默认打开视频提示词，并保留本地切换', ()
   assert.deepEqual(editor.tabChanges, ['shots'])
 })
 
-test('外部恢复的编辑标签生效，AI 调整等编辑器内操作继续更新标签', () => {
+test('AI 调整通过原有页签打开，保留外部恢复和返回提示词', () => {
   const editor = setup([], { tab: 'continuity', openPrompt: false })
   assert.equal(editor.tabButtons().find(n => n.props['aria-pressed']).children, '连续性')
   assert.deepEqual(editor.tabChanges, [])
   editor.props.tab = 'prompt'
   assert.ok(editor.nodes().some(n => n.type === menu))
   const actions = editor.nodes().find(n => n.props?.class === 'sv-prompt-actions')
-  const revise = flatten(actions).find(n => n.type === 'button' && Array.isArray(n.children) &&
-    n.children.some((child: { children?: string }) => child.children?.includes('让 AI 调整')))
+  assert.doesNotMatch(renderedText(actions), /让 AI 调整|放大编辑|上传图片|上传音频/u)
+  const revise = editor.tabButtons().find(n => n.children === 'AI 调整')
   revise.props.onClick()
   assert.equal(editor.props.tab, 'revise')
   editor.nodes().find(n => n.type === 'ScriptVideoPreviewRevision').props.onClose()
   assert.equal(editor.props.tab, 'prompt')
   assert.deepEqual(editor.tabChanges, ['revise', 'prompt'])
+})
+
+test('本段参考素材为空时也能从右栏上传图片和音频，并保留原上传事件', () => {
+  const editor = setup([], { assetList: [], tab: 'shots', openPrompt: false })
+  const uploadGroup = () => editor.nodes().find(n => n.props?.class === 'sv-reference-uploads')
+  const panel = editor.nodes().find(n => n.props?.['aria-label'] === '本段参考' && n.type === 'section')
+  const panelNodes = flatten(panel)
+  const emptyIndex = panelNodes.findIndex(n => n.props?.class === 'sv-empty')
+  assert.ok(emptyIndex >= 0)
+  assert.ok(panelNodes.findIndex(n => n.props?.class === 'sv-reference-uploads') > emptyIndex)
+  assert.doesNotMatch(renderedText(panel), /管理/u)
+  const buttons = () => flatten(uploadGroup()).filter(n => n.type === 'button')
+  assert.deepEqual(buttons().map(n => n.props.disabled), [true, true])
+  editor.props.canUploadPromptMedia = true
+  assert.deepEqual(buttons().map(renderedText), ['上传图片', '上传音频'])
+  assert.deepEqual(buttons().map(n => n.props.disabled), [false, false])
+  const inputs = flatten(uploadGroup()).filter(n => n.type === 'input' && n.props?.type === 'file')
+  const image = new File(['image'], '参考图.png', { type: 'image/png' })
+  const audio = new File(['audio'], '参考声.wav', { type: 'audio/wav' })
+  const clicks: string[] = []
+  inputs[0].ref.r.value = { click: () => clicks.push('image') }
+  inputs[1].ref.r.value = { click: () => clicks.push('audio') }
+  for (const button of buttons()) button.props.onClick()
+  assert.deepEqual(clicks, ['image', 'audio'])
+  for (const [index, file] of [image, audio].entries()) {
+    const target = { files: [file], value: file.name }
+    inputs[index].props.onChange({ target })
+    assert.equal(target.value, '')
+  }
+  assert.deepEqual(editor.uploadedMedia, [{ file: image, kind: 'image' }, { file: audio, kind: 'audio' }])
+  editor.props.uploadingPromptMedia = 'audio'
+  assert.deepEqual(buttons().map(n => n.props.disabled), [true, true])
+  assert.equal(renderedText(buttons()[1]), '上传中…')
 })
 
 test('预览标签待成片可用后恢复，等待期间打开视频提示词并保留原选择', () => {

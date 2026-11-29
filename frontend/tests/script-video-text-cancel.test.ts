@@ -42,6 +42,7 @@ function setup(options: {
   }
   const api = runInNewContext(outputText + '\n;({beginTextRun, finishTextRun, submitTextRun, cancelTextGeneration, restoreEpisodeAIJobs})', {
     alive: true, reactive, textRuns, currentTextRun, AbortController, AbortSignal, DOMException,
+    storyboardMode: ref('cultivation'),
     requestController: new AbortController(),
     aiErrors: ref({}), aiProgress: ref({}), episodeReviews: ref({}), restoredRevisions: ref({}),
     toast: { info: (message: string) => notices.push(message), error: (message: string) => errors.push(message) },

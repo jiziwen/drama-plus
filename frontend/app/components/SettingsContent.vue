@@ -969,8 +969,9 @@ const providerSelectOptions = computed(() => {
   const available = providers.filter(provider => provider !== 'comfyui' || cfgForm.service_type !== 'text')
     .map(provider => ({ label: provider === 'comfyui' ? 'ComfyUI' : provider, value: provider }))
   if (['text', 'image', 'video'].includes(cfgForm.service_type)) available.push({ label: '302.AI', value: '302ai' })
+  if (['text', 'video'].includes(cfgForm.service_type)) available.push({ label: 'AICost', value: 'aicost' })
   if (cfgForm.service_type === 'image') available.push({ label: '火灵灵 · Midjourney', value: 'midjourney' })
-  if (cfgForm.service_type === 'video') available.push({ label: 'AICost', value: 'aicost' }, { label: '即梦积分', value: 'jimeng' }, { label: 'LibTV', value: 'libtv' })
+  if (cfgForm.service_type === 'video') available.push({ label: '即梦积分', value: 'jimeng' }, { label: 'LibTV', value: 'libtv' })
   return available
 })
 const serviceMeta = computed(() => ({
@@ -983,6 +984,7 @@ const providerPresets = {
     gemini: { label: 'Gemini 官方', baseUrl: 'https://generativelanguage.googleapis.com', models: ['gemini-3.8-flash', 'gemini-3.1-pro-preview', 'gemini-3-flash-preview'] },
     openai: { label: 'OpenAI 官方', baseUrl: 'https://api.openai.com', models: ['deepseek-v4-pro', 'gpt-5.6-terra'] },
     '302ai': { label: '302.AI', baseUrl: 'https://api.302ai.com/v1', models: ['gpt-4o-mini'] },
+    aicost: { label: 'AICost', baseUrl: 'https://www.aicost.me', models: [] },
   },
   image: {
     comfyui: { label: 'ComfyUI · Work-Fisher', baseUrl: 'http://127.0.0.1:8188', models: ['wf-image', 'wf-z-image', 'wf-z-scene', 'wf-qwen-image'] },

@@ -38,11 +38,13 @@ test('开启后允许模型为没有参考音频的 OS 生成音色，上传音�
   const enabled = assets.map(asset =>
     ['court', 'daily', 'silence'].includes(asset.id) ? { ...asset, voiceMode: 'model' as const } : asset)
   assert.deepEqual(getScriptVideoMissingVoices(card, enabled, options), [])
-  const delivery = buildScriptVideoDelivery(card, enabled, { ...options, model: 'seedance2.5-ae-480p', provider: 'aicost' })
-  assert.deepEqual(delivery.missingVoices, [])
-  assert.deepEqual(delivery.voices.flatMap(voice => voice.roles.map(role => role.id)), ['daily'])
-  assert.match(delivery.prompt, /阿宁_礼服由模型生成音色/u)
-  assert.doesNotMatch(delivery.prompt, /(?:阿宁_常服|小禾|阿川)由模型生成音色/u)
+  for (const promptMode of ['inline', 'reference-guide'] as const) {
+    const delivery = buildScriptVideoDelivery(card, enabled, { ...options, model: 'seedance2.5-ae-480p', provider: 'aicost', promptMode })
+    assert.deepEqual(delivery.missingVoices, [])
+    assert.deepEqual(delivery.voices.flatMap(voice => voice.roles.map(role => role.id)), ['daily'])
+    assert.match(delivery.prompt, /阿川还没动。/u)
+    assert.doesNotMatch(delivery.prompt, /由模型生成音色/u)
+  }
 })
 
 test('一句齐声对白按各个已绑定角色的配音设置处理', () => {
@@ -59,8 +61,7 @@ test('一句齐声对白按各个已绑定角色的配音设置处理', () => {
   assert.deepEqual(getScriptVideoMissingVoices(card, voices, jimeng), [])
   const delivery = buildScriptVideoDelivery(card, voices, jimeng)
   assert.deepEqual(delivery.voices, [])
-  assert.match(delivery.prompt, /@图片1七天_素材\/角色\/残障乞讨孩童\/群体由模型生成音色/u)
-  assert.match(delivery.prompt, /@图片2断腿小乞丐由模型生成音色/u)
+  assert.doesNotMatch(delivery.prompt, /由模型生成音色/u)
   assert.match(delivery.prompt, /@图片1七天_素材\/角色\/残障乞讨孩童\/群体 、@图片2断腿小乞丐 （稚嫩齐喊）：“天，上天的天！”/u)
   const seedance = buildScriptVideoDelivery(card, voices, { provider: 'volcengine', model: 'doubao-seedance-2-5-260628' })
   assert.match(seedance.prompt, /@图片1七天_素材\/角色\/残障乞讨孩童\/群体 、@图片2断腿小乞丐 （稚嫩齐喊）：\{天，上天的天！\}/u)

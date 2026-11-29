@@ -163,6 +163,19 @@ p { line-height: 1.7; }
 .tag-info { background: var(--info-bg); color: var(--tag-info-text); }
 .tag-warning { background: var(--warning-bg); color: var(--tag-warning-text); }
 
+[data-reference-asset-kind='scene'] {
+  --mention-color: var(--success);
+  --mention-background: var(--success-bg);
+}
+[data-reference-asset-kind='prop'] {
+  --mention-color: var(--warning);
+  --mention-background: var(--warning-bg);
+}
+[data-reference-asset-kind='creature'] {
+  --mention-color: var(--tag-info-text);
+  --mention-background: var(--info-bg);
+}
+
 .card {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);

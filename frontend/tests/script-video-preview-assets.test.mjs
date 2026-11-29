@@ -1,23 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { deflateRawSync } from 'node:zlib'
 import { importPreviewAssets, resolvePreviewAssetNames } from '../app/utils/scriptVideoPreviewAssets.ts'
-
-const table = Array.from({ length: 256 }, (_, n) => { for (let i = 0; i < 8; i++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0 })
-function crc32(bytes) { let crc = 0xffffffff; for (const byte of bytes) crc = table[(crc ^ byte) & 255] ^ (crc >>> 8); return (crc ^ 0xffffffff) >>> 0 }
-function makeZip(entries) {
-  const local = [], central = []
-  let offset = 0
-  for (const { name, data, method = 8, badCrc = false } of entries) {
-    const encoded = Buffer.from(name), raw = Buffer.from(data), compressed = method ? deflateRawSync(raw) : raw
-    const crc = badCrc ? 0 : crc32(raw)
-    const l = Buffer.alloc(30); l.writeUInt32LE(0x04034b50, 0); l.writeUInt16LE(20, 4); l.writeUInt16LE(0x800, 6); l.writeUInt16LE(method, 8); l.writeUInt32LE(crc, 14); l.writeUInt32LE(compressed.length, 18); l.writeUInt32LE(raw.length, 22); l.writeUInt16LE(encoded.length, 26)
-    const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt16LE(0x800, 8); c.writeUInt16LE(method, 10); c.writeUInt32LE(crc, 16); c.writeUInt32LE(compressed.length, 20); c.writeUInt32LE(raw.length, 24); c.writeUInt16LE(encoded.length, 28); c.writeUInt32LE(offset, 42)
-    local.push(l, encoded, compressed); central.push(c, encoded); offset += l.length + encoded.length + compressed.length
-  }
-  const dir = Buffer.concat(central), end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10); end.writeUInt32LE(dir.length, 12); end.writeUInt32LE(offset, 16)
-  return new File([...local, dir, end], '素材.zip', { type: 'application/zip' })
-}
+import { makeZip } from './fixtures/zip.mjs'
 function file(path, bytes = 'image') { const f = new File([bytes], path.split('/').pop()); Object.defineProperty(f, 'webkitRelativePath', { value: path }); return f }
 
 test('directory and loose files retain Chinese paths, variants, and categories', async () => {
@@ -41,6 +25,15 @@ test('reads real ZIP deflate and stored entries and reports unsafe or corrupt en
   assert.equal(result.errors.length, 2)
   assert.match(result.errors.join('\n'), /路径无效/)
   assert.match(result.errors.join('\n'), /校验失败/)
+})
+
+test('素材 ZIP 的目录损坏时报告该文件，其他选中的图片仍可导入', async () => {
+  const archive = makeZip([{ name: '松院/角色/小禾.png', data: 'image' }])
+  const truncated = new File([archive.slice(0, -5)], '坏素材.zip')
+  const result = await importPreviewAssets([truncated, file('松院/背景/庭院.png')])
+  assert.match(result.errors.join('\n'), /坏素材\.zip.*(?:目录不存在|损坏)/)
+  assert.deepEqual(result.assets.map(asset => asset.sourcePath), ['松院/背景/庭院.png'])
+  result.assets.forEach(asset => URL.revokeObjectURL(asset.image))
 })
 
 test('collision names retain variant and distinguish same path and existing names', async () => {

@@ -1,4 +1,4 @@
-export const SCRIPT_VIDEO_EPISODE_PROGRESS_OPTIONS = ['制作中-大纲', '制作中-视频制作', '已完成'] as const
+export const SCRIPT_VIDEO_EPISODE_PROGRESS_OPTIONS = ['制作中-分镜', '制作中-视频制作', '已完成'] as const
 
 export type ScriptVideoEpisodeProgress = typeof SCRIPT_VIDEO_EPISODE_PROGRESS_OPTIONS[number]
 
@@ -24,13 +24,14 @@ export function hasScriptVideoStoryboard({ cards, production }: EpisodeStoryboar
 export function scriptVideoEpisodeProgress(
   episode: EpisodeStoryboard & {
     confirmed: boolean
-    outlineConfirmed: boolean
-    progressOverride?: ScriptVideoEpisodeProgress | null
+    outlineConfirmed?: boolean
+    progressOverride?: ScriptVideoEpisodeProgress | '制作中-大纲' | null
   },
 ): ScriptVideoEpisodeProgress | undefined {
   if (isScriptVideoEpisodeProgress(episode.progressOverride)) return episode.progressOverride
+  if (episode.progressOverride === '制作中-大纲') return '制作中-分镜'
   const { cards } = episode
-  if (!episode.confirmed || !cards.length) return
-  if (!episode.outlineConfirmed || !hasScriptVideoStoryboard(episode)) return '制作中-大纲'
+  if (!episode.confirmed) return
+  if (!hasScriptVideoStoryboard(episode)) return '制作中-分镜'
   return cards.every(card => card.status === 'ready' && card.videoUrl?.trim()) ? '已完成' : '制作中-视频制作'
 }

@@ -1,215 +1,73 @@
 <template>
   <section class="sv-editor">
     <header class="sv-head">
-      <div>
-        <div class="sv-eyebrow">
-          <template v-if="segmentNumber">视频编号 {{ String(segmentNumber).padStart(2, '0') }}<span v-if="segmentCount"> / 共 {{ segmentCount }} 段</span></template>
-          <template v-else>分镜片段</template>
-        </div>
-        <h2>{{ card.title }}</h2>
-        <div class="sv-meta">
-          <span v-if="segmentStart !== undefined">{{ timecode(segmentStart) }}–{{ timecode(segmentStart + card.duration) }}</span><span v-if="segmentStart !== undefined">·</span>
-          <span>{{ totalDuration }} 秒</span><span>·</span
-          ><span>{{ card.shots.length }} 个镜头</span
-          ><span v-if="overLimit" class="sv-error">超过 30 秒上限</span>
-        </div>
+      <div class="sv-eyebrow">
+        <template v-if="segmentNumber">视频编号 {{ String(segmentNumber).padStart(2, '0') }}<span v-if="segmentCount"> / 共 {{ segmentCount }} 段</span></template>
+        <template v-else>分镜片段</template>
       </div>
-      <span class="sv-badge">视频制作</span>
+      <h2 :title="card.title">{{ card.title }}</h2>
+      <div class="sv-meta">
+        <span v-if="segmentStart !== undefined">{{ timecode(segmentStart) }}–{{ timecode(segmentStart + card.duration) }}</span><span v-if="segmentStart !== undefined">·</span>
+        <span>{{ totalDuration }} 秒</span><span>·</span>
+        <span>{{ card.shots.length }} 个镜头</span>
+        <span v-if="overLimit" class="sv-error">超过 30 秒上限</span>
+      </div>
+      <button type="button" class="sv-button sv-quiet sv-reference-jump" :aria-controls="referencePanelId" @click="openSegmentChecks">本段参考</button>
     </header>
 
-    <nav class="sv-tabs" aria-label="片段编辑">
-      <button
-        v-for="item in tabs"
-        :key="item.id"
-        type="button"
-        :class="{ active: tab === item.id }"
-        :aria-pressed="tab === item.id"
-        @click="tab = item.id"
-      >
-        {{ item.label }}
-      </button>
-    </nav>
-
-    <div class="sv-body" :class="{ 'sv-body-preview': tab === 'preview' && previewVideoUrl }">
-      <section
-        v-if="assetBindingRows.length && (tab === 'prompt' || tab === 'shots')"
-        ref="assetBindingPanel"
-        class="sv-asset-bindings"
-        :aria-labelledby="assetBindingTitleId"
-        tabindex="-1"
-      >
-        <h3 :id="assetBindingTitleId">{{ hasBindingConflicts ? '确认本片段素材' : '补齐本片段素材' }}</h3>
-        <ul>
-          <li v-for="row in assetBindingRows" :key="row.requirement.key">
-            <strong>{{ row.requirement.label }} <small>{{ kindLabel(row.requirement.kind) }}</small></strong>
-            <span v-if="row.source" class="sv-asset-binding-source">{{ row.source }}</span>
-            <p>{{ row.message }}</p>
-            <div v-if="row.conflict" class="sv-asset-binding-options" :aria-label="`${row.requirement.label}的候选素材`" role="group">
-              <button
-                v-for="asset in row.candidates"
-                :key="asset.id"
-                class="sv-button sv-quiet"
-                type="button"
-                :disabled="isGenerating || !asset.image"
-                @pointerenter="showBindingCandidatePreview(asset, $event)"
-                @pointerleave="closeBindingCandidatePreview"
-                @focus="showBindingCandidatePreview(asset, $event)"
-                @blur="closeBindingCandidatePreview"
-                @click="confirmAssetBinding(row.requirement.key, asset.id)"
-              >{{ asset.name }}<small v-if="!asset.image">缺少图片</small></button>
-            </div>
-            <details v-if="row.otherOptions.length" class="sv-asset-binding-other" :open="row.conflict && !row.hasUsableCandidates">
-              <summary>{{ row.conflict ? '选择其他' : '手动选择' }}{{ kindLabel(row.requirement.kind) }}素材</summary>
-              <BaseSelect
-                :aria-label="`为 ${row.requirement.label} 选择其他素材`"
-                :options="row.otherOptions"
-                :disabled="isGenerating"
-                placeholder="搜索已上传的素材"
-                variant="inspector"
-                @update:model-value="confirmAssetBinding(row.requirement.key, String($event))"
-              />
-            </details>
-            <p v-else-if="!row.hasUsableCandidates" class="sv-asset-binding-source">请在项目资产补充同类图片。</p>
-          </li>
-        </ul>
-      </section>
-      <template v-if="tab === 'prompt'">
-        <div class="sv-section-head">
-          <div>
-            <h3>视频提示词</h3>
-            <p v-if="hasUnresolvedReferences">悬停在黄色标记上选择素材，或输入 @ 引用素材。</p>
-            <p v-else>编辑本段画面与动作，输入 @ 引用素材。</p>
-          </div>
-          <div class="sv-prompt-actions">
-            <span class="sv-caption">{{ card.prompt.length }} 字</span>
-            <button
-              class="sv-button sv-quiet"
-              type="button"
-              :disabled="!!uploadingPromptMedia || !canUploadPromptMedia"
-              @click="promptImageInput?.click()"
-            >
-              <Upload :size="13" />{{ uploadingPromptMedia === 'image' ? '上传中…' : '上传图片' }}
-            </button>
-            <button
-              class="sv-button sv-quiet"
-              type="button"
-              :disabled="!!uploadingPromptMedia || !canUploadPromptMedia"
-              @click="promptAudioInput?.click()"
-            >
-              <Headphones :size="13" />{{ uploadingPromptMedia === 'audio' ? '上传中…' : '上传音频' }}
-            </button>
-            <button
-              class="sv-button sv-quiet"
-              type="button"
-              @click="tab = 'revise'"
-            >
-              <Sparkles :size="13" />让 AI 调整
-            </button>
-            <button
-              class="sv-button sv-quiet"
-              type="button"
-              aria-haspopup="dialog"
-              @pointerdown.prevent
-              @click="expandPromptEditor"
-            >
-              <Maximize2 :size="13" aria-hidden="true" />放大编辑
-            </button>
-          </div>
-        </div>
-        <input
-          ref="promptImageInput"
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          hidden
-          @change="pickPromptMedia($event, 'image')"
-        />
-        <input
-          ref="promptAudioInput"
-          type="file"
-          accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav"
-          hidden
-          @change="pickPromptMedia($event, 'audio')"
-        />
-        <ScriptVideoPromptStyle
-          v-if="promptProjection.style"
-          :key="promptProjection.style.name"
-          :preset="promptProjection.style"
-        />
-        <Teleport :to="promptDialogBody || 'body'" :disabled="!promptExpanded">
-          <MentionTextarea
-            ref="promptInput"
-            :model-value="promptVoiceView.text"
-            :options="mentionOptions"
-            searchable
-            manage-history
-            :preview-on-hover="true"
-            :resolve-preview-ranges="previewRanges"
-            :rows="12"
-            :popup-target="promptExpanded ? promptDialog : undefined"
-            input-class="sv-prompt-input"
-            placeholder="描述画面、动作和声音，输入 @ 引用素材…"
-            @focus="beginPromptEdit"
-            @compositionstart="compositionProjection = promptProjection"
-            @compositionend="compositionProjection = undefined"
-            @update:model-value="editPrompt"
-            @history="movePromptHistory"
-            @commit="finishPromptEdit"
-          />
-        </Teleport>
-        <div class="sv-reference-head">
-          <div>
-            <h3>本片段参考素材</h3>
-            <p>上传图片或音频，在提示词里输入 @ 引用素材。</p>
-          </div>
-          <span class="sv-caption">{{ materialUse.imageIds.length }} 配图 · {{ materialUse.speakerIds.length }} 发声角色<span v-if="materialUse.audioIds.length"> · {{ materialUse.audioIds.length }} 音频</span></span>
-        </div>
-        <!-- <input
-          v-if="selectedAssets.length"
-          v-model="assetQuery"
-          type="search"
-          class="input sv-asset-search"
-          placeholder="搜索已选素材"
-          aria-label="搜索本片段已选素材"
-        /> -->
-        <div v-if="filteredAssets.length" class="sv-assets">
-          <div
-            v-for="asset in filteredAssets"
-            :key="asset.id"
-            class="sv-asset selected"
+    <div class="sv-command-bar">
+      <nav class="sv-tabs" aria-label="片段编辑">
+        <button
+          v-for="item in tabs"
+          :key="item.id"
+          type="button"
+          :class="{ active: tab === item.id }"
+          :aria-pressed="tab === item.id"
+          @click="tab = item.id"
+        >
+          {{ item.label }}
+        </button>
+      </nav>
+      <div v-if="tab === 'prompt'" class="sv-prompt-tools">
+        <p class="sv-prompt-guide" :title="promptGuide">{{ promptGuide }}</p>
+        <div class="sv-prompt-actions">
+          <span class="sv-caption">{{ promptDisplayText.length }} 字</span>
+          <button
+            v-if="finalPrompt && hasPromptBody"
+            class="sv-button sv-quiet"
+            type="button"
+            :disabled="card.promptNeedsSync || blankFinalPrompt || finalPromptDelivery?.source === 'draft' || (!resolveFinalPrompt && !verifiedFinalPrompt)"
+            @click="copyFinalPrompt"
           >
-            <button
-              type="button"
-              class="sv-reference-view"
-              :aria-label="asset.kind === 'audio' ? `试听音频 ${asset.name}` : `查看参考图 ${asset.name}`"
-              :aria-haspopup="asset.image || asset.kind === 'audio' && asset.voiceAudio?.url ? 'dialog' : undefined"
-              :disabled="asset.kind === 'audio' ? !asset.voiceAudio?.url : !asset.image"
-              @click="openAssetPreview(asset)"
-            >
-              <span class="sv-thumb"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
-              <span class="sv-asset-copy">
-                <strong>{{ asset.name }}</strong>
-                <small>{{ kindLabel(asset.kind) }} · {{ materialStatus(asset) }}</small>
-              </span>
-            </button>
-            <button
-              v-if="card.assetIds.includes(asset.id)"
-              type="button"
-              class="sv-reference-remove"
-              :aria-label="`移除参考素材 ${asset.name}`"
-              :title="`移除参考素材 ${asset.name}`"
-              @click="removeReference(asset.id)"
-            >
-              <X :size="14" aria-hidden="true" />
-            </button>
-          </div>
+            复制提示词
+          </button>
+          <span v-if="promptCopyStatus" class="sv-caption" role="status">{{ promptCopyStatus }}</span>
         </div>
-        <p v-else-if="selectedAssets.length || (!frameEditor?.loading.value && !frameEditor?.frames.value?.tail && !frameEditor?.frames.value?.lighting.length)" class="sv-empty">
-          {{ selectedAssets.length ? '已选素材中没有匹配项' : '本片段尚无可用参考素材' }}
-        </p>
-        <ScriptVideoReferenceFrames
-          v-if="frameEditor" :frames="frameEditor.frames.value" :loading="frameEditor.loading.value" :changing="frameEditor.changing.value"
-          :error="frameEditor.error.value" :choose="frameEditor.choose" @retry="frameEditor.refresh"
-          @preview="(name, url) => openMediaPreview('image', name, url)"
+      </div>
+    </div>
+
+    <div class="sv-body" :class="{
+      'sv-body-prompt': tab === 'prompt',
+      'sv-body-preview': tab === 'preview' && previewVideoUrl,
+    }">
+      <template v-if="tab === 'prompt'">
+        <MentionTextarea
+          ref="promptInput"
+          :model-value="promptDisplayText"
+          :options="promptDisplayOptions"
+          searchable
+          manage-history
+          :preview-on-hover="true"
+          :resolve-preview-ranges="previewRanges"
+          :rows="12"
+          input-class="sv-prompt-input"
+          placeholder="描述画面、动作和声音，输入 @ 引用素材…"
+          @focus="beginPromptEdit"
+          @compositionstart="startPromptComposition"
+          @compositionend="compositionProjection = undefined"
+          @update:model-value="editPrompt"
+          @history="movePromptHistory"
+          @commit="finishPromptEdit"
         />
       </template>
 
@@ -250,7 +108,7 @@
           </template>
         </details>
         <p v-if="!card.manuallyAdded && (!production || missingMetadata.length)" class="sv-legacy-note" role="status">
-          {{ !production ? '本集缺少完整制作规格。' : '' }}{{ missingMetadata.length ? '本段缺少' + missingMetadata.join('、') + '。' : '' }}请在大纲页按完整 Skill 重新生成正式分镜。
+          {{ !production ? '本集缺少完整制作规格。' : '' }}{{ missingMetadata.length ? '本段缺少' + missingMetadata.join('、') + '。' : '' }}请在「剧本与资产」重新生成正式分镜。
         </p>
         <div v-if="card.openingRecap" class="sv-continuity-line"><strong>前镜回顾</strong><p>{{ card.openingRecap }}</p></div>
         <div v-if="card.opening" class="sv-continuity-line"><strong>{{ card.openingRecap ? '本段开场' : '←承上' }}</strong><p>{{ card.opening }}</p></div>
@@ -330,19 +188,178 @@
       />
     </div>
 
-    <footer v-if="tab !== 'revise'" class="sv-footer">
-      <div v-if="actionWarnings.length || advisoryWarnings.length" :id="actionWarningId" class="sv-action-warning" role="status">
-        <div><p v-for="warning in [...actionWarnings, ...advisoryWarnings]" :key="warning">{{ warning }}</p></div>
-        <div v-if="assetBindingRows.length || hasUnresolvedReferences || card.promptNeedsSync" class="sv-action-warning-actions">
-          <button v-if="assetBindingRows.length" class="sv-button sv-quiet" type="button" @click="showAssetBindingIssues">{{ hasBindingConflicts ? '确认素材' : '补齐素材' }}</button>
-          <button v-if="hasUnresolvedReferences" class="sv-button sv-quiet" type="button" @click="locateUnresolvedReference">定位待确认素材</button>
-          <button v-if="card.promptNeedsSync" class="sv-button sv-quiet" type="button" @click="tab = 'revise'">
-            <Sparkles :size="13" /> AI 调整
+    <Teleport :to="referencePanelTarget || 'body'" :disabled="!referencePanelTarget">
+      <section :id="referencePanelId" ref="referencePanel" class="sv-reference-panel"
+        :class="{ 'sv-reference-panel-inline': !referencePanelTarget }" aria-label="本段参考" tabindex="-1">
+        <div class="sv-reference-head">
+          <h3>本段参考素材</h3>
+          <span class="sv-caption">{{ selectedAssets.length }} 项</span>
+        </div>
+        <details v-if="hasSegmentChecks" :id="segmentChecksId" ref="segmentChecksPanel" class="sv-segment-checks">
+          <summary>本段检查</summary>
+          <ul v-if="segmentCheckMessages.length" class="sv-check-messages">
+            <li v-for="item in segmentCheckMessages" :key="item.key" :class="{ 'sv-check-blocking': item.blocking }">
+              {{ item.message }}<template v-if="item.shotNumbers.length">（第 {{ item.shotNumbers.join('、') }} 镜）</template>
+            </li>
+          </ul>
+          <div v-if="showLocateSegmentReference || finalPrompt?.error" class="sv-check-actions">
+            <button v-if="showLocateSegmentReference" class="sv-button sv-quiet" type="button" @click="locateUnresolvedReference">定位待确认素材</button>
+            <button v-if="finalPrompt?.error" class="sv-button sv-quiet" type="button" @click="emit('retry-final-prompt')">重新加载</button>
+          </div>
+          <details
+            v-if="assetBindingRows.length"
+            ref="assetBindingPanel"
+            class="sv-asset-bindings"
+            :aria-labelledby="assetBindingTitleId"
+          >
+            <summary><h3 :id="assetBindingTitleId">{{ hasBindingConflicts ? '确认本片段素材' : '补齐本片段素材' }}</h3></summary>
+            <ul>
+              <li v-for="row in assetBindingRows" :key="row.requirement.key">
+                <strong>{{ row.requirement.label }} <small>{{ kindLabel(row.requirement.kind) }}</small></strong>
+                <span v-if="row.source" class="sv-asset-binding-source">{{ row.source }}</span>
+                <p>{{ row.message }}</p>
+                <div v-if="row.conflict" class="sv-asset-binding-options" :aria-label="`${row.requirement.label}的候选素材`" role="group">
+                  <button
+                    v-for="asset in row.candidates"
+                    :key="asset.id"
+                    class="sv-button sv-quiet"
+                    type="button"
+                    :disabled="isGenerating || !asset.image"
+                    @pointerenter="showBindingCandidatePreview(asset, $event)"
+                    @pointerleave="closeBindingCandidatePreview"
+                    @focus="showBindingCandidatePreview(asset, $event)"
+                    @blur="closeBindingCandidatePreview"
+                    @click="confirmAssetBinding(row.requirement.key, asset.id)"
+                  >{{ asset.name }}<small v-if="!asset.image">缺少图片</small></button>
+                </div>
+                <details v-if="row.otherOptions.length" class="sv-asset-binding-other" :open="row.conflict && !row.hasUsableCandidates">
+                  <summary>{{ row.conflict ? '选择其他' : '手动选择' }}{{ kindLabel(row.requirement.kind) }}素材</summary>
+                  <BaseSelect
+                    :aria-label="`为 ${row.requirement.label} 选择其他素材`"
+                    :options="row.otherOptions"
+                    :disabled="isGenerating"
+                    placeholder="搜索已上传的素材"
+                    variant="inspector"
+                    @update:model-value="confirmAssetBinding(row.requirement.key, String($event))"
+                  />
+                </details>
+                <p v-else-if="!row.hasUsableCandidates" class="sv-asset-binding-source">请在项目资产补充同类图片。</p>
+              </li>
+            </ul>
+          </details>
+          <details v-if="shotMaterialRows.length || cardMaterialIssues.length" ref="shotMaterialPanel" class="sv-shot-materials">
+            <summary>按镜头查看</summary>
+            <ol>
+              <li v-for="row in shotMaterialRows" :key="row.id">
+                <strong>第 {{ row.number }} 镜<span v-if="row.sceneId"> · 场次 {{ row.sceneId }}</span></strong>
+                <span v-if="row.visual">配图 {{ row.visual }}</span>
+                <span v-if="row.speakers">发声 {{ row.speakers }}</span>
+                <span v-if="row.audio">音频 {{ row.audio }}</span>
+                <div v-for="item in row.issues" :key="item.key">
+                  <span class="sv-shot-material-issue">{{ item.issue.message }}</span>
+                  <label v-if="item.allowContinuity" class="sv-shot-material-scope">
+                    <span>应用范围</span>
+                    <BaseSelect
+                      :model-value="shotMaterialScopes[item.key] ?? 'shot'"
+                      :options="shotMaterialScopeOptions"
+                      :searchable="false"
+                      :disabled="isGenerating"
+                      :aria-label="`第 ${row.number} 镜${item.issue.name}的选用范围`"
+                      variant="inspector"
+                      @update:model-value="shotMaterialScopes[item.key] = $event === 'until-change' ? 'until-change' : 'shot'"
+                    />
+                  </label>
+                  <div v-if="item.candidates.length" class="sv-asset-binding-options" :aria-label="`第 ${row.number} 镜${item.issue.name}的候选素材`" role="group">
+                    <button
+                      v-for="asset in item.candidates"
+                      :key="asset.id"
+                      class="sv-button sv-quiet"
+                      type="button"
+                      :disabled="isGenerating || !canUseShotMaterial(item.issue, asset)"
+                      :aria-pressed="card.assetOverrides?.some(entry => entry.shotId === row.id && entry.assetId === asset.id && entry.usage === shotMaterialUsage(item.issue, asset)) || false"
+                      @pointerenter="showBindingCandidatePreview(asset, $event)"
+                      @pointerleave="closeBindingCandidatePreview"
+                      @focus="showBindingCandidatePreview(asset, $event)"
+                      @blur="closeBindingCandidatePreview"
+                      @click="confirmShotMaterial(item.issue, asset.id, shotMaterialScopes[item.key])"
+                    >{{ asset.name }}<small v-if="!canUseShotMaterial(item.issue, asset)">{{ asset.kind === 'audio' ? '缺少音频' : '缺少图片' }}</small></button>
+                  </div>
+                </div>
+              </li>
+            </ol>
+            <p v-for="message in cardMaterialIssues" :key="message" class="sv-shot-material-issue">{{ message }}</p>
+          </details>
+        </details>
+        <div v-if="visibleReferenceAssets.length" :id="referenceAssetsId" class="sv-assets">
+          <div
+            v-for="asset in visibleReferenceAssets"
+            :key="asset.id"
+            class="sv-asset selected"
+            :title="asset.name"
+          >
+            <button
+              type="button"
+              class="sv-reference-view"
+              :aria-label="asset.kind === 'audio' ? `试听音频 ${asset.name}` : `查看参考图 ${asset.name}`"
+              :aria-haspopup="asset.image || asset.kind === 'audio' && asset.voiceAudio?.url ? 'dialog' : undefined"
+              :disabled="asset.kind === 'audio' ? !asset.voiceAudio?.url : !asset.image"
+              @pointerenter="showReferenceAssetPreview(asset, $event)"
+              @pointerleave="closeBindingCandidatePreview"
+              @focus="showReferenceAssetPreview(asset, $event)"
+              @blur="closeBindingCandidatePreview"
+              @click="openAssetPreview(asset)"
+            >
+              <span class="sv-thumb" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" kind-icon-fallback /></span>
+              <span class="sv-asset-copy">
+                <strong>{{ asset.name }}</strong>
+                <small>{{ kindLabel(asset.kind) }} · {{ materialStatus(asset) }}</small>
+              </span>
+            </button>
+            <button
+              v-if="boundAssetIds.has(asset.id) || pendingPromptReferenceIds.includes(asset.id)"
+              type="button"
+              class="sv-reference-remove"
+              :aria-label="`移除参考素材 ${asset.name}`"
+              :title="`移除参考素材 ${asset.name}`"
+              @click="removeReference(asset.id)"
+            >
+              <X :size="10" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <p v-else class="sv-empty">本片段尚无可用参考素材</p>
+        <button v-if="selectedAssets.length > collapsedReferenceAssets" type="button" class="sv-button sv-quiet sv-reference-more"
+          :aria-expanded="referenceAssetsExpanded" :aria-controls="referenceAssetsId" @click="referenceAssetsExpanded = !referenceAssetsExpanded">
+          {{ referenceAssetsExpanded ? '收起素材' : `展开全部 ${selectedAssets.length} 项素材` }}
+        </button>
+        <div class="sv-reference-uploads">
+          <input ref="promptImageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden @change="pickPromptMedia($event, 'image')" />
+          <input ref="promptAudioInput" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" hidden @change="pickPromptMedia($event, 'audio')" />
+          <button class="sv-button sv-quiet" type="button" :disabled="!!uploadingPromptMedia || !canUploadPromptMedia" @click="promptImageInput?.click()">
+            <Upload :size="13" aria-hidden="true" />{{ uploadingPromptMedia === 'image' ? '上传中…' : '上传图片' }}
+          </button>
+          <button class="sv-button sv-quiet" type="button" :disabled="!!uploadingPromptMedia || !canUploadPromptMedia" @click="promptAudioInput?.click()">
+            <Headphones :size="13" aria-hidden="true" />{{ uploadingPromptMedia === 'audio' ? '上传中…' : '上传音频' }}
           </button>
         </div>
-      </div>
+        <ScriptVideoReferenceFrames
+          v-if="frameEditor" compact :frames="frameEditor.frames.value" :loading="frameEditor.loading.value" :changing="frameEditor.changing.value"
+          :error="frameEditor.error.value" :choose="frameEditor.choose" @retry="frameEditor.refresh"
+          @preview="(name, url) => openMediaPreview('image', name, url)"
+        />
+        <ScriptVideoPromptStyle
+          v-if="promptProjection.style"
+          :key="promptProjection.style.name"
+          :preset="promptProjection.style"
+        />
+      </section>
+    </Teleport>
+
+    <footer v-if="tab !== 'revise'" class="sv-footer">
+      <p v-if="actionWarnings.length" :id="actionWarningId" class="sr-only" role="status">{{ actionWarnings.join(' ') }}</p>
       <div class="sv-footer-actions">
         <div class="sv-footer-secondary">
+          <button v-if="actionWarnings.length" class="sv-button sv-quiet" type="button" :aria-controls="segmentChecksId" @click="openSegmentChecks">查看本段问题</button>
           <button
             type="button"
             class="sv-button sv-quiet"
@@ -364,14 +381,6 @@
             @click="openMediaPreview('video', card.title, previewVideoUrl)"
           >
             查看视频
-          </button>
-          <button
-            type="button"
-            class="sv-button sv-quiet"
-            :disabled="!hasPromptBody"
-            @click="$emit('preview-final-prompt', $event)"
-          >
-            <Eye :size="14" aria-hidden="true" />最终提示词
           </button>
           <button
             v-if="canCancelVideo"
@@ -462,42 +471,28 @@
         />
       </div>
     </dialog>
-    <dialog
-      ref="promptDialog"
-      class="sv-reference-dialog sv-prompt-dialog"
-      :aria-labelledby="promptTitleId"
-      @close="collapsePromptEditor"
-    >
-      <header class="sv-prompt-dialog-header">
-        <div>
-          <h3 :id="promptTitleId">视频提示词</h3>
-          <p>{{ card.title }}</p>
-        </div>
-        <button class="sv-button sv-quiet" type="button" @pointerdown.prevent @click="promptDialog?.close()">
-          <Minimize2 :size="14" aria-hidden="true" />收起编辑
-        </button>
-      </header>
-      <div ref="promptDialogBody" class="sv-prompt-dialog-body" />
-    </dialog>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch, type CSSProperties } from 'vue'
-import { Eye, Headphones, Maximize2, Minimize2, Sparkles, Upload, X } from 'lucide-vue-next'
+import { Headphones, Upload, X } from 'lucide-vue-next'
 import MentionTextarea from './MentionTextarea.vue'
+import { mergeScriptVideoCheckMessages } from '~/utils/scriptVideoCheckMessages'
 import type { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
-import { getPreviewMaterialUse, inspectPreviewCardAssets, validatePreviewCards } from '~/utils/scriptVideoPreviewValidation'
+import { getPreviewMaterialUse, inspectPreviewCardAssets, inspectPreviewPromptEdit, previewAssetsInEpisode, validatePreviewCards } from '~/utils/scriptVideoPreviewValidation'
 import { editScriptVideoPromptVoiceView, scriptVideoPromptVoiceView } from '~/utils/scriptVideoPromptVoiceView'
-import { getScriptVideoPromptVoices, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
+import { getScriptVideoPromptVoices, sortScriptVideoReferenceAssets, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
+import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds } from '../../../backend/src/services/script-video-final-prompt-edit'
 import { resolveScriptVideoAssetBinding, scriptVideoAssetBindingIssues, scriptVideoSceneReferenceProblems } from '../../../backend/src/services/script-video-asset-bindings'
-import { scriptVideoAudioReferences, type ScriptVideoReferenceProblem } from '../../../backend/src/services/script-video-mentions'
+import { isScriptVideoPromptUpload, scriptVideoAudioReferences, type ScriptVideoReferenceProblem } from '../../../backend/src/services/script-video-mentions'
 import { splitScriptVideoPromptStyle } from '../../../backend/src/services/script-video-style'
 import { officialScriptVideoUrl } from '../../../backend/src/services/script-video-versions'
-import type { ScriptVideoRevisionCandidate } from '~/utils/scriptVideoClient'
+import { finalPromptImageKind, type FinalPromptDelivery, type FinalPromptReference, type ScriptVideoRevisionCandidate } from '~/utils/scriptVideoClient'
 import type { ScriptVideoEditorTab as Tab } from '~/utils/scriptVideoViewPosition'
 import {
   scriptVideoClipFilename,
+  getPreviewCardBoundAssetIds,
   rebindCardAssets,
   replacePreviewPrompt,
   type PreviewProduction,
@@ -511,12 +506,17 @@ const props = withDefaults(
   defineProps<{
     card: PreviewCard
     frameEditor?: ReturnType<typeof useScriptVideoReferenceFrames>
+    referencePanelTarget?: HTMLElement | null
     assets: PreviewAsset[]
+    episodeAssetIds?: readonly string[]
     production?: PreviewProduction
     stylePreset?: PreviewProduction['stylePreset']
     videoProvider?: string
     videoModel?: string
     promptMode?: ScriptVideoPromptMode
+    finalPrompt?: { delivery?: FinalPromptDelivery; error?: string }
+    editingPrompt?: boolean
+    resolveFinalPrompt?: () => Promise<FinalPromptDelivery | undefined>
     episodeNumber?: number
     segmentNumber?: number
     segmentCount?: number
@@ -545,12 +545,13 @@ const props = withDefaults(
 const emit = defineEmits<{
   update: [card: PreviewCard]
   'update:tab': [tab: Tab]
+  'update:editingPrompt': [editing: boolean]
+  'retry-final-prompt': []
   generate: []
   'cancel-video': []
   'cancel-revision': []
   'consume-restored-revision': []
   export: []
-  'preview-final-prompt': [event: MouseEvent]
   'promote-video-version': [url: string]
   'upload-prompt-media': [file: File, kind: 'image' | 'audio']
 }>()
@@ -584,6 +585,38 @@ const tab = computed<Tab>({
     emit('update:tab', value)
   },
 })
+const finalPromptDelivery = computed(() => props.finalPrompt?.delivery)
+const blankFinalPrompt = computed(() => props.card.finalPromptEdit && !props.card.finalPromptEdit.text.trim())
+const verifiedFinalPrompt = computed(() => {
+  const delivery = finalPromptDelivery.value
+  if (delivery?.source === 'preview' && (delivery.prompt || blankFinalPrompt.value) && !props.card.promptNeedsSync) return delivery
+})
+const finalPromptNotices = computed(() => {
+  const delivery = finalPromptDelivery.value
+  const notices = [props.finalPrompt?.error, delivery?.pending, ...(delivery?.warnings ?? [])]
+  if (delivery?.missingVoices.length) notices.push(`缺少角色参考音频：${delivery.missingVoices.join('、')}。`)
+  if (delivery?.source === 'draft') notices.push('本机草稿尚未同步。同步后可复制最终提示词。')
+  return [...new Set(notices.filter((notice): notice is string => !!notice))]
+})
+const promptCopyStatus = ref('')
+watch(() => props.card.id, () => { promptCopyStatus.value = '' })
+
+async function copyFinalPrompt() {
+  const cardId = props.card.id
+  promptCopyStatus.value = '正在准备提示词…'
+  let status: string
+  try {
+    const delivery = props.resolveFinalPrompt ? await props.resolveFinalPrompt() : verifiedFinalPrompt.value
+    if (props.card.id !== cardId) return
+    if (delivery?.prompt && delivery.source !== 'draft') {
+      await navigator.clipboard.writeText(delivery.prompt)
+      status = '已复制到剪贴板'
+    } else status = '最终提示词尚未同步'
+  } catch {
+    status = '暂未复制，请重试'
+  }
+  if (props.card.id === cardId) promptCopyStatus.value = status
+}
 const editingShots = ref(false)
 const shotColumns = [
   { key: 'camera', label: '景别／机位／运动' },
@@ -624,9 +657,100 @@ const kindLabel = (kind: string) =>
     kind
   ] || '资产'
 const assetBindingTitleId = useId()
-const assetBindingPanel = ref<HTMLElement>()
+const assetBindingPanel = ref<HTMLDetailsElement>()
+const shotMaterialPanel = ref<HTMLDetailsElement>()
+const segmentChecksId = useId()
+const segmentChecksPanel = ref<HTMLDetailsElement>()
+const referencePanelId = useId()
+const referencePanel = ref<HTMLElement>()
+const referenceAssetsId = useId()
+const collapsedReferenceAssets = 8
+const referenceAssetsExpanded = ref(false)
 const projectAssetsById = computed(() => new Map(props.assets.map(asset => [asset.id, asset])))
-const assetBindingRows = computed(() => scriptVideoAssetBindingIssues(props.card, props.assets).map(issue => {
+type ShotMaterialIssue = NonNullable<PreviewCard['assetPlan']>['issues'][number]
+type ShotMaterialScope = NonNullable<PreviewCard['assetOverrides']>[number]['scope']
+const shotMaterialScopes = ref<Record<string, ShotMaterialScope>>({})
+const shotMaterialScopeOptions = [
+  { value: 'shot', label: '仅此镜' },
+  { value: 'until-change', label: '沿用到下一次变化' },
+]
+watch(() => props.card.id, () => {
+  closeBindingCandidatePreview()
+  shotMaterialScopes.value = {}
+  referenceAssetsExpanded.value = false
+  if (assetBindingPanel.value) assetBindingPanel.value.open = false
+  if (shotMaterialPanel.value) shotMaterialPanel.value.open = false
+  if (segmentChecksPanel.value) segmentChecksPanel.value.open = false
+})
+function shotMaterialUsage(issue: ShotMaterialIssue, asset: PreviewAsset) {
+  return issue.usage ?? (asset.kind === 'audio' ? 'audio'
+    : issue.evidence.some(evidence => evidence.field === 'dialogue') ? 'speaker' : 'visual')
+}
+function canUseShotMaterial(issue: ShotMaterialIssue, asset: PreviewAsset) {
+  const usage = shotMaterialUsage(issue, asset)
+  return usage === 'speaker' ? asset.kind === 'character'
+    : usage === 'audio' ? asset.kind === 'audio' && !!asset.voiceAudio?.url
+      : asset.kind !== 'audio' && !!asset.image
+}
+function confirmShotMaterial(issue: ShotMaterialIssue, assetId: string, selectedScope?: ShotMaterialScope) {
+  const asset = projectAssetsById.value.get(assetId)
+  const { shotId, candidateIds } = issue
+  if (!shotId || !asset || !candidateIds.includes(assetId) || !canUseShotMaterial(issue, asset) || isGenerating.value ||
+    props.card.promptNeedsSync || !props.card.assetPlan?.issues.includes(issue) || !props.card.shots.some(shot => shot.id === shotId)) return
+  const usage = shotMaterialUsage(issue, asset)
+  const scope = usage === 'visual' && issue.code === 'ASSET_PLAN_AMBIGUOUS' && selectedScope === 'until-change' ? selectedScope : 'shot'
+  const entries = props.card.assetOverrides ?? []
+  if (entries.some(entry => entry.scope === scope && entry.shotId === shotId && entry.assetId === assetId && entry.usage === usage)) return
+  const others = entries.filter(entry => entry.shotId !== shotId || (entry.usage && entry.usage !== usage) || !candidateIds.includes(entry.assetId))
+  closeBindingCandidatePreview()
+  emit('update', { ...props.card, assetOverrides: [...others, { shotId, assetId, usage, scope }] })
+}
+function missingShotImageId(issue: ShotMaterialIssue) {
+  if (issue.code !== 'ASSET_PLAN_MISSING' || issue.usage !== 'visual' || issue.candidateIds.length !== 1) return
+  const asset = projectAssetsById.value.get(issue.candidateIds[0]!)
+  if (asset && !asset.image) return asset.id
+}
+const shotMaterialRows = computed(() => {
+  const plan = props.card.assetPlan
+  if (!plan || props.card.promptNeedsSync) return []
+  const shots = new Map(plan.shots.map(shot => [shot.shotId, shot]))
+  const assets = projectAssetsById.value
+  const names = (ids: readonly string[]) => ids.map(id => assets.get(id)?.name).filter(Boolean).join('、')
+  return props.card.shots.flatMap((shot, index) => {
+    const entry = shots.get(shot.id)
+    const shotIssues = plan.issues.filter(issue => issue.shotId === shot.id)
+    if (!entry && !shotIssues.length) return []
+    const issues = new Map(shotIssues.filter(issue => !missingShotImageId(issue)).map(issue => {
+      const key = JSON.stringify([shot.id, issue.code, issue.name, issue.candidateIds])
+      const candidates = [...new Set(issue.candidateIds)].flatMap(id => assets.get(id) ?? [])
+      const allowContinuity = issue.code === 'ASSET_PLAN_AMBIGUOUS' && candidates.length > 0 && candidates.every(asset => shotMaterialUsage(issue, asset) === 'visual')
+      return [key, { key, issue, candidates, allowContinuity }] as const
+    }))
+    const visual = names(entry?.visualAssetIds ?? []), speakers = names(entry?.speakerAssetIds ?? []), audio = names(entry?.audioAssetIds ?? [])
+    return visual || speakers || audio || shotIssues.length
+      ? [{ id: shot.id, number: index + 1, sceneId: entry?.sceneId, visual, speakers, audio, issues: [...issues.values()] }] : []
+  })
+})
+const cardMaterialIssues = computed(() => props.card.assetPlan && !props.card.promptNeedsSync
+  ? [...new Set(props.card.assetPlan.issues.filter(issue => !issue.shotId && !missingShotImageId(issue)).map(issue => issue.message))] : [])
+function focusReferenceIssues(panel?: HTMLDetailsElement) {
+  if (!panel) return
+  panel.open = true
+  const summary = panel.querySelector('summary')
+  summary?.focus({ preventScroll: true })
+  summary?.scrollIntoView({ block: 'nearest' })
+}
+function showReferencePanel() {
+  referencePanel.value?.focus({ preventScroll: true })
+  referencePanel.value?.scrollIntoView({ block: 'start' })
+}
+async function openSegmentChecks() {
+  await nextTick()
+  if (segmentChecksPanel.value) focusReferenceIssues(segmentChecksPanel.value)
+  else showReferencePanel()
+}
+defineExpose({ openSegmentChecks })
+const assetBindingRows = computed(() => (props.card.assetPlan ? [] : scriptVideoAssetBindingIssues(props.card, props.assets)).map(issue => {
   const { requirement } = issue
   const { episodeNumber, sceneId, sceneTitle, candidateIds, kind } = requirement
   const source = [episodeNumber ? `第 ${episodeNumber} 集` : '', sceneTitle || (sceneId ? `场次 ${sceneId}` : '')].filter(Boolean).join(' · ')
@@ -664,6 +788,12 @@ function closeBindingCandidatePreview() {
   bindingCandidatePreview.value = undefined
 }
 
+function showReferenceAssetPreview(asset: PreviewAsset, event: FocusEvent | PointerEvent) {
+  if (asset.kind === 'audio' || previewedMedia.value) return
+  if (event.type === 'focus' && !(event.currentTarget as HTMLElement).matches(':focus-visible')) return
+  showBindingCandidatePreview(asset, event)
+}
+
 function closeBindingCandidateOnEscape(event: KeyboardEvent) {
   if (event.key === 'Escape') closeBindingCandidatePreview()
 }
@@ -679,11 +809,6 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', closeBindingCandidateOnEscape)
 })
 
-async function showAssetBindingIssues() {
-  if (tab.value !== 'shots') tab.value = 'prompt'
-  await nextTick()
-  assetBindingPanel.value?.focus()
-}
 function confirmAssetBinding(requirementKey: string, assetId: string) {
   if (isGenerating.value || !projectAssetsById.value.get(assetId)?.image) return
   if (!assetBindingRows.value.some(row => row.requirement.key === requirementKey)) return
@@ -695,11 +820,26 @@ function confirmAssetBinding(requirementKey: string, assetId: string) {
 const assetContext = computed(() => ({
   stylePreset: props.production?.stylePreset || props.stylePreset,
   cast: props.production?.characters,
+  episodeAssetIds: props.episodeAssetIds,
 }))
+const boundAssetIds = computed(() => {
+  const card = props.card
+  const ids = getPreviewCardBoundAssetIds(card)
+  const editedIds = card.finalPromptEdit ? scriptVideoFinalPromptAssetIds(card.finalPromptEdit, props.assets) : []
+  const excluded = new Set(card.excludedAssetIds)
+  return new Set([...ids, ...editedIds.filter(id => !excluded.has(id))])
+})
+const pendingPromptReferenceIds = shallowRef<string[]>([])
+watch(() => props.card.manualReferenceAssetIds, ids => {
+  if (ids?.length) pendingPromptReferenceIds.value = pendingPromptReferenceIds.value.filter(id => !ids.includes(id))
+})
 const selectedAssets = computed(() => {
   const { imageIds, speakerIds, audioIds } = materialUse.value
-  const ids = new Set([...analyzedPrompt.value.selectedAssetIds, ...imageIds, ...speakerIds, ...audioIds])
-  return [...ids].map(id => projectAssetsById.value.get(id)).filter((asset): asset is PreviewAsset => !!asset)
+  const selectedIds = props.card.assetPlan ? [...(props.card.manualAssetIds ?? []), ...(props.card.manualReferenceAssetIds ?? []),
+    ...pendingPromptReferenceIds.value] : analyzedPrompt.value.selectedAssetIds
+  const ids = new Set([...selectedIds, ...imageIds, ...speakerIds, ...audioIds])
+  const excluded = new Set(props.card.excludedAssetIds)
+  return [...ids].filter(id => !excluded.has(id)).map(id => projectAssetsById.value.get(id)).filter((asset): asset is PreviewAsset => !!asset)
 })
 function materialStatus(asset: PreviewAsset) {
   const { imageIds, speakerIds, audioIds, contextIds, missingVoices } = materialUse.value
@@ -711,15 +851,15 @@ function materialStatus(asset: PreviewAsset) {
     else if (asset.voiceAudio?.url) labels.push('参考音频')
     else labels.push(asset.voiceMode === 'model' ? '模型配音' : '发声角色')
   }
-  if (!labels.length) labels.push(contextIds.includes(asset.id) ? '仅文本提及' : '候选素材')
+  if (!labels.length) labels.push(isScriptVideoPromptUpload(asset) ? '未引用' : contextIds.includes(asset.id) ? '仅文本提及' : '候选素材')
   return labels.join(' · ')
 }
-const assetQuery = ref('')
-const filteredAssets = computed(() =>
-  selectedAssets.value.filter((asset) =>
-    asset.name.toLowerCase().includes(assetQuery.value.trim().toLowerCase()),
-  ),
-)
+const visibleReferenceAssets = computed(() => {
+  const selected = selectedAssets.value
+  const sortedIds = sortScriptVideoReferenceAssets(selected.map(asset => asset.id), selected, materialUse.value.appearanceOrder)
+  const visibleIds = referenceAssetsExpanded.value ? sortedIds : sortedIds.slice(0, collapsedReferenceAssets)
+  return visibleIds.map(id => projectAssetsById.value.get(id)!)
+})
 const inlineVideo = ref<HTMLVideoElement>()
 const modalVideo = ref<HTMLVideoElement>()
 const modalAudio = ref<HTMLAudioElement>()
@@ -731,6 +871,7 @@ const previewedMedia = shallowRef<MediaPreview | null>(null)
 const mediaPreviewFailed = ref(false)
 async function openMediaPreview(kind: MediaPreview['kind'], name: string, url?: string) {
   if (!url) return
+  closeBindingCandidatePreview()
   inlineVideo.value?.pause()
   previewedMedia.value = { kind, name, url }
   mediaPreviewFailed.value = false
@@ -747,9 +888,11 @@ function clearMediaPreview() {
   previewedMedia.value = null
 }
 const segmentReferenceGroup = '本片段参考素材'
+const outsideEpisodeGroup = '本集外素材'
 const segmentAssetIds = computed(() => new Set(selectedAssets.value.map(asset => asset.id)))
 const mentionOptions = computed(() => {
   const selectedIds = segmentAssetIds.value
+  const episodeIds = props.episodeAssetIds && new Set(props.episodeAssetIds)
   const images = [...selectedAssets.value, ...props.assets.filter(asset => !selectedIds.has(asset.id))]
     .filter(asset => asset.kind !== 'audio').map(asset => ({
       id: asset.id,
@@ -757,7 +900,8 @@ const mentionOptions = computed(() => {
       value: asset.name,
       kind: asset.kind,
       group: kindLabel(asset.kind),
-      menuGroup: selectedIds.has(asset.id) && asset.image ? segmentReferenceGroup : undefined,
+      menuGroup: selectedIds.has(asset.id) && asset.image ? segmentReferenceGroup
+        : episodeIds && !episodeIds.has(asset.id) ? outsideEpisodeGroup : undefined,
       image: asset.image.startsWith('/script-video-preview/') ? undefined : asset.image || undefined,
     }))
   const currentAudio = [], libraryAudio = []
@@ -780,10 +924,11 @@ const mentionOptions = computed(() => {
     id: `voice-${i + 1}`, label: `音频${i + 1}`, value: `音频${i + 1}`,
     kind: 'audio', group: roles.map(role => role.name).join('、'), previewOnly: true, audioUrl: asset.voiceAudio?.url,
   }))
-  return [...currentAudio, ...images.filter(option => option.menuGroup), ...images.filter(option => !option.menuGroup), ...libraryAudio, ...numberedPreviews]
+  return [...currentAudio, ...images.filter(option => option.menuGroup === segmentReferenceGroup),
+    ...images.filter(option => !option.menuGroup), ...images.filter(option => option.menuGroup === outsideEpisodeGroup), ...libraryAudio, ...numberedPreviews]
 })
 const analyzePrompt = (prompt: string) =>
-  inspectPreviewCardAssets({ ...props.card, prompt }, props.assets, assetContext.value)
+  inspectPreviewPromptEdit(props.card, prompt, props.assets, assetContext.value, pendingPromptReferenceIds.value)
 const textareaText = (text: string) => text.replace(/\r\n?/gu, '\n')
 const editablePrompt = (text: string) => splitScriptVideoPromptStyle(text, assetContext.value.stylePreset)
 function joinPrompt(prefix: string, body: string) {
@@ -800,17 +945,20 @@ function pickPromptMedia(event: Event, kind: 'image' | 'audio') {
 function projectPrompt(card: PreviewCard) {
   const authored = textareaText(card.prompt)
   const context = assetContext.value
-  const references = inspectPreviewCardAssets({ ...card, prompt: authored }, props.assets, context)
+  const preview = pendingPromptReferenceIds.value.length ? { ...card, assetPlan: undefined,
+    assetIds: [...getPreviewCardBoundAssetIds(card), ...pendingPromptReferenceIds.value] } : card
+  const available = previewAssetsInEpisode(preview, props.assets, context)
+  const references = inspectPreviewCardAssets({ ...preview, prompt: authored }, available, context)
   const source = references.text
   const { body, prefix, style } = editablePrompt(source)
-  const editable = { ...card, prompt: source }
+  const editable = { ...preview, prompt: source }
   // Normalize real references before building the display and its hover bounds.
   // Spoken names remain literal, and need no display-only @ marker.
-  const analyzed = source === authored ? references : inspectPreviewCardAssets(editable, props.assets, context)
-  const voices = getScriptVideoPromptVoices(editable, props.assets, {
+  const analyzed = source === authored ? references : inspectPreviewCardAssets(editable, available, context)
+  const voices = getScriptVideoPromptVoices(editable, available, {
     ...context, provider: props.videoProvider, model: props.videoModel, promptMode: props.promptMode,
   })
-  const sceneProblems = scriptVideoSceneReferenceProblems(editable, props.assets)
+  const sceneProblems = card.assetPlan ? [] : scriptVideoSceneReferenceProblems(editable, available)
   const indices = new Map(voices.flatMap(({ roles }, i) => roles.map(role => [role.id, i + 1] as const)))
   const mentions = offsetMentions(analyzed.mentions, prefix.length)
   const authoredPrefix = editablePrompt(authored).prefix.length
@@ -839,7 +987,7 @@ function offsetMentions<T extends { start: number; end: number }>(mentions: read
   return mentions.filter(hit => hit.start >= offset).map(hit => ({ ...hit, start: hit.start - offset, end: hit.end - offset }))
 }
 const savedPrompt = computed(() => projectPrompt(props.card))
-const hasPromptBody = computed(() => Boolean(savedPrompt.value.view.source.trim()))
+const hasPromptBody = computed(() => Boolean(props.card.finalPromptEdit?.text.trim() ?? savedPrompt.value.view.source.trim()))
 const promptDraft = shallowRef<PreviewCard>()
 const activePrompt = computed(() => promptDraft.value?.id === props.card.id
   ? projectPrompt(promptDraft.value) : savedPrompt.value)
@@ -851,64 +999,162 @@ const referenceConflicts = computed(() => referenceRanges(
   analyzedPrompt.value.problems, promptProjection.value.sceneProblems, promptProjection.value.prefix.length,
 ))
 const hasUnresolvedReferences = computed(() => referenceConflicts.value.length > 0)
+const promptGuide = computed(() => {
+  if (props.finalPrompt && !props.finalPrompt.error && !props.card.promptNeedsSync && !verifiedFinalPrompt.value && hasPromptBody.value)
+    return '正在同步最终提示词…'
+  return !directFinalDelivery.value && hasUnresolvedReferences.value
+    ? '悬停黄色标记选择素材，或输入 @ 引用素材。' : '输入 @ 引用素材。'
+})
 const materialUse = computed(() => analyzedPrompt.value.materialUse)
 const promptVoices = computed(() => promptProjection.value.voices)
 const promptVoiceView = computed(() => promptProjection.value.view)
 const promptInput = ref<InstanceType<typeof MentionTextarea>>()
-const promptDialog = ref<HTMLDialogElement>()
-const promptDialogBody = ref<HTMLElement>()
-const promptTitleId = useId()
-const promptExpanded = ref(false)
-let movingPromptEditor = false
+type DirectPromptDraft = { cardId: string; delivery: FinalPromptDelivery; text: string }
+type DirectPromptSnapshot = { text: string; selection?: PromptSelection }
+const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
+  const edit = props.card.finalPromptEdit
+  if (!edit) return
+  const images: FinalPromptReference[] = [], audios: FinalPromptReference[] = []
+  const frames = props.frameEditor?.frames.value
+  for (const reference of edit.references) {
+    const index = Number(reference.tag.match(/\d+/u)?.[0]) || 0
+    const [kind, id] = reference.key.split(':')
+    const asset = id ? projectAssetsById.value.get(id) : undefined
+    if (kind === 'audio') audios.push({ ...reference, index, url: asset?.voiceAudio?.url ?? '' })
+    else {
+      const url = kind === 'continuation' ? frames?.tail?.imageUrl
+        : kind === 'lighting' ? frames?.lighting.find(range => range.startShot === Number(id))?.imageUrl : asset?.image
+      images.push({ ...reference, index, url: url ?? '' })
+    }
+  }
+  return { source: 'draft', prompt: textareaText(edit.text), images, audios, missingVoices: [] }
+})
+const finalDraft = shallowRef<DirectPromptDraft>()
+const focusedFinalCardId = ref<string>()
+const directUndo: DirectPromptSnapshot[] = [], directRedo: DirectPromptSnapshot[] = []
+let directHistoryDelivery: FinalPromptDelivery | undefined
+const directFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
+  const cardId = props.card.id
+  if (props.card.promptNeedsSync || promptDraft.value?.id === cardId) return
+  const delivery = verifiedFinalPrompt.value
+  const draft = finalDraft.value
+  if (draft?.cardId === cardId && (focusedFinalCardId.value === cardId || !delivery || draft.delivery === delivery)) return draft
+  const current = blankFinalPrompt.value ? storedFinalDelivery.value : delivery ?? storedFinalDelivery.value
+  if (current) return { cardId, delivery: current, text: textareaText(current.prompt) }
+})
+const promptDisplayText = computed(() => directFinalPrompt.value?.text ?? promptVoiceView.value.text)
+const directFinalDelivery = computed(() => directFinalPrompt.value?.delivery)
+const finalReferenceOptions = computed(() => {
+  const delivery = directFinalDelivery.value
+  if (!delivery) return []
+  return [...delivery.images.flatMap((reference, i) => reference.tag ? [{
+    id: `final-image-${i}`, value: reference.tag, label: reference.name,
+    kind: finalPromptImageKind(reference, props.assets) ?? 'prop', image: reference.url, previewOnly: true,
+  }] : []), ...delivery.audios.flatMap((reference, i) => reference.tag ? [{
+    id: `final-audio-${i}`, value: reference.tag, label: reference.name, kind: 'audio', audioUrl: reference.url, previewOnly: true,
+  }] : [])]
+})
+const promptDisplayOptions = computed(() => {
+  const delivery = directFinalDelivery.value
+  if (!delivery) return mentionOptions.value
+  const audioNumbers = new Map(delivery.audios.map(audio => [audio.url, audio.index]))
+  return [...mentionOptions.value.filter(option => !option.previewOnly).map(option => 'audioUrl' in option
+    ? { ...option, audioNumber: audioNumbers.get(option.audioUrl ?? '') } : option), ...finalReferenceOptions.value]
+})
+const finalReferenceMatcher = computed(() => {
+  const byToken = new Map(finalReferenceOptions.value.map(option => [option.value, option.id]))
+  for (const option of promptDisplayOptions.value) {
+    if (option.previewOnly || byToken.has('@' + option.value)) continue
+    byToken.set('@' + option.value, option.id)
+  }
+  const patterns = [...byToken.keys()].sort((a, b) => b.length - a.length).map(token => {
+    const prefix = token.startsWith('@') ? '' : '(?<!@)'
+    const suffix = /\d$/u.test(token) ? '(?!\\d)' : ''
+    return prefix + token.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&') + suffix
+  })
+  return { byToken, matcher: patterns.length ? new RegExp(patterns.join('|'), 'gu') : undefined }
+})
+function resetDirectHistory() {
+  directHistoryDelivery = undefined
+  directUndo.length = 0
+  directRedo.length = 0
+}
+function rememberDirectDelivery(delivery: FinalPromptDelivery) {
+  if (directHistoryDelivery === delivery) return
+  resetDirectHistory()
+  directHistoryDelivery = delivery
+}
+function saveDirectPrompt(draft: DirectPromptDraft, text: string) {
+  if (text === draft.text) return
+  finalDraft.value = { ...draft, text }
+  promptCopyStatus.value = ''
+  const keys = new Set<string>(), tags = new Set<string>()
+  const references = [...draft.delivery.images, ...draft.delivery.audios].flatMap(({ key, tag, name }) => {
+    if (!key || !tag || keys.has(key) || tags.has(tag)) return []
+    keys.add(key)
+    tags.add(tag)
+    return [{ key, tag, name }]
+  })
+  const finalPromptEdit = { text, references }
+  const next = { ...props.card, finalPromptEdit }
+  if (next.excludedAssetIds?.length) {
+    const previous = resolveScriptVideoFinalPromptEdit({ text: draft.text, references }, props.assets).keys
+    const restored = new Set(resolveScriptVideoFinalPromptEdit(finalPromptEdit, props.assets).parts.flatMap(({ binding, named }) =>
+      named && binding && !previous.has(binding.key) ? [binding.key.slice(6)] : []))
+    next.excludedAssetIds = next.excludedAssetIds.filter(id => !restored.has(id))
+    if (!next.excludedAssetIds.length) delete next.excludedAssetIds
+  }
+  emit('update', next)
+}
+function editDirectPrompt(draft: DirectPromptDraft, text: string, previousSelection?: PromptSelection) {
+  if (text === draft.text) return
+  rememberDirectDelivery(draft.delivery)
+  directUndo.push({ text: draft.text, selection: previousSelection })
+  if (directUndo.length > 100) directUndo.shift()
+  directRedo.length = 0
+  saveDirectPrompt(draft, text)
+}
+function startPromptComposition() {
+  if (!directFinalPrompt.value) compositionProjection.value = promptProjection.value
+}
 async function locateUnresolvedReference() {
   tab.value = 'prompt'
   await nextTick()
+  if (directFinalPrompt.value) {
+    await openSegmentChecks()
+    if (assetBindingPanel.value) focusReferenceIssues(assetBindingPanel.value)
+    else if (shotMaterialRows.value.some(row => row.issues.length)) focusReferenceIssues(shotMaterialPanel.value)
+    return
+  }
   promptInput.value?.focusUnresolvedReference()
 }
-async function expandPromptEditor() {
-  const dialog = promptDialog.value
-  if (!dialog || promptExpanded.value) return
-  const position = promptInput.value?.editingPosition()
-  movingPromptEditor = true
-  try {
-    promptExpanded.value = true
-    await nextTick()
-    if (!dialog.isConnected || tab.value !== 'prompt') {
-      promptExpanded.value = false
-      return
-    }
-    dialog.showModal()
-    promptInput.value?.focusEditor(position)
-  } finally {
-    movingPromptEditor = false
-  }
-}
-async function collapsePromptEditor() {
-  const position = promptInput.value?.editingPosition()
-  promptExpanded.value = false
-  await nextTick()
-  if (tab.value === 'prompt') promptInput.value?.focusEditor(position)
-}
 watch(promptVoiceView, (view, previous) => {
-  if (view.source !== previous.source || view.text === previous.text) return
+  if (directFinalDelivery.value || view.source !== previous.source || view.text === previous.text) return
   // Reference numbers can change when two characters no longer share a recording.
   const remap = (offset: number) => view.displayOffset(previous.sourceOffset(offset),
     previous.cues.some(cue => cue.start === offset))
   promptInput.value?.remapDisplay(previous.text, view.text, remap)
 })
 function previewRanges(text: string) {
+  if (directFinalDelivery.value) {
+    const { byToken, matcher } = finalReferenceMatcher.value
+    return matcher ? [...text.matchAll(matcher)].map(match => ({
+      id: byToken.get(match[0]), start: match.index, end: match.index + match[0].length,
+    })) : []
+  }
   const view = promptVoiceView.value
   const { prefix, mentions } = promptProjection.value
   if (text !== view.text) {
     const full = joinPrompt(prefix, text)
-    const { mentions, problems } = analyzePrompt(full)
+    const { mentions, problems, referenceAssets } = analyzePrompt(full)
     const offset = full.length - text.length
-    const scenes = scriptVideoSceneReferenceProblems({ ...props.card, prompt: full }, props.assets)
+    const scenes = scriptVideoSceneReferenceProblems({ ...props.card, prompt: full }, referenceAssets)
     return [...offsetMentions(mentions, offset), ...referenceRanges(problems, scenes, offset)]
       .sort((a, b) => a.start - b.start)
   }
+  const numberedAudioStarts = new Set(view.cues.filter(cue => cue.sourceStart < cue.sourceEnd).map(cue => cue.sourceStart))
   return [
-    ...mentions.filter(hit => hit.usage !== 'audio').map(hit => ({
+    ...mentions.filter(hit => hit.usage !== 'audio' || !numberedAudioStarts.has(hit.start)).map(hit => ({
       ...hit, start: view.displayOffset(hit.start), end: view.displayOffset(hit.end, true),
     })),
     ...referenceConflicts.value.map(hit => ({
@@ -961,6 +1207,19 @@ function resetPromptHistory() {
   redoEdits.length = 0
 }
 function movePromptHistory(action: 'undo' | 'redo') {
+  const direct = directFinalPrompt.value
+  if (direct) {
+    rememberDirectDelivery(direct.delivery)
+    const from = action === 'undo' ? directUndo : directRedo
+    const to = action === 'undo' ? directRedo : directUndo
+    const snapshot = from.pop()
+    if (!snapshot) return
+    to.push({ text: direct.text, selection: promptInput.value?.editingPosition() })
+    saveDirectPrompt(direct, snapshot.text)
+    const selection = snapshot.selection
+    promptInput.value?.syncDisplay(snapshot.text, selection?.selectionStart, selection?.selectionEnd, selection?.selectionDirection)
+    return
+  }
   const { view, prefix } = activePrompt.value
   if (historySource !== view.source) {
     resetPromptHistory()
@@ -980,6 +1239,14 @@ function movePromptHistory(action: 'undo' | 'redo') {
 }
 
 function beginPromptEdit() {
+  if (props.finalPrompt) emit('update:editingPrompt', true)
+  const direct = directFinalPrompt.value
+  if (direct) {
+    focusedFinalCardId.value = props.card.id
+    finalDraft.value = direct
+    rememberDirectDelivery(direct.delivery)
+    return
+  }
   if (promptDraft.value?.id === props.card.id) return
   promptDraft.value = { ...props.card }
 }
@@ -988,14 +1255,22 @@ function clearPromptEdit() {
   compositionProjection.value = undefined
   lastEdit = undefined
 }
-watch([() => props.card.id, tab], () => {
+watch([() => props.card.id, tab], ([cardId], [previousCardId]) => {
   closeBindingCandidatePreview()
-  if (promptDialog.value?.open) promptDialog.value.close()
   clearPromptEdit()
   resetPromptHistory()
+  resetDirectHistory()
+  focusedFinalCardId.value = undefined
+  if (cardId !== previousCardId) finalDraft.value = undefined
 })
+watch(() => props.card.id, () => { pendingPromptReferenceIds.value = [] })
 
 function editPrompt(display: string, input: HTMLTextAreaElement, previousSelection?: PromptSelection) {
+  const direct = directFinalPrompt.value
+  if (direct) {
+    editDirectPrompt(direct, display, previousSelection)
+    return
+  }
   const cardId = props.card.id
   const { view, prefix } = promptProjection.value
   const edit = editScriptVideoPromptVoiceView(view, display, input.selectionStart, input.selectionEnd, previousSelection)
@@ -1023,6 +1298,9 @@ function editPrompt(display: string, input: HTMLTextAreaElement, previousSelecti
 const actionWarningId = useId()
 const actionWarnings = computed(() => {
   const warnings: string[] = []
+  if (props.card.finalPromptEdit && !props.card.finalPromptEdit.text.trim()) warnings.push('请输入最终视频提示词。')
+  if (props.card.assetPlan?.issues.length && !props.recoveringVideoDelivery)
+    warnings.push('请先处理本片段的素材问题。')
   if (assetBindingRows.value.length && !props.recoveringVideoDelivery)
     warnings.push(hasBindingConflicts.value ? '请先确认本片段需要的参考素材。' : '请先补齐本片段需要的参考素材。')
   if (props.card.manuallyAdded) return hasPromptBody.value ? warnings : [...warnings, '请输入视频提示词。']
@@ -1041,8 +1319,40 @@ const advisoryWarnings = computed(() => [...new Set([
     ? `请选择「${scene.name}」的场景参考图。`
     : `缺少「${scene.name}」的场景参考图，可输入 @ 引用项目资产。`),
 ])])
+const segmentCheckMessages = computed(() => {
+  const planIssues = props.card.promptNeedsSync ? [] : props.card.assetPlan?.issues ?? []
+  const shotNumber = new Map(props.card.shots.map((shot, index) => [shot.id, index + 1] as const))
+  const imageChecks = planIssues.flatMap(issue => {
+    const imageAssetId = missingShotImageId(issue)
+    return imageAssetId ? [{ message: issue.message, blocking: !props.recoveringVideoDelivery, imageAssetId,
+      shotNumber: issue.shotId ? shotNumber.get(issue.shotId) : undefined }] : []
+  })
+  const detailedMessages = new Set([
+    ...imageChecks.map(issue => issue.message), ...cardMaterialIssues.value,
+    ...shotMaterialRows.value.flatMap(row => row.issues.map(({ issue }) => issue.message)),
+    ...assetBindingRows.value.map(row => row.message),
+  ])
+  const otherPlanChecks = planIssues.filter(issue => !detailedMessages.has(issue.message))
+    .map(issue => ({ message: issue.message, blocking: !props.recoveringVideoDelivery }))
+  for (const issue of otherPlanChecks) detailedMessages.add(issue.message)
+  if (planIssues.length) detailedMessages.add('请先处理本片段的素材问题。')
+  if (assetBindingRows.value.length) {
+    detailedMessages.add('请先确认本片段需要的参考素材。')
+    detailedMessages.add('请先补齐本片段需要的参考素材。')
+  }
+  return mergeScriptVideoCheckMessages([
+    ...imageChecks, ...otherPlanChecks,
+    ...actionWarnings.value.filter(message => !detailedMessages.has(message)).map(message => ({ message, blocking: true })),
+    ...[...advisoryWarnings.value, ...finalPromptNotices.value].filter(message => !detailedMessages.has(message)).map(message => ({ message })),
+  ], props.assets)
+})
+const showLocateSegmentReference = computed(() => hasUnresolvedReferences.value && (!directFinalDelivery.value ||
+  assetBindingRows.value.length > 0 || shotMaterialRows.value.some(row => row.issues.length)))
+const hasSegmentChecks = computed(() => !!(segmentCheckMessages.value.length || assetBindingRows.value.length ||
+  shotMaterialRows.value.length || cardMaterialIssues.value.length || showLocateSegmentReference.value || props.finalPrompt?.error))
 function updatePrompt(prompt: string): PreviewCard {
-  const { mentions } = analyzePrompt(prompt)
+  const { mentions, pendingReferenceIds } = analyzePrompt(prompt)
+  pendingPromptReferenceIds.value = pendingReferenceIds
   const characters = new Set(props.assets.filter(asset => asset.kind === 'character').map(asset => asset.id))
   const assetIds = new Set(mentions
     .filter(hit => !hit.literal && characters.has(hit.id) || hit.explicit && hit.usage !== 'context')
@@ -1060,14 +1370,26 @@ function updatePrompt(prompt: string): PreviewCard {
   return checked
 }
 function finishPromptEdit(text: string, blurred = false) {
-  if (blurred && movingPromptEditor) return
+  const direct = directFinalPrompt.value
+  if (direct) {
+    editDirectPrompt(direct, text)
+    if (blurred) {
+      focusedFinalCardId.value = undefined
+      emit('update:editingPrompt', false)
+    }
+    return
+  }
   const { view, prefix } = promptProjection.value
   const source = text === view.text ? view.source : lastEdit?.display === text ? lastEdit.source
     : editScriptVideoPromptVoiceView(view, text, text.length, text.length).text
   const edited = lastEdit?.changed === true
-  if (blurred) clearPromptEdit()
+  if (blurred) {
+    clearPromptEdit()
+    if (props.finalPrompt) emit('update:editingPrompt', false)
+  }
   const authoredPrompt = joinPrompt(prefix, source)
   const result = analyzePrompt(authoredPrompt)
+  pendingPromptReferenceIds.value = result.pendingReferenceIds
   const ids = [...new Set([...props.card.assetIds, ...result.assetIds])]
   const saved = savedPrompt.value
   const savedText = textareaText(saved.normalizedText)
@@ -1075,8 +1397,9 @@ function finishPromptEdit(text: string, blurred = false) {
     (!!result.text && savedText.endsWith('\n\n' + result.text))
   // Accept server normalization after editing only if the saved text contains this edit.
   const currentText = textareaText(props.card.prompt)
-  const prompt = blurred && result.text === joinPrompt(prefix, view.source) && (!edited || savedIncludesEdit) ? saved.normalizedText
-    : result.text === currentText ? props.card.prompt : result.text
+  const nextText = props.card.assetPlan ? authoredPrompt : result.text
+  const prompt = blurred && nextText === joinPrompt(prefix, view.source) && (!edited || savedIncludesEdit) ? saved.normalizedText
+    : nextText === currentText ? props.card.prompt : nextText
   if (prompt === props.card.prompt && ids.length === props.card.assetIds.length) return
   const after = prompt === authoredPrompt ? result.mentions : analyzePrompt(textareaText(prompt)).mentions
   emit('update', checkedPromptUpdate({
@@ -1096,9 +1419,27 @@ function applyRevision(card: PreviewCard) {
   tab.value = 'prompt'
 }
 function removeReference(id: PreviewAsset['id']) {
-  const assetIds = props.card.assetIds.filter(item => item !== id)
-  if (!assetIds.length) assetQuery.value = ''
-  emit('update', rebindCardAssets(props.card, assetIds, props.assets, props.production))
+  if (bindingCandidatePreview.value?.asset.id === id) closeBindingCandidatePreview()
+  const card = props.card
+  const assetIdsBefore = new Set([...boundAssetIds.value, ...pendingPromptReferenceIds.value])
+  let editedPrompt = card.finalPromptEdit
+  if (editedPrompt) {
+    const { parts, keys } = resolveScriptVideoFinalPromptEdit(editedPrompt, props.assets)
+    const removed = new Set(['image:' + id, 'audio:' + id])
+    if ([...removed].some(key => keys.has(key))) {
+      assetIdsBefore.add(id)
+      editedPrompt = {
+        text: parts.map(({ text, binding }, i) => binding && removed.has(binding.key)
+          ? parts[i + 1]?.text.startsWith(binding.name) ? '' : binding.name
+          : text).join(''),
+        references: editedPrompt.references.filter(({ key }) => !removed.has(key)),
+      }
+    }
+  }
+  const current = { ...card, assetIds: [...assetIdsBefore], ...(editedPrompt && { finalPromptEdit: editedPrompt }) }
+  pendingPromptReferenceIds.value = pendingPromptReferenceIds.value.filter(item => item !== id)
+  const assetIds = current.assetIds.filter(item => item !== id)
+  emit('update', rebindCardAssets(current, assetIds, props.assets, props.production))
 }
 function updateShots(shots: PreviewCard['shots']) {
   const duration = Number(
@@ -1159,13 +1500,15 @@ function removeShot(index: number) {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 5px;
+  flex: none;
 }
 .sv-prompt-actions button {
   display: flex;
   align-items: center;
-  gap: 6px;
+  min-height: 24px;
+  padding: 2px 6px;
+  gap: 4px;
   color: var(--accent-text);
 }
 .sv-editor {
@@ -1179,15 +1522,17 @@ function removeShot(index: number) {
 }
 .sv-head {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 15px 28px 0px;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  padding: 6px 28px;
 }
+.sv-head .sv-reference-jump { display: none; }
 .sv-eyebrow {
   color: var(--text-3);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  white-space: nowrap;
 }
 .sv-eyebrow span {
   margin: 0 3px;
@@ -1197,9 +1542,13 @@ h3,
 p {
   margin: 0;
 }
-h2 {
-  margin-top: 7px;
-  font-size: 21px;
+.sv-head h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
   letter-spacing: 0.01em;
 }
 h3 {
@@ -1210,41 +1559,42 @@ p {
 }
 .sv-meta {
   display: flex;
-  gap: 8px;
+  gap: 5px;
+  flex: none;
   align-items: center;
-  margin-top: 8px;
-  font-size: 12px;
+  white-space: nowrap;
+  font-size: 11px;
   color: var(--text-2);
 }
 .sv-error,
 .sv-duration-note.error {
   color: var(--danger, #d66b60);
 }
-.sv-badge {
-  align-self: flex-start;
-  padding: 5px 9px;
-  border: 1px solid var(--border);
-  border-radius: 99px;
-  color: var(--text-2);
-  font-size: 11px;
-  white-space: nowrap;
+.sv-command-bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--border);
 }
 .sv-tabs {
   display: flex;
+  min-width: 0;
   overflow-x: auto;
-  gap: 22px;
-  padding: 0 28px;
-  border-bottom: 1px solid var(--border);
+  gap: 9px;
 }
 .sv-tabs button {
   flex: none;
-  padding: 5px 1px;
+  padding: 3px 1px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
   color: var(--text-2);
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1.45;
   cursor: pointer;
 }
 .sv-tabs button.active {
@@ -1256,23 +1606,44 @@ p {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 15px 28px 28px;
+  padding: 12px 28px 16px;
+}
+.sv-body-prompt {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  padding-block: 5px;
+}
+.sv-prompt-tools {
+  display: flex;
+  flex: 1 1 min(100%, 390px);
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 8px;
+  padding-block: 2px;
+}
+.sv-prompt-guide {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  font-size: 11px;
 }
 .sv-body-preview {
   display: flex;
   overflow: hidden;
   padding-block: 14px;
 }
-.sv-section-head,
-.sv-reference-head {
+.sv-section-head {
   display: flex;
   justify-content: space-between;
   align-items: start;
   gap: 12px;
   margin-bottom: 13px;
 }
-.sv-section-head p,
-.sv-reference-head p {
+.sv-section-head p {
   margin-top: 5px;
   color: var(--text-3);
   font-size: 12px;
@@ -1285,10 +1656,10 @@ p {
 .sv-editor :deep(.sv-prompt-input) {
   box-sizing: border-box;
   width: 100%;
-  min-height: 230px;
+  min-height: 0;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-1, var(--bg-2));
   color: var(--text-0);
   font: inherit;
@@ -1305,35 +1676,24 @@ p {
   border-color: transparent;
   background: transparent;
 }
-.sv-action-warning {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 8px;
-  margin-bottom: 10px;
-  max-height: 9rem;
-  overflow-y: auto;
-  padding: 9px 11px;
-  border: 1px solid var(--border-strong, var(--border));
-  border-radius: 7px;
-  color: var(--warning, #b77429);
-  background: var(--surface-1, var(--bg-2));
-  font-size: 12px;
-}
-.sv-action-warning p + p {
-  margin-top: 4px;
-}
-.sv-action-warning > div {
-  min-width: 0;
+.sv-segment-checks {
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  color: var(--text-2);
+  font-size: 11px;
   overflow-wrap: anywhere;
 }
-.sv-action-warning button {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
+.sv-segment-checks > summary { padding: 5px 0; color: var(--text-0); font-weight: 650; cursor: pointer; }
+.sv-segment-checks > :not(summary) { margin-bottom: 6px; }
+.sv-check-messages {
+  margin-top: 0;
+  padding-inline-start: 16px;
+  line-height: 1.55;
 }
-.sv-action-warning-actions,
+.sv-check-messages li + li { margin-top: 4px; }
+.sv-check-blocking { color: var(--warning, #b77429); }
+.sv-check-actions,
 .sv-asset-binding-options {
   display: flex;
   flex-wrap: wrap;
@@ -1341,24 +1701,23 @@ p {
   gap: 6px;
 }
 .sv-asset-bindings {
-  margin-bottom: 16px;
-  padding: 9px 13px;
+  padding: 0 6px;
   border: 1px solid var(--border-strong, var(--border));
-  border-radius: 7px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-1, var(--bg-2));
   overflow-wrap: anywhere;
 }
-.sv-asset-bindings:focus {
+.sv-asset-bindings > summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .sv-asset-bindings h3 {
-  margin: 0 0 8px;
+  display: inline;
   color: var(--warning, #b77429);
-  font-size: 13px;
+  font-size: inherit;
 }
 .sv-asset-bindings ul {
-  margin: 0;
+  margin: 0 0 6px;
   padding: 0;
   list-style: none;
 }
@@ -1398,7 +1757,7 @@ p {
   margin: 0;
   padding: 7px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-raised);
   color: var(--text-1);
   box-shadow: var(--shadow-lg);
@@ -1407,7 +1766,7 @@ p {
 .sv-binding-candidate-preview img {
   width: 100%;
   height: 100%;
-  border-radius: 5px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--bg-2);
   object-fit: contain;
 }
@@ -1429,30 +1788,54 @@ p {
 .sv-asset-binding-other[open] summary {
   margin-bottom: 5px;
 }
-.sv-reference-head {
-  margin-top: 24px;
+.sv-reference-panel {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 5px;
+  color: var(--text-0);
 }
-.sv-assets {
+.sv-reference-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sv-reference-panel-inline {
+  min-height: 0;
+  max-height: min(35dvh, 300px);
+  padding: 0 28px 8px;
+  overflow-y: auto;
+}
+.sv-reference-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  align-items: center;
+  gap: 5px;
+}
+.sv-reference-head h3 { flex: 1; min-width: 0; font-size: 13px; }
+.sv-reference-panel .sv-empty { margin: 0; padding: 4px 0; }
+.sv-reference-panel .sv-style { margin: 0; }
+.sv-reference-more,
+.sv-reference-uploads .sv-button {
+  min-height: 24px;
+  padding: 2px 5px;
+  font-size: 11px;
+}
+.sv-reference-more { justify-self: start; }
+.sv-reference-uploads { display: flex; flex-wrap: wrap; gap: 5px; }
+.sv-assets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
 }
 .sv-asset {
   display: flex;
   align-items: center;
-  gap: 3px;
-  width: 160px;
+  gap: 4px;
   min-width: 0;
-  padding: 7px;
+  padding: 6px 7px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-1, var(--bg-2));
   color: var(--text-1);
 }
 .sv-asset.selected {
-  border-color: var(--accent);
-  background: var(--accent-bg);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
 }
 .sv-reference-view,
 .sv-reference-remove {
@@ -1467,7 +1850,7 @@ p {
 }
 .sv-reference-view {
   flex: 1;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 .sv-reference-view:disabled {
@@ -1478,13 +1861,13 @@ p {
 }
 .sv-reference-remove {
   flex: none;
-  width: 23px;
-  height: 25px;
+  width: 22px;
+  height: 26px;
   justify-content: center;
-  border-radius: 5px;
+  border-radius: var(--vp-corner-radius, 7px);
   color: var(--accent-text, var(--accent));
 }
-.sv-reference-remove:hover {
+.sv-reference-remove:is(:hover, :focus-visible) {
   color: var(--action-danger, var(--error));
   background: var(--action-danger-bg, var(--error-bg));
 }
@@ -1492,13 +1875,12 @@ p {
   display: grid;
   place-items: center;
   overflow: hidden;
-  width: 35px;
-  height: 35px;
+  width: 26px;
+  height: 26px;
   flex: none;
-  border-radius: 6px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--bg-2);
   color: var(--text-2);
-  font-size: 15px;
 }
 .sv-thumb img {
   width: 100%;
@@ -1517,12 +1899,14 @@ p {
   white-space: nowrap;
 }
 .sv-asset-copy strong {
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.25;
 }
 .sv-asset-copy small {
   color: var(--text-3);
   font-size: 10px;
-  margin-top: 3px;
+  line-height: 1.25;
+  margin-top: 2px;
 }
 .sv-reference-dialog {
   width: min(900px, calc(100vw - 32px));
@@ -1530,48 +1914,13 @@ p {
   margin: auto;
   padding: 0;
   border: 1px solid var(--border-strong, var(--border));
-  border-radius: var(--radius-lg, 14px);
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-raised, var(--bg-1));
   color: var(--text-0);
   box-shadow: var(--shadow-lg);
 }
 .sv-reference-dialog::backdrop {
   background: var(--scrim, #000a);
-}
-.sv-prompt-dialog {
-  width: min(1120px, calc(100vw - 32px));
-  height: min(780px, calc(100dvh - 48px));
-  overflow: visible;
-}
-.sv-prompt-dialog[open] {
-  display: flex;
-  flex-direction: column;
-}
-.sv-prompt-dialog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px clamp(14px, 2vw, 24px);
-  border-bottom: 1px solid var(--border);
-}
-.sv-prompt-dialog-header h3 { font-size: 16px; }
-.sv-prompt-dialog-header p {
-  margin-top: 4px;
-  color: var(--text-2);
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-.sv-prompt-dialog-header button { flex-shrink: 0; }
-.sv-prompt-dialog-body {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  padding: 14px clamp(14px, 2vw, 24px) clamp(14px, 2vw, 24px);
-}
-.sv-prompt-dialog-body :deep(.sv-prompt-input) {
-  min-height: 0;
-  font-size: 15px;
 }
 .sv-reference-dialog-content {
   display: grid;
@@ -1593,14 +1942,14 @@ p {
   width: 100%;
   max-height: min(75dvh, calc(100dvh - 128px));
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--bg-0);
 }
 .sv-specs {
   margin-bottom: 16px;
   padding: 11px 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--vp-corner-radius, 7px);
 }
 .sv-specs summary {
   color: var(--text-1);
@@ -1616,11 +1965,51 @@ p {
   font-size: 13px;
   line-height: 1.65;
 }
+.sv-shot-materials {
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  color: var(--text-2);
+  font-size: 12px;
+}
+.sv-shot-materials > summary,
+.sv-asset-bindings > summary {
+  padding: 5px 0;
+  color: var(--text-1);
+  font-size: 11px;
+  cursor: pointer;
+}
+.sv-shot-materials ol {
+  display: grid;
+  gap: 9px;
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+}
+.sv-shot-materials li {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.sv-shot-materials strong {
+  color: var(--text-1);
+}
+.sv-shot-material-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+.sv-shot-material-issue {
+  color: var(--warning);
+}
 .sv-legacy-note {
   margin: 0 0 16px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: var(--vp-corner-radius, 7px);
   color: var(--warning, #b77429);
   font-size: 12px;
 }
@@ -1644,7 +2033,7 @@ p {
 .sv-continuity-line { border-left: 2px solid var(--accent); padding: 1px 12px; }
 .sv-continuity-line p { margin: 3px 0 0; }
 .sv-ending { margin-top: 16px; }
-.sv-table-wrap { min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.sv-table-wrap { min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--vp-corner-radius, 7px); }
 .sv-shot-table, .sv-voices { width: 100%; border-spacing: 0; table-layout: fixed; text-align: left; }
 .sv-shot-table { min-width: 580px; }
 .sv-shot-mobile-label { display: none; }
@@ -1674,7 +2063,7 @@ p {
   width: 100%;
   padding: 5px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-raised, var(--bg-2));
   color: var(--text-0);
   font: inherit;
@@ -1710,7 +2099,7 @@ p {
   min-width: 0;
   min-height: 0;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--vp-corner-radius, 7px);
   overflow: hidden;
 }
 .sv-player video {
@@ -1729,7 +2118,7 @@ p {
   flex-direction: column;
   justify-content: center;
   padding: 20px 24px;
-  border-radius: 8px;
+  border-radius: var(--vp-corner-radius, 7px);
   background: linear-gradient(135deg, #20383d, #111c27);
   color: #ecf5f3;
 }
@@ -1798,9 +2187,10 @@ p {
   background: var(--accent);
 }
 .sv-footer {
-  padding: 14px 28px;
+  padding: 4px 28px;
   border-top: 1px solid var(--border);
 }
+.sv-footer-actions .sv-button { min-height: 30px; padding-block: 4px; }
 .sv-footer-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1820,7 +2210,7 @@ p {
   min-height: 34px;
   padding: 7px 12px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: var(--vp-corner-radius, 7px);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -1856,11 +2246,13 @@ p {
   .sv-editor {
     height: auto;
   }
-  .sv-body,
-  .sv-action-warning {
+  .sv-body {
     flex: none;
     max-height: none;
     overflow: visible;
+  }
+  .sv-body-prompt :deep(.mention-textarea) {
+    min-height: clamp(220px, 50dvh, 420px);
   }
   .sv-player video {
     height: auto;
@@ -1871,14 +2263,18 @@ p {
     overscroll-behavior-x: contain;
   }
 }
+@media (max-width: 850px), (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
+  .sv-head { flex-wrap: wrap; gap: 4px 8px; }
+  .sv-head .sv-reference-jump { display: inline-flex; }
+}
 @media (max-width: 650px) {
   .sv-head,
+  .sv-command-bar,
   .sv-body {
     padding-inline: 12px;
   }
-  .sv-head h2 { font-size: 17px; margin-top: 5px; }
+  .sv-head h2 { flex-basis: 55%; font-size: 16px; }
   .sv-body h3 { font-size: 12px; }
-  .sv-badge { padding: 3px 6px; font-size: 10px; }
   .sv-head > div {
     min-width: 0;
     overflow-wrap: anywhere;
@@ -1886,11 +2282,9 @@ p {
   .sv-meta {
     flex-wrap: wrap;
     gap: 5px 8px;
-    margin-top: 5px;
     font-size: 11px;
   }
   .sv-tabs {
-    padding: 0 12px;
     gap: 12px;
   }
   .sv-tabs button,
@@ -1900,25 +2294,19 @@ p {
   }
   .sv-button { padding: 4px 6px; gap: 4px; }
   .sv-button > svg { flex: none; width: 12px; }
-  .sv-section-head,
-  .sv-reference-head {
+  .sv-section-head {
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 5px 8px;
     margin-bottom: 8px;
   }
-  .sv-section-head p, .sv-reference-head p { margin-top: 3px; font-size: 11px; }
-  .sv-reference-head { margin-top: 16px; }
-  .sv-prompt-actions {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    width: 100%;
-    gap: 4px;
-  }
-  .sv-prompt-actions button { justify-content: center; padding-inline: 3px; gap: 3px; }
-  .sv-prompt-actions .sv-caption { grid-column: 1 / -1; }
-  .sv-editor :deep(.sv-prompt-input),
-  .sv-prompt-dialog-body :deep(.sv-prompt-input) {
+  .sv-section-head p { margin-top: 3px; font-size: 11px; }
+  .sv-prompt-tools { flex-basis: 100%; flex-wrap: wrap; justify-content: space-between; }
+  .sv-prompt-guide { overflow: visible; white-space: normal; }
+  .sv-prompt-actions { max-width: 100%; flex-wrap: wrap; }
+  .sv-prompt-actions button,
+  .sv-reference-uploads .sv-button { min-height: 32px; }
+  .sv-editor :deep(.sv-prompt-input) {
     font-size: 14px;
     line-height: 1.65;
     padding: 10px;
@@ -1955,7 +2343,7 @@ p {
     gap: 8px;
     padding: 10px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--vp-corner-radius, 7px);
   }
   .sv-shot-table tbody :is(th, td) {
     padding: 0;
@@ -1987,7 +2375,7 @@ p {
     gap: 2px;
   }
   .sv-footer {
-    padding: 9px 12px;
+    padding: 5px 12px;
   }
   .sv-footer-actions {
     display: grid;
@@ -1996,25 +2384,14 @@ p {
     gap: 5px;
   }
   .sv-footer-secondary { display: contents; }
-  .sv-footer-actions .sv-button { justify-content: center; text-align: center; }
+  .sv-footer-actions .sv-button { justify-content: center; min-height: 34px; text-align: center; }
   .sv-footer-actions .sv-button > svg { display: none; }
-  .sv-action-warning { flex-wrap: wrap; }
-  .sv-asset {
-    width: calc(50% - 4px);
-    padding: 5px;
-  }
   .sv-reference-dialog {
     width: calc(100% - 16px);
     max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   }
-  .sv-prompt-dialog-header {
-    padding: 10px;
-  }
-  .sv-prompt-dialog-body {
-    padding: 10px;
-  }
 }
 @media (max-width: 360px) {
-  .sv-prompt-actions, .sv-footer-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv-footer-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>

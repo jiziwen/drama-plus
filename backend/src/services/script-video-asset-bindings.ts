@@ -1,19 +1,22 @@
 import { scriptVideoCharacterBase } from './script-video-asset-identity.js'
+import { parseScriptVideoSceneLocation, scriptVideoSceneAssetLocation, scriptVideoSceneLocationKey, scriptVideoSceneTime } from './script-video-asset-package.js'
 import { normalizeScriptVideoSceneNumbers, scriptVideoAssetSourceScenes, type ScriptVideoAssetBindingRequirement } from './script-video-asset-scenes.js'
-import { scriptVideoAssetScopeRanges, scriptVideoCameraRanges, scriptVideoShotHeadings } from './script-video-asset-scope.js'
-import { annotateScriptVideoAssets, isScriptVideoGenericCharacterRole, isScriptVideoSingleHanName, scriptVideoMaterialEvidenceText, type MentionAsset } from './script-video-mentions.js'
+import { isScriptVideoNonvisualMention, scriptVideoAssetScopeRanges, scriptVideoCameraRanges, scriptVideoShotHeadings } from './script-video-asset-scope.js'
+import { annotateScriptVideoAssets, isScriptVideoCharacterRoleName, isScriptVideoGenericCharacterRole, isScriptVideoSingleHanName, scriptVideoMaterialEvidenceText, type MentionAsset } from './script-video-mentions.js'
+import { scanScriptVideoSourceEvidence, scriptVideoSourceDeclaresCharacter, scriptVideoSourceQuoteSupportsAsset } from './script-video-source-evidence.js'
 import type { ScriptVideoAsset, ScriptVideoInput } from './script-video-types.js'
 
 type Requirement = ScriptVideoAssetBindingRequirement
 type BindingShot = { camera?: string; action?: string; dialogue?: string; visualAssetIds?: string[]; speakerAssetIds?: string[] }
 type BindingCard = {
   id: string; title?: string; summary?: string; prompt?: string; scene?: string; opening?: string; characters?: string
-  assetIds: string[]; shots: readonly BindingShot[]; openingAssetIds?: string[]; excludedAssetIds?: string[]
+  assetIds: string[]; shots: readonly BindingShot[]; openingAssetIds?: string[]; excludedAssetIds?: string[]; manualAssetIds?: string[]
   sourceSceneIds?: string[]; assetBindingRequirements?: Requirement[]
   status?: string; videoUrl?: string; manuallyAdded?: true
 }
-type Asset = MentionAsset & Pick<ScriptVideoAsset, 'assetIdentity' | 'aliases' | 'image'>
+type Asset = MentionAsset & Pick<ScriptVideoAsset, 'assetIdentity' | 'aliases' | 'image' | 'versionLabel'>
 type Scene = ReturnType<typeof scriptVideoAssetSourceScenes>[number]
+type Location = NonNullable<ReturnType<typeof parseScriptVideoSceneLocation>>
 const kinds = new Set(['character', 'scene', 'prop', 'creature'])
 const normalize = (text: string) => text.normalize('NFKC').toLowerCase().replace(/\s+/gu, '')
 const namesOf = (asset: Asset) => [...new Set([asset.name, ...(asset.aliases ?? []), asset.assetIdentity?.split(/[｜|]/u, 1)[0],
@@ -24,21 +27,6 @@ const contains = (text: string, label: string) => normalize(text).includes(norma
 
 const untrustedSourceLabel = (asset: Asset, label: string) => isScriptVideoSingleHanName(label.trim()) ||
   asset.kind === 'character' && isScriptVideoGenericCharacterRole(label.trim())
-
-function sourceDeclaresCharacter(asset: Asset, label: string, source: string) {
-  if (asset.kind !== 'character') return false
-  const assetName = normalize(asset.name)
-  const displayBase = normalize(scriptVideoCharacterBase({ ...asset, assetIdentity: undefined }))
-  const role = normalize(label)
-  for (const line of source.matchAll(/^[ \t]*(?:人物|出场人物|角色|出场角色)[：:][ \t]*([^\r\n]+)/gmu)) {
-    for (const entry of line[1].split(/[、，,；;]/u)) {
-      const name = normalize(entry.trim().replace(/^@/u, ''))
-      if (name === role && (name === assetName || name === displayBase)) return true
-      if (name === `${role}(${assetName})` || name === `${assetName}(${role})`) return true
-    }
-  }
-  return false
-}
 
 function sceneMention(text: string, sceneId: string) {
   const normalized = normalizeScriptVideoSceneNumbers(sceneId)
@@ -64,31 +52,57 @@ function sceneSections(text: string) {
     .filter(section => section && !/^(?:@[^：:\r\n]+?)?镜头\s*\d+\s*转场\s*[：:]/u.test(section))
 }
 
-const locationKey = (name: string) => normalize(name).replace(/[·・]/gu, '')
+const locationKey = scriptVideoSceneLocationKey
 
-function matchesLocation(asset: Asset, name: string) {
-  const key = locationKey(name)
-  return key.length >= 2 && namesOf(asset).some(name => {
-    if (locationKey(name) === key) return true
-    // An imported image can include a town prefix, e.g. 临安·红尘客栈大堂.
-    const parts = name.split(/[·・\-‐‑‒–—―－]/u)
-    return key.length >= 4 && parts.slice(1).some((_, index) => locationKey(parts.slice(index + 1).join('')) === key)
-  })
+function locationNameMatches(name: string, target: string) {
+  if (locationKey(name) === target) return true
+  // An imported image can include a town prefix, e.g. 临安·红尘客栈大堂.
+  const parts = name.split(/[·・\-‐‑‒–—―－]/u)
+  return target.length >= 4 && parts.slice(1).some((_, index) => locationKey(parts.slice(index + 1).join('')) === target)
 }
 
-function evidenceScene(script: string, scenes: Scene[], quote: string, offset: number, recorded?: string): Scene | undefined | false {
+function matchesLocation(asset: Asset, name: string) {
+  const key = locationKey(parseScriptVideoSceneLocation(name)?.name ?? name)
+  const location = scriptVideoSceneAssetLocation(asset)
+  return key.length >= 2 && [...namesOf(asset), location?.name].some(raw =>
+    raw && locationNameMatches(parseScriptVideoSceneLocation(raw)?.name ?? raw, key))
+}
+
+/** Match the place first, then resolve its concrete lighting/version. Legacy
+ * libraries with only an unsuffixed background can still use that background. */
+export function scriptVideoSceneAssetCandidates<T extends Asset>(assets: readonly T[], location: Location) {
+  const family = scriptVideoSceneAssetFamily(assets, location.name)
+  if (!location.time || !family.some(asset => scriptVideoSceneAssetLocation(asset)?.time)) return family
+  return family.filter(asset => scriptVideoSceneAssetLocation(asset)?.time === location.time)
+}
+
+export function scriptVideoSceneAssetFamily<T extends Asset>(assets: readonly T[], name: string) {
+  return assets.filter(asset => asset.kind === 'scene' && matchesLocation(asset, name))
+}
+
+function sourceLocation(scene?: Scene) {
+  return scene && parseScriptVideoSceneLocation(sceneLabel(scene))
+}
+
+function evidenceScene(script: string, scenes: Scene[], quote: string, offset: number, recorded?: string) {
   if (script.slice(offset, offset + quote.length) !== quote) {
     offset = script.indexOf(quote)
     if (offset < 0 || script.indexOf(quote, offset + 1) !== -1) return false
   }
   const scene = scenes.find(item => offset >= item.start && offset + quote.length <= item.end)
   if (!scene && recorded) return false
-  return scene
+  return { scene, offset }
 }
 
 export function scriptVideoSourceAssetMap(input: Pick<ScriptVideoInput, 'script' | 'episodeNumber' | 'assets'>) {
   const script = input.script.trim()
   const scenes = scriptVideoAssetSourceScenes(script)
+  const scopes = (scenes.length ? scenes : [undefined]).map(scene => {
+    const text = scene ? script.slice(scene.start, scene.end) : script
+    return { scene, text, scan: scanScriptVideoSourceEvidence(text, input.assets) }
+  })
+  const byScene = new Map(scopes.map(scope => [scope.scene?.id, scope]))
+  const sourceAssets = new Map(input.assets.filter(asset => kinds.has(asset.kind)).map(asset => [asset.id, asset]))
   const evidence = new Map<string, Map<string, string>>()
   const groups = new Map<string, { item: Requirement; exact: Set<string>; byName: Set<string> }>()
   function record(asset: ScriptVideoAsset, label: string, scene: Scene | undefined, quote?: string) {
@@ -106,23 +120,40 @@ export function scriptVideoSourceAssetMap(input: Pick<ScriptVideoInput, 'script'
     } else group.byName.add(asset.id)
     groups.set(key, group)
   }
-  for (const asset of input.assets.filter(asset => kinds.has(asset.kind))) {
+  for (const asset of sourceAssets.values()) {
     for (const evidence of asset.occurrences ?? []) {
       if (evidence.episodeNumber && input.episodeNumber && evidence.episodeNumber !== input.episodeNumber) continue
-      const scene = evidenceScene(script, scenes, evidence.quote, evidence.offset, evidence.sceneId)
-      if (scene === false || untrustedSourceLabel(asset, evidence.label) &&
-        !sourceDeclaresCharacter(asset, evidence.label, scene ? script.slice(scene.start, scene.end) : script)) continue
-      record(asset, evidence.label, scene, evidence.quote)
+      const matched = evidenceScene(script, scenes, evidence.quote, evidence.offset, evidence.sceneId)
+      if (!matched) continue
+      const scope = byScene.get(matched.scene?.id)
+      const location = sourceLocation(matched.scene)
+      if (asset.kind === 'scene' && location && matchesLocation(asset, location.name)) continue
+      const source = scope?.text ?? script
+      if (untrustedSourceLabel(asset, evidence.label) && !scriptVideoSourceDeclaresCharacter(asset, evidence.label, source, scope?.scan)) continue
+      if (!scriptVideoSourceQuoteSupportsAsset(source, { ...evidence, offset: matched.offset - (matched.scene?.start ?? 0) }, asset, scope?.scan)) continue
+      record(asset, evidence.label, matched.scene, evidence.quote)
     }
-    for (const scene of scenes.length ? scenes : [undefined]) {
-      const location = scene && sceneLabel(scene)
-      if (location && asset.kind === 'scene' && matchesLocation(asset, location)) record(asset, location, scene)
-      const text = normalize(scene ? script.slice(scene.start, scene.end) : script)
-      for (const name of namesOf(asset)) if (!untrustedSourceLabel(asset, name) && text.includes(normalize(name))) record(asset, name, scene)
+  }
+  for (const { scene, text, scan } of scopes) {
+    const location = sourceLocation(scene)
+    const recordUse = (id: string, label: string) => {
+      const asset = sourceAssets.get(id)
+      label = label.replace(/^@/u, '').trim()
+      if (asset?.kind === 'scene' && location && matchesLocation(asset, location.name)) return
+      if (asset && label && (!untrustedSourceLabel(asset, label) || scriptVideoSourceDeclaresCharacter(asset, label, text, scan))) record(asset, label, scene)
+    }
+    for (const hit of scan.mentions) {
+      if (!hit.literal && (hit.usage === 'visual' || hit.usage === 'speaker')) recordUse(hit.id, text.slice(hit.start, hit.end))
+    }
+    for (const problem of scan.problems) {
+      for (const id of problem.candidateIds ?? []) recordUse(id, text.slice(problem.start, problem.end))
+    }
+    if (location) for (const asset of scriptVideoSceneAssetCandidates(input.assets, location)) {
+      record(asset, location.name, scene)
     }
   }
   const requirements = [...groups.values()].map(({ item, exact, byName }) => ({ ...item, candidateIds: [...(exact.size ? exact : byName)] }))
-  return { scenes, requirements, evidence }
+  return { scenes, requirements, evidence, scopes }
 }
 
 export function scriptVideoCardSceneIds(card: Pick<BindingCard, 'title' | 'summary' | 'scene' | 'sourceSceneIds'>, scenes: Scene[]): string[] {
@@ -145,11 +176,18 @@ function assetIdsInCard(card: BindingCard) {
 function isSourceLocation(requirement: Requirement) {
   if (requirement.kind !== 'scene' || !requirement.sceneId || !requirement.sceneTitle) return false
   const title = sceneLabel({ id: requirement.sceneId, title: requirement.sceneTitle, start: 0, end: 0 })
-  return !!title && locationKey(title) === locationKey(requirement.label)
+  const location = parseScriptVideoSceneLocation(title)
+  return !!location && locationKey(location.name) === locationKey(requirement.label)
 }
 
 function familyCandidates(requirement: Requirement, assets: readonly Asset[]) {
-  if (isSourceLocation(requirement)) return assets.filter(asset => asset.kind === 'scene')
+  if (isSourceLocation(requirement)) {
+    const scenes = assets.filter(asset => asset.kind === 'scene')
+    const location = parseScriptVideoSceneLocation(requirement.sceneTitle!)
+    const related = scenes.filter(asset => matchesLocation(asset, requirement.label) ||
+      requirement.candidateIds.includes(asset.id) || requirement.assetId === asset.id)
+    return location?.time && related.some(asset => scriptVideoSceneAssetLocation(asset)?.time) ? related : scenes
+  }
   const direct = assets.filter(asset => requirement.candidateIds.includes(asset.id) || requirement.assetId === asset.id)
   const matchingFamily = (asset: Asset) => {
     const name = familyOf(asset)
@@ -160,7 +198,7 @@ function familyCandidates(requirement: Requirement, assets: readonly Asset[]) {
     families.has(matchingFamily(asset)) || namesOf(asset).some(name => !untrustedSourceLabel(asset, name) && normalize(name) === normalize(requirement.label))))
 }
 
-function sceneForShot(card: BindingCard, index: number, sceneIds: string[]) {
+export function scriptVideoShotSourceScene(card: BindingCard, index: number, sceneIds: string[]) {
   if (sceneIds.length === 1) return sceneIds[0]
   if (!sceneIds.length) return
   const sections = sceneSections(card.scene ?? '')
@@ -172,7 +210,7 @@ function sceneForShot(card: BindingCard, index: number, sceneIds: string[]) {
 }
 
 const sceneRange = /(?:镜头|镜号)\s*(\d+)(?:\s*[-‐‑‒–—―~至到]\s*(?:镜头)?\s*(\d+))?/u
-function declaredSceneRange(section: string) {
+export function declaredSceneRange(section: string) {
   const text = section.normalize('NFKC')
   const fields = text.split('|')
   const rangeField = fields.length > 1 && fields.reverse().find(field => /^\s*(?:@[^：:\r\n]+?)?(?:镜头|镜号)\s*\d/u.test(field))
@@ -190,6 +228,19 @@ function declaredLocation(section: string) {
   return section.split(/[｜|]/u).map(part => part.trim().replace(locationHeading, '').replace(/^[【[]|[】\]]$/gu, '')).find(part =>
     part && !/^(?:场(?:次|号)\s*:?\s*)?\d+-\d+(?:\/\d+)?$/u.test(normalizeScriptVideoSceneNumbers(part)))
     ?.split(/[（(]/u, 1)[0].trim().replace(/^@/u, '')
+}
+
+export function scriptVideoSceneSectionLocation(section?: string, scene?: Scene): Location | undefined {
+  const original = sourceLocation(scene)
+  if (!section) return original
+  const title = declaredLocation(section)
+  if (!title || /^(?:同上|承上|同场|(?:沿用|延续)上(?:一)?段(?:场景)?)$/u.test(title)) return original
+  const location = parseScriptVideoSceneLocation(title)
+  if (!location) return original
+  const takeSourceTime = original?.time && (locationNameMatches(location.name, locationKey(original.name)) ||
+    locationNameMatches(original.name, locationKey(location.name)))
+  const declaredTime = scriptVideoSceneTime(section.replace(locationHeading, ''))
+  return { name: location.name, time: (takeSourceTime ? original.time : undefined) ?? location.time ?? declaredTime }
 }
 
 function authoredScene(prompt: string) {
@@ -275,17 +326,16 @@ export function completeScriptVideoSceneReferences<T extends BindingCard>(card: 
   const bound = card.assetIds.filter(id => backgroundIds.has(id))
   const confirmed = (card.assetBindingRequirements ?? []).filter(requirement => requirement.kind === 'scene' && requirement.confirmed)
   const planned = sections.map(section => {
-    let name = declaredLocation(section)
-    if (!name || /^(?:同上|承上|同场|(?:沿用|延续)上(?:一)?段(?:场景)?)$/u.test(name)) {
-      const identified = source.filter(scene => sceneMention(section, scene.id) || card.sourceSceneIds?.length === 1 &&
-        normalizeScriptVideoSceneNumbers(card.sourceSceneIds[0]) === scene.id)
-      if (identified.length === 1) name = sceneLabel(identified[0])
-    }
+    const identified = source.filter(scene => sceneMention(section, scene.id))
+    const fallback = card.sourceSceneIds?.length === 1 ? source.find(scene =>
+      normalizeScriptVideoSceneNumbers(card.sourceSceneIds![0]) === scene.id) : undefined
+    const location = scriptVideoSceneSectionLocation(section, identified.length === 1 ? identified[0] : fallback)
+    const name = location?.name
     const manual = confirmed.filter(requirement => requirement.assetId && (name && locationKey(requirement.label) === locationKey(name) ||
       sections.length === 1 && requirement.sceneId && (sceneMention(section, requirement.sceneId) ||
         card.sourceSceneIds?.length === 1 && normalizeScriptVideoSceneNumbers(card.sourceSceneIds[0]) === normalizeScriptVideoSceneNumbers(requirement.sceneId))))
     const matches = manual.length ? backgrounds.filter(asset => manual.some(requirement => requirement.assetId === asset.id))
-      : name ? backgrounds.filter(asset => matchesLocation(asset, name)) : []
+      : location ? scriptVideoSceneAssetCandidates(backgrounds, location) : []
     const asset = matches.length === 1 ? matches[0] : undefined
     return { section, asset: asset?.image && !excluded.has(asset.id) ? asset : undefined }
   })
@@ -353,7 +403,8 @@ export function scriptVideoSceneReferenceProblems(card: BindingCard, assets: rea
     const offset = section.indexOf(name)
     if (offset < 0 || section[offset - 1] === '@') return []
 
-    const candidates = backgrounds.filter(asset => matchesLocation(asset, name))
+    const location = scriptVideoSceneSectionLocation(section)
+    const candidates = location ? scriptVideoSceneAssetCandidates(backgrounds, location) : []
     if (candidates.some(asset => excluded.has(asset.id) || bound.has(asset.id))) return []
     const ranges = card.shots.filter((_, index) => !declaredSceneRange(section) && sections.length === 1 || sceneShotRange(section, index))
     const scoped = ranges.flatMap(shot => shot.visualAssetIds ?? [])
@@ -368,7 +419,7 @@ export function scriptVideoSceneReferenceProblems(card: BindingCard, assets: rea
 function bindingScope(card: BindingCard, index?: number) {
   const requirements = card.assetBindingRequirements ?? []
   const sceneIds = card.sourceSceneIds?.length ? card.sourceSceneIds : [...new Set(requirements.flatMap(item => item.sceneId ?? []))]
-  const scene = index === undefined ? sceneIds.length === 1 ? sceneIds[0] : undefined : sceneForShot(card, index, sceneIds)
+  const scene = index === undefined ? sceneIds.length === 1 ? sceneIds[0] : undefined : scriptVideoShotSourceScene(card, index, sceneIds)
   return scene ? requirements.filter(item => !item.sceneId || item.sceneId === scene) : requirements
 }
 
@@ -414,6 +465,16 @@ function visibleBindingText(text: string) {
     .replace(/“[^”]*”|「[^」]*」|『[^』]*』/gu, mask)
 }
 
+function visibleBindingIncludes(text: string, label: string) {
+  const source = text.normalize('NFKC').toLowerCase()
+  const term = label.normalize('NFKC').toLowerCase().trim()
+  if (!term) return false
+  for (let start = source.indexOf(term); start !== -1; start = source.indexOf(term, start + term.length)) {
+    if (!isScriptVideoNonvisualMention(source, start, start + term.length)) return true
+  }
+  return false
+}
+
 /** A source-scene alias can identify an asset without making it a requirement
  * everywhere in that scene. Only review unresolved uses in the current segment. */
 function activeAssetBindingRequirements(card: BindingCard, assets: readonly Asset[], planning = false) {
@@ -435,15 +496,15 @@ function activeAssetBindingRequirements(card: BindingCard, assets: readonly Asse
     const named = text.includes('@') ? scopedAssets(text, assets, card.assetIds).filter(hit => hit.explicit) : []
     let from = 0
     const literal = named.map(hit => {
-      const prefix = normalize(prose.slice(from, hit.start))
+      const prefix = prose.slice(from, hit.start)
       from = hit.end
       return prefix
     })
-    literal.push(normalize(prose.slice(from)))
+    literal.push(prose.slice(from))
     return { index, ids: [...ids, ...named.map(hit => hit.id)], text: literal.join('\n') }
   })
   const sceneIds = card.sourceSceneIds?.length ? card.sourceSceneIds : [...new Set(list.flatMap(item => item.sceneId ?? []))]
-  const sceneByShot = card.shots.map((_, index) => sceneForShot(card, index, sceneIds))
+  const sceneByShot = card.shots.map((_, index) => scriptVideoShotSourceScene(card, index, sceneIds))
   return list.flatMap(item => {
     if (!pending(item) || isSourceLocation(item)) return [item]
     const label = normalize(item.label)
@@ -451,7 +512,7 @@ function activeAssetBindingRequirements(card: BindingCard, assets: readonly Asse
     const local = visual.filter(part => sameScene(sceneByShot[part.index]))
     const candidates = [...new Set(item.candidateIds)].map(id => byId.get(id)).filter((asset): asset is Asset => asset?.kind === item.kind)
     const localIds = new Set(local.flatMap(part => part.ids))
-    const inUse = (asset: Asset) => localIds.has(asset.id) || local.some(part => part.text.includes(normalize(asset.name)))
+    const inUse = (asset: Asset) => localIds.has(asset.id) || local.some(part => visibleBindingIncludes(part.text, asset.name))
     if (planning && item.kind === 'character' && item.assetId && familyCandidates(item, assets).some(inUse)) return [item]
     const directlyUsed = candidates.filter(inUse)
     if (directlyUsed.length === 1) {
@@ -468,7 +529,7 @@ function activeAssetBindingRequirements(card: BindingCard, assets: readonly Asse
     })
     const otherChoice = list.some(other => other !== item && other.assetId && localIds.has(other.assetId) &&
       sameScene(other.sceneId) && normalize(other.label) === label)
-    if (otherChoice || !local.some(part => part.text.includes(label))) return []
+    if (otherChoice || !local.some(part => visibleBindingIncludes(part.text, item.label))) return []
     const actualCandidates = directlyUsed.length > 1 ? directlyUsed : identified
     if (actualCandidates.length === 1) return [{ ...item, assetId: actualCandidates[0].id, candidateIds: [actualCandidates[0].id] }]
     return actualCandidates.length > 1 ? [{ ...item, assetId: undefined, candidateIds: actualCandidates.map(asset => asset.id) }] : []
@@ -507,7 +568,7 @@ export function scriptVideoAssetBindingIssues(card: BindingCard, assets: readonl
       const scope = bindingScope(card, index)
       if (!scope.includes(requirement)) return false
       return ids.some(id => alternatives.has(id) && !scope.some(item => item.assetId === id)) ||
-        (index !== undefined && !!requirement.sceneId && sceneIds.length > 1 && !sceneForShot(card, index, sceneIds) &&
+        (index !== undefined && !!requirement.sceneId && sceneIds.length > 1 && !scriptVideoShotSourceScene(card, index, sceneIds) &&
           scope.some(item => item.sceneId !== requirement.sceneId && !!item.assetId && alternatives.has(item.assetId)) &&
           ids.some(id => id === selected.id || alternatives.has(id)))
     }
@@ -544,17 +605,55 @@ export function applyScriptVideoAssetBindings<T extends BindingCard>(card: T, as
   }
   const combined = alternativeMap(list, assets)
   const scoped = (index: number) => alternativeMap(bindingScope(card, index), assets)
+  const timedLocations = list.flatMap(requirement => {
+    const asset = requirement.assetId && byId.get(requirement.assetId)
+    return asset && isSourceLocation(requirement) && scriptVideoSceneAssetLocation(asset)?.time
+      ? [{ requirement, asset }] : []
+  })
+  const sourceIds = card.sourceSceneIds ?? [...new Set(timedLocations.flatMap(({ requirement }) => requirement.sceneId ?? []))]
+  function nameLocations(text: string | undefined) {
+    if (!text || !timedLocations.length) return text
+    let end = text.length
+    for (const section of sceneSections(text).reverse()) {
+      const start: number = text.lastIndexOf(section, end - section.length)
+      if (start < 0) continue
+      end = start
+      const name = declaredLocation(section)
+      const matches = name ? timedLocations.filter(({ requirement, asset }) => matchesLocation(asset, name) &&
+        (requirement.sceneId && sceneMention(section, requirement.sceneId) || sourceIds.length === 1)) : []
+      if (name && matches.length === 1) {
+        const at: number = start + section.indexOf(name)
+        text = text.slice(0, at) + matches[0].asset.name + text.slice(at + name.length)
+      }
+    }
+    return text
+  }
   const shots = card.shots.map((shot, index) => {
     const map = scoped(index)
+    const sceneId = scriptVideoShotSourceScene(card, index, sourceIds)
+    const location = timedLocations.find(({ requirement }) => requirement.sceneId === sceneId)
+    const visualAssetIds = replaceIds(shot.visualAssetIds, map)
+    if (location && visualAssetIds && !visualAssetIds.includes(location.asset.id)) visualAssetIds.push(location.asset.id)
     return { ...shot, camera: rewrite(shot.camera, map), action: rewrite(shot.action, map), dialogue: rewrite(shot.dialogue, map, true),
-      visualAssetIds: replaceIds(shot.visualAssetIds, map), speakerAssetIds: replaceIds(shot.speakerAssetIds, map) }
+      visualAssetIds, speakerAssetIds: replaceIds(shot.speakerAssetIds, map) }
   })
-  const names = card.prompt && promptSections(card.prompt).map(({ text, index }) =>
-    rewrite(text, index === undefined ? combined : scoped(index))).join('')
+  const authored = authoredScene(card.prompt ?? '')
+  const names = card.prompt && promptSections(card.prompt).map(({ text, index }) => {
+    if (index !== undefined) return rewrite(text, scoped(index))
+    return rewrite(authored ? text.replace(authored.text, () => nameLocations(authored.text) ?? authored.text) : text, combined)
+  }).join('')
   const selected = list.flatMap(item => item.assetId ?? [])
-  return { ...card, shots, prompt: names, scene: rewrite(card.scene, combined), opening: rewrite(card.opening, scoped(0)),
+  const openingAssetIds = replaceIds(card.openingAssetIds, scoped(0))
+  const retained = new Set([...(card.manualAssetIds ?? []), ...(openingAssetIds ?? []), ...shots.flatMap(shot => shot.visualAssetIds ?? [])])
+  const sceneAssetIds = new Set(timedLocations.map(({ asset }) => asset.id))
+  const staleScene = (id: string) => {
+    const candidates = combined.get(id)
+    return byId.get(id)?.kind === 'scene' && !retained.has(id) && !selected.includes(id) &&
+      candidates && candidates.size > 1 && [...candidates].every(id => sceneAssetIds.has(id))
+  }
+  return { ...card, shots, prompt: names, scene: rewrite(nameLocations(card.scene), combined), opening: rewrite(card.opening, scoped(0)),
     characters: rewrite(card.characters, combined),
-    openingAssetIds: replaceIds(card.openingAssetIds, scoped(0)), assetIds: [...new Set([...card.assetIds.map(id => unique(combined, id)), ...selected])],
+    openingAssetIds, assetIds: [...new Set([...card.assetIds.filter(id => !staleScene(id)).map(id => unique(combined, id)), ...selected])],
     ...(card.excludedAssetIds && { excludedAssetIds: card.excludedAssetIds.filter(id => !selected.includes(id)) }) }
 }
 
@@ -570,7 +669,7 @@ export function resolveScriptVideoAssetBinding<T extends BindingCard>(card: T, k
   const shots = bound.shots.map((shot, index) => {
     if (!bindingScope(bound, index).some(item => item.key === key)) return shot
     const text = sections.get(index) ?? [shot.action, shot.dialogue && `对白：${shot.dialogue}`].filter(Boolean).join('\n')
-    const visual = contains(visibleBindingText(text), target.label)
+    const visual = visibleBindingIncludes(visibleBindingText(text), target.label)
     const speaker = selected.kind === 'character' && scopedAssets(text, [selected], [assetId]).some(hit => hit.usage === 'speaker')
     return { ...shot, ...(visual && { visualAssetIds: withReference(shot.visualAssetIds) }),
       ...(speaker && { speakerAssetIds: withReference(shot.speakerAssetIds) }) }
@@ -578,18 +677,60 @@ export function resolveScriptVideoAssetBinding<T extends BindingCard>(card: T, k
   return { ...bound, shots }
 }
 
-export function planScriptVideoCardBindings<T extends BindingCard>(card: T, input: ScriptVideoInput, approved?: BindingCard): T {
-  const { scenes, requirements, evidence } = scriptVideoSourceAssetMap(input)
+function withoutUnsupportedAssetBindings<T extends BindingCard>(card: T, approved: BindingCard | undefined,
+  assets: readonly Asset[], requirements: Requirement[], scopes: ReturnType<typeof scriptVideoSourceAssetMap>['scopes']): T {
+  if (!scopes.length || card.status === 'ready' || card.videoUrl) return card
+  const used = new Set(assetIdsInCard(card))
+  if (!used.size) return card
+  const confirmed = [...(card.assetBindingRequirements ?? []), ...(approved?.assetBindingRequirements ?? [])]
+    .flatMap(item => item.confirmed && item.assetId ? [item.assetId] : [])
+  const supported = new Set([...requirements.flatMap(item => item.candidateIds), ...confirmed,
+    ...(card.manualAssetIds ?? []), ...(approved?.manualAssetIds ?? [])])
+  const text = normalize(scopes.map(scope => scope.text).join('\n'))
+  const contextIds = new Set(scopes.flatMap(({ scan }) => scan.mentions.filter(hit => hit.usage === 'context').map(hit => hit.id)))
+  // Require source use for automatic choices supported only by context or a generic alias.
+  const rejected = new Set(assets.filter(asset => used.has(asset.id) && !supported.has(asset.id) &&
+    (contextIds.has(asset.id) || asset.kind === 'character' && namesOf(asset).some(name =>
+      isScriptVideoGenericCharacterRole(name) && !isScriptVideoCharacterRoleName(asset, name) && text.includes(normalize(name)))))
+    .map(asset => asset.id))
+  if (!rejected.size) return card
+  const assetNames = new Map(assets.filter(asset => rejected.has(asset.id)).map(asset => [asset.id, normalize(asset.name)]))
+  const retainActualUses = (body: string | undefined, dialogue = false) => {
+    if (!body) return
+    for (const hit of scopedAssets(body, assets, card.assetIds, dialogue)) {
+      const label = normalize(body.slice(hit.start, hit.end).replace(/^@/u, ''))
+      if (label === assetNames.get(hit.id)) rejected.delete(hit.id)
+    }
+  }
+  retainActualUses(card.prompt)
+  retainActualUses(card.opening)
+  for (const shot of card.shots) {
+    retainActualUses(shot.action)
+    retainActualUses(shot.dialogue, true)
+  }
+  if (!rejected.size) return card
+  const keep = (id: string) => !rejected.has(id)
+  return { ...card, assetIds: card.assetIds.filter(keep), openingAssetIds: card.openingAssetIds?.filter(keep),
+    shots: card.shots.map(shot => ({ ...shot, visualAssetIds: shot.visualAssetIds?.filter(keep), speakerAssetIds: shot.speakerAssetIds?.filter(keep) })) }
+}
+
+export function planScriptVideoCardBindings<T extends BindingCard>(card: T, input: ScriptVideoInput, approved?: BindingCard,
+  { scenes, requirements, evidence, scopes } = scriptVideoSourceAssetMap(input)): T {
+  const approvedScenes = approved ? scriptVideoCardSceneIds(approved, scenes) : []
+  const proposed = approvedScenes.length ? approvedScenes : scriptVideoCardSceneIds(card, scenes)
+  const localRequirements = requirements.filter(item => !proposed.length || !item.sceneId || proposed.includes(item.sceneId))
+  const script = input.script.trim()
+  const localSources = scopes.filter(({ scene }) => !scene || proposed.includes(scene.id))
+  card = withoutUnsupportedAssetBindings(card, approved, input.assets, localRequirements, localSources)
   const excluded = new Set(card.excludedAssetIds)
   if (!requirements.length) {
-    const approvedRequirements = approved?.assetBindingRequirements?.filter(item => item.kind !== 'scene' || !item.assetId || !excluded.has(item.assetId))
+    const approvedRequirements = approved?.assetBindingRequirements?.filter(item => !item.assetId || !excluded.has(item.assetId) ||
+      item.kind !== 'scene' && !(item.kind === 'character' && isScriptVideoGenericCharacterRole(item.label)))
     if (!approvedRequirements?.length) return completeScriptVideoSceneReferences(card, input)
     const carried = { ...card, assetBindingRequirements: approvedRequirements }
     const bindings = activeAssetBindingRequirements(carried, input.assets, true)
     return completeScriptVideoSceneReferences(applyScriptVideoAssetBindings({ ...carried, assetBindingRequirements: bindings }, input.assets), input)
   }
-  const approvedScenes = approved ? scriptVideoCardSceneIds(approved, scenes) : []
-  const proposed = approvedScenes.length ? approvedScenes : scriptVideoCardSceneIds(card, scenes)
   const byId = new Map(input.assets.map(asset => [asset.id, asset]))
   const explicitIds = new Set(assetIdsInCard(card))
   const visualText = [card.scene, card.opening, ...card.shots.map(shot => shot.action)].filter(Boolean).join('\n')
@@ -598,28 +739,31 @@ export function planScriptVideoCardBindings<T extends BindingCard>(card: T, inpu
     ...card.shots.flatMap(shot => scopedAssets(shot.dialogue, input.assets, card.assetIds, true).map(hit => hit.id)),
   ])
   const declaredSections = sceneSections(card.scene ?? '')
-  const list = requirements.flatMap(requirement => {
-    if (proposed.length && requirement.sceneId && !proposed.includes(requirement.sceneId)) return []
+  const list = localRequirements.flatMap(requirement => {
     if (requirement.kind === 'scene' && requirement.candidateIds.some(id => excluded.has(id))) return []
     // A source scene can include several visual locations. A formal card with
     // explicit matching subspaces keeps those locations and their shot ranges.
     if (requirement.kind === 'scene' && requirement.sceneId && declaredSections.some(section => {
       if (!sceneMention(section, requirement.sceneId!)) return false
       const location = declaredLocation(section)
-      return location && input.assets.some(asset => asset.kind === 'scene' && !requirement.candidateIds.includes(asset.id) && matchesLocation(asset, location))
+      return location && !requirement.candidateIds.some(id => {
+        const current = byId.get(id)
+        return current && matchesLocation(current, location)
+      }) && input.assets.some(asset => asset.kind === 'scene' && matchesLocation(asset, location))
     })) return []
     const family = familyCandidates(requirement, input.assets)
     if (!(isSourceLocation(requirement) && proposed.includes(requirement.sceneId!)) &&
-        !family.some(asset => inferred.has(asset.id) || explicitIds.has(asset.id)) && !contains(visualText, requirement.label)) return []
+        !family.some(asset => inferred.has(asset.id) || explicitIds.has(asset.id)) && !visibleBindingIncludes(visualText, requirement.label)) return []
     const previous = approved?.assetBindingRequirements?.find(item => item.key === requirement.key && item.confirmed)
-    if (previous?.kind === 'scene' && previous.assetId && excluded.has(previous.assetId)) return []
+    if (previous?.assetId && excluded.has(previous.assetId) && (previous.kind === 'scene' ||
+      previous.kind === 'character' && isScriptVideoGenericCharacterRole(previous.label))) return []
     if (previous?.assetId && byId.has(previous.assetId)) return [{ ...requirement, assetId: previous.assetId, confirmed: true as const,
       candidateIds: [...new Set([...requirement.candidateIds, previous.assetId])] }]
     const candidates = requirement.candidateIds
     const exact = candidates.filter(id => {
       const asset = byId.get(id)
       const source = scenes.find(scene => scene.id === requirement.sceneId)
-      const text = evidence.get(requirement.key)?.get(id) ?? (source ? input.script.trim().slice(source.start, source.end) : input.script)
+      const text = evidence.get(requirement.key)?.get(id) ?? (source ? script.slice(source.start, source.end) : script)
       const variant = asset?.assetIdentity?.split(/[｜|]/u).at(1)?.trim()
       return asset && contains(visualText, asset.name) && (contains(text, asset.name) ||
         (variant && variant.length >= 2 && contains(text, variant)))
@@ -628,7 +772,11 @@ export function planScriptVideoCardBindings<T extends BindingCard>(card: T, inpu
     return [{ ...requirement, ...(assetId && { assetId }) }]
   })
   const selected = new Map<string, Requirement>()
-  for (const item of list) {
+  const confirmedRoleBindings = (approved?.assetBindingRequirements ?? []).filter(item => item.kind === 'character' &&
+    item.confirmed && item.assetId && byId.has(item.assetId) && !excluded.has(item.assetId) &&
+    isScriptVideoGenericCharacterRole(item.label) && (!proposed.length || !item.sceneId || proposed.includes(item.sceneId)) &&
+    !list.some(next => next.key === item.key))
+  for (const item of [...list, ...confirmedRoleBindings]) {
     const key = JSON.stringify([item.sceneId, item.kind, [...item.candidateIds].sort()])
     const previous = selected.get(key)
     if (!previous || item.confirmed || (!previous.assetId && item.assetId)) selected.set(key, item)

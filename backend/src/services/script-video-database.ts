@@ -2,6 +2,10 @@ import Database from 'better-sqlite3'
 import path from 'node:path'
 import type { ScriptVideoJob, ScriptVideoProject } from './script-video-store.js'
 import { scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
+import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
+import { scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
+
+export const SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY = 'script-video/storyboards'
 
 export type ScriptVideoRecord = {
   project: ScriptVideoProject
@@ -32,6 +36,7 @@ function episodeSummary(episode: ScriptVideoProject['episodes'][number]) {
     stage: episode.stage,
     confirmed: !!episode.confirmed,
     outlineConfirmed: !!episode.outlineConfirmed,
+    ...(episode.assetSourceDigest && { assetExtractionReady: scriptVideoEpisodeAssetsReady(episode) }),
     progress: scriptVideoEpisodeProgress({ ...episode, cards }),
     progressOverride: episode.progressOverride ?? null,
     cardCount: cards.length,
@@ -54,6 +59,9 @@ export class ScriptVideoDatabase {
         project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, id TEXT NOT NULL, revision INTEGER NOT NULL,
         document TEXT NOT NULL, summary TEXT NOT NULL, activity TEXT NOT NULL, PRIMARY KEY(project_id,id)
       );
+      CREATE TABLE IF NOT EXISTS deleted_episodes (
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, id TEXT NOT NULL, PRIMARY KEY(project_id,id)
+      );
       CREATE TABLE IF NOT EXISTS jobs (
         project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, id TEXT NOT NULL, episode_id TEXT NOT NULL,
         action TEXT NOT NULL, status TEXT NOT NULL, task_id INTEGER, document TEXT NOT NULL, PRIMARY KEY(project_id,id)
@@ -66,6 +74,11 @@ export class ScriptVideoDatabase {
         PRIMARY KEY(project_id,client_id)
       );
       CREATE TABLE IF NOT EXISTS imported_files (id TEXT PRIMARY KEY);
+      CREATE TABLE IF NOT EXISTS codex_import_sources (
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        source_project TEXT NOT NULL, document TEXT NOT NULL,
+        PRIMARY KEY(project_id,source_project)
+      );
     `)
   }
 
@@ -78,7 +91,8 @@ export class ScriptVideoDatabase {
   }
 
   shared(row: ProjectRow): ScriptVideoProject {
-    return { ...JSON.parse(row.shared), assets: JSON.parse(row.assets), revision: row.revision, episodes: [] }
+    const assets = JSON.parse(row.assets)
+    return { ...JSON.parse(row.shared), assets, assetPackage: buildScriptVideoAssetPackage(assets), revision: row.revision, episodes: [] }
   }
 
   summary(row: ProjectRow) {
@@ -120,7 +134,7 @@ export class ScriptVideoDatabase {
       SELECT CASE WHEN action='review' AND status='completed' THEN document
         ELSE json_remove(document,'$.result') END AS document
       FROM jobs WHERE rowid IN (
-        SELECT MAX(sequence) FROM recent UNION
+      SELECT MAX(sequence) FROM recent UNION
         SELECT MAX(sequence) FROM recent WHERE action='review' AND status='completed' UNION
         SELECT MAX(sequence) FROM recent WHERE status IN ('queued','running')
       ) ORDER BY rowid`).all(projectId, episodeId)
@@ -134,7 +148,7 @@ export class ScriptVideoDatabase {
     `).get(id, episodeId)
     if (!episode) return
     const jobs = this.db.prepare<[string, string], { document: string }>(`
-      SELECT json_remove(document,'$.checkpoint','$.resumeKey','$.lightingChecks','$.videoReferenceNames','$.result','$.ownerSession','$.requestId') AS document
+      SELECT json_remove(document,'$.checkpoint','$.assetExtractionCheckpoint','$.resumeKey','$.lightingChecks','$.videoReferenceNames','$.result','$.ownerSession','$.requestId') AS document
       FROM jobs WHERE project_id=? AND episode_id=? AND status IN ('queued','running') ORDER BY rowid
     `).all(id, episodeId).map(row => JSON.parse(row.document) as ScriptVideoJob)
     const activeCardIds = jobs.flatMap(job => job.action === 'video' && job.cardId ? [job.cardId] : [])
@@ -155,8 +169,22 @@ export class ScriptVideoDatabase {
       .run(projectId, episode.id, document, JSON.stringify(episodeSummary(episode)), JSON.stringify(episode.tasks || []))
   }
 
+  deleteEpisode(projectId: string, episodeId: string) {
+    this.db.prepare('INSERT OR IGNORE INTO deleted_episodes(project_id,id) VALUES(?,?)').run(projectId, episodeId)
+    this.db.prepare('DELETE FROM jobs WHERE project_id=? AND episode_id=?').run(projectId, episodeId)
+    this.db.prepare('DELETE FROM episodes WHERE project_id=? AND id=?').run(projectId, episodeId)
+  }
+
+  episodeWasDeleted(projectId: string, episodeId: string) {
+    return !!this.db.prepare('SELECT 1 FROM deleted_episodes WHERE project_id=? AND id=?').get(projectId, episodeId)
+  }
+
+  clearEpisodeDeletion(projectId: string, episodeId: string) {
+    this.db.prepare('DELETE FROM deleted_episodes WHERE project_id=? AND id=?').run(projectId, episodeId)
+  }
+
   putProject(project: ScriptVideoProject, order: string[], prior?: ProjectRow) {
-    const { episodes: _episodes, revision, assets, ...shared } = project
+    const { episodes: _episodes, assetPackage: _assetPackage, revision, assets, ...shared } = project
     const sharedJson = JSON.stringify(shared), assetJson = JSON.stringify(assets), orderJson = JSON.stringify(order)
     if (prior && prior.shared === sharedJson && prior.assets === assetJson && prior.episode_order === orderJson) {
       this.db.prepare('UPDATE projects SET revision=?,version=version+1 WHERE id=?').run(revision, project.id)

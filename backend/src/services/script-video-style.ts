@@ -109,13 +109,11 @@ export function scriptVideoPromptStylePrefix(preset: ScriptVideoStylePreset): st
   return firstLine.trim() === preset.name.trim() ? text.slice(firstLine.length).trim() : text
 }
 
-/** Locate a known style section without changing any of the authored prompt. */
-export function splitScriptVideoPromptStyle(
-  prompt: string,
-  preset?: ScriptVideoStylePreset,
+function scriptVideoStyleCandidates(
+  presets: readonly (ScriptVideoStylePreset | undefined)[],
   grade?: (prefix: string) => string,
 ) {
-  const candidates = [preset, ...SCRIPT_VIDEO_STYLE_PRESETS].flatMap(style => {
+  return [...presets, ...SCRIPT_VIDEO_STYLE_PRESETS].flatMap(style => {
     if (!style) return []
     const instructions = scriptVideoPromptStylePrefix(style)
     return [style.prefix.trim(), instructions, grade?.(instructions)?.trim()].flatMap(prefix => {
@@ -124,12 +122,43 @@ export function splitScriptVideoPromptStyle(
       return [...new Set([prefix, lf, lf.replaceAll('\n', '\r\n')])].map(text => ({ name: style.name, text }))
     })
   }).sort((a, b) => b.text.length - a.text.length)
+}
+
+/** Locate a known style section without changing any of the authored prompt. */
+export function splitScriptVideoPromptStyle(
+  prompt: string,
+  preset?: ScriptVideoStylePreset,
+  grade?: (prefix: string) => string,
+) {
+  const candidates = scriptVideoStyleCandidates([preset], grade)
   const style = candidates.find(({ text }) => prompt.startsWith(text) &&
     (prompt.length === text.length || /^[^\S\r\n]*[\r\n]/u.test(prompt.slice(text.length))))
   if (!style) return { body: prompt, prefix: '', style: undefined }
   const rest = prompt.slice(style.text.length)
   const separator = /^(?:[^\S\r\n]*(?:\r\n|[\r\n]))+/u.exec(rest)?.[0] || ''
   return { body: rest.slice(separator.length), prefix: style.text + separator, style }
+}
+
+/** A saved final prompt can have material and lighting instructions before its style. */
+export function replaceScriptVideoFinalPromptStyle(
+  prompt: string,
+  preset: ScriptVideoStylePreset,
+  previous: ScriptVideoStylePreset | undefined,
+  grade: (prefix: string) => string,
+) {
+  const bodyStart = /^[ \t]*(?:(?:前镜回顾|←承上[^：:\r\n]*|场景|人物|总时长|独立生成|本段事件|画面与动作|对白)[ \t]*[：:]|镜头[ \t]*\d+[ \t]*(?:[（(：:]|\r?$)|【\s*\d)/mu.exec(prompt)?.index ?? prompt.length
+  const candidates = scriptVideoStyleCandidates([previous, preset], grade)
+  for (const { text } of candidates) {
+    const index = prompt.indexOf(text)
+    const end = index + text.length
+    if (index < 0 || index > bodyStart ||
+        (index > 0 && !/[\r\n]/u.test(prompt[index - 1])) ||
+        (end < prompt.length && !/^[^\S\r\n]*[\r\n]/u.test(prompt.slice(end)))) continue
+    const lineBreak = /\r\n|[\r\n]/u.exec(text)?.[0] ?? /\r\n|[\r\n]/u.exec(prompt)?.[0] ?? '\n'
+    const replacement = grade(scriptVideoPromptStylePrefix(preset)).trim().replace(/\r\n|[\r\n]/gu, lineBreak)
+    return prompt.slice(0, index) + replacement + prompt.slice(end)
+  }
+  return prompt
 }
 
 export function hasScriptVideoPromptBody(prompt?: string, preset?: ScriptVideoStylePreset) {

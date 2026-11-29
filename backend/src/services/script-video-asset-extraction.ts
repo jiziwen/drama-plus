@@ -2,8 +2,18 @@ import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod'
 import { isPreTlsConnectionReset } from '../utils/network-error.js'
-import { scriptVideoCharacterName } from './script-video-asset-identity.js'
+import { scriptVideoCharacterBase, scriptVideoCharacterName } from './script-video-asset-identity.js'
 import { scriptVideoAssetImagePrompt } from './script-video-asset-image-prompt.js'
+import {
+  isSameScriptVideoSceneAssetVersion,
+  parseScriptVideoSceneLocation,
+  scriptVideoSceneAssetLocation,
+  scriptVideoSceneAssetVersionKey,
+  scriptVideoSceneLocationKey,
+  scriptVideoSceneTime,
+  type ScriptVideoSceneTime,
+} from './script-video-asset-package.js'
+import type { MentionAsset } from './script-video-mentions.js'
 import {
   scriptVideoAssetOccurrenceSchema,
   scriptVideoAssetSourceScenes,
@@ -11,16 +21,19 @@ import {
 } from './script-video-asset-scenes.js'
 import { loadScriptVideoAssetSkill } from './script-video-skill.js'
 import { receiveScriptVideoModelStream } from './script-video-model-stream.js'
+import { scanScriptVideoSourceEvidence, scriptVideoSourceQuoteSupportsAsset } from './script-video-source-evidence.js'
 import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
 import {
   readScriptVideoVoiceObservation,
   reconcileScriptVideoVoiceProfiles,
   scriptVideoVoiceDisguiseFromLabel,
   scriptVideoVoiceDisguiseLabels,
+  scriptVideoVoiceObservationResponseSchema,
   type ScriptVideoVoiceAgeStage,
   type ScriptVideoVoiceProfileDraft,
 } from './script-video-voice-profile.js'
 import { isTextModelInputLimit } from './text-model-input-limit.js'
+import { textModelJsonOptions } from './text-model-structured-output.js'
 
 const kinds = ['character', 'scene', 'prop', 'creature'] as const
 const assetName = z.string().trim().min(1).max(180)
@@ -42,6 +55,13 @@ const extractionOutput = z.object({
   assets: z.array(assetCandidate),
   incomplete: z.boolean().default(false),
 })
+const extractionResponse = extractionOutput.extend({
+  assets: z.array(assetCandidate.extend({
+    voice: scriptVideoVoiceObservationResponseSchema.optional(),
+    occurrences: z.array(occurrenceCandidate).optional(),
+  })),
+})
+const extractionJsonOptions = textModelJsonOptions(extractionResponse, 'asset_extraction')
 
 type AssetCandidate = z.infer<typeof assetCandidate>
 type AssetKind = AssetCandidate['kind']
@@ -53,6 +73,7 @@ type ExistingAsset = {
   assetIdentity?: string
   aliases?: string[]
   originalName?: string
+  versionLabel?: string
   sourcePath?: string
   imagePrompt?: string
   voiceProfile?: ScriptVideoVoiceProfileDraft
@@ -80,7 +101,6 @@ export type ScriptVideoExtractedAsset = Omit<AssetCandidate, 'reuseId' | 'voice'
 export type ScriptVideoAssetExtractionRunner = (request: {
   instructions: string
   message: string
-  maxTokens: number
   signal: AbortSignal
 }) => Promise<string>
 
@@ -126,6 +146,7 @@ const instructions = [
   'assetIdentity 使用准确的中文主体名，可复用的主体单用名称，独立版本写为「主体｜版本」。不同版本也必须用不同的展示名称。aliases 记可确认的其他称呼，版本资产只提供指向该版本的别名。',
   '每项写完整的中文生图描述 imagePrompt。角色描述聚焦样貌、妆造、可辨认的部件或材质细节和画风。程序会补入正脸特写、服装三视图与局部特写的固定构图。道具和生物的 imagePrompt 应可直接用于生图。复用时可结合已知提示词及本段补充明确的可见细节。不要引用其他资产或使用占位符。',
   '场景的 imagePrompt 依次写 [0.画风与光影]、[1.空间档案]、[2.建筑骨架]、[3.五方十字坐标陈设]、[4.光影与色彩] 五节。以项目画风与剧本实际空间为依据，固定入口到深处的主轴、左右相对方位和光照条件。程序会补入同一空间的四宫格机位要求。',
+  'sceneHeadings 是本段已从场次头核对的地点和日夜。同一地点的日间、夜间分别输出具体场景，name 用“地点-日”或“地点-夜”，assetIdentity 用“地点｜日间”或“地点｜夜间”。同一地点场头标为清晨、次日清晨、午后等时仍属日间，在生图词写明原时段。各版本共享空间结构，避免把日夜合写在一张参考图。',
   '按本次 kinds 字段限定类型。不要设置人为条数上限，也不要因为已有同一资产就忽略它在本段的出现。输出空间确实不足时标为 incomplete。',
   '只返回有效 JSON，格式为 {"assets":[{"kind":"character|scene|prop|creature 中的一个","name":"资产名","assetIdentity":"主体或主体｜版本","aliases":["同一资产的别名"],"imagePrompt":"完整中文生图词","reuseId":"确认复用时填已知项 id，否则省略"}],"incomplete":false}。本段没有符合的资产时返回空 assets 数组。',
   '各资产可加 occurrences 数组，每项形如 {"label":"剧本中的实际称呼","quote":"包含这个称呼的简短原文"}。label 必须是 script 中逐字使用的名字、主体名或已确认的别名。quote 从 script 逐字连续复制，最多 160 字，范围限于能确认该造型、拍摄空间、道具或生物实际出现，或角色实际发声的当前场次。仅被谈及、计划、想象或画外提到的对象不要记为出现。每个场次每种称呼选一处不同的完整短句，重句时多取相邻原文让引文能唯一定位；不加集号、场号或编造证据，previous 不能当引文。无法确认时省略。',
@@ -153,26 +174,34 @@ async function createRunner(input: ExtractionInput): Promise<ScriptVideoAssetExt
   const resolved = await resolveScriptVideoTextModel(input.model, input.configId, false).catch((cause) => {
     throw new Error('所选文字模型不可用，请核对项目模型和服务配置。', { cause })
   })
-  return async ({ instructions, message, maxTokens, signal }) => {
+  return async ({ instructions, message, signal }) => {
     const timeout = AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)
     const controller = new AbortController()
     const deadline = AbortSignal.any([signal, timeout, controller.signal])
     try {
-      const result = await receiveScriptVideoModelStream(resolved.model, {
+      const options = {
         prompt: [
           { role: 'system', content: instructions },
           { role: 'user', content: [{ type: 'text', text: message }] },
         ],
-        maxOutputTokens: Math.min(maxTokens, resolved.maxOutputTokens ?? maxTokens),
         temperature: 0,
         abortSignal: deadline,
-      })
+        ...extractionJsonOptions,
+      } satisfies Parameters<typeof resolved.model.doGenerate>[0]
+      const result = resolved.preferNonStreaming
+        ? await resolved.model.doGenerate(options)
+        : await receiveScriptVideoModelStream(resolved.model, options)
       deadline.throwIfAborted()
       if (result.finishReason.unified === 'length') throw new AssetExtractionOutputLimit()
       if (result.finishReason.unified === 'content-filter') {
         throw new Error('文字模型服务中断了资产清单的输出，请检查剧本或模型设置。')
       }
-      return result.content.flatMap(part => part.type === 'text' ? [part.text] : []).join('')
+      const text = result.content.flatMap(part => part.type === 'text' ? [part.text] : []).join('')
+      if (!text.trim()) throw new Error('文字模型未返回资产清单正文。')
+      if (resolved.preferNonStreaming && result.finishReason.unified !== 'stop') {
+        throw new Error('文字模型未返回完整的资产清单。')
+      }
+      return text
     } catch (error) {
       controller.abort()
       signal.throwIfAborted()
@@ -202,32 +231,10 @@ function chunkText(pointer: ChunkPointer, source: Source): Chunk {
 }
 
 function initialChunks(sources: Source[]): ChunkPointer[] {
-  const limit = 4800
-  return sources.flatMap(({ script }, sourceIndex) => {
-    const chunks: ChunkPointer[] = []
-    let offset = 0
-    while (offset < script.length) {
-      const end = script.length - offset > limit
-        ? offset + findCut(script.slice(offset, offset + limit + 1), limit)
-        : script.length
-      const part = script.slice(offset, end)
-      const text = part.trim()
-      if (text) {
-        const start = offset + part.length - part.trimStart().length
-        const before = Math.max(0, offset - 240)
-        const prefix = script.slice(before, offset)
-        const previous = prefix.trim()
-        const previousStart = previous ? before + prefix.length - prefix.trimStart().length : before
-        chunks.push({
-          sourceIndex, offset: start, end: start + text.length,
-          previousStart, previousEnd: previousStart + previous.length,
-          kinds: [...kinds], memoryBudget: 9000,
-        })
-      }
-      offset = end
-    }
-    return chunks
-  })
+  return sources.flatMap(({ script }, sourceIndex) => script ? [{
+    sourceIndex, offset: 0, end: script.length,
+    previousStart: 0, previousEnd: 0, kinds: [...kinds], memoryBudget: 9000,
+  }] : [])
 }
 
 function splitChunk(pointer: ChunkPointer, text: string, inputLimited: boolean): ChunkPointer[] {
@@ -377,7 +384,7 @@ async function ask(
     try {
       raw = await run({
         instructions: prompt + (invalidJson ? '\n上一次回复无法读取，请重新输出完整 JSON，并严格遵守字段格式。' : ''),
-        message, maxTokens: 12_000, signal,
+        message, signal,
       })
     } catch (error) {
       signal.throwIfAborted()
@@ -392,16 +399,11 @@ async function ask(
     let parsed: unknown
     try {
       parsed = JSON.parse(json)
-    } catch (error) {
-      if (json.startsWith('{') && error instanceof SyntaxError &&
-        /Unexpected end of JSON input|Unterminated string in JSON/iu.test(error.message)) {
-        throw new AssetExtractionOutputLimit()
-      }
+    } catch {
       continue
     }
     const result = extractionOutput.safeParse(parsed)
-    if (!result.success) continue
-    if (result.data.incomplete) throw new AssetExtractionOutputLimit()
+    if (!result.success || result.data.incomplete) continue
     return result.data.assets
   }
   throw new Error('文字模型没有返回可用的资产清单，请重试或更换文字模型。')
@@ -418,6 +420,17 @@ function matchAsset(
   disguise: ReturnType<typeof scriptVideoVoiceDisguiseFromLabel>,
 ) {
   const sameKind = known.filter(asset => asset.kind === candidate.kind)
+  if (candidate.kind === 'scene') {
+    const versionKey = scriptVideoSceneAssetVersionKey(candidate)
+    if (versionKey) {
+      const compatible = sameKind.filter(asset => isSameScriptVideoSceneAssetVersion(candidate, {
+        name: asset.names[0], assetIdentity: asset.identity,
+        originalName: asset.existing?.originalName, versionLabel: asset.existing?.versionLabel, aliases: asset.names.slice(1),
+      }))
+      const requested = compatible.find(asset => asset.lookupId === candidate.reuseId && visibleIds.has(asset.lookupId))
+      return requested ?? (compatible.length === 1 ? compatible[0] : undefined)
+    }
+  }
   const identity = normalize(candidate.assetIdentity)
   const name = normalize(candidate.name)
   const exact = sameKind.filter(asset => asset.identity && normalize(asset.identity) === identity)
@@ -443,6 +456,122 @@ function matchAsset(
   return byAlias.length === 1 ? byAlias[0] : undefined
 }
 
+type SceneHeading = {
+  name: string
+  time: ScriptVideoSceneTime
+  sourceTime: string
+  occurrence?: ScriptVideoAssetOccurrence
+}
+
+function timedSceneHeadings(scenes: SourceScenes, chunk: Pick<Chunk, 'source' | 'offset' | 'end' | 'kinds'>): SceneHeading[] {
+  if (!chunk.kinds.includes('scene')) return []
+  return scenes.flatMap(scene => {
+    if (scene.end <= chunk.offset || scene.start >= chunk.end) return []
+    const location = parseScriptVideoSceneLocation(scene.title)
+    if (!location) return []
+    const prefix = chunk.source.script.slice(scene.start, Math.min(scene.end, scene.start + 2_400))
+    const lines = [...prefix.matchAll(/[^\r\n]+/gu)].slice(0, 4)
+    const locationLine = lines.find(line => line[0].includes(location.name))
+    if (!locationLine) return []
+    const headingOffset = scene.start + locationLine.index
+    if (headingOffset < chunk.offset || headingOffset >= chunk.end) return []
+    const timeLine = lines.find(line => /^[ \t]*(?:\*{1,2})?(?:时间|时段)(?:\*{1,2})?[：:]/u.test(line[0]))
+    const separateTime = timeLine?.[0].replace(/^[^：:]*[：:]\s*/u, '').trim()
+    const sourceTime = location.sourceTime ?? separateTime
+    const time = location.time ?? scriptVideoSceneTime(separateTime)
+    if (!time || !sourceTime) return []
+    const start = locationLine.index
+    const end = (!location.time && timeLine && timeLine.index > start)
+      ? timeLine.index + timeLine[0].length : start + locationLine[0].length
+    const excerpt = prefix.slice(start, end)
+    const quote = excerpt.trim()
+    const occurrence = scriptVideoAssetOccurrenceSchema.safeParse({
+      label: location.name, quote, sourceTitle: chunk.source.title, episodeNumber: chunk.source.episodeNumber,
+      offset: scene.start + start + excerpt.indexOf(quote), sceneId: scene.id, sceneTitle: scene.title,
+    })
+    return [{ name: location.name, time, sourceTime, ...(occurrence.success && { occurrence: occurrence.data }) }]
+  })
+}
+
+function alignTimedSceneCandidates(candidates: AssetCandidate[], headings: SceneHeading[], style?: string) {
+  const locations = new Map<string, SceneHeading[]>()
+  for (const heading of headings) {
+    const key = scriptVideoSceneLocationKey(heading.name)
+    const group = locations.get(key)
+    if (group) group.push(heading)
+    else locations.set(key, [heading])
+  }
+  const grounded = new Map<AssetCandidate, ScriptVideoAssetOccurrence[]>()
+  if (!locations.size) return { candidates, grounded }
+  const assigned = new Map<string, { candidate: AssetCandidate; time?: ScriptVideoSceneTime }[]>()
+  const unmatched = candidates.filter(candidate => {
+    if (candidate.kind !== 'scene') return true
+    const location = scriptVideoSceneAssetLocation(candidate)
+    const key = [location?.name, parseScriptVideoSceneLocation(candidate.name)?.name, ...candidate.aliases]
+      .filter((name): name is string => !!name).map(scriptVideoSceneLocationKey).find(name => locations.has(name))
+    if (!key) return true
+    const group = assigned.get(key) ?? []
+    group.push({ candidate, time: location?.time })
+    assigned.set(key, group)
+    return false
+  })
+  for (const [key, records] of locations) {
+    const matched = assigned.get(key) ?? []
+    const times = new Set(records.map(heading => heading.time))
+    for (const time of times) {
+      const versions = records.filter(heading => heading.time === time)
+      const { name, sourceTime } = versions[0]
+      const draft = matched.find(item => item.time === time)?.candidate
+        ?? (times.size === 1 ? matched.find(item => !item.time)?.candidate : undefined)
+      const variantName = name + (time === '日间' ? '-日' : '-夜')
+      const candidate: AssetCandidate = {
+        kind: 'scene', name: variantName, assetIdentity: name + '｜' + time,
+        aliases: [...new Set([name, ...(draft ? [draft.name, ...draft.aliases] : [])])].filter(alias => alias !== variantName),
+        imagePrompt: draft?.imagePrompt ?? [
+          `[0.画风与光影] ${style?.slice(0, 1200) || '沿用项目画风'}，纯空镜。`,
+          `[1.空间档案] ${name}，维持此处原有空间结构。`,
+          '[2.建筑骨架] 按剧本明确的出入口、通道和地形建立空间主轴。',
+          '[3.五方十字坐标陈设] 仅保留原文明确的固定陈设，维持相对方位一致。',
+          `[4.光影与色彩] 按场头“${sourceTime}”布光，无人物或动物。`,
+        ].join('\n'),
+        ...(draft && { reuseId: draft.reuseId, occurrences: draft.occurrences }),
+      }
+      grounded.set(candidate, versions.flatMap(heading => heading.occurrence ? [heading.occurrence] : []))
+      unmatched.push(candidate)
+    }
+  }
+  return { candidates: unmatched, grounded }
+}
+
+/** Build only the variants that have a literal, timed scene heading. */
+export function scriptVideoSceneAssetsFromHeadings(sources: readonly Source[], style?: string): ScriptVideoExtractedAsset[] {
+  const assets = new Map<string, ScriptVideoExtractedAsset>()
+  for (const source of sources) {
+    const headings = timedSceneHeadings(scriptVideoAssetSourceScenes(source.script), {
+      source, offset: 0, end: source.script.length, kinds: ['scene'],
+    })
+    const { candidates, grounded } = alignTimedSceneCandidates([], headings, style)
+    for (const candidate of candidates) {
+      const { kind, name, assetIdentity, aliases, imagePrompt } = candidate
+      const key = scriptVideoSceneAssetVersionKey(candidate)!
+      const previous = assets.get(key)
+      const occurrences = mergeScriptVideoAssetOccurrences(previous?.occurrences, grounded.get(candidate))
+      assets.set(key, {
+        kind, name: previous?.name ?? name, assetIdentity: previous?.assetIdentity ?? assetIdentity,
+        aliases: [...new Set([...(previous?.aliases ?? []), ...aliases])],
+        imagePrompt: previous?.imagePrompt ?? scriptVideoAssetImagePrompt(kind, imagePrompt, name),
+        sourceTitles: [...new Set([...(previous?.sourceTitles ?? []), source.title])],
+        sourceEpisodes: [...new Set([
+          ...(previous?.sourceEpisodes ?? []),
+          ...(source.episodeNumber === undefined ? [] : [source.episodeNumber]),
+        ])].sort((a, b) => a - b),
+        ...(occurrences && { occurrences }),
+      })
+    }
+  }
+  return [...assets.values()]
+}
+
 export function mergeScriptVideoAssetOccurrences(
   previous: ScriptVideoAssetOccurrence[] | undefined,
   incoming: readonly ScriptVideoAssetOccurrence[] | undefined,
@@ -456,13 +585,16 @@ export function mergeScriptVideoAssetOccurrences(
   return [...byEvidence.values()]
 }
 
-function readAssetOccurrences(candidate: AssetCandidate, asset: KnownAsset, chunk: Chunk, scenes: SourceScenes) {
-  if (!Array.isArray(candidate.occurrences)) return []
+type CandidateEvidence = Pick<ReturnType<typeof scanScriptVideoSourceEvidence>, 'mentions' | 'problems'>
+
+function readAssetOccurrences(candidate: AssetCandidate, asset: MentionAsset, chunk: Chunk, scenes: SourceScenes, scan: CandidateEvidence) {
+  const rejectedLabels = new Set<string>()
+  if (!Array.isArray(candidate.occurrences)) return { occurrences: [], rejectedLabels }
   const names = new Set([
-    ...asset.names, ...candidate.aliases, candidate.name,
-    ...[asset.identity, candidate.assetIdentity].flatMap(identity => identity ? [identity, identity.split(/[｜|]/u, 1)[0]] : []),
+    asset.name, ...(asset.aliases ?? []), candidate.name, ...candidate.aliases,
+    ...[asset.assetIdentity, candidate.assetIdentity].flatMap(identity => identity ? [identity, identity.split(/[｜|]/u, 1)[0]] : []),
   ].map(normalize))
-  return candidate.occurrences.flatMap<ScriptVideoAssetOccurrence>(value => {
+  const occurrences = candidate.occurrences.flatMap<ScriptVideoAssetOccurrence>(value => {
     const parsed = occurrenceCandidate.safeParse(value)
     if (!parsed.success) return []
     const { label, quote } = parsed.data
@@ -473,6 +605,10 @@ function readAssetOccurrences(candidate: AssetCandidate, asset: KnownAsset, chun
     const end = offset + quote.length
     const scene = scenes.find(item => item.start <= offset && offset < item.end)
     if (scene ? end > scene.end : scenes.some(item => item.start > offset && item.start < end)) return []
+    if (!scriptVideoSourceQuoteSupportsAsset(chunk.text, { label, quote, offset: index }, asset, scan)) {
+      rejectedLabels.add(normalize(label))
+      return []
+    }
     const evidence = scriptVideoAssetOccurrenceSchema.safeParse({
       label, quote, offset, sourceTitle: chunk.source.title,
       ...(chunk.source.episodeNumber !== undefined && { episodeNumber: chunk.source.episodeNumber }),
@@ -481,14 +617,16 @@ function readAssetOccurrences(candidate: AssetCandidate, asset: KnownAsset, chun
     })
     return evidence.success ? [evidence.data] : []
   })
+  for (const item of occurrences) rejectedLabels.delete(normalize(item.label))
+  return { occurrences, rejectedLabels }
 }
 
-function addCandidate(
-  known: KnownAsset[],
+function prepareCandidate(
   candidate: AssetCandidate,
+  known: KnownAsset[],
   chunk: Chunk,
   visibleIds: Set<string>,
-  scenes: SourceScenes,
+  index: number,
 ) {
   const voice = candidate.kind === 'character' ? readScriptVideoVoiceObservation(candidate.voice, chunk) : undefined
   const disguise = candidate.kind === 'character' ? scriptVideoVoiceDisguiseFromLabel(candidate.assetIdentity)
@@ -501,21 +639,45 @@ function addCandidate(
       assetIdentity: `${candidate.assetIdentity}｜${label}`,
     }
   }
-  let asset = matchAsset(candidate, known, visibleIds, disguise)
-  if (!asset) {
-    asset = { lookupId: String(known.length + 1), kind: candidate.kind, names: [candidate.name], voice: [] }
-    known.push(asset)
-  }
+  const matched = matchAsset(candidate, known, visibleIds, disguise)
+  const name = matched?.names[0] ?? candidate.name
+  const mention: MentionAsset = { ...matched?.existing, id: `candidate-${index}`, kind: candidate.kind, name,
+    assetIdentity: matched?.identity ?? candidate.assetIdentity,
+    aliases: [...matched?.names ?? [], candidate.name, ...candidate.aliases].filter(label => label !== name) }
+  return { candidate, voice, disguise, mention }
+}
+
+function addCandidate(
+  known: KnownAsset[],
+  prepared: ReturnType<typeof prepareCandidate>,
+  chunk: Chunk,
+  visibleIds: Set<string>,
+  scenes: SourceScenes,
+  scan: CandidateEvidence,
+  groundedHeadings?: ScriptVideoAssetOccurrence[],
+) {
+  const { candidate, voice, disguise, mention } = prepared
+  const sourceEvidence = readAssetOccurrences(candidate, mention, chunk, scenes, scan)
+  const sceneIds = groundedHeadings?.length ? new Set(groundedHeadings.map(heading => heading.sceneId)) : undefined
+  const occurrencesInVersion = sceneIds ? sourceEvidence.occurrences.filter(item => sceneIds.has(item.sceneId)) : sourceEvidence.occurrences
+  const groundedOccurrences = mergeScriptVideoAssetOccurrences(groundedHeadings, occurrencesInVersion)
+  const supported = scan.problems.length > 0 || scan.mentions.some(hit => !hit.literal && (hit.usage === 'visual' || hit.usage === 'speaker'))
+  const contradicted = scan.mentions.some(hit => hit.spoken && hit.literal || hit.contradictsVisual)
+  if (!supported && !groundedOccurrences?.length && (contradicted || sourceEvidence.rejectedLabels.size)) return
+  const matched = matchAsset(candidate, known, visibleIds, disguise)
+  const asset: KnownAsset = matched ?? { lookupId: String(known.length + 1), kind: candidate.kind, names: [candidate.name], voice: [] }
+  if (!matched) known.push(asset)
   asset.identity ||= candidate.assetIdentity
   const names = new Map(asset.names.map(name => [normalize(name), name]))
   for (const name of [candidate.name, ...candidate.aliases]) {
-    if (!names.has(normalize(name))) names.set(normalize(name), name)
+    const key = normalize(name)
+    if (!names.has(key) && !sourceEvidence.rejectedLabels.has(key)) names.set(key, name)
   }
   asset.names = [...names.values()].slice(0, 41)
   if (voice) asset.voice.push(voice)
   const { source } = chunk
   const prior = asset.extracted
-  const occurrences = mergeScriptVideoAssetOccurrences(prior?.occurrences, readAssetOccurrences(candidate, asset, chunk, scenes))
+  const occurrences = mergeScriptVideoAssetOccurrences(prior?.occurrences, groundedOccurrences)
   asset.extracted = {
     name: asset.names[0],
     kind: asset.kind,
@@ -532,6 +694,31 @@ function addCandidate(
     ])].sort((a, b) => a - b),
     ...(occurrences && { occurrences }),
   }
+}
+
+function candidateSourceNames(asset: MentionAsset) {
+  return new Set([asset.name, asset.originalName ?? '', ...asset.aliases ?? [],
+    ...(asset.kind === 'character' ? [scriptVideoCharacterBase(asset)] : [])].map(normalize).filter(Boolean))
+}
+
+function scanExtractionCandidates(source: string, assets: readonly MentionAsset[], speakerHints: readonly string[]): CandidateEvidence[] {
+  if (!assets.length) return []
+  const shared = scanScriptVideoSourceEvidence(source, assets, speakerHints)
+  const names = assets.map(candidateSourceNames)
+  const counts = new Map<string, number>()
+  for (const forms of names) for (const name of forms) counts.set(name, (counts.get(name) ?? 0) + 1)
+  const text = normalize(source)
+  return assets.map((asset, index) => {
+    const mentions = shared.mentions.filter(hit => hit.id === asset.id)
+    const problems = shared.problems.filter(problem => problem.candidateIds?.includes(asset.id))
+    const classified = problems.length || mentions.some(hit => hit.spoken && hit.literal || hit.contradictsVisual ||
+      !hit.literal && (hit.usage === 'visual' || hit.usage === 'speaker'))
+    // Spoken text does not create an ambiguity warning. Inspect a shared name
+    // in isolation only when that missing warning hid its contextual evidence.
+    if (!classified && [...names[index]].some(name => (counts.get(name) ?? 0) > 1 && text.includes(name)))
+      return scanScriptVideoSourceEvidence(source, [asset], speakerHints)
+    return { mentions, problems }
+  })
 }
 
 function extractionFingerprint(input: ExtractionInput, sources: Source[]) {
@@ -563,7 +750,7 @@ function restoreCheckpoint(
     if (!parsed.success) throw invalid()
     const pointer = parsed.data
     const script = sources[pointer.sourceIndex]?.script
-    if (!script || pointer.offset >= pointer.end || pointer.end > script.length || pointer.end - pointer.offset > 4800 ||
+    if (!script || pointer.offset >= pointer.end || pointer.end > script.length ||
       pointer.previousStart > pointer.previousEnd || pointer.previousEnd > pointer.offset ||
       pointer.previousEnd - pointer.previousStart > 240 || new Set(pointer.kinds).size !== pointer.kinds.length) throw invalid()
     return pointer
@@ -632,8 +819,14 @@ export async function extractScriptVideoAssets(
       const pointer = pending[0]
       const chunk = chunkText(pointer, sources[pointer.sourceIndex])
       const memory = memoryForChunk(chunk, known)
+      let scenes = sourceScenes.get(pointer.sourceIndex)
+      if (!scenes) {
+        scenes = scriptVideoAssetSourceScenes(chunk.source.script)
+        sourceScenes.set(pointer.sourceIndex, scenes)
+      }
+      const headings = timedSceneHeadings(scenes, chunk)
       try {
-        const candidates = await ask(run, prompt, JSON.stringify({
+        const extracted = await ask(run, prompt, JSON.stringify({
           title: chunk.source.title,
           episode: chunk.source.episodeNumber,
           style: input.style,
@@ -641,16 +834,21 @@ export async function extractScriptVideoAssets(
           known: memory,
           previous: chunk.previous,
           script: chunk.text,
+          ...(headings.length && { sceneHeadings: headings.map(({ name, time, sourceTime, occurrence }) => ({
+            name, time, sourceTime, sceneId: occurrence?.sceneId,
+          })) }),
         }), signal)
         const visible = new Set(memory.map(asset => asset.id))
-        let scenes = sourceScenes.get(pointer.sourceIndex)
-        if (!scenes) {
-          scenes = scriptVideoAssetSourceScenes(chunk.source.script)
-          sourceScenes.set(pointer.sourceIndex, scenes)
-        }
-        for (const candidate of candidates) {
-          if (chunk.kinds.includes(candidate.kind)) addCandidate(known, candidate, chunk, visible, scenes)
-        }
+        const { candidates, grounded } = alignTimedSceneCandidates(extracted, headings, input.style)
+        const speakerHints = [
+          ...known.flatMap(asset => asset.kind === 'character' ? asset.names : []),
+          ...candidates.flatMap(asset => asset.kind === 'character' ? [asset.name, asset.assetIdentity.split(/[｜|]/u, 1)[0], ...asset.aliases] : []),
+        ]
+        const prepared = candidates.filter(candidate => chunk.kinds.includes(candidate.kind))
+          .map((candidate, index) => prepareCandidate(candidate, known, chunk, visible, index))
+        const evidence = scanExtractionCandidates(chunk.text, prepared.map(item => item.mention), speakerHints)
+        for (const [index, candidate] of prepared.entries())
+          addCandidate(known, candidate, chunk, visible, scenes, evidence[index], grounded.get(candidate.candidate))
         pending.shift()
         done++
       } catch (error) {

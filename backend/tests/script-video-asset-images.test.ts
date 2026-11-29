@@ -11,6 +11,98 @@ import type { generateImage } from '../src/services/generation.js'
 
 const imageModel = { configId: 23, model: 'mj_imagine' }
 
+test('生图批次在并发追加、结束和下一轮之间保持可恢复的成员', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: ['a', 'b', 'c', 'd'].map(name => ({ id: name, name, kind: 'prop', image: '', imagePrompt: name })), result: undefined }))
+  let finished = false, counter = 0
+  const { routes } = createScriptVideoAssetImages(store, {
+    selectTextImageModel: () => imageModel,
+    generateImage: async () => ++counter,
+    readImageTask: (_owner, taskId) => taskId ? { id: taskId, status: finished ? (taskId === 1 ? 'completed' : 'failed') : 'processing',
+      localPath: finished && taskId === 1 ? 'static/images/one.png' : null, error: null } : undefined,
+    pollIntervalMs: 5, workers: 4,
+  })
+  const generate = (assetIds: string[]) => routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ assetIds }),
+  })
+  await Promise.all([generate(['a']), generate(['b', 'c'])])
+  let assets = (await store.summary(id)).assets
+  const first = assets[0].imageBatchId
+  assert.ok(first)
+  assert.ok(assets.slice(0, 3).every(asset => asset.imageBatchId === first && asset.imageStatus === 'generating'))
+  assert.deepEqual((await (await generate(['a'])).json()).data.started, [])
+  assert.ok((await store.summary(id)).assets.slice(0, 3).every(asset => asset.imageBatchId === first))
+  finished = true
+  for (let attempt = 0; attempt < 100; attempt++) {
+    assets = (await store.summary(id)).assets
+    if (assets.slice(0, 3).every(asset => asset.imageStatus !== 'generating')) break
+    await delay(5)
+  }
+  assert.deepEqual(assets.slice(0, 3).map(asset => asset.imageStatus).sort(), ['completed', 'failed', 'failed'])
+  assert.ok(assets.slice(0, 3).every(asset => asset.imageBatchId === first))
+  assert.deepEqual((await (await generate(['missing'])).json()).data.started, [])
+  assert.ok((await store.summary(id)).assets.slice(0, 3).every(asset => asset.imageBatchId === first))
+  finished = false
+  await generate(['d'])
+  assets = (await store.summary(id)).assets
+  assert.ok(assets[3].imageBatchId && assets[3].imageBatchId !== first)
+  assert.ok(assets.slice(0, 3).every(asset => !asset.imageBatchId))
+  finished = true
+  for (let attempt = 0; attempt < 100 && (await store.summary(id)).assets[3].imageStatus === 'generating'; attempt++) await delay(5)
+}))
+
+test('旧版运行任务补上批次标记并与新请求合并', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: [
+    { id: 'old', name: '旧任务', kind: 'prop', image: '', imagePrompt: '旧', imageStatus: 'generating', imageRequestId: 'old' },
+    { id: 'new', name: '新任务', kind: 'prop', image: '', imagePrompt: '新' },
+  ], result: undefined }))
+  const { routes, refresh } = createScriptVideoAssetImages(store, {
+    selectTextImageModel: () => imageModel,
+    generateImage: async () => 2,
+    readImageTask: (_owner, taskId) => ({ id: taskId || 1, status: 'processing', localPath: null, error: null }),
+    pollIntervalMs: 5, workers: 0,
+  })
+  assert.equal(await refresh(id), true)
+  const batch = (await store.summary(id)).assets[0].imageBatchId
+  assert.ok(batch)
+  await routes.request(`/projects/${id}/assets/generate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ assetIds: ['new'] }) })
+  assert.equal((await store.summary(id)).assets[1].imageBatchId, batch)
+}))
+
+test('客户端不能覆盖批次标记，替换图片会清除原任务标记', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: [
+    { id: 'a', name: '道具', kind: 'prop', image: '', imagePrompt: '道具', imageStatus: 'generating', imageRequestId: 'request', imageBatchId: 'batch' },
+  ], result: undefined }))
+  await store.applyChanges(id, { clientId: 'editor', sequence: 1, changes: [
+    { target: 'asset', id: 'a', fields: { imageBatchId: 'fake', name: '新名称' } },
+  ] })
+  let [asset] = (await store.summary(id)).assets
+  assert.equal(asset.imageBatchId, 'batch')
+  assert.equal(asset.name, '新名称')
+  await store.applyChanges(id, { clientId: 'editor', sequence: 2, changes: [
+    { target: 'asset', id: 'a', fields: { image: '/static/uploads/replacement.png', imageBatchId: 'fake' } },
+  ] })
+  ;[asset] = (await store.summary(id)).assets
+  assert.equal(asset.imageBatchId, undefined)
+  assert.equal(asset.imageRequestId, undefined)
+  assert.equal(asset.imageStatus, 'completed')
+}))
+
+test('旧版任务取回恢复为运行时加入已有批次', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: [
+    { id: 'done', name: '已完成', kind: 'prop', image: '/static/images/done.png', imageStatus: 'completed', imageBatchId: 'current' },
+    { id: 'old', name: '旧任务', kind: 'prop', image: '', imagePrompt: '旧', imageStatus: 'failed', imageRequestId: 'old', imageTaskId: 1 },
+  ], result: undefined }))
+  const { refresh } = createScriptVideoAssetImages(store, {
+    readImageTask: () => ({ id: 1, status: 'processing', localPath: null, error: null }),
+  })
+  assert.equal(await refresh(id), true)
+  assert.equal((await store.summary(id)).assets[1].imageStatus, 'generating')
+  assert.equal(await refresh(id), false)
+  const assets = (await store.summary(id)).assets
+  assert.equal(assets[0].imageBatchId, 'current')
+  assert.equal(assets[1].imageBatchId, 'current')
+}))
+
 async function fixture(run: (store: ScriptVideoStore, id: string) => Promise<void>) {
   const directory = await mkdtemp(join(tmpdir(), 'script-video-asset-images-'))
   const store = new ScriptVideoStore(directory)

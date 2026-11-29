@@ -8,7 +8,9 @@ import { formatScriptVideoStylePreset, scriptVideoPromptStylePrefix, type Script
 import type { ScriptVideoAssetExtractionFields, ScriptVideoAssetImageFields, ScriptVideoVoiceDescription, ScriptVideoVoiceMode } from '../../../backend/src/services/script-video-types'
 import type { ScriptVideoVoiceProfile } from '../../../backend/src/services/script-video-project-voices'
 import type { ScriptVideoAssetBindingRequirement } from '../../../backend/src/services/script-video-asset-scenes'
+import type { ScriptVideoAssetOverride, ScriptVideoAssetPlan } from '../../../backend/src/services/script-video-asset-plan'
 import type { ScriptVideoReferenceSettings } from '../../../backend/src/services/script-video-reference-settings'
+import type { ScriptVideoFinalPromptEdit } from '../../../backend/src/services/script-video-final-prompt-edit'
 import type { ScriptVideoVersion } from '../../../backend/src/services/script-video-versions'
 export { listScriptVideoVersions, selectScriptVideoPlayback as scriptVideoCardPlayback } from '../../../backend/src/services/script-video-versions'
 export type { ScriptVideoVersion } from '../../../backend/src/services/script-video-versions'
@@ -22,6 +24,7 @@ export type PreviewAsset = ScriptVideoAssetImageFields & ScriptVideoAssetExtract
   image: string
   sourcePath?: string
   originalName?: string
+  requiresPromptMention?: true
   voiceMode?: ScriptVideoVoiceMode
   voiceAudio?: { url: string; name: string; mimeType?: string; duration?: number }
   voiceDescription?: ScriptVideoVoiceDescription
@@ -81,11 +84,15 @@ export type PreviewCard = {
   duration: number
   summary: string
   assetIds: string[]
+  assetPlan?: ScriptVideoAssetPlan['cards'][number]
+  assetOverrides?: ScriptVideoAssetOverride[]
   manualAssetIds?: string[]
+  manualReferenceAssetIds?: string[]
   shots: PreviewShot[]
   sourceSceneIds?: string[]
   assetBindingRequirements?: ScriptVideoAssetBindingRequirement[]
   prompt: string
+  finalPromptEdit?: ScriptVideoFinalPromptEdit
   combat: boolean
   status: 'draft' | 'queued' | 'generating' | 'ready'
   version: number
@@ -163,6 +170,14 @@ function cardAssets(card: PreviewCard, assets: PreviewAsset[]) {
     .filter((asset): asset is PreviewAsset => Boolean(asset?.name && asset.kind !== 'audio'))
 }
 
+export function getPreviewCardBoundAssetIds(card: PreviewCard) {
+  const plan = card.assetPlan
+  const planned = plan ? [...plan.assetIds, ...plan.speakerAssetIds, ...plan.audioAssetIds] : card.assetIds
+  const excluded = new Set(card.excludedAssetIds)
+  return [...new Set([...planned, ...card.manualAssetIds ?? [], ...card.manualReferenceAssetIds ?? []])]
+    .filter(id => !excluded.has(id))
+}
+
 export function buildCardPrompt(
   card: PreviewCard,
   assets: PreviewAsset[],
@@ -238,6 +253,7 @@ export function replacePreviewPrompt(card: PreviewCard, prompt: string, referenc
     return next
   })
   const next = { ...card, prompt, shots }
+  delete next.finalPromptEdit
   if (!keepsPromptMaterialSection(before.opening, after.opening, card.openingAssetIds)) delete next.openingAssetIds
   if (!/^前镜回顾[：:]/mu.test(prompt)) delete next.openingRecap
   return next

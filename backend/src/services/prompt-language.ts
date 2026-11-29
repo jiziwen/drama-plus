@@ -1,3 +1,5 @@
+import { generateStructuredAgent } from './structured-agent.js'
+
 export const CHINESE_PROMPT_RULE = '图片和视频生成提示词中新创作的画面、动作、运镜和光线描述以简体中文为主，与界面语言无关。已有系统提示词、视觉风格描述、资产名称、模型名和必要技术缩写可以保留英文，包括 high-quality 等风格词，不要因这些词拒绝保存或生成。系统会自动拼接项目风格，不要重复添加。不要整段使用英文创作，也不要附加英文翻译。'
 
 export function isChinesePrompt(text: string | null | undefined): boolean {
@@ -30,7 +32,7 @@ export async function toChinesePrompt(text: string, systemPrefix?: string): Prom
   const job = (async () => {
     const { mastra } = await import('../mastra/index.js')
     const { buildAgentRequestContext } = await import('../agents/context.js')
-    const result = await mastra.getAgent('prompt_generator').generate([{
+    const result = await generateStructuredAgent(mastra.getAgent('prompt_generator'), [{
       role: 'user', content: `请把以下生成提示词完整翻译为简体中文，保留所有视觉约束、专有名称和必要技术缩写。只返回翻译后的提示词，不要解释，不要调用工具。\n\n${text}`,
     }], { maxSteps: 1, toolChoice: 'none', requestContext: buildAgentRequestContext({ episodeId: 0, dramaId: 0, language: 'zh' }) })
     const translated = result.text.trim()

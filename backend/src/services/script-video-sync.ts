@@ -28,10 +28,10 @@ const same = (a: unknown, b: unknown): boolean => {
 const idPattern = /^[A-Za-z0-9_-]{1,100}$/
 const forbidden = new Set(['__proto__', 'prototype', 'constructor'])
 const ignored: Record<ScriptVideoChange['target'], Set<string>> = {
-  project: new Set(['id', 'revision', 'episodeId', 'assets', 'episodes', 'loaded', 'summary', 'episodeRevision']),
+  project: new Set(['id', 'revision', 'episodeId', 'assets', 'assetPackage', 'episodes', 'loaded', 'summary', 'episodeRevision']),
   asset: new Set(['id']),
-  episode: new Set(['id', 'revision', 'episodeRevision', 'cards', 'tasks', 'busy', 'selectedCardId', 'generationsHistory', 'loaded', 'summary', 'cardCount', 'readyCardCount', 'progress']),
-  card: new Set(['id', 'version', 'status', 'videoUrl', 'videoVersions', 'shots']),
+  episode: new Set(['id', 'revision', 'episodeRevision', 'cards', 'tasks', 'busy', 'selectedCardId', 'generationsHistory', 'loaded', 'summary', 'cardCount', 'readyCardCount', 'progress', 'assetPlan', 'assetSourceDigest', 'assetExtractionReady', 'storyboardMode']),
+  card: new Set(['id', 'version', 'status', 'videoUrl', 'videoVersions', 'shots', 'assetPlan', 'manualReferenceAssetIds']),
   shot: new Set(['id']),
 }
 function editable(target: ScriptVideoChange['target'], key: string) {
@@ -40,6 +40,8 @@ function editable(target: ScriptVideoChange['target'], key: string) {
 }
 function safePath(target: ScriptVideoChange['target'], key: string) {
   const parts = key.split('.')
+  if (target === 'card' && parts[0] === 'finalPromptEdit' && parts.length !== 1)
+    throw new Error('最终提示词和参考素材需要一起保存')
   if (target === 'episode' && parts[0] === 'videoResolutions' && parts.length > 1) {
     if (parts.length !== 2 || !idPattern.test(parts[1]!) || forbidden.has(parts[1]!))
       throw new Error('片段分辨率保存字段无效')
@@ -184,6 +186,10 @@ function fieldsChanged(target: ScriptVideoChange['target'], before: Document, af
         const prev = a[key] || {}, next = b[key] || {}
         for (const id of new Set([...Object.keys(prev), ...Object.keys(next)]))
           setChoice(`${name}.${id}`, prev[id], next[id])
+        continue
+      }
+      if (target === 'card' && name === 'finalPromptEdit') {
+        setChoice(name, a[key], b[key])
         continue
       }
       // A frame choice is one value, but different reference rows can be

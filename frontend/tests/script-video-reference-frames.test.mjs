@@ -224,7 +224,7 @@ function framePlayer(t, frames, calls, choose = async () => true) {
     choose: (...params) => { calls.push(params); return choose(...params) } }
   const scope = effectScope()
   t.after(() => scope.stop())
-  return scope.run(() => runInNewContext(script + '\n;({ rows, openPicker, metadata, useFrame, videos, canPick, pickedKey, pickedSource, sourceOptions, changeSource, previousSourceKey, ready, seconds })', {
+  return scope.run(() => runInNewContext(script + '\n;({ rows, openPicker, metadata, readTime, useFrame, videos, canPick, pickedKey, pickedSource, sourceOptions, changeSource, sourceMenuOpeningValue, ready, seconds })', {
     URL, computed, ref, watch, defineProps: () => props, defineEmits: () => () => {},
   }))
 }
@@ -251,9 +251,12 @@ test('后台慢刷新和连续状态同步期间可保留并保存当前帧', as
   const row = app.frames.value.tail
   picker.openPicker(row)
   picker.videos.value = [{ currentSrc: 'https://test.invalid' + clip, baseURI: 'https://test.invalid/', duration: 5,
-    currentTime: 2.875, pause() {} }]
+    currentTime: 0, pause() {} }]
   const video = picker.videos.value[0]
   picker.metadata({ currentTarget: video }, row)
+  assert.equal(picker.seconds.value, 5)
+  video.currentTime = 2.875
+  picker.readTime({ currentTarget: video })
   await nextTick()
 
   const refreshing = app.refresh()
@@ -286,6 +289,7 @@ test('播放器用当前停帧的时间提交，另一视频元素的时间不�
     currentTime: 0, pause() { paused = true } }]
   const video = picker.videos.value[0]
   picker.metadata({ currentTarget: video }, row)
+  assert.equal(picker.seconds.value, 0)
   video.currentTime = 2.875
   video.currentSrc = 'https://test.invalid/static/videos/other.mp4'
   picker.useFrame(row)
@@ -316,16 +320,19 @@ test('上一集尾段没有成片时仍可打开选帧，切到其他段会重�
   assert.equal(picker.canPick(row), true)
   picker.openPicker(row)
   assert.equal(picker.pickedSource.value, third.videoUrl)
+  assert.equal(picker.sourceMenuOpeningValue.value, undefined)
   const video = source => ({ currentSrc: 'https://test.invalid' + source.videoUrl, baseURI: 'https://test.invalid/',
-    duration: 5, currentTime: 2, pause() {} })
+    duration: source === third ? 5 : 8, currentTime: 0, pause() {} })
   const oldVideo = video(third)
   picker.videos.value = [oldVideo]
   const wrappedOld = picker.videos.value[0]
   picker.metadata({ currentTarget: wrappedOld }, row)
   assert.equal(picker.ready.value, true)
+  assert.equal(picker.seconds.value, 5)
   picker.changeSource(picker.sourceOptions.value[0].value)
   assert.equal(picker.pickedSource.value, first.videoUrl)
   assert.equal(picker.ready.value, false)
+  picker.readTime({ currentTarget: wrappedOld })
   assert.equal(picker.seconds.value, undefined)
   picker.useFrame(row)
   assert.deepEqual(calls, [])
@@ -334,37 +341,66 @@ test('上一集尾段没有成片时仍可打开选帧，切到其他段会重�
   picker.metadata({ currentTarget: wrappedOld }, row)
   assert.equal(picker.ready.value, false)
   picker.metadata({ currentTarget: newVideo }, row)
+  assert.equal(picker.seconds.value, 8)
   picker.useFrame(row)
-  assert.deepEqual(calls, [[row, 'manual', 2, first]])
+  assert.deepEqual(calls, [[row, 'manual', 8, first]])
+})
+
+test('尾帧等到有限时长后定位片尾，后续 metadata 不覆盖手动拖动', t => {
+  const frames = rows(), calls = [], picker = framePlayer(t, frames, calls)
+  const row = frames.tail
+  picker.openPicker(row)
+  picker.videos.value = [{ currentSrc: 'https://test.invalid' + clip, baseURI: 'https://test.invalid/',
+    duration: Infinity, currentTime: 0, readyState: 0, pause() {} }]
+  const video = picker.videos.value[0]
+  picker.metadata({ currentTarget: video }, row)
+  assert.equal(picker.ready.value, false)
+  assert.equal(picker.seconds.value, undefined)
+  video.readyState = 1
+  picker.metadata({ currentTarget: video }, row)
+  assert.equal(picker.ready.value, false)
+  video.duration = 7.5
+  picker.metadata({ currentTarget: video }, row)
+  assert.equal(picker.ready.value, true)
+  assert.equal(video.currentTime, 7.5)
+  video.currentTime = 1.375
+  picker.readTime({ currentTarget: video })
+  video.duration = 8
+  picker.metadata({ currentTarget: video }, row)
+  assert.equal(picker.seconds.value, 1.375)
+  picker.useFrame(row)
+  assert.deepEqual(calls, [[row, 'manual', 1.375]])
 })
 
 test('两个选帧都默认定位上一段，即使已经保存了其他来源', t => {
   const adjacent = { cardId: 'prior', sourceEpisodeId: 'episode-25', videoUrl: clip, sourceLabel: '第25集 · 第1段' }
+  const first = { cardId: 'first', sourceEpisodeId: 'episode-25', videoUrl: '/static/videos/first.mp4', sourceLabel: '第25集 · 第2段' }
   const future = { cardId: 'future', sourceEpisodeId: 'episode-99', videoUrl: '/static/videos/future.mp4', sourceLabel: '第99集 · 第3段' }
-  const frames = { ...rows(), projectSources: [adjacent, future], previousPlayableSource: adjacent }
+  const frames = { ...rows(), projectSources: [first, adjacent, future], previousPlayableSource: adjacent }
   for (const row of [frames.tail, frames.lighting[0]]) {
-    Object.assign(row, { mode: 'manual', sourceCardId: future.cardId, sourceEpisodeId: future.sourceEpisodeId, videoUrl: future.videoUrl })
+    Object.assign(row, { mode: 'manual', sourceCardId: future.cardId, sourceEpisodeId: future.sourceEpisodeId, videoUrl: future.videoUrl, seconds: 1 })
   }
   const calls = [], picker = framePlayer(t, frames, calls)
   picker.openPicker(frames.lighting[0])
   assert.equal(picker.pickedSource.value, clip)
   picker.openPicker(frames.tail)
   assert.equal(picker.pickedSource.value, clip)
-  assert.equal(picker.sourceOptions.value.length, 2)
-  assert.equal(picker.previousSourceKey.value, picker.sourceOptions.value[0].value)
+  assert.equal(picker.sourceOptions.value.length, 3)
+  assert.equal(picker.sourceMenuOpeningValue.value, picker.sourceOptions.value[0].value)
   assert.deepEqual(calls, [])
-  picker.changeSource(picker.sourceOptions.value[1].value)
+  picker.changeSource(picker.sourceOptions.value[2].value)
   assert.equal(picker.pickedSource.value, future.videoUrl)
-  assert.equal(picker.previousSourceKey.value, picker.sourceOptions.value[0].value, '改选后重开菜单仍定位上一段')
+  assert.equal(picker.sourceMenuOpeningValue.value, picker.sourceOptions.value[0].value, '改选后重开菜单仍从第一条开始')
   assert.deepEqual(calls, [], '浏览其他分集的成片不应保存设置')
-  const video = { currentSrc: 'https://test.invalid' + future.videoUrl, baseURI: 'https://test.invalid/', duration: 5, currentTime: 1, pause() {} }
+  const video = { currentSrc: 'https://test.invalid' + future.videoUrl, baseURI: 'https://test.invalid/', duration: 5, currentTime: 0, pause() {} }
   picker.videos.value = [video]
   picker.metadata({ currentTarget: picker.videos.value[0] }, frames.tail)
+  assert.equal(picker.seconds.value, 1)
   picker.useFrame(frames.tail)
   assert.deepEqual(calls, [[frames.tail, 'manual', 1, future]])
 })
 
-test('前面没有成片时，打开菜单不默认选中当前段或之后的成片', async t => {
+test('前面没有成片时，菜单从首条开始，播放器等用户选中来源', async t => {
   const self = { cardId: 'self', sourceEpisodeId: 'episode-1', videoUrl: clip, sourceLabel: '第1集 · 第1段' }
   const future = { cardId: 'future', sourceEpisodeId: 'episode-99', videoUrl: '/static/videos/future.mp4', sourceLabel: '第99集 · 第3段' }
   const frames = { ...rows(), projectSources: [self, future] }
@@ -373,9 +409,33 @@ test('前面没有成片时，打开菜单不默认选中当前段或之后的�
   await nextTick()
   assert.equal(picker.pickedKey.value, 'tail')
   assert.equal(picker.pickedSource.value, '')
-  assert.equal(picker.previousSourceKey.value, '')
+  assert.equal(picker.sourceMenuOpeningValue.value, picker.sourceOptions.value[0].value)
   picker.changeSource(picker.sourceOptions.value[1].value)
   assert.equal(picker.pickedSource.value, future.videoUrl)
+})
+
+test('选帧列表中已选历史版本跟随所属分集，分集不在列表时追加到最后', t => {
+  const sources = [
+    { cardId: 'near', sourceEpisodeId: 'near-episode', videoUrl: '/static/videos/near.mp4', sourceLabel: '最近的成片' },
+    { cardId: 'prior-1', sourceEpisodeId: 'prior-episode', videoUrl: '/static/videos/prior-1.mp4', sourceLabel: '上一集第1段' },
+    { cardId: 'prior-2', sourceEpisodeId: 'prior-episode', videoUrl: '/static/videos/prior-2.mp4', sourceLabel: '上一集第2段' },
+    { cardId: 'later', sourceEpisodeId: 'later-episode', videoUrl: '/static/videos/later.mp4', sourceLabel: '随后成片' },
+  ]
+  const frames = { ...rows(), projectSources: sources, previousPlayableSource: sources[0] }
+  Object.assign(frames.tail, { mode: 'manual', sourceCardId: 'prior-1', sourceEpisodeId: 'prior-episode',
+    videoUrl: '/static/videos/history.mp4', sourceLabel: '上一集第1段旧成片', seconds: 1 })
+  Object.assign(frames.lighting[0], { mode: 'manual', sourceCardId: 'old', sourceEpisodeId: 'old-episode',
+    videoUrl: '/static/videos/old.mp4', sourceLabel: '其他历史成片', seconds: 1 })
+  const picker = framePlayer(t, frames, [])
+  picker.openPicker(frames.tail)
+  assert.deepEqual(Array.from(picker.sourceOptions.value, option => option.label), [
+    '最近的成片', '上一集第1段', '上一集第2段', '上一集第1段旧成片（已选版本）', '随后成片',
+  ])
+  assert.equal(picker.sourceMenuOpeningValue.value, picker.sourceOptions.value[0].value)
+  picker.openPicker(frames.lighting[0])
+  assert.deepEqual(Array.from(picker.sourceOptions.value, option => option.label), [
+    '最近的成片', '上一集第1段', '上一集第2段', '随后成片', '其他历史成片（已选版本）',
+  ])
 })
 
 test('应用旧的AI正文或历史文本时沿用当前片段的参考帧设置', () => {

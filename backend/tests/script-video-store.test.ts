@@ -982,17 +982,22 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
     assert.equal(stopped.progress?.completed, 0)
     let manualCalls = 0
     const restartedApp = createScriptVideoRoutes(restarted, { ...dependencies,
-      generateScriptVideoCards: async (input, _runner, options) => {
+      generateScriptVideoCards: async (_input, _runner, options) => {
         manualCalls++
         assert.equal(options!.checkpoint?.repairAttempts, 2)
         assert.equal(options!.checkpoint?.cards.length, 0)
         assert.deepEqual(options!.checkpoint?.candidate?.cards, [null, null])
-        const draft = await dependencies.generateScriptVideoCards(input)
-        const [opening, ending] = draft.cards
-        return { ...draft, cards: [
-          opening, { ...ending, duration: 30, shots: [{ duration: 30 }] },
-          { ...ending, id: 'extended-dialogue', duration: 5, shots: [{ duration: 5 }], prompt: '原台词自然收束' },
-        ] }
+        const [opening, ending] = partial.episodes[0].cards
+        return {
+          cards: [
+            { ...opening, shots: [{ duration: 30 }], prompt: '已验证第一段' },
+            { ...ending, duration: 30, shots: [{ duration: 30 }], prompt: '第二段' },
+            { ...ending, id: 'extended-dialogue', duration: 5, shots: [{ duration: 5 }], prompt: '原台词自然收束' },
+          ],
+          production: newProduction,
+          skillReads: [],
+          attempts: 1,
+        }
       },
     })
     assert.equal(manualCalls, 0)

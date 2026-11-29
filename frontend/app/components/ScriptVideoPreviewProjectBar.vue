@@ -124,7 +124,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
 
 <template>
   <section class="project-bar" aria-label="项目与分集">
-    <div class="project-controls">
+    <div class="project-controls" :class="{ 'project-controls-with-status': episodeId && $slots['episode-status'] }">
       <div
         ref="projectPicker"
         class="picker project-picker"
@@ -207,6 +207,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
           </template>
         </BaseSelect>
       </div>
+      <slot name="episode-status" />
       <button class="btn btn-sm add-episode" type="button" aria-label="新增分集"
         :title="`新增分集（共 ${episodes.length} 集，已确认 ${confirmedCount} 集）`"
         :disabled="!selectedProject || selectingEpisode" @click="emit('addEpisode')">
@@ -253,6 +254,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   max-width: 585px;
   min-width: 0;
 }
+.project-controls-with-status { flex-basis: 618px; max-width: 713px; }
 .episode-picker { flex: 1.3 1 0; }
 .episode-picker :deep(.base-select) { flex: 1; }
 .picker {
@@ -477,6 +479,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) auto;
     gap: 5px;
   }
+  .project-controls-with-status { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .project-controls-with-status .project-picker { grid-column: 1 / -1; }
+  .project-controls-with-status .episode-picker :deep(.base-select-trigger .episode-progress) { display: none; }
   .picker {
     display: block;
   }

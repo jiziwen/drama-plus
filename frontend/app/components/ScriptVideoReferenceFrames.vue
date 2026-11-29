@@ -24,10 +24,10 @@
         <div v-if="sourceOptions.length" class="sv-frame-source">
           <span>来源成片（全部分集）</span>
           <BaseSelect aria-label="选帧来源成片" menu-class="vp-workspace-menu" :model-value="sourceKey(pickedSource, pickedSourceCardId, pickedSourceEpisodeId)" :options="sourceOptions"
-            :open-highlight-value="previousSourceKey" placeholder="选择来源成片" searchable :disabled="busy" @update:model-value="changeSource" />
+            :open-highlight-value="sourceMenuOpeningValue" placeholder="选择来源成片" searchable :disabled="busy" @update:model-value="changeSource" />
         </div>
         <video v-if="pickedSource" ref="videos" :key="sourceKey(pickedSource, pickedSourceCardId, pickedSourceEpisodeId)" :src="pickedSource" controls playsinline preload="metadata"
-          :aria-label="`${label(row)}来源成片`" @loadedmetadata="metadata($event, row)"
+          :aria-label="`${label(row)}来源成片`" @loadedmetadata="metadata($event, row)" @durationchange="metadata($event, row)"
           @timeupdate="readTime" @seeked="readTime" @error="playbackError = '来源成片暂时无法播放。'" />
         <span v-if="playbackError" role="alert">{{ playbackError }}</span>
         <div class="sv-frame-actions">
@@ -69,22 +69,29 @@ const manualSources = computed(() => props.frames?.projectSources ?? props.frame
 const pickerRow = computed(() => rows.value.find(row => keyOf(row) === pickedKey.value))
 const sourceKey = (videoUrl: string, cardId?: string, sourceEpisodeId?: string) =>
   JSON.stringify(sourceEpisodeId ? [sourceEpisodeId, cardId, videoUrl] : [cardId, videoUrl])
-const previousSourceKey = computed(() => {
-  const source = props.frames?.previousPlayableSource
-  return source ? sourceKey(source.videoUrl, source.cardId, source.sourceEpisodeId) : props.frames?.projectSources && ''
-})
 function sourceChoices(row: Row) {
   const choices = manualSources.value
-  if (!choices.length || !row.videoUrl || !row.sourceCardId ||
+  if ((!choices.length && !props.frames?.projectSources) || !row.videoUrl || !row.sourceCardId ||
       choices.some(source => source.cardId === row.sourceCardId && source.videoUrl === row.videoUrl &&
         (!row.sourceEpisodeId || source.sourceEpisodeId === row.sourceEpisodeId))) return choices
-  return [{ cardId: row.sourceCardId, videoUrl: row.videoUrl,
-    ...(row.sourceEpisodeId && { sourceEpisodeId: row.sourceEpisodeId }), sourceLabel: (row.sourceLabel || '当前参考帧') + '（已选版本）' }, ...choices]
+  const matchingEpisodes = new Set(choices.flatMap(source => source.cardId === row.sourceCardId && source.sourceEpisodeId
+    ? [source.sourceEpisodeId] : []))
+  const episodeId = row.sourceEpisodeId ?? (matchingEpisodes.size === 1 ? [...matchingEpisodes][0] : undefined)
+  const groupEnd = episodeId ? choices.findLastIndex(source => source.sourceEpisodeId === episodeId) : -1
+  const insertAt = groupEnd === -1 ? choices.length : groupEnd + 1
+  const selectedVersion = { cardId: row.sourceCardId, videoUrl: row.videoUrl,
+    ...(episodeId && { sourceEpisodeId: episodeId }), sourceLabel: (row.sourceLabel || '当前参考帧') + '（已选版本）' }
+  return [...choices.slice(0, insertAt), selectedVersion, ...choices.slice(insertAt)]
 }
 const pickerSources = computed(() => pickerRow.value ? sourceChoices(pickerRow.value) : [])
 const sourceOptions = computed(() => pickerSources.value.map(source => ({
   value: sourceKey(source.videoUrl, source.cardId, source.sourceEpisodeId), label: source.sourceLabel,
 })))
+const sourceMenuOpeningValue = computed(() => {
+  if (props.frames?.projectSources) return sourceOptions.value[0]?.value ?? ''
+  const source = props.frames?.previousPlayableSource
+  return source ? sourceKey(source.videoUrl, source.cardId, source.sourceEpisodeId) : undefined
+})
 const selectedSource = computed(() => pickerSources.value.find(source =>
   source.cardId === pickedSourceCardId.value && source.videoUrl === pickedSource.value &&
   source.sourceEpisodeId === pickedSourceEpisodeId.value))
@@ -138,19 +145,28 @@ function changeSource(key: string) {
       pickedSourceEpisodeId.value === source.sourceEpisodeId)) return
   showSource(source.videoUrl, source.cardId, source.sourceEpisodeId)
 }
+function isPickedVideo(video: HTMLVideoElement) {
+  return video === videos.value[0] && !!pickedSource.value && video.currentSrc === new URL(pickedSource.value, video.baseURI).href
+}
 function metadata(event: Event, row: Row) {
   const video = event.currentTarget as HTMLVideoElement
-  if (video !== videos.value[0] || !pickedSource.value || video.currentSrc !== new URL(pickedSource.value, video.baseURI).href) return
-  if (row.seconds !== undefined && row.videoUrl === pickedSource.value &&
-      (!row.sourceCardId || row.sourceCardId === pickedSourceCardId.value) &&
-      (!row.sourceEpisodeId || row.sourceEpisodeId === pickedSourceEpisodeId.value))
-    video.currentTime = Math.min(row.seconds, video.duration || row.seconds)
+  if (ready.value || video.readyState === 0 || !isPickedVideo(video)) return
+  const savedTime = row.videoUrl === pickedSource.value &&
+    (!row.sourceCardId || row.sourceCardId === pickedSourceCardId.value) &&
+    (!row.sourceEpisodeId || row.sourceEpisodeId === pickedSourceEpisodeId.value) ? row.seconds : undefined
+  const hasDuration = Number.isFinite(video.duration) && video.duration > 0
+  if (savedTime !== undefined) video.currentTime = hasDuration ? Math.min(savedTime, video.duration) : savedTime
+  else if (row.kind === 'tail') {
+    if (!hasDuration) return
+    // The frame capture uses the exact media endpoint to select the last displayed picture.
+    video.currentTime = video.duration
+  }
   readTime(event)
   ready.value = true
 }
 function readTime(event: Event) {
   const video = event.currentTarget as HTMLVideoElement
-  if (video === videos.value[0]) seconds.value = video.currentTime
+  if (isPickedVideo(video)) seconds.value = video.currentTime
 }
 async function change(row: Row, mode: FrameSelection, time?: number, source?: FrameSource) {
   const saved = source ? await props.choose(row, mode, time, source) : await props.choose(row, mode, time)
@@ -158,8 +174,7 @@ async function change(row: Row, mode: FrameSelection, time?: number, source?: Fr
 }
 function useFrame(row: Row) {
   const video = videos.value[0]
-  if (!video || !ready.value || !sourceAvailable.value ||
-      video.currentSrc !== new URL(pickedSource.value, video.baseURI).href) return
+  if (!video || !ready.value || !sourceAvailable.value || !isPickedVideo(video)) return
   video.pause()
   const time = Number.isFinite(video.duration) ? Math.min(video.currentTime, video.duration) : video.currentTime
   void change(row, 'manual', time, selectedSource.value)

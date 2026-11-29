@@ -1,9 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import fs from 'node:fs/promises'
-import { createRequire } from 'node:module'
 import path from 'node:path'
-import { checkFfmpegSuite, ffmpeg } from './ffmpeg.js'
+import { checkFfmpegSuite, ffmpeg, ffprobePath } from './ffmpeg.js'
 import { hasJpeg, resolveStoredVideo } from './video-poster.js'
 
 const pending = new Map<string, Promise<string | null>>()
@@ -11,13 +10,8 @@ const allowedFormats = 'mov,mp4,m4a,3gp,3g2,mj2,matroska,webm'
 const localInputOptions = ['-protocol_whitelist file', `-format_whitelist ${allowedFormats}`]
 
 function probePlaybackEnd(input: string): Promise<{ duration: number; videoEnd?: number } | null> {
-  let executable = process.env.FFPROBE_BIN
-  if (!executable) {
-    try { executable = createRequire(import.meta.url)('ffprobe-static').path } catch { return Promise.resolve(null) }
-  }
-  if (!executable) return Promise.resolve(null)
   return new Promise(resolve => {
-    execFile(executable, ['-v', 'error', '-protocol_whitelist', 'file', '-format_whitelist', allowedFormats,
+    execFile(ffprobePath, ['-v', 'error', '-protocol_whitelist', 'file', '-format_whitelist', allowedFormats,
       '-show_entries', 'format=duration:stream=codec_type,start_time,duration', '-of', 'json', input],
     { timeout: 10_000, killSignal: 'SIGKILL', maxBuffer: 128 * 1024, windowsHide: true }, (error, stdout) => {
       if (error) return resolve(null)
@@ -89,9 +83,14 @@ export async function extractVideoReferenceFrame(videoUrl: string, seconds: numb
       if (!(await checkFfmpegSuite()).ffmpeg) return null
       const temporary = path.join(videos, '.' + randomUUID() + '.jpg')
       try {
-        await renderFrame(input, temporary, milliseconds)
-        if (!await hasJpeg(temporary)) await renderPlaybackEnd(input, temporary, milliseconds)
-        if (!await hasJpeg(temporary)) return null
+        // FFmpeg can report a seek with no output as an error instead of a
+        // successful empty file. Both outcomes need the verified end-of-video path.
+        const rendered = await renderFrame(input, temporary, milliseconds).then(() => hasJpeg(temporary), () => false)
+        if (!rendered) {
+          await fs.rm(temporary, { force: true })
+          await renderPlaybackEnd(input, temporary, milliseconds)
+          if (!await hasJpeg(temporary)) return null
+        }
         const now = await fs.stat(input)
         if (now.ino !== stat.ino || now.dev !== stat.dev || now.size !== stat.size ||
             now.mtimeMs !== stat.mtimeMs || now.ctimeMs !== stat.ctimeMs) return null

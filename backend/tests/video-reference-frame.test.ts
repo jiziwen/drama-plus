@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs/promises'
-import { createRequire } from 'node:module'
 import os from 'node:os'
 import path from 'node:path'
 import { after, test } from 'node:test'
@@ -13,7 +12,7 @@ const videos = path.join(root, 'static/videos')
 await fs.mkdir(videos, { recursive: true })
 after(() => fs.rm(root, { recursive: true, force: true }))
 const { extractVideoReferenceFrame } = await import('../src/utils/video-reference-frame.js')
-const ffmpeg = process.env.FFMPEG_BIN || createRequire(import.meta.url)('ffmpeg-static')
+const { ffmpegPath: ffmpeg } = await import('../src/utils/ffmpeg.js')
 const width = 96, height = 64
 
 function movie(file: string, colors: number[][]) {
@@ -48,6 +47,7 @@ test('保留原画幅，时间点落在两帧之间时采用当时仍在播放�
   const endpoint = await extractVideoReferenceFrame(url, 1)
   assert.ok(endpoint, '精确结束时刻应保留播放器显示的最后一帧')
   assert.ok((await sharp(path.join(root, endpoint)).stats()).channels.every(channel => channel.mean < 6))
+  assert.equal(await extractVideoReferenceFrame(url, 1.001), null)
   assert.equal(await extractVideoReferenceFrame(url, 3), null)
   assert.ok(!(await fs.readdir(videos)).some(name => name.startsWith('.')))
 })

@@ -17,6 +17,11 @@
       @inspect-episodes="episodeLock.refresh()"
       @add-episode="addEpisode"
     >
+      <template #episode-status>
+        <BaseSelect v-if="episodeOpen" v-model="episodeProgressSelection" class="vp-episode-status"
+          :options="episodeProgressOptions" :searchable="false" :disabled="episodeNavigationBusy"
+          variant="inspector" aria-label="修改分集状态" title="修改分集状态" menu-class="vp-workspace-menu" />
+      </template>
       <template #workflow>
         <nav v-if="episodeOpen" class="vp-workflow" aria-label="剧本转视频流程">
           <button v-for="item in stages" :key="item.id" type="button" :class="{ active: stage === item.id }"
@@ -86,18 +91,6 @@
               </div>
             </details>
             <template v-if="episodeOpen">
-              <details ref="episodeProgressMenu" class="vp-status-setting">
-                <summary class="vp-status-trigger">
-                  <span>修改分集状态</span>
-                  <strong>{{ episodeProgressLabel }}</strong>
-                  <ChevronDown :size="13" aria-hidden="true" />
-                </summary>
-                <div class="vp-status-options" role="group" aria-label="分集状态选项">
-                  <AppMenuItem v-for="option in episodeProgressOptions" :key="option.value" role="menuitemradio"
-                    :aria-checked="option.value === episodeProgressSelection" :selected="option.value === episodeProgressSelection"
-                    @click="chooseEpisodeProgress(option.value)">{{ option.label }}</AppMenuItem>
-                </div>
-              </details>
               <div v-if="currentEpisode.storyboardMode || occupiedEpisodeIds.includes(selectedEpisodeId)" class="vp-menu-context">
                 <span v-if="currentEpisode.storyboardMode">分镜模式 · {{ currentEpisode.storyboardMode === 'cultivation' ? '修仙分镜' : '原有分镜' }}</span>
                 <span v-if="occupiedEpisodeIds.includes(selectedEpisodeId)">另一个页面也在编辑本集</span>
@@ -1542,7 +1535,6 @@ const referencePanelTarget = ref<HTMLElement | null>(null)
 const referenceScroller = ref<HTMLElement | null>(null)
 const workspaceActionsOpen = ref(false)
 const workspaceActionsTrigger = ref<HTMLButtonElement | null>(null)
-const episodeProgressMenu = ref<HTMLDetailsElement | null>(null)
 const editorTab = ref<ScriptVideoEditorTab>('prompt')
 const editingVideoPrompt = ref(false)
 const restoredStage = ref<Stage>()
@@ -1606,14 +1598,6 @@ const episodeProgressSelection = computed({
     else if (isScriptVideoEpisodeProgress(value)) currentEpisode.value.progressOverride = value
   },
 })
-const episodeProgressLabel = computed(() => episodeProgressOptions.find(option => option.value === episodeProgressSelection.value)?.label)
-function chooseEpisodeProgress(value: string) {
-  episodeProgressSelection.value = value
-  const menu = episodeProgressMenu.value
-  if (!menu) return
-  menu.open = false
-  menu.querySelector('summary')?.focus()
-}
 const projectTitle = computed(() => currentProject.value.title)
 const stage = computed({
   get: (): Stage => restoredStage.value ?? (currentEpisode.value.stage === 'production' && hasStoryboard.value ? 'production' : 'materials'),
@@ -5213,10 +5197,11 @@ onBeforeUnmount(() => {
   padding-top: 6px;
   border-top: 1px solid var(--border);
 }
-.vp-status-setting + .vp-status-setting {
-  margin-top: 4px;
-  padding-top: 0;
-  border-top: 0;
+.vp-episode-status { flex: 0 0 120px; width: 120px; }
+.vp-episode-status :deep(.base-select-trigger) {
+  min-height: 33px;
+  padding-inline: 8px;
+  font-size: 11px;
 }
 .vp-status-trigger {
   display: grid;

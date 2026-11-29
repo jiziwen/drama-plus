@@ -45,7 +45,7 @@ test('任意片段手选全项目各集成片，自动来源仍限原相邻片�
     template.number = 1
     template.confirmed = true
     template.confirmedScript = '场景：外墙\n时间：早晨\n天气/环境：室外散射光'
-    template.cards = [card('old-source', url('old'))]
+    template.cards = [card('old-source', url('old')), card('old-ending', url('old'))]
     const current = { ...structuredClone(template), id: 'current-episode', number: 2, title: '第二集', cards: [
       { ...card('before', url('before')), ending: '小旗半抬右手扶住门闩。下一段从本段尾帧继续。' },
       { ...card('target', url('self')), opening: '同一镜头续接上一段尾帧，小旗半抬右手扶住门闩。' },
@@ -99,25 +99,34 @@ test('任意片段手选全项目各集成片，自动来源仍限原相邻片�
   const framesRoute = '/cards/target/reference-frames'
   const initial = await read(framesRoute)
   assert.deepEqual(initial.projectSources.map((source: any) => [source.sourceEpisodeId, source.cardId]), [
-    [oldId, 'old-source'], [episodeId, 'before'], [episodeId, 'target'],
+    [episodeId, 'before'], [oldId, 'old-ending'], [oldId, 'old-source'], [episodeId, 'target'],
     [episodeId, 'same-episode-history'], [futureId, 'future-source'],
   ])
-  assert.deepEqual(initial.previousPlayableSource, initial.projectSources[1])
+  assert.deepEqual(initial.previousPlayableSource, initial.projectSources[0])
+  const crossEpisode = await read('/cards/before/reference-frames')
+  assert.deepEqual(crossEpisode.projectSources.slice(0, 3).map((source: any) => source.cardId),
+    ['old-ending', 'old-source', 'before'], '本集第一段从上一集最后一个可用成片开始倒排')
+  assert.deepEqual(crossEpisode.previousPlayableSource, crossEpisode.projectSources[0])
   const afterGap = await read('/cards/after-gap/reference-frames')
-  assert.deepEqual(afterGap.previousPlayableSource, initial.projectSources[3], '跳过未出片的上一段，也能定位到有历史成片的段')
+  assert.equal(afterGap.previousPlayableSource.cardId, 'same-episode-history', '跳过未出片的上一段，也能定位到有历史成片的段')
+  assert.deepEqual(afterGap.projectSources.slice(0, 3).map((source: any) => source.cardId),
+    ['same-episode-history', 'target', 'before'])
   const later = await read('/cards/later-target/reference-frames', {}, 'later-episode')
-  assert.deepEqual(later.previousPlayableSource, initial.projectSources[4], '上一集为空时继续跨集回退，并跳过不可读的成片')
+  assert.equal(later.previousPlayableSource.cardId, 'future-source', '上一集为空时继续跨集回退，并跳过不可读的成片')
+  assert.deepEqual(later.previousPlayableSource, later.projectSources[0])
   const first = await read('/cards/old-source/reference-frames', {}, oldId)
   assert.equal(first.previousPlayableSource, undefined, '开篇无上一段时不定位自己的成片或后续分集')
-  assert.match(initial.projectSources[0].sourceLabel, /第\s*1\s*集.*第\s*1\s*段.*old-source/u)
+  assert.match(initial.projectSources[1].sourceLabel, /第\s*1\s*集.*第\s*2\s*段.*old-ending/u)
   assert.equal(initial.tail.videoUrl, url('before'))
   assert.equal(initial.tail.sourceCardId, 'before')
   assert.equal(initial.lighting[0].videoUrl, url('before'))
   for (const source of initial.projectSources) {
-    const candidate = (await read(framesRoute, { kind: 'tail', seconds: 0.25,
+    const seconds = source.cardId === 'before' ? 2 : 0.25
+    const candidate = (await read(framesRoute, { kind: 'tail', seconds,
       sourceCardId: source.cardId, sourceEpisodeId: source.sourceEpisodeId, expectedVideoUrl: source.videoUrl })).candidate
     assert.equal(candidate.sourceEpisodeId, source.sourceEpisodeId)
     assert.equal(candidate.videoUrl, source.videoUrl)
+    assert.equal(candidate.seconds, seconds)
     assert.ok(candidate.imageUrl)
   }
   await store.mutate(id, record => {

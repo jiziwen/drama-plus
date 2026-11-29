@@ -846,9 +846,10 @@ export function createScriptVideoRoutes(
         if (info?.videoUrl) return { cardId: source.card.id, sourceEpisodeId: source.episode.id,
           videoUrl: info.videoUrl, sourceLabel: sourceLabel(source) }
       }))
-      result.projectSources = projectSources.filter(source => source !== undefined)
       const currentIndex = sourceCards.findIndex(source => source.episode.id === episodeId && source.card.id === cardId)
-      result.previousPlayableSource = projectSources.slice(0, currentIndex).reverse().find(source => source !== undefined)
+      const precedingSources = projectSources.slice(0, currentIndex).reverse().filter(source => source !== undefined)
+      result.previousPlayableSource = precedingSources[0]
+      result.projectSources = [...precedingSources, ...projectSources.slice(currentIndex).filter(source => source !== undefined)]
       if (previousEpisode) {
         const sources = await Promise.all(previousEpisode.cards.map(async (card: ScriptVideoCard) => {
           const entry = sourceCards.find(source => source.episode.id === previousEpisode.id && source.card.id === card.id)!

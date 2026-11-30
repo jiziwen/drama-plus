@@ -81,6 +81,7 @@ type Options = {
   characters?: string
   cast?: ReadonlyArray<{ name: string }>
   detectUnboundSpeakers?: boolean
+  assetNameCache?: WeakMap<MentionAsset, string[]>
   card?: CardReferences
 }
 
@@ -432,7 +433,12 @@ export function annotateScriptVideoAssets(
   const manual = new Set(options.card?.manualAssetIds)
   for (const asset of assets) {
     if (!asset.name) continue
-    for (const name of assetNames(asset)) register(name, asset)
+    let names = options.assetNameCache?.get(asset)
+    if (!names) {
+      names = assetNames(asset)
+      options.assetNameCache?.set(asset, names)
+    }
+    for (const name of names) register(name, asset)
     if (manual.has(asset.id) && (!asset.kind || asset.kind === 'character') && !isScriptVideoChibiAppearance(asset))
       for (const alias of asset.aliases ?? []) if (isScriptVideoGenericCharacterRole(alias)) register(alias.trim(), asset)
   }

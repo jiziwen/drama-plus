@@ -192,7 +192,10 @@ export async function scriptVideoRequest<T = any>(
   })
   const json = await response
     .json()
-    .catch(() => ({ message: '服务返回了无法识别的结果' }))
+    .catch(() => {
+      signal?.throwIfAborted()
+      return { message: '服务返回了无法识别的结果' }
+    })
   if (!response.ok || Number(json.code) >= 400)
     throw new ScriptVideoRequestError(
       json.message || '请求失败',

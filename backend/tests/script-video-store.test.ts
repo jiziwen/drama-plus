@@ -514,6 +514,30 @@ test('更新角色声音设置只让实际声音来源变动的未出片分镜�
   assert.deepEqual(savedWithAudio.episodes, savedImplicit.episodes)
 }))
 
+test('a shared asset save lets another page read a committed episode before the save finishes', async () => fixture(async store => {
+  const project = await store.create('协作保存')
+  const lead = voiceAsset('lead', '阿宁')
+  project.assets = [lead]
+  project.episodes[0].cards = [voiceCard('cut', lead, '@阿宁：“我回来了。”')]
+  await store.update(project.id, project, project.revision)
+  const before = await store.episode(project.id, project.episodeId)
+  let saved = false
+  const save = store.applyChanges(project.id, { clientId: 'voice-editor', sequence: 1, changes: [
+    { target: 'asset', id: lead.id, fields: { voiceAudio: { ...lead.voiceAudio, url: '/static/uploads/replacement.wav' } } },
+  ] }).then(() => { saved = true })
+  const duringSave = await new Promise<{ finished: boolean; version: number }>((resolve, reject) => {
+    setImmediate(() => {
+      store.episode(project.id, project.episodeId).then(({ episode }) => {
+        resolve({ finished: saved, version: episode.cards[0].version })
+      }, reject)
+    })
+  })
+  await save
+  assert.deepEqual(duringSave, { finished: false, version: before.episode.cards[0].version })
+  const after = await store.episode(project.id, project.episodeId)
+  assert.equal(after.episode.cards[0].version, before.episode.cards[0].version + 1)
+}))
+
 test('保存旧风格提示词时只清除前缀标题和多余尾部空行，保留预设原文和手改正文', async () => fixture(async store => {
   const style = getScriptVideoStylePreset('cool')!
   const project = await store.create('风格', style)
@@ -1234,7 +1258,6 @@ test('changing only shot reference bindings or JSON key order does not require r
 
   const withAudio = await store.get(project.id)
   const owner = randomUUID()
-  await store.acquireEpisodeLease(project.id, project.episodeId, owner, false)
   const savedAudio = await store.updateCharacterVoice(project.id, project.episodeId, lead.id, owner,
     'voiceAudio', withAudio.assets[0].voiceAudio, { url: '/static/uploads/new-voice.wav', name: '新音频.wav' })
   assert.equal(savedAudio.episodes[0].cards[0].prompt, saved.prompt)
@@ -2367,7 +2390,7 @@ test('video submission uses only the saved current predecessor for a matching ha
   assert.equal(submitted.length, 6)
 }))
 
-test('presence allows concurrent editors and expiration never blocks field saves; legacy whole PUT still needs its revision', async t => fixture(async store => {
+test('concurrent editors can save fields; legacy whole PUT still needs its revision', async () => fixture(async store => {
   const { createScriptVideoRoutes } = await import('../src/routes/script-video')
   let project = await store.create('协作项目', STYLE)
   const first = project.episodeId, second = 'episode-2'
@@ -2381,12 +2404,8 @@ test('presence allows concurrent editors and expiration never blocks field saves
   })
   const base = '/projects/' + project.id
   const a = randomUUID(), b = randomUUID()
-  const lock = (session: string) => request(base + '/episodes/' + first + '/lock', 'POST', session)
-  let now = Date.now()
-  t.mock.method(Date, 'now', () => now)
-  assert.deepEqual((await Promise.all([lock(a), lock(b)])).map(r => r.status), [200, 200])
-  assert.deepEqual((await (await request(base + '/episode-locks', 'GET', a)).json() as any).data, { [first]: { expiresAt: now + 30_000 } })
-  now += 31_000
+  const legacyHeartbeat = await request(base + '/episodes/' + first + '/lock', 'POST', a)
+  assert.equal(legacyHeartbeat.status, 200)
   assert.deepEqual((await (await request(base + '/episode-locks', 'GET', b)).json() as any).data, {})
   const directory = (await (await request('/projects?view=summary')).json() as any).data
   assert.deepEqual(Object.keys(directory[0]).sort(), ['id', 'revision', 'title'])
@@ -2463,17 +2482,14 @@ test('pending server reservations protect deletion and allow normal edits until 
     ]  })).episodes[0].cards.length, 0)
 }))
 
-test('episode deletion removes its jobs and presence and keeps project assets when the last episode is deleted', async () => fixture(async store => {
+test('episode deletion removes its jobs and keeps project assets when the last episode is deleted', async () => fixture(async store => {
   const project = await store.create('删除分集')
   const first = project.episodeId, second = 'other-episode'
-  const clientId = randomUUID(), viewer = randomUUID(), otherViewer = randomUUID()
+  const clientId = randomUUID(), viewer = randomUUID()
   const asset = { id: 'shared-asset', name: '共用道具', kind: 'prop', image: '/static/shared.png' }
   project.assets = [asset]
   project.episodes.push({ ...project.episodes[0], id: second, number: 2 })
   await store.update(project.id, project, project.revision)
-  await store.acquireEpisodeLease(project.id, first, viewer, false)
-  await store.acquireEpisodeLease(project.id, second, viewer, false)
-  await store.acquireEpisodeLease(project.id, first, otherViewer, false)
   await store.mutate(project.id, record => {
     for (const [episodeId, id] of [[first, 'done-first'], [second, 'done-second']]) {
       record.jobs.push({ id, projectId: project.id, episodeId, action: 'storyboard', status: 'completed', createdAt: '', updatedAt: '' })
@@ -2482,8 +2498,6 @@ test('episode deletion removes its jobs and presence and keeps project assets wh
   })
 
   const command = { clientId, sequence: 1, changes: [{ target: 'episode' as const, id: first, remove: true }] }
-  await assert.rejects(store.applyChanges(project.id, command, '', viewer), { code: 'EPISODE_OCCUPIED' })
-  await store.releaseEpisodeLease(project.id, first, otherViewer)
   const extraction = await store.assetExtractionJobsFor(project.id)
   const { job } = extraction.start(project.id, { sources: [{ title: '第一集', script: '测试剧本' }], existingAssets: [] })
   await assert.rejects(store.applyChanges(project.id, command, '', viewer), { code: 'PROJECT_BUSY' })
@@ -2494,7 +2508,6 @@ test('episode deletion removes its jobs and presence and keeps project assets wh
   assert.deepEqual(deleted.project.assets, [asset])
   await assert.rejects(store.episode(project.id, first), { code: 'NOT_FOUND' })
   assert.deepEqual((await store.listJobs(project.id)).map(job => job.id), ['done-second'])
-  assert.deepEqual(Object.keys(await store.listEpisodeLeases(project.id, null)), [second])
   assert.equal((await store.applyChanges(project.id, command, '', viewer)).revision, deleted.revision)
   await assert.rejects(store.applyChanges(project.id, {
     clientId: randomUUID(), sequence: 1,
@@ -2508,7 +2521,6 @@ test('episode deletion removes its jobs and presence and keeps project assets wh
   assert.equal(empty.episodeId, '')
   assert.deepEqual(empty.assets, [asset])
   assert.deepEqual(await store.listJobs(project.id), [])
-  assert.deepEqual(Object.keys(await store.listEpisodeLeases(project.id, null)), [])
 }))
 
 test('single-episode writes and directory edits never decode an unloaded episode', async () => fixture(async (store, directory) => {
@@ -2574,8 +2586,6 @@ test('character voice binding works while another episode is open without overwr
     { id: 'palace', name: '宫殿', kind: 'scene', image: '/static/uploads/palace.png' },
   ]
   project = await store.update(project.id, project, project.revision)
-  await store.acquireEpisodeLease(project.id, first, owner, false)
-  await store.acquireEpisodeLease(project.id, second, other, false)
   const otherDraft = structuredClone(project)
   otherDraft.episodes[1].script = '另一个标签页正在编辑这集'
   await store.update(project.id, otherDraft, project.revision, other)

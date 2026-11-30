@@ -54,7 +54,7 @@ function controller(initialTasks = [], {
     cards: cardIds.map(id => ({ id, version: 1, duration: 30, shots: lightingScenes[id] ? [{}] : [] })),
   }
   const project = { id: 'project', assets: [], episodes: [...previousEpisodes, episode] }
-  const leaseActive = ref(true)
+  const selectionActive = ref(true)
   const dialog = ref(null)
   const toasts = [], stages = []
   const currentProject = ref(project), currentEpisode = ref(episode), projects = ref([project])
@@ -88,7 +88,7 @@ function controller(initialTasks = [], {
     videoModelLoading: ref(false), videoSelectionPending: ref(false),
     episodeKey, previewId: () => 'video-request-fixture',
     setTimeout: done => queueMicrotask(done), clearTimeout,
-    episodeLock: { owns: (projectId, episodeId) => leaseActive.value && projectId === selectedProjectId.value && episodeId === selectedEpisodeId.value },
+    isSelectedEpisode: (projectId, episodeId) => selectionActive.value && projectId === selectedProjectId.value && episodeId === selectedEpisodeId.value,
     getScriptVideoContinuationScene: (previous, next) => connections.includes(`${previous.id}/${next.id}`),
     buildScriptVideoEpisodeLightingPlan: () => Object.fromEntries(Object.entries(lightingScenes).map(([id, scenes]) =>
       [id, (Array.isArray(scenes) ? scenes : [scenes]).map((sceneKey, i) => ({ sceneKey, firstShot: i + 1 }))])),
@@ -120,7 +120,7 @@ function controller(initialTasks = [], {
       return onSubmit?.(path, body, episode) || { taskId: 21 }
     },
   })
-  return { ...value, dialog, calls, episode, currentEpisode, project, toasts, stages, leaseActive, navigate, navigateBack, refreshes, selectedEpisodeId, selectedCardId,
+  return { ...value, dialog, calls, episode, currentEpisode, project, toasts, stages, selectionActive, navigate, navigateBack, refreshes, selectedEpisodeId, selectedCardId,
     get submissions() { return calls.filter(call => call.method === 'POST' && /\/cards\/[^/]+\/video$/.test(call.path)) },
   }
 }
@@ -284,7 +284,7 @@ test('批量和单段生成采用项目分辨率，优先使用片段独立设�
 test('已发起的单段生成在保存期间离开分集后仍提交原片段', async () => {
   let saves = 0
   const app = controller([], { onSave: async () => {
-    if (++saves === 2) app.leaseActive.value = false
+    if (++saves === 2) app.selectionActive.value = false
   } })
   app.episode.modelProvider = 'jimeng'
   app.episode.modelName = 'jimeng-seedance-2.5'
@@ -594,7 +594,7 @@ test('确认重试前失去分集占用时不会再次提交', async () => {
   const app = controller([failed('unknown', 'a', 'SUBMISSION_UNKNOWN')])
   await app.requestVideoGeneration(['a'])
   assert.equal(app.dialog.value, 'video-retry')
-  app.leaseActive.value = false
+  app.selectionActive.value = false
   await app.confirmVideoRetry(true)
   assert.equal(app.submissions.length, 0)
 })

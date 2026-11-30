@@ -2,7 +2,7 @@ import { omitScriptVideoRecapQuotes, replaceScriptVideoPromptStyle } from './scr
 import type { ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 import { annotateScriptVideoInnerOs, hasExplicitScriptVideoInnerOs, hasScriptVideoInnerOs, SCRIPT_VIDEO_INNER_OS_DIRECTION } from './script-video-inner-os.js'
 import { mapScriptVideoSoundLine, scriptVideoSpeakerSeparator, speechClosers, unquotedSpeaker, withoutScriptVideoVoiceCues } from './script-video-foley.js'
-import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem, isScriptVideoPromptUpload, scriptVideoAudioReferences, scriptVideoMaterialEvidenceText, scriptVideoMaterialIds, scriptVideoMaterialScopes, withoutCameraOnlyScriptVideoAssets, type AssetMention } from './script-video-mentions.js'
+import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem, isScriptVideoPromptUpload, scriptVideoAudioReferences, scriptVideoMaterialEvidenceText, scriptVideoMaterialIds, scriptVideoMaterialScopes, withoutCameraOnlyScriptVideoAssets, type AssetMention, type MentionAsset } from './script-video-mentions.js'
 import { normalizeScriptVideoSceneNumbers, type ScriptVideoAssetBindingRequirement } from './script-video-asset-scenes.js'
 import { plainScriptVideoCameraFields, scriptVideoShotHeadings, splitScriptVideoHandoff } from './script-video-asset-scope.js'
 import { declaredScriptVideoSceneName } from './script-video-scene-continuity.js'
@@ -74,6 +74,7 @@ export interface ScriptVideoDeliveryOptions {
   promptMode?: ScriptVideoPromptMode
   stylePreset?: ScriptVideoStylePreset
   cast?: readonly { name: string }[]
+  assetNameCache?: WeakMap<MentionAsset, string[]>
   continuation?: ScriptVideoContinuation
   lightingRanges?: readonly ScriptVideoLightingRange[]
   referenceLimits?: ScriptVideoReferenceLimits
@@ -418,7 +419,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   })
   const scanOptions = {
     card, autoBind: true, characters: card.characters, cast: options.cast, excludedIds: card.excludedAssetIds,
-    detectUnboundSpeakers: true,
+    detectUnboundSpeakers: true, assetNameCache: options.assetNameCache,
   }
   if (card.assetPlan) {
     const plan = card.assetPlan
@@ -554,7 +555,7 @@ function inspectScriptVideoDeliveryWithEdit<A extends ScriptVideoDeliveryAsset>(
     }).join('').replace(/^[ \t]*【配音指令】[：:][ \t]*([^｜|\r\n]+)[｜|][^\r\n]*?[｜|][ \t]*(「[^\r\n]+」)[ \t]*$/gmu,
       '对白／音效：$1：$2')
     const available = assets.filter(asset => roles.has(asset.id) || source.talking.has(asset.id) || audioIds.has(asset.id))
-    const scan = annotateScriptVideoAssets(dialogueText, available, [...roles, ...source.talking], { cast: options.cast })
+    const scan = annotateScriptVideoAssets(dialogueText, available, [...roles, ...source.talking], { cast: options.cast, assetNameCache: options.assetNameCache })
     for (const mention of scan.mentions) {
       if (mention.usage !== 'speaker' || !roles.has(mention.id)) continue
       talking.add(mention.id)

@@ -32,7 +32,7 @@ function createEpisode() {
   const revision = { card: { ...card, prompt: '从门轴特写开始。' }, summary: '调整景别' }
   const context = {
     currentEpisode: {value: episode}, currentProject: {value: project},
-    projects: {value: [project]}, episodeLock: {owns: () => true}, computed: (get: () => unknown) => ({get value() { return get() }}),
+    projects: {value: [project]}, isSelectedEpisode: () => true, computed: (get: () => unknown) => ({get value() { return get() }}),
     textRuns: {value: {}}, reactive: (run: object) => run, AbortController, AbortSignal,
     busy: {value: false}, aiErrors: {value: aiErrors}, aiProgress: {value: {}}, alive: true, requestController: new AbortController(),
     saveProjectNow: async (projectId: string) => { requests.push('保存 ' + projectId) },

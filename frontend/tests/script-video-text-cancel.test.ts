@@ -48,7 +48,7 @@ function setup(options: {
     toast: { info: (message: string) => notices.push(message), error: (message: string) => errors.push(message) },
     scriptVideoRequest,
     videoEpisode: () => ({ busy: false }),
-    episodeLock: { owns: () => true },
+    isSelectedEpisode: () => true,
     saveProjectNow: options.save || (async () => {}),
     waitScriptVideoJob: async (_projectId: string, _id: string, signal: AbortSignal) => {
       signal.throwIfAborted()

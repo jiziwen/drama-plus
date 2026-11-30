@@ -123,7 +123,7 @@ test('进入分集后按服务端最新片段恢复，已移除的片段保留�
       episodeAccessNotice: { value: '' }, selectedProjectId: { value: 'seven' }, selectedEpisodeId: { value: '' }, selectedCardId: { value: '' },
       cards: { value: [{ id: 'removed' }] }, hasStoryboard: { value: true }, restoredStage: { value: undefined },
       editorTab: { value: 'prompt' }, dialog: { value: null },
-      episodeLock: { owns: () => false, enter: () => {}, leave: () => {} }, persistBeforeNavigation: async () => {},
+      isSelectedEpisode: () => false, persistBeforeNavigation: async () => {},
       localProject: () => loaded ? { episodes: [episode] } : undefined, sharedLoaded: new Set(), navigator: { onLine: true },
       requestController,
       refreshProject: async (...args: unknown[]) => {
@@ -180,7 +180,7 @@ test('首次进入后远程阶段更新不改变本地阶段，重开分集时�
     selectedProjectId: { value: 'seven' }, selectedEpisodeId: { value: '' }, selectedCardId: { value: '' },
     cards: { value: [{ id: 'first' }] }, hasStoryboard: { value: true }, restoredStage: { value: undefined as string | undefined },
     editorTab: { value: 'prompt' }, dialog: { value: null },
-    episodeLock: { owns: () => false, enter: () => {}, leave: () => {} }, persistBeforeNavigation: async () => {},
+    isSelectedEpisode: () => false, persistBeforeNavigation: async () => {},
     localProject: () => ({ episodes: [episode] }), sharedLoaded: new Set(), navigator: { onLine: false },
     refreshProject: async () => {}, restoreScriptVideoStage, restoreEpisodeAIJobs: async () => {},
     toast: { error: (error: string) => assert.fail(error) },
@@ -210,7 +210,7 @@ test('导入分镜后当前用户进入视频制作，不修改共享阶段', as
     restoredStage: { value: 'materials' }, hasStoryboard: { value: false }, dialog: { value: 'codex-import' },
     alive: true, refreshProject: async () => { context.hasStoryboard.value = true },
     currentEpisode: { value: episode }, persistBeforeNavigation: async () => {},
-    episodeLock: { leave: () => {} }, showProject: () => {}, selectEpisode: async () => {},
+    showProject: () => {}, selectEpisode: async () => {},
     episodeAccessNotice: { value: '' },
   }
   const showCodexImport = runInNewContext(`${source}\nshowCodexImport`, context)

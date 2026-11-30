@@ -8,13 +8,11 @@
       :episodes="episodeOptions"
       :episode-id="episodeOpen ? selectedEpisodeId : ''"
       :deleting-episode-id="deletingEpisodeId"
-      :occupied-episode-ids="occupiedEpisodeIds"
       :selecting-episode="episodeNavigationBusy"
       @project="selectProject"
       @delete-project="deleteProject"
       @episode="selectEpisode"
       @delete-episode="requestEpisodeDeletion"
-      @inspect-episodes="episodeLock.refresh()"
       @add-episode="addEpisode"
     >
       <template #episode-status>
@@ -91,9 +89,8 @@
               </div>
             </details>
             <template v-if="episodeOpen">
-              <div v-if="currentEpisode.storyboardMode || occupiedEpisodeIds.includes(selectedEpisodeId)" class="vp-menu-context">
-                <span v-if="currentEpisode.storyboardMode">分镜模式 · {{ currentEpisode.storyboardMode === 'cultivation' ? '修仙分镜' : '原有分镜' }}</span>
-                <span v-if="occupiedEpisodeIds.includes(selectedEpisodeId)">另一个页面也在编辑本集</span>
+              <div v-if="currentEpisode.storyboardMode" class="vp-menu-context">
+                <span>分镜模式 · {{ currentEpisode.storyboardMode === 'cultivation' ? '修仙分镜' : '原有分镜' }}</span>
               </div>
             </template>
           </AppMenu>
@@ -782,7 +779,6 @@
                     </button>
                   </div>
                 </div>
-                <p v-if="occupiedEpisodeIds.includes(selectedEpisodeId)" class="vp-muted">另一个页面也在编辑本集。</p>
                 <div v-if="editingAssetImagePromptId || assets.some(asset => asset.imagePrompt)" class="vp-asset-generation-bar">
                   <ModelSelect
                     v-model="assetImageModelKey"
@@ -1236,7 +1232,6 @@ import { onBeforeRouteLeave } from 'vue-router'
 import AssetImagePreview from '~/components/AssetImagePreview.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
 import { useScriptVideoAssetImageProgress } from '~/composables/useScriptVideoAssetImageProgress'
-import { useScriptVideoEpisodeLock } from '~/composables/useScriptVideoEpisodeLock'
 import { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
 import { usesJimengVideo } from '~/utils/jimengVideo'
 import { formatJimengScriptPrompt } from '../../../../backend/src/services/jimeng-reference-labels'
@@ -2106,7 +2101,6 @@ async function showCodexImport(projectId: string, episodeIds: string[]) {
   if (!alive) return
   if (projectId !== selectedProjectId.value) {
     await persistBeforeNavigation()
-    episodeLock.leave()
     showProject(projectId, true)
   }
   if (episodeId) {
@@ -2293,7 +2287,7 @@ const workspaceStatus = computed(() =>
   (savingProjects.value.has(currentProject.value.id) ? '正在同步…'
     : pendingEdits.value.has(currentProject.value.id)
       ? (locallySaved.value.has(currentProject.value.id) ? '已保存到本机，等待同步' : '正在保存本机草稿…')
-      : occupiedEpisodeIds.value.includes(selectedEpisodeId.value) ? '其他页面也在编辑本集' : '项目已同步'),
+      : '项目已同步'),
 )
 const noticeMotionKey = computed(() => {
   const run = currentTextRun.value
@@ -2306,8 +2300,9 @@ watch([episodeKey, selectedCardId], () => {
   if (referenceScroller.value) referenceScroller.value.scrollTop = 0
 }, { flush: 'post' })
 const serverSnapshots = new Map<string, PreviewProject>()
-const episodeLock = useScriptVideoEpisodeLock()
-const occupiedEpisodeIds = computed(() => Object.keys(episodeLock.occupied.value))
+function isSelectedEpisode(projectId: string, episodeId: string) {
+  return selectedProjectId.value === projectId && selectedEpisodeId.value === episodeId
+}
 const episodeOpen = computed(() => !selectingEpisode.value && !!selectedEpisodeId.value &&
   currentEpisode.value._loaded !== false && currentEpisode.value !== placeholderEpisode)
 const episodeNavigationBusy = computed(() => selectingEpisode.value || codexImportCommitting.value ||
@@ -2381,6 +2376,7 @@ function acceptProject(remote: PreviewProject, submitted?: PreviewProject) {
   else projects.value.push(installed)
 }
 async function refreshProject(projectId: string, episodeId?: string, signal?: AbortSignal, withShared = true, view?: 'snapshot') {
+  if (view === 'snapshot') signal = AbortSignal.any([signal ?? requestController.signal, AbortSignal.timeout(12_000)])
   const basePath = `/projects/${encodeURIComponent(projectId)}`
   const readShared = withShared || !sharedLoaded.has(projectId)
   if (readShared) void loadStylePresets()
@@ -2528,7 +2524,7 @@ const revisionRequester = computed(() => {
     episodeId = currentEpisode.value.id
   return async (card: PreviewCard, instruction: string) => {
     const owner = projects.value.find((item) => item.id === projectId)
-    if (!owner || !episodeLock.owns(projectId, episodeId)) throw new Error('请重新进入分集后再试')
+    if (!owner || !isSelectedEpisode(projectId, episodeId)) throw new Error('请重新进入分集后再试')
     const run = beginTextRun(projectId, episodeId, 'revisions', card.id)
     if (!run) throw new Error('本集已有编排任务，请稍后重试')
     try {
@@ -2540,7 +2536,6 @@ const revisionRequester = computed(() => {
   }
 })
 watch(selectedProjectId, (value) => {
-  episodeLock.watchProject(value)
   try {
     if (value) localStorage.setItem('script-video-last-project', value)
     else localStorage.removeItem('script-video-last-project')
@@ -2740,11 +2735,10 @@ async function selectProject(id: string) {
   selectingEpisode.value = true
   try {
     await persistBeforeNavigation()
-    episodeLock.leave()
     showProject(id)
-    await refreshProject(id)
+    await refreshProject(id, undefined, undefined, true, 'snapshot')
   } catch (error: any) {
-    toast.error(error.message)
+    toast.error(error.name === 'TimeoutError' ? '读取项目超时，请重新选择项目。' : error.message)
     return
   } finally {
     selectingEpisode.value = false
@@ -2764,10 +2758,6 @@ async function requestEpisodeDeletion(id: string) {
   const project = currentProject.value
   const episode = project.episodes.find(item => item.id === id)
   if (!confirmation || confirmation.open || episodeNavigationBusy.value || !episode) return
-  if (occupiedEpisodeIds.value.includes(id)) {
-    toast.info('另一个页面正在编辑本集，请退出该页面后再删除')
-    return
-  }
   pendingEpisodeDeletion.value = { projectId: project.id, id, label: `第${episode.number}集 · ${episode.title}` }
   episodeDeleteError.value = ''
   await nextTick()
@@ -2802,7 +2792,6 @@ async function confirmEpisodeDeletion() {
     }
     acceptProject(updated)
     if (selectedEpisodeId.value === pending.id && !project.episodes.some(item => item.id === pending.id)) {
-      episodeLock.leave()
       showProject(project.id)
       nextEpisodeId = (project.episodes[index] || project.episodes.at(-1))?.id
     }
@@ -2849,7 +2838,6 @@ async function deleteProject(projectId: string) {
     delete saveErrors.value[projectId]
     project.assets.forEach(releaseAssetImage)
     if (selectedProjectId.value === projectId) {
-      await episodeLock.leave()
       const next = projects.value[index] || projects.value.at(-1)
       showProject(next?.id || '')
       if (next) {
@@ -2868,7 +2856,7 @@ async function deleteProject(projectId: string) {
 }
 async function selectEpisode(id: string, position?: ScriptVideoViewPosition, alreadyFetched = false) {
   const projectId = currentProject.value.id
-  if (episodeNavigationBusy.value || episodeLock.owns(projectId, id) ||
+  if (episodeNavigationBusy.value || isSelectedEpisode(projectId, id) ||
       !currentProject.value.episodes.some((episode) => episode.id === id)) return
   selectingEpisode.value = true
   episodeAccessNotice.value = ''
@@ -2882,7 +2870,6 @@ async function selectEpisode(id: string, position?: ScriptVideoViewPosition, alr
     }
     if (!alive || selectedProjectId.value !== projectId || !localProject(projectId)?.episodes.some(ep => ep.id === id)) return
     selectedEpisodeId.value = id
-    episodeLock.enter(projectId, id)
     restoredStage.value = restoreScriptVideoStage(position?.stage, { hasStoryboard: hasStoryboard.value })
       ?? (currentEpisode.value.stage === 'production' && hasStoryboard.value ? 'production' : 'materials')
     const cardId = position?.cardId
@@ -2893,8 +2880,8 @@ async function selectEpisode(id: string, position?: ScriptVideoViewPosition, alr
     dialog.value = null
     void restoreEpisodeAIJobs(projectId, id)
   } catch (error: any) {
-    if (!selectedEpisodeId.value) episodeLock.leave()
-    episodeAccessNotice.value = error.message || '无法进入分集，请重试。'
+    episodeAccessNotice.value = error.name === 'TimeoutError'
+      ? '读取分集超时，请重新选择分集。' : error.message || '无法进入分集，请重试。'
     toast.error(episodeAccessNotice.value)
   } finally {
     selectingEpisode.value = false
@@ -2905,7 +2892,6 @@ async function leaveEpisode() {
   selectingEpisode.value = true
   try {
     await persistBeforeNavigation()
-    episodeLock.leave()
     selectedEpisodeId.value = ''
     restoredStage.value = undefined
     editorTab.value = 'prompt'
@@ -3290,7 +3276,7 @@ async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
     return
   }
   const episode = videoEpisode(projectId, episodeId)
-  if (!episode || !episodeLock.owns(projectId, episodeId)) return
+  if (!episode || !isSelectedEpisode(projectId, episodeId)) return
 
   const key = `${projectId}/${episodeId}`
   const last = jobs.findLast(job => job.action !== 'video' && job.action !== 'review')
@@ -3380,7 +3366,7 @@ async function confirmSegmentDeletion() {
   const card = cards.value[index]
   const project = currentProject.value
   const episode = currentEpisode.value
-  if (!card || segmentDisplayStatus(card) === 'generating' || !episodeLock.owns(project.id, episode.id)) return
+  if (!card || segmentDisplayStatus(card) === 'generating' || !isSelectedEpisode(project.id, episode.id)) return
   const selected = selectedCardId.value === card.id
   const neighbor = cards.value[index + 1] || cards.value[index - 1]
   removeCard(card.id)
@@ -3591,7 +3577,7 @@ async function cancelVideoGeneration(task?: Task, cardId?: string) {
   const projectId = currentProject.value.id, episodeId = currentEpisode.value.id
   const scope = `${projectId}/${episodeId}`
   const key = task?.id ?? scope
-  if (cancelingVideo.value.has(key) || videoCanceling.value || !episodeLock.owns(projectId, episodeId)) return
+  if (cancelingVideo.value.has(key) || videoCanceling.value || !isSelectedEpisode(projectId, episodeId)) return
   const run = !task ? activeVideoRequests.value.get(scope) : undefined
   cancelingVideo.value.add(key)
   if (run) {
@@ -3794,7 +3780,7 @@ function openVideoRetry(request: VideoGenerationRequest, jobs = retryJobs(reques
   if (!jobs.size) return false
   // A different workspace may be visible by the time a provider reports an
   // uncertain submission. The failed task in the source episode retains its retry action.
-  if (!episodeLock.owns(request.projectId, request.episodeId)) return true
+  if (!isSelectedEpisode(request.projectId, request.episodeId)) return true
   pendingVideoRetry.value = { ...request, jobs }
   dialog.value = 'video-retry'
   return true
@@ -3811,7 +3797,7 @@ async function requestVideoGeneration(cardIds: string[], { allowMissingReference
   const voiceReplacement = pendingAudioEdits(request.projectId)
   if (voiceReplacement) {
     await voiceReplacement
-    if (!alive || !episodeLock.owns(request.projectId, request.episodeId)) return
+    if (!alive || !isSelectedEpisode(request.projectId, request.episodeId)) return
   }
   request.cardIds = readyVideoCardIds(request)
   if (!request.cardIds.length) return
@@ -3832,7 +3818,7 @@ async function requestVideoGeneration(cardIds: string[], { allowMissingReference
 }
 async function confirmVideoRetry(confirmed: boolean) {
   const request = pendingVideoRetry.value
-  if (!request || !episodeLock.owns(request.projectId, request.episodeId)) return
+  if (!request || !isSelectedEpisode(request.projectId, request.episodeId)) return
   pendingVideoRetry.value = null
   dialog.value = null
   const retry = { ...request, cardIds: confirmed ? request.cardIds : request.cardIds.filter(id => !request.jobs.has(id)) }
@@ -3841,7 +3827,7 @@ async function confirmVideoRetry(confirmed: boolean) {
 }
 function reportVideoError(projectId: string, episodeId: string, message: string) {
   if (!alive) return
-  if (episodeLock.owns(projectId, episodeId)) return toast.error(message)
+  if (isSelectedEpisode(projectId, episodeId)) return toast.error(message)
   const project = projects.value.find(item => item.id === projectId)
   const episode = project?.episodes.find(item => item.id === episodeId)
   const source = [project?.title, episode?.number ? `第${episode.number}集` : episode?.title].filter(Boolean).join(' · ')
@@ -3864,7 +3850,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
   })
   let episode = videoEpisode(projectId, episodeId)
   let project = projects.value.find(item => item.id === projectId)
-  if (!alive || !project || !episode || !episodeLock.owns(projectId, episodeId) || videoModelLoading.value || videoSelectionPending.value ||
+  if (!alive || !project || !episode || !isSelectedEpisode(projectId, episodeId) || videoModelLoading.value || videoSelectionPending.value ||
       activeVideoRequests.value.has(scope) || cancelingVideo.value.has(scope)) return
   const canContinue = () => alive && !run.controller.signal.aborted && !!videoEpisode(projectId, episodeId)
   const selected = new Set(request.cardIds)
@@ -4000,7 +3986,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
   } finally {
     clearInterval(keepQueue)
     if (reserved) void scriptVideoRequest(queuePath, 'DELETE', { requestId: run.id }).catch(() => {})
-    if (episodeLock.owns(projectId, episodeId)) requestActivityRefresh?.()
+    if (isSelectedEpisode(projectId, episodeId)) requestActivityRefresh?.()
     if (activeVideoRequests.value.get(scope)?.id === run.id) activeVideoRequests.value.delete(scope)
   }
 }

@@ -19,10 +19,8 @@ const props = withDefaults(defineProps<{
     progress?: ScriptVideoEpisodeProgress;
   }[];
   episodeId: string;
-  occupiedEpisodeIds?: readonly string[];
   selectingEpisode?: boolean;
 }>(), {
-  occupiedEpisodeIds: () => [],
   selectingEpisode: false,
 });
 
@@ -31,7 +29,6 @@ const emit = defineEmits<{
   deleteProject: [id: string];
   episode: [id: string];
   deleteEpisode: [id: string];
-  inspectEpisodes: [];
   addEpisode: [];
 }>();
 
@@ -48,17 +45,14 @@ const selectedProject = computed(() => props.projects.find(project => project.id
 const confirmedCount = computed(
   () => props.episodes.filter((episode) => episode.confirmed).length,
 );
-const occupiedEpisodes = computed(() => new Set(props.occupiedEpisodeIds));
 const episodeProgressColors: Record<ScriptVideoEpisodeProgress, string> = {
   '制作中-分镜': 'tag-warning',
   '制作中-视频制作': 'tag-info',
   '已完成': 'tag-success',
 };
 const episodeOptions = computed(() => props.episodes.map(episode => {
-  const occupied = occupiedEpisodes.value.has(episode.id);
   const caption = [
     `第${episode.number}集`,
-    occupied ? '其他页面编辑中' : '',
     episode.title,
   ].filter(Boolean).join(' · ');
   return {
@@ -181,7 +175,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
           menu-class="vp-workspace-menu"
           :searchable="false"
           :disabled="!selectedProject || !episodes.length || selectingEpisode"
-          @open="emit('inspectEpisodes')"
           @update:model-value="requestEpisode"
         >
           <template #label="{ option }">

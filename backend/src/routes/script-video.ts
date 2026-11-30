@@ -727,37 +727,10 @@ export function createScriptVideoRoutes(
       return respondError(c, e)
     }
   })
-  app.get('/projects/:id/episode-locks', async (c) => {
-    try {
-      c.header('Cache-Control', 'no-store')
-      return success(c, await store.listEpisodeLeases(
-        c.req.param('id'), scriptVideoSession(c.req.header(SESSION_HEADER)),
-      ))
-    } catch (e) {
-      return respondError(c, e)
-    }
-  })
-  app.post('/projects/:id/episodes/:episodeId/lock', async (c) => {
-    try {
-      const body = await c.req.json().catch(() => null)
-      return success(c, await store.acquireEpisodeLease(
-        c.req.param('id'), c.req.param('episodeId'),
-        scriptVideoSession(c.req.header(SESSION_HEADER)), body?.renew === true,
-      ))
-    } catch (e) {
-      return respondError(c, e)
-    }
-  })
-  app.delete('/projects/:id/episodes/:episodeId/lock', async (c) => {
-    try {
-      await store.releaseEpisodeLease(
-        c.req.param('id'), c.req.param('episodeId'), scriptVideoSession(c.req.header(SESSION_HEADER)),
-      )
-      return success(c)
-    } catch (e) {
-      return respondError(c, e)
-    }
-  })
+  // Already open pages from the previous release can finish their requests.
+  app.get('/projects/:id/episode-locks', c => success(c, {}))
+  app.post('/projects/:id/episodes/:episodeId/lock', c => success(c, { expiresAt: Date.now() }))
+  app.delete('/projects/:id/episodes/:episodeId/lock', c => success(c))
   app.get('/projects/:id/jobs', async (c) => {
     try {
       return success(c, await store.listJobs(c.req.param('id'), c.req.query('episodeId'), c.req.query('view') === 'restore'))

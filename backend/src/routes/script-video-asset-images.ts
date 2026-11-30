@@ -84,19 +84,47 @@ function imageUpdate(task: ImageTask | undefined): ImagePatch {
 
 const defaults = { generateImage, recoverImageTask, readImageTask, selectTextImageModel, rewriteScriptVideoMidjourneyScene, pollIntervalMs: 1500, workers: 10 }
 
-export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summary' | 'mutateAssets'>, overrides: Partial<typeof defaults> = {}) {
+export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summary' | 'mutateImageAssets'>, overrides: Partial<typeof defaults> = {}) {
   const dependencies = { ...defaults, ...overrides }
   const routes = new Hono()
   const queue: ImageRequest[] = []
   const owned = new Set<string>()
   let active = 0
 
+  type Publication = { owner: ImageOwner; patch: ImagePatch; resolve: () => void; reject: (error: unknown) => void }
+  const publications = new Map<string, Publication[]>()
+
+  async function flush(projectId: string) {
+    const pending = publications.get(projectId)!
+    while (pending.length) {
+      const batch = pending.splice(0)
+      const changes = new Map(batch.map(item => [item.owner.requestId, item]))
+      try {
+        await store.mutateImageAssets(projectId, assets => ({
+          assets: assets.map((asset: ImageAsset) => {
+            const item = asset.imageRequestId && changes.get(asset.imageRequestId)
+            return item && asset.id === item.owner.assetId && asset.imageStatus === 'generating'
+              ? { ...asset, ...item.patch } : asset
+          }),
+          result: undefined,
+        }))
+        for (const item of batch) item.resolve()
+      } catch (error) {
+        for (const item of batch) item.reject(error)
+      }
+    }
+    publications.delete(projectId)
+  }
+
   function publish(owner: ImageOwner, patch: ImagePatch) {
-    return store.mutateAssets(owner.projectId, assets => ({
-      assets: assets.map((asset: ImageAsset) => asset.id === owner.assetId && asset.imageStatus === 'generating' && asset.imageRequestId === owner.requestId
-        ? { ...asset, ...patch } : asset),
-      result: undefined,
-    }))
+    return new Promise<void>((resolve, reject) => {
+      let pending = publications.get(owner.projectId)
+      if (!pending) {
+        publications.set(owner.projectId, pending = [])
+        setImmediate(() => void flush(owner.projectId))
+      }
+      pending.push({ owner, patch, resolve, reject })
+    })
   }
 
   async function hasPendingRequest(owner: ImageOwner) {
@@ -157,7 +185,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     }
     if (!updates.size && !project.assets.some(asset => asset.imageStatus === 'generating' && !asset.imageBatchId)) return false
 
-    return store.mutateAssets(projectId, assets => {
+    return store.mutateImageAssets(projectId, assets => {
       let changed = false
       const batchId = assets.find((asset: ImageAsset) => asset.imageStatus === 'generating' && asset.imageBatchId)?.imageBatchId
         || assets.find((asset: ImageAsset) => asset.imageBatchId)?.imageBatchId || randomUUID()
@@ -236,7 +264,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     const requests = new Map([...new Set(input.assetIds)].map(assetId => [assetId, randomUUID()]))
     for (const requestId of requests.values()) owned.add(requestId)
     try {
-      const work = await store.mutateAssets(projectId, assets => {
+      const work = await store.mutateImageAssets(projectId, assets => {
         const items: ImageRequest[] = []
         const eligible = assets.filter((asset: ImageAsset) => requests.has(asset.id) && asset.imageStatus !== 'generating' &&
           (!midjourney || asset.kind === 'scene') && asset.imagePrompt?.trim() && Object.hasOwn(imageAspect, asset.kind))

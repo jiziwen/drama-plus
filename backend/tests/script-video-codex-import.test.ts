@@ -24,6 +24,27 @@ async function fixture(t: { after(cb: () => Promise<void>): void }) {
   return { store, submit, dir }
 }
 
+test('image delivery produces the same saved card versions and asset plans as a full asset edit', async t => {
+  const { store, submit, dir } = await fixture(t)
+  const { projectId } = await submit(await Promise.all(['assets', 'e03', 'e04'].map(load)))
+  // Clone the imported workspace so the project, cards, and assets have identical IDs.
+  const source = new Database(path.join(dir, 'workspace.sqlite3'), { readonly: true })
+  const copyPath = await mkdtemp(path.join(tmpdir(), 'image-comparison-'))
+  try { await source.backup(path.join(copyPath, 'workspace.sqlite3')) } finally { source.close() }
+  const copy = new ScriptVideoStore(copyPath)
+  t.after(async () => { await copy.close(); await rm(copyPath, { recursive: true, force: true }) })
+  const id = projectId!
+  const before = await store.get(id)
+  const assetId = before.episodes[0].cards[0].assetPlan.shots[0].visualAssetIds[0]
+  for (const image of ['/static/images/first.png', '/static/images/redraw.png']) {
+    const change = (assets: any[]) => ({ assets: assets.map(asset => asset.id === assetId
+      ? { ...asset, image, imageStatus: 'completed' } : asset), result: undefined })
+    await store.mutateImageAssets(id, change)
+    await copy.mutateAssets(id, change)
+    assert.deepEqual(await store.get(id), await copy.get(id))
+  }
+})
+
 test('Codex 资产存储完整构图，并安全升级旧版提示词、保留人工修改', async t => {
   const { store, submit } = await fixture(t)
   const library = await load('assets')

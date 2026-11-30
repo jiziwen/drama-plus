@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { setImmediate as yieldToRequests } from 'node:timers/promises'
 import { ScriptVideoDatabase, SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY, type ScriptVideoRecord, type ProjectRow } from './script-video-database.js'
 import { ScriptVideoAssetExtractionJobs } from './script-video-asset-extraction-jobs.js'
 import type { ScriptVideoAssetExtractionCheckpoint } from './script-video-asset-extraction.js'
@@ -542,11 +543,19 @@ function syncBuiltinStyleSnapshots(project: ScriptVideoProject, updateVersions =
   return changed ? { ...project, settings, episodes } : project
 }
 
-function sanitizeProject(
+function sanitizeProject(input: any, previous?: ScriptVideoProject, partialWrite = false): ScriptVideoProject {
+  const steps = sanitizeProjectSteps(input, previous, partialWrite)
+  let step = steps.next()
+  while (!step.done) step = steps.next()
+  return step.value
+}
+
+function* sanitizeProjectSteps(
   input: any,
   previous?: ScriptVideoProject,
   partialWrite = false,
-): ScriptVideoProject {
+  imageChanges?: ReadonlySet<string>,
+): Generator<void, ScriptVideoProject> {
   if (!input || typeof input !== 'object' || Array.isArray(input))
     throw new ScriptVideoStoreError('项目数据无效')
   assertId(input.id)
@@ -582,7 +591,8 @@ function sanitizeProject(
     assetIdentity, aliases, sourceEpisodes, occurrences, subjectId, versionLabel, image }: any) =>
     [id, kind, name, originalName, sourcePath, assetIdentity, aliases, sourceEpisodes, occurrences, subjectId, versionLabel, Boolean(image)])
   const matchingAssetsChanged = previous && !sameJson(assetPlanInputs(previous.assets), assetPlanInputs(assets))
-  const sanitizedEpisodes = input.episodes.map((episode: any) => {
+  const sanitizedEpisodes = []
+  for (const episode of input.episodes) {
     if (
       !episode ||
       typeof episode !== 'object' ||
@@ -765,7 +775,14 @@ function sanitizeProject(
         if (card.id !== prior?.id || !prior.assetPlan) return true
         return !sameJson(withoutCardMetadata(prior), withoutCardMetadata({ ...card, assetPlan: prior.assetPlan }))
       })
-      if (matchingAssetsChanged || cardPlansChanged || !old.assetPlan || normalized.confirmedScript !== old.confirmedScript ||
+      // A new image changes missing-image issues and image references. An existing
+      // plan records their asset IDs, including choices that have no image yet.
+      const planImagesMayChange = !imageChanges || !Array.isArray(old.assetPlan?.assetIds) ||
+        old.assetPlan.assetIds.some((id: string) => imageChanges.has(id)) ||
+        old.cards.some((card: any) => !card.assetPlan || card.finalPromptEdit ||
+          scriptVideoReferencedAssetIds(card).some(id => imageChanges.has(id)) ||
+          card.assetPlan.issues?.some((issue: { candidateIds: string[] }) => issue.candidateIds.some(id => imageChanges.has(id))))
+      if ((matchingAssetsChanged && planImagesMayChange) || cardPlansChanged || !old.assetPlan || normalized.confirmedScript !== old.confirmedScript ||
           normalized.number !== old.number || !sameJson(normalized.allowedAssetIds, old.allowedAssetIds)) {
         refreshScriptVideoAssetPlan(normalized, input.assets)
       } else {
@@ -782,8 +799,9 @@ function sanitizeProject(
         }
       }
     }
-    return normalized
-  })
+    sanitizedEpisodes.push(normalized)
+    if (imageChanges) yield
+  }
   if (input.episodeId && !episodes.has(input.episodeId))
     throw new ScriptVideoStoreError('当前分集不存在')
   return {
@@ -1633,6 +1651,51 @@ export class ScriptVideoStore {
       const next = assets.slice()
       next[index] = { ...asset, voiceDescription: description }
       return { assets: next, result: description }
+    })
+  }
+  // The image routes change job bookkeeping and image URLs only. Keep the same
+  // project lock and storage-version check as ordinary edits. Never hold a SQLite
+  // transaction while yielding to HTTP requests between affected episodes.
+  mutateImageAssets<T>(id: string, update: (assets: ScriptVideoProject['assets']) => {
+    assets: ScriptVideoProject['assets']; result: T
+  }): Promise<T> {
+    return this.exclusive(id, async () => {
+      for (let attempt = 0; ; attempt++) {
+        const snapshot = this.catalog.db.transaction(() => {
+          const row = this.syncBuiltinStyles(this.projectRow(id))
+          const before = JSON.parse(row.assets) as ScriptVideoProject['assets']
+          const { assets, result } = update(before)
+          const encoded = JSON.stringify(assets)
+          if (encoded === row.assets) return { result }
+          const imageChanges = new Set<string>()
+          for (const [index, asset] of assets.entries()) {
+            if (asset === before[index]) continue
+            validateAsset(asset)
+            if (asset.image !== before[index].image) imageChanges.add(asset.id)
+          }
+          if (imageChanges.size) return { result, assets, imageChanges, record: this.readRecord(id) }
+          this.catalog.db.prepare('UPDATE projects SET assets=?,revision=revision+1,version=version+1 WHERE id=?').run(encoded, id)
+          const style = this.builtinStyleVersions.get(id)
+          if (style?.storage === row.version) style.storage++
+          return { result }
+        }).immediate()
+        if (!snapshot.record) return snapshot.result
+        const { record, assets, imageChanges } = snapshot
+        const steps = sanitizeProjectSteps({ ...record.project, assets }, record.project, false, imageChanges)
+        let step = steps.next()
+        while (!step.done) {
+          await yieldToRequests()
+          step = steps.next()
+        }
+        record.project = step.value
+        record.project.revision++
+        try {
+          this.writeRecord(record)
+          return snapshot.result
+        } catch (error) {
+          if (!(error instanceof ScriptVideoStoreError) || error.code !== 'CONFLICT' || attempt >= 3) throw error
+        }
+      }
     })
   }
   mutateAssets<T>(id: string, update: (assets: ScriptVideoProject['assets'], project: ScriptVideoProject) => {

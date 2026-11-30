@@ -115,6 +115,27 @@ async function fixture(run: (store: ScriptVideoStore, id: string) => Promise<voi
   }
 }
 
+test('image task metadata does not load episodes or change their revisions', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: [
+    { id: 'prop', name: '道具', kind: 'prop', image: '', imagePrompt: '道具图' },
+  ], result: undefined }))
+  const before = await store.summary(id)
+  const catalog = (store as any).catalog
+  const all = catalog.allEpisodes
+  // Exercise a warmed store as it is used by subsequent updates in a batch.
+  catalog.allEpisodes = () => assert.fail('image task bookkeeping loaded all episodes')
+  try {
+    await store.mutateImageAssets(id, assets => ({
+      assets: assets.map(asset => ({ ...asset, imageTaskId: 101, imageStatus: 'generating' })),
+      result: undefined,
+    }))
+    const after = await store.summary(id)
+    assert.equal(after.revision, before.revision + 1)
+    assert.equal(after.assets[0].imageTaskId, 101)
+    assert.deepEqual(after.episodes, before.episodes)
+  } finally { catalog.allEpisodes = all }
+}))
+
 test('batch starts each project asset once and a failed redraw preserves the previous image', () => fixture(async (store, id) => {
   const oldImage = '/static/images/cloth-before.png'
   const clothPrompt = '擦桌布，纯白背景。素色柔软方布完整入镜。'

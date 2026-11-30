@@ -1,0 +1,9 @@
+# 第34–36集修订摘要
+
+wuzhi-captain-meng-default: 10607a832c0d286b6d622961ce589c0a2f405cc592844c4f76fa2fe0d5e7502c
+wuzhi-young-constable-default: 7dba1effa8a226c95825c30d900a20801a6281d6af4920e1681f87c91d0bccd6
+lu-renjia-default: e9d93ab40444eec1cadcd9d875c423ddbc2d09efece1aea1fa04fcd13f42daa8
+zhan-qingqiu-default: 5ff30ec9915fe44f19ae26ef0975c1424fabbcbbb056ef20d723a49d98c8b847
+li-wife-cat-soul: 2cb7c62ef7ccbbb6dfdd8c7fb100489f9c9f2cc38b23aa04d8a55492bcb1b933
+
+茶具已是正确证据“正烫壶温杯的展清秋”；第34集女观众赞叹、孟咳，35集人身猫魂猫叫、鹿无词咒骂、夫人恢复后哭声，36集琴声、喝彩按分镜落实。

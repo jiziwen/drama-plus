@@ -98,12 +98,29 @@ test('任意片段手选全项目各集成片，自动来源仍限原相邻片�
   }
   const framesRoute = '/cards/target/reference-frames'
   const initial = await read(framesRoute)
+  const readWithoutProjectCatalog = async (route = framesRoute, ep = episodeId) => {
+    const wholeProject = t.mock.method(store, 'get', async () => { throw new Error('自动选帧不应读取整部剧') })
+    try {
+      const scoped = await read(route, { scope: 'automatic' }, ep)
+      assert.equal(wholeProject.mock.callCount(), 0)
+      assert.equal(scoped.projectSources, undefined)
+      assert.equal(scoped.previousPlayableSource, undefined)
+      return scoped
+    } finally { wholeProject.mock.restore() }
+  }
+  const automatic = await readWithoutProjectCatalog()
+  assert.deepEqual(automatic.tail, initial.tail)
+  assert.deepEqual(automatic.lighting, initial.lighting)
   assert.deepEqual(initial.projectSources.map((source: any) => [source.sourceEpisodeId, source.cardId]), [
     [episodeId, 'before'], [oldId, 'old-ending'], [oldId, 'old-source'], [episodeId, 'target'],
     [episodeId, 'same-episode-history'], [futureId, 'future-source'],
   ])
   assert.deepEqual(initial.previousPlayableSource, initial.projectSources[0])
   const crossEpisode = await read('/cards/before/reference-frames')
+  const automaticCrossEpisode = await readWithoutProjectCatalog('/cards/before/reference-frames')
+  assert.deepEqual(automaticCrossEpisode.previousEpisodeSources, crossEpisode.previousEpisodeSources)
+  assert.deepEqual(automaticCrossEpisode.tail, crossEpisode.tail)
+  assert.deepEqual(automaticCrossEpisode.lighting, crossEpisode.lighting)
   assert.deepEqual(crossEpisode.projectSources.slice(0, 3).map((source: any) => source.cardId),
     ['old-ending', 'old-source', 'before'], '本集第一段从上一集最后一个可用成片开始倒排')
   assert.deepEqual(crossEpisode.previousPlayableSource, crossEpisode.projectSources[0])
@@ -172,6 +189,9 @@ test('任意片段手选全项目各集成片，自动来源仍限原相邻片�
     ] }) })
   assert.equal(patched.status, 200, await patched.clone().text())
   const manual = await read(framesRoute)
+  const automaticWithSavedSources = await readWithoutProjectCatalog()
+  assert.deepEqual(automaticWithSavedSources.tail, manual.tail)
+  assert.deepEqual(automaticWithSavedSources.lighting, manual.lighting)
   assert.deepEqual(manual.previousPlayableSource, initial.previousPlayableSource)
   assert.equal(manual.tail.imageUrl, tail.imageUrl)
   assert.equal(manual.tail.sourceEpisodeId, futureId)

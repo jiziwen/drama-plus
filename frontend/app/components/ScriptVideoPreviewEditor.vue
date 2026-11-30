@@ -29,9 +29,10 @@
         </button>
       </nav>
       <div v-if="tab === 'prompt'" class="sv-prompt-tools">
-        <p v-if="!waitingForFinalPrompt" class="sv-prompt-guide" :title="promptGuide">{{ promptGuide }}</p>
+        <p v-if="waitingForFinalPrompt" class="sv-prompt-guide" role="status">正在核对提示词与参考素材…</p>
+        <p v-else class="sv-prompt-guide" :title="promptGuide">{{ promptGuide }}</p>
         <div class="sv-prompt-actions">
-          <span v-if="!waitingForFinalPrompt" class="sv-caption">{{ promptDisplayText.length }} 字</span>
+          <span class="sv-caption">{{ promptDisplayText.length }} 字</span>
           <button class="sv-button sv-quiet" type="button" aria-keyshortcuts="Control+Z Meta+Z"
             :disabled="!canUndoPrompt" @click="undoPromptFromToolbar">撤销</button>
           <button
@@ -55,8 +56,6 @@
       <template v-if="tab === 'prompt'">
         <MentionTextarea
           ref="promptInput"
-          :class="{ 'sv-prompt-pending': waitingForFinalPrompt }"
-          :inert="waitingForFinalPrompt || undefined"
           :model-value="promptDisplayText"
           :options="promptDisplayOptions"
           searchable
@@ -73,7 +72,6 @@
           @history="movePromptHistory"
           @commit="finishPromptEdit"
         />
-        <div v-if="waitingForFinalPrompt" class="sv-prompt-loading sv-prompt-input" role="status">正在加载最终提示词…</div>
       </template>
 
       <ScriptVideoPreviewRevision
@@ -353,7 +351,7 @@
         </div>
         <ScriptVideoReferenceFrames
           v-if="frameEditor" compact :frames="frameEditor.frames.value" :loading="frameEditor.loading.value" :changing="frameEditor.changing.value"
-          :error="frameEditor.error.value" :choose="frameEditor.choose" @retry="frameEditor.refresh"
+          :error="frameEditor.error.value" :load-sources="frameEditor.loadSources" :choose="frameEditor.choose" @retry="frameEditor.refresh"
           @preview="(name, url) => openMediaPreview('image', name, url)"
         />
         <ScriptVideoPromptStyle
@@ -1732,16 +1730,8 @@ p {
   overflow: clip;
   padding-block: 5px;
 }
-.sv-body-prompt :deep(.mention-textarea),
-.sv-prompt-loading {
+.sv-body-prompt :deep(.mention-textarea) {
   grid-area: 1 / 1;
-}
-/* Keep the textarea mounted so restoring the page can still find its scroll position. */
-.sv-body-prompt :deep(.sv-prompt-pending) {
-  visibility: hidden;
-}
-.sv-editor .sv-prompt-loading {
-  color: var(--text-2);
 }
 .sv-prompt-tools {
   display: flex;

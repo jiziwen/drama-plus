@@ -74,6 +74,7 @@ import { holdVideoCliSubmission } from '../services/video-cli-tasks.js'
 import { resolveVideoCliAccountId } from '../services/video-cli-accounts.js'
 import { getScriptVideoMerge, mergeScriptVideoClips } from '../services/ffmpeg-merge.js'
 import { resolveStoredVideo } from '../utils/video-poster.js'
+import { logTaskWarn } from '../utils/task-logger.js'
 import { latestScriptVideoTaskUrls, listScriptVideoVersions, officialScriptVideoUrl, selectScriptVideoPlayback, type ScriptVideoVersion } from '../services/script-video-versions.js'
 
 type Action = 'outline' | 'storyboard' | 'revisions'
@@ -579,6 +580,21 @@ export function createScriptVideoRoutes(
     return checks.map(({ state }) => state)
   }
 
+  const episodeVideoRefreshes = new Map<string, Promise<ScriptVideoGenerationStatus[]>>()
+  function refreshEpisodeVideos(projectId: string, episodeId: string, background = false) {
+    const key = `${projectId}/${episodeId}`
+    const existing = episodeVideoRefreshes.get(key)
+    if (existing) return existing
+    const refresh = new Promise<void>(resolve => setImmediate(resolve))
+      .then(() => refreshPendingVideos(projectId, episodeId, true))
+      .finally(() => episodeVideoRefreshes.delete(key))
+    episodeVideoRefreshes.set(key, refresh)
+    if (background) void refresh.catch(error => {
+      logTaskWarn('ScriptVideo', 'background-video-refresh', { projectId, episodeId, error: safeTaskError(error) })
+    })
+    return refresh
+  }
+
   async function refreshVideoReferenceSources(
     snapshot: Awaited<ReturnType<ScriptVideoStore['episodeSnapshot']>>, episodeId: string, cardId: string,
   ) {
@@ -644,7 +660,8 @@ export function createScriptVideoRoutes(
     try {
       c.header('Cache-Control', 'no-store')
       const id = c.req.param('id'), eid = c.req.param('episodeId')
-      await refreshPendingVideos(id, eid, true)
+      // The workbench reads the saved episode and tracks recovered jobs via activity.
+      if (c.req.query('view') !== 'snapshot') await refreshEpisodeVideos(id, eid)
       return success(c, await store.episode(id, eid))
     } catch (e) { return respondError(c, e) }
   })
@@ -652,8 +669,10 @@ export function createScriptVideoRoutes(
     try {
       c.header('Cache-Control', 'no-store')
       const id = c.req.param('id'), eid = c.req.param('episodeId')
-      await refreshPendingVideos(id, eid, true)
+      const background = c.req.query('refresh') === 'background'
+      if (!background) await refreshEpisodeVideos(id, eid)
       const activity = await store.activity(id, eid)
+      if (background) void refreshEpisodeVideos(id, eid, true)
       const queuedCardIds = queue.list(id, eid).map(item => item.cardId)
       return success(c, { ...activity, queuedCardIds, activeCardIds: [...new Set([...activity.activeCardIds, ...queuedCardIds])] })
     } catch (e) { return respondError(c, e) }
@@ -774,7 +793,9 @@ export function createScriptVideoRoutes(
       const { id, episodeId, cardId } = c.req.param()
       const body = await c.req.json().catch(() => null)
       if (!body || typeof body !== 'object' || Array.isArray(body)) throw new ScriptVideoStoreError('无效的选帧参数')
-      const seek = Object.keys(body).length > 0
+      const fields = Object.keys(body)
+      const automatic = fields.length === 1 && body.scope === 'automatic'
+      const seek = fields.length > 0 && !automatic
       if (seek && (!['tail', 'lighting'].includes(body.kind) || !validScriptVideoFrameTime(body.seconds) ||
           (body.kind === 'lighting' ? !Number.isSafeInteger(body.startShot) || body.startShot < 1 : body.startShot !== undefined) ||
           (body.expectedVideoUrl !== undefined && typeof body.expectedVideoUrl !== 'string') ||
@@ -784,9 +805,13 @@ export function createScriptVideoRoutes(
           Object.keys(body).some(key => !['kind', 'startShot', 'seconds', 'expectedVideoUrl', 'sourceCardId', 'sourceEpisodeId'].includes(key)))) {
         throw new ScriptVideoStoreError('无效的参考帧或时间点')
       }
-      // The wider catalogue is only for explicit selection. Automatic plans
-      // still use the same adjacent card and current/previous episode jobs.
-      const [{ jobs }, project] = await Promise.all([store.episodeSnapshot(id, episodeId, true), store.get(id)])
+      // Background previews use the same adjacent and explicitly saved sources
+      // as delivery. Load the full catalog only for the picker or an explicit seek.
+      const [snapshot, catalog] = await Promise.all([
+        store.episodeSnapshot(id, episodeId, true), automatic ? undefined : store.get(id),
+      ])
+      const { jobs } = snapshot
+      const project = catalog ?? snapshot.project
       const episode = episodeOf(project, episodeId)
       const card = episode.cards.find((item: ScriptVideoCard) => item.id === cardId)
       if (!card) throw new ScriptVideoStoreError('分镜不存在', 404, 'NOT_FOUND')
@@ -847,15 +872,17 @@ export function createScriptVideoRoutes(
       const tailSource = await continuationSource(project, jobs, episodeId, cardId, queued, true, tailMode === 'off')
       const selectedTail = typeof tailSource === 'object' ? tailSource : undefined
       const result: ScriptVideoReferenceFrames = { lighting: [] }
-      const projectSources = await Promise.all(sourceCards.map(async source => {
-        const info = await playableSource(sourceVersions(source).map(url => sourceInfo(source.card.id, url, source.episode.id)))
-        if (info?.videoUrl) return { cardId: source.card.id, sourceEpisodeId: source.episode.id,
-          videoUrl: info.videoUrl, sourceLabel: sourceLabel(source) }
-      }))
-      const currentIndex = sourceCards.findIndex(source => source.episode.id === episodeId && source.card.id === cardId)
-      const precedingSources = projectSources.slice(0, currentIndex).reverse().filter(source => source !== undefined)
-      result.previousPlayableSource = precedingSources[0]
-      result.projectSources = [...precedingSources, ...projectSources.slice(currentIndex).filter(source => source !== undefined)]
+      if (!automatic) {
+        const projectSources = await Promise.all(sourceCards.map(async source => {
+          const info = await playableSource(sourceVersions(source).map(url => sourceInfo(source.card.id, url, source.episode.id)))
+          if (info?.videoUrl) return { cardId: source.card.id, sourceEpisodeId: source.episode.id,
+            videoUrl: info.videoUrl, sourceLabel: sourceLabel(source) }
+        }))
+        const currentIndex = sourceCards.findIndex(source => source.episode.id === episodeId && source.card.id === cardId)
+        const precedingSources = projectSources.slice(0, currentIndex).reverse().filter(source => source !== undefined)
+        result.previousPlayableSource = precedingSources[0]
+        result.projectSources = [...precedingSources, ...projectSources.slice(currentIndex).filter(source => source !== undefined)]
+      }
       if (previousEpisode) {
         const sources = await Promise.all(previousEpisode.cards.map(async (card: ScriptVideoCard) => {
           const entry = sourceCards.find(source => source.episode.id === previousEpisode.id && source.card.id === card.id)!
@@ -2095,7 +2122,7 @@ export function createScriptVideoRoutes(
   app.get('/projects/:id/episodes/:episodeId/video-status', async (c) => {
     try {
       c.header('Cache-Control', 'no-store')
-      const tasks = await refreshPendingVideos(c.req.param('id'), c.req.param('episodeId'), true)
+      const tasks = await refreshEpisodeVideos(c.req.param('id'), c.req.param('episodeId'))
       return success(c, { tasks })
     } catch (e) {
       return respondError(c, e)

@@ -110,17 +110,22 @@ test('最终稿手动引用的本集外道具会出现在右栏，移除时保�
   assert.deepEqual(editor.names(), [])
 })
 
-test('等待最终提示词时遮住底稿，收到预览后在原输入框显示最终稿', () => {
+test('校对最终提示词时原始提示词可继续编辑，确认后可复制最终稿', () => {
   const editor = setup(['night'], { finalPrompt: {} })
   const field = () => editor.nodes().find(node => node.type === menu)
-  assert.equal(field().props.inert, true)
-  assert.ok(editor.nodes().some(node => node.props?.role === 'status' && node.children === '正在加载最终提示词…'))
+  const copy = () => editor.nodes().find(node => node.type === 'button' && typeof node.children === 'string' && node.children.trim() === '复制提示词')
+  const checking = () => editor.nodes().some(node => node.props?.role === 'status' && node.children === '正在核对提示词与参考素材…')
+  assert.equal(field().props.inert, undefined)
+  assert.equal(field().props['model-value'], editor.props.card.prompt)
+  assert.equal(copy().props.disabled, true)
+  assert.ok(checking())
 
   const delivery: FinalPromptDelivery = { source: 'preview', prompt: '侍卫转身。', images: [], audios: [], missingVoices: [] }
   editor.props.finalPrompt = { delivery }
   assert.equal(field().props.inert, undefined)
   assert.equal(field().props['model-value'], delivery.prompt)
-  assert.ok(!editor.nodes().some(node => node.children === '正在加载最终提示词…'))
+  assert.equal(copy().props.disabled, false)
+  assert.ok(!checking())
 })
 
 test('提示词请求失败或需要手动编辑时仍可使用输入框', () => {

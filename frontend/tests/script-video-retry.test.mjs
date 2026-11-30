@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { computed, reactive, ref, shallowRef } from 'vue'
+import { computed, effectScope, nextTick, reactive, ref, shallowRef, watch } from 'vue'
 import ts from 'typescript'
 import { formatJimengScriptPrompt } from '../../backend/src/services/jimeng-reference-labels.ts'
 import { scriptVideoModelDuration } from '../../backend/src/services/script-video-capabilities.ts'
@@ -1068,4 +1068,103 @@ test('首段选帧监听上一集所有来源片段的成片、任务和排队�
   const queued = revision()
   Object.assign(previous.cards[1], { status: 'ready', videoUrl: '/static/videos/previous-last.mp4' })
   assert.notEqual(revision(), queued)
+})
+
+function finalPromptController(t) {
+  const start = source.indexOf('const pageVisible =')
+  const end = source.indexOf('function refreshVisibleStyles()', start)
+  const watcher = ts.transpileModule(source.slice(start, end).replaceAll('import.meta.client', 'true'), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+  }).outputText
+  const selectedCard = ref({ id: 'first', version: 1, prompt: '原始分镜一。' })
+  const currentFinalPrompt = shallowRef({})
+  const finalPromptRefresh = ref(0)
+  const editingVideoPrompt = ref(false)
+  const frames = shallowRef()
+  const timers = new Set(), requests = []
+  const scope = effectScope()
+  t.after(() => scope.stop())
+  scope.run(() => runInNewContext(watcher, {
+    ref, watch, computed, currentFinalPrompt, finalPromptRefresh, selectedCard,
+    episodeKey: ref('project/episode'), episodeOpen: ref(true), stage: ref('production'), editorTab: ref('prompt'),
+    editingVideoPrompt, videoPromptMode: ref(DEFAULT_VIDEO_PROMPT_MODE), videoSelectionPending: ref(false),
+    assets: ref([]), currentProject: ref({ id: 'project' }), currentEpisode: ref({ id: 'episode', aspectRatio: '16:9' }),
+    frameEditor: { frames }, hasScriptVideoPromptBody, effectiveVideoResolution: () => '720p',
+    alive: true, AbortController, AbortSignal, requestController: new AbortController(),
+    setTimeout(callback) { timers.add(callback); return callback },
+    clearTimeout(callback) { timers.delete(callback) },
+    loadFinalPrompt(_project, _episode, cardId, _mode, signal) {
+      return new Promise(resolve => requests.push({ cardId, signal, resolve }))
+    },
+  }))
+  async function beginRequest() {
+    await nextTick()
+    for (const timer of [...timers]) {
+      timers.delete(timer)
+      void timer()
+    }
+    return requests.at(-1)
+  }
+  async function finishRequest(request, prompt) {
+    request.resolve(finalDelivery({ prompt }))
+    await nextTick()
+  }
+  return { selectedCard, currentFinalPrompt, finalPromptRefresh, editingVideoPrompt, frames, beginRequest, finishRequest,
+    get requestCount() { return requests.length },
+  }
+}
+
+test('同一片段的参考帧更新时保留已显示的最终提示词，后台核对后更新', async t => {
+  const app = finalPromptController(t)
+  await app.finishRequest(await app.beginRequest(), '原最终提示词。')
+
+  app.frames.value = { tail: { state: 'ready', imageUrl: '/static/previous-tail.jpg' } }
+  const request = await app.beginRequest()
+  assert.equal(request.cardId, 'first')
+  assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '原最终提示词。')
+
+  await app.finishRequest(request, '带尾帧的最终提示词。')
+  assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '带尾帧的最终提示词。')
+
+  const count = app.requestCount
+  app.frames.value = { tail: { ...app.frames.value.tail, sourceLabel: '更新后的成片名称' } }
+  await app.beginRequest()
+  assert.equal(app.requestCount, count, '只更新参考帧展示名称时无需重新请求提示词')
+})
+
+test('切换片段时立即清空上一段提示词，忽略切换前尚未完成的刷新', async t => {
+  const app = finalPromptController(t)
+  await app.finishRequest(await app.beginRequest(), '第一段最终提示词。')
+  app.finalPromptRefresh.value++
+  const outdated = await app.beginRequest()
+
+  app.selectedCard.value = { id: 'second', version: 1, prompt: '原始分镜二。' }
+  assert.equal(app.currentFinalPrompt.value.delivery, undefined)
+  const current = await app.beginRequest()
+  assert.equal(outdated.signal.aborted, true)
+  await app.finishRequest(outdated, '过时的第一段最终提示词。')
+  assert.equal(app.currentFinalPrompt.value.delivery, undefined)
+
+  assert.equal(current.cardId, 'second')
+  await app.finishRequest(current, '第二段最终提示词。')
+  assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '第二段最终提示词。')
+})
+
+test('开始编辑时忽略迟到的提示词响应，退出编辑后重新核对', async t => {
+  const app = finalPromptController(t)
+  await app.finishRequest(await app.beginRequest(), '原最终提示词。')
+  app.finalPromptRefresh.value++
+  const outdated = await app.beginRequest()
+
+  app.editingVideoPrompt.value = true
+  await nextTick()
+  assert.equal(outdated.signal.aborted, true)
+  await app.finishRequest(outdated, '过时的最终提示词。')
+  assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '原最终提示词。')
+
+  app.editingVideoPrompt.value = false
+  const current = await app.beginRequest()
+  assert.notEqual(current, outdated)
+  await app.finishRequest(current, '重新核对的最终提示词。')
+  assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '重新核对的最终提示词。')
 })

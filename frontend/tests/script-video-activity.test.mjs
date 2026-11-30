@@ -56,6 +56,7 @@ test('分集活动轮询保留有效状态并在收到无效响应后继续同�
   ]
   const sharedActivity = ref()
   const refreshes = []
+  const requests = []
   const timers = new Set()
   const episodeKey = ref('project/episode')
   let cleanup
@@ -67,7 +68,7 @@ test('分集活动轮询保留有效状态并在收到无效响应后继续同�
     sharedLoaded: new Map([['project', 1]]),
     stage: ref('materials'),
     watch: (scope, callback) => callback(scope(), undefined, value => { cleanup = value }),
-    scriptVideoRequest: async () => responses.shift(),
+    scriptVideoRequest: async path => { requests.push(path); return responses.shift() },
     refreshProject: async (projectId, episodeId) => { refreshes.push({ projectId, episodeId }) },
     setTimeout: callback => { timers.add(callback); return callback },
     clearTimeout: callback => timers.delete(callback),
@@ -82,6 +83,7 @@ test('分集活动轮询保留有效状态并在收到无效响应后继续同�
   }
 
   await flush()
+  assert.deepEqual(requests, ['/projects/project/episodes/episode/activity?refresh=background'])
   const lastValid = sharedActivity.value
   assert.ok(lastValid.activeCardIds.includes('active'))
   assert.ok(lastValid.queuedCardIds.includes('queued'))
@@ -96,4 +98,33 @@ test('分集活动轮询保留有效状态并在收到无效响应后继续同�
   assert.deepEqual(refreshes, [{ projectId: 'project', episodeId: undefined }])
   cleanup()
   assert.equal(timers.size, 0)
+})
+
+test('冷进入分集用已保存的详情，画风预设请求未完成也能装载分集', async () => {
+  const start = source.indexOf('async function refreshProject(')
+  const end = source.indexOf('function persistDraft(', start)
+  const refresh = ts.transpileModule(source.slice(start, end), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  const presets = Promise.withResolvers()
+  const requests = [], accepted = []
+  const project = { id: 'project', revision: 1, episodes: [{ id: 'episode', _loaded: false }] }
+  const refreshProject = runInNewContext(refresh + '\nrefreshProject', {
+    alive: true, sharedLoaded: new Map(), serverSnapshots: new Map([[project.id, project]]),
+    loadStylePresets: () => presets.promise,
+    acceptProject: value => accepted.push(value), materialize: () => project,
+    scriptVideoRequest: async path => {
+      requests.push(path)
+      return path.includes('/episodes/') ? { revision: 2, episodeRevision: 2, episode: { id: 'episode' } } : project
+    },
+  })
+  const loaded = refreshProject('project', 'episode', undefined, false, 'snapshot')
+  try {
+    await new Promise(resolve => setImmediate(resolve))
+    assert.deepEqual(requests, ['/projects/project?view=summary', '/projects/project/episodes/episode?view=snapshot'])
+    assert.equal(accepted.at(-1)?.episodes[0]._loaded, true)
+  } finally {
+    presets.resolve()
+    await loaded
+  }
 })

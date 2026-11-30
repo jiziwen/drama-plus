@@ -23,15 +23,11 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { aiConfigAPI } from '~/composables/useApi'
-import { scriptVideoCapabilities } from '../../../backend/src/services/script-video-capabilities'
-
-type Selection = {
-  provider?: string
+<script lang="ts">
+type CatalogOption = {
+  provider: string
   key: string
-  label: string
+  serviceName: string
   minDuration: number
   maxDuration: number
   wholeSeconds: boolean
@@ -40,7 +36,23 @@ type Selection = {
   maxAudioReferences: number | null
   maxAudioDuration: number
 }
-type ModelOption = Selection & { displayModel: string; serviceName: string }
+type ModelCatalog = { globalKey: string; options: CatalogOption[] }
+type CatalogCache = {
+  revision: number
+  username?: string
+  snapshot?: { catalog: ModelCatalog; expiresAt: number }
+  pending?: Promise<ModelCatalog>
+}
+const catalogCache = new WeakMap<object, CatalogCache>()
+const catalogMaxAge = 30_000
+</script>
+
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { aiConfigAPI } from '~/composables/useApi'
+import { scriptVideoCapabilities } from '../../../backend/src/services/script-video-capabilities'
+
+type Selection = Omit<CatalogOption, 'provider' | 'serviceName'> & { label: string; provider?: string }
 type Config = {
   id: number
   name?: string
@@ -57,8 +69,29 @@ const emit = defineEmits<{
   change: [selection: Selection]
   loading: [loading: boolean]
 }>()
-const options = ref<ModelOption[]>([])
-const globalKey = ref('')
+const { revision: settingsRevision } = useSettingsPanel()
+const { account } = useSiteSession()
+const username = computed(() => account.value?.username)
+const app = useNuxtApp()
+function currentCache() {
+  const entry = catalogCache.get(app)
+  if (entry && entry.revision === settingsRevision.value && entry.username === username.value) return entry
+  const next: CatalogCache = { revision: settingsRevision.value, username: username.value }
+  catalogCache.set(app, next)
+  return next
+}
+function freshCatalog(entry: CatalogCache) {
+  return entry.snapshot && entry.snapshot.expiresAt > Date.now() ? entry.snapshot.catalog : undefined
+}
+const catalog = shallowRef(freshCatalog(currentCache()))
+const modelLabel = useModelLabel()
+const options = computed(() => (catalog.value?.options ?? []).map(option => {
+  const name = modelLabel(option.model)
+  const suffix = ` · ${option.serviceName}`
+  const displayModel = name.endsWith(suffix) ? name.slice(0, -suffix.length) : name
+  return { ...option, displayModel, label: `${displayModel}${suffix}` }
+}))
+const globalKey = computed(() => catalog.value?.globalKey ?? '')
 const globalOption = computed(() => options.value.find(option => option.key === globalKey.value))
 const fallbackOption = computed(() => !globalKey.value ? options.value.find(option => ['jimeng', 'libtv'].includes(option.provider || '') && option.maxDuration > 0) : undefined)
 const followLabel = computed(() => globalOption.value ? `跟随全局默认 · ${globalOption.value.label}`
@@ -71,11 +104,9 @@ const selectOptions = computed(() => [
   ...(selectedKey.value && !options.value.some(option => option.key === selectedKey.value)
     ? [{ value: selectedKey.value, label: '已选模型不可用', displayModel: '已选模型不可用', serviceName: '', disabled: true }] : []),
 ])
-const loading = ref(true)
+const loading = ref(!catalog.value)
 const loadFailed = ref(false)
 watch(loading, value => emit('loading', value), { immediate: true })
-const { revision: settingsRevision } = useSettingsPanel()
-const modelLabel = useModelLabel()
 const selectedKey = computed(() => props.modelValue || '')
 const selected = computed(() => selectedKey.value ? options.value.find(option => option.key === selectedKey.value && option.maxDuration)
   : globalKey.value ? (globalOption.value?.maxDuration ? globalOption.value : undefined) : fallbackOption.value)
@@ -101,40 +132,54 @@ watch([selected, selectedKey, loading], ([value, key, isLoading]) => {
   if (value) emit('change', { ...value, key })
   else emit('change', { key, label: '模型不可用', minDuration: 1, maxDuration: 0, wholeSeconds: true, configId: 0, model: '', maxAudioReferences: 0, maxAudioDuration: 0 })
 }, { immediate: true })
-let loadVersion = 0
-async function loadConfigs() {
-  const version = ++loadVersion
-  loading.value = true
-  loadFailed.value = false
-  try {
-    const result = await aiConfigAPI.list('video')
-    if (version !== loadVersion) return
-    const configs = Array.isArray(result) ? result as Config[] : []
-    const global = configs.find(config => config.is_active && typeof config.global_default_model === 'string' && config.global_default_model)
-    globalKey.value = global ? `config:${global.id}:${global.global_default_model}` : ''
-    options.value = configs.filter(config => config.is_active && Number.isSafeInteger(config.id) && config.id > 0 && Array.isArray(config.model))
+function buildCatalog(result: unknown): ModelCatalog {
+  const configs = Array.isArray(result) ? result as Config[] : []
+  const global = configs.find(config => config.is_active && typeof config.global_default_model === 'string' && config.global_default_model)
+  return {
+    globalKey: global ? `config:${global.id}:${global.global_default_model}` : '',
+    options: configs.filter(config => config.is_active && Number.isSafeInteger(config.id) && config.id > 0 && Array.isArray(config.model))
       .sort((a, b) => (b.priority || 0) - (a.priority || 0))
       .flatMap(config => [...new Set(config.model.filter(model => typeof model === 'string' && model.trim()))].map(model => {
         const capabilities = scriptVideoCapabilities(config.provider || '', model, config.comfyui)
-        const serviceName = config.name || config.provider
-        const name = modelLabel(model)
-        const suffix = ` · ${serviceName}`
-        const displayModel = name.endsWith(suffix) ? name.slice(0, -suffix.length) : name
         return {
           key: `config:${config.id}:${model}`, configId: config.id, model, provider: config.provider,
-          label: `${displayModel} · ${serviceName}`, displayModel, serviceName,
+          serviceName: config.name || config.provider,
           minDuration: capabilities?.minDuration ?? 1,
           maxDuration: capabilities?.maxDuration ?? 0,
           wholeSeconds: capabilities?.wholeSeconds ?? true,
           maxAudioReferences: capabilities ? capabilities.maxAudioReferences : 0,
           maxAudioDuration: capabilities?.maxAudioDuration ?? 0,
         }
-      }))
-  } catch { if (version === loadVersion) { loadFailed.value = true; globalKey.value = ''; options.value = [] } }
-  finally { if (version === loadVersion) loading.value = false }
+      })),
+  }
+}
+let loadVersion = 0
+async function loadConfigs() {
+  const version = ++loadVersion
+  const entry = currentCache()
+  const fresh = freshCatalog(entry)
+  loadFailed.value = false
+  if (fresh) {
+    catalog.value = fresh
+    loading.value = false
+    return
+  }
+  loading.value = true
+  const active = () => version === loadVersion && entry === currentCache()
+  try {
+    // Reuse only picker metadata when the workspace remounts for a new episode.
+    const result = await (entry.pending ??= aiConfigAPI.list('video').then(buildCatalog).then(result => {
+      entry.snapshot = { catalog: result, expiresAt: Date.now() + catalogMaxAge }
+      return result
+    }).finally(() => { entry.pending = undefined }))
+    if (active()) catalog.value = result
+  } catch {
+    if (active()) { loadFailed.value = true; catalog.value = undefined }
+  } finally { if (active()) loading.value = false }
 }
 onMounted(loadConfigs)
-watch(settingsRevision, loadConfigs)
+onBeforeUnmount(() => { loadVersion++ })
+watch([settingsRevision, username], loadConfigs)
 </script>
 
 <style scoped>

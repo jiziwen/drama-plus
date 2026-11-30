@@ -1,0 +1,231 @@
+{
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "assetsCandidate": "共享/候选/全剧项目资产-v8.json",
+  "storyboards": [
+    {
+      "number": 1,
+      "candidate": "分集/第001集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-import-fixed-001-011/第001集分镜.json",
+      "sha256": "dc23bc869561961a3df9a70cc742910cc2495726ace2ff9cfca414e140b74327",
+      "cards": 3,
+      "duration": 49,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 2,
+      "candidate": "分集/第002集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-import-fixed-001-011/第002集分镜.json",
+      "sha256": "bf7d215ffa4a9a2341a2ffcc00cb0dbc29b89b702a17409a26c0b21d1efff18c",
+      "cards": 12,
+      "duration": 251,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 3,
+      "candidate": "分集/第003集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-import-fixed-001-011/第003集分镜.json",
+      "sha256": "3de775cb780457a664cc5508032cec9401b22f1f92107ae09e44a1574e0bed1b",
+      "cards": 18,
+      "duration": 402,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 4,
+      "candidate": "分集/第004集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep004-storyboard-v6.json",
+      "sha256": "aeabff207b5097ed1b354fff092fab518745dd94cd1ded47ad2ec06cd672c3df",
+      "cards": 15,
+      "duration": 349,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 5,
+      "candidate": "分集/第005集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep005-storyboard-v2.json",
+      "sha256": "2114f6924dbbdc1664505467e14057bda2a7f9950826e35fc84cd048234fef4c",
+      "cards": 15,
+      "duration": 349,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 6,
+      "candidate": "分集/第006集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep006-storyboard-v2.json",
+      "sha256": "e3c85c518a88e802fbf97339ccc68717e8466efb53dbc79c8f16ddf0eed9c105",
+      "cards": 12,
+      "duration": 271,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 7,
+      "candidate": "分集/第007集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep007-storyboard-v2.json",
+      "sha256": "240fc845a1a73c5be249dc84b20ddb28e39cf8cb7e2e7daffc816fec41d4b32b",
+      "cards": 16,
+      "duration": 339,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 8,
+      "candidate": "分集/第008集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep008-storyboard-v2.json",
+      "sha256": "fcdd8520037a0f3fcf3663ce0ebbe13efb0f4fc8f50566d030a9c72561eacb7a",
+      "cards": 16,
+      "duration": 326,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 9,
+      "candidate": "分集/第009集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep009-storyboard-v4.json",
+      "sha256": "9c9d9355e31f14e997b04369fbd6232b9f31e6f0c060adc403281d1e7f093d40",
+      "cards": 12,
+      "duration": 261,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 10,
+      "candidate": "分集/第010集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep010-storyboard-v3.json",
+      "sha256": "cebaa456c3eaa5fbd3caae7326455ee43fd52c6e3e9ec20fffa48863acda6cdf",
+      "cards": 10,
+      "duration": 234,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 11,
+      "candidate": "分集/第011集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep011-storyboard-v3.json",
+      "sha256": "5234e243a1b88f754ca0b4664963b036d6d21ac41802a962eb49a9e72c11c1ff",
+      "cards": 11,
+      "duration": 250,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 12,
+      "candidate": "分集/第012集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep012-storyboard-v2.json",
+      "sha256": "9350c3ac9d20666b49415629315f7028c49f370180b12bbdf4bcaa6792714d5b",
+      "cards": 16,
+      "duration": 301,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 13,
+      "candidate": "分集/第013集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep013-storyboard-v2.json",
+      "sha256": "515da0f44fa0b7497e981a050bdd13bc8f41204adfb567a92369b1625bb39d28",
+      "cards": 14,
+      "duration": 288,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 14,
+      "candidate": "分集/第014集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep014-storyboard.json",
+      "sha256": "c33ac0531b2c5af2e83307c710ad924befa6be465bc68a178f6fd2c0082c6cde",
+      "cards": 15,
+      "duration": 281,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 15,
+      "candidate": "分集/第015集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep015-storyboard.json",
+      "sha256": "5e390394a5544e57f68561037242dd5445d385683b2fbeace629a0290844bbf3",
+      "cards": 15,
+      "duration": 331,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 16,
+      "candidate": "分集/第016集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep016-storyboard.json",
+      "sha256": "6c7f27b6f5712d619ee33f209328b22772d9b01c75321f6ceb790cefe8398a20",
+      "cards": 12,
+      "duration": 197,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 17,
+      "candidate": "分集/第017集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep017-storyboard-v2.json",
+      "sha256": "02df7cd10328d0695fd9259d0a1ad5a00a95e0a2b2e856d868a96122fba1fff6",
+      "cards": 11,
+      "duration": 210.0,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 18,
+      "candidate": "分集/第018集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep018-storyboard.json",
+      "sha256": "c0b372ee0dab1305214dd774c222e0dd864e1492c862e09065ef9728ad48f514",
+      "cards": 9,
+      "duration": 174,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 19,
+      "candidate": "分集/第019集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep019-storyboard.json",
+      "sha256": "07b50738440ebce06767727130275b3bdaa59caa0f026421a37a9ae05ff714d9",
+      "cards": 10,
+      "duration": 204,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 20,
+      "candidate": "分集/第020集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep020-storyboard.json",
+      "sha256": "623dd1a473d04d35bcb057a996eccbb71aef6e1e1665979d5f312bea05e7c833",
+      "cards": 16,
+      "duration": 309,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 21,
+      "candidate": "分集/第021集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep021-storyboard.json",
+      "sha256": "bf39ebc8287ff9fec2f4a24594b3cd8973693eefbc68b1b760dc2df1ee67a20e",
+      "cards": 7,
+      "duration": 155.0,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 22,
+      "candidate": "分集/第022集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep022-storyboard.json",
+      "sha256": "debfbebe545e751151dab7ecb3d1586a18ea25efd3988f6c1ec954fa805e5632",
+      "cards": 10,
+      "duration": 196.0,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 23,
+      "candidate": "分集/第023集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep023-storyboard.json",
+      "sha256": "59a1ae87aac190e923784040131dd5c2c85e2f858d5c22bd569a3a42ed2526c8",
+      "cards": 10,
+      "duration": 207,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 24,
+      "candidate": "分集/第024集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep024-storyboard.json",
+      "sha256": "56940de606d8dcc683ad7db630431b6c3515844bf70f39dba5b359b51eca2539",
+      "cards": 8,
+      "duration": 163.0,
+      "state": "候选，须核对审校与最终目标预检"
+    },
+    {
+      "number": 25,
+      "candidate": "分集/第025集/候选/分镜结构化草稿.json",
+      "sourceCandidate": "/tmp/drama-ep025-storyboard.json",
+      "sha256": "891710e3851aac219407c1afb23cca1013240b48fc74eb2594d9793441fce6f9",
+      "cards": 10,
+      "duration": 204.0,
+      "state": "候选，须核对审校与最终目标预检"
+    }
+  ]
+}

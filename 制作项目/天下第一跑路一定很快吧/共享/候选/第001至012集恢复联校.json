@@ -1,0 +1,39 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 48,
+  "assets": 742,
+  "storyboards": 12,
+  "warnings": [
+    {
+      "code": "SOURCE_ROLE_MISSING_SPEECH",
+      "message": "原文场次 3-01中「店小二」缺少该角色对应的发声。原句「店小二（把擦桌布往肩膀一甩，点头哈腰地迎上前）：客官这边请，酒这就来，」。",
+      "episodeId": "e003"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 3-01中「店小二」缺少该角色对应的画面。原句「△ 方闲_白袍造型随便找了个位置，扶着椅背坐下，夏叶坐到方闲_白袍造型对面，店小二站在旁边显得有点难为情」。",
+      "episodeId": "e003"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 3-04中「店小二」缺少该角色对应的画面。原句「△ 方闲_白袍造型坐在桌旁，拿筷子戳了戳盘里的半块枣糕。店小二站在桌边，笑着点头。」。",
+      "episodeId": "e003"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 4-03中「看客」缺少该角色对应的画面。原句「△ 曹敬刚抬起的脚又落回去。他取出托盘，转身朝看客们抱拳，脸上堆起笑。」。",
+      "episodeId": "e004"
+    },
+    {
+      "code": "PROMPT_DIALOGUE_SPEAKER",
+      "message": "剑花与人声的镜头09的对白／音效栏中「好活，当赏！」的说话人应是看客。",
+      "episodeId": "e004"
+    },
+    {
+      "code": "PROMPT_DIALOGUE_SPEAKER",
+      "message": "剑花与人声的镜头10的对白／音效栏中「算了吧，瞧人家这打扮，这架势，指不定是哪家偷跑出来的世家子，还缺你那点钱？」的说话人应是看客。",
+      "episodeId": "e004"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ async function setup(t, candidate, read = rows) {
     async () => { saved.push(JSON.stringify(selected.value.card.referenceFrameSettings)) },
     async (path, body, signal) => {
       calls.push({ path, body, signal })
-      return body.kind ? candidate(body) : read()
+      return body.kind ? candidate(body) : read(body)
     }))
   await next()
   return { app, selected, revision, calls, saved }
@@ -31,6 +31,7 @@ test('定位时准备一次，重复相同上游状态不额外请求；切卡�
   const { app, calls, revision, selected } = await setup(t)
   assert.equal(app.frames.value.tail.videoUrl, clip)
   assert.equal(calls.length, 1)
+  assert.deepEqual(calls[0].body, { scope: 'automatic' })
   selected.value = { ...selected.value, card: { id: 'other' } }
   await next()
   assert.equal(calls.length, 2)
@@ -40,6 +41,38 @@ test('定位时准备一次，重复相同上游状态不额外请求；切卡�
   revision.value = '3'
   await new Promise(resolve => setTimeout(resolve, 560))
   assert.equal(calls.length, 3)
+})
+
+test('点选帧才读取全剧成片，后台更新参考行时保留已打开的来源', async t => {
+  const source = { cardId: 'other', sourceEpisodeId: 'another-episode', videoUrl: clip, sourceLabel: '第 5 集 · 第 1 段' }
+  const catalog = () => ({ ...rows(), projectSources: [source], previousPlayableSource: source })
+  const { app, calls } = await setup(t, undefined, body => body.scope === 'automatic' ? rows() : catalog())
+  const picker = framePlayer(t, () => app.frames.value, [], undefined, app.loadSources)
+  assert.equal(app.frames.value.projectSources, undefined)
+  assert.equal(calls.length, 1)
+  await picker.openPicker(app.frames.value.tail)
+  assert.deepEqual(calls.map(call => call.body), [{ scope: 'automatic' }, {}])
+  assert.equal(picker.pickedSource.value, clip)
+  assert.equal(picker.sourceOptions.value.length, 1)
+  await app.refresh()
+  assert.deepEqual(calls.at(-1).body, { scope: 'automatic' })
+  assert.equal(picker.pickedSource.value, clip)
+  assert.equal(picker.sourceOptions.value.length, 1)
+})
+
+test('读取全剧成片时切换分集，迟到的目录不会落到新分集', async t => {
+  const pending = Promise.withResolvers()
+  const { app, calls, selected } = await setup(t, undefined, body => body.scope === 'automatic' ? rows() : pending.promise)
+  const loading = app.loadSources()
+  await next()
+  const catalog = calls.at(-1)
+  assert.deepEqual(catalog.body, {})
+  selected.value = { projectId: 'p', episodeId: 'next', card: { id: 'b' } }
+  await next()
+  assert.equal(catalog.signal.aborted, true)
+  pending.resolve({ ...rows(), projectSources: [] })
+  assert.equal(await loading, undefined)
+  assert.equal(app.frames.value.projectSources, undefined)
 })
 
 test('同一片段的来源状态变化时，保留旧参考行直到确认成片消失', async t => {
@@ -216,11 +249,11 @@ test('截帧中切换片段，迟到的结果与原片段按钮无法修改新�
   assert.equal(selected.value.card.referenceFrameSettings, undefined)
 })
 
-function framePlayer(t, frames, calls, choose = async () => true) {
+function framePlayer(t, frames, calls, choose = async () => true, loadSources) {
   const component = readFileSync(new URL('../app/components/ScriptVideoReferenceFrames.vue', import.meta.url), 'utf8')
   const body = component.split('<script setup lang="ts">')[1].split('</script>')[0].replace(/^import .*$/gm, '')
   const script = ts.transpileModule(body, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
-  const props = { get frames() { return typeof frames === 'function' ? frames() : frames },
+  const props = { get frames() { return typeof frames === 'function' ? frames() : frames }, loadSources,
     choose: (...params) => { calls.push(params); return choose(...params) } }
   const scope = effectScope()
   t.after(() => scope.stop())

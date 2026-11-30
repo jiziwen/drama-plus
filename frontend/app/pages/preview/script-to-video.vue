@@ -2380,13 +2380,14 @@ function acceptProject(remote: PreviewProject, submitted?: PreviewProject) {
   }
   else projects.value.push(installed)
 }
-async function refreshProject(projectId: string, episodeId?: string, signal?: AbortSignal, withShared = true) {
+async function refreshProject(projectId: string, episodeId?: string, signal?: AbortSignal, withShared = true, view?: 'snapshot') {
   const basePath = `/projects/${encodeURIComponent(projectId)}`
+  const readShared = withShared || !sharedLoaded.has(projectId)
+  if (readShared) void loadStylePresets()
   const [summary, detail] = await Promise.all([
-    withShared || !sharedLoaded.has(projectId) ? scriptVideoRequest<ProjectSummary>(`${basePath}?view=summary`, 'GET', undefined, signal) : undefined,
+    readShared ? scriptVideoRequest<ProjectSummary>(`${basePath}?view=summary`, 'GET', undefined, signal) : undefined,
     episodeId ? scriptVideoRequest<{ episode: PreviewEpisode; revision: number; episodeRevision: number }>(
-      `${basePath}/episodes/${encodeURIComponent(episodeId)}`, 'GET', undefined, signal) : undefined,
-    withShared || !sharedLoaded.has(projectId) ? loadStylePresets() : undefined,
+      `${basePath}/episodes/${encodeURIComponent(episodeId)}${view ? '?view=' + view : ''}`, 'GET', undefined, signal) : undefined,
   ])
   if (!alive || signal?.aborted) return
   const base = serverSnapshots.get(projectId)
@@ -2574,6 +2575,7 @@ onMounted(async () => {
     : readScriptVideoViewPosition()
   window.addEventListener('pagehide', saveViewOnPageHide, true)
   window.addEventListener('online', reconnect)
+  void loadStylePresets()
   try {
     const [identity, session, directory] = await Promise.all([
       readSiteAccount(), scriptVideoSession(), scriptVideoRequest<Pick<PreviewProject, 'id' | 'title' | 'revision'>[]>('/projects?view=summary')
@@ -2581,7 +2583,6 @@ onMounted(async () => {
           rows: [] as Pick<PreviewProject, 'id' | 'title' | 'revision'>[], error: error.message || '项目目录加载失败',
           denied: error instanceof ScriptVideoRequestError && [401, 403].includes(error.status),
         })),
-      loadStylePresets(),
     ])
     if (!alive) return
     if (directory.denied) throw new Error(directory.error)
@@ -2621,7 +2622,7 @@ onMounted(async () => {
       : undefined
     if (project.id !== 'loading' && !directory.error) {
       const requestedEpisode = restorePosition?.episodeId
-      try { await refreshProject(project.id, requestedEpisode) }
+      try { await refreshProject(project.id, requestedEpisode, undefined, true, 'snapshot') }
       catch (error) {
         if (error instanceof ScriptVideoRequestError && error.status === 404 && requestedEpisode) await refreshProject(project.id)
         else if (!project.episodes.length) throw error
@@ -2875,9 +2876,9 @@ async function selectEpisode(id: string, position?: ScriptVideoViewPosition, alr
     await persistBeforeNavigation(projectId)
     const cached = localProject(projectId)?.episodes.find(ep => ep.id === id)
     if (!cached || cached._loaded === false) {
-      await refreshProject(projectId, id, undefined, !sharedLoaded.has(projectId))
+      await refreshProject(projectId, id, requestController.signal, false, 'snapshot')
     } else if (!alreadyFetched && navigator.onLine && serverSnapshots.get(projectId)?.episodes.some(ep => ep.id === id)) {
-      void refreshProject(projectId, id, requestController.signal, !sharedLoaded.has(projectId)).catch(() => {})
+      void refreshProject(projectId, id, requestController.signal, false, 'snapshot').catch(() => {})
     }
     if (!alive || selectedProjectId.value !== projectId || !localProject(projectId)?.episodes.some(ep => ep.id === id)) return
     selectedEpisodeId.value = id
@@ -4816,26 +4817,23 @@ const frameEditor = useScriptVideoReferenceFrames(
   () => {
     const card = selectedCard.value, episode = currentEpisode.value, project = currentProject.value
     if (!episodeOpen.value || stage.value !== 'production' || !card) return ''
-    const predecessor = previousScriptVideoCard(project, episode.id, card.id)
-    const previous = predecessor?.card
-    const sourceEpisode = predecessor?.episode
-    const queued = sourceEpisode?.id === episode.id ? queuedCardIds.value :
-      referenceSourceActivity.value.scope === episodeKey.value && referenceSourceActivity.value.episodeId === sourceEpisode?.id
-        ? referenceSourceActivity.value.queuedCardIds : []
+    const isFirst = episode.cards[0]?.id === card.id
+    const previousEpisode = isFirst ? project.episodes[project.episodes.findIndex(item => item.id === episode.id) - 1] : undefined
+    const manualChoices = [card.referenceFrameSettings?.tail, ...Object.values(card.referenceFrameSettings?.lighting || {})]
+    const externalSourceIds = new Set(manualChoices.flatMap(choice => choice?.mode === 'manual' && choice.sourceEpisodeId ? [choice.sourceEpisodeId] : []))
+    const sources = previousEpisode ? new Set([...externalSourceIds, previousEpisode.id]) : externalSourceIds
+    const queued = isFirst && referenceSourceActivity.value.scope === episodeKey.value &&
+      referenceSourceActivity.value.episodeId === previousEpisode?.id ? referenceSourceActivity.value.queuedCardIds : []
     return JSON.stringify([
-      project.episodes.map(source => [source.id, source.number, source.title,
-        source.id === episode.id ? undefined : source.revision,
+      [episode, ...project.episodes.filter(source => source.id !== episode.id && sources.has(source.id))].map(source => [
+        source.id, source.number, source._episodeRevision ?? source.revision,
         source.cards.map(part => [part.id, part.title, part.version, officialScriptVideoUrl(part), part.videoVersions]),
         source.tasks.map(task => [task.cardId, task.id, task.status, task.videoUrl]),
       ]),
-      sourceEpisode?.id, previous?.id, queued,
+      queuedCardIds.value, queued,
     ])
   },
-  saveProjectNow, async (path, body, signal) => {
-    if (selectedCard.value?.id === currentEpisode.value.cards[0]?.id)
-      await loadPreviousVideoEpisode(currentProject.value.id, currentEpisode.value.id, signal)
-    return scriptVideoRequest(path, 'POST', body, signal)
-  },
+  saveProjectNow, (path, body, signal) => scriptVideoRequest(path, 'POST', body, signal),
 )
 const pageVisible = ref(false)
 watch([episodeKey, stage, () => selectedCard.value?.id, editorTab], () => {
@@ -4866,6 +4864,8 @@ const finalPromptKey = computed(() => {
   const frames = frameEditor.frames.value
   const activeFrames = [frames?.tail, ...(frames?.lighting || [])]
     .filter(row => row && (row.state === 'ready' || row.state === 'pending'))
+    .map(row => row && [row.kind, row.state, row.startShot, row.endShot, row.sceneName,
+      row.imageUrl, row.videoUrl, row.seconds, row.sourceCardId, row.sourceEpisodeId])
   return JSON.stringify([
     project.id, episode.id, card.id, card.version, card.prompt, card.finalPromptEdit, card.referenceFrameSettings,
     style, episode.production?.characters, episode.modelConfigId, episode.modelName, episode.modelProvider,
@@ -4874,14 +4874,18 @@ const finalPromptKey = computed(() => {
   ])
 })
 let loadedFinalPromptKey = ''
+let loadedFinalPromptBody = ''
 watch([finalPromptKey, editingVideoPrompt], ([key, editing], _previous, onCleanup) => {
   const card = selectedCard.value
   if (!key || !card) {
-    if (card?.promptNeedsSync || !card?.prompt.trim()) currentFinalPrompt.value = {}
+    if (!card || card.promptNeedsSync || !(card.finalPromptEdit?.text ?? card.prompt).trim()) currentFinalPrompt.value = {}
     return
   }
   if (editing || (key === loadedFinalPromptKey && currentFinalPrompt.value.delivery)) return
-  if (key !== loadedFinalPromptKey) currentFinalPrompt.value = {}
+  // Keep the editor on the last prepared prompt while reference or model data changes.
+  // A different authored body falls back to the current card text until verification.
+  const body = JSON.stringify([card.prompt, card.finalPromptEdit])
+  if (loadedFinalPromptBody !== body) currentFinalPrompt.value = {}
   const projectId = currentProject.value.id, episodeId = currentEpisode.value.id, cardId = card.id
   const promptMode = videoPromptMode.value
   const controller = new AbortController()
@@ -4895,6 +4899,7 @@ watch([finalPromptKey, editingVideoPrompt], ([key, editing], _previous, onCleanu
       const delivery = await loadFinalPrompt(projectId, episodeId, cardId, promptMode, signal, active)
       if (active() && delivery) {
         loadedFinalPromptKey = key
+        loadedFinalPromptBody = body
         currentFinalPrompt.value = { delivery }
       }
     } catch (error) {
@@ -4972,24 +4977,24 @@ watch(() => pageVisible.value && episodeOpen.value ? episodeKey.value : '', (sco
     clearTimeout(timer)
     try {
       const signal = AbortSignal.any([ctrl.signal, AbortSignal.timeout(8000)])
-      const status = await scriptVideoRequest<unknown>(`/projects/${projectId}/episodes/${episodeId}/activity`, 'GET', undefined, signal)
+      const status = await scriptVideoRequest<unknown>(`/projects/${projectId}/episodes/${episodeId}/activity?refresh=background`, 'GET', undefined, signal)
       if (ctrl.signal.aborted || episodeKey.value !== scope || !isEpisodeActivity(status)) return
       sharedActivity.value = { scope, activeCardIds: status.activeCardIds, queuedCardIds: status.queuedCardIds || [] }
       const episode = currentEpisode.value
       const bodyChanged = status.episodeRevision > (episode._episodeRevision ?? -1)
       const sharedChanged = status.revision > (sharedLoaded.get(projectId) ?? -1)
-      if (bodyChanged || sharedChanged) await refreshProject(projectId, bodyChanged ? episodeId : undefined, signal, sharedChanged)
+      if (bodyChanged || sharedChanged) await refreshProject(projectId, bodyChanged ? episodeId : undefined, signal, sharedChanged, 'snapshot')
       if (ctrl.signal.aborted || episodeKey.value !== scope) return
       if (stage.value === 'production' && selectedCard.value?.id === currentEpisode.value.cards[0]?.id) {
         const project = currentProject.value
         const previous = project.episodes[project.episodes.findIndex(item => item.id === episodeId) - 1]
         if (previous) {
-          const source = await scriptVideoRequest<unknown>(`/projects/${projectId}/episodes/${previous.id}/activity`, 'GET', undefined, signal)
+          const source = await scriptVideoRequest<unknown>(`/projects/${projectId}/episodes/${previous.id}/activity?refresh=background`, 'GET', undefined, signal)
           if (ctrl.signal.aborted || episodeKey.value !== scope) return
           if (isEpisodeActivity(source)) {
             referenceSourceActivity.value = { scope, episodeId: previous.id, queuedCardIds: source.queuedCardIds || [] }
             if (previous._loaded === false || source.episodeRevision > (previous._episodeRevision ?? -1))
-              await refreshProject(projectId, previous.id, signal, false)
+              await refreshProject(projectId, previous.id, signal, false, 'snapshot')
             if (ctrl.signal.aborted || episodeKey.value !== scope) return
           }
         }

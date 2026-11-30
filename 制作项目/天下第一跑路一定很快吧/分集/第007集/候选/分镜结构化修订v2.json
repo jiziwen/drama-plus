@@ -1,0 +1,5881 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e007",
+  "scriptDigest": "a2d389319a98b06954459dad8ef9287049fc83113b2a1c1e5815e47b6723e0b9",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "blood-robed-bladesman-default",
+      "digest": "31dbba48d5b434a01bf063893fa8233b609aecc289b6aa46b024c3c15540cb25"
+    },
+    {
+      "assetId": "blue-robed-man-006-default",
+      "digest": "b4ccec9b4b2b09c0041eacbdd4e8e12750c97eef73a40a2d6a0a52ec3bda8ac8"
+    },
+    {
+      "assetId": "cao-jing-default",
+      "digest": "9d2b948ef5f62eb40d89152909b64b356df6947b666979401bf1abb39c8b87d2"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "forest-horse-reins-default",
+      "digest": "98006bfff583284d02e6097ac72768c157217f019c9c05c213d7a84ecd294057"
+    },
+    {
+      "assetId": "forest-recovered-weapons-default",
+      "digest": "a9a6a87360642230acfcfce2cd8b3a6e116cdbc032eec545b764a9cdf8202ba3"
+    },
+    {
+      "assetId": "forest-thin-horse-default",
+      "digest": "f365003955ee84f1aa8ba477a811d66301a29614ff44f7866d2c05ee26708abd"
+    },
+    {
+      "assetId": "linan-forest-path-night",
+      "digest": "033e9a9f6c4dbb5b6f5c5ae029b3a68a372eba6183a9dd9b7bcff4a4d5a4a5ce"
+    },
+    {
+      "assetId": "linan-yamen-hall-day",
+      "digest": "ef0f21efffc429ac305904ee6650706ad1ac1924149baf04ba2dfbffd067cb20"
+    },
+    {
+      "assetId": "linan-yamen-reward-default",
+      "digest": "c42092a453762e36c9171869f62ca7ffd99c8686f2a71055576718c36529a585"
+    },
+    {
+      "assetId": "luo-xiaoxiao-default",
+      "digest": "e6fa23e1ec67f70950296290145e726a00085c39fafa4c5efe70f8106e812c2f"
+    },
+    {
+      "assetId": "shigu-chief-token-default",
+      "digest": "86e0f9652703ca8e176c4ffa743c55221173376680e4d6329d2e8b56cee97277"
+    },
+    {
+      "assetId": "shigu-elders-group-default",
+      "digest": "c694fa087fa1c2713432e9e53b6cf9d966a5be171aba322ec35f6a6b70596526"
+    },
+    {
+      "assetId": "shigu-four-identity-tokens-default",
+      "digest": "e841545120a49920b2622820a43fb05b516f7105197d6be3f021dea753b58db6"
+    },
+    {
+      "assetId": "shigu-four-life-tablets-fragments",
+      "digest": "6cac0a9a3df84f1a9c59ec79d1f6bbae7650715eb80035d463662dc53329a782"
+    },
+    {
+      "assetId": "shigu-hall-night",
+      "digest": "5cd7497af6ef6c3ef53b27978ec57e6d43ffab8325f9a65e95343443e7034f00"
+    },
+    {
+      "assetId": "suantian-mojun-default",
+      "digest": "afb1e316cc3586d8a58179224e33e7792cbd66995c274790c086abfa3341851d"
+    },
+    {
+      "assetId": "tang-elder-default",
+      "digest": "3431f21bd77125644a3f87a8f7b4e6df3b05e7ccf01e6ebecb1500938ee7d6f0"
+    },
+    {
+      "assetId": "tea-cup-default",
+      "digest": "cbc0acc14f47418cb34e4d1ffd8bff712379eb0e8f4880335d1c854cae80dd74"
+    },
+    {
+      "assetId": "tiger-elder-default",
+      "digest": "dbecf4867a0bd8cbb5b11ef5080915dbff19f0a69699ce59472d27f2b2010419"
+    },
+    {
+      "assetId": "tingxuelou-token-default",
+      "digest": "e21b0ea1bdd8324bb7f7b3df97cb977ee743845fcaae294ef613bfe32f0364e8"
+    },
+    {
+      "assetId": "wang-magistrate-default",
+      "digest": "e58ab4484ef334c6a21d45f1082d4e45ed1670b141a0f4c2a88f1d8d3141fd6e"
+    },
+    {
+      "assetId": "wugu-elder-black-robe",
+      "digest": "68f67d31e251c5561c3568e82c093df01332cd42c08adf66f6a8dd96b18e3b0c"
+    },
+    {
+      "assetId": "xia-grass-default",
+      "digest": "4a6b7ab800ba89f096e5437a6074afeefe07145f24b2a9b073b47652e7b83b3e"
+    },
+    {
+      "assetId": "xia-hair-comb-default",
+      "digest": "28dbec9aaf8e7b70648be7afeb0a94e537802935c26b51cb6da43d9adc5125d9"
+    },
+    {
+      "assetId": "xia-human",
+      "digest": "a7e71ce3b7409a44648df1a4ffe55d774daca230b89462d59ebe8bdf291679cd"
+    },
+    {
+      "assetId": "yamen-orange-default",
+      "digest": "de0b1cfb8b25d8791e41d7a287b33cdb685bedaca68abe02383ac4cf0bcdbec8"
+    }
+  ],
+  "production": {
+    "coreRhythm": "按原文对白和动作因果排镜；可同时发生的声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画。",
+    "shotRhythm": "视角依据人物表演及道具交接而变化；关键动作留出可辨时间。",
+    "dialogueRules": "逐句保留原文；曹敬、方闲和知县心声均无口型；夏叶使用四川话。",
+    "interfaceRules": "只绑定实际画内及发声主体，逐镜记录相应场次原文证据。",
+    "costumeRules": "无骨老人使用黑袍造型；夏叶由日常草形切为同一主体的人形。",
+    "sceneAndCamera": "夜间林间小路、蚀骨殿议事厅、次日上午临安县衙正堂。",
+    "soundAndEditing": "叹息、碎桌、阴风、门扉、令牌、茶杯和果皮同期可闻。",
+    "continuityReview": "四块身份令牌与两件兵器分开；四块碎命牌与掌门令不混；拍碎桌后保持碎桌状态；草形浇水后恢复人形；知县把功劳归他人是心声而非客观叙述。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶",
+        "appearance": "架空古风修仙三维动画，少女年龄感，长发铺肩，头顶一缕呆毛，穿黑裙，神情灵动。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "曹敬",
+        "appearance": "架空古风修仙三维动画，青年男性，一身公子打扮，束发，神情灵动；服色与具体外貌可编辑。",
+        "voice": "青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "洛晓晓",
+        "appearance": "架空古风修仙三维动画，少女，玄色衣装，高马尾，身姿利落，面容清秀，细节可编辑。",
+        "voice": "少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。"
+      },
+      {
+        "name": "夏叶_草形本体_日常",
+        "appearance": "夏叶草形本体，纯白无缝背景，居中单视图，一株细小杂草完整入镜，草叶自然舒展，古风修仙三维动画，草叶色彩可编辑，画面只出现小草。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "唐长老",
+        "appearance": "架空古风修仙三维动画，成年男性长老，古风长老衣袍，神情谨慎；服色及年龄细节可编辑。",
+        "voice": "成年男性声音，中低音，沉着清楚，中等音量，中速，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "王知县",
+        "appearance": "架空古风修仙三维动画，成年男性县官，古风官服，神情热络；年龄细节、服色及官帽细节可编辑。",
+        "voice": "成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "无骨老人_黑袍",
+        "appearance": "架空古风修仙三维动画，年长男性，一身黑色古风衣袍，面部显苍老，其他外貌细节可编辑。",
+        "voice": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "碎剑心声",
+      "duration": 17,
+      "summary": "曹敬望着蹲在林间尸身旁的方闲，草形夏叶伏在他肩上。 曹敬望着方闲，心中猜测其身份。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "cao-jing-default",
+        "fang-white",
+        "xia-grass-default",
+        "blood-robed-bladesman-default",
+        "shigu-four-identity-tokens-default",
+        "forest-recovered-weapons-default"
+      ],
+      "sourceSceneIds": [
+        "7-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "分兵同行",
+      "duration": 20,
+      "summary": "方闲手持四块身份令牌，洛晓晓在近旁，两件兵器在地上。 方闲收尸，与洛晓晓、曹敬及瘦马沿路前往城门。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "fang-white",
+        "luo-xiaoxiao-default",
+        "shigu-four-identity-tokens-default",
+        "forest-recovered-weapons-default",
+        "cao-jing-default",
+        "xia-grass-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "suantian-mojun-default",
+        "tiger-elder-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default"
+      ],
+      "sourceSceneIds": [
+        "7-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "隐忍之令",
+      "duration": 26,
+      "summary": "无骨老人坐在桌后，唐长老与几名长老站堂中，四块碎命牌落在脚边。 无骨老人绕桌来到唐长老面前，唐提出异议。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default",
+        "shigu-elders-group-default",
+        "shigu-four-life-tablets-fragments",
+        "shigu-chief-token-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "愤掷掌门令",
+      "duration": 25,
+      "summary": "无骨老人已走到堂中，唐长老在画外近旁，掌门令仍在桌上。 掌门令已被掷地，老人逼近唐长老。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "shigu-chief-token-default",
+        "tang-elder-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "拍碎桌子",
+      "duration": 24,
+      "summary": "无骨老人站在堂中，唐长老在画外近旁。 桌已碎，唐长老低头攥袖，老人胸口起伏。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "责问众人",
+      "duration": 27,
+      "summary": "无骨老人站在碎桌旁，唐长老和后方长老听他说话。 老人退坐椅中，看向堂中众人。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default",
+        "shigu-elders-group-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "拂袖离殿",
+      "duration": 11,
+      "summary": "唐长老低头站在堂中，老人在画外椅中。 老人化阴风出门，掌门令在地，唐长老扶门望空阶。",
+      "assetIds": [
+        "shigu-hall-night",
+        "tang-elder-default",
+        "wugu-elder-black-robe",
+        "shigu-chief-token-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "县衙验令",
+      "duration": 25,
+      "summary": "次日上午正堂，方闲站在堂侧，掌心伏着草形夏叶。 王知县请两人落座，离开案后站定。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "xia-grass-default",
+        "xia-human",
+        "wang-magistrate-default",
+        "shigu-four-identity-tokens-default",
+        "tingxuelou-token-default",
+        "luo-xiaoxiao-default",
+        "cao-jing-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "加钱留人",
+      "duration": 21,
+      "summary": "知县在正堂内向座上几人说明，洛晓晓、曹敬已落座，夏叶在方闲身侧。 洛晓晓拍桌站起答应留下。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "fang-white",
+        "xia-human",
+        "luo-xiaoxiao-default",
+        "cao-jing-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "赏钱与叮嘱",
+      "duration": 21,
+      "summary": "曹敬与洛晓晓在正堂桌旁，洛晓晓正要坐回。 知县交赏钱，方闲取回令牌叫住他。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "wang-magistrate-default",
+        "fang-white",
+        "xia-human",
+        "linan-yamen-reward-default",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "知县心思",
+      "duration": 16,
+      "summary": "王知县转身被叫住，方闲坐在堂侧。 知县起念将功劳归给他人。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "fang-white",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "为何去洛阳",
+      "duration": 19,
+      "summary": "王知县在正堂内将要离开，洛晓晓、夏叶、方闲在近旁。 方闲称要去洛阳开客栈，夏叶已分得橘子。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "luo-xiaoxiao-default",
+        "xia-human",
+        "fang-white",
+        "cao-jing-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "洛阳见闻",
+      "duration": 28,
+      "summary": "方闲坐在堂中，夏叶与曹敬在桌边。 曹敬说物价高，方闲坐直追问。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "xia-human",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "开店难处",
+      "duration": 24,
+      "summary": "曹敬坐在正堂桌边，其他人在画外。 曹敬讲房价与赏钱，方闲手持橘瓣停住。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "剥橘安慰",
+      "duration": 21,
+      "summary": "方闲坐在桌边，手持一瓣橘子。 方闲已接过橘子，伸手停在夏叶头顶上方，发丝尚未压平。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "yamen-orange-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "xia-human"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "教她梳头",
+      "duration": 14,
+      "summary": "方闲的手已伸到夏叶头顶上方，发丝仍翘着。 夏叶点头，方闲吃橘，梳篦手落到桌边。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "xia-human",
+        "xia-hair-comb-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "碎剑心声",
+      "duration": 17,
+      "summary": "曹敬望着蹲在林间尸身旁的方闲，草形夏叶伏在他肩上。 曹敬望着方闲，心中猜测其身份。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "cao-jing-default",
+        "fang-white",
+        "xia-grass-default",
+        "blood-robed-bladesman-default",
+        "shigu-four-identity-tokens-default",
+        "forest-recovered-weapons-default"
+      ],
+      "sourceSceneIds": [
+        "7-01"
+      ],
+      "combat": false,
+      "opening": "曹敬望着蹲在林间尸身旁的方闲，草形夏叶伏在他肩上。",
+      "openingAssetIds": [
+        "linan-forest-path-night",
+        "cao-jing-default",
+        "fang-white",
+        "xia-grass-default",
+        "blood-robed-bladesman-default"
+      ],
+      "scene": "7-01 临安城外林间小路 夜 外",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "曹敬望着方闲，心中猜测其身份。",
+      "dialogueThrough": {
+        "line": 4
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.1,
+          "camera": "路边侧面中景，曹敬在前，方闲蹲在一具尸身旁，肩头草可辨。",
+          "action": "曹敬望着蹲在尸身旁的方闲，目光从袖口移到他肩头伏着的小草；曹敬心声时嘴唇不动。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「用一柄碎剑……难道是听雪楼？」\n音效：林间夜风",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "cao-jing-default",
+            "fang-white",
+            "xia-grass-default",
+            "blood-robed-bladesman-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "肩头的小草正贴着白袍伏着",
+              "offset": 87,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "四具尸身",
+              "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+              "offset": 420,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬（OS）：用一柄碎剑……难道是听雪楼？",
+              "offset": 102,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "路边侧面中景，跟方闲手从尸身衣襟移出并显露四块令牌。",
+          "action": "方闲_白袍造型从一具魔修衣襟收回手，掌握四块身份令牌，看看地上散落的两件兵器，叹口气。",
+          "dialogue": "无台词\n音效：方闲叹气、衣料轻响",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "blood-robed-bladesman-default",
+            "shigu-four-identity-tokens-default",
+            "forest-recovered-weapons-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "方闲叹气、衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "四具尸身",
+              "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+              "offset": 420,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "shigu-four-identity-tokens-default",
+              "usage": "visual",
+              "label": "四块身份令牌",
+              "quote": "掌中握着四块身份令牌",
+              "offset": 144,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "forest-recovered-weapons-default",
+              "usage": "visual",
+              "label": "两件兵器",
+              "quote": "拾起两件兵器，递给洛晓晓",
+              "offset": 291,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.3,
+          "camera": "侧向中近景，手中四块令牌与旁边兵器同框。",
+          "action": "方闲已收回手，掌中握四块身份令牌，望着地上兵器。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「一帮穷鬼。」\n音效：林间夜风",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "shigu-four-identity-tokens-default",
+            "forest-recovered-weapons-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "shigu-four-identity-tokens-default",
+              "usage": "visual",
+              "label": "四块身份令牌",
+              "quote": "掌中握着四块身份令牌",
+              "offset": 144,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "forest-recovered-weapons-default",
+              "usage": "visual",
+              "label": "两件兵器",
+              "quote": "拾起两件兵器，递给洛晓晓",
+              "offset": 291,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：一帮穷鬼。",
+              "offset": 174,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "曹敬近景，固定捕捉眉眼。",
+          "action": "曹敬望着方闲脸，眉毛慢慢抬起，低声念名字。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜低声念道｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「方闲……」\n音效：林间夜风",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬（低声念道）：方闲……",
+              "offset": 213,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 9.1,
+          "camera": "曹敬侧面近景，固定。",
+          "action": "曹敬望向画外，心声时嘴唇不动。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「如果没记错的话，听雪楼下一辈的继承人，当代掌门钟不慎的头号弟子，就叫方闲。」\n音效：林间夜风",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬（OS）：如果没记错的话，听雪楼下一辈的继承人，当代掌门钟不慎的头号弟子，就叫方闲。",
+              "offset": 228,
+              "sceneId": "7-01"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@曹敬望着蹲在林间尸身旁的@方闲_白袍造型，草形@夏叶_草形本体_日常伏在他肩上。\n场景：7-01 临安城外@临安城外林间小路及路旁草地 夜 外\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：17秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–3.1秒）\n景别／机位／运动：路边侧面中景，曹敬在前，方闲蹲在一具尸身旁，肩头草可辨。\n画面与动作：@曹敬望着蹲在尸身旁的@方闲_白袍造型，目光从袖口移到他肩头伏着的@夏叶_草形本体_日常；@曹敬心声时嘴唇不动。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「用一柄碎剑……难道是听雪楼？」\n音效：林间夜风\n\n镜头 02（3.1–5.6秒）\n景别／机位／运动：路边侧面中景，跟方闲手从尸身衣襟移出并显露四块令牌。\n画面与动作：@方闲_白袍造型从一具魔修衣襟收回手，掌握@四名魔修身份令牌，看看地上散落的@分给洛晓晓的两件兵器，叹口气。\n对白／音效：无台词\n音效：@方闲_白袍造型叹气、衣料轻响\n\n镜头 03（5.6–6.9秒）\n景别／机位／运动：侧向中近景，手中四块令牌与旁边兵器同框。\n画面与动作：@方闲_白袍造型已收回手，掌中握@四名魔修身份令牌，望着地上兵器。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「一帮穷鬼。」\n音效：林间夜风\n\n镜头 04（6.9–7.9秒）\n景别／机位／运动：曹敬近景，固定捕捉眉眼。\n画面与动作：@曹敬望着@方闲_白袍造型脸，眉毛慢慢抬起，低声念名字。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜低声念道｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「方闲……」\n音效：林间夜风\n\n镜头 05（7.9–17秒）\n景别／机位／运动：曹敬侧面近景，固定。\n画面与动作：@曹敬望向画外，心声时嘴唇不动。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「如果没记错的话，听雪楼下一辈的继承人，当代掌门钟不慎的头号弟子，就叫方闲。」\n音效：林间夜风\n\n→衔接：@曹敬望着@方闲_白袍造型，心中猜测其身份。"
+    },
+    {
+      "id": "part2",
+      "title": "分兵同行",
+      "duration": 20,
+      "summary": "方闲手持四块身份令牌，洛晓晓在近旁，两件兵器在地上。 方闲收尸，与洛晓晓、曹敬及瘦马沿路前往城门。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "fang-white",
+        "luo-xiaoxiao-default",
+        "shigu-four-identity-tokens-default",
+        "forest-recovered-weapons-default",
+        "cao-jing-default",
+        "xia-grass-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "suantian-mojun-default",
+        "tiger-elder-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default"
+      ],
+      "sourceSceneIds": [
+        "7-01"
+      ],
+      "combat": false,
+      "opening": "方闲手持四块身份令牌，洛晓晓在近旁，两件兵器在地上。",
+      "openingAssetIds": [
+        "linan-forest-path-night",
+        "fang-white",
+        "luo-xiaoxiao-default",
+        "shigu-four-identity-tokens-default",
+        "forest-recovered-weapons-default"
+      ],
+      "scene": "7-01 临安城外林间小路 夜 外",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "方闲收尸，与洛晓晓、曹敬及瘦马沿路前往城门。",
+      "dialogueThrough": {
+        "line": 7
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "路边双人中景，先拍令牌入袖，再跟两件兵器递至洛晓晓面前。",
+          "action": "方闲_白袍造型把四块身份令牌收入袖中，拾起两件兵器，递向洛晓晓。",
+          "dialogue": "无台词\n音效：兵器轻响、衣袖声",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "luo-xiaoxiao-default",
+            "shigu-four-identity-tokens-default",
+            "forest-recovered-weapons-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "兵器轻响、衣袖声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓接过兵器，抬头看他",
+              "offset": 329,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "shigu-four-identity-tokens-default",
+              "usage": "visual",
+              "label": "四块身份令牌",
+              "quote": "掌中握着四块身份令牌",
+              "offset": 144,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "forest-recovered-weapons-default",
+              "usage": "visual",
+              "label": "两件兵器",
+              "quote": "拾起两件兵器，递给洛晓晓",
+              "offset": 291,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.6,
+          "camera": "双人中景，兵器在两人手间清楚可见。",
+          "action": "方闲已经收起四块令牌，将两件兵器递向洛晓晓。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这是你们的。见者有份。」\n音效：林间夜风",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "luo-xiaoxiao-default",
+            "forest-recovered-weapons-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓接过兵器，抬头看他",
+              "offset": 329,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "forest-recovered-weapons-default",
+              "usage": "visual",
+              "label": "两件兵器",
+              "quote": "拾起两件兵器，递给洛晓晓",
+              "offset": 291,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这是你们的。见者有份。",
+              "offset": 306,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "同侧双人中景，跟随兵器交接，曹敬拱手在一侧。",
+          "action": "洛晓晓接过两件兵器并抬头，曹敬跟着拱手，视线仍看向方闲。",
+          "dialogue": "无台词\n音效：兵器接手、衣料轻响",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "cao-jing-default",
+            "forest-recovered-weapons-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "兵器接手、衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓接过兵器，抬头看他",
+              "offset": 329,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "forest-recovered-weapons-default",
+              "usage": "visual",
+              "label": "两件兵器",
+              "quote": "拾起两件兵器，递给洛晓晓",
+              "offset": 291,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.5,
+          "camera": "同侧双人中景，兵器与曹敬拱手同框。",
+          "action": "洛晓晓已接过两件兵器抬头，曹敬跟着拱手望向画外方闲。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜低声｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「陆地神仙啊……」\n音效：林间夜风",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "cao-jing-default",
+            "forest-recovered-weapons-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓接过兵器，抬头看他",
+              "offset": 329,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "forest-recovered-weapons-default",
+              "usage": "visual",
+              "label": "两件兵器",
+              "quote": "拾起两件兵器，递给洛晓晓",
+              "offset": 291,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬（低声）：陆地神仙啊……",
+              "offset": 367,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6.5,
+          "camera": "曹敬面部近景，平视固定。",
+          "action": "曹敬看向画外方闲，心声时嘴唇不动。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「更像是听雪楼里的某一位老前辈，用方闲的身份下山游历。」\n音效：林间夜风",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬（OS）：更像是听雪楼里的某一位老前辈，用方闲的身份下山游历。",
+              "offset": 383,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "林间全景，先见四具尸身及收袖，再落至肩头草。",
+          "action": "方闲_白袍造型袖口一拂收起四具尸身，肩头草动了动，他侧脸并放低手臂。",
+          "dialogue": "无台词\n音效：衣袖轻响、夜风",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "xia-grass-default",
+            "blood-robed-bladesman-default",
+            "blue-robed-man-006-default",
+            "suantian-mojun-default",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖轻响、夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "肩头的小草正贴着白袍伏着",
+              "offset": 87,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "四具尸身",
+              "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+              "offset": 420,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "四具尸身",
+              "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+              "offset": 420,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "四具尸身",
+              "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+              "offset": 420,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "四具尸身",
+              "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+              "offset": 420,
+              "sceneId": "7-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2.9,
+          "camera": "道路侧后全景，曹敬手中缰绳与马头可辨，三人与马由近向远同行。",
+          "action": "洛晓晓收好两件兵器，曹敬手持缰绳牵瘦马，二人跟在方闲_白袍造型身旁继续朝城门走。",
+          "dialogue": "无台词\n音效：马蹄、步声与夜风",
+          "sceneId": "7-01",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "cao-jing-default",
+            "forest-thin-horse-default",
+            "fang-white",
+            "xia-grass-default",
+            "forest-recovered-weapons-default",
+            "forest-horse-reins-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "马蹄、步声与夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 10,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓接过兵器，抬头看他",
+              "offset": 329,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "forest-thin-horse-default",
+              "usage": "visual",
+              "label": "瘦马",
+              "quote": "曹敬牵起瘦马",
+              "offset": 478,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+              "offset": 57,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "肩头的小草正贴着白袍伏着",
+              "offset": 87,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "forest-recovered-weapons-default",
+              "usage": "visual",
+              "label": "两件兵器",
+              "quote": "拾起两件兵器，递给洛晓晓",
+              "offset": 291,
+              "sceneId": "7-01"
+            },
+            {
+              "assetId": "forest-horse-reins-default",
+              "usage": "visual",
+              "label": "牵马缰绳（承接第6集推定）",
+              "quote": "曹敬牵起瘦马",
+              "offset": 478,
+              "sceneId": "7-01"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@方闲_白袍造型手持@四名魔修身份令牌，@洛晓晓在近旁，@分给洛晓晓的两件兵器在地上。\n场景：7-01 临安城外@临安城外林间小路及路旁草地 夜 外\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：20秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–3秒）\n景别／机位／运动：路边双人中景，先拍令牌入袖，再跟两件兵器递至洛晓晓面前。\n画面与动作：@方闲_白袍造型把@四名魔修身份令牌收入袖中，拾起@分给洛晓晓的两件兵器，递向@洛晓晓。\n对白／音效：无台词\n音效：兵器轻响、衣袖声\n\n镜头 02（3–5.6秒）\n景别／机位／运动：双人中景，兵器在两人手间清楚可见。\n画面与动作：@方闲_白袍造型已经收起四块令牌，将@分给洛晓晓的两件兵器递向@洛晓晓。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这是你们的。见者有份。」\n音效：林间夜风\n\n镜头 03（5.6–7.1秒）\n景别／机位／运动：同侧双人中景，跟随兵器交接，曹敬拱手在一侧。\n画面与动作：@洛晓晓接过@分给洛晓晓的两件兵器并抬头，@曹敬跟着拱手，视线仍看向@方闲_白袍造型。\n对白／音效：无台词\n音效：兵器接手、衣料轻响\n\n镜头 04（7.1–8.6秒）\n景别／机位／运动：同侧双人中景，兵器与曹敬拱手同框。\n画面与动作：@洛晓晓已接过@分给洛晓晓的两件兵器抬头，@曹敬跟着拱手望向画外@方闲_白袍造型。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜低声｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「陆地神仙啊……」\n音效：林间夜风\n\n镜头 05（8.6–15.1秒）\n景别／机位／运动：曹敬面部近景，平视固定。\n画面与动作：@曹敬看向画外@方闲_白袍造型，心声时嘴唇不动。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「更像是听雪楼里的某一位老前辈，用方闲的身份下山游历。」\n音效：林间夜风\n\n镜头 06（15.1–17.1秒）\n景别／机位／运动：林间全景，先见四具尸身及收袖，再落至肩头草。\n画面与动作：@方闲_白袍造型袖口一拂收起四具尸身，肩头草动了动，他侧脸并放低手臂。\n对白／音效：无台词\n音效：衣袖轻响、夜风\n\n镜头 07（17.1–20秒）\n景别／机位／运动：道路侧后全景，曹敬手中缰绳与马头可辨，三人与马由近向远同行。\n画面与动作：@洛晓晓收好@分给洛晓晓的两件兵器，@曹敬手持@瘦马缰绳牵@路边瘦马，二人跟在@方闲_白袍造型身旁继续朝城门走。\n对白／音效：无台词\n音效：马蹄、步声与夜风\n\n→衔接：@方闲_白袍造型收尸，与@洛晓晓、@曹敬及@路边瘦马沿路前往城门。"
+    },
+    {
+      "id": "part3",
+      "title": "隐忍之令",
+      "duration": 26,
+      "summary": "无骨老人坐在桌后，唐长老与几名长老站堂中，四块碎命牌落在脚边。 无骨老人绕桌来到唐长老面前，唐提出异议。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default",
+        "shigu-elders-group-default",
+        "shigu-four-life-tablets-fragments",
+        "shigu-chief-token-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false,
+      "opening": "无骨老人坐在桌后，唐长老与几名长老站堂中，四块碎命牌落在脚边。",
+      "openingAssetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default",
+        "shigu-elders-group-default",
+        "shigu-four-life-tablets-fragments"
+      ],
+      "scene": "7-02 北域蚀骨殿议事厅 夜 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "无骨老人绕桌来到唐长老面前，唐提出异议。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.8,
+          "camera": "议事厅桌侧中景，老人、唐长老及身后长老群像同框，碎命牌在前景。",
+          "action": "无骨老人坐在桌后，唐长老站堂中，身后几名长老垂手而立；地面散着四块新碎命牌。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜声音平缓｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「其实也没什么大不了的。」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default",
+            "shigu-elders-group-default",
+            "shigu-four-life-tablets-fragments"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-elders-group-default",
+              "usage": "visual",
+              "label": "几名长老",
+              "quote": "身后几名长老垂手而立",
+              "offset": 578,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-four-life-tablets-fragments",
+              "usage": "visual",
+              "label": "四块命牌",
+              "quote": "四块新碎的命牌散在脚边",
+              "offset": 558,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（声音平缓）：其实也没什么大不了的。",
+              "offset": 591,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "桌侧中景，镜头先落在碎牌，再跟随颤抖的手取令牌按桌。",
+          "action": "无骨老人将四块新碎命牌拢到一旁，颤手抓住胸前的掌门令，取下按在桌上；唐长老抬头。",
+          "dialogue": "无台词\n音效：碎牌摩擦、令牌落桌声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "shigu-four-life-tablets-fragments",
+            "shigu-chief-token-default",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "碎牌摩擦、令牌落桌声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-four-life-tablets-fragments",
+              "usage": "visual",
+              "label": "四块命牌",
+              "quote": "四块新碎的命牌散在脚边",
+              "offset": 558,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-chief-token-default",
+              "usage": "visual",
+              "label": "掌门令",
+              "quote": "抖着抓住胸前的掌门令",
+              "offset": 633,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.4,
+          "camera": "桌后老人中近景，桌面掌门令与抬头同框。",
+          "action": "无骨老人已将掌门令按在桌上，猛地抬头。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜猛地抬头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这是命令！放弃仇恨，暂时隐忍是个命令！」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "shigu-chief-token-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-chief-token-default",
+              "usage": "visual",
+              "label": "掌门令",
+              "quote": "抖着抓住胸前的掌门令",
+              "offset": 633,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（猛地抬头）：这是命令！放弃仇恨，暂时隐忍是个命令！",
+              "offset": 669,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "桌侧双人中景，桌面接触与唐长老反应同框。",
+          "action": "无骨老人手掌重重拍桌，唐长老肩膀一僵。",
+          "dialogue": "无台词\n音效：掌拍桌面闷响",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "掌拍桌面闷响"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4.1,
+          "camera": "议事厅中景，老人、唐长老和后方长老群像的朝向清楚。",
+          "action": "无骨老人盯着堂中众人，唐长老肩膀仍紧。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜盯着堂中众人｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「你们这是抗命！是在无视我这个掌门！」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default",
+            "shigu-elders-group-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-elders-group-default",
+              "usage": "visual",
+              "label": "几名长老",
+              "quote": "身后几名长老垂手而立",
+              "offset": 578,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（盯着堂中众人）：你们这是抗命！是在无视我这个掌门！",
+              "offset": 724,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.5,
+          "camera": "议事厅中景，侧向跟随老人绕桌走近唐长老。",
+          "action": "无骨老人站起身，绕过桌子，走到唐长老面前。",
+          "dialogue": "无台词\n音效：起身、绕桌脚步声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "起身、绕桌脚步声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 6.0,
+          "camera": "堂中双人中景，平视固定。",
+          "action": "无骨老人已绕过桌子站到唐长老面前。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「所有人都在欺骗我，甚至算天魔君也是！废物！饭桶！叛徒！」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：所有人都在欺骗我，甚至算天魔君也是！废物！饭桶！叛徒！",
+              "offset": 781,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2.7,
+          "camera": "同侧双人中近景，镜头轻推唐长老。",
+          "action": "唐长老皱眉看向无骨老人。",
+          "dialogue": "唐长老【成年男性声音，中低音，沉着清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜皱眉｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「掌门，这有些过分。」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "tang-elder-default",
+            "wugu-elder-black-robe"
+          ],
+          "speakerAssetIds": [
+            "tang-elder-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "speaker",
+              "label": "唐长老",
+              "quote": "唐长老（皱眉）：掌门，这有些过分。",
+              "offset": 815,
+              "sceneId": "7-02"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@无骨老人_黑袍坐在桌后，@唐长老与@蚀骨殿几名长老站堂中，四块碎命牌落在脚边。\n场景：7-02 北域@北域蚀骨殿议事厅-夜 夜 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：26秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–2.8秒）\n景别／机位／运动：议事厅桌侧中景，老人、唐长老及身后长老群像同框，碎命牌在前景。\n画面与动作：@无骨老人_黑袍坐在桌后，@唐长老站堂中，身后@蚀骨殿几名长老垂手而立；地面散着@四块新碎命牌。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜声音平缓｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「其实也没什么大不了的。」\n音效：殿内环境声\n\n镜头 02（2.8–5.3秒）\n景别／机位／运动：桌侧中景，镜头先落在碎牌，再跟随颤抖的手取令牌按桌。\n画面与动作：@无骨老人_黑袍将@四块新碎命牌拢到一旁，颤手抓住胸前的@蚀骨殿掌门令，取下按在桌上；@唐长老抬头。\n对白／音效：无台词\n音效：碎牌摩擦、令牌落桌声\n\n镜头 03（5.3–9.7秒）\n景别／机位／运动：桌后老人中近景，桌面掌门令与抬头同框。\n画面与动作：@无骨老人_黑袍已将@蚀骨殿掌门令按在桌上，猛地抬头。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜猛地抬头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这是命令！放弃仇恨，暂时隐忍是个命令！」\n音效：殿内环境声\n\n镜头 04（9.7–10.7秒）\n景别／机位／运动：桌侧双人中景，桌面接触与唐长老反应同框。\n画面与动作：@无骨老人_黑袍手掌重重拍桌，@唐长老肩膀一僵。\n对白／音效：无台词\n音效：掌拍桌面闷响\n\n镜头 05（10.7–14.8秒）\n景别／机位／运动：议事厅中景，老人、唐长老和后方长老群像的朝向清楚。\n画面与动作：@无骨老人_黑袍盯着堂中众人，@唐长老肩膀仍紧。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜盯着堂中众人｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「你们这是抗命！是在无视我这个掌门！」\n音效：殿内环境声\n\n镜头 06（14.8–17.3秒）\n景别／机位／运动：议事厅中景，侧向跟随老人绕桌走近唐长老。\n画面与动作：@无骨老人_黑袍站起身，绕过桌子，走到@唐长老面前。\n对白／音效：无台词\n音效：起身、绕桌脚步声\n\n镜头 07（17.3–23.3秒）\n景别／机位／运动：堂中双人中景，平视固定。\n画面与动作：@无骨老人_黑袍已绕过桌子站到@唐长老面前。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「所有人都在欺骗我，甚至算天魔君也是！废物！饭桶！叛徒！」\n音效：殿内环境声\n\n镜头 08（23.3–26秒）\n景别／机位／运动：同侧双人中近景，镜头轻推唐长老。\n画面与动作：@唐长老皱眉看向@无骨老人_黑袍。\n对白／音效：@唐长老【成年男性声音，中低音，沉着清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜皱眉｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「掌门，这有些过分。」\n音效：殿内环境声\n\n→衔接：@无骨老人_黑袍绕桌来到@唐长老面前，唐提出异议。"
+    },
+    {
+      "id": "part4",
+      "title": "愤掷掌门令",
+      "duration": 25,
+      "summary": "无骨老人已走到堂中，唐长老在画外近旁，掌门令仍在桌上。 掌门令已被掷地，老人逼近唐长老。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "shigu-chief-token-default",
+        "tang-elder-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false,
+      "opening": "无骨老人已走到堂中，唐长老在画外近旁，掌门令仍在桌上。",
+      "openingAssetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "shigu-chief-token-default"
+      ],
+      "scene": "7-02 北域蚀骨殿议事厅 夜 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "掌门令已被掷地，老人逼近唐长老。",
+      "dialogueThrough": {
+        "line": 14
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "老人中景跟转身取令，再向下摇到令牌落地。",
+          "action": "无骨老人转身抓起桌上的掌门令，掼在地上。",
+          "dialogue": "无台词\n音效：令牌落地声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "shigu-chief-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "令牌落地声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-chief-token-default",
+              "usage": "visual",
+              "label": "掌门令",
+              "quote": "抖着抓住胸前的掌门令",
+              "offset": 633,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 11.5,
+          "camera": "双人中景，地面掌门令在画面边缘，老人居前。",
+          "action": "无骨老人掼下掌门令后，面向唐长老训斥。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「算天魔君是蚀骨殿之耻！我曾经差点以为他有脑子！你以为我不知道？他去截杀洛晓晓就是贪那两口精血！」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default",
+            "shigu-chief-token-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-chief-token-default",
+              "usage": "visual",
+              "label": "掌门令",
+              "quote": "抖着抓住胸前的掌门令",
+              "offset": 633,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：算天魔君是蚀骨殿之耻！我曾经差点以为他有脑子！你以为我不知道？他去截杀洛晓晓就是贪那两口精血！",
+              "offset": 858,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "堂中双人中景，跟老人一步逼近。",
+          "action": "唐长老垂下眼睛，无骨老人向前逼近一步。",
+          "dialogue": "无台词\n音效：脚步与衣料轻响",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "tang-elder-default",
+            "wugu-elder-black-robe"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步与衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 10.5,
+          "camera": "堂中双人中近景，平视固定。",
+          "action": "唐长老垂着眼，无骨老人站在他近前。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「一次一次的，多少遍了？明知道正道天骄不好惹，还要赶着上去送，他有他妈的脑子！只会扯我后腿！」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：一次一次的，多少遍了？明知道正道天骄不好惹，还要赶着上去送，他有他妈的脑子！只会扯我后腿！",
+              "offset": 936,
+              "sceneId": "7-02"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@无骨老人_黑袍已走到堂中，@唐长老在画外近旁，@蚀骨殿掌门令仍在桌上。\n场景：7-02 北域@北域蚀骨殿议事厅-夜 夜 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：25秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–2秒）\n景别／机位／运动：老人中景跟转身取令，再向下摇到令牌落地。\n画面与动作：@无骨老人_黑袍转身抓起桌上的@蚀骨殿掌门令，掼在地上。\n对白／音效：无台词\n音效：令牌落地声\n\n镜头 02（2–13.5秒）\n景别／机位／运动：双人中景，地面掌门令在画面边缘，老人居前。\n画面与动作：@无骨老人_黑袍掼下@蚀骨殿掌门令后，面向@唐长老训斥。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「算天魔君是蚀骨殿之耻！我曾经差点以为他有脑子！你以为我不知道？他去截杀洛晓晓就是贪那两口精血！」\n音效：殿内环境声\n\n镜头 03（13.5–14.5秒）\n景别／机位／运动：堂中双人中景，跟老人一步逼近。\n画面与动作：@唐长老垂下眼睛，@无骨老人_黑袍向前逼近一步。\n对白／音效：无台词\n音效：脚步与衣料轻响\n\n镜头 04（14.5–25秒）\n景别／机位／运动：堂中双人中近景，平视固定。\n画面与动作：@唐长老垂着眼，@无骨老人_黑袍站在他近前。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「一次一次的，多少遍了？明知道正道天骄不好惹，还要赶着上去送，他有他妈的脑子！只会扯我后腿！」\n音效：殿内环境声\n\n→衔接：掌门令已被掷地，老人逼近@唐长老。"
+    },
+    {
+      "id": "part5",
+      "title": "拍碎桌子",
+      "duration": 24,
+      "summary": "无骨老人站在堂中，唐长老在画外近旁。 桌已碎，唐长老低头攥袖，老人胸口起伏。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false,
+      "opening": "无骨老人站在堂中，唐长老在画外近旁。",
+      "openingAssetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe"
+      ],
+      "scene": "7-02 北域蚀骨殿议事厅 夜 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "桌已碎，唐长老低头攥袖，老人胸口起伏。",
+      "dialogueThrough": {
+        "line": 17
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5.5,
+          "camera": "老人近景，固定捕捉咬牙。",
+          "action": "无骨老人咬牙望向堂中。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜咬着牙｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我就该狠心把所有叛徒都处死！就像无妄山那样！」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（咬着牙）：我就该狠心把所有叛徒都处死！就像无妄山那样！",
+              "offset": 988,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "议事厅侧面中景，先见唐退步再跟老人转身拍碎桌面。",
+          "action": "唐长老退开半步；无骨老人转身一掌拍碎身后的桌子。",
+          "dialogue": "无台词\n音效：拍桌碎裂、木屑落地声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "拍桌碎裂、木屑落地声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 10.5,
+          "camera": "议事厅中景，老人、唐长老及破碎桌面空间关系清楚。",
+          "action": "碎桌与木屑散在老人身后，唐长老退开半步。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「你们能被委以重任，不过是我看你们有点本事，结果一个个为了所谓的面子就赶着上去送人头！」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：你们能被委以重任，不过是我看你们有点本事，结果一个个为了所谓的面子就赶着上去送人头！",
+              "offset": 1052,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "唐长老侧中景，由脚边碎屑抬至他低头攥袖。",
+          "action": "木屑落在唐长老脚边，唐低头，双手攥在袖中。",
+          "dialogue": "无台词\n音效：木屑落地声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "木屑落地声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5.0,
+          "camera": "双人中近景，固定兼顾老人呼吸及唐长老低头。",
+          "action": "唐长老低头双手攥在袖中，无骨老人胸口起伏，声音降低。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜胸口起伏，声音低下来｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「我没有师门，但我白手起家建立了蚀骨殿。」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（胸口起伏，声音低下来）：我没有师门，但我白手起家建立了蚀骨殿。",
+              "offset": 1127,
+              "sceneId": "7-02"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@无骨老人_黑袍站在堂中，@唐长老在画外近旁。\n场景：7-02 北域@北域蚀骨殿议事厅-夜 夜 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：24秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–5.5秒）\n景别／机位／运动：老人近景，固定捕捉咬牙。\n画面与动作：@无骨老人_黑袍咬牙望向堂中。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜咬着牙｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我就该狠心把所有叛徒都处死！就像无妄山那样！」\n音效：殿内环境声\n\n镜头 02（5.5–7.5秒）\n景别／机位／运动：议事厅侧面中景，先见唐退步再跟老人转身拍碎桌面。\n画面与动作：@唐长老退开半步；@无骨老人_黑袍转身一掌拍碎身后的桌子。\n对白／音效：无台词\n音效：拍桌碎裂、木屑落地声\n\n镜头 03（7.5–18秒）\n景别／机位／运动：议事厅中景，老人、唐长老及破碎桌面空间关系清楚。\n画面与动作：碎桌与木屑散在老人身后，@唐长老退开半步。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「你们能被委以重任，不过是我看你们有点本事，结果一个个为了所谓的面子就赶着上去送人头！」\n音效：殿内环境声\n\n镜头 04（18–19秒）\n景别／机位／运动：唐长老侧中景，由脚边碎屑抬至他低头攥袖。\n画面与动作：木屑落在@唐长老脚边，唐低头，双手攥在袖中。\n对白／音效：无台词\n音效：木屑落地声\n\n镜头 05（19–24秒）\n景别／机位／运动：双人中近景，固定兼顾老人呼吸及唐长老低头。\n画面与动作：@唐长老低头双手攥在袖中，@无骨老人_黑袍胸口起伏，声音降低。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜胸口起伏，声音低下来｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「我没有师门，但我白手起家建立了蚀骨殿。」\n音效：殿内环境声\n\n→衔接：桌已碎，@唐长老低头攥袖，老人胸口起伏。"
+    },
+    {
+      "id": "part6",
+      "title": "责问众人",
+      "duration": 27,
+      "summary": "无骨老人站在碎桌旁，唐长老和后方长老听他说话。 老人退坐椅中，看向堂中众人。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default",
+        "shigu-elders-group-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false,
+      "opening": "无骨老人站在碎桌旁，唐长老和后方长老听他说话。",
+      "openingAssetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default",
+        "shigu-elders-group-default"
+      ],
+      "scene": "7-02 北域蚀骨殿议事厅 夜 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "老人退坐椅中，看向堂中众人。",
+      "dialogueThrough": {
+        "line": 20
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 13.1,
+          "camera": "厅内中景，老人前景，唐长老与后方长老可见。",
+          "action": "无骨老人面向堂中长老继续发问。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「而你们呢？心安理得地享受着宗门的一切！我的要求很高么？服从命令，小心谨慎。结果我的苦心劝诫全被你们当成耳旁风。」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default",
+            "shigu-elders-group-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-elders-group-default",
+              "usage": "visual",
+              "label": "几名长老",
+              "quote": "身后几名长老垂手而立",
+              "offset": 578,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：而你们呢？心安理得地享受着宗门的一切！我的要求很高么？服从命令，小心谨慎。结果我的苦心劝诫全被你们当成耳旁风。",
+              "offset": 1165,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "双人中景跟老人退坐，保留唐长老抬眼再垂目。",
+          "action": "无骨老人退回椅前坐下；唐长老抬脸，又在他的注视下垂回目光。",
+          "dialogue": "无台词\n音效：脚步、椅子轻响",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、椅子轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8.9,
+          "camera": "桌旁双人中景，椅前老人坐姿、唐长老站姿同框。",
+          "action": "无骨老人已经退到椅前坐下，唐长老在他注视下垂目。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「自己想死没人拦你，但你们向正道天骄动手前，能不能想想蚀骨殿的同僚和弟子？！」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：自己想死没人拦你，但你们向正道天骄动手前，能不能想想蚀骨殿的同僚和弟子？！",
+              "offset": 1258,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.0,
+          "camera": "老人及前方长老中景，随老人目光轻摇。",
+          "action": "无骨老人看向堂中众人。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜看着堂中众人｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这个掌门让我怎么当？」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "shigu-elders-group-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-elders-group-default",
+              "usage": "visual",
+              "label": "几名长老",
+              "quote": "身后几名长老垂手而立",
+              "offset": 578,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（看着堂中众人）：这个掌门让我怎么当？",
+              "offset": 1302,
+              "sceneId": "7-02"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@无骨老人_黑袍站在碎桌旁，@唐长老和后方长老听他说话。\n场景：7-02 北域@北域蚀骨殿议事厅-夜 夜 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：27秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–13.1秒）\n景别／机位／运动：厅内中景，老人前景，唐长老与后方长老可见。\n画面与动作：@无骨老人_黑袍面向堂中长老继续发问。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「而你们呢？心安理得地享受着宗门的一切！我的要求很高么？服从命令，小心谨慎。结果我的苦心劝诫全被你们当成耳旁风。」\n音效：殿内环境声\n\n镜头 02（13.1–15.1秒）\n景别／机位／运动：双人中景跟老人退坐，保留唐长老抬眼再垂目。\n画面与动作：@无骨老人_黑袍退回椅前坐下；@唐长老抬脸，又在他的注视下垂回目光。\n对白／音效：无台词\n音效：脚步、椅子轻响\n\n镜头 03（15.1–24秒）\n景别／机位／运动：桌旁双人中景，椅前老人坐姿、唐长老站姿同框。\n画面与动作：@无骨老人_黑袍已经退到椅前坐下，@唐长老在他注视下垂目。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「自己想死没人拦你，但你们向正道天骄动手前，能不能想想蚀骨殿的同僚和弟子？！」\n音效：殿内环境声\n\n镜头 04（24–27秒）\n景别／机位／运动：老人及前方长老中景，随老人目光轻摇。\n画面与动作：@无骨老人_黑袍看向堂中众人。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜看着堂中众人｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这个掌门让我怎么当？」\n音效：殿内环境声\n\n→衔接：老人退坐椅中，看向堂中众人。"
+    },
+    {
+      "id": "part7",
+      "title": "拂袖离殿",
+      "duration": 11,
+      "summary": "唐长老低头站在堂中，老人在画外椅中。 老人化阴风出门，掌门令在地，唐长老扶门望空阶。",
+      "assetIds": [
+        "shigu-hall-night",
+        "tang-elder-default",
+        "wugu-elder-black-robe",
+        "shigu-chief-token-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false,
+      "opening": "唐长老低头站在堂中，老人在画外椅中。",
+      "openingAssetIds": [
+        "shigu-hall-night",
+        "tang-elder-default"
+      ],
+      "scene": "7-02 北域蚀骨殿议事厅 夜 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "老人化阴风出门，掌门令在地，唐长老扶门望空阶。",
+      "dialogueThrough": {
+        "line": 22
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "唐长老手及面部中近景，固定。",
+          "action": "唐长老攥紧的手慢慢松开，低头站着。",
+          "dialogue": "无台词\n音效：衣袖轻响",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "双人中景，固定。",
+          "action": "唐长老松开手低头站着，无骨老人坐在椅中。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「结束了。」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：结束了。",
+              "offset": 1351,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "双人中景，唐刚抬手时随老人起身上移。",
+          "action": "唐长老肩膀松下来，刚抬手行礼，无骨老人便站起身。",
+          "dialogue": "无台词\n音效：衣袖、起身轻响",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "tang-elder-default",
+            "wugu-elder-black-robe"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖、起身轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.0,
+          "camera": "厅门方向双人中景，跟随老人甩袖。",
+          "action": "无骨老人已站起，猛地甩袖。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜猛地一甩袖｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「老子他妈不干了！」\n音效：殿内环境声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（猛地一甩袖）：老子他妈不干了！",
+              "offset": 1391,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.5,
+          "camera": "议事厅中景跟阴风穿门，再落到唐长老停在半空的手。",
+          "action": "无骨老人黑袍卷起化作阴风穿过堂门远去；唐长老伸手停在半空，转头望门外。",
+          "dialogue": "无台词\n音效：阴风、衣袍和门声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-black-robe",
+            "tang-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "阴风、衣袍和门声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+              "offset": 1229,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3.0,
+          "camera": "门侧中景，先收地面令牌，再跟唐长老走至门边望阶。",
+          "action": "门扉被风撞开，地上的掌门令翻了一面；唐长老走到门边扶住门框，望空下来的长阶。",
+          "dialogue": "无台词\n音效：门扉撞击、令牌翻动声",
+          "sceneId": "7-02",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "tang-elder-default",
+            "shigu-chief-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "门扉撞击、令牌翻动声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 516,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "tang-elder-default",
+              "usage": "visual",
+              "label": "唐长老",
+              "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+              "offset": 1103,
+              "sceneId": "7-02"
+            },
+            {
+              "assetId": "shigu-chief-token-default",
+              "usage": "visual",
+              "label": "掌门令",
+              "quote": "抖着抓住胸前的掌门令",
+              "offset": 633,
+              "sceneId": "7-02"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@唐长老低头站在堂中，老人在画外椅中。\n场景：7-02 北域@北域蚀骨殿议事厅-夜 夜 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：11秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–1秒）\n景别／机位／运动：唐长老手及面部中近景，固定。\n画面与动作：@唐长老攥紧的手慢慢松开，低头站着。\n对白／音效：无台词\n音效：衣袖轻响\n\n镜头 02（1–2秒）\n景别／机位／运动：双人中景，固定。\n画面与动作：@唐长老松开手低头站着，@无骨老人_黑袍坐在椅中。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「结束了。」\n音效：殿内环境声\n\n镜头 03（2–3.5秒）\n景别／机位／运动：双人中景，唐刚抬手时随老人起身上移。\n画面与动作：@唐长老肩膀松下来，刚抬手行礼，@无骨老人_黑袍便站起身。\n对白／音效：无台词\n音效：衣袖、起身轻响\n\n镜头 04（3.5–5.5秒）\n景别／机位／运动：厅门方向双人中景，跟随老人甩袖。\n画面与动作：@无骨老人_黑袍已站起，猛地甩袖。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜猛地一甩袖｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「老子他妈不干了！」\n音效：殿内环境声\n\n镜头 05（5.5–8秒）\n景别／机位／运动：议事厅中景跟阴风穿门，再落到唐长老停在半空的手。\n画面与动作：@无骨老人_黑袍黑袍卷起化作阴风穿过堂门远去；@唐长老伸手停在半空，转头望门外。\n对白／音效：无台词\n音效：阴风、衣袍和门声\n\n镜头 06（8–11秒）\n景别／机位／运动：门侧中景，先收地面令牌，再跟唐长老走至门边望阶。\n画面与动作：门扉被风撞开，地上的@蚀骨殿掌门令翻了一面；@唐长老走到门边扶住门框，望空下来的长阶。\n对白／音效：无台词\n音效：门扉撞击、令牌翻动声\n\n→衔接：老人化阴风出门，@蚀骨殿掌门令在地，@唐长老扶门望空阶。"
+    },
+    {
+      "id": "part8",
+      "title": "县衙验令",
+      "duration": 25,
+      "summary": "次日上午正堂，方闲站在堂侧，掌心伏着草形夏叶。 王知县请两人落座，离开案后站定。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "xia-grass-default",
+        "xia-human",
+        "wang-magistrate-default",
+        "shigu-four-identity-tokens-default",
+        "tingxuelou-token-default",
+        "luo-xiaoxiao-default",
+        "cao-jing-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false,
+      "opening": "次日上午正堂，方闲站在堂侧，掌心伏着草形夏叶。",
+      "openingAssetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "xia-grass-default"
+      ],
+      "scene": "7-03 临安县衙正堂 次日上午 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "王知县请两人落座，离开案后站定。",
+      "dialogueThrough": {
+        "line": 27
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "正堂侧中景，先见掌中草及清水，再随光落到身旁的人形；不出现两个夏叶。",
+          "action": "方闲_白袍造型站在堂侧，向掌中草叶浇少许清水；@夏叶_草形本体_日常 泛起微光，光落身侧，变为同一主体的 @夏叶 人形，人形抬手抹额前水珠。",
+          "dialogue": "无台词\n音效：水滴、微光轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "xia-grass-default",
+            "xia-human"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "水滴、微光轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "小草泛起微光，光影落到他身旁",
+              "offset": 1594,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "知县案侧中近景，跟手中令牌再至抬眼。",
+          "action": "王知县坐案后，捧着四块身份令牌逐一核看，抬头望前。",
+          "dialogue": "无台词\n音效：令牌轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default",
+            "shigu-four-identity-tokens-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "令牌轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "shigu-four-identity-tokens-default",
+              "usage": "visual",
+              "label": "四块身份令牌",
+              "quote": "王知县坐在案后，捧着四块身份令牌",
+              "offset": 1647,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.8,
+          "camera": "正堂案侧中近景，四块令牌与抬头同框。",
+          "action": "王知县坐在案后捧四块身份令牌逐一看过，抬头望面前的人。",
+          "dialogue": "王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜话声发颤｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这这这……这真是你们做的？」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default",
+            "shigu-four-identity-tokens-default"
+          ],
+          "speakerAssetIds": [
+            "wang-magistrate-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "shigu-four-identity-tokens-default",
+              "usage": "visual",
+              "label": "四块身份令牌",
+              "quote": "王知县坐在案后，捧着四块身份令牌",
+              "offset": 1647,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "speaker",
+              "label": "王知县",
+              "quote": "王知县（话声发颤）：这这这……这真是你们做的？",
+              "offset": 1684,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.5,
+          "camera": "堂侧中景跟方闲坐下，向案面摇至令牌落下。",
+          "action": "方闲_白袍造型坐进椅子，从怀里取听雪楼令牌抛到案上。",
+          "dialogue": "无台词\n音效：坐下、令牌落案声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "坐下、令牌落案声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "从怀中取出自己的令牌，抛到案上",
+              "offset": 1723,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "正堂方闲及案面中景，固定。",
+          "action": "方闲已坐定，听雪楼令牌已落在案上。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「听雪楼。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "从怀中取出自己的令牌，抛到案上",
+              "offset": 1723,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：听雪楼。",
+              "offset": 1741,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.5,
+          "camera": "正堂中景，知县起身与洛晓晓拉曹敬先后同框。",
+          "action": "王知县立刻起身；洛晓晓拉曹敬到身旁，向前半步。",
+          "dialogue": "无台词\n音效：起身、脚步声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default",
+            "luo-xiaoxiao-default",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "起身、脚步声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2.6,
+          "camera": "正堂双人中景，平视固定。",
+          "action": "洛晓晓已把曹敬拉到身旁，向前半步报名字。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我叫洛晓晓！他是曹敬！」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "luo-xiaoxiao-default",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1783,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 1.8,
+          "camera": "知县中近景，固定捕捉拱手。",
+          "action": "王知县拱手，笑容堆起。",
+          "dialogue": "王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜拱手，笑容堆起｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「洛女侠，曹公子。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default"
+          ],
+          "speakerAssetIds": [
+            "wang-magistrate-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "speaker",
+              "label": "王知县",
+              "quote": "王知县（拱手，笑容堆起）：洛女侠，曹公子。",
+              "offset": 1800,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 2,
+          "camera": "正堂中景，先见两人落座，再跟知县绕案出来。",
+          "action": "王知县抬手请洛晓晓与曹敬落座，绕出书案，双手握到一起。",
+          "dialogue": "无台词\n音效：椅子与脚步声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default",
+            "luo-xiaoxiao-default",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "椅子与脚步声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot10",
+          "duration": 6.3,
+          "camera": "正堂知县中景，平视固定。",
+          "action": "知县已请两人坐下，绕出书案，双手握在一起。",
+          "dialogue": "王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这可是四个道法境啊……还是魔道上成名已久的老人。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default"
+          ],
+          "speakerAssetIds": [
+            "wang-magistrate-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "speaker",
+              "label": "王知县",
+              "quote": "王知县：这可是四个道法境啊……还是魔道上成名已久的老人。",
+              "offset": 1848,
+              "sceneId": "7-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：次日上午@临安县衙正堂，@方闲_白袍造型站在堂侧，掌心伏着草形@夏叶_草形本体_日常。\n场景：7-03 @临安县衙正堂 次日上午 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：25秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–3秒）\n景别／机位／运动：正堂侧中景，先见掌中草及清水，再随光落到身旁的人形；不出现两个夏叶。\n画面与动作：@方闲_白袍造型站在堂侧，向掌中草叶浇少许清水；@夏叶_草形本体_日常 泛起微光，光落身侧，变为同一主体的 @夏叶 人形，人形抬手抹额前水珠。\n对白／音效：无台词\n音效：水滴、微光轻响\n\n镜头 02（3–4.5秒）\n景别／机位／运动：知县案侧中近景，跟手中令牌再至抬眼。\n画面与动作：@王知县坐案后，捧着@四名魔修身份令牌逐一核看，抬头望前。\n对白／音效：无台词\n音效：令牌轻响\n\n镜头 03（4.5–7.3秒）\n景别／机位／运动：正堂案侧中近景，四块令牌与抬头同框。\n画面与动作：@王知县坐在案后捧@四名魔修身份令牌逐一看过，抬头望面前的人。\n对白／音效：@王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜话声发颤｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这这这……这真是你们做的？」\n音效：县衙室内环境声\n\n镜头 04（7.3–9.8秒）\n景别／机位／运动：堂侧中景跟方闲坐下，向案面摇至令牌落下。\n画面与动作：@方闲_白袍造型坐进椅子，从怀里取@听雪楼令牌抛到案上。\n对白／音效：无台词\n音效：坐下、令牌落案声\n\n镜头 05（9.8–10.8秒）\n景别／机位／运动：正堂方闲及案面中景，固定。\n画面与动作：@方闲_白袍造型已坐定，@听雪楼令牌已落在案上。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「听雪楼。」\n音效：县衙室内环境声\n\n镜头 06（10.8–12.3秒）\n景别／机位／运动：正堂中景，知县起身与洛晓晓拉曹敬先后同框。\n画面与动作：@王知县立刻起身；@洛晓晓拉@曹敬到身旁，向前半步。\n对白／音效：无台词\n音效：起身、脚步声\n\n镜头 07（12.3–14.9秒）\n景别／机位／运动：正堂双人中景，平视固定。\n画面与动作：@洛晓晓已把@曹敬拉到身旁，向前半步报名字。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我叫洛晓晓！他是曹敬！」\n音效：县衙室内环境声\n\n镜头 08（14.9–16.7秒）\n景别／机位／运动：知县中近景，固定捕捉拱手。\n画面与动作：@王知县拱手，笑容堆起。\n对白／音效：@王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜拱手，笑容堆起｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「洛女侠，曹公子。」\n音效：县衙室内环境声\n\n镜头 09（16.7–18.7秒）\n景别／机位／运动：正堂中景，先见两人落座，再跟知县绕案出来。\n画面与动作：@王知县抬手请@洛晓晓与@曹敬落座，绕出书案，双手握到一起。\n对白／音效：无台词\n音效：椅子与脚步声\n\n镜头 10（18.7–25秒）\n景别／机位／运动：正堂知县中景，平视固定。\n画面与动作：知县已请两人坐下，绕出书案，双手握在一起。\n对白／音效：@王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这可是四个道法境啊……还是魔道上成名已久的老人。」\n音效：县衙室内环境声\n\n→衔接：@王知县请两人落座，离开案后站定。"
+    },
+    {
+      "id": "part9",
+      "title": "加钱留人",
+      "duration": 21,
+      "summary": "知县在正堂内向座上几人说明，洛晓晓、曹敬已落座，夏叶在方闲身侧。 洛晓晓拍桌站起答应留下。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "fang-white",
+        "xia-human",
+        "luo-xiaoxiao-default",
+        "cao-jing-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false,
+      "opening": "知县在正堂内向座上几人说明，洛晓晓、曹敬已落座，夏叶在方闲身侧。",
+      "openingAssetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "fang-white",
+        "xia-human",
+        "luo-xiaoxiao-default",
+        "cao-jing-default"
+      ],
+      "scene": "7-03 临安县衙正堂 次日上午 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "洛晓晓拍桌站起答应留下。",
+      "dialogueThrough": {
+        "line": 32
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 11.5,
+          "camera": "正堂中景，知县居中，四人在座位及近旁按实际站位入画。",
+          "action": "知县快步走近，向座上众人说话。",
+          "dialogue": "王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜快步走近｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我给各位多加一半的赏钱！再给诸位最好的食宿待遇，每月分发俸禄，不知几位能否在临安县多待些时日？」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default",
+            "fang-white",
+            "xia-human",
+            "luo-xiaoxiao-default",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "wang-magistrate-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "speaker",
+              "label": "王知县",
+              "quote": "王知县（快步走近）：我给各位多加一半的赏钱！再给诸位最好的食宿待遇，每月分发俸禄，不知几位能否在临安县多待些时日？",
+              "offset": 1919,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "方闲坐姿中近景，固定。",
+          "action": "方闲靠在椅背上回答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜答得干脆｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我要去洛阳。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（答得干脆）：我要去洛阳。",
+              "offset": 1978,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.0,
+          "camera": "方闲与夏叶双人中近景，侧向轻移。",
+          "action": "夏叶向方闲身旁靠近。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜往他身旁靠了靠｜中等音量｜自然语速｜对白（1/1）｜四川话】：「我也跟着掌柜的……」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "xia-human",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "xia-human"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（往他身旁靠了靠）：我也跟着掌柜的……",
+              "offset": 2000,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "知县与洛晓晓同侧中景，轻摇跟知县转身。",
+          "action": "王知县笑意停住，转向洛晓晓。",
+          "dialogue": "无台词\n音效：衣袖轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.5,
+          "camera": "知县中近景，跟随转向。",
+          "action": "知县转向画外洛晓晓，加重声音。",
+          "dialogue": "王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜加重声音｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我可以加钱！」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default"
+          ],
+          "speakerAssetIds": [
+            "wang-magistrate-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "speaker",
+              "label": "王知县",
+              "quote": "王知县（加重声音）：我可以加钱！",
+              "offset": 2047,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.5,
+          "camera": "桌侧洛晓晓中景，跟手拍桌和起身。",
+          "action": "洛晓晓一拍桌子站起来。",
+          "dialogue": "无台词\n音效：手拍桌、椅子轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "手拍桌、椅子轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2.0,
+          "camera": "桌侧洛晓晓中景，固定。",
+          "action": "洛晓晓已拍桌站起，面向知县。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜一拍桌子，站起来｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「一言为定！」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓（一拍桌子，站起来）：一言为定！",
+              "offset": 2065,
+              "sceneId": "7-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：知县在@临安县衙正堂内向座上几人说明，@洛晓晓、@曹敬已落座，@夏叶在@方闲_白袍造型身侧。\n场景：7-03 @临安县衙正堂 次日上午 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：21秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–11.5秒）\n景别／机位／运动：正堂中景，知县居中，四人在座位及近旁按实际站位入画。\n画面与动作：知县快步走近，向座上众人说话。\n对白／音效：@王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜快步走近｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我给各位多加一半的赏钱！再给诸位最好的食宿待遇，每月分发俸禄，不知几位能否在临安县多待些时日？」\n音效：县衙室内环境声\n\n镜头 02（11.5–13秒）\n景别／机位／运动：方闲坐姿中近景，固定。\n画面与动作：@方闲_白袍造型靠在椅背上回答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜答得干脆｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我要去洛阳。」\n音效：县衙室内环境声\n\n镜头 03（13–15秒）\n景别／机位／运动：方闲与夏叶双人中近景，侧向轻移。\n画面与动作：@夏叶向@方闲_白袍造型身旁靠近。\n对白／音效：@夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜往他身旁靠了靠｜中等音量｜自然语速｜对白（1/1）｜四川话】：「我也跟着掌柜的……」\n音效：县衙室内环境声\n\n镜头 04（15–16秒）\n景别／机位／运动：知县与洛晓晓同侧中景，轻摇跟知县转身。\n画面与动作：@王知县笑意停住，转向@洛晓晓。\n对白／音效：无台词\n音效：衣袖轻响\n\n镜头 05（16–17.5秒）\n景别／机位／运动：知县中近景，跟随转向。\n画面与动作：知县转向画外@洛晓晓，加重声音。\n对白／音效：@王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜加重声音｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我可以加钱！」\n音效：县衙室内环境声\n\n镜头 06（17.5–19秒）\n景别／机位／运动：桌侧洛晓晓中景，跟手拍桌和起身。\n画面与动作：@洛晓晓一拍桌子站起来。\n对白／音效：无台词\n音效：手拍桌、椅子轻响\n\n镜头 07（19–21秒）\n景别／机位／运动：桌侧洛晓晓中景，固定。\n画面与动作：@洛晓晓已拍桌站起，面向知县。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜一拍桌子，站起来｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「一言为定！」\n音效：县衙室内环境声\n\n→衔接：@洛晓晓拍桌站起答应留下。"
+    },
+    {
+      "id": "part10",
+      "title": "赏钱与叮嘱",
+      "duration": 21,
+      "summary": "曹敬与洛晓晓在正堂桌旁，洛晓晓正要坐回。 知县交赏钱，方闲取回令牌叫住他。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "wang-magistrate-default",
+        "fang-white",
+        "xia-human",
+        "linan-yamen-reward-default",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false,
+      "opening": "曹敬与洛晓晓在正堂桌旁，洛晓晓正要坐回。",
+      "openingAssetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "luo-xiaoxiao-default"
+      ],
+      "scene": "7-03 临安县衙正堂 次日上午 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "知县交赏钱，方闲取回令牌叫住他。",
+      "dialogueThrough": {
+        "line": 36
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "双人中景，先看曹敬侧头，再跟洛晓晓坐下。",
+          "action": "曹敬偏头看她；洛晓晓抿嘴一笑，重新坐回去。",
+          "dialogue": "无台词\n音效：椅子轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "cao-jing-default",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "椅子轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.0,
+          "camera": "洛晓晓坐姿中近景，固定。",
+          "action": "洛晓晓重新坐定，抿嘴微笑。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜放缓声音｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「主要是为民除害……」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓（放缓声音）：主要是为民除害……",
+              "offset": 2114,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "同侧双人中近景，曹敬在前、洛晓晓在侧。",
+          "action": "曹敬看着洛晓晓轻笑。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜看着她，轻笑｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「她留，我也留。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "cao-jing-default",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬（看着她，轻笑）：她留，我也留。",
+              "offset": 2135,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.5,
+          "camera": "正堂中景，跟知县到案边并交付赏银，几人站坐关系清楚。",
+          "action": "王知县连连点头，转身走回案边，将赏钱交给几人。",
+          "dialogue": "无台词\n音效：脚步、赏钱交接声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default",
+            "fang-white",
+            "xia-human",
+            "luo-xiaoxiao-default",
+            "cao-jing-default",
+            "linan-yamen-reward-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、赏钱交接声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "linan-yamen-reward-default",
+              "usage": "visual",
+              "label": "赏钱（原文未指定形制）",
+              "quote": "将赏钱交给几人",
+              "offset": 2172,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4.4,
+          "camera": "正堂知县中景，平视固定。",
+          "action": "王知县已将赏钱交给众人，转身说准备宴席。",
+          "dialogue": "王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「好！我这就去准备宴席，给各位接风洗尘！」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default"
+          ],
+          "speakerAssetIds": [
+            "wang-magistrate-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "speaker",
+              "label": "王知县",
+              "quote": "王知县：好！我这就去准备宴席，给各位接风洗尘！",
+              "offset": 2182,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1,
+          "camera": "案侧双人中景，方闲收牌和知县转身同框。",
+          "action": "方闲_白袍造型收回听雪楼令牌，在王知县转身时叫住他。",
+          "dialogue": "无台词\n音效：令牌入手、衣袖轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "wang-magistrate-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "令牌入手、衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "从怀中取出自己的令牌，抛到案上",
+              "offset": 1723,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 8.1,
+          "camera": "正堂双人中景，方闲手与知县转身同框。",
+          "action": "方闲手中已收回听雪楼令牌，叫住王知县。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「对了，王县令，斩杀这四名魔道的事，对外公布时，不要写听雪楼的名字。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "wang-magistrate-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "从怀中取出自己的令牌，抛到案上",
+              "offset": 1723,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：对了，王县令，斩杀这四名魔道的事，对外公布时，不要写听雪楼的名字。",
+              "offset": 2237,
+              "sceneId": "7-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@曹敬与@洛晓晓在@临安县衙正堂桌旁，@洛晓晓正要坐回。\n场景：7-03 @临安县衙正堂 次日上午 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：21秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：双人中景，先看曹敬侧头，再跟洛晓晓坐下。\n画面与动作：@曹敬偏头看她；@洛晓晓抿嘴一笑，重新坐回去。\n对白／音效：无台词\n音效：椅子轻响\n\n镜头 02（1.5–3.5秒）\n景别／机位／运动：洛晓晓坐姿中近景，固定。\n画面与动作：@洛晓晓重新坐定，抿嘴微笑。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜放缓声音｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「主要是为民除害……」\n音效：县衙室内环境声\n\n镜头 03（3.5–5秒）\n景别／机位／运动：同侧双人中近景，曹敬在前、洛晓晓在侧。\n画面与动作：@曹敬看着@洛晓晓轻笑。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜看着她，轻笑｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「她留，我也留。」\n音效：县衙室内环境声\n\n镜头 04（5–7.5秒）\n景别／机位／运动：正堂中景，跟知县到案边并交付赏银，几人站坐关系清楚。\n画面与动作：@王知县连连点头，转身走回案边，将@临安县衙赏钱交给几人。\n对白／音效：无台词\n音效：脚步、赏钱交接声\n\n镜头 05（7.5–11.9秒）\n景别／机位／运动：正堂知县中景，平视固定。\n画面与动作：@王知县已将赏钱交给众人，转身说准备宴席。\n对白／音效：@王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「好！我这就去准备宴席，给各位接风洗尘！」\n音效：县衙室内环境声\n\n镜头 06（11.9–12.9秒）\n景别／机位／运动：案侧双人中景，方闲收牌和知县转身同框。\n画面与动作：@方闲_白袍造型收回@听雪楼令牌，在@王知县转身时叫住他。\n对白／音效：无台词\n音效：令牌入手、衣袖轻响\n\n镜头 07（12.9–21秒）\n景别／机位／运动：正堂双人中景，方闲手与知县转身同框。\n画面与动作：@方闲_白袍造型手中已收回@听雪楼令牌，叫住@王知县。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「对了，王县令，斩杀这四名魔道的事，对外公布时，不要写听雪楼的名字。」\n音效：县衙室内环境声\n\n→衔接：知县交赏钱，@方闲_白袍造型取回@听雪楼令牌叫住他。"
+    },
+    {
+      "id": "part11",
+      "title": "知县心思",
+      "duration": 16,
+      "summary": "王知县转身被叫住，方闲坐在堂侧。 知县起念将功劳归给他人。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "fang-white",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false,
+      "opening": "王知县转身被叫住，方闲坐在堂侧。",
+      "openingAssetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "fang-white",
+        "tea-cup-default"
+      ],
+      "scene": "7-03 临安县衙正堂 次日上午 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "知县起念将功劳归给他人。",
+      "dialogueThrough": {
+        "line": 39
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "堂内双人中景，先见知县回头，再轻移至方闲饮茶。",
+          "action": "王知县停步回头；方闲_白袍造型端起茶杯，垂眼饮一口。",
+          "dialogue": "无台词\n音效：脚步停止、茶杯轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default",
+            "fang-white",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步停止、茶杯轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型端起茶杯，垂眼饮了一口",
+              "offset": 2295,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.4,
+          "camera": "方闲与茶杯中近景，固定。",
+          "action": "方闲已饮过茶、手持茶杯垂眼；心声时嘴唇不随文字开合。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「我怕师门知道自己的行踪，来捉我回去。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型端起茶杯，垂眼饮了一口",
+              "offset": 2295,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：我怕师门知道自己的行踪，来捉我回去。",
+              "offset": 2316,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "知县中近景，固定。",
+          "action": "王知县回头连声应下。",
+          "dialogue": "王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜连声应下｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「好好好！」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default"
+          ],
+          "speakerAssetIds": [
+            "wang-magistrate-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "speaker",
+              "label": "王知县",
+              "quote": "王知县（连声应下）：好好好！",
+              "offset": 2348,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 9.1,
+          "camera": "知县面部近景，平视固定。",
+          "action": "王知县在案边面带笑意，心声时嘴唇不动。",
+          "dialogue": "王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「既然听雪楼不愿要这虚名，那我正好借着这个机会，把功劳全都算在洛晓晓头上！」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default"
+          ],
+          "speakerAssetIds": [
+            "wang-magistrate-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "speaker",
+              "label": "王知县",
+              "quote": "王知县（OS）：既然听雪楼不愿要这虚名，那我正好借着这个机会，把功劳全都算在洛晓晓头上！",
+              "offset": 2364,
+              "sceneId": "7-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@王知县转身被叫住，@方闲_白袍造型坐在堂侧。\n场景：7-03 @临安县衙正堂 次日上午 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：16秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：堂内双人中景，先见知县回头，再轻移至方闲饮茶。\n画面与动作：@王知县停步回头；@方闲_白袍造型端起@茶杯，垂眼饮一口。\n对白／音效：无台词\n音效：脚步停止、茶杯轻响\n\n镜头 02（1.5–5.9秒）\n景别／机位／运动：方闲与茶杯中近景，固定。\n画面与动作：@方闲_白袍造型已饮过茶、手持@茶杯垂眼；心声时嘴唇不随文字开合。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「我怕师门知道自己的行踪，来捉我回去。」\n音效：县衙室内环境声\n\n镜头 03（5.9–6.9秒）\n景别／机位／运动：知县中近景，固定。\n画面与动作：@王知县回头连声应下。\n对白／音效：@王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜连声应下｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「好好好！」\n音效：县衙室内环境声\n\n镜头 04（6.9–16秒）\n景别／机位／运动：知县面部近景，平视固定。\n画面与动作：@王知县在案边面带笑意，心声时嘴唇不动。\n对白／音效：@王知县【成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「既然听雪楼不愿要这虚名，那我正好借着这个机会，把功劳全都算在洛晓晓头上！」\n音效：县衙室内环境声\n\n→衔接：知县起念将功劳归给他人。"
+    },
+    {
+      "id": "part12",
+      "title": "为何去洛阳",
+      "duration": 19,
+      "summary": "王知县在正堂内将要离开，洛晓晓、夏叶、方闲在近旁。 方闲称要去洛阳开客栈，夏叶已分得橘子。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "luo-xiaoxiao-default",
+        "xia-human",
+        "fang-white",
+        "cao-jing-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false,
+      "opening": "王知县在正堂内将要离开，洛晓晓、夏叶、方闲在近旁。",
+      "openingAssetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "luo-xiaoxiao-default",
+        "xia-human",
+        "fang-white"
+      ],
+      "scene": "7-03 临安县衙正堂 次日上午 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "方闲称要去洛阳开客栈，夏叶已分得橘子。",
+      "dialogueThrough": {
+        "line": 43
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "正堂中景跟知县退出，再转至夏叶坐下。",
+          "action": "王知县笑着朝洛晓晓拱手，快步走出正堂；夏叶在方闲身旁坐下。",
+          "dialogue": "无台词\n音效：脚步、椅子轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "wang-magistrate-default",
+            "luo-xiaoxiao-default",
+            "xia-human",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、椅子轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "wang-magistrate-default",
+              "usage": "visual",
+              "label": "王知县",
+              "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+              "offset": 1813,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "桌侧三人中景，跟橘子剥开、分到夏叶手中。",
+          "action": "方闲_白袍造型拿起县衙待客橘子剥开，分半个给夏叶；曹敬看向他并前倾。",
+          "dialogue": "无台词\n音效：果皮轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "xia-human",
+            "cao-jing-default",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "果皮轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6.3,
+          "camera": "曹敬坐姿中近景，缓推。",
+          "action": "曹敬看向方闲，身体向前倾。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「方掌柜，虽说人各有志，可有个问题，在下不知当讲不当讲？」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬：方掌柜，虽说人各有志，可有个问题，在下不知当讲不当讲？",
+              "offset": 2493,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.3,
+          "camera": "方闲近景，固定。",
+          "action": "方闲抬眼看曹敬。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜抬眼看他｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「但说无妨。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（抬眼看他）：但说无妨。",
+              "offset": 2525,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3.4,
+          "camera": "曹敬中近景，固定。",
+          "action": "曹敬望向方闲发问。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「方掌柜为什么这么想去洛阳？」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬：方掌柜为什么这么想去洛阳？",
+              "offset": 2546,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3.0,
+          "camera": "方闲及手中橘子中近景，平视固定。",
+          "action": "方闲掰着县衙待客橘子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜掰着橘瓣｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我打算去洛阳开家客栈。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（掰着橘瓣）：我打算去洛阳开家客栈。",
+              "offset": 2564,
+              "sceneId": "7-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@王知县在@临安县衙正堂内将要离开，@洛晓晓、@夏叶、@方闲_白袍造型在近旁。\n场景：7-03 @临安县衙正堂 次日上午 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：19秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–2秒）\n景别／机位／运动：正堂中景跟知县退出，再转至夏叶坐下。\n画面与动作：@王知县笑着朝@洛晓晓拱手，快步走出@临安县衙正堂；@夏叶在@方闲_白袍造型身旁坐下。\n对白／音效：无台词\n音效：脚步、椅子轻响\n\n镜头 02（2–5秒）\n景别／机位／运动：桌侧三人中景，跟橘子剥开、分到夏叶手中。\n画面与动作：@方闲_白袍造型拿起@县衙待客橘子剥开，分半个给@夏叶；@曹敬看向他并前倾。\n对白／音效：无台词\n音效：果皮轻响\n\n镜头 03（5–11.3秒）\n景别／机位／运动：曹敬坐姿中近景，缓推。\n画面与动作：@曹敬看向@方闲_白袍造型，身体向前倾。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「方掌柜，虽说人各有志，可有个问题，在下不知当讲不当讲？」\n音效：县衙室内环境声\n\n镜头 04（11.3–12.6秒）\n景别／机位／运动：方闲近景，固定。\n画面与动作：@方闲_白袍造型抬眼看@曹敬。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜抬眼看他｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「但说无妨。」\n音效：县衙室内环境声\n\n镜头 05（12.6–16秒）\n景别／机位／运动：曹敬中近景，固定。\n画面与动作：@曹敬望向@方闲_白袍造型发问。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「方掌柜为什么这么想去洛阳？」\n音效：县衙室内环境声\n\n镜头 06（16–19秒）\n景别／机位／运动：方闲及手中橘子中近景，平视固定。\n画面与动作：@方闲_白袍造型掰着@县衙待客橘子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜掰着橘瓣｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我打算去洛阳开家客栈。」\n音效：县衙室内环境声\n\n→衔接：@方闲_白袍造型称要去洛阳开客栈，@夏叶已分得@县衙待客橘子。"
+    },
+    {
+      "id": "part13",
+      "title": "洛阳见闻",
+      "duration": 28,
+      "summary": "方闲坐在堂中，夏叶与曹敬在桌边。 曹敬说物价高，方闲坐直追问。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "xia-human",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false,
+      "opening": "方闲坐在堂中，夏叶与曹敬在桌边。",
+      "openingAssetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "xia-human",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "scene": "7-03 临安县衙正堂 次日上午 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "曹敬说物价高，方闲坐直追问。",
+      "dialogueThrough": {
+        "line": 46
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 11.8,
+          "camera": "桌侧三人中景，方闲在前、夏叶与曹敬反应在侧。",
+          "action": "曹敬嘴微张；夏叶吃橘子转脸看方闲，方闲继续说。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「顺便长长见识。年轻人都想去洛阳吧？听说那边八街九陌，气派得很，大街上到处都是裸露着小腿的漂亮姑娘。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "cao-jing-default",
+            "xia-human",
+            "fang-white",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：顺便长长见识。年轻人都想去洛阳吧？听说那边八街九陌，气派得很，大街上到处都是裸露着小腿的漂亮姑娘。",
+              "offset": 2623,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "桌旁三人中景，先跟夏叶视线，再摇至曹敬抬头。",
+          "action": "夏叶低头看自己小腿，再侧脸看方闲；曹敬垂眼想片刻，重新抬头。",
+          "dialogue": "无台词\n音效：室内轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "xia-human",
+            "fang-white",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "室内轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 12.8,
+          "camera": "桌旁三人中景，固定兼顾曹敬与听者。",
+          "action": "夏叶已看过小腿并侧脸望方闲；曹敬重新抬头说话。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「巧了，生意上的问题，我刚好还能说两句。洛阳繁华不假，可相应的，物价也高，如果方掌柜想去做生意，最好还是换个行当。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "xia-human",
+            "fang-white",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬：巧了，生意上的问题，我刚好还能说两句。洛阳繁华不假，可相应的，物价也高，如果方掌柜想去做生意，最好还是换个行当。",
+              "offset": 2720,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.9,
+          "camera": "方闲中近景，跟随坐直轻推。",
+          "action": "方闲抬头坐直，望向曹敬。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「哦？何出此言？」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：哦？何出此言？",
+              "offset": 2801,
+              "sceneId": "7-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@方闲_白袍造型坐在堂中，@夏叶与@曹敬在桌边。\n场景：7-03 @临安县衙正堂 次日上午 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：28秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–11.8秒）\n景别／机位／运动：桌侧三人中景，方闲在前、夏叶与曹敬反应在侧。\n画面与动作：@曹敬嘴微张；@夏叶吃@县衙待客橘子转脸看@方闲_白袍造型，@方闲_白袍造型继续说。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「顺便长长见识。年轻人都想去洛阳吧？听说那边八街九陌，气派得很，大街上到处都是裸露着小腿的漂亮姑娘。」\n音效：县衙室内环境声\n\n镜头 02（11.8–13.3秒）\n景别／机位／运动：桌旁三人中景，先跟夏叶视线，再摇至曹敬抬头。\n画面与动作：@夏叶低头看自己小腿，再侧脸看@方闲_白袍造型；@曹敬垂眼想片刻，重新抬头。\n对白／音效：无台词\n音效：室内轻响\n\n镜头 03（13.3–26.1秒）\n景别／机位／运动：桌旁三人中景，固定兼顾曹敬与听者。\n画面与动作：@夏叶已看过小腿并侧脸望@方闲_白袍造型；@曹敬重新抬头说话。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「巧了，生意上的问题，我刚好还能说两句。洛阳繁华不假，可相应的，物价也高，如果方掌柜想去做生意，最好还是换个行当。」\n音效：县衙室内环境声\n\n镜头 04（26.1–28秒）\n景别／机位／运动：方闲中近景，跟随坐直轻推。\n画面与动作：@方闲_白袍造型抬头坐直，望向@曹敬。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「哦？何出此言？」\n音效：县衙室内环境声\n\n→衔接：@曹敬说物价高，@方闲_白袍造型坐直追问。"
+    },
+    {
+      "id": "part14",
+      "title": "开店难处",
+      "duration": 24,
+      "summary": "曹敬坐在正堂桌边，其他人在画外。 曹敬讲房价与赏钱，方闲手持橘瓣停住。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false,
+      "opening": "曹敬坐在正堂桌边，其他人在画外。",
+      "openingAssetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default"
+      ],
+      "scene": "7-03 临安县衙正堂 次日上午 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "曹敬讲房价与赏钱，方闲手持橘瓣停住。",
+      "dialogueThrough": {
+        "line": 48
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 15.7,
+          "camera": "曹敬中近景，固定。",
+          "action": "曹敬面对方闲解释，语气平稳。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「洛阳的房价太贵了。方掌柜想开客栈，就得挑地段好，客流量大的店面，那种地方堪称寸土寸金，即便这样，也极为抢手，没有过硬的关系可拿不下来。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬：洛阳的房价太贵了。方掌柜想开客栈，就得挑地段好，客流量大的店面，那种地方堪称寸土寸金，即便这样，也极为抢手，没有过硬的关系可拿不下来。",
+              "offset": 2818,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "手部与面部中近景，固定停住的橘瓣。",
+          "action": "方闲_白袍造型捏着一瓣橘子，手停住。",
+          "dialogue": "无台词\n音效：室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7.3,
+          "camera": "桌侧双人中近景，方闲手和曹敬同框。",
+          "action": "方闲捏橘瓣的手已停住；曹敬继续说。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「方掌柜光靠赏钱赚启动资金，少说也得连端几个魔教老窝才够。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "cao-jing-default",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬：方掌柜光靠赏钱赚启动资金，少说也得连端几个魔教老窝才够。",
+              "offset": 2913,
+              "sceneId": "7-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@曹敬坐在@临安县衙正堂桌边，其他人在画外。\n场景：7-03 @临安县衙正堂 次日上午 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：24秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–15.7秒）\n景别／机位／运动：曹敬中近景，固定。\n画面与动作：@曹敬面对@方闲_白袍造型解释，语气平稳。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「洛阳的房价太贵了。方掌柜想开客栈，就得挑地段好，客流量大的店面，那种地方堪称寸土寸金，即便这样，也极为抢手，没有过硬的关系可拿不下来。」\n音效：县衙室内环境声\n\n镜头 02（15.7–16.7秒）\n景别／机位／运动：手部与面部中近景，固定停住的橘瓣。\n画面与动作：@方闲_白袍造型捏着一瓣@县衙待客橘子，手停住。\n对白／音效：无台词\n音效：室内环境声\n\n镜头 03（16.7–24秒）\n景别／机位／运动：桌侧双人中近景，方闲手和曹敬同框。\n画面与动作：@方闲_白袍造型捏橘瓣的手已停住；@曹敬继续说。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「方掌柜光靠赏钱赚启动资金，少说也得连端几个魔教老窝才够。」\n音效：县衙室内环境声\n\n→衔接：@曹敬讲房价与赏钱，@方闲_白袍造型手持橘瓣停住。"
+    },
+    {
+      "id": "part15",
+      "title": "剥橘安慰",
+      "duration": 21,
+      "summary": "方闲坐在桌边，手持一瓣橘子。 方闲已接过橘子，伸手停在夏叶头顶上方，发丝尚未压平。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "yamen-orange-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "xia-human"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false,
+      "opening": "方闲坐在桌边，手持一瓣橘子。",
+      "openingAssetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "scene": "7-03 临安县衙正堂 次日上午 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "方闲已接过橘子，伸手停在夏叶头顶上方，发丝尚未压平。",
+      "dialogueThrough": {
+        "line": 52
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "方闲中近景，跟目光和握橘手一起下落。",
+          "action": "方闲_白袍造型张了张嘴，低头看自己袖口，握橘子的手慢慢垂到桌边。",
+          "dialogue": "无台词\n音效：衣袖轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 10.5,
+          "camera": "桌侧双人中景，方闲手与曹敬同框。",
+          "action": "方闲看过袖口、握橘子的手已垂到桌边；曹敬继续说。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这年头，做生意可比驱魔来钱快多了。当然，方掌柜也不必太过灰心，洛阳的姑娘们还是很好看的。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "cao-jing-default",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬：这年头，做生意可比驱魔来钱快多了。当然，方掌柜也不必太过灰心，洛阳的姑娘们还是很好看的。",
+              "offset": 2985,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "双人中景，抬手、抱头和停手均可见。",
+          "action": "洛晓晓抬手，曹敬立刻抱头缩下去；她的手停在半空，瞪他一眼。",
+          "dialogue": "无台词\n音效：衣袖轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "luo-xiaoxiao-default",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+              "offset": 1765,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+              "offset": 1765,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "方闲中近景，平视固定。",
+          "action": "方闲靠椅前低声念，目光望向桌面。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜低声｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「做生意……」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（低声）：做生意……",
+              "offset": 3069,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.5,
+          "camera": "桌侧双人中景，跟夏叶剥橘和递出的手。",
+          "action": "方闲_白袍造型靠回椅背望着桌上的橘皮；夏叶看他一眼，低头将手里的橘子剥净，递到他面前。",
+          "dialogue": "无台词\n音效：果皮、衣袖轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "xia-human",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "果皮、衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1,
+          "camera": "双人中近景，夏叶捧橘与方闲神情同框。",
+          "action": "夏叶已剥净橘子递到方闲面前，轻声唤他。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜轻轻唤他｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜四川话】：「掌柜的……」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "xia-human",
+            "fang-white",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（轻轻唤他）：掌柜的……",
+              "offset": 3136,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1,
+          "camera": "桌边双人中近景，橘子交接及笑意同框。",
+          "action": "方闲抬头接过夏叶递来的橘子，笑了笑。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜接过橘子，笑了笑｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「谢谢。」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "xia-human",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（接过橘子，笑了笑）：谢谢。",
+              "offset": 3183,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2,
+          "camera": "双人中近景，悬停的手与高翘发丝同框。",
+          "action": "方闲_白袍造型抬手到夏叶头顶上方停住；夏叶伏在桌边歪头看他，头顶一撮发丝高翘。",
+          "dialogue": "无台词\n音效：衣料轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "xia-human"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@方闲_白袍造型坐在桌边，手持一瓣@县衙待客橘子。\n场景：7-03 @临安县衙正堂 次日上午 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：21秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：方闲中近景，跟目光和握橘手一起下落。\n画面与动作：@方闲_白袍造型张了张嘴，低头看自己袖口，握@县衙待客橘子的手慢慢垂到桌边。\n对白／音效：无台词\n音效：衣袖轻响\n\n镜头 02（1.5–12秒）\n景别／机位／运动：桌侧双人中景，方闲手与曹敬同框。\n画面与动作：@方闲_白袍造型看过袖口、握@县衙待客橘子的手已垂到桌边；@曹敬继续说。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「这年头，做生意可比驱魔来钱快多了。当然，方掌柜也不必太过灰心，洛阳的姑娘们还是很好看的。」\n音效：县衙室内环境声\n\n镜头 03（12–13.5秒）\n景别／机位／运动：双人中景，抬手、抱头和停手均可见。\n画面与动作：@洛晓晓抬手，@曹敬立刻抱头缩下去；她的手停在半空，瞪他一眼。\n对白／音效：无台词\n音效：衣袖轻响\n\n镜头 04（13.5–14.5秒）\n景别／机位／运动：方闲中近景，平视固定。\n画面与动作：@方闲_白袍造型靠椅前低声念，目光望向桌面。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜低声｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「做生意……」\n音效：县衙室内环境声\n\n镜头 05（14.5–17秒）\n景别／机位／运动：桌侧双人中景，跟夏叶剥橘和递出的手。\n画面与动作：@方闲_白袍造型靠回椅背望着桌上的橘皮；@夏叶看他一眼，低头将手里的@县衙待客橘子剥净，递到他面前。\n对白／音效：无台词\n音效：果皮、衣袖轻响\n\n镜头 06（17–18秒）\n景别／机位／运动：双人中近景，夏叶捧橘与方闲神情同框。\n画面与动作：@夏叶已剥净@县衙待客橘子递到@方闲_白袍造型面前，轻声唤他。\n对白／音效：@夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜轻轻唤他｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜四川话】：「掌柜的……」\n音效：县衙室内环境声\n\n镜头 07（18–19秒）\n景别／机位／运动：桌边双人中近景，橘子交接及笑意同框。\n画面与动作：@方闲_白袍造型抬头接过@夏叶递来的@县衙待客橘子，笑了笑。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜接过橘子，笑了笑｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「谢谢。」\n音效：县衙室内环境声\n\n镜头 08（19–21秒）\n景别／机位／运动：双人中近景，悬停的手与高翘发丝同框。\n画面与动作：@方闲_白袍造型抬手到@夏叶头顶上方停住；@夏叶伏在桌边歪头看他，头顶一撮发丝高翘。\n对白／音效：无台词\n音效：衣料轻响\n\n→衔接：@方闲_白袍造型已接过橘子，伸手停在@夏叶头顶上方，发丝尚未压平。"
+    },
+    {
+      "id": "part16",
+      "title": "教她梳头",
+      "duration": 14,
+      "summary": "方闲的手已伸到夏叶头顶上方，发丝仍翘着。 夏叶点头，方闲吃橘，梳篦手落到桌边。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "xia-human",
+        "xia-hair-comb-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false,
+      "opening": "方闲的手已伸到夏叶头顶上方，发丝仍翘着。",
+      "openingAssetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "xia-human"
+      ],
+      "scene": "7-03 临安县衙正堂 次日上午 内",
+      "characters": "画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。",
+      "independentGeneration": "按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。",
+      "ending": "夏叶点头，方闲吃橘，梳篦手落到桌边。",
+      "dialogueThrough": {
+        "line": 55
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 7,
+          "camera": "双人中近景，指尖与头发接触清楚。",
+          "action": "方闲指尖压平夏叶头顶翘起的一撮发丝。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜指尖压平那撮头发｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「以后记得梳头发，既然化形了，就要有女儿家的样子……」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "xia-human"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（指尖压平那撮头发）：以后记得梳头发，既然化形了，就要有女儿家的样子……",
+              "offset": 3254,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "双人中近景，跟梳篦出袖和夏叶视线。",
+          "action": "方闲_白袍造型从袖中取出梳篦；夏叶看梳篦后转脸望住他。",
+          "dialogue": "无台词\n音效：衣袖轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "xia-human",
+            "xia-hair-comb-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-hair-comb-default",
+              "usage": "visual",
+              "label": "梳篦",
+              "quote": "他从袖中取出一把梳篦",
+              "offset": 3301,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "桌侧双人中近景，梳篦与两人视线同框。",
+          "action": "夏叶看过梳篦，转脸望着方闲。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜自然语速｜对白（1/1）｜四川话】：「可是我不会……」\n音效：县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "xia-human",
+            "fang-white",
+            "xia-hair-comb-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human"
+          ],
+          "soundNotes": [
+            "县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-hair-comb-default",
+              "usage": "visual",
+              "label": "梳篦",
+              "quote": "他从袖中取出一把梳篦",
+              "offset": 3301,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：可是我不会……",
+              "offset": 3330,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.0,
+          "camera": "双人中近景，平视固定。",
+          "action": "方闲轻叹，拿着梳篦看夏叶。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜轻叹｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「算了，回头我教你。」\n音效：方闲轻叹、县衙室内环境声",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "fang-white",
+            "xia-human",
+            "xia-hair-comb-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "方闲轻叹、县衙室内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-hair-comb-default",
+              "usage": "visual",
+              "label": "梳篦",
+              "quote": "他从袖中取出一把梳篦",
+              "offset": 3301,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（轻叹）：算了，回头我教你。",
+              "offset": 3342,
+              "sceneId": "7-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "桌侧双人中景，夏叶点头与方闲吃橘、放低手依次可辨。",
+          "action": "夏叶弯起眼睛点头；方闲_白袍造型掰一瓣橘子入口，拿梳篦的手落到桌边。",
+          "dialogue": "无台词\n音效：果皮与衣袖轻响",
+          "sceneId": "7-03",
+          "visualAssetIds": [
+            "linan-yamen-hall-day",
+            "xia-human",
+            "fang-white",
+            "yamen-orange-default",
+            "xia-hair-comb-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "果皮与衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-yamen-hall-day",
+              "usage": "visual",
+              "label": "县衙正堂",
+              "quote": "场景：临安县衙·正堂，次日上午，内",
+              "offset": 1508,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+              "offset": 1609,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+              "offset": 1568,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型拿起待客的橘子剥开",
+              "offset": 2452,
+              "sceneId": "7-03"
+            },
+            {
+              "assetId": "xia-hair-comb-default",
+              "usage": "visual",
+              "label": "梳篦",
+              "quote": "他从袖中取出一把梳篦",
+              "offset": 3301,
+              "sceneId": "7-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@方闲_白袍造型的手已伸到@夏叶头顶上方，发丝仍翘着。\n场景：7-03 @临安县衙正堂 次日上午 内\n人物：画面仅使用逐镜列出的主体；心声不动嘴，被提及者不自动入画。\n总时长：14秒\n独立生成：按开场状态及逐镜时序表现；原话完整，动作后果与道具状态连续。\n\n镜头 01（0–7秒）\n景别／机位／运动：双人中近景，指尖与头发接触清楚。\n画面与动作：@方闲_白袍造型指尖压平@夏叶头顶翘起的一撮发丝。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜指尖压平那撮头发｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「以后记得梳头发，既然化形了，就要有女儿家的样子……」\n音效：县衙室内环境声\n\n镜头 02（7–8.5秒）\n景别／机位／运动：双人中近景，跟梳篦出袖和夏叶视线。\n画面与动作：@方闲_白袍造型从袖中取出@梳篦；@夏叶看@梳篦后转脸望住他。\n对白／音效：无台词\n音效：衣袖轻响\n\n镜头 03（8.5–10秒）\n景别／机位／运动：桌侧双人中近景，梳篦与两人视线同框。\n画面与动作：@夏叶看过@梳篦，转脸望着@方闲_白袍造型。\n对白／音效：@夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜自然语速｜对白（1/1）｜四川话】：「可是我不会……」\n音效：县衙室内环境声\n\n镜头 04（10–12秒）\n景别／机位／运动：双人中近景，平视固定。\n画面与动作：@方闲_白袍造型轻叹，拿着@梳篦看@夏叶。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜轻叹｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「算了，回头我教你。」\n音效：@方闲_白袍造型轻叹、县衙室内环境声\n\n镜头 05（12–14秒）\n景别／机位／运动：桌侧双人中景，夏叶点头与方闲吃橘、放低手依次可辨。\n画面与动作：@夏叶弯起眼睛点头；@方闲_白袍造型掰一瓣@县衙待客橘子入口，拿@梳篦的手落到桌边。\n对白／音效：无台词\n音效：果皮与衣袖轻响\n\n→衔接：@夏叶点头，@方闲_白袍造型吃橘，@梳篦手落到桌边。"
+    }
+  ]
+}

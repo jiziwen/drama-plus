@@ -115,6 +115,7 @@ test('进入分集后按服务端最新片段恢复，已移除的片段保留�
   const episode = { id: 'ep54', confirmed: true, outlineConfirmed: true }
   async function open(cardId: string) {
     let loaded = false
+    const requestController = new AbortController()
     const state = {
       alive: true,
       currentProject: { value: { id: 'seven', episodes: [episode] } }, currentEpisode: { value: episode },
@@ -124,7 +125,9 @@ test('进入分集后按服务端最新片段恢复，已移除的片段保留�
       editorTab: { value: 'prompt' }, dialog: { value: null },
       episodeLock: { owns: () => false, enter: () => {}, leave: () => {} }, persistBeforeNavigation: async () => {},
       localProject: () => loaded ? { episodes: [episode] } : undefined, sharedLoaded: new Set(), navigator: { onLine: true },
-      refreshProject: async () => {
+      requestController,
+      refreshProject: async (...args: unknown[]) => {
+        assert.deepEqual(args, ['seven', 'ep54', requestController.signal, false, 'snapshot'])
         loaded = true
         const cards = [{ id: 'first' }, { id: 'second' }]
         state.cards.value = cards

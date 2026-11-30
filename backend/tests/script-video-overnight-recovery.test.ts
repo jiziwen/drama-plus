@@ -4,6 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { setImmediate } from 'node:timers/promises'
 import type { ScriptVideoGenerationStatus } from '../src/services/script-video-generation.js'
 
 test('reopening an episode checks a timed-out original video and attaches its late result', async t => {
@@ -39,13 +40,20 @@ test('reopening an episode checks a timed-out original video and attaches its la
   let submissions = 0
   let state: ScriptVideoGenerationStatus = { taskId, status: 'failed', stage: 'polling', code: 'VIDEO_FAILED', error: 'Timeout' }
   const checkedOriginal: number[] = []
+  let holdRecovery: { started: () => void; gate: Promise<void> } | undefined
   const unused = () => { throw new Error('unexpected generation') }
   const app = createScriptVideoRoutes(store, {
     generateScriptVideoOutline: unused, generateScriptVideoCards: unused,
     reviseScriptVideoCard: unused, assertScriptVideoFormal: () => 0, recoverVideoTask: unused,
     startScriptVideoGeneration: async () => { submissions++; return { taskId, status: 'processing' } },
     getScriptVideoGeneration: async (id, options) => {
-      if (options?.resumeOriginal) checkedOriginal.push(id)
+      if (options?.resumeOriginal) {
+        checkedOriginal.push(id)
+        if (holdRecovery) {
+          holdRecovery.started()
+          await holdRecovery.gate
+        }
+      }
       return state
     },
   })
@@ -68,7 +76,40 @@ test('reopening an episode checks a timed-out original video and attaches its la
 
   const videoUrl = '/static/videos/overnight.mp4'
   state = { taskId, status: 'completed', stage: 'completed', videoUrl }
-  assert.equal((await app.request(`${root}/activity`)).status, 200)
+  checkedOriginal.length = 0
+  const lookupStarted = Promise.withResolvers<void>()
+  const releaseLookup = Promise.withResolvers<void>()
+  holdRecovery = { started: lookupStarted.resolve, gate: releaseLookup.promise }
+  const reads: Promise<Response>[] = []
+  const read = (path: string) => {
+    const pending = Promise.resolve(app.request(path))
+    reads.push(pending)
+    return pending
+  }
+  try {
+    const snapshot = await Promise.race([read(`${root}?view=snapshot`), lookupStarted.promise.then(() => 'provider lookup started')])
+    assert.ok(snapshot instanceof Response, '分集快照不得启动或等待服务商查询')
+    assert.equal(snapshot.status, 200)
+    assert.deepEqual(checkedOriginal, [])
+
+    const first = read(`${root}/activity?refresh=background`)
+    await lookupStarted.promise
+    const second = read(`${root}/activity?refresh=background`)
+    const activity = await Promise.race([Promise.all([first, second]), setImmediate('provider lookup still pending')])
+    assert.ok(Array.isArray(activity), '活动轮询不得等待服务商查询完成')
+    assert.ok(activity.every(response => response.status === 200))
+
+    let legacyDone = false
+    const legacyRead = read(`${root}/activity`).then(response => { legacyDone = true; return response })
+    await setImmediate()
+    assert.equal(legacyDone, false, '旧接口仍等待恢复结果')
+    assert.deepEqual(checkedOriginal, [taskId], '并发轮询和旧接口共用同一次服务商查询')
+    releaseLookup.resolve()
+    assert.equal((await legacyRead).status, 200)
+  } finally {
+    releaseLookup.resolve()
+    await Promise.allSettled(reads)
+  }
   const { episode: reopened } = await store.episode(project.id, episode.id)
   assert.equal(reopened.cards[0].videoUrl, videoUrl)
   assert.equal(reopened.tasks[0].status, 'completed')

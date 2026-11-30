@@ -2,6 +2,7 @@
   <section class="sv-frame-list" :class="{ 'sv-frame-list-compact': compact }" aria-label="成片参考帧">
     <h3 v-if="compact" class="sv-frame-heading">连续性参考</h3>
     <p v-if="loading" class="sv-frame-status" role="status">正在准备参考帧…</p>
+    <p v-if="loadingSources" class="sv-frame-status" role="status">正在读取来源成片…</p>
     <p v-if="error" class="sv-frame-error" role="alert">{{ error }}
       <button type="button" class="btn btn-sm btn-ghost" :disabled="busy" @click="$emit('retry')">重新读取</button>
     </p>
@@ -26,6 +27,7 @@
           <BaseSelect aria-label="选帧来源成片" menu-class="vp-workspace-menu" :model-value="sourceKey(pickedSource, pickedSourceCardId, pickedSourceEpisodeId)" :options="sourceOptions"
             :open-highlight-value="sourceMenuOpeningValue" placeholder="选择来源成片" searchable :disabled="busy" @update:model-value="changeSource" />
         </div>
+        <span v-else-if="!pickedSource">暂无可选成片</span>
         <video v-if="pickedSource" ref="videos" :key="sourceKey(pickedSource, pickedSourceCardId, pickedSourceEpisodeId)" :src="pickedSource" controls playsinline preload="metadata"
           :aria-label="`${label(row)}来源成片`" @loadedmetadata="metadata($event, row)" @durationchange="metadata($event, row)"
           @timeupdate="readTime" @seeked="readTime" @error="playbackError = '来源成片暂时无法播放。'" />
@@ -52,6 +54,7 @@ const props = defineProps<{
   loading: boolean
   changing: boolean
   error: string
+  loadSources?: () => Promise<ScriptVideoReferenceFrames | undefined>
   choose: (row: Row, mode: FrameSelection, seconds?: number, source?: FrameSource) => Promise<boolean>
 }>()
 const emit = defineEmits<{ retry: []; preview: [name: string, url: string] }>()
@@ -59,7 +62,8 @@ const emptyTail: Row = { kind: 'tail', mode: 'auto', state: 'missing' }
 const emptyStyle: Row = { kind: 'lighting', mode: 'auto', state: 'missing' }
 const rows = computed(() => [props.frames?.tail ?? emptyTail, ...(props.frames?.lighting.length
   ? [...props.frames.lighting].sort((a, b) => (a.startShot ?? Infinity) - (b.startShot ?? Infinity)) : [emptyStyle])])
-const busy = computed(() => props.loading || props.changing)
+const loadingSources = ref(false)
+const busy = computed(() => props.loading || props.changing || loadingSources.value)
 const pickedKey = ref(''), pickedSource = ref(''), ready = ref(false), seconds = ref<number>(), playbackError = ref('')
 const pickedSourceCardId = ref<string>()
 const pickedSourceEpisodeId = ref<string>()
@@ -96,7 +100,9 @@ const selectedSource = computed(() => pickerSources.value.find(source =>
   source.cardId === pickedSourceCardId.value && source.videoUrl === pickedSource.value &&
   source.sourceEpisodeId === pickedSourceEpisodeId.value))
 function canPick(row: Row) {
-  return !!row.videoUrl || (row.kind === 'tail' || row.startShot !== undefined) && manualSources.value.length > 0
+  if (row.videoUrl) return true
+  if (row.kind !== 'tail' && row.startShot === undefined) return false
+  return manualSources.value.length > 0 || (!!props.frames && !!props.loadSources)
 }
 function label(row: Row) {
   if (row.kind === 'tail') return props.frames?.previousEpisodeSources?.length ? '续接参考帧' : '上一段尾帧'
@@ -123,12 +129,20 @@ function showSource(videoUrl: string, cardId?: string, sourceEpisodeId?: string)
   pickedSourceCardId.value = cardId
   pickedSourceEpisodeId.value = sourceEpisodeId
 }
-function openPicker(row: Row) {
-  if (pickedKey.value === keyOf(row)) return
-  if (props.frames?.projectSources) {
-    const source = props.frames.previousPlayableSource
+async function openPicker(row: Row) {
+  const key = keyOf(row)
+  if (pickedKey.value === key || busy.value) return
+  let state = props.frames
+  if (props.loadSources) {
+    loadingSources.value = true
+    try { state = await props.loadSources() }
+    finally { loadingSources.value = false }
+    if (!state) return
+  }
+  if (state?.projectSources) {
+    const source = state.previousPlayableSource
     showSource(source?.videoUrl ?? '', source?.cardId, source?.sourceEpisodeId)
-    pickedKey.value = keyOf(row)
+    pickedKey.value = key
     return
   }
   const choices = sourceChoices(row)
@@ -136,7 +150,7 @@ function openPicker(row: Row) {
     (!row.sourceEpisodeId || source.sourceEpisodeId === row.sourceEpisodeId))
   const preferred = saved ?? (!row.videoUrl ? choices.at(-1) : undefined)
   showSource(preferred?.videoUrl ?? row.videoUrl ?? '', preferred?.cardId ?? row.sourceCardId, preferred?.sourceEpisodeId ?? row.sourceEpisodeId)
-  pickedKey.value = keyOf(row)
+  pickedKey.value = key
 }
 function changeSource(key: string) {
   if (busy.value) return

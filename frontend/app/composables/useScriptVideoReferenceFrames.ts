@@ -11,9 +11,12 @@ export function useScriptVideoReferenceFrames(
   current: () => Scope | undefined, sourceRevision: () => string,
   save: (projectId: string) => Promise<void>, request: Request,
 ) {
-  const frames = shallowRef<ScriptVideoReferenceFrames>()
+  const rows = shallowRef<ScriptVideoReferenceFrames>()
+  const catalog = shallowRef<Pick<ScriptVideoReferenceFrames, 'projectSources' | 'previousPlayableSource'>>()
+  const frames = computed(() => rows.value && (catalog.value ? { ...rows.value, ...catalog.value } : rows.value))
   const loading = ref(false), changing = ref(false), error = ref('')
   let reader: AbortController | undefined, writer: AbortController | undefined
+  let catalogReader: AbortController | undefined
   let timer: ReturnType<typeof setTimeout> | undefined
   let sourceVersion = 0
   let refreshQueued = false
@@ -29,16 +32,16 @@ export function useScriptVideoReferenceFrames(
     refreshQueued = false
     const controller = reader = new AbortController()
     // Keep the current rows and player usable while newer results are fetched.
-    const initial = !frames.value
+    const initial = !rows.value
     loading.value = initial
     if (!keepError) error.value = ''
     try {
       if (saveFirst) await save(scope.projectId)
       if (controller.signal.aborted) return
-      const result = await request(endpoint, {}, controller.signal)
+      const result = await request(endpoint, { scope: 'automatic' }, controller.signal)
       if (!controller.signal.aborted) {
         if (initial) error.value = ''
-        frames.value = result
+        rows.value = result
       }
     } catch (cause) {
       if (!controller.signal.aborted && (!keepError || initial))
@@ -52,6 +55,26 @@ export function useScriptVideoReferenceFrames(
     }
   }
   const refresh = async () => { if (!changing.value) await load(true) }
+
+  async function loadSources() {
+    const scope = current(), endpoint = path.value
+    if (!scope || !rows.value || changing.value || catalogReader) return
+    const controller = catalogReader = new AbortController()
+    error.value = ''
+    try {
+      await save(scope.projectId)
+      if (controller.signal.aborted) return
+      const result = await request(endpoint, {}, controller.signal)
+      if (controller.signal.aborted) return
+      catalog.value = { projectSources: result.projectSources, previousPlayableSource: result.previousPlayableSource }
+      return result
+    } catch (cause) {
+      if (!controller.signal.aborted)
+        error.value = cause instanceof Error ? cause.message : '来源成片读取失败'
+    } finally {
+      if (catalogReader === controller) catalogReader = undefined
+    }
+  }
 
   function queueRefresh() {
     refreshQueued = true
@@ -68,7 +91,10 @@ export function useScriptVideoReferenceFrames(
   function reset() {
     cancelRead()
     refreshQueued = false
-    frames.value = undefined
+    rows.value = undefined
+    catalogReader?.abort()
+    catalogReader = undefined
+    catalog.value = undefined
     writer?.abort()
     writer = undefined
     changing.value = false
@@ -121,7 +147,7 @@ export function useScriptVideoReferenceFrames(
             !validScriptVideoFrameTime(frame.seconds))
           throw new Error('来源成片已变化，请刷新后重新选帧。')
         if (sourceVersion !== version) {
-          const latest = await request(endpoint, {}, controller.signal)
+          const latest = await request(endpoint, source ? {} : { scope: 'automatic' }, controller.signal)
           if (controller.signal.aborted) return false
           const latestRow = selectedRow(latest)
           if (!latestRow || (source ? !matchesSource(latest, latestRow, source) : latestRow.videoUrl !== videoUrl))
@@ -152,5 +178,5 @@ export function useScriptVideoReferenceFrames(
     }
     return saved
   }
-  return { frames, loading, changing, error, refresh, choose }
+  return { frames, loading, changing, error, refresh, loadSources, choose }
 }

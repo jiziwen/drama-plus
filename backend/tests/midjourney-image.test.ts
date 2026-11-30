@@ -199,7 +199,7 @@ test('资产画廊的火灵灵配置提交绘图、轮询任务并保存图片',
     ])
   })
 
-  await t.test('项目资产的 MJ 出图使用已启用的绘图模型与场景专用提示词', async () => {
+  await t.test('项目资产的 MJ 出图原样使用已保存提示词，场景整理由单独请求触发', async () => {
     const { ScriptVideoStore } = await import('../src/services/script-video-store.js')
     const { createScriptVideoAssetImages } = await import('../src/routes/script-video-asset-images.js')
     const store = new ScriptVideoStore(join(root, 'script-video'))
@@ -240,20 +240,63 @@ test('资产画廊的火灵灵配置提交绘图、轮询任务并保存图片',
         }
         assert.fail('项目场景出图未完成')
       }
-      const startedAt = calls.length
       const draw = () => images.routes.request(`/projects/${id}/assets/generate`, post({
         assetIds: ['courtyard', 'key'], mode: 'midjourney',
       }))
+      const prepare = (assetId = 'courtyard') => images.routes.request(`/projects/${id}/assets/${assetId}/midjourney-prompt`, post({}))
+      const beforePreparation = calls.length
+      assert.equal((await prepare('key')).status, 400)
+      const prepared = await prepare()
+      assert.equal(prepared.status, 200)
+      const { prompt } = (await prepared.json()).data
+      assert.match(prompt, /2×2/u)
+      assert.ok(prompt.includes(rewritten))
+      assert.doesNotMatch(prompt, /建筑骨架|旧版机位标签|庭院里铺满晨光|--no [^\n]*\btext\b/u)
+      assert.match(prompt, /--raw .*--ar 16:9$/u)
+      assert.match(receivedDescription, /青石庭院.*东侧白玉门/u)
+      assert.doesNotMatch(receivedDescription, /旧版机位标签|--raw/u)
+      assert.equal((await store.summary(id)).assets[0].imagePrompt, scenePrompt)
+      assert.equal(calls.length, beforePreparation)
+
+      rewriteUnavailable = true
+      const fallback = await prepare()
+      assert.equal(fallback.status, 200)
+      const fallbackPrompt = (await fallback.json()).data.prompt
+      assert.match(fallbackPrompt, /青石庭院.*东侧白玉门/u)
+      assert.match(fallbackPrompt, /--ar 16:9$/u)
+      assert.equal((await store.summary(id)).assets[0].imagePrompt, scenePrompt)
+      assert.equal(calls.length, beforePreparation)
+
+      const editedPrompt = prompt.replace('--ar 16:9', '--aspect 3:2').replace('冷蓝晨光', '暖色晨光')
+      await store.mutateAssets(id, assets => ({
+        assets: assets.map(asset => asset.id === 'courtyard' ? { ...asset, imagePrompt: editedPrompt } : asset),
+        result: undefined,
+      }))
+      const existingRatio = await prepare()
+      assert.equal(existingRatio.status, 200)
+      const ratioPrompt = (await existingRatio.json()).data.prompt
+      assert.equal(ratioPrompt.match(/同一空景的 2×2 场景设定图/gu)?.length, 1)
+      assert.match(ratioPrompt, /--aspect 3:2/u)
+      assert.doesNotMatch(ratioPrompt, /--ar 16:9/u)
+      const savedPrompt = ` ${editedPrompt}\n`
+      await store.mutateAssets(id, assets => ({
+        assets: assets.map(asset => asset.id === 'courtyard' ? { ...asset, imagePrompt: savedPrompt } : asset),
+        result: undefined,
+      }))
+      receivedDescription = ''
+      const startedAt = calls.length
       const submitted = await draw()
       assert.equal(submitted.status, 200)
       assert.deepEqual((await submitted.json()).data.started, ['courtyard'])
       const asset = await finishedScene()
       const [, prop] = (await store.summary(id)).assets
-      assert.equal(asset.imagePrompt, scenePrompt)
+      assert.equal(asset.imagePrompt, savedPrompt)
+      assert.equal(receivedDescription, '')
       assert.equal(prop.imageTaskId, undefined)
       const task = await completed(asset.imageTaskId)
       assert.equal(task.configId, config.id)
       assert.equal(task.model, 'mj_imagine')
+      assert.equal(task.prompt, savedPrompt)
       assert.equal(asset.image, '/' + task.localPath)
       assert.deepEqual(JSON.parse(task.params!).scriptVideoAsset, {
         projectId: id, assetId: 'courtyard', requestId: asset.imageRequestId,
@@ -263,20 +306,7 @@ test('资产画廊的火灵灵配置提交绘图、轮询任务并保存图片',
       const request = calls[startedAt].body as { botType: string; prompt: string; base64Array: string[] }
       assert.equal(request.botType, 'MID_JOURNEY')
       assert.deepEqual(request.base64Array, [])
-      assert.match(request.prompt, /2×2/u)
-      assert.ok(request.prompt.includes(rewritten))
-      assert.doesNotMatch(request.prompt, /建筑骨架|旧版机位标签|庭院里铺满晨光|--no [^\n]*\btext\b/u)
-      assert.match(request.prompt, /--raw .*--ar 16:9$/u)
-      assert.match(receivedDescription, /青石庭院.*东侧白玉门/u)
-      assert.doesNotMatch(receivedDescription, /旧版机位标签|--raw/u)
-
-      rewriteUnavailable = true
-      const fallbackAt = calls.length
-      assert.deepEqual((await (await draw()).json()).data.started, ['courtyard'])
-      assert.equal((await finishedScene()).imagePrompt, scenePrompt)
-      const fallbackRequest = calls[fallbackAt].body as { prompt: string }
-      assert.match(fallbackRequest.prompt, /青石庭院.*东侧白玉门/u)
-      assert.match(fallbackRequest.prompt, /--ar 16:9$/u)
+      assert.equal(request.prompt, savedPrompt)
 
       db.update(schema.aiServiceConfigs).set({ isActive: false }).where(eq(schema.aiServiceConfigs.baseUrl, origin + '/v1')).run()
       db.update(schema.aiServiceConfigs).set({ isActive: false }).where(eq(schema.aiServiceConfigs.provider, 'midjourney')).run()

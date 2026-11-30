@@ -657,7 +657,7 @@ function dismissMention() {
   closeMention()
 }
 
-function setText(next, caret) {
+function setText(next, caret, option) {
   const ta = taEl.value
   const previous = props.manageHistory ? editingPosition() : undefined
   if (ta) {
@@ -668,12 +668,12 @@ function setText(next, caret) {
   lastEmittedText = next
   closeMention()
   closePreview()
-  emitEdit(next, ta, previous)
+  emitEdit(next, ta, previous, option)
   emit('commit', next)
 }
 
-function emitEdit(value, target, previous) {
-  if (props.manageHistory) emit('update:modelValue', value, target, previous)
+function emitEdit(value, target, previous, option) {
+  if (props.manageHistory) emit('update:modelValue', value, target, previous, option)
   else emit('update:modelValue', value, target)
 }
 
@@ -797,7 +797,7 @@ function pick(opt) {
   const after = ta.value.slice(mention.value.end)
   const insert = `@${opt.value} `
   const next = before + insert + after
-  setText(next, before.length + insert.length)
+  setText(next, before.length + insert.length, opt)
 }
 
 function onBlur(e) {

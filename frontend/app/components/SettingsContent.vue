@@ -96,7 +96,7 @@
                   <div class="config-line">
                     <span class="config-name">{{ c.name || `${c.provider}-${c.service_type}` }}</span>
                     <span v-if="isServerVideoCli(c.provider)" class="tag tag-accent">{{ t('settings.jimeng.cli') }}</span>
-                    <span v-else :class="['tag', c.api_key || c.provider === 'comfyui' ? 'tag-success' : 'tag-error']">{{ c.provider === 'comfyui' ? t('settings.comfyui.localService') : c.api_key ? t('settings.ai.hasKey') : t('settings.ai.noKey') }}</span>
+                    <span v-else :class="['tag', c.api_key || c.has_secret_key || c.provider === 'comfyui' ? 'tag-success' : 'tag-error']">{{ c.provider === 'comfyui' ? t('settings.comfyui.localService') : c.api_key || c.has_secret_key ? t('settings.ai.hasKey') : t('settings.ai.noKey') }}</span>
                     <span v-if="!c.is_active" class="tag">{{ t('settings.common.disabled') }}</span>
                   </div>
                   <div class="config-models">
@@ -483,6 +483,11 @@
             </div>
             </template>
           </section>
+          <template v-else-if="cfgForm.provider === 'jimeng-agent'">
+            <label class="field"><span class="field-label">Access Key (AK)</span><input v-model.trim="cfgForm.access_key" class="input" autocomplete="off" /></label>
+            <label class="field"><span class="field-label">Secret Key (SK)</span><input v-model="cfgForm.secret_key" class="input" type="password" autocomplete="new-password" :placeholder="cfgEditId ? '留空保留已保存的密钥' : '输入即梦 API Secret Key'" /></label>
+            <p class="field-hint">即梦 API 使用独立 Token 计费；参考素材需要可供即梦访问的公网链接。</p>
+          </template>
           <template v-else>
             <label class="field"><span class="field-label">API Key</span><input v-model="cfgForm.api_key" class="input" type="password" placeholder="sk-..." /></label>
             <label class="field"><span class="field-label">Base URL</span><input v-model="cfgForm.base_url" class="input" placeholder="https://..." /></label>
@@ -565,7 +570,7 @@
           </div>
         </div>
         <div class="dialog-foot">
-          <button v-if="cfgForm.provider !== 'jimeng' && (!activeVideoCli || cliDialogAccountId)" type="button" class="btn btn-ghost test-draft-btn" :disabled="cfgTesting || cfgOperationPending" @click="testDraftCfg">
+          <button v-if="!['jimeng', 'jimeng-agent'].includes(cfgForm.provider) && (!activeVideoCli || cliDialogAccountId)" type="button" class="btn btn-ghost test-draft-btn" :disabled="cfgTesting || cfgOperationPending" @click="testDraftCfg">
             <Loader2 v-if="cfgTesting" :size="12" class="animate-spin" />
             <span v-else>{{ t('settings.cfg.test') }}</span>
           </button>
@@ -816,7 +821,8 @@ const cfgSaving = ref(false)
 const cfgTestResult = ref(null)
 const cfgToDelete = ref(null)
 const deletingCfg = ref(false)
-const cfgForm = reactive({ name: '', provider: '', api_key: '', base_url: '', models: [], service_type: 'text', temperature: '', comfy_timeout: 120, comfy_resolution: 'auto', comfy_width: 1024, comfy_height: 1024, comfy_json: '' })
+const cfgForm = reactive({ name: '', provider: '', api_key: '', access_key: '', secret_key: '', base_url: '', models: [], service_type: 'text', temperature: '', comfy_timeout: 120, comfy_resolution: 'auto', comfy_width: 1024, comfy_height: 1024, comfy_json: '' })
+const savedJimengAccessKey = ref('')
 const isServerVideoCli = provider => provider === 'jimeng' || provider === 'libtv'
 const activeVideoCli = computed(() => cfgDialog.value && isServerVideoCli(cfgForm.provider) ? cfgForm.provider : undefined)
 const cfgAccountBinding = ref(null)
@@ -971,7 +977,7 @@ const providerSelectOptions = computed(() => {
   if (['text', 'image', 'video'].includes(cfgForm.service_type)) available.push({ label: '302.AI', value: '302ai' })
   if (['text', 'video'].includes(cfgForm.service_type)) available.push({ label: 'AICost', value: 'aicost' })
   if (cfgForm.service_type === 'image') available.push({ label: '火灵灵 · Midjourney', value: 'midjourney' })
-  if (cfgForm.service_type === 'video') available.push({ label: '即梦积分', value: 'jimeng' }, { label: 'LibTV', value: 'libtv' })
+  if (cfgForm.service_type === 'video') available.push({ label: '即梦积分', value: 'jimeng' }, { label: '即梦 API', value: 'jimeng-agent' }, { label: 'LibTV', value: 'libtv' })
   return available
 })
 const serviceMeta = computed(() => ({
@@ -1002,6 +1008,7 @@ const providerPresets = {
     '302ai': { label: '302.AI', baseUrl: 'https://api.302ai.com', models: [] },
     aicost: { label: 'AICost', baseUrl: 'https://www.aicost.me', models: [] },
     jimeng: { label: '即梦积分 · 官方 CLI', baseUrl: '', models: ['jimeng-seedance-2.5'] },
+    'jimeng-agent': { label: '即梦 API', baseUrl: 'https://jimeng.jianying.com', models: ['seedance25', 'seedance25_flash', 'seedance20', 'seedance20_fast', 'seedance20_mini'] },
     libtv: { label: 'LibTV · 官方 CLI', baseUrl: '', models: libtvVideoModels },
   },
 }
@@ -1014,7 +1021,7 @@ function presetsByType(type) {
 }
 function selectCfgProvider(provider) {
   if (cfgOperationPending.value || cfgForm.provider === provider) return
-  if (isServerVideoCli(provider)) {
+  if (isServerVideoCli(provider) || provider === 'jimeng-agent') {
     applyProviderPreset('video', provider)
     return
   }
@@ -1103,10 +1110,11 @@ async function removeCfg(config) {
 }
 function startAddCfg(t) {
   cfgEditId.value = null
+  savedJimengAccessKey.value = ''
   cfgAccountBinding.value = null
   cfgSavedForAuthorization.value = false
   cfgTestResult.value = null
-  Object.assign(cfgForm, { name: '', provider: '', api_key: '', base_url: '', models: [], service_type: t, temperature: '', comfy_timeout: 120, comfy_resolution: 'auto', comfy_width: t === 'video' ? 608 : 1024, comfy_height: t === 'video' ? 320 : 1024, comfy_json: '' })
+  Object.assign(cfgForm, { name: '', provider: '', api_key: '', access_key: '', secret_key: '', base_url: '', models: [], service_type: t, temperature: '', comfy_timeout: 120, comfy_resolution: 'auto', comfy_width: t === 'video' ? 608 : 1024, comfy_height: t === 'video' ? 320 : 1024, comfy_json: '' })
   comfyConfigError.value = ''
   const firstPreset = presetsByType(t)[0]
   if (firstPreset) applyProviderPreset(t, firstPreset.key)
@@ -1115,6 +1123,7 @@ function startAddCfg(t) {
 function startEditCfg(c) {
   comfyConfigError.value = ''
   cfgEditId.value = c.id
+  savedJimengAccessKey.value = c.provider === 'jimeng-agent' ? (c.access_key || '') : ''
   cfgAccountBinding.value = { provider: c.provider, id: c.video_cli_account_id }
   cfgSavedForAuthorization.value = false
   cfgTestResult.value = null
@@ -1122,6 +1131,8 @@ function startEditCfg(c) {
     name: c.name || '',
     provider: c.provider,
     api_key: c.api_key || '',
+    access_key: c.access_key || '',
+    secret_key: '',
     base_url: c.base_url || '',
     models: Array.isArray(c.model) ? [...c.model] : String(c.model || '').split(',').map(s => s.trim()).filter(Boolean),
     service_type: c.service_type,
@@ -1174,6 +1185,12 @@ async function testExistingCfg(c) {
 async function saveCfg() {
   if (cfgOperationPending.value) return
   if (!cfgForm.provider) { toast.warning(t('settings.cfg.providerRequired')); return }
+  if (cfgForm.provider === 'jimeng-agent' && (!cfgForm.access_key || (!cfgEditId.value && !cfgForm.secret_key))) {
+    toast.warning('请填写即梦 API 的 Access Key 和 Secret Key'); return
+  }
+  if (cfgForm.provider === 'jimeng-agent' && !cfgForm.secret_key && cfgForm.access_key !== savedJimengAccessKey.value) {
+    toast.warning('更换 Access Key 时请同时填写 Secret Key'); return
+  }
   const models = [...cfgForm.models]
   const temperature = cfgForm.temperature === '' || cfgForm.temperature === null ? null : Number(cfgForm.temperature)
   if (temperature !== null && (!Number.isFinite(temperature) || temperature < 0 || temperature > 2)) {
@@ -1187,7 +1204,9 @@ async function saveCfg() {
     const payload = {
       name: cfgForm.name,
       provider: cfgForm.provider,
-      api_key: isCli ? '' : cfgForm.api_key,
+      api_key: isCli ? '' : cfgForm.provider === 'jimeng-agent'
+        ? (cfgForm.secret_key ? JSON.stringify({ accessKey: cfgForm.access_key, secretKey: cfgForm.secret_key }) : '')
+        : cfgForm.api_key,
       base_url: isCli ? '' : cfgForm.base_url,
       model: models,
       temperature,

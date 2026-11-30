@@ -50,12 +50,12 @@ function flatten(node: any): any[] {
 const makeAsset = (id: string, name: string): preview.PreviewAsset => ({id, name, kind:'character', image: '/static/' + id + '.png'})
 const assets = [makeAsset('guard','侍卫'), makeAsset('night','侍卫_夜行'), makeAsset('other','第三人')]
 type EditorTab = 'shots' | 'prompt' | 'revise' | 'continuity' | 'preview'
-function setup(ids: string[], { tab, openPrompt = true, completedTaskVideoUrl, assetList = assets, episodeAssetIds, referencePanelTarget, finalPrompt, videoVoiceWarning }: {
-  tab?: EditorTab; openPrompt?: boolean; completedTaskVideoUrl?: string; assetList?: preview.PreviewAsset[]; episodeAssetIds?: string[]; referencePanelTarget?: HTMLElement
-  finalPrompt?: { delivery?: FinalPromptDelivery; error?: string }; videoVoiceWarning?: string
+function setup(ids: string[], { tab, openPrompt = true, completedTaskVideoUrl, assetList = assets, episodeAssetIds, referencePanelTarget, segmentChecksTarget, finalPrompt, videoVoiceWarning, promptMode }: {
+  tab?: EditorTab; openPrompt?: boolean; completedTaskVideoUrl?: string; assetList?: preview.PreviewAsset[]; episodeAssetIds?: string[]; referencePanelTarget?: HTMLElement; segmentChecksTarget?: HTMLElement
+  finalPrompt?: { delivery?: FinalPromptDelivery; error?: string }; videoVoiceWarning?: string; promptMode?: 'reference-guide' | 'inline'
 } = {}) {
   const card: preview.PreviewCard = {id:'c', title:'片段', summary:'', duration:3, assetIds:ids, shots:[], prompt:'@侍卫_夜行 入场。', status:'draft', version:1, combat:false}
-  const props = vue.reactive({card, assets: assetList, tab, completedTaskVideoUrl, episodeAssetIds, referencePanelTarget, finalPrompt, videoVoiceWarning,
+  const props = vue.reactive({card, assets: assetList, tab, completedTaskVideoUrl, episodeAssetIds, referencePanelTarget, segmentChecksTarget, finalPrompt, videoVoiceWarning, promptMode,
     canUploadPromptMedia: false, uploadingPromptMedia: undefined as 'image' | 'audio' | undefined})
   const tabChanges: EditorTab[] = []
   const uploadedMedia: { file: File; kind: 'image' | 'audio' }[] = []
@@ -108,6 +108,113 @@ test('最终稿手动引用的本集外道具会出现在右栏，移除时保�
   editor.nodes().find(node => node.props?.['aria-label'] === '移除参考素材 新灯笼').props.onClick()
   assert.equal(editor.props.card.finalPromptEdit?.text, '提起新灯笼。继续前行。')
   assert.deepEqual(editor.names(), [])
+})
+
+test('等待最终提示词时遮住底稿，收到预览后在原输入框显示最终稿', () => {
+  const editor = setup(['night'], { finalPrompt: {} })
+  const field = () => editor.nodes().find(node => node.type === menu)
+  assert.equal(field().props.inert, true)
+  assert.ok(editor.nodes().some(node => node.props?.role === 'status' && node.children === '正在加载最终提示词…'))
+
+  const delivery: FinalPromptDelivery = { source: 'preview', prompt: '侍卫转身。', images: [], audios: [], missingVoices: [] }
+  editor.props.finalPrompt = { delivery }
+  assert.equal(field().props.inert, undefined)
+  assert.equal(field().props['model-value'], delivery.prompt)
+  assert.ok(!editor.nodes().some(node => node.children === '正在加载最终提示词…'))
+})
+
+test('提示词请求失败或需要手动编辑时仍可使用输入框', () => {
+  const editor = setup(['night'], { finalPrompt: { error: '同步失败' } })
+  const field = () => editor.nodes().find(node => node.type === menu)
+  assert.equal(field().props.inert, undefined)
+  assert.ok(editor.nodes().some(node => node.children === '重新加载'))
+
+  editor.props.finalPrompt = {}
+  editor.props.card.promptNeedsSync = true
+  assert.equal(field().props.inert, undefined)
+  editor.props.card.promptNeedsSync = false
+  editor.props.card.finalPromptEdit = { text: '保留我编辑的提示词。', references: [] }
+  assert.equal(field().props.inert, undefined)
+  assert.equal(field().props['model-value'], '保留我编辑的提示词。')
+})
+
+test('最终提示词失焦并刷新后仍能撤销删除，也能重做', () => {
+  const delivery: FinalPromptDelivery = { source: 'preview', prompt: '侍卫转身。', images: [], audios: [], missingVoices: [] }
+  const editor = setup([], { finalPrompt: { delivery } })
+  const field = () => editor.nodes().find(node => node.type === menu)
+  field().props.onFocus()
+  const shortened = '侍卫。'
+  editPrompt(field(), shortened)
+  field().props.onCommit(shortened, true)
+  editor.props.finalPrompt = { delivery: { ...delivery, prompt: shortened } }
+  assert.equal(field().props['model-value'], shortened)
+
+  field().props.onFocus()
+  field().props.onHistory('undo')
+  assert.equal(editor.props.card.finalPromptEdit, undefined)
+  assert.equal(field().props['model-value'], delivery.prompt)
+  field().props.onHistory('redo')
+  assert.equal(editor.props.card.finalPromptEdit?.text, shortened)
+})
+
+test('右栏移除参考素材后可从面板或提示词工具撤销并恢复原绑定', () => {
+  const prop: preview.PreviewAsset = { id: 'blanket', kind: 'prop', name: '被子', image: '/static/blanket.png' }
+  const inferred = makeAsset('inferred', '从镜头推断的角色')
+  const editor = setup([prop.id], { assetList: [prop, inferred] })
+  const original = { text: '推开@被子。', references: [{ key: 'image:blanket', tag: '@被子', name: '被子', named: true as const }] }
+  editor.props.card.finalPromptEdit = original
+  editor.props.card.shots = [{ id: 'shot', duration: 3, camera: '', action: '推开被子', dialogue: '', visualAssetIds: [prop.id] }]
+  editor.props.card.manualAssetIds = [prop.id]
+  editor.nodes().find(node => node.props?.['aria-label'] === '移除参考素材 被子').props.onClick()
+  assert.deepEqual(editor.names(), [])
+  assert.equal(editor.props.card.finalPromptEdit?.text, '推开被子。')
+
+  const removed = editor.props.card
+  editor.props.card = { ...removed, version: removed.version + 1, manualAssetIds: [], assetIds: [inferred.id],
+    shots: [{ ...removed.shots[0]!, camera: '平视' }] }
+  const panel = () => editor.nodes().find(node => node.props?.['aria-label'] === '本段参考' && node.props?.onKeydown)
+  let prevented = 0
+  panel().props.onKeydown({ key: 'z', ctrlKey: true, target: { closest: () => ({}) }, preventDefault: () => prevented++ })
+  assert.equal(prevented, 0)
+  panel().props.onKeydown({ key: 'z', ctrlKey: true, preventDefault: () => prevented++ })
+  assert.equal(prevented, 1)
+  assert.deepEqual(editor.props.card.finalPromptEdit, original)
+  assert.deepEqual(Array.from(editor.props.card.assetIds), [prop.id, inferred.id])
+  assert.deepEqual(editor.props.card.shots[0]?.visualAssetIds, [prop.id])
+  assert.equal(editor.props.card.shots[0]?.camera, '平视')
+  assert.ok(editor.names().includes('移除参考素材 被子'))
+
+  panel().props.onKeydown({ key: 'z', metaKey: true, shiftKey: true, preventDefault: () => prevented++ })
+  assert.ok(!editor.names().includes('移除参考素材 被子'))
+  const undo = editor.nodes().find(node => node.type === 'button' && node.children === '撤销')
+  assert.equal(undo.props.disabled, false)
+  undo.props.onClick()
+  assert.ok(editor.names().includes('移除参考素材 被子'))
+})
+
+test('右栏移除参考图后在提示词手动引用，连续撤销能恢复原稿和原绑定', () => {
+  const prop: preview.PreviewAsset = { id: 'blanket', kind: 'prop', name: '被子', image: '/static/blanket.png' }
+  const delivery: FinalPromptDelivery = { source: 'preview', prompt: '推开@图片1被子。',
+    images: [{ index: 1, key: 'image:blanket', name: '被子', tag: '@图片1', url: prop.image }], audios: [], missingVoices: [] }
+  const editor = setup([prop.id], { assetList: [prop], finalPrompt: { delivery } })
+  editor.props.card.prompt = '推开@被子。'
+  editor.nodes().find(node => node.props?.['aria-label'] === '移除参考素材 被子').props.onClick()
+  const withoutReference = { ...delivery, prompt: '推开被子。', images: [] }
+  editor.props.finalPrompt = { delivery: withoutReference }
+  const field = () => editor.nodes().find(node => node.type === menu).props
+  field().onFocus()
+  const option = field().options.find((choice: { id: string }) => choice.id === prop.id)
+  const text = '推开@被子。'
+  field()['onUpdate:modelValue'](text, { value: text, selectionStart: text.length, selectionEnd: text.length }, undefined, option)
+  assert.equal(editor.props.card.excludedAssetIds, undefined)
+
+  field().onHistory('undo')
+  assert.equal(editor.props.card.finalPromptEdit, undefined)
+  assert.deepEqual(editor.props.card.excludedAssetIds, [prop.id])
+  field().onHistory('undo')
+  assert.equal(editor.props.card.prompt, '推开@被子。')
+  assert.deepEqual(Array.from(editor.props.card.assetIds), [prop.id])
+  assert.deepEqual(editor.names(), ['移除参考素材 被子'])
 })
 
 test('待确认素材按钮悬停和键盘聚焦显示原图，只有点击提交选择', async () => {
@@ -203,14 +310,15 @@ test('结构化场景有两个实际存在的候选才显示自动选择标记',
 
 test('候选只剩一个真实资产时，保留补齐入口而不打开冲突按钮和预览', async () => {
   const editor = setup(['guard'], { assetList: [assets[0]!] })
-  editor.props.card = { ...editor.props.card, prompt: '画面与动作：侍卫入场。', assetBindingRequirements: [
+  editor.props.card = { ...editor.props.card, prompt: '画面与动作：侍卫入场。',
+    shots: [{ id: 'shot', duration: 3, camera: '中景', action: '侍卫入场。', dialogue: '' }], assetBindingRequirements: [
     { key: 'guard', kind: 'character', label: '侍卫', assetId: 'deleted', confirmed: true, candidateIds: ['guard', 'guard', 'deleted'] },
   ] }
   await vue.nextTick()
   const checks = editor.nodes().find(node => node.props?.class === 'sv-segment-checks')
   assert.match(renderedText(checks), /补齐本片段素材/u)
-  assert.ok(editor.nodes().some(node => node.type === 'button' && node.children === '查看本段问题'))
-  assert.ok(editor.nodes().some(node => node.props?.role === 'status' && /补齐本片段需要的参考素材/u.test(node.children)))
+  assert.ok(!editor.nodes().some(node => node.type === 'button' && node.children === '查看本段问题'))
+  assert.equal(editor.nodes().find(node => node.props?.class === 'sv-button sv-primary').props.disabled, false)
   assert.ok(!editor.nodes().some(node => node.type === 'button' && node.props?.onPointerenter && node.props.class !== 'sv-reference-view'))
   const details = editor.nodes().find(node => node.type === 'details' && node.props?.class === 'sv-asset-binding-other')
   assert.equal(details?.props.open, false)
@@ -675,7 +783,45 @@ function renderedText(node: any): string {
   return typeof node?.children === 'string' ? node.children : ''
 }
 
-test('生成按钮说明资产、时长和提示词阻塞原因，切换标签也可见', () => {
+test('缺参考图和音频会标红右栏的本段检查，单段生成按钮可用', () => {
+  const scene: preview.PreviewAsset = { id: 'scene', name: '庭院', kind: 'scene', image: '' }
+  const segmentChecksTarget = vue.markRaw({}) as HTMLElement
+  const editor = setup(['scene'], {
+    assetList: [scene],
+    segmentChecksTarget,
+    videoVoiceWarning: '缺少角色参考音频：侍卫。请上传角色声音。',
+  })
+  const card = editor.props.card
+  card.prompt = '庭院里风吹过。'
+  card.shots = [{ id: 'shot', duration: 3, camera: '中景', action: '侍卫入场', dialogue: '' }]
+  card.assetPlan = {
+    cardId: card.id, assetIds: ['scene'], imageAssetIds: [], openingAssetIds: [], speakerAssetIds: [], audioAssetIds: [],
+    shots: [],
+    issues: [{ code: 'ASSET_PLAN_MISSING', usage: 'visual', shotId: 'shot', name: '庭院', candidateIds: ['scene'],
+      message: '请补齐「庭院」对应的素材。', evidence: [] }],
+  }
+  const nodes = editor.nodes()
+  const checksOutlet = nodes.find(node => node.type === vue.Teleport && node.props?.to === segmentChecksTarget)
+  assert.equal(checksOutlet.props.disabled, false)
+  const checks = flatten(checksOutlet).find(node => node.props?.class === 'sv-segment-checks')
+  assert.equal(checks.props['data-has-issues'], true)
+  assert.match(renderedText(checks), /「庭院」缺少参考图/u)
+  assert.match(renderedText(checks), /缺少角色参考音频：侍卫/u)
+  const footer = nodes.find(node => node.type === 'footer')
+  assert.equal(flatten(footer).find(node => node.props?.class === 'sv-button sv-primary').props.disabled, false)
+  assert.ok(!flatten(footer).some(node => node.children === '查看本段问题'))
+  assert.doesNotMatch(renderedText(footer), /缺少参考图|缺少角色参考音频/u)
+
+  editor.props.videoVoiceWarning = undefined
+  editor.props.assets[0]!.image = '/static/courtyard.png'
+  card.assetPlan.issues = []
+  card.assetPlan.shots = [{ shotId: 'shot', visualAssetIds: ['scene'], speakerAssetIds: [], audioAssetIds: [], bindings: [] }]
+  const cleanChecks = editor.nodes().find(node => node.props?.class === 'sv-segment-checks')
+  assert.match(renderedText(cleanChecks), /按镜头查看/u)
+  assert.equal(cleanChecks.props['data-has-issues'], undefined)
+})
+
+test('生成按钮保留时长和提示词阻塞原因，切换标签也可见', () => {
   const editor = setup(['night'])
   const card = editor.props.card
   card.shots = [{ id: 'shot', duration: 31, camera: '中景', action: '侍卫入场', dialogue: '' }]
@@ -739,7 +885,7 @@ test('本段检查把同一缺图合为一项并标注两镜，保留逐镜候�
   const checksText = renderedText(checks)
   assert.equal(checks.props.open, undefined)
   assert.equal(checksText.match(/「庭院」缺少参考图/g)?.length, 1)
-  assert.match(checksText, /「庭院」缺少参考图。[^第]*第 1、2 镜/u)
+  assert.match(checksText, /「庭院」缺少参考图。[^第]*本段第 1、2 镜/u)
   assert.equal(checksText.match(/缺少角色参考音频/g)?.length, 1)
   assert.match(checksText, /等待上一段尾帧/u)
   assert.match(checksText, /参考素材准备失败/u)
@@ -1335,3 +1481,71 @@ test('分镜没有成片链接时仍能预览已完成的任务，新成片就�
   assert.equal(editor.tabButtons().find(n => n.props['aria-pressed']).children, '成片预览')
   assert.equal(editor.nodes().find(n => n.type === 'video').props.src, currentUrl)
 })
+
+for (const promptMode of ['reference-guide', 'inline'] as const) {
+  test(`${promptMode} 模式在同一个编辑区显示并编辑最终提示词`, () => {
+    const delivery: FinalPromptDelivery = {
+      source: 'preview',
+      prompt: promptMode === 'reference-guide'
+        ? '参考素材：\n@图片1 是 侍卫_夜行 的人物造型参考图。\n\n画面：侍卫_夜行入场。'
+        : '画面：@图片1侍卫_夜行入场。',
+      images: [{ index: 1, tag: '@图片1', key: 'image:night', name: '侍卫_夜行', url: '/static/night.png' }],
+      audios: [], missingVoices: [],
+    }
+    const editor = setup(['night'], { promptMode, finalPrompt: { delivery } })
+    const original = editor.props.card.prompt
+    const fields = editor.nodes().filter(node => node.type === menu)
+    assert.equal(fields.length, 1)
+    const [field] = fields
+    assert.equal(field.props['model-value'], delivery.prompt)
+    assert.equal(field.props['resolve-preview-ranges'](delivery.prompt).length, 1)
+    const buttons = editor.nodes().filter(node => node.type === 'button').map(node => String(node.children).trim())
+    assert.ok(buttons.includes('复制提示词'))
+    assert.ok(!buttons.some(label => ['送出预览', '编辑原稿', '编辑最终稿'].includes(label)))
+
+    field.props.onFocus()
+    const edited = `${delivery.prompt}\n侍卫转身。`
+    editPrompt(field, edited)
+    assert.equal(editor.props.card.finalPromptEdit?.text, edited)
+    assert.equal(editor.props.card.prompt, original)
+  })
+
+  test(`${promptMode} 编辑导入分镜可直接选中本集外的同名角色，其他引用和镜头照旧`, () => {
+    const guest = makeAsset('guest', '来客')
+    const selected = makeAsset('chosen-guest', '来客')
+    const night = assets[1]!
+    const delivery: FinalPromptDelivery = {
+      source: 'preview', prompt: '画面：@图片1侍卫_夜行站在门口。',
+      images: [{ index: 1, tag: '@图片1', key: 'image:night', name: night.name, url: night.image }],
+      audios: [], missingVoices: [],
+    }
+    const editor = setup(['night'], { assetList: [night, guest, selected], episodeAssetIds: ['night'], promptMode, finalPrompt: { delivery } })
+    const shot = { id: 's1', duration: 3, camera: '中景', action: '侍卫站在门口', dialogue: '', visualAssetIds: ['night'] }
+    const planned = { shotId: shot.id, visualAssetIds: ['night'], speakerAssetIds: [], audioAssetIds: [], bindings: [] }
+    editor.props.card.shots = [shot]
+    editor.props.card.assetPlan = { cardId: 'c', assetIds: ['night'], imageAssetIds: ['night'], openingAssetIds: [],
+      speakerAssetIds: [], audioAssetIds: [], shots: [planned], issues: [] }
+    const original = structuredClone(vue.toRaw(editor.props.card))
+    const field = () => editor.nodes().find(node => node.type === menu).props
+    field().onFocus()
+    editPrompt({ props: field() }, `${delivery.prompt}\n来客到了。`)
+    assert.deepEqual(editor.names(), ['移除参考素材 侍卫_夜行'])
+    const option = field().options.find((choice: { id: string }) => choice.id === selected.id)
+    const text = `${delivery.prompt}\n@${option.value} 走进门。`
+    field()['onUpdate:modelValue'](text, { value: text, selectionStart: text.length, selectionEnd: text.length }, undefined, option)
+    const readRefs = () => finalPromptEdit.scriptVideoFinalPromptAssetIds(editor.props.card.finalPromptEdit!, editor.props.assets)
+    assert.deepEqual(readRefs(), ['night', selected.id])
+    assert.deepEqual(Array.from(field()['resolve-preview-ranges'](text), (range: { id: string }) => range.id), ['final-image-0', selected.id])
+    assert.deepEqual(editor.props.card.shots, original.shots)
+    assert.deepEqual(editor.props.card.assetPlan, original.assetPlan)
+    assert.equal(editor.props.card.prompt, original.prompt)
+
+    field().onHistory('undo')
+    assert.deepEqual(readRefs(), ['night'])
+    field().onHistory('redo')
+    assert.deepEqual(readRefs(), ['night', selected.id])
+    const built = buildScriptVideoDelivery(editor.props.card, editor.props.assets, { promptMode })
+    assert.deepEqual(built.images.map(asset => asset.id), ['night', selected.id])
+    assert.match(built.prompt, /来客\s*走进门。/u)
+  })
+}

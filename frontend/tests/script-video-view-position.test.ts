@@ -140,3 +140,79 @@ test('进入分集后按服务端最新片段恢复，已移除的片段保留�
   assert.deepEqual(await open('second'), ['ep54', 'production', 'second', 'continuity'])
   assert.deepEqual(await open('removed'), ['ep54', 'production', 'first', 'prompt'])
 })
+
+test('两个操作者独立切换制作页面，同步分集内容不会改变另一人的页面', async () => {
+  const { computed, ref, reactive, watch, nextTick } = await import('vue')
+  const sharedEpisode = reactive({ stage: 'materials' })
+  const fragment = page.slice(page.indexOf('const stage = computed({'), page.indexOf('const script = computed({'))
+  const compiled = ts.transpileModule(fragment, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+  }).outputText
+  function openTab() {
+    const context = {
+      computed, watch, currentEpisode: ref(sharedEpisode), hasStoryboard: ref(true),
+      restoredStage: ref('materials'), editorTab: ref('prompt'),
+    }
+    return { stage: runInNewContext(`${compiled}\nstage`, context) as { value: string }, context }
+  }
+  const first = openTab(), second = openTab()
+  first.stage.value = 'production'
+  await nextTick()
+  assert.equal(first.stage.value, 'production')
+  assert.equal(second.stage.value, 'materials')
+  assert.equal(sharedEpisode.stage, 'materials')
+  sharedEpisode.stage = 'production'
+  await nextTick()
+  assert.equal(second.stage.value, 'materials')
+  second.stage.value = 'production'
+  first.stage.value = 'materials'
+  assert.equal(second.stage.value, 'production')
+})
+
+test('首次进入后远程阶段更新不改变本地阶段，重开分集时使用最新默认', async () => {
+  const episode = { id: 'ep54', stage: 'materials', confirmed: true, outlineConfirmed: true }
+  const state = {
+    alive: true, currentProject: { value: { id: 'seven', episodes: [episode] } }, currentEpisode: { value: episode },
+    episodeNavigationBusy: { value: false }, selectingEpisode: { value: false }, episodeAccessNotice: { value: '' },
+    selectedProjectId: { value: 'seven' }, selectedEpisodeId: { value: '' }, selectedCardId: { value: '' },
+    cards: { value: [{ id: 'first' }] }, hasStoryboard: { value: true }, restoredStage: { value: undefined as string | undefined },
+    editorTab: { value: 'prompt' }, dialog: { value: null },
+    episodeLock: { owns: () => false, enter: () => {}, leave: () => {} }, persistBeforeNavigation: async () => {},
+    localProject: () => ({ episodes: [episode] }), sharedLoaded: new Set(), navigator: { onLine: false },
+    refreshProject: async () => {}, restoreScriptVideoStage, restoreEpisodeAIJobs: async () => {},
+    toast: { error: (error: string) => assert.fail(error) },
+  }
+  const selectEpisode = runInNewContext(`${controller}\nselectEpisode`, state)
+  await selectEpisode('ep54')
+  assert.equal(state.restoredStage.value, 'materials')
+  episode.stage = 'production'
+  assert.equal(state.restoredStage.value, 'materials')
+  state.selectedEpisodeId.value = ''
+  await selectEpisode('ep54')
+  assert.equal(state.restoredStage.value, 'production')
+  state.selectedEpisodeId.value = ''
+  await selectEpisode('ep54', { projectId: 'seven', episodeId: 'ep54', stage: 'materials' })
+  assert.equal(state.restoredStage.value, 'materials')
+})
+
+test('导入分镜后当前用户进入视频制作，不修改共享阶段', async () => {
+  const start = page.indexOf('async function showCodexImport(')
+  const end = page.indexOf('function openProjectVideoExport(', start)
+  const source = ts.transpileModule(page.slice(start, end), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+  }).outputText
+  const episode = { stage: 'materials' }
+  const context = {
+    selectedProjectId: { value: 'seven' }, selectedEpisodeId: { value: 'ep54' },
+    restoredStage: { value: 'materials' }, hasStoryboard: { value: false }, dialog: { value: 'codex-import' },
+    alive: true, refreshProject: async () => { context.hasStoryboard.value = true },
+    currentEpisode: { value: episode }, persistBeforeNavigation: async () => {},
+    episodeLock: { leave: () => {} }, showProject: () => {}, selectEpisode: async () => {},
+    episodeAccessNotice: { value: '' },
+  }
+  const showCodexImport = runInNewContext(`${source}\nshowCodexImport`, context)
+  await showCodexImport('seven', ['ep54'])
+  assert.equal(context.restoredStage.value, 'production')
+  assert.equal(episode.stage, 'materials')
+  assert.equal(context.dialog.value, null)
+})

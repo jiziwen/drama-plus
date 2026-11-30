@@ -2,6 +2,7 @@ import { AICOST_VIDEO_RESOLUTIONS, aicostVideoModelCapabilities } from './aicost
 import { jimengVideoModel } from './jimeng-video-models.js'
 import { libtvVideoModel } from './libtv-video-models.js'
 import { seedanceModelLimits } from './seedance-models.js'
+import { jimengAgentVideoModel } from './jimeng-agent-video-models.js'
 
 export const SCRIPT_VIDEO_DEFAULT_RESOLUTIONS = ['480P', '720P', '1080P', '1K', '2K', '1440P', '4K'] as const
 export type ScriptVideoResolution = typeof SCRIPT_VIDEO_DEFAULT_RESOLUTIONS[number]
@@ -17,6 +18,7 @@ export function scriptVideoModelResolutions(provider?: string | null, model?: st
   const source = provider?.toLowerCase()
   const name = model ?? ''
   const supported = source === 'aicost' ? aicostVideoModelCapabilities(name)?.resolutions ?? AICOST_VIDEO_RESOLUTIONS
+    : source === 'jimeng-agent' ? jimengAgentVideoModel(name)?.resolutions
     : source === 'jimeng' || name.startsWith('jimeng-seedance-') ? jimengVideoModel(name)?.resolutions
     : source === 'libtv' ? libtvVideoModel(name)?.resolutions
     : source === 'volcengine' ? seedanceModelLimits(name)?.resolutions

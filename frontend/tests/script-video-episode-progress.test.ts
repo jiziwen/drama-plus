@@ -37,6 +37,12 @@ test('marks completion only when every current segment has a ready video', () =>
   assert.equal(scriptVideoEpisodeProgress({ ...episode, cards: [{ ...ready, videoUrl: undefined }] }), '制作中-视频制作')
 })
 
+test('editing the source draft does not move a saved storyboard or completed episode backward', () => {
+  const episode = { confirmed: false, cards: [storyboard] }
+  assert.equal(scriptVideoEpisodeProgress(episode), '制作中-视频制作')
+  assert.equal(scriptVideoEpisodeProgress({ ...episode, cards: [{ ...storyboard, status: 'ready', videoUrl: '/video.mp4' }] }), '已完成')
+})
+
 test('a new blank manual segment does not move a legacy storyboard out of video production', () => {
   const episode = { confirmed: true, outlineConfirmed: true, cards: [storyboard, { ...draft, manuallyAdded: true as const }] }
   assert.equal(scriptVideoEpisodeProgress(episode), '制作中-视频制作')

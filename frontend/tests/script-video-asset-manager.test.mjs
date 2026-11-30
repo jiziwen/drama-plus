@@ -443,6 +443,7 @@ test('只有场景卡片有 MJ 出图，保存提示词后直接提交 MJ 请求
     assetImageModels: ref([{ key: 'other', configId: 7, model: 'other-image-model' }]),
     assetImageModelKey: ref('other'),
     assetImageSubmissions: submissions,
+    midjourneyPromptRequests: new Set(),
     selectedAssetImages: ref(new Set()),
     replacingImages: ref(new Set()),
     requireSharedProjectEdit: () => true,
@@ -467,6 +468,61 @@ test('只有场景卡片有 MJ 出图，保存提示词后直接提交 MJ 请求
     ['POST', '/projects/project/assets/generate', { assetIds: ['gate'], configId: 7, model: 'other-image-model' }],
   ])
   assert.equal(submissions.size, 0)
+})
+
+test('整理 MJ 只回填当前场景的完整可编辑提示词，保留改写期间的人工修改', async () => {
+  const editor = section('class="vp-managed-asset-editor"', 'ref="assetDeleteDialog"')
+  assert.match(editor, /完整生图提示词[\s\S]*?v-model="asset\.imagePrompt"/u)
+  assert.match(editor, /v-if="asset\.kind === 'scene' && asset\.imagePrompt\?\.trim\(\)"[\s\S]*?@click="prepareMidjourneyAssetPrompt\(asset\)"[\s\S]*?整理 MJ 提示词/u)
+  const controller = ts.transpileModule(
+    section('function assetImageRunning(', 'async function requestAssetImageGeneration('),
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } },
+  ).outputText
+  const currentProject = ref({ id: 'project', assets: [{ id: 'gate', name: '北城门', kind: 'scene', imagePrompt: '原稿' }] })
+  const requests = new Set()
+  const calls = []
+  let fetched = Promise.withResolvers()
+  let response = Promise.withResolvers()
+  const prepare = runInNewContext(controller + '\nprepareMidjourneyAssetPrompt', {
+    currentProject, editingAssetId: ref('gate'), managedAssetChildDraft: ref(), alive: true,
+    assetImageSubmissions: new Set(), midjourneyPromptRequests: requests, replacingImages: ref(new Set()),
+    requireSharedProjectEdit: () => true, toast: { error: assert.fail },
+    async saveProjectNow(id) {
+      calls.push(['save', id])
+      currentProject.value.assets = currentProject.value.assets.map(asset => ({ ...asset }))
+    },
+    async scriptVideoRequest(path, method) {
+      calls.push([method, path])
+      fetched.resolve()
+      return response.promise
+    },
+  })
+  const prior = currentProject.value.assets[0]
+  const pending = prepare(prior)
+  await fetched.promise
+  assert.deepEqual(calls, [['save', 'project'], ['POST', '/projects/project/assets/gate/midjourney-prompt']])
+  assert.ok(requests.has('project/gate'))
+  await prepare(currentProject.value.assets[0])
+  assert.equal(calls.length, 2)
+  response.resolve({ prompt: '四个机位，北城门 --ar 16:9' })
+  await pending
+  assert.equal(prior.imagePrompt, '原稿')
+  assert.equal(currentProject.value.assets[0].imagePrompt, '四个机位，北城门 --ar 16:9')
+
+  for (const change of [
+    () => { currentProject.value.assets[0].imagePrompt = '人工写的新版本' },
+    () => { currentProject.value = { id: 'other', assets: currentProject.value.assets.map(asset => ({ ...asset })) } },
+  ]) {
+    fetched = Promise.withResolvers()
+    response = Promise.withResolvers()
+    const stale = prepare(currentProject.value.assets[0])
+    await fetched.promise
+    change()
+    response.resolve({ prompt: '过时结果' })
+    await stale
+    assert.equal(currentProject.value.assets[0].imagePrompt, '人工写的新版本')
+    assert.equal(requests.size, 0)
+  }
 })
 
 test('待取回的场景显示重试入口，点击只请求取回原图', async () => {

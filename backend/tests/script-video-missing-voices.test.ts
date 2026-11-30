@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildScriptVideoDelivery, getScriptVideoMissingVoices, type ScriptVideoDeliveryAsset } from '../src/services/script-video-delivery'
+import { buildScriptVideoDelivery, getScriptVideoMissingVoices, getScriptVideoVoiceInputs, type ScriptVideoDeliveryAsset } from '../src/services/script-video-delivery'
 
 const audio = { url: '/static/uploads/reference.wav', name: '参考音频.wav' }
 const assets: ScriptVideoDeliveryAsset[] = [
@@ -97,6 +97,62 @@ test('剧本造型名缺少对应资产时需要手动指定角色', () => {
 test('识别没有角色资产的发声人，忽略系统 OV、字幕及动作音效', () => {
   const card = makeCard('阿川：无对白；系统面板（OV）：“连接完成。”；字幕：“不要出门。”；巡夜人（OS）：“有人来过。”；音效：木门撞击。')
   assert.deepEqual(getScriptVideoMissingVoices(card, assets, options), ['巡夜人'])
+})
+
+test('正式分镜的手改最终提示词为新增的发声角色附上已有音色', () => {
+  const lead = { ...assets[0], voiceMode: 'model' as const }
+  const guest = { ...assets[2], voiceAudio: audio }
+  const quoted = { ...assets[3], voiceAudio: { ...audio, url: '/static/uploads/quoted.wav' } }
+  const catalog = [lead, guest, quoted]
+  const card = {
+    duration: 4,
+    assetIds: [lead.id],
+    shots: [{ duration: 4, visualAssetIds: [lead.id], speakerAssetIds: [lead.id] }],
+    assetPlan: {
+      cardId: 'scene', assetIds: [lead.id], imageAssetIds: [lead.id], speakerAssetIds: [lead.id], audioAssetIds: [], openingAssetIds: [], issues: [],
+      shots: [{ shotId: 'shot', visualAssetIds: [lead.id], speakerAssetIds: [lead.id], audioAssetIds: [], bindings: [] }],
+    },
+    prompt: '镜头 01（0–4秒）\n画面与动作：@阿宁_礼服推开门。\n对白／音效：@阿宁_礼服：「进来吧。」',
+  }
+  const guides = [
+    '画面与动作：@小禾进门。\n对白／音效：@小禾：「@阿川在等我们。」',
+    '【0s-4s】\n动作：@小禾进门。\n【配音指令】：@小禾｜女｜青年｜自然｜平静｜中等音量｜自然语速｜对白（1/1）｜中文普通话｜「@阿川在等我们。」',
+  ]
+  for (const promptMode of ['inline', 'reference-guide'] as const) {
+    const provider = { provider: 'jimeng', model: 'jimeng-seedance-2.5', promptMode }
+    for (const text of guides) {
+      const references = [{ tag: `@${guest.name}`, key: `image:${guest.id}`, name: guest.name, named: true as const }]
+      const edited = { ...card, finalPromptEdit: { text, references } }
+      const delivered = buildScriptVideoDelivery(edited, catalog, provider)
+      assert.deepEqual(delivered.imageBindings.slice(0, 2).map(binding => binding.assetId), [lead.id, guest.id])
+      assert.deepEqual(delivered.voices.map(voice => voice.asset.id), [guest.id])
+      if (promptMode === 'inline') assert.match(delivered.prompt, /小禾的配音音色参考@音频1/u)
+      else assert.match(delivered.prompt, /@音频1 是 小禾 的配音音色参考/u)
+      assert.deepEqual(delivered.missingVoices, [])
+      assert.equal(getScriptVideoVoiceInputs(edited, catalog, provider).get(guest.id), audio.url)
+      assert.equal(getScriptVideoVoiceInputs(edited, catalog, provider, false).has(guest.id), false)
+
+      const silent = buildScriptVideoDelivery(edited, [lead, { ...guest, voiceAudio: undefined }, quoted], provider)
+      assert.deepEqual(silent.voices, [])
+      assert.deepEqual(silent.missingVoices, [])
+    }
+  }
+  const reedited = { ...card, finalPromptEdit: {
+    text: '画面与动作：@图片2小禾进门。\n对白／音效：@图片2小禾：「我回来了。」',
+    references: [{ tag: '@图片2', key: `image:${guest.id}`, name: guest.name }],
+  } }
+  assert.deepEqual(buildScriptVideoDelivery(reedited, catalog).voices.map(voice => voice.asset.id), [guest.id])
+  const silentCard = { ...card, finalPromptEdit: { text: '画面与动作：@小禾进门，随后停下。', references: [] } }
+  assert.deepEqual(buildScriptVideoDelivery(silentCard, catalog).voices, [])
+  assert.match(buildScriptVideoDelivery(silentCard, catalog, { promptMode: 'reference-guide' }).prompt,
+    /是 小禾 的人物造型参考图。/u)
+
+  const take = { id: 'take', kind: 'audio', name: '小禾试音', image: '',
+    voiceAudio: { ...audio, url: '/static/uploads/guest-take.wav' } }
+  const manual = { ...card, finalPromptEdit: { text: '对白／音效：@小禾 @小禾试音：「我回来了。」', references: [] } }
+  const manuallyVoiced = buildScriptVideoDelivery(manual, [...catalog, take], { promptMode: 'reference-guide' })
+  assert.deepEqual(manuallyVoiced.voices.map(voice => voice.asset.id), [take.id])
+  assert.match(manuallyVoiced.prompt, /音频1 是 小禾 的配音音色参考（声音素材：小禾试音）/u)
 })
 
 test('无台词、空引号和环境音无需音频', () => {

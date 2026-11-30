@@ -31,7 +31,7 @@ const { getVideoPromptMode, setVideoPromptMode } = await import('../src/services
 // Preserve the legacy layout expectations in this suite unless a test selects the guide.
 setVideoPromptMode('inline')
 
-const submissions: Array<{model: string; content: {text?: string; image_url?: {url: string}; audio_url?: {url: string}; role?: string}[]; ratio: string; duration: number; resolution: string}> = []
+const submissions: Array<{model: string; content: {text?: string; image_url?: {url: string}; audio_url?: {url: string}; role?: string}[]; ratio: string; duration: number; resolution: string; generate_audio?: boolean}> = []
 type AicostJsonSubmission = { model: string; prompt: string; seconds: number; aspect_ratio: string; resolution: string; images: string[]; audios: string[] }
 const aicostSubmissions: Array<FormData | AicostJsonSubmission> = []
 const mp4 = Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from('ftypisom'), Buffer.alloc(32)])
@@ -153,6 +153,60 @@ async function finish(id: number) {
   }
   throw new Error('Timed out waiting for the loopback provider')
 }
+
+test('单段允许缺少参考素材时向模型提交已有图片和对白', async () => {
+  const assetIds = ['a', 'b']
+  const catalog = [{ ...assets[0], kind: 'character' }, { ...assets[1], kind: 'prop', image: '' }]
+  const dialogue = '@侍卫：“有人来了。”'
+  const card = {
+    ...input.card, id: 'partial-references', assetIds,
+    prompt: `镜头 01（0–5秒）\n画面与动作：@侍卫 握紧 @长剑，在 @未配布景 外转身。\n对白／音效：${dialogue}`,
+    shots: [{ duration: 5, dialogue }],
+    assetPlan: {
+      cardId: 'partial-references', assetIds, imageAssetIds: assetIds, openingAssetIds: [], audioAssetIds: [],
+      speakerAssetIds: ['a'], shots: [{ shotId: 'one', visualAssetIds: assetIds, speakerAssetIds: ['a'], audioAssetIds: [], bindings: [] }],
+      issues: [{ code: 'ASSET_PLAN_MISSING' as const, name: '长剑', message: '「长剑」缺少参考图', candidateIds: ['b'], evidence: [] }],
+    },
+  }
+  const args = { ...input, card, assets: catalog }
+  await assert.rejects(startScriptVideoGeneration(args), /缺少参考图/u)
+  const ambiguous = { ...card, assetPlan: { ...card.assetPlan, issues: [
+    { ...card.assetPlan.issues[0], code: 'ASSET_PLAN_AMBIGUOUS' as const, message: '请先指定具体造型' },
+  ] } }
+  await assert.rejects(startScriptVideoGeneration({ ...args, card: ambiguous, allowMissingReferences: true }), /指定具体造型/u)
+  const edited = buildScriptVideoDelivery({ ...card, finalPromptEdit: {
+    text: '参考素材：\n@长剑 的道具形态。\n\n@图片3侍卫 在 @未配布景 外转身。',
+    references: [{ tag: '@图片3', key: 'image:a', name: '侍卫' }],
+  } }, catalog, { promptMode: 'reference-guide', allowMissingReferences: true })
+  assert.match(edited.prompt, /@图片1侍卫 在 未配布景 外转身。/u)
+  assert.doesNotMatch(edited.prompt, /@(?:长剑|未配布景)/u)
+
+  const before = submissions.length
+  const submitted = await startScriptVideoGeneration({ ...args, allowMissingReferences: true })
+  assert.equal((await finish(submitted.taskId)).status, 'completed')
+  const payload = submissions[before]
+  assert.equal(payload.content.filter(item => item.image_url).length, 1)
+  assert.ok(payload.content.every(item => !item.audio_url))
+  assert.equal(payload.generate_audio, true)
+  const text = payload.content[0].text!
+  assert.match(text, /握紧 长剑，在 未配布景 外转身。/u)
+  assert.match(text, /有人来了。/u)
+})
+
+test('即梦 API 在创建任务前检查本地参考素材的公网地址', async (t) => {
+  const previous = process.env.PUBLIC_BASE_URL
+  t.after(() => { if (previous === undefined) delete process.env.PUBLIC_BASE_URL; else process.env.PUBLIC_BASE_URL = previous })
+  delete process.env.PUBLIC_BASE_URL
+  const configId = db.insert(schema.aiServiceConfigs).values({
+    provider: 'jimeng-agent', name: '即梦 API', baseUrl: 'https://jimeng.jianying.com',
+    serviceType: 'video', apiKey: JSON.stringify({ accessKey: 'test-access', secretKey: 'test-secret' }),
+    model: JSON.stringify(['seedance20_mini']), isActive: true, createdAt: now, updatedAt: now,
+  }).returning().get().id
+  const count = db.select().from(schema.sysTask).all().length
+  await assert.rejects(startScriptVideoGeneration({ ...input, configId, model: 'seedance20_mini' }),
+    (error: any) => error.code === 'VALIDATION' && /参考图片为本地文件.*PUBLIC_BASE_URL/u.test(error.message))
+  assert.equal(db.select().from(schema.sysTask).all().length, count)
+})
 
 test('a manual video uses free-form text without shots, while model limits and normal card checks still apply', async () => {
   const prompt = '全段 30 秒\n无人城门前的薄雾缓慢掠过。'
@@ -842,16 +896,18 @@ test('直接编辑最终提示词会同步更新预览、参考附件、视频�
   const guard = { ...assets[0], kind: 'character', voiceMode: 'model' as const }
   const oldUpload = { ...assets[1], name: '原构图稿', kind: 'prop', requiresPromptMention: true as const }
   const replacement = { id: 'new-photo', name: '新构图稿', kind: 'prop', image: '/static/uploads/final-prompt-photo.png', requiresPromptMention: true as const }
+  const sameName = { ...oldUpload, id: 'same-name-photo', name: replacement.name }
   const sound = { id: 'new-audio', name: '新增环境音', kind: 'audio', image: '', requiresPromptMention: true as const,
     voiceAudio: { url: '/static/uploads/final-prompt-audio.wav', name: '新增环境音.wav' } }
   await fs.writeFile(path.join(root, 'static/uploads/final-prompt-photo.png'), png2)
   await fs.writeFile(path.join(root, 'static/uploads/final-prompt-audio.wav'), wav(3))
-  const request = { ...input, assets: [guard, oldUpload, replacement, sound], promptMode: 'reference-guide' as const,
+  const request = { ...input, assets: [guard, oldUpload, sameName, replacement, sound], promptMode: 'reference-guide' as const,
     card: { ...input.card, id: 'final-prompt-edit', assetIds: ['a', 'b'], manualAssetIds: ['b'],
       prompt: '镜头 01（0–5秒）\n画面与动作：@侍卫按@原构图稿转身。',
       finalPromptEdit: { text: '保留@图片1，改用@新构图稿和@新增环境音。@图片2已经遗失。', references: [
         { tag: '@图片1', key: 'image:a', name: '侍卫' },
         { tag: '@图片2', key: 'image:old-removed', name: '旧参考' },
+        { tag: '@新构图稿', key: `image:${replacement.id}`, name: replacement.name, named: true as const },
       ] },
     },
   }
@@ -865,7 +921,8 @@ test('直接编辑最终提示词会同步更新预览、参考附件、视频�
     assert.equal(submissions.length, before)
 
     const preview = await previewScriptVideoPrompt({ ...request, selection: request })
-    assert.equal(preview.prompt, '保留@图片1，改用@图片2新构图稿和音频1。旧参考已经遗失。')
+    assert.match(preview.prompt, /^参考素材：\n@图片2 是 新构图稿 的道具形态参考图。\n音频1 是 新增环境音 的声音参考/u)
+    assert.ok(preview.prompt.endsWith('保留@图片1，改用新构图稿和新增环境音的音色。旧参考已经遗失。'))
     assert.deepEqual(preview.images.map(item => [item.key, item.tag]), [['image:a', '@图片1'], ['image:new-photo', '@图片2']])
     assert.deepEqual(preview.audios.map(item => [item.key, item.tag]), [['audio:new-audio', '音频1']])
     assert.deepEqual(preview.warnings, ['最终提示词中的参考素材「旧参考」当前不可用。'])

@@ -12,7 +12,7 @@
 node scripts/validate-codex-production.mjs examples/assets.json examples/e03.json examples/e04.json
 ```
 
-离线联校通过时显示 2 集、6 个子资产、2 份分镜，`warnings` 为空。连接本机小李短剧后，可用同一工具做[导入预检](references/production-package.md#小李短剧导入预检)。摘要、场次、提示词草稿和断点命令的用法见包内说明。
+离线样例通过时显示 2 集、6 个子资产、2 份分镜，`warnings` 为空。正式交付时使用[带导入预检的打包命令](references/production-package.md#打包与导入)，当实际目标项目预检通过后才发布 ZIP。摘要、场次、提示词草稿和断点命令的用法见包内说明。
 
 - [技能入口](SKILL.md)
 - [制作包格式和校验](references/production-package.md)

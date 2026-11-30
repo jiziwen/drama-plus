@@ -18,6 +18,7 @@ import { imageExtensionFromMetadata } from '../utils/reference-image-format.js'
 import { extractVideoPoster } from '../utils/video-poster.js'
 import { getImageAdapter, getVideoAdapter, videoAdapters } from './adapters/registry'
 import { aicostVideoSubmissionRejection } from './adapters/aicost-video.js'
+import { JimengAgentResponseError } from './adapters/jimeng-agent-video.js'
 import { isMidjourneyBlend, isMidjourneyImageConfig } from './adapters/midjourney-image.js'
 import type { AIConfig, VideoGenerationRecord } from './adapters/types'
 import { logTaskError, logTaskPayload, logTaskProgress, logTaskStart, logTaskSuccess, logTaskWarn, redactUrl } from '../utils/task-logger.js'
@@ -283,9 +284,10 @@ async function buildVideoProviderRequest(
   const adapter = getVideoAdapter(config.provider)
   const directReferences = !publicMedia && adapter.provider === 'aicost'
   const publicImageOptions = { matchImageExtension: adapter.provider === 'aicost' }
-  const resolveImage = (value?: string) => publicMedia ? resolvePublicMediaUrl(value, 'image', publicImageOptions)
+  const requiresPublicImages = adapter.provider === 'jimeng-agent'
+  const resolveImage = (value?: string) => publicMedia || requiresPublicImages ? resolvePublicMediaUrl(value, 'image', publicImageOptions)
     : directReferences ? value : normalizeVideoReferenceUrl(value)
-  const resolvedReferenceImageUrls = publicMedia ? await resolvePublicMediaUrls(params.referenceImageUrls, 'image', publicImageOptions)
+  const resolvedReferenceImageUrls = publicMedia || requiresPublicImages ? await resolvePublicMediaUrls(params.referenceImageUrls, 'image', publicImageOptions)
     : directReferences ? params.referenceImageUrls : await normalizeVideoReferenceUrls(params.referenceImageUrls)
   const useInlineVoice = !publicMedia && adapter.provider === 'volcengine' && isSeedance25Model(record.model || config.model)
   const resolvedReferenceAudioUrls = directReferences ? params.referenceAudioUrls : useInlineVoice
@@ -509,6 +511,7 @@ async function processTask(id: number, config: AIConfig) {
         prompt: record.prompt,
         size: params.size,
         frameType: params.frameType,
+        preservePrompt: !!params.scriptVideoAsset,
         referenceImages: resolvedReferenceImages.length ? JSON.stringify(resolvedReferenceImages) : null,
       }))
     } else {
@@ -530,12 +533,21 @@ async function processTask(id: number, config: AIConfig) {
       body: isMultipart ? `[multipart/form-data: ${[...(body as FormData).keys()].join(', ')}]` : body,
     })
 
-    if (type === 'video') beginSubmission()
+    if (type === 'video' && config.provider === 'jimeng-agent') {
+      // Persist the idempotency key before the billable request. It remains queryable
+      // if the response is lost or the process exits while the request is in flight.
+      const runId = (body as { run_id?: unknown } | undefined)?.run_id
+      if (typeof runId !== 'string' || !runId) throw new Error('即梦视频任务缺少提交编号')
+      const saved = db.update(schema.sysTask).set({ stage: 'submitting', taskId: `run:${runId}`, updatedAt: now() })
+        .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.status, 'processing'), eq(schema.sysTask.stage, record.stage || 'submitting'))).run()
+      if (!saved.changes) throw new DOMException('视频生成已取消', 'AbortError')
+    } else if (type === 'video') beginSubmission()
     submittedVideoRequest = type === 'video'
     const resp = await fetch(url, {
       method,
       headers,
       body: isMultipart ? (body as FormData) : JSON.stringify(body),
+      ...(config.provider === 'jimeng-agent' && { redirect: 'error' as const }),
       signal: AbortSignal.timeout(600_000),
     }).catch(error => {
       if (submittedVideoRequest && config.provider.toLowerCase() === 'aicost' && isPreTlsConnectionReset(error)) return null
@@ -555,6 +567,9 @@ async function processTask(id: number, config: AIConfig) {
 
     if (!resp.ok) {
       const raw = await resp.text()
+      if (config.provider === 'jimeng-agent' && resp.status >= 400 && resp.status < 500) {
+        throw new JimengAgentResponseError(`即梦 OpenAPI 提交失败（HTTP ${resp.status}）`)
+      }
       if (submittedVideoRequest && !gatewayTaskId && config.provider.toLowerCase() === 'aicost') {
         const rejection = aicostVideoSubmissionRejection(resp.status, parseTaskParams(raw), record.model)
         if (rejection) {
@@ -603,7 +618,7 @@ async function processTask(id: number, config: AIConfig) {
     const [current] = await db.select().from(schema.sysTask).where(eq(schema.sysTask.id, id))
     const uncertain = submittedVideoRequest && current?.type === 'video' && !current.resultUrl
       && (err instanceof TypeError || err instanceof SyntaxError || /timeout|abort|No task_id|API error 5/i.test(err.message))
-    await failTask(id, safeTaskError(err), uncertain ? 'submission_unknown'
+    await failTask(id, safeTaskError(err), err instanceof JimengAgentResponseError ? 'submission_rejected' : uncertain ? 'submission_unknown'
       : current?.provider === 'libtv' && !current.taskId && err instanceof LibTVCliError ? 'submission_not_sent' : undefined)
   }
 }
@@ -680,7 +695,7 @@ async function pollTaskResponse(record: SysTaskRecord, config: AIConfig, taskId:
     if (type === 'video' && db.select({ status: schema.sysTask.status }).from(schema.sysTask)
       .where(eq(schema.sysTask.id, record.id)).get()?.status === 'canceled') return
     try {
-      const { url, method, headers } = adapter.buildPollRequest(config, taskId)
+      const { url, method, headers, body } = adapter.buildPollRequest(config, taskId)
       logTaskProgress(label, 'poll-request', {
         id: record.id,
         taskId,
@@ -695,9 +710,15 @@ async function pollTaskResponse(record: SysTaskRecord, config: AIConfig, taskId:
       const resp = await fetch(url, {
         method,
         headers,
+        ...(body !== undefined && { body: JSON.stringify(body) }),
+        ...(config.provider === 'jimeng-agent' && { redirect: 'error' as const }),
         signal: AbortSignal.timeout(remainingMs),
       })
-      if (!resp.ok) continue
+      if (!resp.ok) {
+        if (config.provider === 'jimeng-agent' && resp.status >= 400 && resp.status < 500)
+          throw new JimengAgentResponseError(`即梦 OpenAPI 查询失败（HTTP ${resp.status}）`)
+        continue
+      }
       const result = await resp.json() as any
 
       // 图片/视频 PollResponse 结构不同，这里统一按 any 取值后按 type 分支
@@ -731,6 +752,10 @@ async function pollTaskResponse(record: SysTaskRecord, config: AIConfig, taskId:
         return
       }
     } catch (err: any) {
+      if (config.provider === 'jimeng-agent' && err instanceof JimengAgentResponseError) {
+        await failTask(record.id, safeTaskError(err), 'recovery_failed')
+        return
+      }
       const exhausted = i === profile.attempts - 1
         || (profile.maxDurationMs != null && Date.now() - startedAt >= profile.maxDurationMs)
       if (exhausted) {

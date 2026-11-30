@@ -41,7 +41,7 @@ test('整集检查汇总分段素材，保留非素材建议并打开该段对�
     validatePreviewCards(written: unknown[], _assets: unknown[], options: { episodeNumber?: number; scope?: string; storyboardMode?: string }) {
       assert.deepEqual(Array.from(written), [second, third])
       assert.equal(options.episodeNumber, 20)
-      assert.equal(options.scope, 'prefix')
+      assert.equal(options.scope, 'card')
       assert.equal(options.storyboardMode, 'cultivation')
       return { warnings: [
         { code: 'SOURCE_ROLE_MISSING_VISUAL', message: '场次存在未写入分镜的人物。' },
@@ -132,7 +132,7 @@ test('制作页按来源场次列出候选，只接受可用的具体素材并�
   props.card = {...props.card, assetBindingRequirements: [{...props.card.assetBindingRequirements![0], assetId: undefined, candidateIds: ['deleted']}]}
   assert.equal(controls.assetBindingRows.value[0].hasUsableCandidates, false)
   assert.equal(controls.assetBindingRows.value[0].conflict, false)
-  assert.match(controls.actionWarnings.value[0], /补齐/u)
+  assert.equal(controls.actionWarnings.value.length, 0)
   controls.confirmAssetBinding('courtyard/hero', 'red')
   assert.equal(updates, 2)
   assert.deepEqual(props.card.assetBindingRequirements![0].candidateIds, ['deleted', 'red'])

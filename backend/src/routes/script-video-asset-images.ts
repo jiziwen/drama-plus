@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { db, schema } from '../db/index.js'
 import { generateImage, recoverImageTask } from '../services/generation.js'
 import { projectModelOptions, projectModelSelection, type ProjectModelSelection } from '../services/project-model-options.js'
-import { scriptVideoAssetImagePrompt, scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt } from '../services/script-video-asset-image-prompt.js'
+import { scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt } from '../services/script-video-asset-image-prompt.js'
 import { rewriteScriptVideoMidjourneyScene } from '../services/script-video-midjourney-scene-rewrite.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
 import type { ScriptVideoAssetImageFields } from '../services/script-video-types.js'
@@ -16,6 +16,7 @@ import { badRequest, success } from '../utils/response.js'
 import { logTaskError, logTaskWarn } from '../utils/task-logger.js'
 
 const imageAspect = { scene: '16:9', character: '16:9', prop: '1:1', creature: '16:9' } as const
+const midjourneyAspect = /(?:^|\s)--(?:ar|aspect)\s+[1-9]\d*\s*:\s*[1-9]\d*(?=\s|$)/iu
 const assetIds = z.array(z.string().regex(/^[A-Za-z0-9_-]{1,100}$/u)).min(1).max(1000)
 const requestSchema = z.union([
   projectModelSelection.partial().extend({ assetIds }).strict(),
@@ -37,7 +38,6 @@ type ImageRequest = {
   prompt: string
   selection: ProjectModelSelection
   aspect: typeof imageAspect[keyof typeof imageAspect]
-  midjourney: boolean
 }
 type ImagePatch = ScriptVideoAssetImageFields & { image?: string }
 
@@ -104,22 +104,10 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     return project.assets.some(asset => asset.id === owner.assetId && asset.imageStatus === 'generating' && asset.imageRequestId === owner.requestId)
   }
 
-  async function run({ owner, prompt, selection, aspect, midjourney }: ImageRequest) {
+  async function run({ owner, prompt, selection, aspect }: ImageRequest) {
     if (!await hasPendingRequest(owner)) return
     let taskId: number
     try {
-      if (midjourney) {
-        const description = scriptVideoMidjourneySceneDescription(prompt)
-        let rewritten: string | undefined
-        if (description) {
-          try { rewritten = await dependencies.rewriteScriptVideoMidjourneyScene(description) }
-          catch (error) {
-            logTaskWarn('ScriptVideoAssetImage', 'midjourney-prompt-fallback', { ...owner, error: safeTaskError(error) })
-          }
-          if (!await hasPendingRequest(owner)) return
-        }
-        prompt = scriptVideoMidjourneyScenePrompt(prompt, rewritten)
-      }
       taskId = await dependencies.generateImage({ prompt, ...selection, galleryAspect: aspect, scriptVideoAsset: owner })
     } catch (error) {
       await publish(owner, { imageStatus: 'failed', imageError: safeTaskError(error) })
@@ -207,6 +195,33 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     }
   })
 
+  routes.post('/projects/:id/assets/:assetId/midjourney-prompt', async c => {
+    const projectId = c.req.param('id')
+    const assetId = c.req.param('assetId')
+    try {
+      const project = await store.summary(projectId)
+      const asset = project.assets.find(asset => asset.id === assetId)
+      const prompt = asset?.imagePrompt
+      if (asset?.kind !== 'scene' || !prompt?.trim()) return badRequest(c, '请先填写场景的生图提示词。')
+
+      const description = scriptVideoMidjourneySceneDescription(prompt)
+      let rewritten: string | undefined
+      if (description) {
+        try { rewritten = await dependencies.rewriteScriptVideoMidjourneyScene(description) }
+        catch (error) {
+          logTaskWarn('ScriptVideoAssetImage', 'midjourney-prompt-fallback', { projectId, assetId, error: safeTaskError(error) })
+        }
+      }
+      const prepared = scriptVideoMidjourneyScenePrompt(prompt, rewritten)
+      const editable = midjourneyAspect.test(prepared) ? prepared : `${prepared} --ar ${imageAspect.scene}`
+      if (editable.length > 16000) return badRequest(c, '整理后的提示词超过 16000 字，请先缩短场景提示词。')
+      return success(c, { prompt: editable })
+    } catch (error) {
+      if (error instanceof ScriptVideoStoreError) return c.json({ code: error.code, message: error.message }, error.status as ContentfulStatusCode)
+      return badRequest(c, safeTaskError(error))
+    }
+  })
+
   routes.post('/projects/:id/assets/generate', async c => {
     const projectId = c.req.param('id')
     const parsed = requestSchema.safeParse(await c.req.json().catch(() => null))
@@ -233,13 +248,12 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
           if (asset.imageStatus === 'generating' && !asset.imageBatchId) asset = { ...asset, imageBatchId: batchId }
           const requestId = requests.get(asset.id)
           if (!requestId || asset.imageStatus === 'generating' || (midjourney && asset.kind !== 'scene')) return asset
-          const prompt = asset.imagePrompt?.trim()
+          const prompt = asset.imagePrompt
           const aspect = Object.hasOwn(imageAspect, asset.kind) ? imageAspect[asset.kind as keyof typeof imageAspect] : undefined
-          if (!prompt || !aspect) return asset
+          if (!prompt?.trim() || !aspect) return asset
           items.push({
             owner: { projectId, assetId: asset.id, requestId },
-            prompt: midjourney ? prompt : scriptVideoAssetImagePrompt(asset.kind, prompt, asset.name),
-            selection, aspect, midjourney,
+            prompt, selection, aspect,
           })
           return { ...asset, imageTaskId: undefined, imageError: undefined, imageStatus: 'generating', imageRequestId: requestId, imageBatchId: batchId }
         })

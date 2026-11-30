@@ -11,6 +11,7 @@ import { MiniMaxVideoAdapter } from './minimax-video'
 import { AliyunWanVideoAdapter } from './aliyun-wan-video'
 import { AICostVideoAdapter } from './aicost-video'
 import { ThreeZeroTwoVideoAdapter } from './302ai-video'
+import { JimengAgentVideoAdapter } from './jimeng-agent-video'
 import type { AIConfig, ImageProviderAdapter, VideoProviderAdapter } from './types'
 
 // 图片 Adapter 注册表
@@ -29,6 +30,7 @@ export const videoAdapters: Record<string, VideoProviderAdapter> = {
   aliyun: new AliyunWanVideoAdapter(),
   aicost: new AICostVideoAdapter(),
   '302ai': new ThreeZeroTwoVideoAdapter(),
+  'jimeng-agent': new JimengAgentVideoAdapter(),
 }
 
 /**

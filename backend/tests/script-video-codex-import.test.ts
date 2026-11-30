@@ -24,6 +24,52 @@ async function fixture(t: { after(cb: () => Promise<void>): void }) {
   return { store, submit, dir }
 }
 
+test('Codex 资产存储完整构图，并安全升级旧版提示词、保留人工修改', async t => {
+  const { store, submit } = await fixture(t)
+  const library = await load('assets')
+  const { projectId } = await submit([library])
+  const first = await store.get(projectId!)
+  const char = first.assets.find(a => a.name === '夏叶')!
+  const scene = first.assets.find(a => a.kind === 'scene')!
+  assert.match(char.imagePrompt!, /角色设定参考图（正脸特写＋服装三视图＋细节特写）/u)
+  assert.match(scene.imagePrompt!, /\[5\.四宫格多机位排版\]/u)
+  const rawChar = library.assets.find((a: any) => a.name === char.name).imagePrompt
+  await store.codexImport(projectId!, library.projectKey, library.title, false, ({ project, ledger }) => {
+    project.assets.find(a => a.id === char.id)!.imagePrompt = rawChar
+    project.assets.find(a => a.id === scene.id)!.imagePrompt = '用户自定义场景'
+    for (const { base } of Object.values(ledger.assets)) if (base) delete base.local
+    return { result: null, commit: true }
+  })
+  const preview = await importScriptVideoCodex(store, { packages: [library], targetProjectId: projectId }, false)
+  assert.ok(preview.canCommit, JSON.stringify(preview.issues))
+  assert.equal((await store.get(projectId!)).assets.find(a => a.id === char.id)!.imagePrompt, rawChar, '预检不能写入')
+  assert.equal(preview.changes.find(c => c.label === char.name)?.action, 'update')
+  await submit([library], { targetProjectId: projectId })
+  const migrated = await store.get(projectId!)
+  assert.match(migrated.assets.find(a => a.id === char.id)!.imagePrompt!, /角色设定参考图[\s\S]*浅青短衫/u)
+  assert.equal(migrated.assets.find(a => a.id === scene.id)!.imagePrompt, '用户自定义场景')
+  const repeat = await importScriptVideoCodex(store, { packages: [library], targetProjectId: projectId }, false)
+  assert.ok(repeat.canCommit)
+  assert.equal(repeat.conflicts.length, 0)
+  assert.equal(repeat.changes.find(c => c.label === char.name)?.action, 'reuse')
+  await store.mutate(projectId!, ({ project }) => {
+    project.assets.find(a => a.id === char.id)!.imagePrompt = rawChar
+    return { result: null, documentChanged: true }
+  })
+  await submit([library], { targetProjectId: projectId })
+  assert.equal((await store.get(projectId!)).assets.find(a => a.id === char.id)!.imagePrompt, rawChar,
+    '使用新版后手动改回短提示词也应保留')
+})
+
+test('超长原始生图词不被截断，也不因模板膨胀而阻止导入', async t => {
+  const { store, submit } = await fixture(t)
+  const library = await load('assets')
+  const char = library.assets.find((a: any) => a.name === '夏叶')
+  char.imagePrompt = '衣'.repeat(15950)
+  const { projectId } = await submit([library])
+  assert.equal((await store.get(projectId!)).assets.find(a => a.name === '夏叶')!.imagePrompt, char.imagePrompt)
+})
+
 test('追加分集时同名同版道具即使已有来源登记也先复用，保留图片和文字并合并分集依据', async t => {
   const { store, submit } = await fixture(t)
   const library = {
@@ -56,7 +102,8 @@ test('追加分集时同名同版道具即使已有来源登记也先复用，�
   assert.equal(after.assets[0].id, original.id)
   assert.equal(after.assets[0].subjectId, original.subjectId)
   assert.equal(after.assets[0].image, '/static/images/confirmed-bowl.png')
-  assert.equal(after.assets[0].imagePrompt, '已确认的粗瓷水碗')
+  assert.match(after.assets[0].imagePrompt, /^道具单体参考图。纯白无缝背景.*完整展示「水碗」/u)
+  assert.ok(after.assets[0].imagePrompt.endsWith('已确认的粗瓷水碗'))
   assert.deepEqual(after.episodes.find(ep => ep.number === 4)!.allowedAssetIds, [original.id])
   assert.ok(after.assets[0].occurrences.some(hit => hit.episodeNumber === 4 && hit.quote === '水碗放在桌上。'))
   await submit([next], { targetProjectId: projectId })
@@ -256,7 +303,7 @@ test('先导资产、后导分镜，局部更新复用稳定编号，保留小�
   assert.equal(result.image, '/static/uploads/test.png')
   assert.equal(result.voiceAudio.url, '/static/uploads/test.wav')
   assert.equal(result.voiceMode, 'model')
-  assert.equal(result.imagePrompt, '来源修改了服装纹样。')
+  assert.match(result.imagePrompt, /角色设定参考图[\s\S]*来源修改了服装纹样。/u)
   assert.equal(final.episodes.length, 2)
   assert.equal(final.episodes[1].cards.length, 0)
 })

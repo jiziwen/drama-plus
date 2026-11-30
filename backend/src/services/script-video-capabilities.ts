@@ -2,6 +2,7 @@ import { aicostVideoModelCapabilities } from './aicost-video-models.js'
 import { seedanceModelLimits } from './seedance-models.js'
 import { jimengVideoModel } from './jimeng-video-models.js'
 import { libtvVideoModel } from './libtv-video-models.js'
+import { jimengAgentVideoModel } from './jimeng-agent-video-models.js'
 
 /** Limits for a single script-to-video card, as implemented by the project's video adapters. */
 export interface ScriptVideoCapabilities {
@@ -38,6 +39,12 @@ interface ComfyVideoSettings {
 
 export function scriptVideoCapabilities(provider: string, model: string, comfy?: ComfyVideoSettings | null): ScriptVideoCapabilities | null {
   switch (provider.toLowerCase()) {
+    case 'jimeng-agent': {
+      const spec = jimengAgentVideoModel(model)
+      return spec ? { minDuration: 4, maxDuration: spec.maxDuration, maxReferences: spec.images,
+        maxAudioReferences: spec.audios, maxAudioDuration: spec.audioDuration,
+        maxTotalReferences: spec.images + spec.audios, wholeSeconds: true } : null
+    }
     case 'aicost':
       return aicostVideoModelCapabilities(model) ?? { minDuration: 1, maxDuration: 30, maxReferences: null, maxAudioReferences: null,
         maxAudioDuration: 0, maxTotalReferences: null, wholeSeconds: true }

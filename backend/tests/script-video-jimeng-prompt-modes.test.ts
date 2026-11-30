@@ -49,6 +49,63 @@ test('素材说明模式仅在开头编号，正文保留原资产名和对白',
   assert.match(body, /→衔接：两人留在原地。/u)
 })
 
+test('手改最终提示词的资产别名在置前模式转换，同时保留表头和对白原话', () => {
+  const actor: ScriptVideoDeliveryAsset = { id: 'f', name: '方闲', aliases: ['方闲_白袍造型'], kind: 'character', image: '/static/uploads/f.png' }
+  const make = (text: string): ScriptVideoDeliveryCard => ({ duration: 4, assetIds: ['f'],
+    shots: [{ duration: 4, dialogue: '方闲：「@方闲快走。」', visualAssetIds: ['f'] }],
+    prompt: '镜头 01（0–4秒）\n画面与动作：@方闲_白袍造型走进大堂。', finalPromptEdit: { text, references: [] } })
+  const body = '镜头 01（0–4秒）\n画面与动作：@方闲_白袍造型走进大堂。\n对白／音效：方闲：「@方闲快走。」'
+  const result = buildScriptVideoDelivery(make(body), [actor], options)
+  assert.match(result.prompt, /^参考素材：\n@图片1 是 方闲 的人物造型参考图。/u)
+  assert.match(result.prompt, /画面与动作：方闲_白袍造型走进大堂。/u)
+  assert.match(result.prompt, /「@方闲快走。」/u)
+  const withGuide = '参考素材：\n@图片1 是 @方闲 的手写参考图。\n\n' + body
+  const preserved = buildScriptVideoDelivery(make(withGuide), [actor], options)
+  assert.ok(preserved.prompt.startsWith('参考素材：\n@图片1 是 @方闲 的手写参考图。'))
+  assert.equal(preserved.prompt.match(/参考素材：/gu)?.length, 1)
+  assert.match(preserved.prompt, /画面与动作：方闲_白袍造型走进大堂。/u)
+  const inline = buildScriptVideoDelivery(make(body), [actor], { ...options, promptMode: 'inline' })
+  assert.match(inline.prompt, /@图片1方闲_白袍造型走进大堂。/u)
+})
+
+test('手改最终提示词引用缺图素材时保留名称并提示', () => {
+  const actor = { id: 'f', name: '方闲', kind: 'character', image: '' }
+  const clip: ScriptVideoDeliveryCard = { duration: 4, assetIds: ['f'], shots: [{ duration: 4, visualAssetIds: ['f'] }],
+    prompt: '镜头 01（0–4秒）\n画面与动作：@方闲走来。',
+    finalPromptEdit: { text: '镜头 01（0–4秒）\n画面与动作：@方闲走来。', references: [] } }
+  const delivery = buildScriptVideoDelivery(clip, [actor], { ...options, preview: true })
+  assert.match(delivery.prompt, /画面与动作：方闲走来。/u)
+  assert.ok(delivery.warnings?.some(message => message.includes('方闲')))
+})
+
+test('允许模型配音时清除手改稿失效的音色说明，同编号的其他录音用正确角色名重建', () => {
+  const actor = { ...assets[1], name: '方闲', voiceMode: 'model' as const, voiceAudio: undefined }
+  const actorRow = '@音频1 是 方闲_白袍。造型 的配音音色参考，只参考音色，不照搬音频中的内容。'
+  const imageRow = '@图片1 是 方闲 的人物造型参考图。'
+  const body = '画面与动作：方闲走进大堂。\n对白：方闲：「@音频1 是台词原文。」'
+  const edit = { text: `参考素材：\n${imageRow}\n${actorRow}\n\n${body}`,
+    references: [{ tag: '@图片1', key: `image:${actor.id}`, name: actor.name }] }
+  const clip: ScriptVideoDeliveryCard = { duration: 4, assetIds: [actor.id], prompt: '镜头 01（0–4秒）\n画面与动作：@方闲走进大堂。',
+    shots: [{ duration: 4, dialogue: '方闲：「你好。」', visualAssetIds: [actor.id], speakerAssetIds: [actor.id] }],
+    finalPromptEdit: edit }
+  for (const promptMode of ['reference-guide', 'inline'] as const) {
+    const delivery = buildScriptVideoDelivery(clip, [actor], { ...options, promptMode })
+    assert.equal(delivery.prompt, `参考素材：\n${imageRow}\n\n${body}`)
+    assert.deepEqual(delivery.voices, [])
+    assert.deepEqual(delivery.missingVoices, [])
+  }
+  const other = assets[2]
+  const staleCapture = { tag: '@音频3', key: `audio:${actor.id}`, name: actor.name }
+  const both = buildScriptVideoDelivery({ ...clip, assetIds: [actor.id, other.id], shots: [{ ...clip.shots[0],
+    dialogue: `方闲：「你好。」${other.name}：「好。」`, speakerAssetIds: [actor.id, other.id] }],
+    finalPromptEdit: { text: edit.text.replace(actorRow, actorRow + '\n' + actorRow.replace('@音频1', staleCapture.tag)),
+      references: [...edit.references, staleCapture] } }, [actor, other], options)
+  assert.deepEqual(both.voices.map(voice => voice.asset.id), [other.id])
+  assert.doesNotMatch(both.prompt, /方闲_白袍。造型 的配音音色参考|@音频3/u)
+  assert.match(both.prompt, /@音频1 是 萧天策_将军盔甲 的配音音色参考/u)
+  assert.ok(both.prompt.endsWith(body))
+})
+
 test('逐处引用模式保留原来的图片和声音插入方式，切换不改变附件顺序', () => {
   const guide = buildScriptVideoDelivery(card, assets, { ...options, stylePreset })
   const inline = buildScriptVideoDelivery(card, assets, { ...options, stylePreset, promptMode: 'inline' })
@@ -333,7 +390,12 @@ test('手改最终提示词按素材身份重新编号，并去掉手改稿未�
     assert.deepEqual(delivery.voices.map(voice => voice.asset.id), ['gu', 'xiao'])
     const detailIndex = delivery.imageBindings.find(binding => binding.assetId === detail.id)?.index
     assert.equal(detailIndex, delivery.imageBindings.find(binding => binding.assetId === 'sword')?.index)
-    assert.equal(delivery.prompt, `从@图片5接戏，光线跟随@图片6。看@图片${detailIndex}绣春刀局部，演员声音参考@音频1。保留旧纸伞和无用道具的文字说明。`)
+    if (promptMode === 'inline') {
+      assert.equal(delivery.prompt, `从@图片5接戏，光线跟随@图片6。看@图片${detailIndex}绣春刀局部，演员声音参考@音频1。保留旧纸伞和无用道具的文字说明。`)
+    } else {
+      assert.match(delivery.prompt, new RegExp(`^参考素材：\\n@图片${detailIndex} 是 绣春刀`))
+      assert.ok(delivery.prompt.endsWith('从@图片5接戏，光线跟随@图片6。看绣春刀局部，演员声音参考@音频1。保留旧纸伞和无用道具的文字说明。'))
+    }
     assert.deepEqual(delivery.warnings, ['最终提示词中的参考素材「旧纸伞」当前不可用。', '最终提示词中的参考素材「无用道具」当前不可用。'])
   }
 })

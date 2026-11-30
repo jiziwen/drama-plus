@@ -31,7 +31,6 @@ export function scriptVideoEpisodeProgress(
   if (isScriptVideoEpisodeProgress(episode.progressOverride)) return episode.progressOverride
   if (episode.progressOverride === '制作中-大纲') return '制作中-分镜'
   const { cards } = episode
-  if (!episode.confirmed) return
-  if (!hasScriptVideoStoryboard(episode)) return '制作中-分镜'
+  if (!hasScriptVideoStoryboard(episode)) return episode.confirmed ? '制作中-分镜' : undefined
   return cards.every(card => card.status === 'ready' && card.videoUrl?.trim()) ? '已完成' : '制作中-视频制作'
 }

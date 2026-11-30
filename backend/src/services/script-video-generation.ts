@@ -8,7 +8,7 @@ import { db, schema } from '../db/index.js'
 import { getAbsolutePath } from '../utils/storage.js'
 import { STORAGE_ROOT } from '../utils/paths.js'
 import { scheduleRetiredUploadCleanup } from './script-video-media-retention.js'
-import { canRecoverOriginalVideoTask, generateVideo, resumeRecoverableVideoTask, VIDEO_REQUEST_NOT_SENT_MESSAGE, type VideoSubmissionControl } from './generation.js'
+import { canRecoverOriginalVideoTask, generateVideo, resumeRecoverableVideoTask, validateVideoSubmissionRequest, VIDEO_REQUEST_NOT_SENT_MESSAGE, type VideoSubmissionControl } from './generation.js'
 import { publicMediaBaseUrl } from './public-media.js'
 import { ffmpeg } from '../utils/ffmpeg.js'
 import { isPreTlsConnectionReset } from '../utils/network-error.js'
@@ -59,6 +59,7 @@ export interface ScriptVideoGenerationInput {
   stylePreset?: ScriptVideoStylePreset
   continuationSource?: ScriptVideoContinuationSource
   lightingRanges?: readonly ScriptVideoLightingRange[]
+  allowMissingReferences?: boolean
   allowJimeng?: boolean
   allowLibTV?: boolean
   videoCliAccountId?: string
@@ -450,6 +451,7 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   if (!input.projectId || !input.episodeId || !card?.id || !Array.isArray(assets)) throw new Error('项目、分集或分镜无效')
   if (card.finalPromptEdit && !card.finalPromptEdit.text.trim()) throw new Error('请先输入本段视频提示词')
   const assetIssues = scriptVideoAssetBindingIssues(card, assets)
+    .filter(issue => !input.allowMissingReferences || issue.type !== 'missing')
   if (assetIssues.length) throw new Error(assetIssues.map(issue => issue.message).join('\n'))
   if (!Number.isSafeInteger(configId) || configId <= 0 || typeof model !== 'string' || !model.trim()) throw new Error('请先选择已启用的视频服务与模型')
   if (card.manuallyAdded) {
@@ -483,7 +485,8 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   if (!resolutions.includes(size)) throw new Error(`所选模型支持 ${resolutions.join('、')}，请调整分辨率`)
   if (!Array.isArray(card.assetIds) || new Set(card.assetIds).size !== card.assetIds.length) throw new Error('分镜资产绑定无效')
   const options = { model: config.model, provider: config.provider, stylePreset: input.stylePreset, cast: input.cast,
-    lightingRanges: input.lightingRanges, referenceLimits: capabilities, promptMode: input.promptMode ?? getVideoPromptMode(), duration, requireVoices: true }
+    lightingRanges: input.lightingRanges, referenceLimits: capabilities, promptMode: input.promptMode ?? getVideoPromptMode(), duration,
+    allowMissingReferences: input.allowMissingReferences, requireVoices: !input.allowMissingReferences }
   const { delivery, continuation } = await prepareCardDelivery(card, assets, options, input.continuationSource)
   const firstFrameUrl = continuation?.mode === 'first-frame' ? continuation.imageUrl : undefined
   const supplements = supplementaryImageReferences(delivery)
@@ -519,6 +522,9 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
     ...(libtv && { allowLibTV: input.allowLibTV }),
     ...((usesJimeng || libtv) && { videoCliAccountId: input.videoCliAccountId }),
   } satisfies Parameters<typeof generateVideo>[0]
+  // The direct API requires public reference URLs. Validate before creating the
+  // task so a missing public address is reported as a correctable input error.
+  if (config.provider === 'jimeng-agent') await validateVideoSubmissionRequest(config, params)
   return { params, config, continuation, lightingRanges: delivery.lightingRanges, references: deliveryReferences(delivery) }
 }
 

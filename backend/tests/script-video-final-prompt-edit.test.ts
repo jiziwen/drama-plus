@@ -62,6 +62,22 @@ test('最终提示词校验区分未设置和错误内容，保留正文原样',
   }
 })
 
+test('下拉选中的同名素材绑定素材标识，可与已存在的附件编号同时使用', () => {
+  const assets = [{ id: 'first', name: '来客', kind: 'character' }, { id: 'second', name: '来客', kind: 'character' }]
+  const edit = { text: '@图片1 是已有参考。@来客（2）走进房间。', references: [
+    { tag: '@图片1', key: 'image:second', name: '来客' },
+    { tag: '@来客（2）', key: 'image:second', name: '来客', named: true },
+  ] }
+  const saved = normalizeScriptVideoFinalPromptEdit(edit)!
+  assert.deepEqual(saved, edit)
+  assert.deepEqual(resolveScriptVideoFinalPromptEdit(saved, assets).parts.filter(part => part.binding), [
+    { text: '@图片1', binding: { key: 'image:second', name: '来客' } },
+    { text: '@来客（2）', binding: { key: 'image:second', name: '来客' }, named: true },
+  ])
+  const renamed = [assets[0], { ...assets[1], name: '新名字' }]
+  assert.deepEqual([...resolveScriptVideoFinalPromptEdit(saved, renamed).keys], ['image:second'])
+})
+
 test('最终提示词和引用快照整体持久化，原始提示词更换时清除旧覆盖', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'script-video-final-prompt-'))
   let store = new ScriptVideoStore(directory)

@@ -40,4 +40,12 @@ test('MJ 保留旧场景的手写描述与末尾原生参数', () => {
 
   assert.match(prompt, /西侧石拱跨度 4\.5 米，暖灯落在蓝灰地砖上 --raw --no signage$/u)
   assert.equal(prompt.match(/--no/gu)?.length, 1)
+  assert.equal(scriptVideoMidjourneyScenePrompt(prompt), prompt)
+})
+
+test('已经写好白底单体构图的道具和生物提示词直接保存', () => {
+  const cloth = '擦桌布，纯白无缝背景，居中完整展示一块素色方布。画面只出现擦桌布。'
+  const wolf = '灰狼，纯白无缝背景，居中单视图，全身完整入镜。仅展示灰狼本体。'
+  assert.equal(scriptVideoAssetImagePrompt('prop', cloth, '擦桌布'), cloth)
+  assert.equal(scriptVideoAssetImagePrompt('creature', wolf, '灰狼'), wolf)
 })

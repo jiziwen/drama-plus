@@ -26,6 +26,22 @@ const libtvPrivateAccess = (c: Parameters<typeof hasLoopbackAccess>[0]) => hasLo
 const denyLibTVAccess = (c: Parameters<typeof hasLoopbackAccess>[0]) => c.json({ code: 403, message: '请通过私有站点设置 LibTV 官方 CLI 服务' }, 403)
 const isLibTVModelList = (models: unknown) =>
   Array.isArray(models) && models.length > 0 && models.every(model => libtvVideoModels.includes(model))
+const JIMENG_AGENT_BASE_URL = 'https://jimeng.jianying.com'
+
+function parseJimengAgentCredentials(value: unknown): { accessKey: string, secretKey: string } | null {
+  if (typeof value !== 'string') return null
+  try {
+    const parsed = JSON.parse(value)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) ||
+        typeof parsed.accessKey !== 'string' || !parsed.accessKey.trim() ||
+        typeof parsed.secretKey !== 'string' || !parsed.secretKey.trim()) return null
+    return { accessKey: parsed.accessKey.trim(), secretKey: parsed.secretKey.trim() }
+  } catch { return null }
+}
+
+function validJimengAgentBaseUrl(value: unknown): boolean {
+  return value == null || value === '' || value === JIMENG_AGENT_BASE_URL || value === `${JIMENG_AGENT_BASE_URL}/`
+}
 
 function videoCliAccountId(value: unknown) {
   if (value == null) return undefined
@@ -72,12 +88,19 @@ function normalizeTemperature(v: any): number | null {
 
 /** 将常用设置透出为顶层字段，便于前端直接读写 */
 function withParsedFields(r: any) {
-  return {
+  const result: Record<string, any> = {
     ...toSnakeCase(r),
     model: r.model ? JSON.parse(r.model) : [],
     temperature: parseConfigTemperature(r.settings),
     comfyui: parseComfySettings(r.settings) || null,
   }
+  if (String(r.provider).toLowerCase() === 'jimeng-agent') {
+    const credentials = parseJimengAgentCredentials(r.apiKey)
+    delete result.api_key
+    result.access_key = credentials?.accessKey || ''
+    result.has_secret_key = !!credentials?.secretKey
+  }
+  return result
 }
 
 function bearerHeaders(apiKey?: string, withJson = false) {
@@ -282,7 +305,12 @@ app.post('/', async (c) => {
     return badRequest(c, '不支持的 service_type/provider')
   }
   const jimeng = String(body.provider).toLowerCase() === 'jimeng'
+  const jimengAgent = String(body.provider).toLowerCase() === 'jimeng-agent'
   const libtv = String(body.provider).toLowerCase() === 'libtv'
+  const agentCredentials = jimengAgent ? parseJimengAgentCredentials(body.api_key) : null
+  if (jimengAgent && (!agentCredentials || !validJimengAgentBaseUrl(body.base_url))) {
+    return badRequest(c, '即梦 API 需要有效的 Access Key、Secret Key 和官方地址')
+  }
   if (jimeng) {
     try { requireJimengPrivateAccess(c) } catch { return denyJimengPrivateAccess(c) }
     if (!isJimengModelList(body.model)) return badRequest(c, '请选择已支持的即梦 Seedance 模型')
@@ -311,10 +339,10 @@ app.post('/', async (c) => {
 
   const rowValues = {
     serviceType: body.service_type,
-    provider: jimeng ? 'jimeng' : libtv ? 'libtv' : body.provider,
+    provider: jimeng ? 'jimeng' : jimengAgent ? 'jimeng-agent' : libtv ? 'libtv' : body.provider,
     name: body.name || `${body.provider}-${body.service_type}`,
-    baseUrl: jimeng || libtv ? '' : body.base_url || '',
-    apiKey: jimeng || libtv ? '' : body.api_key || '',
+    baseUrl: jimengAgent ? JIMENG_AGENT_BASE_URL : jimeng || libtv ? '' : body.base_url || '',
+    apiKey: jimengAgent ? JSON.stringify(agentCredentials) : jimeng || libtv ? '' : body.api_key || '',
     model: JSON.stringify(body.model || []),
     priority: body.priority || 0,
     isActive: true,
@@ -339,6 +367,9 @@ app.post('/', async (c) => {
 // POST /ai-configs/test
 app.post('/test', async (c) => {
   const body = await c.req.json()
+  if (String(body.provider).toLowerCase() === 'jimeng-agent') {
+    return badRequest(c, '即梦 API 暂不支持连接测试')
+  }
   if (body.service_type === 'video' && String(body.provider).toLowerCase() === 'libtv') {
     if (!libtvPrivateAccess(c)) return denyLibTVAccess(c)
     const result = { method: 'CLI', url: '', response_preview: '' }
@@ -498,6 +529,21 @@ app.put('/:id', async (c) => {
   if ('api_key' in body) updates.apiKey = body.api_key
   if ('model' in body) updates.model = JSON.stringify(body.model)
   const jimeng = String(provider).toLowerCase() === 'jimeng'
+  const jimengAgent = String(provider).toLowerCase() === 'jimeng-agent'
+  if (jimengAgent) {
+    if (!validJimengAgentBaseUrl(body.base_url)) return badRequest(c, '即梦 API 仅支持官方地址')
+    const credentialsInput = body.api_key == null || body.api_key === ''
+      ? (String(existing.provider).toLowerCase() === 'jimeng-agent' ? existing.apiKey : '')
+      : body.api_key
+    const credentials = parseJimengAgentCredentials(credentialsInput)
+    if (!credentials) return badRequest(c, '即梦 API 需要有效的 Access Key 和 Secret Key')
+    updates.provider = 'jimeng-agent'
+    updates.baseUrl = JIMENG_AGENT_BASE_URL
+    updates.apiKey = JSON.stringify(credentials)
+  } else if (String(existing.provider).toLowerCase() === 'jimeng-agent' && (!('api_key' in body) || !body.api_key)) {
+    // Never carry the structured AK/SK into an unrelated provider configuration.
+    updates.apiKey = ''
+  }
   if (jimeng || existing.provider === 'jimeng') {
     try { requireJimengPrivateAccess(c) } catch { return denyJimengPrivateAccess(c) }
   }

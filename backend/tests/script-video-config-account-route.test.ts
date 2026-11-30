@@ -46,6 +46,7 @@ test('剧本转视频提交使用所选 LibTV 账号和提示词模式，页面�
     const episode = record.project.episodes[0]
     episode.confirmed = true
     episode.confirmedScript = '场景：外墙\n时间：早晨'
+    episode.script = episode.confirmedScript
     episode.cards = configs.map((config, index) => ({
       id: `part-${index}`, title: config.name, scene: '外墙', version: 2, status: 'draft', duration: 4,
       manuallyAdded: true, prompt: '窗外一束日光穿过树叶。\n' + dialogue, assetIds: ['prop'], shots: [],
@@ -78,6 +79,14 @@ test('剧本转视频提交使用所选 LibTV 账号和提示词模式，页面�
   const authoredCue = /魏忠国（内心OS、续）【焦躁／紧凑】 \(内心 OS\) ：“先等等。”/u
   assert.doesNotMatch(inlinePrompt, /参考素材：/u)
   assert.match(inlinePrompt, authoredCue)
+
+  const save = await app.request(`/projects/${id}/changes`, {
+    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clientId: 'draft-editor', sequence: 1, changes: [
+      { target: 'episode', id: episodeId, fields: { script: '场景：外墙\n时间：上午', confirmed: false } },
+    ] }),
+  })
+  assert.equal(save.status, 200, await save.clone().text())
   const guide = await post('/final-prompt', { ...preview, promptMode: 'reference-guide' })
   assert.equal(guide.status, 200, await guide.clone().text())
   const guidePrompt = (await guide.json()).data.prompt

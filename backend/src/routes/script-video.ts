@@ -164,7 +164,7 @@ function digest(
     // A predecessor's voice-only revision does not change the tail frame that
     // was selected for this submission. Its actual shot fields still matter.
     if (scopedVoices && predecessor) delete fields.version
-    if (action === 'video' && digestVersion <= 9 && typeof fields.prompt === 'string') {
+    if (action === 'video' && digestVersion <= 10 && typeof fields.prompt === 'string') {
       fields.prompt = legacyVideoPrompt(fields.prompt)
     }
     return fields
@@ -176,7 +176,7 @@ function digest(
     const cast = ep.production?.characters?.map(({ name }: { name: string }) => ({ name }))
     const voiceInputs = getScriptVideoVoiceInputs(card, voiceAssets, {
       model: video?.videoModel, provider: video?.videoProvider, promptMode: video?.videoPromptMode, cast, stylePreset,
-    })
+    }, digestVersion >= 10)
     const assetIds = new Set([...scriptVideoReferencedAssetIds(card, project.assets), ...voiceInputs.keys()])
     const assets = project.assets.filter(asset => assetIds.has(asset.id))
       .sort((a, b) => a.id.localeCompare(b.id))
@@ -184,8 +184,10 @@ function digest(
     const predecessor = !video?.videoIgnoresPredecessor && previousCard && getScriptVideoContinuationScene(previousCard, card, project.assets)
       ? videoInput(previousCard, true)
       : undefined
+    // Keep the confirmation value used by existing video digests. Changes to
+    // the editable draft do not change the saved source or the render inputs.
     const snapshot = { card: videoInput(card), predecessor, assets, cast, stylePreset,
-      confirmedScript: ep.confirmedScript, confirmed: ep.confirmed, outlineConfirmed: ep.outlineConfirmed }
+      confirmedScript: ep.confirmedScript, confirmed: true, outlineConfirmed: ep.outlineConfirmed }
     return createHash('sha256').update(JSON.stringify(snapshot, (_key, value) =>
       value && typeof value === 'object' && !Array.isArray(value)
         ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]))
@@ -198,7 +200,7 @@ function digest(
     const voiceInputs = getScriptVideoVoiceInputs(card, voiceAssets, {
       model, provider: model === ep.modelName ? ep.modelProvider : undefined,
       cast: ep.production?.characters, stylePreset: ep.production?.stylePreset || project.settings?.stylePreset,
-    })
+    }, false)
     assets = project.assets.map(({ voiceAudio, voiceMode, ...asset }) => {
       const input = voiceInputs.get(asset.id)
       if (input === 'model' || input === 'reference') {
@@ -300,9 +302,13 @@ async function storyboardBatchSize(configId: number | undefined, job: ScriptVide
   const host = URL.parse(baseUrl)?.hostname
   if (provider === '302ai' || host === 'api.302.ai' || host === 'api.302ai.com' || isAicostHost(baseUrl)) return 1
 }
-function requireConfirmed(ep: any) {
-  if (!ep.confirmed || !String(ep.confirmedScript || '').trim())
+function requireStoryboardSource(ep: { confirmedScript?: string }) {
+  if (!ep.confirmedScript?.trim()) throw new ScriptVideoStoreError('请先确认剧本')
+}
+function requireConfirmed(ep: { confirmed: boolean; confirmedScript?: string }) {
+  if (!ep.confirmed)
     throw new ScriptVideoStoreError('请先确认剧本')
+  requireStoryboardSource(ep)
 }
 function requireSynchronized(cards: any[]) {
   if (cards.some(card => card.promptNeedsSync)) throw new ScriptVideoStoreError('镜头已修改，请先同步视频提示词后再交付或生成', 422, 'PROMPT_NEEDS_SYNC')
@@ -968,7 +974,7 @@ export function createScriptVideoRoutes(
       const cast = episode.production?.characters
       const warnings = new Set<string>()
       if (hasSelection) {
-        requireConfirmed(episode)
+        requireStoryboardSource(episode)
         if (!card.manuallyAdded) {
           try {
             dependencies.assertScriptVideoFormal({ production: episode.production, script: episode.confirmedScript,
@@ -1056,7 +1062,7 @@ export function createScriptVideoRoutes(
     try {
       const { project } = await store.episodeSnapshot(c.req.param('id'), c.req.param('episodeId'))
       const episode = episodeOf(project, c.req.param('episodeId'))
-      requireConfirmed(episode)
+      requireStoryboardSource(episode)
       const body = await c.req.json()
       const promptMode = readVideoPromptMode(body.promptMode)
       if (
@@ -1103,7 +1109,8 @@ export function createScriptVideoRoutes(
         : episode.cards
       const warnings = getScriptVideoContentWarnings({
         production: episode.production, script: episode.confirmedScript, episodeNumber: episode.number,
-        assets: project.assets, cards: selectedCards, scope: body.cardIds ? 'card' : 'episode',
+        // Validate the delivery selection, including when the user has trimmed the timeline.
+        assets: project.assets, cards: selectedCards, scope: 'card',
       })
       if (body.prepareReferenceImages && (!episode.modelName || isSeedance25Model(episode.modelName))) {
         const selected = body.cardIds && new Set<string>(body.cardIds)
@@ -1162,7 +1169,8 @@ export function createScriptVideoRoutes(
           const ep = episodeOf(record.project, episodeId)
           const storyboardMode = requestedMode ?? (action !== 'outline' && isScriptVideoStoryboardMode(ep.storyboardMode) ? ep.storyboardMode : undefined)
 
-          requireConfirmed(ep)
+          if (action === 'revisions') requireStoryboardSource(ep)
+          else requireConfirmed(ep)
           const autoSelectCharacterBases = body.autoSelectCharacterBases ?? record.project.settings?.autoSelectCharacterBases
           if (autoSelectCharacterBases !== undefined && (!Array.isArray(autoSelectCharacterBases) || autoSelectCharacterBases.length >= 100 || autoSelectCharacterBases.some((name: unknown) => typeof name !== 'string' || !name.trim() || name.length > 100)))
             throw new ScriptVideoStoreError('允许模型选择造型的人物名单无效')
@@ -1537,6 +1545,7 @@ export function createScriptVideoRoutes(
           throw new ScriptVideoStoreError('生成时长须为 1–30 的整数秒')
         }
         const promptMode = readVideoPromptMode(body.promptMode) ?? getVideoPromptMode()
+        const allowMissingReferences = body.allowMissingReferences === true
         const configs = schema.aiServiceConfigs
         const config = db.select({ provider: configs.provider, videoCliAccountId: configs.videoCliAccountId })
           .from(configs).where(eq(configs.id, body.configId)).get()
@@ -1587,7 +1596,7 @@ export function createScriptVideoRoutes(
               JSON.stringify(prior?.episode) !== JSON.stringify(snapshotPrior?.episode)) {
             throw new ScriptVideoStoreError('上一集刚刚更新，请重试生成', 409, 'CONFLICT')
           }
-          requireConfirmed(episode)
+          requireStoryboardSource(episode)
           const card = episode.cards.find((item: any) => item.id === cardId)
           if (!card)
             throw new ScriptVideoStoreError('分镜不存在', 404, 'NOT_FOUND')
@@ -1605,7 +1614,9 @@ export function createScriptVideoRoutes(
           }
           const cast = episode.production?.characters
           const stylePreset = episode.production?.stylePreset || record.project.settings?.stylePreset
-          const assetBindingIssues = card.assetPlan?.issues ?? scriptVideoAssetBindingIssues(card, record.project.assets)
+          const assetBindingIssues = card.assetPlan
+            ? card.assetPlan.issues.filter((issue: { code: string }) => !allowMissingReferences || issue.code !== 'ASSET_PLAN_MISSING')
+            : scriptVideoAssetBindingIssues(card, record.project.assets).filter(issue => !allowMissingReferences || issue.type !== 'missing')
           if (assetBindingIssues.length)
             throw new ScriptVideoStoreError(assetBindingIssues.map((issue: { message: string }) => issue.message).join('\n'), 422, 'ASSET_BINDING_REQUIRED')
           if (card.finalPromptEdit && !card.finalPromptEdit.text.trim())
@@ -1615,9 +1626,11 @@ export function createScriptVideoRoutes(
               throw new ScriptVideoStoreError('请先输入本段视频提示词', 422, 'PROMPT_REQUIRED')
           } else {
             requireSynchronized([card])
-            const missingVoices = getScriptVideoMissingVoices(card, record.project.assets, { cast, stylePreset, promptMode })
-            if (missingVoices.length)
-              throw new ScriptVideoStoreError(scriptVideoMissingVoicesMessage(missingVoices), 422, 'VOICE_REFERENCE_REQUIRED')
+            if (!allowMissingReferences) {
+              const missingVoices = getScriptVideoMissingVoices(card, record.project.assets, { cast, stylePreset, promptMode })
+              if (missingVoices.length)
+                throw new ScriptVideoStoreError(scriptVideoMissingVoicesMessage(missingVoices), 422, 'VOICE_REFERENCE_REQUIRED')
+            }
             dependencies.assertScriptVideoFormal({
               production: episode.production,
               script: episode.confirmedScript,
@@ -1690,7 +1703,7 @@ export function createScriptVideoRoutes(
             cardId,
             cardVersion: card.version,
             ...(body.requestId && { requestId: body.requestId, ownerSession: session || undefined }),
-            videoDigestVersion: 9,
+            videoDigestVersion: 10,
             ...(pickedPreviousEpisode && !usesAutomaticSource && { videoIgnoresPredecessor: true }),
             videoModel: body.model.trim(),
             videoProvider: episode.modelName === body.model.trim() ? episode.modelProvider : undefined,
@@ -1739,6 +1752,7 @@ export function createScriptVideoRoutes(
           resolution: prepared.resolution,
           duration,
           promptMode,
+          allowMissingReferences,
           allowJimeng: config?.provider === 'jimeng',
           allowLibTV: hasLoopbackAccess(c) || hasPrivateGatewayAccess(c),
           videoCliAccountId,

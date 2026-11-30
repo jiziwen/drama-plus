@@ -69,8 +69,8 @@ export class MidjourneyImageAdapter implements ImageProviderAdapter {
     }
 
     if (model !== imagineModel) throw new Error('请选择火灵灵支持的 mj_imagine 或 mj_blend 模型')
-    const prompt = record.prompt?.trim()
-    if (!prompt) throw new Error('Midjourney 绘图需要填写提示词')
+    const prompt = record.prompt
+    if (!prompt?.trim()) throw new Error('Midjourney 绘图需要填写提示词')
     const base64Array = refs.map(ref => {
       const image = parseDataUrl(ref)
       if (!image?.mimeType.startsWith('image/')) throw new Error('Midjourney 参考图无法读取为图片数据')
@@ -80,7 +80,7 @@ export class MidjourneyImageAdapter implements ImageProviderAdapter {
       url: midjourneyUrl(config.baseUrl, '/submit/imagine'),
       method: 'POST',
       headers,
-      body: { botType: 'MID_JOURNEY', prompt: withAspectRatio(prompt, record.size), base64Array },
+      body: { botType: 'MID_JOURNEY', prompt: record.preservePrompt ? prompt : withAspectRatio(prompt.trim(), record.size), base64Array },
     }
   }
 

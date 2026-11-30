@@ -116,7 +116,9 @@ async function fixture(run: (store: ScriptVideoStore, id: string) => Promise<voi
 }
 
 test('batch starts each project asset once and a failed redraw preserves the previous image', () => fixture(async (store, id) => {
-  const oldImage = '/static/images/key-before.png'
+  const oldImage = '/static/images/cloth-before.png'
+  const clothPrompt = '擦桌布，纯白背景。素色柔软方布完整入镜。'
+  const creaturePrompt = ' 灰狼，纯白背景，完整入镜。银灰长毛，尾尖一撮白毛。\n'
   const existingScene = '空庭院，庭门在画面右侧'
   const extractedScene = scriptVideoAssetImagePrompt('scene', '空堂，正中有一条通道。', '大堂')
   const characterPrompt = '苏荷，窄脸，深蓝色布衣。'
@@ -136,11 +138,12 @@ test('batch starts each project asset once and a failed redraw preserves the pre
   ].join('\n')
   await store.mutateAssets(id, () => ({ assets: [
     { id: 'court', kind: 'scene', name: '庭院', image: '', imagePrompt: existingScene },
-    { id: 'key', kind: 'prop', name: '旧钥匙', image: oldImage, imagePrompt: '有缺口的铜钥匙' },
+    { id: 'cloth', kind: 'prop', name: '擦桌布', image: oldImage, imagePrompt: clothPrompt },
     { id: 'suhe', kind: 'character', name: '苏荷', image: '', imagePrompt: previousPrompt },
     { id: 'suhe-cloak', kind: 'character', name: '苏荷（斗篷）', image: '', imagePrompt: extractedPrompt },
     { id: 'hall', kind: 'scene', name: '大堂', image: '', imagePrompt: extractedScene },
     { id: 'suhe-white', kind: 'character', name: '苏荷（白色披风）', image: '', imagePrompt: previousCostumePrompt },
+    { id: 'wolf', kind: 'creature', name: '灰狼', image: '', imagePrompt: creaturePrompt },
   ], result: undefined }))
   const calls: Parameters<typeof generateImage>[0][] = []
   let complete = false
@@ -158,11 +161,11 @@ test('batch starts each project asset once and a failed redraw preserves the pre
   })
   const generate = () => routes.request(`/projects/${id}/assets/generate`, {
     method: 'POST',
-    body: JSON.stringify({ ...imageModel, assetIds: ['court', 'key', 'court', 'suhe', 'suhe-cloak', 'hall', 'suhe-white'] }),
+    body: JSON.stringify({ ...imageModel, assetIds: ['court', 'cloth', 'court', 'suhe', 'suhe-cloak', 'hall', 'suhe-white', 'wolf'] }),
     headers: { 'Content-Type': 'application/json' },
   })
 
-  assert.deepEqual((await (await generate()).json()).data.started, ['court', 'key', 'suhe', 'suhe-cloak', 'hall', 'suhe-white'])
+  assert.deepEqual((await (await generate()).json()).data.started, ['court', 'cloth', 'suhe', 'suhe-cloak', 'hall', 'suhe-white', 'wolf'])
   assert.deepEqual((await (await generate()).json()).data.started, [])
   const pending = (await store.summary(id)).assets
   assert.ok(pending.every(asset => asset.imageStatus === 'generating'))
@@ -177,39 +180,17 @@ test('batch starts each project asset once and a failed redraw preserves the pre
   const assets = (await store.summary(id)).assets
   const [sceneRequest, propRequest, characterRequest] = calls
   assert.deepEqual([sceneRequest.configId, sceneRequest.model, sceneRequest.galleryAspect], [23, 'mj_imagine', '16:9'])
-  assert.ok(sceneRequest.prompt.startsWith(existingScene))
-  assert.match(sceneRequest.prompt, /\[5\.四宫格多机位排版\]/u)
-  assert.match(sceneRequest.prompt, /左上【庭院-正视（朝内）】/u)
-  assert.match(sceneRequest.prompt, /右上【90°侧视】/u)
-  assert.match(sceneRequest.prompt, /左下【180°反打（朝入口）】/u)
-  assert.match(sceneRequest.prompt, /右下【45°全局俯视】/u)
-  assert.equal(assets[0].imagePrompt, existingScene)
-  assert.deepEqual([propRequest.prompt, propRequest.configId, propRequest.model, propRequest.galleryAspect],
-    ['有缺口的铜钥匙', 23, 'mj_imagine', '1:1'])
+  assert.deepEqual([propRequest.configId, propRequest.model, propRequest.galleryAspect], [23, 'mj_imagine', '1:1'])
+  const savedPrompts = [existingScene, clothPrompt, previousPrompt, extractedPrompt, extractedScene, previousCostumePrompt, creaturePrompt]
+  assert.deepEqual(calls.map(call => call.prompt), savedPrompts)
+  assert.deepEqual(assets.map(asset => asset.imagePrompt), savedPrompts)
   assert.equal(assets[0].image, '/static/images/court-after.png')
   assert.equal(assets[0].imageStatus, 'completed')
   assert.equal(assets[1].image, oldImage)
   assert.equal(assets[1].imageStatus, 'failed')
   assert.equal(assets[1].imageError, '服务暂时不可用')
-  assert.equal(calls.length, 6)
   assert.equal(characterRequest.galleryAspect, '16:9')
-  assert.match(characterRequest.prompt, /左侧约占 38%.*超大正面头部与上半身肖像/u)
-  assert.match(characterRequest.prompt, /中部约占 50%.*严格正面、严格 90 度侧面、严格 180 度背面/u)
-  assert.match(characterRequest.prompt, /正面和侧面从颈根展示至鞋底.*省略头部/u)
-  assert.match(characterRequest.prompt, /背面从头顶到鞋底完整入镜/u)
-  assert.match(characterRequest.prompt, /鞋底基线对齐，双臂自然垂落，双手放松/u)
-  assert.match(characterRequest.prompt, /正面、90 度侧面和 180 度背面的肩点位于同一条水平线上/u)
-  assert.match(characterRequest.prompt, /最右侧约占 12%.*三个矩形细节特写/u)
-  assert.doesNotMatch(characterRequest.prompt, /正脸特写＋三视图/u)
-  assert.ok(characterRequest.prompt.endsWith(characterPrompt))
-  assert.equal(assets[2].imagePrompt, previousPrompt)
-  assert.equal(calls[3].prompt, extractedPrompt)
-  assert.match(calls[3].prompt, /肩点位于同一条水平线上/u)
-  assert.equal(calls[4].prompt, extractedScene)
-  assert.equal(calls[5].prompt, scriptVideoAssetImagePrompt('character', previousCostume))
-  assert.match(calls[5].prompt, /肩点位于同一条水平线上/u)
-  assert.doesNotMatch(calls[5].prompt, /三幅都从头顶到脚底完整入镜/u)
-  assert.equal(assets[5].imagePrompt, previousCostumePrompt)
+  assert.equal(calls[6].galleryAspect, '16:9')
 }))
 
 test('refresh attaches the matching task after restart and releases an interrupted submission', () => fixture(async (store, id) => {

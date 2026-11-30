@@ -132,7 +132,9 @@
         <div class="vp-editor-foot">
           <span>
             {{ script.length }} 字 ·
-            {{ currentEpisode.confirmed ? '剧本已确认' : '待导入制作包' }}
+            {{ hasStoryboard && scriptDraftEdited
+              ? '剧本已修改，仍可使用已有分镜制作。改动的台词或动作请同步到对应分镜。'
+              : currentEpisode.confirmed || hasStoryboard ? '剧本已确认' : '待导入制作包' }}
             <template v-if="currentEpisode.sourceChapters?.length"> · 来源 {{ sourceChapterCount(currentEpisode.sourceChapters) }} 章</template>
           </span>
         </div>
@@ -141,7 +143,7 @@
         <div class="vp-section-header">
           <div>
             <h2>本集资产</h2>
-            <p v-if="currentEpisode.assetPlan?.issues.length && currentEpisode.confirmed && !currentTextRun">
+            <p v-if="currentEpisode.assetPlan?.issues.length && (currentEpisode.confirmed || hasStoryboard) && !currentTextRun">
               {{ currentEpisode.assetPlan.issues.length }} 项资产关联待核对
             </p>
           </div>
@@ -265,6 +267,7 @@
             :resolve-final-prompt="resolveCurrentFinalPrompt"
             :frame-editor="frameEditor"
             :reference-panel-target="referencePanelTarget"
+            :segment-checks-target="segmentChecksTarget"
             :completed-task-video-url="latestCompletedVideoUrls.get(selectedCard.id)"
             :video-versions="selectedVideoVersions"
             :promoting-video-version="promotingVideoVersion"
@@ -284,6 +287,7 @@
             @upload-prompt-media="uploadPromptMedia"
             :video-voice-warning="videoVoiceWarningForCard(selectedCard.id)"
             :recovering-video-delivery="isVideoDeliveryRecovery(videoGenerationTaskByCard.get(selectedCard.id))"
+            :video-failure="selectedVideoFailure"
             :request-revision="revisionRequester"
             :revision-state="activeRevisionState"
             :revision-blocked="!!currentTextRun"
@@ -299,7 +303,7 @@
             :can-cancel-video="canCancelSelectedVideo"
             :canceling-video="videoCanceling || !!selectedVideoTask && cancelingVideo.has(selectedVideoTask.id)"
             @update="updateCard"
-            @generate="requestVideoGeneration([selectedCard!.id])"
+            @generate="requestVideoGeneration([selectedCard!.id], { allowMissingReferences: true })"
             @cancel-video="cancelVideoGeneration(selectedVideoTask, selectedCard!.id)"
             @promote-video-version="promoteVideoVersion(selectedCard!.id, $event)"
             @export="exportCards([selectedCard!])"
@@ -330,12 +334,10 @@
         <aside :id="inspectorId" class="vp-inspector vp-panel" aria-label="本段参考与生成设置">
           <div ref="referenceScroller" class="vp-reference-scroll">
             <div ref="referencePanelTarget" class="vp-reference-target" />
+            <div ref="segmentChecksTarget" class="vp-segment-checks-target" />
             <details v-if="episodeMaterialChecks.length || storyboardAdviceGroups.length" class="vp-episode-checks">
               <summary id="vp-episode-checks-summary">
                 整集检查
-                <span v-if="batchVideoBlocked">批量生成待处理</span>
-                <span v-else-if="episodeMaterialChecks.length">{{ episodeMaterialChecks.length }} 段素材待核对</span>
-                <span v-else>{{ storyboardAdviceGroups.length }} 组分镜建议</span>
               </summary>
               <ul v-if="episodeMaterialChecks.length" class="vp-episode-material-checks" aria-label="分段素材检查">
                 <li v-for="row in episodeMaterialChecks" :key="row.cardId">
@@ -428,15 +430,14 @@
             <p v-if="videoTailWaiting" class="vp-field-hint" role="status">
               等待上一段出片，出片后接续生成。
             </p>
-            <p v-if="batchVideoAssetBindingCheck.checking" id="vp-batch-video-checking" class="vp-field-hint" role="status">正在检查本集参考素材…</p>
             <button v-if="activeVideoRun || videoCanceling" class="btn vp-wide" type="button" :disabled="videoCanceling" @click="cancelVideoGeneration()">
               <X :size="13" />{{ videoCanceling ? '正在取消…' : '取消本集视频生成' }}
             </button>
             <button v-else
               class="btn vp-wide"
               type="button"
-              :disabled="!cards.length || running || !!activeCardIds.length || batchVideoBlocked || batchVideoAssetBindingCheck.checking"
-              :aria-describedby="[batchVideoBlocked && 'vp-episode-checks-summary', batchVideoAssetBindingCheck.checking && 'vp-batch-video-checking'].filter(Boolean).join(' ') || undefined"
+              :disabled="!cards.length || running || !!activeCardIds.length || batchVideoBlocked"
+              :aria-describedby="batchVideoBlocked ? 'vp-episode-checks-summary' : undefined"
               @click="requestVideoGeneration(cards.map(card => card.id))"
             >
               <Layers :size="13" />批量生成视频
@@ -734,25 +735,18 @@
               <p class="vp-modal-description">
                 {{ pendingVideoRetry.jobs.size }} 个片段的上次提交可能已被服务商受理。重新生成可能重复计费。
               </p>
-              <p v-if="retryVideoVoiceWarning" id="vp-retry-video-voice" class="vp-video-voice-warning" role="status">
-                {{ retryVideoVoiceWarning }}
-              </p>
             </div>
             <footer>
               <button class="btn" @click="dialog = null">取消</button>
               <button
                 v-if="pendingVideoRetry.cardIds.length > pendingVideoRetry.jobs.size"
                 class="btn"
-                :disabled="!!remainingVideoVoiceWarning"
-                :aria-describedby="remainingVideoVoiceWarning ? 'vp-retry-video-voice' : undefined"
                 @click="confirmVideoRetry(false)"
               >
                 仅生成其余片段
               </button>
               <button
                 class="btn btn-primary"
-                :disabled="!!retryVideoVoiceWarning"
-                :aria-describedby="retryVideoVoiceWarning ? 'vp-retry-video-voice' : undefined"
                 @click="confirmVideoRetry(true)"
               >确认生成</button>
             </footer>
@@ -1049,11 +1043,11 @@
           </div>
           <div v-if="asset.kind !== 'audio' && (asset.imagePrompt !== undefined || asset.assetIdentity || asset.imageStatus || editingAssetImagePromptId === asset.id)" class="vp-asset-image-prompt">
             <label>
-              <span>生图提示词</span>
+              <span>完整生图提示词</span>
               <textarea
                 v-model="asset.imagePrompt"
                 class="textarea"
-                rows="3"
+                rows="6"
                 maxlength="16000"
                 placeholder="填写生图提示词后再生成图片"
                 :aria-label="`${asset.name}的生图提示词`"
@@ -1062,9 +1056,17 @@
             </label>
             <div v-if="asset.imagePrompt || asset.imageStatus" class="vp-asset-image-state">
               <label v-if="asset.imagePrompt?.trim() && asset.imageStatus !== 'delivery_pending'" class="vp-asset-image-selection">
-                <input v-model="selectedAssetImages" type="checkbox" :value="asset.id" :disabled="!canEditSharedProject || assetImageRunning(asset)" :aria-label="`选择${asset.name}批量生成`" />
+                <input v-model="selectedAssetImages" type="checkbox" :value="asset.id" :disabled="!canEditSharedProject || assetImageRunning(asset) || preparingMidjourneyPrompt(asset)" :aria-label="`选择${asset.name}批量生成`" />
                 <span>加入批量</span>
               </label>
+              <button
+                v-if="asset.kind === 'scene' && asset.imagePrompt?.trim()"
+                type="button" class="btn btn-sm"
+                :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id) || preparingMidjourneyPrompt(asset)"
+                @click="prepareMidjourneyAssetPrompt(asset)"
+              >
+                {{ preparingMidjourneyPrompt(asset) ? '正在整理…' : '整理 MJ 提示词' }}
+              </button>
               <span :class="{ 'vp-asset-error': asset.imageStatus === 'failed' }" role="status">{{ assetImageStatusLabel(asset) }}</span>
             </div>
             <p v-if="asset.imageError && (asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending')" class="vp-asset-error" role="status">{{ asset.imageError }}</p>
@@ -1084,7 +1086,7 @@
               v-if="asset.kind !== 'audio'"
               type="button" class="btn btn-sm"
               :class="{ 'btn-primary': !canRetryAssetImageDelivery(asset) }"
-              :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id)"
+              :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id) || preparingMidjourneyPrompt(asset)"
               @click="requestAssetImageGeneration(asset, $event)"
             >
               <LoaderCircle v-if="assetImageRunning(asset) && !canRetryAssetImageDelivery(asset)" :size="13" class="animate-spin" />
@@ -1095,7 +1097,7 @@
             <button
               v-if="asset.kind === 'scene'"
               type="button" class="btn btn-sm"
-              :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id)"
+              :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id) || preparingMidjourneyPrompt(asset)"
               @click="requestAssetImageGeneration(asset, $event, 'midjourney')"
             >
               MJ 出图
@@ -1532,6 +1534,7 @@ function resizeWorkbenchWithKey(event: KeyboardEvent) {
   saveInspectorWidth()
 }
 const referencePanelTarget = ref<HTMLElement | null>(null)
+const segmentChecksTarget = ref<HTMLElement | null>(null)
 const referenceScroller = ref<HTMLElement | null>(null)
 const workspaceActionsOpen = ref(false)
 const workspaceActionsTrigger = ref<HTMLButtonElement | null>(null)
@@ -1600,25 +1603,25 @@ const episodeProgressSelection = computed({
 })
 const projectTitle = computed(() => currentProject.value.title)
 const stage = computed({
-  get: (): Stage => restoredStage.value ?? (currentEpisode.value.stage === 'production' && hasStoryboard.value ? 'production' : 'materials'),
-  set: (value: Stage) => {
-    restoredStage.value = undefined
-    currentEpisode.value.stage = value
-  },
+  get: (): Stage => restoredStage.value === 'production' && hasStoryboard.value ? 'production' : 'materials',
+  set: (value: Stage) => { restoredStage.value = value },
 })
-watch(() => currentEpisode.value.stage, () => { restoredStage.value = undefined })
 watch(stage, next => {
   if (next === 'production') editorTab.value = 'prompt'
 }, { flush: 'sync' })
+function scriptComparisonText(value: string) {
+  return value.replace(/\r\n?/g, '\n').trim()
+}
 const script = computed({
   get: () => currentEpisode.value.script,
   set: (value: string) => {
     currentEpisode.value.script = value
-    currentEpisode.value.confirmed =
-      value === currentEpisode.value.confirmedScript && Boolean(value.trim())
+    const draft = scriptComparisonText(value)
+    currentEpisode.value.confirmed = !!draft && draft === scriptComparisonText(currentEpisode.value.confirmedScript)
   },
 })
 const confirmedScript = computed(() => currentEpisode.value.confirmedScript)
+const scriptDraftEdited = computed(() => scriptComparisonText(script.value) !== scriptComparisonText(confirmedScript.value))
 const currentAIError = computed(
   () => aiErrors.value[currentEpisode.value.id] || '',
 )
@@ -1710,6 +1713,7 @@ const editingAssetImagePromptId = ref('')
 const assetImagePreview = ref<InstanceType<typeof AssetImagePreview>>()
 const selectedAssetImages = ref(new Set<string>())
 const assetImageSubmissions = reactive(new Set<string>())
+const midjourneyPromptRequests = reactive(new Set<string>())
 const assetImageProgress = useScriptVideoAssetImageProgress(currentProject, assetImageSubmissions)
 const batchAssetImageTargets = computed(() => assets.value.filter(asset => asset.imageStatus !== 'delivery_pending' && canGenerateAssetImage(asset) && (
   selectedAssetImages.value.size ? selectedAssetImages.value.has(asset.id) : !asset.image || asset.imageStatus === 'failed'
@@ -1930,7 +1934,8 @@ const editingWarnings = computed(() => {
     ...deliveryOptions(currentProject.value, currentEpisode.value, videoPromptMode.value),
     script: confirmedScript.value, episodeNumber: currentEpisode.value.number, production: currentEpisode.value.production,
     storyboardMode: currentEpisode.value.storyboardMode,
-    scope: written.length === cards.value.length ? 'episode' : 'prefix',
+    // The production timeline can intentionally omit parts of the source script.
+    scope: 'card',
   }).warnings.map(issue => ({ ...issue, segmentNumber: issue.cardId ? segmentNumbers.get(issue.cardId) : undefined }))
 })
 const segmentMaterialWarningCodes = new Set([
@@ -2110,7 +2115,7 @@ async function showCodexImport(projectId: string, episodeIds: string[]) {
       if (episodeId !== selectedEpisodeId.value)
         throw new Error(episodeAccessNotice.value || '暂时无法进入该分集，请重新打开。')
     }
-    restoredStage.value = undefined
+    restoredStage.value = hasStoryboard.value ? 'production' : 'materials'
   }
   dialog.value = null
 }
@@ -2878,6 +2883,7 @@ async function selectEpisode(id: string, position?: ScriptVideoViewPosition, alr
     selectedEpisodeId.value = id
     episodeLock.enter(projectId, id)
     restoredStage.value = restoreScriptVideoStage(position?.stage, { hasStoryboard: hasStoryboard.value })
+      ?? (currentEpisode.value.stage === 'production' && hasStoryboard.value ? 'production' : 'materials')
     const cardId = position?.cardId
     if (cardId && cards.value.some(card => card.id === cardId)) {
       selectedCardId.value = cardId
@@ -2965,8 +2971,12 @@ async function loadAssetImageModels() {
 function assetImageRunning(asset: PreviewAsset) {
   return asset.imageStatus === 'generating' || assetImageSubmissions.has(`${currentProject.value.id}/${asset.id}`)
 }
+function preparingMidjourneyPrompt(asset: PreviewAsset) {
+  return midjourneyPromptRequests.has(`${currentProject.value.id}/${asset.id}`)
+}
 function canGenerateAssetImage(asset: PreviewAsset) {
-  return asset.kind !== 'audio' && !!asset.imagePrompt?.trim() && !assetImageRunning(asset) && !replacingImages.value.has(asset.id)
+  return asset.kind !== 'audio' && !!asset.imagePrompt?.trim() && !assetImageRunning(asset) &&
+    !replacingImages.value.has(asset.id) && !preparingMidjourneyPrompt(asset)
 }
 function canRetryAssetImageDelivery(asset: PreviewAsset) {
   return asset.kind !== 'audio' && asset.imageStatus === 'delivery_pending' && !!asset.imageTaskId
@@ -2976,6 +2986,33 @@ function assetImageStatusLabel(asset: PreviewAsset) {
   if (assetImageRunning(asset)) return '生成中'
   if (asset.imageStatus === 'failed') return '生成失败'
   return asset.image ? '图片已就绪' : '待生成'
+}
+async function prepareMidjourneyAssetPrompt(asset: PreviewAsset) {
+  const { id, name, imagePrompt } = asset
+  if (asset.kind !== 'scene' || !canGenerateAssetImage(asset) || !requireSharedProjectEdit()) return
+
+  const projectId = currentProject.value.id
+  const key = `${projectId}/${id}`
+  const currentTarget = () => {
+    if (!alive || currentProject.value.id !== projectId || editingAssetId.value !== id || managedAssetChildDraft.value) return
+    const current = currentProject.value.assets.find(item => item.id === id)
+    if (current?.kind === 'scene' && current.name === name && current.imagePrompt === imagePrompt &&
+      !assetImageRunning(current) && !replacingImages.value.has(id)) return current
+  }
+  midjourneyPromptRequests.add(key)
+  try {
+    await saveProjectNow(projectId)
+    if (!currentTarget()) return
+    const { prompt } = await scriptVideoRequest<{ prompt: string }>(
+      `/projects/${encodeURIComponent(projectId)}/assets/${encodeURIComponent(id)}/midjourney-prompt`, 'POST',
+    )
+    const current = currentTarget()
+    if (current) current.imagePrompt = prompt
+  } catch (error) {
+    if (currentTarget()) toast.error(error instanceof Error ? error.message : '整理 MJ 提示词失败')
+  } finally {
+    midjourneyPromptRequests.delete(key)
+  }
 }
 async function requestAssetImageGeneration(asset: PreviewAsset, event: MouseEvent, mode?: 'midjourney') {
   if (asset.imagePrompt?.trim()) return generateAssetImages([asset], mode)
@@ -3268,7 +3305,7 @@ async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
   if (!run) return
   try {
     const completed = await monitorTextRun(run, active)
-    if (run.action === 'storyboard' && episodeKey.value === key) restoredStage.value = undefined
+    if (run.action === 'storyboard' && episodeKey.value === key && hasStoryboard.value) restoredStage.value = 'production'
     if (run.action === 'revisions') {
       const result = completed.result as ScriptVideoRevisionCandidate | undefined
       if (result?.card) restoredRevisions.value[`${key}/${result.card.id}`] = result
@@ -3512,6 +3549,7 @@ type VideoGenerationRequest = {
   cardIds: string[]
   durations?: Record<string, number>
   promptMode: ScriptVideoPromptMode
+  allowMissingReferences: boolean
 }
 type VideoSubmission = number | 'needs-approval' | undefined
 const pendingVideoRetry = ref<(VideoGenerationRequest & { jobs: Map<string, string> }) | null>(null)
@@ -3520,6 +3558,7 @@ type VideoRun = {
   controller: AbortController
   cardIds: string[]
   promptMode: ScriptVideoPromptMode
+  allowMissingReferences: boolean
   cardStatuses: Map<string, 'queued' | 'generating'>
   waitingToSubmit: Set<string>
 }
@@ -3534,6 +3573,11 @@ const latestTaskByCard = computed(
   () => indexVideoTasks(tasks.value),
 )
 const videoGenerationTaskByCard = computed(() => indexVideoTasksForGeneration(tasks.value))
+const selectedVideoFailure = computed(() => {
+  const task = videoGenerationTaskByCard.value.get(selectedCardId.value)
+  if (task?.status !== 'failed') return undefined
+  return { message: videoTaskError(task) || '服务未提供具体原因，请检查配置后重试。', canRecover: isVideoDeliveryRecovery(task) }
+})
 const selectedVideoTask = computed(() => {
   const task = latestTaskByCard.value.get(selectedCardId.value)
   return task?.status === 'processing' ? task : undefined
@@ -3616,7 +3660,10 @@ const batchVideoVoicesByCard = computed(() => new Map(cards.value.flatMap(card =
   return names.length ? [[card.id, names] as const] : []
 })))
 const batchVideoAssetBindingCheck = ref({ checking: false, cardIds: [] as string[] })
-const batchVideoBlocked = computed(() => !!(batchVideoVoicesByCard.value.size || batchVideoAssetBindingCheck.value.cardIds.length))
+const batchVideoBlocked = computed(() => {
+  const blocked = new Set([...batchVideoVoicesByCard.value.keys(), ...batchVideoAssetBindingCheck.value.cardIds])
+  return cards.value.length > 0 && cards.value.every(card => blocked.has(card.id))
+})
 watch(
   () => episodeOpen.value && stage.value === 'production' ? {
     episodeKey: episodeKey.value, cards: cards.value, assets: assets.value, tasks: videoGenerationTaskByCard.value,
@@ -3649,11 +3696,6 @@ watch(
   // Track card replacements and asset fields without traversing media and occurrence histories.
   { immediate: true, deep: 3 },
 )
-const retryVideoVoiceWarning = computed(() => pendingVideoRetry.value ? videoVoiceWarningForRequest(pendingVideoRetry.value) : '')
-const remainingVideoVoiceWarning = computed(() => {
-  const request = pendingVideoRetry.value
-  return request ? videoVoiceWarningForRequest({ ...request, cardIds: request.cardIds.filter(id => !request.jobs.has(id)) }) : ''
-})
 function indexVideoTasks(list: Task[]) {
   return new Map(list.map((task) => [task.cardId, task] as const))
 }
@@ -3681,30 +3723,38 @@ function missingVoicesForCard(cardId: string) {
 function videoVoiceWarningForCard(cardId: string) {
   return missingVideoVoiceMessage(missingVoicesForCard(cardId))
 }
-function videoVoiceWarningForRequest(request: VideoGenerationRequest) {
+function videoMaterialWarning(card: PreviewCard, assets: PreviewAsset[], options: ReturnType<typeof deliveryOptions>, allowMissingReferences: boolean) {
+  const bindingIssue = card.assetPlan
+    ? card.assetPlan.issues.find(issue => !allowMissingReferences || issue.code !== 'ASSET_PLAN_MISSING')
+    : card.assetBindingRequirements?.length
+      ? scriptVideoAssetBindingIssues(card, assets).find(issue => !allowMissingReferences || issue.type !== 'missing')
+      : undefined
+  if (bindingIssue) return bindingIssue.message
+  return allowMissingReferences ? '' : missingVideoVoiceMessage(getScriptVideoMissingVoices(card, assets, options))
+}
+function readyVideoCardIds(request: VideoGenerationRequest) {
   const project = projects.value.find(item => item.id === request.projectId)
   const episode = project?.episodes.find(item => item.id === request.episodeId)
-  if (!project || !episode) return ''
+  if (!project || !episode) return []
   const taskIndex = indexVideoTasksForGeneration(episode.tasks)
-  const useCurrentWarnings = project.id === currentProject.value.id && episode.id === currentEpisode.value.id &&
-    request.promptMode === videoPromptMode.value
+  const requested = new Set(request.cardIds)
   const options = deliveryOptions(project, episode, request.promptMode)
-  const missing = new Set<string>()
+  const ready: string[] = []
+  const warnings: string[] = []
   for (const card of episode.cards) {
-    if (!request.cardIds.includes(card.id)) continue
+    if (!requested.has(card.id)) continue
     const task = taskIndex.get(card.id)
-    if (task?.status === 'processing' || isVideoDeliveryRecovery(task)) continue
-    const names = useCurrentWarnings ? missingVideoVoicesByCard.value.get(card.id) || []
-      : getScriptVideoMissingVoices(card, project.assets, options)
-    for (const name of names) missing.add(name)
+    const warning = task?.status === 'processing' || isVideoDeliveryRecovery(task)
+      ? '' : videoMaterialWarning(card, project.assets, options, request.allowMissingReferences)
+    if (warning) warnings.push(warning)
+    else ready.push(card.id)
   }
-  return missingVideoVoiceMessage([...missing])
-}
-function rejectVideoRequestWithoutVoices(request: VideoGenerationRequest) {
-  const warning = videoVoiceWarningForRequest(request)
-  if (!warning) return false
-  toast.error(warning)
-  return true
+  if (warnings.length) {
+    if (requested.size === 1) toast.error(warnings[0]!)
+    else if (ready.length) toast.info(`已跳过 ${warnings.length} 段素材待处理的分镜。`)
+    else toast.info('所选片段的素材均待处理，请打开各段的「本段检查」。')
+  }
+  return ready
 }
 function pendingVideoTask(episode: PreviewEpisode, card: PreviewCard) {
   return episode.tasks.filter(task => task.cardId === card.id && task.cardVersion === card.version && task.status === 'processing').at(-1)
@@ -3748,21 +3798,22 @@ function openVideoRetry(request: VideoGenerationRequest, jobs = retryJobs(reques
   dialog.value = 'video-retry'
   return true
 }
-async function requestVideoGeneration(cardIds: string[]) {
+async function requestVideoGeneration(cardIds: string[], { allowMissingReferences = false } = {}) {
   if (cardIds.some(id => activeCardIds.value.includes(id))) return
   if (videoModelLoading.value || videoSelectionPending.value) { toast.info('正在读取视频模型，请稍后再试'); return }
   if (!navigator.onLine) { toast.info('联网后可生成视频'); return }
   const episode = currentEpisode.value
   const request: VideoGenerationRequest = {
     projectId: currentProject.value.id, episodeId: episode.id, cardIds,
-    durations: { ...episode.videoDurations }, promptMode: videoPromptMode.value,
+    durations: { ...episode.videoDurations }, promptMode: videoPromptMode.value, allowMissingReferences,
   }
   const voiceReplacement = pendingAudioEdits(request.projectId)
   if (voiceReplacement) {
     await voiceReplacement
     if (!alive || !episodeLock.owns(request.projectId, request.episodeId)) return
   }
-  if (rejectVideoRequestWithoutVoices(request)) return
+  request.cardIds = readyVideoCardIds(request)
+  if (!request.cardIds.length) return
   let jobs = retryJobs(request)
   if (jobs.size) {
     // A stored unknown submission may have since resolved to an ordinary failure.
@@ -3783,8 +3834,9 @@ async function confirmVideoRetry(confirmed: boolean) {
   if (!request || !episodeLock.owns(request.projectId, request.episodeId)) return
   pendingVideoRetry.value = null
   dialog.value = null
-  if (confirmed) await runVideoRequests(request, request.jobs)
-  else await runVideoRequests({ ...request, cardIds: request.cardIds.filter((id) => !request.jobs.has(id)) })
+  const retry = { ...request, cardIds: confirmed ? request.cardIds : request.cardIds.filter(id => !request.jobs.has(id)) }
+  retry.cardIds = readyVideoCardIds(retry)
+  if (retry.cardIds.length) await runVideoRequests(retry, confirmed ? request.jobs : undefined)
 }
 function reportVideoError(projectId: string, episodeId: string, message: string) {
   if (!alive) return
@@ -3806,7 +3858,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
   const scope = `${projectId}/${episodeId}`
   const run = reactive<VideoRun>({
     id: previewId('video-request'), controller: new AbortController(), cardIds: request.cardIds,
-    promptMode: request.promptMode,
+    promptMode: request.promptMode, allowMissingReferences: request.allowMissingReferences,
     cardStatuses: new Map(), waitingToSubmit: new Set(),
   })
   let episode = videoEpisode(projectId, episodeId)
@@ -3814,8 +3866,6 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
   if (!alive || !project || !episode || !episodeLock.owns(projectId, episodeId) || videoModelLoading.value || videoSelectionPending.value ||
       activeVideoRequests.value.has(scope) || cancelingVideo.value.has(scope)) return
   const canContinue = () => alive && !run.controller.signal.aborted && !!videoEpisode(projectId, episodeId)
-  if (rejectVideoRequestWithoutVoices(request)) return
-
   const selected = new Set(request.cardIds)
   const initialTasks = indexVideoTasksForGeneration(episode.tasks)
   const scheduled = new Map<string, Promise<VideoSubmission>>()
@@ -4028,13 +4078,6 @@ async function generateCard(
   const project = projects.value.find((item) => item.id === projectId)!
   const episode = project?.episodes.find((item) => item.id === episodeId)
   if (!project || !episode) return
-  if (!episode.confirmed) {
-    if (episodeLock.owns(projectId, episodeId)) {
-      navigateStage('materials')
-      toast.info('剧本已修改，请导入与当前剧本对应的分镜包')
-    }
-    return
-  }
   if (
     !episode.modelConfigId ||
     !episode.modelName ||
@@ -4052,7 +4095,7 @@ async function generateCard(
   const options = deliveryOptions(project, episode, promptMode)
   let voiceCount: number
   try {
-    voiceCount = buildScriptVideoDelivery(card, project.assets, options).voices.length
+    voiceCount = buildScriptVideoDelivery(card, project.assets, { ...options, allowMissingReferences: run.allowMissingReferences }).voices.length
   } catch (error: any) {
     reportVideoError(projectId, episodeId, error.message)
     return
@@ -4090,9 +4133,9 @@ async function generateCard(
       reportVideoError(projectId, episodeId, savedDurationIssue)
       return
     }
-    const voiceWarning = missingVideoVoiceMessage(getScriptVideoMissingVoices(latest, saved.assets, deliveryOptions(saved, current, promptMode)))
-    if (voiceWarning) {
-      reportVideoError(projectId, episodeId, voiceWarning)
+    const materialWarning = videoMaterialWarning(latest, saved.assets, deliveryOptions(saved, current, promptMode), run.allowMissingReferences)
+    if (materialWarning) {
+      reportVideoError(projectId, episodeId, materialWarning)
       return
     }
     const path = `/projects/${project.id}/episodes/${episode.id}/cards/${card.id}/video`
@@ -4104,6 +4147,7 @@ async function generateCard(
       resolution: effectiveVideoResolution(current, saved, latest.id),
       requestId: run.id,
       promptMode,
+      ...(run.allowMissingReferences && { allowMissingReferences: true }),
       ...(duration === undefined ? {} : { duration }),
       ...(confirmedRetry ? { confirmRetryAfterUnknown: true } : {}),
     }
@@ -4236,7 +4280,7 @@ function checkForAction(list: PreviewCard[], promptMode?: ScriptVideoPromptMode)
   const result = validatePreviewCards(list, assets.value, {
     ...deliveryOptions(currentProject.value, currentEpisode.value, promptMode),
     script: confirmedScript.value, episodeNumber: currentEpisode.value.number, production: currentEpisode.value.production,
-    scope: list.length === cards.value.length ? 'episode' : 'card',
+    scope: 'card',
   })
   if (result.ok) return true
   validation.value = result
@@ -4800,6 +4844,7 @@ watch([episodeKey, stage, () => selectedCard.value?.id, editorTab], () => {
 watch([episodeKey, () => selectedCard.value?.id], () => {
   currentFinalPrompt.value = {}
 }, { flush: 'sync' })
+watch(videoPromptMode, () => { currentFinalPrompt.value = {}; loadedFinalPromptKey = '' }, { flush: 'sync' })
 
 const finalPromptAssets = computed(() => JSON.stringify(assets.value.map(asset => [
   asset.id, asset.name, asset.kind, asset.image, asset.voiceMode, asset.voiceAudio, asset.voiceProfile?.id, asset.assetIdentity,
@@ -4836,6 +4881,7 @@ watch([finalPromptKey, editingVideoPrompt], ([key, editing], _previous, onCleanu
     return
   }
   if (editing || (key === loadedFinalPromptKey && currentFinalPrompt.value.delivery)) return
+  if (key !== loadedFinalPromptKey) currentFinalPrompt.value = {}
   const projectId = currentProject.value.id, episodeId = currentEpisode.value.id, cardId = card.id
   const promptMode = videoPromptMode.value
   const controller = new AbortController()
@@ -5303,11 +5349,16 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 .vp-production {
+  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: var(--font-body);
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
   gap: 8px;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 .vp-workbench {
   display: grid;
@@ -5362,13 +5413,15 @@ onBeforeUnmount(() => {
   overscroll-behavior-y: contain;
   scrollbar-width: thin;
 }
-.vp-reference-scroll:has(.vp-reference-target:not(:empty), .vp-episode-checks) {
+.vp-reference-scroll:has(.vp-reference-target:not(:empty), .vp-segment-checks-target:not(:empty), .vp-episode-checks) {
   min-height: 72px;
 }
-.vp-reference-target {
+.vp-reference-target,
+.vp-segment-checks-target {
   min-width: 0;
 }
-.vp-reference-target:empty {
+.vp-reference-target:empty,
+.vp-segment-checks-target:empty {
   display: none;
 }
 .vp-generation-settings {
@@ -5583,6 +5636,7 @@ onBeforeUnmount(() => {
   color: #f5fbff;
   border: 1px solid var(--border);
   border-radius: var(--vp-corner-radius, 7px);
+  font-family: inherit;
   text-align: left;
   overflow: hidden;
   cursor: pointer;
@@ -5674,7 +5728,7 @@ onBeforeUnmount(() => {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #07152490 0%, #07152416 36%, #071524f5 100%);
+  background: linear-gradient(180deg, #07152490 0%, #07152416 36%, #071524e8 66%, #071524f5 100%);
 }
 @media (prefers-reduced-motion: reduce) {
   .vp-preview-notice .animate-spin,
@@ -5705,6 +5759,7 @@ onBeforeUnmount(() => {
   color: #fff;
   background: #071524c4;
   font-size: 10px;
+  font-weight: 500;
   line-height: 1;
 }
 .vp-segment-number { font-variant-numeric: tabular-nums; }
@@ -5728,8 +5783,9 @@ onBeforeUnmount(() => {
   align-items: center;
   min-width: 0;
   gap: 4px;
-  color: #dce6ed;
+  color: #edf5fa;
   font-size: 10px;
+  font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
 }

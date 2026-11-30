@@ -7,7 +7,7 @@ import { computed, effectScope, nextTick, ref, watch } from 'vue'
 
 const source = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
 const start = source.indexOf('const batchVideoAssetBindingCheck =')
-const end = source.indexOf('const retryVideoVoiceWarning =', start)
+const end = source.indexOf('function indexVideoTasks(', start)
 assert.ok(start >= 0 && end > start)
 const { outputText } = ts.transpileModule(source.slice(start, end), {
   compilerOptions: { target: ts.ScriptTarget.ES2022 },
@@ -63,7 +63,7 @@ test('逐段让出主线程，保留受影响的分段标识并跳过处理中�
   assert.deepEqual(editor.calls, [['first', '初始场景'], ['last', '初始场景']])
   assert.equal(editor.check.value.checking, false)
   assert.deepEqual(Array.from(editor.check.value.cardIds), ['last'])
-  assert.equal(editor.blocked.value, true)
+  assert.equal(editor.blocked.value, false)
   assert.equal(editor.timers.length, 0)
 })
 
@@ -110,4 +110,8 @@ test('新分镜批量检查使用已保存的逐镜计划问题，无需旧稿�
   assert.equal(editor.check.value.checking, false)
   assert.deepEqual(Array.from(editor.check.value.cardIds), ['unresolved'])
   assert.deepEqual(editor.calls, [])
+  assert.equal(editor.blocked.value, false)
+  editor.cards.value.shift()
+  await nextTick()
+  assert.equal(editor.blocked.value, true)
 })

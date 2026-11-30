@@ -26,6 +26,8 @@ const midjourneySceneLayout = '同一空景的 2×2 场景设定图，等格、�
   + '四格短标题：左上入口向内正视 "FRONT"，右上从左侧 90° 平视 "SIDE"，左下朝入口 180° 反打 "REVERSE"，右下 45° 全局俯视 "OVERVIEW"。'
 
 export function scriptVideoMidjourneySceneDescription(prompt: string): string {
+  prompt = prompt.trimStart()
+  if (prompt.startsWith(midjourneySceneLayout)) prompt = prompt.slice(midjourneySceneLayout.length).trimStart()
   const parameterStart = prompt.search(midjourneyParameterStart)
   const description = parameterStart === -1 ? prompt : prompt.slice(0, parameterStart)
   return description.split(sceneLayoutStart, 1)[0].trim()
@@ -52,6 +54,16 @@ export function scriptVideoMidjourneyScenePrompt(prompt: string, rewrittenDescri
 }
 
 export function scriptVideoAssetImagePrompt(kind: string, prompt: string, name?: string): string {
+  if (!prompt.trim()) return prompt
+  if (kind === 'prop' || kind === 'creature') {
+    if (/白(?:色)?(?:无缝)?背景|白底/u.test(prompt) && /居中/u.test(prompt) && /完整(?:展示|入镜|入画)|(?:全身|本体)完整/u.test(prompt)
+      && /(?:只|仅)(?:出现|展示|呈现)|无(?:额外)?人物/u.test(prompt)) return prompt
+    const subject = kind === 'prop' ? '道具' : '生物'
+    const display = kind === 'prop' ? '清晰呈现材质与外形' : '保持自然体态与比例'
+    return `${subject}单体参考图。纯白无缝背景，居中以单一视角完整展示${name ? `「${name}」` : '本体'}，${display}。`
+      + '画面只出现该资产及其固有部件，无额外人物、手、其他生物、陪衬道具或剧情布景。以下描述只用于本体外观与画风。\n'
+      + prompt
+  }
   if (kind === 'scene') {
     if (prompt.includes(sceneLayoutHeading)) return prompt
     const frontLabel = name ? `${name}-正视（朝内）` : '正视（朝内）'

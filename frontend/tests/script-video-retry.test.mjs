@@ -14,15 +14,17 @@ import { previousScriptVideoCard } from '../../backend/src/services/script-video
 import { DEFAULT_VIDEO_PROMPT_MODE } from '../../backend/src/services/video-prompt-mode.ts'
 
 const source = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
+const scriptDraftStart = source.indexOf('function scriptComparisonText(')
+const scriptDraftEnd = source.indexOf('const currentAIError =', scriptDraftStart)
 const promptModeStart = source.indexOf('const videoPromptModes =')
 const promptModeEnd = source.indexOf('\n})', promptModeStart) + 3
 const resolutionStart = source.indexOf('function effectiveVideoResolution(')
 const resolutionEnd = source.indexOf('\n}', resolutionStart) + 2
 const start = source.indexOf('const taskActions =')
 const end = source.indexOf('function sourceChapterCount(', start)
-assert.ok(promptModeStart >= 0 && promptModeEnd > promptModeStart && resolutionStart >= 0 && resolutionEnd > resolutionStart && start >= 0 && end > start)
+assert.ok(scriptDraftStart >= 0 && scriptDraftEnd > scriptDraftStart && promptModeStart >= 0 && promptModeEnd > promptModeStart && resolutionStart >= 0 && resolutionEnd > resolutionStart && start >= 0 && end > start)
 const controllerSource = ts.transpileModule([
-  source.slice(promptModeStart, promptModeEnd), source.slice(resolutionStart, resolutionEnd), source.slice(start, end),
+  source.slice(scriptDraftStart, scriptDraftEnd), source.slice(promptModeStart, promptModeEnd), source.slice(resolutionStart, resolutionEnd), source.slice(start, end),
 ].join('\n'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText
@@ -46,6 +48,7 @@ function controller(initialTasks = [], {
   const calls = []
   const episode = {
     id: 'episode', confirmed: true, outlineConfirmed: true, modelConfigId: 1,
+    script: '城门开启。', confirmedScript: '城门开启。',
     modelName: 'custom-model', modelMaxDuration: 30, modelMaxAudioReferences: null,
     aspectRatio: '16:9', resolution: '720p', tasks: initialTasks,
     cards: cardIds.map(id => ({ id, version: 1, duration: 30, shots: lightingScenes[id] ? [{}] : [] })),
@@ -53,7 +56,7 @@ function controller(initialTasks = [], {
   const project = { id: 'project', assets: [], episodes: [...previousEpisodes, episode] }
   const leaseActive = ref(true)
   const dialog = ref(null)
-  const toasts = []
+  const toasts = [], stages = []
   const currentProject = ref(project), currentEpisode = ref(episode), projects = ref([project])
   const selectedProjectId = ref(project.id), selectedEpisodeId = ref(episode.id)
   const selectedCardId = ref(cardIds[0])
@@ -77,7 +80,7 @@ function controller(initialTasks = [], {
     selectedProjectId.value = project.id
     selectedEpisodeId.value = episode.id
   }
-  const value = runInNewContext(controllerSource + '\n;({ requestVideoGeneration, cancelVideoGeneration, confirmVideoRetry, pendingVideoRetry, videoTaskError, resolveCurrentFinalPrompt, batchVideoVoicesByCard, batchVideoBlocked, videoVoiceWarningForCard, activeVideoRun, activeVideoRequests, videoTailWaiting, deliveryContinuations, exportCards, videoPromptMode })', {
+  const value = runInNewContext(controllerSource + '\n;({ script, scriptDraftEdited, requestVideoGeneration, cancelVideoGeneration, confirmVideoRetry, pendingVideoRetry, videoTaskError, selectedVideoFailure, resolveCurrentFinalPrompt, batchVideoVoicesByCard, batchVideoBlocked, videoVoiceWarningForCard, activeVideoRun, activeVideoRequests, videoTailWaiting, deliveryContinuations, exportCards, videoPromptMode })', {
     ref, shallowRef, computed, reactive, dialog, activeCardIds: ref(remoteActiveIds), requestActivityRefresh: () => {}, setInterval: queueTimer, clearInterval, ScriptVideoRequestError, alive: true, AbortController, AbortSignal, requestController: new AbortController(),
     officialScriptVideoUrl, previousScriptVideoCard,
     resolveScriptVideoResolution, scriptVideoModelResolutions,
@@ -90,13 +93,14 @@ function controller(initialTasks = [], {
     buildScriptVideoEpisodeLightingPlan: () => Object.fromEntries(Object.entries(lightingScenes).map(([id, scenes]) =>
       [id, (Array.isArray(scenes) ? scenes : [scenes]).map((sceneKey, i) => ({ sceneKey, firstShot: i + 1 }))])),
     currentProject, currentEpisode, projects, tasks: computed(() => currentEpisode.value.tasks),
-    DEFAULT_VIDEO_PROMPT_MODE, exporting: ref(false), confirmedScript: ref(''),
+    DEFAULT_VIDEO_PROMPT_MODE, exporting: ref(false),
     exportPreviewPackage: async (...args) => { await onExport?.(...args) },
     cards: computed(() => currentEpisode.value.cards), assets: computed(() => currentProject.value.assets),
     saveProjectNow: async id => { await onSave?.(id) }, pendingAudioEdits,
     refreshProject: async (projectId, episodeId) => { refreshes.push({ projectId, episodeId }); await onRefresh?.(projectId, episodeId) },
-    selectedProjectId, selectedEpisodeId, selectedCard,
+    selectedProjectId, selectedEpisodeId, selectedCardId, selectedCard,
     navigator: { onLine: true },
+    navigateStage: stage => stages.push(stage),
     validatePreviewCards: () => ({ ok: true }),
     getScriptVideoMissingVoices: missingVoices,
     buildScriptVideoDelivery: (card, assets, options) => options.preview ? buildScriptVideoDelivery(card, assets, options) : { voices: [] },
@@ -116,7 +120,7 @@ function controller(initialTasks = [], {
       return onSubmit?.(path, body, episode) || { taskId: 21 }
     },
   })
-  return { ...value, dialog, calls, episode, project, toasts, leaseActive, navigate, navigateBack, refreshes, selectedEpisodeId, selectedCardId,
+  return { ...value, dialog, calls, episode, currentEpisode, project, toasts, stages, leaseActive, navigate, navigateBack, refreshes, selectedEpisodeId, selectedCardId,
     get submissions() { return calls.filter(call => call.method === 'POST' && /\/cards\/[^/]+\/video$/.test(call.path)) },
   }
 }
@@ -124,6 +128,20 @@ function controller(initialTasks = [], {
 function finalDelivery(overrides = {}) {
   return { prompt: '原提示词', images: [], audios: [], missingVoices: [], source: 'preview', ...overrides }
 }
+
+test('选中失败片段时展示原因，切换片段或恢复中任务时更新提示', () => {
+  const app = controller([
+    { ...failed('a-failed', 'a', 'VIDEO_FAILED', 22), error: '即梦鉴权失败' },
+    { ...failed('b-failed', 'b', 'SUBMISSION_UNKNOWN', 23), canRecover: true, error: '查询超时' },
+  ])
+  assert.equal(app.selectedVideoFailure.value.message, '即梦鉴权失败')
+  assert.equal(app.selectedVideoFailure.value.canRecover, false)
+  app.selectedCardId.value = 'b'
+  assert.equal(app.selectedVideoFailure.value.message, '查询超时')
+  assert.equal(app.selectedVideoFailure.value.canRecover, true)
+  app.currentEpisode.value.tasks.push({ id: 'b-running', cardId: 'b', taskId: 23, status: 'processing' })
+  assert.equal(app.selectedVideoFailure.value, undefined)
+})
 
 for (const cardId of [undefined, 'a']) test(cardId ? '提交中取消单段时携带片段 ID' : '取消批量请求会阻止下一段提交', async () => {
   let finishSubmit
@@ -160,6 +178,27 @@ test('已确认失败直接重新提交，错误原因保持可见', async () =>
   assert.equal(app.submissions.length, 1)
   assert.equal(app.submissions[0].body.confirmRetryAfterUnknown, undefined)
   assert.equal(app.submissions[0].body.promptMode, 'reference-guide')
+})
+
+test('编辑剧本文字后可直接提交已保存的分镜', async () => {
+  const app = controller()
+  app.script.value = '城门慢慢开启。'
+  assert.equal(app.episode.confirmed, false)
+  assert.equal(app.scriptDraftEdited.value, true)
+  assert.equal(app.episode.confirmedScript, '城门开启。')
+  await app.requestVideoGeneration(['a'])
+  assert.equal(app.submissions.length, 1)
+  assert.deepEqual(app.stages, [])
+  assert.deepEqual(app.toasts, [])
+})
+
+test('文本框换行格式变化不算剧本内容修改', () => {
+  const app = controller()
+  app.episode.confirmedScript = '第一场\r\n城门开启。\r\n'
+  app.script.value = '第一场\n城门开启。\n'
+  assert.equal(app.episode.confirmed, true)
+  assert.equal(app.scriptDraftEdited.value, false)
+  assert.equal(app.episode.confirmedScript, '第一场\r\n城门开启。\r\n')
 })
 
 test('批量提交使用点击时选定的提示词模式', async () => {
@@ -491,22 +530,41 @@ test('当前生成中任务优先于可查询的历史原任务', async () => {
   assert.ok(!app.calls.some(call => call.path.endsWith('/recover')))
 })
 
-test('批量警告标明缺少音频的片段，单段生成独立检查', async () => {
-  const app = controller([], { missingVoices: card => card.id === 'b' ? ['阿离'] : [] })
-  assert.equal(app.batchVideoBlocked.value, true)
-  assert.deepEqual(Array.from(app.batchVideoVoicesByCard.value.keys()), ['b'])
-  assert.deepEqual(app.batchVideoVoicesByCard.value.get('b'), ['阿离'])
-  assert.match(app.videoVoiceWarningForCard('b'), /缺少角色参考音频：阿离/u)
+test('批量跳过缺图或缺音频的片段，其他片段照常生成', async () => {
+  const app = controller([], { cardIds: ['a', 'b', 'c'], missingVoices: card => card.id === 'c' ? ['阿离'] : [] })
+  app.episode.cards[1].assetPlan = { issues: [{ message: '小巷缺少参考图。' }] }
+  assert.equal(app.batchVideoBlocked.value, false)
+  assert.deepEqual(Array.from(app.batchVideoVoicesByCard.value.keys()), ['c'])
+  assert.match(app.videoVoiceWarningForCard('c'), /缺少角色参考音频：阿离/u)
   assert.equal(app.videoVoiceWarningForCard('a'), '')
-  await app.requestVideoGeneration(['a', 'b'])
-  assert.equal(app.submissions.length, 0)
-  assert.match(app.toasts[0], /缺少角色参考音频：阿离/u)
+  await app.requestVideoGeneration(['a', 'b', 'c'])
+  assert.deepEqual(app.submissions.map(call => call.path.split('/').at(-2)), ['a'])
+  const reserved = app.calls.find(call => call.method === 'POST' && call.path.endsWith('/video-queue'))
+  assert.deepEqual(Array.from(reserved.body.cardIds), ['a'])
   await app.requestVideoGeneration(['b'])
-  assert.equal(app.submissions.length, 0)
-  assert.match(app.toasts[1], /缺少角色参考音频：阿离/u)
+  assert.equal(app.toasts.at(-1), '小巷缺少参考图。')
+  await app.requestVideoGeneration(['c'])
+  assert.match(app.toasts.at(-1), /缺少角色参考音频：阿离/u)
+  assert.equal(app.submissions.length, 1)
   await app.requestVideoGeneration(['a'])
+  assert.equal(app.submissions.length, 2)
+  assert.match(app.submissions[1].path, /\/cards\/a\/video$/u)
+})
+
+test('单段点击生成时可提交缺参考图或音频的片段，仍拦截不明确的素材绑定', async () => {
+  const app = controller([], { cardIds: ['a', 'b'], missingVoices: () => ['阿离'] })
+  app.episode.cards[0].assetPlan = { issues: [{ code: 'ASSET_PLAN_MISSING', message: '小巷缺少参考图。' }] }
+  app.episode.cards[1].assetPlan = { issues: [{ code: 'ASSET_PLAN_AMBIGUOUS', message: '小巷有多个版本。' }] }
+
+  await app.requestVideoGeneration(['a'], { allowMissingReferences: true })
   assert.equal(app.submissions.length, 1)
   assert.match(app.submissions[0].path, /\/cards\/a\/video$/u)
+  assert.equal(app.submissions[0].body.allowMissingReferences, true)
+  assert.deepEqual(app.toasts, [])
+
+  await app.requestVideoGeneration(['b'], { allowMissingReferences: true })
+  assert.equal(app.submissions.length, 1)
+  assert.equal(app.toasts.at(-1), '小巷有多个版本。')
 })
 
 test('保存期间角色音频被移除时，提交前重新校验并拦截', async () => {
@@ -518,6 +576,18 @@ test('保存期间角色音频被移除时，提交前重新校验并拦截', as
   await app.requestVideoGeneration(['a'])
   assert.equal(app.submissions.length, 0)
   assert.match(app.toasts[0], /缺少角色参考音频：阿离/u)
+})
+
+test('确认批量重试时只跳过刚变成素材不齐的片段', async () => {
+  const app = controller([failed('unknown', 'a', 'SUBMISSION_UNKNOWN')])
+  await app.requestVideoGeneration(['a', 'b'])
+  assert.equal(app.dialog.value, 'video-retry')
+  app.episode.cards[0].assetPlan = { issues: [{ message: '院子缺少参考图。' }] }
+
+  await app.confirmVideoRetry(true)
+  assert.equal(app.submissions.length, 1)
+  assert.match(app.submissions[0].path, /\/cards\/b\/video$/u)
+  assert.equal(app.submissions[0].body.confirmRetryAfterUnknown, undefined)
 })
 
 test('确认重试前失去分集占用时不会再次提交', async () => {

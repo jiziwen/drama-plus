@@ -7,6 +7,7 @@ import { ScriptVideoStoreError, makeScriptVideoEpisode, normalizeStoredScriptVid
 import { episodeAssetSourceDigest } from './script-video-episode-assets.js'
 import { assertScriptVideoFormal, getScriptVideoContentWarnings, ScriptVideoAIError, type ScriptVideoCard } from './script-video-types.js'
 import { getScriptVideoMissingVoices } from './script-video-delivery.js'
+import { scriptVideoAssetImagePrompt } from './script-video-asset-image-prompt.js'
 import { deduplicateCodexTarget, mergeCodexAssetSources, sameCodexAssetVersion } from './script-video-codex-asset-reuse.js'
 
 const requestShape = z.strictObject({
@@ -35,6 +36,12 @@ const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(valu
     : item)).digest('hex')
 const localId = (kind: string, ...keys: string[]) => 'cx-' + kind + '-' + hash(keys).slice(0, 32)
 const keyOf = (kind: Kind, id: string) => kind + ':' + id
+// Preserve long source prompts verbatim when the standard layout would exceed the
+// existing 16,000-character storage limit; generation can still compose the layout.
+const codexImagePrompt = (kind: string, prompt: string, name: string) => {
+  const expanded = scriptVideoAssetImagePrompt(kind, prompt, name)
+  return expanded.length <= 16000 ? expanded : prompt
+}
 const persisted = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const identifiedArray = (v: unknown): v is { id: string }[] => Array.isArray(v) &&
@@ -236,6 +243,17 @@ export async function importScriptVideoCodex(store: ScriptVideoStore, payload: u
           ({ label: hit.label, quote: hit.quote, offset: hit.offset, sceneId: hit.sceneId, sourceTitle: ep.title, episodeNumber: ep.number }))) }
       const sourceHash = hash(proposed)
       const same = !!local && prior?.sourceHash === sourceHash
+      // Upgrade old raw prompts only when no one has edited the imported value.
+      if (same && local && prior?.base && !prior.base.local && local.imagePrompt === a.imagePrompt) {
+        const expanded = codexImagePrompt(local.kind, local.imagePrompt, local.name)
+        if (expanded !== local.imagePrompt) {
+          local.imagePrompt = expanded
+          prior.base.local = { ...(prior.base.local ?? prior.base.source), imagePrompt: expanded }
+          updatedAssets.add(mapped)
+          preview.changes.push({ key, kind: 'asset', label: a.name, action: 'update' })
+          continue
+        }
+      }
       const conflict = prior && !local ? '上次导入的资产已在目标项目删除。'
         : undefined
       if ((reused || mergedAssetIds.has(mapped)) && local) {
@@ -256,15 +274,16 @@ export async function importScriptVideoCodex(store: ScriptVideoStore, payload: u
           const previousFields = assetFields(local)
           const merged = mergeFields(key, a.name, proposed, previousFields, prior?.base)
           for (const field of Object.keys(proposed)) if (!Object.hasOwn(merged, field)) delete local[field]
+          if (merged.imagePrompt === proposed.imagePrompt) merged.imagePrompt = codexImagePrompt(subject.kind, proposed.imagePrompt, a.name)
           Object.assign(local, merged)
           const affected = changedSourceEpisodes(previousFields, assetFields(local))
           if (affected) updatedSourceEpisodes.set(mapped, affected)
         }
-        else { local = { id: mapped, image: '', imageStatus: 'pending', ...proposed }; project.assets.push(local); localAssets.set(mapped, local) }
+        else { local = { id: mapped, image: '', imageStatus: 'pending', ...proposed, imagePrompt: codexImagePrompt(subject.kind, proposed.imagePrompt, a.name) }; project.assets.push(local); localAssets.set(mapped, local) }
         updatedAssets.add(mapped)
       }
       if (local) {
-        ledger.assets[key] = { id: mapped, sourceHash, base: { source: persisted(proposed) } }
+        ledger.assets[key] = { id: mapped, sourceHash, base: { source: persisted(proposed), local: persisted({ ...proposed, imagePrompt: codexImagePrompt(subject.kind, proposed.imagePrompt, a.name) }) } }
       }
       else issue('ASSET_DELETED', key, '所依赖的目标资产已删除，请选择采用制作包以恢复。')
     }

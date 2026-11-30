@@ -40,6 +40,7 @@ import type { ScriptVideoStoryboardMode } from './script-video-storyboard-mode.j
 import type { ScriptVideoCodexAssetPackage } from './script-video-codex-package.js'
 import { previousScriptVideoRender } from './script-video-predecessor.js'
 import { isScriptVideoEpisodeProgress } from './script-video-episode-progress.js'
+import { scriptVideoAssetImagePrompt } from './script-video-asset-image-prompt.js'
 
 export const OUTLINE_DURATION_POLICY = '30-except-tail-v1' as const
 
@@ -65,7 +66,7 @@ export type ScriptVideoJob = {
   requestId?: string
   taskId?: number
   baseDigest?: string
-  videoDigestVersion?: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+  videoDigestVersion?: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
   videoIgnoresPredecessor?: true
   videoModel?: string
   videoProvider?: string
@@ -118,6 +119,15 @@ export type CodexImportLedger = {
   lastCommit?: { revision: number; confirmation: string }
 }
 export type CodexImportBase = { source: Record<string, unknown>; local?: Record<string, unknown> }
+
+function completeLegacyAssetImagePrompts(assets: ScriptVideoProject['assets']) {
+  return assets.map(asset => {
+    if (typeof asset?.imagePrompt !== 'string' || !asset.imagePrompt.trim()) return asset
+    const imagePrompt = scriptVideoAssetImagePrompt(asset.kind, asset.imagePrompt, asset.name)
+    return imagePrompt !== asset.imagePrompt && imagePrompt.length <= 16000 ? { ...asset, imagePrompt } : asset
+  })
+}
+
 type Mutation<T> = { result: T; documentChanged?: boolean; recordChanged?: boolean }
 type MutateRecord<T> = (record: RecordFile) => Mutation<T> | Promise<Mutation<T>>
 type EpisodeLease = { session: string; expiresAt: number }
@@ -935,7 +945,10 @@ export class ScriptVideoStore {
           [record.jobs, record.project.episodes].some(items => items.some(item => !validId(item?.id)) ||
             new Set(items.map(item => item.id)).size !== items.length)) throw Error()
         db.transaction(() => {
-          if (!this.catalog.project(id)) this.writeRecord(record)
+          if (!this.catalog.project(id)) {
+            record.project.assets = completeLegacyAssetImagePrompts(record.project.assets)
+            this.writeRecord(record)
+          }
           db.prepare('INSERT OR IGNORE INTO imported_files(id) VALUES(?)').run(id)
         }).immediate()
       } catch (error) {
@@ -945,6 +958,7 @@ export class ScriptVideoStore {
         continue
       }
     }
+    this.migrateAssetImagePrompts()
     // Submitted video tasks survive restarts. Unsubmitted work has no live worker.
     const interrupted = db.prepare<[], { project_id: string }>(`
       SELECT DISTINCT project_id FROM jobs WHERE status IN ('queued','running') AND (action<>'video' OR task_id IS NULL)
@@ -981,6 +995,43 @@ export class ScriptVideoStore {
       if (changed) this.writeRecord(record)
     }
     if (!this.corruptLegacy.size) this.media.startCleanup()
+  }
+
+  private migrateAssetImagePrompts() {
+    const db = this.catalog.db
+    if (db.pragma('user_version', { simple: true }) !== 0) return
+    db.transaction(() => {
+      if (db.pragma('user_version', { simple: true }) !== 0) return
+      const rows = db.prepare<[], Pick<ProjectRow, 'id' | 'assets'>>('SELECT id,assets FROM projects').all()
+      const updateProject = db.prepare('UPDATE projects SET assets=?,revision=revision+1,version=version+1 WHERE id=?')
+      const sources = db.prepare<[string], { source_project: string; document: string }>(
+        'SELECT source_project,document FROM codex_import_sources WHERE project_id=?',
+      )
+      const updateSource = db.prepare('UPDATE codex_import_sources SET document=? WHERE project_id=? AND source_project=?')
+      for (const { id, assets } of rows) {
+        const before: ScriptVideoProject['assets'] = JSON.parse(assets)
+        const after = completeLegacyAssetImagePrompts(before)
+        const changed = new Map(after.flatMap((item, index) => item !== before[index]
+          ? [[item.id, { from: before[index].imagePrompt, to: item.imagePrompt }] as const] : []))
+        if (!changed.size) continue
+        updateProject.run(JSON.stringify(after), id)
+        for (const { source_project: source, document } of sources.all(id)) {
+          const ledger: CodexImportLedger = JSON.parse(document)
+          let updated = false
+          for (const entry of Object.values(ledger.assets)) {
+            const prompt = changed.get(entry.id)
+            const local = entry.base?.local ?? entry.base?.source
+            // The matching local baseline was expanded by this migration, not by the user.
+            if (prompt && entry.base && local?.imagePrompt === prompt.from) {
+              entry.base.local = { ...local, imagePrompt: prompt.to }
+              updated = true
+            }
+          }
+          if (updated) updateSource.run(JSON.stringify(ledger), id, source)
+        }
+      }
+      db.pragma('user_version = 1')
+    }).immediate()
   }
 
   private projectRow(id: string): ProjectRow {

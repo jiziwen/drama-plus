@@ -1,5 +1,5 @@
 <template>
-  <section class="sv-editor">
+  <section class="sv-editor" @keydown="onPromptHistoryKeydown">
     <header class="sv-head">
       <div class="sv-eyebrow">
         <template v-if="segmentNumber">视频编号 {{ String(segmentNumber).padStart(2, '0') }}<span v-if="segmentCount"> / 共 {{ segmentCount }} 段</span></template>
@@ -29,14 +29,16 @@
         </button>
       </nav>
       <div v-if="tab === 'prompt'" class="sv-prompt-tools">
-        <p class="sv-prompt-guide" :title="promptGuide">{{ promptGuide }}</p>
+        <p v-if="!waitingForFinalPrompt" class="sv-prompt-guide" :title="promptGuide">{{ promptGuide }}</p>
         <div class="sv-prompt-actions">
-          <span class="sv-caption">{{ promptDisplayText.length }} 字</span>
+          <span v-if="!waitingForFinalPrompt" class="sv-caption">{{ promptDisplayText.length }} 字</span>
+          <button class="sv-button sv-quiet" type="button" aria-keyshortcuts="Control+Z Meta+Z"
+            :disabled="!canUndoPrompt" @click="undoPromptFromToolbar">撤销</button>
           <button
             v-if="finalPrompt && hasPromptBody"
             class="sv-button sv-quiet"
             type="button"
-            :disabled="card.promptNeedsSync || blankFinalPrompt || finalPromptDelivery?.source === 'draft' || (!resolveFinalPrompt && !verifiedFinalPrompt)"
+            :disabled="waitingForFinalPrompt || card.promptNeedsSync || blankFinalPrompt || finalPromptDelivery?.source === 'draft' || (!resolveFinalPrompt && !verifiedFinalPrompt)"
             @click="copyFinalPrompt"
           >
             复制提示词
@@ -53,6 +55,8 @@
       <template v-if="tab === 'prompt'">
         <MentionTextarea
           ref="promptInput"
+          :class="{ 'sv-prompt-pending': waitingForFinalPrompt }"
+          :inert="waitingForFinalPrompt || undefined"
           :model-value="promptDisplayText"
           :options="promptDisplayOptions"
           searchable
@@ -69,6 +73,7 @@
           @history="movePromptHistory"
           @commit="finishPromptEdit"
         />
+        <div v-if="waitingForFinalPrompt" class="sv-prompt-loading sv-prompt-input" role="status">正在加载最终提示词…</div>
       </template>
 
       <ScriptVideoPreviewRevision
@@ -190,106 +195,110 @@
 
     <Teleport :to="referencePanelTarget || 'body'" :disabled="!referencePanelTarget">
       <section :id="referencePanelId" ref="referencePanel" class="sv-reference-panel"
-        :class="{ 'sv-reference-panel-inline': !referencePanelTarget }" aria-label="本段参考" tabindex="-1">
+        :class="{ 'sv-reference-panel-inline': !referencePanelTarget }" aria-label="本段参考" tabindex="-1"
+        @keydown="onPromptHistoryKeydown">
         <div class="sv-reference-head">
           <h3>本段参考素材</h3>
           <span class="sv-caption">{{ selectedAssets.length }} 项</span>
         </div>
-        <details v-if="hasSegmentChecks" :id="segmentChecksId" ref="segmentChecksPanel" class="sv-segment-checks">
-          <summary>本段检查</summary>
-          <ul v-if="segmentCheckMessages.length" class="sv-check-messages">
-            <li v-for="item in segmentCheckMessages" :key="item.key" :class="{ 'sv-check-blocking': item.blocking }">
-              {{ item.message }}<template v-if="item.shotNumbers.length">（第 {{ item.shotNumbers.join('、') }} 镜）</template>
-            </li>
-          </ul>
-          <div v-if="showLocateSegmentReference || finalPrompt?.error" class="sv-check-actions">
-            <button v-if="showLocateSegmentReference" class="sv-button sv-quiet" type="button" @click="locateUnresolvedReference">定位待确认素材</button>
-            <button v-if="finalPrompt?.error" class="sv-button sv-quiet" type="button" @click="emit('retry-final-prompt')">重新加载</button>
-          </div>
-          <details
-            v-if="assetBindingRows.length"
-            ref="assetBindingPanel"
-            class="sv-asset-bindings"
-            :aria-labelledby="assetBindingTitleId"
-          >
-            <summary><h3 :id="assetBindingTitleId">{{ hasBindingConflicts ? '确认本片段素材' : '补齐本片段素材' }}</h3></summary>
-            <ul>
-              <li v-for="row in assetBindingRows" :key="row.requirement.key">
-                <strong>{{ row.requirement.label }} <small>{{ kindLabel(row.requirement.kind) }}</small></strong>
-                <span v-if="row.source" class="sv-asset-binding-source">{{ row.source }}</span>
-                <p>{{ row.message }}</p>
-                <div v-if="row.conflict" class="sv-asset-binding-options" :aria-label="`${row.requirement.label}的候选素材`" role="group">
-                  <button
-                    v-for="asset in row.candidates"
-                    :key="asset.id"
-                    class="sv-button sv-quiet"
-                    type="button"
-                    :disabled="isGenerating || !asset.image"
-                    @pointerenter="showBindingCandidatePreview(asset, $event)"
-                    @pointerleave="closeBindingCandidatePreview"
-                    @focus="showBindingCandidatePreview(asset, $event)"
-                    @blur="closeBindingCandidatePreview"
-                    @click="confirmAssetBinding(row.requirement.key, asset.id)"
-                  >{{ asset.name }}<small v-if="!asset.image">缺少图片</small></button>
-                </div>
-                <details v-if="row.otherOptions.length" class="sv-asset-binding-other" :open="row.conflict && !row.hasUsableCandidates">
-                  <summary>{{ row.conflict ? '选择其他' : '手动选择' }}{{ kindLabel(row.requirement.kind) }}素材</summary>
-                  <BaseSelect
-                    :aria-label="`为 ${row.requirement.label} 选择其他素材`"
-                    :options="row.otherOptions"
-                    :disabled="isGenerating"
-                    placeholder="搜索已上传的素材"
-                    variant="inspector"
-                    @update:model-value="confirmAssetBinding(row.requirement.key, String($event))"
-                  />
-                </details>
-                <p v-else-if="!row.hasUsableCandidates" class="sv-asset-binding-source">请在项目资产补充同类图片。</p>
+        <Teleport :to="segmentChecksTarget || 'body'" :disabled="!segmentChecksTarget">
+          <details v-if="hasSegmentChecks" :id="segmentChecksId" ref="segmentChecksPanel" class="sv-segment-checks"
+            :data-has-issues="hasSegmentCheckIssues || undefined" @keydown="onPromptHistoryKeydown">
+            <summary>本段检查</summary>
+            <ul v-if="segmentCheckMessages.length" class="sv-check-messages">
+              <li v-for="item in segmentCheckMessages" :key="item.key" :class="{ 'sv-check-blocking': item.blocking }">
+                {{ item.message }}<template v-if="item.shotNumbers.length">（本段第 {{ item.shotNumbers.join('、') }} 镜）</template>
               </li>
             </ul>
-          </details>
-          <details v-if="shotMaterialRows.length || cardMaterialIssues.length" ref="shotMaterialPanel" class="sv-shot-materials">
-            <summary>按镜头查看</summary>
-            <ol>
-              <li v-for="row in shotMaterialRows" :key="row.id">
-                <strong>第 {{ row.number }} 镜<span v-if="row.sceneId"> · 场次 {{ row.sceneId }}</span></strong>
-                <span v-if="row.visual">配图 {{ row.visual }}</span>
-                <span v-if="row.speakers">发声 {{ row.speakers }}</span>
-                <span v-if="row.audio">音频 {{ row.audio }}</span>
-                <div v-for="item in row.issues" :key="item.key">
-                  <span class="sv-shot-material-issue">{{ item.issue.message }}</span>
-                  <label v-if="item.allowContinuity" class="sv-shot-material-scope">
-                    <span>应用范围</span>
-                    <BaseSelect
-                      :model-value="shotMaterialScopes[item.key] ?? 'shot'"
-                      :options="shotMaterialScopeOptions"
-                      :searchable="false"
-                      :disabled="isGenerating"
-                      :aria-label="`第 ${row.number} 镜${item.issue.name}的选用范围`"
-                      variant="inspector"
-                      @update:model-value="shotMaterialScopes[item.key] = $event === 'until-change' ? 'until-change' : 'shot'"
-                    />
-                  </label>
-                  <div v-if="item.candidates.length" class="sv-asset-binding-options" :aria-label="`第 ${row.number} 镜${item.issue.name}的候选素材`" role="group">
+            <div v-if="showLocateSegmentReference || finalPrompt?.error" class="sv-check-actions">
+              <button v-if="showLocateSegmentReference" class="sv-button sv-quiet" type="button" @click="locateUnresolvedReference">定位待确认素材</button>
+              <button v-if="finalPrompt?.error" class="sv-button sv-quiet" type="button" @click="emit('retry-final-prompt')">重新加载</button>
+            </div>
+            <details
+              v-if="assetBindingRows.length"
+              ref="assetBindingPanel"
+              class="sv-asset-bindings"
+              :aria-labelledby="assetBindingTitleId"
+            >
+              <summary><h3 :id="assetBindingTitleId">{{ hasBindingConflicts ? '确认本片段素材' : '补齐本片段素材' }}</h3></summary>
+              <ul>
+                <li v-for="row in assetBindingRows" :key="row.requirement.key">
+                  <strong>{{ row.requirement.label }} <small>{{ kindLabel(row.requirement.kind) }}</small></strong>
+                  <span v-if="row.source" class="sv-asset-binding-source">{{ row.source }}</span>
+                  <p>{{ row.message }}</p>
+                  <div v-if="row.conflict" class="sv-asset-binding-options" :aria-label="`${row.requirement.label}的候选素材`" role="group">
                     <button
-                      v-for="asset in item.candidates"
+                      v-for="asset in row.candidates"
                       :key="asset.id"
                       class="sv-button sv-quiet"
                       type="button"
-                      :disabled="isGenerating || !canUseShotMaterial(item.issue, asset)"
-                      :aria-pressed="card.assetOverrides?.some(entry => entry.shotId === row.id && entry.assetId === asset.id && entry.usage === shotMaterialUsage(item.issue, asset)) || false"
+                      :disabled="isGenerating || !asset.image"
                       @pointerenter="showBindingCandidatePreview(asset, $event)"
                       @pointerleave="closeBindingCandidatePreview"
                       @focus="showBindingCandidatePreview(asset, $event)"
                       @blur="closeBindingCandidatePreview"
-                      @click="confirmShotMaterial(item.issue, asset.id, shotMaterialScopes[item.key])"
-                    >{{ asset.name }}<small v-if="!canUseShotMaterial(item.issue, asset)">{{ asset.kind === 'audio' ? '缺少音频' : '缺少图片' }}</small></button>
+                      @click="confirmAssetBinding(row.requirement.key, asset.id)"
+                    >{{ asset.name }}<small v-if="!asset.image">缺少图片</small></button>
                   </div>
-                </div>
-              </li>
-            </ol>
-            <p v-for="message in cardMaterialIssues" :key="message" class="sv-shot-material-issue">{{ message }}</p>
+                  <details v-if="row.otherOptions.length" class="sv-asset-binding-other" :open="row.conflict && !row.hasUsableCandidates">
+                    <summary>{{ row.conflict ? '选择其他' : '手动选择' }}{{ kindLabel(row.requirement.kind) }}素材</summary>
+                    <BaseSelect
+                      :aria-label="`为 ${row.requirement.label} 选择其他素材`"
+                      :options="row.otherOptions"
+                      :disabled="isGenerating"
+                      placeholder="搜索已上传的素材"
+                      variant="inspector"
+                      @update:model-value="confirmAssetBinding(row.requirement.key, String($event))"
+                    />
+                  </details>
+                  <p v-else-if="!row.hasUsableCandidates" class="sv-asset-binding-source">请在项目资产补充同类图片。</p>
+                </li>
+              </ul>
+            </details>
+            <details v-if="shotMaterialRows.length || cardMaterialIssues.length" ref="shotMaterialPanel" class="sv-shot-materials">
+              <summary>按镜头查看</summary>
+              <ol>
+                <li v-for="row in shotMaterialRows" :key="row.id">
+                  <strong>第 {{ row.number }} 镜<span v-if="row.sceneId"> · 场次 {{ row.sceneId }}</span></strong>
+                  <span v-if="row.visual">配图 {{ row.visual }}</span>
+                  <span v-if="row.speakers">发声 {{ row.speakers }}</span>
+                  <span v-if="row.audio">音频 {{ row.audio }}</span>
+                  <div v-for="item in row.issues" :key="item.key">
+                    <span class="sv-shot-material-issue">{{ item.issue.message }}</span>
+                    <label v-if="item.allowContinuity" class="sv-shot-material-scope">
+                      <span>应用范围</span>
+                      <BaseSelect
+                        :model-value="shotMaterialScopes[item.key] ?? 'shot'"
+                        :options="shotMaterialScopeOptions"
+                        :searchable="false"
+                        :disabled="isGenerating"
+                        :aria-label="`第 ${row.number} 镜${item.issue.name}的选用范围`"
+                        variant="inspector"
+                        @update:model-value="shotMaterialScopes[item.key] = $event === 'until-change' ? 'until-change' : 'shot'"
+                      />
+                    </label>
+                    <div v-if="item.candidates.length" class="sv-asset-binding-options" :aria-label="`第 ${row.number} 镜${item.issue.name}的候选素材`" role="group">
+                      <button
+                        v-for="asset in item.candidates"
+                        :key="asset.id"
+                        class="sv-button sv-quiet"
+                        type="button"
+                        :disabled="isGenerating || !canUseShotMaterial(item.issue, asset)"
+                        :aria-pressed="card.assetOverrides?.some(entry => entry.shotId === row.id && entry.assetId === asset.id && entry.usage === shotMaterialUsage(item.issue, asset)) || false"
+                        @pointerenter="showBindingCandidatePreview(asset, $event)"
+                        @pointerleave="closeBindingCandidatePreview"
+                        @focus="showBindingCandidatePreview(asset, $event)"
+                        @blur="closeBindingCandidatePreview"
+                        @click="confirmShotMaterial(item.issue, asset.id, shotMaterialScopes[item.key])"
+                      >{{ asset.name }}<small v-if="!canUseShotMaterial(item.issue, asset)">{{ asset.kind === 'audio' ? '缺少音频' : '缺少图片' }}</small></button>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+              <p v-for="message in cardMaterialIssues" :key="message" class="sv-shot-material-issue">{{ message }}</p>
+            </details>
           </details>
-        </details>
+        </Teleport>
         <div v-if="visibleReferenceAssets.length" :id="referenceAssetsId" class="sv-assets">
           <div
             v-for="asset in visibleReferenceAssets"
@@ -356,6 +365,11 @@
     </Teleport>
 
     <footer v-if="tab !== 'revise'" class="sv-footer">
+      <div v-if="videoFailure && !isGenerating" class="sv-video-failure" role="status">
+        <strong>{{ videoFailure.canRecover ? '原任务待查询' : '视频生成失败' }}</strong>
+        <span>{{ videoFailure.message }}</span>
+        <span v-if="videoFailure.canRecover">可查询原任务，继续获取结果。</span>
+      </div>
       <p v-if="actionWarnings.length" :id="actionWarningId" class="sr-only" role="status">{{ actionWarnings.join(' ') }}</p>
       <div class="sv-footer-actions">
         <div class="sv-footer-secondary">
@@ -397,7 +411,7 @@
             :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
             @click="$emit('generate')"
           >
-            {{ isGenerating ? '正在生成视频…' : '生成视频' }}
+            {{ isGenerating ? '正在生成视频…' : videoFailure?.canRecover ? '查询原任务' : '生成视频' }}
             <span>↗</span>
           </button>
         </div>
@@ -475,7 +489,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch, type CSSProperties } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowReactive, shallowRef, useId, watch, type CSSProperties } from 'vue'
 import { Headphones, Upload, X } from 'lucide-vue-next'
 import MentionTextarea from './MentionTextarea.vue'
 import { mergeScriptVideoCheckMessages } from '~/utils/scriptVideoCheckMessages'
@@ -483,7 +497,7 @@ import type { useScriptVideoReferenceFrames } from '~/composables/useScriptVideo
 import { getPreviewMaterialUse, inspectPreviewCardAssets, inspectPreviewPromptEdit, previewAssetsInEpisode, validatePreviewCards } from '~/utils/scriptVideoPreviewValidation'
 import { editScriptVideoPromptVoiceView, scriptVideoPromptVoiceView } from '~/utils/scriptVideoPromptVoiceView'
 import { getScriptVideoPromptVoices, sortScriptVideoReferenceAssets, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
-import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds } from '../../../backend/src/services/script-video-final-prompt-edit'
+import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds, stripUnboundScriptVideoVoiceGuideRows, type ScriptVideoFinalPromptBinding } from '../../../backend/src/services/script-video-final-prompt-edit'
 import { resolveScriptVideoAssetBinding, scriptVideoAssetBindingIssues, scriptVideoSceneReferenceProblems } from '../../../backend/src/services/script-video-asset-bindings'
 import { isScriptVideoPromptUpload, scriptVideoAudioReferences, type ScriptVideoReferenceProblem } from '../../../backend/src/services/script-video-mentions'
 import { splitScriptVideoPromptStyle } from '../../../backend/src/services/script-video-style'
@@ -507,6 +521,7 @@ const props = withDefaults(
     card: PreviewCard
     frameEditor?: ReturnType<typeof useScriptVideoReferenceFrames>
     referencePanelTarget?: HTMLElement | null
+    segmentChecksTarget?: HTMLElement | null
     assets: PreviewAsset[]
     episodeAssetIds?: readonly string[]
     production?: PreviewProduction
@@ -527,6 +542,7 @@ const props = withDefaults(
     canCancelVideo?: boolean
     cancelingVideo?: boolean
     recoveringVideoDelivery?: boolean
+    videoFailure?: { message: string; canRecover: boolean }
     videoVoiceWarning?: string
     completedTaskVideoUrl?: string
     videoVersions?: readonly ScriptVideoVersion[]
@@ -822,12 +838,12 @@ const assetContext = computed(() => ({
   cast: props.production?.characters,
   episodeAssetIds: props.episodeAssetIds,
 }))
+const editedAssetIds = computed(() => props.card.finalPromptEdit ? scriptVideoFinalPromptAssetIds(props.card.finalPromptEdit, props.assets) : [])
 const boundAssetIds = computed(() => {
   const card = props.card
   const ids = getPreviewCardBoundAssetIds(card)
-  const editedIds = card.finalPromptEdit ? scriptVideoFinalPromptAssetIds(card.finalPromptEdit, props.assets) : []
   const excluded = new Set(card.excludedAssetIds)
-  return new Set([...ids, ...editedIds.filter(id => !excluded.has(id))])
+  return new Set([...ids, ...editedAssetIds.value.filter(id => !excluded.has(id))])
 })
 const pendingPromptReferenceIds = shallowRef<string[]>([])
 watch(() => props.card.manualReferenceAssetIds, ids => {
@@ -837,7 +853,7 @@ const selectedAssets = computed(() => {
   const { imageIds, speakerIds, audioIds } = materialUse.value
   const selectedIds = props.card.assetPlan ? [...(props.card.manualAssetIds ?? []), ...(props.card.manualReferenceAssetIds ?? []),
     ...pendingPromptReferenceIds.value] : analyzedPrompt.value.selectedAssetIds
-  const ids = new Set([...selectedIds, ...imageIds, ...speakerIds, ...audioIds])
+  const ids = new Set([...selectedIds, ...imageIds, ...speakerIds, ...audioIds, ...editedAssetIds.value])
   const excluded = new Set(props.card.excludedAssetIds)
   return [...ids].filter(id => !excluded.has(id)).map(id => projectAssetsById.value.get(id)).filter((asset): asset is PreviewAsset => !!asset)
 })
@@ -845,6 +861,7 @@ function materialStatus(asset: PreviewAsset) {
   const { imageIds, speakerIds, audioIds, contextIds, missingVoices } = materialUse.value
   const labels = []
   if (imageIds.includes(asset.id)) labels.push('配图')
+  else if (asset.kind !== 'audio' && !asset.image && editedAssetIds.value.includes(asset.id)) labels.push('缺少参考图')
   if (audioIds.includes(asset.id)) labels.push('已引用')
   if (speakerIds.includes(asset.id)) {
     if (missingVoices.includes(asset.name)) labels.push('缺少参考音频')
@@ -896,6 +913,7 @@ const mentionOptions = computed(() => {
   const images = [...selectedAssets.value, ...props.assets.filter(asset => !selectedIds.has(asset.id))]
     .filter(asset => asset.kind !== 'audio').map(asset => ({
       id: asset.id,
+      assetId: asset.id,
       label: asset.name,
       value: asset.name,
       kind: asset.kind,
@@ -912,7 +930,7 @@ const mentionOptions = computed(() => {
     const audioNumber = audioNumbers.get(asset.id)
     const selected = audioNumber !== undefined || selectedIds.has(asset.id)
     const roleVoice = asset.kind === 'character'
-    const option = { id: roleVoice ? `audio-choice-${asset.id}` : asset.id, label: asset.name, value: name, kind: 'audio',
+    const option = { id: roleVoice ? `audio-choice-${asset.id}` : asset.id, assetId: asset.id, label: asset.name, value: name, kind: 'audio',
       group: roleVoice ? '角色音色' : '音频', audioUrl, audioNumber,
       image: roleVoice && !asset.image.startsWith('/script-video-preview/') ? asset.image || undefined : undefined,
       menuGroup: selected ? segmentReferenceGroup : '全项目音频' }
@@ -999,40 +1017,42 @@ const referenceConflicts = computed(() => referenceRanges(
   analyzedPrompt.value.problems, promptProjection.value.sceneProblems, promptProjection.value.prefix.length,
 ))
 const hasUnresolvedReferences = computed(() => referenceConflicts.value.length > 0)
-const promptGuide = computed(() => {
-  if (props.finalPrompt && !props.finalPrompt.error && !props.card.promptNeedsSync && !verifiedFinalPrompt.value && hasPromptBody.value)
-    return '正在同步最终提示词…'
-  return !directFinalDelivery.value && hasUnresolvedReferences.value
-    ? '悬停黄色标记选择素材，或输入 @ 引用素材。' : '输入 @ 引用素材。'
-})
+const promptGuide = computed(() => !directFinalDelivery.value && hasUnresolvedReferences.value
+  ? '悬停黄色标记选择素材，或输入 @ 引用素材。' : '输入 @ 引用素材。')
 const materialUse = computed(() => analyzedPrompt.value.materialUse)
 const promptVoices = computed(() => promptProjection.value.voices)
 const promptVoiceView = computed(() => promptProjection.value.view)
 const promptInput = ref<InstanceType<typeof MentionTextarea>>()
-type DirectPromptDraft = { cardId: string; delivery: FinalPromptDelivery; text: string }
-type DirectPromptSnapshot = { text: string; selection?: PromptSelection }
+type DirectPromptDraft = { cardId: string; delivery: FinalPromptDelivery; text: string; mentions: ScriptVideoFinalPromptBinding[] }
+type DirectPromptSnapshot = {
+  draft: DirectPromptDraft
+  selection?: PromptSelection
+  edit?: PreviewCard['finalPromptEdit']
+  excludedAssetIds?: string[]
+}
 const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
   const edit = props.card.finalPromptEdit
   if (!edit) return
   const images: FinalPromptReference[] = [], audios: FinalPromptReference[] = []
   const frames = props.frameEditor?.frames.value
   for (const reference of edit.references) {
+    if (reference.named) continue
     const index = Number(reference.tag.match(/\d+/u)?.[0]) || 0
     const [kind, id] = reference.key.split(':')
     const asset = id ? projectAssetsById.value.get(id) : undefined
-    if (kind === 'audio') audios.push({ ...reference, index, url: asset?.voiceAudio?.url ?? '' })
-    else {
+    if (kind === 'audio') {
+      if (asset?.voiceAudio?.url) audios.push({ ...reference, index, url: asset.voiceAudio.url })
+    } else {
       const url = kind === 'continuation' ? frames?.tail?.imageUrl
         : kind === 'lighting' ? frames?.lighting.find(range => range.startShot === Number(id))?.imageUrl : asset?.image
       images.push({ ...reference, index, url: url ?? '' })
     }
   }
-  return { source: 'draft', prompt: textareaText(edit.text), images, audios, missingVoices: [] }
+  const prompt = stripUnboundScriptVideoVoiceGuideRows(textareaText(edit.text), new Set(audios.flatMap(audio => audio.tag ?? [])))
+  return { source: 'draft', prompt, images, audios, missingVoices: [] }
 })
 const finalDraft = shallowRef<DirectPromptDraft>()
 const focusedFinalCardId = ref<string>()
-const directUndo: DirectPromptSnapshot[] = [], directRedo: DirectPromptSnapshot[] = []
-let directHistoryDelivery: FinalPromptDelivery | undefined
 const directFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
   const cardId = props.card.id
   if (props.card.promptNeedsSync || promptDraft.value?.id === cardId) return
@@ -1040,10 +1060,14 @@ const directFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
   const draft = finalDraft.value
   if (draft?.cardId === cardId && (focusedFinalCardId.value === cardId || !delivery || draft.delivery === delivery)) return draft
   const current = blankFinalPrompt.value ? storedFinalDelivery.value : delivery ?? storedFinalDelivery.value
-  if (current) return { cardId, delivery: current, text: textareaText(current.prompt) }
+  if (current) return { cardId, delivery: current, text: textareaText(current.prompt),
+    mentions: props.card.finalPromptEdit?.references.filter(reference => reference.named) ?? [] }
 })
 const promptDisplayText = computed(() => directFinalPrompt.value?.text ?? promptVoiceView.value.text)
 const directFinalDelivery = computed(() => directFinalPrompt.value?.delivery)
+const waitingForFinalPrompt = computed(() => !!props.finalPrompt && !props.finalPrompt.error &&
+  !finalPromptDelivery.value && !props.card.promptNeedsSync && hasPromptBody.value &&
+  !directFinalPrompt.value && promptDraft.value?.id !== props.card.id)
 const finalReferenceOptions = computed(() => {
   const delivery = directFinalDelivery.value
   if (!delivery) return []
@@ -1055,11 +1079,27 @@ const finalReferenceOptions = computed(() => {
   }] : [])]
 })
 const promptDisplayOptions = computed(() => {
-  const delivery = directFinalDelivery.value
-  if (!delivery) return mentionOptions.value
+  const draft = directFinalPrompt.value
+  if (!draft) return mentionOptions.value
+  const { delivery, mentions } = draft
   const audioNumbers = new Map(delivery.audios.map(audio => [audio.url, audio.index]))
-  return [...mentionOptions.value.filter(option => !option.previewOnly).map(option => 'audioUrl' in option
-    ? { ...option, audioNumber: audioNumbers.get(option.audioUrl ?? '') } : option), ...finalReferenceOptions.value]
+  const choices = mentionOptions.value.filter(option => 'assetId' in option)
+  const numberedTags = finalReferenceOptions.value.map(option => option.value)
+  const taken = new Set([...numberedTags, ...mentions.map(reference => reference.tag)])
+  const reserved = new Set(choices.map(option => `@${option.value}`))
+  const byKey = new Map(mentions.map(reference => [reference.key, reference]))
+  return [...choices.map(option => {
+    const key = `${option.kind === 'audio' ? 'audio' : 'image'}:${option.assetId}`
+    const saved = byKey.get(key)
+    const name = option.value
+    const base = numberedTags.some(tag => tag.startsWith('@') && `@${name}`.startsWith(tag)) ? `素材·${name}` : name
+    let tag = `@${base}`
+    for (let suffix = 2; taken.has(tag) || tag !== `@${name}` && reserved.has(tag); suffix++) tag = `@${base}（${suffix}）`
+    const binding: ScriptVideoFinalPromptBinding = saved ?? { key, tag, name, named: true }
+    taken.add(binding.tag)
+    return { ...option, binding, value: binding.tag.slice(1),
+      ...('audioUrl' in option && { audioNumber: audioNumbers.get(option.audioUrl ?? '') }) }
+  }), ...finalReferenceOptions.value]
 })
 const finalReferenceMatcher = computed(() => {
   const byToken = new Map(finalReferenceOptions.value.map(option => [option.value, option.id]))
@@ -1074,19 +1114,7 @@ const finalReferenceMatcher = computed(() => {
   })
   return { byToken, matcher: patterns.length ? new RegExp(patterns.join('|'), 'gu') : undefined }
 })
-function resetDirectHistory() {
-  directHistoryDelivery = undefined
-  directUndo.length = 0
-  directRedo.length = 0
-}
-function rememberDirectDelivery(delivery: FinalPromptDelivery) {
-  if (directHistoryDelivery === delivery) return
-  resetDirectHistory()
-  directHistoryDelivery = delivery
-}
-function saveDirectPrompt(draft: DirectPromptDraft, text: string) {
-  if (text === draft.text) return
-  finalDraft.value = { ...draft, text }
+function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: DirectPromptDraft['mentions']) {
   promptCopyStatus.value = ''
   const keys = new Set<string>(), tags = new Set<string>()
   const references = [...draft.delivery.images, ...draft.delivery.audios].flatMap(({ key, tag, name }) => {
@@ -1095,24 +1123,28 @@ function saveDirectPrompt(draft: DirectPromptDraft, text: string) {
     tags.add(tag)
     return [{ key, tag, name }]
   })
-  const finalPromptEdit = { text, references }
+  const usedTags = new Set(resolveScriptVideoFinalPromptEdit({ text, references: [...references, ...mentions] }, []).parts
+    .filter(part => part.named).map(part => part.text))
+  const activeMentions = mentions.filter(reference => usedTags.has(reference.tag))
+  finalDraft.value = { ...draft, text, mentions: activeMentions }
+  const finalPromptEdit = { text, references: [...references, ...activeMentions] }
   const next = { ...props.card, finalPromptEdit }
   if (next.excludedAssetIds?.length) {
-    const previous = resolveScriptVideoFinalPromptEdit({ text: draft.text, references }, props.assets).keys
+    const previous = resolveScriptVideoFinalPromptEdit({ text: draft.text, references: [...references, ...draft.mentions] }, props.assets).keys
     const restored = new Set(resolveScriptVideoFinalPromptEdit(finalPromptEdit, props.assets).parts.flatMap(({ binding, named }) =>
       named && binding && !previous.has(binding.key) ? [binding.key.slice(6)] : []))
     next.excludedAssetIds = next.excludedAssetIds.filter(id => !restored.has(id))
     if (!next.excludedAssetIds.length) delete next.excludedAssetIds
   }
   emit('update', next)
+  return directPromptStateKey(next)
 }
-function editDirectPrompt(draft: DirectPromptDraft, text: string, previousSelection?: PromptSelection) {
-  if (text === draft.text) return
-  rememberDirectDelivery(draft.delivery)
-  directUndo.push({ text: draft.text, selection: previousSelection })
-  if (directUndo.length > 100) directUndo.shift()
-  directRedo.length = 0
-  saveDirectPrompt(draft, text)
+function editDirectPrompt(draft: DirectPromptDraft, text: string, previousSelection?: PromptSelection, selection?: ScriptVideoFinalPromptBinding) {
+  const mentions = selection && !draft.mentions.some(reference => reference.tag === selection.tag)
+    ? [...draft.mentions, selection] : draft.mentions
+  if (text === draft.text && mentions === draft.mentions) return
+  recordPromptEdit({ kind: 'direct', snapshot: directPromptSnapshot(draft, previousSelection),
+    expected: saveDirectPrompt(draft, text, mentions) })
 }
 function startPromptComposition() {
   if (!directFinalPrompt.value) compositionProjection.value = promptProjection.value
@@ -1186,10 +1218,67 @@ let lastEdit: { display: string; source: string; changed: boolean } | undefined
 type PromptSelection = Pick<HTMLTextAreaElement, 'selectionStart' | 'selectionEnd' | 'selectionDirection'>
 type PromptView = ReturnType<typeof scriptVideoPromptVoiceView>
 type PromptSnapshot = ReturnType<typeof promptSnapshot>
+type ReferenceSnapshot = ReturnType<typeof referenceSnapshot>
+type PromptHistoryEntry =
+  | { kind: 'direct'; snapshot: DirectPromptSnapshot; expected: string }
+  | { kind: 'source'; snapshot: PromptSnapshot; expected: string }
+  | { kind: 'reference'; snapshot: ReferenceSnapshot; expected: ReferenceSnapshot; assetId: string }
 // Replacing the textarea to refresh resolved references clears its native undo stack.
-// Keep snapshots of the authored text so undo does not depend on attachment numbers.
-const undoEdits: PromptSnapshot[] = [], redoEdits: PromptSnapshot[] = []
-let historySource: string | undefined
+const undoEdits = shallowReactive<PromptHistoryEntry[]>([])
+const redoEdits = shallowReactive<PromptHistoryEntry[]>([])
+const canUndoPrompt = computed(() => canApplyPromptEdit(undoEdits.at(-1)))
+
+function finalPromptEditKey(edit: PreviewCard['finalPromptEdit']) {
+  return edit && JSON.stringify([textareaText(edit.text), edit.references.map(({ key, tag, name, named }) => [key, tag, name, !!named])])
+}
+
+function directPromptStateKey(card: PreviewCard) {
+  return JSON.stringify([finalPromptEditKey(card.finalPromptEdit), card.excludedAssetIds ?? []])
+}
+
+function directPromptSnapshot(draft: DirectPromptDraft, selection?: PromptSelection): DirectPromptSnapshot {
+  return { draft, selection, edit: props.card.finalPromptEdit, excludedAssetIds: props.card.excludedAssetIds }
+}
+
+function referenceSnapshot(card: PreviewCard) {
+  return {
+    prompt: card.prompt,
+    finalPromptEdit: card.finalPromptEdit,
+    assetIds: card.assetIds,
+    manualAssetIds: card.manualAssetIds,
+    excludedAssetIds: card.excludedAssetIds,
+    openingAssetIds: card.openingAssetIds,
+    shots: card.shots.map(({ id, visualAssetIds, speakerAssetIds }) => ({ id, visualAssetIds, speakerAssetIds })),
+  }
+}
+
+function referenceSnapshotKey(snapshot: ReferenceSnapshot) {
+  const { prompt, finalPromptEdit, manualAssetIds, excludedAssetIds, openingAssetIds, shots } = snapshot
+  return JSON.stringify([textareaText(prompt), finalPromptEditKey(finalPromptEdit), manualAssetIds ?? [],
+    excludedAssetIds ?? [], openingAssetIds ?? [], shots.map(({ id, visualAssetIds, speakerAssetIds }) =>
+      [id, visualAssetIds ?? [], speakerAssetIds ?? []])])
+}
+
+function trackedReferenceAssetIds(entry: Extract<PromptHistoryEntry, { kind: 'reference' }>) {
+  return new Set([entry.assetId, ...entry.expected.assetIds, ...entry.snapshot.assetIds])
+}
+
+function canApplyPromptEdit(entry?: PromptHistoryEntry) {
+  if (!entry) return false
+  if (entry.kind === 'direct') return !!directFinalPrompt.value && directPromptStateKey(props.card) === entry.expected
+  if (entry.kind === 'source') return !directFinalPrompt.value && activePrompt.value.view.source === entry.expected
+  const tracked = trackedReferenceAssetIds(entry)
+  const current = new Set(props.card.assetIds.filter(id => tracked.has(id)))
+  return projectAssetsById.value.has(entry.assetId) &&
+    current.size === entry.expected.assetIds.length && entry.expected.assetIds.every(id => current.has(id)) &&
+    referenceSnapshotKey(referenceSnapshot(props.card)) === referenceSnapshotKey(entry.expected)
+}
+
+function recordPromptEdit(entry: PromptHistoryEntry) {
+  undoEdits.push(entry)
+  if (undoEdits.length > 100) undoEdits.shift()
+  redoEdits.length = 0
+}
 
 function promptSnapshot(view: PromptView, selection?: PromptSelection) {
   function offset(position = view.text.length) {
@@ -1202,40 +1291,69 @@ function promptSnapshot(view: PromptView, selection?: PromptSelection) {
     direction: selection?.selectionDirection }
 }
 function resetPromptHistory() {
-  historySource = undefined
   undoEdits.length = 0
   redoEdits.length = 0
 }
 function movePromptHistory(action: 'undo' | 'redo') {
-  const direct = directFinalPrompt.value
-  if (direct) {
-    rememberDirectDelivery(direct.delivery)
-    const from = action === 'undo' ? directUndo : directRedo
-    const to = action === 'undo' ? directRedo : directUndo
-    const snapshot = from.pop()
-    if (!snapshot) return
-    to.push({ text: direct.text, selection: promptInput.value?.editingPosition() })
-    saveDirectPrompt(direct, snapshot.text)
-    const selection = snapshot.selection
-    promptInput.value?.syncDisplay(snapshot.text, selection?.selectionStart, selection?.selectionEnd, selection?.selectionDirection)
-    return
-  }
-  const { view, prefix } = activePrompt.value
-  if (historySource !== view.source) {
-    resetPromptHistory()
-    return
-  }
   const from = action === 'undo' ? undoEdits : redoEdits
   const to = action === 'undo' ? redoEdits : undoEdits
-  const snapshot = from.pop()
-  if (!snapshot) return
-  to.push(promptSnapshot(view, promptInput.value?.editingPosition()))
-  promptDraft.value = updatePrompt(joinPrompt(prefix, snapshot.source))
+  const entry = from.at(-1)
+  if (!entry || !canApplyPromptEdit(entry)) return false
+  from.pop()
+  if (entry.kind === 'reference') {
+    const { shots, ...rest } = entry.snapshot
+    const card = props.card
+    const tracked = trackedReferenceAssetIds(entry)
+    // A save may infer other references from the shot text. Keep those additions.
+    const assetIds = [...rest.assetIds, ...card.assetIds.filter(id => !tracked.has(id))]
+    const next = { ...card, ...rest, assetIds, shots: card.shots.map((shot, index) => ({ ...shot,
+      visualAssetIds: shots[index]?.visualAssetIds, speakerAssetIds: shots[index]?.speakerAssetIds })) }
+    to.push({ kind: 'reference', snapshot: referenceSnapshot(card), expected: referenceSnapshot(next), assetId: entry.assetId })
+    clearPromptEdit()
+    finalDraft.value = undefined
+    pendingPromptReferenceIds.value = []
+    emit('update', next)
+    if (focusedFinalCardId.value === card.id) {
+      focusedFinalCardId.value = undefined
+      emit('update:editingPrompt', false)
+    }
+    return true
+  }
+  const direct = directFinalPrompt.value
+  if (entry.kind === 'direct' && direct) {
+    const { draft, selection, edit, excludedAssetIds } = entry.snapshot
+    const next = { ...props.card, finalPromptEdit: edit, excludedAssetIds }
+    to.push({ kind: 'direct', snapshot: directPromptSnapshot(direct, promptInput.value?.editingPosition()), expected: directPromptStateKey(next) })
+    finalDraft.value = draft
+    promptCopyStatus.value = ''
+    emit('update', next)
+    promptInput.value?.syncDisplay(draft.text, selection?.selectionStart, selection?.selectionEnd, selection?.selectionDirection)
+    return true
+  }
+  if (entry.kind !== 'source') return false
+  const { view, prefix } = activePrompt.value
+  const current = promptSnapshot(view, promptInput.value?.editingPosition())
+  const source = entry.snapshot
+  promptDraft.value = updatePrompt(joinPrompt(prefix, source.source))
   const { view: updated, normalizedOffset: normalize } = activePrompt.value
-  historySource = updated.source
+  to.push({ kind: 'source', snapshot: current, expected: updated.source })
   lastEdit = { display: updated.text, source: updated.source, changed: true }
-  promptInput.value?.syncDisplay(updated.text, updated.displayOffset(normalize(snapshot.start.source), snapshot.start.beforeCue),
-    updated.displayOffset(normalize(snapshot.end.source), snapshot.end.beforeCue), snapshot.direction)
+  promptInput.value?.syncDisplay(updated.text, updated.displayOffset(normalize(source.start.source), source.start.beforeCue),
+    updated.displayOffset(normalize(source.end.source), source.end.beforeCue), source.direction)
+  return true
+}
+
+function onPromptHistoryKeydown(event: KeyboardEvent) {
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || !(event.ctrlKey || event.metaKey) ||
+      (event.target as Element | null)?.closest?.('input, textarea, select, [contenteditable], [role="textbox"]')) return
+  const key = event.key.toLowerCase()
+  if ((key === 'z' || key === 'y') && movePromptHistory(key === 'y' || event.shiftKey ? 'redo' : 'undo')) event.preventDefault()
+}
+
+async function undoPromptFromToolbar() {
+  if (!movePromptHistory('undo')) return
+  await nextTick()
+  promptInput.value?.focusEditor()
 }
 
 function beginPromptEdit() {
@@ -1244,7 +1362,6 @@ function beginPromptEdit() {
   if (direct) {
     focusedFinalCardId.value = props.card.id
     finalDraft.value = direct
-    rememberDirectDelivery(direct.delivery)
     return
   }
   if (promptDraft.value?.id === props.card.id) return
@@ -1258,17 +1375,19 @@ function clearPromptEdit() {
 watch([() => props.card.id, tab], ([cardId], [previousCardId]) => {
   closeBindingCandidatePreview()
   clearPromptEdit()
-  resetPromptHistory()
-  resetDirectHistory()
   focusedFinalCardId.value = undefined
-  if (cardId !== previousCardId) finalDraft.value = undefined
+  if (cardId !== previousCardId) {
+    resetPromptHistory()
+    finalDraft.value = undefined
+  }
 })
+watch([() => props.promptMode, () => props.videoModel, () => props.videoProvider], resetPromptHistory)
 watch(() => props.card.id, () => { pendingPromptReferenceIds.value = [] })
 
-function editPrompt(display: string, input: HTMLTextAreaElement, previousSelection?: PromptSelection) {
+function editPrompt(display: string, input: HTMLTextAreaElement, previousSelection?: PromptSelection, option?: { binding?: ScriptVideoFinalPromptBinding }) {
   const direct = directFinalPrompt.value
   if (direct) {
-    editDirectPrompt(direct, display, previousSelection)
+    editDirectPrompt(direct, display, previousSelection, option?.binding)
     return
   }
   const cardId = props.card.id
@@ -1280,12 +1399,8 @@ function editPrompt(display: string, input: HTMLTextAreaElement, previousSelecti
   // Save authored edits as usual. A save acknowledgement may normalize the
   // stored prompt, but should not replace the active textarea under its caret.
   if (changed) {
-    if (historySource !== view.source) resetPromptHistory()
-    undoEdits.push(promptSnapshot(view, previousSelection))
-    if (undoEdits.length > 100) undoEdits.shift()
-    redoEdits.length = 0
     promptDraft.value = updatePrompt(joinPrompt(prefix, edit.text))
-    historySource = activePrompt.value.view.source
+    recordPromptEdit({ kind: 'source', snapshot: promptSnapshot(view, previousSelection), expected: activePrompt.value.view.source })
   }
   else if (promptDraft.value?.id !== cardId) promptDraft.value = { ...props.card }
   const { view: updated, normalizedOffset: normalize } = activePrompt.value
@@ -1299,18 +1414,16 @@ const actionWarningId = useId()
 const actionWarnings = computed(() => {
   const warnings: string[] = []
   if (props.card.finalPromptEdit && !props.card.finalPromptEdit.text.trim()) warnings.push('请输入最终视频提示词。')
-  if (props.card.assetPlan?.issues.length && !props.recoveringVideoDelivery)
+  if (props.card.assetPlan?.issues.some(issue => issue.code !== 'ASSET_PLAN_MISSING') && !props.recoveringVideoDelivery)
     warnings.push('请先处理本片段的素材问题。')
-  if (assetBindingRows.value.length && !props.recoveringVideoDelivery)
-    warnings.push(hasBindingConflicts.value ? '请先确认本片段需要的参考素材。' : '请先补齐本片段需要的参考素材。')
+  if (assetBindingRows.value.some(issue => issue.type === 'ambiguous') && !props.recoveringVideoDelivery)
+    warnings.push('请先确认本片段需要的参考素材。')
   if (props.card.manuallyAdded) return hasPromptBody.value ? warnings : [...warnings, '请输入视频提示词。']
   if (!props.card.shots.length) warnings.push('请先添加镜头。')
   else if (overLimit.value) warnings.push(`镜头合计 ${totalDuration.value} 秒，超过单段 30 秒上限。`)
   else if (totalDuration.value <= 0) warnings.push('镜头总时长必须大于 0 秒。')
   if (props.card.promptNeedsSync)
     warnings.push('镜头已修改，视频提示词待同步。可让 AI 按当前分镜更新，也可到「视频提示词」手动修改。')
-  if (props.videoVoiceWarning)
-    warnings.push(props.videoVoiceWarning)
   return warnings
 })
 const advisoryWarnings = computed(() => [...new Set([
@@ -1324,7 +1437,7 @@ const segmentCheckMessages = computed(() => {
   const shotNumber = new Map(props.card.shots.map((shot, index) => [shot.id, index + 1] as const))
   const imageChecks = planIssues.flatMap(issue => {
     const imageAssetId = missingShotImageId(issue)
-    return imageAssetId ? [{ message: issue.message, blocking: !props.recoveringVideoDelivery, imageAssetId,
+    return imageAssetId ? [{ message: issue.message, imageAssetId,
       shotNumber: issue.shotId ? shotNumber.get(issue.shotId) : undefined }] : []
   })
   const detailedMessages = new Set([
@@ -1333,7 +1446,7 @@ const segmentCheckMessages = computed(() => {
     ...assetBindingRows.value.map(row => row.message),
   ])
   const otherPlanChecks = planIssues.filter(issue => !detailedMessages.has(issue.message))
-    .map(issue => ({ message: issue.message, blocking: !props.recoveringVideoDelivery }))
+    .map(issue => ({ message: issue.message, blocking: issue.code !== 'ASSET_PLAN_MISSING' && !props.recoveringVideoDelivery }))
   for (const issue of otherPlanChecks) detailedMessages.add(issue.message)
   if (planIssues.length) detailedMessages.add('请先处理本片段的素材问题。')
   if (assetBindingRows.value.length) {
@@ -1343,13 +1456,15 @@ const segmentCheckMessages = computed(() => {
   return mergeScriptVideoCheckMessages([
     ...imageChecks, ...otherPlanChecks,
     ...actionWarnings.value.filter(message => !detailedMessages.has(message)).map(message => ({ message, blocking: true })),
-    ...[...advisoryWarnings.value, ...finalPromptNotices.value].filter(message => !detailedMessages.has(message)).map(message => ({ message })),
+    ...[props.videoVoiceWarning, ...advisoryWarnings.value, ...finalPromptNotices.value]
+      .flatMap(message => message && !detailedMessages.has(message) ? [{ message }] : []),
   ], props.assets)
 })
 const showLocateSegmentReference = computed(() => hasUnresolvedReferences.value && (!directFinalDelivery.value ||
   assetBindingRows.value.length > 0 || shotMaterialRows.value.some(row => row.issues.length)))
-const hasSegmentChecks = computed(() => !!(segmentCheckMessages.value.length || assetBindingRows.value.length ||
-  shotMaterialRows.value.length || cardMaterialIssues.value.length || showLocateSegmentReference.value || props.finalPrompt?.error))
+const hasSegmentCheckIssues = computed(() => !!(segmentCheckMessages.value.length || assetBindingRows.value.length ||
+  shotMaterialRows.value.some(row => row.issues.length) || cardMaterialIssues.value.length || showLocateSegmentReference.value))
+const hasSegmentChecks = computed(() => hasSegmentCheckIssues.value || shotMaterialRows.value.length > 0)
 function updatePrompt(prompt: string): PreviewCard {
   const { mentions, pendingReferenceIds } = analyzePrompt(prompt)
   pendingPromptReferenceIds.value = pendingReferenceIds
@@ -1439,7 +1554,10 @@ function removeReference(id: PreviewAsset['id']) {
   const current = { ...card, assetIds: [...assetIdsBefore], ...(editedPrompt && { finalPromptEdit: editedPrompt }) }
   pendingPromptReferenceIds.value = pendingPromptReferenceIds.value.filter(item => item !== id)
   const assetIds = current.assetIds.filter(item => item !== id)
-  emit('update', rebindCardAssets(current, assetIds, props.assets, props.production))
+  const next = rebindCardAssets(current, assetIds, props.assets, props.production)
+  recordPromptEdit({ kind: 'reference', snapshot: referenceSnapshot(card), expected: referenceSnapshot(next), assetId: id })
+  referencePanel.value?.focus({ preventScroll: true })
+  emit('update', next)
 }
 function updateShots(shots: PreviewCard['shots']) {
   const duration = Number(
@@ -1609,10 +1727,21 @@ p {
   padding: 12px 28px 16px;
 }
 .sv-body-prompt {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   overflow: clip;
   padding-block: 5px;
+}
+.sv-body-prompt :deep(.mention-textarea),
+.sv-prompt-loading {
+  grid-area: 1 / 1;
+}
+/* Keep the textarea mounted so restoring the page can still find its scroll position. */
+.sv-body-prompt :deep(.sv-prompt-pending) {
+  visibility: hidden;
+}
+.sv-editor .sv-prompt-loading {
+  color: var(--text-2);
 }
 .sv-prompt-tools {
   display: flex;
@@ -1665,8 +1794,8 @@ p {
   font: inherit;
   font-size: 13px;
   line-height: 1.8;
-  /* The native textarea otherwise uses its own letter spacing. Match the highlighted mirror. */
-  letter-spacing: inherit;
+  /* Share glyph spacing between the textarea and its highlighted mirror. */
+  letter-spacing: normal;
 }
 .sv-editor :deep(.mention-input.sv-prompt-input) {
   background: transparent;
@@ -1677,22 +1806,27 @@ p {
   background: transparent;
 }
 .sv-segment-checks {
-  padding: 0 7px;
+  padding: 0 8px;
   border: 1px solid var(--border);
   border-radius: var(--vp-corner-radius, 7px);
   color: var(--text-2);
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 .sv-segment-checks > summary { padding: 5px 0; color: var(--text-0); font-weight: 650; cursor: pointer; }
+.sv-segment-checks[data-has-issues] {
+  border-color: color-mix(in srgb, var(--action-danger, var(--error, #f88787)) 55%, transparent);
+}
+.sv-segment-checks[data-has-issues] > summary { color: var(--action-danger, var(--error, #f88787)); }
 .sv-segment-checks > :not(summary) { margin-bottom: 6px; }
 .sv-check-messages {
   margin-top: 0;
   padding-inline-start: 16px;
+  color: var(--warning, #b77429);
   line-height: 1.55;
 }
 .sv-check-messages li + li { margin-top: 4px; }
-.sv-check-blocking { color: var(--warning, #b77429); }
 .sv-check-actions,
 .sv-asset-binding-options {
   display: flex;
@@ -1852,6 +1986,7 @@ p {
   flex: 1;
   gap: 6px;
   min-width: 0;
+  font-family: inherit;
 }
 .sv-reference-view:disabled {
   cursor: default;
@@ -1899,12 +2034,14 @@ p {
   white-space: nowrap;
 }
 .sv-asset-copy strong {
+  color: var(--text-0);
   font-size: 11px;
   line-height: 1.25;
 }
 .sv-asset-copy small {
-  color: var(--text-3);
+  color: var(--text-2);
   font-size: 10px;
+  font-weight: 500;
   line-height: 1.25;
   margin-top: 2px;
 }
@@ -2190,6 +2327,22 @@ p {
   padding: 4px 28px;
   border-top: 1px solid var(--border);
 }
+.sv-video-failure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  max-height: 96px;
+  overflow: auto;
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sv-video-failure strong { color: var(--danger, #f88787); }
 .sv-footer-actions .sv-button { min-height: 30px; padding-block: 4px; }
 .sv-footer-actions {
   display: flex;

@@ -380,6 +380,21 @@ export function isScriptVideoEstimateLine(line: string): boolean {
   )
 }
 
+/** Only strip an unquoted, explicit physical stage direction, not arbitrary
+ * parenthesized words that the performer may actually be asked to say. */
+function withoutInlineSourceAction(text: string): string {
+  const literalQuotes = [...text.matchAll(/[“「『"][^”」』"\r\n]*[”」』"]/gu)]
+    .map(match => [match.index!, match.index! + match[0].length] as const)
+  return text.replace(/（([^（）]+)）/gu, (whole, direction: string, offset: number) => {
+    if (literalQuotes.some(([start, end]) => start <= offset && offset < end)) return whole
+    return /^(?:双手|左手|右手|单手)(?:在[^，。！？!?]{0,16})?(?:食指相碰|相碰|合十)(?:[，,][^。！？!?]*)?$/u.test(direction.trim()) ? '' : whole
+  })
+}
+
+function silentSourceCue(cue: string, voiceMode?: Utterance['voiceMode']) {
+  return voiceMode !== '心声' && /(?:未出声|无声|不出声|静默)/u.test(cue)
+}
+
 function linesOfSpeech(
   text: string,
   declared: ReadonlySet<string>,
@@ -389,18 +404,52 @@ function linesOfSpeech(
     attributedSpeech(name, text, cue, declared, withVoice)
   const lines: Utterance[] = []
   const sceneStarts = new Set(scriptVideoAssetSourceScenes(text).map(scene => scene.start))
+  // Action prose can end with a separately attributed, unquoted line. Use
+  // declared or independently spoken names to avoid promoting signs and
+  // arbitrary narrative text into a new speaker.
+  const knownSpeakers = new Set(declared)
+  for (const match of text.matchAll(/^[^\r\n]+/gmu)) {
+    if (sceneStarts.has(match.index)) continue
+    const candidate = match[0].trim().replace(/\*\*/g, '')
+    if (/^(?:[△▲▸]|[-*]\s)/u.test(candidate)) continue
+    const label = speakerLabel.exec(candidate)
+    if (label && !nonSpeaker.test(label[1].trim()) && label[1].trim() !== '氛围')
+      knownSpeakers.add(label[1].trim())
+  }
   for (const match of text.matchAll(/^[^\r\n]+/gmu)) {
     const [line] = match
     if (sceneStarts.has(match.index) || isScriptVideoEstimateLine(line)) continue
+    const isAction = /^\s*(?:[△▲▸]|[-*]\s)/u.test(line)
     const trimmed = line
       .trim()
       .replace(/\*\*/g, '')
       .replace(/^(?:[△▲▸]|[-*]\s)\s*/u, '')
     if (!trimmed || soundOnly.test(trimmed)) continue
-    const label = speakerLabel.exec(trimmed)
+    let sourceLine = trimmed
+    if (isAction) {
+      const quoted = [...trimmed.matchAll(/[“「『"][^”」』"\r\n]*[”」』"]/gu)]
+        .map(quote => [quote.index!, quote.index! + quote[0].length] as const)
+      const prefix = speakerLabel.exec(trimmed)
+      if (!prefix || !knownSpeakers.has(prefix[1].trim())) {
+        let tail: string | undefined
+        for (const boundary of trimmed.matchAll(/[。！？!?；;][ \t]+/gu)) {
+          const start = boundary.index! + boundary[0].length
+          if (quoted.some(([first, last]) => first <= start && start < last)) continue
+          const candidate = trimmed.slice(start)
+          const possible = speakerLabel.exec(candidate)
+          if (possible && knownSpeakers.has(possible[1].trim())) { tail = candidate; break }
+        }
+        if (tail) sourceLine = tail
+        // Preserve the existing quoted-prose fallback when there is no
+        // reliably attributed tail, except for visible text and signs.
+        else if (prefix && /(?:屏幕|画面|字幕|告示|招牌|书页|纸上|墙上|柜台)/u.test(prefix[1])) continue
+      }
+    }
+    const label = speakerLabel.exec(sourceLine)
+    if (label?.[1].trim() === '氛围' && !declared.has('氛围')) continue
     if (label && !nonSpeaker.test(label[1].trim())) {
       const spoken = withoutOpeningDirections(label[2])
-      let cue = trimmed.slice(label[1].length, trimmed.length - spoken.length)
+      let cue = sourceLine.slice(label[1].length, sourceLine.length - spoken.length)
       // Some scripts put two speakers in one paragraph. A later attribution belongs to the next quote.
       const quoted = [...spoken.matchAll(speechToken)].filter(match => match[1] !== undefined)
       if (quoted.length && /^[“「『"]/u.test(spoken)) {
@@ -412,10 +461,14 @@ function linesOfSpeech(
             speaker = attribution[1]
             cue = attribution[2] + attribution[3]
           }
-          lines.push(utterance(speaker, match[1], cue))
+          const voice = attributedSpeech(speaker, match[1], cue, declared, true)
+          if (!silentSourceCue(cue, voice.voiceMode)) lines.push(utterance(speaker, match[1], cue))
           end = match.index + match[0].length
         }
-      } else if (spoken) lines.push(utterance(label[1].trim(), spoken, cue))
+      } else if (spoken) {
+        const voiceMode = attributedSpeech(label[1], spoken, cue, declared, true).voiceMode
+        if (!silentSourceCue(cue, voiceMode)) lines.push(utterance(label[1].trim(), withoutInlineSourceAction(spoken), cue))
+      }
       continue
     }
     if (label && nonSpeaker.test(label[1].trim())) continue
@@ -427,7 +480,9 @@ function linesOfSpeech(
       for (const match of quoted) {
         const before = trimmed.slice(0, match.index)
         const attribution = quoteAttribution.exec(before)
-        lines.push(utterance(attribution?.[1] || '', match[1], attribution ? attribution[2] + attribution[3] : ''))
+        const cue = attribution ? attribution[2] + attribution[3] : ''
+        const voice = attributedSpeech(attribution?.[1] || '', match[1], cue, declared, true)
+        if (!silentSourceCue(cue, voice.voiceMode)) lines.push(utterance(attribution?.[1] || '', match[1], cue))
       }
     }
   }

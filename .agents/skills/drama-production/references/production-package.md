@@ -65,25 +65,26 @@ node scripts/validate-codex-production.mjs --render examples/assets.json example
 
 ## 打包与导入
 
-用 Python 3.9 或更高版本从技能目录运行[打包工具](../scripts/pack-production.py)。第一个参数填写 `交付` 目录的 ZIP 路径，后面逐个指定本批验证通过的实际交付 JSON。以下命令以技能样例演示两集放进一个 ZIP。
+审校和离线联校通过后，用 Python 3.9 或更高版本运行[打包工具](../scripts/pack-production.py)。指定小李本机服务地址、目标项目和本批实际交付的 JSON。工具用准备写入 ZIP 的同一批内容调用实际导入预检，收到 `canCommit: true` 后才发布正式 ZIP。
 
 ```powershell
-python scripts/pack-production.py "D:/临时验收/第003至004集制作包.zip" examples/assets.json examples/e03.json examples/e04.json
+python scripts/pack-production.py --server http://127.0.0.1:5679 --project project-example "交付/第三集制作包.zip" 项目资产.json 第003集分镜.json
 ```
 
-ZIP 根目录平铺本批资产和分镜 JSON。仅交付资产时传一份资产 JSON。已有来源记录且依赖已齐全时，可只打包本批分镜 JSON。每批 JSON 合计最多 128 MiB，最多 2001 份。离线联校借用的完整资产清单、历史批次、中间文件和媒体留在本地。使用同一组实际交付 JSON 做下文的导入预检，正式 JSON 有修订时重新校验和打包。
+已有项目必须传入实际的 `--project` ID。为新项目制作时用 `--new-project`，小李会按来源编号新建或复用同来源项目。命令输出实际预检的项目 ID 和结果，记入 `共享/交接.md`。若正式文件或目标项目变化，重新校验并打包。
+
+ZIP 根目录平铺本批资产和分镜 JSON。仅交付资产时传一份资产 JSON。已有来源记录且依赖已齐全时，可只打包本批分镜 JSON。每批 JSON 合计最多 128 MiB，最多 2001 份。离线联校借用的完整资产清单、历史批次、中间文件和媒体留在本地。
 
 在目标项目里打开「导入 Codex 制作包」，选择一个 ZIP，完成「去重并预检」后点「确认导入」。已有的散装 JSON 也可以在这个入口多选导入。
 
 ## 小李短剧导入预检
 
-离线联校通过后，使用实际要提交的文件调用本机小李短剧服务预检。预检会在目标项目的现有状态下重算逐镜匹配，并检查已有分镜、活动任务和手工改动。它只返回预检结果，无项目写入。
+导入预检会在目标项目的现有状态下重算逐镜匹配，并检查已有分镜、活动任务和手工改动。预检只返回报告，无项目写入。离线 `valid: true` 只表示通过本地校验。隔离项目的预检可用于定位问题，已有目标项目仍须通过自身的导入预检。
 
-以下地址和项目 ID 是示例，请换成实际的本机后端地址和目标项目 ID。第一条获取预检结果及冲突编号。若已明确第三集采用制作包正文，用第二条带上本次报告的冲突编号再次预检。保留现有内容的选择值为 `keep`。可为多个已明确的冲突分别传入 `--decision`。省略 `--project` 按新建项目的方式预检，已有同来源项目时会复用。
+打包工具会输出阻塞项。先按集、段、镜和原文修正错配。例如当镜留在大堂时，在画面说明中描述掌柜的动作，把仅在原对白中转述的客房留在原台词里。已有内容冲突须按已确认的选择传入 `--decision=冲突编号=import` 或 `--decision=冲突编号=keep`，再重跑打包命令。若报错需要登录，打包工具可从 `DRAMA_CODEX_PREVIEW_COOKIE` 环境变量读取已授权的本机站点会话，仅发送到指定本机地址。会话凭证只通过受信任的本地方式提供，避免写入命令参数、日志或交接文件。
 
 ```powershell
-node scripts/validate-codex-production.mjs --preview http://127.0.0.1:5679 --project=project-example 项目资产.json 第003集分镜.json
-node scripts/validate-codex-production.mjs --preview http://127.0.0.1:5679 --project=project-example --decision=episode:e003=import 项目资产.json 第003集分镜.json
+python scripts/pack-production.py --server http://127.0.0.1:5679 --project project-example --decision=episode:e003=import "交付/第三集制作包.zip" 项目资产.json 第003集分镜.json
 ```
 
-预检返回 `canCommit: true` 后，才可说明本批文件通过目标项目的导入校验。返回 `false` 时，按报告定位可修正的错误，确认仍待选择的冲突，再用同一组待交付文件重验。缺图和缺参考音频由用户在小李短剧内处理，预检输出省略这两种提示。服务不可用或地址未知时，在交付中说明只完成离线联校，实际导入预检待验证。
+预检未通过或无法运行时，待验 JSON 留在分集目录，交接中记录阻塞项及下一步。缺图和缺参考音频属于预检通过后的素材制作，由小李短剧处理。

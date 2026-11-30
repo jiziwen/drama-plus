@@ -94,6 +94,7 @@ export interface ImageGenerationRecord {
   size?: string | null
   frameType?: string | null
   referenceImages?: string | null
+  preservePrompt?: boolean
   // ... 其他字段
 }
 

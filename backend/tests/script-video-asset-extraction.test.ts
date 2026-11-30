@@ -115,7 +115,8 @@ test('资产分段提取记住前段，用别名和项目已存在资产去重�
   assert.match(scene.imagePrompt, /右上【90°侧视】/u)
   assert.match(scene.imagePrompt, /左下【180°反打（朝入口）】/u)
   assert.match(scene.imagePrompt, /右下【45°全局俯视】/u)
-  assert.equal(prop?.imagePrompt, '为木盒制作完整的中文参考图，统一项目画风。')
+  assert.match(prop?.imagePrompt ?? '', /^道具单体参考图。纯白无缝背景.*完整展示「木盒」/u)
+  assert.ok(prop?.imagePrompt.endsWith('为木盒制作完整的中文参考图，统一项目画风。'))
   assert.deepEqual(prop?.sourceEpisodes, [1, 2])
 })
 

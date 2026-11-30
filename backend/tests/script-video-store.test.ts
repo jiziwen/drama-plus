@@ -562,6 +562,69 @@ test('读取旧存档时规范当前提示词而不改磁盘及历史', async ()
   }
 }))
 
+test('已保存的资产提示词只补齐一次，后续编辑会原样保存', () => fixture(async (store, directory) => {
+  const project = await store.create('旧资产')
+  const rawCloth = '素色柔软布巾，适合甩搭肩部。'
+  const rawWolf = '手改的银灰长毛。'
+  const source = '旧制作包'
+  await store.codexImport(project.id, source, project.title, false, ({ project, ledger }) => {
+    project.assets = [
+      { id: 'cloth', kind: 'prop', name: '擦桌布', image: '/static/images/cloth.png', imagePrompt: rawCloth },
+      { id: 'wolf', kind: 'creature', name: '灰狼', image: '', imagePrompt: rawWolf },
+    ]
+    ledger.assets = {
+      'asset:cloth': { id: 'cloth', sourceHash: 'cloth-source', base: { source: { imagePrompt: rawCloth } } },
+      'asset:wolf': { id: 'wolf', sourceHash: 'wolf-source', base: {
+        source: { imagePrompt: '银灰长毛。' }, local: { imagePrompt: '银灰长毛。' },
+      } },
+    }
+    return { result: undefined, commit: true }
+  })
+  const db = new Database(join(directory, 'workspace.sqlite3'))
+  try { db.pragma('user_version = 0') } finally { db.close() }
+
+  const migrated = new ScriptVideoStore(directory)
+  try {
+    const { assets: [cloth, wolf] } = await migrated.summary(project.id)
+    assert.match(cloth.imagePrompt, /纯白无缝背景/u)
+    assert.ok(cloth.imagePrompt.includes(rawCloth))
+    assert.equal(cloth.image, '/static/images/cloth.png')
+    assert.match(wolf.imagePrompt, /纯白无缝背景/u)
+    assert.ok(wolf.imagePrompt.includes(rawWolf))
+    const baselines = await migrated.codexImport(project.id, source, project.title, false,
+      ({ ledger }) => ({ result: ledger.assets }))
+    assert.equal(baselines['asset:cloth'].base?.local?.imagePrompt, cloth.imagePrompt)
+    assert.equal(baselines['asset:cloth'].base?.source.imagePrompt, rawCloth)
+    assert.equal(baselines['asset:cloth'].sourceHash, 'cloth-source')
+    assert.equal(baselines['asset:wolf'].base?.local?.imagePrompt, '银灰长毛。')
+    await migrated.applyChanges(project.id, {
+      clientId: randomUUID(), sequence: 1,
+      changes: [{ target: 'asset', id: 'cloth', fields: { imagePrompt: '手动指定灰色背景。' } }],
+    })
+  } finally {
+    await migrated.close()
+  }
+
+  const legacyFile = join(directory, 'saved-copy.json')
+  const legacy = {
+    project: { ...project, id: 'saved-copy', revision: 1, assets: [
+      { id: 'cloth', kind: 'prop', name: '擦桌布', image: '', imagePrompt: rawCloth },
+    ] },
+    jobs: [],
+  }
+  writeFileSync(legacyFile, JSON.stringify(legacy))
+  const restarted = new ScriptVideoStore(directory)
+  try {
+    assert.equal((await restarted.summary(project.id)).assets[0].imagePrompt, '手动指定灰色背景。')
+    const restored = (await restarted.summary('saved-copy')).assets[0]
+    assert.match(restored.imagePrompt, /纯白无缝背景/u)
+    assert.ok(restored.imagePrompt.includes(rawCloth))
+    assert.equal(readFileSync(legacyFile, 'utf8'), JSON.stringify(legacy))
+  } finally {
+    await restarted.close()
+  }
+}))
+
 test('interrupted AI jobs fail on restart and do not alter project', async () => fixture(async (store, dir) => {
   const project = await store.create('中断任务')
   const now = new Date().toISOString()
@@ -645,6 +708,46 @@ test('server video state is authoritative and interrupted paid submissions canno
   } finally {
     await restarted.close()
   }
+}))
+
+test('视频制作预检按保留的片段校验，允许主动删去原稿的前段', async () => fixture(async store => {
+  const { createScriptVideoRoutes } = await import('../src/routes/script-video')
+  const project = await store.create('选段制作')
+  const episodeId = project.episodeId
+  const card = (id: string, name: string, location: string, sceneId: string, dialogue: string) => ({
+    id, title: location, scene: `${location}｜${sceneId}｜镜头1`, sourceSceneIds: [sceneId],
+    duration: 5, version: 1, status: 'draft', assetIds: [id],
+    prompt: `镜头 01（0–5秒）\n画面与动作：@${name} 站在原地。\n对白／音效：${dialogue}`,
+    shots: [{ id: `${id}-shot`, duration: 5, camera: '中景', action: `${name}站在原地。`, dialogue }],
+  })
+  await store.mutate(project.id, ({ project }) => {
+    project.assets = [{ id: 'first', name: '乔安', kind: 'character', image: '', imagePrompt: '乔安' },
+      { id: 'second', name: '沈冬', kind: 'character', image: '', imagePrompt: '沈冬' }]
+    const episode = project.episodes[0]
+    episode.confirmed = true
+    episode.storyboardMode = 'original'
+    episode.allowedAssetIds = ['first', 'second']
+    episode.script = episode.confirmedScript = [
+      '1-1\n场景：门房\n人物：乔安\n△ 乔安站在原地。\n乔安：“门关了。”',
+      '1-2\n场景：院子\n人物：沈冬\n△ 沈冬站在原地。\n沈冬：“我到了。”',
+    ].join('\n')
+    episode.cards = [card('first', '乔安', '门房', '1-01', '乔安：“门关了。”'), card('second', '沈冬', '院子', '1-02', '沈冬：“我到了。”')]
+    refreshScriptVideoAssetPlan(episode, project.assets)
+    return { result: null, documentChanged: true }
+  })
+  await store.applyChanges(project.id, { clientId: randomUUID(), sequence: 1,
+    changes: [{ target: 'card', id: 'first', episodeId, remove: true }] })
+  const app = createScriptVideoRoutes(store, { assertScriptVideoFormal: () => {} } as any)
+  const response = await app.request(`http://localhost/projects/${project.id}/episodes/${episodeId}/validate`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
+  })
+  const body = await response.json() as { data?: { warnings: Array<{ code: string; message: string }> } }
+  assert.equal(response.status, 200, JSON.stringify(body))
+  assert.ok(body.data)
+  assert.ok(!body.data.warnings.some(issue => /^(?:SOURCE_ROLE_MISSING|DIALOGUE_CHANGED|DIALOGUE_MISSING)/u.test(issue.code)), JSON.stringify(body.data.warnings))
+  const missing = body.data.warnings.filter(issue => issue.code === 'ASSET_PLAN_MISSING').map(issue => issue.message)
+  assert.ok(missing.some(message => message.includes('沈冬')), JSON.stringify(missing))
+  assert.ok(!missing.some(message => message.includes('乔安')), JSON.stringify(missing))
 }))
 
 // Real Hono endpoints, with delayed provider calls to expose races deterministically.
@@ -2147,7 +2250,7 @@ test('in-flight renders ignore other model selections and only their own audio c
   const legacyTask = await submit('independent')
   await store.mutate(project.id, ({ project, jobs }) => {
     const job = jobs.find(item => item.taskId === legacyTask)!
-    assert.equal(job.videoDigestVersion, 9)
+    assert.equal(job.videoDigestVersion, 10)
     // Captured from the previous release for this exact legacy fixture.
     job.baseDigest = '6f050eae23c54670cc11d634a05d6095509d45a8ca0913f4a359b7732ab55ab8'
     job.videoDigestVersion = 4

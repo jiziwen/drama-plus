@@ -18,6 +18,8 @@ test('两种模式按剧本版本复用提取结果，分镜交付仅使用逐�
   const store = new ScriptVideoStore(path.join(directory, 'projects'))
   const extractionSkill = await readFile(new URL('../workspace/skills/script-to-video/资产提取.md', import.meta.url), 'utf8')
   let extractionCalls = 0
+  let validatedScript: string | undefined
+  let revisedScript: string | undefined
   try {
     assert.match(defaultScriptVideoStoreDirectory(), /script-video[\\/]storyboards$/u)
     await mkdir(path.join(directory, 'static', 'uploads'), { recursive: true })
@@ -42,7 +44,11 @@ test('两种模式按剧本版本复用提取结果，分镜交付仅使用逐�
           shots: [{ id: 'shot-one', duration: 10, camera: '从@白画扇所在的路口拍。', action: '@阿明沿小路前进。', dialogue: '无台词', visualAssetIds: [watcher, ming] }],
         }] }
       },
-      assertScriptVideoFormal: () => 0,
+      assertScriptVideoFormal: input => { validatedScript = input.script; return 0 },
+      reviseScriptVideoCard: async ({ script, card }) => {
+        revisedScript = script
+        return { card, summary: '调整镜头', warnings: [], skillReads: [], attempts: 1 }
+      },
     })
     for (const storyboardMode of ['original', 'cultivation']) {
       const project = await store.create(storyboardMode)
@@ -69,19 +75,22 @@ test('两种模式按剧本版本复用提取结果，分镜交付仅使用逐�
       draft.episodes[0].confirmedScript = draft.episodes[0].script
       await store.update(draft.id, draft, draft.revision)
       const storyRoute = `/projects/${project.id}/episodes/${episode.id}/storyboard`
+      const waitForJob = async (jobId: string) => {
+        let finished = await store.getJob(project.id, jobId)
+        for (let i = 0; i < 100 && !['completed', 'failed'].includes(finished.status); i++) {
+          await new Promise(resolve => setTimeout(resolve, 10))
+          finished = await store.getJob(project.id, jobId)
+        }
+        assert.equal(finished.status, 'completed', finished.error)
+        return finished
+      }
       const generate = async (phase: 'extracting' | 'planning') => {
         const response = await requestJson(storyRoute, { storyboardMode })
         assert.equal(response.status, 201)
         const { data: job } = await response.json() as any
         assert.equal(job.progress.phase, phase)
         assert.equal(job.progress.total, 0)
-        let finished = job
-        for (let i = 0; i < 100 && !['completed', 'failed'].includes(finished.status); i++) {
-          await new Promise(resolve => setTimeout(resolve, 10))
-          finished = await store.getJob(project.id, job.id)
-        }
-        assert.equal(finished.status, 'completed', finished.error)
-        return finished
+        return waitForJob(job.id)
       }
       const priorCalls = extractionCalls
       const finished = await generate(storyboardMode === 'cultivation' ? 'planning' : 'extracting')
@@ -94,7 +103,7 @@ test('两种模式按剧本版本复用提取结果，分镜交付仅使用逐�
       const result = saved.episodes[0]
       assert.equal(result.storyboardMode, storyboardMode)
       assert.equal(result.stage, 'production')
-      assert.equal(finished.progress.total, result.cards.length)
+      assert.equal(finished.progress?.total, result.cards.length)
       assert.deepEqual(saved.assetPackage.subjects.map((subject: { name: string }) => subject.name), ['阿明', '白画扇'])
       assert.deepEqual(result.assetPlan.issues.map((issue: { name: string }) => issue.name), ['阿明'])
       for (const asset of saved.assets) await writeFile(path.join(directory, 'static', 'uploads', `${asset.id}.png`), imageFixture)
@@ -127,6 +136,33 @@ test('两种模式按剧本版本复用提取结果，分镜交付仅使用逐�
         await generate('extracting')
         assert.deepEqual((await store.get(project.id)).assets.map(asset => [asset.id, asset.image]), assets.map(asset => [asset.id, asset.image]))
       }
+      const { episode: approved } = await store.episode(project.id, episode.id)
+      const editedScript = approved.confirmedScript + '\n△门外有人经过。'
+      const edit = await app.request(`/projects/${project.id}/changes`, {
+        method: 'PATCH', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ clientId: 'script-editor', sequence: 1, loadedEpisodeIds: [episode.id], changes: [
+          { target: 'episode', id: episode.id, fields: { script: editedScript, confirmed: false } },
+        ] }),
+      })
+      assert.equal(edit.status, 200)
+      const root = `/projects/${project.id}/episodes/${episode.id}`
+      const cardId = approved.cards[0].id
+      validatedScript = undefined
+      assert.equal((await requestJson(root + '/validate', { cardIds: [cardId] })).status, 200)
+      assert.equal(validatedScript, approved.confirmedScript)
+      revisedScript = undefined
+      const revision = await requestJson(root + '/revisions', { cardId, instruction: '调整镜头' })
+      assert.equal(revision.status, 201)
+      await waitForJob(((await revision.json()) as any).data.id)
+      assert.equal(revisedScript, approved.confirmedScript)
+      const regenerate = await requestJson(storyRoute, { storyboardMode })
+      assert.equal(regenerate.status, 400)
+      assert.match(((await regenerate.json()) as any).message, /确认剧本/)
+      const { episode: edited } = await store.episode(project.id, episode.id)
+      assert.equal(edited.confirmed, false)
+      assert.equal(edited.script, editedScript)
+      assert.equal(edited.confirmedScript, approved.confirmedScript)
+      assert.deepEqual(edited.cards, approved.cards)
     }
     assert.equal(extractionCalls, 3)
   } finally {

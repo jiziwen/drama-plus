@@ -27,10 +27,29 @@ function screenplayLine(value: string) {
     .replace(/\*{2}/gu, '  ')
 }
 
-function castEntries(value: string) {
+function castEntries(value: string, knownCharacters: ReadonlySet<string> = new Set()) {
   const heading = castHeading.exec(value)
-  return heading ? value.slice(heading[0].length).split(/[、，,；;｜|](?![^（(]*[）)])/u)
-    .map(entry => entry.trim().replace(/^@/u, '')).filter(Boolean) : []
+  if (!heading) return []
+  const entries = value.slice(heading[0].length).split(/[、，,；;｜|](?![^（(]*[）)])/u)
+    .map(entry => entry.trim().replace(/^@/u, '')).filter(Boolean)
+  return entries.flatMap(entry => {
+    // A complete known name always wins: “与” can itself be part of a name.
+    const isKnownEntry = (value: string) => {
+      const raw = value.trim().replace(/^@/u, '')
+      if (knownCharacters.has(normalize(raw))) return true
+      const bare = raw.replace(/[（(【\[][^（）()【】\[\]]*[）)】\]][ \t]*$/u, '').trim()
+      return nameText.test(bare) && knownCharacters.has(normalize(bare))
+    }
+    if (isKnownEntry(entry)) return [entry]
+    const alternatives: string[][] = []
+    for (let index = entry.indexOf('与'); index >= 0; index = entry.indexOf('与', index + 1)) {
+      const left = entry.slice(0, index).trim(), right = entry.slice(index + 1).trim()
+      if (left && right && isKnownEntry(left) && isKnownEntry(right))
+        alternatives.push([left, right])
+    }
+    // Do not guess when a name is unknown or more than one split is possible.
+    return alternatives.length === 1 ? alternatives[0] : [entry]
+  })
 }
 
 function roleName(value: string) {
@@ -72,7 +91,9 @@ function heardVoice(source: string, start: number, end: number) {
 /** Classify original screenplay use with the same asset resolver as the prompt editor. */
 export function scanScriptVideoSourceEvidence(source: string, assets: readonly MentionAsset[], speakerHints: readonly string[] = []) {
   const rawLines = [...source.matchAll(/[^\r\n]+/gu)].map(match => ({ start: match.index, value: screenplayLine(match[0]) }))
-  const cast = rawLines.flatMap(line => castEntries(line.value))
+  const knownCharacters = new Set(assets.filter(asset => asset.kind === 'character').flatMap(asset =>
+    [asset.name, ...(asset.assetIdentity ? [asset.assetIdentity.split(/[｜|]/u, 1)[0]] : []), ...(asset.aliases ?? [])]).map(normalize))
+  const cast = rawLines.flatMap(line => castEntries(line.value, knownCharacters))
   const declaredRoles = [...new Set(cast.map(roleName).filter(Boolean))]
   const known = new Set([...declaredRoles, ...speakerHints, ...assets.filter(asset => asset.kind === 'character').flatMap(asset =>
     [asset.name, scriptVideoCharacterBase(asset), ...(asset.aliases ?? [])])].map(normalize))

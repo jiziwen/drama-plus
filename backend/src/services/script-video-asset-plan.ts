@@ -229,8 +229,83 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
     const aliases = candidates.filter(asset => asset.aliases?.some(alias => normalize(alias) === name))
     return new Set(aliases.map(asset => byAsset.get(asset.id)?.id ?? asset.id)).size === 1 ? aliases : []
   }
+  // Cast lists may name a group or an alias shared by independent people. Only
+  // accept such a declaration when every member has verifiable evidence in
+  // this scene and an explicit shot binding; never merge their identities.
+  function sceneEvidence(scope: Scope, asset: Asset) {
+    const sceneId = scope.scene?.id
+    return !!sceneId && !!asset.occurrences?.some(item => item.sceneId === sceneId &&
+      (!episodeNumber || item.episodeNumber === episodeNumber) && typeof item.offset === 'number' &&
+      !!item.quote && script.slice(item.offset, item.offset + item.quote.length) === item.quote)
+  }
+  function sceneBinding(scope: Scope, asset: Asset, visualOnly = false) {
+    const sceneId = scope.scene?.id
+    if (!sceneId) return false
+    return cards.some(card => {
+      const sceneIds = scriptVideoCardSceneIds(card, source.scenes)
+      return card.shots.some((shot, index) => shotLocation(card, index, sceneIds).id === sceneId &&
+        [...(shot.visualAssetIds ?? []), ...(visualOnly ? [] : shot.speakerAssetIds ?? [])].includes(asset.id))
+    })
+  }
+  function evidencedAndBound(scope: Scope, asset: Asset, visualOnly = false) {
+    return sceneEvidence(scope, asset) && sceneBinding(scope, asset, visualOnly)
+  }
+  function resolvedDeclaration(scope: Scope, role: string): Asset[] {
+    const name = normalize(role)
+    const characters = episodeAssets.filter(asset => asset.kind === 'character')
+    const aliases = characters.filter(asset => asset.aliases?.some(alias => normalize(alias) === name))
+    const subjectCount = (items: Asset[]) => new Set(items.map(asset => byAsset.get(asset.id)?.id ?? asset.id)).size
+    if (subjectCount(aliases) > 1) {
+      // A shared alias in another scene is not automatically the same crowd.
+      // Include all candidates with either evidence or a binding here, then
+      // require both for every one of those candidates.
+      const local = aliases.filter(asset => sceneEvidence(scope, asset) || sceneBinding(scope, asset))
+      if (local.length && local.every(asset => evidencedAndBound(scope, asset))) return local
+    }
+    const match = /^([一二三四五六七八九两2-9])(?:名|位|家|个|只)(.+)$/u.exec(name)
+    if (!match) return []
+    const number = (value: string) => ({ 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 } as Record<string, number>)[value] ?? Number(value)
+    const core = match[2]
+    for (let length = core.length; length >= 2; length--) {
+      const suffix = core.slice(-length)
+      const candidates = characters.filter(asset => [asset.name, ...(asset.aliases ?? [])].some(label => normalize(label).endsWith(suffix)) &&
+        asset.occurrences?.some(item => item.sceneId === scope.scene?.id &&
+          (!episodeNumber || item.episodeNumber === episodeNumber) && typeof item.offset === 'number' &&
+          !!item.quote && script.slice(item.offset, item.offset + item.quote.length) === item.quote))
+      if (!candidates.some(asset => normalize(asset.name).endsWith(core)) || subjectCount(candidates) < 2) continue
+      const groups = new Map<string, Asset[]>()
+      for (const asset of candidates) {
+        const key = byAsset.get(asset.id)?.id ?? asset.id
+        groups.set(key, [...(groups.get(key) ?? []), asset])
+      }
+      let total = 0
+      for (const versions of groups.values()) {
+        const counts = unique(versions.map(asset => {
+          const label = normalize(asset.name)
+          const count = /([一二三四五六七八九两2-9])(?:名|位|家|个|只)/u.exec(label)
+          return count ? number(count[1]) : /群|众|一伙|若干/u.test(label) ? 0 : 1
+        }))
+        if (counts.length !== 1 || !counts[0] || !versions.some(asset => evidencedAndBound(scope, asset, true))) return []
+        total += counts[0]
+      }
+      return total === number(match[1]) ? candidates : []
+    }
+    return []
+  }
+  function unusedVoiceDeclaration(scope: Scope, role: string) {
+    const entry = scope.scan.castEntries.find(item => normalize(item.split(/[（(【\[：:]/u, 1)[0]) === normalize(role))
+    if (!entry || !/[（(【\[][^）)】\]]*(?:画外|旁白|心声|内心独白|\b(?:V\.?O|O\.?V|O\.?S)\b)[^）)】\]]*[）)】\]]/iu.test(entry)) return false
+    const body = scope.text.split(/\r?\n/u).filter(line =>
+      !/^[ \t]*(?:人物|出场人物|角色|出场角色|场景|地点|场所|场次|场号|时间|天气|环境|时长|标题)[ \t]*[：:]/u.test(line) &&
+      !/^[ \t]*(?:\d+\s*[-‐‑‒–—―]\s*\d+|第[零〇一二三四五六七八九十百两\d]+[场集章幕])(?=$|[^\d])/u.test(line)).join('\n')
+    const base = normalize(role.split(/[_｜|]/u, 1)[0])
+    return !!base && !normalize(body).includes(base) && !scope.scan.speakers.some(name => normalize(name).includes(base)) &&
+      !/(?:画外|旁白|心声|传来.{0,8}声音|耳边.{0,8}(?:声|响))/u.test(body)
+  }
   const declared = unique(source.scopes.flatMap(scope => scope.scan.declaredRoles))
   for (const name of declared) for (const asset of roleAssets(name)) automatic.add(asset.id)
+  for (const scope of source.scopes) for (const role of scope.scan.declaredRoles)
+    for (const asset of resolvedDeclaration(scope, role)) automatic.add(asset.id)
   const episodeAllowed = permitted ?? automatic
   const issues: Issue[] = []
   for (const scope of source.scopes) {
@@ -248,7 +323,8 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
     }
     for (const role of unique([...scope.scan.declaredRoles, ...scope.scan.speakers])) {
       if (seen.has(normalize(role)) || narratedSpeakers.get(scope)?.has(role) ||
-          roleAssets(role, scope.scan.speakers.includes(role)).length) continue
+          roleAssets(role, scope.scan.speakers.includes(role)).length || resolvedDeclaration(scope, role).length ||
+          unusedVoiceDeclaration(scope, role)) continue
       const offset = scope.text.indexOf(role)
       issues.push(makeIssue('ASSET_PLAN_MISSING', role, [], [{
         source: 'script', text: role, ...(offset >= 0 && { start: start + offset, end: start + offset + role.length }),

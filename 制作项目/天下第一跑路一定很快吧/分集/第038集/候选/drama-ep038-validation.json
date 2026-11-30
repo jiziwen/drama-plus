@@ -1,0 +1,24 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 56,
+  "assets": 880,
+  "storyboards": 1,
+  "warnings": [
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 38-03中「方闲_白袍造型」缺少该角色对应的画面。原句「△白绫从高处垂下。衣袂舒展，方闲_白袍造型以“方娴姑娘”的身份从绫上缓缓落下，朱槿花瓣漫天飞舞。」。",
+      "episodeId": "e038"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_SPEECH",
+      "message": "原文场次 38-03中「方闲_方娴演出」缺少该角色对应的发声。原句「方娴（唱）：滴不尽相思血泪抛红豆，开不完春柳春花满画楼……睡不稳纱窗风雨黄昏后，忘不了新愁与旧愁……」。",
+      "episodeId": "e038"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_SPEECH",
+      "message": "原文场次 38-04中「方闲_方娴演出」缺少该角色对应的发声。原句「方娴：嗯。」。",
+      "episodeId": "e038"
+    }
+  ]
+}

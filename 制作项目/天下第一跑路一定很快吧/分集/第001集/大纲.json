@@ -1,0 +1,55 @@
+{
+  "episodeId": "e001",
+  "scriptDigest": "f00a732ef1fe77edda51079736bb3c919647b3cf402e11896df7b51ad36e7741",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "古庙试探与现形",
+      "duration": 23,
+      "summary": "柳如烟入庙试探，方闲识破，剑气令两妖现出本体。",
+      "assetIds": [
+        "temple-interior-night",
+        "liu-human",
+        "fang-white",
+        "scorpion-man-human",
+        "liu-snake",
+        "scorpion-man-scorpion"
+      ],
+      "sourceSceneIds": [
+        "1-01"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part2",
+      "title": "收妖与雷声",
+      "duration": 12,
+      "summary": "方闲收起蛇蝎，想到换钱而雀跃，雷声打断舞步。",
+      "assetIds": [
+        "temple-interior-night",
+        "fang-white",
+        "liu-snake",
+        "scorpion-man-scorpion"
+      ],
+      "sourceSceneIds": [
+        "1-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "追向雷云",
+      "duration": 14,
+      "summary": "方闲出庙观察雷云，判断化形劫将失败并飞去。",
+      "assetIds": [
+        "temple-exterior-night",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "1-02"
+      ],
+      "combat": false
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "episodeId": "e008",
+  "scriptDigest": "43913ce796ca816e344ab7b69bb3fec7edcc219c4ab1f67086f34671fec91b78",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "交易行有人吗",
+      "duration": 29,
+      "summary": "方闲与夏叶在交易行门口，桌后老者闭眼躺在摇椅上。 老者坐直请两人落座。",
+      "assetIds": [
+        "linan-trading-hall-day",
+        "fang-white",
+        "xia-human",
+        "trading-hall-elder-default"
+      ],
+      "sourceSceneIds": [
+        "8-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "拿出两颗丹",
+      "duration": 22,
+      "summary": "老者已从桌后露面，方闲与夏叶正准备落座。 两颗丹丸已飞到桌面，方闲询价。",
+      "assetIds": [
+        "linan-trading-hall-day",
+        "fang-white",
+        "xia-human",
+        "trading-hall-elder-default",
+        "demon-core-first-008-default",
+        "demon-core-second-008-default"
+      ],
+      "sourceSceneIds": [
+        "8-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "验证与报价",
+      "duration": 18,
+      "summary": "方闲面前桌上有 @第八集妖丹一 与 @第八集妖丹二，老者正准备检查。 老者验过两颗丹丸并报价，夏叶轻抖回应。",
+      "assetIds": [
+        "linan-trading-hall-day",
+        "trading-hall-elder-default",
+        "fang-white",
+        "demon-core-first-008-default",
+        "demon-core-second-008-default",
+        "xia-human"
+      ],
+      "sourceSceneIds": [
+        "8-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "夏叶质疑",
+      "duration": 30,
+      "summary": "方闲与夏叶坐在交易行桌边。 方闲解释聚气丹功用，夏叶看着他。",
+      "assetIds": [
+        "linan-trading-hall-day",
+        "xia-human",
+        "fang-white",
+        "trading-hall-elder-default",
+        "demon-core-first-008-default",
+        "demon-core-second-008-default"
+      ],
+      "sourceSceneIds": [
+        "8-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "换银出门",
+      "duration": 17,
+      "summary": "夏叶与方闲坐在桌边，桌上有 @第八集妖丹一 与 @第八集妖丹二。 老者收丹交银，方闲和夏叶起身离开。",
+      "assetIds": [
+        "linan-trading-hall-day",
+        "xia-human",
+        "fang-white",
+        "demon-core-first-008-default",
+        "demon-core-second-008-default",
+        "trading-hall-elder-default",
+        "silver-payment-default"
+      ],
+      "sourceSceneIds": [
+        "8-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "从发梢梳起",
+      "duration": 23,
+      "summary": "客房夜里，夏叶坐在镜前，方闲站在她身后梳发。 夏叶手停，梳篦在膝上，方闲替她理发。",
+      "assetIds": [
+        "linan-guest-room-008-night",
+        "xia-human",
+        "fang-white",
+        "xia-hair-comb-default",
+        "guest-room-mirror-008-default"
+      ],
+      "sourceSceneIds": [
+        "8-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "那就跑",
+      "duration": 25,
+      "summary": "方闲站在镜前夏叶身后，两人继续交谈。 两人从镜中对视并笑，方闲答应一起跑。",
+      "assetIds": [
+        "linan-guest-room-008-night",
+        "fang-white",
+        "xia-human",
+        "guest-room-mirror-008-default"
+      ],
+      "sourceSceneIds": [
+        "8-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "扎发与秘籍",
+      "duration": 14,
+      "summary": "方闲站在夏叶身后，夏叶头发还未扎好。 夏叶头发已扎好，手握梳篦与方闲交谈。",
+      "assetIds": [
+        "linan-guest-room-008-night",
+        "fang-white",
+        "xia-human",
+        "xia-human-tied-hair",
+        "guest-room-mirror-008-default",
+        "xia-hair-comb-default"
+      ],
+      "sourceSceneIds": [
+        "8-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "决定学习",
+      "duration": 18,
+      "summary": "方闲面对画外的夏叶，正准备回应她的提问。 夏叶握拳答应学。",
+      "assetIds": [
+        "linan-guest-room-008-night",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "8-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "次日练手",
+      "duration": 8,
+      "summary": "次日上午客房，夏叶盘膝坐在床上，方闲在床侧。 夏叶继续盘坐练习，方闲在床侧。",
+      "assetIds": [
+        "linan-guest-room-008-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "8-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "说书揭闻",
+      "duration": 19,
+      "summary": "同日午间酒肆，说书先生在台上，方闲与夏叶坐在台下桌边。 说书人讲到高人相助，方闲睁眼、酒杯停在唇边。",
+      "assetIds": [
+        "linan-tavern-008-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "storyteller-008-default",
+        "tianji-book-008",
+        "tavern-pastry-008-default",
+        "tavern-pastry-plate-008-default",
+        "wine-cup-default"
+      ],
+      "sourceSceneIds": [
+        "8-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "新一期消息",
+      "duration": 13,
+      "summary": "方闲酒杯停在唇边，夏叶坐在对面。 说书人说至公主拜师，台下两人听书。",
+      "assetIds": [
+        "linan-tavern-008-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wine-cup-default",
+        "tavern-pastry-008-default",
+        "storyteller-008-default",
+        "tianji-book-008"
+      ],
+      "sourceSceneIds": [
+        "8-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "弟子跑路",
+      "duration": 27,
+      "summary": "夏叶听到方闲名字，手里还拿着点心。 说书人压低声音称方闲偷偷跑路。",
+      "assetIds": [
+        "linan-tavern-008-day",
+        "xia-human-tied-hair",
+        "tavern-pastry-008-default",
+        "tavern-pastry-plate-008-default",
+        "storyteller-008-default",
+        "tianji-book-008",
+        "fang-white",
+        "wine-cup-default"
+      ],
+      "sourceSceneIds": [
+        "8-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "酒客议论",
+      "duration": 25,
+      "summary": "方闲手拿酒杯停住，望向说书台。 酒客朝台上讲听雪楼掌门的风光。",
+      "assetIds": [
+        "linan-tavern-008-day",
+        "fang-white",
+        "wine-cup-default",
+        "storyteller-008-default",
+        "tianji-book-008",
+        "tavern-patron-008-default"
+      ],
+      "sourceSceneIds": [
+        "8-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "收为弟子",
+      "duration": 28,
+      "summary": "方闲手拿酒杯，坐在酒肆桌边。 方闲告诉夏叶她将成为新弟子。",
+      "assetIds": [
+        "linan-tavern-008-day",
+        "fang-white",
+        "wine-cup-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "8-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "交付令牌",
+      "duration": 10,
+      "summary": "方闲与夏叶坐在酒肆桌边，令牌尚在袖中。 夏叶接过令牌拢至胸前，笑着靠近。",
+      "assetIds": [
+        "linan-tavern-008-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "8-04"
+      ],
+      "combat": false
+    }
+  ]
+}

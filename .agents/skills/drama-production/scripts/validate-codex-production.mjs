@@ -11242,9 +11242,23 @@ var castHeading = /^[ \t]*(?:人物|出场人物|角色|出场角色)[ \t]*[：:
 function screenplayLine(value) {
   return value.replace(/^[ \t]*(?:#{1,6}[ \t]+|[△▲▸][ \t]*|[-*][ \t]+)/u, (match) => " ".repeat(match.length)).replace(/\*{2}/gu, "  ");
 }
-function castEntries(value) {
+function castEntries(value, knownCharacters = /* @__PURE__ */ new Set()) {
   let heading = castHeading.exec(value);
-  return heading ? value.slice(heading[0].length).split(/[、，,；;｜|](?![^（(]*[）)])/u).map((entry) => entry.trim().replace(/^@/u, "")).filter(Boolean) : [];
+  return heading ? value.slice(heading[0].length).split(/[、，,；;｜|](?![^（(]*[）)])/u).map((entry) => entry.trim().replace(/^@/u, "")).filter(Boolean).flatMap((entry) => {
+    let isKnownEntry = (value2) => {
+      let raw = value2.trim().replace(/^@/u, "");
+      if (knownCharacters.has(normalize(raw))) return !0;
+      let bare = raw.replace(/[（(【\[][^（）()【】\[\]]*[）)】\]][ \t]*$/u, "").trim();
+      return nameText.test(bare) && knownCharacters.has(normalize(bare));
+    };
+    if (isKnownEntry(entry)) return [entry];
+    let alternatives = [];
+    for (let index = entry.indexOf("与"); index >= 0; index = entry.indexOf("与", index + 1)) {
+      let left = entry.slice(0, index).trim(), right = entry.slice(index + 1).trim();
+      left && right && isKnownEntry(left) && isKnownEntry(right) && alternatives.push([left, right]);
+    }
+    return alternatives.length === 1 ? alternatives[0] : [entry];
+  }) : [];
 }
 function roleName(value) {
   let name = value.split(/[（(【\[：:]/u, 1)[0].trim().replace(/^@/u, "");
@@ -11271,7 +11285,7 @@ function heardVoice(source, start, end) {
   return /(?:楼上|楼下|门外|窗外|屋外|远处|身后|画外)[ \t]*(?:忽然|突然)?传来[ \t]*$/u.test(source.slice(Math.max(0, start - 15), start)) && /^[ \t]*的(?:说话声|声音)(?=[\s，。！？；：,.!?;:]|$)/u.test(source.slice(end));
 }
 function scanScriptVideoSourceEvidence(source, assets, speakerHints = []) {
-  let rawLines = [...source.matchAll(/[^\r\n]+/gu)].map((match) => ({ start: match.index, value: screenplayLine(match[0]) })), cast = rawLines.flatMap((line) => castEntries(line.value)), declaredRoles = [...new Set(cast.map(roleName).filter(Boolean))], known = new Set([...declaredRoles, ...speakerHints, ...assets.filter((asset) => asset.kind === "character").flatMap((asset) => [asset.name, scriptVideoCharacterBase(asset), ...asset.aliases ?? []])].map(normalize)), speakers = /* @__PURE__ */ new Set(), lines = [], projected = "", previousEnd = 0;
+  let rawLines = [...source.matchAll(/[^\r\n]+/gu)].map((match) => ({ start: match.index, value: screenplayLine(match[0]) })), knownCharacters = new Set(assets.filter((asset) => asset.kind === "character").flatMap((asset) => [asset.name, ...asset.assetIdentity ? [asset.assetIdentity.split(/[｜|]/u, 1)[0]] : [], ...asset.aliases ?? []]).map(normalize)), cast = rawLines.flatMap((line) => castEntries(line.value, knownCharacters)), declaredRoles = [...new Set(cast.map(roleName).filter(Boolean))], known = new Set([...declaredRoles, ...speakerHints, ...assets.filter((asset) => asset.kind === "character").flatMap((asset) => [asset.name, scriptVideoCharacterBase(asset), ...asset.aliases ?? []])].map(normalize)), speakers = /* @__PURE__ */ new Set(), lines = [], projected = "", previousEnd = 0;
   for (let { start, value } of rawLines) {
     projected += source.slice(previousEnd, start);
     let speech = speechHeading.exec(value), location = locationHeading.test(value) || numberedScene.test(value), metadata = !location && (castHeading.test(value) || contextHeading.test(value) || soundHeading3.test(value) || isScriptVideoCameraHeading(value) || episodeHeading.test(value)), action = actionHeading.test(value), names = metadata || location || action ? [] : speechNames(value.slice(speech?.[0].length ?? 0), known, !!speech);
@@ -11943,7 +11957,12 @@ function spokenIdentity(raw, declared) {
 function withoutOpeningDirections(text2) {
   return text2.replace(/^(?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))+\s*/u, "");
 }
-var quotes2 = /[“「『"]([^”」』"\n]+)[”」』"]/gu, speakerLabel = /^\s*@?([\p{L}\p{N}·・、_ /-]{1,64})(?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))*\s*[：:]\s*(.*)$/u, speechDirection = /（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]/u, quoteAttribution = /([\p{L}\p{N}·・、_ /-]{1,64})((?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))*)\s*[：:]((?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))*)\s*$/u, speechToken = new RegExp(quotes2.source + "|" + speechDirection.source, "gu"), nonSpeaker = /^(?:(?:3D)?场景\s*[\d一二三四五六七八九十-]*|场次\s*[\d-]*|第[零一二三四五六七八九十百\d]+[集章场幕]|地点|时间|天气(?:\/环境)?|身份\/阶级|角色|人物|出场人物|镜头\s*\d*|镜号|画面|动作|转场|道具|生物|群众|音色|场景描述|环境|环境音|音效|枪声|呼吸声|脚步声|撞击声|衣料声|拟音|环境音效|字幕|提示词|视频编号|承上|衔接|时长|标题|集数|题材|背景|内景|外景)$/u, soundOnly = /^(?:[-—/]|无|无对白|无台词|无对话|无声|静默|沉默|[（(]?无对白[）)]?|(?:音效|环境音|环境声|拟音|配乐|音乐|BGM|SFX)\s*[:：].*)$/iu, words = scriptVideoSpokenText;
+var quotes2 = /“([^”\r\n]+)”|「([^」\r\n]+)」|『([^』\r\n]+)』|"([^"\r\n]+)"/gu, speakerLabel = /^\s*@?([\p{L}\p{N}·・、_ /-]{1,64})(?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))*\s*[：:]\s*(.*)$/u, speechDirection = /（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]/u, quoteAttribution = /([\p{L}\p{N}·・、_ /-]{1,64})((?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))*)\s*[：:]((?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))*)\s*$/u, speechToken = new RegExp(quotes2.source + "|" + speechDirection.source, "gu");
+function* speechTokens(text2) {
+  for (let token of text2.matchAll(speechToken))
+    token[1] = token.slice(1).find((value) => value !== void 0), yield token;
+}
+var nonSpeaker = /^(?:(?:3D)?场景\s*[\d一二三四五六七八九十-]*|场次\s*[\d-]*|第[零一二三四五六七八九十百\d]+[集章场幕]|地点|时间|天气(?:\/环境)?|身份\/阶级|角色|人物|出场人物|镜头\s*\d*|镜号|画面|动作|转场|道具|生物|群众|音色|场景描述|环境|环境音|音效|枪声|呼吸声|脚步声|撞击声|衣料声|拟音|环境音效|字幕|提示词|视频编号|承上|衔接|时长|标题|集数|题材|背景|内景|外景)$/u, soundOnly = /^(?:[-—/]|无|无对白|无台词|无对话|无声|静默|沉默|[（(]?无对白[）)]?|(?:音效|环境音|环境声|拟音|配乐|音乐|BGM|SFX)\s*[:：].*)$/iu, words = scriptVideoSpokenText;
 function attributedSpeech(rawSpeaker, text2, cue, declared, withVoice) {
   let name = rawSpeaker.trim(), speaker = spokenIdentity(name, declared), utterance = { speaker, text: text2 };
   if (!withVoice) return utterance;
@@ -11954,7 +11973,7 @@ function shotSpeech(cell, declared, withVoice = !1) {
   let result = [];
   for (let raw of cell.split(/\r\n|[\r\n]/)) {
     let line = raw.trim(), attributed = !1, afterQuote = 0, previous;
-    for (let quote of line.matchAll(speechToken)) {
+    for (let quote of speechTokens(line)) {
       if (quote[1] === void 0) continue;
       let between = line.slice(afterQuote, quote.index), firstQuote = afterQuote === 0, attribution = quoteAttribution.exec(between);
       if (afterQuote = quote.index + quote[0].length, !attribution) {
@@ -11995,7 +12014,7 @@ function promptQuoteSpeech(before, text2, declared, names) {
 function legacyPromptSpeech(text2, declared, names) {
   let utterances = [];
   for (let line of text2.split(/\r\n|[\r\n]/u)) {
-    let quoted = [...line.matchAll(speechToken)].filter((quote) => quote[1] !== void 0);
+    let quoted = [...speechTokens(line)].filter((quote) => quote[1] !== void 0);
     if (!quoted.length) {
       let speech = shotSpeech(line, declared, !0);
       utterances.push(...speech.filter((item) => names.includes(item.speaker)));
@@ -12052,13 +12071,13 @@ function linesOfSpeech(text2, declared, withVoice) {
           }
         }
         if (tail) sourceLine = tail;
-        else if (prefix && /(?:屏幕|画面|字幕|告示|招牌|书页|纸上|墙上|柜台)/u.test(prefix[1])) continue;
+        else if (prefix && (/(?:屏幕|画面|字幕|告示|招牌|书页|纸上|墙上|柜台)/u.test(prefix[1]) || /^(?:往事回溯|回忆画面|回忆|闪回)$/u.test(prefix[1].trim()))) continue;
       }
     }
     let label = speakerLabel.exec(sourceLine);
     if (label?.[1].trim() === "氛围" && !declared.has("氛围")) continue;
     if (label && !nonSpeaker.test(label[1].trim())) {
-      let spoken = withoutOpeningDirections(label[2]), cue = sourceLine.slice(label[1].length, sourceLine.length - spoken.length), quoted2 = [...spoken.matchAll(speechToken)].filter((match2) => match2[1] !== void 0);
+      let spoken = withoutOpeningDirections(label[2]), cue = sourceLine.slice(label[1].length, sourceLine.length - spoken.length), quoted2 = [...speechTokens(spoken)].filter((match2) => match2[1] !== void 0);
       if (quoted2.length && /^[“「『"]/u.test(spoken)) {
         let speaker = label[1].trim(), end = 0;
         for (let match2 of quoted2) {
@@ -12074,8 +12093,8 @@ function linesOfSpeech(text2, declared, withVoice) {
       continue;
     }
     if (label && nonSpeaker.test(label[1].trim())) continue;
-    let quoted = [...trimmed.matchAll(speechToken)].filter(
-      (m) => m[1] !== void 0 && (m.index === 0 || /[：:道说问喊答喝叫吼念叹]，?\s*$/u.test(trimmed.slice(0, m.index)))
+    let quoted = [...speechTokens(trimmed)].filter(
+      (m) => m[1] !== void 0 && (m.index === 0 && !(isAction && /^\s*(?:牌子|牌匾|招牌|(?:这几个|那几个|[一二两三四五六七八九十\d]+个?)字)/u.test(trimmed.slice(m[0].length))) || /(?:[：:说问喊答喝叫吼念叹]|[说问喊答喝叫吼念叹]道)，?\s*$/u.test(trimmed.slice(0, m.index)))
     );
     if (quoted.length)
       for (let match2 of quoted) {
@@ -12190,7 +12209,7 @@ function checkDialogue(script, cards, scope, assets, production) {
     }
     for (let context of parsed.contexts)
       if (!(!parsed.numbered && !parsed.sounds.length && context.kind === "unscoped"))
-        for (let quote of context.text.matchAll(speechToken)) {
+        for (let quote of speechTokens(context.text)) {
           if (quote[1] === void 0) continue;
           let utterance = promptQuoteSpeech(context.text.slice(0, quote.index), quote[1], declared, promptSpeakers);
           if (!utterance) continue;

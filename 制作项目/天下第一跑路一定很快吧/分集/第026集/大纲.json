@@ -1,0 +1,205 @@
+{
+  "episodeId": "e026",
+  "scriptDigest": "5953dc19b7b778f92acbdb05dab4ae7c2bffd9ab87bde8189484145c3dd94532",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "再遇书生",
+      "duration": 23,
+      "summary": "糖芋苗摊前，方闲把新添的糖芋苗推给夏叶。 书生被方闲叫到摊前，方闲询问身体不适。",
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "死气与梦",
+      "duration": 28,
+      "summary": "方闲与书生在摊旁，夏叶仍在吃糖芋苗。 书生脸红说起小倩，方闲让他讲明。",
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "今晚再去",
+      "duration": 28,
+      "summary": "书生在摊边，正准备讲小倩的事。 方闲答应晚上去书生家，安慰对方。",
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "lanruo-scholar-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "结账离摊",
+      "duration": 13,
+      "summary": "夏叶在桌旁吃糖芋苗，方闲与书生同桌。 夏叶摇头，方闲结账，书生抱茶杯望着他。",
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "xia-human-tied-hair",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default",
+        "fang-white",
+        "lanruo-scholar-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "夜入梦",
+      "duration": 22,
+      "summary": "书生床上辗转，方闲在窗边，夏叶伏桌熟睡。 院外影子进入院中，方闲伏桌顺睡意闭眼。",
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default",
+        "lanruo-scholar-quilt-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-courtyard-night",
+        "nightmare-group-026-default"
+      ],
+      "sourceSceneIds": [
+        "26-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "梦殿群像",
+      "duration": 20,
+      "summary": "梦境宫殿，凤冠红袍的方闲坐龙椅。 三个人形幻象在阶下，方闲坐直抬手阻拦。",
+      "assetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-palace-throne-default",
+        "nightmare-ming-illusion-default",
+        "nightmare-zhan-illusion-default",
+        "dream-imitation-folding-fan-default",
+        "nightmare-ji-illusion-default",
+        "dream-imitation-spear-default",
+        "dream-imitation-comb-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "黑幕与天雷",
+      "duration": 15,
+      "summary": "三个人形幻象停在阶下，方闲坐在龙椅上。 九道天雷消散，方闲与龙椅安然无损。",
+      "assetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-palace-throne-default",
+        "nightmare-ming-illusion-default",
+        "nightmare-zhan-illusion-default",
+        "nightmare-ji-illusion-default",
+        "nightmare-group-026-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part8",
+      "title": "一剑破梦",
+      "duration": 14,
+      "summary": "方闲坐在完好的龙椅上，三只梦魇退到一起。 方闲一剑破开黑幕，三梦魇与宫殿碎裂。",
+      "assetIds": [
+        "dream-palace-night",
+        "nightmare-group-026-default",
+        "fang-dream-red-robe",
+        "fang-fractured-sword-fragment",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part9",
+      "title": "梦里救团子",
+      "duration": 15,
+      "summary": "梦殿废墟中，方闲身上的凤袍金纹仍在。 方闲收好团子并打响指，梦殿及凤袍散去。",
+      "assetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-tuanzi-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "夜醒与晨起",
+      "duration": 13,
+      "summary": "夜里方闲醒来，书生床上熟睡，夏叶伏桌。 清晨团子滚开又弹回，方闲把它拿到掌中。",
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "dream-tuanzi-default",
+        "fang-handkerchief-default",
+        "lanruo-scholar-room-day"
+      ],
+      "sourceSceneIds": [
+        "26-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "姥姥与黑山",
+      "duration": 24,
+      "summary": "清晨方闲掌中托住渐淡的团子，夏叶凑近。 方闲与夏叶望向熟睡书生，团子仍被托稳。",
+      "assetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "dream-tuanzi-default",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "26-04"
+      ],
+      "combat": false
+    }
+  ]
+}

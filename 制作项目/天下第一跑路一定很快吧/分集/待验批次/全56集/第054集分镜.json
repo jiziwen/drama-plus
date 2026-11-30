@@ -1,0 +1,5282 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e054",
+  "scriptDigest": "addd0f7f33c919b86dd3341fd67858adaa738940b4cecb748ddba170a88d7000",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "jiang-cunyou-real-052",
+      "digest": "4ee654e2628e8d56b9d19650bb57bcc8b9df29466bb857b5a68d3d551b42624e"
+    },
+    {
+      "assetId": "jiang-cunyou-remains-054-default",
+      "digest": "066b2472b4d7000a03e4287fd2ba7c06715bc00c7a92e4ec1b41fde33518192d"
+    },
+    {
+      "assetId": "mu-wanjun-048-default",
+      "digest": "72952b7b5693549cd390d383bb5f3e3d750f6ec06222bdabf28cfbee63c991cd"
+    },
+    {
+      "assetId": "qing-huai-mask-no-hood-049",
+      "digest": "1d24b89723218d8abbb9d97053c313293be50bee1ded98a2c49a2a02f8bb9732"
+    },
+    {
+      "assetId": "qing-huai-prayer-beads-054-default",
+      "digest": "60b960f3c47d8690942170963eb10a7f66916d94d07745592b408483386495d9"
+    },
+    {
+      "assetId": "shaoguang-chessboard-053-default",
+      "digest": "63280d24b522c43ac424169c4650a4c3df243be76d985e4fda5f4700a1dd8eee"
+    },
+    {
+      "assetId": "shaoguang-valley-board-053-day",
+      "digest": "df4c5a0f5e4e3c86f18139b5831214ce814b8d571dc539881a42ad30914ce9fb"
+    },
+    {
+      "assetId": "taiyin-eyebrow-comb-054-default",
+      "digest": "916cfd041bcbadf2cc48f9e828ae7634e57174f51af1480d66068b747980b031"
+    },
+    {
+      "assetId": "taiyin-green-ring-default",
+      "digest": "6897883792565dfeaf403bf7ce977918cf2c19846d7e992be974976399ec5977"
+    },
+    {
+      "assetId": "taiyin-lotus-leaf-054-default",
+      "digest": "cbf4e96e128a2fbcc4ee2bdf7cd9f6539ef6f9807609a1c4f2db5c74c568f33b"
+    },
+    {
+      "assetId": "taiyin-red-apparition-049",
+      "digest": "93ba40c3a1112aa98d920025290d9c6d9550ad97e471f831ca2060dae7237648"
+    },
+    {
+      "assetId": "taiyin-revival-bones-054-default",
+      "digest": "ab3f0d45550a9c373af9213d163dee385b0e203029c28e803ad8fa71e882ef44"
+    },
+    {
+      "assetId": "taiyin-revival-elixir-bottle-054-default",
+      "digest": "b72ab7511869ba377b3307bba7b6d9495f24fb343d7bbdba5dbcf2830308b4a4"
+    },
+    {
+      "assetId": "taiyin-revival-empty-body-054",
+      "digest": "8830458ed4be90edbe5093345d23ba35e4ba5f1f21d62b4eddfca6e709065e35"
+    },
+    {
+      "assetId": "taiyin-revival-grotto-054-day",
+      "digest": "94e9ca38c2099a28be3ea22668a2550c6d80be640c7e1d68c9a1ea7ecd8f7e0d"
+    },
+    {
+      "assetId": "taiyin-revival-material-case-054-default",
+      "digest": "eb7d8f7e200c642abedfab9f96c1dfbcd382abf83ffc2e44ae56023e86087783"
+    },
+    {
+      "assetId": "taiyin-revival-passage-054-day",
+      "digest": "ff45c68017b1290bd901da09723294adcb80fd2f53eaed1437a69ad207d5f45c"
+    },
+    {
+      "assetId": "taiyin-revived-red-054",
+      "digest": "1042ba004f281bfa26c0d20fe387a2879024d0ea0c8da85e1f45a348da6b006b"
+    },
+    {
+      "assetId": "taiyin-rouge-box-054-default",
+      "digest": "452d8c8b0666d2bbf2b8838e2867465a47a7cf68e421869e4e92e5afce27029b"
+    },
+    {
+      "assetId": "taiyin-vanity-mirror-default",
+      "digest": "ddf7e491236e7ee4ef7603f27f0ec8ed399458efbe65554701cae4b2dddddb76"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留逐字原话与门外两次拜见，留足重生和行动时间。",
+    "visualSpecs": "古风修仙三维动画，韶光谷与北域洞府。",
+    "shotRhythm": "棋盘、石台火焰、妆台、石门与火界依叙事转换。",
+    "dialogueRules": "青槐心声嘴唇不动，江存幽门外拜见原句实际重复一次。",
+    "interfaceRules": "逐镜可见及发声资产附原句证据。",
+    "costumeRules": "太阴魂影和复活红裙为同一人先后状态，空躯体和独立魂影可同镜。",
+    "sceneAndCamera": "室内外及石门过道明确区分。",
+    "soundAndEditing": "炼身火熄，魂光入体；江的死法不展示。",
+    "continuityReview": "青槐重新接戴玉戒；太阴和青槐共离洞府。",
+    "characters": [
+      {
+        "name": "暮晚君_黑纱遮面",
+        "appearance": "架空古风修仙三维动画，东土暮晚君，成年女性，同一主体以黑纱遮面，衣饰发式原文未明可编辑；黑纱遮挡真容，面容延续揭纱版本，世人认作男子属于剧情旧认知。",
+        "voice": "成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。"
+      },
+      {
+        "name": "江存幽_本体",
+        "appearance": "架空古风修仙三维动画，江存幽真正本体，成年男性，长发、苍白面容，服饰未明可编辑；化身消失未使本体受伤。",
+        "voice": "成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音"
+      },
+      {
+        "name": "青槐_面具易容摘兜帽",
+        "appearance": "古风修仙三维动画，成年女性青槐保留易容面孔及灰衣，兜帽已摘下，发式面貌可编辑。",
+        "voice": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      },
+      {
+        "name": "太阴魔帝_红裙虚影",
+        "appearance": "架空古风修仙三维动画，太阴魔帝残魂显出的红裙女子虚影，半透明，面容年龄发式未明确可编辑。",
+        "voice": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      },
+      {
+        "name": "太阴魔帝_复活红裙",
+        "appearance": "架空古风修仙三维动画，太阴魔帝同一主体复生后的实体女子，红裙，面容发式及年龄未明可编辑。",
+        "voice": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "碎棋与新生",
+      "duration": 30,
+      "summary": "暮晚君撑棋盘起身，手边碎棋；江存幽在旁。 江存幽说出驱虎吞狼，暮晚君仍站在棋边。",
+      "assetIds": [
+        "shaoguang-valley-board-053-day",
+        "mu-wanjun-048-default",
+        "jiang-cunyou-real-052",
+        "shaoguang-chessboard-053-default"
+      ],
+      "sourceSceneIds": [
+        "54-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "离谷",
+      "duration": 23,
+      "summary": "两人面对棋盘。 江存幽离开，暮晚君独自坐至茶凉。",
+      "assetIds": [
+        "shaoguang-valley-board-053-day",
+        "mu-wanjun-048-default",
+        "jiang-cunyou-real-052",
+        "shaoguang-chessboard-053-default"
+      ],
+      "sourceSceneIds": [
+        "54-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "炼身材料",
+      "duration": 19,
+      "summary": "洞府石台前，青槐带来骸骨，太阴魂影已在戒外。 魂影施材起火并吩咐取药。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-red-apparition-049",
+        "taiyin-revival-bones-054-default",
+        "taiyin-revival-material-case-054-default",
+        "taiyin-green-ring-default"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "身躯炼成",
+      "duration": 10,
+      "summary": "骸骨在石台火中，魂影与青槐等候。 白骨生成完整躯体，火彻底熄灭，魂影颤声确认成功。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-red-apparition-049",
+        "taiyin-revival-bones-054-default",
+        "taiyin-revival-material-case-054-default",
+        "taiyin-revival-elixir-bottle-054-default",
+        "taiyin-revival-empty-body-054"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "魂入新身",
+      "duration": 17,
+      "summary": "完整躯体静卧，魂影在旁。 魂影已入身，太阴尝试实体并去妆台。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-red-apparition-049",
+        "taiyin-revived-red-054",
+        "taiyin-rouge-box-054-default",
+        "taiyin-vanity-mirror-default"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "你不杀我",
+      "duration": 11,
+      "summary": "太阴坐妆台，青槐在纱帐另一侧。 青槐坐床沿，太阴继续画眉。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-revived-red-054",
+        "taiyin-rouge-box-054-default",
+        "taiyin-vanity-mirror-default",
+        "taiyin-eyebrow-comb-054-default"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "玉戒滚落",
+      "duration": 22,
+      "summary": "太阴画眉，青槐坐床沿。 太阴捡戒抛向青槐，并已问她要不要同行。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-green-ring-default",
+        "taiyin-eyebrow-comb-054-default",
+        "taiyin-revived-red-054",
+        "taiyin-vanity-mirror-default"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "客人来了",
+      "duration": 9,
+      "summary": "太阴问完同行，玉戒正抛向青槐。 青槐躺下休息，太阴放下眉梳说客人快到。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-green-ring-default",
+        "taiyin-revived-red-054",
+        "taiyin-eyebrow-comb-054-default",
+        "taiyin-vanity-mirror-default"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "两次拜见",
+      "duration": 15,
+      "summary": "江存幽来到瀑布外，尚未到石门。 两次拜见无人回应，水滴落在江存幽耳背。",
+      "assetIds": [
+        "taiyin-revival-passage-054-day",
+        "jiang-cunyou-real-052"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "门里不见",
+      "duration": 20,
+      "summary": "室内青槐拨念珠，太阴在纱帐前；江存幽仍在门外。 青槐把话吞回去，重新躺下；江存幽仍在门外。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "qing-huai-prayer-beads-054-default",
+        "taiyin-revived-red-054"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "破门入室",
+      "duration": 20,
+      "summary": "江存幽还在石门外。 江存幽开门入室，见红裙女子后重新行礼。",
+      "assetIds": [
+        "taiyin-revival-passage-054-day",
+        "jiang-cunyou-real-052",
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "仙缘所在",
+      "duration": 27,
+      "summary": "江存幽入室行礼，太阴与青槐在内。 太阴道出仙缘与夏叶身份，江存幽手抖。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049",
+        "jiang-cunyou-real-052"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "拒绝联手",
+      "duration": 22,
+      "summary": "江存幽手抖，太阴逐步靠近。 江存幽联手提议被太阴打断。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "jiang-cunyou-real-052",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "退路封死",
+      "duration": 17,
+      "summary": "两人对峙，石门在江身后。 江存幽退路被封，太阴要求他出手。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "jiang-cunyou-real-052",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "不认同道",
+      "duration": 13,
+      "summary": "太阴和江存幽在石室相对，青槐在纱帐后。 江存幽半句时火界将两人裹住。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "jiang-cunyou-real-052"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "火中莲叶",
+      "duration": 12,
+      "summary": "火界裹住太阴与江存幽。 太阴取莲叶无伤；回身后火界平息，只剩江存幽骸骨。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "jiang-cunyou-real-052",
+        "taiyin-lotus-leaf-054-default",
+        "qing-huai-mask-no-hood-049",
+        "jiang-cunyou-remains-054-default"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part17",
+      "title": "走啦",
+      "duration": 19,
+      "summary": "火界平息，只剩骸骨。 太阴与青槐离室，青槐回头一次。",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049",
+        "jiang-cunyou-remains-054-default",
+        "taiyin-revival-passage-054-day"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part18",
+      "title": "活得太久",
+      "duration": 24,
+      "summary": "两人沿洞府过道向外。 太阴说尽千年所思，仍与青槐同行。",
+      "assetIds": [
+        "taiyin-revival-passage-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part19",
+      "title": "未曾去过的地方",
+      "duration": 25,
+      "summary": "太阴与青槐仍沿过道前行。 红裙掠过石门，青槐跟随，两人共同离开。",
+      "assetIds": [
+        "taiyin-revival-passage-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "碎棋与新生",
+      "opening": "暮晚君撑棋盘起身，手边碎棋；江存幽在旁。",
+      "ending": "江存幽说出驱虎吞狼，暮晚君仍站在棋边。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "棋子近景上移，跟撑桌起身。",
+          "action": "暮晚君撑棋盘站起，手边残棋清楚可见。",
+          "dialogue": "无台词\n音效：衣料、碎棋",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料、碎棋"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.4,
+          "camera": "按说话人切近中景，棋盘处于前景。",
+          "action": "暮晚君依次说出原话，遮纱后神情与江存幽的反应交替。",
+          "dialogue": "暮晚君【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「太阴魔帝？她没死？怎么可能？」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "mu-wanjun-048-default"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "speaker",
+              "label": "暮晚君",
+              "quote": "暮晚君：太阴魔帝？她没死？怎么可能？",
+              "offset": 89,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.5,
+          "camera": "按说话人切近中景，棋盘处于前景。",
+          "action": "江存幽依次说出原话，遮纱后神情与江存幽的反应交替。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「不，她死了。但她即将迎来第二次新生。」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：不，她死了。但她即将迎来第二次新生。",
+              "offset": 109,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.8,
+          "camera": "按说话人切近中景，棋盘处于前景。",
+          "action": "暮晚君依次说出原话，遮纱后神情与江存幽的反应交替。",
+          "dialogue": "暮晚君【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是指……复活？你是怎么知道的？」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "mu-wanjun-048-default"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "speaker",
+              "label": "暮晚君",
+              "quote": "暮晚君：你是指……复活？你是怎么知道的？",
+              "offset": 133,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6.1,
+          "camera": "按说话人切近中景，棋盘处于前景。",
+          "action": "江存幽依次说出原话，遮纱后神情与江存幽的反应交替。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜笑｜中等音量｜对白（1/1）｜普通话】：「在南疆，任何东西都逃不开我的视线。她去过鬼市了。」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽（笑）：在南疆，任何东西都逃不开我的视线。她去过鬼市了。",
+              "offset": 155,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.0,
+          "camera": "按说话人切近中景，棋盘处于前景。",
+          "action": "暮晚君依次说出原话，遮纱后神情与江存幽的反应交替。",
+          "dialogue": "暮晚君【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你打算怎么做？」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "mu-wanjun-048-default"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "speaker",
+              "label": "暮晚君",
+              "quote": "暮晚君：你打算怎么做？",
+              "offset": 188,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 8.2,
+          "camera": "按说话人切近中景，棋盘处于前景。",
+          "action": "江存幽依次说出原话，遮纱后神情与江存幽的反应交替。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「驱虎吞狼。绕不开的，能让一代魔帝潜藏千年，除了仙缘，还能有什么？」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：驱虎吞狼。绕不开的，能让一代魔帝潜藏千年，除了仙缘，还能有什么？",
+              "offset": 201,
+              "sceneId": "54-01"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "id": "part1",
+      "assetIds": [
+        "shaoguang-valley-board-053-day",
+        "mu-wanjun-048-default",
+        "jiang-cunyou-real-052",
+        "shaoguang-chessboard-053-default"
+      ],
+      "openingAssetIds": [
+        "shaoguang-valley-board-053-day",
+        "mu-wanjun-048-default",
+        "jiang-cunyou-real-052",
+        "shaoguang-chessboard-053-default"
+      ],
+      "sourceSceneIds": [
+        "54-01"
+      ],
+      "summary": "暮晚君撑棋盘起身，手边碎棋；江存幽在旁。 江存幽说出驱虎吞狼，暮晚君仍站在棋边。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 6
+      },
+      "prompt": "←承上：@暮晚君_黑纱遮面撑棋盘起身，手边碎棋；@江存幽_本体在旁。\n场景：54-01 @东土韶光谷棋处 日 外 | 镜头01–07\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：30秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–2秒）\n景别／机位／运动：棋子近景上移，跟撑桌起身。\n画面与动作：@暮晚君_黑纱遮面撑棋盘站起，手边残棋清楚可见。\n对白／音效：无台词\n音效：衣料、碎棋\n\n镜头 02（2–5.4秒）\n景别／机位／运动：按说话人切近中景，棋盘处于前景。\n画面与动作：@暮晚君_黑纱遮面依次说出原话，遮纱后神情与@江存幽_本体的反应交替。\n对白／音效：@暮晚君_黑纱遮面【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「太阴魔帝？她没死？怎么可能？」\n音效：谷中风\n\n镜头 03（5.4–9.9秒）\n景别／机位／运动：按说话人切近中景，棋盘处于前景。\n画面与动作：@江存幽_本体依次说出原话，遮纱后神情与@江存幽_本体的反应交替。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「不，她死了。但她即将迎来第二次新生。」\n音效：谷中风\n\n镜头 04（9.9–13.7秒）\n景别／机位／运动：按说话人切近中景，棋盘处于前景。\n画面与动作：@暮晚君_黑纱遮面依次说出原话，遮纱后神情与@江存幽_本体的反应交替。\n对白／音效：@暮晚君_黑纱遮面【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是指……复活？你是怎么知道的？」\n音效：谷中风\n\n镜头 05（13.7–19.8秒）\n景别／机位／运动：按说话人切近中景，棋盘处于前景。\n画面与动作：@江存幽_本体依次说出原话，遮纱后神情与@江存幽_本体的反应交替。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜笑｜中等音量｜对白（1/1）｜普通话】：「在南疆，任何东西都逃不开我的视线。她去过鬼市了。」\n音效：谷中风\n\n镜头 06（19.8–21.8秒）\n景别／机位／运动：按说话人切近中景，棋盘处于前景。\n画面与动作：@暮晚君_黑纱遮面依次说出原话，遮纱后神情与@江存幽_本体的反应交替。\n对白／音效：@暮晚君_黑纱遮面【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你打算怎么做？」\n音效：谷中风\n\n镜头 07（21.8–30秒）\n景别／机位／运动：按说话人切近中景，棋盘处于前景。\n画面与动作：@江存幽_本体依次说出原话，遮纱后神情与@江存幽_本体的反应交替。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「驱虎吞狼。绕不开的，能让一代魔帝潜藏千年，除了仙缘，还能有什么？」\n音效：谷中风\n\n→衔接：@江存幽_本体说出驱虎吞狼，@暮晚君_黑纱遮面仍站在棋边。",
+      "scene": "54-01 @东土韶光谷棋处 日 外 | 镜头01–07"
+    },
+    {
+      "title": "离谷",
+      "opening": "两人面对棋盘。",
+      "ending": "江存幽离开，暮晚君独自坐至茶凉。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.1,
+          "camera": "双人中景切说话者近景。",
+          "action": "暮晚君坐回，暮晚君说出原话。",
+          "dialogue": "暮晚君【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜坐回去｜中等音量｜对白（1/1）｜普通话】：「你胆子真大，也不怕反噬。」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "mu-wanjun-048-default"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "speaker",
+              "label": "暮晚君",
+              "quote": "暮晚君（坐回去）：你胆子真大，也不怕反噬。",
+              "offset": 239,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7.2,
+          "camera": "双人中景切说话者近景。",
+          "action": "江存幽说出原话。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「与收获相比，这点风险值得。我记住她的气息了，我会去趟北域。」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：与收获相比，这点风险值得。我记住她的气息了，我会去趟北域。",
+              "offset": 262,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.2,
+          "camera": "双人中景切说话者近景。",
+          "action": "暮晚君说出原话。",
+          "dialogue": "暮晚君【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「如果你死在北域，我肯定拍手称快。」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "mu-wanjun-048-default"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "speaker",
+              "label": "暮晚君",
+              "quote": "暮晚君：如果你死在北域，我肯定拍手称快。",
+              "offset": 297,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.6,
+          "camera": "双人中景切说话者近景。",
+          "action": "江存幽起身告辞，江存幽说出原话。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜起身｜中等音量｜对白（1/1）｜普通话】：「你大概没有这个机会了。告辞。」\n音效：谷中风",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "jiang-cunyou-real-052",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "谷中风"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了",
+              "offset": 319,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽（起身）：你大概没有这个机会了。告辞。",
+              "offset": 319,
+              "sceneId": "54-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4.9,
+          "camera": "固定中景渐变，暮晚君独坐。",
+          "action": "来客已离开；暮晚君未送，独坐直至茶凉，以停留与光线渐变表示时间过去。",
+          "dialogue": "无台词\n音效：谷风渐缓",
+          "sceneId": "54-01",
+          "visualAssetIds": [
+            "shaoguang-valley-board-053-day",
+            "mu-wanjun-048-default",
+            "shaoguang-chessboard-053-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "谷风渐缓"
+          ],
+          "evidence": [
+            {
+              "assetId": "shaoguang-valley-board-053-day",
+              "usage": "visual",
+              "label": "韶光谷",
+              "quote": "场景：韶光谷，日，外",
+              "offset": 23,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "mu-wanjun-048-default",
+              "usage": "visual",
+              "label": "暮晚君黑纱",
+              "quote": "黑纱后传来的声音已失去先前平静",
+              "offset": 71,
+              "sceneId": "54-01"
+            },
+            {
+              "assetId": "shaoguang-chessboard-053-default",
+              "usage": "visual",
+              "label": "棋子",
+              "quote": "被捏碎的棋子还在手边",
+              "offset": 50,
+              "sceneId": "54-01"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "id": "part2",
+      "assetIds": [
+        "shaoguang-valley-board-053-day",
+        "mu-wanjun-048-default",
+        "jiang-cunyou-real-052",
+        "shaoguang-chessboard-053-default"
+      ],
+      "openingAssetIds": [
+        "shaoguang-valley-board-053-day",
+        "mu-wanjun-048-default",
+        "jiang-cunyou-real-052",
+        "shaoguang-chessboard-053-default"
+      ],
+      "sourceSceneIds": [
+        "54-01"
+      ],
+      "summary": "两人面对棋盘。 江存幽离开，暮晚君独自坐至茶凉。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 10
+      },
+      "prompt": "←承上：两人面对棋盘。\n场景：54-01 @东土韶光谷棋处 日 外 | 镜头01–05\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：23秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–3.1秒）\n景别／机位／运动：双人中景切说话者近景。\n画面与动作：@暮晚君_黑纱遮面坐回，@暮晚君_黑纱遮面说出原话。\n对白／音效：@暮晚君_黑纱遮面【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜坐回去｜中等音量｜对白（1/1）｜普通话】：「你胆子真大，也不怕反噬。」\n音效：谷中风\n\n镜头 02（3.1–10.3秒）\n景别／机位／运动：双人中景切说话者近景。\n画面与动作：@江存幽_本体说出原话。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「与收获相比，这点风险值得。我记住她的气息了，我会去趟北域。」\n音效：谷中风\n\n镜头 03（10.3–14.5秒）\n景别／机位／运动：双人中景切说话者近景。\n画面与动作：@暮晚君_黑纱遮面说出原话。\n对白／音效：@暮晚君_黑纱遮面【成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「如果你死在北域，我肯定拍手称快。」\n音效：谷中风\n\n镜头 04（14.5–18.1秒）\n景别／机位／运动：双人中景切说话者近景。\n画面与动作：@江存幽_本体起身告辞，@江存幽_本体说出原话。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜起身｜中等音量｜对白（1/1）｜普通话】：「你大概没有这个机会了。告辞。」\n音效：谷中风\n\n镜头 05（18.1–23秒）\n景别／机位／运动：固定中景渐变，暮晚君独坐。\n画面与动作：来客已离开；@暮晚君_黑纱遮面未送，独坐直至茶凉，以停留与光线渐变表示时间过去。\n对白／音效：无台词\n音效：谷风渐缓\n\n→衔接：@江存幽_本体离开，@暮晚君_黑纱遮面独自坐至茶凉。",
+      "scene": "54-01 @东土韶光谷棋处 日 外 | 镜头01–05"
+    },
+    {
+      "title": "炼身材料",
+      "opening": "洞府石台前，青槐带来骸骨，太阴魂影已在戒外。",
+      "ending": "魂影施材起火并吩咐取药。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 6,
+          "camera": "石台中景，依次跟放骨、施材与火焰。",
+          "action": "青槐把骸骨放上石台；已独立离戒的太阴魂影逐样施入材料，火焰围住石台。",
+          "dialogue": "无台词\n音效：放置声、火声",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-red-apparition-049",
+            "taiyin-revival-bones-054-default",
+            "taiyin-revival-material-case-054-default",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "放置声、火声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-red-apparition-049",
+              "usage": "visual",
+              "label": "太阴魂影",
+              "quote": "太阴魔帝_魂影魂影已能独立离开玉戒",
+              "offset": 445,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revival-bones-054-default",
+              "usage": "visual",
+              "label": "炼体白骨",
+              "quote": "将骸骨放上石台",
+              "offset": 437,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revival-material-case-054-default",
+              "usage": "visual",
+              "label": "玉匣",
+              "quote": "玉匣第三层左起第一个",
+              "offset": 520,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "翠绿指环",
+              "quote": "手里的玉戒掉在地上",
+              "offset": 880,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 13.0,
+          "camera": "魂影近景及玉匣插镜。",
+          "action": "太阴魂影指示从玉匣第三层左起第一格取药，青槐在旁听。",
+          "dialogue": "太阴魔帝_魂影【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「等炼制完躯体，你就可以走了。你在旁边看着，我自己来。玉匣第三层左起第一个，里面有瓶丹药，帮我拿出来。」\n音效：火声",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-red-apparition-049",
+            "taiyin-revival-bones-054-default",
+            "taiyin-revival-material-case-054-default",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-red-apparition-049"
+          ],
+          "soundNotes": [
+            "火声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-red-apparition-049",
+              "usage": "visual",
+              "label": "太阴魂影",
+              "quote": "太阴魔帝_魂影魂影已能独立离开玉戒",
+              "offset": 445,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revival-bones-054-default",
+              "usage": "visual",
+              "label": "炼体白骨",
+              "quote": "将骸骨放上石台",
+              "offset": 437,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revival-material-case-054-default",
+              "usage": "visual",
+              "label": "玉匣",
+              "quote": "玉匣第三层左起第一个",
+              "offset": 520,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "翠绿指环",
+              "quote": "手里的玉戒掉在地上",
+              "offset": 880,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-red-apparition-049",
+              "usage": "speaker",
+              "label": "太阴魔帝_魂影",
+              "quote": "太阴魔帝_魂影：等炼制完躯体，你就可以走了。你在旁边看着，我自己来。玉匣第三层左起第一个，里面有瓶丹药，帮我拿出来。",
+              "offset": 486,
+              "sceneId": "54-02"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "id": "part3",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-red-apparition-049",
+        "taiyin-revival-bones-054-default",
+        "taiyin-revival-material-case-054-default",
+        "taiyin-green-ring-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-red-apparition-049",
+        "taiyin-revival-bones-054-default",
+        "taiyin-revival-material-case-054-default",
+        "taiyin-green-ring-default"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "summary": "洞府石台前，青槐带来骸骨，太阴魂影已在戒外。 魂影施材起火并吩咐取药。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 11
+      },
+      "prompt": "←承上：洞府石台前，@青槐_面具易容摘兜帽带来骸骨，太阴魂影已在戒外。\n场景：54-02 @北域太阴洞府石室 日 内 | 镜头01–02\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：19秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–6秒）\n景别／机位／运动：石台中景，依次跟放骨、施材与火焰。\n画面与动作：@青槐_面具易容摘兜帽把骸骨放上石台；已独立离戒的太阴魂影逐样施入材料，火焰围住石台。\n对白／音效：无台词\n音效：放置声、火声\n\n镜头 02（6–19秒）\n景别／机位／运动：魂影近景及玉匣插镜。\n画面与动作：太阴魂影指示从玉匣第三层左起第一格取药，@青槐_面具易容摘兜帽在旁听。\n对白／音效：@太阴魔帝_红裙虚影【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「等炼制完躯体，你就可以走了。你在旁边看着，我自己来。玉匣第三层左起第一个，里面有瓶丹药，帮我拿出来。」\n音效：火声\n\n→衔接：魂影施材起火并吩咐取药。",
+      "scene": "54-02 @北域太阴洞府石室 日 内 | 镜头01–02"
+    },
+    {
+      "title": "身躯炼成",
+      "opening": "骸骨在石台火中，魂影与青槐等候。",
+      "ending": "白骨生成完整躯体，火彻底熄灭，魂影颤声确认成功。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "玉匣取瓶特写，跟手间交接与倾倒。",
+          "action": "青槐取出丹药瓶并交给魂影，魂影倒下丹液。",
+          "dialogue": "无台词\n音效：药瓶轻碰、火声",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-red-apparition-049",
+            "taiyin-revival-bones-054-default",
+            "taiyin-revival-material-case-054-default",
+            "taiyin-revival-elixir-bottle-054-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "药瓶轻碰、火声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-red-apparition-049",
+              "usage": "visual",
+              "label": "太阴魂影",
+              "quote": "太阴魔帝_魂影魂影已能独立离开玉戒",
+              "offset": 445,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revival-bones-054-default",
+              "usage": "visual",
+              "label": "炼体白骨",
+              "quote": "将骸骨放上石台",
+              "offset": 437,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revival-material-case-054-default",
+              "usage": "visual",
+              "label": "玉匣",
+              "quote": "玉匣第三层左起第一个",
+              "offset": 520,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revival-elixir-bottle-054-default",
+              "usage": "visual",
+              "label": "丹药瓶",
+              "quote": "里面有瓶丹药",
+              "offset": 531,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "石台中景，火焰遮挡形态生成，渐变至火熄。",
+          "action": "火中白骨逐渐生成人形，青槐始终看着；火焰彻底熄灭，时间有所省略。",
+          "dialogue": "无台词\n音效：火声渐止",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-red-apparition-049",
+            "taiyin-revival-bones-054-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "火声渐止"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-red-apparition-049",
+              "usage": "visual",
+              "label": "太阴魂影",
+              "quote": "太阴魔帝_魂影魂影已能独立离开玉戒",
+              "offset": 445,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revival-bones-054-default",
+              "usage": "visual",
+              "label": "炼体白骨",
+              "quote": "将骸骨放上石台",
+              "offset": 437,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.0,
+          "camera": "静卧躯体与魂影同框，明确一具空身体与独立魂影。",
+          "action": "火熄后 @太阴炼成空躯 静卧，@太阴魔帝_红裙虚影 仍在一旁，声音发颤说成功。",
+          "dialogue": "太阴魔帝_魂影【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜声音发颤｜中等音量｜对白（1/1）｜普通话】：「终于成功了。终于……」\n音效：室内静声",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-red-apparition-049",
+            "taiyin-revival-empty-body-054"
+          ],
+          "speakerAssetIds": [
+            "taiyin-red-apparition-049"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-red-apparition-049",
+              "usage": "visual",
+              "label": "太阴魂影",
+              "quote": "太阴魔帝_魂影魂影已能独立离开玉戒",
+              "offset": 445,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-red-apparition-049",
+              "usage": "speaker",
+              "label": "太阴魔帝_魂影",
+              "quote": "太阴魔帝_魂影（声音发颤）：终于成功了。终于……",
+              "offset": 610,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revival-empty-body-054",
+              "usage": "visual",
+              "label": "入魂前炼成空躯",
+              "quote": "白骨渐渐生成完整人形",
+              "offset": 568,
+              "sceneId": "54-02"
+            }
+          ]
+        }
+      ],
+      "duration": 10,
+      "id": "part4",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-red-apparition-049",
+        "taiyin-revival-bones-054-default",
+        "taiyin-revival-material-case-054-default",
+        "taiyin-revival-elixir-bottle-054-default",
+        "taiyin-revival-empty-body-054"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-red-apparition-049",
+        "taiyin-revival-bones-054-default",
+        "taiyin-revival-material-case-054-default",
+        "taiyin-revival-elixir-bottle-054-default"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "summary": "骸骨在石台火中，魂影与青槐等候。 白骨生成完整躯体，火彻底熄灭，魂影颤声确认成功。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "prompt": "←承上：骸骨在石台火中，魂影与@青槐_面具易容摘兜帽等候。\n场景：54-02 @北域太阴洞府石室 日 内 | 镜头01–03\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：10秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–3秒）\n景别／机位／运动：玉匣取瓶特写，跟手间交接与倾倒。\n画面与动作：@青槐_面具易容摘兜帽取出丹药瓶并交给魂影，魂影倒下丹液。\n对白／音效：无台词\n音效：药瓶轻碰、火声\n\n镜头 02（3–7秒）\n景别／机位／运动：石台中景，火焰遮挡形态生成，渐变至火熄。\n画面与动作：火中白骨逐渐生成人形，@青槐_面具易容摘兜帽始终看着；火焰彻底熄灭，时间有所省略。\n对白／音效：无台词\n音效：火声渐止\n\n镜头 03（7–10秒）\n景别／机位／运动：静卧躯体与魂影同框，明确一具空身体与独立魂影。\n画面与动作：火熄后 @太阴炼成空躯 静卧，@太阴魔帝_红裙虚影 仍在一旁，声音发颤说成功。\n对白／音效：@太阴魔帝_红裙虚影【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜声音发颤｜中等音量｜对白（1/1）｜普通话】：「终于成功了。终于……」\n音效：室内静声\n\n→衔接：白骨生成完整躯体，火彻底熄灭，魂影颤声确认成功。",
+      "scene": "54-02 @北域太阴洞府石室 日 内 | 镜头01–03"
+    },
+    {
+      "title": "魂入新身",
+      "opening": "完整躯体静卧，魂影在旁。",
+      "ending": "魂影已入身，太阴尝试实体并去妆台。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "固定中景，光进入卧身后消失。",
+          "action": "@太阴魔帝_红裙虚影 化作流光进入静卧的 @太阴魔帝_复活红裙 躯体；魂影消失，只保留一具实体。",
+          "dialogue": "无台词\n音效：流光轻响",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-red-apparition-049",
+            "taiyin-revived-red-054"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "流光轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-red-apparition-049",
+              "usage": "visual",
+              "label": "太阴魂影",
+              "quote": "太阴魔帝_魂影魂影已能独立离开玉戒",
+              "offset": 445,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "由手部特写跟至坐起落脚。",
+          "action": "同一身体慢慢坐起，试握双手，双脚踏地，低低笑出声。",
+          "dialogue": "无台词\n音效：呼吸、低笑",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-revived-red-054"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "呼吸、低笑"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "才低低笑出声",
+              "offset": 663,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5.0,
+          "camera": "红裙中近景，手在画内。",
+          "action": "太阴魔帝看着自己的手，说实体感觉更好。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「有点陌生。果然还是拥有实体的感觉更好。」\n音效：室内静声",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-revived-red-054"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：有点陌生。果然还是拥有实体的感觉更好。",
+              "offset": 696,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6.0,
+          "camera": "跟手移动到妆台，镜前近景。",
+          "action": "太阴依次触柜、桌、纱帐，坐妆台开半盒胭脂并仔细敷脸。",
+          "dialogue": "无台词\n音效：家具轻响",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "taiyin-rouge-box-054-default",
+            "taiyin-vanity-mirror-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "家具轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-rouge-box-054-default",
+              "usage": "visual",
+              "label": "半盒胭脂",
+              "quote": "打开第一世未用完的半盒胭脂",
+              "offset": 749,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "梳妆镜",
+              "quote": "镜中那张脸先诧异，随后笑得柔软。",
+              "offset": 992,
+              "sceneId": "54-02"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "id": "part5",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-red-apparition-049",
+        "taiyin-revived-red-054",
+        "taiyin-rouge-box-054-default",
+        "taiyin-vanity-mirror-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-red-apparition-049",
+        "taiyin-revived-red-054"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "summary": "完整躯体静卧，魂影在旁。 魂影已入身，太阴尝试实体并去妆台。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：完整躯体静卧，魂影在旁。\n场景：54-02 @北域太阴洞府石室 日 内 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：17秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–2秒）\n景别／机位／运动：固定中景，光进入卧身后消失。\n画面与动作：@太阴魔帝_红裙虚影 化作流光进入静卧的 @太阴魔帝_复活红裙 躯体；魂影消失，只保留一具实体。\n对白／音效：无台词\n音效：流光轻响\n\n镜头 02（2–6秒）\n景别／机位／运动：由手部特写跟至坐起落脚。\n画面与动作：同一身体慢慢坐起，试握双手，双脚踏地，低低笑出声。\n对白／音效：无台词\n音效：呼吸、低笑\n\n镜头 03（6–11秒）\n景别／机位／运动：红裙中近景，手在画内。\n画面与动作：@太阴魔帝_复活红裙看着自己的手，说实体感觉更好。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「有点陌生。果然还是拥有实体的感觉更好。」\n音效：室内静声\n\n镜头 04（11–17秒）\n景别／机位／运动：跟手移动到妆台，镜前近景。\n画面与动作：太阴依次触柜、桌、纱帐，坐妆台开半盒胭脂并仔细敷脸。\n对白／音效：无台词\n音效：家具轻响\n\n→衔接：魂影已入身，太阴尝试实体并去妆台。",
+      "scene": "54-02 @北域太阴洞府石室 日 内 | 镜头01–04"
+    },
+    {
+      "title": "你不杀我",
+      "opening": "太阴坐妆台，青槐在纱帐另一侧。",
+      "ending": "青槐坐床沿，太阴继续画眉。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.4,
+          "camera": "青槐隔帐侧脸近景。",
+          "action": "隔帐的青槐发问，太阴此镜画外。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜隔帐｜中等音量｜对白（1/1）｜普通话】：「你不杀我？」\n音效：纱帐轻响",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-no-hood-049"
+          ],
+          "soundNotes": [
+            "纱帐轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容（隔帐）：你不杀我？",
+              "offset": 772,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.2,
+          "camera": "镜中红裙近景。",
+          "action": "太阴答话并照镜。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我为什么要杀你？只有你陪我说话。」\n音效：室内静声",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "taiyin-rouge-box-054-default",
+            "taiyin-vanity-mirror-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-rouge-box-054-default",
+              "usage": "visual",
+              "label": "半盒胭脂",
+              "quote": "打开第一世未用完的半盒胭脂",
+              "offset": 749,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "梳妆镜",
+              "quote": "镜中那张脸先诧异，随后笑得柔软。",
+              "offset": 992,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：我为什么要杀你？只有你陪我说话。",
+              "offset": 791,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.1,
+          "camera": "青槐中景，床沿入画。",
+          "action": "青槐坐到床沿，说起初担心被杀。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜坐床沿｜中等音量｜对白（1/1）｜普通话】：「起先我以为你会杀了我。」\n音效：衣料",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-no-hood-049"
+          ],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容（坐床沿）：起先我以为你会杀了我。",
+              "offset": 819,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.3,
+          "camera": "眉梳和镜中脸近景。",
+          "action": "太阴继续画眉。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜继续画眉｜中等音量｜对白（1/1）｜普通话】：「我很中意你。」\n音效：眉梳轻碰",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "taiyin-eyebrow-comb-054-default",
+            "taiyin-vanity-mirror-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "眉梳轻碰"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-eyebrow-comb-054-default",
+              "usage": "visual",
+              "label": "眉梳",
+              "quote": "只有眉梳轻碰桌面的声音",
+              "offset": 910,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "梳妆镜",
+              "quote": "镜中那张脸先诧异，随后笑得柔软。",
+              "offset": 992,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙（继续画眉）：我很中意你。",
+              "offset": 845,
+              "sceneId": "54-02"
+            }
+          ]
+        }
+      ],
+      "duration": 11,
+      "id": "part6",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-revived-red-054",
+        "taiyin-rouge-box-054-default",
+        "taiyin-vanity-mirror-default",
+        "taiyin-eyebrow-comb-054-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "summary": "太阴坐妆台，青槐在纱帐另一侧。 青槐坐床沿，太阴继续画眉。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 17
+      },
+      "prompt": "←承上：太阴坐妆台，@青槐_面具易容摘兜帽在纱帐另一侧。\n场景：54-02 @北域太阴洞府石室 日 内 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：11秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–1.4秒）\n景别／机位／运动：青槐隔帐侧脸近景。\n画面与动作：隔帐的@青槐_面具易容摘兜帽发问，太阴此镜画外。\n对白／音效：@青槐_面具易容摘兜帽【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜隔帐｜中等音量｜对白（1/1）｜普通话】：「你不杀我？」\n音效：纱帐轻响\n\n镜头 02（1.4–5.6秒）\n景别／机位／运动：镜中红裙近景。\n画面与动作：太阴答话并照镜。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我为什么要杀你？只有你陪我说话。」\n音效：室内静声\n\n镜头 03（5.6–8.7秒）\n景别／机位／运动：青槐中景，床沿入画。\n画面与动作：@青槐_面具易容摘兜帽坐到床沿，说起初担心被杀。\n对白／音效：@青槐_面具易容摘兜帽【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜坐床沿｜中等音量｜对白（1/1）｜普通话】：「起先我以为你会杀了我。」\n音效：衣料\n\n镜头 04（8.7–11秒）\n景别／机位／运动：眉梳和镜中脸近景。\n画面与动作：太阴继续画眉。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜继续画眉｜中等音量｜对白（1/1）｜普通话】：「我很中意你。」\n音效：眉梳轻碰\n\n→衔接：@青槐_面具易容摘兜帽坐床沿，太阴继续画眉。",
+      "scene": "54-02 @北域太阴洞府石室 日 内 | 镜头01–04"
+    },
+    {
+      "title": "玉戒滚落",
+      "opening": "太阴画眉，青槐坐床沿。",
+      "ending": "太阴捡戒抛向青槐，并已问她要不要同行。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "跟玉戒滚动停止，停留空镜。",
+          "action": "青槐低头，玉戒掉地滚几圈停在妆台边；两人安静一会，眉梳轻碰桌面。",
+          "dialogue": "无台词\n音效：戒落、眉梳轻碰",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-green-ring-default",
+            "taiyin-eyebrow-comb-054-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "戒落、眉梳轻碰"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "翠绿指环",
+              "quote": "手里的玉戒掉在地上",
+              "offset": 880,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-eyebrow-comb-054-default",
+              "usage": "visual",
+              "label": "眉梳",
+              "quote": "只有眉梳轻碰桌面的声音",
+              "offset": 910,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 8.4,
+          "camera": "镜前近景。",
+          "action": "太阴打破安静，向画外的人劝离开。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「好了好了，该走了，你不是一直念叨着，还完恩情，后面的事就不掺和了么？」\n音效：眉梳",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "taiyin-eyebrow-comb-054-default",
+            "taiyin-vanity-mirror-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "眉梳"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-eyebrow-comb-054-default",
+              "usage": "visual",
+              "label": "眉梳",
+              "quote": "只有眉梳轻碰桌面的声音",
+              "offset": 910,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "梳妆镜",
+              "quote": "镜中那张脸先诧异，随后笑得柔软。",
+              "offset": 992,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：好了好了，该走了，你不是一直念叨着，还完恩情，后面的事就不掺和了么？",
+              "offset": 924,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "青槐近景。",
+          "action": "青槐说没有家了。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「走？去哪？我没有家了。」\n音效：静声",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-no-hood-049"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容：走？去哪？我没有家了。",
+              "offset": 970,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "镜中表情下移跟捡戒抛出。",
+          "action": "镜中太阴先诧异，继而柔和一笑；俯身捡起玉戒向后抛。",
+          "dialogue": "无台词\n音效：玉戒轻响",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "taiyin-green-ring-default",
+            "taiyin-vanity-mirror-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "玉戒轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "翠绿指环",
+              "quote": "手里的玉戒掉在地上",
+              "offset": 880,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "梳妆镜",
+              "quote": "镜中那张脸先诧异，随后笑得柔软。",
+              "offset": 992,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3.1,
+          "camera": "太阴回头近景，抛戒动作已结束。",
+          "action": "太阴提出同行。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你要不要跟我走？」\n音效：室内静声",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：那你要不要跟我走？",
+              "offset": 1029,
+              "sceneId": "54-02"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "id": "part7",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-green-ring-default",
+        "taiyin-eyebrow-comb-054-default",
+        "taiyin-revived-red-054",
+        "taiyin-vanity-mirror-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-green-ring-default",
+        "taiyin-eyebrow-comb-054-default"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "summary": "太阴画眉，青槐坐床沿。 太阴捡戒抛向青槐，并已问她要不要同行。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 20
+      },
+      "prompt": "←承上：太阴画眉，@青槐_面具易容摘兜帽坐床沿。\n场景：54-02 @北域太阴洞府石室 日 内 | 镜头01–05\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：22秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–4秒）\n景别／机位／运动：跟玉戒滚动停止，停留空镜。\n画面与动作：@青槐_面具易容摘兜帽低头，玉戒掉地滚几圈停在妆台边；两人安静一会，眉梳轻碰桌面。\n对白／音效：无台词\n音效：戒落、眉梳轻碰\n\n镜头 02（4–12.4秒）\n景别／机位／运动：镜前近景。\n画面与动作：太阴打破安静，向画外的人劝离开。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「好了好了，该走了，你不是一直念叨着，还完恩情，后面的事就不掺和了么？」\n音效：眉梳\n\n镜头 03（12.4–14.9秒）\n景别／机位／运动：青槐近景。\n画面与动作：@青槐_面具易容摘兜帽说没有家了。\n对白／音效：@青槐_面具易容摘兜帽【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「走？去哪？我没有家了。」\n音效：静声\n\n镜头 04（14.9–18.9秒）\n景别／机位／运动：镜中表情下移跟捡戒抛出。\n画面与动作：镜中太阴先诧异，继而柔和一笑；俯身捡起玉戒向后抛。\n对白／音效：无台词\n音效：玉戒轻响\n\n镜头 05（18.9–22秒）\n景别／机位／运动：太阴回头近景，抛戒动作已结束。\n画面与动作：太阴提出同行。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你要不要跟我走？」\n音效：室内静声\n\n→衔接：太阴捡戒抛向@青槐_面具易容摘兜帽，并已问她要不要同行。",
+      "scene": "54-02 @北域太阴洞府石室 日 内 | 镜头01–05"
+    },
+    {
+      "title": "客人来了",
+      "opening": "太阴问完同行，玉戒正抛向青槐。",
+      "ending": "青槐躺下休息，太阴放下眉梳说客人快到。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "手接戒、戴戒特写。",
+          "action": "青槐接住玉戒并戴回。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜接住戴回｜中等音量｜对白（1/1）｜普通话】：「好啊。」\n音效：玉戒轻响",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-no-hood-049"
+          ],
+          "soundNotes": [
+            "玉戒轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "翠绿指环",
+              "quote": "手里的玉戒掉在地上",
+              "offset": 880,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容（接住戴回）：好啊。",
+              "offset": 1050,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.4,
+          "camera": "镜前近景。",
+          "action": "太阴提醒可能会死。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「可能会死。」\n音效：静声",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "taiyin-eyebrow-comb-054-default",
+            "taiyin-vanity-mirror-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-eyebrow-comb-054-default",
+              "usage": "visual",
+              "label": "眉梳",
+              "quote": "只有眉梳轻碰桌面的声音",
+              "offset": 910,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "梳妆镜",
+              "quote": "镜中那张脸先诧异，随后笑得柔软。",
+              "offset": 992,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：可能会死。",
+              "offset": 1069,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.9,
+          "camera": "床沿中景跟躺下。",
+          "action": "青槐后仰躺下，决定先休息。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜后仰躺下｜中等音量｜对白（1/1）｜普通话】：「都一样。在那之前，先休息一会吧。」\n音效：衣料",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-no-hood-049"
+          ],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容将骸骨放上石台",
+              "offset": 430,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "翠绿指环",
+              "quote": "手里的玉戒掉在地上",
+              "offset": 880,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容（后仰躺下）：都一样。在那之前，先休息一会吧。",
+              "offset": 1086,
+              "sceneId": "54-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.7,
+          "camera": "眉梳落桌后抬至太阴。",
+          "action": "太阴放下眉梳，说快有客人。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜放下眉梳｜中等音量｜对白（1/1）｜普通话】：「正好，快有客人来了。」\n音效：眉梳落桌",
+          "sceneId": "54-02",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "taiyin-eyebrow-comb-054-default",
+            "taiyin-vanity-mirror-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "眉梳落桌"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "场景：北域太阴魔帝洞府，日，内",
+              "offset": 380,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "魂影化光，入主身躯",
+              "offset": 637,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-eyebrow-comb-054-default",
+              "usage": "visual",
+              "label": "眉梳",
+              "quote": "只有眉梳轻碰桌面的声音",
+              "offset": 910,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "梳妆镜",
+              "quote": "镜中那张脸先诧异，随后笑得柔软。",
+              "offset": 992,
+              "sceneId": "54-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙（放下眉梳）：正好，快有客人来了。",
+              "offset": 1118,
+              "sceneId": "54-02"
+            }
+          ]
+        }
+      ],
+      "duration": 9,
+      "id": "part8",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-green-ring-default",
+        "taiyin-revived-red-054",
+        "taiyin-eyebrow-comb-054-default",
+        "taiyin-vanity-mirror-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-green-ring-default"
+      ],
+      "sourceSceneIds": [
+        "54-02"
+      ],
+      "summary": "太阴问完同行，玉戒正抛向青槐。 青槐躺下休息，太阴放下眉梳说客人快到。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：太阴问完同行，玉戒正抛向@青槐_面具易容摘兜帽。\n场景：54-02 @北域太阴洞府石室 日 内 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：9秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–1秒）\n景别／机位／运动：手接戒、戴戒特写。\n画面与动作：@青槐_面具易容摘兜帽接住玉戒并戴回。\n对白／音效：@青槐_面具易容摘兜帽【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜接住戴回｜中等音量｜对白（1/1）｜普通话】：「好啊。」\n音效：玉戒轻响\n\n镜头 02（1–2.4秒）\n景别／机位／运动：镜前近景。\n画面与动作：太阴提醒可能会死。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「可能会死。」\n音效：静声\n\n镜头 03（2.4–6.3秒）\n景别／机位／运动：床沿中景跟躺下。\n画面与动作：@青槐_面具易容摘兜帽后仰躺下，决定先休息。\n对白／音效：@青槐_面具易容摘兜帽【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜后仰躺下｜中等音量｜对白（1/1）｜普通话】：「都一样。在那之前，先休息一会吧。」\n音效：衣料\n\n镜头 04（6.3–9秒）\n景别／机位／运动：眉梳落桌后抬至太阴。\n画面与动作：太阴放下眉梳，说快有客人。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜放下眉梳｜中等音量｜对白（1/1）｜普通话】：「正好，快有客人来了。」\n音效：眉梳落桌\n\n→衔接：@青槐_面具易容摘兜帽躺下休息，太阴放下眉梳说客人快到。",
+      "scene": "54-02 @北域太阴洞府石室 日 内 | 镜头01–04"
+    },
+    {
+      "title": "两次拜见",
+      "opening": "江存幽来到瀑布外，尚未到石门。",
+      "ending": "两次拜见无人回应，水滴落在江存幽耳背。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "跟随穿瀑至门前，停在行礼中景。",
+          "action": "江存幽穿过瀑布，沿窄道走至石门前，弯腰行礼。",
+          "dialogue": "无台词\n音效：瀑布、水滴、脚步",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "瀑布、水滴、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "瀑布过道",
+              "quote": "江存幽穿过瀑布，沿窄道前行",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.4,
+          "camera": "江存幽门外近中景。",
+          "action": "江存幽行礼报上姓名，首次拜见。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「南疆江存幽，拜见魔帝大人！」\n音效：瀑布声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "瀑布声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "瀑布过道",
+              "quote": "江存幽穿过瀑布，沿窄道前行",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：南疆江存幽，拜见魔帝大人！",
+              "offset": 1223,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "近景停留，再跟弯腰。",
+          "action": "无人回应；江存幽忍着不满，重新弯腰。",
+          "dialogue": "无台词\n音效：水滴",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "水滴"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "瀑布过道",
+              "quote": "江存幽穿过瀑布，沿窄道前行",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.4,
+          "camera": "同一机位，强调再次开口。",
+          "action": "江存幽第二次更响地重复同一句拜见，仍无人应答。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，高音量，中速，普通话；音色口音待试音｜再次更响｜高音量｜对白（1/1）｜普通话】：「南疆江存幽，拜见魔帝大人！」\n音效：加大音量的再次拜见、水滴",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "加大音量的再次拜见、水滴"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "瀑布过道",
+              "quote": "江存幽穿过瀑布，沿窄道前行",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：南疆江存幽，拜见魔帝大人！",
+              "offset": 1223,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.2,
+          "camera": "耳背水滴特写。",
+          "action": "水滴落在江存幽耳背。",
+          "dialogue": "无台词\n音效：水滴",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "水滴"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "瀑布过道",
+              "quote": "江存幽穿过瀑布，沿窄道前行",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "id": "part9",
+      "assetIds": [
+        "taiyin-revival-passage-054-day",
+        "jiang-cunyou-real-052"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-passage-054-day",
+        "jiang-cunyou-real-052"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "summary": "江存幽来到瀑布外，尚未到石门。 两次拜见无人回应，水滴落在江存幽耳背。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：@江存幽_本体来到瀑布外，尚未到石门。\n场景：54-03 @北域太阴洞府过道 日 内 | 镜头01–05\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：15秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–5秒）\n景别／机位／运动：跟随穿瀑至门前，停在行礼中景。\n画面与动作：@江存幽_本体穿过瀑布，沿窄道走至石门前，弯腰行礼。\n对白／音效：无台词\n音效：瀑布、水滴、脚步\n\n镜头 02（5–8.4秒）\n景别／机位／运动：江存幽门外近中景。\n画面与动作：@江存幽_本体行礼报上姓名，首次拜见。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「南疆江存幽，拜见魔帝大人！」\n音效：瀑布声\n\n镜头 03（8.4–10.4秒）\n景别／机位／运动：近景停留，再跟弯腰。\n画面与动作：无人回应；@江存幽_本体忍着不满，重新弯腰。\n对白／音效：无台词\n音效：水滴\n\n镜头 04（10.4–13.8秒）\n景别／机位／运动：同一机位，强调再次开口。\n画面与动作：@江存幽_本体第二次更响地重复同一句拜见，仍无人应答。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，高音量，中速，普通话；音色口音待试音｜再次更响｜高音量｜对白（1/1）｜普通话】：「南疆江存幽，拜见魔帝大人！」\n音效：加大音量的再次拜见、水滴\n\n镜头 05（13.8–15秒）\n景别／机位／运动：耳背水滴特写。\n画面与动作：水滴落在@江存幽_本体耳背。\n对白／音效：无台词\n音效：水滴\n\n→衔接：两次拜见无人回应，水滴落在@江存幽_本体耳背。",
+      "scene": "54-03 @北域太阴洞府过道 日 内 | 镜头01–05"
+    },
+    {
+      "title": "门里不见",
+      "opening": "室内青槐拨念珠，太阴在纱帐前；江存幽仍在门外。",
+      "ending": "青槐把话吞回去，重新躺下；江存幽仍在门外。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "念珠特写抬至青槐视线。",
+          "action": "青槐低头拨念珠，抬眼看向纱帐前的太阴。",
+          "dialogue": "无台词\n音效：念珠声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "qing-huai-prayer-beads-054-default",
+            "taiyin-revived-red-054"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "念珠声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-prayer-beads-054-default",
+              "usage": "visual",
+              "label": "青槐念珠",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.9,
+          "camera": "青槐近景，太阴在纱帐前。",
+          "action": "青槐问为何不见、不理。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不见他么？那你为什么不理他？」\n音效：室内静声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "qing-huai-prayer-beads-054-default",
+            "taiyin-revived-red-054"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-no-hood-049"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-prayer-beads-054-default",
+              "usage": "visual",
+              "label": "青槐念珠",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容：你不见他么？那你为什么不理他？",
+              "offset": 1308,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 10.3,
+          "camera": "太阴近中景，青槐在背景。",
+          "action": "太阴说让他三步一跪等，反问何必讲礼数。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「见。想见我？让他三步一跪，五步一拜，七步一叩首。他又打不过我，难不成还要我跟他讲礼数？」\n音效：室内静声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049",
+            "qing-huai-prayer-beads-054-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-prayer-beads-054-default",
+              "usage": "visual",
+              "label": "青槐念珠",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：见。想见我？让他三步一跪，五步一拜，七步一叩首。他又打不过我，难不成还要我跟他讲礼数？",
+              "offset": 1333,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.8,
+          "camera": "跟青槐躺下。",
+          "action": "青槐把话吞回去，重新躺下。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "qing-huai-prayer-beads-054-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-prayer-beads-054-default",
+              "usage": "visual",
+              "label": "青槐念珠",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part10",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "qing-huai-prayer-beads-054-default",
+        "taiyin-revived-red-054"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "qing-huai-mask-no-hood-049",
+        "qing-huai-prayer-beads-054-default",
+        "taiyin-revived-red-054"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "summary": "室内青槐拨念珠，太阴在纱帐前；江存幽仍在门外。 青槐把话吞回去，重新躺下；江存幽仍在门外。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 27
+      },
+      "prompt": "←承上：室内@青槐_面具易容摘兜帽拨念珠，太阴在纱帐前；@江存幽_本体仍在门外。\n场景：54-03 @北域太阴洞府石室 日 内 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：20秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–3秒）\n景别／机位／运动：念珠特写抬至青槐视线。\n画面与动作：@青槐_面具易容摘兜帽低头拨念珠，抬眼看向纱帐前的太阴。\n对白／音效：无台词\n音效：念珠声\n\n镜头 02（3–6.9秒）\n景别／机位／运动：青槐近景，太阴在纱帐前。\n画面与动作：@青槐_面具易容摘兜帽问为何不见、不理。\n对白／音效：@青槐_面具易容摘兜帽【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不见他么？那你为什么不理他？」\n音效：室内静声\n\n镜头 03（6.9–17.2秒）\n景别／机位／运动：太阴近中景，青槐在背景。\n画面与动作：太阴说让他三步一跪等，反问何必讲礼数。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「见。想见我？让他三步一跪，五步一拜，七步一叩首。他又打不过我，难不成还要我跟他讲礼数？」\n音效：室内静声\n\n镜头 04（17.2–20秒）\n景别／机位／运动：跟青槐躺下。\n画面与动作：@青槐_面具易容摘兜帽把话吞回去，重新躺下。\n对白／音效：无台词\n音效：衣料\n\n→衔接：@青槐_面具易容摘兜帽把话吞回去，重新躺下；@江存幽_本体仍在门外。",
+      "scene": "54-03 @北域太阴洞府石室 日 内 | 镜头01–04"
+    },
+    {
+      "title": "破门入室",
+      "opening": "江存幽还在石门外。",
+      "ending": "江存幽开门入室，见红裙女子后重新行礼。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5.3,
+          "camera": "江存幽和石门侧中景。",
+          "action": "江存幽直起腰，伸手说权当默认。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「既然大人不说话，那我就权当默认了。失礼了。」\n音效：瀑布声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "瀑布声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "瀑布过道",
+              "quote": "江存幽穿过瀑布，沿窄道前行",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：既然大人不说话，那我就权当默认了。失礼了。",
+              "offset": 1426,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "石门侧向中景，跟推门进室。",
+          "action": "江存幽发力推开石门，迈进。",
+          "dialogue": "无台词\n音效：石门摩擦",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "石门摩擦"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "瀑布过道",
+              "quote": "江存幽穿过瀑布，沿窄道前行",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "从江肩后看室内红裙，再转江行礼。",
+          "action": "江存幽看清红裙女子，面上不满暂散，重新行礼；青槐在后。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "jiang-cunyou-real-052",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 9.7,
+          "camera": "江存幽近景，后二人分层。",
+          "action": "江存幽恭贺并问身后姑娘身份。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「前辈当真是……风华绝代。恭喜前辈重临世间。后面那位姑娘……可是前辈新收的弟子？」\n音效：室内静声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "jiang-cunyou-real-052",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：前辈当真是……风华绝代。恭喜前辈重临世间。后面那位姑娘……可是前辈新收的弟子？",
+              "offset": 1487,
+              "sceneId": "54-03"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part11",
+      "assetIds": [
+        "taiyin-revival-passage-054-day",
+        "jiang-cunyou-real-052",
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-passage-054-day",
+        "jiang-cunyou-real-052"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "summary": "江存幽还在石门外。 江存幽开门入室，见红裙女子后重新行礼。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "prompt": "←承上：@江存幽_本体还在石门外。\n场景：54-03 @北域太阴洞府过道 日 内 | 镜头01–02\n54-03 @北域太阴洞府石室 日 内 | 镜头03–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：20秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–5.3秒）\n景别／机位／运动：江存幽和石门侧中景。\n画面与动作：@江存幽_本体直起腰，伸手说权当默认。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「既然大人不说话，那我就权当默认了。失礼了。」\n音效：瀑布声\n\n镜头 02（5.3–8.3秒）\n景别／机位／运动：石门侧向中景，跟推门进室。\n画面与动作：@江存幽_本体发力推开石门，迈进。\n对白／音效：无台词\n音效：石门摩擦\n\n镜头 03（8.3–10.3秒）\n景别／机位／运动：从江肩后看室内红裙，再转江行礼。\n画面与动作：@江存幽_本体看清红裙女子，面上不满暂散，重新行礼；@青槐_面具易容摘兜帽在后。\n对白／音效：无台词\n音效：脚步\n\n镜头 04（10.3–20秒）\n景别／机位／运动：江存幽近景，后二人分层。\n画面与动作：@江存幽_本体恭贺并问身后姑娘身份。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「前辈当真是……风华绝代。恭喜前辈重临世间。后面那位姑娘……可是前辈新收的弟子？」\n音效：室内静声\n\n→衔接：@江存幽_本体开门入室，见红裙女子后重新行礼。",
+      "scene": "54-03 @北域太阴洞府过道 日 内 | 镜头01–02\n54-03 @北域太阴洞府石室 日 内 | 镜头03–04"
+    },
+    {
+      "title": "仙缘所在",
+      "opening": "江存幽入室行礼，太阴与青槐在内。",
+      "ending": "太阴道出仙缘与夏叶身份，江存幽手抖。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 7.2,
+          "camera": "说话者中近景，反应者侧面。",
+          "action": "太阴魔帝_复活红裙依原话说话，其他人保持各自位置。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「她是我的妹妹。好了，收起你那虚伪的客套，有什么事情直说吧。」\n音效：室内静声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：她是我的妹妹。好了，收起你那虚伪的客套，有什么事情直说吧。",
+              "offset": 1532,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7.4,
+          "camera": "说话者中近景，反应者侧面。",
+          "action": "江存幽依原话说话，其他人保持各自位置。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「此行不为其他，正是仙缘。前辈，我知道仙缘在何处。您……不想要么？」\n音效：室内静声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：此行不为其他，正是仙缘。前辈，我知道仙缘在何处。您……不想要么？",
+              "offset": 1573,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 10.6,
+          "camera": "说话者中近景，反应者侧面。",
+          "action": "太阴魔帝_复活红裙依原话说话，其他人保持各自位置。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「想。但是巧了，我也知道。你想让我和方闲交手？仙缘是那个叫夏叶的女孩吧？或者说阆苑仙葩？」\n音效：室内静声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：想。但是巧了，我也知道。你想让我和方闲交手？仙缘是那个叫夏叶的女孩吧？或者说阆苑仙葩？",
+              "offset": 1611,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.8,
+          "camera": "手部特写。",
+          "action": "江存幽的手轻轻发抖。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "jiang-cunyou-real-052",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part12",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049",
+        "jiang-cunyou-real-052"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049",
+        "jiang-cunyou-real-052"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "summary": "江存幽入室行礼，太阴与青槐在内。 太阴道出仙缘与夏叶身份，江存幽手抖。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 32
+      },
+      "prompt": "←承上：@江存幽_本体入室行礼，太阴与@青槐_面具易容摘兜帽在内。\n场景：54-03 @北域太阴洞府石室 日 内 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：27秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–7.2秒）\n景别／机位／运动：说话者中近景，反应者侧面。\n画面与动作：@太阴魔帝_复活红裙依原话说话，其他人保持各自位置。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「她是我的妹妹。好了，收起你那虚伪的客套，有什么事情直说吧。」\n音效：室内静声\n\n镜头 02（7.2–14.6秒）\n景别／机位／运动：说话者中近景，反应者侧面。\n画面与动作：@江存幽_本体依原话说话，其他人保持各自位置。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「此行不为其他，正是仙缘。前辈，我知道仙缘在何处。您……不想要么？」\n音效：室内静声\n\n镜头 03（14.6–25.2秒）\n景别／机位／运动：说话者中近景，反应者侧面。\n画面与动作：@太阴魔帝_复活红裙依原话说话，其他人保持各自位置。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「想。但是巧了，我也知道。你想让我和方闲交手？仙缘是那个叫夏叶的女孩吧？或者说阆苑仙葩？」\n音效：室内静声\n\n镜头 04（25.2–27秒）\n景别／机位／运动：手部特写。\n画面与动作：@江存幽_本体的手轻轻发抖。\n对白／音效：无台词\n音效：衣料\n\n→衔接：太阴道出仙缘与夏叶身份，@江存幽_本体手抖。",
+      "scene": "54-03 @北域太阴洞府石室 日 内 | 镜头01–04"
+    },
+    {
+      "title": "拒绝联手",
+      "opening": "江存幽手抖，太阴逐步靠近。",
+      "ending": "江存幽联手提议被太阴打断。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 11.4,
+          "camera": "缓慢推近太阴，江存幽在前景。",
+          "action": "太阴步步走近，语气越来越轻慢，完整说出猜测。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「让我猜猜你的想法，是趁我刚复苏之际，鼓动我和方闲交手，最好两败俱伤，然后你在其中浑水摸鱼？」\n音效：脚步",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：让我猜猜你的想法，是趁我刚复苏之际，鼓动我和方闲交手，最好两败俱伤，然后你在其中浑水摸鱼？",
+              "offset": 1701,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.4,
+          "camera": "江存幽近景。",
+          "action": "江存幽辩解并提出联手。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「前辈误会了，我的意思是你我联手……」\n音效：室内静声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "jiang-cunyou-real-052",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：前辈误会了，我的意思是你我联手……",
+              "offset": 1758,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6.2,
+          "camera": "太阴近景切江反应。",
+          "action": "太阴打断他，拿狮子与幼猫作比。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜打断｜中等音量｜对白（1/1）｜普通话】：「联手？狮子间的搏斗，你觉得一只幼猫也配参与其中？」\n音效：室内静声",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙（打断）：联手？狮子间的搏斗，你觉得一只幼猫也配参与其中？",
+              "offset": 1781,
+              "sceneId": "54-03"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "id": "part13",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "jiang-cunyou-real-052",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "jiang-cunyou-real-052",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "summary": "江存幽手抖，太阴逐步靠近。 江存幽联手提议被太阴打断。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 35
+      },
+      "prompt": "←承上：@江存幽_本体手抖，太阴逐步靠近。\n场景：54-03 @北域太阴洞府石室 日 内 | 镜头01–03\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：22秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–11.4秒）\n景别／机位／运动：缓慢推近太阴，江存幽在前景。\n画面与动作：太阴步步走近，语气越来越轻慢，完整说出猜测。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「让我猜猜你的想法，是趁我刚复苏之际，鼓动我和方闲交手，最好两败俱伤，然后你在其中浑水摸鱼？」\n音效：脚步\n\n镜头 02（11.4–15.8秒）\n景别／机位／运动：江存幽近景。\n画面与动作：@江存幽_本体辩解并提出联手。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「前辈误会了，我的意思是你我联手……」\n音效：室内静声\n\n镜头 03（15.8–22秒）\n景别／机位／运动：太阴近景切江反应。\n画面与动作：太阴打断他，拿狮子与幼猫作比。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜打断｜中等音量｜对白（1/1）｜普通话】：「联手？狮子间的搏斗，你觉得一只幼猫也配参与其中？」\n音效：室内静声\n\n→衔接：@江存幽_本体联手提议被太阴打断。",
+      "scene": "54-03 @北域太阴洞府石室 日 内 | 镜头01–03"
+    },
+    {
+      "title": "退路封死",
+      "opening": "两人对峙，石门在江身后。",
+      "ending": "江存幽退路被封，太阴要求他出手。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4.5,
+          "camera": "跟江后退，手推石门近景，再切勉强笑容。",
+          "action": "江存幽退向门边伸手推门，石门已关死，空间被封；他勉强维持笑容。",
+          "dialogue": "无台词\n音效：石门不动、低鸣",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "jiang-cunyou-real-052",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "石门不动、低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.2,
+          "camera": "江存幽近景。",
+          "action": "江存幽问其何意并报南疆魔道之主。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「前辈这是何意？我是南疆魔道之主。」\n音效：室内低鸣",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "jiang-cunyou-real-052",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "室内低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：前辈这是何意？我是南疆魔道之主。",
+              "offset": 1864,
+              "sceneId": "54-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8.3,
+          "camera": "太阴近景，江在画边。",
+          "action": "太阴说不顺眼，给他出手机会。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我看你很不顺眼。哦，这么说你很厉害咯？那我给你一个机会。出手吧。」\n音效：室内低鸣",
+          "sceneId": "54-03",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "太阴石室",
+              "quote": "室内，青槐_面具易容低头拨念珠",
+              "offset": 1280,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴复活实体",
+              "quote": "江存幽走进，看清红裙女子",
+              "offset": 1458,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽",
+              "quote": "江存幽穿过瀑布",
+              "offset": 1199,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容低头拨念珠",
+              "offset": 1283,
+              "sceneId": "54-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：我看你很不顺眼。哦，这么说你很厉害咯？那我给你一个机会。出手吧。",
+              "offset": 1886,
+              "sceneId": "54-03"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "id": "part14",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "jiang-cunyou-real-052",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "jiang-cunyou-real-052",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-03"
+      ],
+      "summary": "两人对峙，石门在江身后。 江存幽退路被封，太阴要求他出手。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 37
+      },
+      "prompt": "←承上：两人对峙，石门在江身后。\n场景：54-03 @北域太阴洞府石室 日 内 | 镜头01–03\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：17秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–4.5秒）\n景别／机位／运动：跟江后退，手推石门近景，再切勉强笑容。\n画面与动作：@江存幽_本体退向门边伸手推门，石门已关死，空间被封；他勉强维持笑容。\n对白／音效：无台词\n音效：石门不动、低鸣\n\n镜头 02（4.5–8.7秒）\n景别／机位／运动：江存幽近景。\n画面与动作：@江存幽_本体问其何意并报南疆魔道之主。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「前辈这是何意？我是南疆魔道之主。」\n音效：室内低鸣\n\n镜头 03（8.7–17秒）\n景别／机位／运动：太阴近景，江在画边。\n画面与动作：太阴说不顺眼，给他出手机会。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我看你很不顺眼。哦，这么说你很厉害咯？那我给你一个机会。出手吧。」\n音效：室内低鸣\n\n→衔接：@江存幽_本体退路被封，太阴要求他出手。",
+      "scene": "54-03 @北域太阴洞府石室 日 内 | 镜头01–03"
+    },
+    {
+      "title": "不认同道",
+      "opening": "太阴和江存幽在石室相对，青槐在纱帐后。",
+      "ending": "江存幽半句时火界将两人裹住。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "轮切两人近中景。",
+          "action": "江存幽说出原话；纱帐后的人不入此镜。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「前辈，我们是一路人。」\n音效：室内低鸣",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "室内低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽本体",
+              "quote": "火界骤起，只裹住两人",
+              "offset": 2080,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：前辈，我们是一路人。",
+              "offset": 1983,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.9,
+          "camera": "轮切两人近中景。",
+          "action": "太阴魔帝_复活红裙说出原话；纱帐后的人不入此镜。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「谁跟你是一路人。快点，我赶时间。」\n音效：室内低鸣",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽本体",
+              "quote": "火界骤起，只裹住两人",
+              "offset": 2080,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：谁跟你是一路人。快点，我赶时间。",
+              "offset": 1999,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.2,
+          "camera": "轮切两人近中景。",
+          "action": "江存幽暗中蓄力，江存幽说出原话；纱帐后的人不入此镜。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜暗中蓄力｜中等音量｜对白（1/1）｜普通话】：「你一定要杀我么？」\n音效：室内低鸣",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "室内低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽本体",
+              "quote": "火界骤起，只裹住两人",
+              "offset": 2080,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽（暗中蓄力）：你一定要杀我么？",
+              "offset": 2027,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.1,
+          "camera": "轮切两人近中景。",
+          "action": "太阴魔帝_复活红裙说出原话；纱帐后的人不入此镜。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「对，一定。」\n音效：室内低鸣",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "室内低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽本体",
+              "quote": "火界骤起，只裹住两人",
+              "offset": 2080,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：对，一定。",
+              "offset": 2047,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.1,
+          "camera": "轮切两人近中景。",
+          "action": "江存幽说出原话；纱帐后的人不入此镜。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「那我……」\n音效：室内低鸣",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "室内低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽本体",
+              "quote": "火界骤起，只裹住两人",
+              "offset": 2080,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽：那我……",
+              "offset": 2064,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.2,
+          "camera": "双人中景，火界边缘明确。",
+          "action": "江存幽话说半句，火界骤起，只裹住他与太阴。",
+          "dialogue": "无台词\n音效：业火骤起",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "业火骤起"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽本体",
+              "quote": "火界骤起，只裹住两人",
+              "offset": 2080,
+              "sceneId": "54-04"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "id": "part15",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "jiang-cunyou-real-052"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "jiang-cunyou-real-052"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "summary": "太阴和江存幽在石室相对，青槐在纱帐后。 江存幽半句时火界将两人裹住。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 42
+      },
+      "prompt": "←承上：太阴和@江存幽_本体在石室相对，@青槐_面具易容摘兜帽在纱帐后。\n场景：54-04 @北域太阴洞府石室 日 内 | 镜头01–06\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：13秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：轮切两人近中景。\n画面与动作：@江存幽_本体说出原话；纱帐后的人不入此镜。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「前辈，我们是一路人。」\n音效：室内低鸣\n\n镜头 02（2.5–6.4秒）\n景别／机位／运动：轮切两人近中景。\n画面与动作：@太阴魔帝_复活红裙说出原话；纱帐后的人不入此镜。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「谁跟你是一路人。快点，我赶时间。」\n音效：室内低鸣\n\n镜头 03（6.4–8.6秒）\n景别／机位／运动：轮切两人近中景。\n画面与动作：@江存幽_本体暗中蓄力，@江存幽_本体说出原话；纱帐后的人不入此镜。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜暗中蓄力｜中等音量｜对白（1/1）｜普通话】：「你一定要杀我么？」\n音效：室内低鸣\n\n镜头 04（8.6–9.7秒）\n景别／机位／运动：轮切两人近中景。\n画面与动作：@太阴魔帝_复活红裙说出原话；纱帐后的人不入此镜。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「对，一定。」\n音效：室内低鸣\n\n镜头 05（9.7–10.8秒）\n景别／机位／运动：轮切两人近中景。\n画面与动作：@江存幽_本体说出原话；纱帐后的人不入此镜。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「那我……」\n音效：室内低鸣\n\n镜头 06（10.8–13秒）\n景别／机位／运动：双人中景，火界边缘明确。\n画面与动作：@江存幽_本体话说半句，火界骤起，只裹住他与太阴。\n对白／音效：无台词\n音效：业火骤起\n\n→衔接：@江存幽_本体半句时火界将两人裹住。",
+      "scene": "54-04 @北域太阴洞府石室 日 内 | 镜头01–06"
+    },
+    {
+      "title": "火中莲叶",
+      "opening": "火界裹住太阴与江存幽。",
+      "ending": "太阴取莲叶无伤；回身后火界平息，只剩江存幽骸骨。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "莲叶和无伤指尖特写，火光在后。",
+          "action": "太阴从业火中取一片莲叶捻在指间，手与皮肤没有灼伤。",
+          "dialogue": "无台词\n音效：烈火",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052",
+            "taiyin-lotus-leaf-054-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "烈火"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽本体",
+              "quote": "火界骤起，只裹住两人",
+              "offset": 2080,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-lotus-leaf-054-default",
+              "usage": "visual",
+              "label": "莲叶",
+              "quote": "从火里取下一片莲叶",
+              "offset": 2106,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.2,
+          "camera": "太阴近景。",
+          "action": "太阴捻叶问江是否信佛。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「五蕴聚集成身么？原来你还真信佛。」\n音效：业火",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-real-052",
+            "taiyin-lotus-leaf-054-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "业火"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽本体",
+              "quote": "火界骤起，只裹住两人",
+              "offset": 2080,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-lotus-leaf-054-default",
+              "usage": "visual",
+              "label": "莲叶",
+              "quote": "从火里取下一片莲叶",
+              "offset": 2106,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：五蕴聚集成身么？原来你还真信佛。",
+              "offset": 2132,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "江存幽近景。",
+          "action": "江存幽骇然开口。",
+          "dialogue": "江存幽【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜骇然｜中等音量｜对白（1/1）｜普通话】：「你……」\n音效：业火",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "jiang-cunyou-real-052",
+            "taiyin-revived-red-054",
+            "taiyin-lotus-leaf-054-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-real-052"
+          ],
+          "soundNotes": [
+            "业火"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "visual",
+              "label": "江存幽本体",
+              "quote": "火界骤起，只裹住两人",
+              "offset": 2080,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-lotus-leaf-054-default",
+              "usage": "visual",
+              "label": "莲叶",
+              "quote": "从火里取下一片莲叶",
+              "offset": 2106,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-real-052",
+              "usage": "speaker",
+              "label": "江存幽",
+              "quote": "江存幽（骇然）：你……",
+              "offset": 2160,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "只跟太阴转身，江在此镜画外。",
+          "action": "太阴回身，火界随之平息；杀人动作不展示。",
+          "dialogue": "无台词\n音效：火声消散",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "taiyin-lotus-leaf-054-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "火声消散"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-lotus-leaf-054-default",
+              "usage": "visual",
+              "label": "莲叶",
+              "quote": "从火里取下一片莲叶",
+              "offset": 2106,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.8,
+          "camera": "青槐掀帐前景，远处骸骨清楚。",
+          "action": "青槐掀帐探头，十丈外只见散落骸骨，没有活体。",
+          "dialogue": "无台词\n音效：纱帐声",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-revived-red-054",
+            "jiang-cunyou-remains-054-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纱帐声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-remains-054-default",
+              "usage": "visual",
+              "label": "江存幽骸骨",
+              "quote": "十丈外只剩江存幽散落骸骨",
+              "offset": 2205,
+              "sceneId": "54-04"
+            }
+          ]
+        }
+      ],
+      "duration": 12,
+      "id": "part16",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "jiang-cunyou-real-052",
+        "taiyin-lotus-leaf-054-default",
+        "qing-huai-mask-no-hood-049",
+        "jiang-cunyou-remains-054-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "jiang-cunyou-real-052",
+        "taiyin-lotus-leaf-054-default"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "summary": "火界裹住太阴与江存幽。 太阴取莲叶无伤；回身后火界平息，只剩江存幽骸骨。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 44
+      },
+      "prompt": "←承上：火界裹住太阴与@江存幽_本体。\n场景：54-04 @北域太阴洞府石室 日 内 | 镜头01–05\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：12秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–2秒）\n景别／机位／运动：莲叶和无伤指尖特写，火光在后。\n画面与动作：太阴从业火中取一片莲叶捻在指间，手与皮肤没有灼伤。\n对白／音效：无台词\n音效：烈火\n\n镜头 02（2–6.2秒）\n景别／机位／运动：太阴近景。\n画面与动作：太阴捻叶问江是否信佛。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「五蕴聚集成身么？原来你还真信佛。」\n音效：业火\n\n镜头 03（6.2–7.2秒）\n景别／机位／运动：江存幽近景。\n画面与动作：@江存幽_本体骇然开口。\n对白／音效：@江存幽_本体【成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音｜骇然｜中等音量｜对白（1/1）｜普通话】：「你……」\n音效：业火\n\n镜头 04（7.2–9.2秒）\n景别／机位／运动：只跟太阴转身，江在此镜画外。\n画面与动作：太阴回身，火界随之平息；杀人动作不展示。\n对白／音效：无台词\n音效：火声消散\n\n镜头 05（9.2–12秒）\n景别／机位／运动：青槐掀帐前景，远处骸骨清楚。\n画面与动作：@青槐_面具易容摘兜帽掀帐探头，十丈外只见散落骸骨，没有活体。\n对白／音效：无台词\n音效：纱帐声\n\n→衔接：太阴取莲叶无伤；回身后火界平息，只剩@江存幽_本体骸骨。",
+      "scene": "54-04 @北域太阴洞府石室 日 内 | 镜头01–05"
+    },
+    {
+      "title": "走啦",
+      "opening": "火界平息，只剩骸骨。",
+      "ending": "太阴与青槐离室，青槐回头一次。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "太阴中景，远处骸骨。",
+          "action": "太阴招呼青槐离开。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「走啦。」\n音效：脚步",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-grotto-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049",
+            "jiang-cunyou-remains-054-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-grotto-054-day",
+              "usage": "visual",
+              "label": "洞府",
+              "quote": "场景：太阴魔帝洞府，日，内转外",
+              "offset": 1938,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "jiang-cunyou-remains-054-default",
+              "usage": "visual",
+              "label": "江存幽骸骨",
+              "quote": "十丈外只剩江存幽散落骸骨",
+              "offset": 2205,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：走啦。",
+              "offset": 2231,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "随两人向外跟拍，回头时停留。",
+          "action": "青槐跟着太阴往外走，回头看一次；不展示未看清的杀法。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "石门过道",
+              "quote": "红裙掠过石门",
+              "offset": 2614,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.2,
+          "camera": "青槐侧脸，太阴在前。",
+          "action": "青槐问她是否真不怕死。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你真的不怕死吗？」\n音效：脚步",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-revived-red-054"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-no-hood-049"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "石门过道",
+              "quote": "红裙掠过石门",
+              "offset": 2614,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容：你真的不怕死吗？",
+              "offset": 2302,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 12.8,
+          "camera": "青槐沉思近景，嘴唇静止。",
+          "action": "青槐心声担忧太阴也会轻易死去，嘴唇不动。",
+          "dialogue": "青槐_面具易容（OS）【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜OS｜中等音量｜对白（1/1）｜普通话】：「我如今也是道法境了，可连她怎么杀死江存幽都看不清。“高手”远比我想的更厉害，她会不会也这样简单地死去？」\n音效：脚步",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "qing-huai-mask-no-hood-049",
+            "taiyin-revived-red-054"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-no-hood-049"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "石门过道",
+              "quote": "红裙掠过石门",
+              "offset": 2614,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容（OS）：我如今也是道法境了，可连她怎么杀死江存幽都看不清。“高手”远比我想的更厉害，她会不会也这样简单地死去？",
+              "offset": 2320,
+              "sceneId": "54-04"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "id": "part17",
+      "assetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049",
+        "jiang-cunyou-remains-054-default",
+        "taiyin-revival-passage-054-day"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-grotto-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049",
+        "jiang-cunyou-remains-054-default"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "summary": "火界平息，只剩骸骨。 太阴与青槐离室，青槐回头一次。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 47
+      },
+      "prompt": "←承上：火界平息，只剩骸骨。\n场景：54-04 @北域太阴洞府石室 日 内 | 镜头01\n54-04 @北域太阴洞府过道 日 内 | 镜头02–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：19秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–1秒）\n景别／机位／运动：太阴中景，远处骸骨。\n画面与动作：太阴招呼@青槐_面具易容摘兜帽离开。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「走啦。」\n音效：脚步\n\n镜头 02（1–4秒）\n景别／机位／运动：随两人向外跟拍，回头时停留。\n画面与动作：@青槐_面具易容摘兜帽跟着太阴往外走，回头看一次；不展示未看清的杀法。\n对白／音效：无台词\n音效：脚步\n\n镜头 03（4–6.2秒）\n景别／机位／运动：青槐侧脸，太阴在前。\n画面与动作：@青槐_面具易容摘兜帽问她是否真不怕死。\n对白／音效：@青槐_面具易容摘兜帽【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你真的不怕死吗？」\n音效：脚步\n\n镜头 04（6.2–19秒）\n景别／机位／运动：青槐沉思近景，嘴唇静止。\n画面与动作：@青槐_面具易容摘兜帽心声担忧太阴也会轻易死去，嘴唇不动。\n对白／音效：@青槐_面具易容摘兜帽【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「我如今也是道法境了，可连她怎么杀死江存幽都看不清。“高手”远比我想的更厉害，她会不会也这样简单地死去？」\n音效：脚步\n\n→衔接：太阴与@青槐_面具易容摘兜帽离室，@青槐_面具易容摘兜帽回头一次。",
+      "scene": "54-04 @北域太阴洞府石室 日 内 | 镜头01\n54-04 @北域太阴洞府过道 日 内 | 镜头02–04"
+    },
+    {
+      "title": "活得太久",
+      "opening": "两人沿洞府过道向外。",
+      "ending": "太阴说尽千年所思，仍与青槐同行。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 24.0,
+          "camera": "侧前双人缓跟，以红裙与青槐步伐维持连续。",
+          "action": "太阴完整说四季景象、寂寞与千年思考；两人缓行并行，无需额外具象回忆。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「与其说不怕死，倒不如说是活得太久。春观夜樱，夏望繁星，秋赏满月，冬会初雪，人间美好的景象我早在第一世便看尽了，举世无双的寂寞感也体会过了，就连各种注定没有答案的问题，我也用死后千年去思考。」\n音效：脚步与风声",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "脚步与风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "石门过道",
+              "quote": "红裙掠过石门",
+              "offset": 2614,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：与其说不怕死，倒不如说是活得太久。春观夜樱，夏望繁星，秋赏满月，冬会初雪，人间美好的景象我早在第一世便看尽了，举世无双的寂寞感也体会过了，就连各种注定没有答案的问题，我也用死后千年去思考。",
+              "offset": 2385,
+              "sceneId": "54-04"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "id": "part18",
+      "assetIds": [
+        "taiyin-revival-passage-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-passage-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "summary": "两人沿洞府过道向外。 太阴说尽千年所思，仍与青槐同行。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 48
+      },
+      "prompt": "←承上：两人沿洞府过道向外。\n场景：54-04 @北域太阴洞府过道 日 内 | 镜头01\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：24秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–24秒）\n景别／机位／运动：侧前双人缓跟，以红裙与青槐步伐维持连续。\n画面与动作：太阴完整说四季景象、寂寞与千年思考；两人缓行并行，无需额外具象回忆。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「与其说不怕死，倒不如说是活得太久。春观夜樱，夏望繁星，秋赏满月，冬会初雪，人间美好的景象我早在第一世便看尽了，举世无双的寂寞感也体会过了，就连各种注定没有答案的问题，我也用死后千年去思考。」\n音效：脚步与风声\n\n→衔接：太阴说尽千年所思，仍与@青槐_面具易容摘兜帽同行。",
+      "scene": "54-04 @北域太阴洞府过道 日 内 | 镜头01"
+    },
+    {
+      "title": "未曾去过的地方",
+      "opening": "太阴与青槐仍沿过道前行。",
+      "ending": "红裙掠过石门，青槐跟随，两人共同离开。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 12.8,
+          "camera": "交替近景与侧前跟拍。",
+          "action": "太阴魔帝_复活红裙说出原话，二人继续步行。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「令我感兴趣的不是登仙本身，而是没去过的地方，所以哪怕仙界是个众苦充满的可怖之地，我也要去看上一看。」\n音效：脚步",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "石门过道",
+              "quote": "红裙掠过石门",
+              "offset": 2614,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：令我感兴趣的不是登仙本身，而是没去过的地方，所以哪怕仙界是个众苦充满的可怖之地，我也要去看上一看。",
+              "offset": 2491,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.3,
+          "camera": "交替近景与侧前跟拍。",
+          "action": "青槐_面具易容说出原话，二人继续步行。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜叹气｜中等音量｜对白（1/1）｜普通话】：「这样啊……」\n音效：脚步",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-no-hood-049"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "石门过道",
+              "quote": "红裙掠过石门",
+              "offset": 2614,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容（叹气）：这样啊……",
+              "offset": 2552,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7.8,
+          "camera": "交替近景与侧前跟拍。",
+          "action": "太阴魔帝_复活红裙说出原话，二人继续步行。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「假如我早些遇见你，仙缘降临的时间再延后些，你也会变成这样的。」\n音效：脚步",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "石门过道",
+              "quote": "红裙掠过石门",
+              "offset": 2614,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：假如我早些遇见你，仙缘降临的时间再延后些，你也会变成这样的。",
+              "offset": 2571,
+              "sceneId": "54-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.1,
+          "camera": "门内向外固定中景，跟两人离开画面。",
+          "action": "红裙掠过石门，青槐跟在身后，两人一起离开洞府。",
+          "dialogue": "无台词\n音效：脚步渐远",
+          "sceneId": "54-04",
+          "visualAssetIds": [
+            "taiyin-revival-passage-054-day",
+            "taiyin-revived-red-054",
+            "qing-huai-mask-no-hood-049"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步渐远"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revival-passage-054-day",
+              "usage": "visual",
+              "label": "石门过道",
+              "quote": "红裙掠过石门",
+              "offset": 2614,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙却从火里取下一片莲叶",
+              "offset": 2096,
+              "sceneId": "54-04"
+            },
+            {
+              "assetId": "qing-huai-mask-no-hood-049",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容掀帐探头",
+              "offset": 2193,
+              "sceneId": "54-04"
+            }
+          ]
+        }
+      ],
+      "duration": 25,
+      "id": "part19",
+      "assetIds": [
+        "taiyin-revival-passage-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "openingAssetIds": [
+        "taiyin-revival-passage-054-day",
+        "taiyin-revived-red-054",
+        "qing-huai-mask-no-hood-049"
+      ],
+      "sourceSceneIds": [
+        "54-04"
+      ],
+      "summary": "太阴与青槐仍沿过道前行。 红裙掠过石门，青槐跟随，两人共同离开。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 51
+      },
+      "prompt": "←承上：太阴与@青槐_面具易容摘兜帽仍沿过道前行。\n场景：54-04 @北域太阴洞府过道 日 内 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：25秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–12.8秒）\n景别／机位／运动：交替近景与侧前跟拍。\n画面与动作：@太阴魔帝_复活红裙说出原话，二人继续步行。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「令我感兴趣的不是登仙本身，而是没去过的地方，所以哪怕仙界是个众苦充满的可怖之地，我也要去看上一看。」\n音效：脚步\n\n镜头 02（12.8–14.1秒）\n景别／机位／运动：交替近景与侧前跟拍。\n画面与动作：@青槐_面具易容摘兜帽说出原话，二人继续步行。\n对白／音效：@青槐_面具易容摘兜帽【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜叹气｜中等音量｜对白（1/1）｜普通话】：「这样啊……」\n音效：脚步\n\n镜头 03（14.1–21.9秒）\n景别／机位／运动：交替近景与侧前跟拍。\n画面与动作：@太阴魔帝_复活红裙说出原话，二人继续步行。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「假如我早些遇见你，仙缘降临的时间再延后些，你也会变成这样的。」\n音效：脚步\n\n镜头 04（21.9–25秒）\n景别／机位／运动：门内向外固定中景，跟两人离开画面。\n画面与动作：红裙掠过石门，@青槐_面具易容摘兜帽跟在身后，两人一起离开洞府。\n对白／音效：无台词\n音效：脚步渐远\n\n→衔接：红裙掠过石门，@青槐_面具易容摘兜帽跟随，两人共同离开。",
+      "scene": "54-04 @北域太阴洞府过道 日 内 | 镜头01–04"
+    }
+  ]
+}

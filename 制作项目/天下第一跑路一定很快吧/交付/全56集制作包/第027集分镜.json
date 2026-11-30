@@ -1,0 +1,4128 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e027",
+  "scriptDigest": "009402be572301796e030e4208715436d952cd1445f8c4dc8b6caff27bcc1408",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "dream-tuanzi-default",
+      "digest": "f5de4f7ee8e65a607fd2b490fa8071e0589b1a06cbd1eaed415ee7fa9784aeb8"
+    },
+    {
+      "assetId": "fang-fractured-sword-fragment",
+      "digest": "9d703dab964f85b8dcae811713c5128778ef18c05cb753a74c20e1c0f7fa1e27"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "heishan-ghost-qin-default",
+      "digest": "39b13e23a20c74fb9ca57e3c684d137c22468c07a6fd03be2b369161379c7e9c"
+    },
+    {
+      "assetId": "heishan-granny-staff-default",
+      "digest": "e1c12caf7be03402db259e4ad5239756c93791b5a34d57a734fd4694c15ef76d"
+    },
+    {
+      "assetId": "heishan-temple-exterior-night",
+      "digest": "71d62fdacabe5c4b2ce6be2950bd5a3ec66cb78bbc527dafb0a4ca89196f7fe0"
+    },
+    {
+      "assetId": "heishan-temple-hall-night",
+      "digest": "b10a9ea41b073262cd20b3454c5c9cb253c5525ccc2ac7814111ba9153b4c1fc"
+    },
+    {
+      "assetId": "heishan-temple-plaque-default",
+      "digest": "480ed24e18d9f2f3bdd162803b554789659379117967c5c3cc51368f2501c3b0"
+    },
+    {
+      "assetId": "heishan-tianji-book-default",
+      "digest": "e802e56595acd524e48b155b4e41aa04e35f830d41da7f20240ae9bcd383afb1"
+    },
+    {
+      "assetId": "heishan-white-ghost-default",
+      "digest": "f47a26d1262e7173e07ec56644b77a1da85848849ccb329c6915ab2284f955b2"
+    },
+    {
+      "assetId": "lanruo-bun-baskets-default",
+      "digest": "1ae0df497caa10016eb7f09607295cfca10bae2819c20cf5a9556689f5d4099e"
+    },
+    {
+      "assetId": "lanruo-captain-liu-default",
+      "digest": "2e9855ad2e9da6a5b91bfd82cbb43c833bdec90165118038333027478ac4d8d9"
+    },
+    {
+      "assetId": "lanruo-case-files-default",
+      "digest": "3e28319eac9129d64122f840b52e828c7e3bfdefedf314d46f5f2790763dd81c"
+    },
+    {
+      "assetId": "lanruo-osmanthus-cake-default",
+      "digest": "7c6675ed1a32f16881c560af232d85ac1bbae145df76a74c6ec54c3ffea9d684"
+    },
+    {
+      "assetId": "lanruo-scholar-quilt-default",
+      "digest": "b9be8e040d5ec25d4236c153bbfd78c426e01c3e1b6431444b280d64f6181840"
+    },
+    {
+      "assetId": "lanruo-scholar-room-day",
+      "digest": "ae8b84e04e815ba0d3acb3867f604aafaec533fa2ededede7210362254ac0be8"
+    },
+    {
+      "assetId": "lanruo-sunflower-seeds-default",
+      "digest": "69af4c5c3c4ddde85896d64cb9f64a11d3f1287e776c8643ed0bf32137f73191"
+    },
+    {
+      "assetId": "lanruo-yamen-day",
+      "digest": "f1d34c903fc653829002d79e24a1ddd624805e24a5bb8157fabc13ec99eb2f61"
+    },
+    {
+      "assetId": "liu-granny-default",
+      "digest": "8042f13565e7a2a931b6250620334fa1b60a5366fae08889d03466c1c608193e"
+    },
+    {
+      "assetId": "liu-granny-willow",
+      "digest": "96991d2cc81cef34605348b7915d1601c291bb45485c9529c9f0efa31507d589"
+    },
+    {
+      "assetId": "ning-book-bag-default",
+      "digest": "a873ab7e92ada81b42ef5e5f5f0c49d71f6dfe6fefaf06eddd032762c96612f7"
+    },
+    {
+      "assetId": "ning-caichen-default",
+      "digest": "e399954db1a40a48021155f4383bd47db2afe6ee761fb9378bc737c0a8c9f084"
+    },
+    {
+      "assetId": "tea-cup-default",
+      "digest": "cbc0acc14f47418cb34e4d1ffd8bff712379eb0e8f4880335d1c854cae80dd74"
+    },
+    {
+      "assetId": "tingxuelou-token-default",
+      "digest": "e21b0ea1bdd8324bb7f7b3df97cb977ee743845fcaae294ef613bfe32f0364e8"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画，夜市暖灯与山林水幕、秘室形成区分。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音；柳姥姥门外痛哼与女鬼哭声保留；两遍琴曲各保留起奏、时间省略、终止乐句。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "宁才辰与兰若书生同主体，柳姥姥与柳树同主体。",
+    "sceneAndCamera": "住处、县衙、山路与黑山寺内外清楚。",
+    "soundAndEditing": "《凤求凰》两遍均以起奏、明确省略及终止乐句表现完整演奏事件；只计保留声画，狗吠、柳叶、痛哼及哭声按原文。",
+    "continuityReview": "先落座再两遍琴曲，女鬼哭停又哭，姥姥出视线后才化树，方护二人后寺塌。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "团子",
+        "appearance": "团子，纯白无缝背景，居中完整单体，小团透明柔软影状实体，圆润可变形，边缘淡淡，具体轮廓色彩可编辑，仅单体。",
+        "voice": "偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。"
+      },
+      {
+        "name": "宁才辰",
+        "appearance": "架空古风修仙三维动画，青年成年男性书生，古风布衣；与兰若书生同一人，外貌服色可编辑。",
+        "voice": "青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。"
+      },
+      {
+        "name": "兰若县刘捕头",
+        "appearance": "架空古风三维动画，成年男性捕头，古风捕快服，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。"
+      },
+      {
+        "name": "黑山寺白衣女鬼",
+        "appearance": "架空古风修仙三维动画，白色古风衣裙的成年女性鬼影，容貌可编辑；未明确细节可编辑。",
+        "voice": "成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。"
+      },
+      {
+        "name": "柳姥姥",
+        "appearance": "架空古风修仙三维动画，年老妇人、黑发、古风衣袍、发梢削去一截；未明确细节可编辑。",
+        "voice": "老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。"
+      },
+      {
+        "name": "柳姥姥_柳树",
+        "appearance": "柳树，纯白无缝背景，居中完整单体，树干与下垂柳枝完整，仅单体。",
+        "voice": "老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "团子的线索",
+      "duration": 15,
+      "summary": "团子窝在方闲掌心，夏叶在旁蹲着看。 团子不知道黑山寺位置，方闲收好团子。",
+      "assetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "dream-tuanzi-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "27-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "叫醒书生",
+      "duration": 12,
+      "summary": "宁才辰裹被熟睡，方闲走到床边。 夏叶吃桂花糕跟方闲，宁才辰抱包子下床穿鞋。",
+      "assetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "ning-caichen-default",
+        "lanruo-scholar-quilt-default",
+        "lanruo-bun-baskets-default",
+        "xia-human-tied-hair",
+        "lanruo-osmanthus-cake-default"
+      ],
+      "sourceSceneIds": [
+        "27-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "县衙查案",
+      "duration": 22,
+      "summary": "兰若县衙，刘捕头翘腿晒太阳，椅脚有瓜子壳。 方闲逐卷翻阅失踪卷宗，宁和夏安静看着。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "fang-white",
+        "lanruo-sunflower-seeds-default",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "lanruo-case-files-default",
+        "lanruo-bun-baskets-default",
+        "lanruo-osmanthus-cake-default"
+      ],
+      "sourceSceneIds": [
+        "27-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "相邀探寺",
+      "duration": 25,
+      "summary": "方闲推开失踪卷宗，宁才辰与夏叶在桌旁。 宁才辰答应同行，方闲约定今晚出发。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "tingxuelou-token-default",
+        "ning-book-bag-default"
+      ],
+      "sourceSceneIds": [
+        "27-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "今晚出发",
+      "duration": 15,
+      "summary": "宁才辰望着听雪楼令牌，正在考虑。 宁才辰报上名字，听今晚就出发后缩脖子。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "ning-caichen-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "27-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "月夜山道",
+      "duration": 26,
+      "summary": "月光下三人走乡间山路，宁才辰紧贴方闲。 宁发现前路变成乱石斜坡，想原路回去。",
+      "assetIds": [
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "黑山寺牌匾",
+      "duration": 27,
+      "summary": "宁才辰在乱石坡停步，来路已变得阴黑。 三人走入黑山寺，宁见神像腿软，方托住他。",
+      "assetIds": [
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "ning-caichen-default",
+        "xia-human-tied-hair",
+        "heishan-temple-plaque-default",
+        "heishan-temple-hall-night"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "门外琴声第一遍",
+      "duration": 8,
+      "summary": "庙内方夏坐干草上，宁才辰缩在墙边。 门外琴曲第一遍结束，无人出去。",
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "门外琴声第二遍",
+      "duration": 10,
+      "summary": "第一遍琴曲已结束，庙内三人仍在原处。 琴曲第二遍结束，白衣女鬼按住琴弦，改为掩面哭泣。",
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "heishan-temple-exterior-night",
+        "heishan-white-ghost-default",
+        "heishan-ghost-qin-default"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "女鬼入庙",
+      "duration": 22,
+      "summary": "第二遍琴曲已终，白衣女鬼在门外掩面哭泣。 女鬼边退边喊姥姥，方闲已站起。",
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "heishan-white-ghost-default",
+        "heishan-tianji-book-default",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "柳枝与老妪",
+      "duration": 29,
+      "summary": "方闲站在庙中，女鬼边退边喊姥姥。 柳姥姥敲女鬼腿弯，女鬼跪下，方闲仍站在原处。",
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "fang-white",
+        "fang-fractured-sword-fragment",
+        "liu-granny-default",
+        "heishan-white-ghost-default",
+        "heishan-granny-staff-default"
+      ],
+      "sourceSceneIds": [
+        "27-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "假意退让",
+      "duration": 27,
+      "summary": "白衣女鬼跪在堂中，柳姥姥与方闲对峙。 方闲识破拖时间，留在原处等。",
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "liu-granny-default",
+        "fang-white",
+        "fang-fractured-sword-fragment"
+      ],
+      "sourceSceneIds": [
+        "27-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "护住同伴",
+      "duration": 13,
+      "summary": "方闲在庙中坐下，柳姥姥拉起女鬼退向门口。 柳姥姥山脚化柳树，方闲护住夏叶与宁，黑山寺开始崩塌。",
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "liu-granny-default",
+        "heishan-white-ghost-default",
+        "liu-granny-willow",
+        "xia-human-tied-hair",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "27-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "团子的线索",
+      "opening": "团子窝在方闲掌心，夏叶在旁蹲着看。",
+      "ending": "团子不知道黑山寺位置，方闲收好团子。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "掌心特写转方夏中景",
+          "action": "团子随方闲手指压得瘪下又鼓起；夏叶的眼睛跟着转。方张开双臂比画。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「姥姥……是这里最大的妖怪么？」",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶蹲在旁边",
+              "offset": 93,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（张开双臂比画）：姥姥……是这里最大的妖怪么？",
+              "offset": 109,
+              "sceneId": "27-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "方闲与掌心特写",
+          "action": "团子跳了跳；方把它托近再问。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那……你能带我去找她么？」",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（把它托近）：那……你能带我去找她么？",
+              "offset": 150,
+              "sceneId": "27-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "团子特写",
+          "action": "团子不动，方戳它缩，怯怯挤出三个字。",
+          "dialogue": "团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜怯怯｜中等音量｜对白（1/1）｜普通话】：「黑山寺。」",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "dream-tuanzi-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "speaker",
+              "label": "团子",
+              "quote": "团子（怯怯）：黑山寺。",
+              "offset": 211,
+              "sceneId": "27-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "方闲近景",
+          "action": "方闲停手。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯？」",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（停手）：嗯？",
+              "offset": 224,
+              "sceneId": "27-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "团子近景",
+          "action": "团子回答自己不知道寺在哪。",
+          "dialogue": "团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我也不知道黑山寺在哪。」",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "dream-tuanzi-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "speaker",
+              "label": "团子",
+              "quote": "团子：我也不知道黑山寺在哪。",
+              "offset": 240,
+              "sceneId": "27-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "方闲中景",
+          "action": "再戳问不出，方收起团子，拿茶杯站了一会儿。",
+          "dialogue": "无台词",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "dream-tuanzi-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "拿着茶杯，在屋里站了一会儿",
+              "offset": 278,
+              "sceneId": "27-01"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "assetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "dream-tuanzi-default",
+        "tea-cup-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "dream-tuanzi-default"
+      ],
+      "sourceSceneIds": [
+        "27-01"
+      ],
+      "summary": "团子窝在方闲掌心，夏叶在旁蹲着看。 团子不知道黑山寺位置，方闲收好团子。",
+      "combat": false,
+      "scene": "27-01 @兰若书生卧房-日 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：@团子窝在@方闲_白袍造型掌心，@夏叶_扎发造型在旁蹲着看。\n场景：27-01 @兰若书生卧房-日 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：15秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：掌心特写转方夏中景\n画面与动作：@团子随@方闲_白袍造型手指压得瘪下又鼓起；@夏叶_扎发造型的眼睛跟着转。方张开双臂比画。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「姥姥……是这里最大的妖怪么？」\n\n镜头 02（4–7秒）\n景别／机位／运动：方闲与掌心特写\n画面与动作：@团子跳了跳；方把它托近再问。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那……你能带我去找她么？」\n\n镜头 03（7–9秒）\n景别／机位／运动：团子特写\n画面与动作：@团子不动，方戳它缩，怯怯挤出三个字。\n对白／音效：@团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜怯怯｜中等音量｜对白（1/1）｜普通话】：「黑山寺。」\n\n镜头 04（9–10秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型停手。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯？」\n\n镜头 05（10–13秒）\n景别／机位／运动：团子近景\n画面与动作：@团子回答自己不知道寺在哪。\n对白／音效：@团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我也不知道黑山寺在哪。」\n\n镜头 06（13–15秒）\n景别／机位／运动：方闲中景\n画面与动作：再戳问不出，方收起@团子，拿@茶杯站了一会儿。\n对白／音效：无台词\n\n→衔接：@团子不知道黑山寺位置，@方闲_白袍造型收好@团子。"
+    },
+    {
+      "id": "part2",
+      "title": "叫醒书生",
+      "opening": "宁才辰裹被熟睡，方闲走到床边。",
+      "ending": "夏叶吃桂花糕跟方闲，宁才辰抱包子下床穿鞋。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "床边中景",
+          "action": "方拍宁才辰脑袋连敲几下，宁捂头坐起，眼仍睁不开；方递两个包子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你有没有听说过黑山寺？」",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "ning-caichen-default",
+            "lanruo-scholar-quilt-default",
+            "lanruo-bun-baskets-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰还裹着被子熟睡",
+              "offset": 319,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "lanruo-scholar-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "宁才辰还裹着被子熟睡",
+              "offset": 319,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "lanruo-bun-baskets-default",
+              "usage": "visual",
+              "label": "包子",
+              "quote": "方闲_白袍造型（递去两个包子）",
+              "offset": 372,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（递去两个包子）：你有没有听说过黑山寺？",
+              "offset": 372,
+              "sceneId": "27-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "宁才辰近景",
+          "action": "宁茫然重复。",
+          "dialogue": "宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「黑山寺？」",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "ning-caichen-default",
+            "lanruo-bun-baskets-default"
+          ],
+          "speakerAssetIds": [
+            "ning-caichen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰还裹着被子熟睡",
+              "offset": 319,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "lanruo-bun-baskets-default",
+              "usage": "visual",
+              "label": "包子",
+              "quote": "方闲_白袍造型（递去两个包子）",
+              "offset": 372,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "speaker",
+              "label": "宁才辰",
+              "quote": "方闲_白袍造型（递去两个包子）：你有没有听说过黑山寺？",
+              "offset": 372,
+              "sceneId": "27-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "方宁双人中景",
+          "action": "方拍他后背，说好好吃饭。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「算了，瞧你这样也不知道。好好吃饭。」",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰还裹着被子熟睡",
+              "offset": 319,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（拍他后背）：算了，瞧你这样也不知道。好好吃饭。",
+              "offset": 415,
+              "sceneId": "27-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "卧房中景，跟随起步",
+          "action": "夏叶分到几块桂花糕边吃边跟方；宁抱包子下床穿鞋。",
+          "dialogue": "无台词",
+          "sceneId": "27-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default",
+            "lanruo-bun-baskets-default",
+            "lanruo-osmanthus-cake-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "宁才辰住处",
+              "quote": "场景：宁才辰住处／日／内",
+              "offset": 22,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "团子窝在方闲_白袍造型掌心",
+              "offset": 59,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶蹲在旁边",
+              "offset": 93,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰还裹着被子熟睡",
+              "offset": 319,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "lanruo-bun-baskets-default",
+              "usage": "visual",
+              "label": "包子",
+              "quote": "方闲_白袍造型（递去两个包子）",
+              "offset": 372,
+              "sceneId": "27-01"
+            },
+            {
+              "assetId": "lanruo-osmanthus-cake-default",
+              "usage": "visual",
+              "label": "桂花糕",
+              "quote": "夏叶手里也分到几块桂花糕",
+              "offset": 449,
+              "sceneId": "27-01"
+            }
+          ]
+        }
+      ],
+      "duration": 12,
+      "assetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "ning-caichen-default",
+        "lanruo-scholar-quilt-default",
+        "lanruo-bun-baskets-default",
+        "xia-human-tied-hair",
+        "lanruo-osmanthus-cake-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "ning-caichen-default",
+        "lanruo-scholar-quilt-default",
+        "lanruo-bun-baskets-default"
+      ],
+      "sourceSceneIds": [
+        "27-01"
+      ],
+      "summary": "宁才辰裹被熟睡，方闲走到床边。 夏叶吃桂花糕跟方闲，宁才辰抱包子下床穿鞋。",
+      "combat": false,
+      "scene": "27-01 @兰若书生卧房-日 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 8
+      },
+      "prompt": "←承上：@宁才辰裹被熟睡，@方闲_白袍造型走到床边。\n场景：27-01 @兰若书生卧房-日 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：12秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：床边中景\n画面与动作：方拍@宁才辰脑袋连敲几下，宁捂头坐起，眼仍睁不开；方递两个包子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你有没有听说过黑山寺？」\n\n镜头 02（4–5秒）\n景别／机位／运动：宁才辰近景\n画面与动作：宁茫然重复。\n对白／音效：@宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「黑山寺？」\n\n镜头 03（5–9秒）\n景别／机位／运动：方宁双人中景\n画面与动作：方拍他后背，说好好吃饭。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「算了，瞧你这样也不知道。好好吃饭。」\n\n镜头 04（9–12秒）\n景别／机位／运动：卧房中景，跟随起步\n画面与动作：@夏叶_扎发造型分到几块@桂花糕边吃边跟方；宁抱包子下床穿鞋。\n对白／音效：无台词\n\n→衔接：@夏叶_扎发造型吃@桂花糕跟@方闲_白袍造型，@宁才辰抱包子下床穿鞋。"
+    },
+    {
+      "id": "part3",
+      "title": "县衙查案",
+      "opening": "兰若县衙，刘捕头翘腿晒太阳，椅脚有瓜子壳。",
+      "ending": "方闲逐卷翻阅失踪卷宗，宁和夏安静看着。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "捕头中景",
+          "action": "刘看见方闲，抓扶手迅速起身，椅子后拖作响。",
+          "dialogue": "无台词",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "fang-white",
+            "lanruo-sunflower-seeds-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "椅子拖响"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头正翘腿晒太阳",
+              "offset": 538,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-sunflower-seeds-default",
+              "usage": "visual",
+              "label": "瓜子",
+              "quote": "瓜子壳落在椅脚边",
+              "offset": 548,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "刘近景",
+          "action": "刘问方来意。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，您怎么来了？」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头正翘腿晒太阳",
+              "offset": 538,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：仙师，您怎么来了？",
+              "offset": 592,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "方闲中景",
+          "action": "方闲问寺名。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你有没有听说过黑山寺？」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你有没有听说过黑山寺？",
+              "offset": 607,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "刘近景",
+          "action": "刘皱眉想很久仍摇头，方闲收起随意神色。",
+          "dialogue": "无台词",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头正翘腿晒太阳",
+              "offset": 538,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4.5,
+          "camera": "方闲近景",
+          "action": "方闲问失踪案。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那兰若县有没有至今未破获的失踪案？」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那兰若县有没有至今未破获的失踪案？",
+              "offset": 665,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3,
+          "camera": "刘中景，转身",
+          "action": "刘说去找卷宗。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「这倒是有。我去给您找卷宗。」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头正翘腿晒太阳",
+              "offset": 538,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头（立即转身）：这倒是有。我去给您找卷宗。",
+              "offset": 692,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 5.5,
+          "camera": "桌面俯拍转三人中景",
+          "action": "几叠旧卷摆满桌，方闲逐卷翻阅：失踪者信息和追查修士名、求助门派无功均有记载，去向仍空白；宁包子咽不下，夏停下吃糕。",
+          "dialogue": "无台词",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default",
+            "lanruo-case-files-default",
+            "lanruo-bun-baskets-default",
+            "lanruo-osmanthus-cake-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶安静等着",
+              "offset": 907,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰立在桌旁",
+              "offset": 873,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-case-files-default",
+              "usage": "visual",
+              "label": "卷宗",
+              "quote": "几叠旧卷摆满桌面",
+              "offset": 718,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-bun-baskets-default",
+              "usage": "visual",
+              "label": "包子",
+              "quote": "包子终于咽不下去了",
+              "offset": 897,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "lanruo-osmanthus-cake-default",
+              "usage": "visual",
+              "label": "桂花糕",
+              "quote": "手里的糕也没再往嘴边送",
+              "offset": 914,
+              "sceneId": "27-02"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "fang-white",
+        "lanruo-sunflower-seeds-default",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "lanruo-case-files-default",
+        "lanruo-bun-baskets-default",
+        "lanruo-osmanthus-cake-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "fang-white",
+        "lanruo-sunflower-seeds-default"
+      ],
+      "sourceSceneIds": [
+        "27-02"
+      ],
+      "summary": "兰若县衙，刘捕头翘腿晒太阳，椅脚有瓜子壳。 方闲逐卷翻阅失踪卷宗，宁和夏安静看着。",
+      "combat": false,
+      "scene": "27-02 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "prompt": "←承上：兰若县衙，@兰若县刘捕头翘腿晒太阳，椅脚有瓜子壳。\n场景：27-02 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：捕头中景\n画面与动作：刘看见@方闲_白袍造型，抓扶手迅速起身，椅子后拖作响。\n对白／音效：无台词\n音效：椅子拖响\n\n镜头 02（2–4秒）\n景别／机位／运动：刘近景\n画面与动作：刘问方来意。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，您怎么来了？」\n\n镜头 03（4–7秒）\n景别／机位／运动：方闲中景\n画面与动作：@方闲_白袍造型问寺名。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你有没有听说过黑山寺？」\n\n镜头 04（7–9秒）\n景别／机位／运动：刘近景\n画面与动作：刘皱眉想很久仍摇头，@方闲_白袍造型收起随意神色。\n对白／音效：无台词\n\n镜头 05（9–13.5秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型问失踪案。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那兰若县有没有至今未破获的失踪案？」\n\n镜头 06（13.5–16.5秒）\n景别／机位／运动：刘中景，转身\n画面与动作：刘说去找卷宗。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「这倒是有。我去给您找卷宗。」\n\n镜头 07（16.5–22秒）\n景别／机位／运动：桌面俯拍转三人中景\n画面与动作：几叠旧卷摆满桌，@方闲_白袍造型逐卷翻阅：失踪者信息和追查修士名、求助门派无功均有记载，去向仍空白；宁包子咽不下，夏停下吃糕。\n对白／音效：无台词\n\n→衔接：@方闲_白袍造型逐卷翻阅失踪卷宗，宁和夏安静看着。"
+    },
+    {
+      "id": "part4",
+      "title": "相邀探寺",
+      "opening": "方闲推开失踪卷宗，宁才辰与夏叶在桌旁。",
+      "ending": "宁才辰答应同行，方闲约定今晚出发。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.5,
+          "camera": "桌边方闲近景",
+          "action": "方闲温声发问，夏叶在旁静等。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「今晚，愿不愿意陪我去个地方？」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶安静等着",
+              "offset": 907,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（推开卷宗，温声）：今晚，愿不愿意陪我去个地方？",
+              "offset": 928,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6,
+          "camera": "堂门方向中景",
+          "action": "宁扭头欲走，方抬手按肩留住他。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「诶诶诶！留步！别急着跑啊，保证安全，说不准还有艳遇呢？」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰立在桌旁",
+              "offset": 873,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：诶诶诶！留步！别急着跑啊，保证安全，说不准还有艳遇呢？",
+              "offset": 997,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "宁才辰近景",
+          "action": "宁梗着脖子。",
+          "dialogue": "宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我对小倩一心一意！」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "ning-caichen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰立在桌旁",
+              "offset": 873,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "speaker",
+              "label": "宁才辰",
+              "quote": "宁才辰（梗着脖子）：我对小倩一心一意！",
+              "offset": 1034,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 10,
+          "camera": "方闲近中景",
+          "action": "方在宁眼前比画，劝说破案与小倩。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这案子倘若解决了，大功一件，不说平步青云，也能少走弯路啊。你也不想小倩在老家苦等吧？」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰立在桌旁",
+              "offset": 873,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（手在他眼前比画）：这案子倘若解决了，大功一件，不说平步青云，也能少走弯路啊。你也不想小倩在老家苦等吧？",
+              "offset": 1055,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "令牌及手部特写",
+          "action": "方出示听雪楼令牌，宁抓紧书袋的手松了一点。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「看，听雪楼的牌子。」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "ning-caichen-default",
+            "tingxuelou-token-default",
+            "ning-book-bag-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰立在桌旁",
+              "offset": 873,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "他掏出听雪楼令牌",
+              "offset": 1117,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-book-bag-default",
+              "usage": "visual",
+              "label": "书袋",
+              "quote": "抓紧书袋的手慢慢松了一点",
+              "offset": 1142,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：看，听雪楼的牌子。",
+              "offset": 1157,
+              "sceneId": "27-02"
+            }
+          ]
+        }
+      ],
+      "duration": 25,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "tingxuelou-token-default",
+        "ning-book-bag-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "27-02"
+      ],
+      "summary": "方闲推开失踪卷宗，宁才辰与夏叶在桌旁。 宁才辰答应同行，方闲约定今晚出发。",
+      "combat": false,
+      "scene": "27-02 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "prompt": "←承上：@方闲_白袍造型推开失踪卷宗，@宁才辰与@夏叶_扎发造型在桌旁。\n场景：27-02 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：25秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3.5秒）\n景别／机位／运动：桌边方闲近景\n画面与动作：@方闲_白袍造型温声发问，@夏叶_扎发造型在旁静等。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「今晚，愿不愿意陪我去个地方？」\n\n镜头 02（3.5–9.5秒）\n景别／机位／运动：堂门方向中景\n画面与动作：宁扭头欲走，方抬手按肩留住他。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「诶诶诶！留步！别急着跑啊，保证安全，说不准还有艳遇呢？」\n\n镜头 03（9.5–12秒）\n景别／机位／运动：宁才辰近景\n画面与动作：宁梗着脖子。\n对白／音效：@宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我对小倩一心一意！」\n\n镜头 04（12–22秒）\n景别／机位／运动：方闲近中景\n画面与动作：方在宁眼前比画，劝说破案与小倩。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这案子倘若解决了，大功一件，不说平步青云，也能少走弯路啊。你也不想小倩在老家苦等吧？」\n\n镜头 05（22–25秒）\n景别／机位／运动：令牌及手部特写\n画面与动作：方出示@听雪楼令牌，宁抓紧书袋的手松了一点。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「看，听雪楼的牌子。」\n\n→衔接：@宁才辰答应同行，@方闲_白袍造型约定今晚出发。"
+    },
+    {
+      "id": "part5",
+      "title": "今晚出发",
+      "opening": "宁才辰望着听雪楼令牌，正在考虑。",
+      "ending": "宁才辰报上名字，听今晚就出发后缩脖子。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "宁才辰近景",
+          "action": "宁低头想了一会儿，抬脸答应。",
+          "dialogue": "宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「行！」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "ning-caichen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰立在桌旁",
+              "offset": 873,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "speaker",
+              "label": "宁才辰",
+              "quote": "宁才辰：行！",
+              "offset": 1197,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6,
+          "camera": "方闲近景",
+          "action": "方笑着夸他并问名字。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「爽快！一看兄台就是成大事的人。对了，你叫什么来着？」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（笑）：爽快！一看兄台就是成大事的人。对了，你叫什么来着？",
+              "offset": 1205,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "宁才辰近景",
+          "action": "宁慢吞吞报名字。",
+          "dialogue": "宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我叫宁才辰。」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "ning-caichen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰立在桌旁",
+              "offset": 873,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "speaker",
+              "label": "宁才辰",
+              "quote": "宁才辰（慢吞吞）：我叫宁才辰。",
+              "offset": 1243,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "方闲中景",
+          "action": "方说今晚出发。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好，才辰兄，事不宜迟，咱们今晚就上路！」",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型坐下翻阅",
+              "offset": 727,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：好，才辰兄，事不宜迟，咱们今晚就上路！",
+              "offset": 1260,
+              "sceneId": "27-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "宁才辰近景",
+          "action": "宁缩脖子，刚提起的精神又瘪下。",
+          "dialogue": "无台词",
+          "sceneId": "27-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙／日／内",
+              "offset": 501,
+              "sceneId": "27-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰立在桌旁",
+              "offset": 873,
+              "sceneId": "27-02"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "ning-caichen-default",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "27-02"
+      ],
+      "summary": "宁才辰望着听雪楼令牌，正在考虑。 宁才辰报上名字，听今晚就出发后缩脖子。",
+      "combat": false,
+      "scene": "27-02 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "prompt": "←承上：@宁才辰望着听雪楼令牌，正在考虑。\n场景：27-02 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：15秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：宁才辰近景\n画面与动作：宁低头想了一会儿，抬脸答应。\n对白／音效：@宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「行！」\n\n镜头 02（2–8秒）\n景别／机位／运动：方闲近景\n画面与动作：方笑着夸他并问名字。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「爽快！一看兄台就是成大事的人。对了，你叫什么来着？」\n\n镜头 03（8–10秒）\n景别／机位／运动：宁才辰近景\n画面与动作：宁慢吞吞报名字。\n对白／音效：@宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我叫宁才辰。」\n\n镜头 04（10–14秒）\n景别／机位／运动：方闲中景\n画面与动作：方说今晚出发。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好，才辰兄，事不宜迟，咱们今晚就上路！」\n\n镜头 05（14–15秒）\n景别／机位／运动：宁才辰近景\n画面与动作：宁缩脖子，刚提起的精神又瘪下。\n对白／音效：无台词\n\n→衔接：@宁才辰报上名字，听今晚就出发后缩脖子。"
+    },
+    {
+      "id": "part6",
+      "title": "月夜山道",
+      "opening": "月光下三人走乡间山路，宁才辰紧贴方闲。",
+      "ending": "宁发现前路变成乱石斜坡，想原路回去。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 10,
+          "camera": "山路中远景，跟随三人",
+          "action": "起初远处狗吠，后来只剩柳叶声；宁抱臂紧贴方走，方劝他想小倩。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「放轻松，想想小倩。事成之后，无论以后是否考中，你都有钱娶她了，两个人安安稳稳过日子，多好。」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "远处狗吠渐止、柳叶声"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：放轻松，想想小倩。事成之后，无论以后是否考中，你都有钱娶她了，两个人安安稳稳过日子，多好。",
+              "offset": 1419,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "宁才辰近景",
+          "action": "宁点头。",
+          "dialogue": "宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「对。」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "ning-caichen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "speaker",
+              "label": "宁才辰",
+              "quote": "宁才辰：对。",
+              "offset": 1474,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8,
+          "camera": "方闲侧向中景",
+          "action": "方讲婚后平稳日子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「成了亲，要两个孩子，读读书，耕耕地，运气好再考中功名，一辈子就圆满了。」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：成了亲，要两个孩子，读读书，耕耕地，运气好再考中功名，一辈子就圆满了。",
+              "offset": 1482,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "宁近景",
+          "action": "宁不住点头。",
+          "dialogue": "宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「对对对。」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "ning-caichen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "speaker",
+              "label": "宁才辰",
+              "quote": "宁才辰：对对对。",
+              "offset": 1527,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6,
+          "camera": "山路中景",
+          "action": "夏叶看方又看宁抿嘴；宁停步，两旁柳林变密，前方为乱石坡。",
+          "dialogue": "宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，这路……我怎么没走过啊？要不咱们原路返回？」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "ning-caichen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "speaker",
+              "label": "宁才辰",
+              "quote": "宁才辰：仙师，这路……我怎么没走过啊？要不咱们原路返回？",
+              "offset": 1594,
+              "sceneId": "27-03"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "assetIds": [
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "summary": "月光下三人走乡间山路，宁才辰紧贴方闲。 宁发现前路变成乱石斜坡，想原路回去。",
+      "combat": false,
+      "scene": "27-03 @黑山寺山道与寺外 夜 外",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 26
+      },
+      "prompt": "←承上：月光下三人走乡间山路，@宁才辰紧贴@方闲_白袍造型。\n场景：27-03 @黑山寺山道与寺外 夜 外\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：26秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–10秒）\n景别／机位／运动：山路中远景，跟随三人\n画面与动作：起初远处狗吠，后来只剩柳叶声；宁抱臂紧贴方走，方劝他想小倩。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「放轻松，想想小倩。事成之后，无论以后是否考中，你都有钱娶她了，两个人安安稳稳过日子，多好。」\n音效：远处狗吠渐止、柳叶声\n\n镜头 02（10–11秒）\n景别／机位／运动：宁才辰近景\n画面与动作：宁点头。\n对白／音效：@宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「对。」\n\n镜头 03（11–19秒）\n景别／机位／运动：方闲侧向中景\n画面与动作：方讲婚后平稳日子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「成了亲，要两个孩子，读读书，耕耕地，运气好再考中功名，一辈子就圆满了。」\n\n镜头 04（19–20秒）\n景别／机位／运动：宁近景\n画面与动作：宁不住点头。\n对白／音效：@宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「对对对。」\n\n镜头 05（20–26秒）\n景别／机位／运动：山路中景\n画面与动作：@夏叶_扎发造型看方又看宁抿嘴；宁停步，两旁柳林变密，前方为乱石坡。\n对白／音效：@宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，这路……我怎么没走过啊？要不咱们原路返回？」\n\n→衔接：宁发现前路变成乱石斜坡，想原路回去。"
+    },
+    {
+      "id": "part7",
+      "title": "黑山寺牌匾",
+      "opening": "宁才辰在乱石坡停步，来路已变得阴黑。",
+      "ending": "三人走入黑山寺，宁见神像腿软，方托住他。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "方宁中景",
+          "action": "方闲平静说回不去；宁回望来路后硬着头皮上山。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「回不去了。上山，有我在，没事的。」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "fang-white",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（平淡）：回不去了。上山，有我在，没事的。",
+              "offset": 1624,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "肩后近景",
+          "action": "柳条扫宁后颈，他跳向方被挡；方折断柳枝丢开。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「柳树罢了。」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "fang-white",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（折断柳枝，丢开）：柳树罢了。",
+              "offset": 1722,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "夏叶近景",
+          "action": "夏在另一侧轻唤，方看她微笑，伸手相牵，她立即握紧。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜轻唤｜中等音量｜对白（1/1）｜四川话】：「掌柜的……」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（站在另一边，轻唤）：掌柜的……",
+              "offset": 1746,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "破庙远景接牌匾特写",
+          "action": "三人近山顶，破庙藏荒草后；方捡石抛牌匾，蛛网落下，露出“黑山寺”。",
+          "dialogue": "无台词",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default",
+            "heishan-temple-plaque-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-temple-plaque-default",
+              "usage": "visual",
+              "label": "牌匾",
+              "quote": "露出“黑山寺”三个字",
+              "offset": 1845,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6,
+          "camera": "庙门中景，随进门",
+          "action": "方拽宁入门，像安慰兄长般说话。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哥哥，天黑看不清路，不妨在这休息一晚，天亮了再走。」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "heishan-temple-hall-night",
+            "fang-white",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（拽住书生，带进门）：哥哥，天黑看不清路，不妨在这休息一晚，天亮了再走。",
+              "offset": 1858,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4,
+          "camera": "庙内壁画移至神坛",
+          "action": "壁画美艳而背景阴森，神坛供十殿阎君；宁触壁后转看神像腿软，方托住后背。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哥哥。白天累着了吧？快快歇息。」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（托住他后背）：哥哥。白天累着了吧？快快歇息。",
+              "offset": 1954,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3,
+          "camera": "庙内全景",
+          "action": "方将宁安置墙边，牵夏叶坐另一侧洁净干草；他垂眼未点破。",
+          "dialogue": "无台词",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "assetIds": [
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "ning-caichen-default",
+        "xia-human-tied-hair",
+        "heishan-temple-plaque-default",
+        "heishan-temple-hall-night"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "summary": "宁才辰在乱石坡停步，来路已变得阴黑。 三人走入黑山寺，宁见神像腿软，方托住他。",
+      "combat": false,
+      "scene": "场景：27-03 @黑山寺山道与寺外 夜 外 | 镜头1-5\n场景：27-03 @黑山寺正堂 夜 内 | 镜头6-7",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 31
+      },
+      "prompt": "←承上：@宁才辰在乱石坡停步，来路已变得阴黑。\n场景：场景：27-03 @黑山寺山道与寺外 夜 外 | 镜头1-5\n场景：27-03 @黑山寺正堂 夜 内 | 镜头6-7\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：27秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：方宁中景\n画面与动作：@方闲_白袍造型平静说回不去；宁回望来路后硬着头皮上山。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「回不去了。上山，有我在，没事的。」\n\n镜头 02（4–8秒）\n景别／机位／运动：肩后近景\n画面与动作：柳条扫宁后颈，他跳向方被挡；方折断柳枝丢开。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「柳树罢了。」\n\n镜头 03（8–10秒）\n景别／机位／运动：夏叶近景\n画面与动作：夏在另一侧轻唤，方看她微笑，伸手相牵，她立即握紧。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜轻唤｜中等音量｜对白（1/1）｜四川话】：「掌柜的……」\n\n镜头 04（10–14秒）\n景别／机位／运动：破庙远景接牌匾特写\n画面与动作：三人近山顶，破庙藏荒草后；方捡石抛牌匾，蛛网落下，露出“黑山寺”。\n对白／音效：无台词\n\n镜头 05（14–20秒）\n景别／机位／运动：庙门中景，随进门\n画面与动作：方拽宁入门，像安慰兄长般说话。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哥哥，天黑看不清路，不妨在这休息一晚，天亮了再走。」\n\n镜头 06（20–24秒）\n景别／机位／运动：庙内壁画移至神坛\n画面与动作：壁画美艳而背景阴森，神坛供十殿阎君；宁触壁后转看神像腿软，方托住后背。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哥哥。白天累着了吧？快快歇息。」\n\n镜头 07（24–27秒）\n景别／机位／运动：庙内全景\n画面与动作：方将宁安置墙边，牵@夏叶_扎发造型坐另一侧洁净干草；他垂眼未点破。\n对白／音效：无台词\n\n→衔接：三人走入黑山寺，宁见神像腿软，方托住他。"
+    },
+    {
+      "id": "part8",
+      "title": "门外琴声第一遍",
+      "opening": "庙内方夏坐干草上，宁才辰缩在墙边。",
+      "ending": "门外琴曲第一遍结束，无人出去。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "庙内固定中景",
+          "action": "门外《凤求凰》第一遍起奏，方夏坐着，宁缩在墙角。",
+          "dialogue": "无台词",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "第一遍起奏的琴音片段"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "庙门与庙内叠化",
+          "action": "以叠化明确省略第一遍演奏中段所经历的时间，庙内无人出门；下一镜是第一遍终止乐句，曲终后才开始第二遍。",
+          "dialogue": "无台词",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "时间经过，省略琴曲中段"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "庙内固定中景",
+          "action": "切到第一遍的终止乐句，曲终无人出去。",
+          "dialogue": "无台词",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "第一遍终止乐句"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            }
+          ]
+        }
+      ],
+      "duration": 8,
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-hall-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "summary": "庙内方夏坐干草上，宁才辰缩在墙边。 门外琴曲第一遍结束，无人出去。",
+      "combat": false,
+      "scene": "27-03 @黑山寺正堂 夜 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 31
+      },
+      "prompt": "←承上：庙内方夏坐干草上，@宁才辰缩在墙边。\n场景：27-03 @黑山寺正堂 夜 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：8秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：庙内固定中景\n画面与动作：门外《凤求凰》第一遍起奏，方夏坐着，宁缩在墙角。\n对白／音效：无台词\n音效：第一遍起奏的琴音片段\n\n镜头 02（3–5秒）\n景别／机位／运动：庙门与庙内叠化\n画面与动作：以叠化明确省略第一遍演奏中段所经历的时间，庙内无人出门；下一镜是第一遍终止乐句，曲终后才开始第二遍。\n对白／音效：无台词\n音效：时间经过，省略琴曲中段\n\n镜头 03（5–8秒）\n景别／机位／运动：庙内固定中景\n画面与动作：切到第一遍的终止乐句，曲终无人出去。\n对白／音效：无台词\n音效：第一遍终止乐句\n\n→衔接：门外琴曲第一遍结束，无人出去。"
+    },
+    {
+      "id": "part9",
+      "title": "门外琴声第二遍",
+      "opening": "第一遍琴曲已结束，庙内三人仍在原处。",
+      "ending": "琴曲第二遍结束，白衣女鬼按住琴弦，改为掩面哭泣。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "庙内固定中景",
+          "action": "门外相同琴曲第二遍起奏，宁头埋得更深。",
+          "dialogue": "无台词",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "第二遍相同起奏的琴音片段"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "庙门及等待画面叠化",
+          "action": "以叠化明确省略第二遍演奏中段的时间，屋内仍无人出去；下一镜是第二遍终止乐句。",
+          "dialogue": "无台词",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "时间经过，省略琴曲中段"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶看了看掌柜",
+              "offset": 1538,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "门外琴弦近景",
+          "action": "切到第二遍终止乐句，女鬼按住琴弦，迟迟等不到动静。",
+          "dialogue": "无台词",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "heishan-white-ghost-default",
+            "heishan-ghost-qin-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "第二遍终止乐句"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "visual",
+              "label": "白衣女鬼",
+              "quote": "白衣女鬼在外按住琴弦",
+              "offset": 2085,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-ghost-qin-default",
+              "usage": "visual",
+              "label": "琴",
+              "quote": "白衣女鬼在外按住琴弦",
+              "offset": 2085,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "女鬼门外近景",
+          "action": "白衣女鬼改为掩面哭泣。",
+          "dialogue": "无台词",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "heishan-white-ghost-default",
+            "heishan-ghost-qin-default"
+          ],
+          "speakerAssetIds": [
+            "heishan-white-ghost-default"
+          ],
+          "soundNotes": [
+            "女鬼哭声"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "visual",
+              "label": "白衣女鬼",
+              "quote": "白衣女鬼在外按住琴弦",
+              "offset": 2085,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-ghost-qin-default",
+              "usage": "visual",
+              "label": "琴",
+              "quote": "白衣女鬼在外按住琴弦",
+              "offset": 2085,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "speaker",
+              "label": "黑山寺白衣女鬼",
+              "quote": "白衣女鬼在外按住琴弦，迟迟等不到动静，只好改成掩面哭泣",
+              "offset": 2085,
+              "sceneId": "27-03"
+            }
+          ]
+        }
+      ],
+      "duration": 10,
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "heishan-temple-exterior-night",
+        "heishan-white-ghost-default",
+        "heishan-ghost-qin-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-hall-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "summary": "第一遍琴曲已结束，庙内三人仍在原处。 琴曲第二遍结束，白衣女鬼按住琴弦，改为掩面哭泣。",
+      "combat": false,
+      "scene": "场景：27-03 @黑山寺正堂 夜 内 | 镜头1-2\n场景：27-03 @黑山寺山道与寺外 夜 外 | 镜头3-4",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 31
+      },
+      "prompt": "←承上：第一遍琴曲已结束，庙内三人仍在原处。\n场景：场景：27-03 @黑山寺正堂 夜 内 | 镜头1-2\n场景：27-03 @黑山寺山道与寺外 夜 外 | 镜头3-4\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：10秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：庙内固定中景\n画面与动作：门外相同琴曲第二遍起奏，宁头埋得更深。\n对白／音效：无台词\n音效：第二遍相同起奏的琴音片段\n\n镜头 02（3–5秒）\n景别／机位／运动：庙门及等待画面叠化\n画面与动作：以叠化明确省略第二遍演奏中段的时间，屋内仍无人出去；下一镜是第二遍终止乐句。\n对白／音效：无台词\n音效：时间经过，省略琴曲中段\n\n镜头 03（5–8秒）\n景别／机位／运动：门外琴弦近景\n画面与动作：切到第二遍终止乐句，女鬼按住琴弦，迟迟等不到动静。\n对白／音效：无台词\n音效：第二遍终止乐句\n\n镜头 04（8–10秒）\n景别／机位／运动：女鬼门外近景\n画面与动作：@黑山寺白衣女鬼改为掩面哭泣。\n对白／音效：无台词\n音效：女鬼哭声\n\n→衔接：琴曲第二遍结束，@黑山寺白衣女鬼按住琴弦，改为掩面哭泣。"
+    },
+    {
+      "id": "part10",
+      "title": "女鬼入庙",
+      "opening": "第二遍琴曲已终，白衣女鬼在门外掩面哭泣。",
+      "ending": "女鬼边退边喊姥姥，方闲已站起。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "庙门内外对切",
+          "action": "天机册从门内飞出糊住女鬼的脸，哭声陡停；她拿下册子，哭得更响，哭进庙门。",
+          "dialogue": "黑山寺白衣女鬼【成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。｜哭腔｜中等音量｜对白（1/1）｜普通话】：「先生好狠的心啊……」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "heishan-temple-exterior-night",
+            "fang-white",
+            "heishan-white-ghost-default",
+            "heishan-tianji-book-default"
+          ],
+          "speakerAssetIds": [
+            "heishan-white-ghost-default"
+          ],
+          "soundNotes": [
+            "哭声"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "山道与寺外",
+              "quote": "场景：郊外山道、黑山寺／夜／外转内",
+              "offset": 1320,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "visual",
+              "label": "白衣女鬼",
+              "quote": "白衣女鬼在外按住琴弦",
+              "offset": 2085,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-tianji-book-default",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "一本天机册从门内飞出",
+              "offset": 2116,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "speaker",
+              "label": "黑山寺白衣女鬼",
+              "quote": "白衣女鬼（拿下册子，哭得更响）：先生好狠的心啊……",
+              "offset": 2141,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "方闲中景",
+          "action": "书生缩墙角，方闲已站起问她。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你姥姥呢？」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你姥姥呢？",
+              "offset": 2198,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "女鬼近景",
+          "action": "女鬼察觉灵力。",
+          "dialogue": "黑山寺白衣女鬼【成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不是凡人！」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "heishan-white-ghost-default"
+          ],
+          "speakerAssetIds": [
+            "heishan-white-ghost-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "visual",
+              "label": "白衣女鬼",
+              "quote": "白衣女鬼在外按住琴弦",
+              "offset": 2085,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "speaker",
+              "label": "黑山寺白衣女鬼",
+              "quote": "白衣女鬼（察觉灵力）：你不是凡人！",
+              "offset": 2213,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6,
+          "camera": "方闲近景",
+          "action": "方闲摆手，让她叫姥姥。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好了好了，这话我听的够多了。快叫你姥姥出来吧。」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+              "offset": 1373,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（摆手）：好了好了，这话我听的够多了。快叫你姥姥出来吧。",
+              "offset": 2232,
+              "sceneId": "27-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 9,
+          "camera": "女鬼中景，跟随后退",
+          "action": "女鬼边退边叫。",
+          "dialogue": "黑山寺白衣女鬼【成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「区区道法境，也敢大放厥词？黑山寺延续至今，你以为来的修士只有你一个？姥姥救我！」",
+          "sceneId": "27-03",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "heishan-white-ghost-default"
+          ],
+          "speakerAssetIds": [
+            "heishan-white-ghost-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+              "offset": 1904,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "visual",
+              "label": "白衣女鬼",
+              "quote": "白衣女鬼在外按住琴弦",
+              "offset": 2085,
+              "sceneId": "27-03"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "speaker",
+              "label": "黑山寺白衣女鬼",
+              "quote": "白衣女鬼（边退边叫）：区区道法境，也敢大放厥词？黑山寺延续至今，你以为来的修士只有你一个？姥姥救我！",
+              "offset": 2269,
+              "sceneId": "27-03"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "heishan-white-ghost-default",
+        "heishan-tianji-book-default",
+        "ning-caichen-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-hall-night",
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "heishan-white-ghost-default",
+        "heishan-tianji-book-default"
+      ],
+      "sourceSceneIds": [
+        "27-03"
+      ],
+      "summary": "第二遍琴曲已终，白衣女鬼在门外掩面哭泣。 女鬼边退边喊姥姥，方闲已站起。",
+      "combat": false,
+      "scene": "27-03 @黑山寺正堂 夜 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 36
+      },
+      "prompt": "←承上：第二遍琴曲已终，@黑山寺白衣女鬼在门外掩面哭泣。\n场景：27-03 @黑山寺正堂 夜 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：庙门内外对切\n画面与动作：天机册从门内飞出糊住女鬼的脸，哭声陡停；她拿下册子，哭得更响，哭进庙门。\n对白／音效：@黑山寺白衣女鬼【成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。｜哭腔｜中等音量｜对白（1/1）｜普通话】：「先生好狠的心啊……」\n音效：哭声\n\n镜头 02（3–5秒）\n景别／机位／运动：方闲中景\n画面与动作：@宁才辰缩墙角，@方闲_白袍造型已站起问她。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你姥姥呢？」\n\n镜头 03（5–7秒）\n景别／机位／运动：女鬼近景\n画面与动作：女鬼察觉灵力。\n对白／音效：@黑山寺白衣女鬼【成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不是凡人！」\n\n镜头 04（7–13秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型摆手，让她叫姥姥。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好了好了，这话我听的够多了。快叫你姥姥出来吧。」\n\n镜头 05（13–22秒）\n景别／机位／运动：女鬼中景，跟随后退\n画面与动作：女鬼边退边叫。\n对白／音效：@黑山寺白衣女鬼【成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「区区道法境，也敢大放厥词？黑山寺延续至今，你以为来的修士只有你一个？姥姥救我！」\n\n→衔接：女鬼边退边喊姥姥，@方闲_白袍造型已站起。"
+    },
+    {
+      "id": "part11",
+      "title": "柳枝与老妪",
+      "opening": "方闲站在庙中，女鬼边退边喊姥姥。",
+      "ending": "柳姥姥敲女鬼腿弯，女鬼跪下，方闲仍站在原处。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "庙门近景转碎剑特写",
+          "action": "粗壮柳条扭成一股穿门，堂前燕在方身前散开切断柳条，门外传来痛哼。",
+          "dialogue": "无台词",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "fang-fractured-sword-fragment"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "柳条断裂、门外传来痛哼"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不动",
+              "offset": 2385,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "堂前燕碎片",
+              "quote": "堂前燕在身前散开",
+              "offset": 2395,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "门口中景",
+          "action": "黑发老妪拄杖进门，发梢缺一截；@黑山寺白衣女鬼 随后低眉垂手。",
+          "dialogue": "无台词",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "liu-granny-default",
+            "heishan-white-ghost-default",
+            "heishan-granny-staff-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "visual",
+              "label": "柳姥姥",
+              "quote": "黑发老妪拄杖进门",
+              "offset": 2421,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "visual",
+              "label": "白衣女鬼",
+              "quote": "白衣女鬼紧跟在后，低眉垂手",
+              "offset": 2437,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "heishan-granny-staff-default",
+              "usage": "visual",
+              "label": "拐杖",
+              "quote": "柳姥姥抡起拐杖",
+              "offset": 2549,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "方闲近景",
+          "action": "方闲询问来者。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你就是这里的姥姥吧？」",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不动",
+              "offset": 2385,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你就是这里的姥姥吧？",
+              "offset": 2453,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "柳姥姥近景",
+          "action": "姥姥盯着碎剑。",
+          "dialogue": "柳姥姥【老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你的底气，无非是手中神兵利器。」",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "liu-granny-default",
+            "fang-fractured-sword-fragment"
+          ],
+          "speakerAssetIds": [
+            "liu-granny-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "visual",
+              "label": "柳姥姥",
+              "quote": "黑发老妪拄杖进门",
+              "offset": 2421,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "堂前燕碎片",
+              "quote": "堂前燕在身前散开",
+              "offset": 2395,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "speaker",
+              "label": "柳姥姥",
+              "quote": "柳姥姥（盯着碎剑）：你的底气，无非是手中神兵利器。",
+              "offset": 2473,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 10,
+          "camera": "女鬼近景",
+          "action": "女鬼附和并向画外催杀。",
+          "dialogue": "黑山寺白衣女鬼【成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「对对对！再好的兵器终究是外物，区区道法境，在柳姥姥面前不堪一击！柳姥姥！快杀了他！」",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "heishan-white-ghost-default",
+            "liu-granny-default"
+          ],
+          "speakerAssetIds": [
+            "heishan-white-ghost-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "visual",
+              "label": "白衣女鬼",
+              "quote": "白衣女鬼紧跟在后，低眉垂手",
+              "offset": 2437,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "visual",
+              "label": "柳姥姥",
+              "quote": "黑发老妪拄杖进门",
+              "offset": 2421,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "speaker",
+              "label": "黑山寺白衣女鬼",
+              "quote": "白衣女鬼：对对对！再好的兵器终究是外物，区区道法境，在柳姥姥面前不堪一击！柳姥姥！快杀了他！",
+              "offset": 2500,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "低机位中景",
+          "action": "柳姥姥抡杖敲她腿弯，女鬼跪下不敢再出声。",
+          "dialogue": "无台词",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "liu-granny-default",
+            "heishan-white-ghost-default",
+            "heishan-granny-staff-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "杖击"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "visual",
+              "label": "柳姥姥",
+              "quote": "黑发老妪拄杖进门",
+              "offset": 2421,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "visual",
+              "label": "白衣女鬼",
+              "quote": "白衣女鬼紧跟在后，低眉垂手",
+              "offset": 2437,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "heishan-granny-staff-default",
+              "usage": "visual",
+              "label": "拐杖",
+              "quote": "柳姥姥抡起拐杖",
+              "offset": 2549,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 4,
+          "camera": "方闲近景",
+          "action": "方闲笑答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「的确是外物，碎剑罢了，不值一提。」",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不动",
+              "offset": 2385,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（笑）：的确是外物，碎剑罢了，不值一提。",
+              "offset": 2576,
+              "sceneId": "27-04"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "fang-white",
+        "fang-fractured-sword-fragment",
+        "liu-granny-default",
+        "heishan-white-ghost-default",
+        "heishan-granny-staff-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-hall-night",
+        "fang-white",
+        "fang-fractured-sword-fragment"
+      ],
+      "sourceSceneIds": [
+        "27-04"
+      ],
+      "summary": "方闲站在庙中，女鬼边退边喊姥姥。 柳姥姥敲女鬼腿弯，女鬼跪下，方闲仍站在原处。",
+      "combat": false,
+      "scene": "27-04 @黑山寺正堂 夜 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 40
+      },
+      "prompt": "←承上：@方闲_白袍造型站在庙中，女鬼边退边喊姥姥。\n场景：27-04 @黑山寺正堂 夜 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：29秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：庙门近景转碎剑特写\n画面与动作：粗壮柳条扭成一股穿门，堂前燕在方身前散开切断柳条，门外传来痛哼。\n对白／音效：无台词\n音效：柳条断裂、门外传来痛哼\n\n镜头 02（4–6秒）\n景别／机位／运动：门口中景\n画面与动作：黑发老妪拄杖进门，发梢缺一截；@黑山寺白衣女鬼 随后低眉垂手。\n对白／音效：无台词\n\n镜头 03（6–9秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型询问来者。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你就是这里的姥姥吧？」\n\n镜头 04（9–13秒）\n景别／机位／运动：柳姥姥近景\n画面与动作：姥姥盯着碎剑。\n对白／音效：@柳姥姥_人形【老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你的底气，无非是手中神兵利器。」\n\n镜头 05（13–23秒）\n景别／机位／运动：女鬼近景\n画面与动作：女鬼附和并向画外催杀。\n对白／音效：@黑山寺白衣女鬼【成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「对对对！再好的兵器终究是外物，区区道法境，在柳姥姥面前不堪一击！柳姥姥！快杀了他！」\n\n镜头 06（23–25秒）\n景别／机位／运动：低机位中景\n画面与动作：@柳姥姥_人形抡杖敲她腿弯，女鬼跪下不敢再出声。\n对白／音效：无台词\n音效：杖击\n\n镜头 07（25–29秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型笑答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「的确是外物，碎剑罢了，不值一提。」\n\n→衔接：@柳姥姥_人形敲女鬼腿弯，女鬼跪下，@方闲_白袍造型仍站在原处。"
+    },
+    {
+      "id": "part12",
+      "title": "假意退让",
+      "opening": "柳姥姥后退前与方闲对峙，跪者在画外。",
+      "ending": "方闲识破拖时间，留在原处等。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 12,
+          "camera": "柳姥姥近景，随退两步",
+          "action": "柳后退两步，提议各退一步。",
+          "dialogue": "柳姥姥【老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「姑娘说笑了，你的剑是我生平仅见。不如这样，我们各退一步，实不相瞒，我怕了，可真打起来，你也不一定占便宜。」",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "liu-granny-default"
+          ],
+          "speakerAssetIds": [
+            "liu-granny-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "visual",
+              "label": "柳姥姥",
+              "quote": "黑发老妪拄杖进门",
+              "offset": 2421,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "speaker",
+              "label": "柳姥姥",
+              "quote": "柳姥姥（退后两步）：姑娘说笑了，你的剑是我生平仅见。不如这样，我们各退一步，实不相瞒，我怕了，可真打起来，你也不一定占便宜。",
+              "offset": 2605,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 10,
+          "camera": "方闲近景",
+          "action": "方闲追问为何敢放人离开。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「各退一步？据我所知，迄今为止，还没人能活着走出黑山寺，这么大的秘密，你敢放我出去？」",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不动",
+              "offset": 2385,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：各退一步？据我所知，迄今为止，还没人能活着走出黑山寺，这么大的秘密，你敢放我出去？",
+              "offset": 2669,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "柳姥姥近景",
+          "action": "柳身形一僵，目光掠门外再看剑。",
+          "dialogue": "柳姥姥【老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「凡事皆有例外。」",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "liu-granny-default",
+            "fang-fractured-sword-fragment"
+          ],
+          "speakerAssetIds": [
+            "liu-granny-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "visual",
+              "label": "柳姥姥",
+              "quote": "黑发老妪拄杖进门",
+              "offset": 2421,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "堂前燕碎片",
+              "quote": "堂前燕在身前散开",
+              "offset": 2395,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "speaker",
+              "label": "柳姥姥",
+              "quote": "柳姥姥：凡事皆有例外。",
+              "offset": 2744,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "方闲近景",
+          "action": "方闲说等她。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你在拖时间。我等你。」",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不动",
+              "offset": 2385,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你在拖时间。我等你。",
+              "offset": 2757,
+              "sceneId": "27-04"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "liu-granny-default",
+        "fang-white",
+        "fang-fractured-sword-fragment"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-hall-night",
+        "liu-granny-default"
+      ],
+      "sourceSceneIds": [
+        "27-04"
+      ],
+      "summary": "白衣女鬼跪在堂中，柳姥姥与方闲对峙。 方闲识破拖时间，留在原处等。",
+      "combat": false,
+      "scene": "27-04 @黑山寺正堂 夜 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 44
+      },
+      "prompt": "←承上：@柳姥姥_人形后退前与@方闲_白袍造型对峙，跪者在画外。\n场景：27-04 @黑山寺正堂 夜 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：27秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–12秒）\n景别／机位／运动：柳姥姥近景，随退两步\n画面与动作：柳后退两步，提议各退一步。\n对白／音效：@柳姥姥_人形【老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「姑娘说笑了，你的剑是我生平仅见。不如这样，我们各退一步，实不相瞒，我怕了，可真打起来，你也不一定占便宜。」\n\n镜头 02（12–22秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型追问为何敢放人离开。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「各退一步？据我所知，迄今为止，还没人能活着走出黑山寺，这么大的秘密，你敢放我出去？」\n\n镜头 03（22–24秒）\n景别／机位／运动：柳姥姥近景\n画面与动作：柳身形一僵，目光掠门外再看剑。\n对白／音效：@柳姥姥_人形【老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「凡事皆有例外。」\n\n镜头 04（24–27秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型说等她。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你在拖时间。我等你。」\n\n→衔接：@方闲_白袍造型识破拖时间，留在原处等。"
+    },
+    {
+      "id": "part13",
+      "title": "护住同伴",
+      "opening": "方闲在庙中坐下，柳姥姥拉起女鬼退向门口。",
+      "ending": "方闲护住夏叶与宁，黑山寺开始崩塌。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "庙门中景",
+          "action": "方真坐下；柳拉起女鬼退出门，出方视线后飞奔下山。",
+          "dialogue": "无台词",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "heishan-temple-exterior-night",
+            "fang-white",
+            "liu-granny-default",
+            "heishan-white-ghost-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "寺外山脚",
+              "quote": "直到出了方闲_白袍造型视线，才飞也似的奔下山",
+              "offset": 2798,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不动",
+              "offset": 2385,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "visual",
+              "label": "柳姥姥",
+              "quote": "黑发老妪拄杖进门",
+              "offset": 2421,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "heishan-white-ghost-default",
+              "usage": "visual",
+              "label": "白衣女鬼",
+              "quote": "白衣女鬼紧跟在后，低眉垂手",
+              "offset": 2437,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "山脚远景",
+          "action": "@柳姥姥_人形 在山脚变成同一主体的 @柳姥姥_柳树 。",
+          "dialogue": "无台词",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-exterior-night",
+            "liu-granny-default",
+            "liu-granny-willow"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-exterior-night",
+              "usage": "visual",
+              "label": "寺外山脚",
+              "quote": "直到出了方闲_白袍造型视线，才飞也似的奔下山",
+              "offset": 2798,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-default",
+              "usage": "visual",
+              "label": "柳姥姥",
+              "quote": "黑发老妪拄杖进门",
+              "offset": 2421,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "liu-granny-willow",
+              "usage": "visual",
+              "label": "柳树",
+              "quote": "在山脚化成一棵柳树",
+              "offset": 2821,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "庙内中景",
+          "action": "方抬手，两道灵力分别落到夏叶与 @宁才辰 身边护住他们。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「大的来了。」",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不动",
+              "offset": 2385,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "两道灵力分别落在夏叶与宁才辰身边",
+              "offset": 2871,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "两道灵力分别落在夏叶与宁才辰身边",
+              "offset": 2871,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：大的来了。",
+              "offset": 2898,
+              "sceneId": "27-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "庙内广角",
+          "action": "地面猛震，神像倾斜，砖瓦落下，黑山寺开始片片崩塌。",
+          "dialogue": "无台词",
+          "sceneId": "27-04",
+          "visualAssetIds": [
+            "heishan-temple-hall-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "地震、瓦石落地"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-hall-night",
+              "usage": "visual",
+              "label": "寺内",
+              "quote": "场景：黑山寺／夜／内外",
+              "offset": 2329,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不动",
+              "offset": 2385,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "两道灵力分别落在夏叶与宁才辰身边",
+              "offset": 2871,
+              "sceneId": "27-04"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "两道灵力分别落在夏叶与宁才辰身边",
+              "offset": 2871,
+              "sceneId": "27-04"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "assetIds": [
+        "heishan-temple-hall-night",
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "liu-granny-default",
+        "heishan-white-ghost-default",
+        "liu-granny-willow",
+        "xia-human-tied-hair",
+        "ning-caichen-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-hall-night",
+        "heishan-temple-exterior-night",
+        "fang-white",
+        "liu-granny-default",
+        "heishan-white-ghost-default"
+      ],
+      "sourceSceneIds": [
+        "27-04"
+      ],
+      "summary": "方闲在庙中坐下，柳姥姥拉起女鬼退向门口。 柳姥姥山脚化柳树，方闲护住夏叶与宁，黑山寺开始崩塌。",
+      "combat": false,
+      "scene": "场景：27-04 @黑山寺正堂 夜 内 | 镜头1\n场景：27-04 @黑山寺山道与寺外 夜 外 | 镜头2\n场景：27-04 @黑山寺正堂 夜 内 | 镜头3-4",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 45
+      },
+      "prompt": "←承上：@方闲_白袍造型在庙中坐下，@柳姥姥_人形拉起女鬼退向门口。\n场景：场景：27-04 @黑山寺正堂 夜 内 | 镜头1\n场景：27-04 @黑山寺山道与寺外 夜 外 | 镜头2\n场景：27-04 @黑山寺正堂 夜 内 | 镜头3-4\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：13秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：庙门中景\n画面与动作：方真坐下；柳拉起女鬼退出门，出方视线后飞奔下山。\n对白／音效：无台词\n\n镜头 02（5–7秒）\n景别／机位／运动：山脚远景\n画面与动作：@柳姥姥_人形 在山脚变成同一主体的 @柳姥姥_柳树 。\n对白／音效：无台词\n\n镜头 03（7–10秒）\n景别／机位／运动：庙内中景\n画面与动作：方抬手，两道灵力分别落到@夏叶_扎发造型与 @宁才辰 身边护住他们。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「大的来了。」\n\n镜头 04（10–13秒）\n景别／机位／运动：庙内广角\n画面与动作：地面猛震，神像倾斜，砖瓦落下，黑山寺开始片片崩塌。\n对白／音效：无台词\n音效：地震、瓦石落地\n\n→衔接：@方闲_白袍造型护住@夏叶_扎发造型与宁，黑山寺开始崩塌。"
+    }
+  ]
+}

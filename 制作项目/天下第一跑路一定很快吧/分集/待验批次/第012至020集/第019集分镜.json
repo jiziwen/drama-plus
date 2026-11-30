@@ -1,0 +1,3990 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e019",
+  "scriptDigest": "2ff2ba17aae6c482a20002932a833babfe4bc7de9250c7ca5904bce23cc19c10",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fan-bedroom-day",
+      "digest": "998f0d7e97d2be28cc2460570731b866cfef52f93b1a1171656873aeea38fefb"
+    },
+    {
+      "assetId": "fan-house-exterior-morning",
+      "digest": "8233c43a9c5cab18f2084673af65d9894a6e363547e8f402b2f6af3dea0e5a03"
+    },
+    {
+      "assetId": "fan-house-exterior-night",
+      "digest": "2387e04f6072d3f942d86cc4a09b6221d1640ff6be9bcd9399428a2114fe22af"
+    },
+    {
+      "assetId": "fan-jade-stone-clear",
+      "digest": "1c96238c8d78428331324a99512f59da35fd91dda462203a996fd57b67f58411"
+    },
+    {
+      "assetId": "fan-jade-stone-cloudy",
+      "digest": "34477a0c3776321970c264dbcbe25dda0812ba3610f296357441488fa1146981"
+    },
+    {
+      "assetId": "fan-money-pouch-default",
+      "digest": "3880e39c731f2d7bdac23e25ef08c445e958bf7b1d33ce475c24640b0e130635"
+    },
+    {
+      "assetId": "fan-yuting-common",
+      "digest": "48d02552404f67679177322b2d67fea7beaf245c28d00716e3d912296f1f7cbf"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "li-magistrate-lushu-default",
+      "digest": "7d0bf2cbe1e79851a5323b59f79d8a316a1d4ae6fdee52ecaf81ba7df4b4007e"
+    },
+    {
+      "assetId": "luohou-secret-room-day",
+      "digest": "4e3182f7ec3b83f9e6d3391322dd271187897c573b46cce1e88dc95e480d767a"
+    },
+    {
+      "assetId": "luohou-secret-room-night",
+      "digest": "8b87a20d0526367551d277a6b00b1342777bd16869d505b285457b3dc606ab13"
+    },
+    {
+      "assetId": "luohou-unknown-token-default",
+      "digest": "204578f082eca83e714b8f7cf0b9664fc3dc345cba06a754771bc073abbfbeef"
+    },
+    {
+      "assetId": "lushu-yamen-hall-day",
+      "digest": "813d915bccffb3b06b7e74f82a42da6f7dfaecdbfb5a09e68a9bdf0d87cfc3a5"
+    },
+    {
+      "assetId": "miao-paper-offerings-default",
+      "digest": "9c2dd4db666629bf61a3f651b15108c82723b68a1443672d1f13c8f9cc75b078"
+    },
+    {
+      "assetId": "ming-zhengqing-default",
+      "digest": "010921861d55032e8263b477e1b7f9bbb44348bf487562b37782de365c2896e6"
+    },
+    {
+      "assetId": "northern-herb-bag-default",
+      "digest": "143be7b90b88af268fbb1a92de252a0e86bfd99960e76dd6d7cec97a83a0d1b4"
+    },
+    {
+      "assetId": "northern-herb-default",
+      "digest": "a4313f3f8edc10cefe66f1f81395c2536e70bbe1f06339bddb213d3b5f3b61c7"
+    },
+    {
+      "assetId": "northern-herb-ground-clues-night",
+      "digest": "e52ccc02f717804dca98b08db15020dbd9ada1795990178c1b0eb24104132a5d"
+    },
+    {
+      "assetId": "wine-cup-default",
+      "digest": "70624173bc93318b073febd1294557914c5c78121cfbb7f6d565745c09abf5e4"
+    },
+    {
+      "assetId": "wugu-elder-default",
+      "digest": "0620b69ec12912121f08d1fe2e6f0b257e81f807b54f49b171379e2b462b0d3f"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "yinyue-rose-wine-default",
+      "digest": "e27dac30a01414400cb8a5005c40afb177d14e64cd58807e3b7afeff8e3b9bcf"
+    }
+  ],
+  "production": {
+    "coreRhythm": "逐句原话自然演出、声画并行，前后交接与表情有足够时间。",
+    "visualSpecs": "古风修仙三维动画，樊家门前后半夜至清晨、县衙白日、山野夜到密室天明。",
+    "shotRhythm": "根据纸钱燃尽、酒杯交接、翡翠渐变、目光与场景移动安排镜位。",
+    "dialogueRules": "樊雨婷首句屋内VO不入画；方闲与无骨老人OS嘴不动；夏叶四川话。",
+    "interfaceRules": "逐镜可见与发声资产、同场原句和UTF-16偏移。",
+    "costumeRules": "翡翠浑浊与澄清为同一枚的变化，非两枚；无骨老人延续本体。",
+    "sceneAndCamera": "门前夜至晨、屋内门前、县衙正堂、山野及密室夜转晨清楚分场。",
+    "soundAndEditing": "纸燃、倒酒、杯声、远处妖兽低吼、灵力、纸笔与夜风随镜头发生。",
+    "continuityReview": "纸钱最后一片烧尽后方闲心声告别；夏叶饮完枕肩，次晨VO惊醒；翡翠先浑浊、注灵缩小澄清再抛还。老人先观察再灵力托牌，不把其受伤修士遭兽叙述当客观事实。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "樊雨婷",
+        "appearance": "架空古风修仙三维动画，男性小胖子，身形圆胖，穿朴素粗布衣裳，年龄与面容细节可编辑。",
+        "voice": "成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。"
+      },
+      {
+        "name": "明正卿",
+        "appearance": "架空古风修仙三维动画，青年成年男性，古风弟子装，神态活跃，服色与发型可编辑。",
+        "voice": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      },
+      {
+        "name": "鹿水县李县令",
+        "appearance": "架空古风修仙三维动画，成年男性县令，古风官服，神态谨慎，年龄细节与服色可编辑。",
+        "voice": "成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。"
+      },
+      {
+        "name": "无骨老人",
+        "appearance": "架空古风修仙三维动画，年长男性，古风衣袍，身形和衣色可编辑，面部显苍老。",
+        "voice": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "纸钱与蔷薇露",
+      "duration": 27,
+      "summary": "后半夜屋门前，方闲蹲在纸钱旁。 方闲和夏叶各持一杯，夏叶刚抿酒，方闲饮尽示意空杯。",
+      "assetIds": [
+        "fan-house-exterior-night",
+        "fang-white",
+        "miao-paper-offerings-default",
+        "yinyue-rose-wine-default",
+        "wine-cup-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "19-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "枕肩入睡",
+      "duration": 15,
+      "summary": "两人坐在门边，各自持杯，方闲刚晃过空杯。 夏叶枕肩熟睡，方闲靠稳门框，目光落在她脸上。",
+      "assetIds": [
+        "fan-house-exterior-night",
+        "xia-human-tied-hair",
+        "fang-white",
+        "wine-cup-default"
+      ],
+      "sourceSceneIds": [
+        "19-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "清晨报活",
+      "duration": 14,
+      "summary": "清晨门前，夏叶仍靠在方闲肩头，屋内声音尚未响起。 樊雨婷行礼说愿意给报酬，转身去枕边。",
+      "assetIds": [
+        "fan-house-exterior-morning",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fan-yuting-common",
+        "fan-bedroom-day"
+      ],
+      "sourceSceneIds": [
+        "19-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "不收钱袋",
+      "duration": 18,
+      "summary": "樊雨婷刚道谢，方闲站在屋内门口。 樊答说有玉佩类物件，正要从枕下找。",
+      "assetIds": [
+        "fan-bedroom-day",
+        "fan-yuting-common",
+        "fang-white",
+        "fan-money-pouch-default"
+      ],
+      "sourceSceneIds": [
+        "19-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "翡翠澄清",
+      "duration": 28,
+      "summary": "樊雨婷在枕边，方闲站在他身旁。 方闲把处理后的翡翠交还樊雨婷，三人离开。",
+      "assetIds": [
+        "fan-bedroom-day",
+        "fan-yuting-common",
+        "fang-white",
+        "fan-jade-stone-cloudy",
+        "fan-jade-stone-clear",
+        "xia-human-tied-hair",
+        "ming-zhengqing-default"
+      ],
+      "sourceSceneIds": [
+        "19-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "握手与盘缠",
+      "duration": 29,
+      "summary": "白日县衙正堂，李县令双手握着方闲的手。 明正卿站近，方闲松手，李县令揉手，夏叶在旁唤他。",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "19-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "多加三成",
+      "duration": 30,
+      "summary": "夏叶望着方闲，李县令与明正卿在旁。 李县令请方闲收下追加的报酬。",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "xia-human-tied-hair",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default"
+      ],
+      "sourceSceneIds": [
+        "19-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "领赏去",
+      "duration": 22,
+      "summary": "县令刚请方闲收下赏金，明正卿和夏叶在旁。 方闲三人走远，李县令在堂门边嘴角抽动。",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "19-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "药草地的令牌",
+      "duration": 21,
+      "summary": "夜间北域山野，无骨老人正在采药；痕迹与令牌暂在画外。 老人以灵力托起不明令牌，转身飞往罗睺宫。",
+      "assetIds": [
+        "northern-herb-ground-clues-night",
+        "wugu-elder-default",
+        "northern-herb-default",
+        "northern-herb-bag-default",
+        "luohou-unknown-token-default"
+      ],
+      "sourceSceneIds": [
+        "19-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "密室抉择",
+      "duration": 26,
+      "summary": "罗睺宫密室夜里，老人把令牌放到桌中央。 老人装好令牌出密室，理衣快步往议事殿。",
+      "assetIds": [
+        "luohou-secret-room-night",
+        "wugu-elder-default",
+        "luohou-unknown-token-default",
+        "luohou-secret-room-day"
+      ],
+      "sourceSceneIds": [
+        "19-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "纸钱与蔷薇露",
+      "opening": "后半夜屋门前，方闲蹲在纸钱旁。",
+      "ending": "方闲和夏叶各持一杯，夏叶刚抿酒，方闲饮尽示意空杯。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "门前低位中景，先见点燃、卷纸与火星，再看最后纸片烧尽。",
+          "action": "方闲蹲在门前指尖点燃纸钱，黄纸卷曲、火星飞起；他看最后一片纸烧尽，掌心停在膝上。",
+          "dialogue": "无台词\n音效：纸燃烧及夜风",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "miao-paper-offerings-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸燃烧及夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "miao-paper-offerings-default",
+              "usage": "visual",
+              "label": "纸钱",
+              "quote": "指尖点燃纸钱",
+              "offset": 63,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.9,
+          "camera": "方闲侧面中近景，地面余烬位于画边。",
+          "action": "方闲望烧尽处发心声，嘴不动；只见余烬，不重复生成整张纸。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】：「再见。下辈子投个好胎，平平安安，福寿康宁。」\n音效：夜风",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：再见。下辈子投个好胎，平平安安，福寿康宁。",
+              "offset": 106,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.5,
+          "camera": "门框侧中景，坛封和倒杯过程清楚。",
+          "action": "方闲靠门框坐下取出蔷薇露，手抚坛封、迟疑后拆开封口，倒出一杯。",
+          "dialogue": "无台词\n音效：坛封、倒酒声",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "yinyue-rose-wine-default",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "坛封、倒酒声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "yinyue-rose-wine-default",
+              "usage": "visual",
+              "label": "蔷薇露",
+              "quote": "取出银月轩赠的蔷薇露",
+              "offset": 153,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.5,
+          "camera": "门边双人中景，夏叶落座与方闲持杯同框。",
+          "action": "夏叶从身后走来挨他坐下抱膝；方闲转脸看她，杯口仍在手边。",
+          "dialogue": "无台词\n音效：脚步、衣料",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "yinyue-rose-wine-default",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "yinyue-rose-wine-default",
+              "usage": "visual",
+              "label": "蔷薇露",
+              "quote": "取出银月轩赠的蔷薇露",
+              "offset": 153,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.9,
+          "camera": "双人中近景，杯及门框可见。",
+          "action": "方闲看夏叶问为何不休息。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么不去休息？」\n音效：夜声",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default",
+            "yinyue-rose-wine-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "yinyue-rose-wine-default",
+              "usage": "visual",
+              "label": "蔷薇露",
+              "quote": "取出银月轩赠的蔷薇露",
+              "offset": 153,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：怎么不去休息？",
+              "offset": 236,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.3,
+          "camera": "夏叶近中景，方闲侧脸在旁。",
+          "action": "夏叶靠近他答睡不着。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「我睡不着。」\n音效：夜声",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "wine-cup-default",
+            "yinyue-rose-wine-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "yinyue-rose-wine-default",
+              "usage": "visual",
+              "label": "蔷薇露",
+              "quote": "取出银月轩赠的蔷薇露",
+              "offset": 153,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：我睡不着。",
+              "offset": 255,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 4,
+          "camera": "双人中景，依次见摸头、倒第二杯、递杯和嗅闻；两只杯子可区分。",
+          "action": "夏叶低头靠手臂、侧脸朝他；方闲摸她头发，另倒一杯递她，她接住凑到鼻前嗅。",
+          "dialogue": "无台词\n音效：倒酒、杯轻响",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "yinyue-rose-wine-default",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "倒酒、杯轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "yinyue-rose-wine-default",
+              "usage": "visual",
+              "label": "蔷薇露",
+              "quote": "取出银月轩赠的蔷薇露",
+              "offset": 153,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 1,
+          "camera": "双人中近景，夏叶持杯靠近鼻端。",
+          "action": "方闲告诉她是甜的。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「甜的。」\n音效：夜声",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default",
+            "yinyue-rose-wine-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "yinyue-rose-wine-default",
+              "usage": "visual",
+              "label": "蔷薇露",
+              "quote": "取出银月轩赠的蔷薇露",
+              "offset": 153,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：甜的。",
+              "offset": 323,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 3,
+          "camera": "双人中景，先见夏叶轻抿，再见方闲饮尽晃杯。",
+          "action": "夏叶小心抿一口眉头慢松；方闲仰头饮尽，向她晃空杯。",
+          "dialogue": "无台词\n音效：轻饮、杯响",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "轻饮、杯响"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot10",
+          "duration": 1.9,
+          "camera": "双人中近景，两只酒杯可辨。",
+          "action": "方闲晃空杯问她没骗她吧。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「没骗你吧？」\n音效：夜声",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：没骗你吧？",
+              "offset": 379,
+              "sceneId": "19-01"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part1",
+      "assetIds": [
+        "fan-house-exterior-night",
+        "fang-white",
+        "miao-paper-offerings-default",
+        "yinyue-rose-wine-default",
+        "wine-cup-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "fan-house-exterior-night",
+        "fang-white",
+        "miao-paper-offerings-default"
+      ],
+      "sourceSceneIds": [
+        "19-01"
+      ],
+      "summary": "后半夜屋门前，方闲蹲在纸钱旁。 方闲和夏叶各持一杯，夏叶刚抿酒，方闲饮尽示意空杯。",
+      "combat": false,
+      "scene": "19-01 @樊雨婷家与村道-夜 夜 外",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：后半夜屋门前，@方闲_白袍造型蹲在@为缪婴烧的纸钱旁。\n场景：19-01 @樊雨婷家与村道-夜 夜 外\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：27秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–3秒）\n景别／机位／运动：门前低位中景，先见点燃、卷纸与火星，再看最后纸片烧尽。\n画面与动作：@方闲_白袍造型蹲在门前指尖点燃@为缪婴烧的纸钱，黄纸卷曲、火星飞起；他看最后一片纸烧尽，掌心停在膝上。\n对白／音效：无台词\n音效：纸燃烧及夜风\n\n镜头 02（3–7.9秒）\n景别／机位／运动：方闲侧面中近景，地面余烬位于画边。\n画面与动作：@方闲_白袍造型望烧尽处发心声，嘴不动；只见余烬，不重复生成整张纸。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「再见。下辈子投个好胎，平平安安，福寿康宁。」\n音效：夜风\n\n镜头 03（7.9–11.4秒）\n景别／机位／运动：门框侧中景，坛封和倒杯过程清楚。\n画面与动作：@方闲_白袍造型靠门框坐下取出@银月轩蔷薇露，手抚坛封、迟疑后拆开封口，倒出一杯。\n对白／音效：无台词\n音效：坛封、倒酒声\n\n镜头 04（11.4–13.9秒）\n景别／机位／运动：门边双人中景，夏叶落座与方闲持杯同框。\n画面与动作：@夏叶_扎发造型从身后走来挨他坐下抱膝；@方闲_白袍造型转脸看她，杯口仍在手边。\n对白／音效：无台词\n音效：脚步、衣料\n\n镜头 05（13.9–15.8秒）\n景别／机位／运动：双人中近景，杯及门框可见。\n画面与动作：@方闲_白袍造型看@夏叶_扎发造型问为何不休息。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么不去休息？」\n音效：夜声\n\n镜头 06（15.8–17.1秒）\n景别／机位／运动：夏叶近中景，方闲侧脸在旁。\n画面与动作：@夏叶_扎发造型靠近他答睡不着。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「我睡不着。」\n音效：夜声\n\n镜头 07（17.1–21.1秒）\n景别／机位／运动：双人中景，依次见摸头、倒第二杯、递杯和嗅闻；两只杯子可区分。\n画面与动作：@夏叶_扎发造型低头靠手臂、侧脸朝他；@方闲_白袍造型摸她头发，另倒一杯递她，她接住凑到鼻前嗅。\n对白／音效：无台词\n音效：倒酒、杯轻响\n\n镜头 08（21.1–22.1秒）\n景别／机位／运动：双人中近景，夏叶持杯靠近鼻端。\n画面与动作：@方闲_白袍造型告诉她是甜的。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「甜的。」\n音效：夜声\n\n镜头 09（22.1–25.1秒）\n景别／机位／运动：双人中景，先见夏叶轻抿，再见方闲饮尽晃杯。\n画面与动作：@夏叶_扎发造型小心抿一口眉头慢松；@方闲_白袍造型仰头饮尽，向她晃空杯。\n对白／音效：无台词\n音效：轻饮、杯响\n\n镜头 10（25.1–27秒）\n景别／机位／运动：双人中近景，两只酒杯可辨。\n画面与动作：@方闲_白袍造型晃空杯问她没骗她吧。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「没骗你吧？」\n音效：夜声\n\n→衔接：@方闲_白袍造型和@夏叶_扎发造型各持一杯，@夏叶_扎发造型刚抿酒，@方闲_白袍造型饮尽示意空杯。"
+    },
+    {
+      "title": "枕肩入睡",
+      "opening": "后半夜，两人坐在门边，各自持杯，方闲刚晃过空杯。",
+      "ending": "夏叶枕肩熟睡，方闲靠稳门框，目光落在她脸上。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "双人中近景，夏叶侧脸与酒杯可见。",
+          "action": "夏叶应声，杯仍在手里。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「嗯。」\n音效：夜声",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：嗯。",
+              "offset": 396,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "侧面双人中景，先见饮尽与接杯，再见枕肩。",
+          "action": "夏叶喝尽杯中酒、脸颊渐红；方闲接走她空杯，她侧身脑袋轻落他肩上。",
+          "dialogue": "无台词\n音效：酒杯、衣料",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "酒杯、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.9,
+          "camera": "双人近中景，夏叶靠肩及方闲接过的杯可见。",
+          "action": "夏叶枕肩说困了。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的。我困了。」\n音效：夜声",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的。我困了。",
+              "offset": 461,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.9,
+          "camera": "双人近中景，夏叶靠肩。",
+          "action": "方闲轻声让她休息，道晚安。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好好休息。晚安。」\n音效：夜声",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：好好休息。晚安。",
+              "offset": 476,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4.5,
+          "camera": "双人中近景，保留熟睡者和手收回的停顿。",
+          "action": "夏叶闭眼呼吸渐稳，方闲抬起的胳膊缓缓放下，坐直肩不再挪；低头看她睫毛，发丝落肩，他伸到半空的手轻轻收回。",
+          "dialogue": "无台词\n音效：夜风",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.7,
+          "camera": "杯中余光近景转到双人侧面中景。",
+          "action": "残酒映门前微光；方闲靠稳门框让她枕肩，目光从夜空回到她安睡的脸。",
+          "dialogue": "无台词\n音效：夜风",
+          "sceneId": "19-01",
+          "visualAssetIds": [
+            "fan-house-exterior-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-night",
+              "usage": "visual",
+              "label": "樊雨婷家门前",
+              "quote": "场景：樊雨婷家·门前，后半夜，外",
+              "offset": 14,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+              "offset": 51,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从身后走来，挨着他坐下",
+              "offset": 193,
+              "sceneId": "19-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "拆开封口，倒出一杯",
+              "offset": 177,
+              "sceneId": "19-01"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "id": "part2",
+      "assetIds": [
+        "fan-house-exterior-night",
+        "xia-human-tied-hair",
+        "fang-white",
+        "wine-cup-default"
+      ],
+      "openingAssetIds": [
+        "fan-house-exterior-night",
+        "xia-human-tied-hair",
+        "fang-white",
+        "wine-cup-default"
+      ],
+      "sourceSceneIds": [
+        "19-01"
+      ],
+      "summary": "两人坐在门边，各自持杯，方闲刚晃过空杯。 夏叶枕肩熟睡，方闲靠稳门框，目光落在她脸上。",
+      "combat": false,
+      "scene": "19-01 @樊雨婷家与村道-夜 夜 外",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 8
+      },
+      "prompt": "←承上：后半夜，两人坐在门边，各自持杯，@方闲_白袍造型刚晃过空杯。\n场景：19-01 @樊雨婷家与村道-夜 夜 外\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：15秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–1秒）\n景别／机位／运动：双人中近景，夏叶侧脸与酒杯可见。\n画面与动作：@夏叶_扎发造型应声，杯仍在手里。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「嗯。」\n音效：夜声\n\n镜头 02（1–5秒）\n景别／机位／运动：侧面双人中景，先见饮尽与接杯，再见枕肩。\n画面与动作：@夏叶_扎发造型喝尽杯中酒、脸颊渐红；@方闲_白袍造型接走她空杯，她侧身脑袋轻落他肩上。\n对白／音效：无台词\n音效：酒杯、衣料\n\n镜头 03（5–6.9秒）\n景别／机位／运动：双人近中景，夏叶靠肩及方闲接过的杯可见。\n画面与动作：@夏叶_扎发造型枕肩说困了。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的。我困了。」\n音效：夜声\n\n镜头 04（6.9–8.8秒）\n景别／机位／运动：双人近中景，夏叶靠肩。\n画面与动作：@方闲_白袍造型轻声让她休息，道晚安。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好好休息。晚安。」\n音效：夜声\n\n镜头 05（8.8–13.3秒）\n景别／机位／运动：双人中近景，保留熟睡者和手收回的停顿。\n画面与动作：@夏叶_扎发造型闭眼呼吸渐稳，@方闲_白袍造型抬起的胳膊缓缓放下，坐直肩不再挪；低头看她睫毛，发丝落肩，他伸到半空的手轻轻收回。\n对白／音效：无台词\n音效：夜风\n\n镜头 06（13.3–15秒）\n景别／机位／运动：杯中余光近景转到双人侧面中景。\n画面与动作：残酒映门前微光；@方闲_白袍造型靠稳门框让她枕肩，目光从夜空回到她安睡的脸。\n对白／音效：无台词\n音效：夜风\n\n→衔接：@夏叶_扎发造型枕肩熟睡，@方闲_白袍造型靠稳门框，目光落在她脸上。"
+    },
+    {
+      "title": "清晨报活",
+      "opening": "清晨门前，夏叶仍靠在方闲肩头，屋内声音尚未响起。",
+      "ending": "樊雨婷行礼说愿意给报酬，转身去枕边。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.3,
+          "camera": "门前双人中景，方闲与睡着夏叶在门边。",
+          "action": "屋内有人以VO呼喊，说话者不入画。",
+          "dialogue": "樊雨婷（VO）【成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我还活着！」\n音效：屋内画外人声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-house-exterior-morning",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fan-yuting-common"
+          ],
+          "soundNotes": [
+            "屋内画外人声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-morning",
+              "usage": "visual",
+              "label": "樊家门前晨光",
+              "quote": "阳光透过柳叶落在他肩上",
+              "offset": 754,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶一个激灵，睁开眼",
+              "offset": 729,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "speaker",
+              "label": "樊雨婷",
+              "quote": "樊雨婷（VO）：我还活着！",
+              "offset": 710,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.5,
+          "camera": "门侧近中景跟睁眼和侧脸，再跟方闲扶框起身。",
+          "action": "夏叶激灵睁眼先看方闲侧脸，阳光透柳叶落他肩；方闲确认她醒来后扶门框站起进屋。",
+          "dialogue": "无台词\n音效：晨间鸟声、脚步",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-house-exterior-morning",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "晨间鸟声、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-house-exterior-morning",
+              "usage": "visual",
+              "label": "樊家门前晨光",
+              "quote": "阳光透过柳叶落在他肩上",
+              "offset": 754,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶一个激灵，睁开眼",
+              "offset": 729,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "屋内中景，先见樊自查跺脚再见方闲入门。",
+          "action": "屋内樊摸胸口胳膊、来回转身喜得跺脚；见方闲进来赶忙俯身行礼。",
+          "dialogue": "无台词\n音效：衣料、脚步",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fan-yuting-common",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6.2,
+          "camera": "双人中景，樊俯身、方闲在门口。",
+          "action": "樊向方闲行礼道谢并说理应给报酬。",
+          "dialogue": "樊雨婷【成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢仙师！对了，仙师救我一命，理应取些报酬才是。」\n音效：室内晨声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fan-yuting-common",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fan-yuting-common"
+          ],
+          "soundNotes": [
+            "室内晨声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "speaker",
+              "label": "樊雨婷",
+              "quote": "樊雨婷：多谢仙师！对了，仙师救我一命，理应取些报酬才是。",
+              "offset": 838,
+              "sceneId": "19-02"
+            }
+          ]
+        }
+      ],
+      "duration": 14,
+      "id": "part3",
+      "assetIds": [
+        "fan-house-exterior-morning",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fan-yuting-common",
+        "fan-bedroom-day"
+      ],
+      "openingAssetIds": [
+        "fan-house-exterior-morning",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "19-02"
+      ],
+      "summary": "清晨门前，夏叶仍靠在方闲肩头，屋内声音尚未响起。 樊雨婷行礼说愿意给报酬，转身去枕边。",
+      "combat": false,
+      "scene": "场景：19-02 @樊雨婷家门前_晨光 日 外 | 镜头1-2\n场景：19-02 @樊雨婷卧房-日 日 内 | 镜头3-4",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 10
+      },
+      "prompt": "←承上：清晨门前，@夏叶_扎发造型仍靠在@方闲_白袍造型肩头，屋内声音尚未响起。\n场景：场景：19-02 @樊雨婷家门前_晨光 日 外 | 镜头1-2\n场景：19-02 @樊雨婷卧房-日 日 内 | 镜头3-4\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：14秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–1.3秒）\n景别／机位／运动：门前双人中景，方闲与睡着夏叶在门边。\n画面与动作：屋内有人以VO呼喊，说话者不入画。\n对白／音效：@樊雨婷（VO）【成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我还活着！」\n音效：屋内画外人声\n\n镜头 02（1.3–4.8秒）\n景别／机位／运动：门侧近中景跟睁眼和侧脸，再跟方闲扶框起身。\n画面与动作：@夏叶_扎发造型激灵睁眼先看@方闲_白袍造型侧脸，阳光透柳叶落他肩；@方闲_白袍造型确认她醒来后扶门框站起进屋。\n对白／音效：无台词\n音效：晨间鸟声、脚步\n\n镜头 03（4.8–7.8秒）\n景别／机位／运动：屋内中景，先见樊自查跺脚再见方闲入门。\n画面与动作：屋内樊摸胸口胳膊、来回转身喜得跺脚；见@方闲_白袍造型进来赶忙俯身行礼。\n对白／音效：无台词\n音效：衣料、脚步\n\n镜头 04（7.8–14秒）\n景别／机位／运动：双人中景，樊俯身、方闲在门口。\n画面与动作：樊向@方闲_白袍造型行礼道谢并说理应给报酬。\n对白／音效：@樊雨婷【成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢仙师！对了，仙师救我一命，理应取些报酬才是。」\n音效：室内晨声\n\n→衔接：@樊雨婷行礼说愿意给报酬，转身去枕边。"
+    },
+    {
+      "title": "不收钱袋",
+      "opening": "清晨，樊雨婷刚道谢，方闲站在屋内门口。",
+      "ending": "樊答说有玉佩类物件，正要从枕下找。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "屋内中景，先见樊转身再见方闲伸手。",
+          "action": "樊转身去翻枕边，方闲伸手叫住他。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fan-yuting-common",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.1,
+          "camera": "双人中近景，伸手动作保持。",
+          "action": "方闲伸手说自己用不上。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别别别。我用不上。」\n音效：静声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fang-white",
+            "fan-yuting-common"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：别别别。我用不上。",
+              "offset": 897,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "双人中景，钱袋交接与铺盖同框。",
+          "action": "樊捧钱袋回身停住；方闲看过简单铺盖，伸手把钱袋推回他怀中。",
+          "dialogue": "无台词\n音效：钱袋轻响",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fan-yuting-common",
+            "fang-white",
+            "fan-money-pouch-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "钱袋轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-money-pouch-default",
+              "usage": "visual",
+              "label": "钱袋",
+              "quote": "樊雨婷捧着钱袋回身",
+              "offset": 920,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.5,
+          "camera": "双人近中景，樊双手拢钱袋听。",
+          "action": "方闲说救人另有其人，叮嘱每年七月十五烧纸。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「救你的另有其人。以后每年七月十五，记得烧纸。」\n音效：室内晨声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fang-white",
+            "fan-yuting-common",
+            "fan-money-pouch-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "室内晨声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-money-pouch-default",
+              "usage": "visual",
+              "label": "钱袋",
+              "quote": "樊雨婷捧着钱袋回身",
+              "offset": 920,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：救你的另有其人。以后每年七月十五，记得烧纸。",
+              "offset": 967,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.8,
+          "camera": "双人中景，目光转向枕边。",
+          "action": "樊忙点头收笑，双手把钱袋拢好；方闲望向枕边。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fan-yuting-common",
+            "fang-white",
+            "fan-money-pouch-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-money-pouch-default",
+              "usage": "visual",
+              "label": "钱袋",
+              "quote": "樊雨婷捧着钱袋回身",
+              "offset": 920,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3.5,
+          "camera": "方闲与樊中近景，枕边方向留画。",
+          "action": "方闲问有没有玉佩之类物件。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你这有没有玉佩之类的物件？」\n音效：静声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fang-white",
+            "fan-yuting-common"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你这有没有玉佩之类的物件？",
+              "offset": 1047,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1.6,
+          "camera": "樊近中景，方闲侧肩在前。",
+          "action": "樊回答还真有。",
+          "dialogue": "樊雨婷【成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「还真有。」\n音效：静声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fan-yuting-common",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fan-yuting-common"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "speaker",
+              "label": "樊雨婷",
+              "quote": "樊雨婷：还真有。",
+              "offset": 1072,
+              "sceneId": "19-02"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part4",
+      "assetIds": [
+        "fan-bedroom-day",
+        "fan-yuting-common",
+        "fang-white",
+        "fan-money-pouch-default"
+      ],
+      "openingAssetIds": [
+        "fan-bedroom-day",
+        "fan-yuting-common",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "19-02"
+      ],
+      "summary": "樊雨婷刚道谢，方闲站在屋内门口。 樊答说有玉佩类物件，正要从枕下找。",
+      "combat": false,
+      "scene": "19-02 @樊雨婷卧房-日 日 内",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 14
+      },
+      "prompt": "←承上：清晨，@樊雨婷刚道谢，@方闲_白袍造型站在屋内门口。\n场景：19-02 @樊雨婷卧房-日 日 内\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：18秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–1秒）\n景别／机位／运动：屋内中景，先见樊转身再见方闲伸手。\n画面与动作：樊转身去翻枕边，@方闲_白袍造型伸手叫住他。\n对白／音效：无台词\n音效：衣料\n\n镜头 02（1–3.1秒）\n景别／机位／运动：双人中近景，伸手动作保持。\n画面与动作：@方闲_白袍造型伸手说自己用不上。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别别别。我用不上。」\n音效：静声\n\n镜头 03（3.1–5.6秒）\n景别／机位／运动：双人中景，钱袋交接与铺盖同框。\n画面与动作：樊捧@樊雨婷钱袋回身停住；@方闲_白袍造型看过简单铺盖，伸手把@樊雨婷钱袋推回他怀中。\n对白／音效：无台词\n音效：钱袋轻响\n\n镜头 04（5.6–11.1秒）\n景别／机位／运动：双人近中景，樊双手拢钱袋听。\n画面与动作：@方闲_白袍造型说救人另有其人，叮嘱每年七月十五烧纸。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「救你的另有其人。以后每年七月十五，记得烧纸。」\n音效：室内晨声\n\n镜头 05（11.1–12.9秒）\n景别／机位／运动：双人中景，目光转向枕边。\n画面与动作：樊忙点头收笑，双手把@樊雨婷钱袋拢好；@方闲_白袍造型望向枕边。\n对白／音效：无台词\n音效：衣料\n\n镜头 06（12.9–16.4秒）\n景别／机位／运动：方闲与樊中近景，枕边方向留画。\n画面与动作：@方闲_白袍造型问有没有玉佩之类物件。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你这有没有玉佩之类的物件？」\n音效：静声\n\n镜头 07（16.4–18秒）\n景别／机位／运动：樊近中景，方闲侧肩在前。\n画面与动作：樊回答还真有。\n对白／音效：@樊雨婷【成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「还真有。」\n音效：静声\n\n→衔接：樊答说有玉佩类物件，正要从枕下找。"
+    },
+    {
+      "title": "翡翠澄清",
+      "opening": "清晨，樊雨婷在枕边，方闲站在他身旁。",
+      "ending": "方闲把处理后的翡翠交还樊雨婷，三人离开。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "双人中景先见枕下取物及交接，再近看掌心那一枚由浑浊渐变澄清。",
+          "action": "樊从枕下翻出一枚浑浊的 @樊雨婷翡翠 ，方闲接过掂量并注入灵力；同一枚逐渐缩小并变为 @樊雨婷翡翠_澄清 ，两种形态不并列生成。",
+          "dialogue": "无台词\n音效：布料、细微灵力声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fan-yuting-common",
+            "fang-white",
+            "fan-jade-stone-cloudy",
+            "fan-jade-stone-clear"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "布料、细微灵力声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-jade-stone-cloudy",
+              "usage": "visual",
+              "label": "翡翠",
+              "quote": "他从枕下翻出一枚翡翠",
+              "offset": 1086,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-jade-stone-clear",
+              "usage": "visual",
+              "label": "翡翠",
+              "quote": "翡翠缩小一圈，浑浊的颜色渐渐澄清",
+              "offset": 1114,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.3,
+          "camera": "方闲及樊双人中近景，澄清翡翠在掌中。",
+          "action": "方闲看手中已澄清翡翠，说好生保留。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好生保留。」\n音效：静声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fang-white",
+            "fan-yuting-common",
+            "fan-jade-stone-clear"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-jade-stone-clear",
+              "usage": "visual",
+              "label": "翡翠",
+              "quote": "翡翠缩小一圈，浑浊的颜色渐渐澄清",
+              "offset": 1114,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：好生保留。",
+              "offset": 1135,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 14.1,
+          "camera": "掌中翡翠近景缓移到方闲表情；不生成未见妖魔。",
+          "action": "方闲以内心独白解释翡翠防邪及伪装村庄气息，嘴不动。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】：「除了辟邪，这块翡翠还能帮樊家村伪装成有大凶占据的假象。妖魔鬼怪讲究地盘，小鱼小虾见到樊家村有主，自然不敢接近。」\n音效：室内静声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fang-white",
+            "fan-yuting-common",
+            "fan-jade-stone-clear"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-jade-stone-clear",
+              "usage": "visual",
+              "label": "翡翠",
+              "quote": "翡翠缩小一圈，浑浊的颜色渐渐澄清",
+              "offset": 1114,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：除了辟邪，这块翡翠还能帮樊家村伪装成有大凶占据的假象。妖魔鬼怪讲究地盘，小鱼小虾见到樊家村有主，自然不敢接近。",
+              "offset": 1152,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "双人中景，先见抛接、捧胸，再见拍肩与目光。",
+          "action": "翡翠抛回樊手里，他慌忙接住捧胸；方闲拍他肩、看着他的眼睛。",
+          "dialogue": "无台词\n音效：翡翠轻响、衣料",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fang-white",
+            "fan-yuting-common",
+            "fan-jade-stone-clear"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "翡翠轻响、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-jade-stone-clear",
+              "usage": "visual",
+              "label": "翡翠",
+              "quote": "翡翠缩小一圈，浑浊的颜色渐渐澄清",
+              "offset": 1114,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.4,
+          "camera": "双人中近景，樊捧翡翠听。",
+          "action": "方闲放缓声音说“人各有命。好好活着。”",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「人各有命。好好活着。」\n音效：静声",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fang-white",
+            "fan-yuting-common",
+            "fan-jade-stone-clear"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-jade-stone-clear",
+              "usage": "visual",
+              "label": "翡翠",
+              "quote": "翡翠缩小一圈，浑浊的颜色渐渐澄清",
+              "offset": 1114,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：人各有命。好好活着。",
+              "offset": 1275,
+              "sceneId": "19-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4.2,
+          "camera": "由樊低头轻摇至门口三人背影，再跟樊追到门边。",
+          "action": "樊低头看翡翠，再抬眼时方闲已领夏叶与明正卿到门口；樊追至门边站在朝阳中，望三人背影远去。",
+          "dialogue": "无台词\n音效：脚步、晨风",
+          "sceneId": "19-02",
+          "visualAssetIds": [
+            "fan-bedroom-day",
+            "fan-yuting-common",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ming-zhengqing-default",
+            "fan-jade-stone-clear"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、晨风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fan-bedroom-day",
+              "usage": "visual",
+              "label": "樊雨婷卧房",
+              "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+              "offset": 663,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-yuting-common",
+              "usage": "visual",
+              "label": "樊雨婷",
+              "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+              "offset": 793,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+              "offset": 766,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶一个激灵，睁开眼",
+              "offset": 729,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "方闲_白袍造型已领两人走到门口",
+              "offset": 1314,
+              "sceneId": "19-02"
+            },
+            {
+              "assetId": "fan-jade-stone-clear",
+              "usage": "visual",
+              "label": "翡翠",
+              "quote": "翡翠缩小一圈，浑浊的颜色渐渐澄清",
+              "offset": 1114,
+              "sceneId": "19-02"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "id": "part5",
+      "assetIds": [
+        "fan-bedroom-day",
+        "fan-yuting-common",
+        "fang-white",
+        "fan-jade-stone-cloudy",
+        "fan-jade-stone-clear",
+        "xia-human-tied-hair",
+        "ming-zhengqing-default"
+      ],
+      "openingAssetIds": [
+        "fan-bedroom-day",
+        "fan-yuting-common",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "19-02"
+      ],
+      "summary": "樊雨婷在枕边，方闲站在他身旁。 方闲把处理后的翡翠交还樊雨婷，三人离开。",
+      "combat": false,
+      "scene": "19-02 @樊雨婷卧房-日 日 内",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 17
+      },
+      "prompt": "←承上：清晨，@樊雨婷在枕边，@方闲_白袍造型站在他身旁。\n场景：19-02 @樊雨婷卧房-日 日 内\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：28秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–4秒）\n景别／机位／运动：双人中景先见枕下取物及交接，再近看掌心那一枚由浑浊渐变澄清。\n画面与动作：樊从枕下翻出一枚浑浊的 @樊雨婷翡翠 ，@方闲_白袍造型接过掂量并注入灵力；同一枚逐渐缩小并变为 @樊雨婷翡翠_澄清 ，两种形态不并列生成。\n对白／音效：无台词\n音效：布料、细微灵力声\n\n镜头 02（4–5.3秒）\n景别／机位／运动：方闲及樊双人中近景，澄清翡翠在掌中。\n画面与动作：@方闲_白袍造型看手中已澄清@樊雨婷翡翠_澄清，说好生保留。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好生保留。」\n音效：静声\n\n镜头 03（5.3–19.4秒）\n景别／机位／运动：掌中翡翠近景缓移到方闲表情；不生成未见妖魔。\n画面与动作：@方闲_白袍造型以内心独白解释@樊雨婷翡翠_澄清防邪及伪装村庄气息，嘴不动。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「除了辟邪，这块翡翠还能帮樊家村伪装成有大凶占据的假象。妖魔鬼怪讲究地盘，小鱼小虾见到樊家村有主，自然不敢接近。」\n音效：室内静声\n\n镜头 04（19.4–21.4秒）\n景别／机位／运动：双人中景，先见抛接、捧胸，再见拍肩与目光。\n画面与动作：@樊雨婷翡翠_澄清抛回樊手里，他慌忙接住捧胸；@方闲_白袍造型拍他肩、看着他的眼睛。\n对白／音效：无台词\n音效：翡翠轻响、衣料\n\n镜头 05（21.4–23.8秒）\n景别／机位／运动：双人中近景，樊捧翡翠听。\n画面与动作：@方闲_白袍造型放缓声音说“人各有命。好好活着。”\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「人各有命。好好活着。」\n音效：静声\n\n镜头 06（23.8–28秒）\n景别／机位／运动：由樊低头轻摇至门口三人背影，再跟樊追到门边。\n画面与动作：樊低头看@樊雨婷翡翠_澄清，再抬眼时@方闲_白袍造型已领@夏叶_扎发造型与@明正卿到门口；樊追至门边站在朝阳中，望三人背影远去。\n对白／音效：无台词\n音效：脚步、晨风\n\n→衔接：@方闲_白袍造型把处理后的@樊雨婷翡翠_澄清交还@樊雨婷，三人离开。"
+    },
+    {
+      "title": "握手与盘缠",
+      "opening": "白日县衙正堂，李县令双手握着方闲的手。",
+      "ending": "明正卿站近，方闲松手，李县令揉手，夏叶在旁唤他。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "双人中近景，握手、县令反应同框。",
+          "action": "李县令双手握方闲的手连连点头；方闲含笑却越握越紧，县令眉心一跳仍笑。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "li-magistrate-lushu-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.5,
+          "camera": "双人中近景，手仍握着。",
+          "action": "方闲握手称除魔卫道只是本分。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「除魔卫道，不为虚名，本分而已。」\n音效：堂内静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "li-magistrate-lushu-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：除魔卫道，不为虚名，本分而已。",
+              "offset": 1472,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8.5,
+          "camera": "县令中近景，握手在画面下缘。",
+          "action": "李县令仍挂笑连声称赞。",
+          "dialogue": "李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「道长高义！方道长年少有为，淡泊名利，实乃我辈楷模，今生一见三生有幸……」\n音效：堂内静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "li-magistrate-lushu-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-magistrate-lushu-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "speaker",
+              "label": "李县令",
+              "quote": "李县令：道长高义！方道长年少有为，淡泊名利，实乃我辈楷模，今生一见三生有幸……",
+              "offset": 1499,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.5,
+          "camera": "三人中景，先见明起身、方闲松手，再跟县令揉手。",
+          "action": "明正卿从椅上起身凑近，方闲终于松手；县令收手入袖轻揉。",
+          "dialogue": "无台词\n音效：椅脚、衣袖",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "ming-zhengqing-default",
+            "fang-white",
+            "li-magistrate-lushu-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "椅脚、衣袖"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 10.5,
+          "camera": "三人中近景，明向方闲说话。",
+          "action": "明提赴朝歌盘缠未有着落。",
+          "dialogue": "明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「哎呦，师兄！这回去朝歌的盘缠还没着落呢，虽然咱听雪楼不是爱钱的人，但总归要吃饭的吧？」\n音效：堂内静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "ming-zhengqing-default",
+            "fang-white",
+            "li-magistrate-lushu-default"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "speaker",
+              "label": "明正卿",
+              "quote": "明正卿：哎呦，师兄！这回去朝歌的盘缠还没着落呢，虽然咱听雪楼不是爱钱的人，但总归要吃饭的吧？",
+              "offset": 1591,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "夏叶近中景，方闲侧脸在前。",
+          "action": "夏叶抬脸唤掌柜。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的……」\n音效：堂内静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+              "offset": 1655,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的……",
+              "offset": 1641,
+              "sceneId": "19-03"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "id": "part6",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "li-magistrate-lushu-default"
+      ],
+      "sourceSceneIds": [
+        "19-03"
+      ],
+      "summary": "白日县衙正堂，李县令双手握着方闲的手。 明正卿站近，方闲松手，李县令揉手，夏叶在旁唤他。",
+      "combat": false,
+      "scene": "19-03 @鹿水县县衙正堂 日 内",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "prompt": "←承上：白日@鹿水县县衙正堂，@鹿水县李县令双手握着@方闲_白袍造型的手。\n场景：19-03 @鹿水县县衙正堂 日 内\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：29秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–2秒）\n景别／机位／运动：双人中近景，握手、县令反应同框。\n画面与动作：@鹿水县李县令双手握@方闲_白袍造型的手连连点头；@方闲_白袍造型含笑却越握越紧，县令眉心一跳仍笑。\n对白／音效：无台词\n音效：衣料\n\n镜头 02（2–5.5秒）\n景别／机位／运动：双人中近景，手仍握着。\n画面与动作：@方闲_白袍造型握手称除魔卫道只是本分。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「除魔卫道，不为虚名，本分而已。」\n音效：堂内静声\n\n镜头 03（5.5–14秒）\n景别／机位／运动：县令中近景，握手在画面下缘。\n画面与动作：@鹿水县李县令仍挂笑连声称赞。\n对白／音效：@鹿水县李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「道长高义！方道长年少有为，淡泊名利，实乃我辈楷模，今生一见三生有幸……」\n音效：堂内静声\n\n镜头 04（14–16.5秒）\n景别／机位／运动：三人中景，先见明起身、方闲松手，再跟县令揉手。\n画面与动作：@明正卿从椅上起身凑近，@方闲_白袍造型终于松手；县令收手入袖轻揉。\n对白／音效：无台词\n音效：椅脚、衣袖\n\n镜头 05（16.5–27秒）\n景别／机位／运动：三人中近景，明向方闲说话。\n画面与动作：明提赴朝歌盘缠未有着落。\n对白／音效：@明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「哎呦，师兄！这回去朝歌的盘缠还没着落呢，虽然咱听雪楼不是爱钱的人，但总归要吃饭的吧？」\n音效：堂内静声\n\n镜头 06（27–29秒）\n景别／机位／运动：夏叶近中景，方闲侧脸在前。\n画面与动作：@夏叶_扎发造型抬脸唤掌柜。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的……」\n音效：堂内静声\n\n→衔接：@明正卿站近，@方闲_白袍造型松手，@鹿水县李县令揉手，@夏叶_扎发造型在旁唤他。"
+    },
+    {
+      "title": "多加三成",
+      "opening": "夏叶望着方闲，李县令与明正卿在旁。",
+      "ending": "李县令请方闲收下追加的报酬。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 0.8,
+          "camera": "三人中景，视线从夏叶经方闲转到县令。",
+          "action": "夏叶眼巴巴等方闲，他看她又看县令，眉轻皱。",
+          "dialogue": "无台词\n音效：静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "xia-human-tied-hair",
+            "fang-white",
+            "li-magistrate-lushu-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+              "offset": 1655,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 20.8,
+          "camera": "正堂四人中景，县令朝三位仙师说话。",
+          "action": "李县令以个人名义在原报酬上再加三成。",
+          "dialogue": "李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我懂我懂。听雪楼堂堂九大仙门之首，三位仙师更是人中龙凤，怎么会在乎这些凡间俗物呢？可鹿水县地方小，也只剩下俗物了。这样，在下仅以我个人的名义，在原本的报酬上，再加三成！」\n音效：堂内静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "li-magistrate-lushu-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ming-zhengqing-default"
+          ],
+          "speakerAssetIds": [
+            "li-magistrate-lushu-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+              "offset": 1655,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "speaker",
+              "label": "李县令",
+              "quote": "李县令：我懂我懂。听雪楼堂堂九大仙门之首，三位仙师更是人中龙凤，怎么会在乎这些凡间俗物呢？可鹿水县地方小，也只剩下俗物了。这样，在下仅以我个人的名义，在原本的报酬上，再加三成！",
+              "offset": 1702,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.1,
+          "camera": "方闲近中景，县令在侧。",
+          "action": "方闲垂眼犹豫回应不好意思。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这多不好意思……」\n音效：静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "li-magistrate-lushu-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这多不好意思……",
+              "offset": 1794,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "明近中景，方闲在视线前。",
+          "action": "明正卿催叫师兄。",
+          "dialogue": "明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「师兄！」\n音效：静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "ming-zhengqing-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-default"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "speaker",
+              "label": "明正卿",
+              "quote": "明正卿：师兄！",
+              "offset": 1814,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "夏叶近中景，方闲侧肩在前。",
+          "action": "夏叶唤掌柜。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的！」\n音效：静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+              "offset": 1655,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的！",
+              "offset": 1825,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4.3,
+          "camera": "县令中近景，方闲在对面。",
+          "action": "县令请方闲勉为其难收下。",
+          "dialogue": "李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，你就勉为其难的收下吧！」\n音效：静声",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "li-magistrate-lushu-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-magistrate-lushu-default"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "speaker",
+              "label": "李县令",
+              "quote": "李县令：仙师，你就勉为其难的收下吧！",
+              "offset": 1836,
+              "sceneId": "19-03"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "id": "part7",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "xia-human-tied-hair",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default"
+      ],
+      "openingAssetIds": [
+        "lushu-yamen-hall-day",
+        "xia-human-tied-hair",
+        "fang-white",
+        "li-magistrate-lushu-default"
+      ],
+      "sourceSceneIds": [
+        "19-03"
+      ],
+      "summary": "夏叶望着方闲，李县令与明正卿在旁。 李县令请方闲收下追加的报酬。",
+      "combat": false,
+      "scene": "19-03 @鹿水县县衙正堂 日 内",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 26
+      },
+      "prompt": "←承上：@夏叶_扎发造型望着@方闲_白袍造型，@鹿水县李县令与@明正卿在旁。\n场景：19-03 @鹿水县县衙正堂 日 内\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：30秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–0.8秒）\n景别／机位／运动：三人中景，视线从夏叶经方闲转到县令。\n画面与动作：@夏叶_扎发造型眼巴巴等@方闲_白袍造型，他看她又看县令，眉轻皱。\n对白／音效：无台词\n音效：静声\n\n镜头 02（0.8–21.6秒）\n景别／机位／运动：正堂四人中景，县令朝三位仙师说话。\n画面与动作：@鹿水县李县令以个人名义在原报酬上再加三成。\n对白／音效：@鹿水县李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我懂我懂。听雪楼堂堂九大仙门之首，三位仙师更是人中龙凤，怎么会在乎这些凡间俗物呢？可鹿水县地方小，也只剩下俗物了。这样，在下仅以我个人的名义，在原本的报酬上，再加三成！」\n音效：堂内静声\n\n镜头 03（21.6–23.7秒）\n景别／机位／运动：方闲近中景，县令在侧。\n画面与动作：@方闲_白袍造型垂眼犹豫回应不好意思。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这多不好意思……」\n音效：静声\n\n镜头 04（23.7–24.7秒）\n景别／机位／运动：明近中景，方闲在视线前。\n画面与动作：@明正卿催叫师兄。\n对白／音效：@明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「师兄！」\n音效：静声\n\n镜头 05（24.7–25.7秒）\n景别／机位／运动：夏叶近中景，方闲侧肩在前。\n画面与动作：@夏叶_扎发造型唤掌柜。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的！」\n音效：静声\n\n镜头 06（25.7–30秒）\n景别／机位／运动：县令中近景，方闲在对面。\n画面与动作：县令请@方闲_白袍造型勉为其难收下。\n对白／音效：@鹿水县李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，你就勉为其难的收下吧！」\n音效：静声\n\n→衔接：@鹿水县李县令请@方闲_白袍造型收下追加的报酬。"
+    },
+    {
+      "title": "领赏去",
+      "opening": "县令刚请方闲收下赏金，明正卿和夏叶在旁。",
+      "ending": "方闲三人走远，李县令在堂门边嘴角抽动。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "正堂中景，先见拱手，再见县令让路与明推行。",
+          "action": "方闲垂眼笑并向县令拱手；县令让出通往账房的路，明正卿推他往外走。",
+          "dialogue": "无台词\n音效：衣袖、脚步",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "li-magistrate-lushu-default",
+            "ming-zhengqing-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+              "offset": 1655,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.4,
+          "camera": "方闲与县令、明正卿中景。",
+          "action": "方闲边走道谢。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那就多谢李县令了。」\n音效：脚步",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "li-magistrate-lushu-default",
+            "ming-zhengqing-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那就多谢李县令了。",
+              "offset": 1912,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7.4,
+          "camera": "侧向三人中景，跟他们往外。",
+          "action": "明推着方闲说要领赏、自己也有苦劳。",
+          "dialogue": "明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「走走走，领赏去。我这一趟，没有功劳也有苦劳，是不是得意思意思？」\n音效：脚步",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "ming-zhengqing-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-default"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+              "offset": 1655,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "speaker",
+              "label": "明正卿",
+              "quote": "明正卿：走走走，领赏去。我这一趟，没有功劳也有苦劳，是不是得意思意思？",
+              "offset": 1933,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4.4,
+          "camera": "双人中近景，夏叶在侧。",
+          "action": "方闲看明说两人并不太熟。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「其实我仔细想了想，咱俩也不是很熟。」\n音效：脚步",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "ming-zhengqing-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+              "offset": 1655,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：其实我仔细想了想，咱俩也不是很熟。",
+              "offset": 1972,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3.2,
+          "camera": "双人中近景，夏叶在后。",
+          "action": "明笑着提五岁那年，话未说完。",
+          "dialogue": "明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「诶！你可别忘了，五岁那年……」\n音效：脚步",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "ming-zhengqing-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-default"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+              "offset": 1655,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "speaker",
+              "label": "明正卿",
+              "quote": "明正卿：诶！你可别忘了，五岁那年……",
+              "offset": 2001,
+              "sceneId": "19-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.6,
+          "camera": "门口宽中景，先见瞪与侧让，再收远处县令表情。",
+          "action": "方闲扭头瞪明，明笑着侧让；夏叶跟上，李县令留在堂门边望三人远去，嘴角抽一下。",
+          "dialogue": "无台词\n音效：脚步渐远",
+          "sceneId": "19-03",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "ming-zhengqing-default",
+            "xia-human-tied-hair",
+            "li-magistrate-lushu-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步渐远"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县县衙正堂",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 1364,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "ming-zhengqing-default",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿从椅上站起，向前凑近",
+              "offset": 1544,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+              "offset": 1655,
+              "sceneId": "19-03"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令双手握着方闲_白袍造型的手",
+              "offset": 1408,
+              "sceneId": "19-03"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "id": "part8",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "19-03"
+      ],
+      "summary": "县令刚请方闲收下赏金，明正卿和夏叶在旁。 方闲三人走远，李县令在堂门边嘴角抽动。",
+      "combat": false,
+      "scene": "19-03 @鹿水县县衙正堂 日 内",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：县令刚请@方闲_白袍造型收下赏金，@明正卿和@夏叶_扎发造型在旁。\n场景：19-03 @鹿水县县衙正堂 日 内\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：22秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–2秒）\n景别／机位／运动：正堂中景，先见拱手，再见县令让路与明推行。\n画面与动作：@方闲_白袍造型垂眼笑并向县令拱手；县令让出通往账房的路，@明正卿推他往外走。\n对白／音效：无台词\n音效：衣袖、脚步\n\n镜头 02（2–4.4秒）\n景别／机位／运动：方闲与县令、明正卿中景。\n画面与动作：@方闲_白袍造型边走道谢。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那就多谢李县令了。」\n音效：脚步\n\n镜头 03（4.4–11.8秒）\n景别／机位／运动：侧向三人中景，跟他们往外。\n画面与动作：明推着@方闲_白袍造型说要领赏、自己也有苦劳。\n对白／音效：@明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「走走走，领赏去。我这一趟，没有功劳也有苦劳，是不是得意思意思？」\n音效：脚步\n\n镜头 04（11.8–16.2秒）\n景别／机位／运动：双人中近景，夏叶在侧。\n画面与动作：@方闲_白袍造型看明说两人并不太熟。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「其实我仔细想了想，咱俩也不是很熟。」\n音效：脚步\n\n镜头 05（16.2–19.4秒）\n景别／机位／运动：双人中近景，夏叶在后。\n画面与动作：明笑着提五岁那年，话未说完。\n对白／音效：@明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「诶！你可别忘了，五岁那年……」\n音效：脚步\n\n镜头 06（19.4–22秒）\n景别／机位／运动：门口宽中景，先见瞪与侧让，再收远处县令表情。\n画面与动作：@方闲_白袍造型扭头瞪明，明笑着侧让；@夏叶_扎发造型跟上，@鹿水县李县令留在堂门边望三人远去，嘴角抽一下。\n对白／音效：无台词\n音效：脚步渐远\n\n→衔接：@方闲_白袍造型三人走远，@鹿水县李县令在堂门边嘴角抽动。"
+    },
+    {
+      "title": "药草地的令牌",
+      "opening": "夜间北域山野，无骨老人正在采药；痕迹与令牌暂在画外。",
+      "ending": "老人以灵力托起不明令牌，转身飞往罗睺宫。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.5,
+          "camera": "草地中景先见收药，再移至骨血刀痕及令牌。",
+          "action": "无骨老人采好药草收入袋中；转身看见草丛中断兽骨、黑血、刀痕旁躺着一块令牌。",
+          "dialogue": "无台词\n音效：草叶、袋口",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "northern-herb-ground-clues-night",
+            "wugu-elder-default",
+            "northern-herb-default",
+            "northern-herb-bag-default",
+            "luohou-unknown-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "草叶、袋口"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-herb-ground-clues-night",
+              "usage": "visual",
+              "label": "药草地现场痕迹",
+              "quote": "断裂兽骨、发黑血迹与几道刀痕旁，躺着一块令牌",
+              "offset": 2160,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "northern-herb-default",
+              "usage": "visual",
+              "label": "药草",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "northern-herb-bag-default",
+              "usage": "visual",
+              "label": "袋",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "luohou-unknown-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "躺着一块令牌",
+              "offset": 2176,
+              "sceneId": "19-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.5,
+          "camera": "老人侧面中景，伸手收回后随目光摇到空旷山野。",
+          "action": "他手伸一半又收袖，神识向四周扩散；远处妖兽低吼，他循声看去、确认山野无人才回望令牌。",
+          "dialogue": "无台词\n音效：远处妖兽低吼、风声",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "northern-herb-ground-clues-night",
+            "wugu-elder-default",
+            "luohou-unknown-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "远处妖兽低吼、风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-herb-ground-clues-night",
+              "usage": "visual",
+              "label": "药草地现场痕迹",
+              "quote": "断裂兽骨、发黑血迹与几道刀痕旁，躺着一块令牌",
+              "offset": 2160,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "luohou-unknown-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "躺着一块令牌",
+              "offset": 2176,
+              "sceneId": "19-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 11.3,
+          "camera": "老人近中景，令牌与现场痕迹位于画面下缘。",
+          "action": "老人以OS推测受伤修士遭妖兽的经过，嘴不动；画面不将推测演成事实。",
+          "dialogue": "无骨老人（OS）【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜对白（1/1）｜普通话】：「一个受伤的修士，来到疗伤的药草旁，即将得救时却撞上聚集的妖兽，不敌，身死。一切都蛮合理的嘛。」\n音效：夜风",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "northern-herb-ground-clues-night",
+            "wugu-elder-default",
+            "luohou-unknown-token-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-herb-ground-clues-night",
+              "usage": "visual",
+              "label": "药草地现场痕迹",
+              "quote": "断裂兽骨、发黑血迹与几道刀痕旁，躺着一块令牌",
+              "offset": 2160,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "luohou-unknown-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "躺着一块令牌",
+              "offset": 2176,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（OS）：一个受伤的修士，来到疗伤的药草旁，即将得救时却撞上聚集的妖兽，不敌，身死。一切都蛮合理的嘛。",
+              "offset": 2248,
+              "sceneId": "19-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.7,
+          "camera": "中景，令牌悬在手上方，跟老人起飞。",
+          "action": "老人用灵力托起令牌而不直接抓握，转身飞向罗睺宫。",
+          "dialogue": "无台词\n音效：灵力轻响、风声",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "northern-herb-ground-clues-night",
+            "wugu-elder-default",
+            "luohou-unknown-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "灵力轻响、风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-herb-ground-clues-night",
+              "usage": "visual",
+              "label": "药草地现场痕迹",
+              "quote": "断裂兽骨、发黑血迹与几道刀痕旁，躺着一块令牌",
+              "offset": 2160,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "luohou-unknown-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "躺着一块令牌",
+              "offset": 2176,
+              "sceneId": "19-04"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "id": "part9",
+      "assetIds": [
+        "northern-herb-ground-clues-night",
+        "wugu-elder-default",
+        "northern-herb-default",
+        "northern-herb-bag-default",
+        "luohou-unknown-token-default"
+      ],
+      "openingAssetIds": [
+        "northern-herb-ground-clues-night",
+        "wugu-elder-default",
+        "northern-herb-default",
+        "northern-herb-bag-default"
+      ],
+      "sourceSceneIds": [
+        "19-04"
+      ],
+      "summary": "夜间北域山野，无骨老人正在采药；痕迹与令牌暂在画外。 老人以灵力托起不明令牌，转身飞往罗睺宫。",
+      "combat": false,
+      "scene": "19-04 @北域药草地_现场痕迹 夜 外",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 31
+      },
+      "prompt": "←承上：夜间北域山野，@无骨老人正在采药；痕迹与令牌暂在画外。\n场景：19-04 @北域药草地_现场痕迹 夜 外\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：21秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–3.5秒）\n景别／机位／运动：草地中景先见收药，再移至骨血刀痕及令牌。\n画面与动作：@无骨老人采好@无骨老人采集药草收入袋中；转身看见草丛中断兽骨、黑血、刀痕旁躺着一块@北域山野不明令牌。\n对白／音效：无台词\n音效：草叶、袋口\n\n镜头 02（3.5–7秒）\n景别／机位／运动：老人侧面中景，伸手收回后随目光摇到空旷山野。\n画面与动作：他手伸一半又收袖，神识向四周扩散；远处妖兽低吼，他循声看去、确认山野无人才回望@北域山野不明令牌。\n对白／音效：无台词\n音效：远处妖兽低吼、风声\n\n镜头 03（7–18.3秒）\n景别／机位／运动：老人近中景，令牌与现场痕迹位于画面下缘。\n画面与动作：老人以OS推测受伤修士遭妖兽的经过，嘴不动；画面不将推测演成事实。\n对白／音效：@无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「一个受伤的修士，来到疗伤的药草旁，即将得救时却撞上聚集的妖兽，不敌，身死。一切都蛮合理的嘛。」\n音效：夜风\n\n镜头 04（18.3–21秒）\n景别／机位／运动：中景，令牌悬在手上方，跟老人起飞。\n画面与动作：老人用灵力托起@北域山野不明令牌而不直接抓握，转身飞向罗睺宫。\n对白／音效：无台词\n音效：灵力轻响、风声\n\n→衔接：老人以灵力托起不明@北域山野不明令牌，转身飞往罗睺宫。"
+    },
+    {
+      "title": "密室抉择",
+      "opening": "罗睺宫密室夜里，老人把令牌放到桌中央。",
+      "ending": "老人装好令牌出密室，理衣快步往议事殿。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "桌侧中景，令牌与老人保持间距。",
+          "action": "令牌落到密室桌中央，老人隔桌沿看了许久。",
+          "dialogue": "无台词\n音效：物件落桌",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "luohou-secret-room-night",
+            "wugu-elder-default",
+            "luohou-unknown-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "物件落桌"
+          ],
+          "evidence": [
+            {
+              "assetId": "luohou-secret-room-night",
+              "usage": "visual",
+              "label": "罗睺宫密室",
+              "quote": "密室里，令牌被放到桌子中央",
+              "offset": 2333,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "luohou-unknown-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "躺着一块令牌",
+              "offset": 2176,
+              "sceneId": "19-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "同位置由夜色转晨光，跟手停住再背后。",
+          "action": "时间过渡：窗外由暗转亮，老人沿桌踱步靠近令牌禁制，指尖停住又背到身后。",
+          "dialogue": "无台词\n音效：脚步、室内静声",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "luohou-secret-room-day",
+            "wugu-elder-default",
+            "luohou-unknown-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "luohou-secret-room-day",
+              "usage": "visual",
+              "label": "罗睺宫密室",
+              "quote": "窗外天色由暗转亮",
+              "offset": 2363,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "luohou-unknown-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "躺着一块令牌",
+              "offset": 2176,
+              "sceneId": "19-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 9.4,
+          "camera": "老人近中景，令牌在桌上。",
+          "action": "老人心声对比裴、燕与自己的资质，嘴不动。",
+          "dialogue": "无骨老人（OS）【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜对白（1/1）｜普通话】：「裴长在资质比燕庆略高一丝，更比自己高上一大筹，这样的人物，都卡在半步天人。」\n音效：室内静声",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "luohou-secret-room-day",
+            "wugu-elder-default",
+            "luohou-unknown-token-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "luohou-secret-room-day",
+              "usage": "visual",
+              "label": "罗睺宫密室",
+              "quote": "窗外天色由暗转亮",
+              "offset": 2363,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "luohou-unknown-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "躺着一块令牌",
+              "offset": 2176,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（OS）：裴长在资质比燕庆略高一丝，更比自己高上一大筹，这样的人物，都卡在半步天人。",
+              "offset": 2408,
+              "sceneId": "19-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.5,
+          "camera": "桌侧中景，先见落座、目光和表情，再跟起身收牌出门。",
+          "action": "老人坐回椅中看令牌，神情慢慢松开；片刻后起身装好令牌推门出密室。",
+          "dialogue": "无台词\n音效：椅脚、衣料及门声",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "luohou-secret-room-day",
+            "wugu-elder-default",
+            "luohou-unknown-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "椅脚、衣料及门声"
+          ],
+          "evidence": [
+            {
+              "assetId": "luohou-secret-room-day",
+              "usage": "visual",
+              "label": "罗睺宫密室",
+              "quote": "窗外天色由暗转亮",
+              "offset": 2363,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "luohou-unknown-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "躺着一块令牌",
+              "offset": 2176,
+              "sceneId": "19-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6.3,
+          "camera": "老人侧面近中景，门在行进方向。",
+          "action": "老人以OS盘算将传承交给燕庆换好处，嘴不动；随身物件已收起。",
+          "dialogue": "无骨老人（OS）【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜对白（1/1）｜普通话】：「把传承让给燕庆，换取实实在在的好处，才是最优选择。」\n音效：室内静声",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "luohou-secret-room-day",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "luohou-secret-room-day",
+              "usage": "visual",
+              "label": "罗睺宫密室",
+              "quote": "窗外天色由暗转亮",
+              "offset": 2363,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（OS）：把传承让给燕庆，换取实实在在的好处，才是最优选择。",
+              "offset": 2506,
+              "sceneId": "19-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.8,
+          "camera": "侧后中景，跟理衣及出门步伐。",
+          "action": "老人理平衣襟，脸浮笑意，快步朝议事殿方向走。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "19-04",
+          "visualAssetIds": [
+            "luohou-secret-room-day",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "luohou-secret-room-day",
+              "usage": "visual",
+              "label": "罗睺宫密室",
+              "quote": "窗外天色由暗转亮",
+              "offset": 2363,
+              "sceneId": "19-04"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人采好药草，收进袋中",
+              "offset": 2132,
+              "sceneId": "19-04"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "id": "part10",
+      "assetIds": [
+        "luohou-secret-room-night",
+        "wugu-elder-default",
+        "luohou-unknown-token-default",
+        "luohou-secret-room-day"
+      ],
+      "openingAssetIds": [
+        "luohou-secret-room-night",
+        "wugu-elder-default",
+        "luohou-unknown-token-default"
+      ],
+      "sourceSceneIds": [
+        "19-04"
+      ],
+      "summary": "罗睺宫密室夜里，老人把令牌放到桌中央。 老人装好令牌出密室，理衣快步往议事殿。",
+      "combat": false,
+      "scene": "场景：19-04 @罗睺宫密室 夜 内 | 镜头1\n场景：19-04 @罗睺宫密室-日 日 内 | 镜头2-6",
+      "characters": "逐镜所列人物入画或发声；VO与OS按实际标注。",
+      "independentGeneration": "遵循开场和逐镜时间、位置、表情及道具形态连续。",
+      "dialogueThrough": {
+        "line": 33
+      },
+      "prompt": "←承上：@罗睺宫密室夜里，老人把@北域山野不明令牌放到桌中央。\n场景：场景：19-04 @罗睺宫密室 夜 内 | 镜头1\n场景：19-04 @罗睺宫密室-日 日 内 | 镜头2-6\n人物：逐镜所列人物入画或发声；VO与OS按实际标注。\n总时长：26秒\n独立生成：遵循开场和逐镜时间、位置、表情及道具形态连续。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：桌侧中景，令牌与老人保持间距。\n画面与动作：@北域山野不明令牌落到@罗睺宫密室桌中央，老人隔桌沿看了许久。\n对白／音效：无台词\n音效：物件落桌\n\n镜头 02（2.5–5秒）\n景别／机位／运动：同位置由夜色转晨光，跟手停住再背后。\n画面与动作：时间过渡：窗外由暗转亮，老人沿桌踱步靠近@北域山野不明令牌禁制，指尖停住又背到身后。\n对白／音效：无台词\n音效：脚步、室内静声\n\n镜头 03（5–14.4秒）\n景别／机位／运动：老人近中景，令牌在桌上。\n画面与动作：老人心声对比裴、燕与自己的资质，嘴不动。\n对白／音效：@无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「裴长在资质比燕庆略高一丝，更比自己高上一大筹，这样的人物，都卡在半步天人。」\n音效：室内静声\n\n镜头 04（14.4–17.9秒）\n景别／机位／运动：桌侧中景，先见落座、目光和表情，再跟起身收牌出门。\n画面与动作：老人坐回椅中看@北域山野不明令牌，神情慢慢松开；片刻后起身装好@北域山野不明令牌推门出@罗睺宫密室-日。\n对白／音效：无台词\n音效：椅脚、衣料及门声\n\n镜头 05（17.9–24.2秒）\n景别／机位／运动：老人侧面近中景，门在行进方向。\n画面与动作：老人以OS盘算将传承交给燕庆换好处，嘴不动；随身物件已收起。\n对白／音效：@无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「把传承让给燕庆，换取实实在在的好处，才是最优选择。」\n音效：室内静声\n\n镜头 06（24.2–26秒）\n景别／机位／运动：侧后中景，跟理衣及出门步伐。\n画面与动作：老人理平衣襟，脸浮笑意，快步朝议事殿方向走。\n对白／音效：无台词\n音效：脚步\n\n→衔接：老人装好令牌出@罗睺宫密室-日，理衣快步往议事殿。"
+    }
+  ]
+}

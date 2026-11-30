@@ -1,0 +1,212 @@
+{
+  "episodeId": "e009",
+  "scriptDigest": "24b0531d1e90a96043fbf581988acb40de77cfd484f43404a4611f85bbaf611f",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "练掌与天赋",
+      "duration": 28,
+      "summary": "午后客房床边，夏叶拿着刚得的令牌，方闲坐在摇椅。 夏叶撑起身，方闲谈天赋与悟道。",
+      "assetIds": [
+        "linan-guest-room-008-day",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "fang-white",
+        "linan-rocking-chair-009-default"
+      ],
+      "sourceSceneIds": [
+        "9-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "灵网扶正",
+      "duration": 19,
+      "summary": "夏叶在床上伸腿靠枕，方闲坐在床侧摇椅。 灵力网罩住夏叶，她倒在被褥、鼓脸瞪方闲。",
+      "assetIds": [
+        "linan-guest-room-008-day",
+        "xia-human-tied-hair",
+        "fang-white",
+        "linan-rocking-chair-009-default",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "9-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "小草练掌",
+      "duration": 17,
+      "summary": "方闲在摇椅靠背前，床上的同伴位于画外。 草形做两遍掌势后恢复人形，抱膝背朝方闲。",
+      "assetIds": [
+        "linan-guest-room-008-day",
+        "fang-white",
+        "linan-rocking-chair-009-default",
+        "xia-human-tied-hair",
+        "xia-grass-default"
+      ],
+      "sourceSceneIds": [
+        "9-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "糖芋苗或萤火",
+      "duration": 20,
+      "summary": "傍晚客房，夏叶抱膝背向摇椅，方闲仍坐着。 方闲牵夏叶离开客房。",
+      "assetIds": [
+        "linan-guest-room-009-evening",
+        "xia-human-tied-hair",
+        "fang-white",
+        "linan-rocking-chair-009-default"
+      ],
+      "sourceSceneIds": [
+        "9-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "师弟与师姐",
+      "duration": 28,
+      "summary": "傍晚甜食摊旁，方闲与夏叶牵手走来。 夏叶握着令牌，犹豫师姐称呼。",
+      "assetIds": [
+        "linan-dessert-stall-009-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "9-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "摊前吃甜食",
+      "duration": 27,
+      "summary": "方闲和夏叶在摊边，夏叶手中仍捏着令牌。 两人吃过糖芋苗、蜜饯及枣糕，方闲替夏叶拢好发丝。",
+      "assetIds": [
+        "linan-dessert-stall-009-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "taro-bowl-default",
+        "sweet-taro-soup-default",
+        "candied-fruit-009-default",
+        "linan-candied-fruit-plates-009-default",
+        "taro-spoon-default",
+        "date-cake-default"
+      ],
+      "sourceSceneIds": [
+        "9-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "还东西",
+      "duration": 23,
+      "summary": "两人坐在摊边小桌旁，夏叶正在吃糖芋苗。 两人结账后牵手走向城门。",
+      "assetIds": [
+        "linan-dessert-stall-009-day",
+        "xia-human-tied-hair",
+        "fang-white",
+        "taro-bowl-default",
+        "sweet-taro-soup-default",
+        "taro-spoon-default",
+        "tingxuelou-token-default",
+        "linan-dessert-stall-009-night"
+      ],
+      "sourceSceneIds": [
+        "9-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "河边歇息",
+      "duration": 12,
+      "summary": "夜间河边，方闲牵夏叶沿浅河走来。 方闲坐在树下，邀请夏叶坐。",
+      "assetIds": [
+        "linan-riverside-tree-009-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "9-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "萤火沿河",
+      "duration": 26,
+      "summary": "方闲坐在河畔树下，牵着仍站在旁边的夏叶。 两人靠树看萤火，夏叶仰脸望夜空。",
+      "assetIds": [
+        "linan-riverside-tree-009-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "9-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "夏至将近",
+      "duration": 30,
+      "summary": "夏叶与方闲肩贴肩靠在同一棵河畔树下。 两人起身后夏叶回望河面，问能否留住萤火。",
+      "assetIds": [
+        "linan-riverside-tree-009-night",
+        "xia-human-tied-hair",
+        "fang-white",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "9-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "留不住星星",
+      "duration": 18,
+      "summary": "河边小路，两人牵着手，夏叶停步回望河面。 方闲弯指比喻被困，夏叶听着。",
+      "assetIds": [
+        "linan-riverside-tree-009-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "9-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "已经还完",
+      "duration": 13,
+      "summary": "夏叶在河边收回手，方闲与她牵手。 河上的虫形散为灵光，与方闲指间微光同时隐没；两人牵手走。",
+      "assetIds": [
+        "linan-riverside-tree-009-night",
+        "xia-human-tied-hair",
+        "fang-white",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "9-04"
+      ],
+      "combat": false
+    }
+  ]
+}

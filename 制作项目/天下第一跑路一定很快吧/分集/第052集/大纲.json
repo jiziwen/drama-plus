@@ -1,0 +1,241 @@
+{
+  "episodeId": "e052",
+  "scriptDigest": "cd3da0425707b6653289e29280c79b07341cb67fbbb3af79ff1dbe5312533b19",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "本体醒来",
+      "duration": 14,
+      "summary": "南疆月夜林中，真正的江存幽从睡梦醒来。 他决定将消息告诉暮晚君，本体没有分身消散的伤口。",
+      "assetIds": [
+        "nanjiang-forest-052-day",
+        "jiang-cunyou-real-052"
+      ],
+      "sourceSceneIds": [
+        "52-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "不能替他们定夺",
+      "duration": 25,
+      "summary": "夜间村道，方闲放下剑，受害者仍在地面。 方闲减轻夏叶干渴后轻拍她肩，决定带她走。",
+      "assetIds": [
+        "nanjiang-village-road-night-052",
+        "fang-white",
+        "xia-red-jacket-049",
+        "nanjiang-victim-villagers-default",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "52-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "疗伤丹",
+      "duration": 16,
+      "summary": "夏叶已不再发抖，在她眼中仍是普通村落。 叶苦生服下丹药，逐渐恢复知觉并说出名字。",
+      "assetIds": [
+        "wuming-temple-perceived-night-052",
+        "fang-white",
+        "xia-red-jacket-049",
+        "wuming-temple-true-night-052",
+        "ye-kusheng-default",
+        "nanjiang-healing-pill-052-default"
+      ],
+      "sourceSceneIds": [
+        "52-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "记不清",
+      "duration": 14,
+      "summary": "叶苦生靠书架，刚说出自己的名字。 叶想起拜佛冲向佛像，方闲抓住衣领拉回。",
+      "assetIds": [
+        "wuming-temple-true-night-052",
+        "fang-white",
+        "ye-kusheng-default",
+        "xia-red-jacket-049",
+        "wuming-buddha-mountebank-051-default",
+        "wuming-three-faced-buddha-051-default"
+      ],
+      "sourceSceneIds": [
+        "52-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "睡一会吧",
+      "duration": 10,
+      "summary": "方闲拉回叶苦生，叶仍挣扎要拜佛。 方闲托稳熟睡的叶后打碎佛像，收起陶瓷小人。",
+      "assetIds": [
+        "wuming-temple-true-night-052",
+        "fang-white",
+        "ye-kusheng-default",
+        "xia-red-jacket-049",
+        "wuming-buddha-mountebank-051-default",
+        "wuming-three-faced-buddha-051-default",
+        "jiang-ceramic-effigies-052-default"
+      ],
+      "sourceSceneIds": [
+        "52-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "通知朝廷",
+      "duration": 13,
+      "summary": "叶苦生睡稳，方闲收好陶瓷小人。 方闲不唤醒其他村民，与夏叶离寺，心想通知朝廷。",
+      "assetIds": [
+        "wuming-temple-true-night-052",
+        "fang-white",
+        "xia-red-jacket-049",
+        "ye-kusheng-default",
+        "nanjiang-victim-villagers-sleeping-052",
+        "nanjiang-village-road-night-052"
+      ],
+      "sourceSceneIds": [
+        "52-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "老榕谢礼",
+      "duration": 22,
+      "summary": "村西大榕树根须坏死，枝条低垂。 老树恢复说谢，掉下一块沉重木料。",
+      "assetIds": [
+        "nanjiang-old-banyan-road-night-052",
+        "fang-white",
+        "xia-red-jacket-049",
+        "nanjiang-old-banyan-decayed",
+        "nanjiang-old-banyan-recovered-052",
+        "nanjiang-banyan-wood-052-default"
+      ],
+      "sourceSceneIds": [
+        "52-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "自言自语",
+      "duration": 9,
+      "summary": "木料落在方闲手里，夏叶站在旁边。 方闲收好木料带夏叶离开，老树在身后摇枝。",
+      "assetIds": [
+        "nanjiang-old-banyan-road-night-052",
+        "fang-white",
+        "nanjiang-old-banyan-recovered-052",
+        "nanjiang-banyan-wood-052-default",
+        "xia-red-jacket-049"
+      ],
+      "sourceSceneIds": [
+        "52-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "如何善后",
+      "duration": 22,
+      "summary": "稍后夜间受害村落，村民都昏睡在各处。 池远看到井和骨庙，惊异询求能否抹去记忆。",
+      "assetIds": [
+        "nanjiang-affected-village-052-day",
+        "chi-yuan-052-default",
+        "chi-yuan-sheathed-blade-052-default",
+        "nanjiang-court-cultivators-052-default",
+        "nanjiang-victim-villagers-sleeping-052",
+        "nanjiang-village-well-052-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "52-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "不再强行唤醒",
+      "duration": 5,
+      "summary": "池远请求抹记忆，方闲垂目。 方闲应允后施法，村民仍睡，骨庙隐没、水井干涸。",
+      "assetIds": [
+        "nanjiang-affected-village-052-day",
+        "fang-white",
+        "chi-yuan-052-default",
+        "chi-yuan-sheathed-blade-052-default",
+        "nanjiang-victim-villagers-sleeping-052",
+        "nanjiang-court-cultivators-052-default",
+        "ye-kusheng-default",
+        "nanjiang-village-well-052-default"
+      ],
+      "sourceSceneIds": [
+        "52-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "我会杀了江存幽",
+      "duration": 11,
+      "summary": "幸存村民仍睡着，池远与修士留在村里。 方闲摇头不受谢，拉夏叶离开，池远仍长揖。",
+      "assetIds": [
+        "nanjiang-affected-village-052-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "chi-yuan-052-default",
+        "chi-yuan-sheathed-blade-052-default",
+        "nanjiang-court-cultivators-052-default",
+        "nanjiang-victim-villagers-sleeping-052",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "52-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "地下鬼市",
+      "duration": 25,
+      "summary": "深夜南疆荒路，三名壮汉结伴赶路。 三人说起鬼市与朝歌消息，并走入无光之地。",
+      "assetIds": [
+        "nanjiang-dark-road-052-day",
+        "six-tusked-elephant-plain-052",
+        "golden-winged-peng-plain-052",
+        "green-maned-lion-plain-052"
+      ],
+      "sourceSceneIds": [
+        "52-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "冷白花与幽灯",
+      "duration": 17,
+      "summary": "三名壮汉走到南疆荒路的转弯处。 三人披黑袍戴兜帽，沿地下鬼市花路向幽灯走。",
+      "assetIds": [
+        "nanjiang-dark-road-052-day",
+        "golden-winged-peng-plain-052",
+        "green-maned-lion-plain-052",
+        "six-tusked-elephant-plain-052",
+        "nanjiang-underground-flower-path-052-day",
+        "golden-winged-peng-human-052",
+        "green-maned-lion-human-052",
+        "six-tusked-elephant-human-052"
+      ],
+      "sourceSceneIds": [
+        "52-05"
+      ],
+      "combat": false
+    }
+  ]
+}

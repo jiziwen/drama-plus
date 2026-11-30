@@ -1,0 +1,294 @@
+{
+  "episodeId": "e007",
+  "scriptDigest": "a2d389319a98b06954459dad8ef9287049fc83113b2a1c1e5815e47b6723e0b9",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "碎剑心声",
+      "duration": 17,
+      "summary": "曹敬望着蹲在林间尸身旁的方闲，草形夏叶伏在他肩上。 曹敬望着方闲，心中猜测其身份。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "cao-jing-default",
+        "fang-white",
+        "xia-grass-default",
+        "blood-robed-bladesman-default",
+        "shigu-four-identity-tokens-default",
+        "forest-recovered-weapons-default"
+      ],
+      "sourceSceneIds": [
+        "7-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "分兵同行",
+      "duration": 20,
+      "summary": "方闲手持四块身份令牌，洛晓晓在近旁，两件兵器在地上。 方闲收尸，与洛晓晓、曹敬及瘦马沿路前往城门。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "fang-white",
+        "luo-xiaoxiao-default",
+        "shigu-four-identity-tokens-default",
+        "forest-recovered-weapons-default",
+        "cao-jing-default",
+        "xia-grass-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "suantian-mojun-default",
+        "tiger-elder-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default"
+      ],
+      "sourceSceneIds": [
+        "7-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "隐忍之令",
+      "duration": 26,
+      "summary": "无骨老人坐在桌后，唐长老与几名长老站堂中，四块碎命牌落在脚边。 无骨老人绕桌来到唐长老面前，唐提出异议。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default",
+        "shigu-elders-group-default",
+        "shigu-four-life-tablets-fragments",
+        "shigu-chief-token-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "愤掷掌门令",
+      "duration": 25,
+      "summary": "无骨老人已走到堂中，唐长老在画外近旁，掌门令仍在桌上。 掌门令已被掷地，老人逼近唐长老。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "shigu-chief-token-default",
+        "tang-elder-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "拍碎桌子",
+      "duration": 24,
+      "summary": "无骨老人站在堂中，唐长老在画外近旁。 桌已碎，唐长老低头攥袖，老人胸口起伏。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "责问众人",
+      "duration": 27,
+      "summary": "无骨老人站在碎桌旁，唐长老和后方长老听他说话。 老人退坐椅中，看向堂中众人。",
+      "assetIds": [
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default",
+        "shigu-elders-group-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "拂袖离殿",
+      "duration": 11,
+      "summary": "唐长老低头站在堂中，老人在画外椅中。 老人化阴风出门，掌门令在地，唐长老扶门望空阶。",
+      "assetIds": [
+        "shigu-hall-night",
+        "tang-elder-default",
+        "wugu-elder-black-robe",
+        "shigu-chief-token-default"
+      ],
+      "sourceSceneIds": [
+        "7-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "县衙验令",
+      "duration": 25,
+      "summary": "次日上午正堂，方闲站在堂侧，掌心伏着草形夏叶。 王知县请两人落座，离开案后站定。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "xia-grass-default",
+        "xia-human",
+        "wang-magistrate-default",
+        "shigu-four-identity-tokens-default",
+        "tingxuelou-token-default",
+        "luo-xiaoxiao-default",
+        "cao-jing-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "加钱留人",
+      "duration": 21,
+      "summary": "知县在正堂内向座上几人说明，洛晓晓、曹敬已落座，夏叶在方闲身侧。 洛晓晓拍桌站起答应留下。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "fang-white",
+        "xia-human",
+        "luo-xiaoxiao-default",
+        "cao-jing-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "赏钱与叮嘱",
+      "duration": 21,
+      "summary": "曹敬与洛晓晓在正堂桌旁，洛晓晓正要坐回。 知县交赏钱，方闲取回令牌叫住他。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "wang-magistrate-default",
+        "fang-white",
+        "xia-human",
+        "linan-yamen-reward-default",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "知县心思",
+      "duration": 16,
+      "summary": "王知县转身被叫住，方闲坐在堂侧。 知县起念将功劳归给他人。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "fang-white",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "为何去洛阳",
+      "duration": 19,
+      "summary": "王知县在正堂内将要离开，洛晓晓、夏叶、方闲在近旁。 方闲称要去洛阳开客栈，夏叶已分得橘子。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "wang-magistrate-default",
+        "luo-xiaoxiao-default",
+        "xia-human",
+        "fang-white",
+        "cao-jing-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "洛阳见闻",
+      "duration": 28,
+      "summary": "方闲坐在堂中，夏叶与曹敬在桌边。 曹敬说物价高，方闲坐直追问。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "xia-human",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "开店难处",
+      "duration": 24,
+      "summary": "曹敬坐在正堂桌边，其他人在画外。 曹敬讲房价与赏钱，方闲手持橘瓣停住。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "cao-jing-default",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "剥橘安慰",
+      "duration": 21,
+      "summary": "方闲坐在桌边，手持一瓣橘子。 方闲已接过橘子，伸手停在夏叶头顶上方，发丝尚未压平。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "yamen-orange-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "xia-human"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "教她梳头",
+      "duration": 14,
+      "summary": "方闲的手已伸到夏叶头顶上方，发丝仍翘着。 夏叶点头，方闲吃橘，梳篦手落到桌边。",
+      "assetIds": [
+        "linan-yamen-hall-day",
+        "fang-white",
+        "xia-human",
+        "xia-hair-comb-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "7-03"
+      ],
+      "combat": false
+    }
+  ]
+}

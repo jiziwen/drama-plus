@@ -1,0 +1,219 @@
+{
+  "episodeId": "e010",
+  "scriptDigest": "2bdc6b819b6d288d96def4f8d8fc66c07d798c4fbcc0fd74d7383dfa36716026",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "临窗点糕与失踪客人",
+      "duration": 28,
+      "summary": "傍晚客堂临窗小桌旁方闲与夏叶同坐，店小二正提壶续水。 方闲望向门口，杨邵与华服同伴入门并与他对视。",
+      "assetIds": [
+        "yinyue-hall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yinyue-waiter-default",
+        "tea-pot-default",
+        "yinyue-menu-default",
+        "yinyue-dessert-plates-010-default",
+        "tea-cup-default",
+        "yinyue-patrons-default",
+        "yang-shao-default",
+        "yang-companions-default",
+        "yang-silver-fan-default"
+      ],
+      "sourceSceneIds": [
+        "10-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "话本错觉与歌声",
+      "duration": 22,
+      "summary": "杨邵与华服同伴刚进客堂，方闲望向他。 杨邵唱完第一句，仍摇扇靠近桌边。",
+      "assetIds": [
+        "yinyue-hall-day",
+        "fang-white",
+        "yang-shao-default",
+        "yang-companions-default",
+        "yang-silver-fan-default"
+      ],
+      "sourceSceneIds": [
+        "10-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "续唱与俯身",
+      "duration": 17,
+      "summary": "第一句刚唱完，杨邵持扇，方闲正扬起嘴角；夏叶此刻在画外。 杨邵合扇俯身说完话，方闲的手探向夏叶手腕。",
+      "assetIds": [
+        "yinyue-hall-day",
+        "yang-shao-default",
+        "fang-white",
+        "yang-companions-default",
+        "yang-silver-fan-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "10-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "噎糕与撞见",
+      "duration": 20,
+      "summary": "小二正端两碟桂花糕来到窗边桌旁，方闲的手探向夏叶手腕，杨邵站在桌旁。 管元魁拍脸未中，被杨邵推开半步，两人对峙。",
+      "assetIds": [
+        "yinyue-hall-day",
+        "yinyue-waiter-default",
+        "yinyue-dessert-plates-010-default",
+        "linan-osmanthus-cake-default",
+        "xia-human-tied-hair",
+        "fang-white",
+        "tea-cup-default",
+        "yang-shao-default",
+        "guan-yuankui-default",
+        "guan-companions-default"
+      ],
+      "sourceSceneIds": [
+        "10-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "范掌柜劝架",
+      "duration": 28,
+      "summary": "两公子在临窗桌旁对峙，两拨随从刚要挤近；范掌柜在柜台后远景，尚未介入。 范掌柜的手停在半空，杨邵向门口示意。",
+      "assetIds": [
+        "yinyue-hall-day",
+        "yang-companions-default",
+        "guan-companions-default",
+        "xia-human-tied-hair",
+        "fang-white",
+        "tea-cup-default",
+        "guan-yuankui-default",
+        "yang-shao-default",
+        "yinyue-owner-fan-default",
+        "fan-handkerchief-default",
+        "yang-silver-fan-default"
+      ],
+      "sourceSceneIds": [
+        "10-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "作揖与出门",
+      "duration": 24,
+      "summary": "管元魁与杨邵站在桌旁，杨邵刚向门口示意。 两拨人出门，范掌柜目送后转去后堂。",
+      "assetIds": [
+        "yinyue-hall-day",
+        "guan-yuankui-default",
+        "yang-shao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "linan-osmanthus-cake-default",
+        "yinyue-dessert-plates-010-default",
+        "yang-companions-default",
+        "guan-companions-default",
+        "yinyue-owner-fan-default"
+      ],
+      "sourceSceneIds": [
+        "10-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "窗内问话与门前交手",
+      "duration": 27,
+      "summary": "两公子及随从在门外画内，方闲与夏叶在窗内，窗内两人位于首镜画外。 两公子已完成拳挡与退扑，夏叶从窗边缩回撑下巴。",
+      "assetIds": [
+        "yinyue-entrance-day",
+        "yang-shao-default",
+        "guan-yuankui-default",
+        "yang-companions-default",
+        "guan-companions-default",
+        "yang-silver-fan-default",
+        "yinyue-hall-day",
+        "xia-human-tied-hair",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "10-02"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part8",
+      "title": "留力与喘息",
+      "duration": 20,
+      "summary": "夏叶缩回窗内撑下巴，双方在画外门前交手。 两人在门前分开喘气，夏叶收回目光并打哈欠。",
+      "assetIds": [
+        "yinyue-hall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yang-companions-default",
+        "guan-companions-default",
+        "yinyue-entrance-day",
+        "guan-yuankui-default",
+        "yang-shao-default",
+        "linan-osmanthus-cake-default"
+      ],
+      "sourceSceneIds": [
+        "10-02"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part9",
+      "title": "胜者腿软",
+      "duration": 28,
+      "summary": "夏叶收回目光看方闲，门外两人分开喘气，暂不入首镜。 管元魁被背走；杨邵接回扇子，被扶上台阶，夏叶端茶。",
+      "assetIds": [
+        "yinyue-hall-day",
+        "xia-human-tied-hair",
+        "fang-white",
+        "linan-osmanthus-cake-default",
+        "fang-handkerchief-default",
+        "yinyue-entrance-day",
+        "guan-yuankui-default",
+        "yang-shao-default",
+        "yang-companions-default",
+        "guan-companions-default",
+        "yang-silver-fan-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "10-02"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part10",
+      "title": "认错姑娘",
+      "duration": 20,
+      "summary": "入夜客堂，杨邵在门内由随从扶着，方闲和夏叶仍坐在窗边。 杨邵持合扇僵住，视线从方闲脸上移到喉颈；夏叶看方闲。",
+      "assetIds": [
+        "yinyue-hall-night",
+        "yang-shao-default",
+        "yang-companions-default",
+        "yang-silver-fan-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fang-handkerchief-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "10-03"
+      ],
+      "combat": false
+    }
+  ]
+}

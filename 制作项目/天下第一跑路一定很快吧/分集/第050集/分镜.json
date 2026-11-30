@@ -1,0 +1,4406 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e050",
+  "scriptDigest": "c8f0fbd7a07d1be0f80d41cbdbc59026a012a1a223a7cb22811e83ebcacfcf02",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "central-festival-crowd-050-default",
+      "digest": "2fc47eb452923b1b9351be6b6a68ec43a9f687ecd3ebcf6867919a0e3f9864e6"
+    },
+    {
+      "assetId": "central-mooncake-stall-050-day",
+      "digest": "6047e8e372a0af7034e7c32e5241ac49948b7b39277c072ae13e915313df543d"
+    },
+    {
+      "assetId": "central-river-tree-050-day",
+      "digest": "0d9bd3df67c36e1b85ff4a1ca1f5f18776689905e5f1942054b5d60d415c5986"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "moon-cake-gift-box-050-default",
+      "digest": "6242348e427928b4b1f8b3cc3778922ace34531166538d3d00916a89848fbe86"
+    },
+    {
+      "assetId": "moon-cake-vendor-050-default",
+      "digest": "104e8d81c279bc46e2bcaf24d13bf5fbb64d3766ef3189b17d52eafd739e744f"
+    },
+    {
+      "assetId": "mooncake-small-050-default",
+      "digest": "fe175f23f086e174f1bc48f8d7e3ed53c7178e9729021e81c7eabcc26a6cc7dd"
+    },
+    {
+      "assetId": "river-blanket-050-default",
+      "digest": "2abede2972d6f74e73d641289ff261b5966caae13c95e4530d7057034ffe53b8"
+    },
+    {
+      "assetId": "river-no-lantern-notice-050-default",
+      "digest": "42e898e05d2e7249bfdf1c0b57affa6f050e1facb5eef32c66a32e800883721f"
+    },
+    {
+      "assetId": "river-passerby-050-default",
+      "digest": "835f8f10482639291fc038a5bcf08bc1e29354dd902e5402b989527901cee067"
+    },
+    {
+      "assetId": "river-pebble-050-default",
+      "digest": "ab912c1f33a731b47825a98c4127c297779fce1797905cf912a65070cbb1b4db"
+    },
+    {
+      "assetId": "xia-red-jacket-049",
+      "digest": "2543abc1d5bf0379a8807629f844b9f1ed61cb885f3c6b054e5462ab3b15ab7b"
+    }
+  ],
+  "production": {
+    "coreRhythm": "长故事按自然语速在原文意群拆成两段，无删词，单段最多30秒。",
+    "visualSpecs": "古风修仙三维动画，中秋白日城中月饼摊与夜间城外河岸。",
+    "shotRhythm": "雕花礼盒、空河告示、树下相对、讲故事时的反应与月影留白。",
+    "dialogueRules": "兔子故事内引号由方闲同一人说，不产生兔子声；方闲神仙故事是为劝夏叶而说的角色说法，不当真实仙界事实；心声不动嘴。",
+    "interfaceRules": "逐镜可见与发声绑定，原句UTF-16证据；第18句拆分对齐唯一endCue。",
+    "costumeRules": "夏叶延续绛红袄裙。",
+    "sceneAndCamera": "月饼摊、夜河岸树、礼盒与毯子持续；未见仙界人物不入画。",
+    "soundAndEditing": "包装、空河风、路人无词告知、石子水纹、秋露与轻声应答按顺序。",
+    "continuityReview": "方闲两盒付款自己咬一盒后给另一盒；告示解释水灯未有；两人持续坐毯靠树，问是否去仙界后夏叶摇头方闲释然；月影散圆。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_绛红袄裙",
+        "appearance": "架空古风修仙三维动画，同一夏叶，少女苍白面容，绛红袄裙衬得多了光彩；发式沿本人造型，细节可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "河岸行人",
+        "appearance": "架空古风修仙三维动画，河岸路过行人，性别年龄与面貌未明；未明细节可编辑。",
+        "voice": "成年感声音，自然回答，中等音量，中速，普通话；原稿未逐字提供回答，性别口音可编辑"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "精美礼盒",
+      "duration": 16,
+      "summary": "中秋白日，月饼摊摆满雕花三层黄花梨木礼盒。 方闲从出神中回神，决定要两盒月饼。",
+      "assetIds": [
+        "central-mooncake-stall-050-day",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default",
+        "fang-white",
+        "xia-red-jacket-049",
+        "central-festival-crowd-050-default",
+        "moon-cake-vendor-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "买下两盒",
+      "duration": 27,
+      "summary": "店家准备包两盒月饼，方闲和夏叶在摊前。 夏叶已接到另一盒，方闲心中想及时陪她开心。",
+      "assetIds": [
+        "central-mooncake-stall-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-vendor-050-default",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "及时行乐",
+      "duration": 11,
+      "summary": "夏叶手中已拿着月饼盒，方闲刚想过及时行乐。 夏叶抱着已接过的礼盒，两人约看水灯并牵手离摊。",
+      "assetIds": [
+        "central-mooncake-stall-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default",
+        "central-festival-crowd-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "河岸等灯",
+      "duration": 18,
+      "summary": "夜间城外河岸树下，水面空荡，方闲与夏叶等待。 两人在河岸树下坐好，夏叶已问月亮上是否有另一个世界。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "river-passerby-050-default",
+        "river-no-lantern-notice-050-default",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "没有水灯",
+      "duration": 18,
+      "summary": "两人靠树坐着，夏叶刚问过月上是否有另一个世界。 夏叶问兔子是否吃草，方闲沉吟后回答应该只会捣药。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "神仙也得干活",
+      "duration": 24,
+      "summary": "两人靠树坐着，方闲刚说玉兔应该只会捣药。 方闲望月，心想仙人也有各种劳作。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "xia-red-jacket-049",
+        "fang-white",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "另一个故事 上",
+      "duration": 27,
+      "summary": "两人仍在河岸树下，夏叶抱膝，礼盒在毯边。 方闲讲至狐狸和猴子接济老人，故事继续。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "另一个故事 下",
+      "duration": 28,
+      "summary": "方闲讲到狐狸和猴子接济老人，夏叶抱膝听着。 方闲讲完兔子故事，夏叶震惊后追问。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "为什么送广寒宫",
+      "duration": 23,
+      "summary": "夏叶震惊追问讨食，方闲坐在旁。 夏叶看水纹消散，方闲猜仙界缺人手。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default",
+        "river-pebble-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "嫦娥做什么",
+      "duration": 8,
+      "summary": "夏叶蜷得更紧，听完方闲的猜测。 方闲掰手指解释，望月片刻又继续。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "xia-red-jacket-049",
+        "fang-white",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "神仙很忙",
+      "duration": 28,
+      "summary": "方闲望月片刻，夏叶认真听他讲。 方闲说完自己编出的神仙差事，夏叶认真听。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "假如能去仙界",
+      "duration": 23,
+      "summary": "深夜河岸树下，两人仍坐在毯上。 夏叶说不要去仙界，方闲释然答明天再走。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "月影散了又圆",
+      "duration": 25,
+      "summary": "夏叶倚在方闲身上，挽着的手没松，两人靠树。 两人仍靠树，月影随水纹散了又圆。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "精美礼盒",
+      "opening": "中秋白日，月饼摊摆满雕花三层黄花梨木礼盒。",
+      "ending": "方闲从出神中回神，决定要两盒月饼。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "礼盒近景逐层停留，再看里面一小块月饼。",
+          "action": "中秋月饼摊的三层黄花梨礼盒雕花鸟瑞兽，打开后只见一小块月饼。",
+          "dialogue": "无台词\n音效：节日街声",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "moon-cake-gift-box-050-default",
+            "mooncake-small-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "节日街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "mooncake-small-050-default",
+              "usage": "visual",
+              "label": "小块月饼",
+              "quote": "里面却只有一小块月饼",
+              "offset": 100,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "摊边双人中景，礼盒在画面前缘。",
+          "action": "中秋人流穿长袖走过摊后；夏叶看礼盒眼睛发亮，拉方闲袖子，方闲仍出神。",
+          "dialogue": "无台词\n音效：节日街声",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "mooncake-small-050-default",
+            "central-festival-crowd-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "节日街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "mooncake-small-050-default",
+              "usage": "visual",
+              "label": "小块月饼",
+              "quote": "里面却只有一小块月饼",
+              "offset": 100,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "central-festival-crowd-050-default",
+              "usage": "visual",
+              "label": "节日人群",
+              "quote": "混进节日人流",
+              "offset": 530,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.4,
+          "camera": "夏叶近中景，盒子在下缘。",
+          "action": "夏叶探头看礼盒，拉袖叫掌柜。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，这个好漂亮！掌柜的？」\n音效：街声",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "mooncake-small-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "mooncake-small-050-default",
+              "usage": "visual",
+              "label": "小块月饼",
+              "quote": "里面却只有一小块月饼",
+              "offset": 100,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的，这个好漂亮！掌柜的？",
+              "offset": 153,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 0.8,
+          "camera": "两人中景，跳起挥手清楚。",
+          "action": "夏叶跳一下在方闲眼前挥手，他低头回神。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "方闲近景。",
+          "action": "方闲回神应了一声。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯？」\n音效：街声",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：嗯？",
+              "offset": 210,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.7,
+          "camera": "夏叶手指与盒的近景。",
+          "action": "夏叶再指一次礼盒。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜再指一次｜中等音量｜对白（1/1）｜四川话】：「这个好漂亮！」\n音效：街声",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（再指一次）：这个好漂亮！",
+              "offset": 222,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 4.1,
+          "camera": "摊侧三人中景。",
+          "action": "方闲收敛愁绪，向店家要两盒。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜收敛愁绪｜中等音量｜对白（1/1）｜普通话】：「是挺漂亮的……要两盒月饼。」\n音效：街声",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-vendor-050-default",
+            "moon-cake-gift-box-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-vendor-050-default",
+              "usage": "visual",
+              "label": "月饼店家",
+              "quote": "店家赶紧包好",
+              "offset": 269,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（收敛愁绪）：是挺漂亮的……要两盒月饼。",
+              "offset": 239,
+              "sceneId": "50-01"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part1",
+      "assetIds": [
+        "central-mooncake-stall-050-day",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default",
+        "fang-white",
+        "xia-red-jacket-049",
+        "central-festival-crowd-050-default",
+        "moon-cake-vendor-050-default"
+      ],
+      "openingAssetIds": [
+        "central-mooncake-stall-050-day",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-01"
+      ],
+      "summary": "中秋白日，月饼摊摆满雕花三层黄花梨木礼盒。 方闲从出神中回神，决定要两盒月饼。",
+      "combat": false,
+      "scene": "50-01 @中原城月饼摊 日 外 | 镜头01–07",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 4
+      },
+      "prompt": "←承上：中秋白日，月饼摊摆满雕花三层黄花梨木礼盒。\n场景：50-01 @中原城月饼摊 日 外 | 镜头01–07\n人物：以逐镜实际可见与发声资产为准。\n总时长：16秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–3秒）\n景别／机位／运动：礼盒近景逐层停留，再看里面一小块月饼。\n画面与动作：中秋月饼摊的三层黄花梨礼盒雕花鸟瑞兽，打开后只见一@小块月饼。\n对白／音效：无台词\n音效：节日街声\n\n镜头 02（3–5秒）\n景别／机位／运动：摊边双人中景，礼盒在画面前缘。\n画面与动作：中秋人流穿长袖走过摊后；@夏叶_绛红袄裙看礼盒眼睛发亮，拉@方闲_白袍造型袖子，@方闲_白袍造型仍出神。\n对白／音效：无台词\n音效：节日街声\n\n镜头 03（5–8.4秒）\n景别／机位／运动：夏叶近中景，盒子在下缘。\n画面与动作：@夏叶_绛红袄裙探头看礼盒，拉袖叫掌柜。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，这个好漂亮！掌柜的？」\n音效：街声\n\n镜头 04（8.4–9.2秒）\n景别／机位／运动：两人中景，跳起挥手清楚。\n画面与动作：@夏叶_绛红袄裙跳一下在@方闲_白袍造型眼前挥手，他低头回神。\n对白／音效：无台词\n音效：衣料\n\n镜头 05（9.2–10.2秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型回神应了一声。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯？」\n音效：街声\n\n镜头 06（10.2–11.9秒）\n景别／机位／运动：夏叶手指与盒的近景。\n画面与动作：@夏叶_绛红袄裙再指一次礼盒。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜再指一次｜中等音量｜对白（1/1）｜四川话】：「这个好漂亮！」\n音效：街声\n\n镜头 07（11.9–16秒）\n景别／机位／运动：摊侧三人中景。\n画面与动作：@方闲_白袍造型收敛愁绪，向@月饼摊店家要两盒。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜收敛愁绪｜中等音量｜对白（1/1）｜普通话】：「是挺漂亮的……要两盒月饼。」\n音效：街声\n\n→衔接：@方闲_白袍造型从出神中回神，决定要两盒月饼。"
+    },
+    {
+      "title": "买下两盒",
+      "opening": "店家准备包两盒月饼，方闲和夏叶在摊前。",
+      "ending": "夏叶已接到另一盒，方闲心中想及时陪她开心。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.5,
+          "camera": "摊侧中景，包盒和付钱依次清楚。",
+          "action": "店家包好两盒；方闲没有讲价，付钱并收下。",
+          "dialogue": "无台词\n音效：包装与钱币轻响",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-vendor-050-default",
+            "moon-cake-gift-box-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "包装与钱币轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-vendor-050-default",
+              "usage": "visual",
+              "label": "月饼店家",
+              "quote": "店家赶紧包好",
+              "offset": 269,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.5,
+          "camera": "跟开盒、咬一口，再看另一盒完成交接。",
+          "action": "方闲打开一盒咬一口，停一下，再把另一盒交到夏叶手中。",
+          "dialogue": "无台词\n音效：盒盖、衣料",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "mooncake-small-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "盒盖、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "mooncake-small-050-default",
+              "usage": "visual",
+              "label": "小块月饼",
+              "quote": "里面却只有一小块月饼",
+              "offset": 100,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 20.0,
+          "camera": "方闲近景，咬过的月饼和另一盒在手边。",
+          "action": "方闲心想花钱暂忘烦恼、要陪夏叶开心，嘴不动。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】：「不是因为在朝歌发了财。花钱能短暂忘掉烦恼，及时行乐吧。每一天都不一样，我希望许多年后回头看，留下的都是欢快记忆。明明答应中秋要陪她开心玩玩，不能一直困在昨夜。」\n音效：街声",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "mooncake-small-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "mooncake-small-050-default",
+              "usage": "visual",
+              "label": "小块月饼",
+              "quote": "里面却只有一小块月饼",
+              "offset": 100,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：不是因为在朝歌发了财。花钱能短暂忘掉烦恼，及时行乐吧。每一天都不一样，我希望许多年后回头看，留下的都是欢快记忆。明明答应中秋要陪她开心玩玩，不能一直困在昨夜。",
+              "offset": 325,
+              "sceneId": "50-01"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part2",
+      "assetIds": [
+        "central-mooncake-stall-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-vendor-050-default",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default"
+      ],
+      "openingAssetIds": [
+        "central-mooncake-stall-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-vendor-050-default",
+        "moon-cake-gift-box-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-01"
+      ],
+      "summary": "店家准备包两盒月饼，方闲和夏叶在摊前。 夏叶已接到另一盒，方闲心中想及时陪她开心。",
+      "combat": false,
+      "scene": "50-01 @中原城月饼摊 日 外 | 镜头01–03",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：店家准备包两盒月饼，@方闲_白袍造型和@夏叶_绛红袄裙在摊前。\n场景：50-01 @中原城月饼摊 日 外 | 镜头01–03\n人物：以逐镜实际可见与发声资产为准。\n总时长：27秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–3.5秒）\n景别／机位／运动：摊侧中景，包盒和付钱依次清楚。\n画面与动作：@月饼摊店家包好两盒；@方闲_白袍造型没有讲价，付钱并收下。\n对白／音效：无台词\n音效：包装与钱币轻响\n\n镜头 02（3.5–7秒）\n景别／机位／运动：跟开盒、咬一口，再看另一盒完成交接。\n画面与动作：@方闲_白袍造型打开一盒咬一口，停一下，再把另一盒交到@夏叶_绛红袄裙手中。\n对白／音效：无台词\n音效：盒盖、衣料\n\n镜头 03（7–27秒）\n景别／机位／运动：方闲近景，咬过的月饼和另一盒在手边。\n画面与动作：@方闲_白袍造型心想花钱暂忘烦恼、要陪@夏叶_绛红袄裙开心，嘴不动。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「不是因为在朝歌发了财。花钱能短暂忘掉烦恼，及时行乐吧。每一天都不一样，我希望许多年后回头看，留下的都是欢快记忆。明明答应中秋要陪她开心玩玩，不能一直困在昨夜。」\n音效：街声\n\n→衔接：@夏叶_绛红袄裙已接到另一盒，@方闲_白袍造型心中想及时陪她开心。"
+    },
+    {
+      "title": "及时行乐",
+      "opening": "夏叶手中已拿着月饼盒，方闲刚想过及时行乐。",
+      "ending": "夏叶抱着已接过的礼盒，两人约看水灯并牵手离摊。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "两人递盒近中景。",
+          "action": "方闲看着已接盒的夏叶，说喏。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「喏。」\n音效：包装纸",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "mooncake-small-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "包装纸"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "mooncake-small-050-default",
+              "usage": "visual",
+              "label": "小块月饼",
+              "quote": "里面却只有一小块月饼",
+              "offset": 100,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：喏。",
+              "offset": 418,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.5,
+          "camera": "礼盒字样与手指特写，抬到夏叶表情。",
+          "action": "夏叶不急拆，轻摸“步月登云”刻字，描过花纹，才将盒抱怀里。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.1,
+          "camera": "夏叶怀抱盒近景。",
+          "action": "夏叶问去看水灯。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，我们去看水灯吧？」\n音效：街声",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的，我们去看水灯吧？",
+              "offset": 491,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.4,
+          "camera": "两人中景。",
+          "action": "方闲答应。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好啊。走着。」\n音效：街声",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "central-festival-crowd-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "central-festival-crowd-050-default",
+              "usage": "visual",
+              "label": "节日人群",
+              "quote": "混进节日人流",
+              "offset": 530,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：好啊。走着。",
+              "offset": 508,
+              "sceneId": "50-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.0,
+          "camera": "后跟两人进入人流。",
+          "action": "方闲牵夏叶混进节日人流；女孩护盒，他看她欢喜、眉间愁绪暂淡。",
+          "dialogue": "无台词\n音效：街声、脚步",
+          "sceneId": "50-01",
+          "visualAssetIds": [
+            "central-mooncake-stall-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "central-festival-crowd-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "街声、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-mooncake-stall-050-day",
+              "usage": "visual",
+              "label": "中秋月饼摊",
+              "quote": "场景：中原城中月饼摊，日，外",
+              "offset": 22,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型没有讲价",
+              "offset": 276,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶，承接上集衣着",
+              "quote": "夏叶探头看着，眼睛发亮",
+              "offset": 114,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "两盒礼盒",
+              "quote": "黄花梨木三层礼盒摆满摊位",
+              "offset": 74,
+              "sceneId": "50-01"
+            },
+            {
+              "assetId": "central-festival-crowd-050-default",
+              "usage": "visual",
+              "label": "节日人群",
+              "quote": "混进节日人流",
+              "offset": 530,
+              "sceneId": "50-01"
+            }
+          ]
+        }
+      ],
+      "duration": 11,
+      "id": "part3",
+      "assetIds": [
+        "central-mooncake-stall-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default",
+        "central-festival-crowd-050-default"
+      ],
+      "openingAssetIds": [
+        "central-mooncake-stall-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-01"
+      ],
+      "summary": "夏叶手中已拿着月饼盒，方闲刚想过及时行乐。 夏叶抱着已接过的礼盒，两人约看水灯并牵手离摊。",
+      "combat": false,
+      "scene": "50-01 @中原城月饼摊 日 外 | 镜头01–05",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 8
+      },
+      "prompt": "←承上：@夏叶_绛红袄裙手中已拿着月饼盒，@方闲_白袍造型刚想过及时行乐。\n场景：50-01 @中原城月饼摊 日 外 | 镜头01–05\n人物：以逐镜实际可见与发声资产为准。\n总时长：11秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–1秒）\n景别／机位／运动：两人递盒近中景。\n画面与动作：@方闲_白袍造型看着已接盒的@夏叶_绛红袄裙，说喏。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「喏。」\n音效：包装纸\n\n镜头 02（1–4.5秒）\n景别／机位／运动：礼盒字样与手指特写，抬到夏叶表情。\n画面与动作：@夏叶_绛红袄裙不急拆，轻摸“步月登云”刻字，描过花纹，才将盒抱怀里。\n对白／音效：无台词\n音效：衣料\n\n镜头 03（4.5–7.6秒）\n景别／机位／运动：夏叶怀抱盒近景。\n画面与动作：@夏叶_绛红袄裙问去看水灯。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，我们去看水灯吧？」\n音效：街声\n\n镜头 04（7.6–9秒）\n景别／机位／运动：两人中景。\n画面与动作：@方闲_白袍造型答应。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好啊。走着。」\n音效：街声\n\n镜头 05（9–11秒）\n景别／机位／运动：后跟两人进入人流。\n画面与动作：@方闲_白袍造型牵@夏叶_绛红袄裙混进节日人流；女孩护盒，他看她欢喜、眉间愁绪暂淡。\n对白／音效：无台词\n音效：街声、脚步\n\n→衔接：@夏叶_绛红袄裙抱着已接过的礼盒，两人约看水灯并牵手离摊。"
+    },
+    {
+      "title": "河岸等灯",
+      "opening": "夜间城外河岸树下，水面空荡，方闲与夏叶等待。",
+      "ending": "两人在河岸树下坐好，夏叶已问月亮上是否有另一个世界。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 7.5,
+          "camera": "河岸空水面转向三人及告示，视线落至礼盒。",
+          "action": "两人等了一阵，方闲向路人打听；行人指向河岸告示，朝廷今年起禁私放水灯，原文无逐字问答。夏叶看告示后低头看抱着的盒。",
+          "dialogue": "无台词\n音效：双方含混问答，不编词",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "river-passerby-050-default",
+            "river-no-lantern-notice-050-default",
+            "moon-cake-gift-box-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white",
+            "river-passerby-050-default"
+          ],
+          "soundNotes": [
+            "双方含混问答，不编词"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-passerby-050-default",
+              "usage": "visual",
+              "label": "河岸行人",
+              "quote": "行人指向河岸告示",
+              "offset": 682,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-no-lantern-notice-050-default",
+              "usage": "visual",
+              "label": "禁放告示",
+              "quote": "行人指向河岸告示",
+              "offset": 682,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型向路过的人打听，听完回身",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-passerby-050-default",
+              "usage": "speaker",
+              "label": "河岸行人",
+              "quote": "方闲_白袍造型向路过的人打听，听完回身",
+              "offset": 652,
+              "sceneId": "50-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "跟铺毯和落座，抬见满月。",
+          "action": "方闲取毯铺好，拉夏叶靠树坐；水面无灯，头顶满月圆亮。",
+          "dialogue": "无台词\n音效：河风、衣料",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "河风、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.1,
+          "camera": "双人中景，月光和怀中盒可见。",
+          "action": "方闲说月亮上住着人。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你知道么，月亮上住着人。」\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你知道么，月亮上住着人。",
+              "offset": 778,
+              "sceneId": "50-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4.4,
+          "camera": "夏叶近景。",
+          "action": "夏叶问那里是否有另一个世界。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「人？那里有另一个世界么？」\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：人？那里有另一个世界么？",
+              "offset": 800,
+              "sceneId": "50-02"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part4",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "river-passerby-050-default",
+        "river-no-lantern-notice-050-default",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "river-passerby-050-default",
+        "river-no-lantern-notice-050-default",
+        "moon-cake-gift-box-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-02"
+      ],
+      "summary": "夜间城外河岸树下，水面空荡，方闲与夏叶等待。 两人在河岸树下坐好，夏叶已问月亮上是否有另一个世界。",
+      "combat": false,
+      "scene": "50-02 @中原城外河岸树下 夜 外 | 镜头01–04",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 10
+      },
+      "prompt": "←承上：夜间城外河岸树下，水面空荡，@方闲_白袍造型与@夏叶_绛红袄裙等待。\n场景：50-02 @中原城外河岸树下 夜 外 | 镜头01–04\n人物：以逐镜实际可见与发声资产为准。\n总时长：18秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–7.5秒）\n景别／机位／运动：河岸空水面转向三人及告示，视线落至礼盒。\n画面与动作：两人等了一阵，@方闲_白袍造型向路人打听；@河岸行人指向河岸告示，朝廷今年起禁私放水灯，原文无逐字问答。@夏叶_绛红袄裙看告示后低头看抱着的盒。\n对白／音效：无台词\n音效：双方含混问答，不编词\n\n镜头 02（7.5–10.5秒）\n景别／机位／运动：跟铺毯和落座，抬见满月。\n画面与动作：@方闲_白袍造型取毯铺好，拉@夏叶_绛红袄裙靠树坐；水面无灯，头顶满月圆亮。\n对白／音效：无台词\n音效：河风、衣料\n\n镜头 03（10.5–13.6秒）\n景别／机位／运动：双人中景，月光和怀中盒可见。\n画面与动作：@方闲_白袍造型说月亮上住着人。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你知道么，月亮上住着人。」\n音效：河风\n\n镜头 04（13.6–18秒）\n景别／机位／运动：夏叶近景。\n画面与动作：@夏叶_绛红袄裙问那里是否有另一个世界。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「人？那里有另一个世界么？」\n音效：河风\n\n→衔接：两人在河岸树下坐好，@夏叶_绛红袄裙已问月亮上是否有另一个世界。"
+    },
+    {
+      "title": "没有水灯",
+      "opening": "两人靠树坐着，夏叶刚问过月上是否有另一个世界。",
+      "ending": "夏叶问兔子是否吃草，方闲沉吟后回答应该只会捣药。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 11.1,
+          "camera": "方闲与夏叶双人近中景，不把讲述当作真实现出的人物。",
+          "action": "方闲完整讲广寒府、嫦娥、玉兔和宫女舞衣。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「是广寒清虚之府。那里有个叫嫦娥的女子和一只玉兔，宫女们上着羽衣，下着霓裳，跳着悠飏的舞。」\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：是广寒清虚之府。那里有个叫嫦娥的女子和一只玉兔，宫女们上着羽衣，下着霓裳，跳着悠飏的舞。",
+              "offset": 817,
+              "sceneId": "50-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.8,
+          "camera": "夏叶近景，认真神情。",
+          "action": "夏叶认真问兔子会不会吃草。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜认真想｜中等音量｜对白（1/1）｜四川话】：「玉兔？兔子？它会吃草么？」\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（认真想）：玉兔？兔子？它会吃草么？",
+              "offset": 871,
+              "sceneId": "50-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 0.8,
+          "camera": "方闲反应近景转夏叶。",
+          "action": "方闲一愣低头看她，女孩是真在担忧兔子。",
+          "dialogue": "无台词\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.3,
+          "camera": "方闲近景。",
+          "action": "方闲沉吟说兔子应该只会捣药。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜沉吟｜中等音量｜对白（1/1）｜普通话】：「嗯……它应该只会捣药。」\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（沉吟）：嗯……它应该只会捣药。",
+              "offset": 933,
+              "sceneId": "50-02"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part5",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-02"
+      ],
+      "summary": "两人靠树坐着，夏叶刚问过月上是否有另一个世界。 夏叶问兔子是否吃草，方闲沉吟后回答应该只会捣药。",
+      "combat": false,
+      "scene": "50-02 @中原城外河岸树下 夜 外 | 镜头01–04",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：两人靠树坐着，@夏叶_绛红袄裙刚问过月上是否有另一个世界。\n场景：50-02 @中原城外河岸树下 夜 外 | 镜头01–04\n人物：以逐镜实际可见与发声资产为准。\n总时长：18秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–11.1秒）\n景别／机位／运动：方闲与夏叶双人近中景，不把讲述当作真实现出的人物。\n画面与动作：@方闲_白袍造型完整讲广寒府、嫦娥、玉兔和宫女舞衣。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「是广寒清虚之府。那里有个叫嫦娥的女子和一只玉兔，宫女们上着羽衣，下着霓裳，跳着悠飏的舞。」\n音效：河风\n\n镜头 02（11.1–13.9秒）\n景别／机位／运动：夏叶近景，认真神情。\n画面与动作：@夏叶_绛红袄裙认真问兔子会不会吃草。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜认真想｜中等音量｜对白（1/1）｜四川话】：「玉兔？兔子？它会吃草么？」\n音效：河风\n\n镜头 03（13.9–14.7秒）\n景别／机位／运动：方闲反应近景转夏叶。\n画面与动作：@方闲_白袍造型一愣低头看她，女孩是真在担忧兔子。\n对白／音效：无台词\n音效：河风\n\n镜头 04（14.7–18秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型沉吟说兔子应该只会捣药。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜沉吟｜中等音量｜对白（1/1）｜普通话】：「嗯……它应该只会捣药。」\n音效：河风\n\n→衔接：@夏叶_绛红袄裙问兔子是否吃草，@方闲_白袍造型沉吟后回答应该只会捣药。"
+    },
+    {
+      "title": "神仙也得干活",
+      "opening": "两人靠树坐着，方闲刚说玉兔应该只会捣药。",
+      "ending": "方闲望月，心想仙人也有各种劳作。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4.4,
+          "camera": "夏叶近景。",
+          "action": "夏叶睁眼问玉兔是否全年无休。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜睁大眼｜中等音量｜对白（1/1）｜四川话】：「那玉兔岂不是很辛苦？全年无休吗？」\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（睁大眼）：那玉兔岂不是很辛苦？全年无休吗？",
+              "offset": 958,
+              "sceneId": "50-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5.8,
+          "camera": "方闲近中景，夏叶在旁。",
+          "action": "方闲说似乎没听说神仙有休假。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「全年无休……似乎还真是，没听说神仙还有休假的。」\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：全年无休……似乎还真是，没听说神仙还有休假的。",
+              "offset": 984,
+              "sceneId": "50-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "手指点膝特写抬至望月面部。",
+          "action": "方闲望月，手指在膝头无意识点着，像盘算天上差事。",
+          "dialogue": "无台词\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 12.8,
+          "camera": "方闲侧脸近景，月光落在肩上。",
+          "action": "方闲心想护院门神都是卖力气，仙界偷懒无人照顾蟠桃天马；嘴不动。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】：「凡人当护院，仙界也有门神，都是卖力气。人间不想干还能跑，神仙去哪跑？偷懒一天，蟠桃谁浇水，天马谁喂粮？」\n音效：河风",
+          "sceneId": "50-02",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "城外河岸树下",
+              "quote": "场景：城外河岸树下，夜，外",
+              "offset": 583,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型向路过的人打听",
+              "offset": 652,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶顺着手指看了看",
+              "offset": 703,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "夏叶怀中礼盒",
+              "quote": "又低头看自己抱着的盒子",
+              "offset": 713,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "树下毯子",
+              "quote": "方闲_白袍造型取出毯子铺好",
+              "offset": 736,
+              "sceneId": "50-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：凡人当护院，仙界也有门神，都是卖力气。人间不想干还能跑，神仙去哪跑？偷懒一天，蟠桃谁浇水，天马谁喂粮？",
+              "offset": 1056,
+              "sceneId": "50-02"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "id": "part6",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "xia-red-jacket-049",
+        "fang-white",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "xia-red-jacket-049",
+        "fang-white",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-02"
+      ],
+      "summary": "两人靠树坐着，方闲刚说玉兔应该只会捣药。 方闲望月，心想仙人也有各种劳作。",
+      "combat": false,
+      "scene": "50-02 @中原城外河岸树下 夜 外 | 镜头01–04",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 16
+      },
+      "prompt": "←承上：两人靠树坐着，@方闲_白袍造型刚说玉兔应该只会捣药。\n场景：50-02 @中原城外河岸树下 夜 外 | 镜头01–04\n人物：以逐镜实际可见与发声资产为准。\n总时长：24秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–4.4秒）\n景别／机位／运动：夏叶近景。\n画面与动作：@夏叶_绛红袄裙睁眼问玉兔是否全年无休。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜睁大眼｜中等音量｜对白（1/1）｜四川话】：「那玉兔岂不是很辛苦？全年无休吗？」\n音效：河风\n\n镜头 02（4.4–10.2秒）\n景别／机位／运动：方闲近中景，夏叶在旁。\n画面与动作：@方闲_白袍造型说似乎没听说神仙有休假。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「全年无休……似乎还真是，没听说神仙还有休假的。」\n音效：河风\n\n镜头 03（10.2–11.2秒）\n景别／机位／运动：手指点膝特写抬至望月面部。\n画面与动作：@方闲_白袍造型望月，手指在膝头无意识点着，像盘算天上差事。\n对白／音效：无台词\n音效：河风\n\n镜头 04（11.2–24秒）\n景别／机位／运动：方闲侧脸近景，月光落在肩上。\n画面与动作：@方闲_白袍造型心想护院门神都是卖力气，仙界偷懒无人照顾蟠桃天马；嘴不动。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「凡人当护院，仙界也有门神，都是卖力气。人间不想干还能跑，神仙去哪跑？偷懒一天，蟠桃谁浇水，天马谁喂粮？」\n音效：河风\n\n→衔接：@方闲_白袍造型望月，心想仙人也有各种劳作。"
+    },
+    {
+      "title": "另一个故事 上",
+      "opening": "两人仍在河岸树下，夏叶抱膝，礼盒在毯边。",
+      "ending": "方闲讲至狐狸和猴子接济老人，故事继续。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "露水滴肩特写转双人侧影。",
+          "action": "秋露从树梢落下，慢慢打湿方闲衣肩；夏叶抱膝侧脸看他。",
+          "dialogue": "无台词\n音效：夜风、滴露",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风、滴露"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6.7,
+          "camera": "夏叶抱膝近景。",
+          "action": "夏叶问玉兔为何要到月亮上。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，既然神仙这么累，那玉兔为什么要到月亮上去呢？」\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的，既然神仙这么累，那玉兔为什么要到月亮上去呢？",
+              "offset": 1205,
+              "sceneId": "50-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 17.3,
+          "camera": "两人侧面中景，方闲讲述，夏叶听。",
+          "action": "方闲开始讲兔子故事，讲到狐狸和猴子接济老人；此为同一句的第一部分。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/2）｜普通话】：「那是另外一个故事了。传说有三位仙人下凡，化身为三个骀背老人，分别向狐狸，猴子，以及兔子乞食，狐狸和猴子都拿出了食物接济老人，」\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那是另外一个故事了。传说有三位仙人下凡，化身为三个骀背老人，分别向狐狸，猴子，以及兔子乞食，狐狸和猴子都拿出了食物接济老人，但只有兔子没有，于是兔子告诉老人：“你们把我吃掉吧。”说完就跳进了火堆，神仙们十分感动，热泪盈眶，然后将兔子送进了广寒宫，负责捣药。",
+              "offset": 1236,
+              "sceneId": "50-03"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part7",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "summary": "两人仍在河岸树下，夏叶抱膝，礼盒在毯边。 方闲讲至狐狸和猴子接济老人，故事继续。",
+      "combat": false,
+      "scene": "50-03 @中原城外河岸树下 夜 外 | 镜头01–03",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 18,
+        "endCue": "狐狸和猴子都拿出了食物接济老人，"
+      },
+      "prompt": "←承上：两人仍在河岸树下，@夏叶_绛红袄裙抱膝，礼盒在毯边。\n场景：50-03 @中原城外河岸树下 夜 外 | 镜头01–03\n人物：以逐镜实际可见与发声资产为准。\n总时长：27秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–3秒）\n景别／机位／运动：露水滴肩特写转双人侧影。\n画面与动作：秋露从树梢落下，慢慢打湿@方闲_白袍造型衣肩；@夏叶_绛红袄裙抱膝侧脸看他。\n对白／音效：无台词\n音效：夜风、滴露\n\n镜头 02（3–9.7秒）\n景别／机位／运动：夏叶抱膝近景。\n画面与动作：@夏叶_绛红袄裙问玉兔为何要到月亮上。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，既然神仙这么累，那玉兔为什么要到月亮上去呢？」\n音效：河风\n\n镜头 03（9.7–27秒）\n景别／机位／运动：两人侧面中景，方闲讲述，夏叶听。\n画面与动作：@方闲_白袍造型开始讲兔子故事，讲到狐狸和猴子接济老人；此为同一句的第一部分。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/2）｜普通话】：「那是另外一个故事了。传说有三位仙人下凡，化身为三个骀背老人，分别向狐狸，猴子，以及兔子乞食，狐狸和猴子都拿出了食物接济老人，」\n音效：河风\n\n→衔接：@方闲_白袍造型讲至狐狸和猴子接济老人，故事继续。"
+    },
+    {
+      "title": "另一个故事 下",
+      "opening": "方闲讲到狐狸和猴子接济老人，夏叶抱膝听着。",
+      "ending": "方闲讲完兔子故事，夏叶震惊后追问。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 15.9,
+          "camera": "方闲近中景，夏叶认真听；连贯承接上一部分。",
+          "action": "方闲续讲兔子向老人说话、跳火堆和被送广寒宫；内层引号也是方闲的同一人声，不生成兔子或仙人实体。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（2/2）｜普通话】：「但只有兔子没有，于是兔子告诉老人：“你们把我吃掉吧。”说完就跳进了火堆，神仙们十分感动，热泪盈眶，然后将兔子送进了广寒宫，负责捣药。」\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那是另外一个故事了。传说有三位仙人下凡，化身为三个骀背老人，分别向狐狸，猴子，以及兔子乞食，狐狸和猴子都拿出了食物接济老人，但只有兔子没有，于是兔子告诉老人：“你们把我吃掉吧。”说完就跳进了火堆，神仙们十分感动，热泪盈眶，然后将兔子送进了广寒宫，负责捣药。",
+              "offset": 1236,
+              "sceneId": "50-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "先看方闲翻白眼，再切夏叶的反应。",
+          "action": "方闲讲完先翻白眼，夏叶震惊许久没动，眉头慢慢皱起。",
+          "dialogue": "无台词\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8.1,
+          "camera": "夏叶近景。",
+          "action": "夏叶问神仙不食五谷为何下凡讨食。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「啊？！掌柜的，你不是说过，神仙不食五谷，吸风饮露吗？怎么还要下凡讨食？」\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：啊？！掌柜的，你不是说过，神仙不食五谷，吸风饮露吗？怎么还要下凡讨食？",
+              "offset": 1410,
+              "sceneId": "50-03"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "id": "part8",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "summary": "方闲讲到狐狸和猴子接济老人，夏叶抱膝听着。 方闲讲完兔子故事，夏叶震惊后追问。",
+      "combat": false,
+      "scene": "50-03 @中原城外河岸树下 夜 外 | 镜头01–03",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 19
+      },
+      "prompt": "←承上：@方闲_白袍造型讲到狐狸和猴子接济老人，@夏叶_绛红袄裙抱膝听着。\n场景：50-03 @中原城外河岸树下 夜 外 | 镜头01–03\n人物：以逐镜实际可见与发声资产为准。\n总时长：28秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–15.9秒）\n景别／机位／运动：方闲近中景，夏叶认真听；连贯承接上一部分。\n画面与动作：@方闲_白袍造型续讲兔子向老人说话、跳火堆和被送广寒宫；内层引号也是@方闲_白袍造型的同一人声，不生成兔子或仙人实体。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（2/2）｜普通话】：「但只有兔子没有，于是兔子告诉老人：“你们把我吃掉吧。”说完就跳进了火堆，神仙们十分感动，热泪盈眶，然后将兔子送进了广寒宫，负责捣药。」\n音效：河风\n\n镜头 02（15.9–19.9秒）\n景别／机位／运动：先看方闲翻白眼，再切夏叶的反应。\n画面与动作：@方闲_白袍造型讲完先翻白眼，@夏叶_绛红袄裙震惊许久没动，眉头慢慢皱起。\n对白／音效：无台词\n音效：河风\n\n镜头 03（19.9–28秒）\n景别／机位／运动：夏叶近景。\n画面与动作：@夏叶_绛红袄裙问神仙不食五谷为何下凡讨食。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「啊？！掌柜的，你不是说过，神仙不食五谷，吸风饮露吗？怎么还要下凡讨食？」\n音效：河风\n\n→衔接：@方闲_白袍造型讲完兔子故事，@夏叶_绛红袄裙震惊后追问。"
+    },
+    {
+      "title": "为什么送广寒宫",
+      "opening": "夏叶震惊追问讨食，方闲坐在旁。",
+      "ending": "夏叶看水纹消散，方闲猜仙界缺人手。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.8,
+          "camera": "侧向中景，投石动作及水面方向清楚。",
+          "action": "方闲朝水上丢石子，说三人有病。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜朝水上丢石子｜中等音量｜对白（1/1）｜普通话】：「因为这三个人有病啊。」\n音效：石子点水",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default",
+            "river-pebble-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "石子点水"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-pebble-050-default",
+              "usage": "visual",
+              "label": "石子",
+              "quote": "方闲_白袍造型（朝水上丢石子）",
+              "offset": 1450,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（朝水上丢石子）：因为这三个人有病啊。",
+              "offset": 1450,
+              "sceneId": "50-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "水面近景跟水纹渐散，抬到夏叶。",
+          "action": "石子跳出几道水纹最后沉下；夏叶看水纹消散仍想不通。",
+          "dialogue": "无台词\n音效：水声",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default",
+            "river-pebble-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "水声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-pebble-050-default",
+              "usage": "visual",
+              "label": "石子",
+              "quote": "方闲_白袍造型（朝水上丢石子）",
+              "offset": 1450,
+              "sceneId": "50-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8.1,
+          "camera": "夏叶近景。",
+          "action": "夏叶问为何不放兔子而送广寒宫。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那他们感动完以后，把兔子放掉不就好了？为什么要把它送去广寒宫？」\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：那他们感动完以后，把兔子放掉不就好了？为什么要把它送去广寒宫？",
+              "offset": 1510,
+              "sceneId": "50-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 11.1,
+          "camera": "方闲近中景，夏叶抱膝听。",
+          "action": "方闲猜那里人手不够、差事苦所以抓兔子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「兴许是仙界人手不够了吧，毕竟广寒宫挺冷的，差事又辛苦，没人愿意去，索性下凡抓只兔子。」\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：兴许是仙界人手不够了吧，毕竟广寒宫挺冷的，差事又辛苦，没人愿意去，索性下凡抓只兔子。",
+              "offset": 1546,
+              "sceneId": "50-03"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "id": "part9",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default",
+        "river-pebble-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default",
+        "river-pebble-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "summary": "夏叶震惊追问讨食，方闲坐在旁。 夏叶看水纹消散，方闲猜仙界缺人手。",
+      "combat": false,
+      "scene": "50-03 @中原城外河岸树下 夜 外 | 镜头01–04",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 22
+      },
+      "prompt": "←承上：@夏叶_绛红袄裙震惊追问讨食，@方闲_白袍造型坐在旁。\n场景：50-03 @中原城外河岸树下 夜 外 | 镜头01–04\n人物：以逐镜实际可见与发声资产为准。\n总时长：23秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–2.8秒）\n景别／机位／运动：侧向中景，投石动作及水面方向清楚。\n画面与动作：@方闲_白袍造型朝水上丢石子，说三人有病。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜朝水上丢石子｜中等音量｜对白（1/1）｜普通话】：「因为这三个人有病啊。」\n音效：石子点水\n\n镜头 02（2.8–3.8秒）\n景别／机位／运动：水面近景跟水纹渐散，抬到夏叶。\n画面与动作：石子跳出几道水纹最后沉下；@夏叶_绛红袄裙看水纹消散仍想不通。\n对白／音效：无台词\n音效：水声\n\n镜头 03（3.8–11.9秒）\n景别／机位／运动：夏叶近景。\n画面与动作：@夏叶_绛红袄裙问为何不放兔子而送广寒宫。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那他们感动完以后，把兔子放掉不就好了？为什么要把它送去广寒宫？」\n音效：河风\n\n镜头 04（11.9–23秒）\n景别／机位／运动：方闲近中景，夏叶抱膝听。\n画面与动作：@方闲_白袍造型猜那里人手不够、差事苦所以抓兔子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「兴许是仙界人手不够了吧，毕竟广寒宫挺冷的，差事又辛苦，没人愿意去，索性下凡抓只兔子。」\n音效：河风\n\n→衔接：@夏叶_绛红袄裙看水纹消散，@方闲_白袍造型猜仙界缺人手。"
+    },
+    {
+      "title": "嫦娥做什么",
+      "opening": "夏叶蜷得更紧，听完方闲的猜测。",
+      "ending": "方闲掰手指解释，望月片刻又继续。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.4,
+          "camera": "夏叶近景，抱膝蜷紧。",
+          "action": "夏叶犹疑问嫦娥需要做什么。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那嫦娥呢？嫦娥需要做什么？」\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：那嫦娥呢？嫦娥需要做什么？",
+              "offset": 1629,
+              "sceneId": "50-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.4,
+          "camera": "方闲近景，掰手指可见。",
+          "action": "方闲掰手指说舞姬领班帮人祝寿。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜掰手指｜中等音量｜对白（1/1）｜普通话】：「嫦娥？舞姬领班，帮人祝寿的。」\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（掰手指）：嫦娥？舞姬领班，帮人祝寿的。",
+              "offset": 1647,
+              "sceneId": "50-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.2,
+          "camera": "方闲侧脸望月近景。",
+          "action": "方闲说完有些心虚，望月片刻。",
+          "dialogue": "无台词\n音效：河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            }
+          ]
+        }
+      ],
+      "duration": 8,
+      "id": "part10",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "xia-red-jacket-049",
+        "fang-white",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "xia-red-jacket-049",
+        "fang-white",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "summary": "夏叶蜷得更紧，听完方闲的猜测。 方闲掰手指解释，望月片刻又继续。",
+      "combat": false,
+      "scene": "50-03 @中原城外河岸树下 夜 外 | 镜头01–03",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：@夏叶_绛红袄裙蜷得更紧，听完@方闲_白袍造型的猜测。\n场景：50-03 @中原城外河岸树下 夜 外 | 镜头01–03\n人物：以逐镜实际可见与发声资产为准。\n总时长：8秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–3.4秒）\n景别／机位／运动：夏叶近景，抱膝蜷紧。\n画面与动作：@夏叶_绛红袄裙犹疑问嫦娥需要做什么。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那嫦娥呢？嫦娥需要做什么？」\n音效：河风\n\n镜头 02（3.4–6.8秒）\n景别／机位／运动：方闲近景，掰手指可见。\n画面与动作：@方闲_白袍造型掰手指说舞姬领班帮人祝寿。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜掰手指｜中等音量｜对白（1/1）｜普通话】：「嫦娥？舞姬领班，帮人祝寿的。」\n音效：河风\n\n镜头 03（6.8–8秒）\n景别／机位／运动：方闲侧脸望月近景。\n画面与动作：@方闲_白袍造型说完有些心虚，望月片刻。\n对白／音效：无台词\n音效：河风\n\n→衔接：@方闲_白袍造型掰手指解释，望月片刻又继续。"
+    },
+    {
+      "title": "神仙很忙",
+      "opening": "方闲望月片刻，夏叶认真听他讲。",
+      "ending": "方闲说完自己编出的神仙差事，夏叶认真听。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 28.0,
+          "camera": "双人中景，方闲讲述与夏叶反应并行。",
+          "action": "方闲完整说玉兔嫦娥、吕祖、慈航与不休工作的猜测；夏叶认真点头，在他的停顿处轻轻应一声但无原文字句。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「当神仙很忙的，玉兔嫦娥起码清净，像吕祖那种有求必应的，仕途，姻缘，财运，一股脑的全去找他，还有慈航真人，救苦救难，普度众生，一天到晚不知要听多少碎碎念，烦都要烦死了。神仙不生病，不睡觉，有的为了业绩还要每天十二个时辰不停工作。」\n音效：夏叶轻轻应声，不编词；河风",
+          "sceneId": "50-03",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "夏叶轻轻应声，不编词；河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "河岸树下",
+              "quote": "场景：河岸树下，夜，外",
+              "offset": 1129,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "秋露从树梢落下，慢慢打湿方闲_白袍造型衣肩",
+              "offset": 1181,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱住膝盖",
+              "offset": 1160,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "礼盒",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "毯子",
+              "quote": "月饼礼盒放在毯边",
+              "offset": 1172,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：当神仙很忙的，玉兔嫦娥起码清净，像吕祖那种有求必应的，仕途，姻缘，财运，一股脑的全去找他，还有慈航真人，救苦救难，普度众生，一天到晚不知要听多少碎碎念，烦都要烦死了。神仙不生病，不睡觉，有的为了业绩还要每天十二个时辰不停工作。",
+              "offset": 1701,
+              "sceneId": "50-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶_绛红袄裙",
+              "quote": "她也会轻轻答应一声",
+              "offset": 1858,
+              "sceneId": "50-03"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "id": "part11",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "summary": "方闲望月片刻，夏叶认真听他讲。 方闲说完自己编出的神仙差事，夏叶认真听。",
+      "combat": false,
+      "scene": "50-03 @中原城外河岸树下 夜 外 | 镜头01",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：@方闲_白袍造型望月片刻，@夏叶_绛红袄裙认真听他讲。\n场景：50-03 @中原城外河岸树下 夜 外 | 镜头01\n人物：以逐镜实际可见与发声资产为准。\n总时长：28秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–28秒）\n景别／机位／运动：双人中景，方闲讲述与夏叶反应并行。\n画面与动作：@方闲_白袍造型完整说玉兔嫦娥、吕祖、慈航与不休工作的猜测；@夏叶_绛红袄裙认真点头，在他的停顿处轻轻应一声但无原文字句。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「当神仙很忙的，玉兔嫦娥起码清净，像吕祖那种有求必应的，仕途，姻缘，财运，一股脑的全去找他，还有慈航真人，救苦救难，普度众生，一天到晚不知要听多少碎碎念，烦都要烦死了。神仙不生病，不睡觉，有的为了业绩还要每天十二个时辰不停工作。」\n音效：@夏叶_绛红袄裙轻轻应声，不编词；河风\n\n→衔接：@方闲_白袍造型说完自己编出的神仙差事，@夏叶_绛红袄裙认真听。"
+    },
+    {
+      "title": "假如能去仙界",
+      "opening": "深夜河岸树下，两人仍坐在毯上。",
+      "ending": "夏叶说不要去仙界，方闲释然答明天再走。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 0.8,
+          "camera": "方闲近景转双人。",
+          "action": "方闲忽然停讲转头看夏叶，神情认真。",
+          "dialogue": "无台词\n音效：河风",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6.1,
+          "camera": "双人近中景，方闲等她回答。",
+          "action": "方闲问假如能去仙界她会否去。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「假如有一天，我是说假如。我们能去仙界了，你会去么？」\n音效：河风",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：假如有一天，我是说假如。我们能去仙界了，你会去么？",
+              "offset": 1946,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "方闲手与屏息面部近景。",
+          "action": "问完他屏住呼吸，手指也不动。",
+          "dialogue": "无台词\n音效：河风",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.7,
+          "camera": "夏叶近景，摇头明确。",
+          "action": "夏叶连连摇头，说不要太累。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜连连摇头｜中等音量｜对白（1/1）｜四川话】：「不要。太累了。」\n音效：河风",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（连连摇头）：不要。太累了。",
+              "offset": 2022,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.5,
+          "camera": "两人近景，视线交汇后方闲靠树。",
+          "action": "女孩摇完头对上方闲眼睛，他眉间忧色散开，靠回树干。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.2,
+          "camera": "方闲近景。",
+          "action": "方闲声音扬起来，说一路向南。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那我们一路向南！」\n音效：河风",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那我们一路向南！",
+              "offset": 2086,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3.1,
+          "camera": "双人中景，挽胳膊与轻蹭清楚。",
+          "action": "夏叶挽住胳膊轻蹭，困了想明天再走。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜挽住他胳膊，轻蹭｜中等音量｜对白（1/1）｜四川话】：「明天再走好不好。我困了。」\n音效：衣料",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "xia-red-jacket-049",
+            "fang-white",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）：明天再走好不好。我困了。",
+              "offset": 2104,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 3.6,
+          "camera": "方闲拨发手与夏叶侧脸近景。",
+          "action": "方闲拨她头发答好，明天再走。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜拨她头发｜中等音量｜对白（1/1）｜普通话】：「好啊。明天再走。」\n音效：河风",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（拨她头发）：好啊。明天再走。",
+              "offset": 2131,
+              "sceneId": "50-04"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "id": "part12",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-04"
+      ],
+      "summary": "深夜河岸树下，两人仍坐在毯上。 夏叶说不要去仙界，方闲释然答明天再走。",
+      "combat": false,
+      "scene": "50-04 @中原城外河岸树下 夜 外 | 镜头01–08",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：深夜河岸树下，两人仍坐在毯上。\n场景：50-04 @中原城外河岸树下 夜 外 | 镜头01–08\n人物：以逐镜实际可见与发声资产为准。\n总时长：23秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–0.8秒）\n景别／机位／运动：方闲近景转双人。\n画面与动作：@方闲_白袍造型忽然停讲转头看@夏叶_绛红袄裙，神情认真。\n对白／音效：无台词\n音效：河风\n\n镜头 02（0.8–6.9秒）\n景别／机位／运动：双人近中景，方闲等她回答。\n画面与动作：@方闲_白袍造型问假如能去仙界她会否去。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「假如有一天，我是说假如。我们能去仙界了，你会去么？」\n音效：河风\n\n镜头 03（6.9–9.9秒）\n景别／机位／运动：方闲手与屏息面部近景。\n画面与动作：问完他屏住呼吸，手指也不动。\n对白／音效：无台词\n音效：河风\n\n镜头 04（9.9–11.6秒）\n景别／机位／运动：夏叶近景，摇头明确。\n画面与动作：@夏叶_绛红袄裙连连摇头，说不要太累。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜连连摇头｜中等音量｜对白（1/1）｜四川话】：「不要。太累了。」\n音效：河风\n\n镜头 05（11.6–14.1秒）\n景别／机位／运动：两人近景，视线交汇后方闲靠树。\n画面与动作：女孩摇完头对上@方闲_白袍造型眼睛，他眉间忧色散开，靠回树干。\n对白／音效：无台词\n音效：衣料\n\n镜头 06（14.1–16.3秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型声音扬起来，说一路向南。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那我们一路向南！」\n音效：河风\n\n镜头 07（16.3–19.4秒）\n景别／机位／运动：双人中景，挽胳膊与轻蹭清楚。\n画面与动作：@夏叶_绛红袄裙挽住胳膊轻蹭，困了想明天再走。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜挽住他胳膊，轻蹭｜中等音量｜对白（1/1）｜四川话】：「明天再走好不好。我困了。」\n音效：衣料\n\n镜头 08（19.4–23秒）\n景别／机位／运动：方闲拨发手与夏叶侧脸近景。\n画面与动作：@方闲_白袍造型拨她头发答好，明天再走。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜拨她头发｜中等音量｜对白（1/1）｜普通话】：「好啊。明天再走。」\n音效：河风\n\n→衔接：@夏叶_绛红袄裙说不要去仙界，@方闲_白袍造型释然答明天再走。"
+    },
+    {
+      "title": "月影散了又圆",
+      "opening": "夏叶倚在方闲身上，挽着的手没松，两人靠树。",
+      "ending": "两人仍靠树，月影随水纹散了又圆。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "树下双人侧影，再抬至月亮。",
+          "action": "夏叶慢慢安静，方闲不动，秋露落衣，他抬眼望满月。",
+          "dialogue": "无台词\n音效：河风、滴露",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "河风、滴露"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 14.5,
+          "camera": "方闲侧脸近景，夏叶倚在一侧。",
+          "action": "方闲心想自己讲的只是道听途说，是为了得到她的答复；嘴不动。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】：「我在骗人。都是道听途说，谁知道仙人过得怎么样？万一人家悠哉度日，闲时喝酒下棋，多自在。可我还是这么说了，就为这句答复。」\n音效：河风",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：我在骗人。都是道听途说，谁知道仙人过得怎么样？万一人家悠哉度日，闲时喝酒下棋，多自在。可我还是这么说了，就为这句答复。",
+              "offset": 2199,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 0.8,
+          "camera": "方闲视线落至夏叶与相挽的手。",
+          "action": "他低头看女孩，她靠得很稳，挽着的手未松。",
+          "dialogue": "无台词\n音效：夜间静声",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜间静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 7.5,
+          "camera": "方闲侧脸近景。",
+          "action": "方闲心想女孩聪明，只是甘愿相信他的话；嘴不动。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】：「她其实挺聪明的。只是甘愿听我这些鬼话。她总会让自己相信的。」\n音效：河风",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：她其实挺聪明的。只是甘愿听我这些鬼话。她总会让自己相信的。",
+              "offset": 2302,
+              "sceneId": "50-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.2,
+          "camera": "水面月影与细纹近景，再切两人树下远景。",
+          "action": "河里鱼儿搅起细纹，月影散了又圆；两人仍靠树，没有急着回城。",
+          "dialogue": "无台词\n音效：水声、河风",
+          "sceneId": "50-04",
+          "visualAssetIds": [
+            "central-river-tree-050-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "moon-cake-gift-box-050-default",
+            "river-blanket-050-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "水声、河风"
+          ],
+          "evidence": [
+            {
+              "assetId": "central-river-tree-050-day",
+              "usage": "visual",
+              "label": "深夜河岸",
+              "quote": "场景：河岸树下，深夜，外",
+              "offset": 1878,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型忽然不说了",
+              "offset": 1910,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶（挽住他胳膊，轻蹭）",
+              "offset": 2104,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "moon-cake-gift-box-050-default",
+              "usage": "visual",
+              "label": "步月登云月饼礼盒",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            },
+            {
+              "assetId": "river-blanket-050-default",
+              "usage": "visual",
+              "label": "河边坐毯",
+              "quote": "两人仍靠在树下",
+              "offset": 2364,
+              "sceneId": "50-04"
+            }
+          ]
+        }
+      ],
+      "duration": 25,
+      "id": "part13",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "openingAssetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-04"
+      ],
+      "summary": "夏叶倚在方闲身上，挽着的手没松，两人靠树。 两人仍靠树，月影随水纹散了又圆。",
+      "combat": false,
+      "scene": "50-04 @中原城外河岸树下 夜 外 | 镜头01–05",
+      "characters": "以逐镜实际可见与发声资产为准。",
+      "independentGeneration": "完整原话自然演绎；兔子故事同一发言按原文语意切两段。",
+      "dialogueThrough": {
+        "line": 32
+      },
+      "prompt": "←承上：@夏叶_绛红袄裙倚在@方闲_白袍造型身上，挽着的手没松，两人靠树。\n场景：50-04 @中原城外河岸树下 夜 外 | 镜头01–05\n人物：以逐镜实际可见与发声资产为准。\n总时长：25秒\n独立生成：完整原话自然演绎；兔子故事同一发言按原文语意切两段。\n\n镜头 01（0–1秒）\n景别／机位／运动：树下双人侧影，再抬至月亮。\n画面与动作：@夏叶_绛红袄裙慢慢安静，@方闲_白袍造型不动，秋露落衣，他抬眼望满月。\n对白／音效：无台词\n音效：河风、滴露\n\n镜头 02（1–15.5秒）\n景别／机位／运动：方闲侧脸近景，夏叶倚在一侧。\n画面与动作：@方闲_白袍造型心想自己讲的只是道听途说，是为了得到她的答复；嘴不动。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「我在骗人。都是道听途说，谁知道仙人过得怎么样？万一人家悠哉度日，闲时喝酒下棋，多自在。可我还是这么说了，就为这句答复。」\n音效：河风\n\n镜头 03（15.5–16.3秒）\n景别／机位／运动：方闲视线落至夏叶与相挽的手。\n画面与动作：他低头看女孩，她靠得很稳，挽着的手未松。\n对白／音效：无台词\n音效：夜间静声\n\n镜头 04（16.3–23.8秒）\n景别／机位／运动：方闲侧脸近景。\n画面与动作：@方闲_白袍造型心想女孩聪明，只是甘愿相信他的话；嘴不动。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「她其实挺聪明的。只是甘愿听我这些鬼话。她总会让自己相信的。」\n音效：河风\n\n镜头 05（23.8–25秒）\n景别／机位／运动：水面月影与细纹近景，再切两人树下远景。\n画面与动作：河里鱼儿搅起细纹，月影散了又圆；两人仍靠树，没有急着回城。\n对白／音效：无台词\n音效：水声、河风\n\n→衔接：两人仍靠树，月影随水纹散了又圆。"
+    }
+  ]
+}

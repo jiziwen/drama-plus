@@ -1,0 +1,795 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "zhong-bushen",
+      "name": "钟不慎",
+      "kind": "character"
+    },
+    {
+      "id": "fan-yuting",
+      "name": "樊雨婷",
+      "kind": "character"
+    },
+    {
+      "id": "paper-bride-dream",
+      "name": "梦中纸人新娘",
+      "kind": "character"
+    },
+    {
+      "id": "miao-ying-voice",
+      "name": "缪婴声音",
+      "kind": "character"
+    },
+    {
+      "id": "fan-memory-girl",
+      "name": "樊雨婷记忆中的女孩",
+      "kind": "character"
+    },
+    {
+      "id": "wedding-ritual-voice",
+      "name": "婚礼礼生",
+      "kind": "character"
+    },
+    {
+      "id": "wedding-guests",
+      "name": "婚宴宾客群像",
+      "kind": "character"
+    },
+    {
+      "id": "wedding-guest-voice",
+      "name": "婚宴宾客画外声",
+      "kind": "character"
+    },
+    {
+      "id": "fan-village-memory-crowd",
+      "name": "樊家村回忆村民群像",
+      "kind": "character"
+    },
+    {
+      "id": "fan-village-memory-voice",
+      "name": "樊家村回忆村民画外声",
+      "kind": "character"
+    },
+    {
+      "id": "ming-zhengqing",
+      "name": "明正卿",
+      "kind": "character"
+    },
+    {
+      "id": "li-magistrate-lushu",
+      "name": "鹿水县李县令",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-request-officer",
+      "name": "鹿水县报信捕快",
+      "kind": "character"
+    },
+    {
+      "id": "fan-wedding-hall-dream",
+      "name": "樊家村梦中婚宴中堂",
+      "kind": "scene"
+    },
+    {
+      "id": "fan-bedroom",
+      "name": "樊雨婷卧房",
+      "kind": "scene"
+    },
+    {
+      "id": "fan-village-lanes",
+      "name": "樊家村村巷",
+      "kind": "scene"
+    },
+    {
+      "id": "lushu-yamen-hall",
+      "name": "鹿水县县衙正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "lushu-help-petition",
+      "name": "樊家村求助文书",
+      "kind": "prop"
+    },
+    {
+      "id": "li-magistrate-brush",
+      "name": "李县令毛笔",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "zhong-default",
+      "subjectId": "zhong-bushen",
+      "name": "钟不慎",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，束发，古风长袍，神情活络、议事姿态从容。",
+      "voiceDescription": {
+        "text": "成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。"
+      }
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "fan-yuting-common",
+      "subjectId": "fan-yuting",
+      "name": "樊雨婷",
+      "versionLabel": "粗布常服",
+      "imagePrompt": "架空古风修仙三维动画，男性小胖子，身形圆胖，穿朴素粗布衣裳，年龄与面容细节可编辑。",
+      "aliases": [
+        "樊雨婷"
+      ],
+      "voiceDescription": {
+        "text": "成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "fan-yuting-dream-groom",
+      "subjectId": "fan-yuting",
+      "name": "樊雨婷_梦中状元服",
+      "versionLabel": "梦中状元服",
+      "imagePrompt": "架空古风修仙三维动画，男性小胖子，身形圆胖，穿红色古风状元服与红袖，年龄与面容延续本人，细节可编辑。",
+      "aliases": [
+        "樊雨婷"
+      ],
+      "voiceDescription": {
+        "text": "成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "paper-bride-revealed",
+      "subjectId": "paper-bride-dream",
+      "name": "梦中纸人新娘_揭盖头",
+      "versionLabel": "梦中露纸脸",
+      "imagePrompt": "架空古风修仙三维动画，古风纸扎新娘，面部描画精致但没有生气，纸质肌理清晰，婚服细节与色彩可编辑。",
+      "aliases": [
+        "纸人新娘",
+        "梦中纸人新娘"
+      ],
+      "voiceDescription": {
+        "text": "成年女性感声音，中高音轻柔，语句清晰，中等偏轻音量，中速偏慢，中文普通话；原稿无常态音色与口音，供试音调整。"
+      }
+    },
+    {
+      "id": "paper-bride-veiled",
+      "subjectId": "paper-bride-dream",
+      "name": "梦中纸人新娘_盖头",
+      "versionLabel": "梦中红盖头",
+      "imagePrompt": "架空古风修仙三维动画，古风纸扎新娘，红盖头遮住脸部，纸质衣身与服饰细节可编辑。",
+      "aliases": [
+        "纸人新娘"
+      ],
+      "voiceDescription": {
+        "text": "成年女性感声音，中高音轻柔，语句清晰，中等偏轻音量，中速偏慢，中文普通话；原稿无常态音色与口音，供试音调整。"
+      }
+    },
+    {
+      "id": "miao-ying-voice-default",
+      "subjectId": "miao-ying-voice",
+      "name": "缪婴声音",
+      "versionLabel": "画外声音",
+      "imagePrompt": "架空古风修仙三维动画，仅有画外声音，原文尚未确定此镜的可见形象，不据此分配人物画面。",
+      "aliases": [
+        "缪婴"
+      ],
+      "voiceDescription": {
+        "text": "成年女性感声音，中高音轻柔，语句清晰，中等偏轻音量，中速偏慢，中文普通话；原稿无常态音色与口音，供试音调整。"
+      }
+    },
+    {
+      "id": "fan-memory-girl-default",
+      "subjectId": "fan-memory-girl",
+      "name": "樊雨婷记忆中的女孩",
+      "versionLabel": "回忆形象待定",
+      "imagePrompt": "架空古风修仙三维动画，记忆中带着笑容的女孩，年龄、衣饰与面貌原文未详，身份与纸人关联待核。",
+      "aliases": [
+        "昔日女孩"
+      ]
+    },
+    {
+      "id": "wedding-ritual-voice-default",
+      "subjectId": "wedding-ritual-voice",
+      "name": "婚礼礼生",
+      "versionLabel": "仪式声音",
+      "imagePrompt": "架空古风修仙三维动画，礼生声音主体，原文未明确其可见外貌，画面需另据构图与证据确认。",
+      "aliases": [
+        "礼生"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中音响亮，仪式诵唱清楚，中等偏响，中速，中文普通话；性别和口音未明，可供试音调整。"
+      }
+    },
+    {
+      "id": "wedding-guests-default",
+      "subjectId": "wedding-guests",
+      "name": "婚宴宾客群像",
+      "versionLabel": "群像",
+      "imagePrompt": "架空古风修仙三维动画，几名婚宴宾客群像，穿古风宴服，人物各可区分，性别年龄服色可编辑。",
+      "aliases": [
+        "婚宴宾客群像"
+      ]
+    },
+    {
+      "id": "wedding-guest-voice-default",
+      "subjectId": "wedding-guest-voice",
+      "name": "婚宴宾客画外声",
+      "versionLabel": "画外声音",
+      "imagePrompt": "架空古风修仙三维动画，婚宴画外宾客声音主体，原文未指定具体入画者，避免绑定某位可见宾客。",
+      "aliases": [
+        "宾客"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中音，轻声自然交谈，中等偏轻音量，中速，中文普通话；性别口音未明，可供试音调整。"
+      }
+    },
+    {
+      "id": "fan-village-memory-crowd-default",
+      "subjectId": "fan-village-memory-crowd",
+      "name": "樊家村回忆村民群像",
+      "versionLabel": "回忆群像",
+      "imagePrompt": "架空古风修仙三维动画，若干古风村民群像，朴素衣裳、人物可区分，性别年龄及服色可编辑。",
+      "aliases": [
+        "樊家村回忆村民群像"
+      ]
+    },
+    {
+      "id": "fan-village-memory-voice-default",
+      "subjectId": "fan-village-memory-voice",
+      "name": "樊家村回忆村民画外声",
+      "versionLabel": "回忆画外声音",
+      "imagePrompt": "架空古风修仙三维动画，回忆画外村民声音主体，原文未指定对应某个可见村民。",
+      "aliases": [
+        "村民"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中音，自然平实，中等音量，中速，中文普通话；性别口音未明，可供试音调整。"
+      }
+    },
+    {
+      "id": "ming-zhengqing-default",
+      "subjectId": "ming-zhengqing",
+      "name": "明正卿",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，古风弟子装，神态活跃，服色与发型可编辑。",
+      "aliases": [
+        "明正卿"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "li-magistrate-lushu-default",
+      "subjectId": "li-magistrate-lushu",
+      "name": "鹿水县李县令",
+      "versionLabel": "县令常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性县令，古风官服，神态谨慎，年龄细节与服色可编辑。",
+      "aliases": [
+        "李县令"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。"
+      }
+    },
+    {
+      "id": "lushu-request-officer-default",
+      "subjectId": "lushu-request-officer",
+      "name": "鹿水县报信捕快",
+      "versionLabel": "差役服",
+      "imagePrompt": "架空古风修仙三维动画，成年年龄感捕快，古风差役服，性别年龄和服色可编辑。",
+      "aliases": [
+        "捕快"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中音清晰，报信利落，中等偏响，中速，中文普通话；性别及口音未明，可供试音调整。"
+      }
+    },
+    {
+      "id": "fan-wedding-hall-dream-night",
+      "subjectId": "fan-wedding-hall-dream",
+      "name": "樊家村梦中婚宴中堂",
+      "versionLabel": "夜梦境",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间红灯暖光，无人无动物。[1.空间档案] 樊家村梦中婚宴院落与中堂。[2.建筑骨架] 院门通院，台阶接中堂。[3.五方十字坐标陈设] 前院门、后中堂与台阶、左右宴席、中为拜堂通道；方位可编辑。[4.光影与色彩] 红灯笼与灯烛暖光、夜间暗影。",
+      "aliases": [
+        "婚宴中堂"
+      ]
+    },
+    {
+      "id": "fan-bedroom-night",
+      "subjectId": "fan-bedroom",
+      "name": "樊雨婷卧房",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，雨夜低光，无人无动物。[1.空间档案] 樊家村樊雨婷卧房。[2.建筑骨架] 房门通檐下，窗临外，床靠墙。[3.五方十字坐标陈设] 前门、后床铺、左窗、右墙角、中间桌椅；方位可编辑。[4.光影与色彩] 夜色昏暗，雨声及潮湿为当镜状态。",
+      "aliases": [
+        "樊雨婷卧房"
+      ]
+    },
+    {
+      "id": "fan-bedroom-day",
+      "subjectId": "fan-bedroom",
+      "name": "樊雨婷卧房-日",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，清晨天光，无人无动物。[1.空间档案] 樊家村樊雨婷卧房，与夜景共用骨架。[2.建筑骨架] 房门通檐下，窗临外，床靠墙。[3.五方十字坐标陈设] 前门、后床铺、左窗、右墙角、中间桌椅；方位可编辑。[4.光影与色彩] 清晨天光透进窗缝。",
+      "aliases": [
+        "樊雨婷卧房"
+      ]
+    },
+    {
+      "id": "fan-village-lanes-day",
+      "subjectId": "fan-village-lanes",
+      "name": "樊家村村巷",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，白日自然光，无人无动物。[1.空间档案] 樊家村村巷与多户屋门。[2.建筑骨架] 巷道通多个院门与村外。[3.五方十字坐标陈设] 前巷道、后远屋檐、左右村舍门、中行走空间；方位可编辑。[4.光影与色彩] 白日自然光。",
+      "aliases": [
+        "樊家村村巷"
+      ]
+    },
+    {
+      "id": "lushu-yamen-hall-day",
+      "subjectId": "lushu-yamen-hall",
+      "name": "鹿水县县衙正堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，午间自然光，无人无动物。[1.空间档案] 鹿水县衙正堂。[2.建筑骨架] 堂门接外部，堂内有通往侧处的通道。[3.五方十字坐标陈设] 前堂门、后公案、左右椅及侧通道、中会客空地；方位可编辑。[4.光影与色彩] 午间自然光。",
+      "aliases": [
+        "鹿水县县衙正堂",
+        "县衙正堂"
+      ]
+    },
+    {
+      "id": "lushu-help-petition-default",
+      "subjectId": "lushu-help-petition",
+      "name": "樊家村求助文书",
+      "versionLabel": "求助文书",
+      "imagePrompt": "樊家村求助文书，纯白无缝背景，居中单视图，一份古风文书纸页完整入镜，纸墨质感可编辑，正文未明不编造，画面只出现文书。",
+      "aliases": [
+        "求助文书"
+      ]
+    },
+    {
+      "id": "li-magistrate-brush-default",
+      "subjectId": "li-magistrate-brush",
+      "name": "李县令毛笔",
+      "versionLabel": "毛笔",
+      "imagePrompt": "李县令毛笔，纯白无缝背景，居中单视图，一支古风书写笔完整入镜，笔杆和笔头清楚，材质可编辑，画面只出现毛笔。",
+      "aliases": [
+        "笔"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e017",
+      "number": 17,
+      "title": "第十七集",
+      "script": "第十七集\r\n\r\n17-1\r\n场景：樊家村·婚宴中堂，夜，内／外\r\n人物：樊雨婷、纸人新娘、礼生\r\n\r\n△ 大红灯笼下，身穿状元服的小胖子樊雨婷被宾客簇拥进院。他低头看自己的红袖，又抬脸打量那些含笑的陌生面孔，脚步越来越迟疑。\r\n\r\n宾客（VO）：喂，你们听说了么，邻村的缪家女儿……\r\n\r\n△ 樊雨婷猛地转头，耳边的私语却渐渐模糊。他按住太阳穴，蹲下身，来往宾客从身旁挤过，始终向着席面。\r\n\r\n礼生（VO）：该去拜堂啦！\r\n\r\n△ 几双手把他扶起，推向中堂。新娘盖着红盖头，站在阶前。樊雨婷伸手握住她的手，指尖碰到冰凉的手背，眉头一皱。\r\n\r\n礼生：香烟缥缈，灯烛辉煌，新郎新娘齐登花堂！一拜天地！\r\n\r\n△ 两人俯身。樊雨婷放慢动作，等着身旁关节僵硬的新娘。刺耳唢呐声忽然响起，他的背脊一僵，回头望向堂外。\r\n\r\n樊雨婷（OS）：千张纸。这是办丧事时吹的曲子。\r\n\r\n礼生：二拜高堂！\r\n\r\n△ 新娘牵着他转身，宾客仍含笑看着。樊雨婷跟着跪下，嘴角勉强提起，目光却一直追着堂外的声音。\r\n\r\n礼生：夫妻对拜！\r\n\r\n△ 他转回身。新娘站在面前，迟迟没有动作。穿堂风掀起红盖头，盖头滑落，露出一张描画精致却毫无生气的纸脸。\r\n\r\n纸人新娘：相公……\r\n\r\n△ 纸嘴开合，碎纸屑从唇边落下。樊雨婷的手猛地松开，整个人向后跌去。\r\n\r\n17-2\r\n场景：樊家村·樊雨婷卧房，同夜，内\r\n人物：樊雨婷、缪婴（VO）\r\n\r\n△ 樊雨婷从床上惊坐起来，粗布衣裳湿了一片。他摸摸袖口，又看向关着的房门，呼吸仍急。\r\n\r\n△ 窗外细雨敲着窗棂。他抱住膝盖，视线落在门下的缝隙，额角汗珠顺着脸颊落下。\r\n\r\n樊雨婷（OS）：早已死去的缪家女儿，缪婴。同时也是未过门的媳妇，两人定下过娃娃亲。三年前，缪婴在河里淹死了。\r\n\r\n△ 他攥紧衣袖，目光移向窗外。白日的村巷在记忆中闪过：他敲开一户又一户人家的门，向村民追问，门里的人却朝村外指去，随后皱着眉打量他。\r\n\r\n村民（回忆VO）：去外做工。\r\n\r\n△ 最后一户的门关上，他独自站在街上，抬头望着空下来的屋檐。回到雨夜，他的手仍紧紧攥着衣袖，指节发白。\r\n\r\n樊雨婷（OS）：失踪的人里有个年过古稀的高寿老人。偏偏所有人都认为老人外出务工是正常的。\r\n\r\n樊雨婷（OS）：自己才是夹在一群疯子中的唯一正常人。\r\n\r\n△ 他把脸埋进膝间，又急急抬起，望向门板。梦里的纸脸与昔日女孩的笑容交叠，他摇了摇头，手掌从衣袖挪到自己的额头上。\r\n\r\n△ 门外忽然响起抓挠声。他往床角缩去，双手死死捂住嘴。\r\n\r\n缪婴（VO）：相公……\r\n\r\n△ 门板轻颤，抓挠声越来越近。樊雨婷撑着床沿，脚尖触地，又立即收回。他看着门上的影子，双肩抖动。\r\n\r\n缪婴（VO）：相公，你听我说。我心中并无怨气，只是迫不得已。明天，是你最后一次机会……\r\n\r\n△ 门外的声音散去。樊雨婷仍抱膝缩着，直到窗缝透入天光，才扶墙下床。他把门拉开一线，外面已看不出昨夜雨水的痕迹。\r\n\r\n△ 他回头看一眼床铺，猛地拉开门，沿村道奔向县城。\r\n\r\n17-3\r\n场景：鹿水县·县衙正堂，晌午，内\r\n人物：方闲_白袍造型、夏叶、明正卿、李县令\r\n\r\n△ 明正卿凑在方闲_白袍造型面前，笑得眉飞色舞。方闲_白袍造型攥住拳头，胸口起伏。夏叶坐在身旁，低着头看桌沿。\r\n\r\n明正卿：诶！师姐！师姐你怎么在这！\r\n\r\n方闲_白袍造型：滚！\r\n\r\n△ 方闲_白袍造型的拳头刚抬起来，明正卿已经一闪身，躲到夏叶旁边，整了整衣襟，弯腰行礼。\r\n\r\n明正卿：欸！好嘞！我这就滚！想必这位就是嫂子吧？嫂子好！我叫明正卿，是方闲师弟。\r\n\r\n方闲_白袍造型：什么嫂子，叫师姐！\r\n\r\n明正卿：好嘞！二师姐！\r\n\r\n△ 夏叶把头埋得更低。方闲_白袍造型望着明正卿的笑脸，深吸一口气，将抬起的手放回桌上。\r\n\r\n方闲_白袍造型：你怎么下山了。\r\n\r\n明正卿：巧了么这不是。师姐你跑路以后，钟不慎那老头便让我下来锻炼锻炼，培养些名声。他还让我少说话，这样比较招姑娘喜欢。姑娘喜欢，就会花钱买咱听雪楼的货。\r\n\r\n方闲_白袍造型：他倒是看得清楚。没别的事了吧？没别的事快滚。\r\n\r\n△ 明正卿绕回桌前，伸出一只手，笑容换成讨好的模样。\r\n\r\n明正卿：别急呀！咱俩这么久没见，你就不想我？实不相瞒，师弟我刚下山，囊中羞涩，我看师兄你面色红润，想来日子过得不错吧？\r\n\r\n方闲_白袍造型：要钱的时候知道叫师兄了？\r\n\r\n明正卿：师兄师弟这么多年了，什么钱不钱的……吃顿饭就成。\r\n\r\n△ 李县令站在案后，看看这边，又看向门口。一名捕快快步进来，递上求助文书，他立即接过。\r\n\r\n捕快（VO）：报！\r\n\r\n△ 李县令看过文书，眉头一点点拧紧，将纸放到案上。\r\n\r\n李县令：把人带上来。\r\n\r\n17-4\r\n场景：鹿水县·县衙正堂，接前，内\r\n人物：方闲_白袍造型、夏叶、明正卿、李县令、樊雨婷\r\n\r\n△ 樊雨婷踉跄进门，抬袖擦汗。方闲_白袍造型与明正卿同时停止说笑，转头望他。\r\n\r\n明正卿：阴气入体。\r\n\r\n方闲_白袍造型：时日无多啊。\r\n\r\n△ 樊雨婷的手停在额前，脸上血色褪去，双膝一软。方闲_白袍造型弹出一道灵力，托住他，几缕黑烟从他背后冒起，在空中炸散。\r\n\r\n△ 樊雨婷扶住椅背，终于能站直。夏叶给他让开座位，他急急坐下，手仍紧攥衣角。\r\n\r\n方闲_白袍造型：好了，你说吧。\r\n\r\n△ 樊雨婷抬手比划梦中的拜堂，讲到纸人时，声音发颤。他又朝村子的方向指去，指头抖得停不下来。明正卿的笑意彻底收住，看向方闲_白袍造型。\r\n\r\n△ 方闲_白袍造型听完，目光在樊雨婷脸上停住。樊雨婷往前倾着身子，紧张地等他的回答。李县令也放下了笔。\r\n\r\n方闲_白袍造型：你运气不错。那纸人念着生前情分，救你一命。\r\n\r\n△ 樊雨婷抬起头，嘴唇张开又合拢，眼里终于有了能被救下的亮色。方闲_白袍造型站起，明正卿立即跟着起身。夏叶望向堂外明亮的日光，握紧衣袖，跟上方闲_白袍造型。\r\n\r\n【第十七集完】",
+      "scriptDigest": "f7f51dc9d589e3a6d92cb12953c7e1333671093bb85aec1b978664da56f8d62d",
+      "allowedAssetIds": [
+        "fan-wedding-hall-dream-night",
+        "fan-yuting-dream-groom",
+        "wedding-guests-default",
+        "wedding-guest-voice-default",
+        "wedding-ritual-voice-default",
+        "paper-bride-veiled",
+        "paper-bride-revealed",
+        "fan-bedroom-night",
+        "fan-bedroom-day",
+        "fan-village-lanes-day",
+        "fan-yuting-common",
+        "fan-village-memory-crowd-default",
+        "fan-village-memory-voice-default",
+        "fan-memory-girl-default",
+        "miao-ying-voice-default",
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-zhengqing-default",
+        "li-magistrate-lushu-default",
+        "lushu-request-officer-default",
+        "lushu-help-petition-default",
+        "li-magistrate-brush-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "fan-wedding-hall-dream-night",
+          "usage": "visual",
+          "label": "婚宴中堂",
+          "quote": "场景：樊家村·婚宴中堂，夜，内／外",
+          "offset": 14,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "fan-yuting-dream-groom",
+          "usage": "visual",
+          "label": "樊雨婷",
+          "quote": "身穿状元服的小胖子樊雨婷被宾客簇拥进院",
+          "offset": 59,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "fan-yuting-dream-groom",
+          "usage": "speaker",
+          "label": "樊雨婷",
+          "quote": "樊雨婷（OS）：千张纸。这是办丧事时吹的曲子。",
+          "offset": 359,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "wedding-guests-default",
+          "usage": "visual",
+          "label": "宾客",
+          "quote": "被宾客簇拥进院",
+          "offset": 71,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "wedding-guest-voice-default",
+          "usage": "speaker",
+          "label": "宾客",
+          "quote": "宾客（VO）：喂，你们听说了么，邻村的缪家女儿……",
+          "offset": 116,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "wedding-ritual-voice-default",
+          "usage": "speaker",
+          "label": "礼生",
+          "quote": "礼生（VO）：该去拜堂啦！",
+          "offset": 198,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "wedding-ritual-voice-default",
+          "usage": "speaker",
+          "label": "礼生",
+          "quote": "礼生：香烟缥缈，灯烛辉煌，新郎新娘齐登花堂！一拜天地！",
+          "offset": 273,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "paper-bride-veiled",
+          "usage": "visual",
+          "label": "纸人新娘",
+          "quote": "新娘盖着红盖头，站在阶前",
+          "offset": 230,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "paper-bride-revealed",
+          "usage": "visual",
+          "label": "纸人新娘",
+          "quote": "盖头滑落，露出一张描画精致却毫无生气的纸脸",
+          "offset": 490,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "paper-bride-revealed",
+          "usage": "speaker",
+          "label": "纸人新娘",
+          "quote": "纸人新娘：相公……",
+          "offset": 516,
+          "sceneId": "17-01"
+        },
+        {
+          "assetId": "fan-bedroom-night",
+          "usage": "visual",
+          "label": "樊雨婷卧房",
+          "quote": "场景：樊家村·樊雨婷卧房，同夜，内",
+          "offset": 573,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "fan-bedroom-day",
+          "usage": "visual",
+          "label": "樊雨婷卧房",
+          "quote": "窗缝透入天光",
+          "offset": 1203,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "fan-village-lanes-day",
+          "usage": "visual",
+          "label": "回忆村巷",
+          "quote": "白日的村巷在记忆中闪过",
+          "offset": 770,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "fan-yuting-common",
+          "usage": "visual",
+          "label": "樊雨婷",
+          "quote": "樊雨婷从床上惊坐起来，粗布衣裳湿了一片",
+          "offset": 611,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "fan-yuting-common",
+          "usage": "speaker",
+          "label": "樊雨婷",
+          "quote": "樊雨婷（OS）：早已死去的缪家女儿，缪婴。同时也是未过门的媳妇，两人定下过娃娃亲。三年前，缪婴在河里淹死了。",
+          "offset": 697,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "fan-village-memory-crowd-default",
+          "usage": "visual",
+          "label": "村民",
+          "quote": "门里的人却朝村外指去，随后皱着眉打量他",
+          "offset": 801,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "fan-village-memory-voice-default",
+          "usage": "speaker",
+          "label": "村民",
+          "quote": "村民（回忆VO）：去外做工。",
+          "offset": 825,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "fan-memory-girl-default",
+          "usage": "visual",
+          "label": "昔日女孩",
+          "quote": "梦里的纸脸与昔日女孩的笑容交叠",
+          "offset": 997,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "paper-bride-revealed",
+          "usage": "visual",
+          "label": "纸脸",
+          "quote": "梦里的纸脸与昔日女孩的笑容交叠",
+          "offset": 997,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "miao-ying-voice-default",
+          "usage": "speaker",
+          "label": "缪婴",
+          "quote": "缪婴（VO）：相公……",
+          "offset": 1068,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "lushu-yamen-hall-day",
+          "usage": "visual",
+          "label": "鹿水县县衙正堂",
+          "quote": "场景：鹿水县·县衙正堂，晌午，内",
+          "offset": 1277,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型攥住拳头，胸口起伏",
+          "offset": 1344,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：滚！",
+          "offset": 1400,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶坐在身旁，低着头看桌沿",
+          "offset": 1361,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿凑在方闲_白袍造型面前，笑得眉飞色舞",
+          "offset": 1322,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：诶！师姐！师姐你怎么在这！",
+          "offset": 1379,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "li-magistrate-lushu-default",
+          "usage": "visual",
+          "label": "李县令",
+          "quote": "李县令站在案后",
+          "offset": 1873,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "li-magistrate-lushu-default",
+          "usage": "speaker",
+          "label": "李县令",
+          "quote": "李县令：把人带上来。",
+          "offset": 1960,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "lushu-request-officer-default",
+          "usage": "visual",
+          "label": "捕快",
+          "quote": "一名捕快快步进来，递上求助文书",
+          "offset": 1892,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "lushu-request-officer-default",
+          "usage": "speaker",
+          "label": "捕快",
+          "quote": "捕快（VO）：报！",
+          "offset": 1918,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "lushu-help-petition-default",
+          "usage": "visual",
+          "label": "求助文书",
+          "quote": "一名捕快快步进来，递上求助文书",
+          "offset": 1892,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "zhong-default",
+          "usage": "mention",
+          "label": "钟不慎",
+          "quote": "钟不慎那老头便让我下来锻炼锻炼",
+          "offset": 1627,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "lushu-yamen-hall-day",
+          "usage": "visual",
+          "label": "鹿水县县衙正堂",
+          "quote": "场景：鹿水县·县衙正堂，接前，内",
+          "offset": 1980,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "fan-yuting-common",
+          "usage": "visual",
+          "label": "樊雨婷",
+          "quote": "樊雨婷踉跄进门，抬袖擦汗",
+          "offset": 2029,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型与明正卿同时停止说笑，转头望他",
+          "offset": 2042,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：时日无多啊。",
+          "offset": 2082,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "方闲_白袍造型与明正卿同时停止说笑，转头望他",
+          "offset": 2042,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：阴气入体。",
+          "offset": 2069,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶给他让开座位",
+          "offset": 2179,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "li-magistrate-lushu-default",
+          "usage": "visual",
+          "label": "李县令",
+          "quote": "李县令也放下了笔",
+          "offset": 2337,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "li-magistrate-brush-default",
+          "usage": "visual",
+          "label": "笔",
+          "quote": "李县令也放下了笔",
+          "offset": 2337,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "li-magistrate-lushu-default",
+          "usage": "visual",
+          "label": "李县令",
+          "quote": "李县令站在案后，看看这边，又看向门口。一名捕快快步进来，递上求助文书，他立即接过",
+          "offset": 1873,
+          "sceneId": "17-03"
+        },
+        {
+          "assetId": "fan-yuting-common",
+          "usage": "speaker",
+          "label": "樊雨婷未逐字叙述",
+          "quote": "樊雨婷抬手比划梦中的拜堂，讲到纸人时，声音发颤",
+          "offset": 2226,
+          "sceneId": "17-04"
+        },
+        {
+          "assetId": "fan-yuting-common",
+          "usage": "speaker",
+          "label": "樊雨婷惊醒后急促呼吸",
+          "quote": "呼吸仍急",
+          "offset": 646,
+          "sceneId": "17-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲深吸气",
+          "quote": "深吸一口气，将抬起的手放回桌上",
+          "offset": 1569,
+          "sceneId": "17-03"
+        }
+      ]
+    }
+  ]
+}

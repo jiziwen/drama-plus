@@ -1,0 +1,221 @@
+{
+  "episodeId": "e047",
+  "scriptDigest": "a1f62e62d50d90c3f42cc266e48bc346ce514d0d4f25bfbf4294b933b2afd654",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "鬼门巨人",
+      "duration": 22,
+      "summary": "堂前燕横空，度厄王握青色巨剑面对屏障方向。 第一罗刹尚未断气，残声喊“关”，第二剑落后巨躯不动。",
+      "assetIds": [
+        "competition-ghost-gate-sky-day",
+        "fang-white",
+        "fang-fractured-sword-default",
+        "du-e-king-default",
+        "du-e-giant-sword-blue-046",
+        "du-e-gate-token-047-default",
+        "underworld-ghost-gate-046-default",
+        "rakshasa-first-047-default",
+        "rakshasa-first-blades-047-default",
+        "competition-spectators-default",
+        "competition-outer-hall-day"
+      ],
+      "sourceSceneIds": [
+        "47-01"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part2",
+      "title": "援手与鬼门",
+      "duration": 28,
+      "summary": "皇宫外白发朱颜老人抬头，严衡在旁。 度厄王被左文宣斥后厉声命令动手。",
+      "assetIds": [
+        "chaoge-palace-exterior-047-day",
+        "zuo-wenxuan-default",
+        "yan-heng-default",
+        "competition-ghost-gate-sky-day",
+        "underworld-ghost-gate-046-default",
+        "small-ghosts-047-default",
+        "rakshasa-first-047-default",
+        "rakshasa-second-047-default",
+        "ox-headed-ghost-047-default",
+        "lu-xuezhen-default",
+        "yan-heng-flying-sword-047-default",
+        "du-e-king-default"
+      ],
+      "sourceSceneIds": [
+        "47-02"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part3",
+      "title": "留他一口气",
+      "duration": 29,
+      "summary": "鬼门前双方对峙，度厄王命手下动手。 方闲敲门共三声再挥两剑，鬼门消散，天光复明。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "lu-xuezhen-default",
+        "fang-white",
+        "competition-ghost-gate-sky-day",
+        "du-e-king-default",
+        "wuzhi-right-guardian-white",
+        "right-guardian-soul-chain-046-default",
+        "yanri-demon-emperor-purple-046",
+        "fang-fractured-sword-default",
+        "rakshasa-second-047-default",
+        "ox-headed-ghost-047-default",
+        "small-ghosts-047-default",
+        "underworld-ghost-gate-046-default",
+        "yan-heng-default",
+        "yan-heng-flying-sword-047-default",
+        "rakshasa-first-047-default"
+      ],
+      "sourceSceneIds": [
+        "47-02"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part4",
+      "title": "你累了",
+      "duration": 26,
+      "summary": "场外掩日倒地幽火欲灭，度厄王伏地咳血仍抬头。 陆封度厄嘴并给钱；方闲已问“故事呢”，陆已答这里人多、等下再讲。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "yanri-demon-emperor-purple-046",
+        "fang-white",
+        "du-e-king-default",
+        "lu-xuezhen-default",
+        "lu-payment-bags-047-default"
+      ],
+      "sourceSceneIds": [
+        "47-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "年少有为",
+      "duration": 18,
+      "summary": "方闲接好封口费，左文宣与严衡在附近。 左感叹年少有为，方闲行礼后检查袋子。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "zuo-wenxuan-default",
+        "fang-white",
+        "yan-heng-default",
+        "lu-payment-bags-047-default",
+        "rakshasa-first-047-default",
+        "rakshasa-second-047-default",
+        "ox-headed-ghost-047-default"
+      ],
+      "sourceSceneIds": [
+        "47-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "别念了",
+      "duration": 12,
+      "summary": "晏温和守正在场外，看着地上的鬼尸。 洛晓晓曹敬隔人相望，展仍看着方闲。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "yan-wen-default",
+        "yan-pear-045-default",
+        "shouzheng-monk-default",
+        "shouzheng-prayer-beads-045-default",
+        "rakshasa-first-047-default",
+        "rakshasa-second-047-default",
+        "ox-headed-ghost-047-default",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "zhan-qingqiu-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "47-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "回太师府",
+      "duration": 8,
+      "summary": "柳湘灵和姬展眉站在人群边，地上三名魔修仍有命。 陆想起武比，准备恢复投影。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "liu-xiangling-default",
+        "ji-zhanmei-025",
+        "fang-white",
+        "lu-xuezhen-default",
+        "du-e-king-default",
+        "yanri-demon-emperor-purple-046",
+        "wuzhi-right-guardian-white"
+      ],
+      "sourceSceneIds": [
+        "47-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "投影重亮与求饶",
+      "duration": 19,
+      "summary": "陆正准备恢复观战投影，光影尚未亮起；小天地中的决胜仍在进行。 投影恢复；明正卿已挨打半个时辰，边喘息边说完第一段求饶。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "competition-viewing-projection-default",
+        "competition-final-woodland-day",
+        "ming-zhengqing-white-031",
+        "xia-competition-alias-xiaqian",
+        "junzi-sword-kurong"
+      ],
+      "sourceSceneIds": [
+        "47-04"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part9",
+      "title": "认输了",
+      "duration": 12,
+      "summary": "决胜林内已历半个时辰，明正卿喘息求饶，夏叶仍认真出剑。 明正卿边躲剑边继续抱怨，夏叶没有答话。",
+      "assetIds": [
+        "competition-final-woodland-day",
+        "ming-zhengqing-white-031",
+        "xia-competition-alias-xiaqian",
+        "junzi-sword-kurong"
+      ],
+      "sourceSceneIds": [
+        "47-04"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part10",
+      "title": "我是不是错过了什么",
+      "duration": 15,
+      "summary": "场外众人刚看完鬼门覆灭，又从投影看到两人决胜。 陆打开小天地，明看到鬼尸与倒地者，夏叶收剑跑向方闲，说完自己赢了，方转身迎她。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "lu-xuezhen-default",
+        "competition-spectators-default",
+        "ming-zhengqing-white-031",
+        "rakshasa-first-047-default",
+        "yanri-demon-emperor-purple-046",
+        "wuzhi-right-guardian-white",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "junzi-sword-kurong",
+        "kurong-jade-sheath-default"
+      ],
+      "sourceSceneIds": [
+        "47-04"
+      ],
+      "combat": false
+    }
+  ]
+}

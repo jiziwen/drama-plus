@@ -1,0 +1,3781 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e035",
+  "scriptDigest": "da6631923410b157ef4813e29c32d76b086dc843aa651c553b02b6152188289d",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fang-fractured-sword-fragment",
+      "digest": "9d703dab964f85b8dcae811713c5128778ef18c05cb753a74c20e1c0f7fa1e27"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "left-guardian-half-yinyang-token-default",
+      "digest": "8676b59e9b106f6fea06441c7c594cb26ed9d07dfdf3cf05d6b304b5fbbb64b5"
+    },
+    {
+      "assetId": "li-black-cat-restored",
+      "digest": "cc1fdb8b08552cd451440a0d0db7d12d9583694399d86f975f52af2c9e33c4e2"
+    },
+    {
+      "assetId": "li-black-cat-wife-soul",
+      "digest": "c04349e8500a2b8dd2d7a09c3d6336962cd6099e4f4fe8aa05ec5a1df56387eb"
+    },
+    {
+      "assetId": "li-dried-fish-default",
+      "digest": "f886a2525b161c93f02e4cba5849886335ee66678261e0301144fb551777f68b"
+    },
+    {
+      "assetId": "li-hongmao-banknotes-default",
+      "digest": "c5b3db5b2a93734ad8897fd5d631456861199b777823241097a0b9118ec65eaf"
+    },
+    {
+      "assetId": "li-hongmao-default",
+      "digest": "da897685cafa279b654d8f14ada5dcb9f861528395dce561fe08c4a17a476e21"
+    },
+    {
+      "assetId": "li-house-maids-default",
+      "digest": "32663f563fe9747f04e83546aef1424deb2b61fbf709644dad806961a1756548"
+    },
+    {
+      "assetId": "li-house-physician-default",
+      "digest": "860c837eff7dfdccbcc9513bba5e52959918bcfc14c6e4b12751dbccf8cc32f6"
+    },
+    {
+      "assetId": "li-wife-cat-soul",
+      "digest": "2cb7c62ef7ccbbb6dfdd8c7fb100489f9c9f2cc38b23aa04d8a55492bcb1b933"
+    },
+    {
+      "assetId": "li-wife-restored",
+      "digest": "8acd47af67fb46acb1cfa1c0dcd4d4d4085e001e5bcab7fcf0da097e2c57a4d3"
+    },
+    {
+      "assetId": "lu-renjia-default",
+      "digest": "e9d93ab40444eec1cadcd9d875c423ddbc2d09efece1aea1fa04fcd13f42daa8"
+    },
+    {
+      "assetId": "lu-renjia-water-pouch-default",
+      "digest": "024ec6a560ea8f1907188fb8c46cdd8f49234f2e19c4361b1072c7fb156b0f80"
+    },
+    {
+      "assetId": "tingxuelou-token-default",
+      "digest": "e21b0ea1bdd8324bb7f7b3df97cb977ee743845fcaae294ef613bfe32f0364e8"
+    },
+    {
+      "assetId": "wuzhi-captain-meng-default",
+      "digest": "7b058021c91c335bebb1a9d97076c7b236480bf533df7eefee03ff10cf777d67"
+    },
+    {
+      "assetId": "wuzhi-city-gate-day",
+      "digest": "7a202374b5c79c766d0ecaee503ae0c0af34600fb047b98881529519000210b5"
+    },
+    {
+      "assetId": "wuzhi-city-guard-default",
+      "digest": "9ab82ca97459717b84bd406a6a6760fa38a6dee405326917648a39991f3e8085"
+    },
+    {
+      "assetId": "wuzhi-eatery-search-day",
+      "digest": "2dce1cb53dff6c0bcf316afa21fcf425f2f50c71ffcb4e2fad031d9b20849c12"
+    },
+    {
+      "assetId": "wuzhi-grapes-default",
+      "digest": "00ff1dc3594285b4f9d9bd536d275f735648f1bffcfc9dcc78ce66103c06e055"
+    },
+    {
+      "assetId": "wuzhi-li-bedroom-day",
+      "digest": "716d202c32305371ac69bc276bdceceeed13306ec241b70fe6de3c8445659ea5"
+    },
+    {
+      "assetId": "wuzhi-pastry-street-day",
+      "digest": "2504e7e162f70a1f8dd93468596c3ca59c4e8cb415c5dc71bb5df430f209d379"
+    },
+    {
+      "assetId": "wuzhi-search-common-cat-default",
+      "digest": "ba2b732e33f3c6e92044b326bcfbc4345fe048857a0acfbd5c7210ce8dd32248"
+    },
+    {
+      "assetId": "wuzhi-street-passers-default",
+      "digest": "59efe9f08c775d28ed2b166eb8de7cf5dd8a70a8b5dea987291e92482cf9e5ba"
+    },
+    {
+      "assetId": "wuzhi-teahouse-search-day",
+      "digest": "e8c480966e93c4bd46743b146f0c0d54386ed5f37323c978960f0b68a666a25c"
+    },
+    {
+      "assetId": "wuzhi-yamen-day",
+      "digest": "45fccf5551116b2427fb4f5ed0446dc78a0e65dad407f9cc8f3c1d45e636253a"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画，武治县衙、李府卧房、武治城门与搜寻街景清楚区分。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音；鹿与方的心声为OS；夫人身体的猫叫属猫魂，归位后夫人声音为人声。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "李夫人身体中先是黑猫魂，黑猫身体里先是李夫人魂；归位后分别切对应身体版本。",
+    "sceneAndCamera": "县衙、李府卧房、城门和神识搜索城市空间分别取景。",
+    "soundAndEditing": "方轻咳、猫魂喵叫、鹿的不可辨骂声和夫人归位后哭声保留。",
+    "continuityReview": "剑笼先捉鹿和猫后将猫托入李怀；双魂归位后方依约不杀，带鹿去衙门。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "武治县孟捕头",
+        "appearance": "架空古风修仙三维动画，成年男性捕头，古风捕快服；年龄与外貌细节可编辑。",
+        "voice": "成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。"
+      },
+      {
+        "name": "李宏茂",
+        "appearance": "架空古风修仙三维动画，成年男性锦袍富户；未明细节可编辑。",
+        "voice": "成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "李府郎中",
+        "appearance": "架空古风修仙三维动画，古风医者衣服，性别年龄可编辑；未明细节可编辑。",
+        "voice": "成年声音，中音，平实清楚，中等音量，中速，普通话；性别和口音待试音。"
+      },
+      {
+        "name": "李夫人身体",
+        "appearance": "架空古风修仙三维动画，成年女性身体，古风富家衣服；此时为猫魂，动作可具猫态，容貌与衣色可编辑。",
+        "voice": "黑猫魂魄在李夫人身体里发出的自然猫叫，无人语；不是猫身李夫人魂魄的声音。"
+      },
+      {
+        "name": "鹿仁贾",
+        "appearance": "架空古风修仙三维动画，成年男性修士衣服，容貌细节可编辑。",
+        "voice": "成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。"
+      },
+      {
+        "name": "武治城门守卫",
+        "appearance": "架空古风修仙三维动画，古风守卫衣服，性别年龄可编辑；未明细节可编辑。",
+        "voice": "成年声音，中音，直率清楚，中等音量，中速，普通话；性别和口音待试音。"
+      },
+      {
+        "name": "李夫人",
+        "appearance": "架空古风修仙三维动画，同一成年女性身体，魂魄归位，古风富家衣服，面容延续。",
+        "voice": "成年女性声音，中音，清晰温和，中等音量，中速，普通话；音色口音待试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "半块两仪玉",
+      "duration": 24,
+      "summary": "县衙内孟仍消化左护法死讯，方夏在旁。 孟记下护法相互感应，方提结赏钱。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "fang-white",
+        "wuzhi-captain-meng-default",
+        "left-guardian-half-yinyang-token-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "李宏茂求助",
+      "duration": 17,
+      "summary": "玉佩在案前，方刚提出结赏钱。 孟迎李宏茂坐下慢慢说。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-captain-meng-default",
+        "li-hongmao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wuzhi-grapes-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "早晨的猫叫",
+      "duration": 17,
+      "summary": "孟迎李宏茂，劝他坐下慢慢说。 李叹气说猫叫从夫人口中发出。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "li-hongmao-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "听雪楼出手",
+      "duration": 23,
+      "summary": "李宏茂说夫人口中发出猫叫，捂住脸。 李作揖说报酬好商量，方催赶紧出发。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "li-hongmao-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "卧房诊视",
+      "duration": 13,
+      "summary": "李府卧房门前，方忽然停步，夏也小心站直。 屏风后郎中搭脉，李夫人身体中的猫魂喵叫舔手。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-hongmao-default",
+        "li-house-physician-default",
+        "li-wife-cat-soul",
+        "li-dried-fish-default"
+      ],
+      "sourceSceneIds": [
+        "35-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "看不出病因",
+      "duration": 12,
+      "summary": "郎中搭脉，夫人身体舔手、盯着鱼干。 方俯身看过夫人的眼睛，脸上第一次露为难。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "li-house-physician-default",
+        "fang-white",
+        "li-wife-cat-soul",
+        "li-dried-fish-default"
+      ],
+      "sourceSceneIds": [
+        "35-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "神识寻魂",
+      "duration": 18,
+      "summary": "方看完夫人眼睛露为难，李在旁紧张。 方眼神定住，碎剑流光从袖中飞向城门。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-wife-cat-soul",
+        "wuzhi-pastry-street-day",
+        "wuzhi-search-common-cat-default",
+        "wuzhi-eatery-search-day",
+        "wuzhi-teahouse-search-day",
+        "fang-fractured-sword-fragment"
+      ],
+      "sourceSceneIds": [
+        "35-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "城门拦截",
+      "duration": 13,
+      "summary": "鹿仁贾在城门抱黑猫，守卫拉住他胳膊。 碎剑结笼托起鹿与猫，向李府飞去。",
+      "assetIds": [
+        "wuzhi-city-gate-day",
+        "lu-renjia-default",
+        "wuzhi-city-guard-default",
+        "li-black-cat-wife-soul",
+        "fang-fractured-sword-fragment"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "剑笼归府",
+      "duration": 27,
+      "summary": "碎剑笼托鹿仁贾与黑猫离地。 鹿抱头恭维夏。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-fractured-sword-fragment",
+        "lu-renjia-default",
+        "li-black-cat-wife-soul",
+        "li-hongmao-default",
+        "fang-white",
+        "tingxuelou-token-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "审夺舍术",
+      "duration": 22,
+      "summary": "鹿缩向墙角，方夏在前，李在卧房。 鹿承认改良夺舍可用于自身以外两魂。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "li-black-cat-wife-soul",
+        "li-wife-cat-soul",
+        "li-house-maids-default",
+        "fang-fractured-sword-fragment",
+        "fang-white",
+        "lu-renjia-default"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "南疆来客",
+      "duration": 27,
+      "summary": "鹿坐正面对方的追问。 鹿偷看李怀里黑猫，盘算让魂魄归位的条件。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-white",
+        "lu-renjia-default",
+        "li-hongmao-default",
+        "li-black-cat-wife-soul"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "放人条件",
+      "duration": 13,
+      "summary": "鹿偷看李怀里黑猫，眼睛转了转。 鹿要保命，方收回碎片答应。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "fang-white",
+        "fang-fractured-sword-fragment"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "魂魄归位",
+      "duration": 16,
+      "summary": "方已答应不杀鹿，鹿扶墙站起。 两道透明灵力没入夫人身体及黑猫额头。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "lu-renjia-water-pouch-default",
+        "li-wife-cat-soul",
+        "li-black-cat-wife-soul",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "夫妇重逢",
+      "duration": 7,
+      "summary": "两道灵力入额，换魂过程结束。 恢复人魂的夫人扑入丈夫怀里，恢复猫魂的黑猫叼鱼干跑走。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-wife-restored",
+        "li-hongmao-default",
+        "li-black-cat-restored",
+        "li-dried-fish-default"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "言而有信",
+      "duration": 16,
+      "summary": "夫人和丈夫抱紧，黑猫叼鱼干离开。 方收好银票押鹿出门，夏跟在身边。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "fang-white",
+        "li-hongmao-default",
+        "li-wife-restored",
+        "li-hongmao-banknotes-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "押往县衙",
+      "duration": 4,
+      "summary": "方带鹿与夏离开李府。 人流包围三人，方押鹿去衙门，夏靠近他手中葡萄余几颗。",
+      "assetIds": [
+        "wuzhi-pastry-street-day",
+        "fang-white",
+        "lu-renjia-default",
+        "xia-human-tied-hair",
+        "wuzhi-grapes-default",
+        "wuzhi-street-passers-default"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "半块两仪玉",
+      "opening": "县衙内孟仍消化左护法死讯，方夏在旁。",
+      "ending": "孟记下护法相互感应，方提结赏钱。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 18,
+          "camera": "案前方与玉佩特写",
+          "action": "@武治县孟捕头 仍在消化消息；@方闲_白袍造型 取半块黝黑玉佩摆案前，半幅两仪图纹清晰；他说今早骗右护法来接应却无反应，另一半不入画。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「右护法可能跑了。这块玉是从左护法身上搜出来的，有传讯功能，今早我利用玉佩传递消息，谎称遇到麻烦，让右护法来接应我，结果没反应。估计他们两个还有某种相互感应的手段。」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "fang-white",
+            "wuzhi-captain-meng-default",
+            "left-guardian-half-yinyang-token-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型取出半块黝黑玉佩",
+              "offset": 76,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "visual",
+              "label": "孟捕头",
+              "quote": "孟捕头仍在消化左护法的死讯",
+              "offset": 62,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "left-guardian-half-yinyang-token-default",
+              "usage": "visual",
+              "label": "半玉佩",
+              "quote": "取出半块黝黑玉佩",
+              "offset": 83,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：右护法可能跑了。这块玉是从左护法身上搜出来的，有传讯功能，今早我利用玉佩传递消息，谎称遇到麻烦，让右护法来接应我，结果没反应。估计他们两个还有某种相互感应的手段。",
+              "offset": 115,
+              "sceneId": "35-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "孟近景",
+          "action": "孟郑重记下。",
+          "dialogue": "武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「相互感应……」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-captain-meng-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-captain-meng-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "visual",
+              "label": "孟捕头",
+              "quote": "孟捕头仍在消化左护法的死讯",
+              "offset": 62,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "speaker",
+              "label": "武治县孟捕头",
+              "quote": "孟捕头（郑重记下）：相互感应……",
+              "offset": 206,
+              "sceneId": "35-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "方近景",
+          "action": "方问结赏钱。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「没旁的事，咱就先把赏钱结一结吧？」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型取出半块黝黑玉佩",
+              "offset": 76,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：没旁的事，咱就先把赏钱结一结吧？",
+              "offset": 224,
+              "sceneId": "35-01"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "fang-white",
+        "wuzhi-captain-meng-default",
+        "left-guardian-half-yinyang-token-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-yamen-day",
+        "fang-white",
+        "wuzhi-captain-meng-default",
+        "left-guardian-half-yinyang-token-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "summary": "县衙内孟仍消化左护法死讯，方夏在旁。 孟记下护法相互感应，方提结赏钱。",
+      "combat": false,
+      "scene": "35-01 @武治县衙 日 内 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 3
+      },
+      "prompt": "←承上：县衙内孟仍消化左护法死讯，方夏在旁。\n场景：35-01 @武治县衙 日 内 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–18秒）\n景别／机位／运动：案前方与玉佩特写\n画面与动作：@武治县孟捕头 仍在消化消息；@方闲_白袍造型 取半块黝黑玉佩摆案前，半幅两仪图纹清晰；他说今早骗右护法来接应却无反应，另一半不入画。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「右护法可能跑了。这块玉是从左护法身上搜出来的，有传讯功能，今早我利用玉佩传递消息，谎称遇到麻烦，让右护法来接应我，结果没反应。估计他们两个还有某种相互感应的手段。」\n\n镜头 02（18–20秒）\n景别／机位／运动：孟近景\n画面与动作：孟郑重记下。\n对白／音效：@武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「相互感应……」\n\n镜头 03（20–24秒）\n景别／机位／运动：方近景\n画面与动作：方问结赏钱。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「没旁的事，咱就先把赏钱结一结吧？」\n\n→衔接：孟记下护法相互感应，方提结赏钱。"
+    },
+    {
+      "id": "part2",
+      "title": "李宏茂求助",
+      "opening": "玉佩在案前，方刚提出结赏钱。",
+      "ending": "孟迎李宏茂坐下慢慢说。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "孟近景",
+          "action": "孟答应去通报。",
+          "dialogue": "武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好说，我去通报一声。」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-captain-meng-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-captain-meng-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "visual",
+              "label": "孟捕头",
+              "quote": "孟捕头仍在消化左护法的死讯",
+              "offset": 62,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "speaker",
+              "label": "武治县孟捕头",
+              "quote": "孟捕头：好说，我去通报一声。",
+              "offset": 250,
+              "sceneId": "35-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7,
+          "camera": "门口中景",
+          "action": "锦袍李宏茂急冲进门，未坐稳便恳求；方抬头，@夏叶_扎发造型 捧葡萄看去。",
+          "dialogue": "李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「孟捕头，能不能从上峰求几位仙师下来？价钱只管报！我绝不还口！」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "li-hongmao-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wuzhi-grapes-default"
+          ],
+          "speakerAssetIds": [
+            "li-hongmao-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "一名锦袍男人急冲进门",
+              "offset": 267,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型取出半块黝黑玉佩",
+              "offset": 76,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶也捧着葡萄看过去",
+              "offset": 298,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "wuzhi-grapes-default",
+              "usage": "visual",
+              "label": "葡萄",
+              "quote": "夏叶也捧着葡萄看过去",
+              "offset": 298,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "speaker",
+              "label": "李宏茂",
+              "quote": "李宏茂：孟捕头，能不能从上峰求几位仙师下来？价钱只管报！我绝不还口！",
+              "offset": 311,
+              "sceneId": "35-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7,
+          "camera": "孟迎上前中景",
+          "action": "孟迎他坐下慢慢说。",
+          "dialogue": "武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你这话说的，上峰派人需要时间，哪有这么好请？来坐下喝口茶，慢慢说。」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-captain-meng-default",
+            "li-hongmao-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-captain-meng-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "visual",
+              "label": "孟捕头",
+              "quote": "孟捕头仍在消化左护法的死讯",
+              "offset": 62,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "一名锦袍男人急冲进门",
+              "offset": 267,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "speaker",
+              "label": "武治县孟捕头",
+              "quote": "孟捕头（迎过去）：你这话说的，上峰派人需要时间，哪有这么好请？来坐下喝口茶，慢慢说。",
+              "offset": 347,
+              "sceneId": "35-01"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-captain-meng-default",
+        "li-hongmao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wuzhi-grapes-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-captain-meng-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "summary": "玉佩在案前，方刚提出结赏钱。 孟迎李宏茂坐下慢慢说。",
+      "combat": false,
+      "scene": "35-01 @武治县衙 日 内 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 6
+      },
+      "prompt": "←承上：玉佩在案前，方刚提出结赏钱。\n场景：35-01 @武治县衙 日 内 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：17秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：孟近景\n画面与动作：孟答应去通报。\n对白／音效：@武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好说，我去通报一声。」\n\n镜头 02（3–10秒）\n景别／机位／运动：门口中景\n画面与动作：锦袍@李宏茂急冲进门，未坐稳便恳求；方抬头，@夏叶_扎发造型 捧葡萄看去。\n对白／音效：@李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「孟捕头，能不能从上峰求几位仙师下来？价钱只管报！我绝不还口！」\n\n镜头 03（10–17秒）\n景别／机位／运动：孟迎上前中景\n画面与动作：孟迎他坐下慢慢说。\n对白／音效：@武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你这话说的，上峰派人需要时间，哪有这么好请？来坐下喝口茶，慢慢说。」\n\n→衔接：孟迎@李宏茂坐下慢慢说。"
+    },
+    {
+      "id": "part3",
+      "title": "早晨的猫叫",
+      "opening": "孟迎李宏茂，劝他坐下慢慢说。",
+      "ending": "李叹气说猫叫从夫人口中发出。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 17,
+          "camera": "李宏茂近景",
+          "action": "李叹气，回忆早上以为野猫叫，睁眼却见猫叫从夫人口中发出。",
+          "dialogue": "李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜叹气后｜中等音量｜对白（1/1）｜普通话】：「什么时候了还喝茶，没心情。今早醒来，我听见耳边有微弱的猫叫声，原以为是外面的野猫顺着墙壁爬入院内，没承想睁眼一看，那猫叫声是从我夫人口中发出的。」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "li-hongmao-default"
+          ],
+          "speakerAssetIds": [
+            "li-hongmao-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "一名锦袍男人急冲进门",
+              "offset": 267,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "speaker",
+              "label": "李宏茂",
+              "quote": "李宏茂（叹气）：什么时候了还喝茶，没心情。今早醒来，我听见耳边有微弱的猫叫声，原以为是外面的野猫顺着墙壁爬入院内，没承想睁眼一看，那猫叫声是从我夫人口中发出的。",
+              "offset": 391,
+              "sceneId": "35-01"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "li-hongmao-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-yamen-day",
+        "li-hongmao-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "summary": "孟迎李宏茂，劝他坐下慢慢说。 李叹气说猫叫从夫人口中发出。",
+      "combat": false,
+      "scene": "35-01 @武治县衙 日 内 | 镜头01",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 7
+      },
+      "prompt": "←承上：孟迎@李宏茂，劝他坐下慢慢说。\n场景：35-01 @武治县衙 日 内 | 镜头01\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：17秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–17秒）\n景别／机位／运动：李宏茂近景\n画面与动作：李叹气，回忆早上以为野猫叫，睁眼却见猫叫从夫人口中发出。\n对白／音效：@李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜叹气后｜中等音量｜对白（1/1）｜普通话】：「什么时候了还喝茶，没心情。今早醒来，我听见耳边有微弱的猫叫声，原以为是外面的野猫顺着墙壁爬入院内，没承想睁眼一看，那猫叫声是从我夫人口中发出的。」\n\n→衔接：李叹气说猫叫从夫人口中发出。"
+    },
+    {
+      "id": "part4",
+      "title": "听雪楼出手",
+      "opening": "李宏茂说夫人口中发出猫叫，捂住脸。",
+      "ending": "李作揖说报酬好商量，方催赶紧出发。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 9,
+          "camera": "李宏茂近景",
+          "action": "李捂脸，声音沉下，说明半时辰以来夫人只能猫叫、举止异常。",
+          "dialogue": "李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜声音沉下｜中等音量｜对白（1/1）｜普通话】：「过了半个时辰，直到现在，我夫人依旧口不能言，只能发出猫叫声，行为举止也不似常人。」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "li-hongmao-default"
+          ],
+          "speakerAssetIds": [
+            "li-hongmao-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "一名锦袍男人急冲进门",
+              "offset": 267,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "speaker",
+              "label": "李宏茂",
+              "quote": "李宏茂：过了半个时辰，直到现在，我夫人依旧口不能言，只能发出猫叫声，行为举止也不似常人。",
+              "offset": 487,
+              "sceneId": "35-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "方近景",
+          "action": "方问听雪楼仙师行不行。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这不是巧了么。上峰的仙师没有，听雪楼的行不行？」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型取出半块黝黑玉佩",
+              "offset": 76,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这不是巧了么。上峰的仙师没有，听雪楼的行不行？",
+              "offset": 533,
+              "sceneId": "35-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6,
+          "camera": "李作揖中景",
+          "action": "李赶紧转身作揖，称无论成败报酬好说。",
+          "dialogue": "李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「若是仙师肯出手，无论事成与否，报酬一切好说。」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "li-hongmao-default"
+          ],
+          "speakerAssetIds": [
+            "li-hongmao-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "一名锦袍男人急冲进门",
+              "offset": 267,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "speaker",
+              "label": "李宏茂",
+              "quote": "李宏茂：若是仙师肯出手，无论事成与否，报酬一切好说。",
+              "offset": 579,
+              "sceneId": "35-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方催出发。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「事不宜迟，那赶紧走吧。」",
+          "sceneId": "35-01",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：武治县衙，日，内",
+              "offset": 23,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型取出半块黝黑玉佩",
+              "offset": 76,
+              "sceneId": "35-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：事不宜迟，那赶紧走吧。",
+              "offset": 607,
+              "sceneId": "35-01"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "li-hongmao-default",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "wuzhi-yamen-day",
+        "li-hongmao-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "summary": "李宏茂说夫人口中发出猫叫，捂住脸。 李作揖说报酬好商量，方催赶紧出发。",
+      "combat": false,
+      "scene": "35-01 @武治县衙 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 11
+      },
+      "prompt": "←承上：@李宏茂说夫人口中发出猫叫，捂住脸。\n场景：35-01 @武治县衙 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：23秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–9秒）\n景别／机位／运动：李宏茂近景\n画面与动作：李捂脸，声音沉下，说明半时辰以来夫人只能猫叫、举止异常。\n对白／音效：@李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜声音沉下｜中等音量｜对白（1/1）｜普通话】：「过了半个时辰，直到现在，我夫人依旧口不能言，只能发出猫叫声，行为举止也不似常人。」\n\n镜头 02（9–14秒）\n景别／机位／运动：方近景\n画面与动作：方问听雪楼仙师行不行。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这不是巧了么。上峰的仙师没有，听雪楼的行不行？」\n\n镜头 03（14–20秒）\n景别／机位／运动：李作揖中景\n画面与动作：李赶紧转身作揖，称无论成败报酬好说。\n对白／音效：@李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「若是仙师肯出手，无论事成与否，报酬一切好说。」\n\n镜头 04（20–23秒）\n景别／机位／运动：方近景\n画面与动作：方催出发。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「事不宜迟，那赶紧走吧。」\n\n→衔接：李作揖说报酬好商量，方催赶紧出发。"
+    },
+    {
+      "id": "part5",
+      "title": "卧房诊视",
+      "opening": "李府卧房门前，方忽然停步，夏也小心站直。",
+      "ending": "屏风后郎中搭脉，李夫人身体中的猫魂喵叫舔手。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "门口中景，室内纵深",
+          "action": "@方闲_白袍造型 站门口停步，看精致铜炉、镜台、柜架与明亮地板；@夏叶_扎发造型 左顾右盼后小心站直。",
+          "dialogue": "无台词",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型站到门口",
+              "offset": 686,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶左顾右盼",
+              "offset": 730,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "李宏茂近景",
+          "action": "李恳请进屋。",
+          "dialogue": "李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜恳切｜中等音量｜对白（1/1）｜普通话】：「快快请进。」",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-hongmao-default"
+          ],
+          "speakerAssetIds": [
+            "li-hongmao-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "李宏茂看着夫人",
+              "offset": 1049,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "speaker",
+              "label": "李宏茂",
+              "quote": "李宏茂（恳切）：快快请进。",
+              "offset": 747,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "门口跟入屏风后",
+          "action": "方轻咳，带夏大步进入。",
+          "dialogue": "无台词",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "方闲轻咳"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型站到门口",
+              "offset": 686,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶左顾右盼",
+              "offset": 730,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型轻咳",
+              "offset": 763,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "屏风后床边中景",
+          "action": "@李府郎中 搭脉；@李夫人身体 刚吃完小鱼干，猫魂喵呜几声后低头舔另一只手。",
+          "dialogue": "无台词",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-house-physician-default",
+            "li-wife-cat-soul",
+            "li-dried-fish-default"
+          ],
+          "speakerAssetIds": [
+            "li-wife-cat-soul"
+          ],
+          "soundNotes": [
+            "猫魂在夫人身体内喵呜几声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-house-physician-default",
+              "usage": "visual",
+              "label": "郎中",
+              "quote": "郎中正搭脉",
+              "offset": 786,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-wife-cat-soul",
+              "usage": "visual",
+              "label": "李夫人_猫魂",
+              "quote": "李夫人_黑猫魂魄却刚吃完小鱼干",
+              "offset": 792,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-dried-fish-default",
+              "usage": "visual",
+              "label": "小鱼干",
+              "quote": "李夫人_黑猫魂魄却刚吃完小鱼干",
+              "offset": 792,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-wife-cat-soul",
+              "usage": "speaker",
+              "label": "人身猫魂猫叫",
+              "quote": "李夫人_黑猫魂魄却刚吃完小鱼干，喵呜几声",
+              "offset": 792,
+              "sceneId": "35-02"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-hongmao-default",
+        "li-house-physician-default",
+        "li-wife-cat-soul",
+        "li-dried-fish-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "35-02"
+      ],
+      "summary": "李府卧房门前，方忽然停步，夏也小心站直。 屏风后郎中搭脉，李夫人身体中的猫魂喵叫舔手。",
+      "combat": false,
+      "scene": "35-02 @武治李府卧房 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "prompt": "←承上：李府卧房门前，方忽然停步，夏也小心站直。\n场景：35-02 @武治李府卧房 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：13秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：门口中景，室内纵深\n画面与动作：@方闲_白袍造型 站门口停步，看精致铜炉、镜台、柜架与明亮地板；@夏叶_扎发造型 左顾右盼后小心站直。\n对白／音效：无台词\n\n镜头 02（4–6秒）\n景别／机位／运动：李宏茂近景\n画面与动作：李恳请进屋。\n对白／音效：@李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜恳切｜中等音量｜对白（1/1）｜普通话】：「快快请进。」\n\n镜头 03（6–9秒）\n景别／机位／运动：门口跟入屏风后\n画面与动作：方轻咳，带夏大步进入。\n对白／音效：无台词\n音效：@方闲_白袍造型轻咳\n\n镜头 04（9–13秒）\n景别／机位／运动：屏风后床边中景\n画面与动作：@李府郎中 搭脉；@李夫人身体 刚吃完小鱼干，猫魂喵呜几声后低头舔另一只手。\n对白／音效：无台词\n音效：猫魂在夫人身体内喵呜几声\n\n→衔接：屏风后郎中搭脉，@李夫人身体中的猫魂喵叫舔手。"
+    },
+    {
+      "id": "part6",
+      "title": "看不出病因",
+      "opening": "郎中搭脉，夫人身体舔手、盯着鱼干。",
+      "ending": "方俯身看过夫人的眼睛，脸上第一次露为难。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "李宏茂近景",
+          "action": "李放轻脚步问。",
+          "dialogue": "李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我夫人怎么样了？」",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-hongmao-default"
+          ],
+          "speakerAssetIds": [
+            "li-hongmao-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "李宏茂看着夫人",
+              "offset": 1049,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "speaker",
+              "label": "李宏茂",
+              "quote": "李宏茂（放轻脚步）：我夫人怎么样了？",
+              "offset": 823,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "郎中近景",
+          "action": "郎中迟疑称身体好，旁的看不出来。",
+          "dialogue": "李府郎中【成年声音，中音，平实清楚，中等音量，中速，普通话；性别和口音待试音。｜迟疑｜中等音量｜对白（1/1）｜普通话】：「夫人身体挺好，旁的……瞧不出来。」",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-house-physician-default"
+          ],
+          "speakerAssetIds": [
+            "li-house-physician-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-house-physician-default",
+              "usage": "visual",
+              "label": "郎中",
+              "quote": "郎中正搭脉",
+              "offset": 786,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-house-physician-default",
+              "usage": "speaker",
+              "label": "李府郎中",
+              "quote": "郎中（迟疑）：夫人身体挺好，旁的……瞧不出来。",
+              "offset": 843,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方近景",
+          "action": "方说让他看。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「让我看看。」",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型站到门口",
+              "offset": 686,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：让我看看。",
+              "offset": 868,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "方与夫人身体近景",
+          "action": "方俯身端详夫人并看眼睛，面露为难；猫魂毫无搭话意思，只盯桌上鱼干。",
+          "dialogue": "无台词",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "li-wife-cat-soul",
+            "li-dried-fish-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型站到门口",
+              "offset": 686,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-wife-cat-soul",
+              "usage": "visual",
+              "label": "李夫人_猫魂",
+              "quote": "李夫人_黑猫魂魄却刚吃完小鱼干",
+              "offset": 792,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-dried-fish-default",
+              "usage": "visual",
+              "label": "小鱼干",
+              "quote": "李夫人_黑猫魂魄却刚吃完小鱼干",
+              "offset": 792,
+              "sceneId": "35-02"
+            }
+          ]
+        }
+      ],
+      "duration": 12,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "li-house-physician-default",
+        "fang-white",
+        "li-wife-cat-soul",
+        "li-dried-fish-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default"
+      ],
+      "sourceSceneIds": [
+        "35-02"
+      ],
+      "summary": "郎中搭脉，夫人身体舔手、盯着鱼干。 方俯身看过夫人的眼睛，脸上第一次露为难。",
+      "combat": false,
+      "scene": "35-02 @武治李府卧房 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 15
+      },
+      "prompt": "←承上：郎中搭脉，夫人身体舔手、盯着鱼干。\n场景：35-02 @武治李府卧房 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：12秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：李宏茂近景\n画面与动作：李放轻脚步问。\n对白／音效：@李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我夫人怎么样了？」\n\n镜头 02（3–6秒）\n景别／机位／运动：郎中近景\n画面与动作：@李府郎中迟疑称身体好，旁的看不出来。\n对白／音效：@李府郎中【成年声音，中音，平实清楚，中等音量，中速，普通话；性别和口音待试音。｜迟疑｜中等音量｜对白（1/1）｜普通话】：「夫人身体挺好，旁的……瞧不出来。」\n\n镜头 03（6–8秒）\n景别／机位／运动：方近景\n画面与动作：方说让他看。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「让我看看。」\n\n镜头 04（8–12秒）\n景别／机位／运动：方与夫人身体近景\n画面与动作：方俯身端详夫人并看眼睛，面露为难；猫魂毫无搭话意思，只盯桌上鱼干。\n对白／音效：无台词\n\n→衔接：方俯身看过夫人的眼睛，脸上第一次露为难。"
+    },
+    {
+      "id": "part7",
+      "title": "神识寻魂",
+      "opening": "方看完夫人眼睛露为难，李在旁紧张。",
+      "ending": "方眼神定住，碎剑流光从袖中飞向城门。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "李近景",
+          "action": "李慌乱追问夫人能否救。",
+          "dialogue": "李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜慌乱｜中等音量｜对白（1/1）｜普通话】：「仙师？仙师，我夫人还有救么？」",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-hongmao-default"
+          ],
+          "speakerAssetIds": [
+            "li-hongmao-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "李宏茂看着夫人",
+              "offset": 1049,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "speaker",
+              "label": "李宏茂",
+              "quote": "李宏茂（慌乱）：仙师？仙师，我夫人还有救么？",
+              "offset": 935,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "方近景",
+          "action": "方答试试。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我试试看。」",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型站到门口",
+              "offset": 686,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我试试看。",
+              "offset": 959,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "方中近景",
+          "action": "方站直铺开神识，越过宅墙搜寻；夏安静不催，@李宏茂 看夫人再看方，放轻呼吸。",
+          "dialogue": "无台词",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "li-hongmao-default",
+            "li-wife-cat-soul"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型站到门口",
+              "offset": 686,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶左顾右盼",
+              "offset": 730,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "李宏茂看着夫人",
+              "offset": 1049,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "li-wife-cat-soul",
+              "usage": "visual",
+              "label": "李夫人_猫魂",
+              "quote": "李夫人_黑猫魂魄却刚吃完小鱼干",
+              "offset": 792,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "街巷神识视角",
+          "action": "神识从活蹦乱跳的普通猫身上掠过。",
+          "dialogue": "无台词",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-pastry-street-day",
+            "wuzhi-search-common-cat-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-pastry-street-day",
+              "usage": "visual",
+              "label": "武治县点心铺街",
+              "quote": "沿食肆、茶馆、街巷一寸寸寻找",
+              "offset": 1019,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "wuzhi-search-common-cat-default",
+              "usage": "visual",
+              "label": "武治寻访普通猫",
+              "quote": "活蹦乱跳的猫",
+              "offset": 1008,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "食肆神识视角",
+          "action": "神识沿食肆一寸寸寻找。",
+          "dialogue": "无台词",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-eatery-search-day"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-eatery-search-day",
+              "usage": "visual",
+              "label": "武治搜寻食肆",
+              "quote": "沿食肆、茶馆、街巷一寸寸寻找",
+              "offset": 1019,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "茶馆神识视角",
+          "action": "神识掠过茶馆，再朝街巷延伸。",
+          "dialogue": "无台词",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-teahouse-search-day"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-teahouse-search-day",
+              "usage": "visual",
+              "label": "武治搜寻茶馆",
+              "quote": "沿食肆、茶馆、街巷一寸寸寻找",
+              "offset": 1019,
+              "sceneId": "35-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3,
+          "camera": "方袖口近景",
+          "action": "方眼神定住，袖中堂前燕散成无数流光直奔城门。",
+          "dialogue": "无台词",
+          "sceneId": "35-02",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "fang-fractured-sword-fragment"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房，日，内",
+              "offset": 636,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型站到门口",
+              "offset": 686,
+              "sceneId": "35-02"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "堂前燕碎片",
+              "quote": "袖中堂前燕散作无数流光",
+              "offset": 1091,
+              "sceneId": "35-02"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-wife-cat-soul",
+        "wuzhi-pastry-street-day",
+        "wuzhi-search-common-cat-default",
+        "wuzhi-eatery-search-day",
+        "wuzhi-teahouse-search-day",
+        "fang-fractured-sword-fragment"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default"
+      ],
+      "sourceSceneIds": [
+        "35-02"
+      ],
+      "summary": "方看完夫人眼睛露为难，李在旁紧张。 方眼神定住，碎剑流光从袖中飞向城门。",
+      "combat": false,
+      "scene": "35-02 @武治李府卧房 日 内 | 镜头01–03\n35-02 @武治县点心铺街 日 外 | 镜头04\n35-02 @武治搜寻食肆 日 内 | 镜头05\n35-02 @武治搜寻茶馆 日 内 | 镜头06\n35-02 @武治李府卧房 日 内 | 镜头07",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 17
+      },
+      "prompt": "←承上：方看完夫人眼睛露为难，李在旁紧张。\n场景：35-02 @武治李府卧房 日 内 | 镜头01–03\n35-02 @武治县点心铺街 日 外 | 镜头04\n35-02 @武治搜寻食肆 日 内 | 镜头05\n35-02 @武治搜寻茶馆 日 内 | 镜头06\n35-02 @武治李府卧房 日 内 | 镜头07\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：18秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：李近景\n画面与动作：李慌乱追问夫人能否救。\n对白／音效：@李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜慌乱｜中等音量｜对白（1/1）｜普通话】：「仙师？仙师，我夫人还有救么？」\n\n镜头 02（4–6秒）\n景别／机位／运动：方近景\n画面与动作：方答试试。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我试试看。」\n\n镜头 03（6–9秒）\n景别／机位／运动：方中近景\n画面与动作：方站直铺开神识，越过宅墙搜寻；夏安静不催，@李宏茂 看夫人再看方，放轻呼吸。\n对白／音效：无台词\n\n镜头 04（9–11秒）\n景别／机位／运动：街巷神识视角\n画面与动作：神识从活蹦乱跳的普通猫身上掠过。\n对白／音效：无台词\n\n镜头 05（11–13秒）\n景别／机位／运动：食肆神识视角\n画面与动作：神识沿食肆一寸寸寻找。\n对白／音效：无台词\n\n镜头 06（13–15秒）\n景别／机位／运动：茶馆神识视角\n画面与动作：神识掠过茶馆，再朝街巷延伸。\n对白／音效：无台词\n\n镜头 07（15–18秒）\n景别／机位／运动：方袖口近景\n画面与动作：方眼神定住，袖中堂前燕散成无数流光直奔城门。\n对白／音效：无台词\n\n→衔接：方眼神定住，碎剑流光从袖中飞向城门。"
+    },
+    {
+      "id": "part8",
+      "title": "城门拦截",
+      "opening": "鹿仁贾在城门抱黑猫，守卫拉住他胳膊。",
+      "ending": "碎剑结笼托起鹿与猫，向李府飞去。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "城门双人中景",
+          "action": "鹿试图从守卫手中抽胳膊；怀中黑猫拼命蹬腿，抓出他胳膊血痕。",
+          "dialogue": "鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你凭什么不让我出去？你再这样，我要报官了！」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-city-gate-day",
+            "lu-renjia-default",
+            "wuzhi-city-guard-default",
+            "li-black-cat-wife-soul"
+          ],
+          "speakerAssetIds": [
+            "lu-renjia-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-city-gate-day",
+              "usage": "visual",
+              "label": "武治城门",
+              "quote": "场景：武治县城门、李府卧房，日，外转内",
+              "offset": 1120,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "wuzhi-city-guard-default",
+              "usage": "visual",
+              "label": "守卫",
+              "quote": "正试图从守卫手里抽出胳膊",
+              "offset": 1205,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-black-cat-wife-soul",
+              "usage": "visual",
+              "label": "黑猫_夫人魂",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾：你凭什么不让我出去？你再这样，我要报官了！",
+              "offset": 1244,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "守卫近景",
+          "action": "守卫反问让他去报官。",
+          "dialogue": "武治城门守卫【成年声音，中音，直率清楚，中等音量，中速，普通话；性别和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「报官？那你去啊，让衙门好好查查。」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-city-gate-day",
+            "wuzhi-city-guard-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-city-guard-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-city-gate-day",
+              "usage": "visual",
+              "label": "武治城门",
+              "quote": "场景：武治县城门、李府卧房，日，外转内",
+              "offset": 1120,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "wuzhi-city-guard-default",
+              "usage": "visual",
+              "label": "守卫",
+              "quote": "正试图从守卫手里抽出胳膊",
+              "offset": 1205,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "wuzhi-city-guard-default",
+              "usage": "speaker",
+              "label": "武治城门守卫",
+              "quote": "守卫：报官？那你去啊，让衙门好好查查。",
+              "offset": 1271,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "鹿与黑猫中景",
+          "action": "鹿骂着拍猫头准备退走，刚转身剑光飞到面前；碎片围成笼将一人一猫托离地面。",
+          "dialogue": "鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜挣扎｜中等音量｜对白（1/1）｜普通话】：「什么玩意？！」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-city-gate-day",
+            "lu-renjia-default",
+            "li-black-cat-wife-soul",
+            "fang-fractured-sword-fragment"
+          ],
+          "speakerAssetIds": [
+            "lu-renjia-default"
+          ],
+          "soundNotes": [
+            "鹿仁贾不可辨骂声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-city-gate-day",
+              "usage": "visual",
+              "label": "武治城门",
+              "quote": "场景：武治县城门、李府卧房，日，外转内",
+              "offset": 1120,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-black-cat-wife-soul",
+              "usage": "visual",
+              "label": "黑猫_夫人魂",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "剑笼碎片",
+              "quote": "碎片围成牢笼",
+              "offset": 1321,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾（挣扎）：什么玩意？！",
+              "offset": 1341,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "未逐字咒骂",
+              "quote": "鹿仁贾骂着拍一下猫头",
+              "offset": 1293,
+              "sceneId": "35-03"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "assetIds": [
+        "wuzhi-city-gate-day",
+        "lu-renjia-default",
+        "wuzhi-city-guard-default",
+        "li-black-cat-wife-soul",
+        "fang-fractured-sword-fragment"
+      ],
+      "openingAssetIds": [
+        "wuzhi-city-gate-day",
+        "lu-renjia-default",
+        "wuzhi-city-guard-default",
+        "li-black-cat-wife-soul"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "summary": "鹿仁贾在城门抱黑猫，守卫拉住他胳膊。 碎剑结笼托起鹿与猫，向李府飞去。",
+      "combat": false,
+      "scene": "35-03 @武治县城门 日 外 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 20
+      },
+      "prompt": "←承上：@鹿仁贾在城门抱@李府黑猫身体，@武治城门守卫拉住他胳膊。\n场景：35-03 @武治县城门 日 外 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：13秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：城门双人中景\n画面与动作：鹿试图从@武治城门守卫手中抽胳膊；怀中@李府黑猫身体拼命蹬腿，抓出他胳膊血痕。\n对白／音效：@鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你凭什么不让我出去？你再这样，我要报官了！」\n\n镜头 02（5–9秒）\n景别／机位／运动：守卫近景\n画面与动作：@武治城门守卫反问让他去报官。\n对白／音效：@武治城门守卫【成年声音，中音，直率清楚，中等音量，中速，普通话；性别和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「报官？那你去啊，让衙门好好查查。」\n\n镜头 03（9–13秒）\n景别／机位／运动：鹿与黑猫中景\n画面与动作：鹿骂着拍猫头准备退走，刚转身剑光飞到面前；碎片围成笼将一人一猫托离地面。\n对白／音效：@鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜挣扎｜中等音量｜对白（1/1）｜普通话】：「什么玩意？！」\n音效：@鹿仁贾不可辨骂声\n\n→衔接：碎剑结笼托起鹿与猫，向李府飞去。"
+    },
+    {
+      "id": "part9",
+      "title": "剑笼归府",
+      "opening": "碎剑笼托鹿仁贾与黑猫离地。",
+      "ending": "鹿抱头恭维夏。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "卧房中景",
+          "action": "剑笼飞回李府将鹿丢地，另有碎片接住落到半空的黑猫；鹿看清宅院面如死灰。",
+          "dialogue": "无台词",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-fractured-sword-fragment",
+            "lu-renjia-default",
+            "li-black-cat-wife-soul"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "剑笼碎片",
+              "quote": "碎片围成牢笼",
+              "offset": 1321,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-black-cat-wife-soul",
+              "usage": "visual",
+              "label": "黑猫_夫人魂",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "李宏茂近景",
+          "action": "李惊问。",
+          "dialogue": "李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙，仙师？」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-hongmao-default"
+          ],
+          "speakerAssetIds": [
+            "li-hongmao-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "黑猫_李夫人魂魄被稳稳放进李宏茂怀里",
+              "offset": 1579,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "speaker",
+              "label": "李宏茂",
+              "quote": "李宏茂：仙，仙师？",
+              "offset": 1413,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 9,
+          "camera": "方走近鹿的中景",
+          "action": "方抬手止住李，走近鹿亮明姓名。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「不要给我整事弄景，我是什么人你给我看好了。天机册看过吧？方闲。」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "li-hongmao-default",
+            "lu-renjia-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型让开半步",
+              "offset": 1497,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "黑猫_李夫人魂魄被稳稳放进李宏茂怀里",
+              "offset": 1579,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "听雪楼令牌在眼前晃过",
+              "offset": 1478,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（抬手止住，走近鹿仁贾）：不要给我整事弄景，我是什么人你给我看好了。天机册看过吧？方闲。",
+              "offset": 1424,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "令牌特写到鹿近景",
+          "action": "听雪楼令牌晃过鹿眼前，鹿缩向墙角；@方闲_白袍造型 让开半步露出身后的 @夏叶_扎发造型。",
+          "dialogue": "无台词",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "lu-renjia-default",
+            "tingxuelou-token-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型让开半步",
+              "offset": 1497,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "听雪楼令牌在眼前晃过",
+              "offset": 1478,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "露出身后的夏叶",
+              "offset": 1509,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "方与夏中景",
+          "action": "方介绍夏。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这位更是重量级，夏叶前辈。」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型让开半步",
+              "offset": 1497,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "露出身后的夏叶",
+              "offset": 1509,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这位更是重量级，夏叶前辈。",
+              "offset": 1519,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 6,
+          "camera": "鹿近景",
+          "action": "鹿抱头恭维夏。",
+          "dialogue": "鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「久仰久仰，夏叶前辈果然跟传闻中一样，赤子心性啊。」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default"
+          ],
+          "speakerAssetIds": [
+            "lu-renjia-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾（抱住脑袋）：久仰久仰，夏叶前辈果然跟传闻中一样，赤子心性啊。",
+              "offset": 1542,
+              "sceneId": "35-03"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-fractured-sword-fragment",
+        "lu-renjia-default",
+        "li-black-cat-wife-soul",
+        "li-hongmao-default",
+        "fang-white",
+        "tingxuelou-token-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-fractured-sword-fragment",
+        "lu-renjia-default",
+        "li-black-cat-wife-soul"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "summary": "碎剑笼托鹿仁贾与黑猫离地。 鹿抱头恭维夏。",
+      "combat": false,
+      "scene": "35-03 @武治李府卧房 日 内 | 镜头01–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：碎剑笼托@鹿仁贾与@李府黑猫身体离地。\n场景：35-03 @武治李府卧房 日 内 | 镜头01–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：27秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：卧房中景\n画面与动作：剑笼飞回李府将鹿丢地，另有碎片接住落到半空的@李府黑猫身体；鹿看清宅院面如死灰。\n对白／音效：无台词\n\n镜头 02（4–6秒）\n景别／机位／运动：李宏茂近景\n画面与动作：李惊问。\n对白／音效：@李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙，仙师？」\n\n镜头 03（6–15秒）\n景别／机位／运动：方走近鹿的中景\n画面与动作：方抬手止住李，走近鹿亮明姓名。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「不要给我整事弄景，我是什么人你给我看好了。天机册看过吧？方闲。」\n\n镜头 04（15–18秒）\n景别／机位／运动：令牌特写到鹿近景\n画面与动作：@听雪楼令牌晃过鹿眼前，鹿缩向墙角；@方闲_白袍造型 让开半步露出身后的 @夏叶_扎发造型。\n对白／音效：无台词\n\n镜头 05（18–21秒）\n景别／机位／运动：方与夏中景\n画面与动作：方介绍夏。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这位更是重量级，夏叶前辈。」\n\n镜头 06（21–27秒）\n景别／机位／运动：鹿近景\n画面与动作：鹿抱头恭维夏。\n对白／音效：@鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「久仰久仰，夏叶前辈果然跟传闻中一样，赤子心性啊。」\n\n→衔接：鹿抱头恭维夏。"
+    },
+    {
+      "id": "part10",
+      "title": "审夺舍术",
+      "opening": "鹿缩向墙角，方夏在前，李在卧房。",
+      "ending": "鹿承认改良夺舍可用于自身以外两魂。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "李怀中猫与床旁中景",
+          "action": "碎片将黑猫稳放 @李宏茂 怀里，猫中夫人魂立即安静；床上 @李夫人身体 中的猫魂张牙舞爪要扑过来，几名丫鬟忙拉住。",
+          "dialogue": "无台词",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-hongmao-default",
+            "li-black-cat-wife-soul",
+            "li-wife-cat-soul",
+            "li-house-maids-default",
+            "fang-fractured-sword-fragment"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "黑猫_李夫人魂魄被稳稳放进李宏茂怀里",
+              "offset": 1579,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-black-cat-wife-soul",
+              "usage": "visual",
+              "label": "黑猫_夫人魂",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-wife-cat-soul",
+              "usage": "visual",
+              "label": "李夫人_猫魂",
+              "quote": "床上的李夫人_黑猫魂魄却张牙舞爪",
+              "offset": 1605,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-house-maids-default",
+              "usage": "visual",
+              "label": "丫鬟",
+              "quote": "几名丫鬟连忙拉住",
+              "offset": 1626,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "剑笼碎片",
+              "quote": "碎片围成牢笼",
+              "offset": 1321,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方问夺舍术。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你用的是夺舍之法？」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型让开半步",
+              "offset": 1497,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你用的是夺舍之法？",
+              "offset": 1637,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "鹿与碎剑特写",
+          "action": "鹿先点头又摇头；一片碎剑擦顶削下一撮头发，鹿僵住立刻坐正。",
+          "dialogue": "无台词",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default",
+            "fang-fractured-sword-fragment"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "剑笼碎片",
+              "quote": "碎片围成牢笼",
+              "offset": 1321,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5,
+          "camera": "方近景",
+          "action": "方警告一问一答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我问一句，你答一句，不然下次掉的不止头发。」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型让开半步",
+              "offset": 1497,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我问一句，你答一句，不然下次掉的不止头发。",
+              "offset": 1697,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 7,
+          "camera": "鹿近景",
+          "action": "鹿承认改良夺舍之法能作用于自身外两魂。",
+          "dialogue": "鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「是夺舍之法，不过我稍微改良了一下，能对自身以外的两个魂魄使用。」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default"
+          ],
+          "speakerAssetIds": [
+            "lu-renjia-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾：是夺舍之法，不过我稍微改良了一下，能对自身以外的两个魂魄使用。",
+              "offset": 1728,
+              "sceneId": "35-03"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "li-black-cat-wife-soul",
+        "li-wife-cat-soul",
+        "li-house-maids-default",
+        "fang-fractured-sword-fragment",
+        "fang-white",
+        "lu-renjia-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "li-black-cat-wife-soul",
+        "li-wife-cat-soul",
+        "li-house-maids-default",
+        "fang-fractured-sword-fragment"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "summary": "鹿缩向墙角，方夏在前，李在卧房。 鹿承认改良夺舍可用于自身以外两魂。",
+      "combat": false,
+      "scene": "35-03 @武治李府卧房 日 内 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 27
+      },
+      "prompt": "←承上：鹿缩向墙角，方夏在前，李在卧房。\n场景：35-03 @武治李府卧房 日 内 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：李怀中猫与床旁中景\n画面与动作：碎片将@李府黑猫身体稳放 @李宏茂 怀里，猫中夫人魂立即安静；床上 @李夫人身体 中的猫魂张牙舞爪要扑过来，几名丫鬟忙拉住。\n对白／音效：无台词\n\n镜头 02（3–6秒）\n景别／机位／运动：方近景\n画面与动作：方问夺舍术。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你用的是夺舍之法？」\n\n镜头 03（6–10秒）\n景别／机位／运动：鹿与碎剑特写\n画面与动作：鹿先点头又摇头；一片碎剑擦顶削下一撮头发，鹿僵住立刻坐正。\n对白／音效：无台词\n\n镜头 04（10–15秒）\n景别／机位／运动：方近景\n画面与动作：方警告一问一答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我问一句，你答一句，不然下次掉的不止头发。」\n\n镜头 05（15–22秒）\n景别／机位／运动：鹿近景\n画面与动作：鹿承认改良夺舍之法能作用于自身外两魂。\n对白／音效：@鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「是夺舍之法，不过我稍微改良了一下，能对自身以外的两个魂魄使用。」\n\n→衔接：鹿承认改良夺舍可用于自身以外两魂。"
+    },
+    {
+      "id": "part11",
+      "title": "南疆来客",
+      "opening": "鹿坐正面对方的追问。",
+      "ending": "鹿偷看李怀里黑猫，盘算让魂魄归位的条件。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方问是否来自南疆。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是从南疆来的？」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型让开半步",
+              "offset": 1497,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你是从南疆来的？",
+              "offset": 1765,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "鹿近景",
+          "action": "鹿承认在南疆得罪人后跑来。",
+          "dialogue": "鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「是，我在南疆得罪了人，一路跑过来的。」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default"
+          ],
+          "speakerAssetIds": [
+            "lu-renjia-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾：是，我在南疆得罪了人，一路跑过来的。",
+              "offset": 1783,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "方近景",
+          "action": "方问能否归魂。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你有办法让魂魄归位么？」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型让开半步",
+              "offset": 1497,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那你有办法让魂魄归位么？",
+              "offset": 1807,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 16,
+          "camera": "鹿看李怀中猫的近景",
+          "action": "鹿心中自述拿凡人与黑猫试新术，原打算在高手赶到前逃走，不动嘴。",
+          "dialogue": "鹿仁贾（OS）【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜OS（1/1）｜普通话】：「本想这地方没有高手，拿凡人和黑猫试试新术。让一只有人类意识的猫修炼成妖，会是什么结果？等朝廷请来能看出跟脚的人，我早走了。谁知道刚好撞上他们！」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default",
+            "li-hongmao-default",
+            "li-black-cat-wife-soul"
+          ],
+          "speakerAssetIds": [
+            "lu-renjia-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "黑猫_李夫人魂魄被稳稳放进李宏茂怀里",
+              "offset": 1579,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "li-black-cat-wife-soul",
+              "usage": "visual",
+              "label": "黑猫_夫人魂",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾（OS）：本想这地方没有高手，拿凡人和黑猫试试新术。让一只有人类意识的猫修炼成妖，会是什么结果？等朝廷请来能看出跟脚的人，我早走了。谁知道刚好撞上他们！",
+              "offset": 1829,
+              "sceneId": "35-03"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-white",
+        "lu-renjia-default",
+        "li-hongmao-default",
+        "li-black-cat-wife-soul"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "summary": "鹿坐正面对方的追问。 鹿偷看李怀里黑猫，盘算让魂魄归位的条件。",
+      "combat": false,
+      "scene": "35-03 @武治李府卧房 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 31
+      },
+      "prompt": "←承上：鹿坐正面对方的追问。\n场景：35-03 @武治李府卧房 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：27秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：方近景\n画面与动作：方问是否来自南疆。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是从南疆来的？」\n\n镜头 02（3–7秒）\n景别／机位／运动：鹿近景\n画面与动作：鹿承认在南疆得罪人后跑来。\n对白／音效：@鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「是，我在南疆得罪了人，一路跑过来的。」\n\n镜头 03（7–11秒）\n景别／机位／运动：方近景\n画面与动作：方问能否归魂。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你有办法让魂魄归位么？」\n\n镜头 04（11–27秒）\n景别／机位／运动：鹿看李怀中猫的近景\n画面与动作：鹿心中自述拿凡人与@李府黑猫身体试新术，原打算在高手赶到前逃走，不动嘴。\n对白／音效：@鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜OS（1/1）｜普通话】(OS) ：「本想这地方没有高手，拿凡人和黑猫试试新术。让一只有人类意识的猫修炼成妖，会是什么结果？等朝廷请来能看出跟脚的人，我早走了。谁知道刚好撞上他们！」\n\n→衔接：鹿偷看李怀里@李府黑猫身体，盘算让魂魄归位的条件。"
+    },
+    {
+      "id": "part12",
+      "title": "放人条件",
+      "opening": "鹿偷看李怀里黑猫，眼睛转了转。",
+      "ending": "鹿要保命，方收回碎片答应。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "鹿近景",
+          "action": "鹿硬着头皮抬脸。",
+          "dialogue": "无台词",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 9,
+          "camera": "鹿近景",
+          "action": "鹿说有办法但提出归魂后不可杀他。",
+          "dialogue": "鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我有办法，但是方少侠，凡事都有条件，李夫人的魂魄归位后，你不能杀我。」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default"
+          ],
+          "speakerAssetIds": [
+            "lu-renjia-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾抱着黑猫_李夫人魂魄",
+              "offset": 1191,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾：我有办法，但是方少侠，凡事都有条件，李夫人的魂魄归位后，你不能杀我。",
+              "offset": 1943,
+              "sceneId": "35-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方近景",
+          "action": "方收回碎片答应。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好啊。」",
+          "sceneId": "35-03",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "fang-fractured-sword-fragment"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "剑笼飞回李府",
+              "offset": 1358,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型让开半步",
+              "offset": 1497,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "剑笼碎片",
+              "quote": "碎片围成牢笼",
+              "offset": 1321,
+              "sceneId": "35-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（收回碎片）：好啊。",
+              "offset": 1983,
+              "sceneId": "35-03"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "fang-white",
+        "fang-fractured-sword-fragment"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "summary": "鹿偷看李怀里黑猫，眼睛转了转。 鹿要保命，方收回碎片答应。",
+      "combat": false,
+      "scene": "35-03 @武治李府卧房 日 内 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 33
+      },
+      "prompt": "←承上：鹿偷看李怀里黑猫，眼睛转了转。\n场景：35-03 @武治李府卧房 日 内 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：13秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：鹿近景\n画面与动作：鹿硬着头皮抬脸。\n对白／音效：无台词\n\n镜头 02（2–11秒）\n景别／机位／运动：鹿近景\n画面与动作：鹿说有办法但提出归魂后不可杀他。\n对白／音效：@鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我有办法，但是方少侠，凡事都有条件，李夫人的魂魄归位后，你不能杀我。」\n\n镜头 03（11–13秒）\n景别／机位／运动：方近景\n画面与动作：方收回碎片答应。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好啊。」\n\n→衔接：鹿要保命，方收回碎片答应。"
+    },
+    {
+      "id": "part13",
+      "title": "魂魄归位",
+      "opening": "方已答应不杀鹿，鹿扶墙站起。",
+      "ending": "两道透明灵力没入夫人身体及黑猫额头。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "鹿中景",
+          "action": "@鹿仁贾 扶墙站起，腿软险摔；取水囊喝一口定神。",
+          "dialogue": "无台词",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default",
+            "lu-renjia-water-pouch-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾扶墙站起",
+              "offset": 2075,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-water-pouch-default",
+              "usage": "visual",
+              "label": "水囊",
+              "quote": "他取出水囊灌一口",
+              "offset": 2091,
+              "sceneId": "35-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "鹿到两具身体的中景",
+          "action": "鹿两指分别打出透明灵力，没入 @李夫人身体 与黑猫额头；@方闲_白袍造型 在旁仔细看，指尖轻动记住门道。",
+          "dialogue": "无台词",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default",
+            "li-wife-cat-soul",
+            "li-black-cat-wife-soul",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾扶墙站起",
+              "offset": 2075,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-wife-cat-soul",
+              "usage": "visual",
+              "label": "李夫人_猫魂",
+              "quote": "两指分别朝李夫人_黑猫魂魄与黑猫_李夫人魂魄打出透明灵力",
+              "offset": 2105,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-black-cat-wife-soul",
+              "usage": "visual",
+              "label": "黑猫_夫人魂",
+              "quote": "两指分别朝李夫人_黑猫魂魄与黑猫_李夫人魂魄打出透明灵力",
+              "offset": 2105,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在旁仔细看过这两道灵力",
+              "offset": 2137,
+              "sceneId": "35-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8,
+          "camera": "方近景",
+          "action": "方心中判断换魂对修士只能使刹那失神。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜OS（1/1）｜普通话】：「他这个修为，换魂只能对凡人用，落到修士身上，只能让人刹那失神。挺新奇的。」",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在旁仔细看过这两道灵力",
+              "offset": 2137,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：他这个修为，换魂只能对凡人用，落到修士身上，只能让人刹那失神。挺新奇的。",
+              "offset": 2194,
+              "sceneId": "35-04"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "lu-renjia-water-pouch-default",
+        "li-wife-cat-soul",
+        "li-black-cat-wife-soul",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "lu-renjia-water-pouch-default"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "summary": "方已答应不杀鹿，鹿扶墙站起。 两道透明灵力没入夫人身体及黑猫额头。",
+      "combat": false,
+      "scene": "35-04 @武治李府卧房 日 内 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 34
+      },
+      "prompt": "←承上：方已答应不杀鹿，鹿扶墙站起。\n场景：35-04 @武治李府卧房 日 内 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：16秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：鹿中景\n画面与动作：@鹿仁贾 扶墙站起，腿软险摔；取水囊喝一口定神。\n对白／音效：无台词\n\n镜头 02（4–8秒）\n景别／机位／运动：鹿到两具身体的中景\n画面与动作：鹿两指分别打出透明灵力，没入 @李夫人身体 与@李府黑猫身体额头；@方闲_白袍造型 在旁仔细看，指尖轻动记住门道。\n对白／音效：无台词\n\n镜头 03（8–16秒）\n景别／机位／运动：方近景\n画面与动作：方心中判断换魂对修士只能使刹那失神。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜OS（1/1）｜普通话】(OS) ：「他这个修为，换魂只能对凡人用，落到修士身上，只能让人刹那失神。挺新奇的。」\n\n→衔接：两道透明灵力没入夫人身体及黑猫额头。"
+    },
+    {
+      "id": "part14",
+      "title": "夫妇重逢",
+      "opening": "两道灵力入额，换魂过程结束。",
+      "ending": "恢复人魂的夫人扑入丈夫怀里，恢复猫魂的黑猫叼鱼干跑走。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "夫人近景转双人中景",
+          "action": "夫人眼里重新认出丈夫，扑进 @李宏茂 怀里哭得说不出整句话。",
+          "dialogue": "李夫人【成年女性声音，中音，清晰温和，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「老爷！」",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-wife-restored",
+            "li-hongmao-default"
+          ],
+          "speakerAssetIds": [
+            "li-wife-restored"
+          ],
+          "soundNotes": [
+            "夫人哭声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-wife-restored",
+              "usage": "visual",
+              "label": "李夫人_魂归位",
+              "quote": "李夫人眼里终于重新认出丈夫",
+              "offset": 2245,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "李宏茂一手扶着夫人",
+              "offset": 2392,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-wife-restored",
+              "usage": "speaker",
+              "label": "李夫人",
+              "quote": "李夫人：老爷！",
+              "offset": 2279,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-wife-restored",
+              "usage": "speaker",
+              "label": "李夫人",
+              "quote": "哭得说不出整句话",
+              "offset": 2268,
+              "sceneId": "35-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "黑猫与鱼干近景",
+          "action": "恢复猫魂的黑猫落地，叼走桌上没吃完的鱼干，飞快跑出门。",
+          "dialogue": "无台词",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-black-cat-restored",
+            "li-dried-fish-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-black-cat-restored",
+              "usage": "visual",
+              "label": "黑猫_猫魂归位",
+              "quote": "黑猫落地，叼走桌上没吃完的鱼干",
+              "offset": 2289,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-dried-fish-default",
+              "usage": "visual",
+              "label": "鱼干",
+              "quote": "黑猫落地，叼走桌上没吃完的鱼干",
+              "offset": 2289,
+              "sceneId": "35-04"
+            }
+          ]
+        }
+      ],
+      "duration": 7,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-wife-restored",
+        "li-hongmao-default",
+        "li-black-cat-restored",
+        "li-dried-fish-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-wife-restored",
+        "li-hongmao-default"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "summary": "两道灵力入额，换魂过程结束。 恢复人魂的夫人扑入丈夫怀里，恢复猫魂的黑猫叼鱼干跑走。",
+      "combat": false,
+      "scene": "35-04 @武治李府卧房 日 内 | 镜头01–02",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 35
+      },
+      "prompt": "←承上：两道灵力入额，换魂过程结束。\n场景：35-04 @武治李府卧房 日 内 | 镜头01–02\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：7秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：夫人近景转双人中景\n画面与动作：夫人眼里重新认出丈夫，扑进 @李宏茂 怀里哭得说不出整句话。\n对白／音效：@李夫人【成年女性声音，中音，清晰温和，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「老爷！」\n音效：夫人哭声\n\n镜头 02（4–7秒）\n景别／机位／运动：黑猫与鱼干近景\n画面与动作：恢复猫魂的@黑猫_猫魂归位落地，叼走桌上没吃完的鱼干，飞快跑出门。\n对白／音效：无台词\n\n→衔接：恢复人魂的夫人扑入丈夫怀里，恢复猫魂的@黑猫_猫魂归位叼鱼干跑走。"
+    },
+    {
+      "id": "part15",
+      "title": "言而有信",
+      "opening": "夫人和丈夫抱紧，黑猫叼鱼干离开。",
+      "ending": "方收好银票押鹿出门，夏跟在身边。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "鹿近景",
+          "action": "鹿等两人抱紧才小心转向方。",
+          "dialogue": "鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「方少侠……」",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default"
+          ],
+          "speakerAssetIds": [
+            "lu-renjia-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾扶墙站起",
+              "offset": 2075,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾：方少侠……",
+              "offset": 2335,
+              "sceneId": "35-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "方与鹿中景",
+          "action": "方拍鹿肩，说守信但带他去衙门。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我一向言而有信。跟我去衙门吧。」",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "lu-renjia-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在旁仔细看过这两道灵力",
+              "offset": 2137,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾扶墙站起",
+              "offset": 2075,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（拍他肩膀）：我一向言而有信。跟我去衙门吧。",
+              "offset": 2346,
+              "sceneId": "35-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "鹿近景",
+          "action": "鹿立即低头答应。",
+          "dialogue": "鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好！」",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "lu-renjia-default"
+          ],
+          "speakerAssetIds": [
+            "lu-renjia-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾扶墙站起",
+              "offset": 2075,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "speaker",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾（立即低头）：好！",
+              "offset": 2377,
+              "sceneId": "35-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "李夫妇与方中景",
+          "action": "李一手扶夫人，一手郑重将沉甸甸银票塞给方。",
+          "dialogue": "李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，一点薄礼，还望笑纳。」",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "li-hongmao-default",
+            "li-wife-restored",
+            "fang-white",
+            "li-hongmao-banknotes-default"
+          ],
+          "speakerAssetIds": [
+            "li-hongmao-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "李宏茂一手扶着夫人",
+              "offset": 2392,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-wife-restored",
+              "usage": "visual",
+              "label": "李夫人_魂归位",
+              "quote": "李夫人眼里终于重新认出丈夫",
+              "offset": 2245,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在旁仔细看过这两道灵力",
+              "offset": 2137,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-hongmao-banknotes-default",
+              "usage": "visual",
+              "label": "银票",
+              "quote": "一手取出沉甸甸的银票",
+              "offset": 2402,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "speaker",
+              "label": "李宏茂",
+              "quote": "李宏茂：仙师，一点薄礼，还望笑纳。",
+              "offset": 2429,
+              "sceneId": "35-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "门口中景",
+          "action": "方收好银票带鹿出门，@夏叶_扎发造型 跟旁；夫人紧抓丈夫袖口目送，屋中不再有人猫叫。",
+          "dialogue": "无台词",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-li-bedroom-day",
+            "fang-white",
+            "lu-renjia-default",
+            "xia-human-tied-hair",
+            "li-hongmao-default",
+            "li-wife-restored",
+            "li-hongmao-banknotes-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-li-bedroom-day",
+              "usage": "visual",
+              "label": "李府卧房",
+              "quote": "场景：李府卧房、武治县街头，日，内转外",
+              "offset": 2010,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在旁仔细看过这两道灵力",
+              "offset": 2137,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾扶墙站起",
+              "offset": 2075,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在身旁",
+              "offset": 2468,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-hongmao-default",
+              "usage": "visual",
+              "label": "李宏茂",
+              "quote": "李宏茂一手扶着夫人",
+              "offset": 2392,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-wife-restored",
+              "usage": "visual",
+              "label": "李夫人_魂归位",
+              "quote": "李夫人眼里终于重新认出丈夫",
+              "offset": 2245,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "li-hongmao-banknotes-default",
+              "usage": "visual",
+              "label": "银票",
+              "quote": "一手取出沉甸甸的银票",
+              "offset": 2402,
+              "sceneId": "35-04"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "fang-white",
+        "li-hongmao-default",
+        "li-wife-restored",
+        "li-hongmao-banknotes-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "summary": "夫人和丈夫抱紧，黑猫叼鱼干离开。 方收好银票押鹿出门，夏跟在身边。",
+      "combat": false,
+      "scene": "35-04 @武治李府卧房 日 内 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 39
+      },
+      "prompt": "←承上：夫人和丈夫抱紧，黑猫叼鱼干离开。\n场景：35-04 @武治李府卧房 日 内 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：16秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：鹿近景\n画面与动作：鹿等两人抱紧才小心转向方。\n对白／音效：@鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「方少侠……」\n\n镜头 02（3–7秒）\n景别／机位／运动：方与鹿中景\n画面与动作：方拍鹿肩，说守信但带他去衙门。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我一向言而有信。跟我去衙门吧。」\n\n镜头 03（7–8秒）\n景别／机位／运动：鹿近景\n画面与动作：鹿立即低头答应。\n对白／音效：@鹿仁贾【成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好！」\n\n镜头 04（8–12秒）\n景别／机位／运动：李夫妇与方中景\n画面与动作：李一手扶夫人，一手郑重将沉甸甸银票塞给方。\n对白／音效：@李宏茂【成年男声，中音，清楚急切时不吞字，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，一点薄礼，还望笑纳。」\n\n镜头 05（12–16秒）\n景别／机位／运动：门口中景\n画面与动作：方收好银票带鹿出门，@夏叶_扎发造型 跟旁；夫人紧抓丈夫袖口目送，屋中不再有人猫叫。\n对白／音效：无台词\n\n→衔接：方收好银票押鹿出门，夏跟在身边。"
+    },
+    {
+      "id": "part16",
+      "title": "押往县衙",
+      "opening": "方带鹿与夏离开李府。",
+      "ending": "人流包围三人，方押鹿去衙门，夏靠近他手中葡萄余几颗。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "街道移动中景",
+          "action": "街上人流重新包围几人；方押鹿往衙门走，夏靠他身侧，葡萄还剩几颗。",
+          "dialogue": "无台词",
+          "sceneId": "35-04",
+          "visualAssetIds": [
+            "wuzhi-pastry-street-day",
+            "fang-white",
+            "lu-renjia-default",
+            "xia-human-tied-hair",
+            "wuzhi-grapes-default",
+            "wuzhi-street-passers-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-pastry-street-day",
+              "usage": "visual",
+              "label": "武治县街头",
+              "quote": "街上的人流重新将几人包围",
+              "offset": 2506,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在旁仔细看过这两道灵力",
+              "offset": 2137,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "lu-renjia-default",
+              "usage": "visual",
+              "label": "鹿仁贾",
+              "quote": "鹿仁贾扶墙站起",
+              "offset": 2075,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在身旁",
+              "offset": 2468,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "wuzhi-grapes-default",
+              "usage": "visual",
+              "label": "葡萄",
+              "quote": "手里那串葡萄还剩几颗",
+              "offset": 2542,
+              "sceneId": "35-04"
+            },
+            {
+              "assetId": "wuzhi-street-passers-default",
+              "usage": "visual",
+              "label": "武治街上行人",
+              "quote": "街上的人流重新将几人包围",
+              "offset": 2506,
+              "sceneId": "35-04"
+            }
+          ]
+        }
+      ],
+      "duration": 4,
+      "assetIds": [
+        "wuzhi-pastry-street-day",
+        "fang-white",
+        "lu-renjia-default",
+        "xia-human-tied-hair",
+        "wuzhi-grapes-default",
+        "wuzhi-street-passers-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-pastry-street-day",
+        "fang-white",
+        "lu-renjia-default",
+        "xia-human-tied-hair",
+        "wuzhi-grapes-default",
+        "wuzhi-street-passers-default"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "summary": "方带鹿与夏离开李府。 人流包围三人，方押鹿去衙门，夏靠近他手中葡萄余几颗。",
+      "combat": false,
+      "scene": "35-04 @武治县点心铺街 日 外 | 镜头01",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 39
+      },
+      "prompt": "←承上：方带鹿与夏离开李府。\n场景：35-04 @武治县点心铺街 日 外 | 镜头01\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：4秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：街道移动中景\n画面与动作：街上人流重新包围几人；方押鹿往衙门走，夏靠他身侧，葡萄还剩几颗。\n对白／音效：无台词\n\n→衔接：人流包围三人，方押鹿去衙门，夏靠近他手中葡萄余几颗。"
+    }
+  ]
+}

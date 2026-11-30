@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 56,
+  "assets": 880,
+  "storyboards": 1,
+  "warnings": [
+    {
+      "code": "PROMPT_DIALOGUE_SPEAKER",
+      "message": "七日送别的镜头03的对白／音效栏中「没关系，我们不缺钱！我会一直支持你的！」的说话人应是郝天枸、肖筹。",
+      "episodeId": "e039"
+    }
+  ]
+}

@@ -1,0 +1,3655 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e029",
+  "scriptDigest": "cece7500dfc4e810a29897a90e5608de88cf70629c442a22e0e4810362cc847c",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fang-fractured-sword-default",
+      "digest": "331b1f616b04829b7d2151c34982288b3eb2dbb025fa69c5b7fb609eed15b69d"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "junzi-sword-029-default",
+      "digest": "85e6617667a771c4f8c85309b7054bdafa2f382d01024d2d304ea8b39a9fe4a3"
+    },
+    {
+      "assetId": "lanruo-banknote-029-default",
+      "digest": "ba01b569a8022f1c00119ea46053e21d786b374f9667b67b73facc87ec987e49"
+    },
+    {
+      "assetId": "lanruo-bone-segments-029-default",
+      "digest": "fcb4072ac6dbaf8abb701dd3f2c12058fc7d4744ee53f6c141c33e42e6cadd7b"
+    },
+    {
+      "assetId": "lanruo-captain-liu-default",
+      "digest": "2e9855ad2e9da6a5b91bfd82cbb43c833bdec90165118038333027478ac4d8d9"
+    },
+    {
+      "assetId": "lanruo-palm-fan-029-default",
+      "digest": "513c0251a86bdc89a5b39442689824e52d9eb11eb9d9b01758024a4ec5aa2adb"
+    },
+    {
+      "assetId": "lanruo-trading-hall-day",
+      "digest": "4e6b4161a493ca757b1deede7c13597190a6d8a24aeb12c91f8257572ba83abe"
+    },
+    {
+      "assetId": "lanruo-trading-manager-default",
+      "digest": "b42e4d24657878004a7d07d9008c3e3be7c4e038244cbfdae5eb04c329b63895"
+    },
+    {
+      "assetId": "lanruo-trading-materials-default",
+      "digest": "d11363f9da89141e34c6390daf99411204fb021acce44922d22c2be6a3d1cb5b"
+    },
+    {
+      "assetId": "lanruo-willow-wood-029-default",
+      "digest": "50a4bf7e548fb0578029d80149f29c445a008ede11125373cf1a4081dde1cbbd"
+    },
+    {
+      "assetId": "lanruo-yamen-day",
+      "digest": "f1d34c903fc653829002d79e24a1ddd624805e24a5bb8157fabc13ec99eb2f61"
+    },
+    {
+      "assetId": "lu-reward-storage-bag-default",
+      "digest": "24e1109530f82b815b557db94a0d14bf34d062297d49e2e5db8f53746458f2c3"
+    },
+    {
+      "assetId": "lu-xuezhen-scholar-029",
+      "digest": "f30942c84f88307c10407012ac0cc432377b089f90bdab1f22992677b56b1161"
+    },
+    {
+      "assetId": "tea-cup-default",
+      "digest": "cbc0acc14f47418cb34e4d1ffd8bff712379eb0e8f4880335d1c854cae80dd74"
+    },
+    {
+      "assetId": "trade-silver-needle-029-default",
+      "digest": "3165d6dbbfe403c6b0602fb4a1ed2d1bd304330d04e859a5749554047ade4698"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "yamen-orange-default",
+      "digest": "de0b1cfb8b25d8791e41d7a287b33cdb685bedaca68abe02383ac4cf0bcdbec8"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画，夜市暖灯与山林水幕、秘室形成区分。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音；陆学真轻咳及重咳为原文人声，双方对鬼国说法是对白。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "中年文士为陆学真本人，夏叶在场但无本集逐字对白。",
+    "sceneAndCamera": "交易行与县衙两处场景分开。",
+    "soundAndEditing": "陆的两次咳嗽、敲桌及蒲扇险落按镜头声音落实。",
+    "continuityReview": "柳木骨头换银票，赏钱袋需归还，银针换黑木长剑；堂前燕是另一把剑。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "兰若交易行年轻主事",
+        "appearance": "架空古风修仙三维动画，青年男性交易行主事，古风整洁衣袍，服色及外貌细节可编辑。",
+        "voice": "青年成年男性声音，中音清楚，礼貌利落，中等音量，中速，普通话；具体音色与口音待试音。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "兰若县刘捕头",
+        "appearance": "架空古风三维动画，成年男性捕头，古风捕快服，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。"
+      },
+      {
+        "name": "陆学真_中年文士",
+        "appearance": "架空古风修仙三维动画，陆学真本人，中年男性，宽袍软巾，服色面貌细节可编辑。",
+        "voice": "中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "交易柳木",
+      "duration": 19,
+      "summary": "兰若交易行柜台上摆着半棵柳妖木料和几截骨头。 主事查看匣中材料，方闲要求天晶石等级。",
+      "assetIds": [
+        "lanruo-trading-hall-day",
+        "fang-white",
+        "lanruo-trading-manager-default",
+        "lanruo-willow-wood-029-default",
+        "lanruo-bone-segments-029-default",
+        "xia-human-tied-hair",
+        "lanruo-trading-materials-default"
+      ],
+      "sourceSceneIds": [
+        "29-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "换回银票",
+      "duration": 10,
+      "summary": "主事手僵在匣上，方闲稍作考虑。 方闲收好银票牵夏叶出门，主事抱着柳木。",
+      "assetIds": [
+        "lanruo-trading-hall-day",
+        "fang-white",
+        "lanruo-trading-manager-default",
+        "lanruo-willow-wood-029-default",
+        "lanruo-trading-materials-default",
+        "xia-human-tied-hair",
+        "lanruo-banknote-029-default"
+      ],
+      "sourceSceneIds": [
+        "29-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "国师到堂",
+      "duration": 25,
+      "summary": "方闲在县衙坐定，夏叶挑橘子，刘捕头在旁。 陆学真入堂并自报姓名，刘捕头作揖。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-captain-liu-default",
+        "yamen-orange-default",
+        "lu-xuezhen-scholar-029"
+      ],
+      "sourceSceneIds": [
+        "29-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "借故遣人",
+      "duration": 24,
+      "summary": "刘捕头弯腰作揖，陆学真站在堂中，方夏在桌旁。 刘倒退出门，陆看向合门并布禁制。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yamen-orange-default",
+        "lanruo-captain-liu-default",
+        "lanruo-palm-fan-029-default"
+      ],
+      "sourceSceneIds": [
+        "29-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "互剥橘子",
+      "duration": 22,
+      "summary": "刘已退场，陆转向桌旁方闲和夏叶。 陆吞下整只橘子，夏叶垂眼失落。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029",
+        "fang-white",
+        "yamen-orange-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "29-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "伯伯与旧事",
+      "duration": 21,
+      "summary": "陆刚吞下橘子，转向方闲。 陆重咳打断旧事，方闲坐正放下橘皮。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "29-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "赏钱与君子剑",
+      "duration": 30,
+      "summary": "方闲放下橘皮，陆坐在桌旁。 陆说没带君子剑，方闲脑袋后仰。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lu-xuezhen-scholar-029",
+        "lu-reward-storage-bag-default"
+      ],
+      "sourceSceneIds": [
+        "29-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "银针换剑",
+      "duration": 13,
+      "summary": "方闲向后仰说只看看，陆坐在对面。 陆收银针，方闲接过黑木长剑并道谢。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029",
+        "fang-white",
+        "trade-silver-needle-029-default",
+        "junzi-sword-029-default"
+      ],
+      "sourceSceneIds": [
+        "29-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "鬼国来意",
+      "duration": 7,
+      "summary": "陆收敛笑容，方闲放妥新得长剑，夏叶坐旁停剥橘子。 陆请方闲讲对鬼国的看法。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lu-xuezhen-scholar-029",
+        "junzi-sword-029-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "29-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "鬼国之变",
+      "duration": 26,
+      "summary": "陆请方闲谈冥府鬼国，夏叶坐在旁边。 方闲讲完鬼国现状，陆审视两人并问信心。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lu-xuezhen-scholar-029"
+      ],
+      "sourceSceneIds": [
+        "29-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "召剑与境界",
+      "duration": 23,
+      "summary": "陆在桌边审视方闲。 方闲为陆添茶，陆凝望茶水叹气。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lu-xuezhen-scholar-029",
+        "fang-fractured-sword-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "29-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "无人应答",
+      "duration": 23,
+      "summary": "陆刚说完世上没有真仙，方夏在桌旁。 方收起堂前燕，夏把剥好橘子放方手边，陆端茶没有再取橘子。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lu-xuezhen-scholar-029",
+        "tea-cup-default",
+        "xia-human-tied-hair",
+        "fang-fractured-sword-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "29-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "交易柳木",
+      "opening": "兰若交易行柜台上摆着半棵柳妖木料和几截骨头。",
+      "ending": "主事查看匣中材料，方闲要求天晶石等级。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4.5,
+          "camera": "柜台特写接双人中景",
+          "action": "年轻主事俯身抚木纹，迟迟不挪手；方闲敲桌询价。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「藏玄柳妖的木头，还有这几截骨头，收不收。」",
+          "sceneId": "29-01",
+          "visualAssetIds": [
+            "lanruo-trading-hall-day",
+            "fang-white",
+            "lanruo-trading-manager-default",
+            "lanruo-willow-wood-029-default",
+            "lanruo-bone-segments-029-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "敲桌"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-trading-hall-day",
+              "usage": "visual",
+              "label": "兰若交易行",
+              "quote": "场景：兰若县交易行，日，内",
+              "offset": 24,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型把银票拢好",
+              "offset": 399,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "visual",
+              "label": "年轻主事",
+              "quote": "年轻主事俯下身，仔细抚过木纹",
+              "offset": 79,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-willow-wood-029-default",
+              "usage": "visual",
+              "label": "柳妖木料",
+              "quote": "半棵柳妖的木料与几截骨头摆上柜台",
+              "offset": 62,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-bone-segments-029-default",
+              "usage": "visual",
+              "label": "几截骨头",
+              "quote": "半棵柳妖的木料与几截骨头摆上柜台",
+              "offset": 62,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（敲桌）：藏玄柳妖的木头，还有这几截骨头，收不收。",
+              "offset": 106,
+              "sceneId": "29-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "主事近景",
+          "action": "主事连声应收。",
+          "dialogue": "兰若交易行年轻主事【青年成年男性声音，中音清楚，礼貌利落，中等音量，中速，普通话；具体音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「收，当然收！」",
+          "sceneId": "29-01",
+          "visualAssetIds": [
+            "lanruo-trading-hall-day",
+            "lanruo-trading-manager-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-trading-manager-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-trading-hall-day",
+              "usage": "visual",
+              "label": "兰若交易行",
+              "quote": "场景：兰若县交易行，日，内",
+              "offset": 24,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "visual",
+              "label": "年轻主事",
+              "quote": "年轻主事俯下身，仔细抚过木纹",
+              "offset": 79,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "speaker",
+              "label": "兰若交易行年轻主事",
+              "quote": "年轻主事：收，当然收！",
+              "offset": 140,
+              "sceneId": "29-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "方闲近景",
+          "action": "方说要炼器材料。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「不要聚气丹，不要银子，要炼器材料。」",
+          "sceneId": "29-01",
+          "visualAssetIds": [
+            "lanruo-trading-hall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-trading-hall-day",
+              "usage": "visual",
+              "label": "兰若交易行",
+              "quote": "场景：兰若县交易行，日，内",
+              "offset": 24,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型把银票拢好",
+              "offset": 399,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：不要聚气丹，不要银子，要炼器材料。",
+              "offset": 153,
+              "sceneId": "29-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6,
+          "camera": "柜后与双人中景",
+          "action": "主事转向柜后介绍匣内材料；方看几眼摇头，@夏叶_扎发造型 在旁跟着看。",
+          "dialogue": "兰若交易行年轻主事【青年成年男性声音，中音清楚，礼貌利落，中等音量，中速，普通话；具体音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「眩光晶？五行玉？虽然比不上这块柳木，不过胜在量多。」",
+          "sceneId": "29-01",
+          "visualAssetIds": [
+            "lanruo-trading-hall-day",
+            "lanruo-trading-manager-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-trading-materials-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-trading-manager-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-trading-hall-day",
+              "usage": "visual",
+              "label": "兰若交易行",
+              "quote": "场景：兰若县交易行，日，内",
+              "offset": 24,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "visual",
+              "label": "年轻主事",
+              "quote": "年轻主事俯下身，仔细抚过木纹",
+              "offset": 79,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型把银票拢好",
+              "offset": 399,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身侧",
+              "offset": 215,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-materials-default",
+              "usage": "visual",
+              "label": "匣中材料",
+              "quote": "介绍装在匣中的材料",
+              "offset": 190,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "speaker",
+              "label": "兰若交易行年轻主事",
+              "quote": "年轻主事：眩光晶？五行玉？虽然比不上这块柳木，不过胜在量多。",
+              "offset": 240,
+              "sceneId": "29-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "方闲近景",
+          "action": "方提出等级。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我要天晶石那种等级的。」",
+          "sceneId": "29-01",
+          "visualAssetIds": [
+            "lanruo-trading-hall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-trading-hall-day",
+              "usage": "visual",
+              "label": "兰若交易行",
+              "quote": "场景：兰若县交易行，日，内",
+              "offset": 24,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型把银票拢好",
+              "offset": 399,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我要天晶石那种等级的。",
+              "offset": 272,
+              "sceneId": "29-01"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "assetIds": [
+        "lanruo-trading-hall-day",
+        "fang-white",
+        "lanruo-trading-manager-default",
+        "lanruo-willow-wood-029-default",
+        "lanruo-bone-segments-029-default",
+        "xia-human-tied-hair",
+        "lanruo-trading-materials-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-trading-hall-day",
+        "fang-white",
+        "lanruo-trading-manager-default",
+        "lanruo-willow-wood-029-default",
+        "lanruo-bone-segments-029-default"
+      ],
+      "sourceSceneIds": [
+        "29-01"
+      ],
+      "summary": "兰若交易行柜台上摆着半棵柳妖木料和几截骨头。 主事查看匣中材料，方闲要求天晶石等级。",
+      "combat": false,
+      "scene": "29-01 @兰若县交易行 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：@兰若县交易行柜台上摆着半棵柳妖木料和几截骨头。\n场景：29-01 @兰若县交易行 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：19秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4.5秒）\n景别／机位／运动：柜台特写接双人中景\n画面与动作：@兰若交易行年轻主事俯身抚木纹，迟迟不挪手；@方闲_白袍造型敲桌询价。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「藏玄柳妖的木头，还有这几截骨头，收不收。」\n音效：敲桌\n\n镜头 02（4.5–6秒）\n景别／机位／运动：主事近景\n画面与动作：主事连声应收。\n对白／音效：@兰若交易行年轻主事【青年成年男性声音，中音清楚，礼貌利落，中等音量，中速，普通话；具体音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「收，当然收！」\n\n镜头 03（6–10秒）\n景别／机位／运动：方闲近景\n画面与动作：方说要炼器材料。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「不要聚气丹，不要银子，要炼器材料。」\n\n镜头 04（10–16秒）\n景别／机位／运动：柜后与双人中景\n画面与动作：主事转向柜后介绍匣内材料；方看几眼摇头，@夏叶_扎发造型 在旁跟着看。\n对白／音效：@兰若交易行年轻主事【青年成年男性声音，中音清楚，礼貌利落，中等音量，中速，普通话；具体音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「眩光晶？五行玉？虽然比不上这块柳木，不过胜在量多。」\n\n镜头 05（16–19秒）\n景别／机位／运动：方闲近景\n画面与动作：方提出等级。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我要天晶石那种等级的。」\n\n→衔接：主事查看匣中材料，@方闲_白袍造型要求天晶石等级。"
+    },
+    {
+      "id": "part2",
+      "title": "换回银票",
+      "opening": "主事手僵在匣上，方闲稍作考虑。",
+      "ending": "方闲收好银票牵夏叶出门，主事抱着柳木。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "主事手部特写转方闲中景",
+          "action": "主事再看柳木，迟疑未答；方将剩余木料推过去，改要银两。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「算了，卖了吧，全换成银两。」",
+          "sceneId": "29-01",
+          "visualAssetIds": [
+            "lanruo-trading-hall-day",
+            "fang-white",
+            "lanruo-trading-manager-default",
+            "lanruo-willow-wood-029-default",
+            "lanruo-trading-materials-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-trading-hall-day",
+              "usage": "visual",
+              "label": "兰若交易行",
+              "quote": "场景：兰若县交易行，日，内",
+              "offset": 24,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型把银票拢好",
+              "offset": 399,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "visual",
+              "label": "年轻主事",
+              "quote": "年轻主事俯下身，仔细抚过木纹",
+              "offset": 79,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-willow-wood-029-default",
+              "usage": "visual",
+              "label": "柳妖木料",
+              "quote": "半棵柳妖的木料与几截骨头摆上柜台",
+              "offset": 62,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-materials-default",
+              "usage": "visual",
+              "label": "匣中材料",
+              "quote": "介绍装在匣中的材料",
+              "offset": 190,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：算了，卖了吧，全换成银两。",
+              "offset": 345,
+              "sceneId": "29-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "主事近景",
+          "action": "主事赶紧答应。",
+          "dialogue": "兰若交易行年轻主事【青年成年男性声音，中音清楚，礼貌利落，中等音量，中速，普通话；具体音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「真的？一言为定！」",
+          "sceneId": "29-01",
+          "visualAssetIds": [
+            "lanruo-trading-hall-day",
+            "lanruo-trading-manager-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-trading-manager-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-trading-hall-day",
+              "usage": "visual",
+              "label": "兰若交易行",
+              "quote": "场景：兰若县交易行，日，内",
+              "offset": 24,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "visual",
+              "label": "年轻主事",
+              "quote": "年轻主事俯下身，仔细抚过木纹",
+              "offset": 79,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "speaker",
+              "label": "兰若交易行年轻主事",
+              "quote": "年轻主事（赶紧应下）：真的？一言为定！",
+              "offset": 368,
+              "sceneId": "29-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "柜台中景转门口",
+          "action": "银票点清交给方闲；他拢好收入怀中，牵夏出门，主事抱木长舒口气。",
+          "dialogue": "无台词\n音效：年轻主事长呼气",
+          "sceneId": "29-01",
+          "visualAssetIds": [
+            "lanruo-trading-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-trading-manager-default",
+            "lanruo-willow-wood-029-default",
+            "lanruo-banknote-029-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-trading-manager-default"
+          ],
+          "soundNotes": [
+            "年轻主事长呼气"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-trading-hall-day",
+              "usage": "visual",
+              "label": "兰若交易行",
+              "quote": "场景：兰若县交易行，日，内",
+              "offset": 24,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型把银票拢好",
+              "offset": 399,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身侧",
+              "offset": 215,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "visual",
+              "label": "年轻主事",
+              "quote": "年轻主事俯下身，仔细抚过木纹",
+              "offset": 79,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-willow-wood-029-default",
+              "usage": "visual",
+              "label": "柳妖木料",
+              "quote": "半棵柳妖的木料与几截骨头摆上柜台",
+              "offset": 62,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-banknote-029-default",
+              "usage": "visual",
+              "label": "银票",
+              "quote": "银票点清交到手里",
+              "offset": 390,
+              "sceneId": "29-01"
+            },
+            {
+              "assetId": "lanruo-trading-manager-default",
+              "usage": "speaker",
+              "label": "年轻主事长呼气",
+              "quote": "主事抱着柳木，终于长出一口气。",
+              "offset": 424,
+              "sceneId": "29-01"
+            }
+          ]
+        }
+      ],
+      "duration": 10,
+      "assetIds": [
+        "lanruo-trading-hall-day",
+        "fang-white",
+        "lanruo-trading-manager-default",
+        "lanruo-willow-wood-029-default",
+        "lanruo-trading-materials-default",
+        "xia-human-tied-hair",
+        "lanruo-banknote-029-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-trading-hall-day",
+        "fang-white",
+        "lanruo-trading-manager-default",
+        "lanruo-willow-wood-029-default",
+        "lanruo-trading-materials-default"
+      ],
+      "sourceSceneIds": [
+        "29-01"
+      ],
+      "summary": "主事手僵在匣上，方闲稍作考虑。 方闲收好银票牵夏叶出门，主事抱着柳木。",
+      "combat": false,
+      "scene": "29-01 @兰若县交易行 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 7
+      },
+      "prompt": "←承上：主事手僵在匣上，@方闲_白袍造型稍作考虑。\n场景：29-01 @兰若县交易行 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：10秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：主事手部特写转方闲中景\n画面与动作：主事再看柳木，迟疑未答；方将剩余木料推过去，改要银两。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「算了，卖了吧，全换成银两。」\n\n镜头 02（3–5秒）\n景别／机位／运动：主事近景\n画面与动作：主事赶紧答应。\n对白／音效：@兰若交易行年轻主事【青年成年男性声音，中音清楚，礼貌利落，中等音量，中速，普通话；具体音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「真的？一言为定！」\n\n镜头 03（5–10秒）\n景别／机位／运动：柜台中景转门口\n画面与动作：银票点清交给@方闲_白袍造型；他拢好收入怀中，牵夏出门，主事抱木长舒口气。\n对白／音效：无台词\n音效：@兰若交易行年轻主事长呼气\n\n→衔接：@方闲_白袍造型收好银票牵@夏叶_扎发造型出门，主事抱着柳木。"
+    },
+    {
+      "id": "part3",
+      "title": "国师到堂",
+      "opening": "方闲在县衙坐定，夏叶挑橘子，刘捕头在旁。",
+      "ending": "陆学真入堂并自报姓名，刘捕头作揖。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "堂内中景",
+          "action": "刘在桌边小心搭话。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，您最近……还挺有空哈。」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-captain-liu-default",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+              "offset": 780,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶坐下便拣起一只橘子",
+              "offset": 514,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+              "offset": 780,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：仙师，您最近……还挺有空哈。",
+              "offset": 543,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.5,
+          "camera": "方闲近景",
+          "action": "方摇头晃脑问上面何时来人。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「偷得浮生半日闲。上边什么时候来人啊？」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+              "offset": 780,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（摇头晃脑）：偷得浮生半日闲。上边什么时候来人啊？",
+              "offset": 563,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.5,
+          "camera": "刘捕头近景",
+          "action": "刘压低声音，话未说完。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜压低声｜中等音量｜对白（1/1）｜普通话】：「快了快了。听说这趟来的是……」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头（压低声）：快了快了。听说这趟来的是……",
+              "offset": 597,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "门口中景",
+          "action": "门推开，中年文士缓步进来站定清嗓；刘拿不准如何称呼。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜轻咳｜中等音量｜对白（1/1）｜普通话】：「咳咳。」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（轻咳）：咳咳。",
+              "offset": 671,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "刘近景",
+          "action": "刘发问。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是？」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：你是？",
+              "offset": 684,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1,
+          "camera": "陆近景",
+          "action": "文士笑停一瞬，小声自报。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜小声｜中等音量｜对白（1/1）｜普通话】：「陆学真。」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（小声）：陆学真。",
+              "offset": 707,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 8,
+          "camera": "刘捕头中景",
+          "action": "刘猛地作揖致歉。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「原来是国师大人！国师突然驾到，卑职有失远迎，失礼之处还请国师责罚！」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头（猛地作揖）：原来是国师大人！国师突然驾到，卑职有失远迎，失礼之处还请国师责罚！",
+              "offset": 721,
+              "sceneId": "29-02"
+            }
+          ]
+        }
+      ],
+      "duration": 25,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-captain-liu-default",
+        "yamen-orange-default",
+        "lu-xuezhen-scholar-029"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-captain-liu-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "29-02"
+      ],
+      "summary": "方闲在县衙坐定，夏叶挑橘子，刘捕头在旁。 陆学真入堂并自报姓名，刘捕头作揖。",
+      "combat": false,
+      "scene": "29-02 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 14
+      },
+      "prompt": "←承上：@方闲_白袍造型在县衙坐定，@夏叶_扎发造型挑@县衙待客橘子，@兰若县刘捕头在旁。\n场景：29-02 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：25秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：堂内中景\n画面与动作：刘在桌边小心搭话。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，您最近……还挺有空哈。」\n\n镜头 02（4–8.5秒）\n景别／机位／运动：方闲近景\n画面与动作：方摇头晃脑问上面何时来人。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「偷得浮生半日闲。上边什么时候来人啊？」\n\n镜头 03（8.5–12秒）\n景别／机位／运动：刘捕头近景\n画面与动作：刘压低声音，话未说完。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜压低声｜中等音量｜对白（1/1）｜普通话】：「快了快了。听说这趟来的是……」\n\n镜头 04（12–15秒）\n景别／机位／运动：门口中景\n画面与动作：门推开，中年文士缓步进来站定清嗓；刘拿不准如何称呼。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜轻咳｜中等音量｜对白（1/1）｜普通话】：「咳咳。」\n\n镜头 05（15–16秒）\n景别／机位／运动：刘近景\n画面与动作：刘发问。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是？」\n\n镜头 06（16–17秒）\n景别／机位／运动：陆近景\n画面与动作：文士笑停一瞬，小声自报。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜小声｜中等音量｜对白（1/1）｜普通话】：「陆学真。」\n\n镜头 07（17–25秒）\n景别／机位／运动：刘捕头中景\n画面与动作：刘猛地作揖致歉。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「原来是国师大人！国师突然驾到，卑职有失远迎，失礼之处还请国师责罚！」\n\n→衔接：@陆学真_中年文士入堂并自报姓名，@兰若县刘捕头作揖。"
+    },
+    {
+      "id": "part4",
+      "title": "借故遣人",
+      "opening": "刘捕头弯腰作揖，陆学真站在堂中，方夏在桌旁。",
+      "ending": "刘倒退出门，陆看向合门并布禁制。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "陆近景",
+          "action": "陆摆手。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「无妨。」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（摆手）：无妨。",
+              "offset": 766,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "桌边中景",
+          "action": "方闲与夏叶互相剥橘子，没有接话；刘仍弯着腰，询问倒茶。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「要不，卑职给您倒杯茶？」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "yamen-orange-default",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+              "offset": 780,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶坐下便拣起一只橘子",
+              "offset": 514,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+              "offset": 780,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：要不，卑职给您倒杯茶？",
+              "offset": 827,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "陆近景",
+          "action": "陆微笑回绝。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「呵呵。不渴。」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：呵呵。不渴。",
+              "offset": 844,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.5,
+          "camera": "刘近景",
+          "action": "刘又问扇风。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那……我给您扇扇风？」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：那……我给您扇扇风？",
+              "offset": 856,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.5,
+          "camera": "陆近景",
+          "action": "陆答。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「呵呵。不热。」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：呵呵。不热。",
+              "offset": 872,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3,
+          "camera": "刘手部近景",
+          "action": "刘手抖蒲扇险些脱手；陆慢悠悠开口。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「府衙的人，有点多啊……」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "lanruo-palm-fan-029-default",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-palm-fan-029-default",
+              "usage": "visual",
+              "label": "蒲扇",
+              "quote": "蒲扇险些脱手",
+              "offset": 892,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：府衙的人，有点多啊……",
+              "offset": 916,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1.5,
+          "camera": "刘近景",
+          "action": "刘声音发颤。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜声音发颤｜中等音量｜对白（1/1）｜普通话】：「国，国师大人。」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头（声音发颤）：国，国师大人。",
+              "offset": 933,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2.5,
+          "camera": "陆近景",
+          "action": "陆眨眼提醒。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是不是还有点事？」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（眨眼）：你是不是还有点事？",
+              "offset": 952,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 5,
+          "camera": "刘中景随倒退",
+          "action": "刘赶紧点头，倒退向门口。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「对对对，我想起来了，我还有点事！卑职先行告退！」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头（赶紧点头）：对对对，我想起来了，我还有点事！卑职先行告退！",
+              "offset": 971,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot10",
+          "duration": 2,
+          "camera": "门与陆中景",
+          "action": "刘出门后肩膀才松；门合上，陆抬手布禁制，转向桌旁。",
+          "dialogue": "无台词",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头站在旁边",
+              "offset": 526,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yamen-orange-default",
+        "lanruo-captain-liu-default",
+        "lanruo-palm-fan-029-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029"
+      ],
+      "sourceSceneIds": [
+        "29-02"
+      ],
+      "summary": "刘捕头弯腰作揖，陆学真站在堂中，方夏在桌旁。 刘倒退出门，陆看向合门并布禁制。",
+      "combat": false,
+      "scene": "29-02 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 23
+      },
+      "prompt": "←承上：@兰若县刘捕头弯腰作揖，@陆学真_中年文士站在堂中，方夏在桌旁。\n场景：29-02 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–1秒）\n景别／机位／运动：陆近景\n画面与动作：陆摆手。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「无妨。」\n\n镜头 02（1–4秒）\n景别／机位／运动：桌边中景\n画面与动作：@方闲_白袍造型与@夏叶_扎发造型互相剥@县衙待客橘子，没有接话；刘仍弯着腰，询问倒茶。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「要不，卑职给您倒杯茶？」\n\n镜头 03（4–6秒）\n景别／机位／运动：陆近景\n画面与动作：陆微笑回绝。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「呵呵。不渴。」\n\n镜头 04（6–8.5秒）\n景别／机位／运动：刘近景\n画面与动作：刘又问扇风。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那……我给您扇扇风？」\n\n镜头 05（8.5–10秒）\n景别／机位／运动：陆近景\n画面与动作：陆答。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「呵呵。不热。」\n\n镜头 06（10–13秒）\n景别／机位／运动：刘手部近景\n画面与动作：刘手抖蒲扇险些脱手；陆慢悠悠开口。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「府衙的人，有点多啊……」\n\n镜头 07（13–14.5秒）\n景别／机位／运动：刘近景\n画面与动作：刘声音发颤。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜声音发颤｜中等音量｜对白（1/1）｜普通话】：「国，国师大人。」\n\n镜头 08（14.5–17秒）\n景别／机位／运动：陆近景\n画面与动作：陆眨眼提醒。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是不是还有点事？」\n\n镜头 09（17–22秒）\n景别／机位／运动：刘中景随倒退\n画面与动作：刘赶紧点头，倒退向门口。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「对对对，我想起来了，我还有点事！卑职先行告退！」\n\n镜头 10（22–24秒）\n景别／机位／运动：门与陆中景\n画面与动作：刘出门后肩膀才松；门合上，陆抬手布禁制，转向桌旁。\n对白／音效：无台词\n\n→衔接：刘倒退出门，陆看向合门并布禁制。"
+    },
+    {
+      "id": "part5",
+      "title": "互剥橘子",
+      "opening": "刘已退场，陆转向桌旁方闲和夏叶。",
+      "ending": "陆吞下整只橘子，夏叶垂眼失落。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 9,
+          "camera": "陆中近景",
+          "action": "陆说听雪楼继承人平易近人。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「人走了，该谈正事了。你就是听雪楼的继承人吧？今日一见，果真是……平易近人啊！」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：人走了，该谈正事了。你就是听雪楼的继承人吧？今日一见，果真是……平易近人啊！",
+              "offset": 1053,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "递橘手部特写接双人中景",
+          "action": "方将剥好的橘子递给陆。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「国师大人，彼此彼此。」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lu-xuezhen-scholar-029",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+              "offset": 780,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+              "offset": 780,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（递去剥好的橘子）：国师大人，彼此彼此。",
+              "offset": 1097,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "陆近景转夏叶近景",
+          "action": "陆接橘、笑停一下，转问夏叶。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那这位一定是近日声名赫赫的夏叶吧？」",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029",
+            "xia-human-tied-hair",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶坐下便拣起一只橘子",
+              "offset": 514,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+              "offset": 780,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（转向夏叶）：那这位一定是近日声名赫赫的夏叶吧？",
+              "offset": 1149,
+              "sceneId": "29-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5,
+          "camera": "夏叶与陆视线对切",
+          "action": "夏歪头追着橘子；陆看看橘子又看她，赌气吞下整只，夏眼睛跟过去后垂眼失落。",
+          "dialogue": "无台词",
+          "sceneId": "29-02",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029",
+            "xia-human-tied-hair",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 449,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "中年文士宽袍软巾，缓步进来",
+              "offset": 628,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶坐下便拣起一只橘子",
+              "offset": 514,
+              "sceneId": "29-02"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+              "offset": 780,
+              "sceneId": "29-02"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029",
+        "fang-white",
+        "yamen-orange-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029"
+      ],
+      "sourceSceneIds": [
+        "29-02"
+      ],
+      "summary": "刘已退场，陆转向桌旁方闲和夏叶。 陆吞下整只橘子，夏叶垂眼失落。",
+      "combat": false,
+      "scene": "29-02 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 26
+      },
+      "prompt": "←承上：刘已退场，陆转向桌旁@方闲_白袍造型和@夏叶_扎发造型。\n场景：29-02 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–9秒）\n景别／机位／运动：陆中近景\n画面与动作：陆说听雪楼继承人平易近人。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「人走了，该谈正事了。你就是听雪楼的继承人吧？今日一见，果真是……平易近人啊！」\n\n镜头 02（9–12秒）\n景别／机位／运动：递橘手部特写接双人中景\n画面与动作：方将剥好的@县衙待客橘子递给陆。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「国师大人，彼此彼此。」\n\n镜头 03（12–17秒）\n景别／机位／运动：陆近景转夏叶近景\n画面与动作：陆接橘、笑停一下，转问@夏叶_扎发造型。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那这位一定是近日声名赫赫的夏叶吧？」\n\n镜头 04（17–22秒）\n景别／机位／运动：夏叶与陆视线对切\n画面与动作：夏歪头追着@县衙待客橘子；陆看看@县衙待客橘子又看她，赌气吞下整只，夏眼睛跟过去后垂眼失落。\n对白／音效：无台词\n\n→衔接：陆吞下整只@县衙待客橘子，@夏叶_扎发造型垂眼失落。"
+    },
+    {
+      "id": "part6",
+      "title": "伯伯与旧事",
+      "opening": "陆刚吞下橘子，转向方闲。",
+      "ending": "陆重咳打断旧事，方闲坐正放下橘皮。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8,
+          "camera": "陆中近景",
+          "action": "陆放缓语气，提与钟不慎情谊。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「当年游历江湖，我和你师父称兄道弟，情同手足，叫你一声贤侄不过分吧？」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真凑近，将银针夹起细看",
+              "offset": 1753,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（放缓语气）：当年游历江湖，我和你师父称兄道弟，情同手足，叫你一声贤侄不过分吧？",
+              "offset": 1327,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 9,
+          "camera": "方闲近景",
+          "action": "方叫陆伯伯，提及钟、陆和柳前辈。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「陆伯伯。钟……师傅和陆伯伯的交情我是知道的。当年师傅和陆伯伯，还有柳前辈……」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+              "offset": 1707,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：陆伯伯。钟……师傅和陆伯伯的交情我是知道的。当年师傅和陆伯伯，还有柳前辈……",
+              "offset": 1372,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "陆近景",
+          "action": "陆重咳打断。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜重咳打断｜中等音量｜对白（1/1）｜普通话】：「咳！当年的事，过去就过去了。」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真凑近，将银针夹起细看",
+              "offset": 1753,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（重咳打断）：咳！当年的事，过去就过去了。",
+              "offset": 1420,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "方闲手部近景",
+          "action": "方看他，坐正放下手中橘皮。",
+          "dialogue": "无台词",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+              "offset": 1707,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "把手里橘皮放下",
+              "offset": 1464,
+              "sceneId": "29-03"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029",
+        "fang-white",
+        "yamen-orange-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029"
+      ],
+      "sourceSceneIds": [
+        "29-03"
+      ],
+      "summary": "陆刚吞下橘子，转向方闲。 陆重咳打断旧事，方闲坐正放下橘皮。",
+      "combat": false,
+      "scene": "29-03 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "prompt": "←承上：陆刚吞下橘子，转向@方闲_白袍造型。\n场景：29-03 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：21秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–8秒）\n景别／机位／运动：陆中近景\n画面与动作：陆放缓语气，提与钟不慎情谊。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「当年游历江湖，我和你师父称兄道弟，情同手足，叫你一声贤侄不过分吧？」\n\n镜头 02（8–17秒）\n景别／机位／运动：方闲近景\n画面与动作：方叫陆伯伯，提及钟、陆和柳前辈。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「陆伯伯。钟……师傅和陆伯伯的交情我是知道的。当年师傅和陆伯伯，还有柳前辈……」\n\n镜头 03（17–20秒）\n景别／机位／运动：陆近景\n画面与动作：陆重咳打断。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜重咳打断｜中等音量｜对白（1/1）｜普通话】：「咳！当年的事，过去就过去了。」\n\n镜头 04（20–21秒）\n景别／机位／运动：方闲手部近景\n画面与动作：方看他，坐正放下手中橘皮。\n对白／音效：无台词\n\n→衔接：陆重咳打断旧事，@方闲_白袍造型坐正放下橘皮。"
+    },
+    {
+      "id": "part7",
+      "title": "赏钱与君子剑",
+      "opening": "方闲放下橘皮，陆坐在桌旁。",
+      "ending": "陆说没带君子剑，方闲脑袋后仰。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8,
+          "camera": "方闲近景",
+          "action": "方问失踪案及鬼国的赏钱。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「兰若县这么多年积累下的失踪案，加上冥府鬼国一事，这赏钱该怎么算？」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+              "offset": 1707,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：兰若县这么多年积累下的失踪案，加上冥府鬼国一事，这赏钱该怎么算？",
+              "offset": 1474,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "陆扔袋的中景",
+          "action": "陆扔储物袋，提醒要还。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「都在这呢。储物袋记得还我。」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029",
+            "lu-reward-storage-bag-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真凑近，将银针夹起细看",
+              "offset": 1753,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-reward-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "陆学真（扔来储物袋）：都在这呢",
+              "offset": 1516,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（扔来储物袋）：都在这呢。储物袋记得还我。",
+              "offset": 1516,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 16,
+          "camera": "方闲近中景",
+          "action": "方将袋往怀里收的手停住，重新掏出；笑着请见面礼并提君子剑。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「陆伯伯见到侄儿，不送点见面礼？听说陆伯伯年轻时善使一把君子剑，既无尖头，又无剑锋，偏偏锋锐无匹，寒气逼人，晚辈闻名已久，不如今日开开眼界？」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lu-reward-storage-bag-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+              "offset": 1707,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-reward-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "陆学真（扔来储物袋）：都在这呢",
+              "offset": 1516,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（笑得乖巧）：陆伯伯见到侄儿，不送点见面礼？听说陆伯伯年轻时善使一把君子剑，既无尖头，又无剑锋，偏偏锋锐无匹，寒气逼人，晚辈闻名已久，不如今日开开眼界？",
+              "offset": 1575,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "陆近景",
+          "action": "陆深吸气。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「没带。」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真凑近，将银针夹起细看",
+              "offset": 1753,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（深吸气）：没带。",
+              "offset": 1660,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "方闲近景",
+          "action": "方脑袋后仰。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我就看看……」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+              "offset": 1707,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（脑袋往后仰）：我就看看……",
+              "offset": 1674,
+              "sceneId": "29-03"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lu-xuezhen-scholar-029",
+        "lu-reward-storage-bag-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "29-03"
+      ],
+      "summary": "方闲放下橘皮，陆坐在桌旁。 陆说没带君子剑，方闲脑袋后仰。",
+      "combat": false,
+      "scene": "29-03 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 34
+      },
+      "prompt": "←承上：@方闲_白袍造型放下橘皮，陆坐在桌旁。\n场景：29-03 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：30秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–8秒）\n景别／机位／运动：方闲近景\n画面与动作：方问失踪案及鬼国的赏钱。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「兰若县这么多年积累下的失踪案，加上冥府鬼国一事，这赏钱该怎么算？」\n\n镜头 02（8–11秒）\n景别／机位／运动：陆扔袋的中景\n画面与动作：陆扔储物袋，提醒要还。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「都在这呢。储物袋记得还我。」\n\n镜头 03（11–27秒）\n景别／机位／运动：方闲近中景\n画面与动作：方将袋往怀里收的手停住，重新掏出；笑着请见面礼并提君子剑。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「陆伯伯见到侄儿，不送点见面礼？听说陆伯伯年轻时善使一把君子剑，既无尖头，又无剑锋，偏偏锋锐无匹，寒气逼人，晚辈闻名已久，不如今日开开眼界？」\n\n镜头 04（27–28秒）\n景别／机位／运动：陆近景\n画面与动作：陆深吸气。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「没带。」\n\n镜头 05（28–30秒）\n景别／机位／运动：方闲近景\n画面与动作：方脑袋后仰。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我就看看……」\n\n→衔接：陆说没带君子剑，@方闲_白袍造型脑袋后仰。"
+    },
+    {
+      "id": "part8",
+      "title": "银针换剑",
+      "opening": "方闲向后仰说只看看，陆坐在对面。",
+      "ending": "陆收银针，方闲接过黑木长剑并道谢。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "陆近景",
+          "action": "陆应声。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「呵呵。」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真凑近，将银针夹起细看",
+              "offset": 1753,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：呵呵。",
+              "offset": 1697,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "桌面特写",
+          "action": "方抖出一枚银针摆桌上。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那我用这个和你换。」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "trade-silver-needle-029-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+              "offset": 1707,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "trade-silver-needle-029-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+              "offset": 1707,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那我用这个和你换。",
+              "offset": 1733,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "手部特写",
+          "action": "@陆学真_中年文士 夹针细看并指腹擦过、收起，再从袖中取黑木般长剑。",
+          "dialogue": "无台词",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029",
+            "trade-silver-needle-029-default",
+            "junzi-sword-029-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真凑近，将银针夹起细看",
+              "offset": 1753,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "trade-silver-needle-029-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+              "offset": 1707,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "junzi-sword-029-default",
+              "usage": "visual",
+              "label": "黑木长剑",
+              "quote": "从袖中取出一把黑木般的长剑",
+              "offset": 1791,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "陆中景",
+          "action": "陆说差的算伯伯赠送，咬重“伯伯”。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「太少了。给，差的算伯伯送你的。」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029",
+            "junzi-sword-029-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真凑近，将银针夹起细看",
+              "offset": 1753,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "junzi-sword-029-default",
+              "usage": "visual",
+              "label": "黑木长剑",
+              "quote": "从袖中取出一把黑木般的长剑",
+              "offset": 1791,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：太少了。给，差的算伯伯送你的。",
+              "offset": 1807,
+              "sceneId": "29-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "方接剑近景",
+          "action": "方接住黑木长剑眉开眼笑。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢伯伯。」",
+          "sceneId": "29-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "junzi-sword-029-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1293,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+              "offset": 1707,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "junzi-sword-029-default",
+              "usage": "visual",
+              "label": "黑木长剑",
+              "quote": "从袖中取出一把黑木般的长剑",
+              "offset": 1791,
+              "sceneId": "29-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：多谢伯伯。",
+              "offset": 1866,
+              "sceneId": "29-03"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029",
+        "fang-white",
+        "trade-silver-needle-029-default",
+        "junzi-sword-029-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "lu-xuezhen-scholar-029"
+      ],
+      "sourceSceneIds": [
+        "29-03"
+      ],
+      "summary": "方闲向后仰说只看看，陆坐在对面。 陆收银针，方闲接过黑木长剑并道谢。",
+      "combat": false,
+      "scene": "29-03 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 38
+      },
+      "prompt": "←承上：@方闲_白袍造型向后仰说只看看，陆坐在对面。\n场景：29-03 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：13秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–1秒）\n景别／机位／运动：陆近景\n画面与动作：陆应声。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「呵呵。」\n\n镜头 02（1–3秒）\n景别／机位／运动：桌面特写\n画面与动作：方抖出一枚银针摆桌上。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那我用这个和你换。」\n\n镜头 03（3–7秒）\n景别／机位／运动：手部特写\n画面与动作：@陆学真_中年文士 夹针细看并指腹擦过、收起，再从袖中取黑木般@陆学真黑木长剑。\n对白／音效：无台词\n\n镜头 04（7–11秒）\n景别／机位／运动：陆中景\n画面与动作：陆说差的算伯伯赠送，咬重“伯伯”。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「太少了。给，差的算伯伯送你的。」\n\n镜头 05（11–13秒）\n景别／机位／运动：方接剑近景\n画面与动作：方接住黑木@陆学真黑木长剑眉开眼笑。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢伯伯。」\n\n→衔接：陆收银针，@方闲_白袍造型接过黑木@陆学真黑木长剑并道谢。"
+    },
+    {
+      "id": "part9",
+      "title": "鬼国来意",
+      "opening": "陆收敛笑容，方闲放妥新得长剑，夏叶坐旁停剥橘子。",
+      "ending": "陆请方闲讲对鬼国的看法。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 7,
+          "camera": "桌边三人中景",
+          "action": "@陆学真_中年文士 收笑谈正事；方放好新剑回身，夏停剥橘。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「聊聊正事。关于冥府鬼国，我想听听你这位亲历者的看法。」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lu-xuezhen-scholar-029",
+            "junzi-sword-029-default",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶停下剥橘子的手，坐在旁边听",
+              "offset": 1952,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "junzi-sword-029-default",
+              "usage": "visual",
+              "label": "黑木剑",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶把剥好的橘子放到他手边",
+              "offset": 2554,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：聊聊正事。关于冥府鬼国，我想听听你这位亲历者的看法。",
+              "offset": 1970,
+              "sceneId": "29-04"
+            }
+          ]
+        }
+      ],
+      "duration": 7,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lu-xuezhen-scholar-029",
+        "junzi-sword-029-default",
+        "yamen-orange-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lu-xuezhen-scholar-029",
+        "junzi-sword-029-default",
+        "yamen-orange-default"
+      ],
+      "sourceSceneIds": [
+        "29-04"
+      ],
+      "summary": "陆收敛笑容，方闲放妥新得长剑，夏叶坐旁停剥橘子。 陆请方闲讲对鬼国的看法。",
+      "combat": false,
+      "scene": "29-04 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 39
+      },
+      "prompt": "←承上：陆收敛笑容，@方闲_白袍造型放妥新得@陆学真黑木长剑，@夏叶_扎发造型坐旁停剥@县衙待客橘子。\n场景：29-04 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：7秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–7秒）\n景别／机位／运动：桌边三人中景\n画面与动作：@陆学真_中年文士 收笑谈正事；方放好新剑回身，夏停剥橘。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「聊聊正事。关于冥府鬼国，我想听听你这位亲历者的看法。」\n\n→衔接：陆请@方闲_白袍造型讲对鬼国的看法。"
+    },
+    {
+      "id": "part10",
+      "title": "鬼国之变",
+      "opening": "陆请方闲谈冥府鬼国，夏叶坐在旁边。",
+      "ending": "方闲讲完鬼国现状，陆审视两人并问信心。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 24,
+          "camera": "方闲中近景，陆与夏反应交替",
+          "action": "方讲自己对鬼国行动的判断，不切成未经证实的历史实景。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「坏规矩了。几百年前，十殿阎君请宫廷画师进入鬼国，又放他出来，那时候他们的想法应该是一致的。可现在，阴阳两世略微打通后，有人对阳间起想法了。黑山老妖只是个探路的。朝廷和江湖修士没发现他们，表现得太软弱了。」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶停下剥橘子的手，坐在旁边听",
+              "offset": 1952,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：坏规矩了。几百年前，十殿阎君请宫廷画师进入鬼国，又放他出来，那时候他们的想法应该是一致的。可现在，阴阳两世略微打通后，有人对阳间起想法了。黑山老妖只是个探路的。朝廷和江湖修士没发现他们，表现得太软弱了。",
+              "offset": 2002,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "陆近景",
+          "action": "陆审视夏的洞虚灵力，却看不透方的气息。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你很有信心？」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶停下剥橘子的手，坐在旁边听",
+              "offset": 1952,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：你很有信心？",
+              "offset": 2168,
+              "sceneId": "29-04"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lu-xuezhen-scholar-029"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lu-xuezhen-scholar-029"
+      ],
+      "sourceSceneIds": [
+        "29-04"
+      ],
+      "summary": "陆请方闲谈冥府鬼国，夏叶坐在旁边。 方闲讲完鬼国现状，陆审视两人并问信心。",
+      "combat": false,
+      "scene": "29-04 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 41
+      },
+      "prompt": "←承上：陆请@方闲_白袍造型谈冥府鬼国，@夏叶_扎发造型坐在旁边。\n场景：29-04 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：26秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–24秒）\n景别／机位／运动：方闲中近景，陆与夏反应交替\n画面与动作：方讲自己对鬼国行动的判断，不切成未经证实的历史实景。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「坏规矩了。几百年前，十殿阎君请宫廷画师进入鬼国，又放他出来，那时候他们的想法应该是一致的。可现在，阴阳两世略微打通后，有人对阳间起想法了。黑山老妖只是个探路的。朝廷和江湖修士没发现他们，表现得太软弱了。」\n\n镜头 02（24–26秒）\n景别／机位／运动：陆近景\n画面与动作：陆审视夏的洞虚灵力，却看不透方的气息。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你很有信心？」\n\n→衔接：@方闲_白袍造型讲完鬼国现状，陆审视两人并问信心。"
+    },
+    {
+      "id": "part11",
+      "title": "召剑与境界",
+      "opening": "陆在桌边审视方闲。",
+      "ending": "方闲为陆添茶，陆凝望茶水叹气。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "方闲近景",
+          "action": "方笑答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「有信心。」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（笑）：有信心。",
+              "offset": 2180,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "袖口到桌面特写",
+          "action": "堂前燕从袖中飞落桌上，灵力仅闪一瞬，陆目光改变。",
+          "dialogue": "无台词",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lu-xuezhen-scholar-029",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕从袖中飞出，落在桌上",
+              "offset": 2198,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "陆近景，眼睛落在方闲身上",
+          "action": "陆称赞剑并问境界。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好剑。侄儿，你老实告诉伯伯，你是什么境界？」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029",
+            "fang-white",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕从袖中飞出，落在桌上",
+              "offset": 2198,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：好剑。侄儿，你老实告诉伯伯，你是什么境界？",
+              "offset": 2258,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.5,
+          "camera": "方闲近景",
+          "action": "方闲话未说完。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「不知道。可能比伯伯你稍微……」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：不知道。可能比伯伯你稍微……",
+              "offset": 2285,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "陆近景抬手",
+          "action": "陆阻止他说完。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「停停停。留点面子。」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真（抬手）：停停停。留点面子。",
+              "offset": 2309,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4,
+          "camera": "茶杯近景",
+          "action": "方把未说完的话咽回去，为陆的 @茶杯 添茶；陆凝望片刻叹气。",
+          "dialogue": "无台词\n音效：陆学真叹气",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lu-xuezhen-scholar-029",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [
+            "陆叹气",
+            "陆学真叹气"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陆学真拿起茶杯",
+              "offset": 2481,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真叹气",
+              "quote": "陆学真看着桌上的茶水，良久才叹出一口气。",
+              "offset": 2351,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 5.5,
+          "camera": "陆近景",
+          "action": "陆说世上没有真仙。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「果然世上没有真仙啊……否则你早该白日飞升了。」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：果然世上没有真仙啊……否则你早该白日飞升了。",
+              "offset": 2373,
+              "sceneId": "29-04"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lu-xuezhen-scholar-029",
+        "fang-fractured-sword-default",
+        "tea-cup-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "29-04"
+      ],
+      "summary": "陆在桌边审视方闲。 方闲为陆添茶，陆凝望茶水叹气。",
+      "combat": false,
+      "scene": "29-04 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 46
+      },
+      "prompt": "←承上：陆在桌边审视@方闲_白袍造型。\n场景：29-04 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：23秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–1秒）\n景别／机位／运动：方闲近景\n画面与动作：方笑答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「有信心。」\n\n镜头 02（1–3秒）\n景别／机位／运动：袖口到桌面特写\n画面与动作：堂前燕从袖中飞落桌上，灵力仅闪一瞬，陆目光改变。\n对白／音效：无台词\n\n镜头 03（3–8秒）\n景别／机位／运动：陆近景，眼睛落在方闲身上\n画面与动作：陆称赞剑并问境界。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好剑。侄儿，你老实告诉伯伯，你是什么境界？」\n\n镜头 04（8–11.5秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型话未说完。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「不知道。可能比伯伯你稍微……」\n\n镜头 05（11.5–13.5秒）\n景别／机位／运动：陆近景抬手\n画面与动作：陆阻止他说完。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「停停停。留点面子。」\n\n镜头 06（13.5–17.5秒）\n景别／机位／运动：茶杯近景\n画面与动作：方把未说完的话咽回去，为陆的 @茶杯 添茶；陆凝望片刻叹气。\n对白／音效：无台词\n音效：@陆学真_中年文士叹气\n音效：陆叹气\n\n镜头 07（17.5–23秒）\n景别／机位／运动：陆近景\n画面与动作：陆说世上没有真仙。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「果然世上没有真仙啊……否则你早该白日飞升了。」\n\n→衔接：@方闲_白袍造型为陆添茶，陆凝望茶水叹气。"
+    },
+    {
+      "id": "part12",
+      "title": "无人应答",
+      "opening": "陆刚说完世上没有真仙，方夏在桌旁。",
+      "ending": "方收起堂前燕，夏把剥好橘子放方手边，陆端茶没有再取橘子。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "方闲近景",
+          "action": "方回应。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我也是这么想的。」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我也是这么想的。",
+              "offset": 2401,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "陆近景",
+          "action": "陆询问十殿阎君与方的强弱。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「不知传说中的十殿阎君，相较于你，孰强孰弱。」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：不知传说中的十殿阎君，相较于你，孰强孰弱。",
+              "offset": 2419,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "方闲近景",
+          "action": "方抿茶，说自己叩门无人应答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「谁强我不知道，但我敲门的时候，无人应答。」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陆学真拿起茶杯",
+              "offset": 2481,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（抿茶）：谁强我不知道，但我敲门的时候，无人应答。",
+              "offset": 2446,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 8,
+          "camera": "陆近景",
+          "action": "陆拿茶杯，眉头舒开，表示会通知仙门。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好好好。冥府鬼国，不过尔尔。接下来我会悄悄通知各大仙门，留意鬼国踪迹。」",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lu-xuezhen-scholar-029",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陆学真拿起茶杯",
+              "offset": 2481,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：好好好。冥府鬼国，不过尔尔。接下来我会悄悄通知各大仙门，留意鬼国踪迹。",
+              "offset": 2499,
+              "sceneId": "29-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "桌边三人中景",
+          "action": "方收堂前燕，夏把剥好的橘子放他手边；陆端茶看二人，没有再拿橘。",
+          "dialogue": "无台词",
+          "sceneId": "29-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lu-xuezhen-scholar-029",
+            "fang-fractured-sword-default",
+            "yamen-orange-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1889,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型也将新得的剑放妥",
+              "offset": 1932,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶停下剥橘子的手，坐在旁边听",
+              "offset": 1952,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真收敛笑容",
+              "offset": 1924,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕从袖中飞出，落在桌上",
+              "offset": 2198,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶把剥好的橘子放到他手边",
+              "offset": 2554,
+              "sceneId": "29-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陆学真拿起茶杯",
+              "offset": 2481,
+              "sceneId": "29-04"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lu-xuezhen-scholar-029",
+        "tea-cup-default",
+        "xia-human-tied-hair",
+        "fang-fractured-sword-default",
+        "yamen-orange-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "29-04"
+      ],
+      "summary": "陆刚说完世上没有真仙，方夏在桌旁。 方收起堂前燕，夏把剥好橘子放方手边，陆端茶没有再取橘子。",
+      "combat": false,
+      "scene": "29-04 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 50
+      },
+      "prompt": "←承上：陆刚说完世上没有真仙，方夏在桌旁。\n场景：29-04 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：23秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：方闲近景\n画面与动作：方回应。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我也是这么想的。」\n\n镜头 02（2–7秒）\n景别／机位／运动：陆近景\n画面与动作：陆询问十殿阎君与方的强弱。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「不知传说中的十殿阎君，相较于你，孰强孰弱。」\n\n镜头 03（7–12秒）\n景别／机位／运动：方闲近景\n画面与动作：方抿茶，说自己叩门无人应答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「谁强我不知道，但我敲门的时候，无人应答。」\n\n镜头 04（12–20秒）\n景别／机位／运动：陆近景\n画面与动作：陆拿@茶杯，眉头舒开，表示会通知仙门。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好好好。冥府鬼国，不过尔尔。接下来我会悄悄通知各大仙门，留意鬼国踪迹。」\n\n镜头 05（20–23秒）\n景别／机位／运动：桌边三人中景\n画面与动作：方收堂前燕，夏把剥好的@县衙待客橘子放他手边；陆端茶看二人，没有再拿橘。\n对白／音效：无台词\n\n→衔接：方收起堂前燕，夏把剥好@县衙待客橘子放方手边，陆端茶没有再取@县衙待客橘子。"
+    }
+  ]
+}

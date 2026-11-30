@@ -1,0 +1,4622 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e043",
+  "scriptDigest": "7fd419c3683914ebac05ed3f1ec12b67ab2cd9db5bfcdd46353f82d1319212b3",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "cao-jing-default",
+      "digest": "9d2b948ef5f62eb40d89152909b64b356df6947b666979401bf1abb39c8b87d2"
+    },
+    {
+      "assetId": "chaoge-compensation-coins-default",
+      "digest": "0ba31c3d4002f9a4a646ce2958bc7b7643c47ae9e33fd410ca2deb2fdb56ddb3"
+    },
+    {
+      "assetId": "chaoge-crown-prince-bedroom-day",
+      "digest": "3864120ee81c80272fec8ff60da9a9d64e31cfff4143b2e71259f2c5fc86151c"
+    },
+    {
+      "assetId": "chaoge-crown-prince-departure-day",
+      "digest": "317a1c5284e5b974e333747a7596ccff3408a5c8385947c408c3fad33778ee6d"
+    },
+    {
+      "assetId": "chaoge-crown-princess-default",
+      "digest": "23223ea7acd4a4b38816b7f3fa5172d3ed9953af1d71d685a735de7d9c23ba61"
+    },
+    {
+      "assetId": "chaoge-crown-princess-tomb-day",
+      "digest": "842db2a99b36b3283ebfceb9aaa53741fd54a1aa1ca163d9fd15429820f9204f"
+    },
+    {
+      "assetId": "chaoge-patrol-default",
+      "digest": "ce742aa7d46f6587e33bf0683742cf7648b83f913bd6bfef6b3ad60a2b0351bb"
+    },
+    {
+      "assetId": "chaoge-plum-broken-bowl-default",
+      "digest": "fd2499d93aebfadf9300f15a9b67cbd5c4c8d136c66285ee2693d31c1f3a3379"
+    },
+    {
+      "assetId": "chaoge-plum-crowd-default",
+      "digest": "3b5fa8fb513ac8829256bedb554e046eb30cbf3c8150d332cadbf05f713f23cc"
+    },
+    {
+      "assetId": "chaoge-plum-soup-bowls-default",
+      "digest": "0b051f171ea64ff016e2467f4225106b7d3afafb5cb3bda62c607dcc3b6ca6dc"
+    },
+    {
+      "assetId": "chaoge-plum-stall-day",
+      "digest": "19f0d02a1df9e7a7686db63e467f3c27fb7586c9f619b9ae0317423379d7b038"
+    },
+    {
+      "assetId": "chaoge-plum-vendor-default",
+      "digest": "0207519d281a6742f17eba13e429bfc6845c60ec8adaa39c9362932abaaaaff2"
+    },
+    {
+      "assetId": "chaoge-street-people-default",
+      "digest": "7307be210f26a91a7c4a9e944f4d9c39b6e93e420cd33f8ad59369f466e7458e"
+    },
+    {
+      "assetId": "chaoge-taiqing-downstairs",
+      "digest": "7fc72b26658a573560ad61b2bef441135493ffb22145a4119fba4984b5cde81d"
+    },
+    {
+      "assetId": "chaoge-teahouse-street-day",
+      "digest": "794fe5f7aa91761dcdd89989d89ce8da31ece0cb94e32b9aa77bb7251c334a7d"
+    },
+    {
+      "assetId": "crown-prince-untouched-food-default",
+      "digest": "392588cc75f4e44f2d3a689f56f658daa31050fb149aa90e96b726f87dd425e5"
+    },
+    {
+      "assetId": "du-e-crown-prince-past",
+      "digest": "05d68c1fc33915530ea47411d7b839129f4c73bf379901d76d2da4c6a210e964"
+    },
+    {
+      "assetId": "du-e-king-chaoge-043",
+      "digest": "57e8fc57975771a100689325dfbf9d93e96fe8ba9f791400319301eff54e6933"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "hongguang-bodhisattva-default",
+      "digest": "0be16b0124b010b4f8008e02c863f2312ab32af3be077bb640306192da411162"
+    },
+    {
+      "assetId": "ji-zhanmei-025",
+      "digest": "663ac95f235a4ac985d12d1c7384d7090c94f6d8a947cb5f95deab78e97049fc"
+    },
+    {
+      "assetId": "jiang-li-paper-body",
+      "digest": "af852041a4ca4993c74739196eb2031e57fceb2b3c7f419c5203610e655f6f44"
+    },
+    {
+      "assetId": "linan-osmanthus-cake-default",
+      "digest": "d1c5318d23f0850d172fcbf8f594d4b93f067b0de94446796008b4bce658478c"
+    },
+    {
+      "assetId": "liu-xiangling-default",
+      "digest": "c9455eb898736d8ce732010cca764072ece14785e973a1f22befb95d5733531b"
+    },
+    {
+      "assetId": "liu-xiangling-paired-swords-default",
+      "digest": "a0d01ad08c0cce3765e94d7709c3dbe05585a1ef95de16472f42567292df81a7"
+    },
+    {
+      "assetId": "luo-xiaoxiao-default",
+      "digest": "e6fa23e1ec67f70950296290145e726a00085c39fafa4c5efe70f8106e812c2f"
+    },
+    {
+      "assetId": "ming-zhengqing-white-031",
+      "digest": "91a15dff3ac23bec0555b4d9875607156ada18cfcd51f0f1b0a21ea35855bc16"
+    },
+    {
+      "assetId": "taiqing-tea-box-default",
+      "digest": "3bcb98d8097bbd28fd5eeae130b7d7a4488353b6722a3464a208a2af15075d91"
+    },
+    {
+      "assetId": "taiqing-teacups-default",
+      "digest": "1785327d88849edd1739df70a1794737ee020edbc9be5b7d96479f6506678917"
+    },
+    {
+      "assetId": "wuzhi-right-guardian-chaoge-disguise",
+      "digest": "2d2764ce0c213d605d0000bfe3b40cb2433529f655eb12ec45a66b6832ad00ef"
+    },
+    {
+      "assetId": "xia-competition-alias-xiaqian",
+      "digest": "0781047c9773ebf1ec4072cbe0f5af030139e5dcdd26c44c54d665717df4fa46"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "yan-wen-default",
+      "digest": "9ba311c358bd495667d5d4d1467c63e5056847ca08c11ab682132a32e85b9758"
+    },
+    {
+      "assetId": "zhan-qingqiu-default",
+      "digest": "5ff30ec9915fe44f19ae26ef0975c1424fabbcbbb056ef20d723a49d98c8b847"
+    }
+  ],
+  "production": {
+    "coreRhythm": "逐句自然保留原话；茶室群戏先固定空间再反打，回忆跨越多年不压缩关键因果。",
+    "visualSpecs": "古风修仙三维动画，朝歌汤摊、日间茶室与太子府往事。",
+    "shotRhythm": "汤摊远近站位、茶室分桌反应、门口接人及往事蒙太奇。",
+    "dialogueRules": "晏温封听觉后听不见方闲；明正卿续说、曹敬支吾无原词不编；柳湘灵及度厄王OS嘴不动。",
+    "interfaceRules": "可见/发声资产和证据逐镜分开绑定，人物不提前入画。",
+    "costumeRules": "度厄王当今街头与昔日太子是同一人的不同时期，太子妃始终未复活。",
+    "sceneAndCamera": "姬与曹一桌，方闲等另一侧；展楼上取茶后下楼；太子府、墓地与街景依时间切换。",
+    "soundAndEditing": "碎碗赔偿、双剑轻响、茶具、街声及回忆声音随实际场景出现。",
+    "continuityReview": "晏温先封听觉、待明闭嘴再解；先姬拉柳入座倒茶，后展交茶盒、姬牵人离去；菩萨保尸、太子失位、妻入土的顺序明确。",
+    "characters": [
+      {
+        "name": "姬展眉_回城",
+        "appearance": "架空古风修仙三维动画，姬展眉本人，成年女性，古风服饰，衣服颜色形制可编辑；枪和坐骑由具体镜头另行配置。",
+        "voice": "青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。"
+      },
+      {
+        "name": "洛晓晓",
+        "appearance": "架空古风修仙三维动画，少女，玄色衣装，高马尾，身姿利落，面容清秀，细节可编辑。",
+        "voice": "少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。"
+      },
+      {
+        "name": "曹敬",
+        "appearance": "架空古风修仙三维动画，青年男性，一身公子打扮，束发，神情灵动；服色与具体外貌可编辑。",
+        "voice": "青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "晏温",
+        "appearance": "架空古风修仙三维动画，青年成年道人，衣饰与面貌可编辑；无味道人是同一人别名；未明细节可编辑。",
+        "voice": "成年男声，中音柔和，言语平实，中等音量，中速，普通话；音色口音待试音。"
+      },
+      {
+        "name": "展清秋",
+        "appearance": "架空古风修仙三维动画，男性，黑衣金边、赤龙纹、蓝眼睛，年龄和其他细节可编辑。",
+        "voice": "成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。"
+      },
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "明正卿_白衣",
+        "appearance": "古风修仙三维动画，明正卿本人，白衣少年，面貌连续，衣饰细节可编辑。",
+        "voice": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      },
+      {
+        "name": "柳湘灵",
+        "appearance": "架空古风修仙三维动画，成年女性，莲红色齐腰襦裙掩到鞋面，神态端雅，面容与发型可编辑。",
+        "voice": "青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。"
+      },
+      {
+        "name": "夏叶_化名夏芊",
+        "appearance": "架空古风修仙三维动画，夏叶本人，沿用已选人形外貌与服饰，夏芊是临时化名，不另生一人。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "度厄王_朝歌街头",
+        "appearance": "古风修仙三维动画，度厄王本人，苍白青年，街头衣饰，不显露魔气；同主体保留识别特征，衣饰颜色与白发状态未明可编辑。",
+        "voice": "青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "先喝碗酸梅汤",
+      "duration": 20,
+      "summary": "酸梅摊前有围观百姓，碎瓷落在晏温脚下，曹敬靠洛晓晓，姬展眉站十丈外。 姬带曹洛离去，晏温赔碗后跟上；阁楼窗扇接连关闭，摊主确认人走远才长舒气。",
+      "assetIds": [
+        "chaoge-plum-stall-day",
+        "yan-wen-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "ji-zhanmei-025",
+        "chaoge-plum-broken-bowl-default",
+        "chaoge-plum-crowd-default",
+        "chaoge-plum-soup-bowls-default",
+        "chaoge-compensation-coins-default",
+        "chaoge-plum-vendor-default"
+      ],
+      "sourceSceneIds": [
+        "43-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "茶室来客",
+      "duration": 15,
+      "summary": "太清茶室楼下，姬展眉一行刚进门。 展清秋上楼取茶，方闲拉夏叶站起并示意姜离。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "zhan-qingqiu-default",
+        "fang-white",
+        "ji-zhanmei-025",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "yan-wen-default",
+        "xia-human-tied-hair",
+        "jiang-li-paper-body"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "悄悄封听觉",
+      "duration": 16,
+      "summary": "取茶的人上楼后，晏温在后头找座位。 方闲介绍自己，晏温逐句点头，明正卿继续说但无原文。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "yan-wen-default",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "taiqing-teacups-default"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "休书",
+      "duration": 20,
+      "summary": "另一桌姬展眉坐下看曹敬，洛晓晓坐在旁边。 曹敬听说要在休书上签字，脸色发白。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "签与不签",
+      "duration": 30,
+      "summary": "姬展眉面对脸色发白的曹敬。 展清秋下楼拼桌请大家一起聊，方闲率先答应。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "fang-white",
+        "zhan-qingqiu-default",
+        "xia-human-tied-hair",
+        "jiang-li-paper-body",
+        "ming-zhengqing-white-031",
+        "yan-wen-default"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "柳湘灵来了",
+      "duration": 19,
+      "summary": "茶室拼桌后，众人坐在一起。 柳湘灵在门边认出众人，晏温见明闭嘴才解封听觉。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "yan-wen-default"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "拉她坐下",
+      "duration": 15,
+      "summary": "柳湘灵站门边，房中谈话暂歇。 柳湘灵没有揭穿夏叶身份，望杯中雾气。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "taiqing-teacups-default",
+        "xia-competition-alias-xiaqian",
+        "fang-white",
+        "linan-osmanthus-cake-default"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "没有揭穿",
+      "duration": 15,
+      "summary": "柳湘灵望杯中雾气，没有揭穿身份。 姬展眉提醒曹敬考虑休书。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "liu-xiangling-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "taiqing-teacups-default",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "拿好茶盒",
+      "duration": 30,
+      "summary": "姬展眉刚说完休书的事，众人注意转向对面。 柳拿茶盒被姬牵出门，方闲不再继续看热闹。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "liu-xiangling-default",
+        "taiqing-teacups-default",
+        "liu-xiangling-paired-swords-default",
+        "zhan-qingqiu-default",
+        "taiqing-tea-box-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "朝歌街头与往事",
+      "duration": 26,
+      "summary": "日间朝歌街头，白衣女子与苍白青年并肩而行。 回忆中太子失位离朝，太子妃最终入土。",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "chaoge-patrol-default",
+        "du-e-king-chaoge-043",
+        "wuzhi-right-guardian-chaoge-disguise",
+        "chaoge-street-people-default",
+        "chaoge-crown-prince-bedroom-day",
+        "du-e-crown-prince-past",
+        "chaoge-crown-princess-default",
+        "crown-prince-untouched-food-default",
+        "hongguang-bodhisattva-default",
+        "chaoge-crown-prince-departure-day",
+        "chaoge-crown-princess-tomb-day"
+      ],
+      "sourceSceneIds": [
+        "43-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "亲手拿回来",
+      "duration": 17,
+      "summary": "回到朝歌街头，度厄王与右护法_朝歌易容仍在。 二人继续前行，身影隐入往来百姓。",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "du-e-king-chaoge-043",
+        "wuzhi-right-guardian-chaoge-disguise",
+        "chaoge-street-people-default"
+      ],
+      "sourceSceneIds": [
+        "43-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "先喝碗酸梅汤",
+      "opening": "酸梅摊前有围观百姓，碎瓷落在晏温脚下，曹敬靠洛晓晓，姬展眉站十丈外。",
+      "ending": "姬带曹洛离去，晏温赔碗后跟上；阁楼窗扇接连关闭，摊主确认人走远才长舒气。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "宽景交代十丈距离，切晏温脚下碎瓷。",
+          "action": "晏温看碎瓷低头叹气；曹敬仍缩在洛晓晓旁，十丈外姬展眉负手。 酸梅摊旁有围观百姓。",
+          "dialogue": "无台词\n音效：轻叹、街声",
+          "sceneId": "43-01",
+          "visualAssetIds": [
+            "chaoge-plum-stall-day",
+            "yan-wen-default",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "ji-zhanmei-025",
+            "chaoge-plum-broken-bowl-default",
+            "chaoge-plum-crowd-default"
+          ],
+          "speakerAssetIds": [
+            "yan-wen-default"
+          ],
+          "soundNotes": [
+            "轻叹、街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-plum-stall-day",
+              "usage": "visual",
+              "label": "酸梅汤摊",
+              "quote": "场景：朝歌酸梅汤摊，日，外",
+              "offset": 22,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "碎瓷片散在晏温脚下",
+              "offset": 64,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬仍缩在洛晓晓旁边",
+              "offset": 85,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓干脆拽住衣领",
+              "offset": 227,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "十丈外的姬展眉负手而立",
+              "offset": 96,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-plum-broken-bowl-default",
+              "usage": "visual",
+              "label": "碎瓷片",
+              "quote": "碎瓷片散在晏温脚下",
+              "offset": 64,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "speaker",
+              "label": "晏温",
+              "quote": "他看了一眼，低头叹气",
+              "offset": 74,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-plum-crowd-default",
+              "usage": "visual",
+              "label": "酸梅摊围观百姓",
+              "quote": "这里人多",
+              "offset": 202,
+              "sceneId": "43-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.9,
+          "camera": "姬展眉中近景，摊位远在她视线方向。",
+          "action": "姬展眉自报姓名。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我是……姬展眉。」\n音效：街声",
+          "sceneId": "43-01",
+          "visualAssetIds": [
+            "chaoge-plum-stall-day",
+            "ji-zhanmei-025",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "yan-wen-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-plum-stall-day",
+              "usage": "visual",
+              "label": "酸梅汤摊",
+              "quote": "场景：朝歌酸梅汤摊，日，外",
+              "offset": 22,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "十丈外的姬展眉负手而立",
+              "offset": 96,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬仍缩在洛晓晓旁边",
+              "offset": 85,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓干脆拽住衣领",
+              "offset": 227,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "碎瓷片散在晏温脚下",
+              "offset": 64,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉：我是……姬展眉。",
+              "offset": 110,
+              "sceneId": "43-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "洛晓晓转身后反打曹敬嘴唇。",
+          "action": "洛晓晓完全转身；曹敬嘴唇动了动，想说的话一个字没说出。",
+          "dialogue": "无台词\n音效：街声",
+          "sceneId": "43-01",
+          "visualAssetIds": [
+            "chaoge-plum-stall-day",
+            "luo-xiaoxiao-default",
+            "cao-jing-default",
+            "ji-zhanmei-025"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-plum-stall-day",
+              "usage": "visual",
+              "label": "酸梅汤摊",
+              "quote": "场景：朝歌酸梅汤摊，日，外",
+              "offset": 22,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓干脆拽住衣领",
+              "offset": 227,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬仍缩在洛晓晓旁边",
+              "offset": 85,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "十丈外的姬展眉负手而立",
+              "offset": 96,
+              "sceneId": "43-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.8,
+          "camera": "摊前中景，远处姬展眉仍在。",
+          "action": "晏温低头举手，提议先喝汤。",
+          "dialogue": "晏温【成年男声，中音柔和，言语平实，中等音量，中速，普通话；音色口音待试音。｜低头举手｜中等音量｜对白（1/1）｜普通话】：「要不，先喝碗酸梅汤吧？」\n音效：街声",
+          "sceneId": "43-01",
+          "visualAssetIds": [
+            "chaoge-plum-stall-day",
+            "yan-wen-default",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "ji-zhanmei-025",
+            "chaoge-plum-broken-bowl-default"
+          ],
+          "speakerAssetIds": [
+            "yan-wen-default"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-plum-stall-day",
+              "usage": "visual",
+              "label": "酸梅汤摊",
+              "quote": "场景：朝歌酸梅汤摊，日，外",
+              "offset": 22,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "碎瓷片散在晏温脚下",
+              "offset": 64,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬仍缩在洛晓晓旁边",
+              "offset": 85,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓干脆拽住衣领",
+              "offset": 227,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "十丈外的姬展眉负手而立",
+              "offset": 96,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-plum-broken-bowl-default",
+              "usage": "visual",
+              "label": "碎瓷片",
+              "quote": "碎瓷片散在晏温脚下",
+              "offset": 64,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "speaker",
+              "label": "晏温",
+              "quote": "晏温（低头举手）：要不，先喝碗酸梅汤吧？",
+              "offset": 170,
+              "sceneId": "43-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.8,
+          "camera": "姬展眉近中景。",
+          "action": "姬展眉扫过摊子，提议去太清茶楼。 酸梅摊旁有围观百姓。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜扫过摊子｜中等音量｜对白（1/1）｜普通话】：「这里人多，去太清茶楼。」\n音效：街声",
+          "sceneId": "43-01",
+          "visualAssetIds": [
+            "chaoge-plum-stall-day",
+            "ji-zhanmei-025",
+            "yan-wen-default",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "chaoge-plum-crowd-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-plum-stall-day",
+              "usage": "visual",
+              "label": "酸梅汤摊",
+              "quote": "场景：朝歌酸梅汤摊，日，外",
+              "offset": 22,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "十丈外的姬展眉负手而立",
+              "offset": 96,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "碎瓷片散在晏温脚下",
+              "offset": 64,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬仍缩在洛晓晓旁边",
+              "offset": 85,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓干脆拽住衣领",
+              "offset": 227,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉（扫过摊子）：这里人多，去太清茶楼。",
+              "offset": 192,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-plum-crowd-default",
+              "usage": "visual",
+              "label": "酸梅摊围观百姓",
+              "quote": "这里人多",
+              "offset": 202,
+              "sceneId": "43-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 7,
+          "camera": "先跟三人转身，再切晏温碗与赔钱，跟他离开。",
+          "action": "姬展眉转身离开；曹敬先愣住，洛晓晓拽衣领带他跟上。晏温随后看碗与远去三人，放下赔碗钱才跟去。 酸梅摊旁有围观百姓。",
+          "dialogue": "无台词\n音效：脚步、铜钱",
+          "sceneId": "43-01",
+          "visualAssetIds": [
+            "chaoge-plum-stall-day",
+            "ji-zhanmei-025",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "yan-wen-default",
+            "chaoge-plum-soup-bowls-default",
+            "chaoge-compensation-coins-default",
+            "chaoge-plum-vendor-default",
+            "chaoge-plum-crowd-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、铜钱"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-plum-stall-day",
+              "usage": "visual",
+              "label": "酸梅汤摊",
+              "quote": "场景：朝歌酸梅汤摊，日，外",
+              "offset": 22,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "十丈外的姬展眉负手而立",
+              "offset": 96,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬仍缩在洛晓晓旁边",
+              "offset": 85,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓干脆拽住衣领",
+              "offset": 227,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "碎瓷片散在晏温脚下",
+              "offset": 64,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-plum-soup-bowls-default",
+              "usage": "visual",
+              "label": "汤碗",
+              "quote": "晏温看看手中汤碗",
+              "offset": 242,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-compensation-coins-default",
+              "usage": "visual",
+              "label": "赔碗的钱",
+              "quote": "留下几枚赔碗的钱",
+              "offset": 259,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-plum-vendor-default",
+              "usage": "visual",
+              "label": "摊主",
+              "quote": "摊主望见一行人走远",
+              "offset": 302,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-plum-crowd-default",
+              "usage": "visual",
+              "label": "酸梅摊围观百姓",
+              "quote": "这里人多",
+              "offset": 202,
+              "sceneId": "43-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3.0,
+          "camera": "摊主中景带上方阁楼，窗关后看他的放松。",
+          "action": "沿街阁楼窗户接连关上；摊主见人走远，扶桌长舒一口气。",
+          "dialogue": "无台词\n音效：窗扇、舒气",
+          "sceneId": "43-01",
+          "visualAssetIds": [
+            "chaoge-plum-stall-day",
+            "chaoge-plum-vendor-default"
+          ],
+          "speakerAssetIds": [
+            "chaoge-plum-vendor-default"
+          ],
+          "soundNotes": [
+            "窗扇、舒气"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-plum-stall-day",
+              "usage": "visual",
+              "label": "酸梅汤摊",
+              "quote": "场景：朝歌酸梅汤摊，日，外",
+              "offset": 22,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-plum-vendor-default",
+              "usage": "visual",
+              "label": "摊主",
+              "quote": "摊主望见一行人走远",
+              "offset": 302,
+              "sceneId": "43-01"
+            },
+            {
+              "assetId": "chaoge-plum-vendor-default",
+              "usage": "speaker",
+              "label": "朝歌酸梅汤摊主",
+              "quote": "才扶住桌子，长长舒一口气",
+              "offset": 312,
+              "sceneId": "43-01"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part1",
+      "assetIds": [
+        "chaoge-plum-stall-day",
+        "yan-wen-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "ji-zhanmei-025",
+        "chaoge-plum-broken-bowl-default",
+        "chaoge-plum-crowd-default",
+        "chaoge-plum-soup-bowls-default",
+        "chaoge-compensation-coins-default",
+        "chaoge-plum-vendor-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-plum-stall-day",
+        "yan-wen-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "ji-zhanmei-025",
+        "chaoge-plum-broken-bowl-default",
+        "chaoge-plum-crowd-default"
+      ],
+      "sourceSceneIds": [
+        "43-01"
+      ],
+      "summary": "酸梅摊前有围观百姓，碎瓷落在晏温脚下，曹敬靠洛晓晓，姬展眉站十丈外。 姬带曹洛离去，晏温赔碗后跟上；阁楼窗扇接连关闭，摊主确认人走远才长舒气。",
+      "combat": false,
+      "scene": "43-01 @朝歌酸梅汤摊 日 外 | 镜头01–07",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 3
+      },
+      "prompt": "←承上：酸梅摊前有围观@朝歌汤摊围观百姓，碎瓷落在@晏温脚下，@曹敬靠@洛晓晓，@姬展眉_回城站十丈外。\n场景：43-01 @朝歌酸梅汤摊 日 外 | 镜头01–07\n人物：按逐镜真实构图、发声和画外状态。\n总时长：20秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：宽景交代十丈距离，切晏温脚下碎瓷。\n画面与动作：@晏温看碎瓷低头叹气；@曹敬仍缩在@洛晓晓旁，十丈外@姬展眉_回城负手。 酸梅摊旁有围观@朝歌汤摊围观百姓。\n对白／音效：无台词\n音效：轻叹、街声\n\n镜头 02（1.5–3.4秒）\n景别／机位／运动：姬展眉中近景，摊位远在她视线方向。\n画面与动作：@姬展眉_回城自报姓名。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我是……姬展眉。」\n音效：街声\n\n镜头 03（3.4–4.4秒）\n景别／机位／运动：洛晓晓转身后反打曹敬嘴唇。\n画面与动作：@洛晓晓完全转身；@曹敬嘴唇动了动，想说的话一个字没说出。\n对白／音效：无台词\n音效：街声\n\n镜头 04（4.4–7.2秒）\n景别／机位／运动：摊前中景，远处姬展眉仍在。\n画面与动作：@晏温低头举手，提议先喝汤。\n对白／音效：@晏温【成年男声，中音柔和，言语平实，中等音量，中速，普通话；音色口音待试音。｜低头举手｜中等音量｜对白（1/1）｜普通话】：「要不，先喝碗酸梅汤吧？」\n音效：街声\n\n镜头 05（7.2–10秒）\n景别／机位／运动：姬展眉近中景。\n画面与动作：@姬展眉_回城扫过摊子，提议去太清茶楼。 酸梅摊旁有围观@朝歌汤摊围观百姓。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜扫过摊子｜中等音量｜对白（1/1）｜普通话】：「这里人多，去太清茶楼。」\n音效：街声\n\n镜头 06（10–17秒）\n景别／机位／运动：先跟三人转身，再切晏温碗与赔钱，跟他离开。\n画面与动作：@姬展眉_回城转身离开；@曹敬先愣住，@洛晓晓拽衣领带他跟上。@晏温随后看碗与远去三人，放下赔碗钱才跟去。 酸梅摊旁有围观@朝歌汤摊围观百姓。\n对白／音效：无台词\n音效：脚步、铜钱\n\n镜头 07（17–20秒）\n景别／机位／运动：摊主中景带上方阁楼，窗关后看他的放松。\n画面与动作：沿街阁楼窗户接连关上；@朝歌酸梅汤摊主见人走远，扶桌长舒一口气。\n对白／音效：无台词\n音效：窗扇、舒气\n\n→衔接：姬带曹洛离去，@晏温赔碗后跟上；阁楼窗扇接连关闭，@朝歌酸梅汤摊主确认人走远才长舒气。"
+    },
+    {
+      "title": "茶室来客",
+      "opening": "太清茶室楼下，姬展眉一行刚进门。",
+      "ending": "展清秋上楼取茶，方闲拉夏叶站起并示意姜离。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "门口与桌旁宽中景，来客和展的位置清楚。",
+          "action": "展清秋从容起身侧身迎接；方闲看领头姑娘，眼里有看热闹兴味。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "zhan-qingqiu-default",
+            "fang-white",
+            "ji-zhanmei-025",
+            "luo-xiaoxiao-default",
+            "cao-jing-default",
+            "yan-wen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋便从容起身",
+              "offset": 398,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓在旁边，一言不发",
+              "offset": 755,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "晏温已悄悄封住听觉",
+              "offset": 606,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.2,
+          "camera": "展清秋朝来客中近景。",
+          "action": "展清秋招呼贵客。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「贵客啊。有失远迎。」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "zhan-qingqiu-default",
+            "ji-zhanmei-025",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋便从容起身",
+              "offset": 398,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋：贵客啊。有失远迎。",
+              "offset": 441,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "姬展眉近中景。",
+          "action": "姬展眉说只是普通客人来喝茶。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「普通客人，来喝茶的。」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ji-zhanmei-025",
+            "zhan-qingqiu-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋便从容起身",
+              "offset": 398,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉：普通客人，来喝茶的。",
+              "offset": 456,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.6,
+          "camera": "展清秋近景。",
+          "action": "展清秋说亲手为公主沏茶。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好，那我亲手帮公主殿下沏茶。」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "zhan-qingqiu-default",
+            "ji-zhanmei-025",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋便从容起身",
+              "offset": 398,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋：好，那我亲手帮公主殿下沏茶。",
+              "offset": 472,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5.2,
+          "camera": "跟展离开楼梯口，再转桌侧见依次起身。",
+          "action": "展清秋上楼取茶；方闲拉夏叶起身、向姜离使眼色，姜离规矩站起。",
+          "dialogue": "无台词\n音效：脚步、椅脚",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "zhan-qingqiu-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "jiang-li-paper-body"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、椅脚"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋便从容起身",
+              "offset": 398,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型拉夏叶站起",
+              "offset": 499,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "jiang-li-paper-body",
+              "usage": "visual",
+              "label": "姜离",
+              "quote": "姜离也跟着起身",
+              "offset": 521,
+              "sceneId": "43-02"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "id": "part2",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "zhan-qingqiu-default",
+        "fang-white",
+        "ji-zhanmei-025",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "yan-wen-default",
+        "xia-human-tied-hair",
+        "jiang-li-paper-body"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-downstairs",
+        "zhan-qingqiu-default",
+        "fang-white",
+        "ji-zhanmei-025",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "yan-wen-default"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "summary": "太清茶室楼下，姬展眉一行刚进门。 展清秋上楼取茶，方闲拉夏叶站起并示意姜离。",
+      "combat": false,
+      "scene": "43-02 @太清茶室楼下 日 内 | 镜头01–05",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 6
+      },
+      "prompt": "←承上：@太清茶室楼下，@姬展眉_回城一行刚进门。\n场景：43-02 @太清茶室楼下 日 内 | 镜头01–05\n人物：按逐镜真实构图、发声和画外状态。\n总时长：15秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：门口与桌旁宽中景，来客和展的位置清楚。\n画面与动作：@展清秋从容起身侧身迎接；@方闲_白袍造型看领头姑娘，眼里有看热闹兴味。\n对白／音效：无台词\n音效：脚步\n\n镜头 02（1.5–3.7秒）\n景别／机位／运动：展清秋朝来客中近景。\n画面与动作：@展清秋招呼贵客。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「贵客啊。有失远迎。」\n音效：茶室声\n\n镜头 03（3.7–6.2秒）\n景别／机位／运动：姬展眉近中景。\n画面与动作：@姬展眉_回城说只是普通客人来喝茶。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「普通客人，来喝茶的。」\n音效：茶室声\n\n镜头 04（6.2–9.8秒）\n景别／机位／运动：展清秋近景。\n画面与动作：@展清秋说亲手为公主沏茶。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好，那我亲手帮公主殿下沏茶。」\n音效：茶室声\n\n镜头 05（9.8–15秒）\n景别／机位／运动：跟展离开楼梯口，再转桌侧见依次起身。\n画面与动作：@展清秋上楼取茶；@方闲_白袍造型拉@夏叶_扎发造型起身、向@姜离_纸身生肉实体使眼色，@姜离_纸身生肉实体规矩站起。\n对白／音效：无台词\n音效：脚步、椅脚\n\n→衔接：@展清秋上楼取茶，@方闲_白袍造型拉@夏叶_扎发造型站起并示意@姜离_纸身生肉实体。"
+    },
+    {
+      "title": "悄悄封听觉",
+      "opening": "取茶的人上楼后，晏温在后头找座位。",
+      "ending": "方闲介绍自己，晏温逐句点头，明正卿继续说但无原文。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "茶室中景跟走向座位。",
+          "action": "晏温找不到别处坐，朝明正卿走去。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "yan-wen-default",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "晏温已悄悄封住听觉",
+              "offset": 606,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "晏温在后头找座位，最后只好朝明正卿走去",
+              "offset": 539,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.0,
+          "camera": "晏温与明正卿双人中景。",
+          "action": "晏温问明兄别来无恙。",
+          "dialogue": "晏温【成年男声，中音柔和，言语平实，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「明兄，别来无恙。」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "yan-wen-default",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "yan-wen-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "晏温已悄悄封住听觉",
+              "offset": 606,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "晏温在后头找座位，最后只好朝明正卿走去",
+              "offset": 539,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "speaker",
+              "label": "晏温",
+              "quote": "晏温：明兄，别来无恙。",
+              "offset": 561,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.8,
+          "camera": "明正卿近中景。",
+          "action": "明正卿活动脖子招呼无味道人。",
+          "dialogue": "明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜活动脖子｜中等音量｜对白（1/1）｜普通话】：「哟！这不是无味道人么！」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ming-zhengqing-white-031",
+            "yan-wen-default"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "晏温在后头找座位，最后只好朝明正卿走去",
+              "offset": 539,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "晏温已悄悄封住听觉",
+              "offset": 606,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿",
+              "quote": "明正卿（活动脖子）：哟！这不是无味道人么！",
+              "offset": 574,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "双人中景转焦方闲推茶具的手。",
+          "action": "明正卿还要说，晏温悄悄封住听觉、面带微笑；方闲推一份茶具给他。",
+          "dialogue": "无台词\n音效：茶具轻响",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ming-zhengqing-white-031",
+            "yan-wen-default",
+            "fang-white",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "茶具轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "晏温在后头找座位，最后只好朝明正卿走去",
+              "offset": 539,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "晏温已悄悄封住听觉",
+              "offset": 606,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶具",
+              "quote": "方闲_白袍造型给他推一份茶具",
+              "offset": 621,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 7.5,
+          "camera": "三人桌侧中景，方闲说话与晏温点头并行。",
+          "action": "方闲自报师兄并说师弟曾添麻烦；晏温每句都点头，实际上听不见。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是晏温？初次见面，我是明正卿的师兄。当年师弟给你添麻烦了。」\n音效：明正卿在旁含混续说，无可辨原词",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "fang-white",
+            "yan-wen-default",
+            "ming-zhengqing-white-031",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white",
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [
+            "明正卿在旁含混续说，无可辨原词"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "晏温已悄悄封住听觉",
+              "offset": 606,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "晏温在后头找座位，最后只好朝明正卿走去",
+              "offset": 539,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶具",
+              "quote": "方闲_白袍造型给他推一份茶具",
+              "offset": 621,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你是晏温？初次见面，我是明正卿的师兄。当年师弟给你添麻烦了。",
+              "offset": 638,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿_白衣",
+              "quote": "明正卿倒毫不介意，嘴里依然没停",
+              "offset": 719,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.7,
+          "camera": "方闲与晏温反打，明正卿在侧。",
+          "action": "晏温最后仍只是点头，方闲微皱眉，明正卿嘴没有停。",
+          "dialogue": "无台词\n音效：明正卿含混续说，无可辨原词",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "fang-white",
+            "yan-wen-default",
+            "ming-zhengqing-white-031",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [
+            "明正卿含混续说，无可辨原词"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "晏温已悄悄封住听觉",
+              "offset": 606,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "晏温在后头找座位，最后只好朝明正卿走去",
+              "offset": 539,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶具",
+              "quote": "方闲_白袍造型给他推一份茶具",
+              "offset": 621,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿_白衣",
+              "quote": "明正卿倒毫不介意，嘴里依然没停",
+              "offset": 719,
+              "sceneId": "43-02"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part3",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "yan-wen-default",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "taiqing-teacups-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-downstairs",
+        "yan-wen-default",
+        "ming-zhengqing-white-031"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "summary": "取茶的人上楼后，晏温在后头找座位。 方闲介绍自己，晏温逐句点头，明正卿继续说但无原文。",
+      "combat": false,
+      "scene": "43-02 @太清茶室楼下 日 内 | 镜头01–06",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 9
+      },
+      "prompt": "←承上：取茶的人上楼后，@晏温在后头找座位。\n场景：43-02 @太清茶室楼下 日 内 | 镜头01–06\n人物：按逐镜真实构图、发声和画外状态。\n总时长：16秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–1秒）\n景别／机位／运动：茶室中景跟走向座位。\n画面与动作：@晏温找不到别处坐，朝@明正卿_白衣走去。\n对白／音效：无台词\n音效：脚步\n\n镜头 02（1–3秒）\n景别／机位／运动：晏温与明正卿双人中景。\n画面与动作：@晏温问明兄别来无恙。\n对白／音效：@晏温【成年男声，中音柔和，言语平实，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「明兄，别来无恙。」\n音效：茶室声\n\n镜头 03（3–5.8秒）\n景别／机位／运动：明正卿近中景。\n画面与动作：@明正卿_白衣活动脖子招呼无味道人。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜活动脖子｜中等音量｜对白（1/1）｜普通话】：「哟！这不是无味道人么！」\n音效：茶室声\n\n镜头 04（5.8–6.8秒）\n景别／机位／运动：双人中景转焦方闲推茶具的手。\n画面与动作：@明正卿_白衣还要说，@晏温悄悄封住听觉、面带微笑；@方闲_白袍造型推一份茶具给他。\n对白／音效：无台词\n音效：茶具轻响\n\n镜头 05（6.8–14.3秒）\n景别／机位／运动：三人桌侧中景，方闲说话与晏温点头并行。\n画面与动作：@方闲_白袍造型自报师兄并说师弟曾添麻烦；@晏温每句都点头，实际上听不见。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是晏温？初次见面，我是明正卿的师兄。当年师弟给你添麻烦了。」\n音效：@明正卿_白衣在旁含混续说，无可辨原词\n\n镜头 06（14.3–16秒）\n景别／机位／运动：方闲与晏温反打，明正卿在侧。\n画面与动作：@晏温最后仍只是点头，@方闲_白袍造型微皱眉，@明正卿_白衣嘴没有停。\n对白／音效：无台词\n音效：@明正卿_白衣含混续说，无可辨原词\n\n→衔接：@方闲_白袍造型介绍自己，@晏温逐句点头，@明正卿_白衣继续说但无原文。"
+    },
+    {
+      "title": "休书",
+      "opening": "另一桌姬展眉坐下看曹敬，洛晓晓坐在旁边。",
+      "ending": "曹敬听说要在休书上签字，脸色发白。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4.2,
+          "camera": "另一桌三人中景，姬与曹对坐，洛在旁。",
+          "action": "姬展眉问孔奇志是否传功，并说不留手。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「孔奇志传功给你了，对吧？我不留手。」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ji-zhanmei-025",
+            "cao-jing-default",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓在旁边，一言不发",
+              "offset": 755,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉：孔奇志传功给你了，对吧？我不留手。",
+              "offset": 769,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 0.8,
+          "camera": "曹敬近景，先支吾再抬头。",
+          "action": "曹敬支吾应声，感到洛晓晓在看，终于抬头。",
+          "dialogue": "无台词\n音效：曹敬含混支吾，不编词",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "ji-zhanmei-025"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "曹敬含混支吾，不编词"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓在旁边，一言不发",
+              "offset": 755,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.0,
+          "camera": "曹敬近中景，洛在侧。",
+          "action": "曹敬抬头说自己未必输。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我又不一定输！」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "ji-zhanmei-025"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓在旁边，一言不发",
+              "offset": 755,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬：我又不一定输！",
+              "offset": 816,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 11.4,
+          "camera": "姬展眉中近景，掰手指可见。",
+          "action": "姬展眉掰手指，逐项说明要签休书并昭告天下。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜掰手指｜中等音量｜对白（1/1）｜普通话】：「打赢你之后，我一不要道歉，二不要赔偿，我只要你在休书上签字。昭告天下，并非你逃婚，而是我休夫。」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ji-zhanmei-025",
+            "cao-jing-default",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓在旁边，一言不发",
+              "offset": 755,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉（掰手指）：打赢你之后，我一不要道歉，二不要赔偿，我只要你在休书上签字。昭告天下，并非你逃婚，而是我休夫。",
+              "offset": 828,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.6,
+          "camera": "曹敬近景。",
+          "action": "曹敬脸色发白，结巴问休书。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜脸白｜中等音量｜对白（1/1）｜普通话】：「休，休书？」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "ji-zhanmei-025"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓在旁边，一言不发",
+              "offset": 755,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬（脸白）：休，休书？",
+              "offset": 886,
+              "sceneId": "43-02"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part4",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "summary": "另一桌姬展眉坐下看曹敬，洛晓晓坐在旁边。 曹敬听说要在休书上签字，脸色发白。",
+      "combat": false,
+      "scene": "43-02 @太清茶室楼下 日 内 | 镜头01–05",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：另一桌@姬展眉_回城坐下看@曹敬，@洛晓晓坐在旁边。\n场景：43-02 @太清茶室楼下 日 内 | 镜头01–05\n人物：按逐镜真实构图、发声和画外状态。\n总时长：20秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–4.2秒）\n景别／机位／运动：另一桌三人中景，姬与曹对坐，洛在旁。\n画面与动作：@姬展眉_回城问孔奇志是否传功，并说不留手。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「孔奇志传功给你了，对吧？我不留手。」\n音效：茶室声\n\n镜头 02（4.2–5秒）\n景别／机位／运动：曹敬近景，先支吾再抬头。\n画面与动作：@曹敬支吾应声，感到@洛晓晓在看，终于抬头。\n对白／音效：无台词\n音效：@曹敬含混支吾，不编词\n\n镜头 03（5–7秒）\n景别／机位／运动：曹敬近中景，洛在侧。\n画面与动作：@曹敬抬头说自己未必输。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我又不一定输！」\n音效：茶室声\n\n镜头 04（7–18.4秒）\n景别／机位／运动：姬展眉中近景，掰手指可见。\n画面与动作：@姬展眉_回城掰手指，逐项说明要签休书并昭告天下。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜掰手指｜中等音量｜对白（1/1）｜普通话】：「打赢你之后，我一不要道歉，二不要赔偿，我只要你在休书上签字。昭告天下，并非你逃婚，而是我休夫。」\n音效：茶室声\n\n镜头 05（18.4–20秒）\n景别／机位／运动：曹敬近景。\n画面与动作：@曹敬脸色发白，结巴问休书。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜脸白｜中等音量｜对白（1/1）｜普通话】：「休，休书？」\n音效：茶室声\n\n→衔接：@曹敬听说要在休书上签字，脸色发白。"
+    },
+    {
+      "title": "签与不签",
+      "opening": "姬展眉面对脸色发白的曹敬。",
+      "ending": "展清秋下楼拼桌请大家一起聊，方闲率先答应。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 19.5,
+          "camera": "另一桌三人中景，姬展眉语气平稳直接。",
+          "action": "姬展眉完整说明签和不签的条件。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「担心丢面子？坏了家族名声？丢的面子要自己找回来。我不逼你，休书写好了，签不签是你的事。签了，我会在父皇面前多说些好话。不签，你没有任何损失，也不用担心我找麻烦。」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ji-zhanmei-025",
+            "cao-jing-default",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓在旁边，一言不发",
+              "offset": 755,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉：担心丢面子？坏了家族名声？丢的面子要自己找回来。我不逼你，休书写好了，签不签是你的事。签了，我会在父皇面前多说些好话。不签，你没有任何损失，也不用担心我找麻烦。",
+              "offset": 900,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "先看曹与洛，再横移方闲的反应。",
+          "action": "曹敬低头盯桌，洛晓晓不辩解；方闲在另一侧轻咂嘴看热闹。",
+          "dialogue": "无台词\n音效：茶室声、咂嘴",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "fang-white",
+            "ji-zhanmei-025"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "茶室声、咂嘴"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓在旁边，一言不发",
+              "offset": 755,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型在另一侧轻轻咂嘴",
+              "offset": 1006,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.7,
+          "camera": "楼梯到桌边中景，跟下楼和拼桌。",
+          "action": "展清秋从楼上下来，拼合茶桌邀请众人一起聊。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜从楼上下来，拼合茶桌｜中等音量｜对白（1/1）｜普通话】：「天南海北，大家难得一聚。不如一起聊聊？」\n音效：脚步、桌脚",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "zhan-qingqiu-default",
+            "fang-white",
+            "ji-zhanmei-025",
+            "cao-jing-default",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [
+            "脚步、桌脚"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋便从容起身",
+              "offset": 398,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉坐下，直接看向曹敬",
+              "offset": 742,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬支吾应声",
+              "offset": 793,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓在旁边，一言不发",
+              "offset": 755,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋（从楼上下来，拼合茶桌）：天南海北，大家难得一聚。不如一起聊聊？",
+              "offset": 1033,
+              "sceneId": "43-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4.8,
+          "camera": "众人桌侧中景，举手与依次点头可辨。",
+          "action": "方闲第一个答应，握夏叶手腕带她举手；姜离、明正卿随后点头，晏温没听见也跟着点头。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜第一个答应｜中等音量｜对白（1/1）｜普通话】：「好啊！」\n音效：茶室声",
+          "sceneId": "43-02",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "fang-white",
+            "xia-human-tied-hair",
+            "jiang-li-paper-body",
+            "ming-zhengqing-white-031",
+            "yan-wen-default",
+            "zhan-qingqiu-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 335,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型看过领头姑娘",
+              "offset": 412,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型拉夏叶站起",
+              "offset": 499,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "jiang-li-paper-body",
+              "usage": "visual",
+              "label": "姜离",
+              "quote": "姜离也跟着起身",
+              "offset": 521,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "晏温在后头找座位，最后只好朝明正卿走去",
+              "offset": 539,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "晏温已悄悄封住听觉",
+              "offset": 606,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋便从容起身",
+              "offset": 398,
+              "sceneId": "43-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（第一个答应）：好啊！",
+              "offset": 1070,
+              "sceneId": "43-02"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "id": "part5",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "fang-white",
+        "zhan-qingqiu-default",
+        "xia-human-tied-hair",
+        "jiang-li-paper-body",
+        "ming-zhengqing-white-031",
+        "yan-wen-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "summary": "姬展眉面对脸色发白的曹敬。 展清秋下楼拼桌请大家一起聊，方闲率先答应。",
+      "combat": false,
+      "scene": "43-02 @太清茶室楼下 日 内 | 镜头01–04",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 16
+      },
+      "prompt": "←承上：@姬展眉_回城面对脸色发白的@曹敬。\n场景：43-02 @太清茶室楼下 日 内 | 镜头01–04\n人物：按逐镜真实构图、发声和画外状态。\n总时长：30秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–19.5秒）\n景别／机位／运动：另一桌三人中景，姬展眉语气平稳直接。\n画面与动作：@姬展眉_回城完整说明签和不签的条件。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「担心丢面子？坏了家族名声？丢的面子要自己找回来。我不逼你，休书写好了，签不签是你的事。签了，我会在父皇面前多说些好话。不签，你没有任何损失，也不用担心我找麻烦。」\n音效：茶室声\n\n镜头 02（19.5–20.5秒）\n景别／机位／运动：先看曹与洛，再横移方闲的反应。\n画面与动作：@曹敬低头盯桌，@洛晓晓不辩解；@方闲_白袍造型在另一侧轻咂嘴看热闹。\n对白／音效：无台词\n音效：茶室声、咂嘴\n\n镜头 03（20.5–25.2秒）\n景别／机位／运动：楼梯到桌边中景，跟下楼和拼桌。\n画面与动作：@展清秋从楼上下来，拼合茶桌邀请众人一起聊。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜从楼上下来，拼合茶桌｜中等音量｜对白（1/1）｜普通话】：「天南海北，大家难得一聚。不如一起聊聊？」\n音效：脚步、桌脚\n\n镜头 04（25.2–30秒）\n景别／机位／运动：众人桌侧中景，举手与依次点头可辨。\n画面与动作：@方闲_白袍造型第一个答应，握@夏叶_扎发造型手腕带她举手；@姜离_纸身生肉实体、@明正卿_白衣随后点头，@晏温没听见也跟着点头。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜第一个答应｜中等音量｜对白（1/1）｜普通话】：「好啊！」\n音效：茶室声\n\n→衔接：@展清秋下楼拼桌请大家一起聊，@方闲_白袍造型率先答应。"
+    },
+    {
+      "title": "柳湘灵来了",
+      "opening": "茶室拼桌后，众人坐在一起。",
+      "ending": "柳湘灵在门边认出众人，晏温见明闭嘴才解封听觉。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "门口近中景跟入内，切方闲停手与明闭嘴。",
+          "action": "柳湘灵进门，腰间双剑轻响；方闲的手停住，明正卿终于闭嘴。",
+          "dialogue": "无台词\n音效：剑饰轻响",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "liu-xiangling-paired-swords-default",
+            "fang-white",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "剑饰轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿终于闭上嘴",
+              "offset": 1230,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5.6,
+          "camera": "柳湘灵门前中景，展在屋内对面。",
+          "action": "柳湘灵说来取师傅预约的茶叶。",
+          "dialogue": "柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「展清秋。我来取茶叶，我师傅说她在你这有预约。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "liu-xiangling-paired-swords-default",
+            "zhan-qingqiu-default",
+            "fang-white",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋已下来，将装茶的木盒放在她面前",
+              "offset": 1826,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿终于闭上嘴",
+              "offset": 1230,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵：展清秋。我来取茶叶，我师傅说她在你这有预约。",
+              "offset": 1241,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.0,
+          "camera": "展近中景，视线先移向方闲。",
+          "action": "展清秋看方闲一眼，说上楼取茶。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜看过方闲一眼｜中等音量｜对白（1/1）｜普通话】：「稍等，我去取茶。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "zhan-qingqiu-default",
+            "liu-xiangling-default",
+            "liu-xiangling-paired-swords-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋已下来，将装茶的木盒放在她面前",
+              "offset": 1826,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋（看过方闲一眼）：稍等，我去取茶。",
+              "offset": 1269,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "门口逆光中景，长影落地。",
+          "action": "柳湘灵看清桌旁人，站在门边，午后阳光拉长身影。",
+          "dialogue": "无台词\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "liu-xiangling-paired-swords-default",
+            "fang-white",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿终于闭上嘴",
+              "offset": 1230,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5.3,
+          "camera": "柳湘灵近中景，低眼不前。",
+          "action": "柳湘灵幽幽说真巧、让他们继续聊。",
+          "dialogue": "柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜幽幽｜中等音量｜对白（1/1）｜普通话】：「真巧啊。你们继续聊，我等下就走。当我没来过。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "liu-xiangling-paired-swords-default",
+            "fang-white",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿终于闭上嘴",
+              "offset": 1230,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵（幽幽）：真巧啊。你们继续聊，我等下就走。当我没来过。",
+              "offset": 1324,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4.1,
+          "camera": "门边双剑与桌旁反打，最后看晏温解除听觉。",
+          "action": "柳低眼站着不动；曹还在想休书，洛晓晓看柳湘灵腰间双剑；晏温见明不说话，才解开听觉。",
+          "dialogue": "无台词\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "liu-xiangling-paired-swords-default",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "yan-wen-default",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬仍在想休书",
+              "offset": 1370,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "yan-wen-default",
+              "usage": "visual",
+              "label": "晏温",
+              "quote": "晏温见明正卿终于不说话，才解开听觉",
+              "offset": 1389,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿终于闭上嘴",
+              "offset": 1230,
+              "sceneId": "43-03"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "id": "part6",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "yan-wen-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-downstairs",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "fang-white",
+        "ming-zhengqing-white-031"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "summary": "茶室拼桌后，众人坐在一起。 柳湘灵在门边认出众人，晏温见明闭嘴才解封听觉。",
+      "combat": false,
+      "scene": "43-03 @太清茶室楼下 日 内 | 镜头01–06",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 19
+      },
+      "prompt": "←承上：茶室拼桌后，众人坐在一起。\n场景：43-03 @太清茶室楼下 日 内 | 镜头01–06\n人物：按逐镜真实构图、发声和画外状态。\n总时长：19秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–1秒）\n景别／机位／运动：门口近中景跟入内，切方闲停手与明闭嘴。\n画面与动作：@柳湘灵进门，腰间双剑轻响；@方闲_白袍造型的手停住，@明正卿_白衣终于闭嘴。\n对白／音效：无台词\n音效：剑饰轻响\n\n镜头 02（1–6.6秒）\n景别／机位／运动：柳湘灵门前中景，展在屋内对面。\n画面与动作：@柳湘灵说来取师傅预约的茶叶。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「展清秋。我来取茶叶，我师傅说她在你这有预约。」\n音效：茶室声\n\n镜头 03（6.6–8.6秒）\n景别／机位／运动：展近中景，视线先移向方闲。\n画面与动作：@展清秋看@方闲_白袍造型一眼，说上楼取茶。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜看过方闲一眼｜中等音量｜对白（1/1）｜普通话】：「稍等，我去取茶。」\n音效：茶室声\n\n镜头 04（8.6–9.6秒）\n景别／机位／运动：门口逆光中景，长影落地。\n画面与动作：@柳湘灵看清桌旁人，站在门边，午后阳光拉长身影。\n对白／音效：无台词\n音效：茶室声\n\n镜头 05（9.6–14.9秒）\n景别／机位／运动：柳湘灵近中景，低眼不前。\n画面与动作：@柳湘灵幽幽说真巧、让他们继续聊。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜幽幽｜中等音量｜对白（1/1）｜普通话】：「真巧啊。你们继续聊，我等下就走。当我没来过。」\n音效：茶室声\n\n镜头 06（14.9–19秒）\n景别／机位／运动：门边双剑与桌旁反打，最后看晏温解除听觉。\n画面与动作：柳低眼站着不动；曹还在想休书，@洛晓晓看@柳湘灵腰间双剑；@晏温见明不说话，才解开听觉。\n对白／音效：无台词\n音效：茶室声\n\n→衔接：@柳湘灵在门边认出众人，@晏温见明闭嘴才解封听觉。"
+    },
+    {
+      "title": "拉她坐下",
+      "opening": "柳湘灵站门边，房中谈话暂歇。",
+      "ending": "柳湘灵没有揭穿夏叶身份，望杯中雾气。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.1,
+          "camera": "姬展眉和空位中景，门边少女在视线方向。",
+          "action": "姬展眉点身边空位请柳湘灵坐。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜点身边空位｜中等音量｜对白（1/1）｜普通话】：「坐下吧。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ji-zhanmei-025",
+            "liu-xiangling-default",
+            "liu-xiangling-paired-swords-default",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉（点身边空位）：坐下吧。",
+              "offset": 1409,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "跟姬从座位至门边，再随两人回桌边倒茶。",
+          "action": "柳没有动，姬起身走到门边拉住她手臂，带回桌边替她倒茶。",
+          "dialogue": "无台词\n音效：脚步、斟茶",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ji-zhanmei-025",
+            "liu-xiangling-default",
+            "liu-xiangling-paired-swords-default",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、斟茶"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "柳湘灵近中景，杯子在前。",
+          "action": "柳湘灵轻声道谢。",
+          "dialogue": "柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜轻声｜低声｜对白（1/1）｜普通话】：「谢谢。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "ji-zhanmei-025",
+            "taiqing-teacups-default",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵（轻声）：谢谢。",
+              "offset": 1464,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.1,
+          "camera": "夏叶近景，方闲在侧。",
+          "action": "夏叶小声招呼柳姐姐。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜小声招呼｜低声｜对白（1/1）｜四川话】：「柳姐姐？」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "xia-competition-alias-xiaqian",
+            "fang-white",
+            "liu-xiangling-default",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [
+            "xia-competition-alias-xiaqian"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "xia-competition-alias-xiaqian",
+              "usage": "visual",
+              "label": "夏叶化名",
+              "quote": "夏叶（小声招呼）：柳姐姐？",
+              "offset": 1477,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "xia-competition-alias-xiaqian",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（小声招呼）：柳姐姐？",
+              "offset": 1477,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.5,
+          "camera": "双人中近景，先捂嘴再递糕。",
+          "action": "方闲立即捂夏叶嘴，又拿桂花糕塞过去，挡住后话。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "fang-white",
+            "xia-competition-alias-xiaqian",
+            "linan-osmanthus-cake-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "xia-competition-alias-xiaqian",
+              "usage": "visual",
+              "label": "夏叶化名",
+              "quote": "夏叶（小声招呼）：柳姐姐？",
+              "offset": 1477,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "linan-osmanthus-cake-default",
+              "usage": "visual",
+              "label": "桂花糕",
+              "quote": "又拿桂花糕塞过去",
+              "offset": 1509,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.5,
+          "camera": "桌侧中景，夏叶拿着糕，柳在对面。",
+          "action": "方闲介绍她叫夏芊，是师妹。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「她叫夏芊，是我师妹。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "fang-white",
+            "xia-competition-alias-xiaqian",
+            "liu-xiangling-default",
+            "linan-osmanthus-cake-default",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "xia-competition-alias-xiaqian",
+              "usage": "visual",
+              "label": "夏叶化名",
+              "quote": "夏叶（小声招呼）：柳姐姐？",
+              "offset": 1477,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "linan-osmanthus-cake-default",
+              "usage": "visual",
+              "label": "桂花糕",
+              "quote": "又拿桂花糕塞过去",
+              "offset": 1509,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：她叫夏芊，是我师妹。",
+              "offset": 1529,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1.8,
+          "camera": "柳与茶杯近景。",
+          "action": "柳望杯中雾气，只应一声，没有揭穿。",
+          "dialogue": "柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜望着杯中雾气｜中等音量｜对白（1/1）｜普通话】：「哦。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "ji-zhanmei-025",
+            "taiqing-teacups-default",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵（望着杯中雾气）：哦。",
+              "offset": 1549,
+              "sceneId": "43-03"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "id": "part7",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "taiqing-teacups-default",
+        "xia-competition-alias-xiaqian",
+        "fang-white",
+        "linan-osmanthus-cake-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "taiqing-teacups-default"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "summary": "柳湘灵站门边，房中谈话暂歇。 柳湘灵没有揭穿夏叶身份，望杯中雾气。",
+      "combat": false,
+      "scene": "43-03 @太清茶室楼下 日 内 | 镜头01–07",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：@柳湘灵站门边，房中谈话暂歇。\n场景：43-03 @太清茶室楼下 日 内 | 镜头01–07\n人物：按逐镜真实构图、发声和画外状态。\n总时长：15秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–1.1秒）\n景别／机位／运动：姬展眉和空位中景，门边少女在视线方向。\n画面与动作：@姬展眉_回城点身边空位请@柳湘灵坐。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜点身边空位｜中等音量｜对白（1/1）｜普通话】：「坐下吧。」\n音效：茶室声\n\n镜头 02（1.1–6.1秒）\n景别／机位／运动：跟姬从座位至门边，再随两人回桌边倒茶。\n画面与动作：柳没有动，姬起身走到门边拉住她手臂，带回桌边替她倒茶。\n对白／音效：无台词\n音效：脚步、斟茶\n\n镜头 03（6.1–7.1秒）\n景别／机位／运动：柳湘灵近中景，杯子在前。\n画面与动作：@柳湘灵轻声道谢。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜轻声｜低声｜对白（1/1）｜普通话】：「谢谢。」\n音效：茶室声\n\n镜头 04（7.1–8.2秒）\n景别／机位／运动：夏叶近景，方闲在侧。\n画面与动作：@夏叶_化名夏芊小声招呼柳姐姐。\n对白／音效：@夏叶_化名夏芊【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜小声招呼｜低声｜对白（1/1）｜四川话】：「柳姐姐？」\n音效：茶室声\n\n镜头 05（8.2–10.7秒）\n景别／机位／运动：双人中近景，先捂嘴再递糕。\n画面与动作：@方闲_白袍造型立即捂@夏叶_化名夏芊嘴，又拿@桂花糕塞过去，挡住后话。\n对白／音效：无台词\n音效：衣料\n\n镜头 06（10.7–13.2秒）\n景别／机位／运动：桌侧中景，夏叶拿着糕，柳在对面。\n画面与动作：@方闲_白袍造型介绍她叫@夏叶_化名夏芊，是师妹。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「她叫夏芊，是我师妹。」\n音效：茶室声\n\n镜头 07（13.2–15秒）\n景别／机位／运动：柳与茶杯近景。\n画面与动作：柳望杯中雾气，只应一声，没有揭穿。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜望着杯中雾气｜中等音量｜对白（1/1）｜普通话】：「哦。」\n音效：茶室声\n\n→衔接：@柳湘灵没有揭穿@夏叶_化名夏芊身份，望杯中雾气。"
+    },
+    {
+      "title": "没有揭穿",
+      "opening": "柳湘灵望杯中雾气，没有揭穿身份。",
+      "ending": "姬展眉提醒曹敬考虑休书。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "先看两人再切柳端杯放下的近景。",
+          "action": "方闲手仍在女孩身边，两人亲昵如常；柳看一眼垂睫，端茶到唇边又放下。",
+          "dialogue": "无台词\n音效：杯轻响",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "fang-white",
+            "xia-competition-alias-xiaqian",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "杯轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "xia-competition-alias-xiaqian",
+              "usage": "visual",
+              "label": "夏叶化名",
+              "quote": "夏叶（小声招呼）：柳姐姐？",
+              "offset": 1477,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5.9,
+          "camera": "柳湘灵侧脸近景，杯在下缘。",
+          "action": "柳湘灵心想身份是假的，知道他喜欢女孩；嘴不动。",
+          "dialogue": "柳湘灵（OS）【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】：「装的，假身份。他很喜欢那个女孩，这些我都知道啊。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "fang-white",
+            "xia-competition-alias-xiaqian",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "xia-competition-alias-xiaqian",
+              "usage": "visual",
+              "label": "夏叶化名",
+              "quote": "夏叶（小声招呼）：柳姐姐？",
+              "offset": 1477,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵（OS）：装的，假身份。他很喜欢那个女孩，这些我都知道啊。",
+              "offset": 1620,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6.1,
+          "camera": "姬展眉转向曹敬，洛与柳在旁。",
+          "action": "姬展眉看过柳后转脸对曹敬，提醒休书时间不多。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「休书的事你好好考虑，不过留给你的时间不多了。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ji-zhanmei-025",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "liu-xiangling-default",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "曹敬仍在想休书",
+              "offset": 1370,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉：休书的事你好好考虑，不过留给你的时间不多了。",
+              "offset": 1677,
+              "sceneId": "43-03"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "id": "part8",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "liu-xiangling-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "taiqing-teacups-default",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-downstairs",
+        "liu-xiangling-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "taiqing-teacups-default"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "summary": "柳湘灵望杯中雾气，没有揭穿身份。 姬展眉提醒曹敬考虑休书。",
+      "combat": false,
+      "scene": "43-03 @太清茶室楼下 日 内 | 镜头01–03",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 26
+      },
+      "prompt": "←承上：@柳湘灵望杯中雾气，没有揭穿身份。\n场景：43-03 @太清茶室楼下 日 内 | 镜头01–03\n人物：按逐镜真实构图、发声和画外状态。\n总时长：15秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–3秒）\n景别／机位／运动：先看两人再切柳端杯放下的近景。\n画面与动作：@方闲_白袍造型手仍在女孩身边，两人亲昵如常；柳看一眼垂睫，端茶到唇边又放下。\n对白／音效：无台词\n音效：杯轻响\n\n镜头 02（3–8.9秒）\n景别／机位／运动：柳湘灵侧脸近景，杯在下缘。\n画面与动作：@柳湘灵心想身份是假的，知道他喜欢女孩；嘴不动。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「装的，假身份。他很喜欢那个女孩，这些我都知道啊。」\n音效：茶室声\n\n镜头 03（8.9–15秒）\n景别／机位／运动：姬展眉转向曹敬，洛与柳在旁。\n画面与动作：@姬展眉_回城看过柳后转脸对@曹敬，提醒休书时间不多。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「休书的事你好好考虑，不过留给你的时间不多了。」\n音效：茶室声\n\n→衔接：@姬展眉_回城提醒@曹敬考虑休书。"
+    },
+    {
+      "title": "拿好茶盒",
+      "opening": "姬展眉刚说完休书的事，众人注意转向对面。",
+      "ending": "柳拿茶盒被姬牵出门，方闲不再继续看热闹。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 17.8,
+          "camera": "姬与柳双人中景，姬面向柳。",
+          "action": "姬展眉转向柳，语气轻快完整邀请赏花和挑奇石美玉。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「你叫柳湘灵对吧？第一次见面。我府上的木槿开了，去看看吧。正巧前段时间有人送了批奇石美玉，我不喜欢那些玩意，你瞧瞧有没有看中的，我送你当见面礼。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ji-zhanmei-025",
+            "liu-xiangling-default",
+            "taiqing-teacups-default",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉：你叫柳湘灵对吧？第一次见面。我府上的木槿开了，去看看吧。正巧前段时间有人送了批奇石美玉，我不喜欢那些玩意，你瞧瞧有没有看中的，我送你当见面礼。",
+              "offset": 1737,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "跟展下楼至桌边落盒。",
+          "action": "展清秋从楼上下来，将装茶木盒放在柳湘灵面前。",
+          "dialogue": "无台词\n音效：脚步、木盒轻放",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "zhan-qingqiu-default",
+            "liu-xiangling-default",
+            "ji-zhanmei-025",
+            "taiqing-tea-box-default",
+            "taiqing-teacups-default",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、木盒轻放"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋已下来，将装茶的木盒放在她面前",
+              "offset": 1826,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-tea-box-default",
+              "usage": "visual",
+              "label": "装茶木盒",
+              "quote": "将装茶的木盒放在她面前",
+              "offset": 1833,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "展与木盒近中景。",
+          "action": "展说茶叶。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「茶叶。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "zhan-qingqiu-default",
+            "liu-xiangling-default",
+            "ji-zhanmei-025",
+            "taiqing-tea-box-default",
+            "taiqing-teacups-default"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋已下来，将装茶的木盒放在她面前",
+              "offset": 1826,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-tea-box-default",
+              "usage": "visual",
+              "label": "装茶木盒",
+              "quote": "将装茶的木盒放在她面前",
+              "offset": 1833,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋：茶叶。",
+              "offset": 1847,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.5,
+          "camera": "两人中景，牵手明确。",
+          "action": "姬牵起柳，说走吧、家很大。",
+          "dialogue": "姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜牵起她｜中等音量｜对白（1/1）｜普通话】：「走吧。我家还蛮大的。」\n音效：茶室声",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "ji-zhanmei-025",
+            "liu-xiangling-default",
+            "taiqing-tea-box-default",
+            "taiqing-teacups-default",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "茶室声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-tea-box-default",
+              "usage": "visual",
+              "label": "装茶木盒",
+              "quote": "将装茶的木盒放在她面前",
+              "offset": 1833,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-teacups-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "柳湘灵（望着杯中雾气）",
+              "offset": 1549,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉（牵起她）：走吧。我家还蛮大的。",
+              "offset": 1856,
+              "sceneId": "43-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 7.2,
+          "camera": "跟两人到门口，再反打展与方闲。",
+          "action": "柳拿好茶盒被牵出门；姬临走回望，展仍温和笑，方闲站桌旁不再接着看热闹。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "43-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-downstairs",
+            "liu-xiangling-default",
+            "ji-zhanmei-025",
+            "zhan-qingqiu-default",
+            "fang-white",
+            "taiqing-tea-box-default",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-downstairs",
+              "usage": "visual",
+              "label": "楼下茶室",
+              "quote": "场景：太清茶室，日，内",
+              "offset": 1143,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "襦裙少女走进门，腰间剑饰轻响",
+              "offset": 1203,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉起身，径直到门边拉住她手臂",
+              "offset": 1433,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋已下来，将装茶的木盒放在她面前",
+              "offset": 1826,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型立即捂住夏叶嘴巴",
+              "offset": 1493,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "taiqing-tea-box-default",
+              "usage": "visual",
+              "label": "装茶木盒",
+              "quote": "将装茶的木盒放在她面前",
+              "offset": 1833,
+              "sceneId": "43-03"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "柳湘灵双剑",
+              "quote": "洛晓晓看向她腰间双剑",
+              "offset": 1378,
+              "sceneId": "43-03"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "id": "part9",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "liu-xiangling-default",
+        "taiqing-teacups-default",
+        "liu-xiangling-paired-swords-default",
+        "zhan-qingqiu-default",
+        "taiqing-tea-box-default",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "liu-xiangling-default",
+        "taiqing-teacups-default",
+        "liu-xiangling-paired-swords-default"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "summary": "姬展眉刚说完休书的事，众人注意转向对面。 柳拿茶盒被姬牵出门，方闲不再继续看热闹。",
+      "combat": false,
+      "scene": "43-03 @太清茶室楼下 日 内 | 镜头01–05",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "prompt": "←承上：@姬展眉_回城刚说完休书的事，众人注意转向对面。\n场景：43-03 @太清茶室楼下 日 内 | 镜头01–05\n人物：按逐镜真实构图、发声和画外状态。\n总时长：30秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–17.8秒）\n景别／机位／运动：姬与柳双人中景，姬面向柳。\n画面与动作：@姬展眉_回城转向柳，语气轻快完整邀请赏花和挑奇石美玉。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「你叫柳湘灵对吧？第一次见面。我府上的木槿开了，去看看吧。正巧前段时间有人送了批奇石美玉，我不喜欢那些玩意，你瞧瞧有没有看中的，我送你当见面礼。」\n音效：茶室声\n\n镜头 02（17.8–19.3秒）\n景别／机位／运动：跟展下楼至桌边落盒。\n画面与动作：@展清秋从楼上下来，将装茶木盒放在@柳湘灵面前。\n对白／音效：无台词\n音效：脚步、木盒轻放\n\n镜头 03（19.3–20.3秒）\n景别／机位／运动：展与木盒近中景。\n画面与动作：展说茶叶。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「茶叶。」\n音效：茶室声\n\n镜头 04（20.3–22.8秒）\n景别／机位／运动：两人中景，牵手明确。\n画面与动作：姬牵起柳，说走吧、家很大。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜牵起她｜中等音量｜对白（1/1）｜普通话】：「走吧。我家还蛮大的。」\n音效：茶室声\n\n镜头 05（22.8–30秒）\n景别／机位／运动：跟两人到门口，再反打展与方闲。\n画面与动作：柳拿好茶盒被牵出门；姬临走回望，展仍温和笑，@方闲_白袍造型站桌旁不再接着看热闹。\n对白／音效：无台词\n音效：脚步\n\n→衔接：柳拿茶盒被姬牵出门，@方闲_白袍造型不再继续看热闹。"
+    },
+    {
+      "title": "朝歌街头与往事",
+      "opening": "日间朝歌街头，白衣女子与苍白青年并肩而行。",
+      "ending": "回忆中太子失位离朝，太子妃最终入土。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "街头宽中景交代交错路径，人流持续。",
+          "action": "官差与两名来客擦肩，只短暂看了一眼便巡视；白衣女子易容，青年未显魔气。",
+          "dialogue": "无台词\n音效：脚步、街声",
+          "sceneId": "43-04",
+          "visualAssetIds": [
+            "chaoge-teahouse-street-day",
+            "chaoge-patrol-default",
+            "du-e-king-chaoge-043",
+            "wuzhi-right-guardian-chaoge-disguise",
+            "chaoge-street-people-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-teahouse-street-day",
+              "usage": "visual",
+              "label": "朝歌街头",
+              "quote": "场景：朝歌街头及往事回溯，日，外转内",
+              "offset": 1952,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "chaoge-patrol-default",
+              "usage": "visual",
+              "label": "官差",
+              "quote": "官差与两名来客擦肩而过",
+              "offset": 2004,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-king-chaoge-043",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "度厄王停步，抬头看着繁华街景",
+              "offset": 2057,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "wuzhi-right-guardian-chaoge-disguise",
+              "usage": "visual",
+              "label": "右护法改容",
+              "quote": "右护法_朝歌易容立在他身旁",
+              "offset": 2072,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "chaoge-street-people-default",
+              "usage": "visual",
+              "label": "朝歌街头百姓",
+              "quote": "二人的身影很快隐进往来百姓中",
+              "offset": 2408,
+              "sceneId": "43-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.0,
+          "camera": "双人中景缓抬至街上灯楼。",
+          "action": "度厄王停步抬头看繁华街景，右护法_朝歌易容在旁安静等。",
+          "dialogue": "无台词\n音效：街声",
+          "sceneId": "43-04",
+          "visualAssetIds": [
+            "chaoge-teahouse-street-day",
+            "du-e-king-chaoge-043",
+            "wuzhi-right-guardian-chaoge-disguise",
+            "chaoge-street-people-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-teahouse-street-day",
+              "usage": "visual",
+              "label": "朝歌街头",
+              "quote": "场景：朝歌街头及往事回溯，日，外转内",
+              "offset": 1952,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-king-chaoge-043",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "度厄王停步，抬头看着繁华街景",
+              "offset": 2057,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "wuzhi-right-guardian-chaoge-disguise",
+              "usage": "visual",
+              "label": "右护法改容",
+              "quote": "右护法_朝歌易容立在他身旁",
+              "offset": 2072,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "chaoge-street-people-default",
+              "usage": "visual",
+              "label": "朝歌街头百姓",
+              "quote": "二人的身影很快隐进往来百姓中",
+              "offset": 2408,
+              "sceneId": "43-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7,
+          "camera": "固定床边构图，叠化见窗光变化、未动食水和太子拒人手势。",
+          "action": "昔日太子守在静卧的太子妃床前，以不同时刻叠化：食水始终未动，他拒绝画外欲抬走妻子的人，继续守候。时间省略明确，食水是为呈现“未进食水”的排演转译。",
+          "dialogue": "无台词\n音效：室内静声",
+          "sceneId": "43-04",
+          "visualAssetIds": [
+            "chaoge-crown-prince-bedroom-day",
+            "du-e-crown-prince-past",
+            "chaoge-crown-princess-default",
+            "crown-prince-untouched-food-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-crown-prince-bedroom-day",
+              "usage": "visual",
+              "label": "往事太子府",
+              "quote": "昔日太子府中，太子妃静卧不动",
+              "offset": 2099,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-crown-prince-past",
+              "usage": "visual",
+              "label": "昔日太子",
+              "quote": "年轻太子守在床前",
+              "offset": 2114,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "chaoge-crown-princess-default",
+              "usage": "visual",
+              "label": "太子妃",
+              "quote": "太子妃静卧不动",
+              "offset": 2106,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "crown-prince-untouched-food-default",
+              "usage": "visual",
+              "label": "未动食水的导演转译",
+              "quote": "食水未进",
+              "offset": 2123,
+              "sceneId": "43-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "先交代菩萨在床前施法，再见抚侧脸的手。",
+          "action": "弘光菩萨保住太子妃肉身；太子轻抚妻子柔和的侧脸，虔诚期待，但她始终没有睁眼复活。",
+          "dialogue": "无台词\n音效：低沉灵力声",
+          "sceneId": "43-04",
+          "visualAssetIds": [
+            "chaoge-crown-prince-bedroom-day",
+            "hongguang-bodhisattva-default",
+            "du-e-crown-prince-past",
+            "chaoge-crown-princess-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "低沉灵力声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-crown-prince-bedroom-day",
+              "usage": "visual",
+              "label": "往事太子府",
+              "quote": "昔日太子府中，太子妃静卧不动",
+              "offset": 2099,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "hongguang-bodhisattva-default",
+              "usage": "visual",
+              "label": "弘光菩萨",
+              "quote": "弘光菩萨保住了太子妃肉身",
+              "offset": 2140,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-crown-prince-past",
+              "usage": "visual",
+              "label": "昔日太子",
+              "quote": "年轻太子守在床前",
+              "offset": 2114,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "chaoge-crown-princess-default",
+              "usage": "visual",
+              "label": "太子妃",
+              "quote": "太子妃静卧不动",
+              "offset": 2106,
+              "sceneId": "43-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6,
+          "camera": "先取太子衣饰与身影近景，再退至空旷道路远景，以渐隐衔接墓前。",
+          "action": "回忆转到离朝道路，昔日太子独自向远处走；画面从太子衣饰移到空旷道路，人物背影逐渐淡出，时间叠化接下一镜墓前已开始修行的同一人。失位与离朝通过衣饰、远去和时间变化表现，不重现未经原文说明的罢黜经过。",
+          "dialogue": "无台词\n音效：脚步远去",
+          "sceneId": "43-04",
+          "visualAssetIds": [
+            "chaoge-crown-prince-departure-day",
+            "du-e-crown-prince-past"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步远去"
+          ],
+          "evidence": [
+            {
+              "assetId": "du-e-crown-prince-past",
+              "usage": "visual",
+              "label": "昔日太子",
+              "quote": "年轻太子守在床前",
+              "offset": 2114,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "chaoge-crown-prince-departure-day",
+              "usage": "visual",
+              "label": "昔日离朝道路排演空间",
+              "quote": "离开朝廷",
+              "offset": 2210,
+              "sceneId": "43-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 6.0,
+          "camera": "墓前宽景停在长大后的度厄王与墓，逐渐淡出。",
+          "action": "岁月更迭以光影和季节叠化呈现，墓主人最终入土；墓前度厄王已开始修行，是同一人较晚阶段，她没有复活。",
+          "dialogue": "无台词\n音效：风声",
+          "sceneId": "43-04",
+          "visualAssetIds": [
+            "chaoge-crown-princess-tomb-day",
+            "du-e-king-chaoge-043"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-crown-princess-tomb-day",
+              "usage": "visual",
+              "label": "太子妃墓前",
+              "quote": "太子妃终于入土，墓前那个人早已开始修行",
+              "offset": 2220,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-king-chaoge-043",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "度厄王停步，抬头看着繁华街景",
+              "offset": 2057,
+              "sceneId": "43-04"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "id": "part10",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "chaoge-patrol-default",
+        "du-e-king-chaoge-043",
+        "wuzhi-right-guardian-chaoge-disguise",
+        "chaoge-street-people-default",
+        "chaoge-crown-prince-bedroom-day",
+        "du-e-crown-prince-past",
+        "chaoge-crown-princess-default",
+        "crown-prince-untouched-food-default",
+        "hongguang-bodhisattva-default",
+        "chaoge-crown-prince-departure-day",
+        "chaoge-crown-princess-tomb-day"
+      ],
+      "openingAssetIds": [
+        "chaoge-teahouse-street-day",
+        "chaoge-patrol-default",
+        "du-e-king-chaoge-043",
+        "wuzhi-right-guardian-chaoge-disguise",
+        "chaoge-street-people-default"
+      ],
+      "sourceSceneIds": [
+        "43-04"
+      ],
+      "summary": "日间朝歌街头，白衣女子与苍白青年并肩而行。 回忆中太子失位离朝，太子妃最终入土。",
+      "combat": false,
+      "scene": "43-04 @朝歌茶楼前街巷 日 外 | 镜头01–02\n43-04 @昔日太子府卧房 日 内 | 镜头03–04\n43-04 @昔日离朝道路 日 外 | 镜头05\n43-04 @太子妃墓前 日 外 | 镜头06",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "prompt": "←承上：日间朝歌街头，白衣女子与苍白青年并肩而行。\n场景：43-04 @朝歌茶楼前街巷 日 外 | 镜头01–02\n43-04 @昔日太子府卧房 日 内 | 镜头03–04\n43-04 @昔日离朝道路 日 外 | 镜头05\n43-04 @太子妃墓前 日 外 | 镜头06\n人物：按逐镜真实构图、发声和画外状态。\n总时长：26秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–2秒）\n景别／机位／运动：街头宽中景交代交错路径，人流持续。\n画面与动作：@朝歌巡街官差与两名来客擦肩，只短暂看了一眼便巡视；白衣女子易容，青年未显魔气。\n对白／音效：无台词\n音效：脚步、街声\n\n镜头 02（2–4秒）\n景别／机位／运动：双人中景缓抬至街上灯楼。\n画面与动作：@度厄王_朝歌街头停步抬头看繁华街景，@右护法_朝歌易容在旁安静等。\n对白／音效：无台词\n音效：街声\n\n镜头 03（4–11秒）\n景别／机位／运动：固定床边构图，叠化见窗光变化、未动食水和太子拒人手势。\n画面与动作：昔日太子守在静卧的@太子妃床前，以不同时刻叠化：食水始终未动，他拒绝画外欲抬走妻子的人，继续守候。时间省略明确，食水是为呈现“未进食水”的排演转译。\n对白／音效：无台词\n音效：室内静声\n\n镜头 04（11–14秒）\n景别／机位／运动：先交代菩萨在床前施法，再见抚侧脸的手。\n画面与动作：@弘光菩萨保住@太子妃肉身；太子轻抚妻子柔和的侧脸，虔诚期待，但她始终没有睁眼复活。\n对白／音效：无台词\n音效：低沉灵力声\n\n镜头 05（14–20秒）\n景别／机位／运动：先取太子衣饰与身影近景，再退至空旷道路远景，以渐隐衔接墓前。\n画面与动作：回忆转到离朝道路，昔日太子独自向远处走；画面从太子衣饰移到空旷道路，人物背影逐渐淡出，时间叠化接下一镜墓前已开始修行的同一人。失位与离朝通过衣饰、远去和时间变化表现，不重现未经原文说明的罢黜经过。\n对白／音效：无台词\n音效：脚步远去\n\n镜头 06（20–26秒）\n景别／机位／运动：墓前宽景停在长大后的度厄王与墓，逐渐淡出。\n画面与动作：岁月更迭以光影和季节叠化呈现，墓主人最终入土；墓前@度厄王_朝歌街头已开始修行，是同一人较晚阶段，她没有复活。\n对白／音效：无台词\n音效：风声\n\n→衔接：回忆中太子失位离朝，@太子妃最终入土。"
+    },
+    {
+      "title": "亲手拿回来",
+      "opening": "回到朝歌街头，度厄王与右护法_朝歌易容仍在。",
+      "ending": "二人继续前行，身影隐入往来百姓。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4.2,
+          "camera": "度厄王侧脸近景，繁华灯楼在后。",
+          "action": "度厄王心想要亲手取回失去的东西，嘴不动。",
+          "dialogue": "度厄王（OS）【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜OS｜中等音量｜对白（1/1）｜普通话】：「失去的东西，我一定要亲手拿回来。」\n音效：街声",
+          "sceneId": "43-04",
+          "visualAssetIds": [
+            "chaoge-teahouse-street-day",
+            "du-e-king-chaoge-043",
+            "wuzhi-right-guardian-chaoge-disguise",
+            "chaoge-street-people-default"
+          ],
+          "speakerAssetIds": [
+            "du-e-king-chaoge-043"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-teahouse-street-day",
+              "usage": "visual",
+              "label": "朝歌街头",
+              "quote": "场景：朝歌街头及往事回溯，日，外转内",
+              "offset": 1952,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-king-chaoge-043",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "度厄王停步，抬头看着繁华街景",
+              "offset": 2057,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "wuzhi-right-guardian-chaoge-disguise",
+              "usage": "visual",
+              "label": "右护法改容",
+              "quote": "右护法_朝歌易容立在他身旁",
+              "offset": 2072,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "chaoge-street-people-default",
+              "usage": "visual",
+              "label": "朝歌街头百姓",
+              "quote": "二人的身影很快隐进往来百姓中",
+              "offset": 2408,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-king-chaoge-043",
+              "usage": "speaker",
+              "label": "度厄王",
+              "quote": "度厄王（OS）：失去的东西，我一定要亲手拿回来。",
+              "offset": 2312,
+              "sceneId": "43-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 10.6,
+          "camera": "度厄王近中景，右护法安静站一旁。",
+          "action": "度厄王心想故人未能复活，冥府内线也无能为力，往事记忆渐淡；嘴不动。",
+          "dialogue": "度厄王（OS）【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜OS｜中等音量｜对白（1/1）｜普通话】：「太子妃到底没能复活。如今做了冥府内线，也办不到。过去相濡以沫的记忆，已经越来越淡了。」\n音效：街声",
+          "sceneId": "43-04",
+          "visualAssetIds": [
+            "chaoge-teahouse-street-day",
+            "du-e-king-chaoge-043",
+            "wuzhi-right-guardian-chaoge-disguise",
+            "chaoge-street-people-default"
+          ],
+          "speakerAssetIds": [
+            "du-e-king-chaoge-043"
+          ],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-teahouse-street-day",
+              "usage": "visual",
+              "label": "朝歌街头",
+              "quote": "场景：朝歌街头及往事回溯，日，外转内",
+              "offset": 1952,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-king-chaoge-043",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "度厄王停步，抬头看着繁华街景",
+              "offset": 2057,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "wuzhi-right-guardian-chaoge-disguise",
+              "usage": "visual",
+              "label": "右护法改容",
+              "quote": "右护法_朝歌易容立在他身旁",
+              "offset": 2072,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "chaoge-street-people-default",
+              "usage": "visual",
+              "label": "朝歌街头百姓",
+              "quote": "二人的身影很快隐进往来百姓中",
+              "offset": 2408,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-king-chaoge-043",
+              "usage": "speaker",
+              "label": "度厄王",
+              "quote": "度厄王（OS）：太子妃到底没能复活。如今做了冥府内线，也办不到。过去相濡以沫的记忆，已经越来越淡了。",
+              "offset": 2338,
+              "sceneId": "43-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.2,
+          "camera": "街头后景跟二人逐渐没入人群。",
+          "action": "度厄王继续向前，右护法_朝歌易容跟上，两人的身影隐入往来百姓。",
+          "dialogue": "无台词\n音效：脚步、街声",
+          "sceneId": "43-04",
+          "visualAssetIds": [
+            "chaoge-teahouse-street-day",
+            "du-e-king-chaoge-043",
+            "wuzhi-right-guardian-chaoge-disguise",
+            "chaoge-street-people-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-teahouse-street-day",
+              "usage": "visual",
+              "label": "朝歌街头",
+              "quote": "场景：朝歌街头及往事回溯，日，外转内",
+              "offset": 1952,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "du-e-king-chaoge-043",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "度厄王停步，抬头看着繁华街景",
+              "offset": 2057,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "wuzhi-right-guardian-chaoge-disguise",
+              "usage": "visual",
+              "label": "右护法改容",
+              "quote": "右护法_朝歌易容立在他身旁",
+              "offset": 2072,
+              "sceneId": "43-04"
+            },
+            {
+              "assetId": "chaoge-street-people-default",
+              "usage": "visual",
+              "label": "朝歌街头百姓",
+              "quote": "二人的身影很快隐进往来百姓中",
+              "offset": 2408,
+              "sceneId": "43-04"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "id": "part11",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "du-e-king-chaoge-043",
+        "wuzhi-right-guardian-chaoge-disguise",
+        "chaoge-street-people-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-teahouse-street-day",
+        "du-e-king-chaoge-043",
+        "wuzhi-right-guardian-chaoge-disguise",
+        "chaoge-street-people-default"
+      ],
+      "sourceSceneIds": [
+        "43-04"
+      ],
+      "summary": "回到朝歌街头，度厄王与右护法_朝歌易容仍在。 二人继续前行，身影隐入往来百姓。",
+      "combat": false,
+      "scene": "43-04 @朝歌茶楼前街巷 日 外 | 镜头01–03",
+      "characters": "按逐镜真实构图、发声和画外状态。",
+      "independentGeneration": "保留原话及动作因果，桌位与出入场次序明确。",
+      "dialogueThrough": {
+        "line": 31
+      },
+      "prompt": "←承上：回到朝歌街头，@度厄王_朝歌街头与@右护法_朝歌易容仍在。\n场景：43-04 @朝歌茶楼前街巷 日 外 | 镜头01–03\n人物：按逐镜真实构图、发声和画外状态。\n总时长：17秒\n独立生成：保留原话及动作因果，桌位与出入场次序明确。\n\n镜头 01（0–4.2秒）\n景别／机位／运动：度厄王侧脸近景，繁华灯楼在后。\n画面与动作：@度厄王_朝歌街头心想要亲手取回失去的东西，嘴不动。\n对白／音效：@度厄王_朝歌街头【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「失去的东西，我一定要亲手拿回来。」\n音效：街声\n\n镜头 02（4.2–14.8秒）\n景别／机位／运动：度厄王近中景，右护法安静站一旁。\n画面与动作：@度厄王_朝歌街头心想故人未能复活，冥府内线也无能为力，往事记忆渐淡；嘴不动。\n对白／音效：@度厄王_朝歌街头【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「太子妃到底没能复活。如今做了冥府内线，也办不到。过去相濡以沫的记忆，已经越来越淡了。」\n音效：街声\n\n镜头 03（14.8–17秒）\n景别／机位／运动：街头后景跟二人逐渐没入人群。\n画面与动作：@度厄王_朝歌街头继续向前，@右护法_朝歌易容跟上，两人的身影隐入往来@朝歌街头百姓。\n对白／音效：无台词\n音效：脚步、街声\n\n→衔接：二人继续前行，身影隐入往来@朝歌街头百姓。"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "episodeId": "e043",
+  "scriptDigest": "7fd419c3683914ebac05ed3f1ec12b67ab2cd9db5bfcdd46353f82d1319212b3",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "先喝碗酸梅汤",
+      "duration": 20,
+      "summary": "酸梅摊前有围观百姓，碎瓷落在晏温脚下，曹敬靠洛晓晓，姬展眉站十丈外。 姬带曹洛离去，晏温赔碗后跟上；阁楼窗扇接连关闭，摊主确认人走远才长舒气。",
+      "assetIds": [
+        "chaoge-plum-stall-day",
+        "yan-wen-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "ji-zhanmei-025",
+        "chaoge-plum-broken-bowl-default",
+        "chaoge-plum-crowd-default",
+        "chaoge-plum-soup-bowls-default",
+        "chaoge-compensation-coins-default",
+        "chaoge-plum-vendor-default"
+      ],
+      "sourceSceneIds": [
+        "43-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "茶室来客",
+      "duration": 15,
+      "summary": "太清茶室楼下，姬展眉一行刚进门。 展清秋上楼取茶，方闲拉夏叶站起并示意姜离。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "zhan-qingqiu-default",
+        "fang-white",
+        "ji-zhanmei-025",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "yan-wen-default",
+        "xia-human-tied-hair",
+        "jiang-li-paper-body"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "悄悄封听觉",
+      "duration": 16,
+      "summary": "取茶的人上楼后，晏温在后头找座位。 方闲介绍自己，晏温逐句点头，明正卿继续说但无原文。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "yan-wen-default",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "taiqing-teacups-default"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "休书",
+      "duration": 20,
+      "summary": "另一桌姬展眉坐下看曹敬，洛晓晓坐在旁边。 曹敬听说要在休书上签字，脸色发白。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "签与不签",
+      "duration": 30,
+      "summary": "姬展眉面对脸色发白的曹敬。 展清秋下楼拼桌请大家一起聊，方闲率先答应。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "fang-white",
+        "zhan-qingqiu-default",
+        "xia-human-tied-hair",
+        "jiang-li-paper-body",
+        "ming-zhengqing-white-031",
+        "yan-wen-default"
+      ],
+      "sourceSceneIds": [
+        "43-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "柳湘灵来了",
+      "duration": 19,
+      "summary": "茶室拼桌后，众人坐在一起。 柳湘灵在门边认出众人，晏温见明闭嘴才解封听觉。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "yan-wen-default"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "拉她坐下",
+      "duration": 15,
+      "summary": "柳湘灵站门边，房中谈话暂歇。 柳湘灵没有揭穿夏叶身份，望杯中雾气。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "taiqing-teacups-default",
+        "xia-competition-alias-xiaqian",
+        "fang-white",
+        "linan-osmanthus-cake-default"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "没有揭穿",
+      "duration": 15,
+      "summary": "柳湘灵望杯中雾气，没有揭穿身份。 姬展眉提醒曹敬考虑休书。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "liu-xiangling-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "taiqing-teacups-default",
+        "ji-zhanmei-025",
+        "cao-jing-default",
+        "luo-xiaoxiao-default"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "拿好茶盒",
+      "duration": 30,
+      "summary": "姬展眉刚说完休书的事，众人注意转向对面。 柳拿茶盒被姬牵出门，方闲不再继续看热闹。",
+      "assetIds": [
+        "chaoge-taiqing-downstairs",
+        "ji-zhanmei-025",
+        "liu-xiangling-default",
+        "taiqing-teacups-default",
+        "liu-xiangling-paired-swords-default",
+        "zhan-qingqiu-default",
+        "taiqing-tea-box-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "43-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "朝歌街头与往事",
+      "duration": 26,
+      "summary": "日间朝歌街头，白衣女子与苍白青年并肩而行。 回忆中太子失位离朝，太子妃最终入土。",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "chaoge-patrol-default",
+        "du-e-king-chaoge-043",
+        "wuzhi-right-guardian-chaoge-disguise",
+        "chaoge-street-people-default",
+        "chaoge-crown-prince-bedroom-day",
+        "du-e-crown-prince-past",
+        "chaoge-crown-princess-default",
+        "crown-prince-untouched-food-default",
+        "hongguang-bodhisattva-default",
+        "chaoge-crown-prince-departure-day",
+        "chaoge-crown-princess-tomb-day"
+      ],
+      "sourceSceneIds": [
+        "43-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "亲手拿回来",
+      "duration": 17,
+      "summary": "回到朝歌街头，度厄王与右护法_朝歌易容仍在。 二人继续前行，身影隐入往来百姓。",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "du-e-king-chaoge-043",
+        "wuzhi-right-guardian-chaoge-disguise",
+        "chaoge-street-people-default"
+      ],
+      "sourceSceneIds": [
+        "43-04"
+      ],
+      "combat": false
+    }
+  ]
+}

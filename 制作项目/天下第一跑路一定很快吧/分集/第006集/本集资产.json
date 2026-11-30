@@ -1,0 +1,1008 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "cao-jing",
+      "name": "曹敬",
+      "kind": "character"
+    },
+    {
+      "id": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "kind": "character"
+    },
+    {
+      "id": "wugu-elder",
+      "name": "无骨老人",
+      "kind": "character"
+    },
+    {
+      "id": "hei-feng",
+      "name": "黑风",
+      "kind": "character"
+    },
+    {
+      "id": "shigu-hall",
+      "name": "北域蚀骨殿议事厅",
+      "kind": "scene"
+    },
+    {
+      "id": "luo-sword",
+      "name": "洛晓晓长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "forest-thin-horse",
+      "name": "路边瘦马",
+      "kind": "creature"
+    },
+    {
+      "id": "linan-forest-path",
+      "name": "临安城外林间小路及路旁草地",
+      "kind": "scene"
+    },
+    {
+      "id": "xia-picture-book",
+      "name": "夏叶画本",
+      "kind": "prop"
+    },
+    {
+      "id": "blood-robed-bladesman",
+      "name": "血衣刀客",
+      "kind": "character"
+    },
+    {
+      "id": "blue-robed-man-006",
+      "name": "第六集青衣男子",
+      "kind": "character"
+    },
+    {
+      "id": "suantian-mojun",
+      "name": "算天魔君",
+      "kind": "character"
+    },
+    {
+      "id": "tiger-elder",
+      "name": "虎长老",
+      "kind": "character"
+    },
+    {
+      "id": "shigu-side-hall",
+      "name": "蚀骨殿偏殿",
+      "kind": "scene"
+    },
+    {
+      "id": "blood-bladesman-saber",
+      "name": "血衣刀客佩刀",
+      "kind": "prop"
+    },
+    {
+      "id": "suantian-gourd",
+      "name": "算天魔君葫芦",
+      "kind": "prop"
+    },
+    {
+      "id": "blue-robed-man-dagger",
+      "name": "青衣男子匕首",
+      "kind": "prop"
+    },
+    {
+      "id": "forest-horse-reins",
+      "name": "瘦马缰绳",
+      "kind": "prop"
+    },
+    {
+      "id": "luo-sword-sheath",
+      "name": "洛晓晓长剑剑鞘",
+      "kind": "prop"
+    },
+    {
+      "id": "fang-separated-hilt",
+      "name": "方闲裂剑分离残柄",
+      "kind": "prop"
+    },
+    {
+      "id": "fang-blade-shards",
+      "name": "方闲裂剑碎片群",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "xia-human",
+      "subjectId": "xia-ye",
+      "name": "夏叶_人形",
+      "versionLabel": "人形",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，长发铺肩，头顶一缕呆毛，穿黑裙，神情灵动。",
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      "aliases": [
+        "夏叶"
+      ]
+    },
+    {
+      "id": "fang-fractured-sword-default",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "versionLabel": "雪白裂纹剑",
+      "imagePrompt": "方闲裂纹长剑，纯白无缝背景，居中单视图，剑身及剑柄完整入镜，雪白长剑剑身布满清晰裂痕，古风修仙三维动画，画面只出现长剑。",
+      "aliases": [
+        "雪白长剑",
+        "长剑"
+      ]
+    },
+    {
+      "id": "cao-jing-default",
+      "subjectId": "cao-jing",
+      "name": "曹敬",
+      "versionLabel": "公子装",
+      "imagePrompt": "架空古风修仙三维动画，青年男性，一身公子打扮，束发，神情灵动；服色与具体外貌可编辑。",
+      "aliases": [
+        "曹敬"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "luo-xiaoxiao-default",
+      "subjectId": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "versionLabel": "玄衣高马尾",
+      "imagePrompt": "架空古风修仙三维动画，少女，玄色衣装，高马尾，身姿利落，面容清秀，细节可编辑。",
+      "aliases": [
+        "洛晓晓",
+        "黑衣少女"
+      ],
+      "voiceDescription": {
+        "text": "少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "wugu-elder-default",
+      "subjectId": "wugu-elder",
+      "name": "无骨老人",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，年长男性，古风衣袍，身形和衣色可编辑，面部显苍老。",
+      "aliases": [
+        "无骨老人"
+      ],
+      "voiceDescription": {
+        "text": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "luo-sword-default",
+      "subjectId": "luo-sword",
+      "name": "洛晓晓长剑",
+      "versionLabel": "长剑",
+      "imagePrompt": "洛晓晓长剑，纯白无缝背景，居中单视图，古风直剑剑身与剑柄完整入镜，纹样材质可编辑，画面只出现长剑。",
+      "aliases": [
+        "洛晓晓的剑"
+      ]
+    },
+    {
+      "id": "fang-fractured-sword-fragment",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂纹剑单枚碎刃",
+      "versionLabel": "单枚碎刃",
+      "imagePrompt": "方闲裂纹剑单枚碎刃，纯白无缝背景，居中单视图，一枚雪白断裂剑身碎片完整入镜，断缘清晰，画面只出现碎刃。",
+      "aliases": [
+        "碎刃"
+      ]
+    },
+    {
+      "id": "forest-thin-horse-default",
+      "subjectId": "forest-thin-horse",
+      "name": "路边瘦马",
+      "versionLabel": "瘦马",
+      "imagePrompt": "路边瘦马，瘦马，纯白无缝背景，居中单视图，瘦马全身完整入镜，骨架清瘦，自然站立，古风修仙三维动画，毛色可编辑，画面只出现马本体。",
+      "aliases": [
+        "瘦马"
+      ]
+    },
+    {
+      "id": "linan-forest-path-night",
+      "subjectId": "linan-forest-path",
+      "name": "临安城外林间小路及路旁草地",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间暗蓝光，无人无动物。[1.空间档案] 临安城外林间小路，路旁可见草地与灌木。[2.建筑骨架] 林间小路贯通前后并延伸向城池方向，两侧树丛可遮掩。[3.五方十字坐标陈设] 前后为小路，左边树木，右边灌木与草地，中央路面；左右方位为可编辑建议。[4.光影与色彩] 夜色深蓝，树影较深，路面及草地保留辨识度。",
+      "aliases": [
+        "林间小路",
+        "小路及路旁灌木",
+        "路边草地"
+      ]
+    },
+    {
+      "id": "xia-picture-book-default",
+      "subjectId": "xia-picture-book",
+      "name": "夏叶画本",
+      "versionLabel": "画本",
+      "imagePrompt": "夏叶画本，纯白无缝背景，居中单视图，一本古风画本完整入镜，封面与书页清楚，装帧和图画纹理可编辑，画面只出现画本。",
+      "aliases": [
+        "画本"
+      ]
+    },
+    {
+      "id": "shigu-hall-night",
+      "subjectId": "shigu-hall",
+      "name": "北域蚀骨殿议事厅-夜",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间低照度，无人无动物。[1.空间档案] 北域蚀骨殿议事厅，与日景相同的空间布局。[2.建筑骨架] 堂门通外，门至桌案为主轴。[3.五方十字坐标陈设] 前为入口，后为桌案和椅，左右为墙面与通道，中间留空；方位与陈设为建议。[4.光影与色彩] 夜色深冷，室内深木与灰色层次清楚。",
+      "aliases": [
+        "蚀骨殿议事厅",
+        "议事厅"
+      ]
+    },
+    {
+      "id": "hei-feng-bald-hood",
+      "subjectId": "hei-feng",
+      "name": "黑风_光头兜帽",
+      "versionLabel": "光头兜帽",
+      "imagePrompt": "架空古风修仙三维动画，成年年龄感人物，光头，身着带兜帽的古风外袍，兜帽可拉起遮住光头，服色与五官可编辑；性别未明确。",
+      "aliases": [
+        "黑风"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中低音，利落清楚，中等音量，中速，中文普通话；性别及口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "blood-robed-bladesman-default",
+      "subjectId": "blood-robed-bladesman",
+      "name": "血衣刀客",
+      "versionLabel": "血衣",
+      "imagePrompt": "架空古风修仙三维动画，成年年龄感人物，血色古风衣袍，持刀者的利落身形，面容与衣饰细节可编辑；性别原文未明确。",
+      "aliases": [
+        "血衣刀客",
+        "刀哥"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "blue-robed-man-006-default",
+      "subjectId": "blue-robed-man-006",
+      "name": "第六集青衣男子",
+      "versionLabel": "青衣",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，青色古风衣袍，身形灵巧，外貌与服饰细节可编辑。",
+      "aliases": [
+        "青衣男子"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "suantian-mojun-default",
+      "subjectId": "suantian-mojun",
+      "name": "算天魔君",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，青年男性，身形瘦削，气色稍弱，古风衣袍，外貌及服色可编辑。",
+      "aliases": [
+        "算天魔君"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。"
+      }
+    },
+    {
+      "id": "tiger-elder-default",
+      "subjectId": "tiger-elder",
+      "name": "虎长老",
+      "versionLabel": "长老服",
+      "imagePrompt": "架空古风修仙三维动画，成年年龄感人物，古风长老服饰，神情严肃；性别、年龄细节及服色原文未明确，均可编辑。",
+      "aliases": [
+        "虎长老"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "shigu-side-hall-night",
+      "subjectId": "shigu-side-hall",
+      "name": "蚀骨殿偏殿",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间低照度，无人无动物。[1.空间档案] 北域蚀骨殿偏殿。[2.建筑骨架] 房门连接外部通道，室内有桌。[3.五方十字坐标陈设] 前为门，后为墙，左右留通道，中央为木桌；方位为可编辑建议。[4.光影与色彩] 暗色室内有柔和光源，门外透入冷夜色。",
+      "aliases": [
+        "蚀骨殿偏殿",
+        "偏殿"
+      ]
+    },
+    {
+      "id": "blood-bladesman-saber-default",
+      "subjectId": "blood-bladesman-saber",
+      "name": "血衣刀客佩刀",
+      "versionLabel": "佩刀",
+      "imagePrompt": "血衣刀客佩刀，纯白无缝背景，居中单视图，一把古风佩刀完整入镜，刀柄刀身清晰，材质与纹样可编辑，画面只出现佩刀及其固有刀鞘。",
+      "aliases": [
+        "佩刀"
+      ]
+    },
+    {
+      "id": "suantian-gourd-default",
+      "subjectId": "suantian-gourd",
+      "name": "算天魔君葫芦",
+      "versionLabel": "葫芦",
+      "imagePrompt": "算天魔君葫芦，纯白无缝背景，居中单视图，一只古风葫芦容器完整入镜，葫芦口和器身清晰，材质色泽可编辑，画面只出现葫芦。",
+      "aliases": [
+        "葫芦"
+      ]
+    },
+    {
+      "id": "blue-robed-man-dagger-default",
+      "subjectId": "blue-robed-man-dagger",
+      "name": "青衣男子匕首",
+      "versionLabel": "匕首",
+      "imagePrompt": "青衣男子匕首，纯白无缝背景，居中单视图，一把古风短匕首完整入镜，刃与柄清晰，材料纹样可编辑，画面只出现匕首。",
+      "aliases": [
+        "匕首"
+      ]
+    },
+    {
+      "id": "forest-horse-reins-default",
+      "subjectId": "forest-horse-reins",
+      "name": "瘦马缰绳",
+      "versionLabel": "缰绳",
+      "imagePrompt": "瘦马缰绳，纯白无缝背景，居中单视图，一套古风缰绳完整入镜，结构清晰，材质颜色可编辑，画面只出现缰绳。",
+      "aliases": [
+        "缰绳"
+      ]
+    },
+    {
+      "id": "xia-grass-default",
+      "subjectId": "xia-ye",
+      "name": "夏叶_草形本体_日常",
+      "versionLabel": "日常草形",
+      "imagePrompt": "夏叶草形本体，纯白无缝背景，居中单视图，一株细小杂草完整入镜，草叶自然舒展，古风修仙三维动画，草叶色彩可编辑，画面只出现小草。",
+      "aliases": [
+        "夏叶_草形本体",
+        "小草"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "fang-fractured-sword-hilt",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂剑半截剑柄",
+      "versionLabel": "半截剑柄",
+      "imagePrompt": "方闲裂剑半截剑柄，纯白无缝背景，居中单视图，一段不完整剑柄完整入镜，材质与细节可编辑，画面只出现该半截剑柄。",
+      "aliases": [
+        "半截剑柄"
+      ]
+    },
+    {
+      "id": "luo-sword-sheath-default",
+      "subjectId": "luo-sword-sheath",
+      "name": "洛晓晓长剑剑鞘",
+      "versionLabel": "剑鞘",
+      "imagePrompt": "洛晓晓长剑剑鞘，纯白无缝背景，居中单视图，古风长剑剑鞘完整呈现，鞘口与鞘身清楚；材质颜色和纹样原文未明，可编辑，画面只出现剑鞘。",
+      "aliases": [
+        "剑鞘"
+      ]
+    },
+    {
+      "id": "fang-separated-hilt-default",
+      "subjectId": "fang-separated-hilt",
+      "name": "方闲裂剑分离残柄",
+      "versionLabel": "半截剑柄",
+      "imagePrompt": "方闲裂剑分离残柄，一段不完整的古风长剑剑柄，纯白无缝背景，居中单视图，完整展示握柄与断口，材质细节可编辑。",
+      "aliases": []
+    },
+    {
+      "id": "fang-blade-shards-default",
+      "subjectId": "fang-blade-shards",
+      "name": "方闲裂剑碎片群",
+      "versionLabel": "碎剑片",
+      "imagePrompt": "方闲裂剑碎片群，数枚大小不一的雪白剑身碎片，纯白无缝背景，碎片之间留出清晰间隙，完整展示锋利刃缘与不规则断口，古风修仙三维动画。",
+      "aliases": []
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e006",
+      "number": 6,
+      "title": "第六集",
+      "script": "第六集\r\n6-1\r\n场景：北域·蚀骨殿议事厅，夜，内\r\n人物：无骨老人、黑风、血衣刀客、青衣男子、算天魔君、虎长老\r\n△ 无骨老人坐在桌后，手指一下下敲着桌面。黑风半跪在他面前，抬起头。\r\n黑风：我在远处看到洛晓晓出手，她现在的实力应该在洞虚境圆满，到道法境初期之间，外界都低估她了。\r\n血衣刀客（猛地转头）：道法境！她才多大？\r\n青衣男子：那些仙门鼓吹的天骄也才洞虚境！\r\n虎长老（握紧拳头）：此子断不可留，否则日后必成大患！\r\n△ 无骨老人敲桌的手停住。他抬眼扫过几人，身体靠回椅背。\r\n无骨老人（嗓音沙哑）：算了吧……既然这事与听雪楼无关，那我们就当没看见。\r\n△ 血衣刀客跨前一步，按刀的手扣紧。\r\n血衣刀客：掌门！这次还要忍？之前任长老的仇还没报，现在白执事又……\r\n虎长老：掌门！她洛晓晓不过一介散修，道法境初期而已，我们蚀骨殿高手齐出，掌门您又是藏玄境，难道还怕了她不成？\r\n青衣男子（声音抬高）：这次都能忍，要是传出去，我们蚀骨殿在其他魔门面前就再也抬不起头了！\r\n△ 算天魔君身形瘦削，一手掩着嘴，咳得弯下了腰。\r\n算天魔君：对呀，以后连门内弟子出去都会觉得低人一等。\r\n△ 无骨老人一掌拍在桌上。血衣刀客的脚停住，其余几人闭上嘴，转向桌后。\r\n无骨老人（低着头）：都散了吧……\r\n△ 黑风起身退下。血衣刀客站在原地，盯着无骨老人看了片刻，转身走出议事厅。其余三人跟着离开。\r\n6-2\r\n场景：北域·蚀骨殿偏殿，夜，内\r\n人物：黑风、血衣刀客、青衣男子、算天魔君、虎长老\r\n△ 血衣刀客跨进偏殿，把佩刀重重放在桌上。青衣男子跟进来，回头看了眼门外。黑风站在门边。\r\n血衣刀客：依我说，掌门什么都好，就是缺了点魄力。\r\n青衣男子：他年纪大了，站在掌门的角度如履薄冰，都忘记咱们魔道中人的初心了。\r\n虎长老：修魔，杀人，不择手段，这一切，不都是为了无拘无束么？\r\n血衣刀客（手掌按在刀柄上）：之前就有同道私下嘲笑我们，说蚀骨殿只会苟，这事倘若再传出去，那还了得！\r\n黑风（看向几人）：诸位长老的意思是？\r\n血衣刀客（抬起头）：动手！\r\n△ 算天魔君一手扶着桌沿，弯腰咳了好一阵，才直起身。\r\n算天魔君：必须动手……但这件事要瞒着掌门，咱们不能全去。\r\n虎长老（看向血衣刀客）：放在往常，杀一个道法境，就得动用六个道法境，组成杀阵，另加上掌门这个藏玄境。\r\n血衣刀客：那就挑三个实力最强的过去。我前些日子突破至道法境巅峰，现在隐约摸到了藏玄境的门槛，这趟算我一个。\r\n青衣男子（往前迈了一步）：那我也去！有刀哥你带路，这次稳了！\r\n△ 算天魔君咳得肩膀颤动，从怀里取出葫芦，仰头灌了一口。他放下葫芦，扶着桌面的手慢慢握紧。\r\n算天魔君：带我一个，我的实力……各位也是知道的。\r\n△ 血衣刀客转头看他，按在刀柄上的手松开，点了点头。\r\n算天魔君：此行不止是为了给白执事报仇，也有我的一份私心在，实不相瞒，我需要洛晓晓的血。\r\n△ 青衣男子看向葫芦，又把目光移回他脸上。算天魔君将葫芦塞回怀中，指向站在一旁的虎长老。\r\n算天魔君：事关重大，不容有失，除了我们三个，虎长老，你也一起来，事成之后，我会给各位一笔不菲的报酬。\r\n△ 虎长老点头。血衣刀客提起佩刀，带着三人走出偏殿。黑风侧身让开门口，留在门内，看着四人离去。\r\n6-3\r\n场景：临安城外·林间小路，夜，外\r\n人物：方闲_白袍造型、夏叶、洛晓晓、曹敬、青衣男子、血衣刀客、算天魔君、虎长老\r\n△ 洛晓晓与曹敬牵着瘦马走在前面，方闲_白袍造型跟在后面。夏叶抱着画本靠着他的肩，眼睛一合一睁，脚步越来越慢。\r\n△ 方闲_白袍造型接过她手里的画本，收入袖中。夏叶身上亮起微光，缩成一株小草，伏在他掌心。方闲_白袍造型将小草放到肩头，草叶贴着衣领垂下。【形态切换：夏叶→夏叶_草形本体】\r\n△ 前面的洛晓晓忽然偏头，望向林深处，脚步随即加快。\r\n洛晓晓（压低声音）：我们得快点。\r\n曹敬（牵紧缰绳，四处张望）：怎么？又有人追来了？\r\n洛晓晓：我也不确……\r\n△ 青衣男子的身影骤然出现在她面前，匕首带着淡蓝微光，刺向她脖颈。\r\n△ 洛晓晓侧身让开，匕首贴着她颈侧划过。她向后跃开，长剑出鞘，横在身前，将曹敬挡在身后。\r\n青衣男子（站定，轻笑）：果然没那么容易。\r\n洛晓晓（握住剑柄，调整呼吸）：确实不容易，想杀我的话，一个人不太够。\r\n△ 她目光向后一掠。曹敬牵着马退到方闲_白袍造型身边，伸手拉住他的胳膊，两人沿着路边往后退。\r\n青衣男子（抬手拍了两下）：你们这些正道天骄，说话就是傲气。\r\n△ 血衣刀客从右侧林中走出，算天魔君出现在另一侧。虎长老踏上几人身后的小路，挡住退路。\r\n青衣男子：我承认你有傲气的资本，所以……我选择叫人。\r\n△ 曹敬猛地停住，肩膀向下一沉。瘦马仰头打了个响鼻，四蹄钉在原地。曹敬攥紧缰绳，抬起的脚艰难地落回去。\r\n△ 方闲_白袍造型站在他身旁，抬头扫过四道身影。肩上的小草随风颤了一下，他抬手护在草叶旁。\r\n洛晓晓（视线逐个扫过四人）：两个道法境，一个道法巅峰，还有一个……\r\n△ 她的目光停在算天魔君身上。青年弯腰咳了两声，抬起脸，盯住她。\r\n△ 洛晓晓握剑的手绷紧，向后看去。曹敬站在马旁，额头冒汗，仍抓着方闲_白袍造型的胳膊。方闲_白袍造型肩头的小草伏着，叶尖垂到领口。\r\n洛晓晓（OS）：我还有压箱底的手段，能带上曹敬一起远遁。但我们跑了，留下来的方闲就得死。\r\n△ 曹敬迎上她的目光。洛晓晓收回视线，转身面向四人，将长剑握稳，往前踏出一步。\r\n△ 青衣男子微微屈膝，匕首贴在身侧。血衣刀客抬起佩刀，虎长老从后方逼近半步。洛晓晓守在几人前面，剑尖平举。\r\n△ 一片落叶飘下，盖在方闲_白袍造型肩头的小草上。方闲_白袍造型伸指将落叶弹开，草叶在他指边轻轻卷了一下。\r\n△ 洛晓晓向前挥出长剑，衣袖被剑风吹得绷直。\r\n方闲_白袍造型（低声）：剑来！\r\n△ 剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑。他立在树下，一剑斩出。\r\n△ 剑影分成四道，越过洛晓晓，分别斩向四名魔修。青衣男子刚抬起匕首，剑光已经穿过胸口。\r\n△ 血衣刀客举刀的手僵住，算天魔君向后踉跄，虎长老后退的脚还未落稳，三人同时被剑影贯穿。\r\n△ 青衣男子的匕首掉在地上。他的目光越过洛晓晓，落向树下的方闲_白袍造型，身体随即倒下。其余三人先后摔倒，兵器散落在路边。\r\n△ 洛晓晓挥剑的手停在身前。她看向面前倒下的四人，又低头看了眼自己的剑，猛地转过身。\r\n△ 方闲_白袍造型握着半截剑柄，剑身重新散成碎片，流回袖中。他收低手臂，侧头看了看肩上的小草。\r\n洛晓晓（声音发紧）：前辈……\r\n方闲_白袍造型（压着声音）：别叫我前辈，容易折寿。\r\n△ 洛晓晓把剑收回鞘中，向他行礼。曹敬仍抓着方闲_白袍造型的胳膊，愣了片刻，才松开手。\r\n洛晓晓（放缓语气）：那，方掌柜……多谢方掌柜出手相救。\r\n方闲_白袍造型（神色缓下来）：不用谢，还你的。\r\n△ 方闲_白袍造型越过两人，走向路边的四具尸身。洛晓晓站在原地，目光跟着他移动，随后伸手拉了拉曹敬的衣袖。\r\n洛晓晓（低声问曹敬）：这位前辈，到底是谁？\r\n△ 曹敬转头看她，又看向蹲下身的方闲_白袍造型，嘴唇微张，目光停在他袖口。",
+      "scriptDigest": "51eee25e18bde6435bcc3c58ebed37c1d16e87bf0bb3fa11f19cad4845dbe3d4",
+      "allowedAssetIds": [
+        "shigu-hall-night",
+        "wugu-elder-default",
+        "hei-feng-bald-hood",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default",
+        "suantian-mojun-default",
+        "shigu-side-hall-night",
+        "suantian-gourd-default",
+        "linan-forest-path-night",
+        "fang-white",
+        "xia-human",
+        "xia-grass-default",
+        "xia-picture-book-default",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "blue-robed-man-dagger-default",
+        "luo-sword-default",
+        "fang-fractured-sword-default",
+        "luo-sword-sheath-default",
+        "fang-fractured-sword-hilt",
+        "fang-fractured-sword-fragment",
+        "fang-separated-hilt-default",
+        "fang-blade-shards-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "shigu-hall-night",
+          "usage": "visual",
+          "label": "蚀骨殿议事厅",
+          "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+          "offset": 10,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "wugu-elder-default",
+          "usage": "visual",
+          "label": "无骨老人",
+          "quote": "无骨老人坐在桌后，手指一下下敲着桌面",
+          "offset": 61,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "wugu-elder-default",
+          "usage": "speaker",
+          "label": "无骨老人",
+          "quote": "无骨老人（嗓音沙哑）：算了吧……既然这事与听雪楼无关，那我们就当没看见。",
+          "offset": 246,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "hei-feng-bald-hood",
+          "usage": "visual",
+          "label": "黑风",
+          "quote": "黑风半跪在他面前，抬起头",
+          "offset": 80,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "hei-feng-bald-hood",
+          "usage": "speaker",
+          "label": "黑风",
+          "quote": "黑风：我在远处看到洛晓晓出手，她现在的实力应该在洞虚境圆满，到道法境初期之间，外界都低估她了。",
+          "offset": 95,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "blood-robed-bladesman-default",
+          "usage": "visual",
+          "label": "血衣刀客",
+          "quote": "血衣刀客跨前一步，按刀的手扣紧",
+          "offset": 286,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "blood-robed-bladesman-default",
+          "usage": "speaker",
+          "label": "血衣刀客",
+          "quote": "血衣刀客（猛地转头）：道法境！她才多大？",
+          "offset": 144,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "blood-bladesman-saber-default",
+          "usage": "visual",
+          "label": "刀",
+          "quote": "血衣刀客跨前一步，按刀的手扣紧",
+          "offset": 286,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "blue-robed-man-006-default",
+          "usage": "visual",
+          "label": "青衣男子",
+          "quote": "其余几人闭上嘴，转向桌后",
+          "offset": 517,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "blue-robed-man-006-default",
+          "usage": "speaker",
+          "label": "青衣男子",
+          "quote": "青衣男子：那些仙门鼓吹的天骄也才洞虚境！",
+          "offset": 166,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "tiger-elder-default",
+          "usage": "visual",
+          "label": "虎长老",
+          "quote": "虎长老（握紧拳头）：此子断不可留，否则日后必成大患！",
+          "offset": 188,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "tiger-elder-default",
+          "usage": "speaker",
+          "label": "虎长老",
+          "quote": "虎长老（握紧拳头）：此子断不可留，否则日后必成大患！",
+          "offset": 188,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "visual",
+          "label": "算天魔君",
+          "quote": "算天魔君身形瘦削，一手掩着嘴，咳得弯下了腰",
+          "offset": 443,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "speaker",
+          "label": "算天魔君",
+          "quote": "算天魔君：对呀，以后连门内弟子出去都会觉得低人一等。",
+          "offset": 467,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "mention",
+          "label": "洛晓晓",
+          "quote": "黑风：我在远处看到洛晓晓出手，她现在的实力应该在洞虚境圆满，到道法境初期之间，外界都低估她了。",
+          "offset": 95,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "shigu-side-hall-night",
+          "usage": "visual",
+          "label": "蚀骨殿偏殿",
+          "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+          "offset": 603,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "blood-robed-bladesman-default",
+          "usage": "visual",
+          "label": "血衣刀客",
+          "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+          "offset": 648,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "blood-robed-bladesman-default",
+          "usage": "speaker",
+          "label": "血衣刀客",
+          "quote": "血衣刀客：依我说，掌门什么都好，就是缺了点魄力。",
+          "offset": 692,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "blood-bladesman-saber-default",
+          "usage": "visual",
+          "label": "佩刀",
+          "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+          "offset": 648,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "blue-robed-man-006-default",
+          "usage": "visual",
+          "label": "青衣男子",
+          "quote": "青衣男子跟进来，回头看了眼门外",
+          "offset": 667,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "blue-robed-man-006-default",
+          "usage": "speaker",
+          "label": "青衣男子",
+          "quote": "青衣男子：他年纪大了，站在掌门的角度如履薄冰，都忘记咱们魔道中人的初心了。",
+          "offset": 718,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "hei-feng-bald-hood",
+          "usage": "visual",
+          "label": "黑风",
+          "quote": "黑风站在门边",
+          "offset": 683,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "hei-feng-bald-hood",
+          "usage": "speaker",
+          "label": "黑风",
+          "quote": "黑风（看向几人）：诸位长老的意思是？",
+          "offset": 840,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "visual",
+          "label": "算天魔君",
+          "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+          "offset": 877,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "speaker",
+          "label": "算天魔君",
+          "quote": "算天魔君：必须动手……但这件事要瞒着掌门，咱们不能全去。",
+          "offset": 903,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "tiger-elder-default",
+          "usage": "visual",
+          "label": "虎长老",
+          "quote": "虎长老点头",
+          "offset": 1318,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "tiger-elder-default",
+          "usage": "speaker",
+          "label": "虎长老",
+          "quote": "虎长老：修魔，杀人，不择手段，这一切，不都是为了无拘无束么？",
+          "offset": 757,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "suantian-gourd-default",
+          "usage": "visual",
+          "label": "葫芦",
+          "quote": "从怀里取出葫芦，仰头灌了一口",
+          "offset": 1085,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "wugu-elder-default",
+          "usage": "mention",
+          "label": "掌门",
+          "quote": "这件事要瞒着掌门",
+          "offset": 915,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "mention",
+          "label": "洛晓晓",
+          "quote": "我需要洛晓晓的血",
+          "offset": 1207,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "linan-forest-path-night",
+          "usage": "visual",
+          "label": "林间小路",
+          "quote": "场景：临安城外·林间小路，夜，外",
+          "offset": 1370,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型跟在后面",
+          "offset": 1446,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（低声）：剑来！",
+          "offset": 2406,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "xia-human",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶抱着画本靠着他的肩",
+          "offset": 1458,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "xia-grass-default",
+          "usage": "visual",
+          "label": "夏叶_草形本体",
+          "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+          "offset": 1509,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "xia-picture-book-default",
+          "usage": "visual",
+          "label": "画本",
+          "quote": "方闲_白袍造型接过她手里的画本，收入袖中",
+          "offset": 1488,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "visual",
+          "label": "洛晓晓",
+          "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+          "offset": 1431,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "speaker",
+          "label": "洛晓晓",
+          "quote": "洛晓晓（压低声音）：我们得快点。",
+          "offset": 1602,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "speaker",
+          "label": "洛晓晓",
+          "quote": "洛晓晓（OS）：我还有压箱底的手段，能带上曹敬一起远遁。但我们跑了，留下来的方闲就得死。",
+          "offset": 2185,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "visual",
+          "label": "曹敬",
+          "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+          "offset": 1431,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "speaker",
+          "label": "曹敬",
+          "quote": "曹敬（牵紧缰绳，四处张望）：怎么？又有人追来了？",
+          "offset": 1620,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "forest-thin-horse-default",
+          "usage": "visual",
+          "label": "瘦马",
+          "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+          "offset": 1431,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "forest-horse-reins-default",
+          "usage": "visual",
+          "label": "缰绳",
+          "quote": "曹敬（牵紧缰绳，四处张望）：怎么？又有人追来了？",
+          "offset": 1620,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "blue-robed-man-006-default",
+          "usage": "visual",
+          "label": "青衣男子",
+          "quote": "青衣男子的身影骤然出现在她面前",
+          "offset": 1660,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "blue-robed-man-006-default",
+          "usage": "speaker",
+          "label": "青衣男子",
+          "quote": "青衣男子（站定，轻笑）：果然没那么容易。",
+          "offset": 1739,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "blue-robed-man-dagger-default",
+          "usage": "visual",
+          "label": "匕首",
+          "quote": "匕首带着淡蓝微光，刺向她脖颈",
+          "offset": 1676,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "luo-sword-default",
+          "usage": "visual",
+          "label": "洛晓晓长剑",
+          "quote": "她向后跃开，长剑出鞘，横在身前",
+          "offset": 1713,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "blood-robed-bladesman-default",
+          "usage": "visual",
+          "label": "血衣刀客",
+          "quote": "血衣刀客从右侧林中走出",
+          "offset": 1878,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "blood-bladesman-saber-default",
+          "usage": "visual",
+          "label": "佩刀",
+          "quote": "血衣刀客抬起佩刀",
+          "offset": 2290,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "visual",
+          "label": "算天魔君",
+          "quote": "算天魔君出现在另一侧",
+          "offset": 1890,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "tiger-elder-default",
+          "usage": "visual",
+          "label": "虎长老",
+          "quote": "虎长老踏上几人身后的小路，挡住退路",
+          "offset": 1901,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-fractured-sword-default",
+          "usage": "visual",
+          "label": "方闲裂纹长剑",
+          "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+          "offset": 2425,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "luo-sword-sheath-default",
+          "usage": "visual",
+          "label": "洛晓晓长剑剑鞘",
+          "quote": "长剑出鞘，横在身前",
+          "offset": 1719,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "luo-sword-sheath-default",
+          "usage": "visual",
+          "label": "洛晓晓长剑剑鞘",
+          "quote": "洛晓晓把剑收回鞘中",
+          "offset": 2758,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-fractured-sword-hilt",
+          "usage": "visual",
+          "label": "半截剑柄",
+          "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+          "offset": 2425,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-fractured-sword-hilt",
+          "usage": "visual",
+          "label": "半截剑柄",
+          "quote": "方闲_白袍造型握着半截剑柄，剑身重新散成碎片",
+          "offset": 2666,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-fractured-sword-fragment",
+          "usage": "visual",
+          "label": "碎剑片",
+          "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+          "offset": 2425,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-fractured-sword-fragment",
+          "usage": "visual",
+          "label": "碎剑片",
+          "quote": "剑身重新散成碎片，流回袖中",
+          "offset": 2680,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-separated-hilt-default",
+          "usage": "visual",
+          "label": "半截剑柄",
+          "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+          "offset": 2425,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-separated-hilt-default",
+          "usage": "visual",
+          "label": "半截剑柄",
+          "quote": "方闲_白袍造型握着半截剑柄，剑身重新散成碎片",
+          "offset": 2666,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-blade-shards-default",
+          "usage": "visual",
+          "label": "碎剑片",
+          "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+          "offset": 2425,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "fang-blade-shards-default",
+          "usage": "visual",
+          "label": "碎剑片",
+          "quote": "剑身重新散成碎片，流回袖中",
+          "offset": 2680,
+          "sceneId": "6-03"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "speaker",
+          "label": "算天魔君咳嗽",
+          "quote": "一手掩着嘴，咳得弯下了腰。",
+          "offset": 452,
+          "sceneId": "6-01"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "speaker",
+          "label": "算天魔君咳嗽",
+          "quote": "一手扶着桌沿，弯腰咳了好一阵，才直起身。",
+          "offset": 881,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "speaker",
+          "label": "算天魔君咳嗽",
+          "quote": "算天魔君咳得肩膀颤动，从怀里取出葫芦",
+          "offset": 1074,
+          "sceneId": "6-02"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "speaker",
+          "label": "算天魔君咳嗽",
+          "quote": "青年弯腰咳了两声，抬起脸，盯住她。",
+          "offset": 2099,
+          "sceneId": "6-03"
+        }
+      ]
+    }
+  ]
+}

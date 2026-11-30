@@ -1,0 +1,4346 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e034",
+  "scriptDigest": "7e98f3377ad99334eafb73991719c9eeb7688e8a61e520cc72742178f6676130",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fang-fractured-sword-default",
+      "digest": "331b1f616b04829b7d2151c34982288b3eb2dbb025fa69c5b7fb609eed15b69d"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "junzi-sword-kurong",
+      "digest": "6c0da75c2cd16a66aab7066b896efd2f203dcc8defdfed7bb91ba803a288fda9"
+    },
+    {
+      "assetId": "performer-tip-coins-default",
+      "digest": "d6ad2f3ca9653c1c5787d0212ea97efe878cd43c81e4d48c46b6a34f63fd4067"
+    },
+    {
+      "assetId": "performer-tip-tray-default",
+      "digest": "e16b51ae0eef1d418d52dd9cb12977c608348f1675e9b051a1eaf4bf3421414e"
+    },
+    {
+      "assetId": "tea-cup-default",
+      "digest": "cbc0acc14f47418cb34e4d1ffd8bff712379eb0e8f4880335d1c854cae80dd74"
+    },
+    {
+      "assetId": "wuzhi-captain-meng-default",
+      "digest": "7b058021c91c335bebb1a9d97076c7b236480bf533df7eefee03ff10cf777d67"
+    },
+    {
+      "assetId": "wuzhi-grapes-default",
+      "digest": "00ff1dc3594285b4f9d9bd536d275f735648f1bffcfc9dcc78ce66103c06e055"
+    },
+    {
+      "assetId": "wuzhi-performance-crowd-default",
+      "digest": "8d1e18739cf20fc5cc661540e1762b4c0cff4a4a703040a63bc5e94201b2cdd1"
+    },
+    {
+      "assetId": "wuzhi-street-alley-day",
+      "digest": "14adf53090c16bc29fffa66e4a1af30f0c0c76038b613eae9531732fe73b71db"
+    },
+    {
+      "assetId": "wuzhi-training-clearing-day",
+      "digest": "b2dc209d1572c03982db0b45cc979184a19b9a55f926bffee79aeaaf8d755daa"
+    },
+    {
+      "assetId": "wuzhi-yamen-day",
+      "digest": "45fccf5551116b2427fb4f5ed0446dc78a0e65dad407f9cc8f3c1d45e636253a"
+    },
+    {
+      "assetId": "wuzhi-young-constable-default",
+      "digest": "4e3f3751d6a7d9b4b4e14144de31aa4048740caed922ffb81f3411b22b08c20a"
+    },
+    {
+      "assetId": "wuzhi-young-performer-default",
+      "digest": "978b983bc83fb81cf3b43f879437e07bbe6ecf5811cce544e97aef591457456b"
+    },
+    {
+      "assetId": "wuzhi-zhao-closed-room-day",
+      "digest": "7891a7d79da4982a1e9a8ecb3db71dc8fc924f7da777ef8bbc310419eac9bd60"
+    },
+    {
+      "assetId": "wuzhi-zhao-courtyard-day",
+      "digest": "13f11c8dcb0c25490a28d18e8392bdc274386d3260783e808e5477ca4c162756"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "zhao-broken-gate-lock-default",
+      "digest": "b9def27658a540c3f8b6aa931369d534dd7346beae7f78fe0772c9362dcf48cc"
+    },
+    {
+      "assetId": "zhao-corpse-flower-case-default",
+      "digest": "dda2cc843b478911d41d322f0c3a1909438409a5c25b6ebdc355af4d8666a979"
+    },
+    {
+      "assetId": "zhao-family-group-default",
+      "digest": "2cd826ca79d1b39c462250f1136896cb36018f93199159db56ce39f65047b9d2"
+    },
+    {
+      "assetId": "zhao-family-head-default",
+      "digest": "871a5769eed26330cb5bc4758196eaad134936975b562d29f887e20869f50bc3"
+    },
+    {
+      "assetId": "zhao-gold-jade-pendant-default",
+      "digest": "228d9b369aa54cb007b7ecce86ec2c62675753612edf363cef54a7f9b75de29d"
+    },
+    {
+      "assetId": "zhao-servants-default",
+      "digest": "501fb791329281bf608691f3b855911b9e25526bcadce10649a53da8b90a1aaa"
+    },
+    {
+      "assetId": "zhao-six-year-girl-default",
+      "digest": "4dea763db0a80a31e91f7387bf66af5e7ee99ee946085a22eb6ccfc3f515a53a"
+    },
+    {
+      "assetId": "zhao-yellow-dog-033-default",
+      "digest": "1170eb4e88cc90501a3e76309994b6b883009db8bb3b95a98a2d6b763ed0fbc8"
+    },
+    {
+      "assetId": "zhao-young-master-default",
+      "digest": "77fb1d029f44a84dc28c93624b809eecb95b238ce352023848d6bd831a5b7305"
+    },
+    {
+      "assetId": "fang-blade-shards-default",
+      "digest": "2a239b0d476e0f5984323eae2b593a029b402f58ea44e870823ca3281dd5c384"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画；赵府偏房与院落、武治街头巷口、练剑空地及县衙分明。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音；方闲独白为OS；孟捕头呛咳及女围观者赞叹保留不编词。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "方白袍、夏扎发；年轻捕快穿崭新差服。",
+    "sceneAndCamera": "赵府偏房与院落、卖艺街口与僻巷、练剑空地及县衙逐场区分。",
+    "soundAndEditing": "女孩围观赞叹、赏钱落盘、剑碰与孟的呛咳依原文保留；假蝶属法术视觉特效。",
+    "continuityReview": "方敲醒赵家人再解除院中蛊惑；少年卖艺另于空地练剑；玉匣从赵府到县衙。",
+    "characters": [
+      {
+        "name": "赵家主",
+        "appearance": "架空古风修仙三维动画，成年男性，古风富家衣袍；未明细节可编辑。",
+        "voice": "成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。"
+      },
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "赵公子",
+        "appearance": "架空古风修仙三维动画，年轻成年男性，古风富家衣装；未明细节可编辑。",
+        "voice": "成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色与口音待试音。"
+      },
+      {
+        "name": "卖艺围观百姓",
+        "appearance": "架空古风修仙三维动画，围观人群，人物可区分；未明细节可编辑。",
+        "voice": "多名年轻女性人声，中高音区混合，自然短促赞叹，中等音量，快慢错落，普通话，无可辨具体词句；声线可试音调整。"
+      },
+      {
+        "name": "武治年轻捕快",
+        "appearance": "架空古风修仙三维动画，青年男性捕快，崭新古风差服；外貌细节可编辑。",
+        "voice": "青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。"
+      },
+      {
+        "name": "武治县孟捕头",
+        "appearance": "架空古风修仙三维动画，成年男性捕头，古风捕快服；年龄与外貌细节可编辑。",
+        "voice": "成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "家主失控",
+      "duration": 24,
+      "summary": "赵府偏房内玉匣摆在眼前，赵家人面对方夏。 赵家主尖声否认左护法死讯，赵家人一拥而上。",
+      "assetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "zhao-family-head-default",
+        "zhao-corpse-flower-case-default",
+        "fang-white",
+        "zhao-family-group-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "解除蛊惑",
+      "duration": 18,
+      "summary": "赵家人围上方夏。 方依次敲众人头顶，众人迷惘后醒神，家主爬起作揖。",
+      "assetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "xia-human-tied-hair",
+        "zhao-six-year-girl-default",
+        "fang-white",
+        "zhao-family-group-default",
+        "zhao-family-head-default",
+        "zhao-young-master-default"
+      ],
+      "sourceSceneIds": [
+        "34-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "赠吊坠",
+      "duration": 22,
+      "summary": "家主已清醒作揖，方望过他胸前金镶玉。 方收吊坠辞宴，去院内解除仆人与黄狗的蛊惑。",
+      "assetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "fang-white",
+        "zhao-family-head-default",
+        "zhao-young-master-default",
+        "zhao-gold-jade-pendant-default",
+        "wuzhi-zhao-courtyard-day",
+        "zhao-servants-default",
+        "zhao-yellow-dog-033-default",
+        "zhao-broken-gate-lock-default"
+      ],
+      "sourceSceneIds": [
+        "34-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "少年卖艺",
+      "duration": 11,
+      "summary": "街口围观水泄不通，少年掌中火莲转动。 少年握拳熄火讨赏，方认出同门后拉夏离开。",
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "wuzhi-young-performer-default",
+        "wuzhi-performance-crowd-default",
+        "performer-tip-tray-default",
+        "performer-tip-coins-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "招蝶",
+      "duration": 11,
+      "summary": "方拉夏从卖艺人群离开，夏仍回头。 假蝶散向远方，几只落在夏叶肩上。",
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "少女的结局",
+      "duration": 22,
+      "summary": "假蝶落在夏叶肩上，夏小心不动。 方笑意淡去，告诉夏那位少女死了。",
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "xia-human-tied-hair",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "你只是颗草",
+      "duration": 17,
+      "summary": "方刚说少女死了，夏仍抓他衣角。 夏慢慢张臂抱住方腰，方轻拍背并没有推开。",
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "喜欢与练剑",
+      "duration": 24,
+      "summary": "夏安静抱方腰，方的手仍在她背后。 方松开怀抱问教剑，夏轻跳答应。",
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "剑试第一招",
+      "duration": 21,
+      "summary": "巷外空地，堂前燕在方手中拼合，夏抽出枯荣。 枯荣突然刺来，方侧身上挑格开，枯荣落地。",
+      "assetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fang-blade-shards-default",
+        "fang-fractured-sword-default",
+        "junzi-sword-kurong"
+      ],
+      "sourceSceneIds": [
+        "34-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "继续练",
+      "duration": 10,
+      "summary": "枯荣落地，方持剑站在对面。 方斜斩收势，剑停在夏身前一寸。",
+      "assetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fang-fractured-sword-default",
+        "junzi-sword-kurong"
+      ],
+      "sourceSceneIds": [
+        "34-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "落叶与捕快",
+      "duration": 23,
+      "summary": "堂前燕停在夏身前一寸。 夏惊得掉剑、赶紧收剑躲方身后露半张脸。",
+      "assetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "fang-fractured-sword-default",
+        "xia-human-tied-hair",
+        "junzi-sword-kurong",
+        "wuzhi-young-constable-default"
+      ],
+      "sourceSceneIds": [
+        "34-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "杂技也不行",
+      "duration": 24,
+      "summary": "夏躲在方身后，年轻捕快拦住两人。 方愣住，望师弟的方向，收剑答应随捕快去衙门。",
+      "assetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "wuzhi-young-constable-default",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "34-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "前往县衙",
+      "duration": 28,
+      "summary": "年轻捕快昂首在前，方带夏跟在后。 捕快自夸资历与武功，在路上对空气挥拳。",
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "wuzhi-young-constable-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "道长与拳谱",
+      "duration": 21,
+      "summary": "捕快挥拳，方正观察他的发力。 捕快不信方，带两人进衙门。",
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "wuzhi-young-constable-default",
+        "wuzhi-yamen-day",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "衙门报功",
+      "duration": 20,
+      "summary": "捕快领方夏进县衙，孟抬头看见他们。 方笑拍捕快肩并指点他去听雪楼。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-young-constable-default",
+        "wuzhi-captain-meng-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "尸骨花报案",
+      "duration": 27,
+      "summary": "捕快听完方的话，神情失落。 孟捂口鼻看住方脸，夏剥葡萄，堂中只余孟压不住的咳嗽。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-young-constable-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tea-cup-default",
+        "wuzhi-grapes-default",
+        "zhao-corpse-flower-case-default",
+        "wuzhi-captain-meng-default"
+      ],
+      "sourceSceneIds": [
+        "34-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "家主失控",
+      "opening": "赵府偏房内玉匣摆在眼前，赵家人面对方夏。",
+      "ending": "赵家主尖声否认左护法死讯，赵家人一拥而上。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 9,
+          "camera": "赵家主与玉匣近景",
+          "action": "@赵家主看匣一眼收回，勉强挤笑自称普通商人。",
+          "dialogue": "赵家主【成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「这怎么可能呢。仙师，我们赵家都是普通人，做生意的，买这种稀奇古怪的玩意干什么。」",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "zhao-family-head-default",
+            "zhao-corpse-flower-case-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-family-head-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "visual",
+              "label": "赵家主",
+              "quote": "赵家主的眉毛突然拧紧",
+              "offset": 178,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-corpse-flower-case-default",
+              "usage": "visual",
+              "label": "玉匣",
+              "quote": "玉匣摆在眼前",
+              "offset": 66,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "speaker",
+              "label": "赵家主",
+              "quote": "赵家主：这怎么可能呢。仙师，我们赵家都是普通人，做生意的，买这种稀奇古怪的玩意干什么。",
+              "offset": 93,
+              "sceneId": "34-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6,
+          "camera": "方闲近景",
+          "action": "方解释左护法已死，他们受迷惑，官府不会找麻烦。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别怕，左护法已经死了。你们是被迷惑的，官府不会找你们麻烦。」",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型上前，挨个敲过众人头顶",
+              "offset": 300,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：别怕，左护法已经死了。你们是被迷惑的，官府不会找你们麻烦。",
+              "offset": 138,
+              "sceneId": "34-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7,
+          "camera": "家主中近景",
+          "action": "家主眉毛骤拧、双手发抖，扑通跪下歪头捧脸尖声否认。",
+          "dialogue": "赵家主【成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。｜尖声｜中等音量｜对白（1/1）｜普通话】：「不可能！那位大人怎么可能死？大人是我的生命之光！是我的欲念之火！」",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "zhao-family-head-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-family-head-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "visual",
+              "label": "赵家主",
+              "quote": "赵家主的眉毛突然拧紧",
+              "offset": 178,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "speaker",
+              "label": "赵家主",
+              "quote": "赵家主（尖声）：不可能！那位大人怎么可能死？大人是我的生命之光！是我的欲念之火！",
+              "offset": 210,
+              "sceneId": "34-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "屋内中景",
+          "action": "赵家亲眷一拥而上。",
+          "dialogue": "无台词",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "zhao-family-group-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-group-default",
+              "usage": "visual",
+              "label": "赵家亲眷",
+              "quote": "赵家人一拥而上",
+              "offset": 253,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型上前，挨个敲过众人头顶",
+              "offset": 300,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶伸指戳她脸蛋",
+              "offset": 273,
+              "sceneId": "34-01"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "zhao-family-head-default",
+        "zhao-corpse-flower-case-default",
+        "fang-white",
+        "zhao-family-group-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "zhao-family-head-default",
+        "zhao-corpse-flower-case-default"
+      ],
+      "sourceSceneIds": [
+        "34-01"
+      ],
+      "summary": "赵府偏房内玉匣摆在眼前，赵家人面对方夏。 赵家主尖声否认左护法死讯，赵家人一拥而上。",
+      "combat": false,
+      "scene": "34-01 @武治赵府密闭房 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 3
+      },
+      "prompt": "←承上：赵府偏房内玉匣摆在眼前，赵家人面对方夏。\n场景：34-01 @武治赵府密闭房 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–9秒）\n景别／机位／运动：赵家主与玉匣近景\n画面与动作：@赵家主看匣一眼收回，勉强挤笑自称普通商人。\n对白／音效：@赵家主【成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「这怎么可能呢。仙师，我们赵家都是普通人，做生意的，买这种稀奇古怪的玩意干什么。」\n\n镜头 02（9–15秒）\n景别／机位／运动：方闲近景\n画面与动作：方解释左护法已死，他们受迷惑，官府不会找麻烦。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别怕，左护法已经死了。你们是被迷惑的，官府不会找你们麻烦。」\n\n镜头 03（15–22秒）\n景别／机位／运动：家主中近景\n画面与动作：家主眉毛骤拧、双手发抖，扑通跪下歪头捧脸尖声否认。\n对白／音效：@赵家主【成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。｜尖声｜中等音量｜对白（1/1）｜普通话】：「不可能！那位大人怎么可能死？大人是我的生命之光！是我的欲念之火！」\n\n镜头 04（22–24秒）\n景别／机位／运动：屋内中景\n画面与动作：@赵家亲眷一拥而上。\n对白／音效：无台词\n\n→衔接：@赵家主尖声否认左护法死讯，赵家人一拥而上。"
+    },
+    {
+      "id": "part2",
+      "title": "解除蛊惑",
+      "opening": "赵家人围上方夏。",
+      "ending": "方依次敲众人头顶，众人迷惘后醒神，家主爬起作揖。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "夏与女孩近景",
+          "action": "六岁女孩凶瞪 @夏叶_扎发造型 ；夏叶伸指戳脸，女孩张口咬，夏叶惊得缩手。",
+          "dialogue": "无台词",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "xia-human-tied-hair",
+            "zhao-six-year-girl-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶伸指戳她脸蛋",
+              "offset": 273,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-six-year-girl-default",
+              "usage": "visual",
+              "label": "六岁女孩",
+              "quote": "六岁女孩凶巴巴瞪着夏叶",
+              "offset": 261,
+              "sceneId": "34-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6,
+          "camera": "方穿过人群中景",
+          "action": "@方闲_白袍造型 上前挨个敲众人头顶，围拢者逐一停住，先迷惘再醒神；家主看清跪姿忙爬起深揖。",
+          "dialogue": "无台词",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "fang-white",
+            "zhao-family-group-default",
+            "zhao-family-head-default",
+            "zhao-young-master-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型上前，挨个敲过众人头顶",
+              "offset": 300,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-group-default",
+              "usage": "visual",
+              "label": "赵家亲眷",
+              "quote": "赵家人一拥而上",
+              "offset": 253,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "visual",
+              "label": "赵家主",
+              "quote": "赵家主的眉毛突然拧紧",
+              "offset": 178,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-young-master-default",
+              "usage": "visual",
+              "label": "赵公子",
+              "quote": "又招儿子去库房取金银",
+              "offset": 440,
+              "sceneId": "34-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6,
+          "camera": "家主近景",
+          "action": "家主谢救。",
+          "dialogue": "赵家主【成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢仙师相救，否则不知要被那魔头蛊惑多久！」",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "zhao-family-head-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-family-head-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "visual",
+              "label": "赵家主",
+              "quote": "赵家主的眉毛突然拧紧",
+              "offset": 178,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "speaker",
+              "label": "赵家主",
+              "quote": "赵家主：多谢仙师相救，否则不知要被那魔头蛊惑多久！",
+              "offset": 362,
+              "sceneId": "34-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方谦称份内事。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「份内之事，赵家主不必多言。」",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型上前，挨个敲过众人头顶",
+              "offset": 300,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：份内之事，赵家主不必多言。",
+              "offset": 389,
+              "sceneId": "34-01"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "assetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "xia-human-tied-hair",
+        "zhao-six-year-girl-default",
+        "fang-white",
+        "zhao-family-group-default",
+        "zhao-family-head-default",
+        "zhao-young-master-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "xia-human-tied-hair",
+        "zhao-six-year-girl-default"
+      ],
+      "sourceSceneIds": [
+        "34-01"
+      ],
+      "summary": "赵家人围上方夏。 方依次敲众人头顶，众人迷惘后醒神，家主爬起作揖。",
+      "combat": false,
+      "scene": "34-01 @武治赵府密闭房 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：赵家人围上方夏。\n场景：34-01 @武治赵府密闭房 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：18秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：夏与女孩近景\n画面与动作：六岁女孩凶瞪 @夏叶_扎发造型 ；@夏叶_扎发造型伸指戳脸，女孩张口咬，@夏叶_扎发造型惊得缩手。\n对白／音效：无台词\n\n镜头 02（3–9秒）\n景别／机位／运动：方穿过人群中景\n画面与动作：@方闲_白袍造型 上前挨个敲众人头顶，围拢者逐一停住，先迷惘再醒神；家主看清跪姿忙爬起深揖。\n对白／音效：无台词\n\n镜头 03（9–15秒）\n景别／机位／运动：家主近景\n画面与动作：家主谢救。\n对白／音效：@赵家主【成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢仙师相救，否则不知要被那魔头蛊惑多久！」\n\n镜头 04（15–18秒）\n景别／机位／运动：方近景\n画面与动作：方谦称份内事。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「份内之事，赵家主不必多言。」\n\n→衔接：方依次敲众人头顶，众人迷惘后醒神，家主爬起作揖。"
+    },
+    {
+      "id": "part3",
+      "title": "赠吊坠",
+      "opening": "家主已清醒作揖，方望过他胸前金镶玉。",
+      "ending": "方收吊坠辞宴，去院内解除仆人与黄狗的蛊惑。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "家主胸前到递手特写",
+          "action": "方眼睛掠过吊坠；家主摘下，招儿子去库房取金银，将吊坠塞方手中。",
+          "dialogue": "无台词",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "fang-white",
+            "zhao-family-head-default",
+            "zhao-young-master-default",
+            "zhao-gold-jade-pendant-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型上前，挨个敲过众人头顶",
+              "offset": 300,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "visual",
+              "label": "赵家主",
+              "quote": "赵家主的眉毛突然拧紧",
+              "offset": 178,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-young-master-default",
+              "usage": "visual",
+              "label": "赵公子",
+              "quote": "又招儿子去库房取金银",
+              "offset": 440,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-gold-jade-pendant-default",
+              "usage": "visual",
+              "label": "金镶玉",
+              "quote": "将吊坠塞进方闲_白袍造型手里",
+              "offset": 451,
+              "sceneId": "34-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7,
+          "camera": "家主中近景",
+          "action": "家主请方收下，急命设宴。",
+          "dialogue": "赵家主【成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师若是喜欢，尽管拿去。快快快，设宴！今天得好好感谢仙师！」",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "zhao-family-head-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-family-head-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "visual",
+              "label": "赵家主",
+              "quote": "赵家主的眉毛突然拧紧",
+              "offset": 178,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-family-head-default",
+              "usage": "speaker",
+              "label": "赵家主",
+              "quote": "赵家主：仙师若是喜欢，尽管拿去。快快快，设宴！今天得好好感谢仙师！",
+              "offset": 468,
+              "sceneId": "34-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "方近景",
+          "action": "方稍作推辞，收好吊坠，辞宴。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我还有事，就不麻烦赵家主了。」",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-closed-room-day",
+            "fang-white",
+            "zhao-gold-jade-pendant-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-closed-room-day",
+              "usage": "visual",
+              "label": "赵府偏房",
+              "quote": "场景：赵府偏房，日，内",
+              "offset": 22,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型上前，挨个敲过众人头顶",
+              "offset": 300,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-gold-jade-pendant-default",
+              "usage": "visual",
+              "label": "金镶玉",
+              "quote": "将吊坠塞进方闲_白袍造型手里",
+              "offset": 451,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（稍作推辞，收好）：我还有事，就不麻烦赵家主了。",
+              "offset": 503,
+              "sceneId": "34-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6,
+          "camera": "院中中景",
+          "action": "离开前方逐一驱散仆人与黄狗蛊惑；黄狗摇头站起，仆人看着破损门锁茫然想起昨夜访客。",
+          "dialogue": "无台词",
+          "sceneId": "34-01",
+          "visualAssetIds": [
+            "wuzhi-zhao-courtyard-day",
+            "fang-white",
+            "zhao-servants-default",
+            "zhao-yellow-dog-033-default",
+            "zhao-broken-gate-lock-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-zhao-courtyard-day",
+              "usage": "visual",
+              "label": "赵府院内",
+              "quote": "仆人与院内黄狗身上的蛊惑术一一驱散",
+              "offset": 544,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型上前，挨个敲过众人头顶",
+              "offset": 300,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-servants-default",
+              "usage": "visual",
+              "label": "赵府仆人",
+              "quote": "他又将仆人与院内黄狗身上的蛊惑术一一驱散",
+              "offset": 541,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-yellow-dog-033-default",
+              "usage": "visual",
+              "label": "黄狗",
+              "quote": "黄狗摇摇头站起",
+              "offset": 562,
+              "sceneId": "34-01"
+            },
+            {
+              "assetId": "zhao-broken-gate-lock-default",
+              "usage": "visual",
+              "label": "破损门锁",
+              "quote": "仆人看着破损门锁",
+              "offset": 570,
+              "sceneId": "34-01"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "fang-white",
+        "zhao-family-head-default",
+        "zhao-young-master-default",
+        "zhao-gold-jade-pendant-default",
+        "wuzhi-zhao-courtyard-day",
+        "zhao-servants-default",
+        "zhao-yellow-dog-033-default",
+        "zhao-broken-gate-lock-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "fang-white",
+        "zhao-family-head-default",
+        "zhao-young-master-default",
+        "zhao-gold-jade-pendant-default"
+      ],
+      "sourceSceneIds": [
+        "34-01"
+      ],
+      "summary": "家主已清醒作揖，方望过他胸前金镶玉。 方收吊坠辞宴，去院内解除仆人与黄狗的蛊惑。",
+      "combat": false,
+      "scene": "34-01 @武治赵府密闭房 日 内 | 镜头01–03\n34-01 @武治赵府院内 日 外 | 镜头04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 7
+      },
+      "prompt": "←承上：家主已清醒作揖，方望过他胸前金镶玉。\n场景：34-01 @武治赵府密闭房 日 内 | 镜头01–03\n34-01 @武治赵府院内 日 外 | 镜头04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：家主胸前到递手特写\n画面与动作：方眼睛掠过吊坠；家主摘下，招儿子去库房取金银，将吊坠塞方手中。\n对白／音效：无台词\n\n镜头 02（4–11秒）\n景别／机位／运动：家主中近景\n画面与动作：家主请方收下，急命设宴。\n对白／音效：@赵家主【成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师若是喜欢，尽管拿去。快快快，设宴！今天得好好感谢仙师！」\n\n镜头 03（11–16秒）\n景别／机位／运动：方近景\n画面与动作：方稍作推辞，收好吊坠，辞宴。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我还有事，就不麻烦赵家主了。」\n\n镜头 04（16–22秒）\n景别／机位／运动：院中中景\n画面与动作：离开前方逐一驱散仆人与@赵府黄狗蛊惑；@赵府黄狗摇头站起，仆人看着破损门锁茫然想起昨夜访客。\n对白／音效：无台词\n\n→衔接：方收吊坠辞宴，去院内解除仆人与@赵府黄狗的蛊惑。"
+    },
+    {
+      "id": "part4",
+      "title": "少年卖艺",
+      "opening": "街口围观水泄不通，少年掌中火莲转动。",
+      "ending": "少年握拳熄火讨赏，方认出同门后拉夏离开。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "街头远景推进少年掌心",
+          "action": "火莲旋转，花瓣飞出化蝶成群绕少年；女孩们仰望，赞叹声一阵阵。",
+          "dialogue": "无台词",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "wuzhi-young-performer-default",
+            "wuzhi-performance-crowd-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-performance-crowd-default"
+          ],
+          "soundNotes": [
+            "人群中女孩们不可辨的赞叹声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "wuzhi-young-performer-default",
+              "usage": "visual",
+              "label": "卖艺少年",
+              "quote": "少年掌中火莲不停转动",
+              "offset": 654,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "wuzhi-performance-crowd-default",
+              "usage": "visual",
+              "label": "围观百姓",
+              "quote": "街口被围得水泄不通",
+              "offset": 644,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "wuzhi-performance-crowd-default",
+              "usage": "speaker",
+              "label": "卖艺围观百姓",
+              "quote": "赞叹声一阵接一阵",
+              "offset": 688,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "少年近景到讨赏盘特写",
+          "action": "少年额头冒汗，握拳熄火，捧盘讨赏；铜板碎银落盘。",
+          "dialogue": "无台词",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "wuzhi-young-performer-default",
+            "performer-tip-tray-default",
+            "performer-tip-coins-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "铜钱碎银落盘"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "wuzhi-young-performer-default",
+              "usage": "visual",
+              "label": "卖艺少年",
+              "quote": "少年掌中火莲不停转动",
+              "offset": 654,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "performer-tip-tray-default",
+              "usage": "visual",
+              "label": "讨赏盘",
+              "quote": "捧起盘子讨赏",
+              "offset": 714,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "performer-tip-coins-default",
+              "usage": "visual",
+              "label": "赏钱",
+              "quote": "铜板和碎银落进盘里",
+              "offset": 721,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "人群后双人中景",
+          "action": "@方闲_白袍造型 在人群后认出同门面孔，眼角微动，立刻拉夏离开。",
+          "dialogue": "无台词",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wuzhi-young-performer-default",
+            "wuzhi-performance-crowd-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "wuzhi-young-performer-default",
+              "usage": "visual",
+              "label": "卖艺少年",
+              "quote": "少年掌中火莲不停转动",
+              "offset": 654,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "wuzhi-performance-crowd-default",
+              "usage": "visual",
+              "label": "围观百姓",
+              "quote": "街口被围得水泄不通",
+              "offset": 644,
+              "sceneId": "34-02"
+            }
+          ]
+        }
+      ],
+      "duration": 11,
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "wuzhi-young-performer-default",
+        "wuzhi-performance-crowd-default",
+        "performer-tip-tray-default",
+        "performer-tip-coins-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-street-alley-day",
+        "wuzhi-young-performer-default",
+        "wuzhi-performance-crowd-default"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "summary": "街口围观水泄不通，少年掌中火莲转动。 少年握拳熄火讨赏，方认出同门后拉夏离开。",
+      "combat": false,
+      "scene": "34-02 @武治街头与僻巷口 日 外 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 7
+      },
+      "prompt": "←承上：街口围观水泄不通，少年掌中火莲转动。\n场景：34-02 @武治街头与僻巷口 日 外 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：11秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：街头远景推进少年掌心\n画面与动作：火莲旋转，花瓣飞出化蝶成群绕少年；女孩们仰望，赞叹声一阵阵。\n对白／音效：无台词\n音效：人群中女孩们不可辨的赞叹声\n\n镜头 02（4–8秒）\n景别／机位／运动：少年近景到讨赏盘特写\n画面与动作：少年额头冒汗，握拳熄火，捧盘讨赏；铜板碎银落盘。\n对白／音效：无台词\n音效：铜钱碎银落盘\n\n镜头 03（8–11秒）\n景别／机位／运动：人群后双人中景\n画面与动作：@方闲_白袍造型 在人群后认出同门面孔，眼角微动，立刻拉夏离开。\n对白／音效：无台词\n\n→衔接：少年握拳熄火讨赏，方认出同门后拉夏离开。"
+    },
+    {
+      "id": "part5",
+      "title": "招蝶",
+      "opening": "方拉夏从卖艺人群离开，夏仍回头。",
+      "ending": "假蝶散向远方，几只落在夏叶肩上。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "移动双人中景",
+          "action": "夏回头问方会不会招蝴蝶。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的……你会不会招蝴蝶呀？」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（还回头望）：掌柜的……你会不会招蝴蝶呀？",
+              "offset": 766,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方答活的不会假的会。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「活得不会，假的会。」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：活得不会，假的会。",
+              "offset": 791,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "巷口手心特写到夏叶近景",
+          "action": "方停步张手，红青橙及渐变假蝶飞出，部分远散，几只落夏肩；夏不敢大动，眼映光点。",
+          "dialogue": "无台词",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            }
+          ]
+        }
+      ],
+      "duration": 11,
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "summary": "方拉夏从卖艺人群离开，夏仍回头。 假蝶散向远方，几只落在夏叶肩上。",
+      "combat": false,
+      "scene": "34-02 @武治街头与僻巷口 日 外 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 9
+      },
+      "prompt": "←承上：方拉夏从卖艺人群离开，夏仍回头。\n场景：34-02 @武治街头与僻巷口 日 外 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：11秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：移动双人中景\n画面与动作：夏回头问方会不会招蝴蝶。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的……你会不会招蝴蝶呀？」\n\n镜头 02（3–6秒）\n景别／机位／运动：方近景\n画面与动作：方答活的不会假的会。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「活得不会，假的会。」\n\n镜头 03（6–11秒）\n景别／机位／运动：巷口手心特写到夏叶近景\n画面与动作：方停步张手，红青橙及渐变假蝶飞出，部分远散，几只落夏肩；夏不敢大动，眼映光点。\n对白／音效：无台词\n\n→衔接：假蝶散向远方，几只落在@夏叶_扎发造型肩上。"
+    },
+    {
+      "id": "part6",
+      "title": "少女的结局",
+      "opening": "假蝶落在夏叶肩上，夏小心不动。",
+      "ending": "方笑意淡去，告诉夏那位少女死了。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "夏近景",
+          "action": "夏追问是否有人能引活蝶。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「活得不会……是什么意思？有人能引来活的蝴蝶吗？」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：活得不会……是什么意思？有人能引来活的蝴蝶吗？",
+              "offset": 875,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 11,
+          "camera": "方近景",
+          "action": "方说西域香料及体香少女，结局不好。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「西域有种特殊香料能招蜂引蝶，还有个少女天生体香，每次出游都引来蝴蝶作伴。不过少女的结局不太好。」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：西域有种特殊香料能招蜂引蝶，还有个少女天生体香，每次出游都引来蝴蝶作伴。不过少女的结局不太好。",
+              "offset": 903,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "夏抓衣角近景",
+          "action": "夏抓方衣角追问。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「结局？」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（抓住他衣角）：结局？",
+              "offset": 960,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "方与夏近景",
+          "action": "方笑意淡下、迟疑，夏认真看他，方才回答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「死了。特殊者总会招人妒忌的。」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：死了。特殊者总会招人妒忌的。",
+              "offset": 1014,
+              "sceneId": "34-02"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "xia-human-tied-hair",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "wuzhi-street-alley-day",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "summary": "假蝶落在夏叶肩上，夏小心不动。 方笑意淡去，告诉夏那位少女死了。",
+      "combat": false,
+      "scene": "34-02 @武治街头与僻巷口 日 外 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：假蝶落在@夏叶_扎发造型肩上，夏小心不动。\n场景：34-02 @武治街头与僻巷口 日 外 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：夏近景\n画面与动作：夏追问是否有人能引活蝶。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「活得不会……是什么意思？有人能引来活的蝴蝶吗？」\n\n镜头 02（5–16秒）\n景别／机位／运动：方近景\n画面与动作：方说西域香料及体香少女，结局不好。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「西域有种特殊香料能招蜂引蝶，还有个少女天生体香，每次出游都引来蝴蝶作伴。不过少女的结局不太好。」\n\n镜头 03（16–18秒）\n景别／机位／运动：夏抓衣角近景\n画面与动作：夏抓方衣角追问。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「结局？」\n\n镜头 04（18–22秒）\n景别／机位／运动：方与夏近景\n画面与动作：方笑意淡下、迟疑，夏认真看他，方才回答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「死了。特殊者总会招人妒忌的。」\n\n→衔接：方笑意淡去，告诉夏那位少女死了。"
+    },
+    {
+      "id": "part7",
+      "title": "你只是颗草",
+      "opening": "方刚说少女死了，夏仍抓他衣角。",
+      "ending": "夏慢慢张臂抱住方腰，方轻拍背并没有推开。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "双人近景",
+          "action": "方摸夏头；夏眼中光暗下，贴近把脸埋进他怀里。",
+          "dialogue": "无台词",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "夏近景",
+          "action": "夏问自己是否特殊。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那我算不算特殊呀？」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：那我算不算特殊呀？",
+              "offset": 1075,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "方与夏近景",
+          "action": "方轻拍她背，温和回答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不特殊。你只是颗普普通通的草。」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（轻拍她后背）：你不特殊。你只是颗普普通通的草。",
+              "offset": 1089,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "夏近景",
+          "action": "夏轻声重复。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜轻声｜中等音量｜对白（1/1）｜四川话】：「普普通通的草……」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（轻声）：普普通通的草……",
+              "offset": 1122,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "双人中景",
+          "action": "她慢慢张臂环住方腰；方低头看，手停在她背后，不推开。",
+          "dialogue": "无台词",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "summary": "方刚说少女死了，夏仍抓他衣角。 夏慢慢张臂抱住方腰，方轻拍背并没有推开。",
+      "combat": false,
+      "scene": "34-02 @武治街头与僻巷口 日 外 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 16
+      },
+      "prompt": "←承上：方刚说少女死了，夏仍抓他衣角。\n场景：34-02 @武治街头与僻巷口 日 外 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：17秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：双人近景\n画面与动作：方摸夏头；夏眼中光暗下，贴近把脸埋进他怀里。\n对白／音效：无台词\n\n镜头 02（3–6秒）\n景别／机位／运动：夏近景\n画面与动作：夏问自己是否特殊。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那我算不算特殊呀？」\n\n镜头 03（6–11秒）\n景别／机位／运动：方与夏近景\n画面与动作：方轻拍她背，温和回答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不特殊。你只是颗普普通通的草。」\n\n镜头 04（11–14秒）\n景别／机位／运动：夏近景\n画面与动作：夏轻声重复。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜轻声｜中等音量｜对白（1/1）｜四川话】：「普普通通的草……」\n\n镜头 05（14–17秒）\n景别／机位／运动：双人中景\n画面与动作：她慢慢张臂环住方腰；方低头看，手停在她背后，不推开。\n对白／音效：无台词\n\n→衔接：夏慢慢张臂抱住方腰，方轻拍背并没有推开。"
+    },
+    {
+      "id": "part8",
+      "title": "喜欢与练剑",
+      "opening": "夏安静抱方腰，方的手仍在她背后。",
+      "ending": "方松开怀抱问教剑，夏轻跳答应。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "方近景",
+          "action": "方说特殊的是自己，别人打不过他。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「特殊的是我。但是没关系，他们打不过我。」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：特殊的是我。但是没关系，他们打不过我。",
+              "offset": 1185,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 13,
+          "camera": "双人近景缓慢推",
+          "action": "夏安静抱他；方目光从发间转远处不觉笑，再低眼替她撩耳边碎发，心中想以后生活。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜OS（1/1）｜普通话】：「去洛阳开家客栈也好，继续这样游历世间也好。赚钱，买些点心，教她读书写字，帮宗门还还钱……这应该称得上喜欢吧？」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：去洛阳开家客栈也好，继续这样游历世间也好。赚钱，买些点心，教她读书写字，帮宗门还还钱……这应该称得上喜欢吧？",
+              "offset": 1268,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "双人中近景",
+          "action": "蝶仍飞，方松开怀抱认真对视，问她练剑。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我教你练剑吧？」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型在人群后认出那张同门面孔",
+              "offset": 731,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我教你练剑吧？",
+              "offset": 1368,
+              "sceneId": "34-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "夏近景",
+          "action": "夏轻轻跳一下答应。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「好啊。」",
+          "sceneId": "34-02",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "武治街与巷",
+              "quote": "场景：街头、僻静巷口，日，外",
+              "offset": 600,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "几只落在夏叶肩上",
+              "offset": 847,
+              "sceneId": "34-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（轻轻跳一下）：好啊。",
+              "offset": 1385,
+              "sceneId": "34-02"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-02"
+      ],
+      "summary": "夏安静抱方腰，方的手仍在她背后。 方松开怀抱问教剑，夏轻跳答应。",
+      "combat": false,
+      "scene": "34-02 @武治街头与僻巷口 日 外 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 20
+      },
+      "prompt": "←承上：夏安静抱方腰，方的手仍在她背后。\n场景：34-02 @武治街头与僻巷口 日 外 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：方近景\n画面与动作：方说特殊的是自己，别人打不过他。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「特殊的是我。但是没关系，他们打不过我。」\n\n镜头 02（5–18秒）\n景别／机位／运动：双人近景缓慢推\n画面与动作：夏安静抱他；方目光从发间转远处不觉笑，再低眼替她撩耳边碎发，心中想以后生活。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜OS（1/1）｜普通话】(OS) ：「去洛阳开家客栈也好，继续这样游历世间也好。赚钱，买些点心，教她读书写字，帮宗门还还钱……这应该称得上喜欢吧？」\n\n镜头 03（18–22秒）\n景别／机位／运动：双人中近景\n画面与动作：蝶仍飞，方松开怀抱认真对视，问她练剑。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我教你练剑吧？」\n\n镜头 04（22–24秒）\n景别／机位／运动：夏近景\n画面与动作：夏轻轻跳一下答应。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「好啊。」\n\n→衔接：方松开怀抱问教剑，夏轻跳答应。"
+    },
+    {
+      "id": "part9",
+      "title": "剑试第一招",
+      "opening": "巷外空地，堂前燕碎片在方手中开始拼合，夏叶正要抽出枯荣。",
+      "ending": "枯荣突然刺来，方侧身上挑格开，枯荣落地。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "空地双人中景",
+          "action": "@方闲_白袍造型 手中 @方闲裂剑碎片群 汇成 @方闲裂纹长剑 ；夏抽枯荣，看他的剑再看自己的，先怯几分。",
+          "dialogue": "无台词",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "fang-blade-shards-default",
+            "fang-fractured-sword-default",
+            "junzi-sword-kurong"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-blade-shards-default",
+              "usage": "visual",
+              "label": "碎剑片",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "junzi-sword-kurong",
+              "usage": "visual",
+              "label": "枯荣",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方定规则。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「碰到我就算你赢了。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：碰到我就算你赢了。",
+              "offset": 1489,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "夏近景",
+          "action": "夏说他欺负人。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的你欺负人。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的你欺负人。",
+              "offset": 1508,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方说都不用灵力。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「都不用灵力，试试看。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：都不用灵力，试试看。",
+              "offset": 1521,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "夏近景",
+          "action": "夏问自己能否上。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那我上啦？」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：那我上啦？",
+              "offset": 1541,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 7,
+          "camera": "双人中景",
+          "action": "方话未完，夏枯荣突然刺来；方侧身上挑格开，夏松手，枯荣转圈落地。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别有顾忌，就算砍在我身上，也伤不到……」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "fang-fractured-sword-default",
+            "junzi-sword-kurong"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "剑刃格挡、剑落地"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "junzi-sword-kurong",
+              "usage": "visual",
+              "label": "枯荣",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：别有顾忌，就算砍在我身上，也伤不到……",
+              "offset": 1551,
+              "sceneId": "34-03"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "assetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fang-blade-shards-default",
+        "fang-fractured-sword-default",
+        "junzi-sword-kurong"
+      ],
+      "openingAssetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fang-blade-shards-default",
+        "junzi-sword-kurong"
+      ],
+      "sourceSceneIds": [
+        "34-03"
+      ],
+      "summary": "巷外空地，堂前燕在方手中拼合，夏抽出枯荣。 枯荣突然刺来，方侧身上挑格开，枯荣落地。",
+      "combat": false,
+      "scene": "34-03 @武治巷外练剑空地 日 外 | 镜头01–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：巷外空地，堂前燕碎片在方手中开始拼合，@夏叶_扎发造型正要抽出@枯荣。\n场景：34-03 @武治巷外练剑空地 日 外 | 镜头01–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：21秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：空地双人中景\n画面与动作：@方闲_白袍造型 手中 @方闲裂剑碎片群 汇成 @方闲裂纹长剑 ；夏抽@枯荣，看他的剑再看自己的，先怯几分。\n对白／音效：无台词\n\n镜头 02（3–6秒）\n景别／机位／运动：方近景\n画面与动作：方定规则。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「碰到我就算你赢了。」\n\n镜头 03（6–9秒）\n景别／机位／运动：夏近景\n画面与动作：夏说他欺负人。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的你欺负人。」\n\n镜头 04（9–12秒）\n景别／机位／运动：方近景\n画面与动作：方说都不用灵力。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「都不用灵力，试试看。」\n\n镜头 05（12–14秒）\n景别／机位／运动：夏近景\n画面与动作：夏问自己能否上。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那我上啦？」\n\n镜头 06（14–21秒）\n景别／机位／运动：双人中景\n画面与动作：方话未完，夏@枯荣突然刺来；方侧身上挑格开，夏松手，@枯荣转圈落地。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别有顾忌，就算砍在我身上，也伤不到……」\n音效：剑刃格挡、剑落地\n\n→衔接：@枯荣突然刺来，方侧身上挑格开，@枯荣落地。"
+    },
+    {
+      "id": "part10",
+      "title": "继续练",
+      "opening": "枯荣落地，方持剑站在对面。",
+      "ending": "方斜斩收势，剑停在夏身前一寸。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方问她学会偷袭了。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「学会偷袭了是吧？」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：学会偷袭了是吧？",
+              "offset": 1624,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "夏近景",
+          "action": "夏甩手腕喊痛。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「好痛。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（甩手腕）：好痛。",
+              "offset": 1642,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "双人中景",
+          "action": "夏跺脚重新接回枯荣，横斩方颈；方早已等在那里，剑身一震荡开来剑，再斜斩停在她身前一寸。",
+          "dialogue": "无台词",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "fang-fractured-sword-default",
+            "junzi-sword-kurong"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "剑刃碰撞"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "junzi-sword-kurong",
+              "usage": "visual",
+              "label": "枯荣",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            }
+          ]
+        }
+      ],
+      "duration": 10,
+      "assetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fang-fractured-sword-default",
+        "junzi-sword-kurong"
+      ],
+      "openingAssetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "34-03"
+      ],
+      "summary": "枯荣落地，方持剑站在对面。 方斜斩收势，剑停在夏身前一寸。",
+      "combat": false,
+      "scene": "34-03 @武治巷外练剑空地 日 外 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 27
+      },
+      "prompt": "←承上：枯荣落地，方持剑站在对面。\n场景：34-03 @武治巷外练剑空地 日 外 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：10秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：方近景\n画面与动作：方问她学会偷袭了。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「学会偷袭了是吧？」\n\n镜头 02（3–5秒）\n景别／机位／运动：夏近景\n画面与动作：夏甩手腕喊痛。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「好痛。」\n\n镜头 03（5–10秒）\n景别／机位／运动：双人中景\n画面与动作：夏跺脚重新接回@枯荣，横斩方颈；方早已等在那里，剑身一震荡开来剑，再斜斩停在她身前一寸。\n对白／音效：无台词\n音效：剑刃碰撞\n\n→衔接：方斜斩收势，剑停在夏身前一寸。"
+    },
+    {
+      "id": "part11",
+      "title": "落叶与捕快",
+      "opening": "堂前燕停在夏身前一寸。",
+      "ending": "夏惊得掉剑、赶紧收剑躲方身后露半张脸。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 6,
+          "camera": "方近景",
+          "action": "方指出正手、反手、脚步、反应问题，叫继续。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「正手不精，反手无力，脚步松散，反应迟钝。继续。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：正手不精，反手无力，脚步松散，反应迟钝。继续。",
+              "offset": 1717,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "夏中近景",
+          "action": "夏抿唇调息握剑挪步，只喊不动。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「来了。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "xia-human-tied-hair",
+            "junzi-sword-kurong"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "junzi-sword-kurong",
+              "usage": "visual",
+              "label": "枯荣",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：来了。",
+              "offset": 1780,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "落叶与双方中景",
+          "action": "方纹丝不动，落叶飘下夏才悄然下劈，手臂刚抬便被堂前燕挑歪。",
+          "dialogue": "无台词",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "fang-fractured-sword-default",
+            "junzi-sword-kurong"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "junzi-sword-kurong",
+              "usage": "visual",
+              "label": "枯荣",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 8,
+          "camera": "远处捕快跑近中景",
+          "action": "年轻捕快从远处跑来喝止，要求去衙门。",
+          "dialogue": "武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜扬声｜中等音量｜对白（1/1）｜普通话】：「诶诶诶！都给我停下！持刀动杖，生事扰民，跟我去衙门走一趟！」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "wuzhi-young-constable-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-young-constable-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快（从远处跑来）",
+              "offset": 1832,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "speaker",
+              "label": "武治年轻捕快",
+              "quote": "年轻捕快（从远处跑来）：诶诶诶！都给我停下！持刀动杖，生事扰民，跟我去衙门走一趟！",
+              "offset": 1832,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "夏与方中景",
+          "action": "夏一惊剑又落地，赶紧收剑躲方身后，露半脸看捕快。",
+          "dialogue": "无台词",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "junzi-sword-kurong"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "junzi-sword-kurong",
+              "usage": "visual",
+              "label": "枯荣",
+              "quote": "夏叶抽出枯荣",
+              "offset": 1460,
+              "sceneId": "34-03"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "assetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "fang-fractured-sword-default",
+        "xia-human-tied-hair",
+        "junzi-sword-kurong",
+        "wuzhi-young-constable-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "34-03"
+      ],
+      "summary": "堂前燕停在夏身前一寸。 夏惊得掉剑、赶紧收剑躲方身后露半张脸。",
+      "combat": false,
+      "scene": "34-03 @武治巷外练剑空地 日 外 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：堂前燕停在夏身前一寸。\n场景：34-03 @武治巷外练剑空地 日 外 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：23秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–6秒）\n景别／机位／运动：方近景\n画面与动作：方指出正手、反手、脚步、反应问题，叫继续。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「正手不精，反手无力，脚步松散，反应迟钝。继续。」\n\n镜头 02（6–8秒）\n景别／机位／运动：夏中近景\n画面与动作：夏抿唇调息握剑挪步，只喊不动。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「来了。」\n\n镜头 03（8–12秒）\n景别／机位／运动：落叶与双方中景\n画面与动作：方纹丝不动，落叶飘下夏才悄然下劈，手臂刚抬便被堂前燕挑歪。\n对白／音效：无台词\n\n镜头 04（12–20秒）\n景别／机位／运动：远处捕快跑近中景\n画面与动作：@武治年轻捕快从远处跑来喝止，要求去衙门。\n对白／音效：@武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜扬声｜中等音量｜对白（1/1）｜普通话】：「诶诶诶！都给我停下！持刀动杖，生事扰民，跟我去衙门走一趟！」\n\n镜头 05（20–23秒）\n景别／机位／运动：夏与方中景\n画面与动作：夏一惊剑又落地，赶紧收剑躲方身后，露半脸看捕快。\n对白／音效：无台词\n\n→衔接：夏惊得掉剑、赶紧收剑躲方身后露半张脸。"
+    },
+    {
+      "id": "part12",
+      "title": "杂技也不行",
+      "opening": "夏躲在方身后，年轻捕快拦住两人。",
+      "ending": "方愣住，望师弟的方向，收剑答应随捕快去衙门。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "方近景",
+          "action": "方称不是打架是杂技。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我们没打架，这是杂技。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我们没打架，这是杂技。",
+              "offset": 1913,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "捕快近景",
+          "action": "捕快称杂技也不行。",
+          "dialogue": "武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「杂技？杂技也不行！」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "wuzhi-young-constable-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-young-constable-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快（从远处跑来）",
+              "offset": 1832,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "speaker",
+              "label": "武治年轻捕快",
+              "quote": "年轻捕快：杂技？杂技也不行！",
+              "offset": 1934,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "方指向卖艺方向中景",
+          "action": "方指向卖艺处，称对方更危险还用火；不切出未在空地画面里的少年。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「可那边也有人演啊？比我们危险多了，还会用火呢。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（指向卖艺处）：可那边也有人演啊？比我们危险多了，还会用火呢。",
+              "offset": 1950,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 7,
+          "camera": "捕快近景",
+          "action": "捕快解释卖艺者与衙门商量并租地。",
+          "dialogue": "武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「不一样，他提前跟衙门商量过了。而且那块地人家租下来了。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "wuzhi-young-constable-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-young-constable-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快（从远处跑来）",
+              "offset": 1832,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "speaker",
+              "label": "武治年轻捕快",
+              "quote": "年轻捕快：不一样，他提前跟衙门商量过了。而且那块地人家租下来了。",
+              "offset": 1990,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "方近景",
+          "action": "方愣住，向师弟方向再看一眼，收剑。",
+          "dialogue": "无台词",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方答应走一趟。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「行，那我跟你走一趟。」",
+          "sceneId": "34-03",
+          "visualAssetIds": [
+            "wuzhi-training-clearing-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-training-clearing-day",
+              "usage": "visual",
+              "label": "巷外空地",
+              "quote": "场景：巷外空地，日，外",
+              "offset": 1408,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕在方闲_白袍造型手里拼合",
+              "offset": 1444,
+              "sceneId": "34-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：行，那我跟你走一趟。",
+              "offset": 2052,
+              "sceneId": "34-03"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white",
+        "wuzhi-young-constable-default",
+        "fang-fractured-sword-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-training-clearing-day",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "34-03"
+      ],
+      "summary": "夏躲在方身后，年轻捕快拦住两人。 方愣住，望师弟的方向，收剑答应随捕快去衙门。",
+      "combat": false,
+      "scene": "34-03 @武治巷外练剑空地 日 外 | 镜头01–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 35
+      },
+      "prompt": "←承上：夏躲在方身后，@武治年轻捕快拦住两人。\n场景：34-03 @武治巷外练剑空地 日 外 | 镜头01–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：方近景\n画面与动作：方称不是打架是杂技。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我们没打架，这是杂技。」\n\n镜头 02（4–7秒）\n景别／机位／运动：捕快近景\n画面与动作：捕快称杂技也不行。\n对白／音效：@武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「杂技？杂技也不行！」\n\n镜头 03（7–12秒）\n景别／机位／运动：方指向卖艺方向中景\n画面与动作：方指向卖艺处，称对方更危险还用火；不切出未在空地画面里的少年。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「可那边也有人演啊？比我们危险多了，还会用火呢。」\n\n镜头 04（12–19秒）\n景别／机位／运动：捕快近景\n画面与动作：捕快解释卖艺者与衙门商量并租地。\n对白／音效：@武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「不一样，他提前跟衙门商量过了。而且那块地人家租下来了。」\n\n镜头 05（19–21秒）\n景别／机位／运动：方近景\n画面与动作：方愣住，向师弟方向再看一眼，收剑。\n对白／音效：无台词\n\n镜头 06（21–24秒）\n景别／机位／运动：方近景\n画面与动作：方答应走一趟。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「行，那我跟你走一趟。」\n\n→衔接：方愣住，望师弟的方向，收剑答应随捕快去衙门。"
+    },
+    {
+      "id": "part13",
+      "title": "前往县衙",
+      "opening": "年轻捕快昂首在前，方带夏跟在后。",
+      "ending": "捕快自夸资历与武功，在路上对空气挥拳。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "街道跟拍三人",
+          "action": "捕快衣裳崭新，边走边四下巡视；@方闲_白袍造型 与 @夏叶_扎发造型 在后，方闲顺口问。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「兄弟，你是第一天来吧？」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "wuzhi-young-constable-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "县衙途中",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥开葡萄",
+              "offset": 2784,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：兄弟，你是第一天来吧？",
+              "offset": 2173,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 10,
+          "camera": "捕快边走中景",
+          "action": "捕快否认是新人，称自己最可能接任。",
+          "dialogue": "武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「别套近乎。什么第一天，我可是衙门里的老资历了，等孟捕头升了官，最有可能接替他的就是我！」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "wuzhi-young-constable-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-young-constable-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "县衙途中",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "speaker",
+              "label": "武治年轻捕快",
+              "quote": "年轻捕快：别套近乎。什么第一天，我可是衙门里的老资历了，等孟捕头升了官，最有可能接替他的就是我！",
+              "offset": 2194,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方近景",
+          "action": "方反问。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这么肯定？」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "县衙途中",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这么肯定？",
+              "offset": 2244,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 9,
+          "camera": "捕快近景",
+          "action": "捕快说自己身手最好，仙师卖他拳谱。",
+          "dialogue": "武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那当然，衙门年轻人里身手最好的就是我，前阵子仙师还说我骨骼惊奇，卖了我一本拳谱呢。」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "wuzhi-young-constable-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-young-constable-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "县衙途中",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "speaker",
+              "label": "武治年轻捕快",
+              "quote": "年轻捕快：那当然，衙门年轻人里身手最好的就是我，前阵子仙师还说我骨骼惊奇，卖了我一本拳谱呢。",
+              "offset": 2259,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "捕快与方中景",
+          "action": "捕快对空气打几拳，拳势有力章法乱；方跟着比画，观察发力。",
+          "dialogue": "无台词",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "wuzhi-young-constable-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "县衙途中",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "wuzhi-young-constable-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-street-alley-day",
+        "wuzhi-young-constable-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "34-04"
+      ],
+      "summary": "年轻捕快昂首在前，方带夏跟在后。 捕快自夸资历与武功，在路上对空气挥拳。",
+      "combat": false,
+      "scene": "34-04 @武治街头与僻巷口 日 外 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 39
+      },
+      "prompt": "←承上：@武治年轻捕快昂首在前，方带夏跟在后。\n场景：34-04 @武治街头与僻巷口 日 外 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：28秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：街道跟拍三人\n画面与动作：捕快衣裳崭新，边走边四下巡视；@方闲_白袍造型 与 @夏叶_扎发造型 在后，@方闲_白袍造型顺口问。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「兄弟，你是第一天来吧？」\n\n镜头 02（4–14秒）\n景别／机位／运动：捕快边走中景\n画面与动作：捕快否认是新人，称自己最可能接任。\n对白／音效：@武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「别套近乎。什么第一天，我可是衙门里的老资历了，等孟捕头升了官，最有可能接替他的就是我！」\n\n镜头 03（14–16秒）\n景别／机位／运动：方近景\n画面与动作：方反问。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这么肯定？」\n\n镜头 04（16–25秒）\n景别／机位／运动：捕快近景\n画面与动作：捕快说自己身手最好，仙师卖他拳谱。\n对白／音效：@武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那当然，衙门年轻人里身手最好的就是我，前阵子仙师还说我骨骼惊奇，卖了我一本拳谱呢。」\n\n镜头 05（25–28秒）\n景别／机位／运动：捕快与方中景\n画面与动作：捕快对空气打几拳，拳势有力章法乱；方跟着比画，观察发力。\n对白／音效：无台词\n\n→衔接：捕快自夸资历与武功，在路上对空气挥拳。"
+    },
+    {
+      "id": "part14",
+      "title": "道长与拳谱",
+      "opening": "捕快挥拳，方正观察他的发力。",
+      "ending": "捕快不信方，带两人进衙门。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "方近景",
+          "action": "方问是否被骗。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「有没有一种可能，你被骗了呢？」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "县衙途中",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：有没有一种可能，你被骗了呢？",
+              "offset": 2349,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7,
+          "camera": "捕快近景",
+          "action": "捕快称老道长不会骗人。",
+          "dialogue": "武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「绝无可能！老道长仙风道骨，看不上凡间俗物，凭什么欺骗我一个普通人？」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "wuzhi-young-constable-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-young-constable-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "县衙途中",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "speaker",
+              "label": "武治年轻捕快",
+              "quote": "年轻捕快：绝无可能！老道长仙风道骨，看不上凡间俗物，凭什么欺骗我一个普通人？",
+              "offset": 2373,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8,
+          "camera": "方近景",
+          "action": "方建议同价买一本正经拳谱。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「他是老道长，我是小道长，你付我同样的钱，我起码能给你一份正经拳谱。」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-street-alley-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-street-alley-day",
+              "usage": "visual",
+              "label": "县衙途中",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：他是老道长，我是小道长，你付我同样的钱，我起码能给你一份正经拳谱。",
+              "offset": 2413,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "衙门门口中景",
+          "action": "捕快不信，领方夏进衙门。",
+          "dialogue": "无台词",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-young-constable-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥开葡萄",
+              "offset": 2784,
+              "sceneId": "34-04"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "assetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white",
+        "wuzhi-young-constable-default",
+        "wuzhi-yamen-day",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-street-alley-day",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "34-04"
+      ],
+      "summary": "捕快挥拳，方正观察他的发力。 捕快不信方，带两人进衙门。",
+      "combat": false,
+      "scene": "34-04 @武治街头与僻巷口 日 外 | 镜头01–03\n34-04 @武治县衙 日 内 | 镜头04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 42
+      },
+      "prompt": "←承上：捕快挥拳，方正观察他的发力。\n场景：34-04 @武治街头与僻巷口 日 外 | 镜头01–03\n34-04 @武治县衙 日 内 | 镜头04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：21秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：方近景\n画面与动作：方问是否被骗。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「有没有一种可能，你被骗了呢？」\n\n镜头 02（4–11秒）\n景别／机位／运动：捕快近景\n画面与动作：捕快称老道长不会骗人。\n对白／音效：@武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「绝无可能！老道长仙风道骨，看不上凡间俗物，凭什么欺骗我一个普通人？」\n\n镜头 03（11–19秒）\n景别／机位／运动：方近景\n画面与动作：方建议同价买一本正经拳谱。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「他是老道长，我是小道长，你付我同样的钱，我起码能给你一份正经拳谱。」\n\n镜头 04（19–21秒）\n景别／机位／运动：衙门门口中景\n画面与动作：捕快不信，领方夏进衙门。\n对白／音效：无台词\n\n→衔接：捕快不信方，带两人进衙门。"
+    },
+    {
+      "id": "part15",
+      "title": "衙门报功",
+      "opening": "捕快领方夏进县衙，孟抬头看见他们。",
+      "ending": "方笑拍捕快肩并指点他去听雪楼。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "捕快中景",
+          "action": "捕快扬声报功。",
+          "dialogue": "武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「头！我立功啦！」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-young-constable-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-young-constable-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "speaker",
+              "label": "武治年轻捕快",
+              "quote": "年轻捕快：头！我立功啦！",
+              "offset": 2491,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "孟中景",
+          "action": "@武治县孟捕头 看清后立即起身，向方夏称呼并问报什么功。",
+          "dialogue": "武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「方少侠，夏叶前辈。你立什么功了？」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-captain-meng-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-captain-meng-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "visual",
+              "label": "孟捕头",
+              "quote": "孟捕头抬头",
+              "offset": 2471,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥开葡萄",
+              "offset": 2784,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "speaker",
+              "label": "武治县孟捕头",
+              "quote": "孟捕头：方少侠，夏叶前辈。你立什么功了？",
+              "offset": 2505,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "捕快回头近景",
+          "action": "捕快猛回头。",
+          "dialogue": "武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「少侠？前辈？」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-young-constable-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-young-constable-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "speaker",
+              "label": "武治年轻捕快",
+              "quote": "年轻捕快（猛回头）：少侠？前辈？",
+              "offset": 2527,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 11,
+          "camera": "方与捕快中近景",
+          "action": "方笑着拍拍他肩，解围并告诉他去听雪楼学武。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我迷路了，是他领我来的。以后想学武，去听雪楼，就说方闲让你来的，包进，绝对比你那位老道长靠谱。」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "fang-white",
+            "wuzhi-young-constable-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（笑着拍他肩）：我迷路了，是他领我来的。以后想学武，去听雪楼，就说方闲让你来的，包进，绝对比你那位老道长靠谱。",
+              "offset": 2545,
+              "sceneId": "34-04"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-young-constable-default",
+        "wuzhi-captain-meng-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-young-constable-default"
+      ],
+      "sourceSceneIds": [
+        "34-04"
+      ],
+      "summary": "捕快领方夏进县衙，孟抬头看见他们。 方笑拍捕快肩并指点他去听雪楼。",
+      "combat": false,
+      "scene": "34-04 @武治县衙 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 46
+      },
+      "prompt": "←承上：捕快领方夏进县衙，孟抬头看见他们。\n场景：34-04 @武治县衙 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：20秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：捕快中景\n画面与动作：捕快扬声报功。\n对白／音效：@武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「头！我立功啦！」\n\n镜头 02（2–7秒）\n景别／机位／运动：孟中景\n画面与动作：@武治县孟捕头 看清后立即起身，向方夏称呼并问报什么功。\n对白／音效：@武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「方少侠，夏叶前辈。你立什么功了？」\n\n镜头 03（7–9秒）\n景别／机位／运动：捕快回头近景\n画面与动作：捕快猛回头。\n对白／音效：@武治年轻捕快【青年男声，中音亮，爽直清楚，中等偏响，偏快，普通话；口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「少侠？前辈？」\n\n镜头 04（9–20秒）\n景别／机位／运动：方与捕快中近景\n画面与动作：方笑着拍拍他肩，解围并告诉他去听雪楼学武。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我迷路了，是他领我来的。以后想学武，去听雪楼，就说方闲让你来的，包进，绝对比你那位老道长靠谱。」\n\n→衔接：方笑拍捕快肩并指点他去听雪楼。"
+    },
+    {
+      "id": "part16",
+      "title": "尸骨花报案",
+      "opening": "捕快听完方的话，神情失落。",
+      "ending": "孟捂口鼻看住方脸，夏剥葡萄，堂中只余孟压不住的咳嗽。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 6,
+          "camera": "捕快离开接桌旁中景",
+          "action": "年轻捕快失神退出；方坐下沏茶，给夏一串葡萄，翻袖取出玉匣。",
+          "dialogue": "无台词",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-young-constable-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tea-cup-default",
+            "wuzhi-grapes-default",
+            "zhao-corpse-flower-case-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-young-constable-default",
+              "usage": "visual",
+              "label": "年轻捕快",
+              "quote": "年轻捕快昂首在前，衣裳崭新",
+              "offset": 2128,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥开葡萄",
+              "offset": 2784,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型坐下沏茶",
+              "offset": 2619,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-grapes-default",
+              "usage": "visual",
+              "label": "葡萄",
+              "quote": "给夏叶一串葡萄",
+              "offset": 2631,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "zhao-corpse-flower-case-default",
+              "usage": "visual",
+              "label": "玉匣",
+              "quote": "翻袖取出玉匣",
+              "offset": 2639,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "玉匣与孟反应近景",
+          "action": "尸臭瞬间灌满正堂，孟连忙捂口鼻。",
+          "dialogue": "无台词",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "zhao-corpse-flower-case-default",
+            "wuzhi-captain-meng-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "zhao-corpse-flower-case-default",
+              "usage": "visual",
+              "label": "玉匣",
+              "quote": "翻袖取出玉匣",
+              "offset": 2639,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "visual",
+              "label": "孟捕头",
+              "quote": "孟捕头抬头",
+              "offset": 2471,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "方近景",
+          "action": "方说明尸骨花与左护法。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「尸骨花，左护法干的。」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：尸骨花，左护法干的。",
+              "offset": 2667,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 8,
+          "camera": "孟近景",
+          "action": "孟呛咳中追问左护法与掩日、右护法。",
+          "dialogue": "武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜呛咳｜中等音量｜对白（1/1）｜普通话】：「左护法？！左护法现身了？在哪？做了什么坏事？掩日魔帝和右护法呢？」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-captain-meng-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-captain-meng-default"
+          ],
+          "soundNotes": [
+            "孟捕头呛咳"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "visual",
+              "label": "孟捕头",
+              "quote": "孟捕头抬头",
+              "offset": 2471,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "speaker",
+              "label": "武治县孟捕头",
+              "quote": "孟捕头（呛咳）：左护法？！左护法现身了？在哪？做了什么坏事？掩日魔帝和右护法呢？",
+              "offset": 2687,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "speaker",
+              "label": "武治县孟捕头",
+              "quote": "孟捕头（呛咳）",
+              "offset": 2687,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "方近景",
+          "action": "方叫他别急，告知左已死、掩日还没出关。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别急，已经死了。掩日魔帝还没出关。」",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：别急，已经死了。掩日魔帝还没出关。",
+              "offset": 2729,
+              "sceneId": "34-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3,
+          "camera": "孟与夏的纵深中景",
+          "action": "孟仍捂嘴死盯方的脸，夏在旁剥葡萄；堂中只剩孟压不住的咳嗽。",
+          "dialogue": "无台词",
+          "sceneId": "34-04",
+          "visualAssetIds": [
+            "wuzhi-yamen-day",
+            "wuzhi-captain-meng-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wuzhi-grapes-default"
+          ],
+          "speakerAssetIds": [
+            "wuzhi-captain-meng-default"
+          ],
+          "soundNotes": [
+            "孟捕头压不住的咳嗽声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuzhi-yamen-day",
+              "usage": "visual",
+              "label": "武治县衙",
+              "quote": "场景：去县衙途中、武治县衙，日，外转内",
+              "offset": 2080,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "visual",
+              "label": "孟捕头",
+              "quote": "孟捕头抬头",
+              "offset": 2471,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带着夏叶跟在后面",
+              "offset": 2142,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥开葡萄",
+              "offset": 2784,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-grapes-default",
+              "usage": "visual",
+              "label": "葡萄",
+              "quote": "给夏叶一串葡萄",
+              "offset": 2631,
+              "sceneId": "34-04"
+            },
+            {
+              "assetId": "wuzhi-captain-meng-default",
+              "usage": "speaker",
+              "label": "武治县孟捕头",
+              "quote": "捕头压不住的咳嗽声",
+              "offset": 2800,
+              "sceneId": "34-04"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-young-constable-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tea-cup-default",
+        "wuzhi-grapes-default",
+        "zhao-corpse-flower-case-default",
+        "wuzhi-captain-meng-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-young-constable-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tea-cup-default",
+        "wuzhi-grapes-default",
+        "zhao-corpse-flower-case-default"
+      ],
+      "sourceSceneIds": [
+        "34-04"
+      ],
+      "summary": "捕快听完方的话，神情失落。 孟捂口鼻看住方脸，夏剥葡萄，堂中只余孟压不住的咳嗽。",
+      "combat": false,
+      "scene": "34-04 @武治县衙 日 内 | 镜头01–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 49
+      },
+      "prompt": "←承上：捕快听完方的话，神情失落。\n场景：34-04 @武治县衙 日 内 | 镜头01–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：27秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–6秒）\n景别／机位／运动：捕快离开接桌旁中景\n画面与动作：@武治年轻捕快失神退出；方坐下沏茶，给夏一串葡萄，翻袖取出玉匣。\n对白／音效：无台词\n\n镜头 02（6–9秒）\n景别／机位／运动：玉匣与孟反应近景\n画面与动作：尸臭瞬间灌满正堂，孟连忙捂口鼻。\n对白／音效：无台词\n\n镜头 03（9–12秒）\n景别／机位／运动：方近景\n画面与动作：方说明尸骨花与左护法。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「尸骨花，左护法干的。」\n\n镜头 04（12–20秒）\n景别／机位／运动：孟近景\n画面与动作：孟呛咳中追问左护法与掩日、右护法。\n对白／音效：@武治县孟捕头【成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。｜呛咳｜中等音量｜对白（1/1）｜普通话】：「左护法？！左护法现身了？在哪？做了什么坏事？掩日魔帝和右护法呢？」\n音效：@武治县孟捕头呛咳\n\n镜头 05（20–24秒）\n景别／机位／运动：方近景\n画面与动作：方叫他别急，告知左已死、掩日还没出关。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别急，已经死了。掩日魔帝还没出关。」\n\n镜头 06（24–27秒）\n景别／机位／运动：孟与夏的纵深中景\n画面与动作：孟仍捂嘴死盯方的脸，夏在旁剥葡萄；堂中只剩孟压不住的咳嗽。\n对白／音效：无台词\n音效：@武治县孟捕头压不住的咳嗽声\n\n→衔接：孟捂口鼻看住方脸，夏剥葡萄，堂中只余孟压不住的咳嗽。"
+    }
+  ]
+}

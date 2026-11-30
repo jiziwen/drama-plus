@@ -1,0 +1,2910 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e028",
+  "scriptDigest": "19161762d167a7f5eb084416c06b72068e4d437a46ca20632aa6255c480ccb92",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "baiyun-quiet-room-day",
+      "digest": "e8361d5443e516c56339b0906e5fbb4c064b5f881254eee352ae15e133d33843"
+    },
+    {
+      "assetId": "baiyun-transfer-pills-default",
+      "digest": "9293c65764fc0093763df005e3128e6b6e87afdf5a7e37b704937f406e79776a"
+    },
+    {
+      "assetId": "cao-jing-default",
+      "digest": "9d2b948ef5f62eb40d89152909b64b356df6947b666979401bf1abb39c8b87d2"
+    },
+    {
+      "assetId": "chaoge-lanruo-urgent-file-default",
+      "digest": "a86baab8aa1ea512aed43f308228856a438b9b90be550e96bb1933099bfa3213"
+    },
+    {
+      "assetId": "chaoge-taishi-room-028-day",
+      "digest": "a43d9a6ac8441ea0ec2f9caada01a40f1babb0813c9acde7b07e6bece78158fb"
+    },
+    {
+      "assetId": "fang-fractured-sword-default",
+      "digest": "331b1f616b04829b7d2151c34982288b3eb2dbb025fa69c5b7fb609eed15b69d"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "heishan-bones-028-default",
+      "digest": "5e11b7aa05b129ad3785e589b7ec47457c5f5ec499d11fc4689fb865c45a833f"
+    },
+    {
+      "assetId": "heishan-elder-voice-default",
+      "digest": "e1429e708e77c5f5fddb5c011f603c94e9d6c87d4823f914c0ad56a1a1048273"
+    },
+    {
+      "assetId": "heishan-half-willow-028-default",
+      "digest": "594f67a8aa29bd5aed6c66a800c6d8ac28a5312c2e1da04ccb2d4fca2eb36be1"
+    },
+    {
+      "assetId": "heishan-hidden-black-door-default",
+      "digest": "67613a256718bbdbcbab63ac202f4c405fd231a7f17016ecf19490e8170b1f09"
+    },
+    {
+      "assetId": "heishan-temple-ruins-night",
+      "digest": "e1a0c8773a5302b8e1105845512f22952957b663a09a0d9eae313e3177b718cc"
+    },
+    {
+      "assetId": "heishan-ten-kings-statues-default",
+      "digest": "8b2ebccd00ee7c08429390e4c6e46e0f654bb87f8bbcf0c3feae7781c355716d"
+    },
+    {
+      "assetId": "kong-qizhi-default",
+      "digest": "2ad851e4dd32bac43dcf372400832119d4bf027af2e5f0b535034d13d9839b1b"
+    },
+    {
+      "assetId": "kong-qizhi-disciple-default",
+      "digest": "3d1c6f2cea15276f04019dee65bdf853a55e223b6468e377f0b618a036eecfbb"
+    },
+    {
+      "assetId": "lanruo-captain-liu-default",
+      "digest": "2e9855ad2e9da6a5b91bfd82cbb43c833bdec90165118038333027478ac4d8d9"
+    },
+    {
+      "assetId": "lanruo-case-files-default",
+      "digest": "9d9957482dcda39be103982455dbf1bc5da581dc923d9d53632091024260a105"
+    },
+    {
+      "assetId": "lanruo-ink-brush-default",
+      "digest": "3c27e418068615533d4901f364f5402089c083c33cb8d507199bd27f501221bd"
+    },
+    {
+      "assetId": "lanruo-orange-basket-default",
+      "digest": "5506b966d3220fd073528a539c5172811a5bd493666f97d7d3bf82601ef60228"
+    },
+    {
+      "assetId": "lanruo-sunflower-seeds-default",
+      "digest": "93a5c952c0350382cc3802d96e85583a6d51e513e61c8e5197693599767d92a3"
+    },
+    {
+      "assetId": "lanruo-yamen-day",
+      "digest": "f1d34c903fc653829002d79e24a1ddd624805e24a5bb8157fabc13ec99eb2f61"
+    },
+    {
+      "assetId": "lu-xuezhen-default",
+      "digest": "d98f1fc41d87730381cee05e2e4a25c066736aa7a55d2ac50f12502608325b26"
+    },
+    {
+      "assetId": "luo-sword-default",
+      "digest": "5f5471db3021a29a7032a4caa67bae3567b4541a11872dfb6d038056fc147b07"
+    },
+    {
+      "assetId": "luo-sword-sheath-default",
+      "digest": "e601de0e6e9d59f227d0028a91c734953dddc7c189cdb429b566c3cfa6f82b90"
+    },
+    {
+      "assetId": "luo-xiaoxiao-default",
+      "digest": "e6fa23e1ec67f70950296290145e726a00085c39fafa4c5efe70f8106e812c2f"
+    },
+    {
+      "assetId": "ning-caichen-default",
+      "digest": "e399954db1a40a48021155f4383bd47db2afe6ee761fb9378bc737c0a8c9f084"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "yamen-orange-default",
+      "digest": "de0b1cfb8b25d8791e41d7a287b33cdb685bedaca68abe02383ac4cf0bcdbec8"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画，夜市暖灯与山林水幕、秘室形成区分。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音；黑山老妖四面环绕声，无实体；夏叶含橘的声音不可辨词句。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "宁才辰与前集兰若书生同主体，洛晓晓背剑及剑鞘保持一致。",
+    "sceneAndCamera": "黑山废墟、县衙、白云宗静室和太师府分场。",
+    "soundAndEditing": "黑山老妖四面声、山体崩裂、轻叩门和含糊人声按事件保存。",
+    "continuityReview": "先护罩挡石再剑插劈山，三人落稳碎石消融，黑门敲问后斩尽，县衙再白云宗。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "宁才辰",
+        "appearance": "架空古风修仙三维动画，青年成年男性书生，古风布衣；与兰若书生同一人，外貌服色可编辑。",
+        "voice": "青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。"
+      },
+      {
+        "name": "黑山老妖",
+        "appearance": "架空古风修仙三维动画，仅有从四面传来的声音，原文未提供可见人体外观，不据此生成实体。",
+        "voice": "成年至年长感声音，低音厚重，平稳威压，中等偏响，中速，普通话；环绕回响，性别和口音细节待试音。"
+      },
+      {
+        "name": "兰若县刘捕头",
+        "appearance": "架空古风三维动画，成年男性捕头，古风捕快服，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。"
+      },
+      {
+        "name": "孔奇志",
+        "appearance": "架空古风修仙三维动画，年长男性，须发已老，古风修士衣袍；未明确细节可编辑。",
+        "voice": "老年男声，中低音略沙，平稳清楚，中等音量，偏慢，普通话；音色口音待试音。"
+      },
+      {
+        "name": "曹敬",
+        "appearance": "架空古风修仙三维动画，青年男性，一身公子打扮，束发，神情灵动；服色与具体外貌可编辑。",
+        "voice": "青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "洛晓晓",
+        "appearance": "架空古风修仙三维动画，少女，玄色衣装，高马尾，身姿利落，面容清秀，细节可编辑。",
+        "voice": "少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。"
+      },
+      {
+        "name": "陆学真",
+        "appearance": "架空古风修仙三维动画，成年男性，古风衣袍，仪态稳重，服色与年龄细节可编辑。",
+        "voice": "成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "废墟雾中",
+      "duration": 23,
+      "summary": "黑山寺梁柱正在砸落，夏叶与宁才辰处在各自的护罩中。 方闲辨认四面传来的声源，察觉脚下气息。",
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "heishan-ten-kings-statues-default",
+        "heishan-elder-voice-default"
+      ],
+      "sourceSceneIds": [
+        "28-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "劈开山体",
+      "duration": 25,
+      "summary": "雾和死气围着废墟，夏叶与宁才辰仍在护罩里。 三人平稳落地，碎石消融，裸地只余白骨和半棵柳树。",
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "heishan-elder-voice-default",
+        "fang-fractured-sword-default",
+        "heishan-ten-kings-statues-default",
+        "ning-caichen-default",
+        "heishan-bones-028-default",
+        "heishan-half-willow-028-default"
+      ],
+      "sourceSceneIds": [
+        "28-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "石中黑门",
+      "duration": 19,
+      "summary": "原黑山寺山址只剩裸地、白骨与半棵柳树。 黑门和巨石被斩消失，方闲确认只余普通泥土。",
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "heishan-hidden-black-door-default",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "28-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "离开山址",
+      "duration": 9,
+      "summary": "黑门消失，三人仍在原黑山寺山址。 方夏与宁走远，宁回望已无山无庙的空地。",
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "xia-human-tied-hair",
+        "fang-white",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "28-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "县衙记案",
+      "duration": 26,
+      "summary": "次日县衙内旧卷宗铺开，刘捕头执笔，方闲在桌旁。 方闲要求额外派人和银两，刘继续写。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lanruo-captain-liu-default",
+        "lanruo-case-files-default",
+        "lanruo-ink-brush-default",
+        "yamen-orange-default",
+        "lanruo-sunflower-seeds-default"
+      ],
+      "sourceSceneIds": [
+        "28-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "宁兄的一份",
+      "duration": 24,
+      "summary": "刘捕头继续写，宁才辰端坐在一旁。 方夏带整筐橘子离开，刘抱卷宗上报，宁再行一礼。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "ning-caichen-default",
+        "lanruo-captain-liu-default",
+        "lanruo-ink-brush-default",
+        "lanruo-case-files-default",
+        "xia-human-tied-hair",
+        "yamen-orange-default",
+        "lanruo-orange-basket-default"
+      ],
+      "sourceSceneIds": [
+        "28-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "白云宗传功",
+      "duration": 29,
+      "summary": "白云宗静室，丹药在曹敬面前，孔奇志与弟子、洛晓晓在旁。 孔的弟子离去，洛抱剑鞘关门守在台阶，曹与孔在室内相对。",
+      "assetIds": [
+        "baiyun-quiet-room-day",
+        "kong-qizhi-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "baiyun-transfer-pills-default",
+        "kong-qizhi-disciple-default",
+        "luo-sword-sheath-default"
+      ],
+      "sourceSceneIds": [
+        "28-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "传功与急报",
+      "duration": 12,
+      "summary": "静室门内曹敬、孔奇志相对而坐。 陆学真在太师府握兰若县卷宗踱步，眉头紧皱。",
+      "assetIds": [
+        "baiyun-quiet-room-day",
+        "kong-qizhi-default",
+        "cao-jing-default",
+        "chaoge-taishi-room-028-day",
+        "lu-xuezhen-default",
+        "chaoge-lanruo-urgent-file-default"
+      ],
+      "sourceSceneIds": [
+        "28-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "废墟雾中",
+      "opening": "黑山寺梁柱正在砸落，夏叶与宁才辰处在各自的护罩中。",
+      "ending": "方闲辨认四面传来的声源，察觉脚下气息。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "废墟广角转护罩近景",
+          "action": "梁柱砸落，法堂壁画被乱石吞没，仅十殿阎君像立着；夏挡尘，宁蹲下抱头，二人护罩将瓦砾隔开。",
+          "dialogue": "无台词",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default",
+            "heishan-ten-kings-statues-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "梁柱崩落"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶伸手挡住眼前扬尘",
+              "offset": 93,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰蹲下抱头",
+              "offset": 104,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "heishan-ten-kings-statues-default",
+              "usage": "visual",
+              "label": "十殿阎君像",
+              "quote": "唯有十殿阎君像依然立着",
+              "offset": 81,
+              "sceneId": "28-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 8,
+          "camera": "薄雾远景，平视方闲",
+          "action": "薄雾从废墟升起，雾后露刀山剑树、碎石沸汤，四面响起画外声音，未出现实体。",
+          "dialogue": "黑山老妖（VO）【成年至年长感声音，低音厚重，平稳威压，中等偏响，中速，普通话；环绕回响，性别和口音细节待试音。｜四面环绕｜中等音量｜VO（1/1）｜普通话】：「你不是道法境。这把剑不错，能配得上这把剑，想必你应该是天人境吧？」",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "heishan-elder-voice-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "heishan-elder-voice-default",
+              "usage": "speaker",
+              "label": "黑山老妖",
+              "quote": "黑山老妖（声音从四面传来）：你不是道法境。这把剑不错，能配得上这把剑，想必你应该是天人境吧？",
+              "offset": 176,
+              "sceneId": "28-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方闲中景",
+          "action": "方闲站起伸懒腰。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「差不多吧。」",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（站起，伸懒腰）：差不多吧。",
+              "offset": 224,
+              "sceneId": "28-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 9,
+          "camera": "方闲脚边缓慢推镜",
+          "action": "方转头辨声，四下气息相同，脚下岩石透死意；老妖声仍从四面传来。",
+          "dialogue": "黑山老妖（VO）【成年至年长感声音，低音厚重，平稳威压，中等偏响，中速，普通话；环绕回响，性别和口音细节待试音。｜四面环绕｜中等音量｜VO（1/1）｜普通话】：「天人境，陆地神仙又如何？这里是冥府鬼国！你不妨试一下，现在的你，还剩下几成实力？」",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "heishan-elder-voice-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "heishan-elder-voice-default",
+              "usage": "speaker",
+              "label": "黑山老妖",
+              "quote": "黑山老妖：天人境，陆地神仙又如何？这里是冥府鬼国！你不妨试一下，现在的你，还剩下几成实力？",
+              "offset": 291,
+              "sceneId": "28-01"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "heishan-ten-kings-statues-default",
+        "heishan-elder-voice-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "heishan-ten-kings-statues-default"
+      ],
+      "sourceSceneIds": [
+        "28-01"
+      ],
+      "summary": "黑山寺梁柱正在砸落，夏叶与宁才辰处在各自的护罩中。 方闲辨认四面传来的声源，察觉脚下气息。",
+      "combat": false,
+      "scene": "28-01 @黑山寺废墟及山址 夜 外",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 3
+      },
+      "prompt": "←承上：黑山寺梁柱正在砸落，@夏叶_扎发造型与@宁才辰处在各自的护罩中。\n场景：28-01 @黑山寺废墟及山址 夜 外\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：23秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：废墟广角转护罩近景\n画面与动作：梁柱砸落，法堂壁画被乱石吞没，仅十殿阎君像立着；夏挡尘，宁蹲下抱头，二人护罩将瓦砾隔开。\n对白／音效：无台词\n音效：梁柱崩落\n\n镜头 02（4–12秒）\n景别／机位／运动：薄雾远景，平视方闲\n画面与动作：薄雾从废墟升起，雾后露刀山剑树、碎石沸汤，四面响起画外声音，未出现实体。\n对白／音效：@黑山老妖（VO）【成年至年长感声音，低音厚重，平稳威压，中等偏响，中速，普通话；环绕回响，性别和口音细节待试音。｜四面环绕｜中等音量｜VO（1/1）｜普通话】：「你不是道法境。这把剑不错，能配得上这把剑，想必你应该是天人境吧？」\n\n镜头 03（12–14秒）\n景别／机位／运动：方闲中景\n画面与动作：@方闲_白袍造型站起伸懒腰。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「差不多吧。」\n\n镜头 04（14–23秒）\n景别／机位／运动：方闲脚边缓慢推镜\n画面与动作：方转头辨声，四下气息相同，脚下岩石透死意；老妖声仍从四面传来。\n对白／音效：@黑山老妖（VO）【成年至年长感声音，低音厚重，平稳威压，中等偏响，中速，普通话；环绕回响，性别和口音细节待试音。｜四面环绕｜中等音量｜VO（1/1）｜普通话】：「天人境，陆地神仙又如何？这里是冥府鬼国！你不妨试一下，现在的你，还剩下几成实力？」\n\n→衔接：@方闲_白袍造型辨认四面传来的声源，察觉脚下气息。"
+    },
+    {
+      "id": "part2",
+      "title": "劈开山体",
+      "opening": "雾和死气围着废墟，夏叶与宁才辰仍在护罩里。",
+      "ending": "三人平稳落地，碎石消融，裸地只余白骨和半棵柳树。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "方闲手掌特写接夏叶近景",
+          "action": "方握拳试灵力，低头看地；夏隔罩见他神色不变，也停止乱看。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦。」",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶伸手挡住眼前扬尘",
+              "offset": 93,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：哦。",
+              "offset": 404,
+              "sceneId": "28-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "废墟及方闲侧脸",
+          "action": "老妖冷笑，死气渐浓，整座山低鸣。",
+          "dialogue": "黑山老妖（VO）【成年至年长感声音，低音厚重，平稳威压，中等偏响，中速，普通话；环绕回响，性别和口音细节待试音。｜冷笑｜中等音量｜VO（1/1）｜普通话】：「呵，吓到了吧？」",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "heishan-elder-voice-default"
+          ],
+          "soundNotes": [
+            "山体低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "heishan-elder-voice-default",
+              "usage": "speaker",
+              "label": "黑山老妖",
+              "quote": "黑山老妖（冷笑）：呵，吓到了吧？",
+              "offset": 416,
+              "sceneId": "28-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6,
+          "camera": "方闲近景，目光落向脚下",
+          "action": "方看清气息来处，说找到地方。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我本来有话想问你，可现在没必要了。我找到地方了。」",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我本来有话想问你，可现在没必要了。我找到地方了。",
+              "offset": 479,
+              "sceneId": "28-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "地面及剑柄特写",
+          "action": "画外声音疑惑，山体死气压下，方闲握堂前燕将剑尖插入地面。",
+          "dialogue": "黑山老妖（VO）【成年至年长感声音，低音厚重，平稳威压，中等偏响，中速，普通话；环绕回响，性别和口音细节待试音。｜自然｜中等音量｜VO（1/1）｜普通话】：「嗯？」",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [
+            "heishan-elder-voice-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "方闲_白袍造型握住堂前燕",
+              "offset": 532,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "heishan-elder-voice-default",
+              "usage": "speaker",
+              "label": "黑山老妖",
+              "quote": "黑山老妖：嗯？",
+              "offset": 513,
+              "sceneId": "28-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5,
+          "camera": "地面裂隙延展至全山远景",
+          "action": "灵力从剑下炸开，裂隙沿神坛、石阶到山脚，巨石短暂停住后飞散；山由内而外劈开。",
+          "dialogue": "无台词",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "fang-fractured-sword-default",
+            "heishan-ten-kings-statues-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "山裂与巨石轰响"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "方闲_白袍造型握住堂前燕",
+              "offset": 532,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "heishan-ten-kings-statues-default",
+              "usage": "visual",
+              "label": "十殿阎君像",
+              "quote": "唯有十殿阎君像依然立着",
+              "offset": 81,
+              "sceneId": "28-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4,
+          "camera": "空中中景随三人下降",
+          "action": "温和灵力托三人下落；宁闭眼攥衣襟，夏始终看方闲，三人稳落地。",
+          "dialogue": "无台词",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶伸手挡住眼前扬尘",
+              "offset": 93,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰蹲下抱头",
+              "offset": 104,
+              "sceneId": "28-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 4,
+          "camera": "裸地远景转双人中景",
+          "action": "碎石落下前消融，雾散只余白骨与半棵柳；夏探头问，方回应。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜探头｜中等音量｜对白（1/1）｜四川话】：「掌柜的？」\n方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还没结束。」",
+          "sceneId": "28-01",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "heishan-bones-028-default",
+            "heishan-half-willow-028-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "黑山寺废墟",
+              "quote": "场景：黑山寺废墟，夜，外",
+              "offset": 23,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握了握拳",
+              "offset": 339,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶伸手挡住眼前扬尘",
+              "offset": 93,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "heishan-bones-028-default",
+              "usage": "visual",
+              "label": "白骨",
+              "quote": "只剩几具白骨和半棵柳树",
+              "offset": 711,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "heishan-half-willow-028-default",
+              "usage": "visual",
+              "label": "半棵柳树",
+              "quote": "只剩几具白骨和半棵柳树",
+              "offset": 711,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（探头）：掌柜的？",
+              "offset": 733,
+              "sceneId": "28-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：还没结束。",
+              "offset": 746,
+              "sceneId": "28-01"
+            }
+          ]
+        }
+      ],
+      "duration": 25,
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "heishan-elder-voice-default",
+        "fang-fractured-sword-default",
+        "heishan-ten-kings-statues-default",
+        "ning-caichen-default",
+        "heishan-bones-028-default",
+        "heishan-half-willow-028-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "28-01"
+      ],
+      "summary": "雾和死气围着废墟，夏叶与宁才辰仍在护罩里。 三人平稳落地，碎石消融，裸地只余白骨和半棵柳树。",
+      "combat": false,
+      "scene": "28-01 @黑山寺废墟及山址 夜 外",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 9
+      },
+      "prompt": "←承上：雾和死气围着废墟，@夏叶_扎发造型与@宁才辰仍在护罩里。\n场景：28-01 @黑山寺废墟及山址 夜 外\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：25秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：方闲手掌特写接夏叶近景\n画面与动作：方握拳试灵力，低头看地；夏隔罩见他神色不变，也停止乱看。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦。」\n\n镜头 02（2–4秒）\n景别／机位／运动：废墟及方闲侧脸\n画面与动作：老妖冷笑，死气渐浓，整座山低鸣。\n对白／音效：@黑山老妖（VO）【成年至年长感声音，低音厚重，平稳威压，中等偏响，中速，普通话；环绕回响，性别和口音细节待试音。｜冷笑｜中等音量｜VO（1/1）｜普通话】：「呵，吓到了吧？」\n音效：山体低鸣\n\n镜头 03（4–10秒）\n景别／机位／运动：方闲近景，目光落向脚下\n画面与动作：方看清气息来处，说找到地方。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我本来有话想问你，可现在没必要了。我找到地方了。」\n\n镜头 04（10–12秒）\n景别／机位／运动：地面及剑柄特写\n画面与动作：画外声音疑惑，山体死气压下，@方闲_白袍造型握堂前燕将剑尖插入地面。\n对白／音效：@黑山老妖（VO）【成年至年长感声音，低音厚重，平稳威压，中等偏响，中速，普通话；环绕回响，性别和口音细节待试音。｜自然｜中等音量｜VO（1/1）｜普通话】：「嗯？」\n\n镜头 05（12–17秒）\n景别／机位／运动：地面裂隙延展至全山远景\n画面与动作：灵力从剑下炸开，裂隙沿神坛、石阶到山脚，巨石短暂停住后飞散；山由内而外劈开。\n对白／音效：无台词\n音效：山裂与巨石轰响\n\n镜头 06（17–21秒）\n景别／机位／运动：空中中景随三人下降\n画面与动作：温和灵力托三人下落；宁闭眼攥衣襟，夏始终看@方闲_白袍造型，三人稳落地。\n对白／音效：无台词\n\n镜头 07（21–25秒）\n景别／机位／运动：裸地远景转双人中景\n画面与动作：碎石落下前消融，雾散只余白骨与半棵柳；夏探头问，方回应。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜探头｜中等音量｜对白（1/1）｜四川话】：「掌柜的？」\n@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还没结束。」\n\n→衔接：三人平稳落地，碎石消融，裸地只余白骨和半棵柳树。"
+    },
+    {
+      "id": "part3",
+      "title": "石中黑门",
+      "opening": "原黑山寺山址只剩裸地、白骨与半棵柳树。",
+      "ending": "黑门和巨石被斩消失，方闲确认只余普通泥土。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "巨石中景推至门面特写",
+          "action": "方闲走到最后巨石前以指节敲击，石壳碎开露出一人高黑色双扇门；门雕黑白无常、恶鬼罗刹。",
+          "dialogue": "无台词",
+          "sceneId": "28-02",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "heishan-hidden-black-door-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "敲石、石壳碎裂"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "原山址",
+              "quote": "场景：原黑山寺山址，夜，外",
+              "offset": 769,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型走到最后一块未消融的巨石前",
+              "offset": 806,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "heishan-hidden-black-door-default",
+              "usage": "visual",
+              "label": "黑门",
+              "quote": "里面露出一扇只有一人高的黑门",
+              "offset": 839,
+              "sceneId": "28-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "门旁双人纵深中景",
+          "action": "方近看门缝并以掌掠过门边；@宁才辰 站很远，@夏叶_扎发造型 近些但仍在方身后，不去碰门。",
+          "dialogue": "无台词",
+          "sceneId": "28-02",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default",
+            "heishan-hidden-black-door-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "原山址",
+              "quote": "场景：原黑山寺山址，夜，外",
+              "offset": 769,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型走到最后一块未消融的巨石前",
+              "offset": 806,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走近一点",
+              "offset": 956,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰站得很远",
+              "offset": 923,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "heishan-hidden-black-door-default",
+              "usage": "visual",
+              "label": "黑门",
+              "quote": "里面露出一扇只有一人高的黑门",
+              "offset": 839,
+              "sceneId": "28-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方闲手与门近景",
+          "action": "方轻叩门扉。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「喂？有人吗？」",
+          "sceneId": "28-02",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "heishan-hidden-black-door-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "轻叩"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "原山址",
+              "quote": "场景：原黑山寺山址，夜，外",
+              "offset": 769,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型走到最后一块未消融的巨石前",
+              "offset": 806,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "heishan-hidden-black-door-default",
+              "usage": "visual",
+              "label": "黑门",
+              "quote": "里面露出一扇只有一人高的黑门",
+              "offset": 839,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（轻叩门扉）：喂？有人吗？",
+              "offset": 978,
+              "sceneId": "28-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "门面特写",
+          "action": "门里无回应，方闲等一会儿，雕面凝住不动。",
+          "dialogue": "无台词",
+          "sceneId": "28-02",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "heishan-hidden-black-door-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "原山址",
+              "quote": "场景：原黑山寺山址，夜，外",
+              "offset": 769,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型走到最后一块未消融的巨石前",
+              "offset": 806,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "heishan-hidden-black-door-default",
+              "usage": "visual",
+              "label": "黑门",
+              "quote": "里面露出一扇只有一人高的黑门",
+              "offset": 839,
+              "sceneId": "28-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "方闲侧脸中景",
+          "action": "方闲说话。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「现在没人的话，以后也别有了。」",
+          "sceneId": "28-02",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "heishan-hidden-black-door-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "原山址",
+              "quote": "场景：原黑山寺山址，夜，外",
+              "offset": 769,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型走到最后一块未消融的巨石前",
+              "offset": 806,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "heishan-hidden-black-door-default",
+              "usage": "visual",
+              "label": "黑门",
+              "quote": "里面露出一扇只有一人高的黑门",
+              "offset": 839,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：现在没人的话，以后也别有了。",
+              "offset": 1041,
+              "sceneId": "28-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4,
+          "camera": "剑光横扫门面，接泥地特写",
+          "action": "堂前燕一剑斩下，门及雕刻裂开，碎片落地前消失，巨石也消失；方收剑确认脚下仅余泥土。",
+          "dialogue": "无台词",
+          "sceneId": "28-02",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "heishan-hidden-black-door-default",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "门裂声"
+          ],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "原山址",
+              "quote": "场景：原黑山寺山址，夜，外",
+              "offset": 769,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型走到最后一块未消融的巨石前",
+              "offset": 806,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "heishan-hidden-black-door-default",
+              "usage": "visual",
+              "label": "黑门",
+              "quote": "里面露出一扇只有一人高的黑门",
+              "offset": 839,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕抬起，一剑斩下",
+              "offset": 1066,
+              "sceneId": "28-02"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "heishan-hidden-black-door-default",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "fang-fractured-sword-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "heishan-hidden-black-door-default"
+      ],
+      "sourceSceneIds": [
+        "28-02"
+      ],
+      "summary": "原黑山寺山址只剩裸地、白骨与半棵柳树。 黑门和巨石被斩消失，方闲确认只余普通泥土。",
+      "combat": false,
+      "scene": "28-02 @黑山寺废墟及山址 夜 外",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 11
+      },
+      "prompt": "←承上：原黑山寺山址只剩裸地、白骨与半棵柳树。\n场景：28-02 @黑山寺废墟及山址 夜 外\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：19秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：巨石中景推至门面特写\n画面与动作：@方闲_白袍造型走到最后巨石前以指节敲击，石壳碎开露出一人高黑色双扇门；门雕黑白无常、恶鬼罗刹。\n对白／音效：无台词\n音效：敲石、石壳碎裂\n\n镜头 02（4–7秒）\n景别／机位／运动：门旁双人纵深中景\n画面与动作：方近看门缝并以掌掠过门边；@宁才辰 站很远，@夏叶_扎发造型 近些但仍在方身后，不去碰门。\n对白／音效：无台词\n\n镜头 03（7–9秒）\n景别／机位／运动：方闲手与门近景\n画面与动作：方轻叩门扉。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「喂？有人吗？」\n音效：轻叩\n\n镜头 04（9–11秒）\n景别／机位／运动：门面特写\n画面与动作：门里无回应，@方闲_白袍造型等一会儿，雕面凝住不动。\n对白／音效：无台词\n\n镜头 05（11–15秒）\n景别／机位／运动：方闲侧脸中景\n画面与动作：@方闲_白袍造型说话。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「现在没人的话，以后也别有了。」\n\n镜头 06（15–19秒）\n景别／机位／运动：剑光横扫门面，接泥地特写\n画面与动作：堂前燕一剑斩下，门及雕刻裂开，碎片落地前消失，巨石也消失；方收剑确认脚下仅余泥土。\n对白／音效：无台词\n音效：门裂声\n\n→衔接：黑门和巨石被斩消失，@方闲_白袍造型确认只余普通泥土。"
+    },
+    {
+      "id": "part4",
+      "title": "离开山址",
+      "opening": "黑门消失，三人仍在原黑山寺山址。",
+      "ending": "方夏与宁走远，宁回望已无山无庙的空地。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "夏叶中近景",
+          "action": "夏看黑门消失处发问。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，不进去看看么？」",
+          "sceneId": "28-02",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "原山址",
+              "quote": "场景：原黑山寺山址，夜，外",
+              "offset": 769,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走近一点",
+              "offset": 956,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（看着门消失的地方）：掌柜的，不进去看看么？",
+              "offset": 1179,
+              "sceneId": "28-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "方闲侧脸近景",
+          "action": "方侧脸回答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「进去干嘛？和鬼抢纸钱么？」",
+          "sceneId": "28-02",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "原山址",
+              "quote": "场景：原黑山寺山址，夜，外",
+              "offset": 769,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型走到最后一块未消融的巨石前",
+              "offset": 806,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（侧过脸）：进去干嘛？和鬼抢纸钱么？",
+              "offset": 1205,
+              "sceneId": "28-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "三人背影远景",
+          "action": "夏再看空地后跟方转身，宁忙跟上并走几步回头；身后山庙已不见。",
+          "dialogue": "无台词",
+          "sceneId": "28-02",
+          "visualAssetIds": [
+            "heishan-temple-ruins-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "heishan-temple-ruins-night",
+              "usage": "visual",
+              "label": "原山址",
+              "quote": "场景：原黑山寺山址，夜，外",
+              "offset": 769,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型走到最后一块未消融的巨石前",
+              "offset": 806,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走近一点",
+              "offset": 956,
+              "sceneId": "28-02"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰站得很远",
+              "offset": 923,
+              "sceneId": "28-02"
+            }
+          ]
+        }
+      ],
+      "duration": 9,
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "xia-human-tied-hair",
+        "fang-white",
+        "ning-caichen-default"
+      ],
+      "openingAssetIds": [
+        "heishan-temple-ruins-night",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "28-02"
+      ],
+      "summary": "黑门消失，三人仍在原黑山寺山址。 方夏与宁走远，宁回望已无山无庙的空地。",
+      "combat": false,
+      "scene": "28-02 @黑山寺废墟及山址 夜 外",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：黑门消失，三人仍在原黑山寺山址。\n场景：28-02 @黑山寺废墟及山址 夜 外\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：9秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：夏叶中近景\n画面与动作：夏看黑门消失处发问。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，不进去看看么？」\n\n镜头 02（3–6秒）\n景别／机位／运动：方闲侧脸近景\n画面与动作：方侧脸回答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「进去干嘛？和鬼抢纸钱么？」\n\n镜头 03（6–9秒）\n景别／机位／运动：三人背影远景\n画面与动作：夏再看空地后跟方转身，宁忙跟上并走几步回头；身后山庙已不见。\n对白／音效：无台词\n\n→衔接：方夏与宁走远，宁回望已无山无庙的空地。"
+    },
+    {
+      "id": "part5",
+      "title": "县衙记案",
+      "opening": "次日县衙内旧卷宗铺开，刘捕头执笔，方闲在桌旁。",
+      "ending": "方闲要求额外派人和银两，刘继续写。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "案面俯拍接刘近景",
+          "action": "刘执笔微抖，墨尖停纸上；方咽橘子又抓瓜子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「失踪案解决了。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lanruo-captain-liu-default",
+            "lanruo-case-files-default",
+            "lanruo-ink-brush-default",
+            "yamen-orange-default",
+            "lanruo-sunflower-seeds-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-case-files-default",
+              "usage": "visual",
+              "label": "卷宗",
+              "quote": "卷宗重新铺开",
+              "offset": 1340,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-ink-brush-default",
+              "usage": "visual",
+              "label": "毛笔",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶嘴里还含着橘子",
+              "offset": 1859,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-sunflower-seeds-default",
+              "usage": "visual",
+              "label": "瓜子",
+              "quote": "方闲_白袍造型咽下橘子，转身又抓一把瓜子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：失踪案解决了。",
+              "offset": 1392,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "刘捕头近景",
+          "action": "刘艰难抬眼再次确认。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「您确定，那扇门来自鬼国？」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头（艰难抬眼）：您确定，那扇门来自鬼国？",
+              "offset": 1409,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方闲近景",
+          "action": "这已是第三遍，方停剥瓜子直视刘；刘埋头补字。",
+          "dialogue": "无台词",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lanruo-captain-liu-default",
+            "lanruo-ink-brush-default",
+            "lanruo-sunflower-seeds-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-ink-brush-default",
+              "usage": "visual",
+              "label": "毛笔",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-sunflower-seeds-default",
+              "usage": "visual",
+              "label": "瓜子",
+              "quote": "方闲_白袍造型咽下橘子，转身又抓一把瓜子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 7,
+          "camera": "方闲近景",
+          "action": "方问案件加鬼门如何算赏钱。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这么多年积累下的大案子，加上鬼门相关，这赏钱该怎么算？」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这么多年积累下的大案子，加上鬼门相关，这赏钱该怎么算？",
+              "offset": 1487,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "刘捕头近景",
+          "action": "刘搁笔苦笑，指记录里的鬼门二字摊手。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我说了不算。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "lanruo-case-files-default",
+            "lanruo-ink-brush-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-case-files-default",
+              "usage": "visual",
+              "label": "卷宗",
+              "quote": "卷宗重新铺开",
+              "offset": 1340,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-ink-brush-default",
+              "usage": "visual",
+              "label": "毛笔",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头（搁笔苦笑）：我说了不算。",
+              "offset": 1524,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 7,
+          "camera": "方闲中景",
+          "action": "方看看旧案，敲桌说明留县等人及银两。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我在兰若县多留一阵子，派个管事的来。记得多捎些银两。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lanruo-case-files-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "敲桌"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-case-files-default",
+              "usage": "visual",
+              "label": "卷宗",
+              "quote": "卷宗重新铺开",
+              "offset": 1340,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（敲桌）：我在兰若县多留一阵子，派个管事的来。记得多捎些银两。",
+              "offset": 1586,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2,
+          "camera": "刘捕头中景",
+          "action": "刘答应后继续写。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「一定，一定。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "lanruo-ink-brush-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-ink-brush-default",
+              "usage": "visual",
+              "label": "毛笔",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：一定，一定。",
+              "offset": 1626,
+              "sceneId": "28-03"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lanruo-captain-liu-default",
+        "lanruo-case-files-default",
+        "lanruo-ink-brush-default",
+        "yamen-orange-default",
+        "lanruo-sunflower-seeds-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lanruo-captain-liu-default",
+        "lanruo-case-files-default",
+        "lanruo-ink-brush-default",
+        "yamen-orange-default",
+        "lanruo-sunflower-seeds-default"
+      ],
+      "sourceSceneIds": [
+        "28-03"
+      ],
+      "summary": "次日县衙内旧卷宗铺开，刘捕头执笔，方闲在桌旁。 方闲要求额外派人和银两，刘继续写。",
+      "combat": false,
+      "scene": "28-03 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 19
+      },
+      "prompt": "←承上：次日县衙内旧卷宗铺开，@兰若县刘捕头执笔，@方闲_白袍造型在桌旁。\n场景：28-03 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：26秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：案面俯拍接刘近景\n画面与动作：刘执笔微抖，墨尖停纸上；方咽@县衙待客橘子又抓瓜子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「失踪案解决了。」\n\n镜头 02（3–6秒）\n景别／机位／运动：刘捕头近景\n画面与动作：刘艰难抬眼再次确认。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「您确定，那扇门来自鬼国？」\n\n镜头 03（6–8秒）\n景别／机位／运动：方闲近景\n画面与动作：这已是第三遍，方停剥瓜子直视刘；刘埋头补字。\n对白／音效：无台词\n\n镜头 04（8–15秒）\n景别／机位／运动：方闲近景\n画面与动作：方问案件加鬼门如何算赏钱。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这么多年积累下的大案子，加上鬼门相关，这赏钱该怎么算？」\n\n镜头 05（15–17秒）\n景别／机位／运动：刘捕头近景\n画面与动作：刘搁笔苦笑，指记录里的鬼门二字摊手。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我说了不算。」\n\n镜头 06（17–24秒）\n景别／机位／运动：方闲中景\n画面与动作：方看看旧案，敲桌说明留县等人及银两。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我在兰若县多留一阵子，派个管事的来。记得多捎些银两。」\n音效：敲桌\n\n镜头 07（24–26秒）\n景别／机位／运动：刘捕头中景\n画面与动作：刘答应后继续写。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「一定，一定。」\n\n→衔接：@方闲_白袍造型要求额外派人和银两，刘继续写。"
+    },
+    {
+      "id": "part6",
+      "title": "宁兄的一份",
+      "opening": "刘捕头继续写，宁才辰端坐在一旁。",
+      "ending": "方夏带整筐橘子离开，刘抱卷宗上报，宁再行一礼。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 6,
+          "camera": "宁与方的双人中景",
+          "action": "宁的脚终于放平，方示意笔先别停，替他争一份赏钱。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「对了，还有宁才辰，宁兄出力不少，赏钱得有他的一份。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "ning-caichen-default",
+            "lanruo-captain-liu-default",
+            "lanruo-ink-brush-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰端正坐在一边",
+              "offset": 1646,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-ink-brush-default",
+              "usage": "visual",
+              "label": "毛笔",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：对了，还有宁才辰，宁兄出力不少，赏钱得有他的一份。",
+              "offset": 1690,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "宁近景",
+          "action": "宁连声答应。",
+          "dialogue": "宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯嗯。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "ning-caichen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰端正坐在一边",
+              "offset": 1646,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "speaker",
+              "label": "宁才辰",
+              "quote": "宁才辰（连声答应）：嗯嗯。",
+              "offset": 1725,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "纸面与宁近景",
+          "action": "刘记下宁的名字，宁盯字露喜色；方打量其眉心，死气已消。",
+          "dialogue": "无台词",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "ning-caichen-default",
+            "lanruo-captain-liu-default",
+            "lanruo-ink-brush-default",
+            "lanruo-case-files-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰端正坐在一边",
+              "offset": 1646,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-ink-brush-default",
+              "usage": "visual",
+              "label": "毛笔",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-case-files-default",
+              "usage": "visual",
+              "label": "卷宗",
+              "quote": "卷宗重新铺开",
+              "offset": 1340,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "方宁双人中景",
+          "action": "方拍宁肩告别。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「宁兄，就此别过了。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰端正坐在一边",
+              "offset": 1646,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（拍他肩膀）：宁兄，就此别过了。",
+              "offset": 1795,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "宁近景",
+          "action": "宁起身作揖。",
+          "dialogue": "宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢仙师。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "ning-caichen-default"
+          ],
+          "speakerAssetIds": [
+            "ning-caichen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰端正坐在一边",
+              "offset": 1646,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "speaker",
+              "label": "宁才辰",
+              "quote": "宁才辰（起身作揖）：多谢仙师。",
+              "offset": 1820,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "方夏中景",
+          "action": "方拉起夏叶催走。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「走了走了。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶嘴里还含着橘子",
+              "offset": 1859,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（拉起夏叶）：走了走了。",
+              "offset": 1837,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3,
+          "camera": "夏叶与橘筐特写",
+          "action": "夏嘴含橘子又剥一瓣，望筐含糊说话，声音不可辨；方顺视线把整筐卷起。",
+          "dialogue": "无台词",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "yamen-orange-default",
+            "lanruo-orange-basket-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夏叶含糊人声，不可辨词句"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶嘴里还含着橘子",
+              "offset": 1859,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶嘴里还含着橘子",
+              "offset": 1859,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-orange-basket-default",
+              "usage": "visual",
+              "label": "橘子筐",
+              "quote": "干脆把整筐卷起",
+              "offset": 1912,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶含糊人声，未逐字展开",
+              "quote": "她望望桌边的筐，含糊说话",
+              "offset": 1882,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2,
+          "camera": "方闲近景",
+          "action": "方答应带上。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「行行行，带上。」",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lanruo-orange-basket-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-orange-basket-default",
+              "usage": "visual",
+              "label": "橘子筐",
+              "quote": "干脆把整筐卷起",
+              "offset": 1912,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：行行行，带上。",
+              "offset": 1922,
+              "sceneId": "28-03"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 3,
+          "camera": "堂门中景，随方夏离开",
+          "action": "夏笑着跟方出门，刘抱卷宗快步上报，宁郑重朝背影再行一礼。",
+          "dialogue": "无台词",
+          "sceneId": "28-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-captain-liu-default",
+            "ning-caichen-default",
+            "lanruo-case-files-default",
+            "lanruo-orange-basket-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若县衙",
+              "quote": "场景：兰若县衙，日，内",
+              "offset": 1301,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型咽下橘子",
+              "offset": 1369,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶嘴里还含着橘子",
+              "offset": 1859,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头执笔的手微微抖着",
+              "offset": 1347,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "ning-caichen-default",
+              "usage": "visual",
+              "label": "宁才辰",
+              "quote": "宁才辰端正坐在一边",
+              "offset": 1646,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-case-files-default",
+              "usage": "visual",
+              "label": "卷宗",
+              "quote": "卷宗重新铺开",
+              "offset": 1340,
+              "sceneId": "28-03"
+            },
+            {
+              "assetId": "lanruo-orange-basket-default",
+              "usage": "visual",
+              "label": "橘子筐",
+              "quote": "干脆把整筐卷起",
+              "offset": 1912,
+              "sceneId": "28-03"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "ning-caichen-default",
+        "lanruo-captain-liu-default",
+        "lanruo-ink-brush-default",
+        "lanruo-case-files-default",
+        "xia-human-tied-hair",
+        "yamen-orange-default",
+        "lanruo-orange-basket-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "ning-caichen-default",
+        "lanruo-captain-liu-default",
+        "lanruo-ink-brush-default"
+      ],
+      "sourceSceneIds": [
+        "28-03"
+      ],
+      "summary": "刘捕头继续写，宁才辰端坐在一旁。 方夏带整筐橘子离开，刘抱卷宗上报，宁再行一礼。",
+      "combat": false,
+      "scene": "28-03 @兰若县府衙正堂 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：@兰若县刘捕头继续写，@宁才辰端坐在一旁。\n场景：28-03 @兰若县府衙正堂 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–6秒）\n景别／机位／运动：宁与方的双人中景\n画面与动作：宁的脚终于放平，方示意笔先别停，替他争一份赏钱。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「对了，还有宁才辰，宁兄出力不少，赏钱得有他的一份。」\n\n镜头 02（6–8秒）\n景别／机位／运动：宁近景\n画面与动作：宁连声答应。\n对白／音效：@宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯嗯。」\n\n镜头 03（8–10秒）\n景别／机位／运动：纸面与宁近景\n画面与动作：刘记下宁的名字，宁盯字露喜色；方打量其眉心，死气已消。\n对白／音效：无台词\n\n镜头 04（10–12秒）\n景别／机位／运动：方宁双人中景\n画面与动作：方拍宁肩告别。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「宁兄，就此别过了。」\n\n镜头 05（12–14秒）\n景别／机位／运动：宁近景\n画面与动作：宁起身作揖。\n对白／音效：@宁才辰【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢仙师。」\n\n镜头 06（14–16秒）\n景别／机位／运动：方夏中景\n画面与动作：方拉起@夏叶_扎发造型催走。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「走了走了。」\n\n镜头 07（16–19秒）\n景别／机位／运动：夏叶与橘筐特写\n画面与动作：夏嘴含@县衙待客橘子又剥一瓣，望筐含糊说话，声音不可辨；方顺视线把整筐卷起。\n对白／音效：无台词\n音效：@夏叶_扎发造型含糊人声，不可辨词句\n\n镜头 08（19–21秒）\n景别／机位／运动：方闲近景\n画面与动作：方答应带上。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「行行行，带上。」\n\n镜头 09（21–24秒）\n景别／机位／运动：堂门中景，随方夏离开\n画面与动作：夏笑着跟方出门，刘抱卷宗快步上报，宁郑重朝背影再行一礼。\n对白／音效：无台词\n\n→衔接：方夏带整筐橘子离开，刘抱卷宗上报，宁再行一礼。"
+    },
+    {
+      "id": "part7",
+      "title": "白云宗传功",
+      "opening": "白云宗静室，丹药在曹敬面前，孔奇志与弟子、洛晓晓在旁。",
+      "ending": "孔的弟子离去，洛抱剑鞘关门守在台阶，曹与孔在室内相对。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 13,
+          "camera": "静室中景，曹孔对坐前景",
+          "action": "孔示意曹坐下，说明功法、分次传功及丹药。洛背剑在旁听。",
+          "dialogue": "孔奇志【老年男声，中低音略沙，平稳清楚，中等音量，偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「这小无相功妙归妙，但传给公子，也只能剩下小半。传功之事急不来，需要多分几次慢慢消化，再辅以丹药，固本培元。」",
+          "sceneId": "28-04",
+          "visualAssetIds": [
+            "baiyun-quiet-room-day",
+            "kong-qizhi-default",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "luo-sword-default",
+            "baiyun-transfer-pills-default"
+          ],
+          "speakerAssetIds": [
+            "kong-qizhi-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "baiyun-quiet-room-day",
+              "usage": "visual",
+              "label": "白云宗静室",
+              "quote": "白云宗静室内，丹药摆在曹敬面前",
+              "offset": 2045,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "kong-qizhi-default",
+              "usage": "visual",
+              "label": "孔奇志",
+              "quote": "孔奇志须发已老",
+              "offset": 2061,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "丹药摆在曹敬面前",
+              "offset": 2052,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓背剑立在旁边",
+              "offset": 2075,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "长剑",
+              "quote": "洛晓晓背剑立在旁边",
+              "offset": 2075,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "baiyun-transfer-pills-default",
+              "usage": "visual",
+              "label": "丹药",
+              "quote": "丹药摆在曹敬面前",
+              "offset": 2052,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "kong-qizhi-default",
+              "usage": "speaker",
+              "label": "孔奇志",
+              "quote": "孔奇志：这小无相功妙归妙，但传给公子，也只能剩下小半。传功之事急不来，需要多分几次慢慢消化，再辅以丹药，固本培元。",
+              "offset": 2094,
+              "sceneId": "28-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "曹敬近景",
+          "action": "曹看袖口。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「也用不了那么多。」",
+          "sceneId": "28-04",
+          "visualAssetIds": [
+            "baiyun-quiet-room-day",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "baiyun-quiet-room-day",
+              "usage": "visual",
+              "label": "白云宗静室",
+              "quote": "白云宗静室内，丹药摆在曹敬面前",
+              "offset": 2045,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "丹药摆在曹敬面前",
+              "offset": 2052,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬（看着袖口）：也用不了那么多。",
+              "offset": 2153,
+              "sceneId": "28-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8,
+          "camera": "孔及弟子双人中景",
+          "action": "弟子抓师傅袖子不放，孔轻轻挪开手，解释决定。",
+          "dialogue": "孔奇志【老年男声，中低音略沙，平稳清楚，中等音量，偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「没什么可惜的，本来就时日无多。日落西山换来曹家支持，赚了。都走吧。」",
+          "sceneId": "28-04",
+          "visualAssetIds": [
+            "baiyun-quiet-room-day",
+            "kong-qizhi-default",
+            "kong-qizhi-disciple-default"
+          ],
+          "speakerAssetIds": [
+            "kong-qizhi-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "baiyun-quiet-room-day",
+              "usage": "visual",
+              "label": "白云宗静室",
+              "quote": "白云宗静室内，丹药摆在曹敬面前",
+              "offset": 2045,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "kong-qizhi-default",
+              "usage": "visual",
+              "label": "孔奇志",
+              "quote": "孔奇志须发已老",
+              "offset": 2061,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "kong-qizhi-disciple-default",
+              "usage": "visual",
+              "label": "弟子",
+              "quote": "孔奇志的弟子抓住师傅袖子",
+              "offset": 2173,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "kong-qizhi-default",
+              "usage": "speaker",
+              "label": "孔奇志",
+              "quote": "孔奇志：没什么可惜的，本来就时日无多。日落西山换来曹家支持，赚了。都走吧。",
+              "offset": 2205,
+              "sceneId": "28-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6,
+          "camera": "静室门口中景",
+          "action": "弟子一步三回头离去；洛最后关门，抱剑鞘靠门坐台阶闭眼，曹与孔室内相对。",
+          "dialogue": "无台词",
+          "sceneId": "28-04",
+          "visualAssetIds": [
+            "baiyun-quiet-room-day",
+            "kong-qizhi-disciple-default",
+            "luo-xiaoxiao-default",
+            "luo-sword-sheath-default",
+            "cao-jing-default",
+            "kong-qizhi-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "baiyun-quiet-room-day",
+              "usage": "visual",
+              "label": "白云宗静室",
+              "quote": "白云宗静室内，丹药摆在曹敬面前",
+              "offset": 2045,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "kong-qizhi-disciple-default",
+              "usage": "visual",
+              "label": "弟子",
+              "quote": "孔奇志的弟子抓住师傅袖子",
+              "offset": 2173,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓背剑立在旁边",
+              "offset": 2075,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "luo-sword-sheath-default",
+              "usage": "visual",
+              "label": "剑鞘",
+              "quote": "把剑鞘抱进怀里",
+              "offset": 2262,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "丹药摆在曹敬面前",
+              "offset": 2052,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "kong-qizhi-default",
+              "usage": "visual",
+              "label": "孔奇志",
+              "quote": "孔奇志须发已老",
+              "offset": 2061,
+              "sceneId": "28-04"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "assetIds": [
+        "baiyun-quiet-room-day",
+        "kong-qizhi-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "baiyun-transfer-pills-default",
+        "kong-qizhi-disciple-default",
+        "luo-sword-sheath-default"
+      ],
+      "openingAssetIds": [
+        "baiyun-quiet-room-day",
+        "kong-qizhi-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "baiyun-transfer-pills-default"
+      ],
+      "sourceSceneIds": [
+        "28-04"
+      ],
+      "summary": "白云宗静室，丹药在曹敬面前，孔奇志与弟子、洛晓晓在旁。 孔的弟子离去，洛抱剑鞘关门守在台阶，曹与孔在室内相对。",
+      "combat": false,
+      "scene": "28-04 @白云宗静室 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 28
+      },
+      "prompt": "←承上：@白云宗静室，丹药在@曹敬面前，@孔奇志与弟子、@洛晓晓在旁。\n场景：28-04 @白云宗静室 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：29秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–13秒）\n景别／机位／运动：静室中景，曹孔对坐前景\n画面与动作：孔示意曹坐下，说明功法、分次传功及丹药。洛背剑在旁听。\n对白／音效：@孔奇志【老年男声，中低音略沙，平稳清楚，中等音量，偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「这小无相功妙归妙，但传给公子，也只能剩下小半。传功之事急不来，需要多分几次慢慢消化，再辅以丹药，固本培元。」\n\n镜头 02（13–15秒）\n景别／机位／运动：曹敬近景\n画面与动作：曹看袖口。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「也用不了那么多。」\n\n镜头 03（15–23秒）\n景别／机位／运动：孔及弟子双人中景\n画面与动作：弟子抓师傅袖子不放，孔轻轻挪开手，解释决定。\n对白／音效：@孔奇志【老年男声，中低音略沙，平稳清楚，中等音量，偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「没什么可惜的，本来就时日无多。日落西山换来曹家支持，赚了。都走吧。」\n\n镜头 04（23–29秒）\n景别／机位／运动：静室门口中景\n画面与动作：弟子一步三回头离去；洛最后关门，抱@洛晓晓长剑剑鞘靠门坐台阶闭眼，曹与孔室内相对。\n对白／音效：无台词\n\n→衔接：孔的弟子离去，洛抱@洛晓晓长剑剑鞘关门守在台阶，曹与孔在室内相对。"
+    },
+    {
+      "id": "part8",
+      "title": "传功与急报",
+      "opening": "静室门内曹敬、孔奇志相对而坐。",
+      "ending": "陆学真在太师府握兰若县卷宗踱步，眉头紧皱。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "静室双人中景",
+          "action": "孔说今日传功。",
+          "dialogue": "孔奇志【老年男声，中低音略沙，平稳清楚，中等音量，偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「择日不如撞日，公子根基不错，就今天传功吧。」",
+          "sceneId": "28-04",
+          "visualAssetIds": [
+            "baiyun-quiet-room-day",
+            "kong-qizhi-default",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "kong-qizhi-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "baiyun-quiet-room-day",
+              "usage": "visual",
+              "label": "白云宗静室",
+              "quote": "白云宗静室内，丹药摆在曹敬面前",
+              "offset": 2045,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "kong-qizhi-default",
+              "usage": "visual",
+              "label": "孔奇志",
+              "quote": "孔奇志须发已老",
+              "offset": 2061,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "丹药摆在曹敬面前",
+              "offset": 2052,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "kong-qizhi-default",
+              "usage": "speaker",
+              "label": "孔奇志",
+              "quote": "孔奇志：择日不如撞日，公子根基不错，就今天传功吧。",
+              "offset": 2305,
+              "sceneId": "28-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "切朝歌太师府中景",
+          "action": "陆学真看兰若县急送卷宗，翻回鬼门页，在室内缓缓踱步。",
+          "dialogue": "陆学真【成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。｜低声｜中等音量｜对白（1/1）｜普通话】：「十殿阎君。」",
+          "sceneId": "28-04",
+          "visualAssetIds": [
+            "chaoge-taishi-room-028-day",
+            "lu-xuezhen-default",
+            "chaoge-lanruo-urgent-file-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-room-028-day",
+              "usage": "visual",
+              "label": "朝歌太师府",
+              "quote": "太师府内，陆学真手中换成了兰若县急送来的卷宗",
+              "offset": 2333,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真手中换成了兰若县急送来的卷宗",
+              "offset": 2338,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "chaoge-lanruo-urgent-file-default",
+              "usage": "visual",
+              "label": "兰若急卷",
+              "quote": "陆学真手中换成了兰若县急送来的卷宗",
+              "offset": 2338,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "speaker",
+              "label": "陆学真",
+              "quote": "陆学真（低声）：十殿阎君。",
+              "offset": 2381,
+              "sceneId": "28-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "卷角与侧脸特写",
+          "action": "陆按住卷角，目光停在纸上“听雪楼”与“夏叶”的名字，望向窗外平静朝歌后眉头紧皱。",
+          "dialogue": "无台词",
+          "sceneId": "28-04",
+          "visualAssetIds": [
+            "chaoge-taishi-room-028-day",
+            "lu-xuezhen-default",
+            "chaoge-lanruo-urgent-file-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-room-028-day",
+              "usage": "visual",
+              "label": "朝歌太师府",
+              "quote": "太师府内，陆学真手中换成了兰若县急送来的卷宗",
+              "offset": 2333,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真手中换成了兰若县急送来的卷宗",
+              "offset": 2338,
+              "sceneId": "28-04"
+            },
+            {
+              "assetId": "chaoge-lanruo-urgent-file-default",
+              "usage": "visual",
+              "label": "兰若急卷",
+              "quote": "陆学真手中换成了兰若县急送来的卷宗",
+              "offset": 2338,
+              "sceneId": "28-04"
+            }
+          ]
+        }
+      ],
+      "duration": 12,
+      "assetIds": [
+        "baiyun-quiet-room-day",
+        "kong-qizhi-default",
+        "cao-jing-default",
+        "chaoge-taishi-room-028-day",
+        "lu-xuezhen-default",
+        "chaoge-lanruo-urgent-file-default"
+      ],
+      "openingAssetIds": [
+        "baiyun-quiet-room-day",
+        "kong-qizhi-default",
+        "cao-jing-default"
+      ],
+      "sourceSceneIds": [
+        "28-04"
+      ],
+      "summary": "静室门内曹敬、孔奇志相对而坐。 陆学真在太师府握兰若县卷宗踱步，眉头紧皱。",
+      "combat": false,
+      "scene": "场景：28-04 @白云宗静室 日 内 | 镜头1\n场景：28-04 @朝歌太师府房间 日 内 | 镜头2-3",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：静室门内@曹敬、@孔奇志相对而坐。\n场景：场景：28-04 @白云宗静室 日 内 | 镜头1\n场景：28-04 @朝歌太师府房间 日 内 | 镜头2-3\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：12秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：静室双人中景\n画面与动作：孔说今日传功。\n对白／音效：@孔奇志【老年男声，中低音略沙，平稳清楚，中等音量，偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「择日不如撞日，公子根基不错，就今天传功吧。」\n\n镜头 02（5–10秒）\n景别／机位／运动：切朝歌太师府中景\n画面与动作：@陆学真看兰若县急送卷宗，翻回鬼门页，在室内缓缓踱步。\n对白／音效：@陆学真【成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。｜低声｜中等音量｜对白（1/1）｜普通话】：「十殿阎君。」\n\n镜头 03（10–12秒）\n景别／机位／运动：卷角与侧脸特写\n画面与动作：陆按住卷角，目光停在纸上“听雪楼”与“夏叶”的名字，望向窗外平静朝歌后眉头紧皱。\n对白／音效：无台词\n\n→衔接：@陆学真在太师府握兰若县卷宗踱步，眉头紧皱。"
+    }
+  ]
+}

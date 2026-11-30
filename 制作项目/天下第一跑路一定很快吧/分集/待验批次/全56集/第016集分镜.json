@@ -1,0 +1,4947 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e016",
+  "scriptDigest": "fcf2920a951924df48cec9a567b09b30b29e055ca204017716024a60bffd41e3",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "candied-haw-default",
+      "digest": "7f7d0c9ccf4681e8ad949f981d9dbb6e8c0f8c4c5727fa0aedcc1a448ab05c0b"
+    },
+    {
+      "assetId": "candied-haw-street-flashback-unspecified",
+      "digest": "1373b13528649a8d67a3147e8d1ba2f3d0303fc828774b79cb22a5cef8e5a90b"
+    },
+    {
+      "assetId": "chaoge-taishi-hall-day",
+      "digest": "589f0dcc3c8af2d9297508a976f345b78b220fd084318d7160c4ec0db91ca3c3"
+    },
+    {
+      "assetId": "chaoge-weicheng-file-default",
+      "digest": "8fe69885808dbbf68555b5910d15077a576bd32bcc2630188158870aa1da4a13"
+    },
+    {
+      "assetId": "cultivation-qi-pills-default",
+      "digest": "0113b69e223af6e188c3b8e31a24e9689459459cde433468524ef1c70ef1b7ae"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "ji-zhanmei-male-attire",
+      "digest": "71646644062b9ce4aca219f1c920c8aabe1bffb63187ae19dece4118863572a5"
+    },
+    {
+      "assetId": "ji-zhanmei-spear-default",
+      "digest": "279a06c85a2d75c4fba12e48e68f8fecd53007f4010710c34e07ec6003f71392"
+    },
+    {
+      "assetId": "liu-xiangling-default",
+      "digest": "c9455eb898736d8ce732010cca764072ece14785e973a1f22befb95d5733531b"
+    },
+    {
+      "assetId": "liu-xiangling-paired-swords-default",
+      "digest": "a0d01ad08c0cce3765e94d7709c3dbe05585a1ef95de16472f42567292df81a7"
+    },
+    {
+      "assetId": "lu-xuezhen-default",
+      "digest": "d98f1fc41d87730381cee05e2e4a25c066736aa7a55d2ac50f12502608325b26"
+    },
+    {
+      "assetId": "lushu-banknote-default",
+      "digest": "e65495881816a09963a593fb6ba7b9670aedabfbd57f6c0380b34f6c18dc0743"
+    },
+    {
+      "assetId": "lushu-inn-room-day",
+      "digest": "c98ce548f6f22d7865370f2d286b0a5db8ada26de70a5b54decb2346765d3534"
+    },
+    {
+      "assetId": "lushu-inventory-slip-default",
+      "digest": "022c5fe05797790b7f93114ef68e6364c268d83f16f6d488df64c379923e1680"
+    },
+    {
+      "assetId": "lushu-note-paper-default",
+      "digest": "9ff6085c8ccdd1bbff3b5d747f788ca0e0b1a221a540c2e9507ccbcbc19c2f83"
+    },
+    {
+      "assetId": "lushu-trading-hall-day",
+      "digest": "a6a58d79f022bd83862002928e0d44e424a5adb2e25504c3c1b0ab3fab3782d2"
+    },
+    {
+      "assetId": "lushu-trading-manager-default",
+      "digest": "b196ae092f102045a82339af4642403b1bc0d748f8de9e5312793f649eca0392"
+    },
+    {
+      "assetId": "lushu-writing-brush-default",
+      "digest": "9d0e59f6475361dcb93f08e687a7384e49d856e0a8f9d2cdf32c62c3154ce4f3"
+    },
+    {
+      "assetId": "northern-back-alley-unspecified",
+      "digest": "fce4d0b99af27543ea8f8257a89b0d5e6a8486fee6106dda94f443c26dc97625"
+    },
+    {
+      "assetId": "northern-loose-change-default",
+      "digest": "40017952b2ffbc7a750f10abddb67225b57844838b1a8fd941e0f10d4ce3c4b3"
+    },
+    {
+      "assetId": "pei-medicine-bottles-016-default",
+      "digest": "eb38e18d7cdc51b9a90097f4ac2237c7b049d2788d69ccea63f046363a712216"
+    },
+    {
+      "assetId": "pei-storage-bag-default",
+      "digest": "417325d4e1d1ce3d5a820d554b5e9e1328ec7206dc1f50906286e9607224c2f2"
+    },
+    {
+      "assetId": "pei-stored-manuals-default",
+      "digest": "260034c01a718e92f17845447569def0fc92b5d5faf6989ec1fd3d82af137336"
+    },
+    {
+      "assetId": "qing-huai-coarse-cloth",
+      "digest": "7345aa30ccf00ccedbe015deb58348b45aa89d29686b3cfe7483732b9cb1692a"
+    },
+    {
+      "assetId": "qingping-study-unspecified",
+      "digest": "d0199499c3f6032249271ed1cac6be268c49bf8a66285dca876c522c417bfda1"
+    },
+    {
+      "assetId": "sword-hall-day",
+      "digest": "72a7ae791b074be58836b8c3dc945bfe5ba6c5815d9989611d59c5f4806d8058"
+    },
+    {
+      "assetId": "taiyin-demon-emperor-voice",
+      "digest": "043efc9ce27dcb284db6b7dc458463a4250f6d0aaf60c6b133dc6099bdcbf9e8"
+    },
+    {
+      "assetId": "tianji-book-016-4",
+      "digest": "a02a16a978b3a30e61aac91fcf74eb5466e29dc7270c71d2da01729a2af0977a"
+    },
+    {
+      "assetId": "tianji-book-016-5",
+      "digest": "701a9112c2e62431f0f8a8c644a20c79c88d46624eb67314efccbb10f6473a1a"
+    },
+    {
+      "assetId": "tianyun-daoren-default",
+      "digest": "bcd65033b4b040f5203bcfad31c8af004b9bb4325cdf2c66c178ae87dbe363f5"
+    },
+    {
+      "assetId": "xia-bad-tooth-default",
+      "digest": "e0daf327302b8f5f46a33f36322a659b16cbc13dbfbf70f01bd07af8a7db75b8"
+    },
+    {
+      "assetId": "xia-human",
+      "digest": "5a8984d108b65a2e8cc85a3492d4dc604a3d0359f9810d815e0dfb79c93db99c"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "zhong-default",
+      "digest": "c077232d7d368e0b227251ab02e364f89a1b07ed816d98746109d6c73bd3db54"
+    }
+  ],
+  "production": {
+    "coreRhythm": "逐字完整原话，自然语速，声画可并行而保留必要因果动作。",
+    "visualSpecs": "架空古风修仙三维动画，按六场时地及客房闪回区分。",
+    "shotRhythm": "围绕面容反应、长枪、货物、手部接触及报册设计机位。",
+    "dialogueRules": "夏叶四川话，太阴魔帝仅为VO；主事怀孕判断为OS主观误认，台词38被探脉中断。",
+    "interfaceRules": "逐镜绑定实际画面与发声，附同场原句及UTF-16偏移。",
+    "costumeRules": "姬展眉男装、青槐粗布麻衣、夏叶当前扎发与数日前人形为同一主体。",
+    "sceneAndCamera": "执剑堂、太师府、交易行、北域背街、书斋及客房分清；客房闪回单独标识数日前街边。",
+    "soundAndEditing": "货物落桌、书页、风和灵力轻响跟动作；残魂VO不生实体。",
+    "continuityReview": "赏钱后天云挺身，嘱笑后示范；主事看微鼓小腹后误会，聚气丹收回才换银票；柳看报道后摔书按鞘；当前客房插入数日前坏牙落掌回忆，探脉后指间灵光出现。",
+    "characters": [
+      {
+        "name": "钟不慎",
+        "appearance": "架空古风修仙三维动画，成年男性，束发，古风长袍，神情活络、议事姿态从容。",
+        "voice": "成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。"
+      },
+      {
+        "name": "天云道人",
+        "appearance": "架空古风修仙三维动画，成年男性道人，古风道袍，衣襟略松，神态自然，发型与年龄细节可编辑。",
+        "voice": "成年男性声音，中音自然，随和清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。"
+      },
+      {
+        "name": "陆学真",
+        "appearance": "架空古风修仙三维动画，成年男性，古风衣袍，仪态稳重，服色与年龄细节可编辑。",
+        "voice": "成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。"
+      },
+      {
+        "name": "姬展眉",
+        "appearance": "架空古风修仙三维动画，女性身份，穿古风男装，姿态干练，发型与服色可编辑。",
+        "voice": "青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。"
+      },
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "夏叶",
+        "appearance": "架空古风修仙三维动画，少女年龄感，长发铺肩，头顶一缕呆毛，穿黑裙，神情灵动。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "鹿水县交易行主事",
+        "appearance": "架空古风修仙三维动画，成年年龄感交易行主事，整洁古风衣袍，举止谨慎，性别与年龄细节可编辑。",
+        "voice": "成年年龄感声音，中音，客气清楚，中等音量，中速，中文普通话；性别音色及口音原文未明确，供试音调整。"
+      },
+      {
+        "name": "青槐_粗布麻衣",
+        "appearance": "架空古风修仙三维动画，成年女性，穿朴素粗布麻衣，容貌沿用青槐，服色和发型细节可编辑。",
+        "voice": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      },
+      {
+        "name": "太阴魔帝",
+        "appearance": "架空古风修仙三维动画，仅有画外残魂声音，原文未提供可见容貌与身体，不据此指定入画形象。",
+        "voice": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      },
+      {
+        "name": "柳湘灵",
+        "appearance": "架空古风修仙三维动画，成年女性，莲红色齐腰襦裙掩到鞋面，神态端雅，面容与发型可编辑。",
+        "voice": "青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "赏钱与微笑",
+      "duration": 22,
+      "summary": "日间执剑堂，钟不慎在案旁，天云道人站在他身边。 天云听到赏钱，挺直腰背，答应前往。",
+      "assetIds": [
+        "sword-hall-day",
+        "zhong-default",
+        "tianyun-daoren-default"
+      ],
+      "sourceSceneIds": [
+        "16-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "微笑示范",
+      "duration": 12,
+      "summary": "天云挺直站在案旁，钟不慎抬脸看他。 天云整理衣襟露出含蓄笑容，钟不慎点头。",
+      "assetIds": [
+        "sword-hall-day",
+        "zhong-default",
+        "tianyun-daoren-default"
+      ],
+      "sourceSceneIds": [
+        "16-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "太师府师徒",
+      "duration": 28,
+      "summary": "白日太师府，陆学真正在案旁看渭城来卷。 姬拱手应下，陆舒展笑意后目光回到案卷。",
+      "assetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-default",
+        "chaoge-weicheng-file-default",
+        "ji-zhanmei-male-attire",
+        "ji-zhanmei-spear-default"
+      ],
+      "sourceSceneIds": [
+        "16-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "交易行点货",
+      "duration": 23,
+      "summary": "鹿水交易行桌前，方闲拿着裴长在的储物袋，主事在对面。 夏叶捂脸拉衣角，方闲仍在点货。",
+      "assetIds": [
+        "lushu-trading-hall-day",
+        "fang-white",
+        "lushu-trading-manager-default",
+        "pei-storage-bag-default",
+        "pei-medicine-bottles-016-default",
+        "pei-stored-manuals-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "16-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "牙痛与误会",
+      "duration": 24,
+      "summary": "夏叶捂腮拉住方闲衣角，方闲仍在点货。 方闲接货单并要求结银子，主事答应。",
+      "assetIds": [
+        "lushu-trading-hall-day",
+        "lushu-trading-manager-default",
+        "xia-human-tied-hair",
+        "fang-white",
+        "pei-storage-bag-default",
+        "lushu-inventory-slip-default"
+      ],
+      "sourceSceneIds": [
+        "16-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "结银票",
+      "duration": 9,
+      "summary": "方闲接着货单站在交易桌前，主事在对面。 主事收回聚气丹改付银票，方闲牵夏叶离去，主事记下“夏叶前辈”。",
+      "assetIds": [
+        "lushu-trading-hall-day",
+        "lushu-trading-manager-default",
+        "fang-white",
+        "lushu-inventory-slip-default",
+        "cultivation-qi-pills-default",
+        "lushu-banknote-default",
+        "xia-human-tied-hair",
+        "lushu-writing-brush-default",
+        "lushu-note-paper-default"
+      ],
+      "sourceSceneIds": [
+        "16-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "背街读册",
+      "duration": 29,
+      "summary": "数日后北域背街，青槐穿粗布麻衣蹲在墙边读册。 青槐靠墙闭眼，回应残魂说漂亮女人会说谎。",
+      "assetIds": [
+        "northern-back-alley-unspecified",
+        "qing-huai-coarse-cloth",
+        "tianji-book-016-4",
+        "northern-loose-change-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "16-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "不骗你",
+      "duration": 16,
+      "summary": "青槐靠墙闭眼歇息，手压怀中未露出的宝典。 青槐看向巷口微笑后，重新靠墙疲惫闭眼。",
+      "assetIds": [
+        "northern-back-alley-unspecified",
+        "qing-huai-coarse-cloth",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "16-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "下山",
+      "duration": 8,
+      "summary": "数日后清平书斋，柳湘灵在桌旁看新一期天机册。 天机册落地，双剑仍在鞘，柳转身离开书斋。",
+      "assetIds": [
+        "qingping-study-unspecified",
+        "liu-xiangling-default",
+        "tianji-book-016-5",
+        "liu-xiangling-paired-swords-default"
+      ],
+      "sourceSceneIds": [
+        "16-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "回忆拔牙",
+      "duration": 19,
+      "summary": "同日傍晚客房，方闲捧天机册，夏叶站在他身后。 回到客房，方闲合上册压在桌面，夏叶从背后抱着他。",
+      "assetIds": [
+        "lushu-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-016-5",
+        "candied-haw-street-flashback-unspecified",
+        "xia-human",
+        "candied-haw-default",
+        "xia-bad-tooth-default"
+      ],
+      "sourceSceneIds": [
+        "16-06"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "天赋与突破",
+      "duration": 14,
+      "summary": "天机册合在桌上，夏叶从背后抱住方闲。 方闲握住夏叶手腕探脉，未完的话顿住。",
+      "assetIds": [
+        "lushu-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-016-5"
+      ],
+      "sourceSceneIds": [
+        "16-06"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "心相与晚霞",
+      "duration": 20,
+      "summary": "方闲已握夏叶手腕探脉、话声顿住；合册在桌上，首镜画外。 两人靠近握稳手，桌边影子相叠，窗风掀书角后落回。",
+      "assetIds": [
+        "lushu-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-016-5"
+      ],
+      "sourceSceneIds": [
+        "16-06"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "赏钱与微笑",
+      "opening": "日间执剑堂，钟不慎在案旁，天云道人站在他身边。",
+      "ending": "天云听到赏钱，挺直腰背，答应前往。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "案旁双人中近景，拍放手及揉眉，案面消息保持画外。",
+          "action": "钟不慎将清剿消息放案上、揉眉心；天云衣襟松散站一旁挠头。消息载体位于画面下缘之外。",
+          "dialogue": "无台词\n音效：衣料轻响",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "zhong-default",
+            "tianyun-daoren-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 13.8,
+          "camera": "双人中景，钟坐案旁、天云站侧边。",
+          "action": "钟不慎交代天云前去配合左文宣，天云听。",
+          "dialogue": "钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「左文宣明天抵达渭城，清剿无妄山，我们听雪楼作为北域正道领袖，理应出份力。天云，你和左文宣交好，这件事，就交给你吧。」\n音效：堂内静声",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "zhong-default",
+            "tianyun-daoren-default"
+          ],
+          "speakerAssetIds": [
+            "zhong-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "speaker",
+              "label": "钟不慎",
+              "quote": "钟不慎：左文宣明天抵达渭城，清剿无妄山，我们听雪楼作为北域正道领袖，理应出份力。天云，你和左文宣交好，这件事，就交给你吧。",
+              "offset": 94,
+              "sceneId": "16-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 0.8,
+          "camera": "双人近中景，先见天云眉头再到钟的目光。",
+          "action": "天云皱眉，钟抬脸看他。",
+          "dialogue": "无台词\n音效：静声",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "tianyun-daoren-default",
+            "zhong-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.6,
+          "camera": "钟近中景，天云在侧。",
+          "action": "钟补一句有赏钱。",
+          "dialogue": "钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「去了有赏钱。」\n音效：堂内静声",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "zhong-default",
+            "tianyun-daoren-default"
+          ],
+          "speakerAssetIds": [
+            "zhong-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "speaker",
+              "label": "钟不慎",
+              "quote": "钟不慎：去了有赏钱。",
+              "offset": 186,
+              "sceneId": "16-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 0.8,
+          "camera": "天云中近景，跟其挺直。",
+          "action": "天云立即挺直腰背，眼睛亮起。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "tianyun-daoren-default",
+            "zhong-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.5,
+          "camera": "天云中近景，钟在一侧。",
+          "action": "天云精神抖擞地回应。",
+          "dialogue": "天云道人【成年男性声音，中音自然，随和清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「除魔卫道，义不容辞。」\n音效：堂内静声",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "tianyun-daoren-default",
+            "zhong-default"
+          ],
+          "speakerAssetIds": [
+            "tianyun-daoren-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "speaker",
+              "label": "天云道人",
+              "quote": "天云道人：除魔卫道，义不容辞。",
+              "offset": 222,
+              "sceneId": "16-01"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "id": "part1",
+      "assetIds": [
+        "sword-hall-day",
+        "zhong-default",
+        "tianyun-daoren-default"
+      ],
+      "openingAssetIds": [
+        "sword-hall-day",
+        "zhong-default",
+        "tianyun-daoren-default"
+      ],
+      "sourceSceneIds": [
+        "16-01"
+      ],
+      "summary": "日间执剑堂，钟不慎在案旁，天云道人站在他身边。 天云听到赏钱，挺直腰背，答应前往。",
+      "combat": false,
+      "scene": "16-01 @大雪山听雪楼执剑堂-日 日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 3
+      },
+      "prompt": "←承上：日间@大雪山听雪楼执剑堂-日，@钟不慎在案旁，@天云道人站在他身边。\n场景：16-01 @大雪山听雪楼执剑堂-日 日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：22秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：案旁双人中近景，拍放手及揉眉，案面消息保持画外。\n画面与动作：@钟不慎将清剿消息放案上、揉眉心；@天云道人衣襟松散站一旁挠头。消息载体位于画面下缘之外。\n对白／音效：无台词\n音效：衣料轻响\n\n镜头 02（2.5–16.3秒）\n景别／机位／运动：双人中景，钟坐案旁、天云站侧边。\n画面与动作：@钟不慎交代@天云道人前去配合左文宣，@天云道人听。\n对白／音效：@钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「左文宣明天抵达渭城，清剿无妄山，我们听雪楼作为北域正道领袖，理应出份力。天云，你和左文宣交好，这件事，就交给你吧。」\n音效：堂内静声\n\n镜头 03（16.3–17.1秒）\n景别／机位／运动：双人近中景，先见天云眉头再到钟的目光。\n画面与动作：@天云道人皱眉，钟抬脸看他。\n对白／音效：无台词\n音效：静声\n\n镜头 04（17.1–18.7秒）\n景别／机位／运动：钟近中景，天云在侧。\n画面与动作：钟补一句有赏钱。\n对白／音效：@钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「去了有赏钱。」\n音效：堂内静声\n\n镜头 05（18.7–19.5秒）\n景别／机位／运动：天云中近景，跟其挺直。\n画面与动作：@天云道人立即挺直腰背，眼睛亮起。\n对白／音效：无台词\n音效：衣料\n\n镜头 06（19.5–22秒）\n景别／机位／运动：天云中近景，钟在一侧。\n画面与动作：@天云道人精神抖擞地回应。\n对白／音效：@天云道人【成年男性声音，中音自然，随和清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「除魔卫道，义不容辞。」\n音效：堂内静声\n\n→衔接：@天云道人听到赏钱，挺直腰背，答应前往。"
+    },
+    {
+      "title": "微笑示范",
+      "opening": "天云挺直站在案旁，钟不慎抬脸看他。",
+      "ending": "天云整理衣襟露出含蓄笑容，钟不慎点头。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 7.4,
+          "camera": "双人中近景，钟说话天云听。",
+          "action": "钟嘱他被问及时只微笑、不作答。",
+          "dialogue": "钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还有，假如左文宣问起夏叶的事，你只管微笑就好，什么都不要说。」\n音效：堂内静声",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "zhong-default",
+            "tianyun-daoren-default"
+          ],
+          "speakerAssetIds": [
+            "zhong-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "speaker",
+              "label": "钟不慎",
+              "quote": "钟不慎：还有，假如左文宣问起夏叶的事，你只管微笑就好，什么都不要说。",
+              "offset": 241,
+              "sceneId": "16-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "双人中景，衣襟、笑容与钟点头可见。",
+          "action": "天云捋衣襟露含而不露的笑，钟连连点头。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "tianyun-daoren-default",
+            "zhong-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "天云近中景。",
+          "action": "天云保持笑容确认。",
+          "dialogue": "天云道人【成年男性声音，中音自然，随和清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「像这样？」\n音效：静声",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "tianyun-daoren-default",
+            "zhong-default"
+          ],
+          "speakerAssetIds": [
+            "tianyun-daoren-default"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "speaker",
+              "label": "天云道人",
+              "quote": "天云道人：像这样？",
+              "offset": 313,
+              "sceneId": "16-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.1,
+          "camera": "钟近中景，天云肩作前景。",
+          "action": "钟点头应声。",
+          "dialogue": "钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「对对对。」\n音效：静声",
+          "sceneId": "16-01",
+          "visualAssetIds": [
+            "sword-hall-day",
+            "zhong-default",
+            "tianyun-daoren-default"
+          ],
+          "speakerAssetIds": [
+            "zhong-default"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "sword-hall-day",
+              "usage": "visual",
+              "label": "听雪楼执剑堂",
+              "quote": "场景：北域·听雪楼执剑堂，日，内",
+              "offset": 14,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎将清剿无妄山的消息放在案上",
+              "offset": 49,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "tianyun-daoren-default",
+              "usage": "visual",
+              "label": "天云道人",
+              "quote": "天云道人皱起眉，钟不慎抬脸看他",
+              "offset": 161,
+              "sceneId": "16-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "speaker",
+              "label": "钟不慎",
+              "quote": "钟不慎：对对对。",
+              "offset": 326,
+              "sceneId": "16-01"
+            }
+          ]
+        }
+      ],
+      "duration": 12,
+      "id": "part2",
+      "assetIds": [
+        "sword-hall-day",
+        "zhong-default",
+        "tianyun-daoren-default"
+      ],
+      "openingAssetIds": [
+        "sword-hall-day",
+        "zhong-default",
+        "tianyun-daoren-default"
+      ],
+      "sourceSceneIds": [
+        "16-01"
+      ],
+      "summary": "天云挺直站在案旁，钟不慎抬脸看他。 天云整理衣襟露出含蓄笑容，钟不慎点头。",
+      "combat": false,
+      "scene": "16-01 @大雪山听雪楼执剑堂-日 日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 6
+      },
+      "prompt": "←承上：@天云道人挺直站在案旁，@钟不慎抬脸看他。\n场景：16-01 @大雪山听雪楼执剑堂-日 日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：12秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–7.4秒）\n景别／机位／运动：双人中近景，钟说话天云听。\n画面与动作：钟嘱他被问及时只微笑、不作答。\n对白／音效：@钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还有，假如左文宣问起夏叶的事，你只管微笑就好，什么都不要说。」\n音效：堂内静声\n\n镜头 02（7.4–8.9秒）\n景别／机位／运动：双人中景，衣襟、笑容与钟点头可见。\n画面与动作：@天云道人捋衣襟露含而不露的笑，钟连连点头。\n对白／音效：无台词\n音效：衣料\n\n镜头 03（8.9–9.9秒）\n景别／机位／运动：天云近中景。\n画面与动作：@天云道人保持笑容确认。\n对白／音效：@天云道人【成年男性声音，中音自然，随和清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「像这样？」\n音效：静声\n\n镜头 04（9.9–12秒）\n景别／机位／运动：钟近中景，天云肩作前景。\n画面与动作：钟点头应声。\n对白／音效：@钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「对对对。」\n音效：静声\n\n→衔接：@天云道人整理衣襟露出含蓄笑容，@钟不慎点头。"
+    },
+    {
+      "title": "太师府师徒",
+      "opening": "白日太师府，陆学真正在案旁看渭城来卷。",
+      "ending": "姬拱手应下，陆舒展笑意后目光回到案卷。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "厅堂中景，案上卷宗及门口姬和长枪同框。",
+          "action": "陆合上渭城卷宗，指尖压在“夏叶”字旁；男装姬展眉跨入行礼，身旁长枪立直。",
+          "dialogue": "无台词\n音效：纸页、脚步",
+          "sceneId": "16-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "lu-xuezhen-default",
+            "chaoge-weicheng-file-default",
+            "ji-zhanmei-male-attire",
+            "ji-zhanmei-spear-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸页、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "太师府",
+              "quote": "场景：朝歌·太师府，日，内",
+              "offset": 344,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真合上渭城送来的卷宗，指尖压在“夏叶”二字旁。男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "chaoge-weicheng-file-default",
+              "usage": "visual",
+              "label": "卷宗",
+              "quote": "陆学真合上渭城送来的卷宗",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "visual",
+              "label": "姬展眉_男装",
+              "quote": "男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 403,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-spear-default",
+              "usage": "visual",
+              "label": "长枪",
+              "quote": "身旁长枪立得笔直",
+              "offset": 422,
+              "sceneId": "16-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "姬中景，长枪竖于身旁。",
+          "action": "姬行礼呼师傅。",
+          "dialogue": "姬展眉_男装【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「师傅！」\n音效：厅内静声",
+          "sceneId": "16-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "ji-zhanmei-male-attire",
+            "lu-xuezhen-default",
+            "ji-zhanmei-spear-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-male-attire"
+          ],
+          "soundNotes": [
+            "厅内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "太师府",
+              "quote": "场景：朝歌·太师府，日，内",
+              "offset": 344,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "visual",
+              "label": "姬展眉_男装",
+              "quote": "男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 403,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真合上渭城送来的卷宗，指尖压在“夏叶”二字旁。男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-spear-default",
+              "usage": "visual",
+              "label": "长枪",
+              "quote": "身旁长枪立得笔直",
+              "offset": 422,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "speaker",
+              "label": "姬展眉_男装",
+              "quote": "姬展眉_男装：师傅！",
+              "offset": 435,
+              "sceneId": "16-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 11,
+          "camera": "案旁双人中景，卷宗与长枪在侧。",
+          "action": "陆看姬谈及西方小国与陛下计划。",
+          "dialogue": "陆学真【成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「展眉。来的正好，我有话对你说。最近西方有几个小国不太老实，摩擦不断，陛下打算给他们点教训。」\n音效：静声",
+          "sceneId": "16-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "lu-xuezhen-default",
+            "ji-zhanmei-male-attire",
+            "ji-zhanmei-spear-default",
+            "chaoge-weicheng-file-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-default"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "太师府",
+              "quote": "场景：朝歌·太师府，日，内",
+              "offset": 344,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真合上渭城送来的卷宗，指尖压在“夏叶”二字旁。男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "visual",
+              "label": "姬展眉_男装",
+              "quote": "男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 403,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-spear-default",
+              "usage": "visual",
+              "label": "长枪",
+              "quote": "身旁长枪立得笔直",
+              "offset": 422,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "chaoge-weicheng-file-default",
+              "usage": "visual",
+              "label": "卷宗",
+              "quote": "陆学真合上渭城送来的卷宗",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "speaker",
+              "label": "陆学真",
+              "quote": "陆学真：展眉。来的正好，我有话对你说。最近西方有几个小国不太老实，摩擦不断，陛下打算给他们点教训。",
+              "offset": 449,
+              "sceneId": "16-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "姬近中景，枪身边缘可见。",
+          "action": "姬问是否打仗。",
+          "dialogue": "姬展眉_男装【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「要打仗？」\n音效：静声",
+          "sceneId": "16-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "ji-zhanmei-male-attire",
+            "lu-xuezhen-default",
+            "ji-zhanmei-spear-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-male-attire"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "太师府",
+              "quote": "场景：朝歌·太师府，日，内",
+              "offset": 344,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "visual",
+              "label": "姬展眉_男装",
+              "quote": "男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 403,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真合上渭城送来的卷宗，指尖压在“夏叶”二字旁。男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-spear-default",
+              "usage": "visual",
+              "label": "长枪",
+              "quote": "身旁长枪立得笔直",
+              "offset": 422,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "speaker",
+              "label": "姬展眉_男装",
+              "quote": "姬展眉_男装：要打仗？",
+              "offset": 502,
+              "sceneId": "16-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3.8,
+          "camera": "陆中近景，姬侧肩和枪在前。",
+          "action": "陆说想让她磨练。",
+          "dialogue": "陆学真【成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「我的意思是，让你也去磨练磨练。」\n音效：静声",
+          "sceneId": "16-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "lu-xuezhen-default",
+            "ji-zhanmei-male-attire",
+            "ji-zhanmei-spear-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-default"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "太师府",
+              "quote": "场景：朝歌·太师府，日，内",
+              "offset": 344,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真合上渭城送来的卷宗，指尖压在“夏叶”二字旁。男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "visual",
+              "label": "姬展眉_男装",
+              "quote": "男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 403,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-spear-default",
+              "usage": "visual",
+              "label": "长枪",
+              "quote": "身旁长枪立得笔直",
+              "offset": 422,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "speaker",
+              "label": "陆学真",
+              "quote": "陆学真：我的意思是，让你也去磨练磨练。",
+              "offset": 517,
+              "sceneId": "16-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 0.8,
+          "camera": "姬中近景，握枪手与表情同框。",
+          "action": "姬握枪身、眉梢扬起。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "16-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "ji-zhanmei-male-attire",
+            "ji-zhanmei-spear-default",
+            "lu-xuezhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "太师府",
+              "quote": "场景：朝歌·太师府，日，内",
+              "offset": 344,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "visual",
+              "label": "姬展眉_男装",
+              "quote": "男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 403,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-spear-default",
+              "usage": "visual",
+              "label": "长枪",
+              "quote": "身旁长枪立得笔直",
+              "offset": 422,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真合上渭城送来的卷宗，指尖压在“夏叶”二字旁。男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 378,
+              "sceneId": "16-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1.9,
+          "camera": "姬中近景，长枪笔直。",
+          "action": "姬干脆问何时动身。",
+          "dialogue": "姬展眉_男装【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「什么时候动身？」\n音效：静声",
+          "sceneId": "16-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "ji-zhanmei-male-attire",
+            "lu-xuezhen-default",
+            "ji-zhanmei-spear-default"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-male-attire"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "太师府",
+              "quote": "场景：朝歌·太师府，日，内",
+              "offset": 344,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "visual",
+              "label": "姬展眉_男装",
+              "quote": "男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 403,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真合上渭城送来的卷宗，指尖压在“夏叶”二字旁。男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-spear-default",
+              "usage": "visual",
+              "label": "长枪",
+              "quote": "身旁长枪立得笔直",
+              "offset": 422,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "speaker",
+              "label": "姬展眉_男装",
+              "quote": "姬展眉_男装：什么时候动身？",
+              "offset": 567,
+              "sceneId": "16-02"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2.7,
+          "camera": "陆与姬双人中近景。",
+          "action": "陆答三天后同行。",
+          "dialogue": "陆学真【成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「三天后，我跟你一块去。」\n音效：静声",
+          "sceneId": "16-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "lu-xuezhen-default",
+            "ji-zhanmei-male-attire",
+            "ji-zhanmei-spear-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-default"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "太师府",
+              "quote": "场景：朝歌·太师府，日，内",
+              "offset": 344,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真合上渭城送来的卷宗，指尖压在“夏叶”二字旁。男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "visual",
+              "label": "姬展眉_男装",
+              "quote": "男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 403,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-spear-default",
+              "usage": "visual",
+              "label": "长枪",
+              "quote": "身旁长枪立得笔直",
+              "offset": 422,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "speaker",
+              "label": "陆学真",
+              "quote": "陆学真：三天后，我跟你一块去。",
+              "offset": 585,
+              "sceneId": "16-02"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 2.8,
+          "camera": "双人中景，先见拱手，再转陆目光至案卷。",
+          "action": "姬拱手应下，陆看她微笑，目光再落回卷宗。",
+          "dialogue": "无台词\n音效：衣袖、纸页",
+          "sceneId": "16-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "ji-zhanmei-male-attire",
+            "lu-xuezhen-default",
+            "ji-zhanmei-spear-default",
+            "chaoge-weicheng-file-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖、纸页"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "太师府",
+              "quote": "场景：朝歌·太师府，日，内",
+              "offset": 344,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-male-attire",
+              "usage": "visual",
+              "label": "姬展眉_男装",
+              "quote": "男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 403,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "lu-xuezhen-default",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真合上渭城送来的卷宗，指尖压在“夏叶”二字旁。男装的姬展眉_男装跨入堂中，向他行礼",
+              "offset": 378,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "ji-zhanmei-spear-default",
+              "usage": "visual",
+              "label": "长枪",
+              "quote": "身旁长枪立得笔直",
+              "offset": 422,
+              "sceneId": "16-02"
+            },
+            {
+              "assetId": "chaoge-weicheng-file-default",
+              "usage": "visual",
+              "label": "卷宗",
+              "quote": "陆学真合上渭城送来的卷宗",
+              "offset": 378,
+              "sceneId": "16-02"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "id": "part3",
+      "assetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-default",
+        "chaoge-weicheng-file-default",
+        "ji-zhanmei-male-attire",
+        "ji-zhanmei-spear-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-default",
+        "chaoge-weicheng-file-default"
+      ],
+      "sourceSceneIds": [
+        "16-02"
+      ],
+      "summary": "白日太师府，陆学真正在案旁看渭城来卷。 姬拱手应下，陆舒展笑意后目光回到案卷。",
+      "combat": false,
+      "scene": "16-02 @朝歌太师府厅堂 日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "prompt": "←承上：白日@朝歌太师府厅堂，@陆学真正在案旁看渭城来卷。\n场景：16-02 @朝歌太师府厅堂 日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：28秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–3秒）\n景别／机位／运动：厅堂中景，案上卷宗及门口姬和长枪同框。\n画面与动作：陆合上渭城@太师府渭城来卷，指尖压在“夏叶”字旁；男装@姬展眉跨入行礼，身旁@姬展眉长枪立直。\n对白／音效：无台词\n音效：纸页、脚步\n\n镜头 02（3–4秒）\n景别／机位／运动：姬中景，长枪竖于身旁。\n画面与动作：姬行礼呼师傅。\n对白／音效：@姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「师傅！」\n音效：厅内静声\n\n镜头 03（4–15秒）\n景别／机位／运动：案旁双人中景，卷宗与长枪在侧。\n画面与动作：陆看姬谈及西方小国与陛下计划。\n对白／音效：@陆学真【成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「展眉。来的正好，我有话对你说。最近西方有几个小国不太老实，摩擦不断，陛下打算给他们点教训。」\n音效：静声\n\n镜头 04（15–16秒）\n景别／机位／运动：姬近中景，枪身边缘可见。\n画面与动作：姬问是否打仗。\n对白／音效：@姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「要打仗？」\n音效：静声\n\n镜头 05（16–19.8秒）\n景别／机位／运动：陆中近景，姬侧肩和枪在前。\n画面与动作：陆说想让她磨练。\n对白／音效：@陆学真【成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「我的意思是，让你也去磨练磨练。」\n音效：静声\n\n镜头 06（19.8–20.6秒）\n景别／机位／运动：姬中近景，握枪手与表情同框。\n画面与动作：姬握枪身、眉梢扬起。\n对白／音效：无台词\n音效：衣料\n\n镜头 07（20.6–22.5秒）\n景别／机位／运动：姬中近景，长枪笔直。\n画面与动作：姬干脆问何时动身。\n对白／音效：@姬展眉【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「什么时候动身？」\n音效：静声\n\n镜头 08（22.5–25.2秒）\n景别／机位／运动：陆与姬双人中近景。\n画面与动作：陆答三天后同行。\n对白／音效：@陆学真【成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「三天后，我跟你一块去。」\n音效：静声\n\n镜头 09（25.2–28秒）\n景别／机位／运动：双人中景，先见拱手，再转陆目光至案卷。\n画面与动作：姬拱手应下，陆看她微笑，目光再落回@太师府渭城来卷。\n对白／音效：无台词\n音效：衣袖、纸页\n\n→衔接：姬拱手应下，陆舒展笑意后目光回到案卷。"
+    },
+    {
+      "title": "交易行点货",
+      "opening": "鹿水交易行桌前，方闲拿着裴长在的储物袋，主事在对面。",
+      "ending": "夏叶捂脸拉衣角，方闲仍在点货。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.5,
+          "camera": "桌侧中景，袋口、落桌丹瓶秘籍及主事停手可见。",
+          "action": "方闲抖开储物袋，丹瓶与秘籍接连落桌；主事俯身验货，见书名后手指停住。",
+          "dialogue": "无台词\n音效：瓶、册落桌",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "fang-white",
+            "lushu-trading-manager-default",
+            "pei-storage-bag-default",
+            "pei-medicine-bottles-016-default",
+            "pei-stored-manuals-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "瓶、册落桌"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-medicine-bottles-016-default",
+              "usage": "visual",
+              "label": "丹瓶",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-stored-manuals-default",
+              "usage": "visual",
+              "label": "秘籍",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6.8,
+          "camera": "方闲与桌面中近景，物品名称逐字说清。",
+          "action": "方闲逐一清点丹药和秘籍名。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「净髓丹，梦清散，镇命丸……青莲秘录，卷云掌，九曲劲，无妄心经……」\n音效：瓶册轻响",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "fang-white",
+            "lushu-trading-manager-default",
+            "pei-storage-bag-default",
+            "pei-medicine-bottles-016-default",
+            "pei-stored-manuals-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "瓶册轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-medicine-bottles-016-default",
+              "usage": "visual",
+              "label": "丹瓶",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-stored-manuals-default",
+              "usage": "visual",
+              "label": "秘籍",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：净髓丹，梦清散，镇命丸……青莲秘录，卷云掌，九曲劲，无妄心经……",
+              "offset": 740,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.8,
+          "camera": "主事近中景，桌面瓶册在下缘。",
+          "action": "主事俯身看货说价值不菲。",
+          "dialogue": "鹿水主事【成年年龄感声音，中音，客气清楚，中等音量，中速，中文普通话；性别音色及口音原文未明确，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「容我多嘴，这些丹药，价值可不菲。」\n音效：交易行环境声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "lushu-trading-manager-default",
+            "fang-white",
+            "pei-medicine-bottles-016-default",
+            "pei-stored-manuals-default"
+          ],
+          "speakerAssetIds": [
+            "lushu-trading-manager-default"
+          ],
+          "soundNotes": [
+            "交易行环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-medicine-bottles-016-default",
+              "usage": "visual",
+              "label": "丹瓶",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-stored-manuals-default",
+              "usage": "visual",
+              "label": "秘籍",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "speaker",
+              "label": "鹿水主事",
+              "quote": "鹿水主事：容我多嘴，这些丹药，价值可不菲。",
+              "offset": 784,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.4,
+          "camera": "方闲中近景，桌面物品清楚。",
+          "action": "方闲看货回答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「便宜的我还不卖呢。」\n音效：交易行环境声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "fang-white",
+            "lushu-trading-manager-default",
+            "pei-storage-bag-default",
+            "pei-medicine-bottles-016-default",
+            "pei-stored-manuals-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "交易行环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-medicine-bottles-016-default",
+              "usage": "visual",
+              "label": "丹瓶",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-stored-manuals-default",
+              "usage": "visual",
+              "label": "秘籍",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：便宜的我还不卖呢。",
+              "offset": 809,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.5,
+          "camera": "桌旁三人中景，视线越过方闲至夏叶。",
+          "action": "主事将秘籍端正放好，越过方闲看向身后夏叶；夏叶捂半边脸，另一手拉方闲衣角。",
+          "dialogue": "无台词\n音效：书册、衣料",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "lushu-trading-manager-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "pei-stored-manuals-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "书册、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-stored-manuals-default",
+              "usage": "visual",
+              "label": "秘籍",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.2,
+          "camera": "夏叶与方闲背侧近中景，捂脸与衣角可见。",
+          "action": "夏叶捂腮轻拉衣角叫他。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的……」\n音效：交易行环境声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "xia-human-tied-hair",
+            "fang-white",
+            "lushu-trading-manager-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "交易行环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的……",
+              "offset": 893,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2.8,
+          "camera": "桌侧中景，货物及夏叶拉衣角的手清楚。",
+          "action": "方闲仍低头点货回应。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜仍在点货｜中等音量｜对白（1/1）｜普通话】：「点货呢，怎么了？」\n音效：交易行环境声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lushu-trading-manager-default",
+            "pei-storage-bag-default",
+            "pei-medicine-bottles-016-default",
+            "pei-stored-manuals-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "交易行环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-medicine-bottles-016-default",
+              "usage": "visual",
+              "label": "丹瓶",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-stored-manuals-default",
+              "usage": "visual",
+              "label": "秘籍",
+              "quote": "丹瓶与秘籍接连落上桌",
+              "offset": 704,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（仍在点货）：点货呢，怎么了？",
+              "offset": 905,
+              "sceneId": "16-03"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "id": "part4",
+      "assetIds": [
+        "lushu-trading-hall-day",
+        "fang-white",
+        "lushu-trading-manager-default",
+        "pei-storage-bag-default",
+        "pei-medicine-bottles-016-default",
+        "pei-stored-manuals-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "lushu-trading-hall-day",
+        "fang-white",
+        "lushu-trading-manager-default",
+        "pei-storage-bag-default",
+        "pei-medicine-bottles-016-default",
+        "pei-stored-manuals-default"
+      ],
+      "sourceSceneIds": [
+        "16-03"
+      ],
+      "summary": "鹿水交易行桌前，方闲拿着裴长在的储物袋，主事在对面。 夏叶捂脸拉衣角，方闲仍在点货。",
+      "combat": false,
+      "scene": "16-03 @鹿水县交易行 日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 17
+      },
+      "prompt": "←承上：鹿水@鹿水县交易行桌前，@方闲_白袍造型拿着裴长在的@裴长在储物袋，@鹿水县交易行主事在对面。\n场景：16-03 @鹿水县交易行 日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：23秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–3.5秒）\n景别／机位／运动：桌侧中景，袋口、落桌丹瓶秘籍及主事停手可见。\n画面与动作：@方闲_白袍造型抖开@裴长在储物袋，@裴长在储物袋丹瓶与秘籍接连落桌；@鹿水县交易行主事俯身验货，见书名后手指停住。\n对白／音效：无台词\n音效：瓶、册落桌\n\n镜头 02（3.5–10.3秒）\n景别／机位／运动：方闲与桌面中近景，物品名称逐字说清。\n画面与动作：@方闲_白袍造型逐一清点丹药和秘籍名。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「净髓丹，梦清散，镇命丸……青莲秘录，卷云掌，九曲劲，无妄心经……」\n音效：瓶册轻响\n\n镜头 03（10.3–14.1秒）\n景别／机位／运动：主事近中景，桌面瓶册在下缘。\n画面与动作：@鹿水县交易行主事俯身看货说价值不菲。\n对白／音效：@鹿水县交易行主事【成年年龄感声音，中音，客气清楚，中等音量，中速，中文普通话；性别音色及口音原文未明确，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「容我多嘴，这些丹药，价值可不菲。」\n音效：交易行环境声\n\n镜头 04（14.1–16.5秒）\n景别／机位／运动：方闲中近景，桌面物品清楚。\n画面与动作：@方闲_白袍造型看货回答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「便宜的我还不卖呢。」\n音效：交易行环境声\n\n镜头 05（16.5–19秒）\n景别／机位／运动：桌旁三人中景，视线越过方闲至夏叶。\n画面与动作：@鹿水县交易行主事将秘籍端正放好，越过@方闲_白袍造型看向身后@夏叶_扎发造型；@夏叶_扎发造型捂半边脸，另一手拉@方闲_白袍造型衣角。\n对白／音效：无台词\n音效：书册、衣料\n\n镜头 06（19–20.2秒）\n景别／机位／运动：夏叶与方闲背侧近中景，捂脸与衣角可见。\n画面与动作：@夏叶_扎发造型捂腮轻拉衣角叫他。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的……」\n音效：交易行环境声\n\n镜头 07（20.2–23秒）\n景别／机位／运动：桌侧中景，货物及夏叶拉衣角的手清楚。\n画面与动作：@方闲_白袍造型仍低头点货回应。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜仍在点货｜中等音量｜对白（1/1）｜普通话】：「点货呢，怎么了？」\n音效：交易行环境声\n\n→衔接：@夏叶_扎发造型捂脸拉衣角，@方闲_白袍造型仍在点货。"
+    },
+    {
+      "title": "牙痛与误会",
+      "opening": "夏叶捂腮拉住方闲衣角，方闲仍在点货。",
+      "ending": "方闲接货单并要求结银子，主事答应。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 0.8,
+          "camera": "三人中近景，先见主事抬脸再收夏叶表情。",
+          "action": "主事猛抬脸；夏叶捂着腮，眼睛水汪汪望方闲。",
+          "dialogue": "无台词\n音效：静声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "lushu-trading-manager-default",
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.9,
+          "camera": "夏叶近景，捂腮手与目光同框。",
+          "action": "夏叶说牙痛。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，我牙痛。」\n音效：静声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "xia-human-tied-hair",
+            "fang-white",
+            "lushu-trading-manager-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的，我牙痛。",
+              "offset": 966,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "双人近中景，先见放袋转身，再跟手托脸及她的反应。",
+          "action": "方闲放下储物袋，立即转身托住她脸颊；她把脸贴他掌心，眉头渐松。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "pei-storage-bag-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "pei-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.5,
+          "camera": "双人近中景，方闲手与夏叶脸清楚。",
+          "action": "方闲托她脸安慰，说等下拔掉。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好啦，不痛不痛。等下帮你拔掉。」\n音效：静声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：好啦，不痛不痛。等下帮你拔掉。",
+              "offset": 1035,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3.5,
+          "camera": "先双人近中景见灵光散去，再转主事摸腮和目光；只呈现微鼓小腹，不将怀孕当事实。",
+          "action": "夏叶重新攥紧他的衣角，方闲放缓手，指尖灵光贴腮散去；主事摸自己腮，又看夏叶吃得微鼓的小腹，坐直。",
+          "dialogue": "无台词\n音效：细微灵光声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lushu-trading-manager-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "细微灵光声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 5.2,
+          "camera": "主事中近景，前景夏叶身体侧面。",
+          "action": "主事心声作出误会，嘴不动。",
+          "dialogue": "鹿水主事（OS）【成年年龄感声音，中音，客气清楚，中等音量，中速，中文普通话；性别音色及口音原文未明确，供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】：「一孕傻三年，怀孕后，脑子不太灵光，可以理解。」\n音效：静声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "lushu-trading-manager-default",
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "lushu-trading-manager-default"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "speaker",
+              "label": "鹿水主事",
+              "quote": "鹿水主事（OS）：一孕傻三年，怀孕后，脑子不太灵光，可以理解。",
+              "offset": 1138,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2,
+          "camera": "桌侧双人中景，货单双手递出并交到方闲。",
+          "action": "方闲回头时主事已换恭敬笑脸，双手递货单；方闲接过抬眉。",
+          "dialogue": "无台词\n音效：纸张",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "lushu-trading-manager-default",
+            "fang-white",
+            "lushu-inventory-slip-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸张"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-inventory-slip-default",
+              "usage": "visual",
+              "label": "货单",
+              "quote": "双手将货单递到他面前",
+              "offset": 1199,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 4.6,
+          "camera": "方闲与货单中近景，主事在对面。",
+          "action": "方闲拿货单说先结账要银子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「先结账。还是要银子吧。最近缺钱。」\n音效：交易行环境声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "fang-white",
+            "lushu-trading-manager-default",
+            "lushu-inventory-slip-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "交易行环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-inventory-slip-default",
+              "usage": "visual",
+              "label": "货单",
+              "quote": "双手将货单递到他面前",
+              "offset": 1199,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：先结账。还是要银子吧。最近缺钱。",
+              "offset": 1231,
+              "sceneId": "16-03"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "id": "part5",
+      "assetIds": [
+        "lushu-trading-hall-day",
+        "lushu-trading-manager-default",
+        "xia-human-tied-hair",
+        "fang-white",
+        "pei-storage-bag-default",
+        "lushu-inventory-slip-default"
+      ],
+      "openingAssetIds": [
+        "lushu-trading-hall-day",
+        "lushu-trading-manager-default",
+        "xia-human-tied-hair",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "16-03"
+      ],
+      "summary": "夏叶捂腮拉住方闲衣角，方闲仍在点货。 方闲接货单并要求结银子，主事答应。",
+      "combat": false,
+      "scene": "16-03 @鹿水县交易行 日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "prompt": "←承上：@夏叶_扎发造型捂腮拉住@方闲_白袍造型衣角，@方闲_白袍造型仍在点货。\n场景：16-03 @鹿水县交易行 日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：24秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–0.8秒）\n景别／机位／运动：三人中近景，先见主事抬脸再收夏叶表情。\n画面与动作：@鹿水县交易行主事猛抬脸；@夏叶_扎发造型捂着腮，眼睛水汪汪望@方闲_白袍造型。\n对白／音效：无台词\n音效：静声\n\n镜头 02（0.8–2.7秒）\n景别／机位／运动：夏叶近景，捂腮手与目光同框。\n画面与动作：@夏叶_扎发造型说牙痛。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，我牙痛。」\n音效：静声\n\n镜头 03（2.7–5.2秒）\n景别／机位／运动：双人近中景，先见放袋转身，再跟手托脸及她的反应。\n画面与动作：@方闲_白袍造型放下@裴长在储物袋，立即转身托住她脸颊；她把脸贴他掌心，眉头渐松。\n对白／音效：无台词\n音效：衣料\n\n镜头 04（5.2–8.7秒）\n景别／机位／运动：双人近中景，方闲手与夏叶脸清楚。\n画面与动作：@方闲_白袍造型托她脸安慰，说等下拔掉。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好啦，不痛不痛。等下帮你拔掉。」\n音效：静声\n\n镜头 05（8.7–12.2秒）\n景别／机位／运动：先双人近中景见灵光散去，再转主事摸腮和目光；只呈现微鼓小腹，不将怀孕当事实。\n画面与动作：@夏叶_扎发造型重新攥紧他的衣角，@方闲_白袍造型放缓手，指尖灵光贴腮散去；@鹿水县交易行主事摸自己腮，又看@夏叶_扎发造型吃得微鼓的小腹，坐直。\n对白／音效：无台词\n音效：细微灵光声\n\n镜头 06（12.2–17.4秒）\n景别／机位／运动：主事中近景，前景夏叶身体侧面。\n画面与动作：@鹿水县交易行主事心声作出误会，嘴不动。\n对白／音效：@鹿水县交易行主事【成年年龄感声音，中音，客气清楚，中等音量，中速，中文普通话；性别音色及口音原文未明确，供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「一孕傻三年，怀孕后，脑子不太灵光，可以理解。」\n音效：静声\n\n镜头 07（17.4–19.4秒）\n景别／机位／运动：桌侧双人中景，货单双手递出并交到方闲。\n画面与动作：@方闲_白袍造型回头时@鹿水县交易行主事已换恭敬笑脸，双手递@鹿水交易货单；@方闲_白袍造型接过抬眉。\n对白／音效：无台词\n音效：纸张\n\n镜头 08（19.4–24秒）\n景别／机位／运动：方闲与货单中近景，主事在对面。\n画面与动作：@方闲_白袍造型拿@鹿水交易货单说先结账要银子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「先结账。还是要银子吧。最近缺钱。」\n音效：交易行环境声\n\n→衔接：@方闲_白袍造型接@鹿水交易货单并要求结银子，@鹿水县交易行主事答应。"
+    },
+    {
+      "title": "结银票",
+      "opening": "方闲接着货单站在交易桌前，主事在对面。",
+      "ending": "主事收回聚气丹改付银票，方闲牵夏叶离去，主事记下“夏叶前辈”。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.3,
+          "camera": "主事近中景，方闲肩在前。",
+          "action": "主事恭敬答应。",
+          "dialogue": "鹿水主事【成年年龄感声音，中音，客气清楚，中等音量，中速，中文普通话；性别音色及口音原文未明确，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「理解理解。」\n音效：交易行环境声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "lushu-trading-manager-default",
+            "fang-white",
+            "lushu-inventory-slip-default"
+          ],
+          "speakerAssetIds": [
+            "lushu-trading-manager-default"
+          ],
+          "soundNotes": [
+            "交易行环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-inventory-slip-default",
+              "usage": "visual",
+              "label": "货单",
+              "quote": "双手将货单递到他面前",
+              "offset": 1199,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "speaker",
+              "label": "鹿水主事",
+              "quote": "鹿水主事：理解理解。",
+              "offset": 1259,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "桌侧中景，先见收丹、再见银票交接和收好。",
+          "action": "主事将聚气丹收回并换成银票，方闲收好银票。",
+          "dialogue": "无台词\n音效：丹瓶、纸张",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "lushu-trading-manager-default",
+            "fang-white",
+            "cultivation-qi-pills-default",
+            "lushu-banknote-default",
+            "lushu-inventory-slip-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "丹瓶、纸张"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "cultivation-qi-pills-default",
+              "usage": "visual",
+              "label": "聚气丹",
+              "quote": "主事将聚气丹收回，换成银票",
+              "offset": 1275,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-banknote-default",
+              "usage": "visual",
+              "label": "银票",
+              "quote": "主事将聚气丹收回，换成银票",
+              "offset": 1275,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-inventory-slip-default",
+              "usage": "visual",
+              "label": "货单",
+              "quote": "双手将货单递到他面前",
+              "offset": 1199,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "门内侧中景，跟两人牵手出门。",
+          "action": "方闲牵夏叶走出交易行，主事望着背影。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lushu-trading-manager-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型抖开裴长在的储物袋",
+              "offset": 687,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶捂住半边脸，另一只手拉着方闲_白袍造型的衣角",
+              "offset": 864,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.7,
+          "camera": "纸笔近景，字样来自原文。",
+          "action": "主事提笔在纸上记下“夏叶前辈”。",
+          "dialogue": "无台词\n音效：笔划声",
+          "sceneId": "16-03",
+          "visualAssetIds": [
+            "lushu-trading-hall-day",
+            "lushu-trading-manager-default",
+            "lushu-writing-brush-default",
+            "lushu-note-paper-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "笔划声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-trading-hall-day",
+              "usage": "visual",
+              "label": "鹿水县交易行",
+              "quote": "场景：鹿水县·交易行，日，内",
+              "offset": 647,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-trading-manager-default",
+              "usage": "visual",
+              "label": "鹿水主事",
+              "quote": "主事先俯身验货，看见书名后，手指忽然停住",
+              "offset": 715,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-writing-brush-default",
+              "usage": "visual",
+              "label": "笔",
+              "quote": "提笔在纸上记下“夏叶前辈”",
+              "offset": 1321,
+              "sceneId": "16-03"
+            },
+            {
+              "assetId": "lushu-note-paper-default",
+              "usage": "visual",
+              "label": "纸",
+              "quote": "提笔在纸上记下“夏叶前辈”",
+              "offset": 1321,
+              "sceneId": "16-03"
+            }
+          ]
+        }
+      ],
+      "duration": 9,
+      "id": "part6",
+      "assetIds": [
+        "lushu-trading-hall-day",
+        "lushu-trading-manager-default",
+        "fang-white",
+        "lushu-inventory-slip-default",
+        "cultivation-qi-pills-default",
+        "lushu-banknote-default",
+        "xia-human-tied-hair",
+        "lushu-writing-brush-default",
+        "lushu-note-paper-default"
+      ],
+      "openingAssetIds": [
+        "lushu-trading-hall-day",
+        "lushu-trading-manager-default",
+        "fang-white",
+        "lushu-inventory-slip-default"
+      ],
+      "sourceSceneIds": [
+        "16-03"
+      ],
+      "summary": "方闲接着货单站在交易桌前，主事在对面。 主事收回聚气丹改付银票，方闲牵夏叶离去，主事记下“夏叶前辈”。",
+      "combat": false,
+      "scene": "16-03 @鹿水县交易行 日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 22
+      },
+      "prompt": "←承上：@方闲_白袍造型接着@鹿水交易货单站在交易桌前，@鹿水县交易行主事在对面。\n场景：16-03 @鹿水县交易行 日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：9秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–1.3秒）\n景别／机位／运动：主事近中景，方闲肩在前。\n画面与动作：@鹿水县交易行主事恭敬答应。\n对白／音效：@鹿水县交易行主事【成年年龄感声音，中音，客气清楚，中等音量，中速，中文普通话；性别音色及口音原文未明确，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「理解理解。」\n音效：交易行环境声\n\n镜头 02（1.3–4.3秒）\n景别／机位／运动：桌侧中景，先见收丹、再见银票交接和收好。\n画面与动作：@鹿水县交易行主事将@聚气丹收回并换成@鹿水交易银票，@方闲_白袍造型收好@鹿水交易银票。\n对白／音效：无台词\n音效：丹瓶、纸张\n\n镜头 03（4.3–7.3秒）\n景别／机位／运动：门内侧中景，跟两人牵手出门。\n画面与动作：@方闲_白袍造型牵@夏叶_扎发造型走出@鹿水县交易行，@鹿水县交易行主事望着背影。\n对白／音效：无台词\n音效：脚步\n\n镜头 04（7.3–9秒）\n景别／机位／运动：纸笔近景，字样来自原文。\n画面与动作：@鹿水县交易行主事提笔在纸上记下“夏叶前辈”。\n对白／音效：无台词\n音效：笔划声\n\n→衔接：@鹿水县交易行主事收回聚气丹改付银票，@方闲_白袍造型牵@夏叶_扎发造型离去，@鹿水县交易行主事记下“夏叶前辈”。"
+    },
+    {
+      "title": "背街读册",
+      "opening": "数日后北域背街，青槐穿粗布麻衣蹲在墙边读册。",
+      "ending": "青槐靠墙闭眼，回应残魂说漂亮女人会说谎。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.5,
+          "camera": "巷侧中景，手中册、零钱及靠墙姿态清楚。",
+          "action": "青槐蹲墙边读新买的天机册，收好剩余零钱；读完关于自己的消息长呼一口气。",
+          "dialogue": "无台词\n音效：纸页、零钱轻响\n音效：青槐长呼气",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth",
+            "tianji-book-016-4",
+            "northern-loose-change-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-coarse-cloth"
+          ],
+          "soundNotes": [
+            "纸页、零钱轻响",
+            "青槐长呼气"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "tianji-book-016-4",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "northern-loose-change-default",
+              "usage": "visual",
+              "label": "零钱",
+              "quote": "她把剩下的零钱收进怀中",
+              "offset": 1409,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "speaker",
+              "label": "青槐长呼气",
+              "quote": "读完青槐相关消息，才长长吐出一口气。",
+              "offset": 1421,
+              "sceneId": "16-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 10.8,
+          "camera": "青槐侧面中近景，册与她同框。",
+          "action": "女子残魂以VO讲话，青槐仍在墙边看册；不出现声源实体。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你紧张什么？有我帮你遮掩气息，安全得很。实在不放心，你就把部分太阴宝典抛出去掩人耳目。」\n音效：巷中风声",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth",
+            "tianji-book-016-4"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "巷中风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "tianji-book-016-4",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：你紧张什么？有我帮你遮掩气息，安全得很。实在不放心，你就把部分太阴宝典抛出去掩人耳目。",
+              "offset": 1443,
+              "sceneId": "16-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "青槐中近景，合上的天机册与压衣襟的手可见。",
+          "action": "青槐合书背靠墙闭眼歇息，手仍压怀里藏好的宝典；怀中宝典不外露。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth",
+            "tianji-book-016-4"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "tianji-book-016-4",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.8,
+          "camera": "青槐侧脸近中景，闭眼与合册清楚。",
+          "action": "女声VO建议把宝典给罗睺宫，青槐靠墙听；不生成罗睺宫或实体声源。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我看北域的罗睺宫不错，不如就把宝典抛给他们。」\n音效：巷中风声",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth",
+            "tianji-book-016-4"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "巷中风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "tianji-book-016-4",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：我看北域的罗睺宫不错，不如就把宝典抛给他们。",
+              "offset": 1542,
+              "sceneId": "16-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6.9,
+          "camera": "青槐近中景，合册在手边。",
+          "action": "青槐靠墙回应残魂。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你还真是一肚子坏水。越漂亮的女人越会说谎，果真不假。」\n音效：风声",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth",
+            "tianji-book-016-4"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-coarse-cloth"
+          ],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "tianji-book-016-4",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：你还真是一肚子坏水。越漂亮的女人越会说谎，果真不假。",
+              "offset": 1582,
+              "sceneId": "16-04"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "id": "part7",
+      "assetIds": [
+        "northern-back-alley-unspecified",
+        "qing-huai-coarse-cloth",
+        "tianji-book-016-4",
+        "northern-loose-change-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "northern-back-alley-unspecified",
+        "qing-huai-coarse-cloth",
+        "tianji-book-016-4",
+        "northern-loose-change-default"
+      ],
+      "sourceSceneIds": [
+        "16-04"
+      ],
+      "summary": "数日后北域背街，青槐穿粗布麻衣蹲在墙边读册。 青槐靠墙闭眼，回应残魂说漂亮女人会说谎。",
+      "combat": false,
+      "scene": "16-04 @北域背街小巷 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：数日后北域背街，@青槐_粗布麻衣穿粗布麻衣蹲在墙边读册。\n场景：16-04 @北域背街小巷 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：29秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–3.5秒）\n景别／机位／运动：巷侧中景，手中册、零钱及靠墙姿态清楚。\n画面与动作：@青槐_粗布麻衣蹲墙边读新买的天机册，收好剩余@青槐剩余零钱；读完关于自己的消息长呼一口气。\n对白／音效：无台词\n音效：纸页、零钱轻响\n音效：@青槐_粗布麻衣长呼气\n\n镜头 02（3.5–14.3秒）\n景别／机位／运动：青槐侧面中近景，册与她同框。\n画面与动作：女子残魂以VO讲话，@青槐_粗布麻衣仍在墙边看册；不出现声源实体。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你紧张什么？有我帮你遮掩气息，安全得很。实在不放心，你就把部分太阴宝典抛出去掩人耳目。」\n音效：巷中风声\n\n镜头 03（14.3–16.3秒）\n景别／机位／运动：青槐中近景，合上的天机册与压衣襟的手可见。\n画面与动作：@青槐_粗布麻衣合书背靠墙闭眼歇息，手仍压怀里藏好的宝典；怀中宝典不外露。\n对白／音效：无台词\n音效：衣料\n\n镜头 04（16.3–22.1秒）\n景别／机位／运动：青槐侧脸近中景，闭眼与合册清楚。\n画面与动作：女声VO建议把宝典给罗睺宫，@青槐_粗布麻衣靠墙听；不生成罗睺宫或实体声源。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我看北域的罗睺宫不错，不如就把宝典抛给他们。」\n音效：巷中风声\n\n镜头 05（22.1–29秒）\n景别／机位／运动：青槐近中景，合册在手边。\n画面与动作：@青槐_粗布麻衣靠墙回应残魂。\n对白／音效：@青槐_粗布麻衣【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你还真是一肚子坏水。越漂亮的女人越会说谎，果真不假。」\n音效：风声\n\n→衔接：@青槐_粗布麻衣靠墙闭眼，回应残魂说漂亮女人会说谎。"
+    },
+    {
+      "title": "不骗你",
+      "opening": "数日后，青槐靠墙闭眼歇息，手压怀中未露出的宝典。",
+      "ending": "青槐看向巷口微笑后，重新靠墙疲惫闭眼。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.6,
+          "camera": "青槐中近景，肩背靠墙。",
+          "action": "青槐靠墙听耳边女声，不出现残魂实体。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「但我不骗你。」\n音效：风声",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：但我不骗你。",
+              "offset": 1615,
+              "sceneId": "16-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6.3,
+          "camera": "青槐侧脸近中景，巷口在视线方向。",
+          "action": "青槐靠墙向女声发问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「让燕庆修习太阴宝典，你再从他身上重生，岂不是更好？」\n音效：风声",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-coarse-cloth"
+          ],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：让燕庆修习太阴宝典，你再从他身上重生，岂不是更好？",
+              "offset": 1639,
+              "sceneId": "16-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.5,
+          "camera": "青槐中近景，肩背靠墙。",
+          "action": "青槐靠墙听耳边女声，不出现残魂实体。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我很中意你，这个理由，够不够？」\n音效：风声",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：我很中意你，这个理由，够不够？",
+              "offset": 1671,
+              "sceneId": "16-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "青槐侧面近中景，跟眼睛和轻笑。",
+          "action": "青槐睁眼望巷口，嘴角微弯，再靠回墙边疲惫闭眼。",
+          "dialogue": "无台词\n音效：风声",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.6,
+          "camera": "青槐近中景，背靠墙。",
+          "action": "青槐闭眼答她说是便是。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你说是，那便是。」\n音效：风声",
+          "sceneId": "16-04",
+          "visualAssetIds": [
+            "northern-back-alley-unspecified",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-coarse-cloth"
+          ],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-back-alley-unspecified",
+              "usage": "visual",
+              "label": "北域背街小巷",
+              "quote": "场景：北域·背街小巷，数日后，外",
+              "offset": 1345,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐换着粗布麻衣，蹲在墙边读新买的天机册",
+              "offset": 1388,
+              "sceneId": "16-04"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：你说是，那便是。",
+              "offset": 1744,
+              "sceneId": "16-04"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part8",
+      "assetIds": [
+        "northern-back-alley-unspecified",
+        "qing-huai-coarse-cloth",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "northern-back-alley-unspecified",
+        "qing-huai-coarse-cloth"
+      ],
+      "sourceSceneIds": [
+        "16-04"
+      ],
+      "summary": "青槐靠墙闭眼歇息，手压怀中未露出的宝典。 青槐看向巷口微笑后，重新靠墙疲惫闭眼。",
+      "combat": false,
+      "scene": "16-04 @北域背街小巷 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "prompt": "←承上：数日后，@青槐_粗布麻衣靠墙闭眼歇息，手压怀中未露出的宝典。\n场景：16-04 @北域背街小巷 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：16秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–1.6秒）\n景别／机位／运动：青槐中近景，肩背靠墙。\n画面与动作：@青槐_粗布麻衣靠墙听耳边女声，不出现残魂实体。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「但我不骗你。」\n音效：风声\n\n镜头 02（1.6–7.9秒）\n景别／机位／运动：青槐侧脸近中景，巷口在视线方向。\n画面与动作：@青槐_粗布麻衣靠墙向女声发问。\n对白／音效：@青槐_粗布麻衣【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「让燕庆修习太阴宝典，你再从他身上重生，岂不是更好？」\n音效：风声\n\n镜头 03（7.9–11.4秒）\n景别／机位／运动：青槐中近景，肩背靠墙。\n画面与动作：@青槐_粗布麻衣靠墙听耳边女声，不出现残魂实体。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我很中意你，这个理由，够不够？」\n音效：风声\n\n镜头 04（11.4–13.4秒）\n景别／机位／运动：青槐侧面近中景，跟眼睛和轻笑。\n画面与动作：@青槐_粗布麻衣睁眼望巷口，嘴角微弯，再靠回墙边疲惫闭眼。\n对白／音效：无台词\n音效：风声\n\n镜头 05（13.4–16秒）\n景别／机位／运动：青槐近中景，背靠墙。\n画面与动作：@青槐_粗布麻衣闭眼答她说是便是。\n对白／音效：@青槐_粗布麻衣【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你说是，那便是。」\n音效：风声\n\n→衔接：@青槐_粗布麻衣看向巷口微笑后，重新靠墙疲惫闭眼。"
+    },
+    {
+      "title": "下山",
+      "opening": "数日后清平书斋，柳湘灵在桌旁看新一期天机册。",
+      "ending": "天机册落地，双剑仍在鞘，柳转身离开书斋。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "桌侧中近景，册上原文字样、柳指尖及腰侧双剑可见。",
+          "action": "天机册摊桌，报道中“夏叶前辈”“怀有身孕”入眼；柳看那一行指尖慢慢捏紧。",
+          "dialogue": "无台词\n音效：纸页轻响",
+          "sceneId": "16-05",
+          "visualAssetIds": [
+            "qingping-study-unspecified",
+            "liu-xiangling-default",
+            "tianji-book-016-5",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸页轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-unspecified",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，数日后，内",
+              "offset": 1765,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵看着那一行，指尖慢慢捏紧",
+              "offset": 1825,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "新一期天机册摊在桌上",
+              "offset": 1796,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "双剑",
+              "quote": "腰间双剑轻轻震动",
+              "offset": 1868,
+              "sceneId": "16-05"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.3,
+          "camera": "柳中近景，摊册与剑鞘在画边。",
+          "action": "柳看报道气恼出声；报道不当成已证实事实。",
+          "dialogue": "柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「真禽兽啊！」\n音效：室内静声",
+          "sceneId": "16-05",
+          "visualAssetIds": [
+            "qingping-study-unspecified",
+            "liu-xiangling-default",
+            "tianji-book-016-5",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-unspecified",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，数日后，内",
+              "offset": 1765,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵看着那一行，指尖慢慢捏紧",
+              "offset": 1825,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "新一期天机册摊在桌上",
+              "offset": 1796,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "双剑",
+              "quote": "腰间双剑轻轻震动",
+              "offset": 1868,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵：真禽兽啊！",
+              "offset": 1845,
+              "sceneId": "16-05"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "侧面中景，先跟册落地、剑震，再跟按鞘转身。",
+          "action": "柳把册摔到地上，腰间双剑轻震；她抬手按住剑鞘，转身向门走。",
+          "dialogue": "无台词\n音效：书落地、剑鞘轻震",
+          "sceneId": "16-05",
+          "visualAssetIds": [
+            "qingping-study-unspecified",
+            "liu-xiangling-default",
+            "tianji-book-016-5",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "书落地、剑鞘轻震"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-unspecified",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，数日后，内",
+              "offset": 1765,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵看着那一行，指尖慢慢捏紧",
+              "offset": 1825,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "新一期天机册摊在桌上",
+              "offset": 1796,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "双剑",
+              "quote": "腰间双剑轻轻震动",
+              "offset": 1868,
+              "sceneId": "16-05"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.7,
+          "camera": "柳侧后中景，剑仍在鞘。",
+          "action": "柳转身催促自己今日下山。",
+          "dialogue": "柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「下山！今日就下山！」\n音效：脚步",
+          "sceneId": "16-05",
+          "visualAssetIds": [
+            "qingping-study-unspecified",
+            "liu-xiangling-default",
+            "liu-xiangling-paired-swords-default"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-unspecified",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，数日后，内",
+              "offset": 1765,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵看着那一行，指尖慢慢捏紧",
+              "offset": 1825,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-paired-swords-default",
+              "usage": "visual",
+              "label": "双剑",
+              "quote": "腰间双剑轻轻震动",
+              "offset": 1868,
+              "sceneId": "16-05"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵：下山！今日就下山！",
+              "offset": 1896,
+              "sceneId": "16-05"
+            }
+          ]
+        }
+      ],
+      "duration": 8,
+      "id": "part9",
+      "assetIds": [
+        "qingping-study-unspecified",
+        "liu-xiangling-default",
+        "tianji-book-016-5",
+        "liu-xiangling-paired-swords-default"
+      ],
+      "openingAssetIds": [
+        "qingping-study-unspecified",
+        "liu-xiangling-default",
+        "tianji-book-016-5",
+        "liu-xiangling-paired-swords-default"
+      ],
+      "sourceSceneIds": [
+        "16-05"
+      ],
+      "summary": "数日后清平书斋，柳湘灵在桌旁看新一期天机册。 天机册落地，双剑仍在鞘，柳转身离开书斋。",
+      "combat": false,
+      "scene": "16-05 @品茗阁清平书斋-时段未定 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 31
+      },
+      "prompt": "←承上：数日后@品茗阁清平书斋-时段未定，@柳湘灵在桌旁看@天机册_夏叶报道一期。\n场景：16-05 @品茗阁清平书斋-时段未定 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：8秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–1秒）\n景别／机位／运动：桌侧中近景，册上原文字样、柳指尖及腰侧双剑可见。\n画面与动作：天机册摊桌，报道中“夏叶前辈”“怀有身孕”入眼；柳看那一行指尖慢慢捏紧。\n对白／音效：无台词\n音效：纸页轻响\n\n镜头 02（1–2.3秒）\n景别／机位／运动：柳中近景，摊册与剑鞘在画边。\n画面与动作：柳看报道气恼出声；报道不当成已证实事实。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「真禽兽啊！」\n音效：室内静声\n\n镜头 03（2.3–5.3秒）\n景别／机位／运动：侧面中景，先跟册落地、剑震，再跟按鞘转身。\n画面与动作：柳把册摔到地上，腰间双剑轻震；她抬手按住剑鞘，转身向门走。\n对白／音效：无台词\n音效：书落地、剑鞘轻震\n\n镜头 04（5.3–8秒）\n景别／机位／运动：柳侧后中景，剑仍在鞘。\n画面与动作：柳转身催促自己今日下山。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「下山！今日就下山！」\n音效：脚步\n\n→衔接：天机册落地，双剑仍在鞘，柳转身离开书斋。"
+    },
+    {
+      "title": "回忆拔牙",
+      "opening": "同日傍晚客房，方闲捧天机册，夏叶站在他身后。",
+      "ending": "回到客房，方闲合上册压在桌面，夏叶从背后抱着他。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "客房双人中景，册、夏叶手及方闲表情同框。",
+          "action": "方闲捧册越看眉越紧；夏叶在身后已不再捂脸，捏着腮嘴角略落，再靠近他肩边。",
+          "dialogue": "无台词\n音效：纸页轻响",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸页轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "街边回忆中近景，先见糖葫芦和抬脸，再跟指尖与掌心坏牙，最后收夏叶摸脸。",
+          "action": "切几天前街边回忆：夏叶吃糖葫芦刚抬脸，方闲手指轻掠其腮，一颗坏牙落在他掌心；她摸脸睁大眼，糖葫芦举在半空。",
+          "dialogue": "无台词\n音效：街声、轻微衣料",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "candied-haw-street-flashback-unspecified",
+            "fang-white",
+            "xia-human",
+            "candied-haw-default",
+            "xia-bad-tooth-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "街声、轻微衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "candied-haw-street-flashback-unspecified",
+              "usage": "visual",
+              "label": "回忆街边",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "回忆中夏叶",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "candied-haw-default",
+              "usage": "visual",
+              "label": "糖葫芦",
+              "quote": "糖葫芦举在半空",
+              "offset": 2085,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-bad-tooth-default",
+              "usage": "visual",
+              "label": "坏牙",
+              "quote": "一颗坏牙已落在掌心",
+              "offset": 2064,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "客房背侧中景，册与她踮脚及放手可见。",
+          "action": "回到客房，夏叶收回揉腮的手，踮脚望方闲手中册。",
+          "dialogue": "无台词\n音效：纸页",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸页"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.5,
+          "camera": "方闲与身后夏叶中近景，书在前。",
+          "action": "方闲仍看册，质疑报道胡写。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这天机册一天天的瞎写什么？」\n音效：客房静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "客房静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这天机册一天天的瞎写什么？",
+              "offset": 2135,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.7,
+          "camera": "双人中近景，先见抱住与指字，再见发丝扫鼻尖和合册。",
+          "action": "夏叶从背后抱住方闲，头垫在他肩上、手指向书里一行；发丝扫到方闲鼻尖，他急忙将书合住。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "xia-human-tied-hair",
+            "fang-white",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.7,
+          "camera": "两人近中景，夏叶手指仍贴在刚合上的册边。",
+          "action": "夏叶抱着他问字怎么读。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的。这个怎么读呀？」\n音效：静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "xia-human-tied-hair",
+            "fang-white",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的。这个怎么读呀？",
+              "offset": 2214,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2.6,
+          "camera": "桌侧双人中景，先见合册被压桌，再跟侧肩、手放回及转头。",
+          "action": "方闲把已经合住的册压到桌面，侧了侧肩；夏叶仍抱着，他伸出的手又放回并转头看她。",
+          "dialogue": "无台词\n音效：书页合拢",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "书页合拢"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "id": "part10",
+      "assetIds": [
+        "lushu-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-016-5",
+        "candied-haw-street-flashback-unspecified",
+        "xia-human",
+        "candied-haw-default",
+        "xia-bad-tooth-default"
+      ],
+      "openingAssetIds": [
+        "lushu-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-016-5"
+      ],
+      "sourceSceneIds": [
+        "16-06"
+      ],
+      "summary": "同日傍晚客房，方闲捧天机册，夏叶站在他身后。 回到客房，方闲合上册压在桌面，夏叶从背后抱着他。",
+      "combat": false,
+      "scene": "场景：16-06 @鹿水县客栈客房 傍晚 内 | 镜头1\n场景：16-06 @糖葫芦回忆街边 外 | 镜头2\n场景：16-06 @鹿水县客栈客房 傍晚 内 | 镜头3-7",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 33
+      },
+      "prompt": "←承上：同日傍晚客房，@方闲_白袍造型捧天机册，@夏叶_扎发造型站在他身后。\n场景：场景：16-06 @鹿水县客栈客房 傍晚 内 | 镜头1\n场景：16-06 @糖葫芦回忆街边 外 | 镜头2\n场景：16-06 @鹿水县客栈客房 傍晚 内 | 镜头3-7\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：19秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：客房双人中景，册、夏叶手及方闲表情同框。\n画面与动作：@方闲_白袍造型捧册越看眉越紧；@夏叶_扎发造型在身后已不再捂脸，捏着腮嘴角略落，再靠近他肩边。\n对白／音效：无台词\n音效：纸页轻响\n\n镜头 02（2.5–6.5秒）\n景别／机位／运动：街边回忆中近景，先见糖葫芦和抬脸，再跟指尖与掌心坏牙，最后收夏叶摸脸。\n画面与动作：切几天前街边回忆：@夏叶_人形吃@糖葫芦刚抬脸，@方闲_白袍造型手指轻掠其腮，一颗@夏叶坏牙落在他掌心；她摸脸睁大眼，@糖葫芦举在半空。\n对白／音效：无台词\n音效：街声、轻微衣料\n\n镜头 03（6.5–7.5秒）\n景别／机位／运动：客房背侧中景，册与她踮脚及放手可见。\n画面与动作：回到客房，@夏叶_扎发造型收回揉腮的手，踮脚望@方闲_白袍造型手中册。\n对白／音效：无台词\n音效：纸页\n\n镜头 04（7.5–11秒）\n景别／机位／运动：方闲与身后夏叶中近景，书在前。\n画面与动作：@方闲_白袍造型仍看册，质疑报道胡写。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这天机册一天天的瞎写什么？」\n音效：客房静声\n\n镜头 05（11–13.7秒）\n景别／机位／运动：双人中近景，先见抱住与指字，再见发丝扫鼻尖和合册。\n画面与动作：@夏叶_扎发造型从背后抱住@方闲_白袍造型，头垫在他肩上、手指向书里一行；发丝扫到@方闲_白袍造型鼻尖，他急忙将书合住。\n对白／音效：无台词\n音效：衣料\n\n镜头 06（13.7–16.4秒）\n景别／机位／运动：两人近中景，夏叶手指仍贴在刚合上的册边。\n画面与动作：@夏叶_扎发造型抱着他问字怎么读。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的。这个怎么读呀？」\n音效：静声\n\n镜头 07（16.4–19秒）\n景别／机位／运动：桌侧双人中景，先见合册被压桌，再跟侧肩、手放回及转头。\n画面与动作：@方闲_白袍造型把已经合住的册压到桌面，侧了侧肩；@夏叶_扎发造型仍抱着，他伸出的手又放回并转头看她。\n对白／音效：无台词\n音效：书页合拢\n\n→衔接：回到客房，@方闲_白袍造型合上册压在桌面，@夏叶_扎发造型从背后抱着他。"
+    },
+    {
+      "title": "天赋与突破",
+      "opening": "同日傍晚，天机册合在桌上，夏叶从背后抱住方闲。",
+      "ending": "方闲握住夏叶手腕探脉，未完的话顿住。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.6,
+          "camera": "双人近中景，合册在桌角。",
+          "action": "方闲转头问她还不修炼。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还不去修炼？」\n音效：客房静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "客房静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：还不去修炼？",
+              "offset": 2280,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.9,
+          "camera": "双人近中景，夏叶头靠肩。",
+          "action": "夏叶抱着他笑答自己天赋异禀。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「我天赋异禀嘛。」\n音效：静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：我天赋异禀嘛。",
+              "offset": 2298,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5.2,
+          "camera": "双人近中景，方闲侧脸朝她。",
+          "action": "方闲提醒有天赋也不可懈怠。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「天赋异禀也不可懈怠。有天赋的不止你一个。」\n音效：静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：天赋异禀也不可懈怠。有天赋的不止你一个。",
+              "offset": 2312,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "双人中景，指尖碰脸及两人左右摇的联动清楚。",
+          "action": "方闲戳夏叶脸颊，她弯眼晃肩，连带他一起左右摇。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.3,
+          "camera": "双人近中景，夏叶仍抱住他。",
+          "action": "夏叶笑着说突破了。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「我突破啦。」\n音效：静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：我突破啦。",
+              "offset": 2380,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "双人近中景，先见方闲开口，再下摇握腕与灵力探入。",
+          "action": "方闲刚说“还在嘴……”，同时握住夏叶手腕，灵力探入，话声顿住，不补完。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还在嘴……」\n音效：静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：还在嘴……",
+              "offset": 2392,
+              "sceneId": "16-06"
+            }
+          ]
+        }
+      ],
+      "duration": 14,
+      "id": "part11",
+      "assetIds": [
+        "lushu-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-016-5"
+      ],
+      "openingAssetIds": [
+        "lushu-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-016-5"
+      ],
+      "sourceSceneIds": [
+        "16-06"
+      ],
+      "summary": "天机册合在桌上，夏叶从背后抱住方闲。 方闲握住夏叶手腕探脉，未完的话顿住。",
+      "combat": false,
+      "scene": "16-06 @鹿水县客栈客房 傍晚 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 38
+      },
+      "prompt": "←承上：同日傍晚，天机册合在桌上，@夏叶_扎发造型从背后抱住@方闲_白袍造型。\n场景：16-06 @鹿水县客栈客房 傍晚 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：14秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–1.6秒）\n景别／机位／运动：双人近中景，合册在桌角。\n画面与动作：@方闲_白袍造型转头问她还不修炼。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还不去修炼？」\n音效：客房静声\n\n镜头 02（1.6–3.5秒）\n景别／机位／运动：双人近中景，夏叶头靠肩。\n画面与动作：@夏叶_扎发造型抱着他笑答自己天赋异禀。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「我天赋异禀嘛。」\n音效：静声\n\n镜头 03（3.5–8.7秒）\n景别／机位／运动：双人近中景，方闲侧脸朝她。\n画面与动作：@方闲_白袍造型提醒有天赋也不可懈怠。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「天赋异禀也不可懈怠。有天赋的不止你一个。」\n音效：静声\n\n镜头 04（8.7–10.7秒）\n景别／机位／运动：双人中景，指尖碰脸及两人左右摇的联动清楚。\n画面与动作：@方闲_白袍造型戳@夏叶_扎发造型脸颊，她弯眼晃肩，连带他一起左右摇。\n对白／音效：无台词\n音效：衣料\n\n镜头 05（10.7–12秒）\n景别／机位／运动：双人近中景，夏叶仍抱住他。\n画面与动作：@夏叶_扎发造型笑着说突破了。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「我突破啦。」\n音效：静声\n\n镜头 06（12–14秒）\n景别／机位／运动：双人近中景，先见方闲开口，再下摇握腕与灵力探入。\n画面与动作：@方闲_白袍造型刚说“还在嘴……”，同时握住@夏叶_扎发造型手腕，灵力探入，话声顿住，不补完。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还在嘴……」\n音效：静声\n\n→衔接：@方闲_白袍造型握住@夏叶_扎发造型手腕探脉，未完的话顿住。"
+    },
+    {
+      "title": "心相与晚霞",
+      "opening": "同日傍晚，方闲已握夏叶手腕探脉、话声顿住；合册在桌上，首镜画外。",
+      "ending": "两人靠近握稳手，桌边影子相叠，窗风掀书角后落回。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "双人中近景，保持握腕状态，跟方闲回身对视。",
+          "action": "方闲已握腕探脉，回过身认真看夏叶，她笑意更大。",
+          "dialogue": "无台词\n音效：细微灵力声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "细微灵力声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "手与面部近中景，指间微光及松手可见。",
+          "action": "洞虚境灵力在夏叶指间轻浮，方闲松开探脉手，目光从灵力移回她脸上。",
+          "dialogue": "无台词\n音效：灵力轻响",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "灵力轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.6,
+          "camera": "双人近中景，双方目光清楚。",
+          "action": "方闲认真问她明白自己想要什么吗。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「洞虚境修心相。你明白自己想要什么吗？」\n音效：室内静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：洞虚境修心相。你明白自己想要什么吗？",
+              "offset": 2510,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.9,
+          "camera": "夏叶近中景，方闲肩在前。",
+          "action": "夏叶答想要掌柜的。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「我想要——掌柜的！」\n音效：静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：我想要——掌柜的！",
+              "offset": 2540,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "双人近中景，先见笑与蹭肩，再见停顿后重新握腕。",
+          "action": "夏叶自己先笑，脑袋蹭他的肩；方闲停一会儿，手掌重新包住她手腕，目光慢慢柔下来。",
+          "dialogue": "无台词\n音效：衣料\n音效：夏叶笑声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "衣料",
+            "夏叶笑声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶笑声",
+              "quote": "她说完自己先笑起来，脑袋在他肩边蹭了蹭。",
+              "offset": 2558,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1,
+          "camera": "室内双人中景，窗霞与桌上合册同框。",
+          "action": "晚霞落入屋内，合着的天机册还压在桌上；夏叶望着方闲。",
+          "dialogue": "无台词\n音效：窗外风",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "窗外风"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1,
+          "camera": "双人近中景，桌上合册在边缘。",
+          "action": "夏叶望他再次唤掌柜。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的！」\n音效：静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "xia-human-tied-hair",
+            "fang-white",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的！",
+              "offset": 2663,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 1,
+          "camera": "双人近中景，合册保持在桌上。",
+          "action": "方闲回应在的。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「在的。」\n音效：静声",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：在的。",
+              "offset": 2674,
+              "sceneId": "16-06"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 3,
+          "camera": "由两人握手轻摇至桌边重叠影子与书角。",
+          "action": "夏叶靠近一点，方闲握稳她的手；两人的影子在桌边相叠，窗风掀书角又轻落。",
+          "dialogue": "无台词\n音效：窗风、书页",
+          "sceneId": "16-06",
+          "visualAssetIds": [
+            "lushu-inn-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-016-5"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "窗风、书页"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-inn-room-day",
+              "usage": "visual",
+              "label": "鹿水县客栈客房",
+              "quote": "场景：鹿水县·客栈客房，同日傍晚，内",
+              "offset": 1919,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "回忆中方闲",
+              "quote": "几天前，街边吃糖葫芦的夏叶刚抬起脸，方闲_白袍造型的手指就轻轻掠过她腮旁，一颗坏牙已落在掌心",
+              "offset": 2027,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶站在他身后，已经不再捂着脸",
+              "offset": 1981,
+              "sceneId": "16-06"
+            },
+            {
+              "assetId": "tianji-book-016-5",
+              "usage": "visual",
+              "label": "同一期天机册",
+              "quote": "方闲_白袍造型捧着同一期天机册",
+              "offset": 1958,
+              "sceneId": "16-06"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part12",
+      "assetIds": [
+        "lushu-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-016-5"
+      ],
+      "openingAssetIds": [
+        "lushu-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "16-06"
+      ],
+      "summary": "方闲已握夏叶手腕探脉、话声顿住；合册在桌上，首镜画外。 两人靠近握稳手，桌边影子相叠，窗风掀书角后落回。",
+      "combat": false,
+      "scene": "16-06 @鹿水县客栈客房 傍晚 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。",
+      "dialogueThrough": {
+        "line": 42
+      },
+      "prompt": "←承上：同日傍晚，@方闲_白袍造型已握@夏叶_扎发造型手腕探脉、话声顿住；合册在桌上，首镜画外。\n场景：16-06 @鹿水县客栈客房 傍晚 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：20秒\n独立生成：遵循首帧与逐镜动作时序，现实与回忆、货物交接、视线及手部接触清晰。\n\n镜头 01（0–2秒）\n景别／机位／运动：双人中近景，保持握腕状态，跟方闲回身对视。\n画面与动作：@方闲_白袍造型已握腕探脉，回过身认真看@夏叶_扎发造型，她笑意更大。\n对白／音效：无台词\n音效：细微灵力声\n\n镜头 02（2–3.5秒）\n景别／机位／运动：手与面部近中景，指间微光及松手可见。\n画面与动作：洞虚境灵力在@夏叶_扎发造型指间轻浮，@方闲_白袍造型松开探脉手，目光从灵力移回她脸上。\n对白／音效：无台词\n音效：灵力轻响\n\n镜头 03（3.5–8.1秒）\n景别／机位／运动：双人近中景，双方目光清楚。\n画面与动作：@方闲_白袍造型认真问她明白自己想要什么吗。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「洞虚境修心相。你明白自己想要什么吗？」\n音效：室内静声\n\n镜头 04（8.1–10秒）\n景别／机位／运动：夏叶近中景，方闲肩在前。\n画面与动作：@夏叶_扎发造型答想要掌柜的。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「我想要——掌柜的！」\n音效：静声\n\n镜头 05（10–14秒）\n景别／机位／运动：双人近中景，先见笑与蹭肩，再见停顿后重新握腕。\n画面与动作：@夏叶_扎发造型自己先笑，脑袋蹭他的肩；@方闲_白袍造型停一会儿，手掌重新包住她手腕，目光慢慢柔下来。\n对白／音效：无台词\n音效：衣料\n音效：@夏叶_扎发造型笑声\n\n镜头 06（14–15秒）\n景别／机位／运动：室内双人中景，窗霞与桌上合册同框。\n画面与动作：晚霞落入屋内，合着的天机册还压在桌上；@夏叶_扎发造型望着@方闲_白袍造型。\n对白／音效：无台词\n音效：窗外风\n\n镜头 07（15–16秒）\n景别／机位／运动：双人近中景，桌上合册在边缘。\n画面与动作：@夏叶_扎发造型望他再次唤掌柜。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的！」\n音效：静声\n\n镜头 08（16–17秒）\n景别／机位／运动：双人近中景，合册保持在桌上。\n画面与动作：@方闲_白袍造型回应在的。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「在的。」\n音效：静声\n\n镜头 09（17–20秒）\n景别／机位／运动：由两人握手轻摇至桌边重叠影子与书角。\n画面与动作：@夏叶_扎发造型靠近一点，@方闲_白袍造型握稳她的手；两人的影子在桌边相叠，窗风掀书角又轻落。\n对白／音效：无台词\n音效：窗风、书页\n\n→衔接：两人靠近握稳手，桌边影子相叠，窗风掀书角后落回。"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+第42–43集：去掉姬展眉资产固定枪马，花瓣、画笔、众声及OS各按原句补证；青衣撞人者身份未判，窗边姑娘未纳为此刻视觉。青槐戴兜帽前增加摘帽版本；度厄街装、太子妃回忆时段分开。第49集天机册死讯为报道，与47集活着互不硬合；暮晚君世人误认男性，揭纱才确认美艳女子。
+
+ji-zhanmei-025: 663ac95f235a4ac985d12d1c7384d7090c94f6d8a947cb5f95deab78e97049fc
+shouzheng-followers-default: a00f7886e46d1d826f2579d3799c20be129717d0c758d3747248fe5419dc3451
+chaoge-crown-prince-bedroom-day: 3864120ee81c80272fec8ff60da9a9d64e31cfff4143b2e71259f2c5fc86151c
+chaoge-crown-princess-tomb-day: 842db2a99b36b3283ebfceb9aaa53741fd54a1aa1ca163d9fd15429820f9204f
+mu-wanjun-048-default: 1bb395ad0845fc0460464676b662629bf126a23fd739a352c234b5898808ce71

@@ -1,0 +1,253 @@
+{
+  "episodeId": "e006",
+  "scriptDigest": "51eee25e18bde6435bcc3c58ebed37c1d16e87bf0bb3fa11f19cad4845dbe3d4",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "厅中争论",
+      "duration": 28,
+      "summary": "蚀骨殿议事厅，无骨老人坐桌后敲桌，黑风半跪桌前。 无骨老人停止敲桌、靠椅表示不追究。",
+      "assetIds": [
+        "shigu-hall-night",
+        "hei-feng-bald-hood",
+        "wugu-elder-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "不肯忍让",
+      "duration": 28,
+      "summary": "血衣刀客站在议事厅桌前，手按刀柄。 几人仍在厅内争论，青衣男子声音抬高。",
+      "assetIds": [
+        "shigu-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "tiger-elder-default",
+        "blue-robed-man-006-default"
+      ],
+      "sourceSceneIds": [
+        "6-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "拍桌散会",
+      "duration": 17,
+      "summary": "算天魔君站在议事厅中，桌后老人在画外。 黑风及四位长老依次离厅，无骨老人仍在桌后。",
+      "assetIds": [
+        "shigu-hall-night",
+        "suantian-mojun-default",
+        "wugu-elder-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default",
+        "hei-feng-bald-hood",
+        "blood-bladesman-saber-default"
+      ],
+      "sourceSceneIds": [
+        "6-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "偏殿抱怨",
+      "duration": 29,
+      "summary": "偏殿门口，血衣刀客正跨门而入，青衣男子随后，黑风在门边。 偏殿刀客手按佩刀，几人继续议论。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "hei-feng-bald-hood",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "密议出手",
+      "duration": 21,
+      "summary": "黑风在偏殿门边，其他人在画外桌旁。 算天魔君咳后提出隐瞒掌门，虎长老说起杀阵。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "hei-feng-bald-hood",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "suantian-mojun-default",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "三人请战",
+      "duration": 23,
+      "summary": "血衣刀客在偏殿桌前，佩刀在桌上。 算天魔君咳后饮葫芦水，提出一同前往。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "suantian-mojun-default",
+        "suantian-gourd-default"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "瞒掌门出发",
+      "duration": 26,
+      "summary": "算天魔君在偏殿桌旁，血衣刀客在一侧；葫芦位于画面下缘外。 刀客带三位长老离开，黑风让门并留在偏殿。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default",
+        "suantian-gourd-default",
+        "hei-feng-bald-hood"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "夜路化草",
+      "duration": 15,
+      "summary": "夜间林间小路，洛晓晓与曹敬牵马在前，方闲与夏叶在后。 夏叶化成草伏在方闲肩上，洛晓晓话未说完。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-human",
+        "xia-picture-book-default",
+        "xia-grass-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "匕首突袭",
+      "duration": 17,
+      "summary": "洛晓晓走在夜间小路前方，同行者在后方画外。 洛晓晓挡住匕首、青衣拍手，曹敬牵马退向方闲。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "blue-robed-man-006-default",
+        "blue-robed-man-dagger-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "luo-sword-sheath-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-grass-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part10",
+      "title": "四人围堵",
+      "duration": 26,
+      "summary": "青衣男子站在林间路前，其他三人尚未从林间露面。 三人出林封路，马停住响鼻，洛晓晓评估局势。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "blue-robed-man-006-default",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "tiger-elder-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-grass-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "一剑破局",
+      "duration": 26,
+      "summary": "洛晓晓持剑回望曹敬；马及后方同伴在画外。 方闲召剑，一剑四影击倒四人，碎片回袖；洛晓晓唤前辈。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "blue-robed-man-006-default",
+        "blue-robed-man-dagger-default",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "tiger-elder-default",
+        "fang-white",
+        "xia-grass-default",
+        "fang-fractured-sword-default",
+        "fang-fractured-sword-hilt",
+        "fang-fractured-sword-fragment",
+        "suantian-mojun-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part12",
+      "title": "出手之后",
+      "duration": 15,
+      "summary": "洛晓晓面向方闲、准备收剑，倒地的来袭者位于画外。 洛晓晓低声问曹敬，曹敬望向蹲在尸身旁的方闲袖口。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "luo-sword-sheath-default",
+        "fang-white",
+        "cao-jing-default",
+        "blue-robed-man-006-default",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": false
+    }
+  ]
+}

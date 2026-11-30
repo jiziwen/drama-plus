@@ -1,0 +1,218 @@
+{
+  "episodeId": "e025",
+  "scriptDigest": "c8df8f7c4def442beb0c14a9127abc856fe97d587661ce69ab4849efb281d00d",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "秘室修成",
+      "duration": 14,
+      "summary": "青槐盘膝吐纳，五停心观在面前，七杀诀收在旁边。 青槐戴好兜帽，拢住指环与衣袖，推开石门。",
+      "assetIds": [
+        "taiyin-secret-room-day",
+        "qing-huai-after-beauty-no-hood-025",
+        "wutingxin-guan-manual-default",
+        "taiyin-seven-kill-manual-default",
+        "taiyin-green-ring-default",
+        "qing-huai-after-beauty-hood"
+      ],
+      "sourceSceneIds": [
+        "25-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "老马与武比",
+      "duration": 28,
+      "summary": "官道上曹敬拽缰绳，老马不动，洛晓晓在旁。 洛晓晓绕曹敬一圈，曹捏住缰绳一角。",
+      "assetIds": [
+        "northern-border-road-day",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "northern-old-horse-025-default",
+        "northern-old-horse-reins-025-default"
+      ],
+      "sourceSceneIds": [
+        "25-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "决定朝歌",
+      "duration": 28,
+      "summary": "曹敬与洛晓晓停在官道；老马在旁但首镜画外。 曹敬点头，洛晓晓叼草根牵马转向南方。",
+      "assetIds": [
+        "northern-border-road-day",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "northern-old-horse-025-default",
+        "northern-old-horse-reins-025-default",
+        "luo-grass-stem-025-default"
+      ],
+      "sourceSceneIds": [
+        "25-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "城门谈武比",
+      "duration": 13,
+      "summary": "柳湘灵与蒙白纱的江淮沿城门长街的人群边缘并肩走。 柳湘灵坦言人多会慌，江淮听着。",
+      "assetIds": [
+        "chaoge-city-street-day",
+        "liu-xiangling-default",
+        "jiang-huai-white-veil",
+        "chaoge-city-crowd-default"
+      ],
+      "sourceSceneIds": [
+        "25-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "胜负与风度",
+      "duration": 30,
+      "summary": "柳湘灵与江淮仍在城门长街边缘。 柳湘灵感叹面子，江淮解释成名后的身不由己。",
+      "assetIds": [
+        "chaoge-city-street-day",
+        "liu-xiangling-default",
+        "jiang-huai-white-veil"
+      ],
+      "sourceSceneIds": [
+        "25-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "公主识破演戏",
+      "duration": 19.0,
+      "summary": "街头响起公主回城欢呼，柳湘灵和江淮退向一旁。 公主仍在马上，公子扶起倒地男子带随从退走。",
+      "assetIds": [
+        "chaoge-city-street-day",
+        "chaoge-city-crowd-default",
+        "liu-xiangling-default",
+        "jiang-huai-white-veil",
+        "ji-zhanmei-025",
+        "chaoge-princess-horse-default",
+        "chaoge-princess-reins-025-default",
+        "ji-zhanmei-spear-default",
+        "chaoge-fallen-man-025-default",
+        "chaoge-fine-patron-025-default",
+        "chaoge-patron-attendants-default"
+      ],
+      "sourceSceneIds": [
+        "25-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "茉莉与目送",
+      "duration": 11,
+      "summary": "公子与随从已退，姬展眉仍在马上。 柳湘灵望过姬展眉后与江淮退入人群。",
+      "assetIds": [
+        "chaoge-city-street-day",
+        "ji-zhanmei-025",
+        "chaoge-princess-horse-default",
+        "ji-zhanmei-spear-default",
+        "ji-zhanmei-spear-attendant-025-default",
+        "chaoge-city-crowd-default",
+        "liu-xiangling-default",
+        "jiang-huai-white-veil"
+      ],
+      "sourceSceneIds": [
+        "25-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "酒摊看册",
+      "duration": 19,
+      "summary": "明正卿在路边酒摊合起天机册，杯与毛豆在旁。 明推杯并压住风翻开的册页，武比页端正铺开。",
+      "assetIds": [
+        "roadside-wine-stall-unknown",
+        "ming-zhengqing-default",
+        "tianji-book-025-ming-default",
+        "wine-stall-edamame-default",
+        "wine-stall-edamame-dish-default",
+        "wine-cup-default",
+        "ming-long-sword-default"
+      ],
+      "sourceSceneIds": [
+        "25-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "宝典的第二条路",
+      "duration": 25,
+      "summary": "兰若客栈客房，方闲翻太阴宝典，桌角有天机册。 方闲两条心声均已说完。",
+      "assetIds": [
+        "lanruo-inn-room-day",
+        "fang-white",
+        "lushu-grotto-smile-manual-default",
+        "tianji-book-025-wubi-default"
+      ],
+      "sourceSceneIds": [
+        "25-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "翻页与练指",
+      "duration": 8,
+      "summary": "方闲说完心声，宝典仍在手中。 方将页翻回重看，夏叶在窗边练指。",
+      "assetIds": [
+        "lanruo-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lushu-grotto-smile-manual-default"
+      ],
+      "sourceSceneIds": [
+        "25-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "灵犀一指的奖励",
+      "duration": 18,
+      "summary": "方闲刚说想与太阴魔帝聊聊，宝典仍在手边。 方未挣开手，夏提醒他答应的奖励。",
+      "assetIds": [
+        "lanruo-inn-room-day",
+        "fang-white",
+        "lushu-grotto-smile-manual-default",
+        "fang-storage-bag-018-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "25-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "言而有信",
+      "duration": 17,
+      "summary": "夏仍夹着方手指，刚问起奖励。 方夏相携出门，街市声音渐清晰。",
+      "assetIds": [
+        "lanruo-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fang-storage-bag-018-default"
+      ],
+      "sourceSceneIds": [
+        "25-05"
+      ],
+      "combat": false
+    }
+  ]
+}

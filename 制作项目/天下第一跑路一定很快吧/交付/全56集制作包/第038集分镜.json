@@ -1,0 +1,4711 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e038",
+  "scriptDigest": "6a404366c767d3a94eb411df6381407c509c9aa58e1a7e6f19b2c87380eabedb",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "chaoge-night-market-night",
+      "digest": "a9f6c87ab0fdc9de08f0d44c545581fb75683a9e4a45484ce16bd82d2cd7759c"
+    },
+    {
+      "assetId": "fang-stage-fangxian",
+      "digest": "91d9f522c02c15e5129590512f900a1cda48eafadfcbc34563b10752c75181f2"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "hao-luminous-pearl-default",
+      "digest": "d4ab9b5a5f4f8edf0f49d498307451423c43601ccaa662afb39cb0c2f30a82f0"
+    },
+    {
+      "assetId": "hao-memory-hairpin-default",
+      "digest": "424aef2db23a5177a7fc18c2f9f21bf2d3834f6a6f916ea26297e2fa8666e19d"
+    },
+    {
+      "assetId": "hao-memory-pawn-unknown",
+      "digest": "47ab02f58c78fee6d769cd1629a211f93d237f085636dc71bac2e51d8edd0fbc"
+    },
+    {
+      "assetId": "hao-memory-sect-unknown",
+      "digest": "154e244c022febecf8f044623853974689d98c69c54fb1299c15a241546d638e"
+    },
+    {
+      "assetId": "hao-memory-tea-girl-default",
+      "digest": "0cd7d60741c6b87a2e4f8ed65f3524239562187762867c233a207172dbd2237e"
+    },
+    {
+      "assetId": "hao-memory-tea-stall-unknown",
+      "digest": "059f9bf562ff5bffeea0150197f7a2a6660a302ff0ef5e4ad06ad9a9d8540ad0"
+    },
+    {
+      "assetId": "hao-message-storage-bag-default",
+      "digest": "dc9b64491444c108c8310e4673c7d16d7260a2b69066240fc04938950e5555ac"
+    },
+    {
+      "assetId": "hao-pawned-magic-treasure-038-default",
+      "digest": "189ba530cb0ce10d91af0b133726e3d88c9646c03a2c3f5d185d461606bdfc96"
+    },
+    {
+      "assetId": "hao-savings-038-default",
+      "digest": "25d0b56ac2efce241f1ed116bdb960f9407c8c39322faca1eae48d85f94acdcc"
+    },
+    {
+      "assetId": "hao-ten-year-contract-default",
+      "digest": "3efca8c15be5c6d5f8ae6c567fd2724044ad8f7474f2828774814eb93871af77"
+    },
+    {
+      "assetId": "hao-tiangu-default",
+      "digest": "2c845660a4ba2669f0c810886f3db9cfc2437d5f3c81dee4bc33a3ad96605c12"
+    },
+    {
+      "assetId": "li-yaohuo-default",
+      "digest": "b8759fc64306b61704704f6d60f198fd91a7521962e90c21a2fa815885b44011"
+    },
+    {
+      "assetId": "ming-fang-message-pendant-default",
+      "digest": "ad9a2ee96a64606366926311b16b77771f23729809c5cc3d572222971c3a869e"
+    },
+    {
+      "assetId": "ming-personal-message-pendant-default",
+      "digest": "1671873ea636b51da93cedbc9dc52e0b6206e5684c04105fbed7affd532f8386"
+    },
+    {
+      "assetId": "ming-zhengqing-white-031",
+      "digest": "91a15dff3ac23bec0555b4d9875607156ada18cfcd51f0f1b0a21ea35855bc16"
+    },
+    {
+      "assetId": "wine-cup-default",
+      "digest": "70624173bc93318b073febd1294557914c5c78121cfbb7f6d565745c09abf5e4"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "xia-illusion-hat-default",
+      "digest": "ecdf1d5183c1697e23a87d1b9a85e8aad018e263c10d030b7e1db39c40338558"
+    },
+    {
+      "assetId": "xiao-qingdai-default",
+      "digest": "f847d7d88c615f31c9c5eb45bbcb5896501f56bf6a0539d9d6be7c3f9f903eb1"
+    },
+    {
+      "assetId": "yaohuo-customers-default",
+      "digest": "60b1a10283a0f835f58e8146e6d25891645fd85fedc9b3aad8610243e6913769"
+    },
+    {
+      "assetId": "yaohuo-hibiscus-petals-038-default",
+      "digest": "4f86a88d1f31b7518fb0768dcb16a862f4e410d2f50294268dee8f5cf060f63e"
+    },
+    {
+      "assetId": "yaohuo-hired-bidders-default",
+      "digest": "0325328c83b059fa68e12addbeee3f234cca42a1757497fec4350b33c4e0bb45"
+    },
+    {
+      "assetId": "yaohuo-maid-default",
+      "digest": "bbe8b72c87f17ac568593a3c7b9c5e247d0ec7233ed93fb648dbdac52961b9da"
+    },
+    {
+      "assetId": "yaohuo-ranking-list-default",
+      "digest": "4821795754d41504ac9cf627e29022b040645d25b280173f3ca5cc1a199ecd5e"
+    },
+    {
+      "assetId": "yaohuo-restaurant-day",
+      "digest": "e1d96bf4940251892986e62362514754185806eb1ed4624cdecb3fbd0502b1ab"
+    },
+    {
+      "assetId": "yaohuo-restaurant-exterior-day",
+      "digest": "d9d2958e22193490f8b7db52700ca7ecbf0f096781068f938dc2f67f61a1c598"
+    },
+    {
+      "assetId": "yaohuo-restaurant-night",
+      "digest": "65bf28acf13048937115031a503d84815992310cbbf8ee4cc5d25165af21dd5b"
+    },
+    {
+      "assetId": "yaohuo-room-screen-default",
+      "digest": "5042e3b1eb82218aa1f15a8078ed84a46bd54b1c41ca7a695200f809a5ba7450"
+    },
+    {
+      "assetId": "yaohuo-stage-string-instrument-default",
+      "digest": "9fe9018385e97a0e4bac7c348eb14062b18b3dc4b6a398f97bb817229d223082"
+    },
+    {
+      "assetId": "yaohuo-stage-white-silk-default",
+      "digest": "911ce87517b556c1727b7cb8e141617856c7a30cf8df82ab49165cbdd02c7d6e"
+    },
+    {
+      "assetId": "yaohuo-upstairs-room-day",
+      "digest": "1f3e4d05ef571887c9ff77b60304f5f51b81bbd254a1d41714cdff1ce12069bf"
+    },
+    {
+      "assetId": "yaohuo-waiter-default",
+      "digest": "6c26ffaf14007bd55c751c497c42a673824fb051fc7e2d18fee1a261bbc4888c"
+    },
+    {
+      "assetId": "zuichunxuan-performance-unknown",
+      "digest": "5fec2fa567b0da2c420e5111e0fd2ceb0990878dc2c61e281b15d66f715f77d3"
+    }
+  ],
+  "production": {
+    "coreRhythm": "自然语速、动作因果清楚；第26句是演唱须实际试唱，先预估24秒。",
+    "visualSpecs": "古风修仙三维动画，夜酒楼、夜市、次日演出与屏风雅间。",
+    "shotRhythm": "劝唱对话反打，夜市到回忆切换，舞台与客席反应交替，雅间采用屏风两侧。",
+    "dialogueRules": "两段试唱原稿没有歌词，仅保留唱腔不杜撰文字；方娴台词唱出原文歌词；无逐字宣称不编词。",
+    "interfaceRules": "逐镜绑定视觉和声源并记录原句UTF-16偏移。",
+    "costumeRules": "方闲登台与雅间使用方娴演出造型，声音仍遵项目设定。",
+    "sceneAndCamera": "夜市、日间酒楼与回忆地点分开；屏风空间清楚遮挡双方视线。",
+    "soundAndEditing": "玉佩无回应；两首试唱被打断；拍桌震酒杯三次；台上唱完后弦声继续。",
+    "continuityReview": "先传讯后明夜市未回，次日郝进酒楼并回忆夜明珠代价；先演唱捐珠后报榜、隔屏对话，最后一侧持续沉默。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "离曜火",
+        "appearance": "架空古风修仙三维动画，年轻成年男性，古风酒楼掌柜衣袍，面貌与服色可编辑；未明细节可编辑。",
+        "voice": "青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。"
+      },
+      {
+        "name": "郝天枸",
+        "appearance": "架空古风修仙三维动画，青年成年男性修士常服，面貌与服色可编辑；未明细节可编辑。",
+        "voice": "青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。"
+      },
+      {
+        "name": "方闲_方娴演出",
+        "appearance": "架空古风修仙三维动画，方闲本人白袍造型，以方娴为演出化名；衣袂舒展，演出妆容及发型未明可编辑，不假定更换真实身份。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "明正卿_白衣",
+        "appearance": "古风修仙三维动画，明正卿本人，白衣少年，面貌连续，衣饰细节可编辑。",
+        "voice": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      },
+      {
+        "name": "曜火酒楼店小二",
+        "appearance": "架空古风修仙三维动画，古风店伙计，性别年龄衣色可编辑；未明细节可编辑。",
+        "voice": "成年感声音，低声简短禀报，原稿未提供具体话语，性别、音色和口音可编辑。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "培养师弟",
+      "duration": 24,
+      "summary": "夜间酒楼桌边，方闲握着传讯玉佩，离曜火先摇头。 方闲向玉佩发送询问，离曜火在旁看着。",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white",
+        "ming-fang-message-pendant-default"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "另找人选",
+      "duration": 28,
+      "summary": "方闲传讯后握玉佩，离曜火在桌边。 离曜火凑近，讲起演出打赏收益。",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white",
+        "ming-fang-message-pendant-default"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "两次试唱",
+      "duration": 30,
+      "summary": "离曜火凑近，方闲神情沉着，夏叶在旁。 方闲的第二首曲子被打断，问如今听什么。",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "fang-white",
+        "li-yaohuo-default",
+        "xia-human-tied-hair",
+        "xia-illusion-hat-default"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "今非昔比",
+      "duration": 30,
+      "summary": "三人在桌边，离曜火刚打断第二段歌。 方闲推开离曜火，表示坚持唱普通曲子。",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wine-cup-default",
+        "xia-illusion-hat-default"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "屏风与距离",
+      "duration": 17,
+      "summary": "方闲推开离曜火，两人仍在桌边。 方闲提议隔屏风对话。",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "打赏归师兄",
+      "duration": 17,
+      "summary": "两人商量如何与客人保持距离。 离曜火承诺打赏全归师兄。",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "终于答应",
+      "duration": 20,
+      "summary": "离曜火继续说对手的处境，方闲听着。 方闲低头半晌后答应。",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "夜市不回讯",
+      "duration": 8,
+      "summary": "夜间朝歌灯火通明，明正卿走在夜市。 明正卿迟疑后收起玉佩，继续看街景。",
+      "assetIds": [
+        "chaoge-night-market-night",
+        "ming-zhengqing-white-031",
+        "ming-personal-message-pendant-default",
+        "hao-message-storage-bag-default"
+      ],
+      "sourceSceneIds": [
+        "38-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "世上最美",
+      "duration": 13,
+      "summary": "次日酒楼门前来客聚集，离曜火面对来客。 郝天枸摸怀中夜明珠改道进厅，看过舞台后坐下等待。",
+      "assetIds": [
+        "yaohuo-restaurant-exterior-day",
+        "li-yaohuo-default",
+        "hao-tiangu-default",
+        "yaohuo-customers-default",
+        "hao-luminous-pearl-default",
+        "yaohuo-restaurant-day"
+      ],
+      "sourceSceneIds": [
+        "38-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "夜明珠的代价",
+      "duration": 18,
+      "summary": "郝天枸坐在厅中等待，转入他的短暂回溯。 郝回到厅中正襟危坐，准备挑表演的不是。",
+      "assetIds": [
+        "hao-memory-sect-unknown",
+        "hao-tiangu-default",
+        "hao-savings-038-default",
+        "hao-memory-tea-stall-unknown",
+        "hao-memory-tea-girl-default",
+        "zuichunxuan-performance-unknown",
+        "xiao-qingdai-default",
+        "hao-memory-hairpin-default",
+        "hao-memory-pawn-unknown",
+        "hao-pawned-magic-treasure-038-default",
+        "hao-ten-year-contract-default",
+        "hao-luminous-pearl-default",
+        "yaohuo-restaurant-day"
+      ],
+      "sourceSceneIds": [
+        "38-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "方娴登台",
+      "duration": 29,
+      "summary": "白绫从舞台高处垂下，来客仰望台上。 方娴唱完原稿给出的两组唱词，器乐尾声仍在延续；郝天枸失神。",
+      "assetIds": [
+        "yaohuo-restaurant-day",
+        "fang-stage-fangxian",
+        "yaohuo-stage-white-silk-default",
+        "yaohuo-hibiscus-petals-038-default",
+        "hao-tiangu-default",
+        "yaohuo-customers-default",
+        "yaohuo-stage-string-instrument-default"
+      ],
+      "sourceSceneIds": [
+        "38-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "夜明珠打赏",
+      "duration": 18,
+      "summary": "方娴在台上，郝天枸仍望着表演。 小二接过夜明珠，离曜火喝彩，客人继续加赏。",
+      "assetIds": [
+        "yaohuo-restaurant-day",
+        "li-yaohuo-default",
+        "hao-tiangu-default",
+        "yaohuo-customers-default",
+        "fang-stage-fangxian",
+        "yaohuo-stage-string-instrument-default",
+        "yaohuo-waiter-default",
+        "hao-luminous-pearl-default"
+      ],
+      "sourceSceneIds": [
+        "38-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "榜上有名",
+      "duration": 20,
+      "summary": "连续演出的器乐尾声结束，一曲唱罢；方娴仍低头拨弦，客席继续打赏。 丫鬟领郝天枸往楼上走。",
+      "assetIds": [
+        "yaohuo-restaurant-day",
+        "fang-stage-fangxian",
+        "yaohuo-stage-string-instrument-default",
+        "hao-tiangu-default",
+        "yaohuo-ranking-list-default",
+        "yaohuo-customers-default",
+        "yaohuo-hired-bidders-default",
+        "yaohuo-waiter-default",
+        "li-yaohuo-default",
+        "yaohuo-maid-default"
+      ],
+      "sourceSceneIds": [
+        "38-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "屏风两侧",
+      "duration": 21,
+      "summary": "二楼雅间内两人隔屏风就坐，郝在外侧双手交叉，方闲在里侧。 郝放松后完整表白与承诺，屏风后尚未回应。",
+      "assetIds": [
+        "yaohuo-upstairs-room-day",
+        "hao-tiangu-default",
+        "fang-stage-fangxian",
+        "yaohuo-room-screen-default"
+      ],
+      "sourceSceneIds": [
+        "38-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "沉默后的慌张",
+      "duration": 29,
+      "summary": "郝天枸已说完表白与承诺，在屏风外等待，里侧尚未回应。 屏风内仍沉默，郝缩在椅中恳求保持距离。",
+      "assetIds": [
+        "yaohuo-upstairs-room-day",
+        "hao-tiangu-default",
+        "yaohuo-room-screen-default",
+        "fang-stage-fangxian"
+      ],
+      "sourceSceneIds": [
+        "38-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "培养师弟",
+      "opening": "夜间酒楼桌边，方闲握着传讯玉佩，离曜火先摇头。",
+      "ending": "方闲向玉佩发送询问，离曜火在旁看着。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 18.0,
+          "camera": "桌侧双人中景，方闲手中玉佩可见。",
+          "action": "离曜火摇头，质疑师弟是否有待客才能。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「明正卿？赚姑娘的钱的确是个办法，可言行举止，仪表神态，琴棋书画，礼乐骑射，诗词歌赋……他会哪样？全靠卖脸吗？姑娘们找他手谈，难不成两个人对着下五子棋？」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white",
+            "ming-fang-message-pendant-default"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "ming-fang-message-pendant-default",
+              "usage": "visual",
+              "label": "方闲持传讯玉佩",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：明正卿？赚姑娘的钱的确是个办法，可言行举止，仪表神态，琴棋书画，礼乐骑射，诗词歌赋……他会哪样？全靠卖脸吗？姑娘们找他手谈，难不成两个人对着下五子棋？",
+              "offset": 81,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6.0,
+          "camera": "方闲手与玉佩近景，再抬至面部。",
+          "action": "方闲对玉佩传讯，完整说出最后的询问。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜向玉佩传讯｜中等音量｜对白（1/1）｜普通话】：「男孩子嘛，总得让他学着接受，学着成长。在吗？」\n音效：玉佩轻响",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default",
+            "ming-fang-message-pendant-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "玉佩轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "ming-fang-message-pendant-default",
+              "usage": "visual",
+              "label": "方闲持传讯玉佩",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（向玉佩传讯）：男孩子嘛，总得让他学着接受，学着成长。在吗？",
+              "offset": 162,
+              "sceneId": "38-01"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "id": "part1",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white",
+        "ming-fang-message-pendant-default"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white",
+        "ming-fang-message-pendant-default"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "summary": "夜间酒楼桌边，方闲握着传讯玉佩，离曜火先摇头。 方闲向玉佩发送询问，离曜火在旁看着。",
+      "combat": false,
+      "scene": "38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–02",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 2
+      },
+      "prompt": "←承上：夜间酒楼桌边，@方闲_白袍造型握着传讯玉佩，@离曜火先摇头。\n场景：38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–02\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：24秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–18秒）\n景别／机位／运动：桌侧双人中景，方闲手中玉佩可见。\n画面与动作：@离曜火摇头，质疑师弟是否有待客才能。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「明正卿？赚姑娘的钱的确是个办法，可言行举止，仪表神态，琴棋书画，礼乐骑射，诗词歌赋……他会哪样？全靠卖脸吗？姑娘们找他手谈，难不成两个人对着下五子棋？」\n音效：堂内静声\n\n镜头 02（18–24秒）\n景别／机位／运动：方闲手与玉佩近景，再抬至面部。\n画面与动作：@方闲_白袍造型对玉佩传讯，完整说出最后的询问。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜向玉佩传讯｜中等音量｜对白（1/1）｜普通话】：「男孩子嘛，总得让他学着接受，学着成长。在吗？」\n音效：玉佩轻响\n\n→衔接：@方闲_白袍造型向玉佩发送询问，@离曜火在旁看着。"
+    },
+    {
+      "title": "另找人选",
+      "opening": "方闲传讯后握玉佩，离曜火在桌边。",
+      "ending": "离曜火凑近，讲起演出打赏收益。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 13.3,
+          "camera": "离曜火近中景，方闲持玉佩在侧。",
+          "action": "离曜火继续说师弟恐怕说错话坏招牌。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我觉得明正卿……成长上限有点低。他那张嘴，师兄你也清楚，万一忍不住嘴瓢，惹姑娘生气，我曜火酒楼的招牌就砸了。」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white",
+            "ming-fang-message-pendant-default"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "ming-fang-message-pendant-default",
+              "usage": "visual",
+              "label": "方闲持传讯玉佩",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：我觉得明正卿……成长上限有点低。他那张嘴，师兄你也清楚，万一忍不住嘴瓢，惹姑娘生气，我曜火酒楼的招牌就砸了。",
+              "offset": 201,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "玉佩特写转离曜火面部。",
+          "action": "玉佩没有回应，离曜火转身直看方闲，笑容慢慢堆起来。",
+          "dialogue": "无台词\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white",
+            "ming-fang-message-pendant-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "ming-fang-message-pendant-default",
+              "usage": "visual",
+              "label": "方闲持传讯玉佩",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.7,
+          "camera": "离曜火正面近景，方闲肩部前景。",
+          "action": "离曜火笑着问师兄会不会唱曲。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那……师兄你会唱曲吗？」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white",
+            "ming-fang-message-pendant-default"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "ming-fang-message-pendant-default",
+              "usage": "visual",
+              "label": "方闲持传讯玉佩",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：那……师兄你会唱曲吗？",
+              "offset": 297,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "双人侧面中近景，靠近距离可见。",
+          "action": "方闲脸色沉下；离曜火不退，往前凑一点。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 9.5,
+          "camera": "双人近中景，离曜火倾身劝说。",
+          "action": "离曜火讲完演出后的打赏。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「师兄，你可能不知道，萧青黛很赚钱的，每弹完一曲，收来的缠头不计其数啊……」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：师兄，你可能不知道，萧青黛很赚钱的，每弹完一曲，收来的缠头不计其数啊……",
+              "offset": 342,
+              "sceneId": "38-01"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "id": "part2",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white",
+        "ming-fang-message-pendant-default"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white",
+        "ming-fang-message-pendant-default"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "summary": "方闲传讯后握玉佩，离曜火在桌边。 离曜火凑近，讲起演出打赏收益。",
+      "combat": false,
+      "scene": "38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–05",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：@方闲_白袍造型传讯后握玉佩，@离曜火在桌边。\n场景：38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–05\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：28秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–13.3秒）\n景别／机位／运动：离曜火近中景，方闲持玉佩在侧。\n画面与动作：@离曜火继续说师弟恐怕说错话坏招牌。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我觉得明正卿……成长上限有点低。他那张嘴，师兄你也清楚，万一忍不住嘴瓢，惹姑娘生气，我曜火酒楼的招牌就砸了。」\n音效：堂内静声\n\n镜头 02（13.3–14.8秒）\n景别／机位／运动：玉佩特写转离曜火面部。\n画面与动作：玉佩没有回应，@离曜火转身直看@方闲_白袍造型，笑容慢慢堆起来。\n对白／音效：无台词\n音效：堂内静声\n\n镜头 03（14.8–17.5秒）\n景别／机位／运动：离曜火正面近景，方闲肩部前景。\n画面与动作：@离曜火笑着问师兄会不会唱曲。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那……师兄你会唱曲吗？」\n音效：堂内静声\n\n镜头 04（17.5–18.5秒）\n景别／机位／运动：双人侧面中近景，靠近距离可见。\n画面与动作：@方闲_白袍造型脸色沉下；@离曜火不退，往前凑一点。\n对白／音效：无台词\n音效：衣料\n\n镜头 05（18.5–28秒）\n景别／机位／运动：双人近中景，离曜火倾身劝说。\n画面与动作：@离曜火讲完演出后的打赏。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「师兄，你可能不知道，萧青黛很赚钱的，每弹完一曲，收来的缠头不计其数啊……」\n音效：堂内静声\n\n→衔接：@离曜火凑近，讲起演出打赏收益。"
+    },
+    {
+      "title": "两次试唱",
+      "opening": "离曜火凑近，方闲神情沉着，夏叶在旁。",
+      "ending": "方闲的第二首曲子被打断，问如今听什么。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.2,
+          "camera": "方闲近景。",
+          "action": "方闲艰难地承认略知曲子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜艰难｜中等音量｜对白（1/1）｜普通话】：「曲子……略知一二。」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（艰难）：曲子……略知一二。",
+              "offset": 384,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.1,
+          "camera": "离曜火近景。",
+          "action": "离曜火请他来一段。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「来一段？」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：来一段？",
+              "offset": 407,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.3,
+          "camera": "夏叶近景，视线朝方闲。",
+          "action": "夏叶戴着夏叶幻化小帽；夏叶求知地看过来。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜求知地看过来｜中等音量｜对白（1/1）｜四川话】：「掌柜的……」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "xia-illusion-hat-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（求知地看过来）：掌柜的……",
+              "offset": 417,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-illusion-hat-default",
+              "usage": "visual",
+              "label": "夏叶幻化小帽",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "手部攥拳切到方闲面部近景。",
+          "action": "夏叶戴着夏叶幻化小帽；方闲攥拳答应。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜攥拳｜中等音量｜对白（1/1）｜普通话】：「行。」\n音效：衣料",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "li-yaohuo-default",
+            "xia-illusion-hat-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（攥拳）：行。",
+              "offset": 435,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-illusion-hat-default",
+              "usage": "visual",
+              "label": "夏叶幻化小帽",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4.5,
+          "camera": "三人桌侧中景，唱者与两人听的反应可见。",
+          "action": "夏叶戴着夏叶幻化小帽；方闲清嗓，试唱一小段凄切婉转的留余庆，夏叶认真听，离曜火抬手叫停。没有原文歌词，不编词。 这是被打断的试唱片段，不指称完整演出。",
+          "dialogue": "无台词\n音效：方闲清嗓后凄婉唱腔，无可辨歌词",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "li-yaohuo-default",
+            "xia-illusion-hat-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "方闲清嗓后凄婉唱腔，无可辨歌词"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "他清嗓，唱起一段凄切婉转的《留余庆》",
+              "offset": 452,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-illusion-hat-default",
+              "usage": "visual",
+              "label": "夏叶幻化小帽",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4.2,
+          "camera": "离曜火抬手中近景。",
+          "action": "夏叶戴着夏叶幻化小帽；离曜火抬手叫停，质疑山上仍教此曲。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「停停停！师兄，山上现在还教这个呢？」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "xia-illusion-hat-default"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：停停停！师兄，山上现在还教这个呢？",
+              "offset": 489,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-illusion-hat-default",
+              "usage": "visual",
+              "label": "夏叶幻化小帽",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3.6,
+          "camera": "方闲近中景。",
+          "action": "方闲问不好听吗，决定换一段。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么？不好听？那我给你换一段。」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：怎么？不好听？那我给你换一段。",
+              "offset": 512,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 4.5,
+          "camera": "方闲侧脸近景后切离曜火制止手势。",
+          "action": "夏叶戴着夏叶幻化小帽；方闲试唱一小段枉凝眉，仍是伤感曲调；离曜火再度打断。没有原文歌词，不编词。 这是被打断的试唱片段，不指称完整演出。",
+          "dialogue": "无台词\n音效：方闲伤感唱腔，无可辨歌词",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default",
+            "xia-human-tied-hair",
+            "xia-illusion-hat-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "方闲伤感唱腔，无可辨歌词"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "他换成《枉凝眉》，仍是伤感曲调",
+              "offset": 538,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-illusion-hat-default",
+              "usage": "visual",
+              "label": "夏叶幻化小帽",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 5.3,
+          "camera": "离曜火近中景，手势停在桌边。",
+          "action": "离曜火明确说好听但没用。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「不对！好听归好听，没用！现在都不爱听这些了！」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：不对！好听归好听，没用！现在都不爱听这些了！",
+              "offset": 570,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot10",
+          "duration": 2.3,
+          "camera": "方闲近景。",
+          "action": "方闲问现在听什么。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那听什么？」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那听什么？",
+              "offset": 598,
+              "sceneId": "38-01"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "id": "part3",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "fang-white",
+        "li-yaohuo-default",
+        "xia-human-tied-hair",
+        "xia-illusion-hat-default"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-night",
+        "fang-white",
+        "li-yaohuo-default"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "summary": "离曜火凑近，方闲神情沉着，夏叶在旁。 方闲的第二首曲子被打断，问如今听什么。",
+      "combat": false,
+      "scene": "38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–10",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：@离曜火凑近，@方闲_白袍造型神情沉着，@夏叶_扎发造型在旁。\n场景：38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–10\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：30秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–2.2秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型艰难地承认略知曲子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜艰难｜中等音量｜对白（1/1）｜普通话】：「曲子……略知一二。」\n音效：堂内静声\n\n镜头 02（2.2–3.3秒）\n景别／机位／运动：离曜火近景。\n画面与动作：@离曜火请他来一段。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「来一段？」\n音效：堂内静声\n\n镜头 03（3.3–4.6秒）\n景别／机位／运动：夏叶近景，视线朝方闲。\n画面与动作：@夏叶_扎发造型戴着@夏叶幻化小帽；@夏叶_扎发造型求知地看过来。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜求知地看过来｜中等音量｜对白（1/1）｜四川话】：「掌柜的……」\n音效：堂内静声\n\n镜头 04（4.6–5.6秒）\n景别／机位／运动：手部攥拳切到方闲面部近景。\n画面与动作：@夏叶_扎发造型戴着@夏叶幻化小帽；@方闲_白袍造型攥拳答应。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜攥拳｜中等音量｜对白（1/1）｜普通话】：「行。」\n音效：衣料\n\n镜头 05（5.6–10.1秒）\n景别／机位／运动：三人桌侧中景，唱者与两人听的反应可见。\n画面与动作：@夏叶_扎发造型戴着@夏叶幻化小帽；@方闲_白袍造型清嗓，试唱一小段凄切婉转的留余庆，@夏叶_扎发造型认真听，@离曜火抬手叫停。没有原文歌词，不编词。 这是被打断的试唱片段，不指称完整演出。\n对白／音效：无台词\n音效：@方闲_白袍造型清嗓后凄婉唱腔，无可辨歌词\n\n镜头 06（10.1–14.3秒）\n景别／机位／运动：离曜火抬手中近景。\n画面与动作：@夏叶_扎发造型戴着@夏叶幻化小帽；@离曜火抬手叫停，质疑山上仍教此曲。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「停停停！师兄，山上现在还教这个呢？」\n音效：堂内静声\n\n镜头 07（14.3–17.9秒）\n景别／机位／运动：方闲近中景。\n画面与动作：@方闲_白袍造型问不好听吗，决定换一段。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么？不好听？那我给你换一段。」\n音效：堂内静声\n\n镜头 08（17.9–22.4秒）\n景别／机位／运动：方闲侧脸近景后切离曜火制止手势。\n画面与动作：@夏叶_扎发造型戴着@夏叶幻化小帽；@方闲_白袍造型试唱一小段枉凝眉，仍是伤感曲调；@离曜火再度打断。没有原文歌词，不编词。 这是被打断的试唱片段，不指称完整演出。\n对白／音效：无台词\n音效：@方闲_白袍造型伤感唱腔，无可辨歌词\n\n镜头 09（22.4–27.7秒）\n景别／机位／运动：离曜火近中景，手势停在桌边。\n画面与动作：@离曜火明确说好听但没用。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「不对！好听归好听，没用！现在都不爱听这些了！」\n音效：堂内静声\n\n镜头 10（27.7–30秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型问现在听什么。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那听什么？」\n音效：堂内静声\n\n→衔接：@方闲_白袍造型的第二首曲子被打断，问如今听什么。"
+    },
+    {
+      "title": "今非昔比",
+      "opening": "三人在桌边，离曜火刚打断第二段歌。",
+      "ending": "方闲推开离曜火，表示坚持唱普通曲子。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "桌侧中景，先见拍桌再切酒盅震动三次。",
+          "action": "夏叶戴着夏叶幻化小帽；离曜火一字一顿说三个歌名，同时拍桌；酒盅受震。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜拍桌，一字一顿｜中等音量｜对白（1/1）｜普通话】：「惊雷！情债！刀山火海！」\n音效：拍桌、酒盅震三下",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default",
+            "xia-illusion-hat-default"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "拍桌、酒盅震三下"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "酒盅",
+              "quote": "酒盅震了三震",
+              "offset": 640,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火（拍桌，一字一顿）：惊雷！情债！刀山火海！",
+              "offset": 613,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-illusion-hat-default",
+              "usage": "visual",
+              "label": "夏叶幻化小帽",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.5,
+          "camera": "方闲中近景转焦夏叶，桌上酒盅可见。",
+          "action": "夏叶戴着夏叶幻化小帽；方闲抓着头发，久久说不出话；夏叶看桌面又悄悄看他。",
+          "dialogue": "无台词\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "wine-cup-default",
+            "xia-illusion-hat-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "酒盅",
+              "quote": "酒盅震了三震",
+              "offset": 640,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-illusion-hat-default",
+              "usage": "visual",
+              "label": "夏叶幻化小帽",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6.6,
+          "camera": "三人中景，方闲神色为主。",
+          "action": "夏叶戴着夏叶幻化小帽；方闲问对方也唱这些，难以置信。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是说，萧青黛也唱这个？清倌人？文人雅士？这是否有些……」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "li-yaohuo-default",
+            "wine-cup-default",
+            "xia-illusion-hat-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "wine-cup-default",
+              "usage": "visual",
+              "label": "酒盅",
+              "quote": "酒盅震了三震",
+              "offset": 640,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你是说，萧青黛也唱这个？清倌人？文人雅士？这是否有些……",
+              "offset": 684,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "xia-illusion-hat-default",
+              "usage": "visual",
+              "label": "夏叶幻化小帽",
+              "quote": "夏叶认真听着",
+              "offset": 471,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 9.5,
+          "camera": "离曜火近中景，身体朝方闲。",
+          "action": "离曜火劝他说竞争激烈。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「师兄，你就从了吧。今非昔比，目前各行各业竞争很激烈的，你不唱，有的是人愿意唱。」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：师兄，你就从了吧。今非昔比，目前各行各业竞争很激烈的，你不唱，有的是人愿意唱。",
+              "offset": 722,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6.9,
+          "camera": "桌侧双人中景，推开动作和双方距离变化清楚。",
+          "action": "方闲推开离曜火，拒绝并说坚持唱普通曲子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜推开他｜中等音量｜对白（1/1）｜普通话】：「我不能接受。我偏唱普通曲子，那萧青黛还能比我好看？！」\n音效：衣料",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（推开他）：我不能接受。我偏唱普通曲子，那萧青黛还能比我好看？！",
+              "offset": 767,
+              "sceneId": "38-01"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "id": "part4",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wine-cup-default",
+        "xia-illusion-hat-default"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wine-cup-default",
+        "xia-illusion-hat-default"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "summary": "三人在桌边，离曜火刚打断第二段歌。 方闲推开离曜火，表示坚持唱普通曲子。",
+      "combat": false,
+      "scene": "38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–05",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 17
+      },
+      "prompt": "←承上：三人在桌边，@离曜火刚打断第二段歌。\n场景：38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–05\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：30秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：桌侧中景，先见拍桌再切酒盅震动三次。\n画面与动作：@夏叶_扎发造型戴着@夏叶幻化小帽；@离曜火一字一顿说三个歌名，同时拍桌；酒盅受震。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜拍桌，一字一顿｜中等音量｜对白（1/1）｜普通话】：「惊雷！情债！刀山火海！」\n音效：拍桌、酒盅震三下\n\n镜头 02（2.5–7秒）\n景别／机位／运动：方闲中近景转焦夏叶，桌上酒盅可见。\n画面与动作：@夏叶_扎发造型戴着@夏叶幻化小帽；@方闲_白袍造型抓着头发，久久说不出话；@夏叶_扎发造型看桌面又悄悄看他。\n对白／音效：无台词\n音效：堂内静声\n\n镜头 03（7–13.6秒）\n景别／机位／运动：三人中景，方闲神色为主。\n画面与动作：@夏叶_扎发造型戴着@夏叶幻化小帽；@方闲_白袍造型问对方也唱这些，难以置信。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是说，萧青黛也唱这个？清倌人？文人雅士？这是否有些……」\n音效：堂内静声\n\n镜头 04（13.6–23.1秒）\n景别／机位／运动：离曜火近中景，身体朝方闲。\n画面与动作：@离曜火劝他说竞争激烈。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「师兄，你就从了吧。今非昔比，目前各行各业竞争很激烈的，你不唱，有的是人愿意唱。」\n音效：堂内静声\n\n镜头 05（23.1–30秒）\n景别／机位／运动：桌侧双人中景，推开动作和双方距离变化清楚。\n画面与动作：@方闲_白袍造型推开@离曜火，拒绝并说坚持唱普通曲子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜推开他｜中等音量｜对白（1/1）｜普通话】：「我不能接受。我偏唱普通曲子，那萧青黛还能比我好看？！」\n音效：衣料\n\n→衔接：@方闲_白袍造型推开@离曜火，表示坚持唱普通曲子。"
+    },
+    {
+      "title": "屏风与距离",
+      "opening": "方闲推开离曜火，两人仍在桌边。",
+      "ending": "方闲提议隔屏风对话。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8.9,
+          "camera": "离曜火近中景，神情转喜。",
+          "action": "离曜火立即接话，顺势询问乐器。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜立即接话｜中等音量｜对白（1/1）｜普通话】：「对对对！就等你这句话！师兄你终于想通了，单论相貌，谁能比你漂亮？乐器会吧？」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火（立即接话）：对对对！就等你这句话！师兄你终于想通了，单论相貌，谁能比你漂亮？乐器会吧？",
+              "offset": 808,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "方闲近景。",
+          "action": "方闲说琴和琵琶都会一点。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「琴和琵琶都会一点。」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：琴和琵琶都会一点。",
+              "offset": 857,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.1,
+          "camera": "离曜火近景。",
+          "action": "离曜火问围棋。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「围棋呢？」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：围棋呢？",
+              "offset": 876,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4.5,
+          "camera": "方闲与离曜火双人中景。",
+          "action": "方闲建议改为隔屏风对话。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我建议把手谈改成隔着屏风对话。」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我建议把手谈改成隔着屏风对话。",
+              "offset": 886,
+              "sceneId": "38-01"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "id": "part5",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "summary": "方闲推开离曜火，两人仍在桌边。 方闲提议隔屏风对话。",
+      "combat": false,
+      "scene": "38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–04",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "prompt": "←承上：@方闲_白袍造型推开@离曜火，两人仍在桌边。\n场景：38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–04\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：17秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–8.9秒）\n景别／机位／运动：离曜火近中景，神情转喜。\n画面与动作：@离曜火立即接话，顺势询问乐器。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜立即接话｜中等音量｜对白（1/1）｜普通话】：「对对对！就等你这句话！师兄你终于想通了，单论相貌，谁能比你漂亮？乐器会吧？」\n音效：堂内静声\n\n镜头 02（8.9–11.4秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型说琴和琵琶都会一点。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「琴和琵琶都会一点。」\n音效：堂内静声\n\n镜头 03（11.4–12.5秒）\n景别／机位／运动：离曜火近景。\n画面与动作：@离曜火问围棋。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「围棋呢？」\n音效：堂内静声\n\n镜头 04（12.5–17秒）\n景别／机位／运动：方闲与离曜火双人中景。\n画面与动作：@方闲_白袍造型建议改为隔屏风对话。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我建议把手谈改成隔着屏风对话。」\n音效：堂内静声\n\n→衔接：@方闲_白袍造型提议隔屏风对话。"
+    },
+    {
+      "title": "打赏归师兄",
+      "opening": "两人商量如何与客人保持距离。",
+      "ending": "离曜火承诺打赏全归师兄。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 17.0,
+          "camera": "离曜火近中景，方闲在对面听。",
+          "action": "离曜火完整说出定位、距离感和打赏分配。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好！都依你！萧青黛走媚俗路线，咱主打一个出淤泥而不染！跟客人保持距离感。师兄你的难处，我感同身受，客人打赏的所有收入，我分文不取，全归你！」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：好！都依你！萧青黛走媚俗路线，咱主打一个出淤泥而不染！跟客人保持距离感。师兄你的难处，我感同身受，客人打赏的所有收入，我分文不取，全归你！",
+              "offset": 911,
+              "sceneId": "38-01"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "id": "part6",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "summary": "两人商量如何与客人保持距离。 离曜火承诺打赏全归师兄。",
+      "combat": false,
+      "scene": "38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 22
+      },
+      "prompt": "←承上：两人商量如何与客人保持距离。\n场景：38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：17秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–17秒）\n景别／机位／运动：离曜火近中景，方闲在对面听。\n画面与动作：@离曜火完整说出定位、距离感和打赏分配。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好！都依你！萧青黛走媚俗路线，咱主打一个出淤泥而不染！跟客人保持距离感。师兄你的难处，我感同身受，客人打赏的所有收入，我分文不取，全归你！」\n音效：堂内静声\n\n→衔接：@离曜火承诺打赏全归师兄。"
+    },
+    {
+      "title": "终于答应",
+      "opening": "离曜火继续说对手的处境，方闲听着。",
+      "ending": "方闲低头半晌后答应。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 17.0,
+          "camera": "桌侧双人中景，离曜火面对方闲。",
+          "action": "离曜火完整解释竞争打算并承诺大礼。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「萧青黛身价贵得很，醉春轩已是强弩之末，风头被咱们压下去后，断了财路，撑不久的。萧青黛一走，剩下的全交给我，下次师兄你再来，保证送你波大礼！」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "li-yaohuo-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：萧青黛身价贵得很，醉春轩已是强弩之末，风头被咱们压下去后，断了财路，撑不久的。萧青黛一走，剩下的全交给我，下次师兄你再来，保证送你波大礼！",
+              "offset": 986,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "方闲近景，停留片刻。",
+          "action": "方闲低头半晌，沉默思考。",
+          "dialogue": "无台词\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.0,
+          "camera": "方闲近景，抬眼答应。",
+          "action": "方闲终于答应。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「行。」\n音效：堂内静声",
+          "sceneId": "38-01",
+          "visualAssetIds": [
+            "yaohuo-restaurant-night",
+            "fang-white",
+            "li-yaohuo-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "堂内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-night",
+              "usage": "visual",
+              "label": "曜火酒楼夜",
+              "quote": "场景：曜火酒楼客堂，夜，内",
+              "offset": 21,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型握着玉佩",
+              "offset": 58,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火却先摇了头",
+              "offset": 70,
+              "sceneId": "38-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：行。",
+              "offset": 1085,
+              "sceneId": "38-01"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part7",
+      "assetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-night",
+        "li-yaohuo-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "38-01"
+      ],
+      "summary": "离曜火继续说对手的处境，方闲听着。 方闲低头半晌后答应。",
+      "combat": false,
+      "scene": "38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–03",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：@离曜火继续说对手的处境，@方闲_白袍造型听着。\n场景：38-01 @曜火酒楼客堂-夜 夜 内 | 镜头01–03\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：20秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–17秒）\n景别／机位／运动：桌侧双人中景，离曜火面对方闲。\n画面与动作：@离曜火完整解释竞争打算并承诺大礼。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「萧青黛身价贵得很，醉春轩已是强弩之末，风头被咱们压下去后，断了财路，撑不久的。萧青黛一走，剩下的全交给我，下次师兄你再来，保证送你波大礼！」\n音效：堂内静声\n\n镜头 02（17–19秒）\n景别／机位／运动：方闲近景，停留片刻。\n画面与动作：@方闲_白袍造型低头半晌，沉默思考。\n对白／音效：无台词\n音效：堂内静声\n\n镜头 03（19–20秒）\n景别／机位／运动：方闲近景，抬眼答应。\n画面与动作：@方闲_白袍造型终于答应。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「行。」\n音效：堂内静声\n\n→衔接：@方闲_白袍造型低头半晌后答应。"
+    },
+    {
+      "title": "夜市不回讯",
+      "opening": "夜间朝歌灯火通明，明正卿走在夜市。",
+      "ending": "明正卿迟疑后收起玉佩，继续看街景。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8,
+          "camera": "由夜市中景推至玉佩字样，再跟手收袋并随人行走。",
+          "action": "明正卿在夜市看亮起的玉佩，上面只有“在吗”；他迟疑端详许久，最后丢回储物袋，继续看街景。",
+          "dialogue": "无台词\n音效：夜市声、玉佩轻响",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "chaoge-night-market-night",
+            "ming-zhengqing-white-031",
+            "ming-personal-message-pendant-default",
+            "hao-message-storage-bag-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜市声、玉佩轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-night-market-night",
+              "usage": "visual",
+              "label": "朝歌夜市",
+              "quote": "朝歌灯火通明。明正卿走在夜市里",
+              "offset": 1149,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿走在夜市里",
+              "offset": 1156,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "ming-personal-message-pendant-default",
+              "usage": "visual",
+              "label": "明正卿玉佩",
+              "quote": "明正卿走在夜市里，玉佩亮起",
+              "offset": 1156,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-message-storage-bag-default",
+              "usage": "visual",
+              "label": "明正卿储物袋",
+              "quote": "把玉佩丢回储物袋",
+              "offset": 1190,
+              "sceneId": "38-02"
+            }
+          ]
+        }
+      ],
+      "duration": 8,
+      "id": "part8",
+      "assetIds": [
+        "chaoge-night-market-night",
+        "ming-zhengqing-white-031",
+        "ming-personal-message-pendant-default",
+        "hao-message-storage-bag-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-night-market-night",
+        "ming-zhengqing-white-031",
+        "ming-personal-message-pendant-default",
+        "hao-message-storage-bag-default"
+      ],
+      "sourceSceneIds": [
+        "38-02"
+      ],
+      "summary": "夜间朝歌灯火通明，明正卿走在夜市。 明正卿迟疑后收起玉佩，继续看街景。",
+      "combat": false,
+      "scene": "38-02 @朝歌夜市 夜 外 | 镜头01",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：夜间朝歌灯火通明，@明正卿_白衣走在夜市。\n场景：38-02 @朝歌夜市 夜 外 | 镜头01\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：8秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–8秒）\n景别／机位／运动：由夜市中景推至玉佩字样，再跟手收袋并随人行走。\n画面与动作：@明正卿_白衣在夜市看亮起的玉佩，上面只有“在吗”；他迟疑端详许久，最后丢回储物袋，继续看街景。\n对白／音效：无台词\n音效：夜市声、玉佩轻响\n\n→衔接：@明正卿_白衣迟疑后收起玉佩，继续看街景。"
+    },
+    {
+      "title": "世上最美",
+      "opening": "次日酒楼门前来客聚集，离曜火面对来客。",
+      "ending": "郝天枸摸怀中夜明珠改道进厅，看过舞台后坐下等待。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "门前宽中景，跟郝天枸停步转向离曜火。",
+          "action": "离曜火向来客宣称请来了世上最美的女子；本要去醉春轩的郝天枸听见后停步。原稿未给宣称的逐字台词，不编词。",
+          "dialogue": "无台词\n音效：离曜火向来客宣称，含混不编词",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "yaohuo-restaurant-exterior-day",
+            "li-yaohuo-default",
+            "hao-tiangu-default",
+            "yaohuo-customers-default"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "离曜火向来客宣称，含混不编词"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-exterior-day",
+              "usage": "visual",
+              "label": "酒楼门前",
+              "quote": "翌日，曜火酒楼门前",
+              "offset": 1208,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火向来客宣称请来了世上最美的女子",
+              "offset": 1218,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "visual",
+              "label": "酒楼来客",
+              "quote": "离曜火向来客宣称请来了世上最美的女子",
+              "offset": 1218,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火向来客宣称请来了世上最美的女子",
+              "offset": 1218,
+              "sceneId": "38-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7.2,
+          "camera": "郝天枸中近景，酒楼门前来客在后。",
+          "action": "郝天枸不服，要求亲眼看看。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜不服｜中等音量｜对白（1/1）｜普通话】：「世上还有比萧姑娘更好的女子？真的吗？我不信。让我亲眼看看。」\n音效：街市声",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "yaohuo-restaurant-exterior-day",
+            "hao-tiangu-default",
+            "li-yaohuo-default",
+            "yaohuo-customers-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "街市声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-exterior-day",
+              "usage": "visual",
+              "label": "酒楼门前",
+              "quote": "翌日，曜火酒楼门前",
+              "offset": 1208,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火向来客宣称请来了世上最美的女子",
+              "offset": 1218,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "visual",
+              "label": "酒楼来客",
+              "quote": "离曜火向来客宣称请来了世上最美的女子",
+              "offset": 1218,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸（不服）：世上还有比萧姑娘更好的女子？真的吗？我不信。让我亲眼看看。",
+              "offset": 1258,
+              "sceneId": "38-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "手摸怀中珠的近景转跟人入门。",
+          "action": "郝天枸摸摸怀中的夜明珠，改道走进门。",
+          "dialogue": "无台词\n音效：衣料、脚步",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "yaohuo-restaurant-exterior-day",
+            "hao-tiangu-default",
+            "hao-luminous-pearl-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-exterior-day",
+              "usage": "visual",
+              "label": "酒楼门前",
+              "quote": "翌日，曜火酒楼门前",
+              "offset": 1208,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-luminous-pearl-default",
+              "usage": "visual",
+              "label": "夜明珠",
+              "quote": "他摸摸怀中夜明珠",
+              "offset": 1298,
+              "sceneId": "38-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.8,
+          "camera": "跟他视线到尚无演出者的台上，再落回入座。",
+          "action": "郝天枸进厅看了一眼台上，坐下来等待。",
+          "dialogue": "无台词\n音效：堂内声",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "hao-tiangu-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "堂内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火客堂",
+              "quote": "回到厅中，郝天枸正襟危坐",
+              "offset": 1453,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "id": "part9",
+      "assetIds": [
+        "yaohuo-restaurant-exterior-day",
+        "li-yaohuo-default",
+        "hao-tiangu-default",
+        "yaohuo-customers-default",
+        "hao-luminous-pearl-default",
+        "yaohuo-restaurant-day"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-exterior-day",
+        "li-yaohuo-default",
+        "hao-tiangu-default",
+        "yaohuo-customers-default"
+      ],
+      "sourceSceneIds": [
+        "38-02"
+      ],
+      "summary": "次日酒楼门前来客聚集，离曜火面对来客。 郝天枸摸怀中夜明珠改道进厅，看过舞台后坐下等待。",
+      "combat": false,
+      "scene": "38-02 @曜火酒楼门前 日 外 | 镜头01–03\n38-02 @曜火酒楼客堂 日 内 | 镜头04",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：次日酒楼门前来客聚集，@离曜火面对来客。\n场景：38-02 @曜火酒楼门前 日 外 | 镜头01–03\n38-02 @曜火酒楼客堂 日 内 | 镜头04\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：13秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–2秒）\n景别／机位／运动：门前宽中景，跟郝天枸停步转向离曜火。\n画面与动作：@离曜火向来客宣称请来了世上最美的女子；本要去醉春轩的@郝天枸听见后停步。原稿未给宣称的逐字台词，不编词。\n对白／音效：无台词\n音效：@离曜火向来客宣称，含混不编词\n\n镜头 02（2–9.2秒）\n景别／机位／运动：郝天枸中近景，酒楼门前来客在后。\n画面与动作：@郝天枸不服，要求亲眼看看。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜不服｜中等音量｜对白（1/1）｜普通话】：「世上还有比萧姑娘更好的女子？真的吗？我不信。让我亲眼看看。」\n音效：街市声\n\n镜头 03（9.2–11.2秒）\n景别／机位／运动：手摸怀中珠的近景转跟人入门。\n画面与动作：@郝天枸摸摸怀中的夜明珠，改道走进门。\n对白／音效：无台词\n音效：衣料、脚步\n\n镜头 04（11.2–13秒）\n景别／机位／运动：跟他视线到尚无演出者的台上，再落回入座。\n画面与动作：@郝天枸进厅看了一眼台上，坐下来等待。\n对白／音效：无台词\n音效：堂内声\n\n→衔接：@郝天枸摸怀中夜明珠改道进厅，看过舞台后坐下等待。"
+    },
+    {
+      "title": "夜明珠的代价",
+      "opening": "郝天枸坐在厅中等待，转入他的短暂回溯。",
+      "ending": "郝回到厅中正襟危坐，准备挑表演的不是。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "短镜交替采药、值守、积蓄收起。",
+          "action": "回忆里郝天枸在门派采药、当值，一份份存起辛苦所得。",
+          "dialogue": "无台词\n音效：劳动、脚步",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "hao-memory-sect-unknown",
+            "hao-tiangu-default",
+            "hao-savings-038-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "劳动、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "hao-memory-sect-unknown",
+              "usage": "visual",
+              "label": "郝天枸回忆门派",
+              "quote": "郝天枸在门派里采药、当值",
+              "offset": 1337,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-savings-038-default",
+              "usage": "visual",
+              "label": "郝天枸积蓄",
+              "quote": "把积蓄递给卖茶少女",
+              "offset": 1364,
+              "sceneId": "38-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "茶摊两人中景，手中的积蓄交接明确。",
+          "action": "郝天枸把积蓄交给卖茶少女。",
+          "dialogue": "无台词\n音效：街声",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "hao-memory-tea-stall-unknown",
+            "hao-tiangu-default",
+            "hao-memory-tea-girl-default",
+            "hao-savings-038-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "hao-memory-tea-stall-unknown",
+              "usage": "visual",
+              "label": "郝天枸回忆茶摊",
+              "quote": "把积蓄递给卖茶少女",
+              "offset": 1364,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-memory-tea-girl-default",
+              "usage": "visual",
+              "label": "卖茶少女",
+              "quote": "把积蓄递给卖茶少女",
+              "offset": 1364,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-savings-038-default",
+              "usage": "visual",
+              "label": "郝天枸积蓄",
+              "quote": "把积蓄递给卖茶少女",
+              "offset": 1364,
+              "sceneId": "38-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "相同摊位构图由交钱叠化到翌日，郝天枸独自等待。",
+          "action": "次日郝天枸再到茶摊，人已不见。",
+          "dialogue": "无台词\n音效：风声",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "hao-memory-tea-stall-unknown",
+            "hao-tiangu-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "hao-memory-tea-stall-unknown",
+              "usage": "visual",
+              "label": "郝天枸回忆茶摊",
+              "quote": "把积蓄递给卖茶少女",
+              "offset": 1364,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "舞台与台下反打，簪子递出后落到榜上未见名字。",
+          "action": "郝天枸在台下仰望萧青黛，把簪子捐上去，名字仍没有登榜。",
+          "dialogue": "无台词\n音效：堂内人声、弦声",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "zuichunxuan-performance-unknown",
+            "hao-tiangu-default",
+            "xiao-qingdai-default",
+            "hao-memory-hairpin-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "堂内人声、弦声"
+          ],
+          "evidence": [
+            {
+              "assetId": "zuichunxuan-performance-unknown",
+              "usage": "visual",
+              "label": "醉春轩回忆",
+              "quote": "在醉春轩台下仰望萧青黛",
+              "offset": 1392,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "xiao-qingdai-default",
+              "usage": "visual",
+              "label": "回忆萧青黛",
+              "quote": "在醉春轩台下仰望萧青黛",
+              "offset": 1392,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-memory-hairpin-default",
+              "usage": "visual",
+              "label": "回忆发簪",
+              "quote": "把簪子捐上去",
+              "offset": 1404,
+              "sceneId": "38-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6,
+          "camera": "法宝、十年契约、夜明珠依次叠化，明确前后因果。",
+          "action": "后来郝天枸将随身法宝典当、签下十年做工契约，换得这颗夜明珠。",
+          "dialogue": "无台词\n音效：笔纸、轻响",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "hao-memory-pawn-unknown",
+            "hao-tiangu-default",
+            "hao-pawned-magic-treasure-038-default",
+            "hao-ten-year-contract-default",
+            "hao-luminous-pearl-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "笔纸、轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "hao-memory-pawn-unknown",
+              "usage": "visual",
+              "label": "郝天枸回忆典当处",
+              "quote": "连随身法宝也当掉，签下十年做工的契约",
+              "offset": 1420,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-pawned-magic-treasure-038-default",
+              "usage": "visual",
+              "label": "被当掉法宝",
+              "quote": "连随身法宝也当掉",
+              "offset": 1420,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-ten-year-contract-default",
+              "usage": "visual",
+              "label": "契约",
+              "quote": "签下十年做工的契约",
+              "offset": 1429,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-luminous-pearl-default",
+              "usage": "visual",
+              "label": "夜明珠",
+              "quote": "他摸摸怀中夜明珠",
+              "offset": 1298,
+              "sceneId": "38-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.5,
+          "camera": "郝天枸正面中近景，目光朝台上。",
+          "action": "回到眼前，郝天枸正襟危坐，等着挑表演的不是。",
+          "dialogue": "无台词\n音效：堂内声",
+          "sceneId": "38-02",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "hao-tiangu-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "堂内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火客堂",
+              "quote": "回到厅中，郝天枸正襟危坐",
+              "offset": 1453,
+              "sceneId": "38-02"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸本要去醉春轩",
+              "offset": 1237,
+              "sceneId": "38-02"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part10",
+      "assetIds": [
+        "hao-memory-sect-unknown",
+        "hao-tiangu-default",
+        "hao-savings-038-default",
+        "hao-memory-tea-stall-unknown",
+        "hao-memory-tea-girl-default",
+        "zuichunxuan-performance-unknown",
+        "xiao-qingdai-default",
+        "hao-memory-hairpin-default",
+        "hao-memory-pawn-unknown",
+        "hao-pawned-magic-treasure-038-default",
+        "hao-ten-year-contract-default",
+        "hao-luminous-pearl-default",
+        "yaohuo-restaurant-day"
+      ],
+      "openingAssetIds": [
+        "hao-memory-sect-unknown",
+        "hao-tiangu-default",
+        "hao-savings-038-default"
+      ],
+      "sourceSceneIds": [
+        "38-02"
+      ],
+      "summary": "郝天枸坐在厅中等待，转入他的短暂回溯。 郝回到厅中正襟危坐，准备挑表演的不是。",
+      "combat": false,
+      "scene": "38-02 @郝天枸回忆门派 日 外 | 镜头01\n38-02 @郝天枸回忆茶摊 日 外 | 镜头02–03\n38-02 @醉春轩演出区 夜 内 | 镜头04\n38-02 @郝天枸回忆典当处 日 内 | 镜头05\n38-02 @曜火酒楼客堂 日 内 | 镜头06",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：@郝天枸坐在厅中等待，转入他的短暂回溯。\n场景：38-02 @郝天枸回忆门派 日 外 | 镜头01\n38-02 @郝天枸回忆茶摊 日 外 | 镜头02–03\n38-02 @醉春轩演出区 夜 内 | 镜头04\n38-02 @郝天枸回忆典当处 日 内 | 镜头05\n38-02 @曜火酒楼客堂 日 内 | 镜头06\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：18秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–3秒）\n景别／机位／运动：短镜交替采药、值守、积蓄收起。\n画面与动作：回忆里@郝天枸在门派采药、当值，一份份存起辛苦所得。\n对白／音效：无台词\n音效：劳动、脚步\n\n镜头 02（3–5.5秒）\n景别／机位／运动：茶摊两人中景，手中的积蓄交接明确。\n画面与动作：@郝天枸把积蓄交给卖茶少女。\n对白／音效：无台词\n音效：街声\n\n镜头 03（5.5–7.5秒）\n景别／机位／运动：相同摊位构图由交钱叠化到翌日，郝天枸独自等待。\n画面与动作：次日@郝天枸再到茶摊，人已不见。\n对白／音效：无台词\n音效：风声\n\n镜头 04（7.5–10.5秒）\n景别／机位／运动：舞台与台下反打，簪子递出后落到榜上未见名字。\n画面与动作：@郝天枸在台下仰望@萧青黛，把簪子捐上去，名字仍没有登榜。\n对白／音效：无台词\n音效：堂内人声、弦声\n\n镜头 05（10.5–16.5秒）\n景别／机位／运动：法宝、十年契约、夜明珠依次叠化，明确前后因果。\n画面与动作：后来@郝天枸将随身法宝典当、签下十年做工契约，换得这颗夜明珠。\n对白／音效：无台词\n音效：笔纸、轻响\n\n镜头 06（16.5–18秒）\n景别／机位／运动：郝天枸正面中近景，目光朝台上。\n画面与动作：回到眼前，@郝天枸正襟危坐，等着挑表演的不是。\n对白／音效：无台词\n音效：堂内声\n\n→衔接：郝回到厅中正襟危坐，准备挑表演的不是。"
+    },
+    {
+      "title": "方娴登台",
+      "opening": "白绫从舞台高处垂下，来客仰望台上。",
+      "ending": "方娴唱完原稿给出的两组唱词，器乐尾声仍在延续；郝天枸失神。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "高处白绫向下跟落台，切郝天枸仰望的侧面。",
+          "action": "方娴衣袂舒展从曜火酒楼舞台白绫缓缓落下，朱槿花瓣飞舞；台下郝天枸仰脸。",
+          "dialogue": "无台词\n音效：衣袂、场内声",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "fang-stage-fangxian",
+            "yaohuo-stage-white-silk-default",
+            "yaohuo-hibiscus-petals-038-default",
+            "hao-tiangu-default",
+            "yaohuo-customers-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袂、场内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "visual",
+              "label": "方娴即方闲",
+              "quote": "方闲_白袍造型以“方娴姑娘”的身份从绫上缓缓落下",
+              "offset": 1553,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-stage-white-silk-default",
+              "usage": "visual",
+              "label": "舞台白绫",
+              "quote": "白绫从高处垂下",
+              "offset": 1540,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-hibiscus-petals-038-default",
+              "usage": "visual",
+              "label": "朱槿花瓣",
+              "quote": "朱槿花瓣漫天飞舞",
+              "offset": 1578,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "visual",
+              "label": "客人",
+              "quote": "客人跟着一轮轮加赏",
+              "offset": 1807,
+              "sceneId": "38-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 24,
+          "camera": "台上中近景，绫与飘落花瓣虚在两侧。",
+          "action": "方娴完整唱出原稿两组词；这是已给出的全部唱词，但演出并未到一曲唱罢，唱词后转无新增歌词的器乐尾声。",
+          "dialogue": "方娴【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜唱｜中等音量｜唱，持续唱腔｜对白（1/1）｜普通话】：「滴不尽相思血泪抛红豆，开不完春柳春花满画楼……睡不稳纱窗风雨黄昏后，忘不了新愁与旧愁……」\n音效：现场歌唱，弦声；实际编曲试唱后核定时长",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "fang-stage-fangxian",
+            "yaohuo-stage-white-silk-default",
+            "yaohuo-hibiscus-petals-038-default",
+            "yaohuo-stage-string-instrument-default"
+          ],
+          "speakerAssetIds": [
+            "fang-stage-fangxian"
+          ],
+          "soundNotes": [
+            "现场歌唱，弦声；实际编曲试唱后核定时长"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "visual",
+              "label": "方娴即方闲",
+              "quote": "方闲_白袍造型以“方娴姑娘”的身份从绫上缓缓落下",
+              "offset": 1553,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-stage-white-silk-default",
+              "usage": "visual",
+              "label": "舞台白绫",
+              "quote": "白绫从高处垂下",
+              "offset": 1540,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-hibiscus-petals-038-default",
+              "usage": "visual",
+              "label": "朱槿花瓣",
+              "quote": "朱槿花瓣漫天飞舞",
+              "offset": 1578,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-stage-string-instrument-default",
+              "usage": "visual",
+              "label": "弦乐器",
+              "quote": "方娴仍低头拨弦",
+              "offset": 1839,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "speaker",
+              "label": "方娴",
+              "quote": "方娴（唱）：滴不尽相思血泪抛红豆，开不完春柳春花满画楼……睡不稳纱窗风雨黄昏后，忘不了新愁与旧愁……",
+              "offset": 1589,
+              "sceneId": "38-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.0,
+          "camera": "郝天枸面部近景，花瓣落面后不拂。",
+          "action": "郝天枸仰脸，一片朱槿花瓣落在脸上，挑剔神情消失，失神感叹。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜失神｜中等音量｜对白（1/1）｜普通话】：「我的天呐……」\n音效：弦乐尾声尾音与堂内声",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "hao-tiangu-default",
+            "yaohuo-hibiscus-petals-038-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "弦乐尾声尾音与堂内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-hibiscus-petals-038-default",
+              "usage": "visual",
+              "label": "朱槿花瓣",
+              "quote": "朱槿花瓣漫天飞舞",
+              "offset": 1578,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸（失神）：我的天呐……",
+              "offset": 1685,
+              "sceneId": "38-03"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "id": "part11",
+      "assetIds": [
+        "yaohuo-restaurant-day",
+        "fang-stage-fangxian",
+        "yaohuo-stage-white-silk-default",
+        "yaohuo-hibiscus-petals-038-default",
+        "hao-tiangu-default",
+        "yaohuo-customers-default",
+        "yaohuo-stage-string-instrument-default"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-day",
+        "fang-stage-fangxian",
+        "yaohuo-stage-white-silk-default",
+        "yaohuo-hibiscus-petals-038-default",
+        "hao-tiangu-default",
+        "yaohuo-customers-default"
+      ],
+      "sourceSceneIds": [
+        "38-03"
+      ],
+      "summary": "白绫从舞台高处垂下，来客仰望台上。 方娴唱完原稿给出的两组唱词，器乐尾声仍在延续；郝天枸失神。",
+      "combat": false,
+      "scene": "38-03 @曜火酒楼客堂 日 内 | 镜头01–03",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 27
+      },
+      "prompt": "←承上：白绫从舞台高处垂下，来客仰望台上。\n场景：38-03 @曜火酒楼客堂 日 内 | 镜头01–03\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：29秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–3秒）\n景别／机位／运动：高处白绫向下跟落台，切郝天枸仰望的侧面。\n画面与动作：@方闲_方娴演出衣袂舒展从@曜火酒楼舞台白绫缓缓落下，@朱槿花瓣飞舞；台下@郝天枸仰脸。\n对白／音效：无台词\n音效：衣袂、场内声\n\n镜头 02（3–27秒）\n景别／机位／运动：台上中近景，绫与飘落花瓣虚在两侧。\n画面与动作：@方闲_方娴演出完整唱出原稿两组词；这是已给出的全部唱词，但演出并未到一曲唱罢，唱词后转无新增歌词的器乐尾声。\n对白／音效：@方闲_方娴演出【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜唱｜中等音量｜唱，持续唱腔｜对白（1/1）｜普通话】：「滴不尽相思血泪抛红豆，开不完春柳春花满画楼……睡不稳纱窗风雨黄昏后，忘不了新愁与旧愁……」\n音效：现场歌唱，弦声；实际编曲试唱后核定时长\n\n镜头 03（27–29秒）\n景别／机位／运动：郝天枸面部近景，花瓣落面后不拂。\n画面与动作：@郝天枸仰脸，一片@朱槿花瓣落在脸上，挑剔神情消失，失神感叹。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜失神｜中等音量｜对白（1/1）｜普通话】：「我的天呐……」\n音效：弦乐尾声尾音与堂内声\n\n→衔接：@方闲_方娴演出唱完原稿给出的两组唱词，器乐尾声仍在延续；@郝天枸失神。"
+    },
+    {
+      "title": "夜明珠打赏",
+      "opening": "@方闲_方娴演出在台上，郝天枸仍望着表演。",
+      "ending": "小二接过夜明珠，离曜火喝彩，客人继续加赏。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8.8,
+          "camera": "离曜火面向客桌中景，台上方娴在背景。",
+          "action": "离曜火向客人介绍榜单，方娴在台上继续拨弦。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「诸位客官，我们曜火酒楼特意为方姑娘开设榜单，排名靠前的，有机会获得……」\n音效：连续器乐尾声，弦声与客堂声",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "li-yaohuo-default",
+            "hao-tiangu-default",
+            "yaohuo-customers-default",
+            "fang-stage-fangxian",
+            "yaohuo-stage-string-instrument-default"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "弦声与客堂声",
+            "连续器乐尾声，未新增歌词"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火扬手喝彩",
+              "offset": 1799,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "visual",
+              "label": "客人",
+              "quote": "客人跟着一轮轮加赏",
+              "offset": 1807,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "visual",
+              "label": "方娴即方闲",
+              "quote": "方闲_白袍造型以“方娴姑娘”的身份从绫上缓缓落下",
+              "offset": 1553,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-stage-string-instrument-default",
+              "usage": "visual",
+              "label": "弦乐器",
+              "quote": "方娴仍低头拨弦",
+              "offset": 1839,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：诸位客官，我们曜火酒楼特意为方姑娘开设榜单，排名靠前的，有机会获得……",
+              "offset": 1701,
+              "sceneId": "38-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.7,
+          "camera": "郝天枸从席间起身中景。",
+          "action": "郝天枸猛地起身表示要捐。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜猛地起身｜中等音量｜对白（1/1）｜普通话】：「别说了！我捐！」\n音效：连续器乐尾声，椅脚",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "hao-tiangu-default",
+            "li-yaohuo-default",
+            "yaohuo-customers-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "椅脚",
+            "连续器乐尾声，未新增歌词"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火扬手喝彩",
+              "offset": 1799,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "visual",
+              "label": "客人",
+              "quote": "客人跟着一轮轮加赏",
+              "offset": 1807,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸（猛地起身）：别说了！我捐！",
+              "offset": 1742,
+              "sceneId": "38-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "近景跟双手举珠和交给小二，再抬至离曜火与客席。",
+          "action": "郝天枸双手颤着将夜明珠举到胸前，小二连忙接过；离曜火扬手，客人跟着加赏。",
+          "dialogue": "无台词\n音效：连续器乐尾声，珠、客堂喝彩",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "hao-tiangu-default",
+            "yaohuo-waiter-default",
+            "hao-luminous-pearl-default",
+            "li-yaohuo-default",
+            "yaohuo-customers-default"
+          ],
+          "speakerAssetIds": [
+            "yaohuo-customers-default"
+          ],
+          "soundNotes": [
+            "珠、客堂喝彩",
+            "连续器乐尾声，未新增歌词"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-waiter-default",
+              "usage": "visual",
+              "label": "小二",
+              "quote": "小二连忙接过",
+              "offset": 1792,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-luminous-pearl-default",
+              "usage": "visual",
+              "label": "夜明珠",
+              "quote": "他双手颤着捧出夜明珠",
+              "offset": 1762,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火扬手喝彩",
+              "offset": 1799,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "visual",
+              "label": "客人",
+              "quote": "客人跟着一轮轮加赏",
+              "offset": 1807,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "speaker",
+              "label": "众客无逐字加赏及喧哗",
+              "quote": "客人跟着一轮轮加赏",
+              "offset": 1807,
+              "sceneId": "38-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.5,
+          "camera": "离曜火和刚交珠的郝天枸同框。",
+          "action": "离曜火扬手称赞少侠。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好！少侠真英雄！」\n音效：连续器乐尾声，客堂喝彩",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "li-yaohuo-default",
+            "hao-tiangu-default",
+            "yaohuo-waiter-default",
+            "yaohuo-customers-default",
+            "hao-luminous-pearl-default"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default",
+            "yaohuo-customers-default"
+          ],
+          "soundNotes": [
+            "客堂喝彩",
+            "连续器乐尾声，未新增歌词"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火扬手喝彩",
+              "offset": 1799,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-waiter-default",
+              "usage": "visual",
+              "label": "小二",
+              "quote": "小二连忙接过",
+              "offset": 1792,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "visual",
+              "label": "客人",
+              "quote": "客人跟着一轮轮加赏",
+              "offset": 1807,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-luminous-pearl-default",
+              "usage": "visual",
+              "label": "夜明珠",
+              "quote": "他双手颤着捧出夜明珠",
+              "offset": 1762,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火：好！少侠真英雄！",
+              "offset": 1819,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "speaker",
+              "label": "众客无逐字加赏及喧哗",
+              "quote": "客人跟着一轮轮加赏",
+              "offset": 1807,
+              "sceneId": "38-03"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part12",
+      "assetIds": [
+        "yaohuo-restaurant-day",
+        "li-yaohuo-default",
+        "hao-tiangu-default",
+        "yaohuo-customers-default",
+        "fang-stage-fangxian",
+        "yaohuo-stage-string-instrument-default",
+        "yaohuo-waiter-default",
+        "hao-luminous-pearl-default"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-day",
+        "li-yaohuo-default",
+        "hao-tiangu-default",
+        "yaohuo-customers-default",
+        "fang-stage-fangxian",
+        "yaohuo-stage-string-instrument-default"
+      ],
+      "sourceSceneIds": [
+        "38-03"
+      ],
+      "summary": "方娴在台上，郝天枸仍望着表演。 小二接过夜明珠，离曜火喝彩，客人继续加赏。",
+      "combat": false,
+      "scene": "38-03 @曜火酒楼客堂 日 内 | 镜头01–04",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：@方闲_方娴演出在台上，@郝天枸仍望着表演。\n场景：38-03 @曜火酒楼客堂 日 内 | 镜头01–04\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：18秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–8.8秒）\n景别／机位／运动：离曜火面向客桌中景，台上方娴在背景。\n画面与动作：@离曜火向客人介绍榜单，@方闲_方娴演出在台上继续拨弦。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「诸位客官，我们曜火酒楼特意为方姑娘开设榜单，排名靠前的，有机会获得……」\n音效：连续器乐尾声，弦声与客堂声\n音效：连续器乐尾声，未新增歌词\n\n镜头 02（8.8–10.5秒）\n景别／机位／运动：郝天枸从席间起身中景。\n画面与动作：@郝天枸猛地起身表示要捐。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜猛地起身｜中等音量｜对白（1/1）｜普通话】：「别说了！我捐！」\n音效：连续器乐尾声，椅脚\n音效：连续器乐尾声，未新增歌词\n\n镜头 03（10.5–15.5秒）\n景别／机位／运动：近景跟双手举珠和交给小二，再抬至离曜火与客席。\n画面与动作：@郝天枸双手颤着将夜明珠举到胸前，小二连忙接过；@离曜火扬手，客人跟着加赏。\n对白／音效：无台词\n音效：连续器乐尾声，珠、客堂喝彩\n音效：连续器乐尾声，未新增歌词\n\n镜头 04（15.5–18秒）\n景别／机位／运动：离曜火和刚交珠的郝天枸同框。\n画面与动作：@离曜火扬手称赞少侠。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好！少侠真英雄！」\n音效：连续器乐尾声，客堂喝彩\n音效：连续器乐尾声，未新增歌词\n\n→衔接：小二接过夜明珠，@离曜火喝彩，客人继续加赏。"
+    },
+    {
+      "title": "榜上有名",
+      "opening": "连续演出的器乐尾声结束，一曲唱罢；@方闲_方娴演出仍低头拨弦，客席继续打赏。",
+      "ending": "丫鬟领郝天枸往楼上走。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 10,
+          "camera": "从台上拨弦切榜单与郝天枸，移至竞价人和小二记名。",
+          "action": "器乐尾声止后，一曲唱罢；方娴仍低头拨弦不接喧哗。雇来的人和客人多轮出价、加赏，小二逐次记账；郝天枸的头随榜单升降反复转动，等名字最终停住才呼气。",
+          "dialogue": "无台词\n音效：弦声未断、竞价人声，无新增可辨台词",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "fang-stage-fangxian",
+            "yaohuo-stage-string-instrument-default",
+            "hao-tiangu-default",
+            "yaohuo-ranking-list-default",
+            "yaohuo-customers-default",
+            "yaohuo-hired-bidders-default",
+            "yaohuo-waiter-default"
+          ],
+          "speakerAssetIds": [
+            "yaohuo-customers-default",
+            "yaohuo-hired-bidders-default"
+          ],
+          "soundNotes": [
+            "弦声未断、竞价人声，无新增可辨台词"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "visual",
+              "label": "方娴即方闲",
+              "quote": "方闲_白袍造型以“方娴姑娘”的身份从绫上缓缓落下",
+              "offset": 1553,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-stage-string-instrument-default",
+              "usage": "visual",
+              "label": "弦乐器",
+              "quote": "方娴仍低头拨弦",
+              "offset": 1839,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-ranking-list-default",
+              "usage": "visual",
+              "label": "榜单",
+              "quote": "郝天枸盯着榜单",
+              "offset": 1855,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "visual",
+              "label": "客人",
+              "quote": "客人跟着一轮轮加赏",
+              "offset": 1807,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-hired-bidders-default",
+              "usage": "visual",
+              "label": "雇来竞价者",
+              "quote": "离曜火雇来的人也在人群中出价",
+              "offset": 1895,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-waiter-default",
+              "usage": "visual",
+              "label": "小二",
+              "quote": "小二连忙接过",
+              "offset": 1792,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-customers-default",
+              "usage": "speaker",
+              "label": "众客无逐字加赏及喧哗",
+              "quote": "客人跟着一轮轮加赏",
+              "offset": 1807,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-hired-bidders-default",
+              "usage": "speaker",
+              "label": "雇来者无逐字出价",
+              "quote": "离曜火雇来的人也在人群中出价",
+              "offset": 1895,
+              "sceneId": "38-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.1,
+          "camera": "离曜火近中景切榜单。",
+          "action": "离曜火念出郝天枸名字。",
+          "dialogue": "离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜念名｜中等音量｜对白（1/1）｜普通话】：「郝天枸。」\n音效：客堂声",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "li-yaohuo-default",
+            "hao-tiangu-default",
+            "yaohuo-ranking-list-default"
+          ],
+          "speakerAssetIds": [
+            "li-yaohuo-default"
+          ],
+          "soundNotes": [
+            "客堂声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火扬手喝彩",
+              "offset": 1799,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-ranking-list-default",
+              "usage": "visual",
+              "label": "榜单",
+              "quote": "郝天枸盯着榜单",
+              "offset": 1855,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "speaker",
+              "label": "离曜火",
+              "quote": "离曜火（念名）：郝天枸。",
+              "offset": 1950,
+              "sceneId": "38-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "郝天枸近景，榜单在视线方向。",
+          "action": "郝天枸眼圈红了，激动说中了。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜眼圈一红｜中等音量｜对白（1/1）｜普通话】：「噫！好！我中了！我中了！」\n音效：客堂声",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "hao-tiangu-default",
+            "li-yaohuo-default",
+            "yaohuo-ranking-list-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "客堂声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "li-yaohuo-default",
+              "usage": "visual",
+              "label": "离曜火",
+              "quote": "离曜火扬手喝彩",
+              "offset": 1799,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-ranking-list-default",
+              "usage": "visual",
+              "label": "榜单",
+              "quote": "郝天枸盯着榜单",
+              "offset": 1855,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸（眼圈一红）：噫！好！我中了！我中了！",
+              "offset": 1964,
+              "sceneId": "38-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6.4,
+          "camera": "先见椅脚险绊，再跟理衣与随丫鬟走向楼梯。",
+          "action": "丫鬟示意跟上，郝天枸起身险被椅脚绊住，忙理衣裳，郑重往楼上走。",
+          "dialogue": "无台词\n音效：椅脚、脚步",
+          "sceneId": "38-03",
+          "visualAssetIds": [
+            "yaohuo-restaurant-day",
+            "hao-tiangu-default",
+            "yaohuo-maid-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "椅脚、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-restaurant-day",
+              "usage": "visual",
+              "label": "曜火酒楼客堂",
+              "quote": "场景：曜火酒楼客堂，日，内",
+              "offset": 1488,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸仰着脸",
+              "offset": 1642,
+              "sceneId": "38-03"
+            },
+            {
+              "assetId": "yaohuo-maid-default",
+              "usage": "visual",
+              "label": "丫鬟",
+              "quote": "丫鬟示意他跟上",
+              "offset": 1989,
+              "sceneId": "38-03"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part13",
+      "assetIds": [
+        "yaohuo-restaurant-day",
+        "fang-stage-fangxian",
+        "yaohuo-stage-string-instrument-default",
+        "hao-tiangu-default",
+        "yaohuo-ranking-list-default",
+        "yaohuo-customers-default",
+        "yaohuo-hired-bidders-default",
+        "yaohuo-waiter-default",
+        "li-yaohuo-default",
+        "yaohuo-maid-default"
+      ],
+      "openingAssetIds": [
+        "yaohuo-restaurant-day",
+        "fang-stage-fangxian",
+        "yaohuo-stage-string-instrument-default",
+        "hao-tiangu-default",
+        "yaohuo-ranking-list-default",
+        "yaohuo-customers-default",
+        "yaohuo-hired-bidders-default",
+        "yaohuo-waiter-default"
+      ],
+      "sourceSceneIds": [
+        "38-03"
+      ],
+      "summary": "连续演出的器乐尾声结束，一曲唱罢；方娴仍低头拨弦，客席继续打赏。 丫鬟领郝天枸往楼上走。",
+      "combat": false,
+      "scene": "38-03 @曜火酒楼客堂 日 内 | 镜头01–04",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 32
+      },
+      "prompt": "←承上：连续演出的器乐尾声结束，一曲唱罢；@方闲_方娴演出仍低头拨弦，客席继续打赏。\n场景：38-03 @曜火酒楼客堂 日 内 | 镜头01–04\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：20秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–10秒）\n景别／机位／运动：从台上拨弦切榜单与郝天枸，移至竞价人和小二记名。\n画面与动作：器乐尾声止后，一曲唱罢；@方闲_方娴演出仍低头拨弦不接喧哗。雇来的人和客人多轮出价、加赏，小二逐次记账；@郝天枸的头随榜单升降反复转动，等名字最终停住才呼气。\n对白／音效：无台词\n音效：弦声未断、竞价人声，无新增可辨台词\n\n镜头 02（10–11.1秒）\n景别／机位／运动：离曜火近中景切榜单。\n画面与动作：@离曜火念出@郝天枸名字。\n对白／音效：@离曜火【青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。｜念名｜中等音量｜对白（1/1）｜普通话】：「郝天枸。」\n音效：客堂声\n\n镜头 03（11.1–13.6秒）\n景别／机位／运动：郝天枸近景，榜单在视线方向。\n画面与动作：@郝天枸眼圈红了，激动说中了。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜眼圈一红｜中等音量｜对白（1/1）｜普通话】：「噫！好！我中了！我中了！」\n音效：客堂声\n\n镜头 04（13.6–20秒）\n景别／机位／运动：先见椅脚险绊，再跟理衣与随丫鬟走向楼梯。\n画面与动作：丫鬟示意跟上，@郝天枸起身险被椅脚绊住，忙理衣裳，郑重往楼上走。\n对白／音效：无台词\n音效：椅脚、脚步\n\n→衔接：丫鬟领@郝天枸往楼上走。"
+    },
+    {
+      "title": "屏风两侧",
+      "opening": "二楼雅间内两人隔屏风就坐，郝在外侧双手交叉，方闲在里侧。",
+      "ending": "郝放松后完整表白与承诺，屏风后尚未回应。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "屏风边缘入画，屏风侧向宽中景，以遮挡清楚交代两人互不可见。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；屏风隔开两人，郝天枸双手交叉坐外侧，紧张放轻呼吸；方闲在里侧坐定不催促。",
+          "dialogue": "无台词\n音效：安静呼吸",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "hao-tiangu-default",
+            "fang-stage-fangxian",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "安静呼吸"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸双手交叉，坐在外侧",
+              "offset": 2085,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "visual",
+              "label": "方娴即方闲",
+              "quote": "方闲_白袍造型在里侧坐定",
+              "offset": 2110,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.9,
+          "camera": "屏风边缘入画，屏风外侧郝天枸的近景，方闲不入画。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；郝天枸紧张结巴地问候。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜结巴｜中等音量｜对白（1/1）｜普通话】：「晚，晚上好啊……」\n音效：轻呼吸",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "hao-tiangu-default",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "轻呼吸"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸双手交叉，坐在外侧",
+              "offset": 2085,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸（结巴）：晚，晚上好啊……",
+              "offset": 2130,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "屏风边缘入画，屏风里侧方闲近景，郝天枸不入画。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；方娴轻声回应。",
+          "dialogue": "方娴【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯。」\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "fang-stage-fangxian",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-stage-fangxian"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "visual",
+              "label": "方娴即方闲",
+              "quote": "方闲_白袍造型在里侧坐定",
+              "offset": 2110,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "speaker",
+              "label": "方娴",
+              "quote": "方娴：嗯。",
+              "offset": 2148,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.1,
+          "camera": "屏风边缘入画，屏风外侧郝天枸近景。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；郝天枸问吃了吗。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「吃了吗？」\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "hao-tiangu-default",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸双手交叉，坐在外侧",
+              "offset": 2085,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸：吃了吗？",
+              "offset": 2155,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "屏风边缘入画，屏风里侧方闲近景。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；方娴回应。",
+          "dialogue": "方娴【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯。」\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "fang-stage-fangxian",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-stage-fangxian"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "visual",
+              "label": "方娴即方闲",
+              "quote": "方闲_白袍造型在里侧坐定",
+              "offset": 2110,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "speaker",
+              "label": "方娴",
+              "quote": "方娴：嗯。",
+              "offset": 2165,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.4,
+          "camera": "屏风边缘入画，屏风外侧郝天枸近景。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；郝天枸叮嘱多喝热水。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「多喝热水。」\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "hao-tiangu-default",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸双手交叉，坐在外侧",
+              "offset": 2085,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸：多喝热水。",
+              "offset": 2172,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1,
+          "camera": "屏风边缘入画，屏风里侧方闲近景。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；方娴应一声。",
+          "dialogue": "方娴【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦。」\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "fang-stage-fangxian",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-stage-fangxian"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "visual",
+              "label": "方娴即方闲",
+              "quote": "方闲_白袍造型在里侧坐定",
+              "offset": 2110,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "speaker",
+              "label": "方娴",
+              "quote": "方娴：哦。",
+              "offset": 2183,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 1,
+          "camera": "屏风边缘入画，郝天枸近中景，双手与肩膀清楚。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；郝天枸肩膀慢慢放松，身子向前倾。",
+          "dialogue": "无台词\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "hao-tiangu-default",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸双手交叉，坐在外侧",
+              "offset": 2085,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 11.1,
+          "camera": "屏风边缘入画，郝天枸侧面近中景，屏风位于视线方向。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；郝天枸逐渐说多，完整表白与承诺。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「方姑娘，我感觉我的世界只有你一个人了。只要你喜欢，我做什么都可以。我会一直支持你的！」\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "hao-tiangu-default",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸双手交叉，坐在外侧",
+              "offset": 2085,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸：方姑娘，我感觉我的世界只有你一个人了。只要你喜欢，我做什么都可以。我会一直支持你的！",
+              "offset": 2223,
+              "sceneId": "38-04"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "id": "part14",
+      "assetIds": [
+        "yaohuo-upstairs-room-day",
+        "hao-tiangu-default",
+        "fang-stage-fangxian",
+        "yaohuo-room-screen-default"
+      ],
+      "openingAssetIds": [
+        "yaohuo-upstairs-room-day",
+        "hao-tiangu-default",
+        "fang-stage-fangxian",
+        "yaohuo-room-screen-default"
+      ],
+      "sourceSceneIds": [
+        "38-04"
+      ],
+      "summary": "二楼雅间内两人隔屏风就坐，郝在外侧双手交叉，方闲在里侧。 郝放松后完整表白与承诺，屏风后尚未回应。",
+      "combat": false,
+      "scene": "38-04 @曜火酒楼二楼雅间 日 内 | 镜头01–09",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 39
+      },
+      "prompt": "←承上：二楼雅间内两人隔屏风就坐，郝在外侧双手交叉，@方闲_方娴演出在里侧。\n场景：38-04 @曜火酒楼二楼雅间 日 内 | 镜头01–09\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：21秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：屏风边缘入画，屏风侧向宽中景，以遮挡清楚交代两人互不可见。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；屏风隔开两人，@郝天枸双手交叉坐外侧，紧张放轻呼吸；@方闲_方娴演出在里侧坐定不催促。\n对白／音效：无台词\n音效：安静呼吸\n\n镜头 02（1.5–3.4秒）\n景别／机位／运动：屏风边缘入画，屏风外侧郝天枸的近景，方闲不入画。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@郝天枸紧张结巴地问候。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜结巴｜中等音量｜对白（1/1）｜普通话】：「晚，晚上好啊……」\n音效：轻呼吸\n\n镜头 03（3.4–4.4秒）\n景别／机位／运动：屏风边缘入画，屏风里侧方闲近景，郝天枸不入画。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@方闲_方娴演出轻声回应。\n对白／音效：@方闲_方娴演出【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯。」\n音效：室内静声\n\n镜头 04（4.4–5.5秒）\n景别／机位／运动：屏风边缘入画，屏风外侧郝天枸近景。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@郝天枸问吃了吗。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「吃了吗？」\n音效：室内静声\n\n镜头 05（5.5–6.5秒）\n景别／机位／运动：屏风边缘入画，屏风里侧方闲近景。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@方闲_方娴演出回应。\n对白／音效：@方闲_方娴演出【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯。」\n音效：室内静声\n\n镜头 06（6.5–7.9秒）\n景别／机位／运动：屏风边缘入画，屏风外侧郝天枸近景。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@郝天枸叮嘱多喝热水。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「多喝热水。」\n音效：室内静声\n\n镜头 07（7.9–8.9秒）\n景别／机位／运动：屏风边缘入画，屏风里侧方闲近景。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@方闲_方娴演出应一声。\n对白／音效：@方闲_方娴演出【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦。」\n音效：室内静声\n\n镜头 08（8.9–9.9秒）\n景别／机位／运动：屏风边缘入画，郝天枸近中景，双手与肩膀清楚。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@郝天枸肩膀慢慢放松，身子向前倾。\n对白／音效：无台词\n音效：室内静声\n\n镜头 09（9.9–21秒）\n景别／机位／运动：屏风边缘入画，郝天枸侧面近中景，屏风位于视线方向。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@郝天枸逐渐说多，完整表白与承诺。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「方姑娘，我感觉我的世界只有你一个人了。只要你喜欢，我做什么都可以。我会一直支持你的！」\n音效：室内静声\n\n→衔接：郝放松后完整表白与承诺，屏风后尚未回应。"
+    },
+    {
+      "title": "沉默后的慌张",
+      "opening": "郝天枸已说完表白与承诺，在屏风外等待，里侧尚未回应。",
+      "ending": "屏风内仍沉默，郝缩在椅中恳求保持距离。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "屏风边缘入画，郝天枸近景停留，再下移至双手。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；郝天枸等了等，喜色慢慢转为慌张，双手在膝上攥紧。",
+          "dialogue": "无台词\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "hao-tiangu-default",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸双手交叉，坐在外侧",
+              "offset": 2085,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 16.4,
+          "camera": "屏风边缘入画，郝天枸近中景，始终朝屏风内。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；郝天枸完整追问，越说越慌。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么了？出什么问题了么？方姑娘，你是不是心情不好，怎么一直不说话？方姑娘，你要注意身体，生病了我会很心疼的！方姑娘，我是不是做错什么了？」\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "hao-tiangu-default",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸双手交叉，坐在外侧",
+              "offset": 2085,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸：怎么了？出什么问题了么？方姑娘，你是不是心情不好，怎么一直不说话？方姑娘，你要注意身体，生病了我会很心疼的！方姑娘，我是不是做错什么了？",
+              "offset": 2311,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "屏风边缘入画，屏风内侧方闲近景，留白。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；屏风后方闲沉默坐着，不回答。",
+          "dialogue": "无台词\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "fang-stage-fangxian",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "fang-stage-fangxian",
+              "usage": "visual",
+              "label": "方娴即方闲",
+              "quote": "方闲_白袍造型在里侧坐定",
+              "offset": 2110,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6.1,
+          "camera": "屏风边缘入画，屏风外郝天枸近景，最后留在焦急面部。",
+          "action": "曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；郝天枸几乎缩进椅中，恳求对方别不理他。",
+          "dialogue": "郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我以后会和你保持距离的，求求你不要不理我……」\n音效：室内静声",
+          "sceneId": "38-04",
+          "visualAssetIds": [
+            "yaohuo-upstairs-room-day",
+            "hao-tiangu-default",
+            "yaohuo-room-screen-default"
+          ],
+          "speakerAssetIds": [
+            "hao-tiangu-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yaohuo-upstairs-room-day",
+              "usage": "visual",
+              "label": "二楼雅间",
+              "quote": "场景：曜火酒楼二楼雅间，日，内",
+              "offset": 2035,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "visual",
+              "label": "郝天枸",
+              "quote": "郝天枸双手交叉，坐在外侧",
+              "offset": 2085,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "yaohuo-room-screen-default",
+              "usage": "visual",
+              "label": "曜火酒楼雅间屏风",
+              "quote": "屏风将两人隔开",
+              "offset": 2077,
+              "sceneId": "38-04"
+            },
+            {
+              "assetId": "hao-tiangu-default",
+              "usage": "speaker",
+              "label": "郝天枸",
+              "quote": "郝天枸：我以后会和你保持距离的，求求你不要不理我……",
+              "offset": 2425,
+              "sceneId": "38-04"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "id": "part15",
+      "assetIds": [
+        "yaohuo-upstairs-room-day",
+        "hao-tiangu-default",
+        "yaohuo-room-screen-default",
+        "fang-stage-fangxian"
+      ],
+      "openingAssetIds": [
+        "yaohuo-upstairs-room-day",
+        "hao-tiangu-default",
+        "yaohuo-room-screen-default"
+      ],
+      "sourceSceneIds": [
+        "38-04"
+      ],
+      "summary": "郝天枸已说完表白与承诺，在屏风外等待，里侧尚未回应。 屏风内仍沉默，郝缩在椅中恳求保持距离。",
+      "combat": false,
+      "scene": "38-04 @曜火酒楼二楼雅间 日 内 | 镜头01–04",
+      "characters": "逐镜可见与发声主体按绑定与构图。",
+      "independentGeneration": "保留原话、唱腔和分镜内的时序，按首帧与镜头交接。",
+      "dialogueThrough": {
+        "line": 41
+      },
+      "prompt": "←承上：@郝天枸已说完表白与承诺，在屏风外等待，里侧尚未回应。\n场景：38-04 @曜火酒楼二楼雅间 日 内 | 镜头01–04\n人物：逐镜可见与发声主体按绑定与构图。\n总时长：29秒\n独立生成：保留原话、唱腔和分镜内的时序，按首帧与镜头交接。\n\n镜头 01（0–5秒）\n景别／机位／运动：屏风边缘入画，郝天枸近景停留，再下移至双手。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@郝天枸等了等，喜色慢慢转为慌张，双手在膝上攥紧。\n对白／音效：无台词\n音效：室内静声\n\n镜头 02（5–21.4秒）\n景别／机位／运动：屏风边缘入画，郝天枸近中景，始终朝屏风内。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@郝天枸完整追问，越说越慌。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么了？出什么问题了么？方姑娘，你是不是心情不好，怎么一直不说话？方姑娘，你要注意身体，生病了我会很心疼的！方姑娘，我是不是做错什么了？」\n音效：室内静声\n\n镜头 03（21.4–22.9秒）\n景别／机位／运动：屏风边缘入画，屏风内侧方闲近景，留白。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；屏风后@方闲_方娴演出沉默坐着，不回答。\n对白／音效：无台词\n音效：室内静声\n\n镜头 04（22.9–29秒）\n景别／机位／运动：屏风边缘入画，屏风外郝天枸近景，最后留在焦急面部。\n画面与动作：@曜火酒楼雅间屏风位于画面一侧、遮挡两人视线；@郝天枸几乎缩进椅中，恳求对方别不理他。\n对白／音效：@郝天枸【青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我以后会和你保持距离的，求求你不要不理我……」\n音效：室内静声\n\n→衔接：屏风内仍沉默，郝缩在椅中恳求保持距离。"
+    }
+  ]
+}

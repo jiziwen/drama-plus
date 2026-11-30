@@ -1,0 +1,749 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "zhong-bushen",
+      "name": "钟不慎",
+      "kind": "character"
+    },
+    {
+      "id": "wine-cup",
+      "name": "酒杯",
+      "kind": "prop"
+    },
+    {
+      "id": "wugu-elder",
+      "name": "无骨老人",
+      "kind": "character"
+    },
+    {
+      "id": "lu-xuezhen",
+      "name": "陆学真",
+      "kind": "character"
+    },
+    {
+      "id": "ming-zhengqing",
+      "name": "明正卿",
+      "kind": "character"
+    },
+    {
+      "id": "mu-wanjun-048",
+      "name": "暮晚君",
+      "kind": "character"
+    },
+    {
+      "id": "meirenyao-soft-sword-053",
+      "name": "美人腰软剑",
+      "kind": "prop"
+    },
+    {
+      "id": "snowmount-swordhall-yard-055",
+      "name": "雪山听雪楼堂前",
+      "kind": "scene"
+    },
+    {
+      "id": "snowmount-descent-path-055",
+      "name": "雪山下山路",
+      "kind": "scene"
+    },
+    {
+      "id": "nanjiang-restaurant-hall-055",
+      "name": "南疆酒楼客堂",
+      "kind": "scene"
+    },
+    {
+      "id": "eastern-field-snow-055",
+      "name": "东土乡间田埂",
+      "kind": "scene"
+    },
+    {
+      "id": "liuqingcheng-055",
+      "name": "柳倾城",
+      "kind": "character"
+    },
+    {
+      "id": "tingxuelou-outer-elder-055",
+      "name": "听雪楼外门长老",
+      "kind": "character"
+    },
+    {
+      "id": "nanjiang-children-055",
+      "name": "南疆窗外打枣孩童",
+      "kind": "character"
+    },
+    {
+      "id": "nanjiang-children-adult-055",
+      "name": "窗外招呼孩童的成人",
+      "kind": "character"
+    },
+    {
+      "id": "snowmount-broom-055",
+      "name": "听雪楼扫帚",
+      "kind": "prop"
+    },
+    {
+      "id": "snowmount-haoran-stone-055",
+      "name": "听雪楼浩然石",
+      "kind": "prop"
+    },
+    {
+      "id": "nanjiang-restaurant-wine-pot-055",
+      "name": "南疆酒楼酒壶",
+      "kind": "prop"
+    },
+    {
+      "id": "nanjiang-restaurant-meals-055",
+      "name": "南疆酒楼酒菜",
+      "kind": "prop"
+    },
+    {
+      "id": "wugu-tobacco-pipe-055",
+      "name": "无骨老人旱烟袋",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-memory-unnamed-girl",
+      "name": "明正卿记忆中未具名姑娘",
+      "kind": "character"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "zhong-default",
+      "subjectId": "zhong-bushen",
+      "name": "钟不慎",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，束发，古风长袍，神情活络、议事姿态从容。",
+      "voiceDescription": {
+        "text": "成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。"
+      }
+    },
+    {
+      "id": "wine-cup-default",
+      "subjectId": "wine-cup",
+      "name": "酒杯",
+      "versionLabel": "酒杯",
+      "imagePrompt": "酒杯，纯白无缝背景，居中单视图，一只古风酒杯完整呈现，杯口与杯身清晰，材质及颜色可编辑，画面只出现酒杯。",
+      "aliases": [
+        "酒杯"
+      ]
+    },
+    {
+      "id": "lu-xuezhen-default",
+      "subjectId": "lu-xuezhen",
+      "name": "陆学真",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，古风衣袍，仪态稳重，服色与年龄细节可编辑。",
+      "aliases": [
+        "陆学真"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。"
+      }
+    },
+    {
+      "id": "ming-zhengqing-white-031",
+      "subjectId": "ming-zhengqing",
+      "name": "明正卿_白衣",
+      "versionLabel": "白衣",
+      "imagePrompt": "古风修仙三维动画，明正卿本人，白衣少年，面貌连续，衣饰细节可编辑。",
+      "aliases": [
+        "明正卿"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "mu-wanjun-048-default",
+      "subjectId": "mu-wanjun-048",
+      "name": "暮晚君_黑纱遮面",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，东土暮晚君，成年女性，同一主体以黑纱遮面，衣饰发式原文未明可编辑；黑纱遮挡真容，面容延续揭纱版本，世人认作男子属于剧情旧认知。",
+      "aliases": [
+        "暮晚君",
+        "暮晚君_黑纱遮面"
+      ],
+      "voiceDescription": {
+        "text": "成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。"
+      }
+    },
+    {
+      "id": "mu-wanjun-unveiled-049",
+      "subjectId": "mu-wanjun-048",
+      "name": "暮晚君_揭黑纱",
+      "versionLabel": "揭纱真容",
+      "imagePrompt": "架空古风修仙三维动画，同一暮晚君，黑纱揭起，镜中为美艳女子面容；衣饰发式未明可编辑。",
+      "aliases": [
+        "暮晚君"
+      ],
+      "voiceDescription": {
+        "text": "成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。"
+      }
+    },
+    {
+      "id": "xia-red-jacket-049",
+      "subjectId": "xia-ye",
+      "name": "夏叶_绛红袄裙",
+      "versionLabel": "绛红袄裙",
+      "imagePrompt": "架空古风修仙三维动画，同一夏叶，少女苍白面容，绛红袄裙衬得多了光彩；发式沿本人造型，细节可编辑。",
+      "aliases": [
+        "夏叶_绛红袄裙"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "meirenyao-soft-sword-053-default",
+      "subjectId": "meirenyao-soft-sword-053",
+      "name": "美人腰软剑",
+      "versionLabel": "常态",
+      "imagePrompt": "美人腰软剑，纯白无缝背景，居中单视图，一柄薄软剑身、光泽温润的完整软剑，依次由青槐交卖家、方闲换得，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "美人腰软剑"
+      ]
+    },
+    {
+      "id": "snowmount-swordhall-yard-055-day",
+      "subjectId": "snowmount-swordhall-yard-055",
+      "name": "雪山听雪楼堂前",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 雪山听雪楼堂前与浩然石所在院落，连接下山路，日间风雪。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "雪山听雪楼堂前"
+      ]
+    },
+    {
+      "id": "snowmount-descent-path-055-day",
+      "subjectId": "snowmount-descent-path-055",
+      "name": "雪山下山路",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 雪山下山风雪山路，与堂前院落连通。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "雪山下山路"
+      ]
+    },
+    {
+      "id": "nanjiang-restaurant-hall-055-day",
+      "subjectId": "nanjiang-restaurant-hall-055",
+      "name": "南疆酒楼客堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 南疆酒楼客堂，桌上酒菜，窗外可见孩子打枣，门通长街。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "南疆酒楼客堂"
+      ]
+    },
+    {
+      "id": "eastern-field-snow-055-day",
+      "subjectId": "eastern-field-snow-055",
+      "name": "东土乡间田埂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 东土田埂乡野，初雪由稀转密，通往韶光谷方向。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "东土乡间田埂"
+      ]
+    },
+    {
+      "id": "liuqingcheng-055-default",
+      "subjectId": "liuqingcheng-055",
+      "name": "柳倾城",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，成年女性修士，古风衣饰，年龄衣色面容未明可编辑；未明细节可编辑。",
+      "aliases": [
+        "柳倾城"
+      ],
+      "voiceDescription": {
+        "text": "成年女声，中音温和，清楚亲切，中等音量，中速，普通话；音色口音待试音"
+      }
+    },
+    {
+      "id": "tingxuelou-outer-elder-055-default",
+      "subjectId": "tingxuelou-outer-elder-055",
+      "name": "听雪楼外门长老",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，浩然石边的外门长老，年龄性别衣饰未明；不与其他长老强并；未明细节可编辑。",
+      "aliases": [
+        "听雪楼外门长老",
+        "外门长老"
+      ]
+    },
+    {
+      "id": "nanjiang-children-055-default",
+      "subjectId": "nanjiang-children-055",
+      "name": "南疆窗外打枣孩童",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，酒楼窗外结伴打枣的孩子，人数和衣饰未明可编辑；未明细节可编辑。",
+      "aliases": [
+        "南疆窗外打枣孩童"
+      ],
+      "voiceDescription": {
+        "text": "孩童笑声，无逐字台词，年龄人数和音色可编辑。"
+      }
+    },
+    {
+      "id": "nanjiang-children-adult-055-default",
+      "subjectId": "nanjiang-children-adult-055",
+      "name": "窗外招呼孩童的成人",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，酒楼窗外招孩子回家的成人，声源可在画外，性别年龄未明；未明细节可编辑。",
+      "aliases": [
+        "窗外招呼孩童的成人"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，呼唤孩子回家吃饭，无逐字台词，性别口音未明可编辑"
+      }
+    },
+    {
+      "id": "wugu-elder-padded-coat-055",
+      "subjectId": "wugu-elder",
+      "name": "无骨老人_厚棉袄",
+      "versionLabel": "厚棉袄",
+      "imagePrompt": "架空古风修仙三维动画，无骨老人本人，男性老人，厚棉袄与冬日积雪，面容发须沿既有本人特征，服色未明。",
+      "aliases": [
+        "无骨老人"
+      ],
+      "voiceDescription": {
+        "text": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "snowmount-broom-055-default",
+      "subjectId": "snowmount-broom-055",
+      "name": "听雪楼扫帚",
+      "versionLabel": "常态",
+      "imagePrompt": "听雪楼扫帚，纯白无缝背景，居中单视图，一把扫帚，材质形制未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "听雪楼扫帚"
+      ]
+    },
+    {
+      "id": "snowmount-haoran-stone-055-default",
+      "subjectId": "snowmount-haoran-stone-055",
+      "name": "听雪楼浩然石",
+      "versionLabel": "常态",
+      "imagePrompt": "听雪楼浩然石，纯白无缝背景，居中单视图，一块浩然石，不凭空写字样，大小按镜头，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "听雪楼浩然石"
+      ]
+    },
+    {
+      "id": "nanjiang-restaurant-wine-pot-055-default",
+      "subjectId": "nanjiang-restaurant-wine-pot-055",
+      "name": "南疆酒楼酒壶",
+      "versionLabel": "常态",
+      "imagePrompt": "南疆酒楼酒壶，纯白无缝背景，居中单视图，一把装酒的酒壶，颜色材质未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "南疆酒楼酒壶"
+      ]
+    },
+    {
+      "id": "nanjiang-restaurant-meals-055-default",
+      "subjectId": "nanjiang-restaurant-meals-055",
+      "name": "南疆酒楼酒菜",
+      "versionLabel": "常态",
+      "imagePrompt": "南疆酒楼酒菜，纯白无缝背景，居中单视图，桌上酒菜，种类数量未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "南疆酒楼酒菜"
+      ]
+    },
+    {
+      "id": "wugu-tobacco-pipe-055-default",
+      "subjectId": "wugu-tobacco-pipe-055",
+      "name": "无骨老人旱烟袋",
+      "versionLabel": "常态",
+      "imagePrompt": "无骨老人旱烟袋，纯白无缝背景，居中单视图，一支完整旱烟袋，颜色材质未明，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "无骨老人旱烟袋"
+      ]
+    },
+    {
+      "id": "ming-memory-unnamed-girl-default",
+      "subjectId": "ming-memory-unnamed-girl",
+      "name": "明正卿记忆中未具名姑娘",
+      "versionLabel": "记忆短闪",
+      "imagePrompt": "古风修仙三维动画，一位身份未定的姑娘在明正卿记忆中面容短闪，轮廓可见但身份不可辨；不指认任何现有角色，发饰和面容细节待制作。",
+      "aliases": [
+        "明正卿记忆中未具名姑娘"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e055",
+      "number": 55,
+      "title": "第五十五集",
+      "script": "第55集　这次我自己愿意回家\r\n\r\n55-1\r\n场景：雪山听雪楼、下山路，日，外\r\n人物：明正卿、陆学真、外门长老\r\n\r\n△明正卿抱住陆学真袖子不放。扫帚被他丢在堂前，国师头上的雪球残雪才拂掉，脸色仍不大好。\r\n明正卿：你找我师傅有事是吧？！他和柳前辈去南疆了，你带我一块走吧！\r\n陆学真（用力推开他）：行，我答应你。我带你去南疆，前提是你得老实点。\r\n△明正卿立即擦掉挤出的两滴泪，拍好衣裳站正。下山前，他仗着国师在旁，悄悄朝浩然石边长老做个鬼脸。\r\n明正卿（在路上凑近）：哎，陆国师，当年你和柳前辈到底是怎么回事啊？她跟你说什么了？\r\n陆学真（笑着摸他头）：小明啊，你也差不多到年龄了，有没有心仪的女子啊？没有的话……我把品茗阁的大师姐江淮介绍给你认识认识？\r\n明正卿：江淮……江淮还是算了吧。\r\n陆学真：哦？那你的意思是……有喜欢的人了？\r\n△某个姑娘的面容一闪而过。明正卿挠头，想了很久，终究摇头。\r\n明正卿：还没有。\r\n陆学真（语重心长）：小明啊，这我就有话要讲了，在你这个年纪……\r\n明正卿（斜眼）：停！国师大人你很懂女人？你不是还没成家么？\r\n△陆学真被噎住，原本抬起的手也慢慢放下。一老一少继续走在风雪里，这次总算安静了一阵。\r\n\r\n55-2\r\n场景：南疆酒楼，日，内\r\n人物：方闲_白袍造型、夏叶、钟不慎、柳倾城\r\n\r\n△美人腰在方闲_白袍造型身侧盘旋。窗外孩子们结伴打枣，成人喊他们回家吃饭。夏叶坐对面舔舔嘴唇，等着桌上酒菜。\r\n△钟不慎与柳倾城进门。方闲_白袍造型收起软剑，站起来遥遥施礼，没有惊慌，也没有躲。\r\n方闲_白袍造型：师傅，柳前辈。\r\n夏叶（急忙擦嘴，回身）：师傅？\r\n钟不慎（拉椅坐下）：大半年没见，怎么变客气了？这就是夏叶姑娘吧？\r\n△方闲_白袍造型瞥过柳倾城，在女孩身边小声提醒。\r\n方闲_白袍造型：叫师傅。\r\n夏叶（声若蚊蝇）：师傅……\r\n△钟不慎没立刻答应，反而质疑地看方闲_白袍造型。\r\n方闲_白袍造型：别看我，我代师收徒。她比明正卿强。\r\n△钟不慎揉眉心。方才准备的家庭与喜好等问题，到了草木化形的女孩面前，全不知从何问起。\r\n△柳倾城看了半晌，适时伸手牵住夏叶。\r\n柳倾城：来，跟师娘走。\r\n△夏叶不知所措，先看方闲_白袍造型。方闲_白袍造型点头，抬手安慰地示意她过去。\r\n方闲_白袍造型：去吧，我和师傅聊一会。\r\n△柳倾城带她离开。夏叶走到门边还回头望一眼，方闲_白袍造型仍坐在桌旁，神情温和。她这才放心跟上。\r\n\r\n55-3\r\n场景：南疆酒楼，日，内\r\n人物：方闲_白袍造型、钟不慎\r\n\r\n△钟不慎放下掌门架子，夺过酒盅喝干。方闲_白袍造型看着他，手指慢慢离开酒壶。\r\n钟不慎：仙缘要来了。就是她吧？\r\n方闲_白袍造型（垂眼）：是她。那又怎样？\r\n钟不慎：你怎么想的？我是你师傅不假，可你修为比我高，看的也更清楚。问问而已，怎么决定看你自己。\r\n△他再倒一杯，推到徒弟面前。\r\n钟不慎：诺，请你的。\r\n方闲_白袍造型（白他一眼）：我都付过钱了。我不信你身上还能翻出一文铜钱。还能怎么想。好好生活呗。\r\n钟不慎：好好生活。这话可真有意思。\r\n方闲_白袍造型：先回去当好掌门，烦了就休息，想看哪里的风景我就去看，喜欢吃什么东西我就去吃，即使犯懒躺了一天什么也没干也要吹口气说今天真是辛苦我自己了。\r\n△钟不慎抬头，方闲_白袍造型却没等他说话，继续把压在心里的打算一口气讲完。\r\n方闲_白袍造型：正好你也想隐退了吧？宗门债务马上就要还清了，趁我还没反悔，赶紧去和柳前辈谈谈，别让她干等这么多年。\r\n△钟不慎张口，方闲_白袍造型抬手封住，自己先笑起来。\r\n方闲_白袍造型：我知道你想说什么，但是我不想听。你不去我就绑着你去，反正你也打不过我，到时候把你这老头形象改改，郎才女貌看着般配。\r\n方闲_白袍造型：还有明正卿，想玩什么就让他玩，折腾够了便送他去玄月山庄养兔子，雪山上不需要帮忙，也没什么好玩的，他待不住。\r\n△话说完，方闲_白袍造型仰头喝尽酒，靠回椅背，仿佛终于把当初赌气离家的那口气放下。\r\n钟不慎（正襟危坐）：你不登仙？\r\n方闲_白袍造型（闭眼）：不去。登仙有什么好的，寿命？修为？我都不缺。\r\n钟不慎（迟疑）：其实掌门我还能多做几年……你还年轻，不用那么累。\r\n方闲_白袍造型：随你。\r\n△他靠在椅上，没有催师傅让位。窗外枣树枝轻轻晃着，孩子的笑声仍能传进来。\r\n\r\n55-4\r\n场景：东土乡间田埂，初雪，日，外\r\n人物：暮晚君、无骨老人\r\n\r\n△雪落在暮晚君黑纱上。田埂边，无骨老人穿着厚棉袄抽旱烟，肩头堆雪，咳得直不起腰。\r\n暮晚君：我认得你。你叫无骨老人，对吧？\r\n△老人熄烟站起，抖掉积雪与暮气，先退半步。\r\n无骨老人：寻仇的？那你想要什么？宝物？功法？还是丹药？\r\n暮晚君：这些我都不要，我今天是出来散心的。我有几个问题要问你。你为什么怕死？\r\n无骨老人：我想活下去。\r\n暮晚君：那你为什么一定要活下去呢？\r\n△无骨老人摸出烟袋，重新点上，吐出一口烟。他没有为低头求生感到羞惭。\r\n无骨老人：是，我很老了，行将就木，气血枯竭，胆子也越来越小，可我的心毕竟仍在跳动。这就足够了，因为我接受自己的本性，自私，怕事，平庸，一切高尚的品质皆与我无关，那么像我这种恶劣的人，还有什么值得我付出生命呢？\r\n暮晚君：意义呢？东躲西藏，惹人讥笑。\r\n无骨老人：意义？活着本身就是意义！那些笑我的，等他们死到临头就知道后悔了，谁笑谁啊？\r\n暮晚君：仙缘降临，登仙可得长生，你愿意去么？\r\n无骨老人（敲烟袋）：仙缘？绝顶间的争夺，关我何事。敢争这玩意，怕是要掉脑袋。\r\n△暮晚君看着他，终于不再问。雪越下越密，她转身踩过积雪，向韶光谷走。\r\n暮晚君：我明白了，你走吧。\r\n△老人留在田边。暮晚君的脚步渐渐轻了，黑纱遮着的脸没有再朝北域转过去。\r\n暮晚君（OS）：不争会遗憾，可死了连迷茫的机会都没有。人间还有那么多没去过的地方，去看看，去记录，别白走这一趟。\r\n△东土落雪，南疆仍有人等着这场雪带来的最后一次相见。\r\n\r\n【第55集完】",
+      "scriptDigest": "cbe91336d3a0befbfde63bb9b01e782572a247c959b9f870a71238f4515833e2",
+      "allowedAssetIds": [
+        "snowmount-swordhall-yard-055-day",
+        "snowmount-descent-path-055-day",
+        "ming-zhengqing-white-031",
+        "lu-xuezhen-default",
+        "tingxuelou-outer-elder-055-default",
+        "snowmount-broom-055-default",
+        "snowmount-haoran-stone-055-default",
+        "nanjiang-restaurant-hall-055-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default",
+        "meirenyao-soft-sword-053-default",
+        "nanjiang-restaurant-meals-055-default",
+        "nanjiang-children-055-default",
+        "nanjiang-children-adult-055-default",
+        "wine-cup-default",
+        "nanjiang-restaurant-wine-pot-055-default",
+        "eastern-field-snow-055-day",
+        "mu-wanjun-048-default",
+        "mu-wanjun-unveiled-049",
+        "wugu-elder-padded-coat-055",
+        "wugu-tobacco-pipe-055-default",
+        "ming-memory-unnamed-girl-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "snowmount-swordhall-yard-055-day",
+          "usage": "visual",
+          "label": "雪山堂前",
+          "quote": "扫帚被他丢在堂前",
+          "offset": 75,
+          "sceneId": "55-01"
+        },
+        {
+          "assetId": "snowmount-descent-path-055-day",
+          "usage": "visual",
+          "label": "下山风雪",
+          "quote": "继续走在风雪里",
+          "offset": 503,
+          "sceneId": "55-01"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿抱住陆学真袖子不放",
+          "offset": 62,
+          "sceneId": "55-01"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：你找我师傅有事是吧",
+          "offset": 106,
+          "sceneId": "55-01"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "国师头上的雪球残雪才拂掉",
+          "offset": 84,
+          "sceneId": "55-01"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "speaker",
+          "label": "陆学真",
+          "quote": "陆学真（用力推开他）：行",
+          "offset": 141,
+          "sceneId": "55-01"
+        },
+        {
+          "assetId": "tingxuelou-outer-elder-055-default",
+          "usage": "visual",
+          "label": "外门长老",
+          "quote": "朝浩然石边长老做个鬼脸",
+          "offset": 213,
+          "sceneId": "55-01"
+        },
+        {
+          "assetId": "snowmount-broom-055-default",
+          "usage": "visual",
+          "label": "扫帚",
+          "quote": "扫帚被他丢在堂前",
+          "offset": 75,
+          "sceneId": "55-01"
+        },
+        {
+          "assetId": "snowmount-haoran-stone-055-default",
+          "usage": "visual",
+          "label": "浩然石",
+          "quote": "朝浩然石边长老做个鬼脸",
+          "offset": 213,
+          "sceneId": "55-01"
+        },
+        {
+          "assetId": "nanjiang-restaurant-hall-055-day",
+          "usage": "visual",
+          "label": "南疆酒楼",
+          "quote": "场景：南疆酒楼，日，内",
+          "offset": 531,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "美人腰在方闲_白袍造型身侧盘旋",
+          "offset": 570,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：师傅，柳前辈。",
+          "offset": 668,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "visual",
+          "label": "夏叶延续衣装推定",
+          "quote": "夏叶坐对面舔舔嘴唇",
+          "offset": 606,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶（急忙擦嘴，回身）：师傅？",
+          "offset": 685,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "zhong-default",
+          "usage": "visual",
+          "label": "钟不慎",
+          "quote": "钟不慎与柳倾城进门",
+          "offset": 626,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "zhong-default",
+          "usage": "speaker",
+          "label": "钟不慎",
+          "quote": "钟不慎（拉椅坐下）：大半年没见",
+          "offset": 702,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "liuqingcheng-055-default",
+          "usage": "visual",
+          "label": "柳倾城",
+          "quote": "钟不慎与柳倾城进门",
+          "offset": 626,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "liuqingcheng-055-default",
+          "usage": "speaker",
+          "label": "柳倾城",
+          "quote": "柳倾城：来，跟师娘走。",
+          "offset": 908,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "meirenyao-soft-sword-053-default",
+          "usage": "visual",
+          "label": "美人腰",
+          "quote": "美人腰在方闲_白袍造型身侧盘旋",
+          "offset": 570,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "nanjiang-restaurant-meals-055-default",
+          "usage": "visual",
+          "label": "酒菜",
+          "quote": "等着桌上酒菜",
+          "offset": 616,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "nanjiang-children-055-default",
+          "usage": "visual",
+          "label": "窗外孩子",
+          "quote": "窗外孩子们结伴打枣",
+          "offset": 586,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "nanjiang-children-adult-055-default",
+          "usage": "speaker",
+          "label": "画外成人无逐字呼唤",
+          "quote": "成人喊他们回家吃饭",
+          "offset": 596,
+          "sceneId": "55-02"
+        },
+        {
+          "assetId": "nanjiang-restaurant-hall-055-day",
+          "usage": "visual",
+          "label": "南疆酒楼",
+          "quote": "场景：南疆酒楼，日，内",
+          "offset": 1041,
+          "sceneId": "55-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型看着他",
+          "offset": 1090,
+          "sceneId": "55-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（垂眼）：是她。那又怎样？",
+          "offset": 1129,
+          "sceneId": "55-03"
+        },
+        {
+          "assetId": "zhong-default",
+          "usage": "visual",
+          "label": "钟不慎",
+          "quote": "钟不慎放下掌门架子",
+          "offset": 1073,
+          "sceneId": "55-03"
+        },
+        {
+          "assetId": "zhong-default",
+          "usage": "speaker",
+          "label": "钟不慎",
+          "quote": "钟不慎：仙缘要来了。就是她吧？",
+          "offset": 1112,
+          "sceneId": "55-03"
+        },
+        {
+          "assetId": "wine-cup-default",
+          "usage": "visual",
+          "label": "酒盅",
+          "quote": "夺过酒盅喝干",
+          "offset": 1083,
+          "sceneId": "55-03"
+        },
+        {
+          "assetId": "nanjiang-restaurant-wine-pot-055-default",
+          "usage": "visual",
+          "label": "酒壶",
+          "quote": "手指慢慢离开酒壶",
+          "offset": 1101,
+          "sceneId": "55-03"
+        },
+        {
+          "assetId": "nanjiang-children-055-default",
+          "usage": "speaker",
+          "label": "画外孩童笑声",
+          "quote": "孩子的笑声仍能传进来",
+          "offset": 1799,
+          "sceneId": "55-03"
+        },
+        {
+          "assetId": "eastern-field-snow-055-day",
+          "usage": "visual",
+          "label": "东土初雪田埂",
+          "quote": "场景：东土乡间田埂，初雪，日，外",
+          "offset": 1820,
+          "sceneId": "55-04"
+        },
+        {
+          "assetId": "mu-wanjun-048-default",
+          "usage": "visual",
+          "label": "暮晚君黑纱",
+          "quote": "雪落在暮晚君黑纱上",
+          "offset": 1854,
+          "sceneId": "55-04"
+        },
+        {
+          "assetId": "mu-wanjun-unveiled-049",
+          "usage": "speaker",
+          "label": "暮晚君声音",
+          "quote": "暮晚君：我认得你",
+          "offset": 1895,
+          "sceneId": "55-04"
+        },
+        {
+          "assetId": "wugu-elder-padded-coat-055",
+          "usage": "visual",
+          "label": "无骨厚棉袄",
+          "quote": "无骨老人穿着厚棉袄抽旱烟",
+          "offset": 1868,
+          "sceneId": "55-04"
+        },
+        {
+          "assetId": "wugu-elder-padded-coat-055",
+          "usage": "speaker",
+          "label": "无骨老人",
+          "quote": "无骨老人：寻仇的？",
+          "offset": 1939,
+          "sceneId": "55-04"
+        },
+        {
+          "assetId": "wugu-elder-padded-coat-055",
+          "usage": "speaker",
+          "label": "无骨咳嗽",
+          "quote": "咳得直不起腰",
+          "offset": 1886,
+          "sceneId": "55-04"
+        },
+        {
+          "assetId": "wugu-tobacco-pipe-055-default",
+          "usage": "visual",
+          "label": "旱烟袋",
+          "quote": "无骨老人摸出烟袋",
+          "offset": 2041,
+          "sceneId": "55-04"
+        },
+        {
+          "assetId": "mu-wanjun-048-default",
+          "usage": "speaker",
+          "label": "暮晚君",
+          "quote": "暮晚君：我认得你。你叫无骨老人，对吧？",
+          "offset": 1895,
+          "sceneId": "55-04"
+        },
+        {
+          "assetId": "ming-memory-unnamed-girl-default",
+          "usage": "visual",
+          "label": "未具名姑娘面容短闪",
+          "quote": "某个姑娘的面容一闪而过",
+          "offset": 375,
+          "sceneId": "55-01"
+        }
+      ]
+    }
+  ]
+}

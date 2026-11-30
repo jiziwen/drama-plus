@@ -1,0 +1,56 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 56,
+  "assets": 896,
+  "storyboards": 5,
+  "warnings": [
+    {
+      "code": "ASSET_UNBOUND",
+      "cardId": "part7",
+      "message": "捕快押走两妖尚未绑定 @兰若书生",
+      "episodeId": "e023"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_SPEECH",
+      "message": "原文场次 23-01中「行人」缺少该角色对应的发声。原句「行人（VO）：那卖油翁又来了！快点！晚了就卖完了！」。",
+      "episodeId": "e023"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_SPEECH",
+      "message": "原文场次 23-01中「路人」缺少该角色对应的发声。原句「路人（VO）：杀，杀人了！」。",
+      "episodeId": "e023"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 23-04中「兰若县刘捕头」缺少该角色对应的画面。原句「△ 书生点头点得急，双脚却还抵着椅腿，身体一个劲往椅中缩。刘捕头将他推过门槛，立即把门关上。方闲_白袍造型拍拍他的肩，示意前面带路。」。",
+      "episodeId": "e023"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "街市油摊的镜头01的对白／音效栏中「那卖油翁又来了！快点！晚了就卖完了！」的原文说话人是行人。",
+      "episodeId": "e023"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "街市油摊的镜头03的对白／音效栏中「是个卖油老翁，隔三差五就会来一趟，他家卖的油，好吃不说，还比旁人便宜一半！大家都争着买。」的原文说话人是行人。",
+      "episodeId": "e023"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "算命先生暂缓的镜头01的对白／音效栏中「今天先算了。」的原文说话人是算命先生。",
+      "episodeId": "e023"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "算命先生暂缓的镜头02的对白／音效栏中「白天在府衙没机会动手，晚上有洞虚妖怪保护。多一事不如少一事，大不了再让那书生多活几日。胆大心细，这才叫能成大事的人，像无骨老人那种魔门之耻，只配在阴暗的角落里度过一段相对失败的人生。」的原文说话人是算命先生。",
+      "episodeId": "e023"
+    },
+    {
+      "code": "ASSET_AMBIGUOUS",
+      "cardId": "part5",
+      "message": "暗中控纸人 本段提示词的「夏叶」有多个匹配，请用 @ 选定具体素材（夏叶_扎发造型、夏叶_探亲易容）",
+      "episodeId": "e024"
+    }
+  ]
+}

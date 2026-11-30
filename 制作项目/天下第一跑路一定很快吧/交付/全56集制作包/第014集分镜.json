@@ -1,0 +1,5164 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e014",
+  "scriptDigest": "3a89bedfcdf4ff67b1d6c7b42ae4044720663becaa6f284999362b85a720991e",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "chopsticks-default",
+      "digest": "1c451a7c2bcd10ab8a822b20bb641bccb40385026b762748e348b6e4666ffe2a"
+    },
+    {
+      "assetId": "courtyard-cold-noodles-default",
+      "digest": "064882a018312418f8983e6e76987b778861feb7dbdd0d2c2050d71a345f9879"
+    },
+    {
+      "assetId": "courtyard-dinner-bowl-default",
+      "digest": "d667b54cc8c1bfeab905b86378824daaa602b9cd04cbb95fbf8e0dccec5f1e7f"
+    },
+    {
+      "assetId": "courtyard-food-plates-014-default",
+      "digest": "9798901b5c69d121e81679da9e330fc0abeb088cc81ad3ea48b224145c48c742"
+    },
+    {
+      "assetId": "courtyard-pork-hock-default",
+      "digest": "7cda0c14391b46035887600aafee159db3b44b0dde467c693becb4001c2518f7"
+    },
+    {
+      "assetId": "courtyard-shredded-chicken-default",
+      "digest": "389138047e3ecb39a2dc085a2cf8d7d70135832423fa3bb8ee39278c331ef49d"
+    },
+    {
+      "assetId": "fang-courtyard-night",
+      "digest": "7251ed726a08160f2e145e1e1b4348de0c48c3964d13328aa9192aa2e69c0865"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "jiang-huai-default",
+      "digest": "f9465282f0464cc8fdf303ac641543427424986882a4111754fe853d4b7f2743"
+    },
+    {
+      "assetId": "liu-xiangling-default",
+      "digest": "c9455eb898736d8ce732010cca764072ece14785e973a1f22befb95d5733531b"
+    },
+    {
+      "assetId": "pei-bronze-mirror-default",
+      "digest": "f1569fe8e0f8634877a747ed1fe91908f8117750c1d317745041eceb289ba4e7"
+    },
+    {
+      "assetId": "pei-brow-comb-broken",
+      "digest": "ae5a5448c878449eae0d72331cf515203e7e77c3909562a530bfc5aa050799e5"
+    },
+    {
+      "assetId": "pei-brow-comb-default",
+      "digest": "2c4526096f640fac11a57bf0a8ebb6321526b34235f737c56bf8b2815174c1da"
+    },
+    {
+      "assetId": "pei-changzai-red-dress",
+      "digest": "789d025b604156ea24d602e2503da628d504835ed8f118a8d71f9e1fea9ca93e"
+    },
+    {
+      "assetId": "pei-gu-box-default",
+      "digest": "e12b91264f6a00b9a896f67948578d2a372e15c739fad705f43194277661ee3e"
+    },
+    {
+      "assetId": "pei-hairpin-default",
+      "digest": "67dcc94e07d53b7646ba660c7b0af18f73bce0c38e8eabfc3c90fa9f73fbed37"
+    },
+    {
+      "assetId": "pei-life-slips-broken",
+      "digest": "3993ee2ea8006617ba18689eaccb9f1f444e36f5ae823fda0853743fc763cc61"
+    },
+    {
+      "assetId": "pei-life-slips-intact",
+      "digest": "1d23845b9c4d508e69f2521d31267c3c5a38b37368d1e71e08331b9b50e00a18"
+    },
+    {
+      "assetId": "pei-silver-needle-default",
+      "digest": "e564c21ed9011fc5110fae7084f1872134c320af62bcbc1b931b4b775782556c"
+    },
+    {
+      "assetId": "prison-lock-and-chain-default",
+      "digest": "d9adb399128d3200938f18a6dba54046cb7697bb1fd91f81fecfb7d126cd6d13"
+    },
+    {
+      "assetId": "qing-huai-default",
+      "digest": "ac5d7c3471a2f5c991c00f898a2216719e114556cad4fe3a756110ca6367c97f"
+    },
+    {
+      "assetId": "qingping-candle-default",
+      "digest": "97c49c219c76505ec2d86bc2b06fcdae3f18bb4d4fb27fd54ece97014085db4a"
+    },
+    {
+      "assetId": "qingping-study-night",
+      "digest": "a0fa071b57b9d699fbe4d4395bb57c8cbf0f0a5e0edf7a6a9217d29409170641"
+    },
+    {
+      "assetId": "taiyin-manual-default",
+      "digest": "76df10884378e4d8bba791246d2ecef98eefe29354d10b7b9ab69384b33aa1a5"
+    },
+    {
+      "assetId": "tea-cup-default",
+      "digest": "cbc0acc14f47418cb34e4d1ffd8bff712379eb0e8f4880335d1c854cae80dd74"
+    },
+    {
+      "assetId": "weicheng-jailer-default",
+      "digest": "ee04fd934280ef4453b974d81347d4e29cacf7201ebc2a5c7e70acad4a1bfc4f"
+    },
+    {
+      "assetId": "weicheng-outside-path-night",
+      "digest": "8d648f9c43d13d7f235c7514b0b8f7d712ad4259a84ad59f8bc5338b98b5e664"
+    },
+    {
+      "assetId": "weicheng-prison-night",
+      "digest": "ae3a26d8edde5120042b50de43ca6ee020dfde5e14f20f04b070a8c09e88a111"
+    },
+    {
+      "assetId": "wugu-elder-default",
+      "digest": "0620b69ec12912121f08d1fe2e6f0b257e81f807b54f49b171379e2b462b0d3f"
+    },
+    {
+      "assetId": "wuwang-hall-day",
+      "digest": "e3afca82cdad77043e9d56c64a29066e8d6dcb68f2fe25c808550dab125caf35"
+    },
+    {
+      "assetId": "wuwang-secret-room-day",
+      "digest": "41ca471e6a805722a9978036d35f66df0cb02e3eca6e8ac1f4087539d0bf92dc"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    }
+  ],
+  "production": {
+    "coreRhythm": "逐句保留原话，自然语速，前后因果动作留出可辨时间。",
+    "visualSpecs": "架空古风修仙三维动画；书斋寅时、密室白日、夏至夜牢道与小院。",
+    "shotRhythm": "内外空间与角色视线明确，按道具及关键反应安排机位。",
+    "dialogueRules": "裴读封底和秘术、牢火想法为OS不动嘴；夏叶四川话；青槐的身份境界说法仅是她的判断。",
+    "interfaceRules": "逐镜绑定实际入画与本人发声资产并标原文引用、UTF-16偏移。",
+    "costumeRules": "裴为妩媚红裙且原稿用“他”和“父亲”，外形与称谓均沿原稿。",
+    "sceneAndCamera": "密室与议事厅、牢内与城外、院内与墙外、屋檐位置依场次区分。",
+    "soundAndEditing": "狱卒锁链、银针与黑炎、阵纹崩解、命简碎裂、咀嚼饮茶、跃落和贴墙黑烟声音按动作出现。",
+    "continuityReview": "裴先读封底与秘术，再从老人得知青槐被抓；银针黑炎后救人、城外碎命简与牢火；青槐以禁制威胁并提出条件；院外点住后裴隐身上檐，落地与青槐逃、黑烟剥离同时发生。",
+    "characters": [
+      {
+        "name": "柳湘灵",
+        "appearance": "架空古风修仙三维动画，成年女性，莲红色齐腰襦裙掩到鞋面，神态端雅，面容与发型可编辑。",
+        "voice": "青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。"
+      },
+      {
+        "name": "江淮",
+        "appearance": "架空古风修仙三维动画，成年女性修士，古风修行服，气质平和，发型、服色和年龄细节可编辑。",
+        "voice": "青年成年女声，中音温暖，舒缓清晰、平和自然，中等音量，中速，中文普通话；声线与口音为试音建议。"
+      },
+      {
+        "name": "裴长在",
+        "appearance": "架空古风修仙三维动画，成年人物，面容妩媚，一身红裙、发间有簪，细节可编辑；原稿以“他”和“父亲”称呼，外貌及性别认知按原文呈现。",
+        "voice": "成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。"
+      },
+      {
+        "name": "无骨老人",
+        "appearance": "架空古风修仙三维动画，年长男性，古风衣袍，身形和衣色可编辑，面部显苍老。",
+        "voice": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "渭城铁牢狱卒",
+        "appearance": "架空古风修仙三维动画，成年男性狱卒，朴素古风牢役服，年龄细节和服色可编辑。",
+        "voice": "成年男性声音，中音，吐字自然，中等音量，中速，中文普通话；音色及口音可供试音调整。"
+      },
+      {
+        "name": "青槐",
+        "appearance": "架空古风修仙三维动画，成年女性，青色古风衣裙，神态警觉，发型、年龄细节和衣饰可编辑。",
+        "voice": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      },
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "伏肩安慰",
+      "duration": 16,
+      "summary": "寅时书斋，柳湘灵伏在江淮肩上，江淮抱住她。 柳擦眼角，江淮仍托着她的肩。",
+      "assetIds": [
+        "qingping-study-night",
+        "liu-xiangling-default",
+        "jiang-huai-default"
+      ],
+      "sourceSceneIds": [
+        "14-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "平手与蜡烛",
+      "duration": 27,
+      "summary": "柳湘灵仍靠着江淮，江淮托她肩。 江淮点亮蜡烛，拉柳坐下。",
+      "assetIds": [
+        "qingping-study-night",
+        "jiang-huai-default",
+        "liu-xiangling-default",
+        "qingping-candle-default"
+      ],
+      "sourceSceneIds": [
+        "14-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "铜镜与封底",
+      "duration": 18,
+      "summary": "白日密室中，裴长在坐铜镜前，宝典和蛊虫盒在案旁。 裴长在读过封底，目光仍落在宝典。",
+      "assetIds": [
+        "wuwang-secret-room-day",
+        "pei-changzai-red-dress",
+        "taiyin-manual-default",
+        "pei-gu-box-default",
+        "pei-bronze-mirror-default",
+        "pei-brow-comb-default"
+      ],
+      "sourceSceneIds": [
+        "14-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "秘术与出关",
+      "duration": 23,
+      "summary": "裴坐在密室案前，宝典封底朝上。 裴合好宝典插簪离开密室，议事厅里无骨老人等候。",
+      "assetIds": [
+        "wuwang-secret-room-day",
+        "pei-changzai-red-dress",
+        "taiyin-manual-default",
+        "pei-bronze-mirror-default",
+        "pei-brow-comb-default",
+        "pei-brow-comb-broken",
+        "pei-hairpin-default",
+        "wuwang-hall-day",
+        "wugu-elder-default"
+      ],
+      "sourceSceneIds": [
+        "14-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "得知被捕",
+      "duration": 30,
+      "summary": "议事厅内裴已坐下，无骨老人躬身在旁。 裴确认被抓的弟子还活着，仍站在老人面前。",
+      "assetIds": [
+        "wuwang-hall-day",
+        "pei-changzai-red-dress",
+        "wugu-elder-default"
+      ],
+      "sourceSceneIds": [
+        "14-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "女儿与命令",
+      "duration": 18,
+      "summary": "裴站在无骨老人面前。 裴盯住老人，老人垂头噤声。",
+      "assetIds": [
+        "wuwang-hall-day",
+        "pei-changzai-red-dress",
+        "wugu-elder-default"
+      ],
+      "sourceSceneIds": [
+        "14-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "铁牢开锁",
+      "duration": 16,
+      "summary": "夏至夜铁牢门边，狱卒双手发抖取锁。 裴银针掠过，狱卒在黑炎中身形消散；裴沿牢道走向牢房。",
+      "assetIds": [
+        "weicheng-prison-night",
+        "weicheng-jailer-default",
+        "prison-lock-and-chain-default",
+        "pei-changzai-red-dress",
+        "pei-silver-needle-default"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "破阵出牢",
+      "duration": 19,
+      "summary": "裴沿铁牢道走向青槐的牢房，银针已收回。 裴抓青槐离牢，城外捏碎命简点向铁牢，火光升起。",
+      "assetIds": [
+        "weicheng-prison-night",
+        "qing-huai-default",
+        "pei-changzai-red-dress",
+        "weicheng-outside-path-night",
+        "pei-life-slips-intact",
+        "pei-life-slips-broken"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "父女之说",
+      "duration": 16,
+      "summary": "城外夜路火光在身后，裴手中握碎命简，青槐停步回望。 青槐抽回手退半步，望着裴。",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default",
+        "pei-life-slips-broken"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "传承与选择",
+      "duration": 16,
+      "summary": "夜路上青槐退开半步与裴面对面。 裴伸出的手停在半空，青槐直视他。",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "以命相逼",
+      "duration": 27,
+      "summary": "夜路上裴伸手停在半空，青槐抬头与他对视。 裴缓缓放下手，重新挤出笑容，青槐仍直视他。",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "qing-huai-default",
+        "pei-changzai-red-dress"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "条件",
+      "duration": 30,
+      "summary": "同场切镜，裴已经缓缓放下手并挤出笑容，青槐与他面对面。 青槐说完两人的门派与境界，目光仍逼着裴；他尚未答应。",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "院外试探",
+      "duration": 22,
+      "summary": "同场切镜，城外夜路上青槐已说完要求，裴还未答应；先拍他转望渭城。 裴点住青槐后隐去身形上屋檐，青槐留在墙下望屋顶。",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default",
+        "fang-courtyard-night",
+        "pei-silver-needle-default"
+      ],
+      "sourceSceneIds": [
+        "14-03",
+        "14-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "院中饭食",
+      "duration": 19,
+      "summary": "方闲和夏叶坐在院内桌边，过水面及几碟菜摆在桌上。 方闲筷子停住抬脸望檐，夏叶惊讶询问客人。",
+      "assetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "courtyard-cold-noodles-default",
+        "courtyard-pork-hock-default",
+        "courtyard-shredded-chicken-default",
+        "chopsticks-default",
+        "courtyard-dinner-bowl-default",
+        "courtyard-food-plates-014-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "14-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "屋檐来客",
+      "duration": 6,
+      "summary": "方闲抬头看屋檐，夏叶坐在他身旁；青槐在墙外，首镜画外。 裴落入院内，青槐沿夜路逃走；黑烟同时自裴背后剥离贴墙远去。",
+      "assetIds": [
+        "fang-courtyard-night",
+        "pei-changzai-red-dress",
+        "pei-silver-needle-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "14-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "伏肩安慰",
+      "opening": "寅时书斋，柳湘灵伏在江淮肩上，江淮抱住她。",
+      "ending": "柳擦眼角，江淮仍托着她的肩。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "室内双人中近景，拥抱与窗外朦胧湖光同框。",
+          "action": "柳伏在江淮肩上眼角泛红；江淮抱着她，掌心轻拍她后背。窗外湖面薄雾。",
+          "dialogue": "无台词\n音效：衣料轻响",
+          "sceneId": "14-01",
+          "visualAssetIds": [
+            "qingping-study-night",
+            "liu-xiangling-default",
+            "jiang-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-night",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，寅时，内",
+              "offset": 14,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵伏在江淮肩上，眼角泛红",
+              "offset": 47,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "visual",
+              "label": "江淮",
+              "quote": "江淮抱着她，掌心轻拍后背",
+              "offset": 62,
+              "sceneId": "14-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 12.7,
+          "camera": "双人近中景，柳面颊及江淮轻拍手可见。",
+          "action": "江淮轻拍柳后背安慰她，柳仍伏肩听。",
+          "dialogue": "江淮【青年成年女声，中音温暖，舒缓清晰、平和自然，中等音量，中速，中文普通话；声线与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「以后日子还长，你是谁啊？品茗阁的柳湘灵！长辈们最偏爱的门生，三条腿的蛤蟆不好找，两条腿的男人遍地都是。」\n音效：夜间静声",
+          "sceneId": "14-01",
+          "visualAssetIds": [
+            "qingping-study-night",
+            "jiang-huai-default",
+            "liu-xiangling-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-huai-default"
+          ],
+          "soundNotes": [
+            "夜间静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-night",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，寅时，内",
+              "offset": 14,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "visual",
+              "label": "江淮",
+              "quote": "江淮抱着她，掌心轻拍后背",
+              "offset": 62,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵伏在江淮肩上，眼角泛红",
+              "offset": 47,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "speaker",
+              "label": "江淮",
+              "quote": "江淮：以后日子还长，你是谁啊？品茗阁的柳湘灵！长辈们最偏爱的门生，三条腿的蛤蟆不好找，两条腿的男人遍地都是。",
+              "offset": 88,
+              "sceneId": "14-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.8,
+          "camera": "侧面中近景，擦泪与托肩先后清楚。",
+          "action": "柳抬手擦眼角，江淮托住她的肩。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "14-01",
+          "visualAssetIds": [
+            "qingping-study-night",
+            "liu-xiangling-default",
+            "jiang-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-night",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，寅时，内",
+              "offset": 14,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵伏在江淮肩上，眼角泛红",
+              "offset": 47,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "visual",
+              "label": "江淮",
+              "quote": "江淮抱着她，掌心轻拍后背",
+              "offset": 62,
+              "sceneId": "14-01"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part1",
+      "assetIds": [
+        "qingping-study-night",
+        "liu-xiangling-default",
+        "jiang-huai-default"
+      ],
+      "openingAssetIds": [
+        "qingping-study-night",
+        "liu-xiangling-default",
+        "jiang-huai-default"
+      ],
+      "sourceSceneIds": [
+        "14-01"
+      ],
+      "summary": "寅时书斋，柳湘灵伏在江淮肩上，江淮抱住她。 柳擦眼角，江淮仍托着她的肩。",
+      "combat": false,
+      "scene": "14-01 @品茗阁清平书斋 夜 内",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 1
+      },
+      "prompt": "←承上：寅时书斋，@柳湘灵伏在@江淮肩上，@江淮抱住她。\n场景：14-01 @品茗阁清平书斋 夜 内\n人物：仅逐镜所列的主体可见或发声。\n总时长：16秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：室内双人中近景，拥抱与窗外朦胧湖光同框。\n画面与动作：柳伏在@江淮肩上眼角泛红；@江淮抱着她，掌心轻拍她后背。窗外湖面薄雾。\n对白／音效：无台词\n音效：衣料轻响\n\n镜头 02（1.5–14.2秒）\n景别／机位／运动：双人近中景，柳面颊及江淮轻拍手可见。\n画面与动作：@江淮轻拍柳后背安慰她，柳仍伏肩听。\n对白／音效：@江淮【青年成年女声，中音温暖，舒缓清晰、平和自然，中等音量，中速，中文普通话；声线与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「以后日子还长，你是谁啊？品茗阁的柳湘灵！长辈们最偏爱的门生，三条腿的蛤蟆不好找，两条腿的男人遍地都是。」\n音效：夜间静声\n\n镜头 03（14.2–16秒）\n景别／机位／运动：侧面中近景，擦泪与托肩先后清楚。\n画面与动作：柳抬手擦眼角，@江淮托住她的肩。\n对白／音效：无台词\n音效：衣料\n\n→衔接：柳擦眼角，@江淮仍托着她的肩。"
+    },
+    {
+      "title": "平手与蜡烛",
+      "opening": "寅时，柳湘灵仍靠着江淮，江淮托她肩。",
+      "ending": "江淮点亮蜡烛，拉柳坐下。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 16.9,
+          "camera": "双人中近景，江淮面朝柳说，柳听。",
+          "action": "江淮托着柳的肩，讲自己输给洛晓晓后的想法。",
+          "dialogue": "江淮【青年成年女声，中音温暖，舒缓清晰、平和自然，中等音量，中速，中文普通话；声线与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我当时输给洛晓晓，刚回来便想通了，大不了刻苦修炼，有机会再赢回来，五年赢不了就十年，十年赢不了就二十年，等大家都成陆地神仙，谁还怕谁了？」\n音效：室内静声",
+          "sceneId": "14-01",
+          "visualAssetIds": [
+            "qingping-study-night",
+            "jiang-huai-default",
+            "liu-xiangling-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-huai-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-night",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，寅时，内",
+              "offset": 14,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "visual",
+              "label": "江淮",
+              "quote": "江淮抱着她，掌心轻拍后背",
+              "offset": 62,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵伏在江淮肩上，眼角泛红",
+              "offset": 47,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "speaker",
+              "label": "江淮",
+              "quote": "江淮：我当时输给洛晓晓，刚回来便想通了，大不了刻苦修炼，有机会再赢回来，五年赢不了就十年，十年赢不了就二十年，等大家都成陆地神仙，谁还怕谁了？",
+              "offset": 175,
+              "sceneId": "14-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "柳近中景，从肩头跟她抬脸。",
+          "action": "柳从江淮怀中抬脸，抽了抽鼻子。",
+          "dialogue": "无台词\n音效：柳抽鼻子",
+          "sceneId": "14-01",
+          "visualAssetIds": [
+            "qingping-study-night",
+            "liu-xiangling-default",
+            "jiang-huai-default"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [
+            "柳抽鼻子"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-night",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，寅时，内",
+              "offset": 14,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵伏在江淮肩上，眼角泛红",
+              "offset": 47,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "visual",
+              "label": "江淮",
+              "quote": "江淮抱着她，掌心轻拍后背",
+              "offset": 62,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵从她怀中抬起脸，抽了抽鼻子",
+              "offset": 252,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "抽了抽鼻子",
+              "offset": 263,
+              "sceneId": "14-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.5,
+          "camera": "柳和江淮双人近中景。",
+          "action": "柳抬脸追问她与洛晓晓是否平手。",
+          "dialogue": "柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「师姐，你和洛晓晓不是平手么？」\n音效：室内静声",
+          "sceneId": "14-01",
+          "visualAssetIds": [
+            "qingping-study-night",
+            "liu-xiangling-default",
+            "jiang-huai-default"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-night",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，寅时，内",
+              "offset": 14,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵伏在江淮肩上，眼角泛红",
+              "offset": 47,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "visual",
+              "label": "江淮",
+              "quote": "江淮抱着她，掌心轻拍后背",
+              "offset": 62,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵：师姐，你和洛晓晓不是平手么？",
+              "offset": 273,
+              "sceneId": "14-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "先双人中近景捕捉停手，再随转身到桌上蜡烛和两人坐下。",
+          "action": "江淮拍背的手停住、嘴张了张，转身点亮桌上蜡烛，拉柳坐下。",
+          "dialogue": "无台词\n音效：灯芯燃起、椅脚轻响",
+          "sceneId": "14-01",
+          "visualAssetIds": [
+            "qingping-study-night",
+            "jiang-huai-default",
+            "liu-xiangling-default",
+            "qingping-candle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "灯芯燃起、椅脚轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-night",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，寅时，内",
+              "offset": 14,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "visual",
+              "label": "江淮",
+              "quote": "江淮抱着她，掌心轻拍后背",
+              "offset": 62,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵伏在江淮肩上，眼角泛红",
+              "offset": 47,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "qingping-candle-default",
+              "usage": "visual",
+              "label": "蜡烛",
+              "quote": "转身点亮桌上的蜡烛",
+              "offset": 312,
+              "sceneId": "14-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.6,
+          "camera": "桌侧双人中景，烛火在一侧。",
+          "action": "两人坐定，江淮看柳说来话长。",
+          "dialogue": "江淮【青年成年女声，中音温暖，舒缓清晰、平和自然，中等音量，中速，中文普通话；声线与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「说来话长……」\n音效：室内静声",
+          "sceneId": "14-01",
+          "visualAssetIds": [
+            "qingping-study-night",
+            "jiang-huai-default",
+            "liu-xiangling-default",
+            "qingping-candle-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-huai-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "qingping-study-night",
+              "usage": "visual",
+              "label": "清平书斋",
+              "quote": "场景：品茗阁·清平书斋，寅时，内",
+              "offset": 14,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "visual",
+              "label": "江淮",
+              "quote": "江淮抱着她，掌心轻拍后背",
+              "offset": 62,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵伏在江淮肩上，眼角泛红",
+              "offset": 47,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "qingping-candle-default",
+              "usage": "visual",
+              "label": "蜡烛",
+              "quote": "转身点亮桌上的蜡烛",
+              "offset": 312,
+              "sceneId": "14-01"
+            },
+            {
+              "assetId": "jiang-huai-default",
+              "usage": "speaker",
+              "label": "江淮",
+              "quote": "江淮：说来话长……",
+              "offset": 331,
+              "sceneId": "14-01"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part2",
+      "assetIds": [
+        "qingping-study-night",
+        "jiang-huai-default",
+        "liu-xiangling-default",
+        "qingping-candle-default"
+      ],
+      "openingAssetIds": [
+        "qingping-study-night",
+        "jiang-huai-default",
+        "liu-xiangling-default"
+      ],
+      "sourceSceneIds": [
+        "14-01"
+      ],
+      "summary": "柳湘灵仍靠着江淮，江淮托她肩。 江淮点亮蜡烛，拉柳坐下。",
+      "combat": false,
+      "scene": "14-01 @品茗阁清平书斋 夜 内",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 4
+      },
+      "prompt": "←承上：寅时，@柳湘灵仍靠着@江淮，@江淮托她肩。\n场景：14-01 @品茗阁清平书斋 夜 内\n人物：仅逐镜所列的主体可见或发声。\n总时长：27秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–16.9秒）\n景别／机位／运动：双人中近景，江淮面朝柳说，柳听。\n画面与动作：@江淮托着柳的肩，讲自己输给洛晓晓后的想法。\n对白／音效：@江淮【青年成年女声，中音温暖，舒缓清晰、平和自然，中等音量，中速，中文普通话；声线与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我当时输给洛晓晓，刚回来便想通了，大不了刻苦修炼，有机会再赢回来，五年赢不了就十年，十年赢不了就二十年，等大家都成陆地神仙，谁还怕谁了？」\n音效：室内静声\n\n镜头 02（16.9–17.9秒）\n景别／机位／运动：柳近中景，从肩头跟她抬脸。\n画面与动作：柳从@江淮怀中抬脸，抽了抽鼻子。\n对白／音效：无台词\n音效：柳抽鼻子\n\n镜头 03（17.9–21.4秒）\n景别／机位／运动：柳和江淮双人近中景。\n画面与动作：柳抬脸追问她与洛晓晓是否平手。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「师姐，你和洛晓晓不是平手么？」\n音效：室内静声\n\n镜头 04（21.4–25.4秒）\n景别／机位／运动：先双人中近景捕捉停手，再随转身到桌上蜡烛和两人坐下。\n画面与动作：@江淮拍背的手停住、嘴张了张，转身点亮桌上@清平书斋蜡烛，拉柳坐下。\n对白／音效：无台词\n音效：灯芯燃起、椅脚轻响\n\n镜头 05（25.4–27秒）\n景别／机位／运动：桌侧双人中景，烛火在一侧。\n画面与动作：两人坐定，@江淮看柳说来话长。\n对白／音效：@江淮【青年成年女声，中音温暖，舒缓清晰、平和自然，中等音量，中速，中文普通话；声线与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「说来话长……」\n音效：室内静声\n\n→衔接：@江淮点亮@清平书斋蜡烛，拉柳坐下。"
+    },
+    {
+      "title": "铜镜与封底",
+      "opening": "白日密室中，裴长在坐铜镜前，宝典和蛊虫盒在案旁。",
+      "ending": "裴长在读过封底，目光仍落在宝典。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "铜镜侧中景，镜中脸、书、盒与眉梳的空间关系清楚。",
+          "action": "裴一身红裙描完眉，以拇指抚脸，眉心渐紧；宝典摊在案旁，蛊虫盒压在秘术页边。",
+          "dialogue": "无台词\n音效：纸张、梳具轻响",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-secret-room-day",
+            "pei-changzai-red-dress",
+            "taiyin-manual-default",
+            "pei-gu-box-default",
+            "pei-bronze-mirror-default",
+            "pei-brow-comb-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸张、梳具轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-secret-room-day",
+              "usage": "visual",
+              "label": "无妄山密室",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "taiyin-manual-default",
+              "usage": "visual",
+              "label": "太阴宝典",
+              "quote": "案旁摊着太阴宝典",
+              "offset": 419,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-gu-box-default",
+              "usage": "visual",
+              "label": "蛊虫盒",
+              "quote": "一页秘术旁压着装蛊虫的小盒",
+              "offset": 428,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-bronze-mirror-default",
+              "usage": "visual",
+              "label": "铜镜",
+              "quote": "他将铜镜偏开",
+              "offset": 599,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-brow-comb-default",
+              "usage": "visual",
+              "label": "眉梳",
+              "quote": "眉梳在他掌中折断",
+              "offset": 619,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.9,
+          "camera": "镜前中近景，铜镜与裴的侧脸同框。",
+          "action": "裴看镜中面孔说还差一点。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「还是差了一点。」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-secret-room-day",
+            "pei-changzai-red-dress",
+            "pei-bronze-mirror-default",
+            "taiyin-manual-default",
+            "pei-gu-box-default",
+            "pei-brow-comb-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-secret-room-day",
+              "usage": "visual",
+              "label": "无妄山密室",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-bronze-mirror-default",
+              "usage": "visual",
+              "label": "铜镜",
+              "quote": "他将铜镜偏开",
+              "offset": 599,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "taiyin-manual-default",
+              "usage": "visual",
+              "label": "太阴宝典",
+              "quote": "案旁摊着太阴宝典",
+              "offset": 419,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-gu-box-default",
+              "usage": "visual",
+              "label": "蛊虫盒",
+              "quote": "一页秘术旁压着装蛊虫的小盒",
+              "offset": 428,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-brow-comb-default",
+              "usage": "visual",
+              "label": "眉梳",
+              "quote": "眉梳在他掌中折断",
+              "offset": 619,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：还是差了一点。",
+              "offset": 446,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "书页近景转至裴双眼，字迹仅为原文所称，不补新字。",
+          "action": "裴翻过宝典露出封底娟秀字迹，目光沿字移动，呼吸渐急。",
+          "dialogue": "无台词\n音效：书页、裴呼吸",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-secret-room-day",
+            "pei-changzai-red-dress",
+            "taiyin-manual-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "书页、裴呼吸"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-secret-room-day",
+              "usage": "visual",
+              "label": "无妄山密室",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "taiyin-manual-default",
+              "usage": "visual",
+              "label": "太阴宝典",
+              "quote": "案旁摊着太阴宝典",
+              "offset": 419,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "呼吸逐渐急促",
+              "offset": 493,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 12.6,
+          "camera": "裴与书页近中景，目光沿字移动。",
+          "action": "裴读封底文字为心声，嘴不动。",
+          "dialogue": "裴长在（OS）【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜OS，读｜中等音量｜对白（1/1）｜普通话】：「别怕，其实放弃男儿身，并没什么大不了，起码你会变得非常漂亮。这部功法……或许能帮你踏入陆地神仙哦？」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-secret-room-day",
+            "pei-changzai-red-dress",
+            "taiyin-manual-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-secret-room-day",
+              "usage": "visual",
+              "label": "无妄山密室",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "taiyin-manual-default",
+              "usage": "visual",
+              "label": "太阴宝典",
+              "quote": "案旁摊着太阴宝典",
+              "offset": 419,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在（OS，读）：别怕，其实放弃男儿身，并没什么大不了，起码你会变得非常漂亮。这部功法……或许能帮你踏入陆地神仙哦？",
+              "offset": 504,
+              "sceneId": "14-02"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part3",
+      "assetIds": [
+        "wuwang-secret-room-day",
+        "pei-changzai-red-dress",
+        "taiyin-manual-default",
+        "pei-gu-box-default",
+        "pei-bronze-mirror-default",
+        "pei-brow-comb-default"
+      ],
+      "openingAssetIds": [
+        "wuwang-secret-room-day",
+        "pei-changzai-red-dress",
+        "taiyin-manual-default",
+        "pei-gu-box-default",
+        "pei-bronze-mirror-default",
+        "pei-brow-comb-default"
+      ],
+      "sourceSceneIds": [
+        "14-02"
+      ],
+      "summary": "白日密室中，裴长在坐铜镜前，宝典和蛊虫盒在案旁。 裴长在读过封底，目光仍落在宝典。",
+      "combat": false,
+      "scene": "14-02 @无妄山密室 日 内",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 6
+      },
+      "prompt": "←承上：白日@无妄山密室中，@裴长在坐@裴长在铜镜前，宝典和蛊虫盒在案旁。\n场景：14-02 @无妄山密室 日 内\n人物：仅逐镜所列的主体可见或发声。\n总时长：18秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–2秒）\n景别／机位／运动：铜镜侧中景，镜中脸、书、盒与眉梳的空间关系清楚。\n画面与动作：裴一身红裙描完眉，以拇指抚脸，眉心渐紧；宝典摊在案旁，蛊虫盒压在秘术页边。\n对白／音效：无台词\n音效：纸张、梳具轻响\n\n镜头 02（2–3.9秒）\n景别／机位／运动：镜前中近景，铜镜与裴的侧脸同框。\n画面与动作：裴看镜中面孔说还差一点。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「还是差了一点。」\n音效：室内静声\n\n镜头 03（3.9–5.4秒）\n景别／机位／运动：书页近景转至裴双眼，字迹仅为原文所称，不补新字。\n画面与动作：裴翻过宝典露出封底娟秀字迹，目光沿字移动，呼吸渐急。\n对白／音效：无台词\n音效：书页、裴呼吸\n\n镜头 04（5.4–18秒）\n景别／机位／运动：裴与书页近中景，目光沿字移动。\n画面与动作：裴读封底文字为心声，嘴不动。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜OS，读｜中等音量｜对白（1/1）｜普通话】(OS) ：「别怕，其实放弃男儿身，并没什么大不了，起码你会变得非常漂亮。这部功法……或许能帮你踏入陆地神仙哦？」\n音效：室内静声\n\n→衔接：@裴长在读过封底，目光仍落在宝典。"
+    },
+    {
+      "title": "秘术与出关",
+      "opening": "裴坐在密室案前，宝典封底朝上。",
+      "ending": "裴合好宝典插簪离开密室，议事厅里无骨老人等候。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.5,
+          "camera": "桌侧中景，先跟手指与书页，再见镜子偏开。",
+          "action": "裴捏书页指节泛白，再缓缓抚平折痕，偏开铜镜并翻向秘术。",
+          "dialogue": "无台词\n音效：纸页与铜镜轻响",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-secret-room-day",
+            "pei-changzai-red-dress",
+            "taiyin-manual-default",
+            "pei-bronze-mirror-default",
+            "pei-brow-comb-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸页与铜镜轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-secret-room-day",
+              "usage": "visual",
+              "label": "无妄山密室",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "taiyin-manual-default",
+              "usage": "visual",
+              "label": "太阴宝典",
+              "quote": "案旁摊着太阴宝典",
+              "offset": 419,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-bronze-mirror-default",
+              "usage": "visual",
+              "label": "铜镜",
+              "quote": "他将铜镜偏开",
+              "offset": 599,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-brow-comb-default",
+              "usage": "visual",
+              "label": "眉梳",
+              "quote": "眉梳在他掌中折断",
+              "offset": 619,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.5,
+          "camera": "手与书页近景，完整眉梳折断后变为同一物的断裂状态。",
+          "action": "@裴长在眉梳 在裴掌中折断，变成 @裴长在眉梳_断裂 ；裴翻到秘术页，目光停在“至亲”和“百日”，指尖压住书页。",
+          "dialogue": "无台词\n音效：眉梳折断、翻页",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-secret-room-day",
+            "pei-changzai-red-dress",
+            "taiyin-manual-default",
+            "pei-brow-comb-default",
+            "pei-brow-comb-broken"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "眉梳折断、翻页"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-secret-room-day",
+              "usage": "visual",
+              "label": "无妄山密室",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "taiyin-manual-default",
+              "usage": "visual",
+              "label": "太阴宝典",
+              "quote": "案旁摊着太阴宝典",
+              "offset": 419,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-brow-comb-default",
+              "usage": "visual",
+              "label": "眉梳",
+              "quote": "眉梳在他掌中折断",
+              "offset": 619,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-brow-comb-broken",
+              "usage": "visual",
+              "label": "断眉梳",
+              "quote": "眉梳在他掌中折断",
+              "offset": 619,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 9.4,
+          "camera": "裴与秘术页中近景。",
+          "action": "裴看秘术文字发心声，嘴不动。",
+          "dialogue": "裴长在（OS）【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】：「让至亲服下一种特异蛊虫，再日日取其新鲜血液，连续吸收百日，可略微提升资质。」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-secret-room-day",
+            "pei-changzai-red-dress",
+            "taiyin-manual-default",
+            "pei-brow-comb-broken"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-secret-room-day",
+              "usage": "visual",
+              "label": "无妄山密室",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "taiyin-manual-default",
+              "usage": "visual",
+              "label": "太阴宝典",
+              "quote": "案旁摊着太阴宝典",
+              "offset": 419,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-brow-comb-broken",
+              "usage": "visual",
+              "label": "断眉梳",
+              "quote": "眉梳在他掌中折断",
+              "offset": 619,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在（OS）：让至亲服下一种特异蛊虫，再日日取其新鲜血液，连续吸收百日，可略微提升资质。",
+              "offset": 667,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "桌侧中景，依次拍合书、插簪与起身。",
+          "action": "裴合上宝典、插好发簪，起身走出密室。",
+          "dialogue": "无台词\n音效：书页、脚步",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-secret-room-day",
+            "pei-changzai-red-dress",
+            "taiyin-manual-default",
+            "pei-hairpin-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "书页、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-secret-room-day",
+              "usage": "visual",
+              "label": "无妄山密室",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "taiyin-manual-default",
+              "usage": "visual",
+              "label": "太阴宝典",
+              "quote": "案旁摊着太阴宝典",
+              "offset": 419,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-hairpin-default",
+              "usage": "visual",
+              "label": "发簪",
+              "quote": "他合起宝典，插好发簪",
+              "offset": 718,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.6,
+          "camera": "议事厅中景，老人等待的方向面向门口。",
+          "action": "议事厅里无骨老人躬身候着。",
+          "dialogue": "无台词\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "id": "part4",
+      "assetIds": [
+        "wuwang-secret-room-day",
+        "pei-changzai-red-dress",
+        "taiyin-manual-default",
+        "pei-bronze-mirror-default",
+        "pei-brow-comb-default",
+        "pei-brow-comb-broken",
+        "pei-hairpin-default",
+        "wuwang-hall-day",
+        "wugu-elder-default"
+      ],
+      "openingAssetIds": [
+        "wuwang-secret-room-day",
+        "pei-changzai-red-dress",
+        "taiyin-manual-default",
+        "pei-bronze-mirror-default",
+        "pei-brow-comb-default"
+      ],
+      "sourceSceneIds": [
+        "14-02"
+      ],
+      "summary": "裴坐在密室案前，宝典封底朝上。 裴合好宝典插簪离开密室，议事厅里无骨老人等候。",
+      "combat": false,
+      "scene": "场景：14-02 @无妄山密室 日 内 | 镜头1-4\n场景：14-02 @无妄山议事厅 日 内 | 镜头5",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 7
+      },
+      "prompt": "←承上：裴坐在@无妄山密室案前，宝典封底朝上。\n场景：场景：14-02 @无妄山密室 日 内 | 镜头1-4\n场景：14-02 @无妄山议事厅 日 内 | 镜头5\n人物：仅逐镜所列的主体可见或发声。\n总时长：23秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–3.5秒）\n景别／机位／运动：桌侧中景，先跟手指与书页，再见镜子偏开。\n画面与动作：裴捏书页指节泛白，再缓缓抚平折痕，偏开@裴长在铜镜并翻向秘术。\n对白／音效：无台词\n音效：纸页与铜镜轻响\n\n镜头 02（3.5–7秒）\n景别／机位／运动：手与书页近景，完整眉梳折断后变为同一物的断裂状态。\n画面与动作：@裴长在眉梳 在裴掌中折断，变成 @裴长在眉梳_断裂 ；裴翻到秘术页，目光停在“至亲”和“百日”，指尖压住书页。\n对白／音效：无台词\n音效：眉梳折断、翻页\n\n镜头 03（7–16.4秒）\n景别／机位／运动：裴与秘术页中近景。\n画面与动作：裴看秘术文字发心声，嘴不动。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「让至亲服下一种特异蛊虫，再日日取其新鲜血液，连续吸收百日，可略微提升资质。」\n音效：室内静声\n\n镜头 04（16.4–20.4秒）\n景别／机位／运动：桌侧中景，依次拍合书、插簪与起身。\n画面与动作：裴合上宝典、插好@裴长在发簪，起身走出@无妄山密室。\n对白／音效：无台词\n音效：书页、脚步\n\n镜头 05（20.4–23秒）\n景别／机位／运动：议事厅中景，老人等待的方向面向门口。\n画面与动作：议事厅里@无骨老人躬身候着。\n对白／音效：无台词\n音效：室内静声\n\n→衔接：裴合好宝典插簪离开密室，议事厅里@无骨老人等候。"
+    },
+    {
+      "title": "得知被捕",
+      "opening": "议事厅内裴已坐下，无骨老人躬身在旁。",
+      "ending": "裴确认被抓的弟子还活着，仍站在老人面前。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4.4,
+          "camera": "双人中景，裴坐着与站在旁边的老人面对面。",
+          "action": "裴坐在议事厅，问无骨老人是否知道那名女弟子。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「门中有个叫青槐的女弟子，你可知道？」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "pei-changzai-red-dress",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：门中有个叫青槐的女弟子，你可知道？",
+              "offset": 752,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.6,
+          "camera": "老人中近景，裴侧肩在前。",
+          "action": "无骨老人躬身答说那名弟子被抓。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「青槐前几天执行任务时，被衙门抓走了。」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "wugu-elder-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：青槐前几天执行任务时，被衙门抓走了。",
+              "offset": 777,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "侧面双人中景，跟起身与缩短距离。",
+          "action": "裴猛地起身，几步逼到老人面前。",
+          "dialogue": "无台词\n音效：衣料、脚步",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "pei-changzai-red-dress",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 8.5,
+          "camera": "裴近中景，老人肩在前。",
+          "action": "裴急问人是否活着及关在哪。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「被衙门抓走了？这种事怎么不抓紧告诉我？现在怎么样？人还活着么？关在哪？」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "pei-changzai-red-dress",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：被衙门抓走了？这种事怎么不抓紧告诉我？现在怎么样？人还活着么？关在哪？",
+              "offset": 826,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 11.0,
+          "camera": "双人中景，老人说话，裴在侧。",
+          "action": "老人解释人还活着、应未运走及闭关未上报。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「人还活着，命简没碎，人是在渭城被抓的，应该还没运走。您说过，闭关期间不要打扰，就没上报。」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "wugu-elder-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：人还活着，命简没碎，人是在渭城被抓的，应该还没运走。您说过，闭关期间不要打扰，就没上报。",
+              "offset": 869,
+              "sceneId": "14-02"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "id": "part5",
+      "assetIds": [
+        "wuwang-hall-day",
+        "pei-changzai-red-dress",
+        "wugu-elder-default"
+      ],
+      "openingAssetIds": [
+        "wuwang-hall-day",
+        "pei-changzai-red-dress",
+        "wugu-elder-default"
+      ],
+      "sourceSceneIds": [
+        "14-02"
+      ],
+      "summary": "议事厅内裴已坐下，无骨老人躬身在旁。 裴确认被抓的弟子还活着，仍站在老人面前。",
+      "combat": false,
+      "scene": "14-02 @无妄山议事厅 日 内",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 11
+      },
+      "prompt": "←承上：议事厅内裴已坐下，@无骨老人躬身在旁。\n场景：14-02 @无妄山议事厅 日 内\n人物：仅逐镜所列的主体可见或发声。\n总时长：30秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–4.4秒）\n景别／机位／运动：双人中景，裴坐着与站在旁边的老人面对面。\n画面与动作：裴坐在议事厅，问@无骨老人是否知道那名女弟子。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「门中有个叫青槐的女弟子，你可知道？」\n音效：室内静声\n\n镜头 02（4.4–9秒）\n景别／机位／运动：老人中近景，裴侧肩在前。\n画面与动作：@无骨老人躬身答说那名弟子被抓。\n对白／音效：@无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「青槐前几天执行任务时，被衙门抓走了。」\n音效：室内静声\n\n镜头 03（9–10.5秒）\n景别／机位／运动：侧面双人中景，跟起身与缩短距离。\n画面与动作：裴猛地起身，几步逼到老人面前。\n对白／音效：无台词\n音效：衣料、脚步\n\n镜头 04（10.5–19秒）\n景别／机位／运动：裴近中景，老人肩在前。\n画面与动作：裴急问人是否活着及关在哪。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「被衙门抓走了？这种事怎么不抓紧告诉我？现在怎么样？人还活着么？关在哪？」\n音效：室内静声\n\n镜头 05（19–30秒）\n景别／机位／运动：双人中景，老人说话，裴在侧。\n画面与动作：老人解释人还活着、应未运走及闭关未上报。\n对白／音效：@无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「人还活着，命简没碎，人是在渭城被抓的，应该还没运走。您说过，闭关期间不要打扰，就没上报。」\n音效：室内静声\n\n→衔接：裴确认被抓的弟子还活着，仍站在老人面前。"
+    },
+    {
+      "title": "女儿与命令",
+      "opening": "裴站在无骨老人面前。",
+      "ending": "裴盯住老人，老人垂头噤声。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.9,
+          "camera": "裴与老人双人中近景。",
+          "action": "裴表示去渭城救人。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「渭城。我去救她！」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "pei-changzai-red-dress",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：渭城。我去救她！",
+              "offset": 922,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 0.8,
+          "camera": "老人中近景，手在画面下缘。",
+          "action": "老人抬头，双手拢得更紧。",
+          "dialogue": "无台词\n音效：衣袖",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "wugu-elder-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.1,
+          "camera": "老人近景，裴侧肩前景。",
+          "action": "老人询问召见那名弟子的缘由。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「恕我多嘴，掌门为何非要召见青槐？」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "wugu-elder-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：恕我多嘴，掌门为何非要召见青槐？",
+              "offset": 959,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 7.1,
+          "camera": "裴中近景，老人面对他。",
+          "action": "裴称那名弟子是自己的女儿，计划收徒悉心教导；这是他的说辞。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「青槐是我女儿！我自觉天人无望，准备将她收为弟子，悉心教导。」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "pei-changzai-red-dress",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：青槐是我女儿！我自觉天人无望，准备将她收为弟子，悉心教导。",
+              "offset": 984,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.1,
+          "camera": "老人近中景，裴在画边。",
+          "action": "老人问要不要再生一个。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「要不您再生一个？」\n音效：室内静声",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "wugu-elder-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人：要不您再生一个？",
+              "offset": 1021,
+              "sceneId": "14-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.0,
+          "camera": "两人中景，先跟裴转脸再见老人垂头。",
+          "action": "裴缓缓转脸盯老人，老人立刻垂头咽回未说的话。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "14-02",
+          "visualAssetIds": [
+            "wuwang-hall-day",
+            "pei-changzai-red-dress",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuwang-hall-day",
+              "usage": "visual",
+              "label": "无妄山议事厅",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "铜镜前，一身红裙的裴长在描完眉",
+              "offset": 388,
+              "sceneId": "14-02"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "议事厅里，无骨老人躬身候着",
+              "offset": 734,
+              "sceneId": "14-02"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part6",
+      "assetIds": [
+        "wuwang-hall-day",
+        "pei-changzai-red-dress",
+        "wugu-elder-default"
+      ],
+      "openingAssetIds": [
+        "wuwang-hall-day",
+        "pei-changzai-red-dress",
+        "wugu-elder-default"
+      ],
+      "sourceSceneIds": [
+        "14-02"
+      ],
+      "summary": "裴站在无骨老人面前。 裴盯住老人，老人垂头噤声。",
+      "combat": false,
+      "scene": "14-02 @无妄山议事厅 日 内",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 15
+      },
+      "prompt": "←承上：裴站在@无骨老人面前。\n场景：14-02 @无妄山议事厅 日 内\n人物：仅逐镜所列的主体可见或发声。\n总时长：18秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–1.9秒）\n景别／机位／运动：裴与老人双人中近景。\n画面与动作：裴表示去渭城救人。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「渭城。我去救她！」\n音效：室内静声\n\n镜头 02（1.9–2.7秒）\n景别／机位／运动：老人中近景，手在画面下缘。\n画面与动作：老人抬头，双手拢得更紧。\n对白／音效：无台词\n音效：衣袖\n\n镜头 03（2.7–6.8秒）\n景别／机位／运动：老人近景，裴侧肩前景。\n画面与动作：老人询问召见那名弟子的缘由。\n对白／音效：@无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「恕我多嘴，掌门为何非要召见青槐？」\n音效：室内静声\n\n镜头 04（6.8–13.9秒）\n景别／机位／运动：裴中近景，老人面对他。\n画面与动作：裴称那名弟子是自己的女儿，计划收徒悉心教导；这是他的说辞。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「青槐是我女儿！我自觉天人无望，准备将她收为弟子，悉心教导。」\n音效：室内静声\n\n镜头 05（13.9–16秒）\n景别／机位／运动：老人近中景，裴在画边。\n画面与动作：老人问要不要再生一个。\n对白／音效：@无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「要不您再生一个？」\n音效：室内静声\n\n镜头 06（16–18秒）\n景别／机位／运动：两人中景，先跟裴转脸再见老人垂头。\n画面与动作：裴缓缓转脸盯老人，老人立刻垂头咽回未说的话。\n对白／音效：无台词\n音效：衣料\n\n→衔接：裴盯住老人，老人垂头噤声。"
+    },
+    {
+      "title": "铁牢开锁",
+      "opening": "夏至夜铁牢门边，狱卒双手发抖取锁。",
+      "ending": "裴银针掠过，狱卒在黑炎中身形消散；裴沿牢道走向牢房。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.0,
+          "camera": "牢门中景，先见狱卒解锁，后方黑烟中显裴。",
+          "action": "狱卒取下门锁双手发抖碰响锁链；黑烟从其身后涌起，@裴长在 显出身形。",
+          "dialogue": "无台词\n音效：锁链碰响、黑烟低鸣",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-prison-night",
+            "weicheng-jailer-default",
+            "prison-lock-and-chain-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "锁链碰响、黑烟低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-prison-night",
+              "usage": "visual",
+              "label": "渭城铁牢",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "weicheng-jailer-default",
+              "usage": "visual",
+              "label": "狱卒",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链。黑烟从他身后涌起",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "prison-lock-and-chain-default",
+              "usage": "visual",
+              "label": "门锁锁链",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7.9,
+          "camera": "狱卒中近景，裴在后方。",
+          "action": "狱卒转向裴询问父母并威胁上报。",
+          "dialogue": "狱卒【成年男性声音，中音，吐字自然，中等音量，中速，中文普通话；音色及口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「大门已开，我父母在哪？如果你不放了他们，事情败露以后，朝廷肯定……」\n音效：锁链轻响",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-prison-night",
+            "weicheng-jailer-default",
+            "pei-changzai-red-dress",
+            "prison-lock-and-chain-default"
+          ],
+          "speakerAssetIds": [
+            "weicheng-jailer-default"
+          ],
+          "soundNotes": [
+            "锁链轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-prison-night",
+              "usage": "visual",
+              "label": "渭城铁牢",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "weicheng-jailer-default",
+              "usage": "visual",
+              "label": "狱卒",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链。黑烟从他身后涌起",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "prison-lock-and-chain-default",
+              "usage": "visual",
+              "label": "门锁锁链",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "weicheng-jailer-default",
+              "usage": "speaker",
+              "label": "狱卒",
+              "quote": "狱卒：大门已开，我父母在哪？如果你不放了他们，事情败露以后，朝廷肯定……",
+              "offset": 1162,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.1,
+          "camera": "双人中近景，裴的手在画内。",
+          "action": "裴反问狱卒。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦？朝廷肯定什么？」\n音效：牢道环境声",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-prison-night",
+            "pei-changzai-red-dress",
+            "weicheng-jailer-default",
+            "prison-lock-and-chain-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "牢道环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-prison-night",
+              "usage": "visual",
+              "label": "渭城铁牢",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "weicheng-jailer-default",
+              "usage": "visual",
+              "label": "狱卒",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链。黑烟从他身后涌起",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "prison-lock-and-chain-default",
+              "usage": "visual",
+              "label": "门锁锁链",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：哦？朝廷肯定什么？",
+              "offset": 1202,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.0,
+          "camera": "侧面中景先见指间银针及狱卒被黑炎掠过，再跟裴向牢道走。",
+          "action": "银针从裴指间一闪，狱卒声音中断，黑炎随针影掠过，狱卒身形消散；裴收回银针，沿牢道向关押的牢房走。",
+          "dialogue": "无台词\n音效：银针破风、黑炎声、脚步",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-prison-night",
+            "pei-changzai-red-dress",
+            "weicheng-jailer-default",
+            "pei-silver-needle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "银针破风、黑炎声、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-prison-night",
+              "usage": "visual",
+              "label": "渭城铁牢",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "weicheng-jailer-default",
+              "usage": "visual",
+              "label": "狱卒",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链。黑烟从他身后涌起",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "银针从裴长在指间一闪而过",
+              "offset": 1221,
+              "sceneId": "14-03"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part7",
+      "assetIds": [
+        "weicheng-prison-night",
+        "weicheng-jailer-default",
+        "prison-lock-and-chain-default",
+        "pei-changzai-red-dress",
+        "pei-silver-needle-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-prison-night",
+        "weicheng-jailer-default",
+        "prison-lock-and-chain-default",
+        "pei-changzai-red-dress"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "summary": "夏至夜铁牢门边，狱卒双手发抖取锁。 裴银针掠过，狱卒在黑炎中身形消散；裴沿牢道走向牢房。",
+      "combat": false,
+      "scene": "14-03 @渭城铁牢 夜 内",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 17
+      },
+      "prompt": "←承上：夏至夜@渭城铁牢门边，@渭城铁牢狱卒双手发抖取锁。\n场景：14-03 @渭城铁牢 夜 内\n人物：仅逐镜所列的主体可见或发声。\n总时长：16秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–3秒）\n景别／机位／运动：牢门中景，先见狱卒解锁，后方黑烟中显裴。\n画面与动作：@渭城铁牢狱卒取下@渭城铁牢门锁与锁链双手发抖碰响@渭城铁牢门锁与锁链；黑烟从其身后涌起，@裴长在 显出身形。\n对白／音效：无台词\n音效：锁链碰响、黑烟低鸣\n\n镜头 02（3–10.9秒）\n景别／机位／运动：狱卒中近景，裴在后方。\n画面与动作：@渭城铁牢狱卒转向裴询问父母并威胁上报。\n对白／音效：@渭城铁牢狱卒【成年男性声音，中音，吐字自然，中等音量，中速，中文普通话；音色及口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「大门已开，我父母在哪？如果你不放了他们，事情败露以后，朝廷肯定……」\n音效：锁链轻响\n\n镜头 03（10.9–13秒）\n景别／机位／运动：双人中近景，裴的手在画内。\n画面与动作：裴反问@渭城铁牢狱卒。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦？朝廷肯定什么？」\n音效：牢道环境声\n\n镜头 04（13–16秒）\n景别／机位／运动：侧面中景先见指间银针及狱卒被黑炎掠过，再跟裴向牢道走。\n画面与动作：@裴长在银针从裴指间一闪，@渭城铁牢狱卒声音中断，黑炎随针影掠过，@渭城铁牢狱卒身形消散；裴收回@裴长在银针，沿牢道向关押的牢房走。\n对白／音效：无台词\n音效：银针破风、黑炎声、脚步\n\n→衔接：裴@裴长在银针掠过，@渭城铁牢狱卒在黑炎中身形消散；裴沿牢道走向牢房。"
+    },
+    {
+      "title": "破阵出牢",
+      "opening": "夏至夜，裴沿铁牢道走向青槐的牢房，银针已收回。",
+      "ending": "裴抓青槐离牢，城外捏碎命简点向铁牢，火光升起。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "牢房侧面中景，先拍青槐起身，再跟裴指尖到发亮崩开的栏杆。",
+          "action": "青槐抱膝靠墙听声抬脸、扶墙站起；裴敲栏杆，指尖灌灵力，阵纹亮起随即崩开。",
+          "dialogue": "无台词\n音效：敲栏、阵纹崩解声",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-prison-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "敲栏、阵纹崩解声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-prison-night",
+              "usage": "visual",
+              "label": "渭城铁牢",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "牢门双人中景，青槐靠墙。",
+          "action": "裴站在破开的牢门前命她跟走。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「跟我走。」\n音效：牢道环境声",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-prison-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "牢道环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-prison-night",
+              "usage": "visual",
+              "label": "渭城铁牢",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：跟我走。",
+              "offset": 1336,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "牢门中景，抓腕与出门方向清楚。",
+          "action": "裴抓住青槐手腕，拖她出牢门。",
+          "dialogue": "无台词\n音效：脚步、衣料",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-prison-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-prison-night",
+              "usage": "visual",
+              "label": "渭城铁牢",
+              "quote": "狱卒取下门锁，双手抖得碰响锁链",
+              "offset": 1125,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "城外中景，近见完整命简碎裂，随后转向远处升起的火光。",
+          "action": "城外裴将 @裴长在完整命简 捏碎，变成 @裴长在命简_碎裂 ，向画外铁牢方向一指；身后火光升起，青槐停步回望。",
+          "dialogue": "无台词\n音效：命简碎裂、远处火声",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default",
+            "pei-life-slips-intact",
+            "pei-life-slips-broken"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "命简碎裂、远处火声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-life-slips-intact",
+              "usage": "visual",
+              "label": "完整命简",
+              "quote": "他捏碎几枚命简",
+              "offset": 1370,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-life-slips-broken",
+              "usage": "visual",
+              "label": "命简",
+              "quote": "他捏碎几枚命简",
+              "offset": 1370,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 7,
+          "camera": "双人侧面中景，手中碎简与回望方向可见。",
+          "action": "裴心声解释自己的想法，嘴不动；青槐仍回望火光。",
+          "dialogue": "裴长在（OS）【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】：「这些人总要死，干脆死在自己手上，还能省去皮肉拷打之苦。」\n音效：远处火声",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default",
+            "pei-life-slips-broken"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "远处火声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-life-slips-broken",
+              "usage": "visual",
+              "label": "命简",
+              "quote": "他捏碎几枚命简",
+              "offset": 1370,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在（OS）：这些人总要死，干脆死在自己手上，还能省去皮肉拷打之苦。",
+              "offset": 1412,
+              "sceneId": "14-03"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "id": "part8",
+      "assetIds": [
+        "weicheng-prison-night",
+        "qing-huai-default",
+        "pei-changzai-red-dress",
+        "weicheng-outside-path-night",
+        "pei-life-slips-intact",
+        "pei-life-slips-broken"
+      ],
+      "openingAssetIds": [
+        "weicheng-prison-night",
+        "qing-huai-default",
+        "pei-changzai-red-dress"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "summary": "裴沿铁牢道走向青槐的牢房，银针已收回。 裴抓青槐离牢，城外捏碎命简点向铁牢，火光升起。",
+      "combat": false,
+      "scene": "场景：14-03 @渭城铁牢 夜 内 | 镜头1-3\n场景：14-03 @渭城城外夜路 夜 外 | 镜头4-5",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 19
+      },
+      "prompt": "←承上：夏至夜，裴沿@渭城铁牢道走向@青槐的牢房，银针已收回。\n场景：场景：14-03 @渭城铁牢 夜 内 | 镜头1-3\n场景：14-03 @渭城城外夜路 夜 外 | 镜头4-5\n人物：仅逐镜所列的主体可见或发声。\n总时长：19秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–5秒）\n景别／机位／运动：牢房侧面中景，先拍青槐起身，再跟裴指尖到发亮崩开的栏杆。\n画面与动作：@青槐抱膝靠墙听声抬脸、扶墙站起；裴敲栏杆，指尖灌灵力，阵纹亮起随即崩开。\n对白／音效：无台词\n音效：敲栏、阵纹崩解声\n\n镜头 02（5–6秒）\n景别／机位／运动：牢门双人中景，青槐靠墙。\n画面与动作：裴站在破开的牢门前命她跟走。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「跟我走。」\n音效：牢道环境声\n\n镜头 03（6–8秒）\n景别／机位／运动：牢门中景，抓腕与出门方向清楚。\n画面与动作：裴抓住@青槐手腕，拖她出牢门。\n对白／音效：无台词\n音效：脚步、衣料\n\n镜头 04（8–12秒）\n景别／机位／运动：城外中景，近见完整命简碎裂，随后转向远处升起的火光。\n画面与动作：城外裴将 @裴长在完整命简 捏碎，变成 @裴长在命简_碎裂 ，向画外铁牢方向一指；身后火光升起，@青槐停步回望。\n对白／音效：无台词\n音效：命简碎裂、远处火声\n\n镜头 05（12–19秒）\n景别／机位／运动：双人侧面中景，手中碎简与回望方向可见。\n画面与动作：裴心声解释自己的想法，嘴不动；@青槐仍回望火光。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「这些人总要死，干脆死在自己手上，还能省去皮肉拷打之苦。」\n音效：远处火声\n\n→衔接：裴抓@青槐离牢，城外捏碎@裴长在命简_碎裂点向铁牢，火光升起。"
+    },
+    {
+      "title": "父女之说",
+      "opening": "夏至夜，城外夜路火光在身后，裴手中握碎命简，青槐停步回望。",
+      "ending": "青槐抽回手退半步，望着裴。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "双人中景，先见碎简落地再跟握腕，远火在背景。",
+          "action": "裴丢下碎命简，重新抓青槐继续走；火焰吞没远处牢门，青槐手腕被攥白，目光从火移到握腕的手。",
+          "dialogue": "无台词\n音效：碎简落地、脚步及远火",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default",
+            "pei-life-slips-broken"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "碎简落地、脚步及远火"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-life-slips-broken",
+              "usage": "visual",
+              "label": "命简",
+              "quote": "他捏碎几枚命简",
+              "offset": 1370,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.3,
+          "camera": "双人中近景，握腕在画面边缘。",
+          "action": "青槐看裴发问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是掌门？」\n音效：夜路、远火",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜路、远火"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：你是掌门？",
+              "offset": 1512,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.4,
+          "camera": "裴近中景，青槐侧脸在前。",
+          "action": "裴答自己的身份。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「无妄山掌门，裴长在。」\n音效：夜声",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：无妄山掌门，裴长在。",
+              "offset": 1524,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.2,
+          "camera": "青槐近中景，两人仍在夜路。",
+          "action": "青槐追问救她的目的。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你为什么要救我？或者说，需要我做些什么？」\n音效：夜声",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：那你为什么要救我？或者说，需要我做些什么？",
+              "offset": 1542,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.1,
+          "camera": "双人近中景，留两人目光。",
+          "action": "裴说自己是她父亲。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「因为我是你父亲。」\n音效：夜声",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：因为我是你父亲。",
+              "offset": 1570,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.0,
+          "camera": "双人中景，先见抽手再跟后退站直。",
+          "action": "青槐目光僵住，抽回手退半步，背脊慢慢挺直。",
+          "dialogue": "无台词\n音效：衣料、脚步",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part9",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default",
+        "pei-life-slips-broken"
+      ],
+      "openingAssetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default",
+        "pei-life-slips-broken"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "summary": "城外夜路火光在身后，裴手中握碎命简，青槐停步回望。 青槐抽回手退半步，望着裴。",
+      "combat": false,
+      "scene": "14-03 @渭城城外夜路 夜 外",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 23
+      },
+      "prompt": "←承上：夏至夜，城外夜路火光在身后，裴手中握碎@裴长在命简_碎裂，@青槐停步回望。\n场景：14-03 @渭城城外夜路 夜 外\n人物：仅逐镜所列的主体可见或发声。\n总时长：16秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–3秒）\n景别／机位／运动：双人中景，先见碎简落地再跟握腕，远火在背景。\n画面与动作：裴丢下碎@裴长在命简_碎裂，重新抓@青槐继续走；火焰吞没远处牢门，@青槐手腕被攥白，目光从火移到握腕的手。\n对白／音效：无台词\n音效：碎简落地、脚步及远火\n\n镜头 02（3–4.3秒）\n景别／机位／运动：双人中近景，握腕在画面边缘。\n画面与动作：@青槐看裴发问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是掌门？」\n音效：夜路、远火\n\n镜头 03（4.3–6.7秒）\n景别／机位／运动：裴近中景，青槐侧脸在前。\n画面与动作：裴答自己的身份。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「无妄山掌门，裴长在。」\n音效：夜声\n\n镜头 04（6.7–11.9秒）\n景别／机位／运动：青槐近中景，两人仍在夜路。\n画面与动作：@青槐追问救她的目的。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你为什么要救我？或者说，需要我做些什么？」\n音效：夜声\n\n镜头 05（11.9–14秒）\n景别／机位／运动：双人近中景，留两人目光。\n画面与动作：裴说自己是她父亲。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「因为我是你父亲。」\n音效：夜声\n\n镜头 06（14–16秒）\n景别／机位／运动：双人中景，先见抽手再跟后退站直。\n画面与动作：@青槐目光僵住，抽回手退半步，背脊慢慢挺直。\n对白／音效：无台词\n音效：衣料、脚步\n\n→衔接：@青槐抽回手退半步，望着裴。"
+    },
+    {
+      "title": "传承与选择",
+      "opening": "夏至夜，夜路上青槐退开半步与裴面对面。",
+      "ending": "裴伸出的手停在半空，青槐直视他。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8.5,
+          "camera": "双人中近景，裴说、青槐听。",
+          "action": "裴解释要把魔帝传承赠予青槐。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我来救你，是因为天人境无望，准备将魔帝传承赠与你。太阴魔帝，听说过吧？」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：我来救你，是因为天人境无望，准备将魔帝传承赠与你。太阴魔帝，听说过吧？",
+              "offset": 1620,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.9,
+          "camera": "青槐近中景，裴侧肩前景。",
+          "action": "青槐问若不相信该如何。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「如果我不信呢？」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：如果我不信呢？",
+              "offset": 1663,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.3,
+          "camera": "裴近景，青槐侧肩在前。",
+          "action": "裴回答她没得选。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「你没得选。」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：你没得选。",
+              "offset": 1677,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.3,
+          "camera": "双人近中景，保留目光对峙。",
+          "action": "青槐答可以选择去死。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「我有的选。我可以选择去死。」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：我有的选。我可以选择去死。",
+              "offset": 1690,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.0,
+          "camera": "双人中景，悬手与两人目光同框。",
+          "action": "裴伸出的手停在半空；青槐抬下巴直视他。",
+          "dialogue": "无台词\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part10",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "summary": "夜路上青槐退开半步与裴面对面。 裴伸出的手停在半空，青槐直视他。",
+      "combat": false,
+      "scene": "14-03 @渭城城外夜路 夜 外",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 27
+      },
+      "prompt": "←承上：夏至夜，夜路上@青槐退开半步与裴面对面。\n场景：14-03 @渭城城外夜路 夜 外\n人物：仅逐镜所列的主体可见或发声。\n总时长：16秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–8.5秒）\n景别／机位／运动：双人中近景，裴说、青槐听。\n画面与动作：裴解释要把魔帝传承赠予@青槐。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我来救你，是因为天人境无望，准备将魔帝传承赠与你。太阴魔帝，听说过吧？」\n音效：夜风\n\n镜头 02（8.5–10.4秒）\n景别／机位／运动：青槐近中景，裴侧肩前景。\n画面与动作：@青槐问若不相信该如何。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「如果我不信呢？」\n音效：夜风\n\n镜头 03（10.4–11.7秒）\n景别／机位／运动：裴近景，青槐侧肩在前。\n画面与动作：裴回答她没得选。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「你没得选。」\n音效：夜风\n\n镜头 04（11.7–15秒）\n景别／机位／运动：双人近中景，保留目光对峙。\n画面与动作：@青槐答可以选择去死。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「我有的选。我可以选择去死。」\n音效：夜风\n\n镜头 05（15–16秒）\n景别／机位／运动：双人中景，悬手与两人目光同框。\n画面与动作：裴伸出的手停在半空；@青槐抬下巴直视他。\n对白／音效：无台词\n音效：夜风\n\n→衔接：裴伸出的手停在半空，@青槐直视他。"
+    },
+    {
+      "title": "以命相逼",
+      "opening": "夏至夜，夜路上裴伸手停在半空，青槐抬头与他对视。",
+      "ending": "裴缓缓放下手，重新挤出笑容，青槐仍直视他。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 25.2,
+          "camera": "双人近中景，保留青槐目光和裴停在半空的手。",
+          "action": "青槐直视裴，完整提出以体内禁制自尽的威胁；这是她的说辞。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「堂堂无妄山掌门，不惜得罪朝廷也要来救我这么一个普通人，无论什么原因，血脉也好，传承也罢，你都希望我能活下去吧？无妄山弟子体内都埋着禁制吧？如果我告诉你，我能随时引动禁制呢？你大可以赌赌看，赌我够不够快。」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：堂堂无妄山掌门，不惜得罪朝廷也要来救我这么一个普通人，无论什么原因，血脉也好，传承也罢，你都希望我能活下去吧？无妄山弟子体内都埋着禁制吧？如果我告诉你，我能随时引动禁制呢？你大可以赌赌看，赌我够不够快。",
+              "offset": 1739,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.8,
+          "camera": "裴近中景，手落下与笑容同框。",
+          "action": "裴缓缓放下手，重新挤出笑容。",
+          "dialogue": "无台词\n音效：衣袖",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part11",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "qing-huai-default",
+        "pei-changzai-red-dress"
+      ],
+      "openingAssetIds": [
+        "weicheng-outside-path-night",
+        "qing-huai-default",
+        "pei-changzai-red-dress"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "summary": "夜路上裴伸手停在半空，青槐抬头与他对视。 裴缓缓放下手，重新挤出笑容，青槐仍直视他。",
+      "combat": false,
+      "scene": "14-03 @渭城城外夜路 夜 外",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "prompt": "←承上：夏至夜，夜路上裴伸手停在半空，@青槐抬头与他对视。\n场景：14-03 @渭城城外夜路 夜 外\n人物：仅逐镜所列的主体可见或发声。\n总时长：27秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–25.2秒）\n景别／机位／运动：双人近中景，保留青槐目光和裴停在半空的手。\n画面与动作：@青槐直视裴，完整提出以体内禁制自尽的威胁；这是她的说辞。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「堂堂无妄山掌门，不惜得罪朝廷也要来救我这么一个普通人，无论什么原因，血脉也好，传承也罢，你都希望我能活下去吧？无妄山弟子体内都埋着禁制吧？如果我告诉你，我能随时引动禁制呢？你大可以赌赌看，赌我够不够快。」\n音效：夜风\n\n镜头 02（25.2–27秒）\n景别／机位／运动：裴近中景，手落下与笑容同框。\n画面与动作：裴缓缓放下手，重新挤出笑容。\n对白／音效：无台词\n音效：衣袖\n\n→衔接：裴缓缓放下手，重新挤出笑容，@青槐仍直视他。"
+    },
+    {
+      "title": "条件",
+      "opening": "夏至夜，同场切镜，裴已经缓缓放下手并挤出笑容，青槐与他面对面。",
+      "ending": "青槐说完两人的门派与境界，目光仍逼着裴；他尚未答应。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "双人中近景，裴面对青槐。",
+          "action": "裴问怎样才能让青槐相信。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我要怎么做，你才能相信我？」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：我要怎么做，你才能相信我？",
+              "offset": 1871,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.9,
+          "camera": "青槐近中景，裴侧肩在前。",
+          "action": "青槐提出杀一人。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「帮我杀一个人。」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：帮我杀一个人。",
+              "offset": 1892,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "裴近中景。",
+          "action": "裴问是谁。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「是谁？」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：是谁？",
+              "offset": 1906,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 10.2,
+          "camera": "青槐双人中近景，裴在对面。",
+          "action": "青槐描述白袍道士与黑裙女子，画面不提前插入二人。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「一个白袍道士，能隐藏气息，长得很秀气，乍看像是女孩，身边跟着一个病恹恹的黑裙女子。」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：一个白袍道士，能隐藏气息，长得很秀气，乍看像是女孩，身边跟着一个病恹恹的黑裙女子。",
+              "offset": 1917,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.4,
+          "camera": "裴近中景，青槐侧肩前景。",
+          "action": "裴询问是否是他们抓的她。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「是他们抓你进来的？」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：是他们抓你进来的？",
+              "offset": 1965,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 10.5,
+          "camera": "青槐中近景，裴在对面听。",
+          "action": "青槐说二人门派、境界并激将；此为她的判断，不写成事实。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「对，两个人都是太清殿的，一个道法境，一个神窍境。狱都劫了，这点小事你该不会不敢吧？」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：对，两个人都是太清殿的，一个道法境，一个神窍境。狱都劫了，这点小事你该不会不敢吧？",
+              "offset": 1982,
+              "sceneId": "14-03"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "id": "part12",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "14-03"
+      ],
+      "summary": "同场切镜，裴已经缓缓放下手并挤出笑容，青槐与他面对面。 青槐说完两人的门派与境界，目光仍逼着裴；他尚未答应。",
+      "combat": false,
+      "scene": "14-03 @渭城城外夜路 夜 外",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 35
+      },
+      "prompt": "←承上：夏至夜，同场切镜，裴已经缓缓放下手并挤出笑容，@青槐与他面对面。\n场景：14-03 @渭城城外夜路 夜 外\n人物：仅逐镜所列的主体可见或发声。\n总时长：30秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–4秒）\n景别／机位／运动：双人中近景，裴面对青槐。\n画面与动作：裴问怎样才能让@青槐相信。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我要怎么做，你才能相信我？」\n音效：夜风\n\n镜头 02（4–5.9秒）\n景别／机位／运动：青槐近中景，裴侧肩在前。\n画面与动作：@青槐提出杀一人。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「帮我杀一个人。」\n音效：夜风\n\n镜头 03（5.9–6.9秒）\n景别／机位／运动：裴近中景。\n画面与动作：裴问是谁。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「是谁？」\n音效：夜风\n\n镜头 04（6.9–17.1秒）\n景别／机位／运动：青槐双人中近景，裴在对面。\n画面与动作：@青槐描述白袍道士与黑裙女子，画面不提前插入二人。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「一个白袍道士，能隐藏气息，长得很秀气，乍看像是女孩，身边跟着一个病恹恹的黑裙女子。」\n音效：夜风\n\n镜头 05（17.1–19.5秒）\n景别／机位／运动：裴近中景，青槐侧肩前景。\n画面与动作：裴询问是否是他们抓的她。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「是他们抓你进来的？」\n音效：夜风\n\n镜头 06（19.5–30秒）\n景别／机位／运动：青槐中近景，裴在对面听。\n画面与动作：@青槐说二人门派、境界并激将；此为她的判断，不写成事实。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「对，两个人都是太清殿的，一个道法境，一个神窍境。狱都劫了，这点小事你该不会不敢吧？」\n音效：夜风\n\n→衔接：@青槐说完两人的门派与境界，目光仍逼着裴；他尚未答应。"
+    },
+    {
+      "title": "院外试探",
+      "opening": "夏至夜，同场切镜，城外夜路上青槐已说完要求，裴还未答应；先拍他转望渭城。",
+      "ending": "裴点住青槐后隐去身形上屋檐，青槐留在墙下望屋顶。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "双人中景，跟裴转向。",
+          "action": "裴盯青槐后转向渭城，目光定住。",
+          "dialogue": "无台词\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.6,
+          "camera": "裴侧面近中景，青槐在侧。",
+          "action": "裴望向渭城方向应下。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「好。」\n音效：夜风",
+          "sceneId": "14-03",
+          "visualAssetIds": [
+            "weicheng-outside-path-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-outside-path-night",
+              "usage": "visual",
+              "label": "城外小路",
+              "quote": "到了城外，他捏碎几枚命简",
+              "offset": 1365,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "黑烟从他身后涌起，裴长在显出身形",
+              "offset": 1141,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐抱膝靠在墙角",
+              "offset": 1277,
+              "sceneId": "14-03"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：好。",
+              "offset": 2057,
+              "sceneId": "14-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "院外中景，外墙、两人和裴指间银针清楚。",
+          "action": "@裴长在 停步取出银针，回头望青槐。",
+          "dialogue": "无台词\n音效：夜风",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default",
+            "pei-silver-needle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐站在墙下，目光紧跟着屋顶",
+              "offset": 2245,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.7,
+          "camera": "双人中近景，针留在裴手中。",
+          "action": "裴回头说让她等。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「你等一会，我去去就来。」\n音效：夜风",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default",
+            "pei-silver-needle-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐站在墙下，目光紧跟着屋顶",
+              "offset": 2245,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：你等一会，我去去就来。",
+              "offset": 2148,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 9.4,
+          "camera": "青槐近中景，裴及针在侧。",
+          "action": "青槐表示可以封她灵力。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「怕我逃跑？以你的境界，杀一个道法境易如反掌，实在信不过，你不妨封住我的灵力。」\n音效：夜风",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress",
+            "pei-silver-needle-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐站在墙下，目光紧跟着屋顶",
+              "offset": 2245,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：怕我逃跑？以你的境界，杀一个道法境易如反掌，实在信不过，你不妨封住我的灵力。",
+              "offset": 2167,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.9,
+          "camera": "裴近中景，青槐肩在前。",
+          "action": "裴说让她忍一下。",
+          "dialogue": "裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你先忍一下。」\n音效：夜风",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default",
+            "pei-silver-needle-default"
+          ],
+          "speakerAssetIds": [
+            "pei-changzai-red-dress"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐站在墙下，目光紧跟着屋顶",
+              "offset": 2245,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "speaker",
+              "label": "裴长在",
+              "quote": "裴长在：那你先忍一下。",
+              "offset": 2212,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3.4,
+          "camera": "院外中景，先见点住，再顺屋檐方向上摇；隐身后不再生成人像。",
+          "action": "裴点住青槐后隐去身形掠上屋檐；青槐站在外墙下目光紧跟屋顶。",
+          "dialogue": "无台词\n音效：衣料、轻风",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "pei-changzai-red-dress",
+            "qing-huai-default",
+            "pei-silver-needle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料、轻风"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐站在墙下，目光紧跟着屋顶",
+              "offset": 2245,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "id": "part13",
+      "assetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default",
+        "fang-courtyard-night",
+        "pei-silver-needle-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-outside-path-night",
+        "pei-changzai-red-dress",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "14-03",
+        "14-04"
+      ],
+      "summary": "同场切镜，城外夜路上青槐已说完要求，裴还未答应；先拍他转望渭城。 裴点住青槐后隐去身形上屋檐，青槐留在墙下望屋顶。",
+      "combat": false,
+      "scene": "场景：14-03 @渭城城外夜路 夜 外 | 镜头1-2\n场景：14-04 @渭城郊外方闲小院 夜 外 | 镜头3-7",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 38
+      },
+      "prompt": "←承上：夏至夜，同场切镜，城外夜路上@青槐已说完要求，裴还未答应；先拍他转望渭城。\n场景：场景：14-03 @渭城城外夜路 夜 外 | 镜头1-2\n场景：14-04 @渭城郊外方闲小院 夜 外 | 镜头3-7\n人物：仅逐镜所列的主体可见或发声。\n总时长：22秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–2秒）\n景别／机位／运动：双人中景，跟裴转向。\n画面与动作：裴盯@青槐后转向渭城，目光定住。\n对白／音效：无台词\n音效：夜风\n\n镜头 02（2–3.6秒）\n景别／机位／运动：裴侧面近中景，青槐在侧。\n画面与动作：裴望向渭城方向应下。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「好。」\n音效：夜风\n\n镜头 03（3.6–4.6秒）\n景别／机位／运动：院外中景，外墙、两人和裴指间银针清楚。\n画面与动作：@裴长在 停步取出@裴长在银针，回头望@青槐。\n对白／音效：无台词\n音效：夜风\n\n镜头 04（4.6–7.3秒）\n景别／机位／运动：双人中近景，针留在裴手中。\n画面与动作：裴回头说让她等。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「你等一会，我去去就来。」\n音效：夜风\n\n镜头 05（7.3–16.7秒）\n景别／机位／运动：青槐近中景，裴及针在侧。\n画面与动作：@青槐表示可以封她灵力。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「怕我逃跑？以你的境界，杀一个道法境易如反掌，实在信不过，你不妨封住我的灵力。」\n音效：夜风\n\n镜头 06（16.7–18.6秒）\n景别／机位／运动：裴近中景，青槐肩在前。\n画面与动作：裴说让她忍一下。\n对白／音效：@裴长在【成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你先忍一下。」\n音效：夜风\n\n镜头 07（18.6–22秒）\n景别／机位／运动：院外中景，先见点住，再顺屋檐方向上摇；隐身后不再生成人像。\n画面与动作：裴点住@青槐后隐去身形掠上屋檐；@青槐站在外墙下目光紧跟屋顶。\n对白／音效：无台词\n音效：衣料、轻风\n\n→衔接：裴点住@青槐后隐去身形上屋檐，@青槐留在墙下望屋顶。"
+    },
+    {
+      "title": "院中饭食",
+      "opening": "夏至夜，方闲和夏叶坐在院内桌边，过水面及几碟菜摆在桌上。",
+      "ending": "方闲筷子停住抬脸望檐，夏叶惊讶询问客人。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "桌侧双人中景，筷子、肘子与桌上饭菜同框。",
+          "action": "方闲给夏叶夹一块肘子，身体向她倾近；桌上摆过水面及几碟菜。",
+          "dialogue": "无台词\n音效：筷碟轻碰",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "courtyard-cold-noodles-default",
+            "courtyard-pork-hock-default",
+            "courtyard-shredded-chicken-default",
+            "chopsticks-default",
+            "courtyard-dinner-bowl-default",
+            "courtyard-food-plates-014-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "筷碟轻碰"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-cold-noodles-default",
+              "usage": "visual",
+              "label": "过水面",
+              "quote": "院内桌上摆着过水面和几碟菜",
+              "offset": 2266,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-pork-hock-default",
+              "usage": "visual",
+              "label": "肘子",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-shredded-chicken-default",
+              "usage": "visual",
+              "label": "鸡丝",
+              "quote": "他把筷子伸向鸡丝",
+              "offset": 2433,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "他把筷子伸向鸡丝",
+              "offset": 2433,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶握着碗，肩膀微微缩起",
+              "offset": 2442,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-food-plates-014-default",
+              "usage": "visual",
+              "label": "菜碟",
+              "quote": "院内桌上摆着过水面和几碟菜",
+              "offset": 2266,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.6,
+          "camera": "双人中近景，筷子与肘子位置清楚。",
+          "action": "方闲向夏叶递肘子请她尝。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「来，尝尝味道。」\n音效：院内夜声",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "courtyard-pork-hock-default",
+            "chopsticks-default",
+            "courtyard-dinner-bowl-default",
+            "courtyard-food-plates-014-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "院内夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-pork-hock-default",
+              "usage": "visual",
+              "label": "肘子",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "他把筷子伸向鸡丝",
+              "offset": 2433,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶握着碗，肩膀微微缩起",
+              "offset": 2442,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-food-plates-014-default",
+              "usage": "visual",
+              "label": "菜碟",
+              "quote": "院内桌上摆着过水面和几碟菜",
+              "offset": 2266,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：来，尝尝味道。",
+              "offset": 2308,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6,
+          "camera": "桌侧中近景，依次跟咬、咀嚼、端杯饮茶及咽下。",
+          "action": "夏叶咬一小口肘子，嚼许久，端起茶水，才把嘴里的肉咽下；方闲看着她眉梢扬起。",
+          "dialogue": "无台词\n音效：咀嚼、茶杯轻响",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "courtyard-pork-hock-default",
+            "courtyard-dinner-bowl-default",
+            "tea-cup-default",
+            "courtyard-food-plates-014-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "咀嚼、茶杯轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-pork-hock-default",
+              "usage": "visual",
+              "label": "肘子",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶握着碗，肩膀微微缩起",
+              "offset": 2442,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "夏叶饮茶",
+              "quote": "端起茶水，才把嘴里的肉咽下去",
+              "offset": 2342,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-food-plates-014-default",
+              "usage": "visual",
+              "label": "菜碟",
+              "quote": "院内桌上摆着过水面和几碟菜",
+              "offset": 2266,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "双人中近景，夏叶手中杯与碗可见。",
+          "action": "方闲看夏叶问味道。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么样？」\n音效：夜声",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tea-cup-default",
+            "courtyard-dinner-bowl-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "夏叶饮茶",
+              "quote": "端起茶水，才把嘴里的肉咽下去",
+              "offset": 2342,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶握着碗，肩膀微微缩起",
+              "offset": 2442,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：怎么样？",
+              "offset": 2377,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.3,
+          "camera": "夏叶近中景，手边茶杯在下缘。",
+          "action": "夏叶目光躲闪，结巴说还不错。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜目光躲闪｜中等音量｜对白（1/1）｜四川话】：「还，还不错。」\n音效：夜声",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "tea-cup-default",
+            "courtyard-dinner-bowl-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "夏叶饮茶",
+              "quote": "端起茶水，才把嘴里的肉咽下去",
+              "offset": 2342,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶握着碗，肩膀微微缩起",
+              "offset": 2442,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（目光躲闪）：还，还不错。",
+              "offset": 2393,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.9,
+          "camera": "双人中近景，方闲手持筷子。",
+          "action": "方闲提出再尝别的。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那再尝尝这个？」\n音效：夜声",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "chopsticks-default",
+            "courtyard-dinner-bowl-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "他把筷子伸向鸡丝",
+              "offset": 2433,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶握着碗，肩膀微微缩起",
+              "offset": 2442,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那再尝尝这个？",
+              "offset": 2412,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1.5,
+          "camera": "桌侧中景，先见筷伸向鸡丝，再跟方闲抬脸。",
+          "action": "方闲筷子伸向鸡丝，夏叶握碗缩肩；筷子忽然停住，方闲抬脸望屋檐。",
+          "dialogue": "无台词\n音效：筷碟轻碰",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "chopsticks-default",
+            "courtyard-shredded-chicken-default",
+            "courtyard-dinner-bowl-default",
+            "courtyard-food-plates-014-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "筷碟轻碰"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "他把筷子伸向鸡丝",
+              "offset": 2433,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-shredded-chicken-default",
+              "usage": "visual",
+              "label": "鸡丝",
+              "quote": "他把筷子伸向鸡丝",
+              "offset": 2433,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶握着碗，肩膀微微缩起",
+              "offset": 2442,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-food-plates-014-default",
+              "usage": "visual",
+              "label": "菜碟",
+              "quote": "院内桌上摆着过水面和几碟菜",
+              "offset": 2266,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2.4,
+          "camera": "方闲近中景，未落下的筷子及鸡丝在下缘。",
+          "action": "方闲看屋檐说有客人。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么还有客人来了？」\n音效：夜声",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "chopsticks-default",
+            "courtyard-shredded-chicken-default",
+            "courtyard-dinner-bowl-default",
+            "courtyard-food-plates-014-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "他把筷子伸向鸡丝",
+              "offset": 2433,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-shredded-chicken-default",
+              "usage": "visual",
+              "label": "鸡丝",
+              "quote": "他把筷子伸向鸡丝",
+              "offset": 2433,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶握着碗，肩膀微微缩起",
+              "offset": 2442,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-food-plates-014-default",
+              "usage": "visual",
+              "label": "菜碟",
+              "quote": "院内桌上摆着过水面和几碟菜",
+              "offset": 2266,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：怎么还有客人来了？",
+              "offset": 2481,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 1.8,
+          "camera": "夏叶中近景，方闲侧肩在前。",
+          "action": "夏叶握碗疑惑询问。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「客人？」\n音效：夜声",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "courtyard-dinner-bowl-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶握着碗，肩膀微微缩起",
+              "offset": 2442,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：客人？",
+              "offset": 2502,
+              "sceneId": "14-04"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "id": "part14",
+      "assetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "courtyard-cold-noodles-default",
+        "courtyard-pork-hock-default",
+        "courtyard-shredded-chicken-default",
+        "chopsticks-default",
+        "courtyard-dinner-bowl-default",
+        "courtyard-food-plates-014-default",
+        "tea-cup-default"
+      ],
+      "openingAssetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "courtyard-cold-noodles-default",
+        "courtyard-pork-hock-default",
+        "courtyard-shredded-chicken-default",
+        "chopsticks-default",
+        "courtyard-dinner-bowl-default",
+        "courtyard-food-plates-014-default"
+      ],
+      "sourceSceneIds": [
+        "14-04"
+      ],
+      "summary": "方闲和夏叶坐在院内桌边，过水面及几碟菜摆在桌上。 方闲筷子停住抬脸望檐，夏叶惊讶询问客人。",
+      "combat": false,
+      "scene": "14-04 @渭城郊外方闲小院 夜 外",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 44
+      },
+      "prompt": "←承上：夏至夜，@方闲_白袍造型和@夏叶_扎发造型坐在院内桌边，@方闲小院过水面及几碟菜摆在桌上。\n场景：14-04 @渭城郊外方闲小院 夜 外\n人物：仅逐镜所列的主体可见或发声。\n总时长：19秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：桌侧双人中景，筷子、肘子与桌上饭菜同框。\n画面与动作：@方闲_白袍造型给@夏叶_扎发造型夹一块@方闲小院肘子，身体向她倾近；桌上摆@方闲小院过水面及几碟菜。\n对白／音效：无台词\n音效：筷碟轻碰\n\n镜头 02（1.5–3.1秒）\n景别／机位／运动：双人中近景，筷子与肘子位置清楚。\n画面与动作：@方闲_白袍造型向@夏叶_扎发造型递@方闲小院肘子请她尝。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「来，尝尝味道。」\n音效：院内夜声\n\n镜头 03（3.1–9.1秒）\n景别／机位／运动：桌侧中近景，依次跟咬、咀嚼、端杯饮茶及咽下。\n画面与动作：@夏叶_扎发造型咬一小口@方闲小院肘子，嚼许久，端起茶水，才把嘴里的肉咽下；@方闲_白袍造型看着她眉梢扬起。\n对白／音效：无台词\n音效：咀嚼、茶杯轻响\n\n镜头 04（9.1–10.1秒）\n景别／机位／运动：双人中近景，夏叶手中杯与碗可见。\n画面与动作：@方闲_白袍造型看@夏叶_扎发造型问味道。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么样？」\n音效：夜声\n\n镜头 05（10.1–11.4秒）\n景别／机位／运动：夏叶近中景，手边茶杯在下缘。\n画面与动作：@夏叶_扎发造型目光躲闪，结巴说还不错。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜目光躲闪｜中等音量｜对白（1/1）｜四川话】：「还，还不错。」\n音效：夜声\n\n镜头 06（11.4–13.3秒）\n景别／机位／运动：双人中近景，方闲手持筷子。\n画面与动作：@方闲_白袍造型提出再尝别的。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那再尝尝这个？」\n音效：夜声\n\n镜头 07（13.3–14.8秒）\n景别／机位／运动：桌侧中景，先见筷伸向鸡丝，再跟方闲抬脸。\n画面与动作：@方闲_白袍造型@筷子伸向@方闲小院鸡丝，@夏叶_扎发造型握碗缩肩；@筷子忽然停住，@方闲_白袍造型抬脸望屋檐。\n对白／音效：无台词\n音效：筷碟轻碰\n\n镜头 08（14.8–17.2秒）\n景别／机位／运动：方闲近中景，未落下的筷子及鸡丝在下缘。\n画面与动作：@方闲_白袍造型看屋檐说有客人。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么还有客人来了？」\n音效：夜声\n\n镜头 09（17.2–19秒）\n景别／机位／运动：夏叶中近景，方闲侧肩在前。\n画面与动作：@夏叶_扎发造型握碗疑惑询问。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「客人？」\n音效：夜声\n\n→衔接：@方闲_白袍造型筷子停住抬脸望檐，@夏叶_扎发造型惊讶询问客人。"
+    },
+    {
+      "title": "屋檐来客",
+      "opening": "夏至夜，方闲抬头看屋檐，夏叶坐在他身旁；青槐在墙外，首镜画外。",
+      "ending": "裴落入院内，青槐沿夜路逃走；黑烟同时自裴背后剥离贴墙远去。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "院内宽中景，从屋檐跟身影跃落，桌边二人在下方；落下时显出轮廓是对青槐能看见身影的制作表达。",
+          "action": "屋檐处的裴此前隐身，他攥银针跃入小院，落下时出现可见身影；方闲和夏叶在院内桌边看向屋檐。",
+          "dialogue": "无台词\n音效：跃落衣风、落地",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "pei-changzai-red-dress",
+            "pei-silver-needle-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "跃落衣风、落地"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型给夏叶夹了一块肘子",
+              "offset": 2280,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一小口，嚼了许久",
+              "offset": 2329,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "从外墙侧拍青槐与院内落下身影，随青槐转身跟步。",
+          "action": "墙外青槐见裴身影落下，立刻转身沿夜路拼命奔跑。",
+          "dialogue": "无台词\n音效：急促脚步",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "qing-huai-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "急促脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐站在墙下，目光紧跟着屋顶",
+              "offset": 2245,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "从落地侧面跟黑烟沿墙滑行，标明与前两镜同一时刻。",
+          "action": "与裴落地同时，一缕黑烟从其背后剥离，贴院墙急速远去；不预设烟的身份。",
+          "dialogue": "无台词\n音效：黑烟掠墙声",
+          "sceneId": "14-04",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "pei-changzai-red-dress",
+            "pei-silver-needle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "黑烟掠墙声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院及院外",
+              "quote": "场景：渭城郊外·方闲小院及院外，夏至夜，内／外",
+              "offset": 2073,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "裴长在停步，取出银针，回头望青槐",
+              "offset": 2127,
+              "sceneId": "14-04"
+            }
+          ]
+        }
+      ],
+      "duration": 6,
+      "id": "part15",
+      "assetIds": [
+        "fang-courtyard-night",
+        "pei-changzai-red-dress",
+        "pei-silver-needle-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "qing-huai-default"
+      ],
+      "openingAssetIds": [
+        "fang-courtyard-night",
+        "pei-changzai-red-dress",
+        "pei-silver-needle-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "14-04"
+      ],
+      "summary": "方闲抬头看屋檐，夏叶坐在他身旁；青槐在墙外，首镜画外。 裴落入院内，青槐沿夜路逃走；黑烟同时自裴背后剥离贴墙远去。",
+      "combat": false,
+      "scene": "14-04 @渭城郊外方闲小院 夜 外",
+      "characters": "仅逐镜所列的主体可见或发声。",
+      "independentGeneration": "开场、逐镜人物位置、动作与道具形态按时序衔接。",
+      "dialogueThrough": {
+        "line": 44
+      },
+      "prompt": "←承上：夏至夜，@方闲_白袍造型抬头看屋檐，@夏叶_扎发造型坐在他身旁；@青槐在墙外，首镜画外。\n场景：14-04 @渭城郊外方闲小院 夜 外\n人物：仅逐镜所列的主体可见或发声。\n总时长：6秒\n独立生成：开场、逐镜人物位置、动作与道具形态按时序衔接。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：院内宽中景，从屋檐跟身影跃落，桌边二人在下方；落下时显出轮廓是对青槐能看见身影的制作表达。\n画面与动作：屋檐处的裴此前隐身，他攥@裴长在银针跃入小院，落下时出现可见身影；@方闲_白袍造型和@夏叶_扎发造型在院内桌边看向屋檐。\n对白／音效：无台词\n音效：跃落衣风、落地\n\n镜头 02（2.5–4.5秒）\n景别／机位／运动：从外墙侧拍青槐与院内落下身影，随青槐转身跟步。\n画面与动作：墙外@青槐见裴身影落下，立刻转身沿夜路拼命奔跑。\n对白／音效：无台词\n音效：急促脚步\n\n镜头 03（4.5–6秒）\n景别／机位／运动：从落地侧面跟黑烟沿墙滑行，标明与前两镜同一时刻。\n画面与动作：与裴落地同时，一缕黑烟从其背后剥离，贴院墙急速远去；不预设烟的身份。\n对白／音效：无台词\n音效：黑烟掠墙声\n\n→衔接：裴落入院内，@青槐沿夜路逃走；黑烟同时自裴背后剥离贴墙远去。"
+    }
+  ]
+}

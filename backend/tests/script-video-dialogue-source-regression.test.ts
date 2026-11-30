@@ -100,3 +100,33 @@ test('原文完整镜头无错漏告警，删词与漏句仍告警', () => {
   assert.ok(warnings(card([lines[0], '方闲_白袍造型：请自重。', lines[2], lines[3]])).some(x => x.code === 'DIALOGUE_CHANGED'))
   assert.ok(warnings(card([lines[0], lines[2], lines[3], '无台词'])).some(x => x.code === 'DIALOGUE_CHANGED' || x.code === 'DIALOGUE_MISSING'))
 })
+
+
+test('动作行首招牌或物件引号不冒充无主对白，独立引号对白仍保留', () => {
+  const script = [
+    '人物：方闲_白袍造型',
+    '方闲_白袍造型：进去看看。',
+    '△“曜火酒楼”牌子还亮着，方闲推开门。',
+    '△“夏叶”二字写在册上。',
+    '△“别走！”这几个字刻在门后。',
+    '△“伯伯”两个字被他咬得格外清楚。',
+    '△青槐看看这几道“招牌菜”，按住翠绿指环。',
+    '△往事回溯：昔日太子府中，太子妃静卧不动。',
+    '“我在这里。”',
+    '△“快走！”',
+    '△ 他喊道：“等一等！”',
+  ].join('\n')
+  assert.deepEqual(sourceDialogue(script, true), [
+    { speaker: '方闲_白袍造型', text: '进去看看。' },
+    { speaker: '', text: '我在这里。' },
+    { speaker: '', text: '快走！' },
+    { speaker: '他喊道', text: '等一等！' },
+  ])
+})
+
+test('正式对白外层直角引号保留内部中文引语，后句仍按原序核验', () => {
+  const script = '柳湘灵：我还以为是“明月入怀”那样的字眼。\n姬展眉：说好就行。'
+  const c = card(['柳湘灵：「我还以为是“明月入怀”那样的字眼。」', '姬展眉：「说好就行。」'])
+  const warnings = getScriptVideoContentWarnings({ script, assets: [], cards: [c] })
+  assert.deepEqual(warnings.filter(x => /^(?:DIALOGUE_|PROMPT_DIALOGUE_)/u.test(x.code)), [])
+})

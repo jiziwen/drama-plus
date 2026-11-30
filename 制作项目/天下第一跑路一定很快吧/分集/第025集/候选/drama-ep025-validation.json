@@ -1,0 +1,21 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 56,
+  "assets": 866,
+  "storyboards": 1,
+  "warnings": [
+    {
+      "code": "ASSET_AMBIGUOUS",
+      "cardId": "part1",
+      "message": "秘室修成 镜头 03的「青槐」有多个匹配，请用 @ 选定具体素材（青槐_养容后兜帽、青槐_养容后未戴兜帽）",
+      "episodeId": "e025"
+    },
+    {
+      "code": "ASSET_UNBOUND",
+      "cardId": "part3",
+      "message": "决定朝歌尚未绑定 @姬展眉_回城",
+      "episodeId": "e025"
+    }
+  ]
+}

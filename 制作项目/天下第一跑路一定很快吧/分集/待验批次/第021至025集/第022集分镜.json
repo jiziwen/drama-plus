@@ -1,0 +1,3552 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e022",
+  "scriptDigest": "eec1b4a21375408933d3de16ce4b108ef7df54900003f858a4c0581898a098d8",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fang-storage-bag-018-default",
+      "digest": "616ec87f85b428f50068c9488dba225f190641a4d4a35119165bdcff3418b5df"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "li-magistrate-lushu-default",
+      "digest": "7d0bf2cbe1e79851a5323b59f79d8a316a1d4ae6fdee52ecaf81ba7df4b4007e"
+    },
+    {
+      "assetId": "lushu-fine-clothes-patron-default",
+      "digest": "50990ad0ca44c3146247dbe4352219b90d98eb39189d90d5e6dbc074f0f095fa"
+    },
+    {
+      "assetId": "lushu-grotto-smile-manual-default",
+      "digest": "66f682108953c65bfcfd29d7513b89da451b7af246775621ab472a7e21c40ca0"
+    },
+    {
+      "assetId": "lushu-lanterns-default",
+      "digest": "f5f288666acf563ab7a0262b7abe964d9f3249f3d22318c0f18e9ac4d349209d"
+    },
+    {
+      "assetId": "lushu-middle-aged-patron-default",
+      "digest": "e9a0ecb13a64977b6e23646edb64af0f8a8c8d97c389fa72b292e719b0f255a9"
+    },
+    {
+      "assetId": "lushu-night-market-crowd-default",
+      "digest": "be0219e058d80414be1a850767e180fd4720de2296f01fb1ec6933b8b23b58cb"
+    },
+    {
+      "assetId": "lushu-night-market-night",
+      "digest": "9fd008e0aa24e0790b751ad52854f4e814f89b35e69b079f57196d13beae42b7"
+    },
+    {
+      "assetId": "lushu-ordinary-handkerchief-default",
+      "digest": "b874126118d94cc407abb11aa5c318bd84c521acf1a9e800eaa00515db117143"
+    },
+    {
+      "assetId": "lushu-patron-friend-default",
+      "digest": "89c4057176558cb4228f781aeeeb08007bf87ceebb0128fec6f5cb4fc3048fa9"
+    },
+    {
+      "assetId": "lushu-pink-handkerchief-default",
+      "digest": "9a62df9f70e6e063bda11eba5783655fe2d41197ced040c5bd78118828b93e9a"
+    },
+    {
+      "assetId": "lushu-window-women-default",
+      "digest": "f0778c1805bc09a2c623d6b185c37f24a1132e1ffcb8a2d8e20077c4ab86a7e2"
+    },
+    {
+      "assetId": "lushu-yamen-hall-day",
+      "digest": "813d915bccffb3b06b7e74f82a42da6f7dfaecdbfb5a09e68a9bdf0d87cfc3a5"
+    },
+    {
+      "assetId": "northern-unnamed-mountain-road-night",
+      "digest": "128f8205ed8b41331b4991cbc0c219f2533a38b3b8191d64c9fd1ecb5f926750"
+    },
+    {
+      "assetId": "qing-huai-coarse-cloth",
+      "digest": "7345aa30ccf00ccedbe015deb58348b45aa89d29686b3cfe7483732b9cb1692a"
+    },
+    {
+      "assetId": "qing-huai-default",
+      "digest": "ac5d7c3471a2f5c991c00f898a2216719e114556cad4fe3a756110ca6367c97f"
+    },
+    {
+      "assetId": "taiyin-blue-pill-default",
+      "digest": "8cf063d363485d443da727919a7ce4ce07d38a70de0ed9f18d00476cc7221422"
+    },
+    {
+      "assetId": "taiyin-cloud-box-default",
+      "digest": "73d81746fb6ca4edf4b818af2d372f45096938f15982e467c549fc7b1e8a00b5"
+    },
+    {
+      "assetId": "taiyin-crystal-skeleton-default",
+      "digest": "9b4c2df6d36f0dc078531afcf34365158aea50bd0e81321bda7dbe5e7bba704b"
+    },
+    {
+      "assetId": "taiyin-demon-emperor-voice",
+      "digest": "043efc9ce27dcb284db6b7dc458463a4250f6d0aaf60c6b133dc6099bdcbf9e8"
+    },
+    {
+      "assetId": "taiyin-green-ring-default",
+      "digest": "6897883792565dfeaf403bf7ce977918cf2c19846d7e992be974976399ec5977"
+    },
+    {
+      "assetId": "taiyin-jade-case-default",
+      "digest": "6d41bd2fa5e13797d3e68e3a6d6a15e4d34c615afcde42e3db22848726b53ea8"
+    },
+    {
+      "assetId": "taiyin-pink-liquid-bottle-default",
+      "digest": "028026c1fbd9ecc54752c01eac0fe30f5cbfacbf9c8c623103321da9d3d99083"
+    },
+    {
+      "assetId": "taiyin-secret-room-unknown",
+      "digest": "39473ed3daf35c145b5b608592826c0908360b8c3e90edfc666b83369259fe72"
+    },
+    {
+      "assetId": "taiyin-secret-wall-needle-default",
+      "digest": "a5d8f61470bdb4792bef42f35230a1a4a0c18e808a29707481b5beadade4e81d"
+    },
+    {
+      "assetId": "taiyin-seven-kill-manual-default",
+      "digest": "95f87f5e21e9d5dd7ed44d39ceb8fac8aa4dd1c54b4de1560cdfa9c7b91dff0b"
+    },
+    {
+      "assetId": "taiyin-vanity-mirror-default",
+      "digest": "ddf7e491236e7ee4ef7603f27f0ec8ed399458efbe65554701cae4b2dddddb76"
+    },
+    {
+      "assetId": "taiyin-waterfall-exterior-unknown",
+      "digest": "9db4ce503cac4768beef965c5a13b3f4b6585d641a45b3a205254a9840d1c313"
+    },
+    {
+      "assetId": "wugu-elder-black-robe",
+      "digest": "68f67d31e251c5561c3568e82c093df01332cd42c08adf66f6a8dd96b18e3b0c"
+    },
+    {
+      "assetId": "wugu-travel-bundle-default",
+      "digest": "a0621f94abcd03e0456589ca154442ac6724ff5c6a9f20120b6a9c9e993e6758"
+    },
+    {
+      "assetId": "wugu-travel-quilt-default",
+      "digest": "9f0e7f60d4ab17ce30ff73660bc859bd792573000c161d239dff731a35b01329"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "yan-autopsy-record-default",
+      "digest": "eb817f54436bc38003ef077476b01f019aa555344ca5bb5c3aaf0da1b457a4e9"
+    },
+    {
+      "assetId": "yan-identity-token-022-default",
+      "digest": "b487e61c176bb91ce2139c31b7b21a884d95fa918fddcd7b238b86e8cb8817f4"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画，夜市暖灯与山林水幕、秘室形成区分。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音；太阴残魂全程VO，入环后由戒环传声；无骨OS不动嘴。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "青槐保持本人粗布衣状态，残魂没有具象身体。",
+    "sceneAndCamera": "夜市、山门、瀑布秘室、县衙独立呈现。",
+    "soundAndEditing": "夏叶笑、老人喷嚏、瀑布水声及角色内心声区分。",
+    "continuityReview": "手绢抛弃，黑烟入环，服药先丹后液，昏倒后有时间跳转，宝典收回袋中。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "夜市酒摊中年人",
+        "appearance": "古风修仙三维动画，中年人，头发斑白，外貌细节未明确处可编辑。",
+        "voice": "中年男性声音，中音略哑，自然倾诉，中等音量，中速，普通话；除年龄外细节待试音。"
+      },
+      {
+        "name": "无骨老人_黑袍",
+        "appearance": "架空古风修仙三维动画，年长男性，一身黑色古风衣袍，面部显苍老，其他外貌细节可编辑。",
+        "voice": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "青槐_粗布麻衣",
+        "appearance": "架空古风修仙三维动画，成年女性，穿朴素粗布麻衣，容貌沿用青槐，服色和发型细节可编辑。",
+        "voice": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      },
+      {
+        "name": "青槐",
+        "appearance": "架空古风修仙三维动画，成年女性，青色古风衣裙，神态警觉，发型、年龄细节和衣饰可编辑。",
+        "voice": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      },
+      {
+        "name": "太阴魔帝",
+        "appearance": "架空古风修仙三维动画，仅有画外残魂声音，原文未提供可见容貌与身体，不据此指定入画形象。",
+        "voice": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      },
+      {
+        "name": "鹿水县李县令",
+        "appearance": "架空古风修仙三维动画，成年男性县令，古风官服，神态谨慎，年龄细节与服色可编辑。",
+        "voice": "成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "夜市的好运",
+      "duration": 28.0,
+      "summary": "夜市楼上女子倚窗，方闲牵夏叶走过楼下。 桃粉手绢飘到方闲头顶，夏叶指着他笑。",
+      "assetIds": [
+        "lushu-night-market-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lushu-window-women-default",
+        "lushu-fine-clothes-patron-default",
+        "lushu-ordinary-handkerchief-default",
+        "lushu-pink-handkerchief-default"
+      ],
+      "sourceSceneIds": [
+        "22-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "酒摊与花灯",
+      "duration": 25.0,
+      "summary": "方闲头上落着桃粉手绢，夏叶在旁指着他。 两人牵手站在人流旁，夏叶指纹样，方闲俯身听。",
+      "assetIds": [
+        "lushu-night-market-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lushu-pink-handkerchief-default",
+        "lushu-night-market-crowd-default",
+        "lushu-middle-aged-patron-default",
+        "lushu-patron-friend-default",
+        "lushu-lanterns-default"
+      ],
+      "sourceSceneIds": [
+        "22-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "无骨夜宿",
+      "duration": 26,
+      "summary": "无骨老人抱包袱从无名魔门山门退下。 老人卧在树下，拉被角、摸身旁包袱后闭眼。",
+      "assetIds": [
+        "northern-unnamed-mountain-road-night",
+        "wugu-elder-black-robe",
+        "wugu-travel-bundle-default",
+        "wugu-travel-quilt-default"
+      ],
+      "sourceSceneIds": [
+        "22-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "水幕后的秘藏",
+      "duration": 25.0,
+      "summary": "青槐在瀑布前等候，发梢被水珠打湿。 青槐推开石门，在梳妆台边望向墙上银针。",
+      "assetIds": [
+        "taiyin-waterfall-exterior-unknown",
+        "qing-huai-coarse-cloth",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice",
+        "taiyin-secret-room-unknown",
+        "taiyin-secret-wall-needle-default"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "指环与残魂",
+      "duration": 24.0,
+      "summary": "青槐在秘室梳妆台旁，望向墙上银针。 残魂进入指环，青槐把指环拿在手中，听到一成后回应。",
+      "assetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-cloud-box-default",
+        "taiyin-green-ring-default",
+        "taiyin-demon-emperor-voice",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "服药与醒转",
+      "duration": 20,
+      "summary": "青槐拿着翠绿指环，残魂在其中。 青槐倒下后再醒，摸指环听到声音，松手坐到镜前。",
+      "assetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-green-ring-default",
+        "taiyin-jade-case-default",
+        "taiyin-blue-pill-default",
+        "taiyin-pink-liquid-bottle-default",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice",
+        "taiyin-vanity-mirror-default"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "镜前检查",
+      "duration": 20.0,
+      "summary": "青槐醒后坐在镜前，手上戴着指环。 青槐掌心灵力流畅，望镜中自己，准备继续寻找。",
+      "assetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-vanity-mirror-default",
+        "taiyin-green-ring-default",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "床帐与尸骨",
+      "duration": 17.0,
+      "summary": "青槐在秘室准备继续寻找。 青槐收起七杀诀与尸骨，戴着指环看过陈列的玉匣。",
+      "assetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-green-ring-default",
+        "taiyin-seven-kill-manual-default",
+        "taiyin-crystal-skeleton-default",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice",
+        "taiyin-jade-case-default"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "县衙问价",
+      "duration": 17.0,
+      "summary": "县衙正堂，方闲、夏叶面对李县令。 方闲将未卖出的宝典收回自己的储物袋。",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-magistrate-lushu-default",
+        "yan-identity-token-022-default",
+        "yan-autopsy-record-default",
+        "lushu-grotto-smile-manual-default",
+        "fang-storage-bag-018-default"
+      ],
+      "sourceSceneIds": [
+        "22-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "武比奖赏与告辞",
+      "duration": 17,
+      "summary": "方闲将宝典收回袋中，李县令在案前。 方闲牵夏叶离开，李县令送到门口，宝典仍在方闲的袋里。",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "li-magistrate-lushu-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fang-storage-bag-018-default"
+      ],
+      "sourceSceneIds": [
+        "22-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "夜市的好运",
+      "opening": "夜市楼上女子倚窗，方闲牵夏叶走过楼下。",
+      "ending": "桃粉手绢飘到方闲头顶，夏叶指着他笑。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5.5,
+          "camera": "街面中远景，跟随两人再抬向楼窗",
+          "action": "两人牵手穿过夜市；楼上女子倚窗丢手绢，华服公子摘下蒙脸手绢含笑登楼，夏叶目送。",
+          "dialogue": "无台词",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lushu-window-women-default",
+            "lushu-fine-clothes-patron-default",
+            "lushu-ordinary-handkerchief-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-window-women-default",
+              "usage": "visual",
+              "label": "倚窗女子",
+              "quote": "楼上有女子倚窗",
+              "offset": 67,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-fine-clothes-patron-default",
+              "usage": "visual",
+              "label": "华服公子",
+              "quote": "一位华服公子取下蒙在脸上的手绢",
+              "offset": 83,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-ordinary-handkerchief-default",
+              "usage": "visual",
+              "label": "公子接到的手绢",
+              "quote": "一位华服公子取下蒙在脸上的手绢",
+              "offset": 83,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.5,
+          "camera": "夏叶看向楼上的近景",
+          "action": "上一镜登楼动作已结束，@夏叶_扎发造型向画外发问。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，这些人丢手绢是什么意思呀？」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的，这些人丢手绢是什么意思呀？",
+              "offset": 117,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "方闲侧面近景",
+          "action": "方闲轻描淡写回她。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「她们手滑了。」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：她们手滑了。",
+              "offset": 141,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "夏叶近景，回望楼上",
+          "action": "夏叶不解地继续问。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那被手绢丢中的人为什么这么高兴呀？」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：那被手绢丢中的人为什么这么高兴呀？",
+              "offset": 159,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5,
+          "camera": "牵手双人中景，缓慢随行",
+          "action": "方闲说起当地习俗和好运。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「可能是当地习俗吧，被手绢丢中的人会有好运气。」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：可能是当地习俗吧，被手绢丢中的人会有好运气。",
+              "offset": 183,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1,
+          "camera": "夏叶面部特写",
+          "action": "夏叶抬脸，眼睛亮起。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「好运气？」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：好运气？",
+              "offset": 217,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2,
+          "camera": "绢落点与夏叶近景",
+          "action": "桃粉手绢飘到方闲头顶；夏叶指着他先笑出声。",
+          "dialogue": "无台词",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lushu-pink-handkerchief-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夏叶笑声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-pink-handkerchief-default",
+              "usage": "visual",
+              "label": "手绢",
+              "quote": "一方桃粉手绢恰好飘到方闲_白袍造型头顶",
+              "offset": 241,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶指着他，笑出了声",
+              "offset": 261,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 4.5,
+          "camera": "夏叶近景",
+          "action": "笑后夏叶告诉方会来好运气。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的！咱们要来好运气啦！」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的！咱们要来好运气啦！",
+              "offset": 276,
+              "sceneId": "22-01"
+            }
+          ]
+        }
+      ],
+      "duration": 28.0,
+      "assetIds": [
+        "lushu-night-market-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lushu-window-women-default",
+        "lushu-fine-clothes-patron-default",
+        "lushu-ordinary-handkerchief-default",
+        "lushu-pink-handkerchief-default"
+      ],
+      "openingAssetIds": [
+        "lushu-night-market-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lushu-window-women-default",
+        "lushu-fine-clothes-patron-default",
+        "lushu-ordinary-handkerchief-default"
+      ],
+      "sourceSceneIds": [
+        "22-01"
+      ],
+      "summary": "夜市楼上女子倚窗，方闲牵夏叶走过楼下。 桃粉手绢飘到方闲头顶，夏叶指着他笑。",
+      "combat": false,
+      "scene": "22-01 @鹿水县夜市 夜 外 | 镜头01–08",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 6
+      },
+      "prompt": "←承上：夜市楼上女子倚窗，@方闲_白袍造型牵@夏叶_扎发造型走过楼下。\n场景：22-01 @鹿水县夜市 夜 外 | 镜头01–08\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：28秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5.5秒）\n景别／机位／运动：街面中远景，跟随两人再抬向楼窗\n画面与动作：两人牵手穿过夜市；楼上女子倚窗丢手绢，华服公子摘下蒙脸手绢含笑登楼，@夏叶_扎发造型目送。\n对白／音效：无台词\n\n镜头 02（5.5–10秒）\n景别／机位／运动：夏叶看向楼上的近景\n画面与动作：上一镜登楼动作已结束，@夏叶_扎发造型向画外发问。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，这些人丢手绢是什么意思呀？」\n\n镜头 03（10–11.5秒）\n景别／机位／运动：方闲侧面近景\n画面与动作：@方闲_白袍造型轻描淡写回她。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「她们手滑了。」\n\n镜头 04（11.5–15.5秒）\n景别／机位／运动：夏叶近景，回望楼上\n画面与动作：@夏叶_扎发造型不解地继续问。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那被手绢丢中的人为什么这么高兴呀？」\n\n镜头 05（15.5–20.5秒）\n景别／机位／运动：牵手双人中景，缓慢随行\n画面与动作：@方闲_白袍造型说起当地习俗和好运。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「可能是当地习俗吧，被手绢丢中的人会有好运气。」\n\n镜头 06（20.5–21.5秒）\n景别／机位／运动：夏叶面部特写\n画面与动作：@夏叶_扎发造型抬脸，眼睛亮起。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「好运气？」\n\n镜头 07（21.5–23.5秒）\n景别／机位／运动：绢落点与夏叶近景\n画面与动作：桃粉手绢飘到@方闲_白袍造型头顶；@夏叶_扎发造型指着他先笑出声。\n对白／音效：无台词\n音效：@夏叶_扎发造型笑声\n\n镜头 08（23.5–28秒）\n景别／机位／运动：夏叶近景\n画面与动作：笑后@夏叶_扎发造型告诉方会来好运气。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的！咱们要来好运气啦！」\n\n→衔接：桃粉手绢飘到@方闲_白袍造型头顶，@夏叶_扎发造型指着他笑。"
+    },
+    {
+      "id": "part2",
+      "title": "酒摊与花灯",
+      "opening": "方闲头上落着桃粉手绢，夏叶在旁指着他。",
+      "ending": "两人牵手站在人流旁，夏叶指纹样，方闲俯身听。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "街面中景，快速跟随",
+          "action": "路人望来，方闲脸热，扯下手绢丢开，拉夏叶快步跑开。",
+          "dialogue": "无台词",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lushu-pink-handkerchief-default",
+            "lushu-night-market-crowd-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-pink-handkerchief-default",
+              "usage": "visual",
+              "label": "手绢",
+              "quote": "一方桃粉手绢恰好飘到方闲_白袍造型头顶",
+              "offset": 241,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-night-market-crowd-default",
+              "usage": "visual",
+              "label": "路人",
+              "quote": "路人望过来",
+              "offset": 298,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6,
+          "camera": "两人侧向跟拍",
+          "action": "夏叶回头问手绢为何不还。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，手绢不用还回去吗？刚刚被丢中的人都上楼了呀？」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的，手绢不用还回去吗？刚刚被丢中的人都上楼了呀？",
+              "offset": 341,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.5,
+          "camera": "方闲近景",
+          "action": "方闲一本正经回答，夏叶点头。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「手绢不还，好运气就留在咱们这了。」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：手绢不还，好运气就留在咱们这了。",
+              "offset": 374,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "酒摊中景",
+          "action": "中年人捂脸伏桌，朋友拍背；方夏经过时听中年人画外声音，不露口型。",
+          "dialogue": "夜市酒摊中年人（VO）【中年男性声音，中音略哑，自然倾诉，中等音量，中速，普通话；除年龄外细节待试音。｜自然｜中等音量｜VO（1/1）｜普通话】：「她说对我没有任何感情，包括同情！」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lushu-middle-aged-patron-default",
+            "lushu-patron-friend-default"
+          ],
+          "speakerAssetIds": [
+            "lushu-middle-aged-patron-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-middle-aged-patron-default",
+              "usage": "visual",
+              "label": "酒摊中年人",
+              "quote": "一个中年人捂着脸，伏在桌上",
+              "offset": 416,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-patron-friend-default",
+              "usage": "visual",
+              "label": "朋友",
+              "quote": "朋友在旁拍背",
+              "offset": 430,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-middle-aged-patron-default",
+              "usage": "speaker",
+              "label": "夜市酒摊中年人",
+              "quote": "中年人（VO）：她说对我没有任何感情，包括同情！",
+              "offset": 468,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "方闲侧脸近景",
+          "action": "画外话结束后，方闲看男人斑白发间，笑意微收。",
+          "dialogue": "无台词",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "lushu-middle-aged-patron-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-middle-aged-patron-default",
+              "usage": "visual",
+              "label": "酒摊中年人",
+              "quote": "一个中年人捂着脸，伏在桌上",
+              "offset": 416,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.5,
+          "camera": "夏叶手指落在方闲肩头，切灯架",
+          "action": "夏叶戳方闲肩，指向灯架；方闲转回头。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的。」\n方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯？」",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lushu-lanterns-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair",
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-lanterns-default",
+              "usage": "visual",
+              "label": "花灯",
+              "quote": "花灯映红夏叶的脸",
+              "offset": 577,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的。",
+              "offset": 545,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：嗯？",
+              "offset": 556,
+              "sceneId": "22-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3,
+          "camera": "花灯暖光近景接双人中景",
+          "action": "花灯映红夏叶的脸，她一盏盏看并指纹样；方俯身听，神情舒展，牵手放松。",
+          "dialogue": "无台词",
+          "sceneId": "22-01",
+          "visualAssetIds": [
+            "lushu-night-market-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lushu-lanterns-default",
+            "lushu-night-market-crowd-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-night-market-night",
+              "usage": "visual",
+              "label": "夜市",
+              "quote": "场景：鹿水县·夜市，次日夜，外",
+              "offset": 15,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+              "offset": 51,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-lanterns-default",
+              "usage": "visual",
+              "label": "花灯",
+              "quote": "花灯映红夏叶的脸",
+              "offset": 577,
+              "sceneId": "22-01"
+            },
+            {
+              "assetId": "lushu-night-market-crowd-default",
+              "usage": "visual",
+              "label": "路人",
+              "quote": "路人望过来",
+              "offset": 298,
+              "sceneId": "22-01"
+            }
+          ]
+        }
+      ],
+      "duration": 25.0,
+      "assetIds": [
+        "lushu-night-market-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lushu-pink-handkerchief-default",
+        "lushu-night-market-crowd-default",
+        "lushu-middle-aged-patron-default",
+        "lushu-patron-friend-default",
+        "lushu-lanterns-default"
+      ],
+      "openingAssetIds": [
+        "lushu-night-market-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lushu-pink-handkerchief-default",
+        "lushu-night-market-crowd-default"
+      ],
+      "sourceSceneIds": [
+        "22-01"
+      ],
+      "summary": "方闲头上落着桃粉手绢，夏叶在旁指着他。 两人牵手站在人流旁，夏叶指纹样，方闲俯身听。",
+      "combat": false,
+      "scene": "22-01 @鹿水县夜市 夜 外 | 镜头01–07",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 11
+      },
+      "prompt": "←承上：@方闲_白袍造型头上落着桃粉手绢，@夏叶_扎发造型在旁指着他。\n场景：22-01 @鹿水县夜市 夜 外 | 镜头01–07\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：25秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：街面中景，快速跟随\n画面与动作：路人望来，@方闲_白袍造型脸热，扯下手绢丢开，拉@夏叶_扎发造型快步跑开。\n对白／音效：无台词\n\n镜头 02（4–10秒）\n景别／机位／运动：两人侧向跟拍\n画面与动作：@夏叶_扎发造型回头问手绢为何不还。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，手绢不用还回去吗？刚刚被丢中的人都上楼了呀？」\n\n镜头 03（10–13.5秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型一本正经回答，@夏叶_扎发造型点头。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「手绢不还，好运气就留在咱们这了。」\n\n镜头 04（13.5–17.5秒）\n景别／机位／运动：酒摊中景\n画面与动作：@夜市酒摊中年人捂脸伏桌，朋友拍背；方夏经过时听@夜市酒摊中年人画外声音，不露口型。\n对白／音效：@夜市酒摊中年人（VO）【中年男性声音，中音略哑，自然倾诉，中等音量，中速，普通话；除年龄外细节待试音。｜自然｜中等音量｜VO（1/1）｜普通话】：「她说对我没有任何感情，包括同情！」\n\n镜头 05（17.5–19.5秒）\n景别／机位／运动：方闲侧脸近景\n画面与动作：画外话结束后，@方闲_白袍造型看男人斑白发间，笑意微收。\n对白／音效：无台词\n\n镜头 06（19.5–22秒）\n景别／机位／运动：夏叶手指落在方闲肩头，切灯架\n画面与动作：@夏叶_扎发造型戳@方闲_白袍造型肩，指向灯架；@方闲_白袍造型转回头。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的。」\n@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「嗯？」\n\n镜头 07（22–25秒）\n景别／机位／运动：花灯暖光近景接双人中景\n画面与动作：花灯映红@夏叶_扎发造型的脸，她一盏盏看并指纹样；方俯身听，神情舒展，牵手放松。\n对白／音效：无台词\n\n→衔接：两人牵手站在人流旁，@夏叶_扎发造型指纹样，@方闲_白袍造型俯身听。"
+    },
+    {
+      "id": "part3",
+      "title": "无骨夜宿",
+      "opening": "无骨老人抱包袱从无名魔门山门退下。",
+      "ending": "老人卧在树下，拉被角、摸身旁包袱后闭眼。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "山门远景，跟随老人",
+          "action": "老人抱包袱退下，门合拢；他回望后沿山道走远。",
+          "dialogue": "无台词",
+          "sceneId": "22-02",
+          "visualAssetIds": [
+            "northern-unnamed-mountain-road-night",
+            "wugu-elder-black-robe",
+            "wugu-travel-bundle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-unnamed-mountain-road-night",
+              "usage": "visual",
+              "label": "山道",
+              "quote": "场景：北域·山道，夜，外",
+              "offset": 699,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "将黑袍裹得更紧",
+              "offset": 808,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-travel-bundle-default",
+              "usage": "visual",
+              "label": "包袱",
+              "quote": "无骨老人抱着包袱",
+              "offset": 726,
+              "sceneId": "22-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6,
+          "camera": "树下中景",
+          "action": "老人取出被子铺草间，背树坐下打喷嚏，裹紧黑袍。",
+          "dialogue": "无台词",
+          "sceneId": "22-02",
+          "visualAssetIds": [
+            "northern-unnamed-mountain-road-night",
+            "wugu-elder-black-robe",
+            "wugu-travel-bundle-default",
+            "wugu-travel-quilt-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [
+            "老人喷嚏、夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "northern-unnamed-mountain-road-night",
+              "usage": "visual",
+              "label": "山道",
+              "quote": "场景：北域·山道，夜，外",
+              "offset": 699,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "将黑袍裹得更紧",
+              "offset": 808,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-travel-bundle-default",
+              "usage": "visual",
+              "label": "包袱",
+              "quote": "无骨老人抱着包袱",
+              "offset": 726,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-travel-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "他取出被子，铺在草间",
+              "offset": 778,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人_黑袍",
+              "quote": "他打了个喷嚏",
+              "offset": 801,
+              "sceneId": "22-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 11,
+          "camera": "老人近中景",
+          "action": "老人不动嘴，发完心声后仍坐着。",
+          "dialogue": "无骨老人_黑袍（OS）【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜OS（1/1）｜普通话】：「一手建立的蚀骨殿，散了。实力强劲的无妄山，被朝廷剿了。刚加入的罗睺宫，屁股还没坐热，掌门就死了。」",
+          "sceneId": "22-02",
+          "visualAssetIds": [
+            "northern-unnamed-mountain-road-night",
+            "wugu-elder-black-robe",
+            "wugu-travel-bundle-default",
+            "wugu-travel-quilt-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "northern-unnamed-mountain-road-night",
+              "usage": "visual",
+              "label": "山道",
+              "quote": "场景：北域·山道，夜，外",
+              "offset": 699,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "将黑袍裹得更紧",
+              "offset": 808,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-travel-bundle-default",
+              "usage": "visual",
+              "label": "包袱",
+              "quote": "无骨老人抱着包袱",
+              "offset": 726,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-travel-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "他取出被子，铺在草间",
+              "offset": 778,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人_黑袍",
+              "quote": "无骨老人（OS）：一手建立的蚀骨殿，散了。实力强劲的无妄山，被朝廷剿了。刚加入的罗睺宫，屁股还没坐热，掌门就死了。",
+              "offset": 820,
+              "sceneId": "22-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5,
+          "camera": "树下近中景",
+          "action": "心声结束后，老人低头看手，慢慢躺下拉被角、望月、摸包袱后闭眼。",
+          "dialogue": "无台词",
+          "sceneId": "22-02",
+          "visualAssetIds": [
+            "northern-unnamed-mountain-road-night",
+            "wugu-elder-black-robe",
+            "wugu-travel-bundle-default",
+            "wugu-travel-quilt-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "northern-unnamed-mountain-road-night",
+              "usage": "visual",
+              "label": "山道",
+              "quote": "场景：北域·山道，夜，外",
+              "offset": 699,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "将黑袍裹得更紧",
+              "offset": 808,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-travel-bundle-default",
+              "usage": "visual",
+              "label": "包袱",
+              "quote": "无骨老人抱着包袱",
+              "offset": 726,
+              "sceneId": "22-02"
+            },
+            {
+              "assetId": "wugu-travel-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "他取出被子，铺在草间",
+              "offset": 778,
+              "sceneId": "22-02"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "assetIds": [
+        "northern-unnamed-mountain-road-night",
+        "wugu-elder-black-robe",
+        "wugu-travel-bundle-default",
+        "wugu-travel-quilt-default"
+      ],
+      "openingAssetIds": [
+        "northern-unnamed-mountain-road-night",
+        "wugu-elder-black-robe",
+        "wugu-travel-bundle-default"
+      ],
+      "sourceSceneIds": [
+        "22-02"
+      ],
+      "summary": "无骨老人抱包袱从无名魔门山门退下。 老人卧在树下，拉被角、摸身旁包袱后闭眼。",
+      "combat": false,
+      "scene": "22-02 @北域无名魔门山道 夜 外 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "prompt": "←承上：@无骨老人_黑袍抱包袱从无名魔门山门退下。\n场景：22-02 @北域无名魔门山道 夜 外 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：26秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：山门远景，跟随老人\n画面与动作：老人抱包袱退下，门合拢；他回望后沿山道走远。\n对白／音效：无台词\n音效：夜风\n\n镜头 02（4–10秒）\n景别／机位／运动：树下中景\n画面与动作：老人取出被子铺草间，背树坐下打喷嚏，裹紧黑袍。\n对白／音效：无台词\n音效：老人喷嚏、夜风\n\n镜头 03（10–21秒）\n景别／机位／运动：老人近中景\n画面与动作：老人不动嘴，发完心声后仍坐着。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜OS（1/1）｜普通话】(OS) ：「一手建立的蚀骨殿，散了。实力强劲的无妄山，被朝廷剿了。刚加入的罗睺宫，屁股还没坐热，掌门就死了。」\n\n镜头 04（21–26秒）\n景别／机位／运动：树下近中景\n画面与动作：心声结束后，老人低头看手，慢慢躺下拉被角、望月、摸包袱后闭眼。\n对白／音效：无台词\n\n→衔接：老人卧在树下，拉被角、摸身旁包袱后闭眼。"
+    },
+    {
+      "id": "part4",
+      "title": "水幕后的秘藏",
+      "opening": "青槐在瀑布前等候，发梢被水珠打湿。",
+      "ending": "青槐推开石门，在梳妆台边望向墙上银针。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "瀑布侧面中景",
+          "action": "青槐等许久，抬手拍拍脑袋发问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么进去？喂？在吗？」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-waterfall-exterior-unknown",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-waterfall-exterior-unknown",
+              "usage": "visual",
+              "label": "瀑布外",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：怎么进去？喂？在吗？",
+              "offset": 1023,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "青槐近景，水幕为背景",
+          "action": "残魂声音从青槐身上传来，她听着。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「不在。来了来了，别晃了。」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-waterfall-exterior-unknown",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-waterfall-exterior-unknown",
+              "usage": "visual",
+              "label": "瀑布外",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：不在。来了来了，别晃了。",
+              "offset": 1040,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "侧向远景跟入水幕",
+          "action": "红光从青槐手中射入瀑布；她撑起护身灵力跃过水幕。",
+          "dialogue": "无台词",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-waterfall-exterior-unknown",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "水声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-waterfall-exterior-unknown",
+              "usage": "visual",
+              "label": "瀑布外",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.5,
+          "camera": "狭窄通道中近景，随手中火移动",
+          "action": "青槐掌心火焰照着石壁，沿通道前行。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「阴森森的，跟盗墓一样。」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-waterfall-exterior-unknown",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-waterfall-exterior-unknown",
+              "usage": "visual",
+              "label": "瀑布外",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：阴森森的，跟盗墓一样。",
+              "offset": 1123,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "通道背影中景",
+          "action": "她继续前行，残魂在画外答话。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「这里就是我的墓啊。你继续向前，有惊喜。」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-waterfall-exterior-unknown",
+            "qing-huai-coarse-cloth"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-waterfall-exterior-unknown",
+              "usage": "visual",
+              "label": "瀑布外",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：这里就是我的墓啊。你继续向前，有惊喜。",
+              "offset": 1141,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 11,
+          "camera": "推门中景转室内全景",
+          "action": "青槐推石门，看见柜架、纱帐、梳妆台；她步慢，抚桌望向墙上银针。残魂指引她找盒与指环。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「别急，我把一切都藏在这里了。你先去梳妆台上找一个小盒子，里面有一枚指环。」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-secret-wall-needle-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-secret-wall-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "望向墙上悬着的银针",
+              "offset": 1218,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：别急，我把一切都藏在这里了。你先去梳妆台上找一个小盒子，里面有一枚指环。",
+              "offset": 1232,
+              "sceneId": "22-03"
+            }
+          ]
+        }
+      ],
+      "duration": 25.0,
+      "assetIds": [
+        "taiyin-waterfall-exterior-unknown",
+        "qing-huai-coarse-cloth",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice",
+        "taiyin-secret-room-unknown",
+        "taiyin-secret-wall-needle-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-waterfall-exterior-unknown",
+        "qing-huai-coarse-cloth"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "summary": "青槐在瀑布前等候，发梢被水珠打湿。 青槐推开石门，在梳妆台边望向墙上银针。",
+      "combat": false,
+      "scene": "22-03 @北域瀑布秘藏外 夜 外 | 镜头01–03\n22-03 @北域瀑布秘藏外 夜 内 | 镜头04–05\n22-03 @北域瀑布后秘藏 夜 内 | 镜头06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 17
+      },
+      "prompt": "←承上：@青槐_粗布麻衣在瀑布前等候，发梢被水珠打湿。\n场景：22-03 @北域瀑布秘藏外 夜 外 | 镜头01–03\n22-03 @北域瀑布秘藏外 夜 内 | 镜头04–05\n22-03 @北域瀑布后秘藏 夜 内 | 镜头06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：25秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：瀑布侧面中景\n画面与动作：@青槐_粗布麻衣等许久，抬手拍拍脑袋发问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么进去？喂？在吗？」\n\n镜头 02（2–4.5秒）\n景别／机位／运动：青槐近景，水幕为背景\n画面与动作：残魂声音从@青槐_粗布麻衣身上传来，她听着。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「不在。来了来了，别晃了。」\n\n镜头 03（4.5–7.5秒）\n景别／机位／运动：侧向远景跟入水幕\n画面与动作：红光从@青槐_粗布麻衣手中射入瀑布；她撑起护身灵力跃过水幕。\n对白／音效：无台词\n音效：水声\n\n镜头 04（7.5–10秒）\n景别／机位／运动：狭窄通道中近景，随手中火移动\n画面与动作：@青槐_粗布麻衣掌心火焰照着石壁，沿通道前行。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「阴森森的，跟盗墓一样。」\n\n镜头 05（10–14秒）\n景别／机位／运动：通道背影中景\n画面与动作：她继续前行，残魂在画外答话。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「这里就是我的墓啊。你继续向前，有惊喜。」\n\n镜头 06（14–25秒）\n景别／机位／运动：推门中景转室内全景\n画面与动作：@青槐_粗布麻衣推石门，看见柜架、纱帐、梳妆台；她步慢，抚桌望向墙上银针。残魂指引她找盒与指环。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「别急，我把一切都藏在这里了。你先去梳妆台上找一个小盒子，里面有一枚指环。」\n\n→衔接：@青槐_粗布麻衣推开石门，在梳妆台边望向墙上银针。"
+    },
+    {
+      "id": "part5",
+      "title": "指环与残魂",
+      "opening": "青槐在秘室梳妆台旁，望向墙上银针。",
+      "ending": "残魂进入指环，青槐把指环拿在手中，听到一成后回应。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "盒与手部特写",
+          "action": "青槐打开云纹漆盒取翠绿指环，黑烟自她身上飘出钻入指环。",
+          "dialogue": "无台词",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-cloud-box-default",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-cloud-box-default",
+              "usage": "visual",
+              "label": "云纹漆盒",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "青槐持环手部近景",
+          "action": "青槐手持指环，环中传来残魂的声音。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「舒服啦！」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：舒服啦！",
+              "offset": 1337,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5.5,
+          "camera": "青槐近景，指环入画",
+          "action": "青槐望环询问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你以后是不是不用休息了？你究竟还剩下多少实力？」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：那你以后是不是不用休息了？你究竟还剩下多少实力？",
+              "offset": 1359,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5,
+          "camera": "青槐手部近景",
+          "action": "残魂从环中回答，青槐低头看着它。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「大部分情况下不用，除非出手帮你。不到一半吧……」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：大部分情况下不用，除非出手帮你。不到一半吧……",
+              "offset": 1390,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 10,
+          "camera": "环与青槐面部交替近景",
+          "action": "青槐手指轻敲环面，残魂迟疑后继续解释；青槐简单回应。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜迟疑｜中等音量｜VO（1/1）｜普通话】：「大概一，一成吧……已经很够用了！有了这枚指环，我便能逐渐恢复，而且我还有些特殊手段！」\n青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦。」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice",
+            "qing-huai-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：大概一，一成吧……已经很够用了！有了这枚指环，我便能逐渐恢复，而且我还有些特殊手段！",
+              "offset": 1456,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：哦。",
+              "offset": 1516,
+              "sceneId": "22-03"
+            }
+          ]
+        }
+      ],
+      "duration": 24.0,
+      "assetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-cloud-box-default",
+        "taiyin-green-ring-default",
+        "taiyin-demon-emperor-voice",
+        "qing-huai-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-cloud-box-default"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "summary": "青槐在秘室梳妆台旁，望向墙上银针。 残魂进入指环，青槐把指环拿在手中，听到一成后回应。",
+      "combat": false,
+      "scene": "22-03 @北域瀑布后秘藏 夜 内 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 22
+      },
+      "prompt": "←承上：@青槐_粗布麻衣在秘室梳妆台旁，望向墙上银针。\n场景：22-03 @北域瀑布后秘藏 夜 内 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：盒与手部特写\n画面与动作：@青槐_粗布麻衣打开@云纹漆盒取@翠绿指环，黑烟自她身上飘出钻入指环。\n对白／音效：无台词\n\n镜头 02（2.5–3.5秒）\n景别／机位／运动：青槐持环手部近景\n画面与动作：@青槐_粗布麻衣手持指环，环中传来残魂的声音。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「舒服啦！」\n\n镜头 03（3.5–9秒）\n景别／机位／运动：青槐近景，指环入画\n画面与动作：@青槐_粗布麻衣望环询问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「那你以后是不是不用休息了？你究竟还剩下多少实力？」\n\n镜头 04（9–14秒）\n景别／机位／运动：青槐手部近景\n画面与动作：残魂从环中回答，@青槐_粗布麻衣低头看着它。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「大部分情况下不用，除非出手帮你。不到一半吧……」\n\n镜头 05（14–24秒）\n景别／机位／运动：环与青槐面部交替近景\n画面与动作：@青槐_粗布麻衣手指轻敲环面，残魂迟疑后继续解释；@青槐_粗布麻衣简单回应。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜迟疑｜中等音量｜VO（1/1）｜普通话】：「大概一，一成吧……已经很够用了！有了这枚指环，我便能逐渐恢复，而且我还有些特殊手段！」\n@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦。」\n\n→衔接：残魂进入指环，@青槐_粗布麻衣把指环拿在手中，听到一成后回应。"
+    },
+    {
+      "id": "part6",
+      "title": "服药与醒转",
+      "opening": "青槐拿着翠绿指环，残魂在其中。",
+      "ending": "青槐倒下后再醒，摸指环听到声音，松手坐到镜前。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "手部特写",
+          "action": "青槐戴好指环，开玉匣，取蓝色丹药与粉红药液，闻瓶后蹙眉。",
+          "dialogue": "无台词",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default",
+            "taiyin-jade-case-default",
+            "taiyin-blue-pill-default",
+            "taiyin-pink-liquid-bottle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-jade-case-default",
+              "usage": "visual",
+              "label": "玉匣",
+              "quote": "按指引打开玉匣",
+              "offset": 1533,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-blue-pill-default",
+              "usage": "visual",
+              "label": "蓝色丹药",
+              "quote": "取出蓝色丹药与粉红药液",
+              "offset": 1541,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-pink-liquid-bottle-default",
+              "usage": "visual",
+              "label": "粉红药液",
+              "quote": "取出蓝色丹药与粉红药液",
+              "offset": 1541,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "青槐近景",
+          "action": "她看向指环提出疑问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是不是记错了？」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：你是不是记错了？",
+              "offset": 1576,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6,
+          "camera": "玉匣、丹药与药液近景",
+          "action": "残魂从指环回答，明确先丹药后药液。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「没错，就是这俩！直接吃掉就好，先服下丹药，再配合那瓶液体。」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default",
+            "taiyin-jade-case-default",
+            "taiyin-blue-pill-default",
+            "taiyin-pink-liquid-bottle-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-jade-case-default",
+              "usage": "visual",
+              "label": "玉匣",
+              "quote": "按指引打开玉匣",
+              "offset": 1533,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-blue-pill-default",
+              "usage": "visual",
+              "label": "蓝色丹药",
+              "quote": "取出蓝色丹药与粉红药液",
+              "offset": 1541,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-pink-liquid-bottle-default",
+              "usage": "visual",
+              "label": "粉红药液",
+              "quote": "取出蓝色丹药与粉红药液",
+              "offset": 1541,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：没错，就是这俩！直接吃掉就好，先服下丹药，再配合那瓶液体。",
+              "offset": 1591,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "侧面中景，缓慢下移",
+          "action": "青槐先服丹再喝药液，额头冒汗，以手撑住梳妆台；膝盖一软倒下，灯火模糊。",
+          "dialogue": "无台词",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-blue-pill-default",
+            "taiyin-pink-liquid-bottle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-blue-pill-default",
+              "usage": "visual",
+              "label": "蓝色丹药",
+              "quote": "取出蓝色丹药与粉红药液",
+              "offset": 1541,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-pink-liquid-bottle-default",
+              "usage": "visual",
+              "label": "粉红药液",
+              "quote": "取出蓝色丹药与粉红药液",
+              "offset": 1541,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "灯火模糊渐暗后淡入",
+          "action": "时间过去，青槐再醒来立即摸住指环。",
+          "dialogue": "无台词",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "镜前中景",
+          "action": "听见环中女声，青槐松手，坐到镜前。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「去照照镜子。」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default",
+            "taiyin-vanity-mirror-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "秘藏梳妆镜",
+              "quote": "坐到镜前",
+              "offset": 1719,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：去照照镜子。",
+              "offset": 1728,
+              "sceneId": "22-03"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "assetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-green-ring-default",
+        "taiyin-jade-case-default",
+        "taiyin-blue-pill-default",
+        "taiyin-pink-liquid-bottle-default",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice",
+        "taiyin-vanity-mirror-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-green-ring-default",
+        "taiyin-jade-case-default"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "summary": "青槐拿着翠绿指环，残魂在其中。 青槐倒下后再醒，摸指环听到声音，松手坐到镜前。",
+      "combat": false,
+      "scene": "22-03 @北域瀑布后秘藏 夜 内 | 镜头01–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：@青槐_粗布麻衣拿着@翠绿指环，残魂在其中。\n场景：22-03 @北域瀑布后秘藏 夜 内 | 镜头01–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：20秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：手部特写\n画面与动作：@青槐_粗布麻衣戴好指环，开玉匣，取蓝色丹药与粉红药液，闻瓶后蹙眉。\n对白／音效：无台词\n\n镜头 02（3–5秒）\n景别／机位／运动：青槐近景\n画面与动作：她看向指环提出疑问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你是不是记错了？」\n\n镜头 03（5–11秒）\n景别／机位／运动：玉匣、丹药与药液近景\n画面与动作：残魂从指环回答，明确先丹药后药液。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「没错，就是这俩！直接吃掉就好，先服下丹药，再配合那瓶液体。」\n\n镜头 04（11–15秒）\n景别／机位／运动：侧面中景，缓慢下移\n画面与动作：@青槐_粗布麻衣先服丹再喝药液，额头冒汗，以手撑住梳妆台；膝盖一软倒下，灯火模糊。\n对白／音效：无台词\n\n镜头 05（15–18秒）\n景别／机位／运动：灯火模糊渐暗后淡入\n画面与动作：时间过去，@青槐_粗布麻衣再醒来立即摸住指环。\n对白／音效：无台词\n\n镜头 06（18–20秒）\n景别／机位／运动：镜前中景\n画面与动作：听见环中女声，@青槐_粗布麻衣松手，坐到镜前。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「去照照镜子。」\n\n→衔接：@青槐_粗布麻衣倒下后再醒，摸指环听到声音，松手坐到镜前。"
+    },
+    {
+      "id": "part7",
+      "title": "镜前检查",
+      "opening": "青槐醒后坐在镜前，手上戴着指环。",
+      "ending": "青槐掌心灵力流畅，望镜中自己，准备继续寻找。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5.5,
+          "camera": "镜前中近景",
+          "action": "青槐看镜中自己发问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「我是不是，漂亮了一点？你说的好东西，指的是驻颜养容？」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-vanity-mirror-default",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "秘藏梳妆镜",
+              "quote": "坐到镜前",
+              "offset": 1719,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：我是不是，漂亮了一点？你说的好东西，指的是驻颜养容？",
+              "offset": 1752,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.5,
+          "camera": "镜中面容近景",
+          "action": "残魂从指环回应。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「这只是顺带的，我喜欢漂亮。你再检查下身体……」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-vanity-mirror-default",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "秘藏梳妆镜",
+              "quote": "坐到镜前",
+              "offset": 1719,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：这只是顺带的，我喜欢漂亮。你再检查下身体……",
+              "offset": 1785,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "掌心特写接镜中面部",
+          "action": "青槐运转灵力，掌心光流畅越过指节；她挺腰抬眼，逐渐睁大眼。",
+          "dialogue": "无台词",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-vanity-mirror-default",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-vanity-mirror-default",
+              "usage": "visual",
+              "label": "秘藏梳妆镜",
+              "quote": "坐到镜前",
+              "offset": 1719,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 7,
+          "camera": "青槐侧脸中景",
+          "action": "残魂承诺并催她继续找。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「我承诺的事，一定会办到。继续找，我留下的东西，远比你想象的要多。」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：我承诺的事，一定会办到。继续找，我留下的东西，远比你想象的要多。",
+              "offset": 1873,
+              "sceneId": "22-03"
+            }
+          ]
+        }
+      ],
+      "duration": 20.0,
+      "assetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-vanity-mirror-default",
+        "taiyin-green-ring-default",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-vanity-mirror-default",
+        "taiyin-green-ring-default"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "summary": "青槐醒后坐在镜前，手上戴着指环。 青槐掌心灵力流畅，望镜中自己，准备继续寻找。",
+      "combat": false,
+      "scene": "22-03 @北域瀑布后秘藏 夜 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 28
+      },
+      "prompt": "←承上：@青槐_粗布麻衣醒后坐在镜前，手上戴着指环。\n场景：22-03 @北域瀑布后秘藏 夜 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：20秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5.5秒）\n景别／机位／运动：镜前中近景\n画面与动作：@青槐_粗布麻衣看镜中自己发问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「我是不是，漂亮了一点？你说的好东西，指的是驻颜养容？」\n\n镜头 02（5.5–10秒）\n景别／机位／运动：镜中面容近景\n画面与动作：残魂从指环回应。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「这只是顺带的，我喜欢漂亮。你再检查下身体……」\n\n镜头 03（10–13秒）\n景别／机位／运动：掌心特写接镜中面部\n画面与动作：@青槐_粗布麻衣运转灵力，掌心光流畅越过指节；她挺腰抬眼，逐渐睁大眼。\n对白／音效：无台词\n\n镜头 04（13–20秒）\n景别／机位／运动：青槐侧脸中景\n画面与动作：残魂承诺并催她继续找。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「我承诺的事，一定会办到。继续找，我留下的东西，远比你想象的要多。」\n\n→衔接：@青槐_粗布麻衣掌心灵力流畅，望镜中自己，准备继续寻找。"
+    },
+    {
+      "id": "part8",
+      "title": "床帐与尸骨",
+      "opening": "青槐在秘室准备继续寻找。",
+      "ending": "青槐收起七杀诀与尸骨，戴着指环看过陈列的玉匣。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "中景缓跟到床边",
+          "action": "青槐戴环先取七杀诀，再掀开床帐，才看见榻上晶莹尸骨，停步收拢手指。",
+          "dialogue": "无台词",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default",
+            "taiyin-seven-kill-manual-default",
+            "taiyin-crystal-skeleton-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-seven-kill-manual-default",
+              "usage": "visual",
+              "label": "七杀诀",
+              "quote": "她依言取出七杀诀",
+              "offset": 1925,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-crystal-skeleton-default",
+              "usage": "visual",
+              "label": "尸骨",
+              "quote": "一具晶莹尸骨静静躺着",
+              "offset": 1943,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "青槐近景",
+          "action": "她看尸骨问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「帮你收尸么？想埋在哪？」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-crystal-skeleton-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-crystal-skeleton-default",
+              "usage": "visual",
+              "label": "尸骨",
+              "quote": "一具晶莹尸骨静静躺着",
+              "offset": 1943,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：帮你收尸么？想埋在哪？",
+              "offset": 1972,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 6,
+          "camera": "指环、尸骨交替近景",
+          "action": "残魂从环中答话。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「埋？暴殄天物啊！这可是好东西！炼器的时候，往里面加上一点……」",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default",
+            "taiyin-crystal-skeleton-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-crystal-skeleton-default",
+              "usage": "visual",
+              "label": "尸骨",
+              "quote": "一具晶莹尸骨静静躺着",
+              "offset": 1943,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（VO）：埋？暴殄天物啊！这可是好东西！炼器的时候，往里面加上一点……",
+              "offset": 1990,
+              "sceneId": "22-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.5,
+          "camera": "中景，目光从环转至尸骨",
+          "action": "青槐看环又看尸骨，张嘴欲言，最终收起尸骨与册子；目光移过玉匣，指环泛光。",
+          "dialogue": "无台词",
+          "sceneId": "22-03",
+          "visualAssetIds": [
+            "taiyin-secret-room-unknown",
+            "qing-huai-coarse-cloth",
+            "taiyin-green-ring-default",
+            "taiyin-seven-kill-manual-default",
+            "taiyin-crystal-skeleton-default",
+            "taiyin-jade-case-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "taiyin-secret-room-unknown",
+              "usage": "visual",
+              "label": "秘藏",
+              "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+              "offset": 1180,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "qing-huai-coarse-cloth",
+              "usage": "visual",
+              "label": "青槐延续麻衣候选，换装未明确",
+              "quote": "青槐站在瀑布前",
+              "offset": 987,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-green-ring-default",
+              "usage": "visual",
+              "label": "指环",
+              "quote": "青槐打开云纹漆盒，取出翠绿指环",
+              "offset": 1288,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-seven-kill-manual-default",
+              "usage": "visual",
+              "label": "七杀诀",
+              "quote": "她依言取出七杀诀",
+              "offset": 1925,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-crystal-skeleton-default",
+              "usage": "visual",
+              "label": "尸骨",
+              "quote": "一具晶莹尸骨静静躺着",
+              "offset": 1943,
+              "sceneId": "22-03"
+            },
+            {
+              "assetId": "taiyin-jade-case-default",
+              "usage": "visual",
+              "label": "玉匣",
+              "quote": "按指引打开玉匣",
+              "offset": 1533,
+              "sceneId": "22-03"
+            }
+          ]
+        }
+      ],
+      "duration": 17.0,
+      "assetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-green-ring-default",
+        "taiyin-seven-kill-manual-default",
+        "taiyin-crystal-skeleton-default",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice",
+        "taiyin-jade-case-default"
+      ],
+      "openingAssetIds": [
+        "taiyin-secret-room-unknown",
+        "qing-huai-coarse-cloth",
+        "taiyin-green-ring-default"
+      ],
+      "sourceSceneIds": [
+        "22-03"
+      ],
+      "summary": "青槐在秘室准备继续寻找。 青槐收起七杀诀与尸骨，戴着指环看过陈列的玉匣。",
+      "combat": false,
+      "scene": "22-03 @北域瀑布后秘藏 夜 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：@青槐_粗布麻衣在秘室准备继续寻找。\n场景：22-03 @北域瀑布后秘藏 夜 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：17秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：中景缓跟到床边\n画面与动作：@青槐_粗布麻衣戴环先取@七杀诀，再掀开床帐，才看见榻上晶莹尸骨，停步收拢手指。\n对白／音效：无台词\n\n镜头 02（5–7.5秒）\n景别／机位／运动：青槐近景\n画面与动作：她看尸骨问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「帮你收尸么？想埋在哪？」\n\n镜头 03（7.5–13.5秒）\n景别／机位／运动：指环、尸骨交替近景\n画面与动作：残魂从环中答话。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「埋？暴殄天物啊！这可是好东西！炼器的时候，往里面加上一点……」\n\n镜头 04（13.5–17秒）\n景别／机位／运动：中景，目光从环转至尸骨\n画面与动作：@青槐_粗布麻衣看环又看尸骨，张嘴欲言，最终收起尸骨与册子；目光移过玉匣，指环泛光。\n对白／音效：无台词\n\n→衔接：@青槐_粗布麻衣收起@七杀诀与尸骨，戴着指环看过陈列的玉匣。"
+    },
+    {
+      "id": "part9",
+      "title": "县衙问价",
+      "opening": "县衙正堂，方闲、夏叶面对李县令。",
+      "ending": "方闲将未卖出的宝典收回自己的储物袋。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "案前中景，俯拍令牌与记录",
+          "action": "方闲把燕庆身份令牌放案上；李看过令牌，向地上的验尸记录点头。",
+          "dialogue": "无台词",
+          "sceneId": "22-04",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "li-magistrate-lushu-default",
+            "yan-identity-token-022-default",
+            "yan-autopsy-record-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县衙",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 2106,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将燕庆的身份令牌放到案上",
+              "offset": 2146,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "转脸看夏叶。夏叶仰起脸",
+              "offset": 2433,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令看过令牌",
+              "offset": 2166,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "yan-identity-token-022-default",
+              "usage": "visual",
+              "label": "身份令牌",
+              "quote": "燕庆的身份令牌",
+              "offset": 2154,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "yan-autopsy-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "地上的验尸记录",
+              "offset": 2175,
+              "sceneId": "22-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7,
+          "camera": "方闲近中景",
+          "action": "方闲向县令问燕庆身份与宝典是否收购。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这人是罗睺宫掌门吧？我记得是叫……燕庆？对了，太阴宝典你们收不收？」",
+          "sceneId": "22-04",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县衙",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 2106,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将燕庆的身份令牌放到案上",
+              "offset": 2146,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这人是罗睺宫掌门吧？我记得是叫……燕庆？对了，太阴宝典你们收不收？",
+              "offset": 2191,
+              "sceneId": "22-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "案面特写转县令近景",
+          "action": "方闲取宝典推到案前；县令手停书边，笑转苦笑。",
+          "dialogue": "无台词",
+          "sceneId": "22-04",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "li-magistrate-lushu-default",
+            "lushu-grotto-smile-manual-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县衙",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 2106,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将燕庆的身份令牌放到案上",
+              "offset": 2146,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令看过令牌",
+              "offset": 2166,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "lushu-grotto-smile-manual-default",
+              "usage": "visual",
+              "label": "宝典",
+              "quote": "他取出宝典，推到案前",
+              "offset": 2238,
+              "sceneId": "22-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "县令近景",
+          "action": "李县令解释目前不能收。",
+          "dialogue": "鹿水县李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「现在不好收，得等朝廷派人。」",
+          "sceneId": "22-04",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "li-magistrate-lushu-default"
+          ],
+          "speakerAssetIds": [
+            "li-magistrate-lushu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县衙",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 2106,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令看过令牌",
+              "offset": 2166,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "speaker",
+              "label": "鹿水县李县令",
+              "quote": "李县令：现在不好收，得等朝廷派人。",
+              "offset": 2273,
+              "sceneId": "22-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3.5,
+          "camera": "方闲手部近景",
+          "action": "方闲先答话，之后把宝典收回储物袋。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那还是算了。」",
+          "sceneId": "22-04",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "lushu-grotto-smile-manual-default",
+            "fang-storage-bag-018-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县衙",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 2106,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将燕庆的身份令牌放到案上",
+              "offset": 2146,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "lushu-grotto-smile-manual-default",
+              "usage": "visual",
+              "label": "宝典",
+              "quote": "他取出宝典，推到案前",
+              "offset": 2238,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-storage-bag-018-default",
+              "usage": "visual",
+              "label": "方闲储物袋",
+              "quote": "方闲_白袍造型将宝典收回储物袋",
+              "offset": 2314,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：那还是算了。",
+              "offset": 2294,
+              "sceneId": "22-04"
+            }
+          ]
+        }
+      ],
+      "duration": 17.0,
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-magistrate-lushu-default",
+        "yan-identity-token-022-default",
+        "yan-autopsy-record-default",
+        "lushu-grotto-smile-manual-default",
+        "fang-storage-bag-018-default"
+      ],
+      "openingAssetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-magistrate-lushu-default",
+        "yan-identity-token-022-default",
+        "yan-autopsy-record-default"
+      ],
+      "sourceSceneIds": [
+        "22-04"
+      ],
+      "summary": "县衙正堂，方闲、夏叶面对李县令。 方闲将未卖出的宝典收回自己的储物袋。",
+      "combat": false,
+      "scene": "22-04 @鹿水县县衙正堂 日 内 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 33
+      },
+      "prompt": "←承上：@鹿水县县衙正堂，@方闲_白袍造型、@夏叶_扎发造型面对@鹿水县李县令。\n场景：22-04 @鹿水县县衙正堂 日 内 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：17秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：案前中景，俯拍令牌与记录\n画面与动作：@方闲_白袍造型把@燕庆身份令牌放案上；李看过令牌，向地上的验尸记录点头。\n对白／音效：无台词\n\n镜头 02（2–9秒）\n景别／机位／运动：方闲近中景\n画面与动作：@方闲_白袍造型向县令问燕庆身份与宝典是否收购。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这人是罗睺宫掌门吧？我记得是叫……燕庆？对了，太阴宝典你们收不收？」\n\n镜头 03（9–10.5秒）\n景别／机位／运动：案面特写转县令近景\n画面与动作：@方闲_白袍造型取宝典推到案前；县令手停书边，笑转苦笑。\n对白／音效：无台词\n\n镜头 04（10.5–13.5秒）\n景别／机位／运动：县令近景\n画面与动作：@鹿水县李县令解释目前不能收。\n对白／音效：@鹿水县李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「现在不好收，得等朝廷派人。」\n\n镜头 05（13.5–17秒）\n景别／机位／运动：方闲手部近景\n画面与动作：@方闲_白袍造型先答话，之后把宝典收回@方闲第十八集储物袋。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「那还是算了。」\n\n→衔接：@方闲_白袍造型将未卖出的宝典收回自己的@方闲第十八集储物袋。"
+    },
+    {
+      "id": "part10",
+      "title": "武比奖赏与告辞",
+      "opening": "方闲将宝典收回袋中，李县令在案前。",
+      "ending": "方闲牵夏叶离开，李县令送到门口，宝典仍在方闲的袋里。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 11,
+          "camera": "县令中景，方夏在案前",
+          "action": "县令松开按案的手，向二人欠身，介绍武比奖励。",
+          "dialogue": "鹿水县李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「朝廷打算办一场武比，总共五阶，从锻体境到道法境，同阶最强者，朝廷会给奖励。除了官职，还有这个。」",
+          "sceneId": "22-04",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "li-magistrate-lushu-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "li-magistrate-lushu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县衙",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 2106,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令看过令牌",
+              "offset": 2166,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将燕庆的身份令牌放到案上",
+              "offset": 2146,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "转脸看夏叶。夏叶仰起脸",
+              "offset": 2433,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "speaker",
+              "label": "鹿水县李县令",
+              "quote": "李县令：朝廷打算办一场武比，总共五阶，从锻体境到道法境，同阶最强者，朝廷会给奖励。除了官职，还有这个。",
+              "offset": 2354,
+              "sceneId": "22-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "手部特写转方夏双人近景",
+          "action": "县令做数钱手势；方闲转看夏叶，她仰脸，他摸她头，笑意渐浓。",
+          "dialogue": "无台词",
+          "sceneId": "22-04",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "li-magistrate-lushu-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县衙",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 2106,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令看过令牌",
+              "offset": 2166,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将燕庆的身份令牌放到案上",
+              "offset": 2146,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "转脸看夏叶。夏叶仰起脸",
+              "offset": 2433,
+              "sceneId": "22-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "方闲中近景",
+          "action": "方闲利落告辞。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「告辞！」",
+          "sceneId": "22-04",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县衙",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 2106,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将燕庆的身份令牌放到案上",
+              "offset": 2146,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：告辞！",
+              "offset": 2468,
+              "sceneId": "22-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "堂门中远景，望向门外",
+          "action": "方闲牵夏叶出县衙，李县令送到门口；宝典仍收在方闲储物袋中。",
+          "dialogue": "无台词",
+          "sceneId": "22-04",
+          "visualAssetIds": [
+            "lushu-yamen-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "li-magistrate-lushu-default",
+            "fang-storage-bag-018-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lushu-yamen-hall-day",
+              "usage": "visual",
+              "label": "鹿水县衙",
+              "quote": "场景：鹿水县·县衙正堂，日，内",
+              "offset": 2106,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将燕庆的身份令牌放到案上",
+              "offset": 2146,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "转脸看夏叶。夏叶仰起脸",
+              "offset": 2433,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "li-magistrate-lushu-default",
+              "usage": "visual",
+              "label": "李县令",
+              "quote": "李县令看过令牌",
+              "offset": 2166,
+              "sceneId": "22-04"
+            },
+            {
+              "assetId": "fang-storage-bag-018-default",
+              "usage": "visual",
+              "label": "方闲储物袋",
+              "quote": "方闲_白袍造型将宝典收回储物袋",
+              "offset": 2314,
+              "sceneId": "22-04"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "li-magistrate-lushu-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fang-storage-bag-018-default"
+      ],
+      "openingAssetIds": [
+        "lushu-yamen-hall-day",
+        "li-magistrate-lushu-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "22-04"
+      ],
+      "summary": "方闲将宝典收回袋中，李县令在案前。 方闲牵夏叶离开，李县令送到门口，宝典仍在方闲的袋里。",
+      "combat": false,
+      "scene": "22-04 @鹿水县县衙正堂 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 35
+      },
+      "prompt": "←承上：@方闲_白袍造型将宝典收回袋中，@鹿水县李县令在案前。\n场景：22-04 @鹿水县县衙正堂 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：17秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–11秒）\n景别／机位／运动：县令中景，方夏在案前\n画面与动作：县令松开按案的手，向二人欠身，介绍武比奖励。\n对白／音效：@鹿水县李县令【成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「朝廷打算办一场武比，总共五阶，从锻体境到道法境，同阶最强者，朝廷会给奖励。除了官职，还有这个。」\n\n镜头 02（11–13秒）\n景别／机位／运动：手部特写转方夏双人近景\n画面与动作：县令做数钱手势；@方闲_白袍造型转看@夏叶_扎发造型，她仰脸，他摸她头，笑意渐浓。\n对白／音效：无台词\n\n镜头 03（13–14秒）\n景别／机位／运动：方闲中近景\n画面与动作：@方闲_白袍造型利落告辞。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「告辞！」\n\n镜头 04（14–17秒）\n景别／机位／运动：堂门中远景，望向门外\n画面与动作：@方闲_白袍造型牵@夏叶_扎发造型出县衙，@鹿水县李县令送到门口；宝典仍收在@方闲_白袍造型@方闲第十八集储物袋中。\n对白／音效：无台词\n\n→衔接：@方闲_白袍造型牵@夏叶_扎发造型离开，@鹿水县李县令送到门口，宝典仍在@方闲_白袍造型的袋里。"
+    }
+  ]
+}

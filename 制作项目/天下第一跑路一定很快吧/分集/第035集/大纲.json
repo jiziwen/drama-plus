@@ -1,0 +1,291 @@
+{
+  "episodeId": "e035",
+  "scriptDigest": "da6631923410b157ef4813e29c32d76b086dc843aa651c553b02b6152188289d",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "半块两仪玉",
+      "duration": 24,
+      "summary": "县衙内孟仍消化左护法死讯，方夏在旁。 孟记下护法相互感应，方提结赏钱。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "fang-white",
+        "wuzhi-captain-meng-default",
+        "left-guardian-half-yinyang-token-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "李宏茂求助",
+      "duration": 17,
+      "summary": "玉佩在案前，方刚提出结赏钱。 孟迎李宏茂坐下慢慢说。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-captain-meng-default",
+        "li-hongmao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wuzhi-grapes-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "早晨的猫叫",
+      "duration": 17,
+      "summary": "孟迎李宏茂，劝他坐下慢慢说。 李叹气说猫叫从夫人口中发出。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "li-hongmao-default"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "听雪楼出手",
+      "duration": 23,
+      "summary": "李宏茂说夫人口中发出猫叫，捂住脸。 李作揖说报酬好商量，方催赶紧出发。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "li-hongmao-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "35-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "卧房诊视",
+      "duration": 13,
+      "summary": "李府卧房门前，方忽然停步，夏也小心站直。 屏风后郎中搭脉，李夫人身体中的猫魂喵叫舔手。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-hongmao-default",
+        "li-house-physician-default",
+        "li-wife-cat-soul",
+        "li-dried-fish-default"
+      ],
+      "sourceSceneIds": [
+        "35-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "看不出病因",
+      "duration": 12,
+      "summary": "郎中搭脉，夫人身体舔手、盯着鱼干。 方俯身看过夫人的眼睛，脸上第一次露为难。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "li-house-physician-default",
+        "fang-white",
+        "li-wife-cat-soul",
+        "li-dried-fish-default"
+      ],
+      "sourceSceneIds": [
+        "35-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "神识寻魂",
+      "duration": 18,
+      "summary": "方看完夫人眼睛露为难，李在旁紧张。 方眼神定住，碎剑流光从袖中飞向城门。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-wife-cat-soul",
+        "wuzhi-pastry-street-day",
+        "wuzhi-search-common-cat-default",
+        "wuzhi-eatery-search-day",
+        "wuzhi-teahouse-search-day",
+        "fang-fractured-sword-fragment"
+      ],
+      "sourceSceneIds": [
+        "35-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "城门拦截",
+      "duration": 13,
+      "summary": "鹿仁贾在城门抱黑猫，守卫拉住他胳膊。 碎剑结笼托起鹿与猫，向李府飞去。",
+      "assetIds": [
+        "wuzhi-city-gate-day",
+        "lu-renjia-default",
+        "wuzhi-city-guard-default",
+        "li-black-cat-wife-soul",
+        "fang-fractured-sword-fragment"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "剑笼归府",
+      "duration": 27,
+      "summary": "碎剑笼托鹿仁贾与黑猫离地。 鹿抱头恭维夏。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-fractured-sword-fragment",
+        "lu-renjia-default",
+        "li-black-cat-wife-soul",
+        "li-hongmao-default",
+        "fang-white",
+        "tingxuelou-token-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "审夺舍术",
+      "duration": 22,
+      "summary": "鹿缩向墙角，方夏在前，李在卧房。 鹿承认改良夺舍可用于自身以外两魂。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-hongmao-default",
+        "li-black-cat-wife-soul",
+        "li-wife-cat-soul",
+        "li-house-maids-default",
+        "fang-fractured-sword-fragment",
+        "fang-white",
+        "lu-renjia-default"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "南疆来客",
+      "duration": 27,
+      "summary": "鹿坐正面对方的追问。 鹿偷看李怀里黑猫，盘算让魂魄归位的条件。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "fang-white",
+        "lu-renjia-default",
+        "li-hongmao-default",
+        "li-black-cat-wife-soul"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "放人条件",
+      "duration": 13,
+      "summary": "鹿偷看李怀里黑猫，眼睛转了转。 鹿要保命，方收回碎片答应。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "fang-white",
+        "fang-fractured-sword-fragment"
+      ],
+      "sourceSceneIds": [
+        "35-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "魂魄归位",
+      "duration": 16,
+      "summary": "方已答应不杀鹿，鹿扶墙站起。 两道透明灵力没入夫人身体及黑猫额头。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "lu-renjia-water-pouch-default",
+        "li-wife-cat-soul",
+        "li-black-cat-wife-soul",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "夫妇重逢",
+      "duration": 7,
+      "summary": "两道灵力入额，换魂过程结束。 恢复人魂的夫人扑入丈夫怀里，恢复猫魂的黑猫叼鱼干跑走。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "li-wife-restored",
+        "li-hongmao-default",
+        "li-black-cat-restored",
+        "li-dried-fish-default"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "言而有信",
+      "duration": 16,
+      "summary": "夫人和丈夫抱紧，黑猫叼鱼干离开。 方收好银票押鹿出门，夏跟在身边。",
+      "assetIds": [
+        "wuzhi-li-bedroom-day",
+        "lu-renjia-default",
+        "fang-white",
+        "li-hongmao-default",
+        "li-wife-restored",
+        "li-hongmao-banknotes-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "押往县衙",
+      "duration": 4,
+      "summary": "方带鹿与夏离开李府。 人流包围三人，方押鹿去衙门，夏靠近他手中葡萄余几颗。",
+      "assetIds": [
+        "wuzhi-pastry-street-day",
+        "fang-white",
+        "lu-renjia-default",
+        "xia-human-tied-hair",
+        "wuzhi-grapes-default",
+        "wuzhi-street-passers-default"
+      ],
+      "sourceSceneIds": [
+        "35-04"
+      ],
+      "combat": false
+    }
+  ]
+}

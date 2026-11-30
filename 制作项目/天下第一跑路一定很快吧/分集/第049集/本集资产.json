@@ -1,0 +1,935 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "zhong-bushen",
+      "name": "钟不慎",
+      "kind": "character"
+    },
+    {
+      "id": "sword-hall",
+      "name": "大雪山听雪楼执剑堂",
+      "kind": "scene"
+    },
+    {
+      "id": "wugu-elder",
+      "name": "无骨老人",
+      "kind": "character"
+    },
+    {
+      "id": "tianji-book",
+      "name": "天机册",
+      "kind": "prop"
+    },
+    {
+      "id": "qing-huai",
+      "name": "青槐",
+      "kind": "character"
+    },
+    {
+      "id": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "kind": "character"
+    },
+    {
+      "id": "lu-xuezhen",
+      "name": "陆学真",
+      "kind": "character"
+    },
+    {
+      "id": "wugu-travel-bundle",
+      "name": "无骨包袱",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "kind": "prop"
+    },
+    {
+      "id": "chaoge-taishi-room-028",
+      "name": "朝歌太师府房间",
+      "kind": "scene"
+    },
+    {
+      "id": "jiang-li-ghost",
+      "name": "姜离",
+      "kind": "character"
+    },
+    {
+      "id": "jiangli-tingxuelou-token",
+      "name": "姜离听雪楼令牌",
+      "kind": "prop"
+    },
+    {
+      "id": "mu-wanjun-048",
+      "name": "暮晚君",
+      "kind": "character"
+    },
+    {
+      "id": "central-city-alley-049",
+      "name": "中原城小巷",
+      "kind": "scene"
+    },
+    {
+      "id": "central-city-gate-049",
+      "name": "中原城门",
+      "kind": "scene"
+    },
+    {
+      "id": "eastern-garden-049",
+      "name": "东土暮晚君花园及镜前",
+      "kind": "scene"
+    },
+    {
+      "id": "central-rural-road-049",
+      "name": "中原南行田野乡道",
+      "kind": "scene"
+    },
+    {
+      "id": "central-inn-room-049",
+      "name": "中原客栈客房",
+      "kind": "scene"
+    },
+    {
+      "id": "sword-hall-young-disciple-049",
+      "name": "执剑堂年轻弟子",
+      "kind": "character"
+    },
+    {
+      "id": "sword-hall-cyclamen-049",
+      "name": "执剑堂仙客来",
+      "kind": "prop"
+    },
+    {
+      "id": "eastern-mirror-049",
+      "name": "暮晚君镜",
+      "kind": "prop"
+    },
+    {
+      "id": "eastern-crab-cactus-049",
+      "name": "东土蟹爪兰",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-calligraphy-049",
+      "name": "陆学真书法",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-calligraphy-brush-049",
+      "name": "陆学真书法毛笔",
+      "kind": "prop"
+    },
+    {
+      "id": "central-inn-candle-049",
+      "name": "中原客栈客房蜡烛",
+      "kind": "prop"
+    },
+    {
+      "id": "central-rural-geese-049",
+      "name": "中原乡道灰雁群",
+      "kind": "creature"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "zhong-default",
+      "subjectId": "zhong-bushen",
+      "name": "钟不慎",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，束发，古风长袍，神情活络、议事姿态从容。",
+      "voiceDescription": {
+        "text": "成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。"
+      }
+    },
+    {
+      "id": "wugu-elder-black-robe",
+      "subjectId": "wugu-elder",
+      "name": "无骨老人_黑袍",
+      "versionLabel": "黑袍",
+      "imagePrompt": "架空古风修仙三维动画，年长男性，一身黑色古风衣袍，面部显苍老，其他外貌细节可编辑。",
+      "aliases": [
+        "无骨老人"
+      ],
+      "voiceDescription": {
+        "text": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "taiyin-demon-emperor-voice",
+      "subjectId": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "versionLabel": "残魂声音",
+      "imagePrompt": "架空古风修仙三维动画，仅有画外残魂声音，原文未提供可见容貌与身体，不据此指定入画形象。",
+      "aliases": [
+        "太阴魔帝_残魂声音"
+      ],
+      "voiceDescription": {
+        "text": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "lu-xuezhen-default",
+      "subjectId": "lu-xuezhen",
+      "name": "陆学真",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，古风衣袍，仪态稳重，服色与年龄细节可编辑。",
+      "aliases": [
+        "陆学真"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。"
+      }
+    },
+    {
+      "id": "sword-hall-day",
+      "subjectId": "sword-hall",
+      "name": "大雪山听雪楼执剑堂-日",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，日间自然光，无人无动物。[1.空间档案] 大雪山听雪楼执剑堂，与夜景共用空间骨架。[2.建筑骨架] 堂门至书案为主轴。[3.五方十字坐标陈设] 前为堂门、后书案与座椅、左右留通道、中间议事空地；方位可编辑。[4.光影与色彩] 日光透入，木质空间自然。",
+      "aliases": [
+        "听雪楼执剑堂",
+        "执剑堂"
+      ]
+    },
+    {
+      "id": "wugu-travel-bundle-default",
+      "subjectId": "wugu-travel-bundle",
+      "name": "无骨包袱",
+      "versionLabel": "常态",
+      "imagePrompt": "无骨包袱，纯白无缝背景，居中单视图，一只古风包袱，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "无骨包袱"
+      ]
+    },
+    {
+      "id": "taiyin-green-ring-default",
+      "subjectId": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "versionLabel": "常态",
+      "imagePrompt": "翠绿指环，纯白无缝背景，居中单视图，一枚翠绿指环，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "翠绿指环"
+      ]
+    },
+    {
+      "id": "chaoge-taishi-room-028-day",
+      "subjectId": "chaoge-taishi-room-028",
+      "name": "朝歌太师府房间",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物。[1.空间档案] 朝歌太师府内室及窗，具体与其他房间关系未明。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按时段与场景变化。",
+      "aliases": [
+        "朝歌太师府房间"
+      ]
+    },
+    {
+      "id": "qing-huai-mask-hood-030",
+      "subjectId": "qing-huai",
+      "name": "青槐_面具易容",
+      "versionLabel": "面具易容",
+      "imagePrompt": "古风修仙三维动画，成年女性青槐，以面具换成新面孔，披灰衣、兜帽压低；面具接缝及脸型未明，可编辑。",
+      "aliases": [
+        "青槐_面具易容"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "jiang-li-paper-body",
+      "subjectId": "jiang-li-ghost",
+      "name": "姜离_纸身生肉实体",
+      "versionLabel": "纸身实体",
+      "imagePrompt": "古风修仙三维动画，同一姜离进入纸身后生出血肉，红裙、长发及腰、清澈眼睛，保留姜离本人识别度。",
+      "aliases": [
+        "姜离"
+      ],
+      "voiceDescription": {
+        "text": "少女女声，中高音清亮，自然清楚，中等音量，中速，普通话；哭丧为当镜表现，其他音色口音待试音。"
+      }
+    },
+    {
+      "id": "jiangli-tingxuelou-token-default",
+      "subjectId": "jiangli-tingxuelou-token",
+      "name": "姜离听雪楼令牌",
+      "versionLabel": "常态",
+      "imagePrompt": "姜离听雪楼令牌，纯白无缝背景，居中单视图，一块听雪楼令牌，可辨刻字“姜离”，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "姜离听雪楼令牌"
+      ]
+    },
+    {
+      "id": "mu-wanjun-048-default",
+      "subjectId": "mu-wanjun-048",
+      "name": "暮晚君_黑纱遮面",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，东土暮晚君，成年女性，同一主体以黑纱遮面，衣饰发式原文未明可编辑；黑纱遮挡真容，面容延续揭纱版本，世人认作男子属于剧情旧认知。",
+      "aliases": [
+        "暮晚君",
+        "暮晚君_黑纱遮面"
+      ],
+      "voiceDescription": {
+        "text": "成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。"
+      }
+    },
+    {
+      "id": "mu-wanjun-unveiled-049",
+      "subjectId": "mu-wanjun-048",
+      "name": "暮晚君_揭黑纱",
+      "versionLabel": "揭纱真容",
+      "imagePrompt": "架空古风修仙三维动画，同一暮晚君，黑纱揭起，镜中为美艳女子面容；衣饰发式未明可编辑。",
+      "aliases": [
+        "暮晚君"
+      ],
+      "voiceDescription": {
+        "text": "成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。"
+      }
+    },
+    {
+      "id": "qing-huai-mask-no-hood-049",
+      "subjectId": "qing-huai",
+      "name": "青槐_面具易容摘兜帽",
+      "versionLabel": "摘兜帽",
+      "imagePrompt": "古风修仙三维动画，成年女性青槐保留易容面孔及灰衣，兜帽已摘下，发式面貌可编辑。",
+      "aliases": [
+        "青槐_面具易容"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "xia-red-jacket-049",
+      "subjectId": "xia-ye",
+      "name": "夏叶_绛红袄裙",
+      "versionLabel": "绛红袄裙",
+      "imagePrompt": "架空古风修仙三维动画，同一夏叶，少女苍白面容，绛红袄裙衬得多了光彩；发式沿本人造型，细节可编辑。",
+      "aliases": [
+        "夏叶_绛红袄裙"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "taiyin-red-apparition-049",
+      "subjectId": "taiyin-demon-emperor",
+      "name": "太阴魔帝_红裙虚影",
+      "versionLabel": "红裙虚影",
+      "imagePrompt": "架空古风修仙三维动画，太阴魔帝残魂显出的红裙女子虚影，半透明，面容年龄发式未明确可编辑。",
+      "aliases": [
+        "红裙女子虚影",
+        "太阴魔帝_魂影"
+      ],
+      "voiceDescription": {
+        "text": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "central-city-alley-049-day",
+      "subjectId": "central-city-alley-049",
+      "name": "中原城小巷",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 中原城内小巷、墙与街道，青槐与无骨位于不同街道。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "中原城小巷"
+      ]
+    },
+    {
+      "id": "central-city-gate-049-day",
+      "subjectId": "central-city-gate-049",
+      "name": "中原城门",
+      "versionLabel": "傍晚",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，傍晚，无人无动物。[1.空间档案] 中原城门与道路，无骨从城门离开。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 夕阳。",
+      "aliases": [
+        "中原城门"
+      ]
+    },
+    {
+      "id": "eastern-garden-049-day",
+      "subjectId": "eastern-garden-049",
+      "name": "东土暮晚君花园及镜前",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 东土花园蟹爪兰与相连的镜前室，园与室空间分别组织。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "东土暮晚君花园及镜前"
+      ]
+    },
+    {
+      "id": "central-rural-road-049-day",
+      "subjectId": "central-rural-road-049",
+      "name": "中原南行田野乡道",
+      "versionLabel": "傍晚",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，傍晚，无人无动物。[1.空间档案] 金黄麦田间乡道，向城门方向延伸。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 暮色与金色夕光。",
+      "aliases": [
+        "中原南行田野乡道"
+      ]
+    },
+    {
+      "id": "central-inn-room-049-day",
+      "subjectId": "central-inn-room-049",
+      "name": "中原客栈客房",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，夜，无人无动物。[1.空间档案] 中原客栈客房，床靠墙、窗与床沿，非朝歌客栈。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 先烛光，烛灭后月光。",
+      "aliases": [
+        "中原客栈客房"
+      ]
+    },
+    {
+      "id": "sword-hall-young-disciple-049-default",
+      "subjectId": "sword-hall-young-disciple-049",
+      "name": "执剑堂年轻弟子",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，听雪楼年轻弟子，年龄以青年感为主，性别和外貌未明可编辑；未明细节可编辑。",
+      "aliases": [
+        "执剑堂年轻弟子",
+        "年轻弟子"
+      ],
+      "voiceDescription": {
+        "text": "青年感声音，清亮中音，自然清楚，中等音量，中速，普通话；性别及口音待试音"
+      }
+    },
+    {
+      "id": "sword-hall-cyclamen-049-default",
+      "subjectId": "sword-hall-cyclamen-049",
+      "name": "执剑堂仙客来",
+      "versionLabel": "常态",
+      "imagePrompt": "执剑堂仙客来，纯白无缝背景，居中单视图，一盆仙客来，风中花茎可弯，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "执剑堂仙客来"
+      ]
+    },
+    {
+      "id": "eastern-mirror-049-default",
+      "subjectId": "eastern-mirror-049",
+      "name": "暮晚君镜",
+      "versionLabel": "常态",
+      "imagePrompt": "暮晚君镜，纯白无缝背景，居中单视图，一面古风镜，形制未明，镜中真实面容按镜头体现，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "暮晚君镜"
+      ]
+    },
+    {
+      "id": "eastern-crab-cactus-049-default",
+      "subjectId": "eastern-crab-cactus-049",
+      "name": "东土蟹爪兰",
+      "versionLabel": "常态",
+      "imagePrompt": "东土蟹爪兰，纯白无缝背景，居中单视图，开花的蟹爪兰，花色如火，其他细节可编辑，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "东土蟹爪兰"
+      ]
+    },
+    {
+      "id": "lu-calligraphy-049-default",
+      "subjectId": "lu-calligraphy-049",
+      "name": "陆学真书法",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真书法，纯白无缝背景，居中单视图，一张写字纸，按书写阶段依次出现“惆怅东栏一株雪”“人生看得几清明”，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "陆学真书法"
+      ]
+    },
+    {
+      "id": "tianji-book-049-news",
+      "subjectId": "tianji-book",
+      "name": "天机册_第四十九集新册",
+      "versionLabel": "第四十九集新册",
+      "imagePrompt": "天机册_第四十九集新册，天机册，纯白无缝背景，居中单视图，标题包括夏芊夺魁、明正卿胜展清秋、“度厄王、掩日、右护法身死”及“灵气复苏”；死讯仅为报道，与第47集仍活的信息存在差异；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "新天机册"
+      ]
+    },
+    {
+      "id": "lu-calligraphy-brush-049-default",
+      "subjectId": "lu-calligraphy-brush-049",
+      "name": "陆学真书法毛笔",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真书法毛笔，纯白无缝背景，居中单视图，一支古风毛笔完整入镜，笔杆与笔头清晰，材质颜色原文未明可编辑，画面只出现该资产。",
+      "aliases": [
+        "陆学真书法毛笔",
+        "毛笔",
+        "笔"
+      ]
+    },
+    {
+      "id": "central-inn-candle-049-default",
+      "subjectId": "central-inn-candle-049",
+      "name": "中原客栈客房蜡烛",
+      "versionLabel": "常态",
+      "imagePrompt": "中原客栈客房蜡烛，纯白无缝背景，居中单视图，一支古风蜡烛及固有烛座完整入镜，烛芯可见，颜色材质可编辑，明灭与烛泪为动态状态，画面只出现该资产。",
+      "aliases": [
+        "中原客栈客房蜡烛",
+        "烛火",
+        "蜡烛"
+      ]
+    },
+    {
+      "id": "central-rural-geese-049-default",
+      "subjectId": "central-rural-geese-049",
+      "name": "中原乡道灰雁群",
+      "versionLabel": "常态",
+      "imagePrompt": "中原乡道灰雁群，纯白无缝背景，居中单视图，一组完整灰雁自然展翅形态，灰色羽毛与翅、喙、足的轮廓清楚，个体之间保留间隙；数量与排列按镜头编辑，古风修仙三维动画，画面只出现灰雁群，不含天空、地面或人物。",
+      "aliases": [
+        "中原乡道灰雁群"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e049",
+      "number": 49,
+      "title": "第四十九集",
+      "script": "第49集　你到底是谁\r\n\r\n49-1\r\n场景：雪山执剑堂，日，内\r\n人物：钟不慎、年轻弟子、姜离\r\n\r\n△新天机册翻在案上。夏芊夺魁、明正卿胜展清秋的消息旁，是“度厄王、掩日、右护法身死”与“灵气复苏”的标题。\r\n△钟不慎抓着头发，反复看那个陌生名字。\r\n钟不慎：夏芊……\r\n年轻弟子（入门）：掌门。今天山脚来了一个人，说要拜师。\r\n钟不慎：让梁寻去看看。\r\n年轻弟子（搓手）：那女孩身上有咱的令牌，还说是方闲师兄让她来的……\r\n△钟不慎手停住，抬头与弟子对视半晌。穿堂风压弯案前仙客来，他终于放下册子。\r\n钟不慎：把人带过来。\r\n△不多时，红裙姜离扭捏进门。钟不慎看穿纸身与厉鬼本质，眉头更皱了，仍先问名字。\r\n钟不慎：你就是夏芊吧？\r\n姜离（攥衣摆）：我叫姜离。夏芊姑娘和方闲师兄在一块。\r\n钟不慎：夏芊姑娘？\r\n△他起身来回踱步，连面前的新弟子也暂时忘了。姜离等了等，轻轻叫他。\r\n姜离：掌门。\r\n钟不慎：方闲在哪？\r\n姜离：我走时师兄还在朝歌，不过他们接下来好像打算去南疆……\r\n钟不慎：行。你去浩然石那边，找一个叫天云的老头，让他安顿你。\r\n△姜离捧着令牌退下。钟不慎还在屋里走，摸摸发际，神色越来越不放心。\r\n钟不慎（OS）：孩子动感情了，万一遇到山下坏女人？不行，得亲眼看看，再喊上柳倾城。先把门里的事交给大长老。\r\n\r\n49-2\r\n场景：中原城内小巷，日，外\r\n人物：青槐_面具易容、太阴魔帝_残魂声音、无骨老人\r\n\r\n△青槐_面具易容摘下兜帽，靠墙缓气。离开朝歌后，那道白袍身影似乎仍能让她背脊发冷。\r\n太阴魔帝_残魂声音（声音）：还好我发现的早。\r\n青槐_面具易容（咬牙）：你还敢提。我都说了，不想参加什么武比，这下好了，白跑一趟。你和他谁更强一点？\r\n太阴魔帝_残魂声音（声音迟疑）：啊？我，我还没完全恢复。\r\n青槐_面具易容（点头）：行，我懂了。\r\n△她低头看翠绿指环，指尖按住环面，再没有接话，嘴上的刻薄渐渐散了。手指从环面滑开，身体沿墙一点点往下落。\r\n青槐_面具易容（OS）：改过资质，也只是有个公平竞争的机会。明正卿、展清秋，他们生来就拥有这些。我却见不得光。帮她重塑肉身之后，还能去哪？没有家，也没有落脚的地方。\r\n太阴魔帝_残魂声音（声音放轻）：别这样想。命运这种东西，谁能摸得准的呢？你不会死的。\r\n△红裙女子虚影从指环中显现，在她坐到地上前，伸臂抱住，轻轻拍背。青槐_面具易容抬头，先前的颓唐被惊讶打散。\r\n青槐_面具易容：你能出来了？\r\n太阴魔帝_残魂声音：能，但时间很短。\r\n△话落，虚影渐淡，再度回到玉戒。青槐_面具易容站稳，抬手摸过方才被抱的肩，缓缓吸了口气。\r\n青槐_面具易容：之后去哪？\r\n太阴魔帝_残魂声音（声音）：去南疆吧，找些材料。\r\n青槐_面具易容：仙缘还有机会么？\r\n太阴魔帝_残魂声音（声音轻佻）：不知道，但不去肯定没有。\r\n△另一条街，无骨老人收好积蓄，站在城门下，回望身后。他没有再找新的魔门令牌，只将行囊拢紧。\r\n无骨老人：要不找个地方隐退吧？活着就好。\r\n△他走出城门，夕阳把消瘦背影拉长，这回走的是回老家的方向。\r\n\r\n49-3\r\n场景：东土花园、朝歌太师府，日，内外\r\n人物：暮晚君、陆学真\r\n\r\n△蟹爪兰开得如火。暮晚君俯身拨弄花瓣，回到镜前掀开黑纱，镜中显出一张美艳女子的脸，与世人认定的男人截然不同。\r\n暮晚君（OS）：方闲若是听雪楼师祖的二世身，何必遮掩？难道是仙缘？仙缘也未必靠争抢。得做些准备了。\r\n△太师府里，陆学真提笔写下“惆怅东栏一株雪”，后半句却迟迟落不下去。风铃声响，他握笔的手停在纸上。\r\n陆学真（OS）：我也想成仙。可我是修行者，是姬展眉的师长，也是天下人的国师。既然不能兼顾，就选责任最重的那个。不争。\r\n△笔终于落下，“人生看得几清明”接在后面。他放下笔，看着尚未干的墨，轻轻叹息。\r\n\r\n49-4\r\n场景：中原南行乡道，傍晚，外\r\n人物：方闲_白袍造型、夏叶_绛红袄裙\r\n\r\n△田野金黄，蝉鸣断续。夏叶_绛红袄裙换上绛红袄裙，苍白面容被衣色衬得多了点光彩。她走在前面，回身招手。\r\n夏叶_绛红袄裙：掌柜的，走快点！\r\n方闲_白袍造型（笑）：别急。\r\n△他看过身旁麦田，听着将歇的蝉声，快步跟上，握住女孩的手。她被晚风吹起的发丝贴在唇边。\r\n方闲_白袍造型：明天就是中秋了。\r\n夏叶_绛红袄裙：中秋？\r\n方闲_白袍造型：是团圆的节日，夜市一直开到天亮，欢饮达旦。还有月饼，甜的，和明晚的月亮一样圆。\r\n夏叶_绛红袄裙（眼睛亮起来）：团圆……要回雪山么？\r\n方闲_白袍造型：不用回。走吧，先进城。\r\n△灰雁成群飞过，女孩抬头目送。方闲_白袍造型牵着她，沿暮色里的小路，慢慢走向城门。\r\n\r\n49-5\r\n场景：中原客栈客房，夜，内\r\n人物：方闲_白袍造型、夏叶\r\n\r\n△夏叶很早便缩进被窝，只露出半个脑袋。方闲_白袍造型坐在床边，她已困得眼皮发沉，却仍悄悄唤他。\r\n夏叶：掌柜的。你给我讲个故事吧？\r\n方闲_白袍造型（怔了怔）：故事？从前有个立志扬名的说书先生，他和朋友有个约定，是独属于两人的小秘密。说书先生很年轻，自然心气也高，但他的出场次数却越来越少了……\r\n△他停下来组织语言，低头才发现女孩已睡熟，呼吸绵长安稳。方闲_白袍造型慢慢放轻声音，吹灭烛火。\r\n方闲_白袍造型：那就下次再讲吧。\r\n△月光落到床沿。他伸手想摸夏叶头顶，最终停在她脸颊前一寸，久久没有落下。\r\n方闲_白袍造型（OS）：我入天人时，也没什么天地异象。她这次晋升，却能影响整个世界。灵气复苏与她息息相关，怎么找借口，也绕不开那个答案……仙缘。\r\n△他收回手，望着被角。夏叶睡得平稳，脸上没有痛苦，也没有哭泣，只有平常那点病弱的模样。\r\n方闲_白袍造型（OS）：留下她，一起回雪山，过我想要的日子，是一己之私。可如果她本来就从天上来，难道不让她回家？世上有仙人，又有什么好？我满足于人间。\r\n△方闲_白袍造型靠在床边，没有再动。窗前树影轻轻摇晃，月色安静得听得见女孩的呼吸。\r\n方闲_白袍造型（呢喃）：你到底是谁呢？你到底……是谁呢？\r\n△在他没有注意的地方，夏叶睫毛微微一颤，又仿佛只是错觉。\r\n\r\n【第49集完】",
+      "scriptDigest": "0384108dd5586232a7c205fa670cd7771d981cc150a08ae8f5f4809fa024c2fc",
+      "allowedAssetIds": [
+        "sword-hall-day",
+        "zhong-default",
+        "tianji-book-049-news",
+        "sword-hall-young-disciple-049-default",
+        "sword-hall-cyclamen-049-default",
+        "jiang-li-paper-body",
+        "jiangli-tingxuelou-token-default",
+        "central-city-alley-049-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-green-ring-default",
+        "taiyin-demon-emperor-voice",
+        "taiyin-red-apparition-049",
+        "central-city-gate-049-day",
+        "wugu-elder-black-robe",
+        "wugu-travel-bundle-default",
+        "eastern-garden-049-day",
+        "mu-wanjun-048-default",
+        "mu-wanjun-unveiled-049",
+        "eastern-mirror-049-default",
+        "eastern-crab-cactus-049-default",
+        "chaoge-taishi-room-028-day",
+        "lu-xuezhen-default",
+        "lu-calligraphy-049-default",
+        "central-rural-road-049-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "central-inn-room-049-day",
+        "qing-huai-mask-hood-030",
+        "lu-calligraphy-brush-049-default",
+        "central-inn-candle-049-default",
+        "central-rural-geese-049-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "sword-hall-day",
+          "usage": "visual",
+          "label": "雪山执剑堂",
+          "quote": "场景：雪山执剑堂，日，内",
+          "offset": 20,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "zhong-default",
+          "usage": "visual",
+          "label": "钟不慎",
+          "quote": "钟不慎抓着头发",
+          "offset": 108,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "zhong-default",
+          "usage": "speaker",
+          "label": "钟不慎",
+          "quote": "钟不慎：夏芊",
+          "offset": 128,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "tianji-book-049-news",
+          "usage": "visual",
+          "label": "新天机册",
+          "quote": "新天机册翻在案上",
+          "offset": 53,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "sword-hall-young-disciple-049-default",
+          "usage": "visual",
+          "label": "年轻弟子",
+          "quote": "年轻弟子（入门）",
+          "offset": 138,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "sword-hall-young-disciple-049-default",
+          "usage": "speaker",
+          "label": "年轻弟子",
+          "quote": "年轻弟子（入门）：掌门",
+          "offset": 138,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "sword-hall-cyclamen-049-default",
+          "usage": "visual",
+          "label": "仙客来",
+          "quote": "穿堂风压弯案前仙客来",
+          "offset": 233,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "jiang-li-paper-body",
+          "usage": "visual",
+          "label": "姜离纸身",
+          "quote": "红裙姜离扭捏进门",
+          "offset": 271,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "jiang-li-paper-body",
+          "usage": "speaker",
+          "label": "姜离",
+          "quote": "姜离（攥衣摆）：我叫姜离",
+          "offset": 320,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "jiangli-tingxuelou-token-default",
+          "usage": "visual",
+          "label": "姜离令牌",
+          "quote": "姜离捧着令牌退下",
+          "offset": 477,
+          "sceneId": "49-01"
+        },
+        {
+          "assetId": "central-city-alley-049-day",
+          "usage": "visual",
+          "label": "青槐所在小巷",
+          "quote": "场景：中原城内小巷，日，外",
+          "offset": 574,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "qing-huai-mask-no-hood-049",
+          "usage": "visual",
+          "label": "青槐摘兜帽后的易容",
+          "quote": "青槐_面具易容摘下兜帽",
+          "offset": 619,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "qing-huai-mask-no-hood-049",
+          "usage": "speaker",
+          "label": "青槐",
+          "quote": "青槐_面具易容（咬牙）：你还敢提",
+          "offset": 685,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "taiyin-green-ring-default",
+          "usage": "visual",
+          "label": "翠绿指环",
+          "quote": "她低头看翠绿指环",
+          "offset": 788,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "taiyin-demon-emperor-voice",
+          "usage": "speaker",
+          "label": "太阴残魂声音",
+          "quote": "太阴魔帝_残魂声音（声音）：还好我发现的早。",
+          "offset": 661,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "taiyin-red-apparition-049",
+          "usage": "visual",
+          "label": "太阴红裙虚影",
+          "quote": "红裙女子虚影从指环中显现",
+          "offset": 970,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "taiyin-red-apparition-049",
+          "usage": "speaker",
+          "label": "太阴显形时声音",
+          "quote": "太阴魔帝_残魂声音：能，但时间很短。",
+          "offset": 1040,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "central-city-gate-049-day",
+          "usage": "visual",
+          "label": "无骨所在另一街与城门",
+          "quote": "另一条街，无骨老人收好积蓄，站在城门下",
+          "offset": 1196,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "wugu-elder-black-robe",
+          "usage": "visual",
+          "label": "无骨老人",
+          "quote": "无骨老人收好积蓄，站在城门下",
+          "offset": 1201,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "wugu-elder-black-robe",
+          "usage": "speaker",
+          "label": "无骨老人",
+          "quote": "无骨老人：要不找个地方隐退吧",
+          "offset": 1242,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "wugu-travel-bundle-default",
+          "usage": "visual",
+          "label": "无骨行囊",
+          "quote": "只将行囊拢紧",
+          "offset": 1233,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "eastern-garden-049-day",
+          "usage": "visual",
+          "label": "东土花园与镜前",
+          "quote": "场景：东土花园、朝歌太师府，日，内外",
+          "offset": 1303,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "mu-wanjun-048-default",
+          "usage": "visual",
+          "label": "暮晚君揭纱前",
+          "quote": "暮晚君俯身拨弄花瓣",
+          "offset": 1346,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "mu-wanjun-unveiled-049",
+          "usage": "visual",
+          "label": "暮晚君揭纱真容",
+          "quote": "镜中显出一张美艳女子的脸",
+          "offset": 1365,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "mu-wanjun-unveiled-049",
+          "usage": "speaker",
+          "label": "暮晚君OS",
+          "quote": "暮晚君（OS）：方闲若是听雪楼师祖",
+          "offset": 1393,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "eastern-mirror-049-default",
+          "usage": "visual",
+          "label": "镜",
+          "quote": "回到镜前掀开黑纱",
+          "offset": 1356,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "eastern-crab-cactus-049-default",
+          "usage": "visual",
+          "label": "蟹爪兰",
+          "quote": "蟹爪兰开得如火",
+          "offset": 1338,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "chaoge-taishi-room-028-day",
+          "usage": "visual",
+          "label": "朝歌太师府",
+          "quote": "太师府里，陆学真提笔写下",
+          "offset": 1445,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真提笔写下",
+          "offset": 1450,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "speaker",
+          "label": "陆学真OS",
+          "quote": "陆学真（OS）：我也想成仙",
+          "offset": 1495,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "lu-calligraphy-049-default",
+          "usage": "visual",
+          "label": "书法",
+          "quote": "惆怅东栏一株雪",
+          "offset": 1458,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "central-rural-road-049-day",
+          "usage": "visual",
+          "label": "乡道傍晚",
+          "quote": "田野金黄，蝉鸣断续",
+          "offset": 1643,
+          "sceneId": "49-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（笑）：别急。",
+          "offset": 1713,
+          "sceneId": "49-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（笑）：别急。",
+          "offset": 1713,
+          "sceneId": "49-04"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "visual",
+          "label": "夏叶绛红袄裙",
+          "quote": "夏叶_绛红袄裙换上绛红袄裙",
+          "offset": 1653,
+          "sceneId": "49-04"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶_绛红袄裙：掌柜的，走快点！",
+          "offset": 1695,
+          "sceneId": "49-04"
+        },
+        {
+          "assetId": "central-inn-room-049-day",
+          "usage": "visual",
+          "label": "中原客房夜",
+          "quote": "场景：中原客栈客房，夜，内",
+          "offset": 1953,
+          "sceneId": "49-05"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型坐在床边",
+          "offset": 2004,
+          "sceneId": "49-05"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（怔了怔）：故事？",
+          "offset": 2052,
+          "sceneId": "49-05"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "visual",
+          "label": "夏叶沿上一场造型，睡中服装未明",
+          "quote": "夏叶很早便缩进被窝",
+          "offset": 1986,
+          "sceneId": "49-05"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的。你给我讲个故事吧？",
+          "offset": 2034,
+          "sceneId": "49-05"
+        },
+        {
+          "assetId": "qing-huai-mask-hood-030",
+          "usage": "visual",
+          "label": "青槐_面具易容",
+          "quote": "青槐_面具易容摘下兜帽，靠墙缓气。",
+          "offset": 619,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "lu-calligraphy-brush-049-default",
+          "usage": "visual",
+          "label": "笔",
+          "quote": "陆学真提笔写下“惆怅东栏一株雪”",
+          "offset": 1450,
+          "sceneId": "49-03"
+        },
+        {
+          "assetId": "central-inn-candle-049-default",
+          "usage": "visual",
+          "label": "烛火",
+          "quote": "方闲_白袍造型慢慢放轻声音，吹灭烛火。",
+          "offset": 2162,
+          "sceneId": "49-05"
+        },
+        {
+          "assetId": "central-rural-geese-049-default",
+          "usage": "visual",
+          "label": "中原乡道灰雁群",
+          "quote": "灰雁成群飞过",
+          "offset": 1903,
+          "sceneId": "49-04"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "呼吸绵长安稳",
+          "offset": 2155,
+          "sceneId": "49-05"
+        },
+        {
+          "assetId": "qing-huai-mask-no-hood-049",
+          "usage": "speaker",
+          "label": "青槐无词吸气",
+          "quote": "缓缓吸了口气",
+          "offset": 1097,
+          "sceneId": "49-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲无词吹气灭烛",
+          "quote": "吹灭烛火",
+          "offset": 2176,
+          "sceneId": "49-05"
+        }
+      ]
+    }
+  ]
+}

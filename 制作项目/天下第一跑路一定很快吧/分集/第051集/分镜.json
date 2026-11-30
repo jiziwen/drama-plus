@@ -1,0 +1,4779 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e051",
+  "scriptDigest": "c1801742af23c709362b47401d038f5e4596531e57587adf9fb398e324158362",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fang-fractured-sword-default",
+      "digest": "331b1f616b04829b7d2151c34982288b3eb2dbb025fa69c5b7fb609eed15b69d"
+    },
+    {
+      "assetId": "fang-water-kettle-051-default",
+      "digest": "17e076b2907731f5dc83f0d5c7a9643d2394903b92b9fa57448c56b9d41b8d1c"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "jiang-blood-cup-051-default",
+      "digest": "12b9f8f4eca09b5de1d81ea64bbd08ddd221a02a102dbf8cbcafcdfddaf8ebe7"
+    },
+    {
+      "assetId": "jiang-cunyou-default",
+      "digest": "5f10a367f53bc04d02097801572cb491be484aaddd4b3bccec0f59795624df88"
+    },
+    {
+      "assetId": "jiang-cunyou-elder-monk",
+      "digest": "cfe9fec5467d4fd2980cfaf0f9967cdfeb2ce182e6a3dd58793e372d16acd2b7"
+    },
+    {
+      "assetId": "jiang-cunyou-young-monk",
+      "digest": "5d9e6c47a270f3944691c28cf94b53ce7e1372caa27f56e8963b00de91827c6b"
+    },
+    {
+      "assetId": "jiang-water-cup-051-default",
+      "digest": "573eab4138e659c91a1b16dcd43bd894d11da1c7b9f02f507aa8c6f7ce05e046"
+    },
+    {
+      "assetId": "nanjiang-coiled-dead-051-default",
+      "digest": "806222cb6a1b01a310cd3b4cde859e1728801129d2f864e2ea1c7ea72284896e"
+    },
+    {
+      "assetId": "nanjiang-old-banyan-decayed",
+      "digest": "31a7a09c0def12163804f56f67876885ae91186ea248c1a1109c90843466afda"
+    },
+    {
+      "assetId": "nanjiang-old-banyan-road-051-day",
+      "digest": "33183396bd24e2de55de9614f836ad7ce41d9d69923c5c04c26c93b98187b88c"
+    },
+    {
+      "assetId": "nanjiang-payment-coins-051-default",
+      "digest": "cff65733f53430860c7c369e83e69ecda2c16763d741baec5d69c6d627641ba5"
+    },
+    {
+      "assetId": "nanjiang-perceived-dog-default",
+      "digest": "4b1105259ffe273129f5d46abe2bed71c5e4da43af89f32ce443e99fb3a8bdd9"
+    },
+    {
+      "assetId": "nanjiang-victim-villagers-default",
+      "digest": "ed31358382d4f85eb1924bb4bc8b22cb0da792811739d771c276ef2a2150f78a"
+    },
+    {
+      "assetId": "nanjiang-village-courtyard-051-day",
+      "digest": "2c68a32f067ab0bb95506261ca4b3fd9acf53abe64499f3b85b23a30c497eed1"
+    },
+    {
+      "assetId": "nanjiang-village-road-051-day",
+      "digest": "721a24509b8116d5096e70ae0e835aaf9e0f718c3733613edbb14ce54589ed48"
+    },
+    {
+      "assetId": "nanjiang-village-road-night-052",
+      "digest": "55170a57d73b5e43733548edb12cd66da0da199cc29e747b9e997a32223da8fd"
+    },
+    {
+      "assetId": "nanjiang-water-jar-051-default",
+      "digest": "8c2cf304d2b11c70b01a5e8d9800b6f72906fdc1da8977d30ed5f8e33df5340c"
+    },
+    {
+      "assetId": "su-rong-default",
+      "digest": "294d69dfb2a42904cacb3fd5b4d463b476fd82782ac4fa9b4d7c6b0a10fc7ed3"
+    },
+    {
+      "assetId": "wuming-black-scripture-051-default",
+      "digest": "8b9eb68a12c5005bbaa9b236329d6e24f2531152ee9ed6c3bedc2a5f70fb141c"
+    },
+    {
+      "assetId": "wuming-buddha-mountebank-051-default",
+      "digest": "90babc35ff947dbf3050b3a51cf7cf58362437b67a23daa3acc95a1ed05ef7f5"
+    },
+    {
+      "assetId": "wuming-human-skin-scroll-051-default",
+      "digest": "89d473b56a125376cb8848cf76ffeaad97c12bede9ccd86f0a24ed8397b4ef9d"
+    },
+    {
+      "assetId": "wuming-incense-stick-051-default",
+      "digest": "8727e0002795692935d6906a1c9c7d9cac2c8174ea4bc5c51049535284553e51"
+    },
+    {
+      "assetId": "wuming-lankavatara-perceived-051-default",
+      "digest": "ec7a863049be688d05877c3fcdab86fa74dbad92a2b69b98d996f9be26171aba"
+    },
+    {
+      "assetId": "wuming-temple-perceived-051-day",
+      "digest": "165de116262edbf3590f743e3838990ee5e0a53f23fc422fde4d5709bdc6ad40"
+    },
+    {
+      "assetId": "wuming-temple-true-051-day",
+      "digest": "c7ba8fad61a2b3f65f27fcdab3c44ab421a2651c08fbb066610d2a35818d8ba7"
+    },
+    {
+      "assetId": "wuming-three-faced-buddha-051-default",
+      "digest": "9e2a7a5e5a763dff6df4f4e90660431ffdff0d7710a8f5d16a3947a44c5c7deb"
+    },
+    {
+      "assetId": "xia-red-jacket-049",
+      "digest": "2543abc1d5bf0379a8807629f844b9f1ed61cb885f3c6b054e5462ab3b15ab7b"
+    },
+    {
+      "assetId": "ye-dog-stone-051-default",
+      "digest": "137457a0690e1b4d94325b7411ba729ca847c6cc79bc21f146d53a47b7c8dfe7"
+    },
+    {
+      "assetId": "ye-kusheng-default",
+      "digest": "49363717e7f63396b97c7509feaa2998943e971de7eb0ed7036e98c57394d815"
+    },
+    {
+      "assetId": "ye-notes-051-default",
+      "digest": "02fb678e7f1170995f2a77981959b2e3acf077e3608b5514b977c66ead116d40"
+    },
+    {
+      "assetId": "ye-porridge-food-box-051-default",
+      "digest": "f6c6e5883d0cc3c1466e89ffd4f693fdbd64b39da787498159a231ee07dc508a"
+    }
+  ],
+  "production": {
+    "coreRhythm": "长对白按自然语速完整保留，恐怖信息逐步揭示与动作因果清楚。",
+    "visualSpecs": "古风修仙三维动画，南疆村道、寺庙认知表象与白骨真相、暮夜村民院。",
+    "shotRhythm": "认知落差、门外声源与揭示、水缸视线和人物对话反打。",
+    "dialogueRules": "方闲对夏叶定向传音；叶念寺名和无词呕吐、村民哭喊保留声音不编对白。",
+    "interfaceRules": "逐镜真实可见及发声分开绑定，原句UTF-16证据明确。",
+    "costumeRules": "江存幽中年村民、老和尚、年轻和尚为同一主体连续形态；夏叶保持绛红袄裙。",
+    "sceneAndCamera": "叶和夏叶所见普通庙与方闲所见白骨寺分镜明确，不能强制夏叶看到真相。",
+    "soundAndEditing": "风铃后叶才神清、狗呜咽后倒地、先闻门外声后开门看活人、饮尽血盅再丢落。",
+    "continuityReview": "先纸条画像和村民收钱，后见缸中尸身；先剑抵颈、自报身份再连续变形；方闲收剑后讲善行，分身消散不代表本体死。",
+    "characters": [
+      {
+        "name": "叶苦生",
+        "appearance": "架空古风修仙三维动画，成年村民，枯瘦身躯与朴素衣着，具体年龄性别声像未锁；未明细节可编辑。",
+        "voice": "成年感声音，中音偏虚，质朴清楚，中等偏轻，中速偏慢，普通话；性别音色口音待试音"
+      },
+      {
+        "name": "苏容",
+        "appearance": "架空古风修仙三维动画，南疆村民，青年成年女性为上下文制作建议，衣饰外貌未明；未明细节可编辑。",
+        "voice": "成年感声音，中音自然清楚，中等音量，中速，普通话；性别音色口音待试音"
+      },
+      {
+        "name": "江存幽_老和尚化身",
+        "appearance": "架空古风修仙三维动画，年长和尚、慈眉善目，僧服色彩未明；江存幽同主体化身。",
+        "voice": "年长男声，中低音温和缓慢，中等音量，偏慢，普通话；音色口音待试音"
+      },
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_绛红袄裙",
+        "appearance": "架空古风修仙三维动画，同一夏叶，少女苍白面容，绛红袄裙衬得多了光彩；发式沿本人造型，细节可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "江存幽_中年村民化身",
+        "appearance": "架空古风修仙三维动画，中年村民外观，朴素衣装，为江存幽同主体化身；未明细节可编辑。",
+        "voice": "中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音"
+      },
+      {
+        "name": "江存幽_年轻和尚化身",
+        "appearance": "架空古风修仙三维动画，年轻和尚样貌、长发垂至腰间，为江存幽同主体化身，衣饰未明可编辑。",
+        "voice": "青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音"
+      },
+      {
+        "name": "南疆受害村民",
+        "appearance": "架空古风修仙三维动画，匍匐在地的活人，四肢并行并哭喊，人数和衣饰未明，不能作野狗主体；未明细节可编辑。",
+        "voice": "群体哭喊、呜咽，无完整人语，人数及音色可编辑"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "无明寺",
+      "duration": 18,
+      "summary": "日间村西，苏容拽叶苦生走到金顶寺门前。 叶苦生念寺名后呕吐，风铃响，他顺从入寺。",
+      "assetIds": [
+        "wuming-temple-perceived-051-day",
+        "ye-kusheng-default",
+        "su-rong-default",
+        "jiang-cunyou-elder-monk"
+      ],
+      "sourceSceneIds": [
+        "51-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "黑色佛经",
+      "duration": 24,
+      "summary": "认知中的寺门内，叶苦生面对迎出的老和尚。 叶点头看顶层黑经，和尚交代规则与回家时间。",
+      "assetIds": [
+        "wuming-temple-perceived-051-day",
+        "jiang-cunyou-elder-monk",
+        "ye-kusheng-default",
+        "wuming-black-scripture-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "回家路",
+      "duration": 18,
+      "summary": "夕阳下叶苦生按规定留在寺中。 叶抱经与食盒回家，低语问那个名字是谁。",
+      "assetIds": [
+        "wuming-temple-perceived-051-day",
+        "ye-kusheng-default",
+        "wuming-lankavatara-perceived-051-default",
+        "wuming-buddha-mountebank-051-default",
+        "wuming-three-faced-buddha-051-default",
+        "nanjiang-village-road-night-052",
+        "nanjiang-perceived-dog-default",
+        "ye-porridge-food-box-051-default",
+        "ye-dog-stone-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "村碑与传音",
+      "duration": 15,
+      "summary": "秋末南疆村口，方闲带夏叶走近村碑。 方闲检查水壶递夏叶，并定向叮嘱她别说话、别离视线。",
+      "assetIds": [
+        "nanjiang-village-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-water-kettle-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "两种寺庙",
+      "duration": 20,
+      "summary": "两人继续沿村路走，夏叶点头遵照叮嘱。 方闲从寺中离开，夏叶所见仍是普通庙。",
+      "assetIds": [
+        "nanjiang-old-banyan-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "nanjiang-old-banyan-decayed",
+        "wuming-temple-perceived-051-day",
+        "wuming-temple-true-051-day",
+        "ye-kusheng-default",
+        "wuming-human-skin-scroll-051-default",
+        "wuming-incense-stick-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "凌乱纸团",
+      "duration": 11,
+      "summary": "暮色中方闲和夏叶来到村民院附近。 方闲扶住喝过清水却仍渴的夏叶，不让她接近水缸。",
+      "assetIds": [
+        "nanjiang-village-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "ye-notes-051-default",
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-default",
+        "nanjiang-payment-coins-051-default",
+        "nanjiang-water-jar-051-default",
+        "fang-water-kettle-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "井里的水",
+      "duration": 29,
+      "summary": "村民打开瓦缸，方闲扶住仍渴的夏叶。 村民听院外呜咽要去锁门，方闲说一起去。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-default",
+        "nanjiang-water-jar-051-default",
+        "fang-water-kettle-051-default",
+        "jiang-water-cup-051-default",
+        "nanjiang-coiled-dead-051-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "sourceSceneIds": [
+        "51-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "无间地狱",
+      "duration": 9,
+      "summary": "村民带方闲向院门走，门外有无词呜咽。 方闲先开门，看到门外匍匐受害村民。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-default",
+        "fang-white",
+        "nanjiang-victim-villagers-default",
+        "xia-red-jacket-049"
+      ],
+      "sourceSceneIds": [
+        "51-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "你到底是谁",
+      "duration": 12,
+      "summary": "夜间院门前，受害村民仍在门外，夏叶紧贴方闲身后。 村民露出老和尚再变成长发年轻和尚，表明江存幽身份。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-default",
+        "fang-fractured-sword-default",
+        "nanjiang-victim-villagers-default",
+        "jiang-cunyou-elder-monk",
+        "jiang-cunyou-young-monk"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "和尚的形象",
+      "duration": 28,
+      "summary": "院门前江存幽现出年轻和尚长发形态。 方闲问血气无用为何改变凡人认知、令他们互食。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk",
+        "fang-fractured-sword-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "谁还没吃过人",
+      "duration": 18,
+      "summary": "年轻和尚面对方闲与夏叶，手中有血盅。 他举盅说出对吃人的看法。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-fractured-sword-default",
+        "jiang-blood-cup-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "因为我愿意",
+      "duration": 20,
+      "summary": "年轻和尚刚举血盅说明自己的看法。 他饮尽扔盅，宣称杀人的举措对修行无益但自己愿意。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-blood-cup-051-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "听雪楼的孤儿",
+      "duration": 21,
+      "summary": "年轻和尚说完自己愿意杀人，方闲沉默。 方闲收剑，完整说出听雪楼收养孤儿、做工领俸禄。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "存好心行好事",
+      "duration": 17,
+      "summary": "方闲已收剑，面对年轻和尚。 方闲问听雪楼周济穷苦人也能叫吃人么。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "还会再见",
+      "duration": 26,
+      "summary": "方闲问善行也能叫吃人么，年轻和尚面对他。 年轻和尚分身化灵光前看向夏叶，方闲记住脸、握剑更紧。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "无明寺",
+      "opening": "日间村西，苏容拽叶苦生走到金顶寺门前。",
+      "ending": "叶苦生念寺名后呕吐，风铃响，他顺从入寺。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "村路中景跟走到门前，再转叶所见金顶寺。",
+          "action": "苏容拉叶苦生到金顶寺前，他突然站住，熟悉榕树稻田不见，只有敞开的寺门。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "ye-kusheng-default",
+            "su-rong-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "su-rong-default",
+              "usage": "visual",
+              "label": "苏容",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.1,
+          "camera": "叶苦生近景。",
+          "action": "叶苦生问这是哪。",
+          "dialogue": "叶苦生【成年感声音，中音偏虚，质朴清楚，中等偏轻，中速偏慢，普通话；性别音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「这是哪？」\n音效：村风",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "ye-kusheng-default",
+            "su-rong-default"
+          ],
+          "speakerAssetIds": [
+            "ye-kusheng-default"
+          ],
+          "soundNotes": [
+            "村风"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "su-rong-default",
+              "usage": "visual",
+              "label": "苏容",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "speaker",
+              "label": "叶苦生",
+              "quote": "叶苦生：这是哪？",
+              "offset": 117,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8.4,
+          "camera": "苏容与叶苦生中景。",
+          "action": "苏容不耐烦地说无明寺建了多年。",
+          "dialogue": "苏容【成年感声音，中音自然清楚，中等音量，中速，普通话；性别音色口音待试音｜不耐烦｜中等音量｜对白（1/1）｜普通话】：「无明寺建了这么多年了，比咱俩岁数加起来都大，你现在跟我说不知道？」\n音效：村风",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "su-rong-default",
+            "ye-kusheng-default"
+          ],
+          "speakerAssetIds": [
+            "su-rong-default"
+          ],
+          "soundNotes": [
+            "村风"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "su-rong-default",
+              "usage": "visual",
+              "label": "苏容",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "su-rong-default",
+              "usage": "speaker",
+              "label": "苏容",
+              "quote": "苏容（不耐烦）：无明寺建了这么多年了，比咱俩岁数加起来都大，你现在跟我说不知道？",
+              "offset": 127,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4.5,
+          "camera": "叶近景看困惑消散，再跟弯腰呕吐。",
+          "action": "叶苦生反复低念寺名，困惑渐散；刚要进去却弯腰呕吐颜色混杂之物，早上只喝粥的他没有追问。",
+          "dialogue": "无台词\n音效：低念寺名和呕吐声，不编额外话",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "ye-kusheng-default",
+            "su-rong-default"
+          ],
+          "speakerAssetIds": [
+            "ye-kusheng-default"
+          ],
+          "soundNotes": [
+            "低念寺名和呕吐声，不编额外话"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "su-rong-default",
+              "usage": "visual",
+              "label": "苏容",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "speaker",
+              "label": "叶苦生",
+              "quote": "叶苦生反复念着寺名",
+              "offset": 170,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "speaker",
+              "label": "叶苦生",
+              "quote": "忽然弯腰呕吐",
+              "offset": 196,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "双人近中景，拍背清楚。",
+          "action": "苏容拍叶后背，说听话。",
+          "dialogue": "苏容【成年感声音，中音自然清楚，中等音量，中速，普通话；性别音色口音待试音｜拍他后背｜中等音量｜对白（1/1）｜普通话】：「听话。」\n音效：衣料",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "su-rong-default",
+            "ye-kusheng-default"
+          ],
+          "speakerAssetIds": [
+            "su-rong-default"
+          ],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "su-rong-default",
+              "usage": "visual",
+              "label": "苏容",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "su-rong-default",
+              "usage": "speaker",
+              "label": "苏容",
+              "quote": "苏容（拍他后背）：听话。",
+              "offset": 231,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.5,
+          "camera": "门前中景，先听铃再跟叶入门与和尚迎来。",
+          "action": "风铃一响，叶苦生直起身神清气爽，顺从走进寺门；@江存幽_老和尚化身慈眉善目迎出。",
+          "dialogue": "无台词\n音效：风铃、脚步",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "ye-kusheng-default",
+            "su-rong-default",
+            "jiang-cunyou-elder-monk"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风铃、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "su-rong-default",
+              "usage": "visual",
+              "label": "苏容",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "jiang-cunyou-elder-monk",
+              "usage": "visual",
+              "label": "江存幽老和尚化身",
+              "quote": "江存幽_老和尚化身迎出来，慈眉善目",
+              "offset": 270,
+              "sceneId": "51-01"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part1",
+      "assetIds": [
+        "wuming-temple-perceived-051-day",
+        "ye-kusheng-default",
+        "su-rong-default",
+        "jiang-cunyou-elder-monk"
+      ],
+      "openingAssetIds": [
+        "wuming-temple-perceived-051-day",
+        "ye-kusheng-default",
+        "su-rong-default"
+      ],
+      "sourceSceneIds": [
+        "51-01"
+      ],
+      "summary": "日间村西，苏容拽叶苦生走到金顶寺门前。 叶苦生念寺名后呕吐，风铃响，他顺从入寺。",
+      "combat": false,
+      "scene": "51-01 @无明寺认知表象 日 外 | 镜头01–06",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 3
+      },
+      "prompt": "←承上：日间村西，@苏容拽@叶苦生走到金顶寺门前。\n场景：51-01 @无明寺认知表象 日 外 | 镜头01–06\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：18秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：村路中景跟走到门前，再转叶所见金顶寺。\n画面与动作：@苏容拉@叶苦生到金顶寺前，他突然站住，熟悉榕树稻田不见，只有敞开的寺门。\n对白／音效：无台词\n音效：脚步\n\n镜头 02（1.5–2.6秒）\n景别／机位／运动：叶苦生近景。\n画面与动作：@叶苦生问这是哪。\n对白／音效：@叶苦生【成年感声音，中音偏虚，质朴清楚，中等偏轻，中速偏慢，普通话；性别音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「这是哪？」\n音效：村风\n\n镜头 03（2.6–11秒）\n景别／机位／运动：苏容与叶苦生中景。\n画面与动作：@苏容不耐烦地说无明寺建了多年。\n对白／音效：@苏容【成年感声音，中音自然清楚，中等音量，中速，普通话；性别音色口音待试音｜不耐烦｜中等音量｜对白（1/1）｜普通话】：「无明寺建了这么多年了，比咱俩岁数加起来都大，你现在跟我说不知道？」\n音效：村风\n\n镜头 04（11–15.5秒）\n景别／机位／运动：叶近景看困惑消散，再跟弯腰呕吐。\n画面与动作：@叶苦生反复低念寺名，困惑渐散；刚要进去却弯腰呕吐颜色混杂之物，早上只喝粥的他没有追问。\n对白／音效：无台词\n音效：低念寺名和呕吐声，不编额外话\n\n镜头 05（15.5–16.5秒）\n景别／机位／运动：双人近中景，拍背清楚。\n画面与动作：@苏容拍叶后背，说听话。\n对白／音效：@苏容【成年感声音，中音自然清楚，中等音量，中速，普通话；性别音色口音待试音｜拍他后背｜中等音量｜对白（1/1）｜普通话】：「听话。」\n音效：衣料\n\n镜头 06（16.5–18秒）\n景别／机位／运动：门前中景，先听铃再跟叶入门与和尚迎来。\n画面与动作：风铃一响，@叶苦生直起身神清气爽，顺从走进寺门；@江存幽_老和尚化身慈眉善目迎出。\n对白／音效：无台词\n音效：风铃、脚步\n\n→衔接：@叶苦生念寺名后呕吐，风铃响，他顺从入寺。"
+    },
+    {
+      "title": "黑色佛经",
+      "opening": "认知中的寺门内，叶苦生面对迎出的老和尚。",
+      "ending": "叶点头看顶层黑经，和尚交代规则与回家时间。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 12.0,
+          "camera": "两人中景，和尚神情和蔼。",
+          "action": "老和尚完整介绍待遇与早晚拜佛、不要多谈香客。",
+          "dialogue": "江存幽_老和尚化身【年长男声，中低音温和缓慢，中等音量，偏慢，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「你与我有缘。我们这的待遇好，不累，钱也多。每天早晚各拜一次佛像。香客很多，但不要与他们做过多交谈。」\n音效：寺内静声",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "jiang-cunyou-elder-monk",
+            "ye-kusheng-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-elder-monk"
+          ],
+          "soundNotes": [
+            "寺内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "jiang-cunyou-elder-monk",
+              "usage": "visual",
+              "label": "江存幽老和尚化身",
+              "quote": "江存幽_老和尚化身迎出来，慈眉善目",
+              "offset": 270,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "jiang-cunyou-elder-monk",
+              "usage": "speaker",
+              "label": "江存幽_老和尚化身",
+              "quote": "江存幽_老和尚化身：你与我有缘。我们这的待遇好，不累，钱也多。每天早晚各拜一次佛像。香客很多，但不要与他们做过多交谈。",
+              "offset": 290,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 0.8,
+          "camera": "叶的视线切顶层黑经。",
+          "action": "叶苦生点头，视线望书架顶层黑色佛经。",
+          "dialogue": "无台词\n音效：寺内静声",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "ye-kusheng-default",
+            "jiang-cunyou-elder-monk",
+            "wuming-black-scripture-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "寺内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "jiang-cunyou-elder-monk",
+              "usage": "visual",
+              "label": "江存幽老和尚化身",
+              "quote": "江存幽_老和尚化身迎出来，慈眉善目",
+              "offset": 270,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-black-scripture-051-default",
+              "usage": "visual",
+              "label": "黑色佛经",
+              "quote": "书架顶层的黑色佛经",
+              "offset": 360,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 11.2,
+          "camera": "和尚近中景，书架顶层黑经在背景。",
+          "action": "老和尚交代不要碰顶层经，碰到需看完，并约定回家时限。",
+          "dialogue": "江存幽_老和尚化身【年长男声，中低音温和缓慢，中等音量，偏慢，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「不要碰最顶层的佛经。若是不小心碰到了……那便把它看完。每天酉时回家，最晚不要超过戌时。」\n音效：寺内静声",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "jiang-cunyou-elder-monk",
+            "ye-kusheng-default",
+            "wuming-black-scripture-051-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-elder-monk"
+          ],
+          "soundNotes": [
+            "寺内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "jiang-cunyou-elder-monk",
+              "usage": "visual",
+              "label": "江存幽老和尚化身",
+              "quote": "江存幽_老和尚化身迎出来，慈眉善目",
+              "offset": 270,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-black-scripture-051-default",
+              "usage": "visual",
+              "label": "黑色佛经",
+              "quote": "书架顶层的黑色佛经",
+              "offset": 360,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "jiang-cunyou-elder-monk",
+              "usage": "speaker",
+              "label": "江存幽_老和尚化身",
+              "quote": "江存幽_老和尚化身：不要碰最顶层的佛经。若是不小心碰到了……那便把它看完。每天酉时回家，最晚不要超过戌时。",
+              "offset": 372,
+              "sceneId": "51-01"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "id": "part2",
+      "assetIds": [
+        "wuming-temple-perceived-051-day",
+        "jiang-cunyou-elder-monk",
+        "ye-kusheng-default",
+        "wuming-black-scripture-051-default"
+      ],
+      "openingAssetIds": [
+        "wuming-temple-perceived-051-day",
+        "jiang-cunyou-elder-monk",
+        "ye-kusheng-default"
+      ],
+      "sourceSceneIds": [
+        "51-01"
+      ],
+      "summary": "认知中的寺门内，叶苦生面对迎出的老和尚。 叶点头看顶层黑经，和尚交代规则与回家时间。",
+      "combat": false,
+      "scene": "51-01 @无明寺认知表象 日 内 | 镜头01–03",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：认知中的寺门内，@叶苦生面对迎出的老和尚。\n场景：51-01 @无明寺认知表象 日 内 | 镜头01–03\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：24秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–12秒）\n景别／机位／运动：两人中景，和尚神情和蔼。\n画面与动作：老和尚完整介绍待遇与早晚拜佛、不要多谈香客。\n对白／音效：@江存幽_老和尚化身【年长男声，中低音温和缓慢，中等音量，偏慢，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「你与我有缘。我们这的待遇好，不累，钱也多。每天早晚各拜一次佛像。香客很多，但不要与他们做过多交谈。」\n音效：寺内静声\n\n镜头 02（12–12.8秒）\n景别／机位／运动：叶的视线切顶层黑经。\n画面与动作：@叶苦生点头，视线望书架顶层黑色佛经。\n对白／音效：无台词\n音效：寺内静声\n\n镜头 03（12.8–24秒）\n景别／机位／运动：和尚近中景，书架顶层黑经在背景。\n画面与动作：老和尚交代不要碰顶层经，碰到需看完，并约定回家时限。\n对白／音效：@江存幽_老和尚化身【年长男声，中低音温和缓慢，中等音量，偏慢，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「不要碰最顶层的佛经。若是不小心碰到了……那便把它看完。每天酉时回家，最晚不要超过戌时。」\n音效：寺内静声\n\n→衔接：叶点头看顶层黑经，和尚交代规则与回家时间。"
+    },
+    {
+      "title": "回家路",
+      "opening": "夕阳下叶苦生按规定留在寺中。",
+      "ending": "叶抱经与食盒回家，低语问那个名字是谁。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 6,
+          "camera": "先见两尊佛像前行礼，再跟捧经坐下睡去。",
+          "action": "夕阳下叶先拜两座佛像，再捧经坐蒲团；通过时间省略，渐渐睡去。",
+          "dialogue": "无台词\n音效：纸页、寺风",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "ye-kusheng-default",
+            "wuming-lankavatara-perceived-051-default",
+            "wuming-buddha-mountebank-051-default",
+            "wuming-three-faced-buddha-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸页、寺风"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-lankavatara-perceived-051-default",
+              "usage": "visual",
+              "label": "所见楞伽经",
+              "quote": "捧《楞伽经》坐到蒲团上",
+              "offset": 452,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-buddha-mountebank-051-default",
+              "usage": "visual",
+              "label": "弥勒像",
+              "quote": "皮肉松垮的弥勒与贪嗔痴三面佛",
+              "offset": 437,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-three-faced-buddha-051-default",
+              "usage": "visual",
+              "label": "三面佛",
+              "quote": "皮肉松垮的弥勒与贪嗔痴三面佛",
+              "offset": 437,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "水滴落衣特写抬至叶醒来。",
+          "action": "殿顶一滴水落在衣襟，叶醒来，仍觉得是安稳工作。",
+          "dialogue": "无台词\n音效：滴水",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "ye-kusheng-default",
+            "wuming-lankavatara-perceived-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "滴水"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "叶苦生所见金顶寺",
+              "quote": "到金顶寺庙前",
+              "offset": 82,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-lankavatara-perceived-051-default",
+              "usage": "visual",
+              "label": "所见楞伽经",
+              "quote": "捧《楞伽经》坐到蒲团上",
+              "offset": 452,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "侧跟叶走，回头时看见跟来的狗。",
+          "action": "叶抱米粥与经卷走在回家路上，画内濒死狗仍能站立、呜咽跟随；叶闻声回头。",
+          "dialogue": "无台词",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "nanjiang-village-road-night-052",
+            "ye-kusheng-default",
+            "nanjiang-perceived-dog-default",
+            "ye-porridge-food-box-051-default",
+            "wuming-lankavatara-perceived-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步声",
+            "狗的呜咽声"
+          ],
+          "evidence": [
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "nanjiang-perceived-dog-default",
+              "usage": "visual",
+              "label": "叶眼中濒死狗，身份未定",
+              "quote": "回头看清那条濒死的狗",
+              "offset": 521,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-porridge-food-box-051-default",
+              "usage": "visual",
+              "label": "食盒",
+              "quote": "叶苦生收起食盒",
+              "offset": 561,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-lankavatara-perceived-051-default",
+              "usage": "visual",
+              "label": "所见楞伽经",
+              "quote": "捧《楞伽经》坐到蒲团上",
+              "offset": 452,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "nanjiang-village-road-night-052",
+              "usage": "visual",
+              "label": "叶苦生夜间回家村道",
+              "quote": "回家路上",
+              "offset": 498,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "叶与站立的狗中景，跟捡石动作。",
+          "action": "叶看清跟着的狗，先松口气，又担心它抢食，低头捡起石头。",
+          "dialogue": "无台词\n音效：画内狗低呜、脚步",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "nanjiang-village-road-night-052",
+            "ye-kusheng-default",
+            "nanjiang-perceived-dog-default",
+            "ye-porridge-food-box-051-default",
+            "wuming-lankavatara-perceived-051-default",
+            "ye-dog-stone-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "画内狗低呜、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "nanjiang-perceived-dog-default",
+              "usage": "visual",
+              "label": "叶眼中濒死狗，身份未定",
+              "quote": "回头看清那条濒死的狗",
+              "offset": 521,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-porridge-food-box-051-default",
+              "usage": "visual",
+              "label": "食盒",
+              "quote": "叶苦生收起食盒",
+              "offset": 561,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-lankavatara-perceived-051-default",
+              "usage": "visual",
+              "label": "所见楞伽经",
+              "quote": "捧《楞伽经》坐到蒲团上",
+              "offset": 452,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-dog-stone-051-default",
+              "usage": "visual",
+              "label": "石",
+              "quote": "又怕它抢食，捡石砸去",
+              "offset": 538,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "nanjiang-village-road-night-052",
+              "usage": "visual",
+              "label": "叶苦生夜间回家村道",
+              "quote": "回家路上",
+              "offset": 498,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "跟石头轨迹至狗倒地，不添加后续身份判断。",
+          "action": "叶向跟来的狗掷石；狗受击后倒地。",
+          "dialogue": "无台词\n音效：石击、狗呜咽停止",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "nanjiang-village-road-night-052",
+            "ye-kusheng-default",
+            "nanjiang-perceived-dog-default",
+            "ye-porridge-food-box-051-default",
+            "wuming-lankavatara-perceived-051-default",
+            "ye-dog-stone-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "石击、狗呜咽停止"
+          ],
+          "evidence": [
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "nanjiang-perceived-dog-default",
+              "usage": "visual",
+              "label": "叶眼中濒死狗，身份未定",
+              "quote": "回头看清那条濒死的狗",
+              "offset": 521,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-porridge-food-box-051-default",
+              "usage": "visual",
+              "label": "食盒",
+              "quote": "叶苦生收起食盒",
+              "offset": 561,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-lankavatara-perceived-051-default",
+              "usage": "visual",
+              "label": "所见楞伽经",
+              "quote": "捧《楞伽经》坐到蒲团上",
+              "offset": 452,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-dog-stone-051-default",
+              "usage": "visual",
+              "label": "石",
+              "quote": "又怕它抢食，捡石砸去",
+              "offset": 538,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "nanjiang-village-road-night-052",
+              "usage": "visual",
+              "label": "叶苦生夜间回家村道",
+              "quote": "回家路上",
+              "offset": 498,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1,
+          "camera": "低机位见狗倒下，再跟叶持盒与经离去。",
+          "action": "狗倒下不再出声；叶收好食盒，继续走并抱紧佛经。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "nanjiang-village-road-night-052",
+            "ye-kusheng-default",
+            "nanjiang-perceived-dog-default",
+            "ye-porridge-food-box-051-default",
+            "wuming-lankavatara-perceived-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "nanjiang-perceived-dog-default",
+              "usage": "visual",
+              "label": "叶眼中濒死狗，身份未定",
+              "quote": "回头看清那条濒死的狗",
+              "offset": 521,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-porridge-food-box-051-default",
+              "usage": "visual",
+              "label": "食盒",
+              "quote": "叶苦生收起食盒",
+              "offset": 561,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-lankavatara-perceived-051-default",
+              "usage": "visual",
+              "label": "所见楞伽经",
+              "quote": "捧《楞伽经》坐到蒲团上",
+              "offset": 452,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "nanjiang-village-road-night-052",
+              "usage": "visual",
+              "label": "叶苦生夜间回家村道",
+              "quote": "回家路上",
+              "offset": 498,
+              "sceneId": "51-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2.0,
+          "camera": "叶抱经侧脸近景。",
+          "action": "叶低语问那个人是谁。",
+          "dialogue": "叶苦生【成年感声音，中音偏虚，质朴清楚，中等偏轻，中速偏慢，普通话；性别音色口音待试音｜低语｜低声｜对白（1/1）｜普通话】：「苏容……是谁啊？」\n音效：夜风",
+          "sceneId": "51-01",
+          "visualAssetIds": [
+            "nanjiang-village-road-night-052",
+            "ye-kusheng-default",
+            "ye-porridge-food-box-051-default",
+            "wuming-lankavatara-perceived-051-default"
+          ],
+          "speakerAssetIds": [
+            "ye-kusheng-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生被苏容拽着往村西走",
+              "offset": 69,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-porridge-food-box-051-default",
+              "usage": "visual",
+              "label": "食盒",
+              "quote": "叶苦生收起食盒",
+              "offset": 561,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "wuming-lankavatara-perceived-051-default",
+              "usage": "visual",
+              "label": "所见楞伽经",
+              "quote": "捧《楞伽经》坐到蒲团上",
+              "offset": 452,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "speaker",
+              "label": "叶苦生",
+              "quote": "叶苦生（低语）：苏容……是谁啊？",
+              "offset": 588,
+              "sceneId": "51-01"
+            },
+            {
+              "assetId": "nanjiang-village-road-night-052",
+              "usage": "visual",
+              "label": "叶苦生夜间回家村道",
+              "quote": "回家路上",
+              "offset": 498,
+              "sceneId": "51-01"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part3",
+      "assetIds": [
+        "wuming-temple-perceived-051-day",
+        "ye-kusheng-default",
+        "wuming-lankavatara-perceived-051-default",
+        "wuming-buddha-mountebank-051-default",
+        "wuming-three-faced-buddha-051-default",
+        "nanjiang-village-road-night-052",
+        "nanjiang-perceived-dog-default",
+        "ye-porridge-food-box-051-default",
+        "ye-dog-stone-051-default"
+      ],
+      "openingAssetIds": [
+        "wuming-temple-perceived-051-day",
+        "ye-kusheng-default",
+        "wuming-lankavatara-perceived-051-default",
+        "wuming-buddha-mountebank-051-default",
+        "wuming-three-faced-buddha-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-01"
+      ],
+      "summary": "夕阳下叶苦生按规定留在寺中。 叶抱经与食盒回家，低语问那个名字是谁。",
+      "combat": false,
+      "scene": "51-01 @无明寺认知表象 日 内 | 镜头01–02\n51-01 @南疆村道 夜 外 | 镜头03–07",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 6
+      },
+      "prompt": "←承上：夕阳下@叶苦生按规定留在寺中。\n场景：51-01 @无明寺认知表象 日 内 | 镜头01–02\n51-01 @南疆村道 夜 外 | 镜头03–07\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：18秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–6秒）\n景别／机位／运动：先见两尊佛像前行礼，再跟捧经坐下睡去。\n画面与动作：夕阳下叶先拜两座佛像，再捧经坐蒲团；通过时间省略，渐渐睡去。\n对白／音效：无台词\n音效：纸页、寺风\n\n镜头 02（6–7秒）\n景别／机位／运动：水滴落衣特写抬至叶醒来。\n画面与动作：殿顶一滴水落在衣襟，叶醒来，仍觉得是安稳工作。\n对白／音效：无台词\n音效：滴水\n\n镜头 03（7–10秒）\n景别／机位／运动：侧跟叶走，回头时看见跟来的狗。\n画面与动作：叶抱@叶苦生米粥食盒与经卷走在回家路上，画内濒死狗仍能站立、呜咽跟随；叶闻声回头。\n对白／音效：无台词\n音效：脚步声\n音效：狗的呜咽声\n\n镜头 04（10–13秒）\n景别／机位／运动：叶与站立的狗中景，跟捡石动作。\n画面与动作：叶看清跟着的狗，先松口气，又担心它抢食，低头捡起石头。\n对白／音效：无台词\n音效：画内狗低呜、脚步\n\n镜头 05（13–15秒）\n景别／机位／运动：跟石头轨迹至狗倒地，不添加后续身份判断。\n画面与动作：叶向跟来的狗掷石；狗受击后倒地。\n对白／音效：无台词\n音效：石击、狗呜咽停止\n\n镜头 06（15–16秒）\n景别／机位／运动：低机位见狗倒下，再跟叶持盒与经离去。\n画面与动作：狗倒下不再出声；叶收好@叶苦生米粥食盒，继续走并抱紧佛经。\n对白／音效：无台词\n音效：脚步\n\n镜头 07（16–18秒）\n景别／机位／运动：叶抱经侧脸近景。\n画面与动作：叶低语问那个人是谁。\n对白／音效：@叶苦生【成年感声音，中音偏虚，质朴清楚，中等偏轻，中速偏慢，普通话；性别音色口音待试音｜低语｜低声｜对白（1/1）｜普通话】：「苏容……是谁啊？」\n音效：夜风\n\n→衔接：叶抱经与@叶苦生米粥食盒回家，低语问那个名字是谁。"
+    },
+    {
+      "title": "村碑与传音",
+      "opening": "秋末南疆村口，方闲带夏叶走近村碑。",
+      "ending": "方闲检查水壶递夏叶，并定向叮嘱她别说话、别离视线。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "村碑前双人中景，跟他突然停脚。",
+          "action": "方闲后脚落地瞬间停步，像听见不属于自己的念头。",
+          "dialogue": "无台词\n音效：村风",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "nanjiang-village-road-051-day",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "村风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-road-051-day",
+              "usage": "visual",
+              "label": "南疆村口",
+              "quote": "场景：南疆村口、无明寺，日，外转内",
+              "offset": 614,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.1,
+          "camera": "方闲近景。",
+          "action": "方闲说有意思。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「有意思。」\n音效：村风",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "nanjiang-village-road-051-day",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "村风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-road-051-day",
+              "usage": "visual",
+              "label": "南疆村口",
+              "quote": "场景：南疆村口、无明寺，日，外转内",
+              "offset": 614,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：有意思。",
+              "offset": 703,
+              "sceneId": "51-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.4,
+          "camera": "双人近景，拽袖和摸喉咙可见。",
+          "action": "夏叶拽袖摸喉咙，说想喝水。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜拽他袖子，摸喉咙｜中等音量｜对白（1/1）｜四川话】：「掌柜的……我想喝水。」\n音效：村风",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "nanjiang-village-road-051-day",
+            "xia-red-jacket-049",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "xia-red-jacket-049"
+          ],
+          "soundNotes": [
+            "村风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-road-051-day",
+              "usage": "visual",
+              "label": "南疆村口",
+              "quote": "场景：南疆村口、无明寺，日，外转内",
+              "offset": 614,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（拽他袖子，摸喉咙）：掌柜的……我想喝水。",
+              "offset": 717,
+              "sceneId": "51-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.3,
+          "camera": "水壶与两人手近景。",
+          "action": "方闲检查水壶递她，说自己也渴但还能忍。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜检查水壶，递她｜中等音量｜对白（1/1）｜普通话】：「我也渴了，但还能忍，再走走就能看到住户了。」\n音效：水壶轻响",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "nanjiang-village-road-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "fang-water-kettle-051-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "水壶轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-road-051-day",
+              "usage": "visual",
+              "label": "南疆村口",
+              "quote": "场景：南疆村口、无明寺，日，外转内",
+              "offset": 614,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-water-kettle-051-default",
+              "usage": "visual",
+              "label": "水壶",
+              "quote": "方闲_白袍造型（检查水壶，递她）",
+              "offset": 742,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（检查水壶，递她）：我也渴了，但还能忍，再走走就能看到住户了。",
+              "offset": 742,
+              "sceneId": "51-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5.2,
+          "camera": "方闲与夏叶近中景，夏叶安静听完。",
+          "action": "方闲不张口定向传音给夏叶，让她别离视线、别说话；只有夏叶接收，旁人听不到。",
+          "dialogue": "方闲_白袍造型（VO）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜定向传音｜低声｜定向传音（1/1）｜普通话】：「一会你看着我，不要离开视线，也不要说话。」\n音效：定向传音",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "nanjiang-village-road-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "fang-water-kettle-051-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "仅夏叶接收的定向传音，不经现场口播"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-road-051-day",
+              "usage": "visual",
+              "label": "南疆村口",
+              "quote": "场景：南疆村口、无明寺，日，外转内",
+              "offset": 614,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-water-kettle-051-default",
+              "usage": "visual",
+              "label": "水壶",
+              "quote": "方闲_白袍造型（检查水壶，递她）",
+              "offset": 742,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（传音）：一会你看着我，不要离开视线，也不要说话。",
+              "offset": 782,
+              "sceneId": "51-02"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "id": "part4",
+      "assetIds": [
+        "nanjiang-village-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-water-kettle-051-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049"
+      ],
+      "sourceSceneIds": [
+        "51-02"
+      ],
+      "summary": "秋末南疆村口，方闲带夏叶走近村碑。 方闲检查水壶递夏叶，并定向叮嘱她别说话、别离视线。",
+      "combat": false,
+      "scene": "51-02 @南疆村道 日 外 | 镜头01–05",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 10
+      },
+      "prompt": "←承上：秋末南疆村口，@方闲_白袍造型带@夏叶_绛红袄裙走近村碑。\n场景：51-02 @南疆村道 日 外 | 镜头01–05\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：15秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–1秒）\n景别／机位／运动：村碑前双人中景，跟他突然停脚。\n画面与动作：@方闲_白袍造型后脚落地瞬间停步，像听见不属于自己的念头。\n对白／音效：无台词\n音效：村风\n\n镜头 02（1–2.1秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型说有意思。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「有意思。」\n音效：村风\n\n镜头 03（2.1–4.5秒）\n景别／机位／运动：双人近景，拽袖和摸喉咙可见。\n画面与动作：@夏叶_绛红袄裙拽袖摸喉咙，说想喝水。\n对白／音效：@夏叶_绛红袄裙【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜拽他袖子，摸喉咙｜中等音量｜对白（1/1）｜四川话】：「掌柜的……我想喝水。」\n音效：村风\n\n镜头 04（4.5–9.8秒）\n景别／机位／运动：水壶与两人手近景。\n画面与动作：@方闲_白袍造型检查@方闲随身水壶递她，说自己也渴但还能忍。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜检查水壶，递她｜中等音量｜对白（1/1）｜普通话】：「我也渴了，但还能忍，再走走就能看到住户了。」\n音效：水壶轻响\n\n镜头 05（9.8–15秒）\n景别／机位／运动：方闲与夏叶近中景，夏叶安静听完。\n画面与动作：@方闲_白袍造型不张口定向传音给@夏叶_绛红袄裙，让她别离视线、别说话；只有@夏叶_绛红袄裙接收，旁人听不到。\n对白／音效：@方闲_白袍造型（VO）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜定向传音｜低声｜定向传音（1/1）｜普通话】：「一会你看着我，不要离开视线，也不要说话。」\n音效：定向传音\n音效：仅@夏叶_绛红袄裙接收的定向传音，不经现场口播\n\n→衔接：@方闲_白袍造型检查@方闲随身水壶递@夏叶_绛红袄裙，并定向叮嘱她别说话、别离视线。"
+    },
+    {
+      "title": "两种寺庙",
+      "opening": "两人继续沿村路走，夏叶点头遵照叮嘱。",
+      "ending": "方闲从寺中离开，夏叶所见仍是普通庙。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "低机位看树根后跟二人经过，枝叶在后颤。",
+          "action": "夏叶点头，两人经过大榕树，方闲看过坏死树根没有停步，低垂枝叶在身后轻颤。",
+          "dialogue": "无台词\n音效：叶声、脚步",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "nanjiang-old-banyan-road-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "nanjiang-old-banyan-decayed"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "叶声、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-old-banyan-road-051-day",
+              "usage": "visual",
+              "label": "榕树路",
+              "quote": "经过大榕树时",
+              "offset": 822,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "nanjiang-old-banyan-decayed",
+              "usage": "visual",
+              "label": "老榕树坏根",
+              "quote": "方闲_白袍造型看过它坏死的树根",
+              "offset": 829,
+              "sceneId": "51-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5.2,
+          "camera": "庙外两人中景，普通寺庙表象在前。",
+          "action": "方闲指前方说有无明寺，装作自然。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜指前方｜中等音量｜对白（1/1）｜普通话】：「运气不错，有个寺庙。无明寺……真是个好名字。」\n音效：村风",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "村风"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "夏叶所见普通寺",
+              "quote": "仍将这里当成普通寺庙",
+              "offset": 993,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（指前方）：运气不错，有个寺庙。无明寺……真是个好名字。",
+              "offset": 866,
+              "sceneId": "51-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "从方闲视线推入骨庙，切脸部短促呼吸。",
+          "action": "方闲入门呼吸骤短，眼前寺宇由骸骨搭成、桑树缠人发，殿顶残躯滴血；这是真相视角。",
+          "dialogue": "无台词\n音效：短促呼吸、滴落",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "wuming-temple-true-051-day",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "短促呼吸、滴落"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-true-051-day",
+              "usage": "visual",
+              "label": "方闲所见白骨寺",
+              "quote": "眼前寺宇以骸骨搭成",
+              "offset": 920,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "呼吸却陡然短促",
+              "offset": 912,
+              "sceneId": "51-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "从夏叶视角看普通庙和前方背影。",
+          "action": "夏叶只盯方闲背影，余光仍把这里当普通寺庙；不让她提前看见真相。",
+          "dialogue": "无台词\n音效：寺风",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "wuming-temple-perceived-051-day",
+            "xia-red-jacket-049",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "寺风"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-perceived-051-day",
+              "usage": "visual",
+              "label": "夏叶所见普通寺",
+              "quote": "仍将这里当成普通寺庙",
+              "offset": 993,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5.3,
+          "camera": "骨庙内三人中景，叶及手中人皮卷清楚。",
+          "action": "方闲强忍不适问有人吗、叫什么及是否见过；叶苦生坐暗红蒲团，手捧人皮卷。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜强忍不适｜中等音量｜对白（1/1）｜普通话】：「有人吗？你叫什么名字？我们是不是在哪见过？」\n音效：寺内静声",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "wuming-temple-true-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "ye-kusheng-default",
+            "wuming-human-skin-scroll-051-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "寺内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-true-051-day",
+              "usage": "visual",
+              "label": "方闲所见白骨寺",
+              "quote": "眼前寺宇以骸骨搭成",
+              "offset": 920,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生坐在暗红蒲团上",
+              "offset": 1044,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "wuming-human-skin-scroll-051-default",
+              "usage": "visual",
+              "label": "方闲所见人皮卷",
+              "quote": "而是一卷人皮",
+              "offset": 1067,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（强忍不适）：有人吗？你叫什么名字？我们是不是在哪见过？",
+              "offset": 1006,
+              "sceneId": "51-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 6.0,
+          "camera": "先看叶靠书架睡去，再跟点香和两人离门。",
+          "action": "叶抬头思考许久，以时间省略表现等待，再靠书架睡去；方闲才点香留殿里，回望确认气息暂稳后牵夏叶离开。",
+          "dialogue": "无台词\n音效：点香、脚步",
+          "sceneId": "51-02",
+          "visualAssetIds": [
+            "wuming-temple-true-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "ye-kusheng-default",
+            "wuming-human-skin-scroll-051-default",
+            "wuming-incense-stick-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "点香、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "wuming-temple-true-051-day",
+              "usage": "visual",
+              "label": "方闲所见白骨寺",
+              "quote": "眼前寺宇以骸骨搭成",
+              "offset": 920,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶连续衣着推定",
+              "quote": "方闲_白袍造型带夏叶走近村碑",
+              "offset": 658,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "ye-kusheng-default",
+              "usage": "visual",
+              "label": "叶苦生",
+              "quote": "叶苦生坐在暗红蒲团上",
+              "offset": 1044,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "wuming-human-skin-scroll-051-default",
+              "usage": "visual",
+              "label": "方闲所见人皮卷",
+              "quote": "而是一卷人皮",
+              "offset": 1067,
+              "sceneId": "51-02"
+            },
+            {
+              "assetId": "wuming-incense-stick-051-default",
+              "usage": "visual",
+              "label": "一炷香",
+              "quote": "点燃一炷香，留在殿里",
+              "offset": 1109,
+              "sceneId": "51-02"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part5",
+      "assetIds": [
+        "nanjiang-old-banyan-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "nanjiang-old-banyan-decayed",
+        "wuming-temple-perceived-051-day",
+        "wuming-temple-true-051-day",
+        "ye-kusheng-default",
+        "wuming-human-skin-scroll-051-default",
+        "wuming-incense-stick-051-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-old-banyan-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "nanjiang-old-banyan-decayed"
+      ],
+      "sourceSceneIds": [
+        "51-02"
+      ],
+      "summary": "两人继续沿村路走，夏叶点头遵照叮嘱。 方闲从寺中离开，夏叶所见仍是普通庙。",
+      "combat": false,
+      "scene": "51-02 @南疆村口大榕树路 日 外 | 镜头01\n51-02 @无明寺认知表象 日 外 | 镜头02\n51-02 @无明寺白骨真相 日 内 | 镜头03\n51-02 @无明寺认知表象 日 内 | 镜头04\n51-02 @无明寺白骨真相 日 内 | 镜头05–06",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "prompt": "←承上：两人继续沿村路走，@夏叶_绛红袄裙点头遵照叮嘱。\n场景：51-02 @南疆村口大榕树路 日 外 | 镜头01\n51-02 @无明寺认知表象 日 外 | 镜头02\n51-02 @无明寺白骨真相 日 内 | 镜头03\n51-02 @无明寺认知表象 日 内 | 镜头04\n51-02 @无明寺白骨真相 日 内 | 镜头05–06\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：20秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–1秒）\n景别／机位／运动：低机位看树根后跟二人经过，枝叶在后颤。\n画面与动作：@夏叶_绛红袄裙点头，两人经过@南疆老榕树，@方闲_白袍造型看过坏死树根没有停步，低垂枝叶在身后轻颤。\n对白／音效：无台词\n音效：叶声、脚步\n\n镜头 02（1–6.2秒）\n景别／机位／运动：庙外两人中景，普通寺庙表象在前。\n画面与动作：@方闲_白袍造型指前方说有无明寺，装作自然。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜指前方｜中等音量｜对白（1/1）｜普通话】：「运气不错，有个寺庙。无明寺……真是个好名字。」\n音效：村风\n\n镜头 03（6.2–7.7秒）\n景别／机位／运动：从方闲视线推入骨庙，切脸部短促呼吸。\n画面与动作：@方闲_白袍造型入门呼吸骤短，眼前寺宇由骸骨搭成、桑树缠人发，殿顶残躯滴血；这是真相视角。\n对白／音效：无台词\n音效：短促呼吸、滴落\n\n镜头 04（7.7–8.7秒）\n景别／机位／运动：从夏叶视角看普通庙和前方背影。\n画面与动作：@夏叶_绛红袄裙只盯@方闲_白袍造型背影，余光仍把这里当普通寺庙；不让她提前看见真相。\n对白／音效：无台词\n音效：寺风\n\n镜头 05（8.7–14秒）\n景别／机位／运动：骨庙内三人中景，叶及手中人皮卷清楚。\n画面与动作：@方闲_白袍造型强忍不适问有人吗、叫什么及是否见过；@叶苦生坐暗红蒲团，手捧人皮卷。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜强忍不适｜中等音量｜对白（1/1）｜普通话】：「有人吗？你叫什么名字？我们是不是在哪见过？」\n音效：寺内静声\n\n镜头 06（14–20秒）\n景别／机位／运动：先看叶靠书架睡去，再跟点香和两人离门。\n画面与动作：叶抬头思考许久，以时间省略表现等待，再靠书架睡去；@方闲_白袍造型才点香留殿里，回望确认气息暂稳后牵@夏叶_绛红袄裙离开。\n对白／音效：无台词\n音效：点香、脚步\n\n→衔接：@方闲_白袍造型从寺中离开，@夏叶_绛红袄裙所见仍是普通庙。"
+    },
+    {
+      "title": "凌乱纸团",
+      "opening": "暮色中方闲和夏叶来到村民院附近。",
+      "ending": "方闲扶住喝过清水却仍渴的夏叶，不让她接近水缸。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4.5,
+          "camera": "纸团逐张特写，最后翻出画像。",
+          "action": "方闲一路捡纸团，见“记不清”“我好像生病了”“腥的”等字；最后一张背面是年轻和尚画像。",
+          "dialogue": "无台词\n音效：纸张",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-road-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "ye-notes-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸张"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶喝过自带清水仍渴得发抖",
+              "offset": 1307,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "ye-notes-051-default",
+              "usage": "visual",
+              "label": "纸条及画像",
+              "quote": "翻到最后一张背面，竟是清楚的年轻和尚画像",
+              "offset": 1248,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-village-road-051-day",
+              "usage": "visual",
+              "label": "村道上的纸团",
+              "quote": "纸团散在路边",
+              "offset": 1201,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "院门外中景跟付钱及让路。",
+          "action": "@江存幽_中年村民化身在门边收下铜钱，让两人进屋。",
+          "dialogue": "无台词\n音效：铜钱轻响",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-default",
+            "nanjiang-payment-coins-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "铜钱轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶喝过自带清水仍渴得发抖",
+              "offset": 1307,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-payment-coins-051-default",
+              "usage": "visual",
+              "label": "铜钱",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.0,
+          "camera": "室内中景由缸转水壶及方扶夏的动作。",
+          "action": "屋内瓦缸打开，铁锈般腥气散出；夏叶喝过自带水，仍渴得发抖，方闲扶住她，不让她靠缸。",
+          "dialogue": "无台词\n音效：缸盖、水声",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-default",
+            "nanjiang-water-jar-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "缸盖、水声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶喝过自带清水仍渴得发抖",
+              "offset": 1307,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-water-jar-051-default",
+              "usage": "visual",
+              "label": "瓦缸",
+              "quote": "瓦缸打开",
+              "offset": 1293,
+              "sceneId": "51-03"
+            }
+          ]
+        }
+      ],
+      "duration": 11,
+      "id": "part6",
+      "assetIds": [
+        "nanjiang-village-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "ye-notes-051-default",
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-default",
+        "nanjiang-payment-coins-051-default",
+        "nanjiang-water-jar-051-default",
+        "fang-water-kettle-051-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "ye-notes-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-03"
+      ],
+      "summary": "暮色中方闲和夏叶来到村民院附近。 方闲扶住喝过清水却仍渴的夏叶，不让她接近水缸。",
+      "combat": false,
+      "scene": "51-03 @南疆村道 日 外 | 镜头01\n51-03 @南疆村民院 日 外 | 镜头02\n51-03 @南疆村民院 日 内 | 镜头03",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "prompt": "←承上：暮色中@方闲_白袍造型和@夏叶_绛红袄裙来到村民院附近。\n场景：51-03 @南疆村道 日 外 | 镜头01\n51-03 @南疆村民院 日 外 | 镜头02\n51-03 @南疆村民院 日 内 | 镜头03\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：11秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–4.5秒）\n景别／机位／运动：纸团逐张特写，最后翻出画像。\n画面与动作：@方闲_白袍造型一路捡纸团，见“记不清”“我好像生病了”“腥的”等字；最后一张背面是年轻和尚画像。\n对白／音效：无台词\n音效：纸张\n\n镜头 02（4.5–7秒）\n景别／机位／运动：院门外中景跟付钱及让路。\n画面与动作：@江存幽_中年村民化身在门边收下@南疆付水铜钱，让两人进屋。\n对白／音效：无台词\n音效：铜钱轻响\n\n镜头 03（7–11秒）\n景别／机位／运动：室内中景由缸转水壶及方扶夏的动作。\n画面与动作：屋内瓦缸打开，铁锈般腥气散出；@夏叶_绛红袄裙喝过自带水，仍渴得发抖，@方闲_白袍造型扶住她，不让她靠缸。\n对白／音效：无台词\n音效：缸盖、水声\n\n→衔接：@方闲_白袍造型扶住喝过清水却仍渴的@夏叶_绛红袄裙，不让她接近水缸。"
+    },
+    {
+      "title": "井里的水",
+      "opening": "村民打开瓦缸，方闲扶住仍渴的夏叶。",
+      "ending": "村民听院外呜咽要去锁门，方闲说一起去。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.4,
+          "camera": "三人中景，水缸与夏叶水壶位置清楚。",
+          "action": "方闲问水从哪打来。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你们这水，是从哪打上来的？」\n音效：院内静声",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-default",
+            "nanjiang-water-jar-051-default",
+            "fang-water-kettle-051-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "院内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶喝过自带清水仍渴得发抖",
+              "offset": 1307,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-water-jar-051-default",
+              "usage": "visual",
+              "label": "瓦缸",
+              "quote": "瓦缸打开",
+              "offset": 1293,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-water-kettle-051-default",
+              "usage": "visual",
+              "label": "自带清水",
+              "quote": "夏叶喝过自带清水仍渴得发抖",
+              "offset": 1307,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你们这水，是从哪打上来的？",
+              "offset": 1342,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5.3,
+          "camera": "村民与水缸中景，杯在手边。",
+          "action": "@江存幽_中年村民化身说全村只有一口井并问喝不喝。",
+          "dialogue": "江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「村里只有一口井。我们都从那里打水。喝不喝。」\n音效：院内静声",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-default",
+            "fang-white",
+            "xia-red-jacket-049",
+            "nanjiang-water-jar-051-default",
+            "jiang-water-cup-051-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-default"
+          ],
+          "soundNotes": [
+            "院内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶喝过自带清水仍渴得发抖",
+              "offset": 1307,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-water-jar-051-default",
+              "usage": "visual",
+              "label": "瓦缸",
+              "quote": "瓦缸打开",
+              "offset": 1293,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-water-cup-051-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "他自己饮下一整杯。",
+              "offset": 1400,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "speaker",
+              "label": "江存幽_中年村民化身",
+              "quote": "江存幽_中年村民化身：村里只有一口井。我们都从那里打水。喝不喝。",
+              "offset": 1365,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "先看饮尽杯，再切方闲视线至缸内。",
+          "action": "@江存幽_中年村民化身自己饮下一整杯；方闲拳头攥紧，视线掠过缸内蜷缩尸身。",
+          "dialogue": "无台词\n音效：饮水、缸声",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-default",
+            "fang-white",
+            "nanjiang-water-jar-051-default",
+            "jiang-water-cup-051-default",
+            "nanjiang-coiled-dead-051-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "饮水、缸声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-water-jar-051-default",
+              "usage": "visual",
+              "label": "瓦缸",
+              "quote": "瓦缸打开",
+              "offset": 1293,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-water-cup-051-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "他自己饮下一整杯。",
+              "offset": 1400,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-coiled-dead-051-default",
+              "usage": "visual",
+              "label": "缸中尸身",
+              "quote": "那里泡着一具蜷缩尸身",
+              "offset": 1430,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.2,
+          "camera": "方闲近景，缸在视线方向。",
+          "action": "方闲问井水都这样吗。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「井里的水都这样？」\n音效：院内静声",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "jiang-cunyou-default",
+            "nanjiang-water-jar-051-default",
+            "jiang-water-cup-051-default",
+            "nanjiang-coiled-dead-051-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "院内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-water-jar-051-default",
+              "usage": "visual",
+              "label": "瓦缸",
+              "quote": "瓦缸打开",
+              "offset": 1293,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-water-cup-051-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "他自己饮下一整杯。",
+              "offset": 1400,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-coiled-dead-051-default",
+              "usage": "visual",
+              "label": "缸中尸身",
+              "quote": "那里泡着一具蜷缩尸身",
+              "offset": 1430,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：井里的水都这样？",
+              "offset": 1443,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5.6,
+          "camera": "村民近中景，杯与缸在侧。",
+          "action": "@江存幽_中年村民化身说不喝就留给自己，水还能治咳嗽。",
+          "dialogue": "江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「不想喝就算了，我自己留着，这水还能治咳嗽呢。」\n音效：院内静声",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-default",
+            "fang-white",
+            "nanjiang-water-jar-051-default",
+            "jiang-water-cup-051-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-default"
+          ],
+          "soundNotes": [
+            "院内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-water-jar-051-default",
+              "usage": "visual",
+              "label": "瓦缸",
+              "quote": "瓦缸打开",
+              "offset": 1293,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-water-cup-051-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "他自己饮下一整杯。",
+              "offset": 1400,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "speaker",
+              "label": "江存幽_中年村民化身",
+              "quote": "江存幽_中年村民化身：不想喝就算了，我自己留着，这水还能治咳嗽呢。",
+              "offset": 1461,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.5,
+          "camera": "双人中景，跟起身靠近。",
+          "action": "方闲起身逼近，问村里还有其他人吗。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜起身逼近｜中等音量｜对白（1/1）｜普通话】：「村里还有其他人么？」\n音效：椅脚",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "jiang-cunyou-default",
+            "nanjiang-water-jar-051-default",
+            "jiang-water-cup-051-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "椅脚"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-water-jar-051-default",
+              "usage": "visual",
+              "label": "瓦缸",
+              "quote": "瓦缸打开",
+              "offset": 1293,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-water-cup-051-default",
+              "usage": "visual",
+              "label": "杯",
+              "quote": "他自己饮下一整杯。",
+              "offset": 1400,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（起身逼近）：村里还有其他人么？",
+              "offset": 1496,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 0.8,
+          "camera": "村民侧脸转向门口。",
+          "action": "院外传来呜咽，@江存幽_中年村民化身转头，原本迟缓脚步忽然变快；声源先不入画。",
+          "dialogue": "无台词\n音效：门外受害村民无词呜咽",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "nanjiang-victim-villagers-default"
+          ],
+          "soundNotes": [
+            "门外受害村民无词呜咽"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-victim-villagers-default",
+              "usage": "speaker",
+              "label": "南疆受害村民",
+              "quote": "院外呜咽声起",
+              "offset": 1522,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 5.6,
+          "camera": "村民门边中景。",
+          "action": "@江存幽_中年村民化身称又是野狗，要锁门并提醒夜间小心；这是他的说法。",
+          "dialogue": "江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「又是这帮野狗。我去锁好门，你们晚上小心一点。」\n音效：门外无词呜咽",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-default",
+            "nanjiang-victim-villagers-default"
+          ],
+          "soundNotes": [
+            "门外无词呜咽"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "speaker",
+              "label": "江存幽_中年村民化身",
+              "quote": "江存幽_中年村民化身：又是这帮野狗。我去锁好门，你们晚上小心一点。",
+              "offset": 1548,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-victim-villagers-default",
+              "usage": "speaker",
+              "label": "受害者哭喊",
+              "quote": "张嘴只能哭喊",
+              "offset": 1680,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 2.1,
+          "camera": "方闲与村民中景。",
+          "action": "方闲说和他一起去。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我和你一起去。」\n音效：脚步",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "jiang-cunyou-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我和你一起去。",
+              "offset": 1583,
+              "sceneId": "51-03"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "id": "part7",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-default",
+        "nanjiang-water-jar-051-default",
+        "fang-water-kettle-051-default",
+        "jiang-water-cup-051-default",
+        "nanjiang-coiled-dead-051-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-default",
+        "nanjiang-water-jar-051-default",
+        "fang-water-kettle-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-03"
+      ],
+      "summary": "村民打开瓦缸，方闲扶住仍渴的夏叶。 村民听院外呜咽要去锁门，方闲说一起去。",
+      "combat": false,
+      "scene": "51-03 @南疆村民院 日 内 | 镜头01–09",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 19
+      },
+      "prompt": "←承上：村民打开瓦缸，@方闲_白袍造型扶住仍渴的@夏叶_绛红袄裙。\n场景：51-03 @南疆村民院 日 内 | 镜头01–09\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：29秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–3.4秒）\n景别／机位／运动：三人中景，水缸与夏叶水壶位置清楚。\n画面与动作：@方闲_白袍造型问水从哪打来。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你们这水，是从哪打上来的？」\n音效：院内静声\n\n镜头 02（3.4–8.7秒）\n景别／机位／运动：村民与水缸中景，杯在手边。\n画面与动作：@江存幽_中年村民化身说全村只有一口井并问喝不喝。\n对白／音效：@江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「村里只有一口井。我们都从那里打水。喝不喝。」\n音效：院内静声\n\n镜头 03（8.7–10.2秒）\n景别／机位／运动：先看饮尽杯，再切方闲视线至缸内。\n画面与动作：@江存幽_中年村民化身自己饮下一整杯；@方闲_白袍造型拳头攥紧，视线掠过缸内蜷缩尸身。\n对白／音效：无台词\n音效：饮水、缸声\n\n镜头 04（10.2–12.4秒）\n景别／机位／运动：方闲近景，缸在视线方向。\n画面与动作：@方闲_白袍造型问井水都这样吗。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「井里的水都这样？」\n音效：院内静声\n\n镜头 05（12.4–18秒）\n景别／机位／运动：村民近中景，杯与缸在侧。\n画面与动作：@江存幽_中年村民化身说不喝就留给自己，水还能治咳嗽。\n对白／音效：@江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「不想喝就算了，我自己留着，这水还能治咳嗽呢。」\n音效：院内静声\n\n镜头 06（18–20.5秒）\n景别／机位／运动：双人中景，跟起身靠近。\n画面与动作：@方闲_白袍造型起身逼近，问村里还有其他人吗。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜起身逼近｜中等音量｜对白（1/1）｜普通话】：「村里还有其他人么？」\n音效：椅脚\n\n镜头 07（20.5–21.3秒）\n景别／机位／运动：村民侧脸转向门口。\n画面与动作：院外传来呜咽，@江存幽_中年村民化身转头，原本迟缓脚步忽然变快；声源先不入画。\n对白／音效：无台词\n音效：门外@南疆受害村民无词呜咽\n\n镜头 08（21.3–26.9秒）\n景别／机位／运动：村民门边中景。\n画面与动作：@江存幽_中年村民化身称又是野狗，要锁门并提醒夜间小心；这是他的说法。\n对白／音效：@江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「又是这帮野狗。我去锁好门，你们晚上小心一点。」\n音效：门外无词呜咽\n\n镜头 09（26.9–29秒）\n景别／机位／运动：方闲与村民中景。\n画面与动作：@方闲_白袍造型说和他一起去。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我和你一起去。」\n音效：脚步\n\n→衔接：村民听院外呜咽要去锁门，@方闲_白袍造型说一起去。"
+    },
+    {
+      "title": "无间地狱",
+      "opening": "村民带方闲向院门走，门外有无词呜咽。",
+      "ending": "方闲先开门，看到门外匍匐受害村民。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.4,
+          "camera": "村民侧脸近景，门在旁。",
+          "action": "@江存幽_中年村民化身露笑答好，话说到一半。",
+          "dialogue": "江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜露出笑｜中等音量｜对白（1/1）｜普通话】：「好，那就来。这就是……」\n音效：门外无词呜咽",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-default",
+            "nanjiang-victim-villagers-default"
+          ],
+          "soundNotes": [
+            "门外无词呜咽"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "speaker",
+              "label": "江存幽_中年村民化身",
+              "quote": "江存幽_中年村民化身（露出笑）：好，那就来。这就是……",
+              "offset": 1600,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-victim-villagers-default",
+              "usage": "speaker",
+              "label": "受害者哭喊",
+              "quote": "张嘴只能哭喊",
+              "offset": 1680,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "跟方闲推门，先不抢答门外画面。",
+          "action": "方闲先推开院门，说这就是无间地狱么。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜先推开院门｜中等音量｜对白（1/1）｜普通话】：「这就是无间地狱么。」\n音效：门声",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "jiang-cunyou-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "门声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（先推开院门）：这就是无间地狱么。",
+              "offset": 1629,
+              "sceneId": "51-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.1,
+          "camera": "从打开的门望出去，再反打方闲。",
+          "action": "门外没有野狗，只有四肢并行匍匐的活人，只能哭喊、丧失语言思考；方闲望着他们嘴唇渐白。",
+          "dialogue": "无台词\n音效：受害村民无词哭喊",
+          "sceneId": "51-03",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-default",
+            "nanjiang-victim-villagers-default"
+          ],
+          "speakerAssetIds": [
+            "nanjiang-victim-villagers-default"
+          ],
+          "soundNotes": [
+            "受害村民无词哭喊"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院内",
+              "quote": "场景：村民院内，暮色，内外",
+              "offset": 1157,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一路捡起",
+              "offset": 1208,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶喝过自带清水仍渴得发抖",
+              "offset": 1307,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "江存幽中年村民化身",
+              "quote": "江存幽_中年村民化身收下铜钱",
+              "offset": 1272,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-victim-villagers-default",
+              "usage": "visual",
+              "label": "门外受害活人",
+              "quote": "门外没有野狗，只有匍匐在地的活人",
+              "offset": 1656,
+              "sceneId": "51-03"
+            },
+            {
+              "assetId": "nanjiang-victim-villagers-default",
+              "usage": "speaker",
+              "label": "南疆受害村民",
+              "quote": "张嘴只能哭喊",
+              "offset": 1680,
+              "sceneId": "51-03"
+            }
+          ]
+        }
+      ],
+      "duration": 9,
+      "id": "part8",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-default",
+        "fang-white",
+        "nanjiang-victim-villagers-default",
+        "xia-red-jacket-049"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "51-03"
+      ],
+      "summary": "村民带方闲向院门走，门外有无词呜咽。 方闲先开门，看到门外匍匐受害村民。",
+      "combat": false,
+      "scene": "51-03 @南疆村民院 日 内 | 镜头01–02\n51-03 @南疆村民院 日 外 | 镜头03",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "prompt": "←承上：村民带@方闲_白袍造型向院门走，门外有无词呜咽。\n场景：51-03 @南疆村民院 日 内 | 镜头01–02\n51-03 @南疆村民院 日 外 | 镜头03\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：9秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–2.4秒）\n景别／机位／运动：村民侧脸近景，门在旁。\n画面与动作：@江存幽_中年村民化身露笑答好，话说到一半。\n对白／音效：@江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜露出笑｜中等音量｜对白（1/1）｜普通话】：「好，那就来。这就是……」\n音效：门外无词呜咽\n\n镜头 02（2.4–4.9秒）\n景别／机位／运动：跟方闲推门，先不抢答门外画面。\n画面与动作：@方闲_白袍造型先推开院门，说这就是无间地狱么。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜先推开院门｜中等音量｜对白（1/1）｜普通话】：「这就是无间地狱么。」\n音效：门声\n\n镜头 03（4.9–9秒）\n景别／机位／运动：从打开的门望出去，再反打方闲。\n画面与动作：门外没有野狗，只有四肢并行匍匐的活人，只能哭喊、丧失语言思考；@方闲_白袍造型望着他们嘴唇渐白。\n对白／音效：无台词\n音效：@南疆受害村民无词哭喊\n\n→衔接：@方闲_白袍造型先开门，看到门外匍匐@南疆受害村民。"
+    },
+    {
+      "title": "你到底是谁",
+      "opening": "夜间院门前，受害村民仍在门外，夏叶紧贴方闲身后。",
+      "ending": "村民露出老和尚再变成长发年轻和尚，表明江存幽身份。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "双人侧面中景，剑尖与脖颈距离明确。",
+          "action": "堂前燕挑上中年村民脖颈，夏叶贴在方闲身后不说话。",
+          "dialogue": "无台词\n音效：剑鸣",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-default",
+            "fang-fractured-sword-default",
+            "nanjiang-victim-villagers-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "剑鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "中年化身",
+              "quote": "江存幽_中年村民化身（笑）：被你发现了啊",
+              "offset": 1850,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "nanjiang-victim-villagers-default",
+              "usage": "visual",
+              "label": "受害活人",
+              "quote": "门外受害者仍在挣扎",
+              "offset": 2204,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.7,
+          "camera": "方闲与剑侧面近景。",
+          "action": "方闲问他是谁。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你到底是谁？」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-default",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "中年化身",
+              "quote": "江存幽_中年村民化身（笑）：被你发现了啊",
+              "offset": 1850,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你到底是谁？",
+              "offset": 1834,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.6,
+          "camera": "村民近景，剑在颈侧。",
+          "action": "@江存幽_中年村民化身笑着说被发现并自报姓名。",
+          "dialogue": "江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜笑｜中等音量｜对白（1/1）｜普通话】：「被你发现了啊……我是……江存幽。」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-default",
+            "fang-white",
+            "xia-red-jacket-049",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "中年化身",
+              "quote": "江存幽_中年村民化身（笑）：被你发现了啊",
+              "offset": 1850,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "speaker",
+              "label": "江存幽_中年村民化身",
+              "quote": "江存幽_中年村民化身（笑）：被你发现了啊……我是……江存幽。",
+              "offset": 1850,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.5,
+          "camera": "中年面容近景，剑尖与身后站位清楚。",
+          "action": "@江存幽_中年村民化身 的面容开始裂开，夏叶仍紧贴方闲身后。",
+          "dialogue": "无台词\n音效：形态变化轻响",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-default",
+            "fang-white",
+            "xia-red-jacket-049",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "形态变化轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-default",
+              "usage": "visual",
+              "label": "中年化身",
+              "quote": "江存幽_中年村民化身（笑）：被你发现了啊",
+              "offset": 1850,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.5,
+          "camera": "延续同一机位，同体替换为老和尚。",
+          "action": "同一身体露出江存幽_老和尚化身的面容，方闲与夏叶位置不变。",
+          "dialogue": "无台词\n音效：形态变化轻响",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-elder-monk",
+            "fang-white",
+            "xia-red-jacket-049",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "形态变化轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-elder-monk",
+              "usage": "visual",
+              "label": "老和尚化身",
+              "quote": "中年面容裂开，露出老和尚",
+              "offset": 1883,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.7,
+          "camera": "同一站位替换成年轻和尚，长发落定。",
+          "action": "老态褪去，同一身体变成年轻和尚，长发垂至腰间。",
+          "dialogue": "无台词\n音效：形态变化轻响",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-young-monk",
+            "fang-white",
+            "xia-red-jacket-049",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "形态变化轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            }
+          ]
+        }
+      ],
+      "duration": 12,
+      "id": "part9",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-default",
+        "fang-fractured-sword-default",
+        "nanjiang-victim-villagers-default",
+        "jiang-cunyou-elder-monk",
+        "jiang-cunyou-young-monk"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-default",
+        "fang-fractured-sword-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "summary": "夜间院门前，受害村民仍在门外，夏叶紧贴方闲身后。 村民露出老和尚再变成长发年轻和尚，表明江存幽身份。",
+      "combat": false,
+      "scene": "51-04 @南疆村民院 夜 外 | 镜头01–06",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 23
+      },
+      "prompt": "←承上：夜间院门前，@南疆受害村民仍在门外，@夏叶_绛红袄裙紧贴@方闲_白袍造型身后。\n场景：51-04 @南疆村民院 夜 外 | 镜头01–06\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：12秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–1秒）\n景别／机位／运动：双人侧面中景，剑尖与脖颈距离明确。\n画面与动作：堂前燕挑上中年村民脖颈，@夏叶_绛红袄裙贴在@方闲_白袍造型身后不说话。\n对白／音效：无台词\n音效：剑鸣\n\n镜头 02（1–2.7秒）\n景别／机位／运动：方闲与剑侧面近景。\n画面与动作：@方闲_白袍造型问他是谁。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你到底是谁？」\n音效：夜风\n\n镜头 03（2.7–6.3秒）\n景别／机位／运动：村民近景，剑在颈侧。\n画面与动作：@江存幽_中年村民化身笑着说被发现并自报姓名。\n对白／音效：@江存幽_中年村民化身【中年男声，中音平实，清楚日常，中等音量，中速，普通话；音色口音待试音｜笑｜中等音量｜对白（1/1）｜普通话】：「被你发现了啊……我是……江存幽。」\n音效：夜风\n\n镜头 04（6.3–7.8秒）\n景别／机位／运动：中年面容近景，剑尖与身后站位清楚。\n画面与动作：@江存幽_中年村民化身 的面容开始裂开，@夏叶_绛红袄裙仍紧贴@方闲_白袍造型身后。\n对白／音效：无台词\n音效：形态变化轻响\n\n镜头 05（7.8–9.3秒）\n景别／机位／运动：延续同一机位，同体替换为老和尚。\n画面与动作：同一身体露出@江存幽_老和尚化身的面容，@方闲_白袍造型与@夏叶_绛红袄裙位置不变。\n对白／音效：无台词\n音效：形态变化轻响\n\n镜头 06（9.3–12秒）\n景别／机位／运动：同一站位替换成年轻和尚，长发落定。\n画面与动作：老态褪去，同一身体变成年轻和尚，长发垂至腰间。\n对白／音效：无台词\n音效：形态变化轻响\n\n→衔接：村民露出老和尚再变成长发年轻和尚，表明江存幽身份。"
+    },
+    {
+      "title": "和尚的形象",
+      "opening": "院门前 @江存幽_年轻和尚化身 已现长发形态。",
+      "ending": "方闲问血气无用为何改变凡人认知、令他们互食。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "方闲与年轻和尚中景，夏叶在身后。",
+          "action": "方闲说江存幽不是和尚。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「江存幽可不是和尚。」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-young-monk",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：江存幽可不是和尚。",
+              "offset": 1962,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.5,
+          "camera": "年轻和尚近景。",
+          "action": "年轻和尚反问此形象是否适合这一幕。",
+          "dialogue": "江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「和尚的形象不是挺符合这一幕的吗？」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-young-monk",
+            "fang-white",
+            "xia-red-jacket-049",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-young-monk"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "speaker",
+              "label": "江存幽_年轻和尚化身",
+              "quote": "江存幽_年轻和尚化身：和尚的形象不是挺符合这一幕的吗？",
+              "offset": 1981,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 21.0,
+          "camera": "方闲近中景，夏叶在身后，门外受害者虚在远处。",
+          "action": "方闲完整质问信仰之力、白骨铸庙鲜血灌井与改变认知的目的。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「为什么？你打算借信仰之力搏一个成仙契机，对吧？凡人血气对你无用，你只要信仰之力，他们可以不死。白骨铸庙，鲜血灌井，你改变凡人认知，令他们同类相食，这一切对你而言有何好处？！」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-young-monk",
+            "fang-fractured-sword-default",
+            "nanjiang-victim-villagers-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "nanjiang-victim-villagers-default",
+              "usage": "visual",
+              "label": "受害活人",
+              "quote": "门外受害者仍在挣扎",
+              "offset": 2204,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：为什么？你打算借信仰之力搏一个成仙契机，对吧？凡人血气对你无用，你只要信仰之力，他们可以不死。白骨铸庙，鲜血灌井，你改变凡人认知，令他们同类相食，这一切对你而言有何好处？！",
+              "offset": 2010,
+              "sceneId": "51-04"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "id": "part10",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk",
+        "fang-fractured-sword-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "summary": "院门前江存幽现出年轻和尚长发形态。 方闲问血气无用为何改变凡人认知、令他们互食。",
+      "combat": false,
+      "scene": "51-04 @南疆村民院 夜 外 | 镜头01–03",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 26
+      },
+      "prompt": "←承上：院门前 @江存幽_年轻和尚化身 已现长发形态。\n场景：51-04 @南疆村民院 夜 外 | 镜头01–03\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：28秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：方闲与年轻和尚中景，夏叶在身后。\n画面与动作：@方闲_白袍造型说江存幽不是和尚。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「江存幽可不是和尚。」\n音效：夜风\n\n镜头 02（2.5–7秒）\n景别／机位／运动：年轻和尚近景。\n画面与动作：年轻和尚反问此形象是否适合这一幕。\n对白／音效：@江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「和尚的形象不是挺符合这一幕的吗？」\n音效：夜风\n\n镜头 03（7–28秒）\n景别／机位／运动：方闲近中景，夏叶在身后，门外受害者虚在远处。\n画面与动作：@方闲_白袍造型完整质问信仰之力、白骨铸庙鲜血灌井与改变认知的目的。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「为什么？你打算借信仰之力搏一个成仙契机，对吧？凡人血气对你无用，你只要信仰之力，他们可以不死。白骨铸庙，鲜血灌井，你改变凡人认知，令他们同类相食，这一切对你而言有何好处？！」\n音效：夜风\n\n→衔接：@方闲_白袍造型问血气无用为何改变凡人认知、令他们互食。"
+    },
+    {
+      "title": "谁还没吃过人",
+      "opening": "年轻和尚面对方闲与夏叶，手中有血盅。",
+      "ending": "他举盅说出对吃人的看法。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 18.0,
+          "camera": "和尚近中景，血盅在手。",
+          "action": "年轻和尚举血盅，完整把征税与宗门抽取油水比作吃人。",
+          "dialogue": "江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜举血盅｜中等音量｜对白（1/1）｜普通话】：「同类相食？谁还没吃过人呢？朝廷从民众那里收取税务，用收来的钱招兵买马，稳固地位，门派从弟子那里抽取油水，购买资源，扩张势力后又去吃更多的人。」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-young-monk",
+            "fang-white",
+            "xia-red-jacket-049",
+            "fang-fractured-sword-default",
+            "jiang-blood-cup-051-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-young-monk"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-blood-cup-051-default",
+              "usage": "visual",
+              "label": "血盅",
+              "quote": "江存幽_年轻和尚化身（举血盅）",
+              "offset": 2106,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "speaker",
+              "label": "江存幽_年轻和尚化身",
+              "quote": "江存幽_年轻和尚化身（举血盅）：同类相食？谁还没吃过人呢？朝廷从民众那里收取税务，用收来的钱招兵买马，稳固地位，门派从弟子那里抽取油水，购买资源，扩张势力后又去吃更多的人。",
+              "offset": 2106,
+              "sceneId": "51-04"
+            }
+          ]
+        }
+      ],
+      "duration": 18,
+      "id": "part11",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-fractured-sword-default",
+        "jiang-blood-cup-051-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-fractured-sword-default",
+        "jiang-blood-cup-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "summary": "年轻和尚面对方闲与夏叶，手中有血盅。 他举盅说出对吃人的看法。",
+      "combat": false,
+      "scene": "51-04 @南疆村民院 夜 外 | 镜头01",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 27
+      },
+      "prompt": "←承上：年轻和尚面对@方闲_白袍造型与@夏叶_绛红袄裙，手中有血盅。\n场景：51-04 @南疆村民院 夜 外 | 镜头01\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：18秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–18秒）\n景别／机位／运动：和尚近中景，血盅在手。\n画面与动作：年轻和尚举血盅，完整把征税与宗门抽取油水比作吃人。\n对白／音效：@江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜举血盅｜中等音量｜对白（1/1）｜普通话】：「同类相食？谁还没吃过人呢？朝廷从民众那里收取税务，用收来的钱招兵买马，稳固地位，门派从弟子那里抽取油水，购买资源，扩张势力后又去吃更多的人。」\n音效：夜风\n\n→衔接：他举盅说出对吃人的看法。"
+    },
+    {
+      "title": "因为我愿意",
+      "opening": "年轻和尚刚举血盅说明自己的看法。",
+      "ending": "他饮尽扔盅，宣称杀人的举措对修行无益但自己愿意。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "先见饮尽与丢盅，再转受害者。",
+          "action": "和尚饮尽扔落血盅，对门外仍挣扎的受害者视若无关。",
+          "dialogue": "无台词\n音效：杯落地、衣料及地面摩擦，无可听人声",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-young-monk",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-blood-cup-051-default",
+            "nanjiang-victim-villagers-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "杯落地、衣料及地面摩擦，无可听人声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-blood-cup-051-default",
+              "usage": "visual",
+              "label": "血盅",
+              "quote": "江存幽_年轻和尚化身（举血盅）",
+              "offset": 2106,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "nanjiang-victim-villagers-default",
+              "usage": "visual",
+              "label": "受害活人",
+              "quote": "门外受害者仍在挣扎",
+              "offset": 2204,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 17.0,
+          "camera": "年轻和尚近景，受害者在后景。",
+          "action": "和尚完整承认自己喜欢吃人、所作所为对修行无益只是愿意。",
+          "dialogue": "江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「我喜欢吃人，我从不掩饰这点。白骨铸庙，鲜血灌井，这些举措对我修行毫无益处，可我愿意啊！因为我愿意，而且能做到，所以我杀了他们，有问题么？」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-young-monk",
+            "fang-white",
+            "xia-red-jacket-049",
+            "nanjiang-victim-villagers-default"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-young-monk"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "nanjiang-victim-villagers-default",
+              "usage": "visual",
+              "label": "受害活人",
+              "quote": "门外受害者仍在挣扎",
+              "offset": 2204,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "speaker",
+              "label": "江存幽_年轻和尚化身",
+              "quote": "江存幽_年轻和尚化身：我喜欢吃人，我从不掩饰这点。白骨铸庙，鲜血灌井，这些举措对我修行毫无益处，可我愿意啊！因为我愿意，而且能做到，所以我杀了他们，有问题么？",
+              "offset": 2225,
+              "sceneId": "51-04"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part12",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-blood-cup-051-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-blood-cup-051-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "summary": "年轻和尚刚举血盅说明自己的看法。 他饮尽扔盅，宣称杀人的举措对修行无益但自己愿意。",
+      "combat": false,
+      "scene": "51-04 @南疆村民院 夜 外 | 镜头01–02",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 28
+      },
+      "prompt": "←承上：年轻和尚刚举血盅说明自己的看法。\n场景：51-04 @南疆村民院 夜 外 | 镜头01–02\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：20秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–3秒）\n景别／机位／运动：先见饮尽与丢盅，再转受害者。\n画面与动作：和尚饮尽扔落血盅，对门外仍挣扎的受害者视若无关。\n对白／音效：无台词\n音效：杯落地、衣料及地面摩擦，无可听人声\n\n镜头 02（3–20秒）\n景别／机位／运动：年轻和尚近景，受害者在后景。\n画面与动作：和尚完整承认自己喜欢吃人、所作所为对修行无益只是愿意。\n对白／音效：@江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「我喜欢吃人，我从不掩饰这点。白骨铸庙，鲜血灌井，这些举措对我修行毫无益处，可我愿意啊！因为我愿意，而且能做到，所以我杀了他们，有问题么？」\n音效：夜风\n\n→衔接：他饮尽扔盅，宣称杀人的举措对修行无益但自己愿意。"
+    },
+    {
+      "title": "听雪楼的孤儿",
+      "opening": "年轻和尚说完自己愿意杀人，方闲沉默。",
+      "ending": "方闲收剑，完整说出听雪楼收养孤儿、做工领俸禄。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "方闲中近景，收剑后看对方。",
+          "action": "方闲沉默片刻，将堂前燕由颈侧收回身边，仍握在手中，声音更沙哑。",
+          "dialogue": "无台词\n音效：剑声",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-young-monk",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "剑声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 20.0,
+          "camera": "方闲近中景，夏叶在身后。",
+          "action": "方闲声音沙哑，完整说出被师傅捡去、孤儿养大和做工领取俸禄。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我是被师傅捡去的，钟不慎，你认识吧？像我一样被捡到的孤儿，山上还有很多。无论资质高低，听雪楼都会将他们养大，只要你不想走，就可以一直留下，做工，打杂，领取相应俸禄。」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-young-monk"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我是被师傅捡去的，钟不慎，你认识吧？像我一样被捡到的孤儿，山上还有很多。无论资质高低，听雪楼都会将他们养大，只要你不想走，就可以一直留下，做工，打杂，领取相应俸禄。",
+              "offset": 2334,
+              "sceneId": "51-04"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "id": "part13",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk",
+        "fang-fractured-sword-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "summary": "年轻和尚说完自己愿意杀人，方闲沉默。 方闲收剑，完整说出听雪楼收养孤儿、做工领俸禄。",
+      "combat": false,
+      "scene": "51-04 @南疆村民院 夜 外 | 镜头01–02",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "prompt": "←承上：年轻和尚说完自己愿意杀人，@方闲_白袍造型沉默。\n场景：51-04 @南疆村民院 夜 外 | 镜头01–02\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：21秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–1秒）\n景别／机位／运动：方闲中近景，收剑后看对方。\n画面与动作：@方闲_白袍造型沉默片刻，将堂前燕由颈侧收回身边，仍握在手中，声音更沙哑。\n对白／音效：无台词\n音效：剑声\n\n镜头 02（1–21秒）\n景别／机位／运动：方闲近中景，夏叶在身后。\n画面与动作：@方闲_白袍造型声音沙哑，完整说出被师傅捡去、孤儿养大和做工领取俸禄。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我是被师傅捡去的，钟不慎，你认识吧？像我一样被捡到的孤儿，山上还有很多。无论资质高低，听雪楼都会将他们养大，只要你不想走，就可以一直留下，做工，打杂，领取相应俸禄。」\n音效：夜风\n\n→衔接：@方闲_白袍造型收剑，完整说出听雪楼收养孤儿、做工领俸禄。"
+    },
+    {
+      "title": "存好心行好事",
+      "opening": "方闲已收剑，面对年轻和尚。",
+      "ending": "方闲问听雪楼周济穷苦人也能叫吃人么。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 17.0,
+          "camera": "方闲近景，语气沙哑克制。",
+          "action": "方闲完整说出任务不抽油水、长辈弟子善待穷苦人、常入不敷出。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「出任务不抽油水，长辈，弟子，出门游历时存好心，行好事，做好人，遇到穷苦人家不仅不收钱，还施与财物周济，因此常常入不敷出，这也能叫吃人么？」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-young-monk"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：出任务不抽油水，长辈，弟子，出门游历时存好心，行好事，做好人，遇到穷苦人家不仅不收钱，还施与财物周济，因此常常入不敷出，这也能叫吃人么？",
+              "offset": 2426,
+              "sceneId": "51-04"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "id": "part14",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "summary": "方闲已收剑，面对年轻和尚。 方闲问听雪楼周济穷苦人也能叫吃人么。",
+      "combat": false,
+      "scene": "51-04 @南疆村民院 夜 外 | 镜头01",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：@方闲_白袍造型已收剑，面对年轻和尚。\n场景：51-04 @南疆村民院 夜 外 | 镜头01\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：17秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–17秒）\n景别／机位／运动：方闲近景，语气沙哑克制。\n画面与动作：@方闲_白袍造型完整说出任务不抽油水、长辈弟子善待穷苦人、常入不敷出。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「出任务不抽油水，长辈，弟子，出门游历时存好心，行好事，做好人，遇到穷苦人家不仅不收钱，还施与财物周济，因此常常入不敷出，这也能叫吃人么？」\n音效：夜风\n\n→衔接：@方闲_白袍造型问听雪楼周济穷苦人也能叫吃人么。"
+    },
+    {
+      "title": "还会再见",
+      "opening": "方闲问善行也能叫吃人么，年轻和尚面对他。",
+      "ending": "年轻和尚分身化灵光前看向夏叶，方闲记住脸、握剑更紧。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 13.6,
+          "camera": "年轻和尚近景。",
+          "action": "年轻和尚嗤笑说往上爬免不了吃人，并说身体撑不了太久。",
+          "dialogue": "江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜嗤笑｜中等音量｜对白（1/1）｜普通话】：「往上爬就免不了吃人，你当仙门之首的位置是从哪来的？谁也别想脱身。要不要试着出口恶气？这具身体可撑不了太久。」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-young-monk",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-young-monk"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "speaker",
+              "label": "江存幽_年轻和尚化身",
+              "quote": "江存幽_年轻和尚化身（嗤笑）：往上爬就免不了吃人，你当仙门之首的位置是从哪来的？谁也别想脱身。要不要试着出口恶气？这具身体可撑不了太久。",
+              "offset": 2504,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.7,
+          "camera": "方闲近景。",
+          "action": "方闲平静说会杀了他。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜平静陈述｜中等音量｜对白（1/1）｜普通话】：「我会杀了你。」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "jiang-cunyou-young-monk"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（平静陈述）：我会杀了你。",
+              "offset": 2574,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5.3,
+          "camera": "年轻和尚近景。",
+          "action": "年轻和尚说拭目以待，很快会再见。",
+          "dialogue": "江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「那我拭目以待！很快，很快我们还会再见面的。」\n音效：夜风",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-young-monk",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [
+            "jiang-cunyou-young-monk"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "speaker",
+              "label": "江存幽_年轻和尚化身",
+              "quote": "江存幽_年轻和尚化身：那我拭目以待！很快，很快我们还会再见面的。",
+              "offset": 2596,
+              "sceneId": "51-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.4,
+          "camera": "跟身体由下至上消散，切其视线至夏叶和方闲握剑的手。",
+          "action": "年轻和尚身体片片化灵光，消散至胸口时越过方闲看向女孩；方闲记住那张脸，手中堂前燕握紧。此处分身消散，不能推断本体已死。",
+          "dialogue": "无台词\n音效：灵光、剑轻鸣",
+          "sceneId": "51-04",
+          "visualAssetIds": [
+            "nanjiang-village-courtyard-051-day",
+            "jiang-cunyou-young-monk",
+            "fang-white",
+            "xia-red-jacket-049",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "灵光、剑轻鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-village-courtyard-051-day",
+              "usage": "visual",
+              "label": "村民院门夜",
+              "quote": "场景：村民院门前，夜，外",
+              "offset": 1724,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "jiang-cunyou-young-monk",
+              "usage": "visual",
+              "label": "年轻和尚化身",
+              "quote": "变成纸上年轻和尚，最后长发垂至腰间",
+              "offset": 1904,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶紧贴在方闲_白袍造型身后",
+              "offset": 1811,
+              "sceneId": "51-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕挑上江存幽_中年村民化身脖颈",
+              "offset": 1793,
+              "sceneId": "51-04"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "id": "part15",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-fractured-sword-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "summary": "方闲问善行也能叫吃人么，年轻和尚面对他。 年轻和尚分身化灵光前看向夏叶，方闲记住脸、握剑更紧。",
+      "combat": false,
+      "scene": "51-04 @南疆村民院 夜 外 | 镜头01–04",
+      "characters": "逐镜真实可见与发声主体，以认知视角与形态切换为准。",
+      "independentGeneration": "原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。",
+      "dialogueThrough": {
+        "line": 33
+      },
+      "prompt": "←承上：@方闲_白袍造型问善行也能叫吃人么，年轻和尚面对他。\n场景：51-04 @南疆村民院 夜 外 | 镜头01–04\n人物：逐镜真实可见与发声主体，以认知视角与形态切换为准。\n总时长：26秒\n独立生成：原话完整，主观寺庙和真实寺庙视角分开，同一角色变形不复制。\n\n镜头 01（0–13.6秒）\n景别／机位／运动：年轻和尚近景。\n画面与动作：年轻和尚嗤笑说往上爬免不了吃人，并说身体撑不了太久。\n对白／音效：@江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜嗤笑｜中等音量｜对白（1/1）｜普通话】：「往上爬就免不了吃人，你当仙门之首的位置是从哪来的？谁也别想脱身。要不要试着出口恶气？这具身体可撑不了太久。」\n音效：夜风\n\n镜头 02（13.6–15.3秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型平静说会杀了他。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜平静陈述｜中等音量｜对白（1/1）｜普通话】：「我会杀了你。」\n音效：夜风\n\n镜头 03（15.3–20.6秒）\n景别／机位／运动：年轻和尚近景。\n画面与动作：年轻和尚说拭目以待，很快会再见。\n对白／音效：@江存幽_年轻和尚化身【青年成年男声，中音偏冷，平缓清楚，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「那我拭目以待！很快，很快我们还会再见面的。」\n音效：夜风\n\n镜头 04（20.6–26秒）\n景别／机位／运动：跟身体由下至上消散，切其视线至夏叶和方闲握剑的手。\n画面与动作：年轻和尚身体片片化灵光，消散至胸口时越过@方闲_白袍造型看向女孩；@方闲_白袍造型记住那张脸，手中堂前燕握紧。此处分身消散，不能推断本体已死。\n对白／音效：无台词\n音效：灵光、剑轻鸣\n\n→衔接：年轻和尚分身化灵光前看向@夏叶_绛红袄裙，@方闲_白袍造型记住脸、握剑更紧。"
+    }
+  ]
+}

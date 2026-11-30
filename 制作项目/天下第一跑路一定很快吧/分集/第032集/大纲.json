@@ -1,0 +1,245 @@
+{
+  "episodeId": "e032",
+  "scriptDigest": "32a4e0b66d89adfc0fde6b8740bc78060cf0c486846c8eb0e183a152af8932b9",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "无骨老人出门",
+      "duration": 11,
+      "summary": "北域郊外小屋内，无骨老人踱步。 老人背好行囊推门而去，小屋空下来。",
+      "assetIds": [
+        "wugu-rural-hut-day",
+        "wugu-elder-black-robe",
+        "wugu-travel-bundle-default"
+      ],
+      "sourceSceneIds": [
+        "32-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "询问怪事",
+      "duration": 22,
+      "summary": "方闲期待地坐案前，夏叶在旁摆弄枯荣。 孟说怨灵案已由路过游侠解决。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wuzhi-captain-meng-default",
+        "junzi-sword-kurong"
+      ],
+      "sourceSceneIds": [
+        "32-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "失望而归",
+      "duration": 21,
+      "summary": "孟讲完怨灵案，方听在案前。 枯荣再绕圈，孟看方神色想起一事。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "fang-white",
+        "wuzhi-captain-meng-default",
+        "junzi-sword-kurong",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "32-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "掩日风声",
+      "duration": 29,
+      "summary": "孟看方失望，终于想到一事。 夏叶收剑跟方离开，孟送到门前拱手。",
+      "assetIds": [
+        "wuzhi-yamen-day",
+        "wuzhi-captain-meng-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "junzi-sword-kurong"
+      ],
+      "sourceSceneIds": [
+        "32-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "第一家点心铺",
+      "duration": 14,
+      "summary": "方夏走到街上第一家点心铺，枯荣在袖中安静。 方收纸包，给夏一块绿豆糕，走向下一家。",
+      "assetIds": [
+        "wuzhi-pastry-street-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wuzhi-pastry-owner-a-default",
+        "wuzhi-pastry-wrap-default",
+        "wuzhi-mung-cake-default"
+      ],
+      "sourceSceneIds": [
+        "32-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "全城买光",
+      "duration": 20,
+      "summary": "方夏走到第二家点心铺。 第二家掌柜称赵家为寿宴买光桂花糕。",
+      "assetIds": [
+        "wuzhi-pastry-street-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wuzhi-pastry-owner-b-default",
+        "wuzhi-pastry-wrap-default"
+      ],
+      "sourceSceneIds": [
+        "32-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "香与臭",
+      "duration": 30,
+      "summary": "第二家掌柜正包点心，方靠柜听他说。 方在桂香下嗅到淡腐臭，目光落向赵府。",
+      "assetIds": [
+        "wuzhi-pastry-street-day",
+        "fang-white",
+        "wuzhi-pastry-owner-b-default",
+        "wuzhi-pastry-wrap-default",
+        "xia-human-tied-hair",
+        "wuzhi-child-default",
+        "fang-handkerchief-default"
+      ],
+      "sourceSceneIds": [
+        "32-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "赵府门前",
+      "duration": 19,
+      "summary": "方看向赵府，夏也望过去。 门丁说明要请柬，方仍站在门口。",
+      "assetIds": [
+        "wuzhi-zhao-gate-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wuzhi-zhao-gatekeeper-default"
+      ],
+      "sourceSceneIds": [
+        "32-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "神识探匣",
+      "duration": 25,
+      "summary": "门丁拦在赵府正门，方站原地。 方辨出尸骨花，收回目光，没有硬闯。",
+      "assetIds": [
+        "wuzhi-zhao-gate-day",
+        "fang-white",
+        "wuzhi-zhao-gatekeeper-default",
+        "wuzhi-zhao-interior-cabinet-032-day",
+        "zhao-corpse-flower-case-default"
+      ],
+      "sourceSceneIds": [
+        "32-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "树下守望",
+      "duration": 10,
+      "summary": "方认出尸骨花，却没有硬闯。 方夏各坐摇椅，方打开纸包，仍盯赵府门口。",
+      "assetIds": [
+        "wuzhi-zhao-gate-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wuzhi-two-rocking-chairs-default",
+        "wuzhi-zhao-roadside-locust-tree-default",
+        "wuzhi-pastry-wrap-default"
+      ],
+      "sourceSceneIds": [
+        "32-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "掩臭",
+      "duration": 21,
+      "summary": "赵府密闭小屋内挤满亲眷，柜中玉匣紧闭。 赵公子掩鼻问大人何时来，家主令他别急。",
+      "assetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "zhao-young-master-default",
+        "zhao-family-group-default",
+        "zhao-perfumed-handkerchief-default",
+        "zhao-corpse-flower-case-default",
+        "zhao-family-head-default"
+      ],
+      "sourceSceneIds": [
+        "32-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "最大好处",
+      "duration": 16,
+      "summary": "赵家主刚说大人一定会来，赵公子仍掩鼻。 家主狂热抚柜，公子退后攥帕；糕香遮不住尸臭。",
+      "assetIds": [
+        "wuzhi-zhao-closed-room-day",
+        "zhao-young-master-default",
+        "zhao-second-handkerchief-default",
+        "zhao-family-head-default",
+        "zhao-family-group-default",
+        "zhao-corpse-flower-case-default"
+      ],
+      "sourceSceneIds": [
+        "32-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "山中左右护法",
+      "duration": 19,
+      "summary": "青山小屋内男女对坐，灵力遮山，山下路人不觉绕过山脚。 右护法嘱左护法小心，左称没人留意。",
+      "assetIds": [
+        "wuzhi-hidden-hut-day",
+        "wuzhi-road-passers-default",
+        "wuzhi-left-guardian-default",
+        "wuzhi-right-guardian-default"
+      ],
+      "sourceSceneIds": [
+        "32-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "快去快回",
+      "duration": 12,
+      "summary": "左右护法仍坐小屋，左说没人留意。 左护法出门露和善娃娃脸，往武治县去。",
+      "assetIds": [
+        "wuzhi-hidden-hut-day",
+        "wuzhi-right-guardian-default",
+        "wuzhi-left-guardian-default"
+      ],
+      "sourceSceneIds": [
+        "32-05"
+      ],
+      "combat": false
+    }
+  ]
+}

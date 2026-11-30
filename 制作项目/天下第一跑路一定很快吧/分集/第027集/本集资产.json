@@ -1,0 +1,864 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "tingxuelou-token",
+      "name": "听雪楼令牌",
+      "kind": "prop"
+    },
+    {
+      "id": "tea-cup",
+      "name": "茶杯",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-yamen",
+      "name": "兰若县府衙正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "lanruo-scholar-room",
+      "name": "兰若书生卧房",
+      "kind": "scene"
+    },
+    {
+      "id": "lanruo-captain-liu",
+      "name": "兰若县刘捕头",
+      "kind": "character"
+    },
+    {
+      "id": "lanruo-scholar",
+      "name": "兰若书生",
+      "kind": "character"
+    },
+    {
+      "id": "lanruo-osmanthus-cake",
+      "name": "桂花糕",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-scholar-quilt",
+      "name": "书生被子",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-bun-baskets",
+      "name": "兰若包子与蒸笼",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-sunflower-seeds",
+      "name": "府衙瓜子",
+      "kind": "prop"
+    },
+    {
+      "id": "dream-tuanzi",
+      "name": "团子",
+      "kind": "character"
+    },
+    {
+      "id": "heishan-white-ghost",
+      "name": "黑山寺白衣女鬼",
+      "kind": "character"
+    },
+    {
+      "id": "liu-granny",
+      "name": "柳姥姥",
+      "kind": "character"
+    },
+    {
+      "id": "heishan-temple-exterior",
+      "name": "黑山寺山道与寺外",
+      "kind": "scene"
+    },
+    {
+      "id": "heishan-temple-hall",
+      "name": "黑山寺正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "ning-book-bag",
+      "name": "宁才辰书袋",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-case-files",
+      "name": "兰若失踪案旧卷宗",
+      "kind": "prop"
+    },
+    {
+      "id": "heishan-temple-plaque",
+      "name": "黑山寺牌匾",
+      "kind": "prop"
+    },
+    {
+      "id": "heishan-ghost-qin",
+      "name": "黑山寺女鬼琴",
+      "kind": "prop"
+    },
+    {
+      "id": "heishan-granny-staff",
+      "name": "柳姥姥拐杖",
+      "kind": "prop"
+    },
+    {
+      "id": "heishan-tianji-book",
+      "name": "黑山寺飞出的天机册",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "tingxuelou-token-default",
+      "subjectId": "tingxuelou-token",
+      "name": "听雪楼令牌",
+      "versionLabel": "令牌",
+      "imagePrompt": "听雪楼令牌，纯白无缝背景，居中单视图，古风身份令牌本体完整，牌面结构和纹理清晰，形制与材质可编辑，古风修仙三维动画，画面只出现令牌。",
+      "aliases": [
+        "令牌"
+      ]
+    },
+    {
+      "id": "tea-cup-default",
+      "subjectId": "tea-cup",
+      "name": "茶杯",
+      "versionLabel": "茶杯",
+      "imagePrompt": "茶杯，纯白无缝背景，居中单视图，一只古风茶杯完整入镜，材质与颜色可编辑，画面只出现茶杯。",
+      "aliases": [
+        "茶杯"
+      ]
+    },
+    {
+      "id": "fang-fractured-sword-fragment",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂纹剑单枚碎刃",
+      "versionLabel": "单枚碎刃",
+      "imagePrompt": "方闲裂纹剑单枚碎刃，纯白无缝背景，居中单视图，一枚雪白断裂剑身碎片完整入镜，断缘清晰，画面只出现碎刃。",
+      "aliases": [
+        "碎刃"
+      ]
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "lanruo-yamen-day",
+      "subjectId": "lanruo-yamen",
+      "name": "兰若县府衙正堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物。[1.空间档案] 府衙堂门、公案及座椅。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 随日夜变化。",
+      "aliases": [
+        "兰若县府衙正堂"
+      ]
+    },
+    {
+      "id": "lanruo-captain-liu-default",
+      "subjectId": "lanruo-captain-liu",
+      "name": "兰若县刘捕头",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风三维动画，成年男性捕头，古风捕快服，外貌服色可编辑，未明确细节可编辑。",
+      "aliases": [
+        "兰若县刘捕头",
+        "刘捕头"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。"
+      }
+    },
+    {
+      "id": "lanruo-osmanthus-cake-default",
+      "subjectId": "lanruo-osmanthus-cake",
+      "name": "桂花糕",
+      "versionLabel": "常态",
+      "imagePrompt": "桂花糕，纯白无缝背景，居中单视图，一份桂花糕，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "桂花糕"
+      ]
+    },
+    {
+      "id": "lanruo-scholar-quilt-default",
+      "subjectId": "lanruo-scholar-quilt",
+      "name": "书生被子",
+      "versionLabel": "常态",
+      "imagePrompt": "书生被子，纯白无缝背景，居中单视图，一床被子，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "书生被子"
+      ]
+    },
+    {
+      "id": "lanruo-scholar-room-day",
+      "subjectId": "lanruo-scholar-room",
+      "name": "兰若书生卧房-日",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风动画，日，无人无动物。[1.空间档案] 书生卧房，床、方桌、两马扎。[2.建筑骨架] 门连小院，窄窗通外。[3.五方十字坐标陈设] 前门、后床、左右窄窗桌椅、中通道，方向可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "书生卧房"
+      ]
+    },
+    {
+      "id": "lanruo-bun-baskets-default",
+      "subjectId": "lanruo-bun-baskets",
+      "name": "兰若包子与蒸笼",
+      "versionLabel": "常态",
+      "imagePrompt": "兰若包子与蒸笼，纯白无缝背景，居中单视图，古风包子及蒸笼完整入镜，数量按镜头调整，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "兰若包子与蒸笼"
+      ]
+    },
+    {
+      "id": "lanruo-sunflower-seeds-default",
+      "subjectId": "lanruo-sunflower-seeds",
+      "name": "府衙瓜子",
+      "versionLabel": "常态",
+      "imagePrompt": "府衙瓜子，纯白无缝背景，居中单视图，一份瓜子，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "府衙瓜子"
+      ]
+    },
+    {
+      "id": "dream-tuanzi-default",
+      "subjectId": "dream-tuanzi",
+      "name": "团子",
+      "versionLabel": "透明团子",
+      "imagePrompt": "团子，纯白无缝背景，居中完整单体，小团透明柔软影状实体，圆润可变形，边缘淡淡，具体轮廓色彩可编辑，仅单体。",
+      "aliases": [
+        "团子"
+      ],
+      "voiceDescription": {
+        "text": "偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "ning-caichen-default",
+      "subjectId": "lanruo-scholar",
+      "name": "宁才辰",
+      "versionLabel": "书生",
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性书生，古风布衣；与兰若书生同一人，外貌服色可编辑。",
+      "aliases": [
+        "宁才辰",
+        "书生"
+      ],
+      "voiceDescription": {
+        "text": "青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。"
+      }
+    },
+    {
+      "id": "heishan-white-ghost-default",
+      "subjectId": "heishan-white-ghost",
+      "name": "黑山寺白衣女鬼",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，白色古风衣裙的成年女性鬼影，容貌可编辑；未明确细节可编辑。",
+      "aliases": [
+        "黑山寺白衣女鬼",
+        "白衣女鬼"
+      ],
+      "voiceDescription": {
+        "text": "成年女声，中高音清亮，语句清楚，中等音量，中速，普通话；哭腔依表演调整。"
+      }
+    },
+    {
+      "id": "liu-granny-default",
+      "subjectId": "liu-granny",
+      "name": "柳姥姥_人形",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，年老妇人、黑发、古风衣袍、发梢削去一截；未明确细节可编辑。",
+      "aliases": [
+        "柳姥姥"
+      ],
+      "voiceDescription": {
+        "text": "老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。"
+      }
+    },
+    {
+      "id": "liu-granny-willow",
+      "subjectId": "liu-granny",
+      "name": "柳姥姥_柳树",
+      "versionLabel": "柳树本体",
+      "imagePrompt": "柳树，纯白无缝背景，居中完整单体，树干与下垂柳枝完整，仅单体。",
+      "aliases": [
+        "柳姥姥_柳树"
+      ],
+      "voiceDescription": {
+        "text": "老年女声，中低音略沙，清楚克制，中等音量，中速偏慢，普通话；具体音色口音待试音。"
+      }
+    },
+    {
+      "id": "heishan-temple-exterior-night",
+      "subjectId": "heishan-temple-exterior",
+      "name": "黑山寺山道与寺外",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜，无人无动物。[1.空间档案] 乡间山道、柳林、乱石斜坡与荒草后破庙。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 夜色冷暗，光影依剧情变化。",
+      "aliases": [
+        "黑山寺山道与寺外"
+      ]
+    },
+    {
+      "id": "heishan-temple-hall-night",
+      "subjectId": "heishan-temple-hall",
+      "name": "黑山寺正堂",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜，无人无动物。[1.空间档案] 荒废寺庙堂内，壁画、十殿阎君像与干草。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 夜色冷暗，光影依剧情变化。",
+      "aliases": [
+        "黑山寺正堂"
+      ]
+    },
+    {
+      "id": "ning-book-bag-default",
+      "subjectId": "ning-book-bag",
+      "name": "宁才辰书袋",
+      "versionLabel": "常态",
+      "imagePrompt": "宁才辰书袋，纯白无缝背景，居中单视图，一只完整古风书袋及系带，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "宁才辰书袋"
+      ]
+    },
+    {
+      "id": "lanruo-case-files-default",
+      "subjectId": "lanruo-case-files",
+      "name": "兰若失踪案旧卷宗",
+      "versionLabel": "常态",
+      "imagePrompt": "兰若失踪案旧卷宗，纯白无缝背景，居中单视图，几叠古风旧卷宗，细节未明勿编文字，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "兰若失踪案旧卷宗"
+      ]
+    },
+    {
+      "id": "heishan-temple-plaque-default",
+      "subjectId": "heishan-temple-plaque",
+      "name": "黑山寺牌匾",
+      "versionLabel": "常态",
+      "imagePrompt": "黑山寺牌匾，纯白无缝背景，居中单视图，一块匾额，可辨原字“黑山寺”，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "黑山寺牌匾"
+      ]
+    },
+    {
+      "id": "heishan-ghost-qin-default",
+      "subjectId": "heishan-ghost-qin",
+      "name": "黑山寺女鬼琴",
+      "versionLabel": "常态",
+      "imagePrompt": "黑山寺女鬼琴，纯白无缝背景，居中单视图，一张古风琴及琴弦，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "黑山寺女鬼琴"
+      ]
+    },
+    {
+      "id": "heishan-granny-staff-default",
+      "subjectId": "heishan-granny-staff",
+      "name": "柳姥姥拐杖",
+      "versionLabel": "常态",
+      "imagePrompt": "柳姥姥拐杖，纯白无缝背景，居中单视图，一柄古风拐杖，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "柳姥姥拐杖"
+      ]
+    },
+    {
+      "id": "heishan-tianji-book-default",
+      "subjectId": "heishan-tianji-book",
+      "name": "黑山寺飞出的天机册",
+      "versionLabel": "常态",
+      "imagePrompt": "黑山寺飞出的天机册，纯白无缝背景，居中单视图，一本古风天机册，具体期次未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "黑山寺飞出的天机册"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e027",
+      "number": 27,
+      "title": "第二十七集",
+      "script": "第27集　上山没有回头路\r\n\r\n27-1\r\n场景：宁才辰住处／日／内\r\n人物：方闲_白袍造型、夏叶、宁才辰、团子\r\n△团子窝在方闲_白袍造型掌心，随着他的手指一点点瘪下去，又慢慢鼓起来。夏叶蹲在旁边，眼睛跟着它转。\r\n方闲_白袍造型（张开双臂比画）：姥姥……是这里最大的妖怪么？\r\n△团子跳了跳。\r\n方闲_白袍造型（把它托近）：那……你能带我去找她么？\r\n△团子不动了。方闲_白袍造型戳一下，它缩一下，终于挤出三个字。\r\n团子（怯怯）：黑山寺。\r\n方闲_白袍造型（停手）：嗯？\r\n团子：我也不知道黑山寺在哪。\r\n△再戳也问不出下文。方闲_白袍造型收起团子，拿着茶杯，在屋里站了一会儿。黑山、古刹、姥姥，这几个线索始终拼不到具体地方。\r\n△宁才辰还裹着被子熟睡。方闲_白袍造型走过去，拍了拍他的脑袋，连敲几下。宁才辰捂着头坐起，眼睛仍睁不开。\r\n方闲_白袍造型（递去两个包子）：你有没有听说过黑山寺？\r\n宁才辰（茫然）：黑山寺？\r\n方闲_白袍造型（拍他后背）：算了，瞧你这样也不知道。好好吃饭。\r\n△夏叶手里也分到几块桂花糕。她吃着糕，跟上方闲_白袍造型，宁才辰只好抱着包子下床穿鞋。\r\n\r\n27-2\r\n场景：兰若县衙／日／内\r\n人物：方闲_白袍造型、夏叶、宁才辰、刘捕头\r\n△刘捕头正翘腿晒太阳，瓜子壳落在椅脚边。看见方闲_白袍造型，他一把抓住扶手，站得太快，椅子往后拖出一声响。\r\n刘捕头：仙师，您怎么来了？\r\n方闲_白袍造型：你有没有听说过黑山寺？\r\n△刘捕头皱眉想了很久，还是摇头。方闲_白袍造型原本随意的神色收了起来。\r\n方闲_白袍造型：那兰若县有没有至今未破获的失踪案？\r\n刘捕头（立即转身）：这倒是有。我去给您找卷宗。\r\n△几叠旧卷摆满桌面。方闲_白袍造型坐下翻阅，茶放在手边，却一口没动。失踪人的籍贯、生辰、仇家一应俱全，翻到最后，去向仍旧空白。\r\n△另一卷里，奉命追查的修士姓名也列进了失踪名单。没有留下妖气，没有可追的踪迹；后续求助江湖门派的记载，仍以无功而返告终。方闲_白袍造型一卷卷摊开，指尖停在那些没能回来的人名上。\r\n△宁才辰立在桌旁，看看卷宗，再看看方闲_白袍造型，包子终于咽不下去了。夏叶安静等着，手里的糕也没再往嘴边送。\r\n方闲_白袍造型（推开卷宗，温声）：今晚，愿不愿意陪我去个地方？\r\n△宁才辰扭头就往门口走。方闲_白袍造型抬手按住他肩膀，将他留在原地。\r\n方闲_白袍造型：诶诶诶！留步！别急着跑啊，保证安全，说不准还有艳遇呢？\r\n宁才辰（梗着脖子）：我对小倩一心一意！\r\n方闲_白袍造型（手在他眼前比画）：这案子倘若解决了，大功一件，不说平步青云，也能少走弯路啊。你也不想小倩在老家苦等吧？\r\n△他掏出听雪楼令牌，送到宁才辰眼前。宁才辰看着牌子，抓紧书袋的手慢慢松了一点。\r\n方闲_白袍造型：看，听雪楼的牌子。\r\n△宁才辰低头想了好一会儿，终于抬起脸。\r\n宁才辰：行！\r\n方闲_白袍造型（笑）：爽快！一看兄台就是成大事的人。对了，你叫什么来着？\r\n宁才辰（慢吞吞）：我叫宁才辰。\r\n方闲_白袍造型：好，才辰兄，事不宜迟，咱们今晚就上路！\r\n△宁才辰缩了缩脖子，刚提起来的精神又瘪了。\r\n\r\n27-3\r\n场景：郊外山道、黑山寺／夜／外转内\r\n人物：方闲_白袍造型、夏叶、宁才辰、白衣女鬼\r\n△月光照着乡间小路。宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型。起先还有远处狗吠，走着走着，只剩柳叶的声响。\r\n方闲_白袍造型：放轻松，想想小倩。事成之后，无论以后是否考中，你都有钱娶她了，两个人安安稳稳过日子，多好。\r\n宁才辰：对。\r\n方闲_白袍造型：成了亲，要两个孩子，读读书，耕耕地，运气好再考中功名，一辈子就圆满了。\r\n宁才辰：对对对。\r\n△夏叶看了看掌柜，又看了看不住点头的书生，抿住嘴。宁才辰忽然停步，身旁的柳树比方才密了，前路已经变成乱石斜坡。\r\n宁才辰：仙师，这路……我怎么没走过啊？要不咱们原路返回？\r\n方闲_白袍造型（平淡）：回不去了。上山，有我在，没事的。\r\n△宁才辰回望，来路阴黑，已辨不出方才的方向。他硬着头皮往上走。一根柳条扫过后颈，他猛地跳向方闲_白袍造型，被方闲_白袍造型伸手挡住。\r\n方闲_白袍造型（折断柳枝，丢开）：柳树罢了。\r\n夏叶（站在另一边，轻唤）：掌柜的……\r\n△方闲_白袍造型看向她，笑了笑，伸手牵住。夏叶立即握紧，几乎不留缝隙。\r\n△三人登近山顶，一座破庙藏在荒草后。方闲_白袍造型捡起石子，抛向牌匾。蜘蛛网落下来，露出“黑山寺”三个字。\r\n方闲_白袍造型（拽住书生，带进门）：哥哥，天黑看不清路，不妨在这休息一晚，天亮了再走。\r\n△壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君。宁才辰才碰过壁画，转头看清神像，腿一下软了。\r\n方闲_白袍造型（托住他后背）：哥哥。白天累着了吧？快快歇息。\r\n△方闲_白袍造型把他安置到墙边，又牵夏叶在另一侧干草上坐下。如此荒废的寺庙，脚下干草却干净。他垂下眼，没有点破。\r\n△门外响起琴声，一曲《凤求凰》弹完，没人出去。琴声原样再来一遍，宁才辰头埋得更深。白衣女鬼在外按住琴弦，迟迟等不到动静，只好改成掩面哭泣。\r\n△一本天机册从门内飞出，正糊在她脸上。哭声陡停。\r\n白衣女鬼（拿下册子，哭得更响）：先生好狠的心啊……\r\n△她哭进庙门，却见书生缩在墙角，方闲_白袍造型已站起来。\r\n方闲_白袍造型：你姥姥呢？\r\n白衣女鬼（察觉灵力）：你不是凡人！\r\n方闲_白袍造型（摆手）：好了好了，这话我听的够多了。快叫你姥姥出来吧。\r\n白衣女鬼（边退边叫）：区区道法境，也敢大放厥词？黑山寺延续至今，你以为来的修士只有你一个？姥姥救我！\r\n\r\n27-4\r\n场景：黑山寺／夜／内外\r\n人物：方闲_白袍造型、夏叶、宁才辰、柳姥姥、白衣女鬼\r\n△粗壮柳条扭成一股，骤然穿门。方闲_白袍造型不动，堂前燕在身前散开，柳条齐齐断落，门外传来痛哼。\r\n△黑发老妪拄杖进门，发梢缺去一截。白衣女鬼紧跟在后，低眉垂手。\r\n方闲_白袍造型：你就是这里的姥姥吧？\r\n柳姥姥（盯着碎剑）：你的底气，无非是手中神兵利器。\r\n白衣女鬼：对对对！再好的兵器终究是外物，区区道法境，在柳姥姥面前不堪一击！柳姥姥！快杀了他！\r\n△柳姥姥抡起拐杖，敲在她腿弯。女鬼跪下，不敢再出声。\r\n方闲_白袍造型（笑）：的确是外物，碎剑罢了，不值一提。\r\n柳姥姥（退后两步）：姑娘说笑了，你的剑是我生平仅见。不如这样，我们各退一步，实不相瞒，我怕了，可真打起来，你也不一定占便宜。\r\n方闲_白袍造型：各退一步？据我所知，迄今为止，还没人能活着走出黑山寺，这么大的秘密，你敢放我出去？\r\n△柳姥姥身形一僵，眼睛掠过门外，又落回剑上。\r\n柳姥姥：凡事皆有例外。\r\n方闲_白袍造型：你在拖时间。我等你。\r\n△他真的在原处坐下。柳姥姥拉起女鬼退出门，直到出了方闲_白袍造型视线，才飞也似的奔下山，在山脚化成一棵柳树。【形态切换：柳姥姥→柳姥姥_柳树】\r\n△庙里暂时静下来。方闲_白袍造型忽然抬手，两道灵力分别落在夏叶与宁才辰身边，把他们护在其中。\r\n方闲_白袍造型：大的来了。\r\n△话落，地面猛然一震。神像倾斜，砖瓦扑簌而下，整座黑山寺开始片片崩塌！\r\n\r\n【第27集完】",
+      "scriptDigest": "009402be572301796e030e4208715436d952cd1445f8c4dc8b6caff27bcc1408",
+      "allowedAssetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "dream-tuanzi-default",
+        "lanruo-bun-baskets-default",
+        "lanruo-osmanthus-cake-default",
+        "tea-cup-default",
+        "lanruo-scholar-quilt-default",
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "lanruo-case-files-default",
+        "ning-book-bag-default",
+        "tingxuelou-token-default",
+        "lanruo-sunflower-seeds-default",
+        "heishan-temple-exterior-night",
+        "heishan-temple-hall-night",
+        "heishan-white-ghost-default",
+        "heishan-temple-plaque-default",
+        "heishan-ghost-qin-default",
+        "heishan-tianji-book-default",
+        "liu-granny-default",
+        "liu-granny-willow",
+        "heishan-granny-staff-default",
+        "fang-fractured-sword-fragment"
+      ],
+      "evidence": [
+        {
+          "assetId": "lanruo-scholar-room-day",
+          "usage": "visual",
+          "label": "宁才辰住处",
+          "quote": "场景：宁才辰住处／日／内",
+          "offset": 22,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "团子窝在方闲_白袍造型掌心",
+          "offset": 59,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（张开双臂比画）：姥姥",
+          "offset": 109,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶蹲在旁边",
+          "offset": 93,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "ning-caichen-default",
+          "usage": "visual",
+          "label": "宁才辰",
+          "quote": "宁才辰还裹着被子熟睡",
+          "offset": 319,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "ning-caichen-default",
+          "usage": "speaker",
+          "label": "宁才辰",
+          "quote": "宁才辰（茫然）：黑山寺？",
+          "offset": 401,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "dream-tuanzi-default",
+          "usage": "visual",
+          "label": "团子",
+          "quote": "团子窝在方闲_白袍造型掌心",
+          "offset": 59,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "dream-tuanzi-default",
+          "usage": "speaker",
+          "label": "团子",
+          "quote": "团子（怯怯）：黑山寺。",
+          "offset": 211,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "lanruo-bun-baskets-default",
+          "usage": "visual",
+          "label": "包子",
+          "quote": "方闲_白袍造型（递去两个包子）",
+          "offset": 372,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "lanruo-osmanthus-cake-default",
+          "usage": "visual",
+          "label": "桂花糕",
+          "quote": "夏叶手里也分到几块桂花糕",
+          "offset": 449,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "拿着茶杯，在屋里站了一会儿",
+          "offset": 278,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "lanruo-scholar-quilt-default",
+          "usage": "visual",
+          "label": "被子",
+          "quote": "宁才辰还裹着被子熟睡",
+          "offset": 319,
+          "sceneId": "27-01"
+        },
+        {
+          "assetId": "lanruo-yamen-day",
+          "usage": "visual",
+          "label": "兰若县衙",
+          "quote": "场景：兰若县衙／日／内",
+          "offset": 501,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型坐下翻阅",
+          "offset": 727,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：你有没有听说过黑山寺？",
+          "offset": 607,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶安静等着",
+          "offset": 907,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "ning-caichen-default",
+          "usage": "visual",
+          "label": "宁才辰",
+          "quote": "宁才辰立在桌旁",
+          "offset": 873,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "ning-caichen-default",
+          "usage": "speaker",
+          "label": "宁才辰",
+          "quote": "宁才辰（慢吞吞）：我叫宁才辰。",
+          "offset": 1243,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "lanruo-captain-liu-default",
+          "usage": "visual",
+          "label": "刘捕头",
+          "quote": "刘捕头正翘腿晒太阳",
+          "offset": 538,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "lanruo-captain-liu-default",
+          "usage": "speaker",
+          "label": "刘捕头",
+          "quote": "刘捕头：仙师，您怎么来了？",
+          "offset": 592,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "lanruo-case-files-default",
+          "usage": "visual",
+          "label": "卷宗",
+          "quote": "几叠旧卷摆满桌面",
+          "offset": 718,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "ning-book-bag-default",
+          "usage": "visual",
+          "label": "书袋",
+          "quote": "抓紧书袋的手慢慢松了一点",
+          "offset": 1142,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "tingxuelou-token-default",
+          "usage": "visual",
+          "label": "听雪楼令牌",
+          "quote": "他掏出听雪楼令牌",
+          "offset": 1117,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "lanruo-sunflower-seeds-default",
+          "usage": "visual",
+          "label": "瓜子",
+          "quote": "瓜子壳落在椅脚边",
+          "offset": 548,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "lanruo-bun-baskets-default",
+          "usage": "visual",
+          "label": "包子",
+          "quote": "包子终于咽不下去了",
+          "offset": 897,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "lanruo-osmanthus-cake-default",
+          "usage": "visual",
+          "label": "桂花糕",
+          "quote": "手里的糕也没再往嘴边送",
+          "offset": 914,
+          "sceneId": "27-02"
+        },
+        {
+          "assetId": "heishan-temple-exterior-night",
+          "usage": "visual",
+          "label": "山道与寺外",
+          "quote": "场景：郊外山道、黑山寺／夜／外转内",
+          "offset": 1320,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "heishan-temple-hall-night",
+          "usage": "visual",
+          "label": "寺内",
+          "quote": "壁上画满美艳女子，背景却扭曲阴森。神坛供着十殿阎君",
+          "offset": 1904,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+          "offset": 1373,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：你姥姥呢？",
+          "offset": 2198,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶看了看掌柜",
+          "offset": 1538,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶（站在另一边，轻唤）：掌柜的……",
+          "offset": 1746,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "ning-caichen-default",
+          "usage": "visual",
+          "label": "宁才辰",
+          "quote": "宁才辰抱紧胳膊，脚步始终贴着方闲_白袍造型",
+          "offset": 1373,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "ning-caichen-default",
+          "usage": "speaker",
+          "label": "宁才辰",
+          "quote": "宁才辰：对。",
+          "offset": 1474,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "heishan-white-ghost-default",
+          "usage": "visual",
+          "label": "白衣女鬼",
+          "quote": "白衣女鬼在外按住琴弦",
+          "offset": 2085,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "heishan-white-ghost-default",
+          "usage": "speaker",
+          "label": "白衣女鬼",
+          "quote": "白衣女鬼（拿下册子，哭得更响）：先生好狠的心啊……",
+          "offset": 2141,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "heishan-temple-plaque-default",
+          "usage": "visual",
+          "label": "牌匾",
+          "quote": "露出“黑山寺”三个字",
+          "offset": 1845,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "heishan-ghost-qin-default",
+          "usage": "visual",
+          "label": "琴",
+          "quote": "白衣女鬼在外按住琴弦",
+          "offset": 2085,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "heishan-tianji-book-default",
+          "usage": "visual",
+          "label": "天机册",
+          "quote": "一本天机册从门内飞出",
+          "offset": 2116,
+          "sceneId": "27-03"
+        },
+        {
+          "assetId": "heishan-temple-hall-night",
+          "usage": "visual",
+          "label": "寺内",
+          "quote": "场景：黑山寺／夜／内外",
+          "offset": 2329,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "heishan-temple-exterior-night",
+          "usage": "visual",
+          "label": "寺外山脚",
+          "quote": "直到出了方闲_白袍造型视线，才飞也似的奔下山",
+          "offset": 2798,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型不动",
+          "offset": 2385,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：大的来了。",
+          "offset": 2898,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "两道灵力分别落在夏叶与宁才辰身边",
+          "offset": 2871,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "ning-caichen-default",
+          "usage": "visual",
+          "label": "宁才辰",
+          "quote": "两道灵力分别落在夏叶与宁才辰身边",
+          "offset": 2871,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "heishan-white-ghost-default",
+          "usage": "visual",
+          "label": "白衣女鬼",
+          "quote": "白衣女鬼紧跟在后，低眉垂手",
+          "offset": 2437,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "heishan-white-ghost-default",
+          "usage": "speaker",
+          "label": "白衣女鬼",
+          "quote": "白衣女鬼：对对对！",
+          "offset": 2500,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "liu-granny-default",
+          "usage": "visual",
+          "label": "柳姥姥",
+          "quote": "黑发老妪拄杖进门",
+          "offset": 2421,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "liu-granny-default",
+          "usage": "speaker",
+          "label": "柳姥姥",
+          "quote": "柳姥姥（盯着碎剑）：你的底气",
+          "offset": 2473,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "liu-granny-willow",
+          "usage": "visual",
+          "label": "柳树",
+          "quote": "在山脚化成一棵柳树",
+          "offset": 2821,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "heishan-granny-staff-default",
+          "usage": "visual",
+          "label": "拐杖",
+          "quote": "柳姥姥抡起拐杖",
+          "offset": 2549,
+          "sceneId": "27-04"
+        },
+        {
+          "assetId": "fang-fractured-sword-fragment",
+          "usage": "visual",
+          "label": "堂前燕碎片",
+          "quote": "堂前燕在身前散开",
+          "offset": 2395,
+          "sceneId": "27-04"
+        }
+      ]
+    }
+  ]
+}

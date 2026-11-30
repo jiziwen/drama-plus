@@ -1,0 +1,3483 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e024",
+  "scriptDigest": "4914cbceeafe894d9b471540429bc9ea8c0520504bc62587a83e6672fc5dfe35",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fang-fractured-sword-default",
+      "digest": "331b1f616b04829b7d2151c34982288b3eb2dbb025fa69c5b7fb609eed15b69d"
+    },
+    {
+      "assetId": "fang-sister-disguise-024",
+      "digest": "305347998b3306b66d5994b03a4985bbcaccb1f58192d3644dc849d7bb118381"
+    },
+    {
+      "assetId": "fang-storage-bag-018-default",
+      "digest": "616ec87f85b428f50068c9488dba225f190641a4d4a35119165bdcff3418b5df"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "lanruo-bun-baskets-default",
+      "digest": "1ae0df497caa10016eb7f09607295cfca10bae2819c20cf5a9556689f5d4099e"
+    },
+    {
+      "assetId": "lanruo-captain-liu-default",
+      "digest": "2e9855ad2e9da6a5b91bfd82cbb43c833bdec90165118038333027478ac4d8d9"
+    },
+    {
+      "assetId": "lanruo-folding-stool-broken",
+      "digest": "d2b8bcbd8ac4b0968ea5dbde076fb4468f51c338ce213a00279c163711d36104"
+    },
+    {
+      "assetId": "lanruo-folding-stool-default",
+      "digest": "3682fbb7ff9d919119ecc22d7d268eb43e1cde58f7071658ff243c656fd51a77"
+    },
+    {
+      "assetId": "lanruo-fortune-bamboo-tube-default",
+      "digest": "a664d8affd27a6d7000da4fcdc163cc32735723f8f55c70524c73adf7f25805e"
+    },
+    {
+      "assetId": "lanruo-fortune-signs-default",
+      "digest": "24986ac4fee80b871c45fa7dc460a394bd46be5ebaa261d30d070520d34e601b"
+    },
+    {
+      "assetId": "lanruo-fortune-teller-default",
+      "digest": "7d0d39239fbf7d9de17dc70f65c1508077cb872a85e37d786a41bc805a7d283d"
+    },
+    {
+      "assetId": "lanruo-fortune-teller-weasel",
+      "digest": "1324be23b477267974ba0c4a3bcbcb06561dc0024db04b43482ae0bf49fbe045"
+    },
+    {
+      "assetId": "lanruo-fortune-vantage-024-evening-night",
+      "digest": "e5fcf1206a8c27aed324f194b57addb106ac089daa6aa42fdbaf564bf301f5fc"
+    },
+    {
+      "assetId": "lanruo-old-yellow-dog-default",
+      "digest": "8f8c9cdb5fc450d1fd3f6e128a73b1463af07472dff2c1d1d6231f740462982c"
+    },
+    {
+      "assetId": "lanruo-paper-person-grown",
+      "digest": "f04bb60cf14ef209ac981fe140224a5190c419917c763c021d0b72cf936f3f10"
+    },
+    {
+      "assetId": "lanruo-paper-person-small",
+      "digest": "d49f93150d2cf25537bef6a8fc4029adc20f64a2e4387ac9a55e8814f649691c"
+    },
+    {
+      "assetId": "lanruo-scholar-courtyard-night",
+      "digest": "06b5a8b02599bb98bf861d3e953bb06c9dbe33c084c0e8453ccef522994a56d0"
+    },
+    {
+      "assetId": "lanruo-scholar-default",
+      "digest": "bda3bb82fb0b92472208f9e493f4226c6b4afef1f6d42e5ca19ad55c11b35c89"
+    },
+    {
+      "assetId": "lanruo-scholar-note-default",
+      "digest": "f98ebcc69d9a085d46a3461a0545510d879ac3fe55e2093c4bdd1e3583e089bf"
+    },
+    {
+      "assetId": "lanruo-scholar-quilt-default",
+      "digest": "b9be8e040d5ec25d4236c153bbfd78c426e01c3e1b6431444b280d64f6181840"
+    },
+    {
+      "assetId": "lanruo-scholar-room-day",
+      "digest": "ae8b84e04e815ba0d3acb3867f604aafaec533fa2ededede7210362254ac0be8"
+    },
+    {
+      "assetId": "lanruo-scholar-room-night",
+      "digest": "b1b5f73ab9ab255712b09c2536ab460d237d203af2c5247e918e5150604e07a6"
+    },
+    {
+      "assetId": "lanruo-sunflower-seeds-default",
+      "digest": "69af4c5c3c4ddde85896d64cb9f64a11d3f1287e776c8643ed0bf32137f73191"
+    },
+    {
+      "assetId": "lanruo-yamen-day",
+      "digest": "f1d34c903fc653829002d79e24a1ddd624805e24a5bb8157fabc13ec99eb2f61"
+    },
+    {
+      "assetId": "tea-cup-default",
+      "digest": "cbc0acc14f47418cb34e4d1ffd8bff712379eb0e8f4880335d1c854cae80dd74"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "xia-visit-disguise-024",
+      "digest": "e9a9fb0aec3bfcaafb3fee166080ec6448fafff06ceba3fe03cf6393ee850105"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画，夜市暖灯与山林水幕、秘室形成区分。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音；方闲扮妹妹用女子声线；算命先生OS不动嘴；书生解封前只发呜声。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "方闲、夏叶易容前后为各自同一主体，黄狗身份不强认成算命先生。",
+    "sceneAndCamera": "府衙、书生卧室、小院及远处位置分开。",
+    "soundAndEditing": "狗叫、叩门、抓挠、书生呜声、攻防碰撞及响指按顺序。",
+    "continuityReview": "三笼包子与后送两笼分开；先封声后解封，纸人先入窗长高再覆肉，算命先生最后化黄鼬。",
+    "characters": [
+      {
+        "name": "兰若书生",
+        "appearance": "架空古风三维动画，成年男书生，古风布衣，草鞋，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。"
+      },
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "兰若县刘捕头",
+        "appearance": "架空古风三维动画，成年男性捕头，古风捕快服，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "夏叶_探亲易容",
+        "appearance": "架空古风修仙三维动画，少女身形，陌生新面孔，古风衣着，发型服色可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "方闲_白袍扮妹妹",
+        "appearance": "架空古风修仙三维动画，白色古装，女性化扮相，陌生的新面孔；发型衣饰可编辑。",
+        "voice": "青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。"
+      },
+      {
+        "name": "兰若算命先生",
+        "appearance": "架空古风三维动画，成年男性算命先生，古风袍服，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "字条与易容",
+      "duration": 26.0,
+      "summary": "次日午间书生独自在卧房醒来。 约定日傍晚，方闲与夏叶换过面孔走出府衙。",
+      "assetIds": [
+        "lanruo-scholar-room-day",
+        "lanruo-scholar-default",
+        "lanruo-bun-baskets-default",
+        "lanruo-scholar-note-default",
+        "lanruo-yamen-day",
+        "fang-white",
+        "lanruo-captain-liu-default",
+        "xia-human-tied-hair",
+        "lanruo-sunflower-seeds-default",
+        "tea-cup-default",
+        "fang-storage-bag-018-default",
+        "xia-visit-disguise-024",
+        "fang-sister-disguise-024"
+      ],
+      "sourceSceneIds": [
+        "24-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "两笼包子探亲",
+      "duration": 21,
+      "summary": "傍晚，易容的方闲提两笼包子，与夏叶来到书生院门前。 方夏伏在桌前，书生在屋中；远处算命先生误判后起意。",
+      "assetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-scholar-default",
+        "lanruo-bun-baskets-default",
+        "lanruo-scholar-room-night",
+        "lanruo-fortune-vantage-024-evening-night",
+        "lanruo-fortune-teller-default"
+      ],
+      "sourceSceneIds": [
+        "24-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "黄狗夜闯",
+      "duration": 29,
+      "summary": "夜深书生盖被盯着桌旁伏身的方夏。 狗已逃，马扎抵门，书生被拍醒但仍被封声。",
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default",
+        "lanruo-scholar-quilt-default",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-scholar-courtyard-night",
+        "lanruo-old-yellow-dog-default",
+        "lanruo-folding-stool-default"
+      ],
+      "sourceSceneIds": [
+        "24-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "纸人入屋",
+      "duration": 26,
+      "summary": "切卧房窄窗，小纸人刚挤入；方夏和被封声的书生仍在同屋画外，马扎抵门但本镜特写不拍到。 @兰若纸人_长大覆肉 与 @方闲_白袍扮妹妹 对峙；方闲刻意鼻血，夏叶在画外照看书生。",
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-paper-person-small",
+        "lanruo-paper-person-grown",
+        "lanruo-scholar-default",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-folding-stool-default"
+      ],
+      "sourceSceneIds": [
+        "24-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "暗中控纸人",
+      "duration": 24,
+      "summary": "同场切到书生近景；方闲和已长大覆肉的纸人继续在画外对峙，夏叶也在画外。 纸人动作减慢，马扎散架，方闲挥拳逼退纸人。",
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default",
+        "lanruo-fortune-vantage-024-evening-night",
+        "lanruo-fortune-teller-default",
+        "fang-sister-disguise-024",
+        "lanruo-paper-person-grown",
+        "lanruo-folding-stool-default",
+        "lanruo-folding-stool-broken"
+      ],
+      "sourceSceneIds": [
+        "24-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "纸人倒地",
+      "duration": 14,
+      "summary": "方闲丢下马扎残木，纸人已被逼退。 纸人倒地，马扎散架；算命先生已站在院中门外。",
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "fang-sister-disguise-024",
+        "lanruo-folding-stool-broken",
+        "xia-visit-disguise-024",
+        "lanruo-scholar-default",
+        "lanruo-paper-person-grown",
+        "lanruo-scholar-courtyard-night",
+        "lanruo-fortune-teller-default"
+      ],
+      "sourceSceneIds": [
+        "24-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "卦签围困",
+      "duration": 19,
+      "summary": "书生腿软，夏叶扶住他的手臂，@兰若算命先生_人形在院里。 方闲卸去伪装，堂前燕汇起，卦签由镇压转攻。",
+      "assetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-scholar-default",
+        "lanruo-fortune-teller-default",
+        "lanruo-fortune-bamboo-tube-default",
+        "lanruo-fortune-signs-default",
+        "fang-white",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "24-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "原形与解封",
+      "duration": 28,
+      "summary": "方闲已恢复白袍，卦签转攻，书生仍被封声。 黄鼬尸身收进储物袋，书生安稳坐在床沿。",
+      "assetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-white",
+        "lanruo-fortune-signs-default",
+        "lanruo-fortune-teller-default",
+        "fang-fractured-sword-default",
+        "lanruo-fortune-teller-weasel",
+        "lanruo-scholar-default",
+        "xia-visit-disguise-024",
+        "fang-storage-bag-018-default",
+        "lanruo-scholar-room-night",
+        "lanruo-folding-stool-broken"
+      ],
+      "sourceSceneIds": [
+        "24-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "字条与易容",
+      "opening": "次日午间书生独自在卧房醒来。",
+      "ending": "约定日傍晚，方闲与夏叶换过面孔走出府衙。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "床边中景接字条特写",
+          "action": "书生探头摸脸和胸口，除书生外屋内无人；桌上三笼包子压着字条。他读“别出门，包子省着点吃，后天晚上来找你”，望紧闭院门，拢包子拉紧被角。",
+          "dialogue": "无台词",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "lanruo-scholar-default",
+            "lanruo-bun-baskets-default",
+            "lanruo-scholar-note-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "书生从被子里探出头",
+              "offset": 88,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生从被子里探出头",
+              "offset": 88,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "lanruo-bun-baskets-default",
+              "usage": "visual",
+              "label": "包子",
+              "quote": "桌上放着三笼包子",
+              "offset": 117,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "lanruo-scholar-note-default",
+              "usage": "visual",
+              "label": "字条",
+              "quote": "别出门，包子省着点吃，后天晚上来找你",
+              "offset": 150,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "府衙桌边中景",
+          "action": "切府衙午间，方闲和刘隔桌嗑瓜子，夏叶靠椅午睡，方拢好她落地的袖角。",
+          "dialogue": "无台词",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lanruo-captain-liu-default",
+            "xia-human-tied-hair",
+            "lanruo-sunflower-seeds-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁靠着椅背午睡",
+              "offset": 221,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "lanruo-sunflower-seeds-default",
+              "usage": "visual",
+              "label": "瓜子",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "刘捕头近景",
+          "action": "@兰若县刘捕头 朝画外发问。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「书生还活着？」",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：书生还活着？",
+              "offset": 258,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.5,
+          "camera": "方闲近景",
+          "action": "方闲平静回答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「活得好好的。」",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：活得好好的。",
+              "offset": 272,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "刘捕头近景",
+          "action": "@兰若县刘捕头 误以为对方是骗子，朝画外说道。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那算命先生果然是骗人的，我见得多了。」",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：那算命先生果然是骗人的，我见得多了。",
+              "offset": 290,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "茶杯特写接夏叶近景",
+          "action": "到字条约定日傍晚，方放下茶杯，轻摇醒夏叶，拿起储物袋。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「走了。」",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tea-cup-default",
+            "fang-storage-bag-018-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁靠着椅背午睡",
+              "offset": 221,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型放下茶杯",
+              "offset": 330,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-storage-bag-018-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "拿起储物袋",
+              "offset": 349,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：走了。",
+              "offset": 359,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2.5,
+          "camera": "夏叶近景",
+          "action": "夏叶刚醒询问去处。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，今晚还去客栈吗？」",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁靠着椅背午睡",
+              "offset": 221,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的，今晚还去客栈吗？",
+              "offset": 374,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2.5,
+          "camera": "方闲近景",
+          "action": "方闲答话。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「去书生那看看，别饿死了。」",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：去书生那看看，别饿死了。",
+              "offset": 393,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 1,
+          "camera": "双人中景",
+          "action": "方在夏额前一点，画面中方与夏各只有原本一个身体。",
+          "dialogue": "无台词",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁靠着椅背午睡",
+              "offset": 221,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot10",
+          "duration": 2,
+          "camera": "双人中景",
+          "action": "夏眉目换成另一副模样，原夏外观退出；方随后开始变脸。",
+          "dialogue": "无台词",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-visit-disguise-024"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 204,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "女孩眉目变成另一副模样",
+              "offset": 428,
+              "sceneId": "24-01"
+            }
+          ]
+        },
+        {
+          "id": "shot11",
+          "duration": 1.5,
+          "camera": "双人中景",
+          "action": "方换成相似新面孔，原方外观退出，收敛气息领夏出门。",
+          "dialogue": "无台词",
+          "sceneId": "24-01",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子",
+              "offset": 200,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲易容",
+              "quote": "【形态切换：方闲_白袍造型→方闲_白袍扮妹妹；夏叶→夏叶_探亲易容】",
+              "offset": 462,
+              "sceneId": "24-01"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "女孩眉目变成另一副模样",
+              "offset": 428,
+              "sceneId": "24-01"
+            }
+          ]
+        }
+      ],
+      "duration": 26.0,
+      "assetIds": [
+        "lanruo-scholar-room-day",
+        "lanruo-scholar-default",
+        "lanruo-bun-baskets-default",
+        "lanruo-scholar-note-default",
+        "lanruo-yamen-day",
+        "fang-white",
+        "lanruo-captain-liu-default",
+        "xia-human-tied-hair",
+        "lanruo-sunflower-seeds-default",
+        "tea-cup-default",
+        "fang-storage-bag-018-default",
+        "xia-visit-disguise-024",
+        "fang-sister-disguise-024"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-day",
+        "lanruo-scholar-default",
+        "lanruo-bun-baskets-default",
+        "lanruo-scholar-note-default"
+      ],
+      "sourceSceneIds": [
+        "24-01"
+      ],
+      "summary": "次日午间书生独自在卧房醒来。 约定日傍晚，方闲与夏叶换过面孔走出府衙。",
+      "combat": false,
+      "scene": "24-01 @兰若书生卧房-日 日 内 | 镜头01\n24-01 @兰若县府衙正堂 日 内 | 镜头02–11",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 6
+      },
+      "prompt": "←承上：次日午间@兰若书生独自在卧房醒来。\n场景：24-01 @兰若书生卧房-日 日 内 | 镜头01\n24-01 @兰若县府衙正堂 日 内 | 镜头02–11\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：26秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：床边中景接字条特写\n画面与动作：@兰若书生探头摸脸和胸口，除@兰若书生外屋内无人；桌上三笼包子压着字条。他读“别出门，包子省着点吃，后天晚上来找你”，望紧闭院门，拢包子拉紧被角。\n对白／音效：无台词\n\n镜头 02（5–7秒）\n景别／机位／运动：府衙桌边中景\n画面与动作：切府衙午间，@方闲_白袍造型和刘隔桌嗑瓜子，@夏叶_扎发造型靠椅午睡，方拢好她落地的袖角。\n对白／音效：无台词\n\n镜头 03（7–9秒）\n景别／机位／运动：刘捕头近景\n画面与动作：@兰若县刘捕头 朝画外发问。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「书生还活着？」\n\n镜头 04（9–10.5秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型平静回答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「活得好好的。」\n\n镜头 05（10.5–14.5秒）\n景别／机位／运动：刘捕头近景\n画面与动作：@兰若县刘捕头 误以为对方是骗子，朝画外说道。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那算命先生果然是骗人的，我见得多了。」\n\n镜头 06（14.5–16.5秒）\n景别／机位／运动：茶杯特写接夏叶近景\n画面与动作：到字条约定日傍晚，方放下@茶杯，轻摇醒@夏叶_扎发造型，拿起@方闲第十八集储物袋。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「走了。」\n\n镜头 07（16.5–19秒）\n景别／机位／运动：夏叶近景\n画面与动作：@夏叶_扎发造型刚醒询问去处。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，今晚还去客栈吗？」\n\n镜头 08（19–21.5秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型答话。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「去书生那看看，别饿死了。」\n\n镜头 09（21.5–22.5秒）\n景别／机位／运动：双人中景\n画面与动作：方在夏额前一点，画面中方与夏各只有原本一个身体。\n对白／音效：无台词\n\n镜头 10（22.5–24.5秒）\n景别／机位／运动：双人中景\n画面与动作：夏眉目换成另一副模样，原夏外观退出；方随后开始变脸。\n对白／音效：无台词\n\n镜头 11（24.5–26秒）\n景别／机位／运动：双人中景\n画面与动作：方换成相似新面孔，原方外观退出，收敛气息领夏出门。\n对白／音效：无台词\n\n→衔接：约定日傍晚，@方闲_白袍扮妹妹与@夏叶_探亲易容换过面孔走出府衙。"
+    },
+    {
+      "id": "part2",
+      "title": "两笼包子探亲",
+      "opening": "傍晚，易容的方闲提两笼包子，与夏叶来到书生院门前。",
+      "ending": "方夏伏在桌前，书生在屋中；远处算命先生误判后起意。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "院门侧向中景",
+          "action": "方提两笼包子敲门，书生急开门见陌生面孔刚张嘴，即被方隔空封住话声。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024",
+            "lanruo-scholar-default",
+            "lanruo-bun-baskets-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "敲门"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "院内先前留下的禁制同时散去",
+              "offset": 695,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着两笼包子敲门",
+              "offset": 557,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "方闲_白袍扮妹妹与夏叶_探亲易容进屋",
+              "offset": 709,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-bun-baskets-default",
+              "usage": "visual",
+              "label": "包子",
+              "quote": "提着两笼包子敲门",
+              "offset": 565,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7,
+          "camera": "方闲扮相近景，书生在门边",
+          "action": "方闲以女子声线假扮妹妹。",
+          "dialogue": "方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线｜中等音量｜对白（1/1）｜普通话】：「哥哥？哥哥，你此行进京赶考，爹娘放心不下，托我来给你带点吃的。」",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-sister-disguise-024",
+            "lanruo-scholar-default",
+            "lanruo-bun-baskets-default"
+          ],
+          "speakerAssetIds": [
+            "fang-sister-disguise-024"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "院内先前留下的禁制同时散去",
+              "offset": 695,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着两笼包子敲门",
+              "offset": 557,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-bun-baskets-default",
+              "usage": "visual",
+              "label": "包子",
+              "quote": "提着两笼包子敲门",
+              "offset": 565,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "speaker",
+              "label": "方闲_白袍扮妹妹",
+              "quote": "方闲_白袍扮妹妹（女子声线）：哥哥？哥哥，你此行进京赶考，爹娘放心不下，托我来给你带点吃的。",
+              "offset": 616,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "院门双人中景",
+          "action": "方说完拍书生背并递包子，书生看清眼神点头；院中原先禁制散去。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024",
+            "lanruo-scholar-default",
+            "lanruo-bun-baskets-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "院内先前留下的禁制同时散去",
+              "offset": 695,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着两笼包子敲门",
+              "offset": 557,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "方闲_白袍扮妹妹与夏叶_探亲易容进屋",
+              "offset": 709,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-bun-baskets-default",
+              "usage": "visual",
+              "label": "包子",
+              "quote": "提着两笼包子敲门",
+              "offset": 565,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "卧房桌边中景",
+          "action": "方夏进屋在桌前伏身。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，傍晚至夜，内／外",
+              "offset": 506,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着两笼包子敲门",
+              "offset": 557,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "方闲_白袍扮妹妹与夏叶_探亲易容进屋",
+              "offset": 709,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6,
+          "camera": "远处阴影中景，院落在背景",
+          "action": "算命先生远望小院与新来两人，嘴角扬起，心声时不动嘴。",
+          "dialogue": "兰若算命先生_人形（OS）【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜OS（1/1）｜普通话】：「前日，那洞虚妖怪离开后，再也没回来。现在，是时候动手了。」",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-fortune-vantage-024-evening-night",
+            "lanruo-fortune-teller-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-fortune-teller-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-fortune-vantage-024-evening-night",
+              "usage": "visual",
+              "label": "小院外远处观察点，位置及遮挡未定",
+              "quote": "远处，算命先生望着小院",
+              "offset": 741,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "远处，算命先生望着小院",
+              "offset": 741,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "speaker",
+              "label": "兰若算命先生",
+              "quote": "算命先生（OS）：前日，那洞虚妖怪离开后，再也没回来。现在，是时候动手了。",
+              "offset": 780,
+              "sceneId": "24-02"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "assetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-scholar-default",
+        "lanruo-bun-baskets-default",
+        "lanruo-scholar-room-night",
+        "lanruo-fortune-vantage-024-evening-night",
+        "lanruo-fortune-teller-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-bun-baskets-default"
+      ],
+      "sourceSceneIds": [
+        "24-02"
+      ],
+      "summary": "傍晚，易容的方闲提两笼包子，与夏叶来到书生院门前。 方夏伏在桌前，书生在屋中；远处算命先生误判后起意。",
+      "combat": false,
+      "scene": "24-02 @兰若书生住处小院 夜 外 | 镜头01–03\n24-02 @兰若书生卧房 夜 内 | 镜头04\n24-02 @兰若书生院外远处观察点 夜 外 | 镜头05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 8
+      },
+      "prompt": "←承上：傍晚，易容的@方闲_白袍扮妹妹提两笼包子，与@夏叶_探亲易容来到@兰若书生院门前。\n场景：24-02 @兰若书生住处小院 夜 外 | 镜头01–03\n24-02 @兰若书生卧房 夜 内 | 镜头04\n24-02 @兰若书生院外远处观察点 夜 外 | 镜头05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：21秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：院门侧向中景\n画面与动作：方提两笼包子敲门，@兰若书生急开门见陌生面孔刚张嘴，即被方隔空封住话声。\n对白／音效：无台词\n音效：敲门\n\n镜头 02（3–10秒）\n景别／机位／运动：方闲扮相近景，书生在门边\n画面与动作：@方闲_白袍扮妹妹以女子声线假扮妹妹。\n对白／音效：@方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线｜中等音量｜对白（1/1）｜普通话】：「哥哥？哥哥，你此行进京赶考，爹娘放心不下，托我来给你带点吃的。」\n\n镜头 03（10–13秒）\n景别／机位／运动：院门双人中景\n画面与动作：方说完拍@兰若书生背并递包子，@兰若书生看清眼神点头；院中原先禁制散去。\n对白／音效：无台词\n\n镜头 04（13–15秒）\n景别／机位／运动：卧房桌边中景\n画面与动作：方夏进屋在桌前伏身。\n对白／音效：无台词\n\n镜头 05（15–21秒）\n景别／机位／运动：远处阴影中景，院落在背景\n画面与动作：@兰若算命先生_人形远望小院与新来两人，嘴角扬起，心声时不动嘴。\n对白／音效：@兰若算命先生_人形【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜OS（1/1）｜普通话】(OS) ：「前日，那洞虚妖怪离开后，再也没回来。现在，是时候动手了。」\n\n→衔接：方夏伏在桌前，@兰若书生在屋中；远处@兰若算命先生_人形误判后起意。"
+    },
+    {
+      "id": "part3",
+      "title": "黄狗夜闯",
+      "opening": "夜深书生盖被盯着桌旁伏身的方夏。",
+      "ending": "狗已逃，马扎抵门，书生被拍醒但仍被封声。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "卧房中景，窗门在背景",
+          "action": "书生盖被盯着二人；远处狗叫后他坐起望门，第二声更近，继而叩门。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-scholar-default",
+            "lanruo-scholar-quilt-default",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "远近狗叫、叩门"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，傍晚至夜，内／外",
+              "offset": 506,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "书生盖着被子盯住桌边的两人",
+              "offset": 826,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着两笼包子敲门",
+              "offset": 557,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "方闲_白袍扮妹妹与夏叶_探亲易容进屋",
+              "offset": 709,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "卧房窗边中景",
+          "action": "书生掐腿扶床站起，挪到窗边向门口看。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，傍晚至夜，内／外",
+              "offset": 506,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "院门近景",
+          "action": "老黄狗直立门前，前爪扣门偏头咧出近似微笑表情，拉门闩推门进入。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "lanruo-old-yellow-dog-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "门闩声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "院内先前留下的禁制同时散去",
+              "offset": 695,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-old-yellow-dog-default",
+              "usage": "visual",
+              "label": "黄狗",
+              "quote": "一只老黄狗直立在门前",
+              "offset": 903,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5,
+          "camera": "卧房中景，书生与门同框",
+          "action": "书生翻眼软倒；方立即抬头抄马扎冲向狗，夏叶坐在桌边。",
+          "dialogue": "方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜焦急｜中等音量｜对白（1/1）｜普通话】：「哥哥？！」\n夏叶_探亲易容【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜四川话｜中等音量｜对白（1/1）｜四川话】：「掌柜的？」",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-scholar-default",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024",
+            "lanruo-old-yellow-dog-default",
+            "lanruo-folding-stool-default"
+          ],
+          "speakerAssetIds": [
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，傍晚至夜，内／外",
+              "offset": 506,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着两笼包子敲门",
+              "offset": 557,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "方闲_白袍扮妹妹与夏叶_探亲易容进屋",
+              "offset": 709,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-old-yellow-dog-default",
+              "usage": "visual",
+              "label": "黄狗",
+              "quote": "一只老黄狗直立在门前",
+              "offset": 903,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-folding-stool-default",
+              "usage": "visual",
+              "label": "马扎",
+              "quote": "抄起马扎冲上去",
+              "offset": 982,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "speaker",
+              "label": "方闲_白袍扮妹妹",
+              "quote": "方闲_白袍扮妹妹：哥哥？！",
+              "offset": 994,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "speaker",
+              "label": "夏叶_探亲易容",
+              "quote": "夏叶_探亲易容：掌柜的？",
+              "offset": 1011,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "卧房动作侧向中景",
+          "action": "马扎结实砸中狗腹，狗落回四肢叫着跑向门口。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "lanruo-old-yellow-dog-default",
+            "lanruo-folding-stool-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "撞击、犬叫"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，傍晚至夜，内／外",
+              "offset": 506,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着两笼包子敲门",
+              "offset": 557,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-old-yellow-dog-default",
+              "usage": "visual",
+              "label": "黄狗",
+              "quote": "一只老黄狗直立在门前",
+              "offset": 903,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-folding-stool-default",
+              "usage": "visual",
+              "label": "马扎",
+              "quote": "抄起马扎冲上去",
+              "offset": 982,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "院门外中景",
+          "action": "黄狗叫着跑出门，消失在夜色。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "lanruo-old-yellow-dog-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "犬叫渐远"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "院内先前留下的禁制同时散去",
+              "offset": 695,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-old-yellow-dog-default",
+              "usage": "visual",
+              "label": "黄狗",
+              "quote": "一只老黄狗直立在门前",
+              "offset": 903,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2,
+          "camera": "卧房桌边中景",
+          "action": "夏叶坐直，看方手里的马扎再望倒地书生。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024",
+            "lanruo-scholar-default",
+            "lanruo-folding-stool-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，傍晚至夜，内／外",
+              "offset": 506,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着两笼包子敲门",
+              "offset": 557,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "方闲_白袍扮妹妹与夏叶_探亲易容进屋",
+              "offset": 709,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-folding-stool-default",
+              "usage": "visual",
+              "label": "马扎",
+              "quote": "抄起马扎冲上去",
+              "offset": 982,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 4,
+          "camera": "床边中景",
+          "action": "方用马扎抵门，俯身拍书生脸将他疼醒；书生捂脸流泪，只发含混呜声。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "lanruo-scholar-default",
+            "lanruo-folding-stool-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [
+            "含混呜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，傍晚至夜，内／外",
+              "offset": 506,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着两笼包子敲门",
+              "offset": 557,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-folding-stool-default",
+              "usage": "visual",
+              "label": "马扎",
+              "quote": "抄起马扎冲上去",
+              "offset": 982,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "张嘴却只能发出含混的呜声",
+              "offset": 1137,
+              "sceneId": "24-02"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 2,
+          "camera": "门板特写切书生近景",
+          "action": "门上又响抓挠，书生背脊缩紧。",
+          "dialogue": "无台词",
+          "sceneId": "24-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "抓门声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，傍晚至夜，内／外",
+              "offset": 506,
+              "sceneId": "24-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生急急拉开门",
+              "offset": 574,
+              "sceneId": "24-02"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default",
+        "lanruo-scholar-quilt-default",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-scholar-courtyard-night",
+        "lanruo-old-yellow-dog-default",
+        "lanruo-folding-stool-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default",
+        "lanruo-scholar-quilt-default",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024"
+      ],
+      "sourceSceneIds": [
+        "24-02"
+      ],
+      "summary": "夜深书生盖被盯着桌旁伏身的方夏。 狗已逃，马扎抵门，书生被拍醒但仍被封声。",
+      "combat": false,
+      "scene": "24-02 @兰若书生卧房 夜 内 | 镜头01–02\n24-02 @兰若书生住处小院 夜 外 | 镜头03\n24-02 @兰若书生卧房 夜 内 | 镜头04–05\n24-02 @兰若书生住处小院 夜 外 | 镜头06\n24-02 @兰若书生卧房 夜 内 | 镜头07–09",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 10
+      },
+      "prompt": "←承上：夜深@兰若书生盖被盯着桌旁伏身的方夏。\n场景：24-02 @兰若书生卧房 夜 内 | 镜头01–02\n24-02 @兰若书生住处小院 夜 外 | 镜头03\n24-02 @兰若书生卧房 夜 内 | 镜头04–05\n24-02 @兰若书生住处小院 夜 外 | 镜头06\n24-02 @兰若书生卧房 夜 内 | 镜头07–09\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：29秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：卧房中景，窗门在背景\n画面与动作：@兰若书生盖被盯着二人；远处狗叫后他坐起望门，第二声更近，继而叩门。\n对白／音效：无台词\n音效：远近狗叫、叩门\n\n镜头 02（5–7秒）\n景别／机位／运动：卧房窗边中景\n画面与动作：@兰若书生掐腿扶床站起，挪到窗边向门口看。\n对白／音效：无台词\n\n镜头 03（7–11秒）\n景别／机位／运动：院门近景\n画面与动作：@兰若老黄狗直立门前，前爪扣门偏头咧出近似微笑表情，拉门闩推门进入。\n对白／音效：无台词\n音效：门闩声\n\n镜头 04（11–16秒）\n景别／机位／运动：卧房中景，书生与门同框\n画面与动作：@兰若书生翻眼软倒；方立即抬头抄马扎冲向狗，@夏叶_探亲易容坐在桌边。\n对白／音效：@方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜焦急｜中等音量｜对白（1/1）｜普通话】：「哥哥？！」\n@夏叶_探亲易容【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜四川话｜中等音量｜对白（1/1）｜四川话】：「掌柜的？」\n\n镜头 05（16–19秒）\n景别／机位／运动：卧房动作侧向中景\n画面与动作：马扎结实砸中狗腹，狗落回四肢叫着跑向门口。\n对白／音效：无台词\n音效：撞击、犬叫\n\n镜头 06（19–21秒）\n景别／机位／运动：院门外中景\n画面与动作：@兰若老黄狗叫着跑出门，消失在夜色。\n对白／音效：无台词\n音效：犬叫渐远\n\n镜头 07（21–23秒）\n景别／机位／运动：卧房桌边中景\n画面与动作：@夏叶_探亲易容坐直，看方手里的马扎再望倒地@兰若书生。\n对白／音效：无台词\n\n镜头 08（23–27秒）\n景别／机位／运动：床边中景\n画面与动作：方用马扎抵门，俯身拍@兰若书生脸将他疼醒；@兰若书生捂脸流泪，只发含混呜声。\n对白／音效：无台词\n音效：含混呜声\n\n镜头 09（27–29秒）\n景别／机位／运动：门板特写切书生近景\n画面与动作：门上又响抓挠，@兰若书生背脊缩紧。\n对白／音效：无台词\n音效：抓门声\n\n→衔接：狗已逃，马扎抵门，@兰若书生被拍醒但仍被封声。"
+    },
+    {
+      "id": "part4",
+      "title": "纸人入屋",
+      "opening": "切卧房窄窗，小纸人刚挤入；方夏和被封声的书生仍在同屋画外，马扎抵门但本镜特写不拍到。",
+      "ending": "@兰若纸人_长大覆肉 与 @方闲_白袍扮妹妹 对峙；方闲刻意鼻血，夏叶在画外照看书生。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "窄窗特写",
+          "action": "小纸人挤入窗缝落地，仍为小形态。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-paper-person-small"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-paper-person-small",
+              "usage": "visual",
+              "label": "小纸人",
+              "quote": "窄窗缝里挤进一个小纸人",
+              "offset": 1233,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "低机位中景",
+          "action": "同一纸人原地骤长为高大形态，描画脸逐渐覆肉；书生撑地后退，小形态退出画面。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-paper-person-grown",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-paper-person-grown",
+              "usage": "visual",
+              "label": "长大纸人",
+              "quote": "落地后骤然长高，描画的脸上逐渐覆出血肉",
+              "offset": 1245,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生瞪着眼睛，用双手撑地后退",
+              "offset": 1265,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方闲扮相近景",
+          "action": "@方闲_白袍扮妹妹 朝画外喊出指令，镜中只见他。",
+          "dialogue": "方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜自然｜中等音量｜对白（1/1）｜普通话】：「掐他人中！」",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024"
+          ],
+          "speakerAssetIds": [
+            "fang-sister-disguise-024"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "speaker",
+              "label": "方闲_白袍扮妹妹",
+              "quote": "方闲_白袍扮妹妹：掐他人中！",
+              "offset": 1284,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "夏叶和书生双人中景",
+          "action": "夏叶将书生拖到后面按人中，书生勉强睁眼，四肢愈发发抖。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "xia-visit-disguise-024",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "夏叶_探亲易容将书生拖到后面",
+              "offset": 1304,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生瞪着眼睛，用双手撑地后退",
+              "offset": 1265,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "侧向中景，镜头跟随攻防",
+          "action": "方提马扎迎纸人，木架与拳连续相撞；纸拳击中其脸，他顺势侧头刻意做出两道鼻血、抬袖擦拭，仍挡在前。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "lanruo-paper-person-grown",
+            "lanruo-folding-stool-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "木架与拳撞击"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-paper-person-grown",
+              "usage": "visual",
+              "label": "长大纸人",
+              "quote": "落地后骤然长高，描画的脸上逐渐覆出血肉",
+              "offset": 1245,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-folding-stool-default",
+              "usage": "visual",
+              "label": "马扎",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 12,
+          "camera": "方闲扮相中近景，书生位于后景",
+          "action": "@方闲_白袍扮妹妹 以发颤女子声线嘱咐画外同伴，@兰若书生 仍在后景，只取上半身。",
+          "dialogue": "方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线发颤｜中等音量｜对白（1/1）｜普通话】：「哥哥，你是家中独子，爹娘年事已高，还指望你来孝敬他们，一会我尽全力拖住他，妹妹，你看准时机带着哥哥赶紧离开！」",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "fang-sister-disguise-024"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生瞪着眼睛，用双手撑地后退",
+              "offset": 1265,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "speaker",
+              "label": "方闲_白袍扮妹妹",
+              "quote": "方闲_白袍扮妹妹（女子声线发颤）：哥哥，你是家中独子，爹娘年事已高，还指望你来孝敬他们，一会我尽全力拖住他，妹妹，你看准时机带着哥哥赶紧离开！",
+              "offset": 1431,
+              "sceneId": "24-03"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-paper-person-small",
+        "lanruo-paper-person-grown",
+        "lanruo-scholar-default",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-folding-stool-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-paper-person-small"
+      ],
+      "sourceSceneIds": [
+        "24-03"
+      ],
+      "summary": "切卧房窄窗，小纸人刚挤入；方夏和被封声的书生仍在同屋画外，马扎抵门但本镜特写不拍到。 @兰若纸人_长大覆肉 与 @方闲_白袍扮妹妹 对峙；方闲刻意鼻血，夏叶在画外照看书生。",
+      "combat": false,
+      "scene": "24-03 @兰若书生卧房 夜 内 | 镜头01–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "prompt": "←承上：切卧房窄窗，小@兰若纸人刚挤入；方夏和被封声的@兰若书生仍在同屋画外，马扎抵门但本镜特写不拍到。\n场景：24-03 @兰若书生卧房 夜 内 | 镜头01–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：26秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：窄窗特写\n画面与动作：小@兰若纸人挤入窗缝落地，仍为小形态。\n对白／音效：无台词\n\n镜头 02（2–5秒）\n景别／机位／运动：低机位中景\n画面与动作：同一@兰若纸人_长大覆肉原地骤长为高大形态，描画脸逐渐覆肉；@兰若书生撑地后退，小形态退出画面。\n对白／音效：无台词\n\n镜头 03（5–7秒）\n景别／机位／运动：方闲扮相近景\n画面与动作：@方闲_白袍扮妹妹 朝画外喊出指令，镜中只见他。\n对白／音效：@方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜自然｜中等音量｜对白（1/1）｜普通话】：「掐他人中！」\n\n镜头 04（7–10秒）\n景别／机位／运动：夏叶和书生双人中景\n画面与动作：@夏叶_探亲易容将@兰若书生拖到后面按人中，@兰若书生勉强睁眼，四肢愈发发抖。\n对白／音效：无台词\n\n镜头 05（10–14秒）\n景别／机位／运动：侧向中景，镜头跟随攻防\n画面与动作：方提马扎迎@兰若纸人_长大覆肉，木架与拳连续相撞；纸拳击中其脸，他顺势侧头刻意做出两道鼻血、抬袖擦拭，仍挡在前。\n对白／音效：无台词\n音效：木架与拳撞击\n\n镜头 06（14–26秒）\n景别／机位／运动：方闲扮相中近景，书生位于后景\n画面与动作：@方闲_白袍扮妹妹 以发颤女子声线嘱咐画外同伴，@兰若书生 仍在后景，只取上半身。\n对白／音效：@方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线发颤｜中等音量｜对白（1/1）｜普通话】：「哥哥，你是家中独子，爹娘年事已高，还指望你来孝敬他们，一会我尽全力拖住他，妹妹，你看准时机带着哥哥赶紧离开！」\n\n→衔接：@兰若纸人_长大覆肉 与 @方闲_白袍扮妹妹 对峙；@方闲_白袍扮妹妹刻意鼻血，@夏叶_探亲易容在画外照看@兰若书生。"
+    },
+    {
+      "id": "part5",
+      "title": "暗中控纸人",
+      "opening": "同场切到书生近景；方闲和已长大覆肉的纸人继续在画外对峙，夏叶也在画外。",
+      "ending": "纸人动作减慢，马扎散架，方闲挥拳逼退纸人。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "书生近景",
+          "action": "书生摇头流泪，嘴仍被封住。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生瞪着眼睛，用双手撑地后退",
+              "offset": 1265,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "远处暗景，算命先生近景",
+          "action": "@兰若算命先生_人形 在远处眯眼勾指。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-fortune-vantage-024-evening-night",
+            "lanruo-fortune-teller-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-fortune-vantage-024-evening-night",
+              "usage": "visual",
+              "label": "小院外远处观察点，位置及遮挡未定",
+              "quote": "远处算命先生眯起眼",
+              "offset": 1527,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "远处算命先生眯起眼",
+              "offset": 1527,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 17,
+          "camera": "卧房中景，方和纸人持续对峙",
+          "action": "@兰若纸人_长大覆肉 动作稍慢，与 @方闲_白袍扮妹妹 持 @书生住处马扎 持续对峙；远处的心声覆盖这幅室内画面，屋内人物听不到。",
+          "dialogue": "兰若算命先生_人形（OS）【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜OS（1/1）｜普通话】：「我需要人类的恐惧感。越多越好，尤其是被折磨到崩溃，死到临头的极限恐惧。接下来要慢慢折磨三兄妹，不能让他们痛快死去。干完这一票，就换地方。马上就突破了。」",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "lanruo-paper-person-grown",
+            "lanruo-folding-stool-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-fortune-teller-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-paper-person-grown",
+              "usage": "visual",
+              "label": "长大纸人",
+              "quote": "落地后骤然长高，描画的脸上逐渐覆出血肉",
+              "offset": 1245,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-folding-stool-default",
+              "usage": "visual",
+              "label": "马扎",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "speaker",
+              "label": "兰若算命先生",
+              "quote": "算命先生（OS）：我需要人类的恐惧感。越多越好，尤其是被折磨到崩溃，死到临头的极限恐惧。接下来要慢慢折磨三兄妹，不能让他们痛快死去。干完这一票，就换地方。马上就突破了。",
+              "offset": 1559,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "卧房动作中景",
+          "action": "先生心声结束后，马扎已散架，方丢残木挥拳逼退纸人。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "lanruo-paper-person-grown",
+            "lanruo-folding-stool-broken"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-paper-person-grown",
+              "usage": "visual",
+              "label": "长大纸人",
+              "quote": "落地后骤然长高，描画的脸上逐渐覆出血肉",
+              "offset": 1245,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-folding-stool-broken",
+              "usage": "visual",
+              "label": "碎马扎",
+              "quote": "马扎已经散架",
+              "offset": 1649,
+              "sceneId": "24-03"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default",
+        "lanruo-fortune-vantage-024-evening-night",
+        "lanruo-fortune-teller-default",
+        "fang-sister-disguise-024",
+        "lanruo-paper-person-grown",
+        "lanruo-folding-stool-default",
+        "lanruo-folding-stool-broken"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "24-03"
+      ],
+      "summary": "同场切到书生近景；方闲和已长大覆肉的纸人继续在画外对峙，夏叶也在画外。 纸人动作减慢，马扎散架，方闲挥拳逼退纸人。",
+      "combat": false,
+      "scene": "24-03 @兰若书生卧房 夜 内 | 镜头01\n24-03 @兰若书生院外远处观察点 夜 外 | 镜头02\n24-03 @兰若书生卧房 夜 内 | 镜头03–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：同场切到@兰若书生近景；@方闲_白袍扮妹妹和已长大覆肉的@兰若纸人_长大覆肉继续在画外对峙，夏叶也在画外。\n场景：24-03 @兰若书生卧房 夜 内 | 镜头01\n24-03 @兰若书生院外远处观察点 夜 外 | 镜头02\n24-03 @兰若书生卧房 夜 内 | 镜头03–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：书生近景\n画面与动作：@兰若书生摇头流泪，嘴仍被封住。\n对白／音效：无台词\n\n镜头 02（2–4秒）\n景别／机位／运动：远处暗景，算命先生近景\n画面与动作：@兰若算命先生_人形 在远处眯眼勾指。\n对白／音效：无台词\n\n镜头 03（4–21秒）\n景别／机位／运动：卧房中景，方和纸人持续对峙\n画面与动作：@兰若纸人_长大覆肉 动作稍慢，与 @方闲_白袍扮妹妹 持 @书生住处马扎 持续对峙；远处的心声覆盖这幅室内画面，屋内人物听不到。\n对白／音效：@兰若算命先生_人形【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜OS（1/1）｜普通话】(OS) ：「我需要人类的恐惧感。越多越好，尤其是被折磨到崩溃，死到临头的极限恐惧。接下来要慢慢折磨三兄妹，不能让他们痛快死去。干完这一票，就换地方。马上就突破了。」\n\n镜头 04（21–24秒）\n景别／机位／运动：卧房动作中景\n画面与动作：先生心声结束后，马扎已散架，方丢@书生住处破碎马扎挥拳逼退@兰若纸人_长大覆肉。\n对白／音效：无台词\n\n→衔接：@兰若纸人_长大覆肉动作减慢，马扎散架，@方闲_白袍扮妹妹挥拳逼退@兰若纸人_长大覆肉。"
+    },
+    {
+      "id": "part6",
+      "title": "纸人倒地",
+      "opening": "方闲丢下马扎残木，纸人已被逼退。",
+      "ending": "纸人倒地，马扎散架；算命先生已站在院中门外。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "方闲近景",
+          "action": "方闲丢残木后喊妹妹。",
+          "dialogue": "方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜自然｜中等音量｜对白（1/1）｜普通话】：「畜生！妹妹！」",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "lanruo-folding-stool-broken"
+          ],
+          "speakerAssetIds": [
+            "fang-sister-disguise-024"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-folding-stool-broken",
+              "usage": "visual",
+              "label": "碎马扎",
+              "quote": "马扎已经散架",
+              "offset": 1649,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "speaker",
+              "label": "方闲_白袍扮妹妹",
+              "quote": "方闲_白袍扮妹妹：畜生！妹妹！",
+              "offset": 1696,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "夏叶近景转侧向跟拍",
+          "action": "夏叶先答应，再松开书生冲到方闲身边。",
+          "dialogue": "夏叶_探亲易容【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「来啦！」",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "xia-visit-disguise-024",
+            "lanruo-scholar-default",
+            "fang-sister-disguise-024"
+          ],
+          "speakerAssetIds": [
+            "xia-visit-disguise-024"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "夏叶_探亲易容将书生拖到后面",
+              "offset": 1304,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生瞪着眼睛，用双手撑地后退",
+              "offset": 1265,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "speaker",
+              "label": "夏叶_探亲易容",
+              "quote": "夏叶_探亲易容：来啦！",
+              "offset": 1715,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "卧房全景，横向跟随",
+          "action": "方夏合力将纸人逼到墙边，纸人摇晃后重重倒地。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024",
+            "lanruo-paper-person-grown"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "倒地声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "夏叶_探亲易容将书生拖到后面",
+              "offset": 1304,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-paper-person-grown",
+              "usage": "visual",
+              "label": "长大纸人",
+              "quote": "落地后骤然长高，描画的脸上逐渐覆出血肉",
+              "offset": 1245,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "方与书生中景",
+          "action": "方扶膝喘气擦血，对书生露笑。",
+          "dialogue": "方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜自然｜中等音量｜对白（1/1）｜普通话】：「得救了……哥哥，我们快跑。」",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "fang-sister-disguise-024"
+          ],
+          "soundNotes": [
+            "方闲喘气"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生瞪着眼睛，用双手撑地后退",
+              "offset": 1265,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "speaker",
+              "label": "方闲_白袍扮妹妹",
+              "quote": "方闲_白袍扮妹妹：得救了……哥哥，我们快跑。",
+              "offset": 1808,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "speaker",
+              "label": "方闲_白袍扮妹妹",
+              "quote": "扶着膝盖喘气",
+              "offset": 1783,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "卧房门侧中景",
+          "action": "方扶书生刚碰门，房门已被风吹开。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-sister-disguise-024",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风吹门响"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生卧房，接前夜，内",
+              "offset": 1178,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生瞪着眼睛，用双手撑地后退",
+              "offset": 1265,
+              "sceneId": "24-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "院中面向门口中景",
+          "action": "算命先生站院中负手冷笑，方与书生在门后。",
+          "dialogue": "无台词",
+          "sceneId": "24-03",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "lanruo-fortune-teller-default",
+            "fang-sister-disguise-024",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "算命先生站在院里",
+              "offset": 1857,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "远处算命先生眯起眼",
+              "offset": 1527,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹提着马扎迎向纸人",
+              "offset": 1345,
+              "sceneId": "24-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生瞪着眼睛，用双手撑地后退",
+              "offset": 1265,
+              "sceneId": "24-03"
+            }
+          ]
+        }
+      ],
+      "duration": 14,
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "fang-sister-disguise-024",
+        "lanruo-folding-stool-broken",
+        "xia-visit-disguise-024",
+        "lanruo-scholar-default",
+        "lanruo-paper-person-grown",
+        "lanruo-scholar-courtyard-night",
+        "lanruo-fortune-teller-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-night",
+        "fang-sister-disguise-024",
+        "lanruo-folding-stool-broken"
+      ],
+      "sourceSceneIds": [
+        "24-03"
+      ],
+      "summary": "方闲丢下马扎残木，纸人已被逼退。 纸人倒地，马扎散架；算命先生已站在院中门外。",
+      "combat": false,
+      "scene": "24-03 @兰若书生卧房 夜 内 | 镜头01–05\n24-03 @兰若书生住处小院 夜 外 | 镜头06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 16
+      },
+      "prompt": "←承上：@方闲_白袍扮妹妹丢下马扎@书生住处破碎马扎，@兰若纸人_长大覆肉已被逼退。\n场景：24-03 @兰若书生卧房 夜 内 | 镜头01–05\n24-03 @兰若书生住处小院 夜 外 | 镜头06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：14秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍扮妹妹丢@书生住处破碎马扎后喊妹妹。\n对白／音效：@方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜自然｜中等音量｜对白（1/1）｜普通话】：「畜生！妹妹！」\n\n镜头 02（2–4秒）\n景别／机位／运动：夏叶近景转侧向跟拍\n画面与动作：@夏叶_探亲易容先答应，再松开@兰若书生冲到@方闲_白袍扮妹妹身边。\n对白／音效：@夏叶_探亲易容【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「来啦！」\n\n镜头 03（4–7秒）\n景别／机位／运动：卧房全景，横向跟随\n画面与动作：方夏合力将@兰若纸人_长大覆肉逼到墙边，@兰若纸人_长大覆肉摇晃后重重倒地。\n对白／音效：无台词\n音效：倒地声\n\n镜头 04（7–10秒）\n景别／机位／运动：方与书生中景\n画面与动作：方扶膝喘气擦血，对@兰若书生露笑。\n对白／音效：@方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜自然｜中等音量｜对白（1/1）｜普通话】：「得救了……哥哥，我们快跑。」\n音效：@方闲_白袍扮妹妹喘气\n\n镜头 05（10–12秒）\n景别／机位／运动：卧房门侧中景\n画面与动作：方扶@兰若书生刚碰门，房门已被风吹开。\n对白／音效：无台词\n音效：风吹门响\n\n镜头 06（12–14秒）\n景别／机位／运动：院中面向门口中景\n画面与动作：@兰若算命先生_人形站院中负手冷笑，方与@兰若书生在门后。\n对白／音效：无台词\n\n→衔接：@兰若纸人_长大覆肉倒地，马扎散架；@兰若算命先生_人形已站在院中门外。"
+    },
+    {
+      "id": "part7",
+      "title": "卦签围困",
+      "opening": "书生腿软，夏叶扶住他的手臂，@兰若算命先生_人形在院里。",
+      "ending": "方闲卸去伪装，堂前燕汇起，卦签由镇压转攻。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "门内外对切",
+          "action": "书生腿软，夏叶扶臂；方抬脸看先生，惊惧渐退、嘴角扬起。",
+          "dialogue": "无台词",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024",
+            "lanruo-scholar-default",
+            "lanruo-fortune-teller-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹却抬脸望住算命先生",
+              "offset": 1972,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "夏叶_探亲易容托住他的胳膊",
+              "offset": 1958,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生的腿再次软下",
+              "offset": 1949,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "算命先生的笑容骤然僵住",
+              "offset": 2178,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "算命先生近景",
+          "action": "先生心声时嘴不动。",
+          "dialogue": "兰若算命先生_人形（OS）【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜OS（1/1）｜普通话】：「绝处逢生发现此路不通，才是最大的绝望。」",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "lanruo-fortune-teller-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-fortune-teller-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "算命先生的笑容骤然僵住",
+              "offset": 2178,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "speaker",
+              "label": "兰若算命先生",
+              "quote": "算命先生（OS）：绝处逢生发现此路不通，才是最大的绝望。",
+              "offset": 2012,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方闲扮相近景",
+          "action": "方闲问。",
+          "dialogue": "方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不打算说点什么？」",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-sister-disguise-024"
+          ],
+          "speakerAssetIds": [
+            "fang-sister-disguise-024"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹却抬脸望住算命先生",
+              "offset": 1972,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "speaker",
+              "label": "方闲_白袍扮妹妹",
+              "quote": "方闲_白袍扮妹妹：你不打算说点什么？",
+              "offset": 2044,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "先生近景",
+          "action": "先生回应。",
+          "dialogue": "兰若算命先生_人形【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你在挑衅我？」",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "lanruo-fortune-teller-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-fortune-teller-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "算命先生的笑容骤然僵住",
+              "offset": 2178,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "speaker",
+              "label": "兰若算命先生",
+              "quote": "算命先生：你在挑衅我？",
+              "offset": 2066,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "竹筒特写接门前全景",
+          "action": "先生振袖，竹筒落掌，六十四枚大凶卦签飞出围住三人，转动光影压向门前，书生低脸靠夏的袖子。",
+          "dialogue": "无台词",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "lanruo-fortune-teller-default",
+            "lanruo-fortune-bamboo-tube-default",
+            "lanruo-fortune-signs-default",
+            "fang-sister-disguise-024",
+            "xia-visit-disguise-024",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "算命先生的笑容骤然僵住",
+              "offset": 2178,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-bamboo-tube-default",
+              "usage": "visual",
+              "label": "竹筒",
+              "quote": "竹筒落在掌中",
+              "offset": 2089,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-signs-default",
+              "usage": "visual",
+              "label": "卦签",
+              "quote": "六十四枚大凶卦签飞出",
+              "offset": 2096,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹却抬脸望住算命先生",
+              "offset": 1972,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "夏叶_探亲易容托住他的胳膊",
+              "offset": 1958,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生的腿再次软下",
+              "offset": 1949,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "方闲扮相中景",
+          "action": "方闲开始抹去伪装，同一身体准备切换。",
+          "dialogue": "无台词",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-sister-disguise-024",
+            "lanruo-fortune-teller-default",
+            "lanruo-fortune-signs-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-sister-disguise-024",
+              "usage": "visual",
+              "label": "方闲扮妹妹",
+              "quote": "方闲_白袍扮妹妹却抬脸望住算命先生",
+              "offset": 1972,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "算命先生的笑容骤然僵住",
+              "offset": 2178,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-signs-default",
+              "usage": "visual",
+              "label": "卦签",
+              "quote": "六十四枚大凶卦签飞出",
+              "offset": 2096,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3,
+          "camera": "方闲白袍中景切卦签",
+          "action": "方恢复白袍，先前扮相退出；同一堂前燕自袖口汇起，先生笑僵急点指，卦签由镇压转攻。",
+          "dialogue": "兰若算命先生_人形【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不是凡人！」",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-white",
+            "lanruo-fortune-teller-default",
+            "lanruo-fortune-signs-default",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-fortune-teller-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一剑挥出",
+              "offset": 2251,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "算命先生的笑容骤然僵住",
+              "offset": 2178,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-signs-default",
+              "usage": "visual",
+              "label": "卦签",
+              "quote": "六十四枚大凶卦签飞出",
+              "offset": 2096,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在袖口汇起",
+              "offset": 2169,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "speaker",
+              "label": "兰若算命先生",
+              "quote": "算命先生：你不是凡人！",
+              "offset": 2234,
+              "sceneId": "24-04"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "assetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-scholar-default",
+        "lanruo-fortune-teller-default",
+        "lanruo-fortune-bamboo-tube-default",
+        "lanruo-fortune-signs-default",
+        "fang-white",
+        "fang-fractured-sword-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-sister-disguise-024",
+        "xia-visit-disguise-024",
+        "lanruo-scholar-default",
+        "lanruo-fortune-teller-default"
+      ],
+      "sourceSceneIds": [
+        "24-04"
+      ],
+      "summary": "书生腿软，夏叶扶住他的手臂，@兰若算命先生_人形在院里。 方闲卸去伪装，堂前燕汇起，卦签由镇压转攻。",
+      "combat": false,
+      "scene": "24-04 @兰若书生住处小院 夜 外 | 镜头01–07",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 20
+      },
+      "prompt": "←承上：@兰若书生腿软，@夏叶_探亲易容扶住他的手臂，@兰若算命先生_人形在院里。\n场景：24-04 @兰若书生住处小院 夜 外 | 镜头01–07\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：19秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：门内外对切\n画面与动作：@兰若书生腿软，@夏叶_探亲易容扶臂；方抬脸看先生，惊惧渐退、嘴角扬起。\n对白／音效：无台词\n\n镜头 02（2–7秒）\n景别／机位／运动：算命先生近景\n画面与动作：先生心声时嘴不动。\n对白／音效：@兰若算命先生_人形【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜OS（1/1）｜普通话】(OS) ：「绝处逢生发现此路不通，才是最大的绝望。」\n\n镜头 03（7–9秒）\n景别／机位／运动：方闲扮相近景\n画面与动作：@方闲_白袍扮妹妹问。\n对白／音效：@方闲_白袍扮妹妹【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不打算说点什么？」\n\n镜头 04（9–11秒）\n景别／机位／运动：先生近景\n画面与动作：先生回应。\n对白／音效：@兰若算命先生_人形【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你在挑衅我？」\n\n镜头 05（11–14秒）\n景别／机位／运动：竹筒特写接门前全景\n画面与动作：先生振袖，竹筒落掌，@六十四枚大凶卦签飞出围住三人，转动光影压向门前，@兰若书生低脸靠夏的袖子。\n对白／音效：无台词\n\n镜头 06（14–16秒）\n景别／机位／运动：方闲扮相中景\n画面与动作：@方闲_白袍扮妹妹开始抹去伪装，同一身体准备切换。\n对白／音效：无台词\n\n镜头 07（16–19秒）\n景别／机位／运动：方闲白袍中景切卦签\n画面与动作：方恢复白袍，先前扮相退出；同一堂前燕自袖口汇起，先生笑僵急点指，卦签由镇压转攻。\n对白／音效：@兰若算命先生_人形【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不是凡人！」\n\n→衔接：@方闲_白袍造型卸去伪装，堂前燕汇起，卦签由镇压转攻。"
+    },
+    {
+      "id": "part8",
+      "title": "原形与解封",
+      "opening": "方闲已恢复白袍，卦签转攻，书生仍被封声。",
+      "ending": "黄鼬尸身收进储物袋，书生安稳坐在床沿。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "院中侧向远景，跟随剑光",
+          "action": "方一剑斩开卦签阵，先生向后一顿倒地。",
+          "dialogue": "无台词",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-white",
+            "lanruo-fortune-signs-default",
+            "lanruo-fortune-teller-default",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一剑挥出",
+              "offset": 2251,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-signs-default",
+              "usage": "visual",
+              "label": "卦签",
+              "quote": "六十四枚大凶卦签飞出",
+              "offset": 2096,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "算命先生的笑容骤然僵住",
+              "offset": 2178,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在袖口汇起",
+              "offset": 2169,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "院中地面近景",
+          "action": "同一先生的身体化为黄鼬，人形退出；方收剑走近原形。",
+          "dialogue": "无台词",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-white",
+            "lanruo-fortune-teller-weasel",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一剑挥出",
+              "offset": 2251,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-weasel",
+              "usage": "visual",
+              "label": "黄鼬",
+              "quote": "身体化成一只黄鼬",
+              "offset": 2284,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在袖口汇起",
+              "offset": 2169,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7,
+          "camera": "黄鼬近景接方闲侧脸",
+          "action": "方闲俯看黄鼬，思量尾毛和内脏。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「黄鼬的话……让我想想。尾毛可以卖给大户人家当狼毫，心，肝，肺能入药……」",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-white",
+            "lanruo-fortune-teller-weasel"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一剑挥出",
+              "offset": 2251,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-weasel",
+              "usage": "visual",
+              "label": "黄鼬",
+              "quote": "身体化成一只黄鼬",
+              "offset": 2284,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：黄鼬的话……让我想想。尾毛可以卖给大户人家当狼毫，心，肝，肺能入药……",
+              "offset": 2337,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "门框与书生中景",
+          "action": "书生以肘撞门框拼命呜声；方回头打响指。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「差点把你忘了。」",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-white",
+            "lanruo-scholar-default",
+            "xia-visit-disguise-024"
+          ],
+          "speakerAssetIds": [
+            "fang-white",
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [
+            "含混呜声、响指"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一剑挥出",
+              "offset": 2251,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生的腿再次软下",
+              "offset": 1949,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "夏叶_探亲易容托住他的胳膊",
+              "offset": 1958,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：差点把你忘了。",
+              "offset": 2425,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "拼命发出呜声",
+              "offset": 2396,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "书生中近景",
+          "action": "书生终于能说话，夏叶松开扶手，书生抱臂跌坐门槛，哭腔喊仙师。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜哭腔｜中等音量｜对白（1/1）｜普通话】：「仙师……」",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "lanruo-scholar-default",
+            "xia-visit-disguise-024"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生的腿再次软下",
+              "offset": 1949,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "夏叶_探亲易容托住他的胳膊",
+              "offset": 1958,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：仙师……",
+              "offset": 2498,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3,
+          "camera": "院中中景",
+          "action": "方看一眼书生肿脸略偏视线，把黄鼬尸身收进储物袋。",
+          "dialogue": "无台词",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-white",
+            "lanruo-scholar-default",
+            "lanruo-fortune-teller-weasel",
+            "fang-storage-bag-018-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一剑挥出",
+              "offset": 2251,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生的腿再次软下",
+              "offset": 1949,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-weasel",
+              "usage": "visual",
+              "label": "黄鼬",
+              "quote": "身体化成一只黄鼬",
+              "offset": 2284,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-storage-bag-018-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "把黄鼬尸身收入储物袋",
+              "offset": 2534,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3,
+          "camera": "卧房门内中景",
+          "action": "方弯腰移开挡路碎木、给书生让进屋位置，动作完成后才说话。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「兰若县怎么这么多妖怪。」",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white",
+            "lanruo-scholar-default",
+            "lanruo-folding-stool-broken"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "碎裂的马扎散在屋里",
+              "offset": 2545,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一剑挥出",
+              "offset": 2251,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生的腿再次软下",
+              "offset": 1949,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-folding-stool-broken",
+              "usage": "visual",
+              "label": "碎马扎",
+              "quote": "碎裂的马扎散在屋里",
+              "offset": 2545,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：兰若县怎么这么多妖怪。",
+              "offset": 2582,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2,
+          "camera": "室内床沿中景",
+          "action": "书生坐床沿抹泪，夏叶望空下来的院门。",
+          "dialogue": "无台词",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "xia-visit-disguise-024",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "碎裂的马扎散在屋里",
+              "offset": 2545,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "xia-visit-disguise-024",
+              "usage": "visual",
+              "label": "夏叶易容",
+              "quote": "夏叶_探亲易容托住他的胳膊",
+              "offset": 1958,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生的腿再次软下",
+              "offset": 1949,
+              "sceneId": "24-04"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 2,
+          "camera": "院门中景",
+          "action": "@方闲_白袍造型 望向画外村道，再回头望向院内画外，确认对方已经安稳坐住。",
+          "dialogue": "无台词",
+          "sceneId": "24-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "场景：书生小院，接前夜，内／外",
+              "offset": 1891,
+              "sceneId": "24-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型一剑挥出",
+              "offset": 2251,
+              "sceneId": "24-04"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "assetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-white",
+        "lanruo-fortune-signs-default",
+        "lanruo-fortune-teller-default",
+        "fang-fractured-sword-default",
+        "lanruo-fortune-teller-weasel",
+        "lanruo-scholar-default",
+        "xia-visit-disguise-024",
+        "fang-storage-bag-018-default",
+        "lanruo-scholar-room-night",
+        "lanruo-folding-stool-broken"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-white",
+        "lanruo-fortune-signs-default",
+        "lanruo-fortune-teller-default",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "24-04"
+      ],
+      "summary": "方闲已恢复白袍，卦签转攻，书生仍被封声。 黄鼬尸身收进储物袋，书生安稳坐在床沿。",
+      "combat": false,
+      "scene": "24-04 @兰若书生住处小院 夜 外 | 镜头01–06\n24-04 @兰若书生卧房 夜 内 | 镜头07–08\n24-04 @兰若书生住处小院 夜 外 | 镜头09",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：@方闲_白袍造型已恢复白袍，卦签转攻，@兰若书生仍被封声。\n场景：24-04 @兰若书生住处小院 夜 外 | 镜头01–06\n24-04 @兰若书生卧房 夜 内 | 镜头07–08\n24-04 @兰若书生住处小院 夜 外 | 镜头09\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：28秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：院中侧向远景，跟随剑光\n画面与动作：方一剑斩开卦签阵，先生向后一顿倒地。\n对白／音效：无台词\n\n镜头 02（3–5秒）\n景别／机位／运动：院中地面近景\n画面与动作：同一先生的身体化为@算命先生_黄鼬原形，人形退出；方收剑走近原形。\n对白／音效：无台词\n\n镜头 03（5–12秒）\n景别／机位／运动：黄鼬近景接方闲侧脸\n画面与动作：@方闲_白袍造型俯看@算命先生_黄鼬原形，思量尾毛和内脏。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「黄鼬的话……让我想想。尾毛可以卖给大户人家当狼毫，心，肝，肺能入药……」\n\n镜头 04（12–15秒）\n景别／机位／运动：门框与书生中景\n画面与动作：@兰若书生以肘撞门框拼命呜声；方回头打响指。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「差点把你忘了。」\n音效：含混呜声、响指\n\n镜头 05（15–18秒）\n景别／机位／运动：书生中近景\n画面与动作：@兰若书生终于能说话，@夏叶_探亲易容松开扶手，@兰若书生抱臂跌坐门槛，哭腔喊仙师。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜哭腔｜中等音量｜对白（1/1）｜普通话】：「仙师……」\n\n镜头 06（18–21秒）\n景别／机位／运动：院中中景\n画面与动作：方看一眼@兰若书生肿脸略偏视线，把@算命先生_黄鼬原形尸身收进@方闲第十八集储物袋。\n对白／音效：无台词\n\n镜头 07（21–24秒）\n景别／机位／运动：卧房门内中景\n画面与动作：方弯腰移开挡路碎木、给@兰若书生让进屋位置，动作完成后才说话。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「兰若县怎么这么多妖怪。」\n\n镜头 08（24–26秒）\n景别／机位／运动：室内床沿中景\n画面与动作：@兰若书生坐床沿抹泪，@夏叶_探亲易容望空下来的院门。\n对白／音效：无台词\n\n镜头 09（26–28秒）\n景别／机位／运动：院门中景\n画面与动作：@方闲_白袍造型 望向画外村道，再回头望向院内画外，确认对方已经安稳坐住。\n对白／音效：无台词\n\n→衔接：@算命先生_黄鼬原形尸身收进储物袋，@兰若书生安稳坐在床沿。"
+    }
+  ]
+}

@@ -1,0 +1,4017 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e036",
+  "scriptDigest": "679e01db2a5e94634057eadccf276ceccbedcb4e2355577a69bf9c2ddbde392b",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "candied-haw-default",
+      "digest": "7f7d0c9ccf4681e8ad949f981d9dbb6e8c0f8c4c5727fa0aedcc1a448ab05c0b"
+    },
+    {
+      "assetId": "chaoge-cargo-default",
+      "digest": "3fcb1cc739fddbcacf915d90b809c5d81dc217e6e976f84682f07edcbc2429f0"
+    },
+    {
+      "assetId": "chaoge-cart-default",
+      "digest": "eb3ad703ab625117f94ae17e1ea2a2c8db6f7c7b648aabf71e3e6fbfaf8907b2"
+    },
+    {
+      "assetId": "chaoge-city-crowd-default",
+      "digest": "c6624fb847d623a0408844b9661b45fb977f3aa5672bbdc2c0fa0ef2325cfef8"
+    },
+    {
+      "assetId": "chaoge-employer-default",
+      "digest": "aec0f95991e919f78538a9f59117e32c126c6361ab0a7416eec3fa7e8e239ff7"
+    },
+    {
+      "assetId": "chaoge-grand-tutor-rocking-chair-default",
+      "digest": "e1a34ac7621f4c0c533eb8f5964630d7913140f34f3a5b0a7588137cce23348a"
+    },
+    {
+      "assetId": "chaoge-market-loading-day",
+      "digest": "d169952e2bf2c6b847dc6363b610b56674d38f45ffe8279e79d4199cb76c559f"
+    },
+    {
+      "assetId": "chaoge-taiqing-jasmine-default",
+      "digest": "ab9feffee9db60c80bda2783d210d512b20093239eac4fa5389806ccf6718898"
+    },
+    {
+      "assetId": "chaoge-taiqing-teahouse-day",
+      "digest": "719bce9d084ee50b52301ed7b84e277ddfd538a8488eea718ccb53f761b53219"
+    },
+    {
+      "assetId": "chaoge-taishi-hall-day",
+      "digest": "589f0dcc3c8af2d9297508a976f345b78b220fd084318d7160c4ec0db91ca3c3"
+    },
+    {
+      "assetId": "chaoge-taishi-news-sheet-default",
+      "digest": "242fef37b81cc27832a7d4707dc7b881c1663c46fcf723d653f7a06ad8fd3b93"
+    },
+    {
+      "assetId": "du-e-carved-throne-default",
+      "digest": "e33346ad0eb35c65cd1e661cb2e4b04eef4b875feae59b7dcca61df822f5ed97"
+    },
+    {
+      "assetId": "du-e-corpse-flower-case-default",
+      "digest": "dd07a76a727a4d6944a1eb43911ad92cd2807c94a4def6c892c1191578b6d4a2"
+    },
+    {
+      "assetId": "du-e-dragon-essence-default",
+      "digest": "b9890448e129834f3babd8c12ee4a77ab1468ec0ec6c8a947706ec0219c49797"
+    },
+    {
+      "assetId": "du-e-giant-sword-default",
+      "digest": "9db663ff0edbfc440a807338d7cfd32b2fa1f0324de21b68c91bf27f6629a743"
+    },
+    {
+      "assetId": "du-e-king-default",
+      "digest": "01832f8aac6e59ec6d0f36f65df24261c0262e6400093518bee490a6b7972023"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "ji-zhanmei-025",
+      "digest": "663ac95f235a4ac985d12d1c7384d7090c94f6d8a947cb5f95deab78e97049fc"
+    },
+    {
+      "assetId": "liu-xiangling-default",
+      "digest": "c9455eb898736d8ce732010cca764072ece14785e973a1f22befb95d5733531b"
+    },
+    {
+      "assetId": "lu-xuezhen-scholar-029",
+      "digest": "f30942c84f88307c10407012ac0cc432377b089f90bdab1f22992677b56b1161"
+    },
+    {
+      "assetId": "ming-zhengqing-white-031",
+      "digest": "91a15dff3ac23bec0555b4d9875607156ada18cfcd51f0f1b0a21ea35855bc16"
+    },
+    {
+      "assetId": "qing-huai-mask-hood-030",
+      "digest": "11dade9df502096dbcd0f53651b34802cc5c5ea31ebf30e7669164e34df1bef8"
+    },
+    {
+      "assetId": "taiching-tea-set-default",
+      "digest": "fbbabfc62da9be600f767c42ef1c32457ffeb55ab6c4356447a21701b06f2962"
+    },
+    {
+      "assetId": "taiyin-demon-emperor-voice",
+      "digest": "043efc9ce27dcb284db6b7dc458463a4250f6d0aaf60c6b133dc6099bdcbf9e8"
+    },
+    {
+      "assetId": "tianji-book-036-news-default",
+      "digest": "bc2756e051373073d5c1f845c6af13c61b5770d188e991459fef088953c772d2"
+    },
+    {
+      "assetId": "wugu-elder-black-robe",
+      "digest": "68f67d31e251c5561c3568e82c093df01332cd42c08adf66f6a8dd96b18e3b0c"
+    },
+    {
+      "assetId": "wugu-travel-bundle-default",
+      "digest": "ad8776977e542675eab48fd4fd7297dd25d031aeeabfe8fa7df291e960fb815d"
+    },
+    {
+      "assetId": "wuzhi-alley-036-day",
+      "digest": "aefc5c7860c7ccfd4b1d983a7059fad334ae77259f81e973d95b1218a12f57ec"
+    },
+    {
+      "assetId": "wuzhi-helper-passer-default",
+      "digest": "9f83f9d87f1a8e600b4bd8cfcfc9c13a04bbb0a0967f26b8c54d3c14cbe781ae"
+    },
+    {
+      "assetId": "wuzhi-right-guardian-white",
+      "digest": "faaa668f5aff8036c004737ae107a8b773b31526b257292a0c819641a40932b6"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "xiyu-secret-hall-day",
+      "digest": "a8d2ac8f3e7d525638d0c595a39f41e95698f772788f003d5d7d9dd3463e180a"
+    },
+    {
+      "assetId": "yanri-demon-emperor-default",
+      "digest": "dce2b944c89513dbbf631ffd3cd45405af947971fa1ec023af3bb1a80d02c53a"
+    },
+    {
+      "assetId": "zhan-qingqiu-default",
+      "digest": "5ff30ec9915fe44f19ae26ef0975c1424fabbcbbb056ef20d723a49d98c8b847"
+    },
+    {
+      "assetId": "zhongyuan-baixi-cheering-voice",
+      "digest": "a2e0a988191ed7c4c3f977075d5a97e14839cec570c7dab03b1d8e57fd60122f"
+    },
+    {
+      "assetId": "zhongyuan-crowd-default",
+      "digest": "eb7069b789e40ea4c2c4774329bf8da622cd83585226fbc57c582e9973ae8ffe"
+    },
+    {
+      "assetId": "zhongyuan-market-036-day",
+      "digest": "73d03e74bada888549b405e15fbe434c03b006f190440bb22842cc95912d6dc7"
+    },
+    {
+      "assetId": "zhongyuan-vendors-default",
+      "digest": "9ed60d1ab2f4577264ed4f60eb98a4139f30d12ea0d17ba509879c99e3e2b99c"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画；中原街市、朝歌太师府与茶楼、武治小巷、朝歌装货处和西域大殿分明。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音；太阴魔帝残魂仅声音、不入画；青槐和无骨老人并非同处。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "青槐面具兜帽；展清秋黑衣金边赤龙纹、蓝眼；掩日为高大骷髅，度厄白发。",
+    "sceneAndCamera": "武治小巷与朝歌装货处不混淆；朝歌茶楼与太师府及西域大殿分开。",
+    "soundAndEditing": "楼上琴声与百戏喝彩、姬嗤笑依原文保留；王剑的黑雾是视觉特效。",
+    "continuityReview": "无骨老人先两看消息甩册，青槐先领工钱再被明呼唤；王先交易后关秘境，黑雾展示后掩日留下。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "中原街市百戏喝彩声",
+        "appearance": "架空古风修仙三维动画，仅有楼上百戏的群体喝彩声，原文无可确定出镜身份，不指定外貌。",
+        "voice": "多人声群体喝彩，成年感，中高低音混合，短促自然、音量中等偏响、节奏错落，普通话环境；不可辨具体台词，声线可调整。"
+      },
+      {
+        "name": "陆学真_中年文士",
+        "appearance": "架空古风修仙三维动画，陆学真本人，中年男性，宽袍软巾，服色面貌细节可编辑。",
+        "voice": "中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。"
+      },
+      {
+        "name": "姬展眉_回城",
+        "appearance": "架空古风修仙三维动画，姬展眉本人，成年女性，古风服饰，衣服颜色形制可编辑；枪和坐骑由具体镜头另行配置。",
+        "voice": "青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。"
+      },
+      {
+        "name": "明正卿_白衣",
+        "appearance": "古风修仙三维动画，明正卿本人，白衣少年，面貌连续，衣饰细节可编辑。",
+        "voice": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      },
+      {
+        "name": "柳湘灵",
+        "appearance": "架空古风修仙三维动画，成年女性，莲红色齐腰襦裙掩到鞋面，神态端雅，面容与发型可编辑。",
+        "voice": "青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。"
+      },
+      {
+        "name": "展清秋",
+        "appearance": "架空古风修仙三维动画，男性，黑衣金边、赤龙纹、蓝眼睛，年龄和其他细节可编辑。",
+        "voice": "成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。"
+      },
+      {
+        "name": "无骨老人_黑袍",
+        "appearance": "架空古风修仙三维动画，年长男性，一身黑色古风衣袍，面部显苍老，其他外貌细节可编辑。",
+        "voice": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "青槐_面具易容",
+        "appearance": "古风修仙三维动画，成年女性青槐，以面具换成新面孔，披灰衣、兜帽压低；面具接缝及脸型未明，可编辑。",
+        "voice": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      },
+      {
+        "name": "太阴魔帝",
+        "appearance": "架空古风修仙三维动画，仅有画外残魂声音，原文未提供可见容貌与身体，不据此指定入画形象。",
+        "voice": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      },
+      {
+        "name": "掩日魔帝",
+        "appearance": "架空古风修仙三维动画，高大骷髅，完整骨架，眼窝燃幽蓝灵火，骨色衣饰可编辑；未明细节可编辑。",
+        "voice": "成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。"
+      },
+      {
+        "name": "右护法_白衣",
+        "appearance": "古风修仙三维动画，女性右护法，白色古装，面容与衣饰细节可编辑。",
+        "voice": "成年女性声音，中音清楚，稳重谨慎，中等音量，中速，普通话；音色与口音待试音。"
+      },
+      {
+        "name": "度厄王",
+        "appearance": "架空古风修仙三维动画，年轻君王，满头白发，古风君王服，性别与服色可编辑；未明细节可编辑。",
+        "voice": "青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "新的天机册",
+      "duration": 22,
+      "summary": "中原街市日间喧闹，北域已在身后。 方把册子递夏，夏指着柳湘灵名字。",
+      "assetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "zhongyuan-vendors-default",
+        "zhongyuan-crowd-default",
+        "tianji-book-036-news-default",
+        "candied-haw-default",
+        "zhongyuan-baixi-cheering-voice"
+      ],
+      "sourceSceneIds": [
+        "36-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "前辈约战",
+      "duration": 8,
+      "summary": "夏手持天机册，方放慢脚步。 夏翻页辨字，问两人为何约月圆之夜。",
+      "assetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-036-news-default"
+      ],
+      "sourceSceneIds": [
+        "36-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "新人换旧人",
+      "duration": 30,
+      "summary": "夏正看两位前辈约战的消息。 方牵夏手腕，邀她去喝茶。",
+      "assetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-036-news-default"
+      ],
+      "sourceSceneIds": [
+        "36-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "师徒谈传功",
+      "duration": 11,
+      "summary": "朝歌太师府，陆靠摇椅晒太阳，姬展眉在旁。 姬嗤笑，称先前遗憾没亲手打曹敬。",
+      "assetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-scholar-029",
+        "ji-zhanmei-025",
+        "chaoge-grand-tutor-rocking-chair-default",
+        "chaoge-taishi-news-sheet-default"
+      ],
+      "sourceSceneIds": [
+        "36-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "不与死人计较",
+      "duration": 22,
+      "summary": "陆靠在摇椅上，姬坦然站旁。 陆笑着拍手，姬没有为当初拒绝传功懊恼。",
+      "assetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-scholar-029",
+        "chaoge-grand-tutor-rocking-chair-default",
+        "ji-zhanmei-025"
+      ],
+      "sourceSceneIds": [
+        "36-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "第三杯茶",
+      "duration": 15,
+      "summary": "太清殿茶楼内第三杯茶放下，三人对坐。 明称师姐神秘，展疑惑问师姐。",
+      "assetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "liu-xiangling-default",
+        "zhan-qingqiu-default",
+        "taiching-tea-set-default"
+      ],
+      "sourceSceneIds": [
+        "36-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "长得漂亮",
+      "duration": 22,
+      "summary": "展看着明，刚追问师姐。 明说见面就知道，展垂眼说拭目以待。",
+      "assetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "liu-xiangling-default"
+      ],
+      "sourceSceneIds": [
+        "36-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "三杯茶再满",
+      "duration": 17,
+      "summary": "展垂眼，明瞧见他的失落。 茉莉花旋落，三杯茶再次斟满。",
+      "assetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "taiching-tea-set-default",
+        "liu-xiangling-default",
+        "chaoge-taiqing-jasmine-default"
+      ],
+      "sourceSceneIds": [
+        "36-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "无骨老人失望",
+      "duration": 12,
+      "summary": "无骨老人买天机册后躲进武治县小巷。 路人扶起老人，他弓腰道谢背行囊蹒跚离开。",
+      "assetIds": [
+        "wuzhi-alley-036-day",
+        "wugu-elder-black-robe",
+        "tianji-book-036-news-default",
+        "wugu-travel-bundle-default",
+        "wuzhi-helper-passer-default"
+      ],
+      "sourceSceneIds": [
+        "36-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "朝歌扛货",
+      "duration": 23,
+      "summary": "朝歌另一处街市，青槐挽袖扛货上马车。 雇主惊看她单手提货，青槐装完讨工钱。",
+      "assetIds": [
+        "chaoge-market-loading-day",
+        "qing-huai-mask-hood-030",
+        "chaoge-employer-default",
+        "chaoge-cargo-default",
+        "chaoge-cart-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "36-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "认出青姑娘",
+      "duration": 21,
+      "summary": "青槐装完货，雇主在旁。 青槐按寻常速度混进人流，明抓头猜她像青姑娘。",
+      "assetIds": [
+        "chaoge-market-loading-day",
+        "qing-huai-mask-hood-030",
+        "chaoge-employer-default",
+        "taiyin-demon-emperor-voice",
+        "ming-zhengqing-white-031",
+        "chaoge-city-crowd-default"
+      ],
+      "sourceSceneIds": [
+        "36-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "龙元换花",
+      "duration": 23,
+      "summary": "西域隐秘大殿，骷髅与白衣右护法并肩，白发君王坐雕龙宝座。 双方交换龙元与玉匣，掩日拿匣转身。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "wuzhi-right-guardian-white",
+        "du-e-king-default",
+        "du-e-carved-throne-default",
+        "du-e-giant-sword-default",
+        "du-e-dragon-essence-default",
+        "du-e-corpse-flower-case-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "度厄邀约",
+      "duration": 11,
+      "summary": "掩日拿玉匣转身向殿外走。 度厄关住秘境，右蓄势挡在掩日身旁。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "du-e-king-default",
+        "du-e-carved-throne-default",
+        "yanri-demon-emperor-default",
+        "wuzhi-right-guardian-white",
+        "du-e-corpse-flower-case-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "黑雾来历",
+      "duration": 13,
+      "summary": "秘境已被度厄关住，右护法蓄势护在掩日身旁。 黑雾灌殿，右吸入一点眼神空一瞬，掩日眼火轻颤。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-king-default",
+        "du-e-giant-sword-default",
+        "wuzhi-right-guardian-white"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "冥府代行者",
+      "duration": 22,
+      "summary": "黑雾充满大殿，掩日停下。 黑雾收回巨剑，掩日重新转向宝座。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-king-default",
+        "du-e-giant-sword-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "武比之机",
+      "duration": 20,
+      "summary": "黑雾收回巨剑，掩日已转向宝座。 掩日握玉匣留在殿内，巨剑仍残一缕黑雾。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-corpse-flower-case-default",
+        "du-e-king-default",
+        "du-e-giant-sword-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "新的天机册",
+      "opening": "中原街市日间喧闹，北域已在身后。",
+      "ending": "方把册子递夏，夏指着柳湘灵名字。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "街市移动中景",
+          "action": "酒肆飘香，楼上传来琴声与百戏喝彩；方买来新天机册牵夏走入人流。",
+          "dialogue": "无台词",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "zhongyuan-vendors-default",
+            "zhongyuan-crowd-default",
+            "tianji-book-036-news-default"
+          ],
+          "speakerAssetIds": [
+            "zhongyuan-baixi-cheering-voice"
+          ],
+          "soundNotes": [
+            "楼上琴声与不可辨群体喝彩"
+          ],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型买来一本新天机册",
+              "offset": 77,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "zhongyuan-vendors-default",
+              "usage": "visual",
+              "label": "摊贩",
+              "quote": "人物：方闲_白袍造型、夏叶、摊贩、百姓",
+              "offset": 37,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "zhongyuan-crowd-default",
+              "usage": "visual",
+              "label": "百姓",
+              "quote": "牵夏叶走进喧闹人流",
+              "offset": 93,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "新天机册",
+              "quote": "书页上依次印着左护法身死",
+              "offset": 120,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "zhongyuan-baixi-cheering-voice",
+              "usage": "speaker",
+              "label": "中原街市百戏喝彩声",
+              "quote": "楼上琴声混着百戏喝彩",
+              "offset": 66,
+              "sceneId": "36-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "册页与夏近景",
+          "action": "册页依次可见左护法身死、孔奇志传功曹敬、展清秋明正卿柳湘灵抵达朝歌的消息；夏咬糖葫芦踮脚凑近。",
+          "dialogue": "无台词",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-036-news-default",
+            "candied-haw-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型买来一本新天机册",
+              "offset": 77,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "新天机册",
+              "quote": "书页上依次印着左护法身死",
+              "offset": 120,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "candied-haw-default",
+              "usage": "visual",
+              "label": "糖葫芦",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "夏近景",
+          "action": "夏请看册。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，让我看看。」",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的，让我看看。",
+              "offset": 178,
+              "sceneId": "36-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "方递册中景",
+          "action": "方将书递给她。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「没什么好看的。」",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-036-news-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型买来一本新天机册",
+              "offset": 77,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "新天机册",
+              "quote": "书页上依次印着左护法身死",
+              "offset": 120,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（递书）：没什么好看的。",
+              "offset": 192,
+              "sceneId": "36-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5,
+          "camera": "夏指册页近景",
+          "action": "夏指名字，问是不是渭城遇见的女孩。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「柳湘灵，是上次在渭城遇到的那个女孩子嘛？」",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "xia-human-tied-hair",
+            "tianji-book-036-news-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "新天机册",
+              "quote": "书页上依次印着左护法身死",
+              "offset": 120,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（指名字）：柳湘灵，是上次在渭城遇到的那个女孩子嘛？",
+              "offset": 213,
+              "sceneId": "36-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4,
+          "camera": "方近景",
+          "action": "方不自在转颈，叫她不用怕。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「其实柳湘灵人还不错，你不用怕。」",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型买来一本新天机册",
+              "offset": 77,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（不自在地转颈）：其实柳湘灵人还不错，你不用怕。",
+              "offset": 243,
+              "sceneId": "36-01"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "zhongyuan-vendors-default",
+        "zhongyuan-crowd-default",
+        "tianji-book-036-news-default",
+        "candied-haw-default",
+        "zhongyuan-baixi-cheering-voice"
+      ],
+      "openingAssetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "zhongyuan-vendors-default",
+        "zhongyuan-crowd-default",
+        "tianji-book-036-news-default"
+      ],
+      "sourceSceneIds": [
+        "36-01"
+      ],
+      "summary": "中原街市日间喧闹，北域已在身后。 方把册子递夏，夏指着柳湘灵名字。",
+      "combat": false,
+      "scene": "36-01 @中原街市 日 外 | 镜头01–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 4
+      },
+      "prompt": "←承上：@中原街市日间喧闹，北域已在身后。\n场景：36-01 @中原街市 日 外 | 镜头01–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：街市移动中景\n画面与动作：酒肆飘香，楼上传来琴声与百戏喝彩；方买来新天机册牵夏走入人流。\n对白／音效：无台词\n音效：楼上琴声与不可辨群体喝彩\n\n镜头 02（4–7秒）\n景别／机位／运动：册页与夏近景\n画面与动作：册页依次可见左护法身死、孔奇志传功曹敬、展清秋@明正卿_白衣柳湘灵抵达朝歌的消息；夏咬@糖葫芦踮脚凑近。\n对白／音效：无台词\n\n镜头 03（7–10秒）\n景别／机位／运动：夏近景\n画面与动作：夏请看册。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，让我看看。」\n\n镜头 04（10–13秒）\n景别／机位／运动：方递册中景\n画面与动作：方将书递给她。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「没什么好看的。」\n\n镜头 05（13–18秒）\n景别／机位／运动：夏指册页近景\n画面与动作：夏指名字，问是不是渭城遇见的女孩。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「柳湘灵，是上次在渭城遇到的那个女孩子嘛？」\n\n镜头 06（18–22秒）\n景别／机位／运动：方近景\n画面与动作：方不自在转颈，叫她不用怕。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「其实柳湘灵人还不错，你不用怕。」\n\n→衔接：方把册子递夏，夏指着@柳湘灵名字。"
+    },
+    {
+      "id": "part2",
+      "title": "前辈约战",
+      "opening": "夏手持天机册，方放慢脚步。",
+      "ending": "夏翻页辨字，问两人为何约月圆之夜。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "册页与夏手部特写",
+          "action": "夏往后翻，认真辨认认识的字；方放慢脚步让她看完。",
+          "dialogue": "无台词",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-036-news-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型买来一本新天机册",
+              "offset": 77,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "新天机册",
+              "quote": "书页上依次印着左护法身死",
+              "offset": 120,
+              "sceneId": "36-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "夏近景",
+          "action": "夏问约战缘由。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，为什么这两个人要在月圆之夜约战呀？」",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "xia-human-tied-hair",
+            "tianji-book-036-news-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "新天机册",
+              "quote": "书页上依次印着左护法身死",
+              "offset": 120,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的，为什么这两个人要在月圆之夜约战呀？",
+              "offset": 315,
+              "sceneId": "36-01"
+            }
+          ]
+        }
+      ],
+      "duration": 8,
+      "assetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-036-news-default"
+      ],
+      "openingAssetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-036-news-default"
+      ],
+      "sourceSceneIds": [
+        "36-01"
+      ],
+      "summary": "夏手持天机册，方放慢脚步。 夏翻页辨字，问两人为何约月圆之夜。",
+      "combat": false,
+      "scene": "36-01 @中原街市 日 外 | 镜头01–02",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：夏手持天机册，方放慢脚步。\n场景：36-01 @中原街市 日 外 | 镜头01–02\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：8秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：册页与夏手部特写\n画面与动作：夏往后翻，认真辨认认识的字；方放慢脚步让她看完。\n对白／音效：无台词\n\n镜头 02（3–8秒）\n景别／机位／运动：夏近景\n画面与动作：夏问约战缘由。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的，为什么这两个人要在月圆之夜约战呀？」\n\n→衔接：夏翻页辨字，问两人为何约月圆之夜。"
+    },
+    {
+      "id": "part3",
+      "title": "新人换旧人",
+      "opening": "夏正看两位前辈约战的消息。",
+      "ending": "方牵夏手腕，邀她去喝茶。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 12,
+          "camera": "方与夏中近景",
+          "action": "方解释造势与正式开打前互相恭维。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「造势呗。为了显得自己没过气，哪怕彼此没什么深仇大恨，也得约好了打一场，正式开打之前互相恭维一番，大侠高，壮士硬。」",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-036-news-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型买来一本新天机册",
+              "offset": 77,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "新天机册",
+              "quote": "书页上依次印着左护法身死",
+              "offset": 120,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：造势呗。为了显得自己没过气，哪怕彼此没什么深仇大恨，也得约好了打一场，正式开打之前互相恭维一番，大侠高，壮士硬。",
+              "offset": 341,
+              "sceneId": "36-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "夏近景",
+          "action": "夏疑惑篇幅很少。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「可即使这样，他们占得篇幅还是好少啊。」",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "xia-human-tied-hair",
+            "tianji-book-036-news-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "新天机册",
+              "quote": "书页上依次印着左护法身死",
+              "offset": 120,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：可即使这样，他们占得篇幅还是好少啊。",
+              "offset": 407,
+              "sceneId": "36-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 10,
+          "camera": "方近景",
+          "action": "方说一代新人换旧人、众人追捧年轻面孔。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「一代新人换旧人，早就是没人关注的老扑街了，世人追捧的都是诸如展清秋，江淮，这种年轻，俊朗，漂亮的新人。」",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型买来一本新天机册",
+              "offset": 77,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：一代新人换旧人，早就是没人关注的老扑街了，世人追捧的都是诸如展清秋，江淮，这种年轻，俊朗，漂亮的新人。",
+              "offset": 430,
+              "sceneId": "36-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "册页与双人中景",
+          "action": "夏看看新人名字与边角的约战，似懂非懂点头；方牵她手腕邀喝茶。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「走，咱们喝茶去。」",
+          "sceneId": "36-01",
+          "visualAssetIds": [
+            "zhongyuan-market-036-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tianji-book-036-news-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "zhongyuan-market-036-day",
+              "usage": "visual",
+              "label": "中原街市",
+              "quote": "场景：中原街市，日，外",
+              "offset": 24,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型买来一本新天机册",
+              "offset": 77,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬着糖葫芦",
+              "offset": 162,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "新天机册",
+              "quote": "书页上依次印着左护法身死",
+              "offset": 120,
+              "sceneId": "36-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（牵她手腕）：走，咱们喝茶去。",
+              "offset": 528,
+              "sceneId": "36-01"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "assetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-036-news-default"
+      ],
+      "openingAssetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-036-news-default"
+      ],
+      "sourceSceneIds": [
+        "36-01"
+      ],
+      "summary": "夏正看两位前辈约战的消息。 方牵夏手腕，邀她去喝茶。",
+      "combat": false,
+      "scene": "36-01 @中原街市 日 外 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 9
+      },
+      "prompt": "←承上：夏正看两位前辈约战的消息。\n场景：36-01 @中原街市 日 外 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：30秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–12秒）\n景别／机位／运动：方与夏中近景\n画面与动作：方解释造势与正式开打前互相恭维。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「造势呗。为了显得自己没过气，哪怕彼此没什么深仇大恨，也得约好了打一场，正式开打之前互相恭维一番，大侠高，壮士硬。」\n\n镜头 02（12–16秒）\n景别／机位／运动：夏近景\n画面与动作：夏疑惑篇幅很少。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「可即使这样，他们占得篇幅还是好少啊。」\n\n镜头 03（16–26秒）\n景别／机位／运动：方近景\n画面与动作：方说一代新人换旧人、众人追捧年轻面孔。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「一代新人换旧人，早就是没人关注的老扑街了，世人追捧的都是诸如展清秋，江淮，这种年轻，俊朗，漂亮的新人。」\n\n镜头 04（26–30秒）\n景别／机位／运动：册页与双人中景\n画面与动作：夏看看新人名字与边角的约战，似懂非懂点头；方牵她手腕邀喝茶。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「走，咱们喝茶去。」\n\n→衔接：方牵夏手腕，邀她去喝茶。"
+    },
+    {
+      "id": "part4",
+      "title": "师徒谈传功",
+      "opening": "朝歌太师府，陆靠摇椅晒太阳，姬展眉在旁。",
+      "ending": "姬嗤笑，称先前遗憾没亲手打曹敬。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 6,
+          "camera": "陆与消息页中景",
+          "action": "陆翻过传功消息，笑着逗姬。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「曹敬接受传功，显然是冲着你来的，你就没什么想说的？」",
+          "sceneId": "36-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "lu-xuezhen-scholar-029",
+            "ji-zhanmei-025",
+            "chaoge-grand-tutor-rocking-chair-default",
+            "chaoge-taishi-news-sheet-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "朝歌太师府",
+              "quote": "场景：朝歌太师府，日，内",
+              "offset": 560,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真靠着摇椅晒太阳",
+              "offset": 589,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉在旁",
+              "offset": 609,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "chaoge-grand-tutor-rocking-chair-default",
+              "usage": "visual",
+              "label": "摇椅",
+              "quote": "陆学真靠着摇椅晒太阳",
+              "offset": 589,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "chaoge-taishi-news-sheet-default",
+              "usage": "visual",
+              "label": "太师府传功消息页",
+              "quote": "他翻过传功的消息",
+              "offset": 615,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：曹敬接受传功，显然是冲着你来的，你就没什么想说的？",
+              "offset": 631,
+              "sceneId": "36-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "姬近景",
+          "action": "姬嗤笑说正好可以打他。",
+          "dialogue": "姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜嗤笑｜中等音量｜对白（1/1）｜普通话】：「正好，我先前还觉得遗憾，不能亲手打他一顿。」",
+          "sceneId": "36-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "ji-zhanmei-025"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [
+            "姬展眉嗤笑"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "朝歌太师府",
+              "quote": "场景：朝歌太师府，日，内",
+              "offset": 560,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉在旁",
+              "offset": 609,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉_回城",
+              "quote": "姬展眉（嗤笑）：正好，我先前还觉得遗憾，不能亲手打他一顿。",
+              "offset": 662,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉",
+              "quote": "姬展眉（嗤笑）：正好",
+              "offset": 662,
+              "sceneId": "36-02"
+            }
+          ]
+        }
+      ],
+      "duration": 11,
+      "assetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-scholar-029",
+        "ji-zhanmei-025",
+        "chaoge-grand-tutor-rocking-chair-default",
+        "chaoge-taishi-news-sheet-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-scholar-029",
+        "ji-zhanmei-025",
+        "chaoge-grand-tutor-rocking-chair-default",
+        "chaoge-taishi-news-sheet-default"
+      ],
+      "sourceSceneIds": [
+        "36-02"
+      ],
+      "summary": "朝歌太师府，陆靠摇椅晒太阳，姬展眉在旁。 姬嗤笑，称先前遗憾没亲手打曹敬。",
+      "combat": false,
+      "scene": "36-02 @朝歌太师府厅堂 日 内 | 镜头01–02",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 11
+      },
+      "prompt": "←承上：朝歌@朝歌太师府厅堂，陆靠摇椅晒太阳，@姬展眉_回城在旁。\n场景：36-02 @朝歌太师府厅堂 日 内 | 镜头01–02\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：11秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–6秒）\n景别／机位／运动：陆与消息页中景\n画面与动作：陆翻过传功消息，笑着逗姬。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「曹敬接受传功，显然是冲着你来的，你就没什么想说的？」\n\n镜头 02（6–11秒）\n景别／机位／运动：姬近景\n画面与动作：姬嗤笑说正好可以打他。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜嗤笑｜中等音量｜对白（1/1）｜普通话】：「正好，我先前还觉得遗憾，不能亲手打他一顿。」\n音效：@姬展眉_回城嗤笑\n\n→衔接：姬嗤笑，称先前遗憾没亲手打曹敬。"
+    },
+    {
+      "id": "part5",
+      "title": "不与死人计较",
+      "opening": "陆靠在摇椅上，姬坦然站旁。",
+      "ending": "陆笑着拍手，姬没有为当初拒绝传功懊恼。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "陆近景",
+          "action": "陆问她是否生气。",
+          "dialogue": "陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不生气？」",
+          "sceneId": "36-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "lu-xuezhen-scholar-029",
+            "chaoge-grand-tutor-rocking-chair-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "朝歌太师府",
+              "quote": "场景：朝歌太师府，日，内",
+              "offset": 560,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真靠着摇椅晒太阳",
+              "offset": 589,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "chaoge-grand-tutor-rocking-chair-default",
+              "usage": "visual",
+              "label": "摇椅",
+              "quote": "陆学真靠着摇椅晒太阳",
+              "offset": 589,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真_中年文士",
+              "quote": "陆学真：你不生气？",
+              "offset": 693,
+              "sceneId": "36-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 17,
+          "camera": "姬中近景",
+          "action": "姬说孔为宗门虽功利亦无可厚非，还谢他给报复机会。",
+          "dialogue": "姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「有什么好气的，孔奇志么？他是掌门，虽然功利了些，但为了宗门发展也无可厚非，况且他快死了，和死人计较什么。我还得谢谢他呢，给了我一个报复的机会。」",
+          "sceneId": "36-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "ji-zhanmei-025"
+          ],
+          "speakerAssetIds": [
+            "ji-zhanmei-025"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "朝歌太师府",
+              "quote": "场景：朝歌太师府，日，内",
+              "offset": 560,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉在旁",
+              "offset": 609,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "speaker",
+              "label": "姬展眉_回城",
+              "quote": "姬展眉：有什么好气的，孔奇志么？他是掌门，虽然功利了些，但为了宗门发展也无可厚非，况且他快死了，和死人计较什么。我还得谢谢他呢，给了我一个报复的机会。",
+              "offset": 704,
+              "sceneId": "36-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "陆姬双人中景",
+          "action": "陆笑着拍手，姬坦然站着，没有懊恼。",
+          "dialogue": "无台词",
+          "sceneId": "36-02",
+          "visualAssetIds": [
+            "chaoge-taishi-hall-day",
+            "lu-xuezhen-scholar-029",
+            "ji-zhanmei-025",
+            "chaoge-grand-tutor-rocking-chair-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "拍手"
+          ],
+          "evidence": [
+            {
+              "assetId": "chaoge-taishi-hall-day",
+              "usage": "visual",
+              "label": "朝歌太师府",
+              "quote": "场景：朝歌太师府，日，内",
+              "offset": 560,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真",
+              "quote": "陆学真靠着摇椅晒太阳",
+              "offset": 589,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "ji-zhanmei-025",
+              "usage": "visual",
+              "label": "姬展眉",
+              "quote": "姬展眉在旁",
+              "offset": 609,
+              "sceneId": "36-02"
+            },
+            {
+              "assetId": "chaoge-grand-tutor-rocking-chair-default",
+              "usage": "visual",
+              "label": "摇椅",
+              "quote": "陆学真靠着摇椅晒太阳",
+              "offset": 589,
+              "sceneId": "36-02"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-scholar-029",
+        "chaoge-grand-tutor-rocking-chair-default",
+        "ji-zhanmei-025"
+      ],
+      "openingAssetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-scholar-029",
+        "chaoge-grand-tutor-rocking-chair-default"
+      ],
+      "sourceSceneIds": [
+        "36-02"
+      ],
+      "summary": "陆靠在摇椅上，姬坦然站旁。 陆笑着拍手，姬没有为当初拒绝传功懊恼。",
+      "combat": false,
+      "scene": "36-02 @朝歌太师府厅堂 日 内 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：陆靠在摇椅上，姬坦然站旁。\n场景：36-02 @朝歌太师府厅堂 日 内 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：陆近景\n画面与动作：陆问她是否生气。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不生气？」\n\n镜头 02（2–19秒）\n景别／机位／运动：姬中近景\n画面与动作：姬说孔为宗门虽功利亦无可厚非，还谢他给报复机会。\n对白／音效：@姬展眉_回城【青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「有什么好气的，孔奇志么？他是掌门，虽然功利了些，但为了宗门发展也无可厚非，况且他快死了，和死人计较什么。我还得谢谢他呢，给了我一个报复的机会。」\n\n镜头 03（19–22秒）\n景别／机位／运动：陆姬双人中景\n画面与动作：陆笑着拍手，姬坦然站着，没有懊恼。\n对白／音效：无台词\n音效：拍手\n\n→衔接：陆笑着拍手，姬没有为当初拒绝传功懊恼。"
+    },
+    {
+      "id": "part6",
+      "title": "第三杯茶",
+      "opening": "太清殿茶楼内第三杯茶放下，三人对坐。",
+      "ending": "明称师姐神秘，展疑惑问师姐。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "茶桌三人中景到展近景",
+          "action": "第三杯茶落下；明看安静的柳，又看展烫壶温杯，坐得越发板正。展黑衣金边赤龙纹，抬眼，蓝眼温和，明不自在移开目光。",
+          "dialogue": "无台词",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "ming-zhengqing-white-031",
+            "liu-xiangling-default",
+            "zhan-qingqiu-default",
+            "taiching-tea-set-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿看看安静的柳湘灵",
+              "offset": 866,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵（仍看窗外）",
+              "offset": 1101,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋黑衣金边，赤龙纹随手臂舒展",
+              "offset": 897,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "taiching-tea-set-default",
+              "usage": "visual",
+              "label": "茶具",
+              "quote": "正烫壶温杯的展清秋",
+              "offset": 880,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "展近景",
+          "action": "展问师兄怎么没来。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你师兄呢？怎么没来。」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "zhan-qingqiu-default"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋黑衣金边，赤龙纹随手臂舒展",
+              "offset": 897,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋：你师兄呢？怎么没来。",
+              "offset": 973,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7,
+          "camera": "明近景",
+          "action": "明挠头称师姐神秘，提到师傅都管不住他。",
+          "dialogue": "明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「谁知道呢？我师姐一直神神秘秘的，随性得很，老……师傅都管不住他。」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿看看安静的柳湘灵",
+              "offset": 866,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿_白衣",
+              "quote": "明正卿（挠头）：谁知道呢？我师姐一直神神秘秘的，随性得很，老……师傅都管不住他。",
+              "offset": 989,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "展近景",
+          "action": "展追问。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「师姐？」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "zhan-qingqiu-default"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋黑衣金边，赤龙纹随手臂舒展",
+              "offset": 897,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋：师姐？",
+              "offset": 1031,
+              "sceneId": "36-03"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "assetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "liu-xiangling-default",
+        "zhan-qingqiu-default",
+        "taiching-tea-set-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "liu-xiangling-default",
+        "zhan-qingqiu-default",
+        "taiching-tea-set-default"
+      ],
+      "sourceSceneIds": [
+        "36-03"
+      ],
+      "summary": "太清殿茶楼内第三杯茶放下，三人对坐。 明称师姐神秘，展疑惑问师姐。",
+      "combat": false,
+      "scene": "36-03 @朝歌太清殿茶楼 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 16
+      },
+      "prompt": "←承上：太清殿茶楼内第三杯茶放下，三人对坐。\n场景：36-03 @朝歌太清殿茶楼 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：15秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：茶桌三人中景到展近景\n画面与动作：第三杯茶落下；明看安静的柳，又看展烫壶温杯，坐得越发板正。展黑衣金边赤龙纹，抬眼，蓝眼温和，明不自在移开目光。\n对白／音效：无台词\n\n镜头 02（4–7秒）\n景别／机位／运动：展近景\n画面与动作：展问师兄怎么没来。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你师兄呢？怎么没来。」\n\n镜头 03（7–14秒）\n景别／机位／运动：明近景\n画面与动作：明挠头称师姐神秘，提到师傅都管不住他。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「谁知道呢？我师姐一直神神秘秘的，随性得很，老……师傅都管不住他。」\n\n镜头 04（14–15秒）\n景别／机位／运动：展近景\n画面与动作：展追问。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「师姐？」\n\n→衔接：明称师姐神秘，展疑惑问师姐。"
+    },
+    {
+      "id": "part7",
+      "title": "长得漂亮",
+      "opening": "展看着明，刚追问师姐。",
+      "ending": "明说见面就知道，展垂眼说拭目以待。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 7,
+          "camera": "明近景",
+          "action": "明说开玩笑，将来带他认识。",
+          "dialogue": "明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「开个玩笑。你没见过他吧，有机会带你认识认识，长得可漂亮了。」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿看看安静的柳湘灵",
+              "offset": 866,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿_白衣",
+              "quote": "明正卿：开个玩笑。你没见过他吧，有机会带你认识认识，长得可漂亮了。",
+              "offset": 1040,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "展近景",
+          "action": "展错愕，问为何说漂亮。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜错愕｜中等音量｜对白（1/1）｜普通话】：「漂亮？我以为你会用俊秀之类的词。」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "zhan-qingqiu-default"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋黑衣金边，赤龙纹随手臂舒展",
+              "offset": 897,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋（错愕）：漂亮？我以为你会用俊秀之类的词。",
+              "offset": 1075,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "柳窗边近景",
+          "action": "柳仍看窗外，称他确实漂亮。",
+          "dialogue": "柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「他确实很漂亮。」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "liu-xiangling-default"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵（仍看窗外）",
+              "offset": 1101,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵（仍看窗外）：他确实很漂亮。",
+              "offset": 1101,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "明近景",
+          "action": "明说见面就知道。",
+          "dialogue": "明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「说不清楚，等你见了面就知道了。」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿看看安静的柳湘灵",
+              "offset": 866,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿_白衣",
+              "quote": "明正卿：说不清楚，等你见了面就知道了。",
+              "offset": 1120,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "展近景",
+          "action": "展垂眼。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那我拭目以待。」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "zhan-qingqiu-default"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋黑衣金边，赤龙纹随手臂舒展",
+              "offset": 897,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋（垂眼）：那我拭目以待。",
+              "offset": 1141,
+              "sceneId": "36-03"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "liu-xiangling-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031"
+      ],
+      "sourceSceneIds": [
+        "36-03"
+      ],
+      "summary": "展看着明，刚追问师姐。 明说见面就知道，展垂眼说拭目以待。",
+      "combat": false,
+      "scene": "36-03 @朝歌太清殿茶楼 日 内 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "prompt": "←承上：展看着明，刚追问师姐。\n场景：36-03 @朝歌太清殿茶楼 日 内 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–7秒）\n景别／机位／运动：明近景\n画面与动作：明说开玩笑，将来带他认识。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「开个玩笑。你没见过他吧，有机会带你认识认识，长得可漂亮了。」\n\n镜头 02（7–12秒）\n景别／机位／运动：展近景\n画面与动作：展错愕，问为何说漂亮。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜错愕｜中等音量｜对白（1/1）｜普通话】：「漂亮？我以为你会用俊秀之类的词。」\n\n镜头 03（12–15秒）\n景别／机位／运动：柳窗边近景\n画面与动作：柳仍看窗外，称他确实漂亮。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「他确实很漂亮。」\n\n镜头 04（15–19秒）\n景别／机位／运动：明近景\n画面与动作：明说见面就知道。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「说不清楚，等你见了面就知道了。」\n\n镜头 05（19–22秒）\n景别／机位／运动：展近景\n画面与动作：展垂眼。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「那我拭目以待。」\n\n→衔接：明说见面就知道，展垂眼说拭目以待。"
+    },
+    {
+      "id": "part8",
+      "title": "三杯茶再满",
+      "opening": "展垂眼，明瞧见他的失落。",
+      "ending": "茉莉花旋落，三杯茶再次斟满。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 9,
+          "camera": "明俯身近景",
+          "action": "明凑近压低声音，说师姐从小打他，等打过自己再告诉展。",
+          "dialogue": "明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜压低声音｜中等音量｜对白（1/1）｜普通话】：「我师姐凶得很，我被他从小打到大，比师傅揍我的次数都多。你要是等打过我，我就告诉你。」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿看看安静的柳湘灵",
+              "offset": 866,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿_白衣",
+              "quote": "明正卿：我师姐凶得很，我被他从小打到大，比师傅揍我的次数都多。你要是等打过我，我就告诉你。",
+              "offset": 1183,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "展近景",
+          "action": "展意外抬眼，释然一笑，为明重新斟茶。",
+          "dialogue": "展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好。江淮还没出关么？」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "zhan-qingqiu-default",
+            "taiching-tea-set-default"
+          ],
+          "speakerAssetIds": [
+            "zhan-qingqiu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "visual",
+              "label": "展清秋",
+              "quote": "展清秋黑衣金边，赤龙纹随手臂舒展",
+              "offset": 897,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "taiching-tea-set-default",
+              "usage": "visual",
+              "label": "茶具",
+              "quote": "正烫壶温杯的展清秋",
+              "offset": 880,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "zhan-qingqiu-default",
+              "usage": "speaker",
+              "label": "展清秋",
+              "quote": "展清秋：好。江淮还没出关么？",
+              "offset": 1256,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "柳窗边近景",
+          "action": "柳单手托腮仍望窗外。",
+          "dialogue": "柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「没。」",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "liu-xiangling-default"
+          ],
+          "speakerAssetIds": [
+            "liu-xiangling-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "visual",
+              "label": "柳湘灵",
+              "quote": "柳湘灵（仍看窗外）",
+              "offset": 1101,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "liu-xiangling-default",
+              "usage": "speaker",
+              "label": "柳湘灵",
+              "quote": "柳湘灵：没。",
+              "offset": 1272,
+              "sceneId": "36-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "窗边花与茶杯特写",
+          "action": "茉莉花打旋落下，三杯茶再次斟满。",
+          "dialogue": "无台词",
+          "sceneId": "36-03",
+          "visualAssetIds": [
+            "chaoge-taiqing-teahouse-day",
+            "chaoge-taiqing-jasmine-default",
+            "taiching-tea-set-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-taiqing-teahouse-day",
+              "usage": "visual",
+              "label": "太清殿茶楼",
+              "quote": "场景：朝歌太清殿茶楼，日，内",
+              "offset": 824,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "chaoge-taiqing-jasmine-default",
+              "usage": "visual",
+              "label": "太清茶楼茉莉花",
+              "quote": "茉莉花打着旋儿落下",
+              "offset": 1295,
+              "sceneId": "36-03"
+            },
+            {
+              "assetId": "taiching-tea-set-default",
+              "usage": "visual",
+              "label": "茶具",
+              "quote": "正烫壶温杯的展清秋",
+              "offset": 880,
+              "sceneId": "36-03"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "assetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "taiching-tea-set-default",
+        "liu-xiangling-default",
+        "chaoge-taiqing-jasmine-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031"
+      ],
+      "sourceSceneIds": [
+        "36-03"
+      ],
+      "summary": "展垂眼，明瞧见他的失落。 茉莉花旋落，三杯茶再次斟满。",
+      "combat": false,
+      "scene": "36-03 @朝歌太清殿茶楼 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：展垂眼，明瞧见他的失落。\n场景：36-03 @朝歌太清殿茶楼 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：17秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–9秒）\n景别／机位／运动：明俯身近景\n画面与动作：明凑近压低声音，说师姐从小打他，等打过自己再告诉展。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜压低声音｜中等音量｜对白（1/1）｜普通话】：「我师姐凶得很，我被他从小打到大，比师傅揍我的次数都多。你要是等打过我，我就告诉你。」\n\n镜头 02（9–12秒）\n景别／机位／运动：展近景\n画面与动作：展意外抬眼，释然一笑，为明重新斟茶。\n对白／音效：@展清秋【成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好。江淮还没出关么？」\n\n镜头 03（12–14秒）\n景别／机位／运动：柳窗边近景\n画面与动作：柳单手托腮仍望窗外。\n对白／音效：@柳湘灵【青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「没。」\n\n镜头 04（14–17秒）\n景别／机位／运动：窗边花与茶杯特写\n画面与动作：茉莉花打旋落下，三杯茶再次斟满。\n对白／音效：无台词\n\n→衔接：茉莉花旋落，三杯茶再次斟满。"
+    },
+    {
+      "id": "part9",
+      "title": "无骨老人失望",
+      "opening": "无骨老人买天机册后躲进武治县小巷。",
+      "ending": "路人扶起老人，他弓腰道谢背行囊蹒跚离开。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "小巷中景到册页特写",
+          "action": "老人看清左护法身死标题立即合册，深吸气再打开，字依旧；他将册甩出十丈外瘫坐。",
+          "dialogue": "无台词",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "wuzhi-alley-036-day",
+            "wugu-elder-black-robe",
+            "tianji-book-036-news-default",
+            "wugu-travel-bundle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-alley-036-day",
+              "usage": "visual",
+              "label": "武治县小巷",
+              "quote": "场景：武治县小巷、朝歌街市，日，外",
+              "offset": 1324,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人买来天机册，躲进小巷",
+              "offset": 1387,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "tianji-book-036-news-default",
+              "usage": "visual",
+              "label": "天机册",
+              "quote": "无骨老人买来天机册",
+              "offset": 1387,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "wugu-travel-bundle-default",
+              "usage": "visual",
+              "label": "无骨行囊",
+              "quote": "投奔掩日的行囊背得越发沉重",
+              "offset": 1494,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "老人近景",
+          "action": "老人自语视力花了。",
+          "dialogue": "无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「真是的，年纪大了，看东西都花了。」",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "wuzhi-alley-036-day",
+            "wugu-elder-black-robe"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-black-robe"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-alley-036-day",
+              "usage": "visual",
+              "label": "武治县小巷",
+              "quote": "场景：武治县小巷、朝歌街市，日，外",
+              "offset": 1324,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人买来天机册，躲进小巷",
+              "offset": 1387,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "speaker",
+              "label": "无骨老人_黑袍",
+              "quote": "无骨老人：真是的，年纪大了，看东西都花了。",
+              "offset": 1451,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "老人和路人中景",
+          "action": "路人扶起他；老人弓腰道谢，背着投奔掩日的行囊蹒跚离开。",
+          "dialogue": "无台词",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "wuzhi-alley-036-day",
+            "wugu-elder-black-robe",
+            "wuzhi-helper-passer-default",
+            "wugu-travel-bundle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "wuzhi-alley-036-day",
+              "usage": "visual",
+              "label": "武治县小巷",
+              "quote": "场景：武治县小巷、朝歌街市，日，外",
+              "offset": 1324,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "wugu-elder-black-robe",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人买来天机册，躲进小巷",
+              "offset": 1387,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "wuzhi-helper-passer-default",
+              "usage": "visual",
+              "label": "路人",
+              "quote": "路人上前扶起他",
+              "offset": 1475,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "wugu-travel-bundle-default",
+              "usage": "visual",
+              "label": "无骨行囊",
+              "quote": "投奔掩日的行囊背得越发沉重",
+              "offset": 1494,
+              "sceneId": "36-04"
+            }
+          ]
+        }
+      ],
+      "duration": 12,
+      "assetIds": [
+        "wuzhi-alley-036-day",
+        "wugu-elder-black-robe",
+        "tianji-book-036-news-default",
+        "wugu-travel-bundle-default",
+        "wuzhi-helper-passer-default"
+      ],
+      "openingAssetIds": [
+        "wuzhi-alley-036-day",
+        "wugu-elder-black-robe",
+        "tianji-book-036-news-default",
+        "wugu-travel-bundle-default"
+      ],
+      "sourceSceneIds": [
+        "36-04"
+      ],
+      "summary": "无骨老人买天机册后躲进武治县小巷。 路人扶起老人，他弓腰道谢背行囊蹒跚离开。",
+      "combat": false,
+      "scene": "36-04 @武治县小巷 日 外 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：@无骨老人_黑袍买天机册后躲进@武治县小巷。\n场景：36-04 @武治县小巷 日 外 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：12秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：小巷中景到册页特写\n画面与动作：老人看清左护法身死标题立即合册，深吸气再打开，字依旧；他将册甩出十丈外瘫坐。\n对白／音效：无台词\n\n镜头 02（5–8秒）\n景别／机位／运动：老人近景\n画面与动作：老人自语视力花了。\n对白／音效：@无骨老人_黑袍【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「真是的，年纪大了，看东西都花了。」\n\n镜头 03（8–12秒）\n景别／机位／运动：老人和路人中景\n画面与动作：路人扶起他；老人弓腰道谢，背着投奔掩日的行囊蹒跚离开。\n对白／音效：无台词\n\n→衔接：路人扶起老人，他弓腰道谢背行囊蹒跚离开。"
+    },
+    {
+      "id": "part10",
+      "title": "朝歌扛货",
+      "opening": "朝歌另一处街市，青槐挽袖扛货上马车。",
+      "ending": "雇主惊看她单手提货，青槐装完讨工钱。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "装货处中景",
+          "action": "青槐一件件扛大货装马车，雇主看她单手提重物嘴半晌合不拢。",
+          "dialogue": "无台词",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "qing-huai-mask-hood-030",
+            "chaoge-employer-default",
+            "chaoge-cargo-default",
+            "chaoge-cart-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "visual",
+              "label": "青槐易容",
+              "quote": "青槐_面具易容挽起袖子",
+              "offset": 1517,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "chaoge-employer-default",
+              "usage": "visual",
+              "label": "雇主",
+              "quote": "雇主看着她单手提起重物",
+              "offset": 1542,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "chaoge-cargo-default",
+              "usage": "visual",
+              "label": "大货",
+              "quote": "一件件扛起大货",
+              "offset": 1529,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "chaoge-cart-default",
+              "usage": "visual",
+              "label": "马车",
+              "quote": "装上马车",
+              "offset": 1537,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7,
+          "camera": "青槐搬货近景",
+          "action": "残魂声音幸灾乐祸，抱怨掩日没死。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「好死！可惜那个掩日魔帝怎么没一块死掉，早看他不顺眼了。」",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "qing-huai-mask-hood-030"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "visual",
+              "label": "青槐易容",
+              "quote": "青槐_面具易容挽起袖子",
+              "offset": 1517,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（声音）：好死！可惜那个掩日魔帝怎么没一块死掉，早看他不顺眼了。",
+              "offset": 1563,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "青槐近景",
+          "action": "青槐反问没见过哪来怨气。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你又没见过他，哪来这么大怨气？」",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "qing-huai-mask-hood-030"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-hood-030"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "visual",
+              "label": "青槐易容",
+              "quote": "青槐_面具易容挽起袖子",
+              "offset": 1517,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容：你又没见过他，哪来这么大怨气？",
+              "offset": 1606,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6,
+          "camera": "青槐近景",
+          "action": "残魂说一山不容二虎。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「一山不容二虎懂不懂啊？居然有人敢说他是第二个我，他配么？」",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "qing-huai-mask-hood-030"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "visual",
+              "label": "青槐易容",
+              "quote": "青槐_面具易容挽起袖子",
+              "offset": 1517,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（声音）：一山不容二虎懂不懂啊？居然有人敢说他是第二个我，他配么？",
+              "offset": 1631,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "青槐与雇主中景",
+          "action": "青槐敷衍声后称装完请付钱。",
+          "dialogue": "青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜敷衍｜中等音量｜对白（1/1）｜普通话】：「行行行。装完了，付钱吧。」",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "qing-huai-mask-hood-030",
+            "chaoge-employer-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-mask-hood-030"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "visual",
+              "label": "青槐易容",
+              "quote": "青槐_面具易容挽起袖子",
+              "offset": 1517,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "chaoge-employer-default",
+              "usage": "visual",
+              "label": "雇主",
+              "quote": "雇主看着她单手提起重物",
+              "offset": 1542,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "speaker",
+              "label": "青槐_面具易容",
+              "quote": "青槐_面具易容（敷衍）：行行行。装完了，付钱吧。",
+              "offset": 1675,
+              "sceneId": "36-04"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "assetIds": [
+        "chaoge-market-loading-day",
+        "qing-huai-mask-hood-030",
+        "chaoge-employer-default",
+        "chaoge-cargo-default",
+        "chaoge-cart-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "chaoge-market-loading-day",
+        "qing-huai-mask-hood-030",
+        "chaoge-employer-default",
+        "chaoge-cargo-default",
+        "chaoge-cart-default"
+      ],
+      "sourceSceneIds": [
+        "36-04"
+      ],
+      "summary": "朝歌另一处街市，青槐挽袖扛货上马车。 雇主惊看她单手提货，青槐装完讨工钱。",
+      "combat": false,
+      "scene": "36-04 @朝歌街市装货处 日 外 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "prompt": "←承上：朝歌另一处街市，@青槐_面具易容挽袖扛货上马车。\n场景：36-04 @朝歌街市装货处 日 外 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：23秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：装货处中景\n画面与动作：@青槐_面具易容一件件扛大货装马车，雇主看她单手提重物嘴半晌合不拢。\n对白／音效：无台词\n\n镜头 02（4–11秒）\n景别／机位／运动：青槐搬货近景\n画面与动作：残魂声音幸灾乐祸，抱怨掩日没死。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「好死！可惜那个掩日魔帝怎么没一块死掉，早看他不顺眼了。」\n\n镜头 03（11–14秒）\n景别／机位／运动：青槐近景\n画面与动作：@青槐_面具易容反问没见过哪来怨气。\n对白／音效：@青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你又没见过他，哪来这么大怨气？」\n\n镜头 04（14–20秒）\n景别／机位／运动：青槐近景\n画面与动作：残魂说一山不容二虎。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「一山不容二虎懂不懂啊？居然有人敢说他是第二个我，他配么？」\n\n镜头 05（20–23秒）\n景别／机位／运动：青槐与雇主中景\n画面与动作：@青槐_面具易容敷衍声后称装完请付钱。\n对白／音效：@青槐_面具易容【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜敷衍｜中等音量｜对白（1/1）｜普通话】：「行行行。装完了，付钱吧。」\n\n→衔接：雇主惊看她单手提货，@青槐_面具易容装完讨工钱。"
+    },
+    {
+      "id": "part11",
+      "title": "认出青姑娘",
+      "opening": "青槐装完货，雇主在旁。",
+      "ending": "青槐按寻常速度混进人流，明抓头猜她像青姑娘。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "装货处中景",
+          "action": "青槐接工钱往食肆走，油炸果子香飘来，她停一下。",
+          "dialogue": "无台词",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "qing-huai-mask-hood-030",
+            "chaoge-employer-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "visual",
+              "label": "青槐易容",
+              "quote": "青槐_面具易容挽起袖子",
+              "offset": 1517,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "chaoge-employer-default",
+              "usage": "visual",
+              "label": "雇主",
+              "quote": "雇主看着她单手提起重物",
+              "offset": 1542,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6,
+          "camera": "青槐近景",
+          "action": "指环中残魂提醒认识她的人来了。",
+          "dialogue": "太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「我劝你快走，如果不想惹麻烦的话。因为有人认识现在的你啊。」",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "qing-huai-mask-hood-030"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "visual",
+              "label": "青槐易容",
+              "quote": "青槐_面具易容挽起袖子",
+              "offset": 1517,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "太阴魔帝_残魂声音（声音）：我劝你快走，如果不想惹麻烦的话。因为有人认识现在的你啊。",
+              "offset": 1741,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "明在远处中景",
+          "action": "明远远呼唤青姑娘。",
+          "dialogue": "明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜远远呼唤｜中等音量｜对白（1/1）｜普通话】：「青姑娘？青姑娘！」",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿的手悬在半空",
+              "offset": 1833,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿_白衣",
+              "quote": "明正卿（远远呼唤）：青姑娘？青姑娘！",
+              "offset": 1785,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "青槐背影入人群",
+          "action": "青槐拉低帽檐不回头，以寻常速度混进人群。",
+          "dialogue": "无台词",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "qing-huai-mask-hood-030",
+            "chaoge-city-crowd-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "qing-huai-mask-hood-030",
+              "usage": "visual",
+              "label": "青槐易容",
+              "quote": "青槐_面具易容挽起袖子",
+              "offset": 1517,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "chaoge-city-crowd-default",
+              "usage": "visual",
+              "label": "朝歌人群",
+              "quote": "按寻常速度混进人群",
+              "offset": 1823,
+              "sceneId": "36-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "明近景",
+          "action": "明手悬半空迟疑收回，抓头自语。",
+          "dialogue": "明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「奇怪，那人跟青姑娘好像。」",
+          "sceneId": "36-04",
+          "visualAssetIds": [
+            "chaoge-market-loading-day",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "chaoge-market-loading-day",
+              "usage": "visual",
+              "label": "朝歌街市",
+              "quote": "朝歌另一头，青槐_面具易容挽起袖子",
+              "offset": 1511,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿的手悬在半空",
+              "offset": 1833,
+              "sceneId": "36-04"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿_白衣",
+              "quote": "明正卿：奇怪，那人跟青姑娘好像。",
+              "offset": 1857,
+              "sceneId": "36-04"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "assetIds": [
+        "chaoge-market-loading-day",
+        "qing-huai-mask-hood-030",
+        "chaoge-employer-default",
+        "taiyin-demon-emperor-voice",
+        "ming-zhengqing-white-031",
+        "chaoge-city-crowd-default"
+      ],
+      "openingAssetIds": [
+        "chaoge-market-loading-day",
+        "qing-huai-mask-hood-030",
+        "chaoge-employer-default"
+      ],
+      "sourceSceneIds": [
+        "36-04"
+      ],
+      "summary": "青槐装完货，雇主在旁。 青槐按寻常速度混进人流，明抓头猜她像青姑娘。",
+      "combat": false,
+      "scene": "36-04 @朝歌街市装货处 日 外 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 32
+      },
+      "prompt": "←承上：@青槐_面具易容装完货，雇主在旁。\n场景：36-04 @朝歌街市装货处 日 外 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：21秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：装货处中景\n画面与动作：@青槐_面具易容接工钱往食肆走，油炸果子香飘来，她停一下。\n对白／音效：无台词\n\n镜头 02（4–10秒）\n景别／机位／运动：青槐近景\n画面与动作：指环中残魂提醒认识她的人来了。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜VO（1/1）｜普通话】：「我劝你快走，如果不想惹麻烦的话。因为有人认识现在的你啊。」\n\n镜头 03（10–13秒）\n景别／机位／运动：明在远处中景\n画面与动作：明远远呼唤青姑娘。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜远远呼唤｜中等音量｜对白（1/1）｜普通话】：「青姑娘？青姑娘！」\n\n镜头 04（13–17秒）\n景别／机位／运动：青槐背影入人群\n画面与动作：@青槐_面具易容拉低帽檐不回头，以寻常速度混进人群。\n对白／音效：无台词\n\n镜头 05（17–21秒）\n景别／机位／运动：明近景\n画面与动作：明手悬半空迟疑收回，抓头自语。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「奇怪，那人跟青姑娘好像。」\n\n→衔接：@青槐_面具易容按寻常速度混进人流，明抓头猜她像青姑娘。"
+    },
+    {
+      "id": "part12",
+      "title": "龙元换花",
+      "opening": "西域隐秘大殿，骷髅与白衣右护法并肩，白发君王坐雕龙宝座。",
+      "ending": "双方交换龙元与玉匣，掩日拿匣转身。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "殿内全景",
+          "action": "掩日骷髅和白衣右护法并肩；白发年轻君王坐雕龙宝座，双手巨剑立旁。",
+          "dialogue": "无台词",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default",
+            "wuzhi-right-guardian-white",
+            "du-e-king-default",
+            "du-e-carved-throne-default",
+            "du-e-giant-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "wuzhi-right-guardian-white",
+              "usage": "visual",
+              "label": "右护法",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-carved-throne-default",
+              "usage": "visual",
+              "label": "雕龙宝座",
+              "quote": "年轻君王坐在雕龙宝座上",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-giant-sword-default",
+              "usage": "visual",
+              "label": "双手巨剑",
+              "quote": "旁边立着双手巨剑",
+              "offset": 1952,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "掩日近景",
+          "action": "掩日提出一颗龙元换一株尸骨花。",
+          "dialogue": "掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「一颗龙元，换一株尸骨花。」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default"
+          ],
+          "speakerAssetIds": [
+            "yanri-demon-emperor-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "speaker",
+              "label": "掩日魔帝",
+              "quote": "掩日魔帝：一颗龙元，换一株尸骨花。",
+              "offset": 1963,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8,
+          "camera": "度厄王近景",
+          "action": "王问龙元是否仅有一颗及其是否需要花。",
+          "dialogue": "度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好，大气。龙元能增加寿命，这么珍贵的东西，你也只有一颗吧？你很需要尸骨花？」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "du-e-king-default",
+            "du-e-carved-throne-default"
+          ],
+          "speakerAssetIds": [
+            "du-e-king-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-carved-throne-default",
+              "usage": "visual",
+              "label": "雕龙宝座",
+              "quote": "年轻君王坐在雕龙宝座上",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "speaker",
+              "label": "度厄王",
+              "quote": "度厄王：好，大气。龙元能增加寿命，这么珍贵的东西，你也只有一颗吧？你很需要尸骨花？",
+              "offset": 1982,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "掩日近景",
+          "action": "掩日答需要但不止此处有。",
+          "dialogue": "掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「需要，但尸骨花不仅你这里有。」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default"
+          ],
+          "speakerAssetIds": [
+            "yanri-demon-emperor-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "speaker",
+              "label": "掩日魔帝",
+              "quote": "掩日魔帝：需要，但尸骨花不仅你这里有。",
+              "offset": 2025,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "交换手部特写",
+          "action": "龙元与玉匣交换；掩日拿匣转身要走。",
+          "dialogue": "无台词",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default",
+            "du-e-king-default",
+            "du-e-dragon-essence-default",
+            "du-e-corpse-flower-case-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-dragon-essence-default",
+              "usage": "visual",
+              "label": "龙元",
+              "quote": "龙元与玉匣交换",
+              "offset": 2047,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-corpse-flower-case-default",
+              "usage": "visual",
+              "label": "尸骨花玉匣",
+              "quote": "龙元与玉匣交换",
+              "offset": 2047,
+              "sceneId": "36-05"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "wuzhi-right-guardian-white",
+        "du-e-king-default",
+        "du-e-carved-throne-default",
+        "du-e-giant-sword-default",
+        "du-e-dragon-essence-default",
+        "du-e-corpse-flower-case-default"
+      ],
+      "openingAssetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "wuzhi-right-guardian-white",
+        "du-e-king-default",
+        "du-e-carved-throne-default",
+        "du-e-giant-sword-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "summary": "西域隐秘大殿，骷髅与白衣右护法并肩，白发君王坐雕龙宝座。 双方交换龙元与玉匣，掩日拿匣转身。",
+      "combat": false,
+      "scene": "36-05 @西域隐秘大殿 日 内 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 35
+      },
+      "prompt": "←承上：@西域隐秘大殿，骷髅与白衣@右护法_白衣并肩，白发君王坐雕龙宝座。\n场景：36-05 @西域隐秘大殿 日 内 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：23秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：殿内全景\n画面与动作：掩日骷髅和白衣@右护法_白衣并肩；白发年轻君王坐雕龙宝座，双手巨剑立旁。\n对白／音效：无台词\n\n镜头 02（4–7秒）\n景别／机位／运动：掩日近景\n画面与动作：掩日提出一颗龙元换一株尸骨花。\n对白／音效：@掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「一颗龙元，换一株尸骨花。」\n\n镜头 03（7–15秒）\n景别／机位／运动：度厄王近景\n画面与动作：王问龙元是否仅有一颗及其是否需要花。\n对白／音效：@度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「好，大气。龙元能增加寿命，这么珍贵的东西，你也只有一颗吧？你很需要尸骨花？」\n\n镜头 04（15–19秒）\n景别／机位／运动：掩日近景\n画面与动作：掩日答需要但不止此处有。\n对白／音效：@掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「需要，但尸骨花不仅你这里有。」\n\n镜头 05（19–23秒）\n景别／机位／运动：交换手部特写\n画面与动作：龙元与玉匣交换；掩日拿匣转身要走。\n对白／音效：无台词\n\n→衔接：双方交换龙元与玉匣，掩日拿匣转身。"
+    },
+    {
+      "id": "part13",
+      "title": "度厄邀约",
+      "opening": "掩日拿玉匣转身向殿外走。",
+      "ending": "度厄关住秘境，右蓄势挡在掩日身旁。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 7,
+          "camera": "王近景",
+          "action": "王叫住掩日，提出干大事、准备拿下朝歌。",
+          "dialogue": "度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「且慢！你有没有兴趣陪我干票大的？我准备拿下朝歌……」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "du-e-king-default",
+            "du-e-carved-throne-default"
+          ],
+          "speakerAssetIds": [
+            "du-e-king-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-carved-throne-default",
+              "usage": "visual",
+              "label": "雕龙宝座",
+              "quote": "年轻君王坐在雕龙宝座上",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "speaker",
+              "label": "度厄王",
+              "quote": "度厄王：且慢！你有没有兴趣陪我干票大的？我准备拿下朝歌……",
+              "offset": 2069,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "殿中三人中景",
+          "action": "掩日脚步反而加快；王抬手关住秘境，右护法立即蓄势挡在掩日旁。",
+          "dialogue": "无台词",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default",
+            "wuzhi-right-guardian-white",
+            "du-e-king-default",
+            "du-e-corpse-flower-case-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "wuzhi-right-guardian-white",
+              "usage": "visual",
+              "label": "右护法",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-corpse-flower-case-default",
+              "usage": "visual",
+              "label": "尸骨花玉匣",
+              "quote": "龙元与玉匣交换",
+              "offset": 2047,
+              "sceneId": "36-05"
+            }
+          ]
+        }
+      ],
+      "duration": 11,
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "du-e-king-default",
+        "du-e-carved-throne-default",
+        "yanri-demon-emperor-default",
+        "wuzhi-right-guardian-white",
+        "du-e-corpse-flower-case-default"
+      ],
+      "openingAssetIds": [
+        "xiyu-secret-hall-day",
+        "du-e-king-default",
+        "du-e-carved-throne-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "summary": "掩日拿玉匣转身向殿外走。 度厄关住秘境，右蓄势挡在掩日身旁。",
+      "combat": false,
+      "scene": "36-05 @西域隐秘大殿 日 内 | 镜头01–02",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 36
+      },
+      "prompt": "←承上：掩日拿玉匣转身向殿外走。\n场景：36-05 @西域隐秘大殿 日 内 | 镜头01–02\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：11秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–7秒）\n景别／机位／运动：王近景\n画面与动作：王叫住掩日，提出干大事、准备拿下朝歌。\n对白／音效：@度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「且慢！你有没有兴趣陪我干票大的？我准备拿下朝歌……」\n\n镜头 02（7–11秒）\n景别／机位／运动：殿中三人中景\n画面与动作：掩日脚步反而加快；王抬手关住秘境，@右护法_白衣立即蓄势挡在掩日旁。\n对白／音效：无台词\n\n→衔接：度厄关住秘境，右蓄势挡在掩日身旁。"
+    },
+    {
+      "id": "part14",
+      "title": "黑雾来历",
+      "opening": "秘境已被度厄关住，右护法蓄势护在掩日身旁。",
+      "ending": "黑雾灌殿，右吸入一点眼神空一瞬，掩日眼火轻颤。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "掩日近景",
+          "action": "掩日问他是否归顺朝廷、想表忠心。",
+          "dialogue": "掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你归顺朝廷了？想把我送过去表忠心？」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default"
+          ],
+          "speakerAssetIds": [
+            "yanri-demon-emperor-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "speaker",
+              "label": "掩日魔帝",
+              "quote": "掩日魔帝：你归顺朝廷了？想把我送过去表忠心？",
+              "offset": 2137,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "王近景",
+          "action": "王说有把握请他看。",
+          "dialogue": "度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我有把握，不信你看。」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "du-e-king-default"
+          ],
+          "speakerAssetIds": [
+            "du-e-king-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "speaker",
+              "label": "度厄王",
+              "quote": "度厄王：我有把握，不信你看。",
+              "offset": 2161,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "巨剑到殿内三人中景",
+          "action": "巨剑抬起黑雾瞬间灌殿；右护法仅吸入一点，眼神空一瞬；掩日停住，眼火轻颤。",
+          "dialogue": "无台词",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "du-e-giant-sword-default",
+            "du-e-king-default",
+            "wuzhi-right-guardian-white",
+            "yanri-demon-emperor-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-giant-sword-default",
+              "usage": "visual",
+              "label": "双手巨剑",
+              "quote": "旁边立着双手巨剑",
+              "offset": 1952,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "wuzhi-right-guardian-white",
+              "usage": "visual",
+              "label": "右护法",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-king-default",
+        "du-e-giant-sword-default",
+        "wuzhi-right-guardian-white"
+      ],
+      "openingAssetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "summary": "秘境已被度厄关住，右护法蓄势护在掩日身旁。 黑雾灌殿，右吸入一点眼神空一瞬，掩日眼火轻颤。",
+      "combat": false,
+      "scene": "36-05 @西域隐秘大殿 日 内 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 38
+      },
+      "prompt": "←承上：秘境已被度厄关住，@右护法_白衣蓄势护在掩日身旁。\n场景：36-05 @西域隐秘大殿 日 内 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：13秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：掩日近景\n画面与动作：掩日问他是否归顺朝廷、想表忠心。\n对白／音效：@掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「你归顺朝廷了？想把我送过去表忠心？」\n\n镜头 02（5–8秒）\n景别／机位／运动：王近景\n画面与动作：王说有把握请他看。\n对白／音效：@度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我有把握，不信你看。」\n\n镜头 03（8–13秒）\n景别／机位／运动：巨剑到殿内三人中景\n画面与动作：巨剑抬起黑雾瞬间灌殿；@右护法_白衣仅吸入一点，眼神空一瞬；掩日停住，眼火轻颤。\n对白／音效：无台词\n\n→衔接：黑雾灌殿，右吸入一点眼神空一瞬，掩日眼火轻颤。"
+    },
+    {
+      "id": "part15",
+      "title": "冥府代行者",
+      "opening": "黑雾充满大殿，掩日停下。",
+      "ending": "黑雾收回巨剑，掩日重新转向宝座。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "掩日近景",
+          "action": "掩日问来源。",
+          "dialogue": "掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「哪来的？」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default"
+          ],
+          "speakerAssetIds": [
+            "yanri-demon-emperor-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "speaker",
+              "label": "掩日魔帝",
+              "quote": "掩日魔帝：哪来的？",
+              "offset": 2223,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6,
+          "camera": "王指地面近景",
+          "action": "王笑指地，说下面有人后解释是冥府鬼国。",
+          "dialogue": "度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜笑｜中等音量｜对白（1/1）｜普通话】：「我下面有人。开个玩笑。我指的是冥府鬼国。」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "du-e-king-default"
+          ],
+          "speakerAssetIds": [
+            "du-e-king-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "speaker",
+              "label": "度厄王",
+              "quote": "度厄王（笑着指地面）：我下面有人。开个玩笑。我指的是冥府鬼国。",
+              "offset": 2234,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "掩日近景",
+          "action": "掩日问是否对阳世出手。",
+          "dialogue": "掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「他们要对阳世出手？」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default"
+          ],
+          "speakerAssetIds": [
+            "yanri-demon-emperor-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "speaker",
+              "label": "掩日魔帝",
+              "quote": "掩日魔帝：他们要对阳世出手？",
+              "offset": 2267,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 8,
+          "camera": "王近景",
+          "action": "王解释并非所有人，有一位需要阳间帮助或完全听话的代行者。",
+          "dialogue": "度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「不是所有人。有一位想获取阳间的帮助，或者说……需要一个完全听话的代行者。」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "du-e-king-default"
+          ],
+          "speakerAssetIds": [
+            "du-e-king-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "speaker",
+              "label": "度厄王",
+              "quote": "度厄王：不是所有人。有一位想获取阳间的帮助，或者说……需要一个完全听话的代行者。",
+              "offset": 2283,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "剑与掩日中景",
+          "action": "黑雾收回巨剑，掩日重新转向宝座。",
+          "dialogue": "无台词",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default",
+            "du-e-giant-sword-default",
+            "du-e-king-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-giant-sword-default",
+              "usage": "visual",
+              "label": "双手巨剑",
+              "quote": "旁边立着双手巨剑",
+              "offset": 1952,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-king-default",
+        "du-e-giant-sword-default"
+      ],
+      "openingAssetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "summary": "黑雾充满大殿，掩日停下。 黑雾收回巨剑，掩日重新转向宝座。",
+      "combat": false,
+      "scene": "36-05 @西域隐秘大殿 日 内 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 42
+      },
+      "prompt": "←承上：黑雾充满大殿，掩日停下。\n场景：36-05 @西域隐秘大殿 日 内 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：掩日近景\n画面与动作：掩日问来源。\n对白／音效：@掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「哪来的？」\n\n镜头 02（2–8秒）\n景别／机位／运动：王指地面近景\n画面与动作：王笑指地，说下面有人后解释是冥府鬼国。\n对白／音效：@度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜笑｜中等音量｜对白（1/1）｜普通话】：「我下面有人。开个玩笑。我指的是冥府鬼国。」\n\n镜头 03（8–11秒）\n景别／机位／运动：掩日近景\n画面与动作：掩日问是否对阳世出手。\n对白／音效：@掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「他们要对阳世出手？」\n\n镜头 04（11–19秒）\n景别／机位／运动：王近景\n画面与动作：王解释并非所有人，有一位需要阳间帮助或完全听话的代行者。\n对白／音效：@度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「不是所有人。有一位想获取阳间的帮助，或者说……需要一个完全听话的代行者。」\n\n镜头 05（19–22秒）\n景别／机位／运动：剑与掩日中景\n画面与动作：黑雾收回巨剑，掩日重新转向宝座。\n对白／音效：无台词\n\n→衔接：黑雾收回巨剑，掩日重新转向宝座。"
+    },
+    {
+      "id": "part16",
+      "title": "武比之机",
+      "opening": "黑雾收回巨剑，掩日已转向宝座。",
+      "ending": "掩日握玉匣留在殿内，巨剑仍残一缕黑雾。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 6,
+          "camera": "掩日近景",
+          "action": "掩日称炼完花便是人间绝顶。",
+          "dialogue": "掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「等我闭关出来，炼完这朵尸骨花，我就是人间绝顶。」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default",
+            "du-e-corpse-flower-case-default"
+          ],
+          "speakerAssetIds": [
+            "yanri-demon-emperor-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-corpse-flower-case-default",
+              "usage": "visual",
+              "label": "尸骨花玉匣",
+              "quote": "龙元与玉匣交换",
+              "offset": 2047,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "speaker",
+              "label": "掩日魔帝",
+              "quote": "掩日魔帝：等我闭关出来，炼完这朵尸骨花，我就是人间绝顶。",
+              "offset": 2344,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 10,
+          "camera": "王近景",
+          "action": "王重声称等不及，先前冥府试探已被发现，朝歌武比是最好机会。",
+          "dialogue": "度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜重声｜中等音量｜对白（1/1）｜普通话】：「来不及了，前些日子冥府在阳间的试探被发现了，迟则生变。朝歌武比是最好的机会！」",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "du-e-king-default"
+          ],
+          "speakerAssetIds": [
+            "du-e-king-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "visual",
+              "label": "度厄王",
+              "quote": "年轻君王坐在雕龙宝座上，满头白发",
+              "offset": 1935,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-king-default",
+              "usage": "speaker",
+              "label": "度厄王",
+              "quote": "度厄王（重声）：来不及了，前些日子冥府在阳间的试探被发现了，迟则生变。朝歌武比是最好的机会！",
+              "offset": 2374,
+              "sceneId": "36-05"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "掩日手握玉匣及巨剑近景",
+          "action": "掩日握匣没有再离开；殿外不见天日，巨剑仍留一缕黑雾。",
+          "dialogue": "无台词",
+          "sceneId": "36-05",
+          "visualAssetIds": [
+            "xiyu-secret-hall-day",
+            "yanri-demon-emperor-default",
+            "du-e-corpse-flower-case-default",
+            "du-e-giant-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "xiyu-secret-hall-day",
+              "usage": "visual",
+              "label": "西域大殿",
+              "quote": "场景：西域隐秘大殿，日，内",
+              "offset": 1883,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "yanri-demon-emperor-default",
+              "usage": "visual",
+              "label": "掩日魔帝",
+              "quote": "高大的骷髅与白衣女子并肩站在殿中",
+              "offset": 1918,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-corpse-flower-case-default",
+              "usage": "visual",
+              "label": "尸骨花玉匣",
+              "quote": "龙元与玉匣交换",
+              "offset": 2047,
+              "sceneId": "36-05"
+            },
+            {
+              "assetId": "du-e-giant-sword-default",
+              "usage": "visual",
+              "label": "双手巨剑",
+              "quote": "旁边立着双手巨剑",
+              "offset": 1952,
+              "sceneId": "36-05"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-corpse-flower-case-default",
+        "du-e-king-default",
+        "du-e-giant-sword-default"
+      ],
+      "openingAssetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-corpse-flower-case-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "summary": "黑雾收回巨剑，掩日已转向宝座。 掩日握玉匣留在殿内，巨剑仍残一缕黑雾。",
+      "combat": false,
+      "scene": "36-05 @西域隐秘大殿 日 内 | 镜头01–03",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 44
+      },
+      "prompt": "←承上：黑雾收回巨剑，掩日已转向宝座。\n场景：36-05 @西域隐秘大殿 日 内 | 镜头01–03\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：20秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–6秒）\n景别／机位／运动：掩日近景\n画面与动作：掩日称炼完花便是人间绝顶。\n对白／音效：@掩日魔帝【成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「等我闭关出来，炼完这朵尸骨花，我就是人间绝顶。」\n\n镜头 02（6–16秒）\n景别／机位／运动：王近景\n画面与动作：王重声称等不及，先前冥府试探已被发现，朝歌武比是最好机会。\n对白／音效：@度厄王【青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。｜重声｜中等音量｜对白（1/1）｜普通话】：「来不及了，前些日子冥府在阳间的试探被发现了，迟则生变。朝歌武比是最好的机会！」\n\n镜头 03（16–20秒）\n景别／机位／运动：掩日手握玉匣及巨剑近景\n画面与动作：掩日握匣没有再离开；殿外不见天日，巨剑仍留一缕黑雾。\n对白／音效：无台词\n\n→衔接：掩日握玉匣留在殿内，巨剑仍残一缕黑雾。"
+    }
+  ]
+}

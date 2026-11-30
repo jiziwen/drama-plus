@@ -1,0 +1,267 @@
+{
+  "episodeId": "e015",
+  "scriptDigest": "c5afb4f85aa7c22bf1a684cd3759042d7a3a9ec1a0a0f52ec2710589944b9a8e",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "一剑与饭桌",
+      "duration": 30,
+      "summary": "夏至夜小院桌边，银针逼近方闲与夏叶，裴长在正向桌边袭来。 方闲尝过三道菜喝茶后，提议下馆子，夏叶立即答应。",
+      "assetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "pei-changzai-red-dress",
+        "pei-silver-needle-default",
+        "fang-blade-shards-default",
+        "fang-fractured-sword-default",
+        "chopsticks-default",
+        "courtyard-dinner-bowl-default",
+        "courtyard-pork-hock-default",
+        "courtyard-shredded-chicken-default",
+        "courtyard-beef-default",
+        "courtyard-duck-intestine-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "15-01"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part2",
+      "title": "储物袋与银针",
+      "duration": 21,
+      "summary": "方闲在桌边，裴长在倒在院中，夏叶首镜位于画外。 方闲收好针、储物袋及尸身，牵夏叶走向院门。",
+      "assetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "pei-changzai-red-dress",
+        "pei-storage-bag-default",
+        "pei-stored-medicine-default",
+        "pei-stored-manuals-default",
+        "pei-silver-needle-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "15-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "夜路笑声",
+      "duration": 21,
+      "summary": "青槐从渭城外土坡踉跄冲向草地，身后无人追赶。 青槐仍往前挪，听见女声让她停下休息。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "跌入草地",
+      "duration": 21,
+      "summary": "青槐仍在夜路边，刚听见女声劝她停下。 青槐仰面躺草地，女声说出名字后停顿。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "魔帝自称",
+      "duration": 29,
+      "summary": "青槐闭眼仰卧草地，手背搭额。 青槐放下手睁眼，撑起半边身体看夜色。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "重塑肉身",
+      "duration": 22,
+      "summary": "青槐撑起半边身体望着夜色。 青槐仍半撑坐姿，听完女声的重生解释。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "不怕我甩掉你",
+      "duration": 18,
+      "summary": "青槐半撑在草地，女声在耳边。 青槐坐直，揉碎手中草，问女声不怕被甩掉吗。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "赌性",
+      "duration": 24,
+      "summary": "青槐坐直，手中揉碎一根草。 青槐坐着听完女子对赌性和往事的讲述。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "新的魔帝",
+      "duration": 29,
+      "summary": "青槐坐在草地，手中仍有揉碎的草。 青槐询问为何拖到现在，等待女声回答。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "仙缘与合作",
+      "duration": 12,
+      "summary": "青槐坐在草地，捏着手中碎草。 青槐回望渭城，转身向南走，脚步渐稳。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "验尸与赏钱",
+      "duration": 27,
+      "summary": "次日府衙正堂，赵坐案后看验尸记录，方闲嗑瓜子，夏叶剥橘子。 方闲问赏钱并提出再来一盘瓜子。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "pei-postmortem-record-default",
+        "yamen-sunflower-seeds-default",
+        "yamen-orange-default",
+        "weicheng-yamen-dish-015-default",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "赵捕头追问",
+      "duration": 25,
+      "summary": "赵在案后准备向门边招手，桌旁人员暂不入画。 赵问完裴身边有无旁人或奇怪举动。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "传言与名字",
+      "duration": 23,
+      "summary": "赵握笔在案后，方闲在桌旁。 赵笔锋停住抬头，方闲点头后他伏案记录。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "fang-white",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "朝廷清剿",
+      "duration": 30,
+      "summary": "赵伏案记录，方闲仍在桌边。 赵扶正卷宗，神色恢复如常。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "fang-white",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "今晚就走",
+      "duration": 29,
+      "summary": "赵恢复神色坐在案后；案前的夏叶位于首镜画外。 方闲牵夏叶出堂，赵在记录旁添笔。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yamen-sunflower-seeds-default",
+        "yamen-orange-default",
+        "weicheng-yamen-dish-015-default",
+        "tingxuelou-token-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    }
+  ]
+}

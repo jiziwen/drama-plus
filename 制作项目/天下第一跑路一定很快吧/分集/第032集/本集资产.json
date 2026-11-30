@@ -1,0 +1,1046 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "kind": "character"
+    },
+    {
+      "id": "wugu-elder",
+      "name": "无骨老人",
+      "kind": "character"
+    },
+    {
+      "id": "fang-handkerchief",
+      "name": "方闲手帕",
+      "kind": "prop"
+    },
+    {
+      "id": "pei-changzai",
+      "name": "裴长在",
+      "kind": "character"
+    },
+    {
+      "id": "yan-qing",
+      "name": "燕庆",
+      "kind": "character"
+    },
+    {
+      "id": "wugu-travel-bundle",
+      "name": "无骨包袱",
+      "kind": "prop"
+    },
+    {
+      "id": "junzi-sword-029",
+      "name": "陆学真黑木长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "wugu-rural-hut",
+      "name": "北域郊外小屋",
+      "kind": "scene"
+    },
+    {
+      "id": "wuzhi-yamen",
+      "name": "武治县衙",
+      "kind": "scene"
+    },
+    {
+      "id": "wuzhi-pastry-street",
+      "name": "武治县点心铺街",
+      "kind": "scene"
+    },
+    {
+      "id": "wuzhi-zhao-gate",
+      "name": "武治赵府门前",
+      "kind": "scene"
+    },
+    {
+      "id": "wuzhi-zhao-closed-room",
+      "name": "武治赵府密闭房",
+      "kind": "scene"
+    },
+    {
+      "id": "wuzhi-hidden-hut",
+      "name": "武治县外青山小屋",
+      "kind": "scene"
+    },
+    {
+      "id": "wuzhi-captain-meng",
+      "name": "武治县孟捕头",
+      "kind": "character"
+    },
+    {
+      "id": "wuzhi-pastry-owner-a",
+      "name": "武治第一点心铺掌柜",
+      "kind": "character"
+    },
+    {
+      "id": "wuzhi-pastry-owner-b",
+      "name": "武治第二点心铺掌柜",
+      "kind": "character"
+    },
+    {
+      "id": "wuzhi-zhao-gatekeeper",
+      "name": "武治赵府门丁",
+      "kind": "character"
+    },
+    {
+      "id": "wuzhi-child",
+      "name": "武治路过小孩",
+      "kind": "character"
+    },
+    {
+      "id": "zhao-young-master",
+      "name": "赵公子",
+      "kind": "character"
+    },
+    {
+      "id": "zhao-family-head",
+      "name": "赵家主",
+      "kind": "character"
+    },
+    {
+      "id": "zhao-family-group",
+      "name": "赵家亲眷",
+      "kind": "character"
+    },
+    {
+      "id": "wuzhi-left-guardian",
+      "name": "武治左护法",
+      "kind": "character"
+    },
+    {
+      "id": "wuzhi-right-guardian",
+      "name": "武治右护法",
+      "kind": "character"
+    },
+    {
+      "id": "wuzhi-road-passers",
+      "name": "武治山下路人",
+      "kind": "character"
+    },
+    {
+      "id": "wuzhi-mung-cake",
+      "name": "武治绿豆糕",
+      "kind": "prop"
+    },
+    {
+      "id": "wuzhi-donkey-roll",
+      "name": "武治驴打滚",
+      "kind": "prop"
+    },
+    {
+      "id": "wuzhi-pastry-wrap",
+      "name": "武治点心纸包",
+      "kind": "prop"
+    },
+    {
+      "id": "wuzhi-two-rocking-chairs",
+      "name": "赵府外两张摇椅",
+      "kind": "prop"
+    },
+    {
+      "id": "zhao-perfumed-handkerchief",
+      "name": "赵公子香料手帕",
+      "kind": "prop"
+    },
+    {
+      "id": "zhao-corpse-flower-case",
+      "name": "赵府尸骨花玉匣",
+      "kind": "prop"
+    },
+    {
+      "id": "zhao-corpse-flower",
+      "name": "赵府尸骨花",
+      "kind": "prop"
+    },
+    {
+      "id": "zhao-second-handkerchief",
+      "name": "赵公子替换手帕",
+      "kind": "prop"
+    },
+    {
+      "id": "wuzhi-zhao-interior-cabinet",
+      "name": "赵府内宅柜中近景",
+      "kind": "scene"
+    },
+    {
+      "id": "wuzhi-zhao-roadside-locust-tree",
+      "name": "赵府外路边槐树",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "luo-xiaoxiao-default",
+      "subjectId": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "versionLabel": "玄衣高马尾",
+      "imagePrompt": "架空古风修仙三维动画，少女，玄色衣装，高马尾，身姿利落，面容清秀，细节可编辑。",
+      "aliases": [
+        "洛晓晓",
+        "黑衣少女"
+      ],
+      "voiceDescription": {
+        "text": "少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "wugu-elder-black-robe",
+      "subjectId": "wugu-elder",
+      "name": "无骨老人_黑袍",
+      "versionLabel": "黑袍",
+      "imagePrompt": "架空古风修仙三维动画，年长男性，一身黑色古风衣袍，面部显苍老，其他外貌细节可编辑。",
+      "aliases": [
+        "无骨老人"
+      ],
+      "voiceDescription": {
+        "text": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "fang-handkerchief-default",
+      "subjectId": "fang-handkerchief",
+      "name": "方闲手帕",
+      "versionLabel": "手帕",
+      "imagePrompt": "方闲手帕，纯白无缝背景，居中单视图，一块手帕完整入镜，织纹、颜色和花纹可编辑，画面只出现手帕。",
+      "aliases": [
+        "手帕"
+      ]
+    },
+    {
+      "id": "pei-changzai-red-dress",
+      "subjectId": "pei-changzai",
+      "name": "裴长在",
+      "versionLabel": "红裙",
+      "imagePrompt": "架空古风修仙三维动画，成年人物，面容妩媚，一身红裙、发间有簪，细节可编辑；原稿以“他”和“父亲”称呼，外貌及性别认知按原文呈现。",
+      "aliases": [
+        "裴长在"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。"
+      }
+    },
+    {
+      "id": "yan-qing-default",
+      "subjectId": "yan-qing",
+      "name": "燕庆",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，古风衣袍，神情威严，年龄细节与服色可编辑。",
+      "aliases": [
+        "燕庆"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，威严清楚，中等音量，中速，中文普通话；音色和口音为试音建议。"
+      }
+    },
+    {
+      "id": "wugu-travel-bundle-default",
+      "subjectId": "wugu-travel-bundle",
+      "name": "无骨包袱",
+      "versionLabel": "常态",
+      "imagePrompt": "无骨包袱，纯白无缝背景，居中单视图，一只古风包袱，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "无骨包袱"
+      ]
+    },
+    {
+      "id": "junzi-sword-kurong",
+      "subjectId": "junzi-sword-029",
+      "name": "枯荣",
+      "versionLabel": "枯荣成形",
+      "imagePrompt": "枯荣，纯白无缝背景，居中单视图，同一黑木长剑变化后的剑身，锋刃显露、颜色改变；具体色泽未明，可编辑，仅呈剑体；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "枯荣"
+      ]
+    },
+    {
+      "id": "wugu-rural-hut-day",
+      "subjectId": "wugu-rural-hut",
+      "name": "北域郊外小屋",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 朴素小屋、房门和桌椅。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道，方向可编辑。[4.光影与色彩] 日光按原文调节。",
+      "aliases": [
+        "北域郊外小屋"
+      ]
+    },
+    {
+      "id": "wuzhi-yamen-day",
+      "subjectId": "wuzhi-yamen",
+      "name": "武治县衙",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 县衙堂室、公案及座位。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道，方向可编辑。[4.光影与色彩] 日光按原文调节。",
+      "aliases": [
+        "武治县衙"
+      ]
+    },
+    {
+      "id": "wuzhi-pastry-street-day",
+      "subjectId": "wuzhi-pastry-street",
+      "name": "武治县点心铺街",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 相邻点心铺与街道。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道，方向可编辑。[4.光影与色彩] 日光按原文调节。",
+      "aliases": [
+        "武治县点心铺街"
+      ]
+    },
+    {
+      "id": "wuzhi-zhao-gate-day",
+      "subjectId": "wuzhi-zhao-gate",
+      "name": "武治赵府门前",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 府门、街道与槐树下空地。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道，方向可编辑。[4.光影与色彩] 日光按原文调节。",
+      "aliases": [
+        "武治赵府门前"
+      ]
+    },
+    {
+      "id": "wuzhi-zhao-closed-room-day",
+      "subjectId": "wuzhi-zhao-closed-room",
+      "name": "武治赵府密闭房",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 狭小屋子，门窗紧闭，内设柜子与玉匣。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道，方向可编辑。[4.光影与色彩] 日光按原文调节。",
+      "aliases": [
+        "武治赵府密闭房"
+      ]
+    },
+    {
+      "id": "wuzhi-hidden-hut-day",
+      "subjectId": "wuzhi-hidden-hut",
+      "name": "武治县外青山小屋",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 县外青山小屋，门通山道。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道，方向可编辑。[4.光影与色彩] 日光按原文调节。",
+      "aliases": [
+        "武治县外青山小屋"
+      ]
+    },
+    {
+      "id": "wuzhi-captain-meng-default",
+      "subjectId": "wuzhi-captain-meng",
+      "name": "武治县孟捕头",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，成年男性捕头，古风捕快服；年龄与外貌细节可编辑。",
+      "aliases": [
+        "武治县孟捕头",
+        "孟捕头"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音清楚，自然表达，中等音量，中速，普通话；音色与口音待试音。"
+      }
+    },
+    {
+      "id": "wuzhi-pastry-owner-a-default",
+      "subjectId": "wuzhi-pastry-owner-a",
+      "name": "武治第一点心铺掌柜",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，古风第一家点心铺店主，与第二家区分；未明细节可编辑。",
+      "aliases": [
+        "武治第一点心铺掌柜",
+        "点心铺掌柜"
+      ],
+      "voiceDescription": {
+        "text": "成年声音，中音清楚，自然表达，中等音量，中速，普通话；性别与口音待试音。"
+      }
+    },
+    {
+      "id": "wuzhi-pastry-owner-b-default",
+      "subjectId": "wuzhi-pastry-owner-b",
+      "name": "武治第二点心铺掌柜",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，古风第二家点心铺店主，与第一家区分；未明细节可编辑。",
+      "aliases": [
+        "武治第二点心铺掌柜",
+        "另一掌柜"
+      ],
+      "voiceDescription": {
+        "text": "成年声音，中音清楚，自然表达，中等音量，中速，普通话；性别与口音待试音。"
+      }
+    },
+    {
+      "id": "wuzhi-zhao-gatekeeper-default",
+      "subjectId": "wuzhi-zhao-gatekeeper",
+      "name": "武治赵府门丁",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，古风赵府门丁；未明细节可编辑。",
+      "aliases": [
+        "武治赵府门丁",
+        "门丁"
+      ],
+      "voiceDescription": {
+        "text": "成年声音，中音清楚，自然表达，中等音量，中速，普通话；性别与口音待试音。"
+      }
+    },
+    {
+      "id": "wuzhi-child-default",
+      "subjectId": "wuzhi-child",
+      "name": "武治路过小孩",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，街头小孩，外貌衣色可编辑；未明细节可编辑。",
+      "aliases": [
+        "武治路过小孩"
+      ]
+    },
+    {
+      "id": "zhao-young-master-default",
+      "subjectId": "zhao-young-master",
+      "name": "赵公子",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，年轻成年男性，古风富家衣装；未明细节可编辑。",
+      "aliases": [
+        "赵公子"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音，清楚谨慎，中等音量，中速，普通话；音色与口音待试音。"
+      }
+    },
+    {
+      "id": "zhao-family-head-default",
+      "subjectId": "zhao-family-head",
+      "name": "赵家主",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，古风富家衣袍；未明细节可编辑。",
+      "aliases": [
+        "赵家主"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中低音，直接有力，中等音量，中速，普通话；音色与口音待试音。"
+      }
+    },
+    {
+      "id": "zhao-family-group-default",
+      "subjectId": "zhao-family-group",
+      "name": "赵家亲眷",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，赵家老小群像，各人物可区分；未明细节可编辑。",
+      "aliases": [
+        "赵家亲眷"
+      ]
+    },
+    {
+      "id": "wuzhi-left-guardian-default",
+      "subjectId": "wuzhi-left-guardian",
+      "name": "武治左护法",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，黑袍下和善娃娃脸，年龄细节可编辑；未明细节可编辑。",
+      "aliases": [
+        "武治左护法",
+        "左护法"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音温和，平静清楚，中等音量，中速，普通话；音色与口音待试音。"
+      }
+    },
+    {
+      "id": "wuzhi-right-guardian-default",
+      "subjectId": "wuzhi-right-guardian",
+      "name": "武治右护法",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，女性护法，古风服饰，年龄色彩细节可编辑；未明细节可编辑。",
+      "aliases": [
+        "武治右护法",
+        "右护法"
+      ],
+      "voiceDescription": {
+        "text": "成年女性声音，中音清楚，稳重谨慎，中等音量，中速，普通话；音色与口音待试音。"
+      }
+    },
+    {
+      "id": "wuzhi-road-passers-default",
+      "subjectId": "wuzhi-road-passers",
+      "name": "武治山下路人",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，山下路人群像，各人物可区分；未明细节可编辑。",
+      "aliases": [
+        "武治山下路人"
+      ]
+    },
+    {
+      "id": "wuzhi-mung-cake-default",
+      "subjectId": "wuzhi-mung-cake",
+      "name": "武治绿豆糕",
+      "versionLabel": "常态",
+      "imagePrompt": "武治绿豆糕，纯白无缝背景，居中单视图，一份绿豆糕，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "武治绿豆糕"
+      ]
+    },
+    {
+      "id": "wuzhi-donkey-roll-default",
+      "subjectId": "wuzhi-donkey-roll",
+      "name": "武治驴打滚",
+      "versionLabel": "常态",
+      "imagePrompt": "武治驴打滚，纯白无缝背景，居中单视图，一份驴打滚，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "武治驴打滚"
+      ]
+    },
+    {
+      "id": "wuzhi-pastry-wrap-default",
+      "subjectId": "wuzhi-pastry-wrap",
+      "name": "武治点心纸包",
+      "versionLabel": "常态",
+      "imagePrompt": "武治点心纸包，纯白无缝背景，居中单视图，完整点心纸包，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "武治点心纸包"
+      ]
+    },
+    {
+      "id": "wuzhi-two-rocking-chairs-default",
+      "subjectId": "wuzhi-two-rocking-chairs",
+      "name": "赵府外两张摇椅",
+      "versionLabel": "常态",
+      "imagePrompt": "赵府外两张摇椅，纯白无缝背景，居中单视图，两张古风摇椅，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "赵府外两张摇椅"
+      ]
+    },
+    {
+      "id": "zhao-perfumed-handkerchief-default",
+      "subjectId": "zhao-perfumed-handkerchief",
+      "name": "赵公子香料手帕",
+      "versionLabel": "常态",
+      "imagePrompt": "赵公子香料手帕，纯白无缝背景，居中单视图，一方完整手帕，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "赵公子香料手帕"
+      ]
+    },
+    {
+      "id": "zhao-corpse-flower-case-default",
+      "subjectId": "zhao-corpse-flower-case",
+      "name": "赵府尸骨花玉匣",
+      "versionLabel": "常态",
+      "imagePrompt": "赵府尸骨花玉匣，纯白无缝背景，居中单视图，一只闭合玉匣，细节材质可编辑，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "赵府尸骨花玉匣"
+      ]
+    },
+    {
+      "id": "zhao-corpse-flower-default",
+      "subjectId": "zhao-corpse-flower",
+      "name": "赵府尸骨花",
+      "versionLabel": "常态",
+      "imagePrompt": "赵府尸骨花，纯白无缝背景，居中单视图，一朵花，形态颜色原文未明可编辑，无凭据不锁定品种纹样，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "赵府尸骨花"
+      ]
+    },
+    {
+      "id": "zhao-second-handkerchief-default",
+      "subjectId": "zhao-second-handkerchief",
+      "name": "赵公子替换手帕",
+      "versionLabel": "另一块手帕",
+      "imagePrompt": "赵公子替换手帕，赵公子替换的另一块手帕，纯白无缝背景，居中单视图，一方完整手帕，与先前手帕是不同实例，是否蘸香料及纹色未明且可编辑。",
+      "aliases": [
+        "另一块手帕"
+      ]
+    },
+    {
+      "id": "wuzhi-zhao-interior-cabinet-032-day",
+      "subjectId": "wuzhi-zhao-interior-cabinet",
+      "name": "赵府内宅柜中近景",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物的空场景，室内柔和日光。[1.空间档案] 赵府内宅柜体内部近景，尺度容纳一只玉匣，不推断整个内宅布局。[2.建筑骨架] 木柜形成上、下、左、右及后方围合，正面柜口为唯一观察方向。[3.五方十字坐标陈设] 前为柜口，后为柜背板，左、右为两侧板，中为平整柜面可置玉匣；陈设不加入独立道具。[4.光影与色彩] 日间柜口透入自然光，柜内以暖褐木色为主，边缘略暗，木纹清晰。",
+      "aliases": [
+        "赵府内宅柜中近景"
+      ]
+    },
+    {
+      "id": "wuzhi-zhao-roadside-locust-tree-default",
+      "subjectId": "wuzhi-zhao-roadside-locust-tree",
+      "name": "赵府外路边槐树",
+      "versionLabel": "默认",
+      "imagePrompt": "赵府外路边槐树，纯白无缝背景，居中单视图完整展示一棵槐树，古风修仙三维动画材质，粗细适中的木质树干自然分枝，羽状复叶形成疏密有致的树冠，树皮纹理清晰；仅展示完整槐树本体，不含人物、椅子、其他物件或场景。",
+      "aliases": [
+        "赵府外路边槐树"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e032",
+      "number": 32,
+      "title": "第三十二集",
+      "script": "第32集　全城桂花糕去哪了\r\n\r\n32-1\r\n场景：北域郊外小屋，日，内\r\n人物：无骨老人\r\n\r\n△无骨老人坐下又起来，在小屋里来回走。他将听来的掩日出关消息反复琢磨，抚着胡须，渐渐点头。\r\n△桌上没有新的宗门信物。他翻过以往随身的物件，裴长在与燕庆都已不在，自己仍独身一人。无骨老人沉思片刻，收拾包裹，这次却越收越有精神。\r\n△他背起行囊，推门出去。屋里很快空下来。\r\n\r\n32-2\r\n场景：武治县衙，日，内\r\n人物：方闲_白袍造型、夏叶、孟捕头\r\n\r\n△方闲_白袍造型坐在案前，一脸期待。夏叶在旁边摆弄枯荣，剑从袖口飞出，在空中绕圈，又收回来。\r\n方闲_白袍造型：孟捕头，武治县最近有没有发生什么诡异的事？\r\n孟捕头（想了想）：前些日子倒有一起怨灵案，不过后来被路过的江湖游侠，洛晓晓解决了。洛女侠当真是好胆气，闹鬼的宅子，我们都不敢靠近，她自己在那住了一晚，第二天，怨灵便消失了。\r\n方闲_白袍造型：没有诡异，那妖怪呢？害人的那种？\r\n孟捕头（摇头）：武治县很太平，城内尽是些有登记的妖怪。\r\n方闲_白袍造型：那魔修呢？魔修总该有吧？或者难以破获的疑案？\r\n△孟捕头看了他一眼，稍稍坐正，耐着性子答。\r\n孟捕头：都没有。\r\n方闲_白袍造型（靠回椅背）：唉……\r\n△枯荣又绕了一圈。孟捕头看看那柄剑，再看方闲_白袍造型失望的神色，想了片刻，终于找到一件事。\r\n孟捕头：仙师若是有空，不妨调查一下掩日魔帝的消息？\r\n方闲_白袍造型（立即坐直）：掩日魔帝？掩日魔帝现世了？在哪？做了什么坏事？他的左右护法呢？也在么？\r\n孟捕头（愣住）：哈？掩日魔帝，还没出关呢，只是有点风声传出。\r\n△方闲_白袍造型的兴致落下去。夏叶的枯荣仍飞来飞去，她眼睛追着新剑，脸上有藏不住的高兴。孟捕头看得敬畏，不自觉坐得更直。\r\n方闲_白袍造型（拽她袖子）：告辞。别玩了，该走了。\r\n△夏叶意犹未尽地收剑，跟着他离开。孟捕头起身送到门前，看着他们的背影，欲言又止，最后仍恭敬拱手。\r\n\r\n32-3\r\n场景：武治县街头、赵府门前，日，外\r\n人物：方闲_白袍造型、夏叶、两家点心铺掌柜、门丁\r\n\r\n△方闲_白袍造型走到点心铺前。夏叶停在他身边，袖中枯荣总算安静下来。\r\n方闲_白袍造型：掌柜的，桂花糕怎么卖？\r\n点心铺掌柜：桂花糕？早没了。绿豆糕，驴打滚，这些要不要？\r\n方闲_白袍造型：每样来一点。\r\n△纸包递过来，方闲_白袍造型先拿一块绿豆糕给夏叶。走到下一家，他又停下。\r\n方闲_白袍造型：掌柜的，桂花糕怎么卖？\r\n另一掌柜：桂花糕？早没了，今天一早，全城的桂花糕都被人买光了。\r\n方闲_白袍造型（声音陡高）：买光！能不能细说。\r\n△他多要两份点心，往柜边凑了凑。掌柜一边包点心，一边撇嘴。\r\n另一掌柜：又不是啥秘密。赵老太爷过寿，赵家少爷派人购下全城的桂花糕为其祝寿。\r\n方闲_白袍造型：那么多桂花糕，吃得完么？\r\n另一掌柜：谁说桂花糕是用来吃的？分明是买给旁人看的。听说来祝寿的少爷小姐们，私下凑一块，还会拿糕点互相扔着玩呢。\r\n方闲_白袍造型（接好点心）：谢谢老哥。走了。\r\n△他拍拍夏叶肩膀，牵她往前走。街上桂花香越来越浓，有小孩经过，仰着脸往香气的来处望。\r\n夏叶（抽鼻子）：好香。\r\n△方闲_白袍造型拿手帕擦过她嘴角，正要往前走，忽然停住，再闻一次。香味之下，压着极淡的一股腐臭。他的目光落向不远处赵府。\r\n方闲_白袍造型：香归香。但是这香味里，怎么多少带点臭呢？\r\n△夏叶也望过去。方闲_白袍造型顺顺她的头发，步子反倒稳了下来，牵着人直奔正门。\r\n方闲_白袍造型：我去给你买块桂花糕。\r\n门丁（伸手拦路）：公子请留步！\r\n方闲_白袍造型（扬脸）：我是赵公子的朋友，怎么，你们还敢拦我不成？\r\n门丁（弯腰）：不敢不敢。今天赵老太爷过寿，少爷特地吩咐了，得有请柬才让进门。唐突之处，还望恕罪。\r\n△方闲_白袍造型站在原地，脸上仍端着富家公子的傲气，神识却已越过大门，探进宅里。探查遇到阻碍，随后被他轻轻越过。\r\n△内宅柜里，一只玉匣封存着花。腐臭正从那里透出。方闲_白袍造型眼神微动，没有硬闯。\r\n方闲_白袍造型（OS）：尸骨花。只长在乱葬岗、战场这些煞气重的地方，花期仅有半月。有人趁花开时采下，用秘法封在匣里，才留到现在。赵家到底准备做什么？\r\n方闲_白袍造型：哼。我们走。\r\n△他牵夏叶走远，取出两张摇椅，放到路边槐树下，安安稳稳坐下。夏叶坐在另一张上，他把纸包打开，目光却一直落在赵府门口。\r\n\r\n32-4\r\n场景：赵府密闭房间，日，内\r\n人物：赵公子、赵家主、赵家亲眷\r\n\r\n△狭小屋里挤着赵家老小，没有寿宴，也没有宾客。赵公子用蘸过香料的手帕捂住口鼻，贴在柜旁，坐立难安。\r\n△柜里玉匣紧闭，仍压不住腐臭。其余亲眷却像毫无所觉，目光不时投向柜子。\r\n赵公子：大人到底什么时候来？总用香气遮掩也不是个办法，时间长了难免令人起疑，今天借家祖过寿的名义买来桂花糕，后面几天怎么办？\r\n赵家主：别急，那位大人说了要取，就一定会来。\r\n赵公子（换一块手帕）：那咱有什么好处呢？\r\n赵家主（拍他后脑）：好处？什么好处？！能帮那位大人做事，就是最大的好处！\r\n△他起身抚摸柜面，神色狂热。赵公子退后两步，望过一屋亲人，没有人来帮他说话。他将手帕攥紧，肩膀僵住。\r\n△门窗闭得严实，柜里的花被稳妥供在中间。全城买来的桂花糕留在外面，甜香不断往屋中灌，却始终遮不住那股尸臭。\r\n\r\n32-5\r\n场景：武治县外隐蔽青山小屋，日，内转外\r\n人物：左护法、右护法\r\n\r\n△一男一女坐在小屋内。门外青山被灵力遮蔽，山下路人循路直行，却在不觉间绕开山脚。\r\n左护法：两个月了，该去武治县看看了。\r\n右护法：小心点。吾主出关在即，不容有失。\r\n左护法：一朵尸骨花罢了，我一没杀人，二没抢掠，不会有人留意的。\r\n右护法：快去快回，有了这朵尸骨花，吾主便能修成人间绝顶。\r\n左护法：等我消息。\r\n△他走出门，黑袍下露出一张和善娃娃脸，神情平静，朝武治县而去。\r\n\r\n【第32集完】",
+      "scriptDigest": "32a4e0b66d89adfc0fde6b8740bc78060cf0c486846c8eb0e183a152af8932b9",
+      "allowedAssetIds": [
+        "wugu-rural-hut-day",
+        "wugu-elder-black-robe",
+        "wugu-travel-bundle-default",
+        "wuzhi-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wuzhi-captain-meng-default",
+        "junzi-sword-kurong",
+        "wuzhi-pastry-street-day",
+        "wuzhi-zhao-gate-day",
+        "wuzhi-pastry-owner-a-default",
+        "wuzhi-pastry-owner-b-default",
+        "wuzhi-zhao-gatekeeper-default",
+        "wuzhi-child-default",
+        "wuzhi-mung-cake-default",
+        "wuzhi-pastry-wrap-default",
+        "fang-handkerchief-default",
+        "wuzhi-two-rocking-chairs-default",
+        "zhao-corpse-flower-case-default",
+        "wuzhi-zhao-closed-room-day",
+        "zhao-young-master-default",
+        "zhao-family-head-default",
+        "zhao-family-group-default",
+        "zhao-perfumed-handkerchief-default",
+        "wuzhi-hidden-hut-day",
+        "wuzhi-left-guardian-default",
+        "wuzhi-right-guardian-default",
+        "wuzhi-road-passers-default",
+        "zhao-second-handkerchief-default",
+        "wuzhi-zhao-interior-cabinet-032-day",
+        "wuzhi-zhao-roadside-locust-tree-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "wugu-rural-hut-day",
+          "usage": "visual",
+          "label": "北域小屋",
+          "quote": "场景：北域郊外小屋，日，内",
+          "offset": 23,
+          "sceneId": "32-01"
+        },
+        {
+          "assetId": "wugu-elder-black-robe",
+          "usage": "visual",
+          "label": "无骨老人",
+          "quote": "无骨老人坐下又起来，在小屋里来回走",
+          "offset": 50,
+          "sceneId": "32-01"
+        },
+        {
+          "assetId": "wugu-travel-bundle-default",
+          "usage": "visual",
+          "label": "行囊",
+          "quote": "他背起行囊，推门出去",
+          "offset": 165,
+          "sceneId": "32-01"
+        },
+        {
+          "assetId": "pei-changzai-red-dress",
+          "usage": "mention",
+          "label": "裴长在",
+          "quote": "裴长在与燕庆都已不在",
+          "offset": 119,
+          "sceneId": "32-01"
+        },
+        {
+          "assetId": "yan-qing-default",
+          "usage": "mention",
+          "label": "燕庆",
+          "quote": "裴长在与燕庆都已不在",
+          "offset": 119,
+          "sceneId": "32-01"
+        },
+        {
+          "assetId": "wuzhi-yamen-day",
+          "usage": "visual",
+          "label": "武治县衙",
+          "quote": "场景：武治县衙，日，内",
+          "offset": 194,
+          "sceneId": "32-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型坐在案前",
+          "offset": 229,
+          "sceneId": "32-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：孟捕头",
+          "offset": 276,
+          "sceneId": "32-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶在旁边摆弄枯荣",
+          "offset": 246,
+          "sceneId": "32-02"
+        },
+        {
+          "assetId": "wuzhi-captain-meng-default",
+          "usage": "visual",
+          "label": "孟捕头",
+          "quote": "孟捕头看了他一眼",
+          "offset": 483,
+          "sceneId": "32-02"
+        },
+        {
+          "assetId": "wuzhi-captain-meng-default",
+          "usage": "speaker",
+          "label": "孟捕头",
+          "quote": "孟捕头（想了想）：前些日子倒有一起怨灵案",
+          "offset": 307,
+          "sceneId": "32-02"
+        },
+        {
+          "assetId": "junzi-sword-kurong",
+          "usage": "visual",
+          "label": "枯荣",
+          "quote": "夏叶在旁边摆弄枯荣",
+          "offset": 246,
+          "sceneId": "32-02"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "mention",
+          "label": "洛晓晓",
+          "quote": "洛晓晓解决了",
+          "offset": 341,
+          "sceneId": "32-02"
+        },
+        {
+          "assetId": "wuzhi-pastry-street-day",
+          "usage": "visual",
+          "label": "点心铺街",
+          "quote": "场景：武治县街头、赵府门前，日，外",
+          "offset": 839,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-zhao-gate-day",
+          "usage": "visual",
+          "label": "赵府门前",
+          "quote": "牵着人直奔正门",
+          "offset": 1461,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型走到点心铺前",
+          "offset": 887,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：每样来一点。",
+          "offset": 973,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶停在他身边",
+          "offset": 901,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶（抽鼻子）：好香。",
+          "offset": 1325,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-pastry-owner-a-default",
+          "usage": "visual",
+          "label": "第一掌柜",
+          "quote": "点心铺掌柜：桂花糕？早没了",
+          "offset": 943,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-pastry-owner-a-default",
+          "usage": "speaker",
+          "label": "第一掌柜",
+          "quote": "点心铺掌柜：桂花糕？早没了",
+          "offset": 943,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-pastry-owner-b-default",
+          "usage": "visual",
+          "label": "另一掌柜",
+          "quote": "掌柜一边包点心，一边撇嘴",
+          "offset": 1122,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-pastry-owner-b-default",
+          "usage": "speaker",
+          "label": "另一掌柜",
+          "quote": "另一掌柜：桂花糕？早没了",
+          "offset": 1048,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-zhao-gatekeeper-default",
+          "usage": "visual",
+          "label": "门丁",
+          "quote": "门丁（伸手拦路）：公子请留步！",
+          "offset": 1491,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-zhao-gatekeeper-default",
+          "usage": "speaker",
+          "label": "门丁",
+          "quote": "门丁（伸手拦路）：公子请留步！",
+          "offset": 1491,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-child-default",
+          "usage": "visual",
+          "label": "路过小孩",
+          "quote": "有小孩经过",
+          "offset": 1306,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-mung-cake-default",
+          "usage": "visual",
+          "label": "绿豆糕",
+          "quote": "先拿一块绿豆糕给夏叶",
+          "offset": 1003,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-donkey-roll-default",
+          "usage": "mention",
+          "label": "驴打滚（仅提及或神识探知，普通镜头不见）",
+          "quote": "绿豆糕，驴打滚，这些要不要",
+          "offset": 957,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-pastry-wrap-default",
+          "usage": "visual",
+          "label": "纸包",
+          "quote": "纸包递过来",
+          "offset": 990,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "fang-handkerchief-default",
+          "usage": "visual",
+          "label": "手帕",
+          "quote": "拿手帕擦过她嘴角",
+          "offset": 1346,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-two-rocking-chairs-default",
+          "usage": "visual",
+          "label": "两张摇椅",
+          "quote": "取出两张摇椅",
+          "offset": 1794,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "zhao-corpse-flower-case-default",
+          "usage": "visual",
+          "label": "玉匣",
+          "quote": "内宅柜里，一只玉匣封存着花",
+          "offset": 1652,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "zhao-corpse-flower-default",
+          "usage": "mention",
+          "label": "尸骨花神识所见（仅提及或神识探知，普通镜头不见）",
+          "quote": "内宅柜里，一只玉匣封存着花",
+          "offset": 1652,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-zhao-closed-room-day",
+          "usage": "visual",
+          "label": "赵府密闭房",
+          "quote": "场景：赵府密闭房间，日，内",
+          "offset": 1854,
+          "sceneId": "32-04"
+        },
+        {
+          "assetId": "zhao-young-master-default",
+          "usage": "visual",
+          "label": "赵公子",
+          "quote": "赵公子用蘸过香料的手帕捂住口鼻",
+          "offset": 1911,
+          "sceneId": "32-04"
+        },
+        {
+          "assetId": "zhao-young-master-default",
+          "usage": "speaker",
+          "label": "赵公子",
+          "quote": "赵公子：大人到底什么时候来？",
+          "offset": 1976,
+          "sceneId": "32-04"
+        },
+        {
+          "assetId": "zhao-family-head-default",
+          "usage": "visual",
+          "label": "赵家主",
+          "quote": "赵家主（拍他后脑）",
+          "offset": 2086,
+          "sceneId": "32-04"
+        },
+        {
+          "assetId": "zhao-family-head-default",
+          "usage": "speaker",
+          "label": "赵家主",
+          "quote": "赵家主：别急，那位大人说了要取",
+          "offset": 2040,
+          "sceneId": "32-04"
+        },
+        {
+          "assetId": "zhao-family-group-default",
+          "usage": "visual",
+          "label": "赵家亲眷",
+          "quote": "狭小屋里挤着赵家老小",
+          "offset": 1889,
+          "sceneId": "32-04"
+        },
+        {
+          "assetId": "zhao-perfumed-handkerchief-default",
+          "usage": "visual",
+          "label": "香料手帕",
+          "quote": "赵公子用蘸过香料的手帕捂住口鼻",
+          "offset": 1911,
+          "sceneId": "32-04"
+        },
+        {
+          "assetId": "zhao-corpse-flower-case-default",
+          "usage": "visual",
+          "label": "闭合玉匣",
+          "quote": "柜里玉匣紧闭",
+          "offset": 1940,
+          "sceneId": "32-04"
+        },
+        {
+          "assetId": "wuzhi-hidden-hut-day",
+          "usage": "visual",
+          "label": "青山小屋",
+          "quote": "场景：武治县外隐蔽青山小屋，日，内转外",
+          "offset": 2239,
+          "sceneId": "32-05"
+        },
+        {
+          "assetId": "wuzhi-left-guardian-default",
+          "usage": "visual",
+          "label": "左护法",
+          "quote": "他走出门，黑袍下露出一张和善娃娃脸",
+          "offset": 2433,
+          "sceneId": "32-05"
+        },
+        {
+          "assetId": "wuzhi-left-guardian-default",
+          "usage": "speaker",
+          "label": "左护法",
+          "quote": "左护法：两个月了，该去武治县看看了。",
+          "offset": 2316,
+          "sceneId": "32-05"
+        },
+        {
+          "assetId": "wuzhi-right-guardian-default",
+          "usage": "visual",
+          "label": "右护法",
+          "quote": "一男一女坐在小屋内",
+          "offset": 2275,
+          "sceneId": "32-05"
+        },
+        {
+          "assetId": "wuzhi-right-guardian-default",
+          "usage": "speaker",
+          "label": "右护法",
+          "quote": "右护法：小心点。吾主出关在即，不容有失。",
+          "offset": 2336,
+          "sceneId": "32-05"
+        },
+        {
+          "assetId": "wuzhi-road-passers-default",
+          "usage": "visual",
+          "label": "山下路人",
+          "quote": "山下路人循路直行",
+          "offset": 2295,
+          "sceneId": "32-05"
+        },
+        {
+          "assetId": "zhao-second-handkerchief-default",
+          "usage": "visual",
+          "label": "更换的另一块手帕",
+          "quote": "赵公子（换一块手帕）",
+          "offset": 2064,
+          "sceneId": "32-04"
+        },
+        {
+          "assetId": "wuzhi-zhao-interior-cabinet-032-day",
+          "usage": "visual",
+          "label": "赵府内宅柜中近景",
+          "quote": "内宅柜里，一只玉匣封存着花",
+          "offset": 1652,
+          "sceneId": "32-03"
+        },
+        {
+          "assetId": "wuzhi-zhao-roadside-locust-tree-default",
+          "usage": "visual",
+          "label": "赵府外路边槐树",
+          "quote": "放到路边槐树下",
+          "offset": 1801,
+          "sceneId": "32-03"
+        }
+      ]
+    }
+  ]
+}

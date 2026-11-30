@@ -1,0 +1,267 @@
+{
+  "episodeId": "e013",
+  "scriptDigest": "517024d4aee4bc91de9e31765ae68446bacdcf1d00a08b9c21f2013deba032f2",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "辞行与挽留",
+      "duration": 28,
+      "summary": "府衙案前柳湘灵垂眼看卷宗，腰间佩双剑；赵捕头在案旁。 柳湘灵向门外走，赵捕头在旁跟着劝留。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "liu-xiangling-default",
+        "zhao-captain-default",
+        "liu-xiangling-paired-swords-default",
+        "yinyue-case-file-default"
+      ],
+      "sourceSceneIds": [
+        "13-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "堂外熟悉的声音",
+      "duration": 25,
+      "summary": "柳湘灵走向堂门，赵捕头跟在身侧。 堂外两人仍未入画，柳湘灵听见声音停步望门。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "xia-human-tied-hair",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "13-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "雪下回忆",
+      "duration": 8,
+      "summary": "昔年傍晚的快雪堂外，柳湘灵在松树下，方闲抱包经过。 柳先背身离开树下，方闲抱紧包回头只看见背影。",
+      "assetIds": [
+        "tingxue-kuaixue-forecourt-day",
+        "liu-xiangling-past-outerwear",
+        "fang-white",
+        "fang-past-bundle-default"
+      ],
+      "sourceSceneIds": [
+        "13-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "堂前再遇",
+      "duration": 23,
+      "summary": "回到府衙堂内，柳湘灵松开攥紧的手，赵跟在她身旁。 方闲和夏叶沿堂前石板路靠近，柳仍望向门口。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "liu-xiangling-default",
+        "zhao-captain-default",
+        "liu-xiangling-paired-swords-default",
+        "weicheng-yamen-forecourt-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "13-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "认出与拦路",
+      "duration": 20,
+      "summary": "方闲与夏叶走到堂前，柳湘灵在门侧望向他们。 双剑插入石板阻路，方闲沿剑旁退半步。",
+      "assetIds": [
+        "weicheng-yamen-forecourt-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default"
+      ],
+      "sourceSceneIds": [
+        "13-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "急辩与变草",
+      "duration": 26,
+      "summary": "双剑插在石板，方闲站在剑旁，柳在堂门前。 方闲说完穿旧衣裳，正要扯袖给柳看。",
+      "assetIds": [
+        "weicheng-yamen-forecourt-day",
+        "liu-xiangling-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "liu-xiangling-paired-swords-default"
+      ],
+      "sourceSceneIds": [
+        "13-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "不是要债",
+      "duration": 29,
+      "summary": "方闲刚说完衣裳穿旧，夏叶在他身旁，柳和插地双剑在附近。 夏叶恢复人形站稳，方闲面对赵捕头。",
+      "assetIds": [
+        "weicheng-yamen-forecourt-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "xia-grass-default",
+        "zhao-captain-default"
+      ],
+      "sourceSceneIds": [
+        "13-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "牵手与同行",
+      "duration": 23,
+      "summary": "夏叶站在方闲身旁，方闲正对赵捕头，双剑插在石板。 双剑回鞘，方闲牵夏叶带路，柳跟随，赵招呼捕快。",
+      "assetIds": [
+        "weicheng-yamen-forecourt-day",
+        "zhao-captain-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "liu-xiangling-paired-swords-default",
+        "liu-xiangling-default",
+        "weicheng-yamen-officers-default"
+      ],
+      "sourceSceneIds": [
+        "13-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "路上问课",
+      "duration": 14,
+      "summary": "方闲牵夏叶走在小路前面，柳隔几步，赵与捕快更后。 夏叶揉过额头，仰脸笑着说没懂。",
+      "assetIds": [
+        "weicheng-suburb-path-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "zhao-captain-default",
+        "weicheng-yamen-officers-default"
+      ],
+      "sourceSceneIds": [
+        "13-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "记住点心",
+      "duration": 14,
+      "summary": "方闲和夏叶继续走在路前，柳隔几步跟着。 夏叶刚问明天去银月轩吃点心。",
+      "assetIds": [
+        "weicheng-suburb-path-day",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "13-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "柳的心声",
+      "duration": 17,
+      "summary": "方闲和夏叶牵手同行，柳隔几步跟在后。 柳放下剑鞘旁的手继续跟随，前方两人仍并肩走。",
+      "assetIds": [
+        "weicheng-suburb-path-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default"
+      ],
+      "sourceSceneIds": [
+        "13-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "陶子真醒来",
+      "duration": 15,
+      "summary": "上午农家院门前，方闲与夏叶来到门口。 陶子真被制住话声、指嘴摆手；方闲带夏叶向正堂走，柳跟随。",
+      "assetIds": [
+        "farm-courtyard-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tao-zizhen-default",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default"
+      ],
+      "sourceSceneIds": [
+        "13-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "赵捕头查验",
+      "duration": 22,
+      "summary": "正堂八名魔修仍躺在原处，青槐干血和断匕首在旁。 赵捕头查验后看向方闲并点头，准备招呼捕快。",
+      "assetIds": [
+        "farm-main-hall-day",
+        "qing-huai-injured-013",
+        "qing-huai-dagger-broken",
+        "farm-tall-man-011-default",
+        "farm-young-cultivator-default",
+        "farm-five-cultivators-default",
+        "farm-courtyard-day",
+        "zhao-captain-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default"
+      ],
+      "sourceSceneIds": [
+        "13-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "押解与夏至",
+      "duration": 24,
+      "summary": "赵在正堂向门外准备招手；捕快首帧在门外可见，方闲、夏叶、柳在门边。 八人押向院外，方闲与夏叶牵手，柳垂眼抚平袖口。",
+      "assetIds": [
+        "farm-main-hall-day",
+        "zhao-captain-default",
+        "weicheng-yamen-officers-default",
+        "qing-huai-injured-013",
+        "qing-huai-dagger-broken",
+        "farm-tall-man-011-default",
+        "farm-young-cultivator-default",
+        "farm-five-cultivators-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "farm-courtyard-day"
+      ],
+      "sourceSceneIds": [
+        "13-05"
+      ],
+      "combat": false
+    }
+  ]
+}

@@ -1,0 +1,862 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "chopsticks",
+      "name": "筷子",
+      "kind": "prop"
+    },
+    {
+      "id": "wine-cup",
+      "name": "酒杯",
+      "kind": "prop"
+    },
+    {
+      "id": "sweet-taro-soup",
+      "name": "糖芋苗",
+      "kind": "prop"
+    },
+    {
+      "id": "taro-bowl",
+      "name": "糖芋苗碗",
+      "kind": "prop"
+    },
+    {
+      "id": "taro-spoon",
+      "name": "汤勺",
+      "kind": "prop"
+    },
+    {
+      "id": "candied-fruit-009",
+      "name": "第九集蜜饯",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-zhengqing",
+      "name": "明正卿",
+      "kind": "character"
+    },
+    {
+      "id": "ming-fang-message-pendant",
+      "name": "明正卿交给方闲的联络玉佩",
+      "kind": "prop"
+    },
+    {
+      "id": "chaoge-autumn-inn-street",
+      "name": "朝歌初秋客栈街头",
+      "kind": "scene"
+    },
+    {
+      "id": "chaoge-inn-dining",
+      "name": "朝歌客栈食堂",
+      "kind": "scene"
+    },
+    {
+      "id": "chaoge-inn-room",
+      "name": "朝歌客栈客房",
+      "kind": "scene"
+    },
+    {
+      "id": "chaoge-street-demons",
+      "name": "朝歌街头妖怪群像",
+      "kind": "character"
+    },
+    {
+      "id": "chaoge-street-people",
+      "name": "朝歌街头百姓",
+      "kind": "character"
+    },
+    {
+      "id": "jiang-li-ghost",
+      "name": "姜离",
+      "kind": "character"
+    },
+    {
+      "id": "ming-personal-bag-040",
+      "name": "明正卿朝歌随身袋",
+      "kind": "prop"
+    },
+    {
+      "id": "fang-debt-repayment-bag",
+      "name": "方闲交明正卿还债储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "li-yaohuo-gift-rose-wine",
+      "name": "离曜火赠予的蔷薇露",
+      "kind": "prop"
+    },
+    {
+      "id": "chaoge-inn-meal",
+      "name": "朝歌客栈饭菜",
+      "kind": "prop"
+    },
+    {
+      "id": "chaoge-inn-rocking-chair",
+      "name": "朝歌客房摇椅",
+      "kind": "prop"
+    },
+    {
+      "id": "chaoge-inn-candle",
+      "name": "朝歌客房烛灯",
+      "kind": "prop"
+    },
+    {
+      "id": "chaoge-inn-grand-sign-040",
+      "name": "朝歌客栈气派招牌",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "chopsticks-default",
+      "subjectId": "chopsticks",
+      "name": "筷子",
+      "versionLabel": "筷子",
+      "imagePrompt": "筷子，纯白无缝背景，居中单视图，一双古风筷子平行摆放、完整呈现，木质纹理为可编辑建议，画面只出现筷子。",
+      "aliases": [
+        "筷子"
+      ]
+    },
+    {
+      "id": "wine-cup-default",
+      "subjectId": "wine-cup",
+      "name": "酒杯",
+      "versionLabel": "酒杯",
+      "imagePrompt": "酒杯，纯白无缝背景，居中单视图，一只古风酒杯完整呈现，杯口与杯身清晰，材质及颜色可编辑，画面只出现酒杯。",
+      "aliases": [
+        "酒杯"
+      ]
+    },
+    {
+      "id": "sweet-taro-soup-default",
+      "subjectId": "sweet-taro-soup",
+      "name": "糖芋苗",
+      "versionLabel": "糖芋苗",
+      "imagePrompt": "糖芋苗，纯白无缝背景，居中单视图，一份可见芋苗的甜汤食物完整呈现，颜色和芋苗形状可编辑，画面只出现食物本体。",
+      "aliases": [
+        "糖芋苗"
+      ]
+    },
+    {
+      "id": "taro-bowl-default",
+      "subjectId": "taro-bowl",
+      "name": "糖芋苗碗",
+      "versionLabel": "食用碗",
+      "imagePrompt": "糖芋苗碗，纯白无缝背景，居中单视图，一只古风食用碗完整入镜，材质与颜色可编辑，画面只出现碗。",
+      "aliases": [
+        "碗"
+      ]
+    },
+    {
+      "id": "taro-spoon-default",
+      "subjectId": "taro-spoon",
+      "name": "汤勺",
+      "versionLabel": "汤勺",
+      "imagePrompt": "汤勺，纯白无缝背景，居中单视图，一只古风小勺完整入镜，材质和颜色可编辑，画面只出现汤勺。",
+      "aliases": [
+        "勺子"
+      ]
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "candied-fruit-009-default",
+      "subjectId": "candied-fruit-009",
+      "name": "第九集蜜饯",
+      "versionLabel": "蜜饯",
+      "imagePrompt": "第九集蜜饯，纯白无缝背景，居中单视图，一份蜜饯完整入镜，色彩与果形可编辑，画面只出现蜜饯。",
+      "aliases": [
+        "蜜饯"
+      ]
+    },
+    {
+      "id": "ming-fang-message-pendant-default",
+      "subjectId": "ming-fang-message-pendant",
+      "name": "明正卿交给方闲的联络玉佩",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿交给方闲的联络玉佩，纯白无缝背景，居中单视图，一枚古风玉佩本体完整入镜，具体颜色与纹饰待定，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "明正卿交给方闲的联络玉佩"
+      ]
+    },
+    {
+      "id": "ming-zhengqing-white-031",
+      "subjectId": "ming-zhengqing",
+      "name": "明正卿_白衣",
+      "versionLabel": "白衣",
+      "imagePrompt": "古风修仙三维动画，明正卿本人，白衣少年，面貌连续，衣饰细节可编辑。",
+      "aliases": [
+        "明正卿"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "chaoge-autumn-inn-street-day",
+      "subjectId": "chaoge-autumn-inn-street",
+      "name": "朝歌初秋客栈街头",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 客栈前街道与泛黄梧桐。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "朝歌初秋客栈街头"
+      ]
+    },
+    {
+      "id": "chaoge-inn-dining-day",
+      "subjectId": "chaoge-inn-dining",
+      "name": "朝歌客栈食堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 客栈食堂、入口、桌席与楼梯。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "朝歌客栈食堂"
+      ]
+    },
+    {
+      "id": "chaoge-inn-room-night",
+      "subjectId": "chaoge-inn-room",
+      "name": "朝歌客栈客房",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 客房门窗、床、床底空隙与摇椅。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "朝歌客栈客房"
+      ]
+    },
+    {
+      "id": "chaoge-street-demons-default",
+      "subjectId": "chaoge-street-demons",
+      "name": "朝歌街头妖怪群像",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，若干可见狐耳或尾巴的妖怪，人物可区分，其他物种未明；未明细节可编辑。",
+      "aliases": [
+        "朝歌街头妖怪群像",
+        "妖怪"
+      ]
+    },
+    {
+      "id": "chaoge-street-people-default",
+      "subjectId": "chaoge-street-people",
+      "name": "朝歌街头百姓",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，街头路人及雇主群像，人物可区分；未明细节可编辑。",
+      "aliases": [
+        "朝歌街头百姓",
+        "百姓"
+      ]
+    },
+    {
+      "id": "jiang-li-ghost-transparent",
+      "subjectId": "jiang-li-ghost",
+      "name": "姜离",
+      "versionLabel": "虚幻红衣",
+      "imagePrompt": "架空古风修仙三维动画，红衣少女鬼影，长发，脸白无血色，身体虚幻半透明，其他细节可编辑。",
+      "aliases": [
+        "姜离"
+      ],
+      "voiceDescription": {
+        "text": "少女女声，中高音清亮，自然清楚，中等音量，中速，普通话；哭丧为当镜表现，其他音色口音待试音。"
+      }
+    },
+    {
+      "id": "jiang-li-ghost-solid",
+      "subjectId": "jiang-li-ghost",
+      "name": "姜离_凝实",
+      "versionLabel": "凝实红衣",
+      "imagePrompt": "架空古风修仙三维动画，同一红衣少女鬼影姜离，身体渐渐凝实，长发垂落，脸白得毫无血色，面容连续。",
+      "aliases": [
+        "姜离"
+      ],
+      "voiceDescription": {
+        "text": "少女女声，中高音清亮，自然清楚，中等音量，中速，普通话；哭丧为当镜表现，其他音色口音待试音。"
+      }
+    },
+    {
+      "id": "ming-personal-bag-040-default",
+      "subjectId": "ming-personal-bag-040",
+      "name": "明正卿朝歌随身袋",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿朝歌随身袋，纯白无缝背景，居中单视图，一只古风储物袋，与其他袋是否同实物未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "明正卿朝歌随身袋"
+      ]
+    },
+    {
+      "id": "fang-debt-repayment-bag-default",
+      "subjectId": "fang-debt-repayment-bag",
+      "name": "方闲交明正卿还债储物袋",
+      "versionLabel": "常态",
+      "imagePrompt": "方闲交明正卿还债储物袋，纯白无缝背景，居中单视图，一只古风储物袋，含方闲积蓄，与演出赏物袋是否同实物未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "方闲交明正卿还债储物袋"
+      ]
+    },
+    {
+      "id": "li-yaohuo-gift-rose-wine-default",
+      "subjectId": "li-yaohuo-gift-rose-wine",
+      "name": "离曜火赠予的蔷薇露",
+      "versionLabel": "常态",
+      "imagePrompt": "离曜火赠予的蔷薇露，纯白无缝背景，居中单视图，一坛古风蔷薇露，与先前酒坛是否同实物未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "离曜火赠予的蔷薇露"
+      ]
+    },
+    {
+      "id": "chaoge-inn-meal-default",
+      "subjectId": "chaoge-inn-meal",
+      "name": "朝歌客栈饭菜",
+      "versionLabel": "常态",
+      "imagePrompt": "朝歌客栈饭菜，纯白无缝背景，居中单视图，一份古风饭菜，菜色原文未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "朝歌客栈饭菜"
+      ]
+    },
+    {
+      "id": "chaoge-inn-rocking-chair-default",
+      "subjectId": "chaoge-inn-rocking-chair",
+      "name": "朝歌客房摇椅",
+      "versionLabel": "常态",
+      "imagePrompt": "朝歌客房摇椅，纯白无缝背景，居中单视图，一张古风摇椅，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "朝歌客房摇椅"
+      ]
+    },
+    {
+      "id": "chaoge-inn-candle-default",
+      "subjectId": "chaoge-inn-candle",
+      "name": "朝歌客房烛灯",
+      "versionLabel": "常态",
+      "imagePrompt": "朝歌客房烛灯，纯白无缝背景，居中单视图，一支古风烛灯，材料形制可编辑，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "朝歌客房烛灯"
+      ]
+    },
+    {
+      "id": "chaoge-inn-grand-sign-040-default",
+      "subjectId": "chaoge-inn-grand-sign-040",
+      "name": "朝歌客栈气派招牌",
+      "versionLabel": "常态",
+      "imagePrompt": "朝歌客栈气派招牌，纯白无缝背景，居中单视图，一块气派客栈招牌，店名原文未给，不虚构字句，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "朝歌客栈气派招牌"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e040",
+      "number": 40,
+      "title": "第四十集",
+      "script": "第40集　先把钱寄回家\r\n\r\n40-1\r\n场景：朝歌街头，初秋，日，外\r\n人物：方闲_白袍造型、夏叶、明正卿、妖怪与百姓\r\n\r\n△初秋的梧桐叶泛黄。街上狐耳与寻常发髻混在人群里，妖怪堂而皇之走过，路人早已见怪不怪。\r\n△夏叶盯着一对随风轻动的毛耳朵，忍不住多看几眼。方闲_白袍造型也被眼前景象震了一下，随后取出传讯玉佩。\r\n△有妖怪在街边表演才艺，收下客人赏钱；也有妖怪与雇主同行，耳朵尾巴都无需藏起。挑担的、买东西的照常穿行其间，没人为异族出现停下脚步。夏叶低头摸摸自己的发顶，那里只有寻常头发，她又羡慕地望了一眼那对狐耳。\r\n方闲_白袍造型：我到朝歌了。\r\n△位置传出。不多时，明正卿从人群那头招手，小跑过来，到了近前，却又不自然地将手背到身后。\r\n明正卿：师姐！师姐，你……怎么也来了？你不是要去洛阳么？\r\n方闲_白袍造型（笑）：我顺路来看看你。\r\n明正卿（倒退两步）：啊？哈，哈哈，师姐你真好……\r\n方闲_白袍造型：在朝歌过得怎么样？钱够用吧？\r\n明正卿（避开后一句）：我挺好的。\r\n方闲_白袍造型（指向旁边客栈）：吃饭了么？\r\n明正卿：还没。我在朝歌待了好多天，知道几个便宜又好吃的店面，我带你去……\r\n方闲_白袍造型：不用，就这家。\r\n明正卿（看着气派招牌）：师姐你……要请客？\r\n方闲_白袍造型（领夏叶进门）：发了笔小财。爱来不来。\r\n△明正卿站在门口迟疑了好一阵，摸摸自己的储物袋，终于小心跟进去。\r\n\r\n40-2\r\n场景：朝歌客栈食堂，日，内\r\n人物：方闲_白袍造型、夏叶、明正卿\r\n\r\n△菜点好，方闲_白袍造型拿出离曜火所赠的蔷薇露，推过去酒盅。明正卿看看菜，仍没彻底放心。\r\n方闲_白袍造型：见到展清秋和柳湘灵了？\r\n明正卿：见到了。展清秋向我问过你。\r\n方闲_白袍造型：他说什么？\r\n明正卿（试探）：他问你为什么没来。我说师兄神神秘秘的，随性得很。还说有机会带他认识认识你，毕竟师姐你长得这么好看……\r\n△话说完，他的脚已经悄悄往后挪，方闲_白袍造型却只是点头。\r\n方闲_白袍造型：哦。\r\n明正卿：诶？\r\n△方闲_白袍造型斟满酒，忽然抬眼。明正卿刚放松的肩膀立即绷紧。\r\n方闲_白袍造型：上次我传讯给你，你为什么没回？\r\n明正卿：我，我那天睡得早。没看见。\r\n方闲_白袍造型：没看见？那第二天呢？怎么不回？你一直睡到今天？\r\n△明正卿额角冒汗，手指无意识搓着杯沿。\r\n明正卿：我，我忘了。师兄你别生气，这么点小事，不至于跑到朝歌来，跋山涉水的，多辛苦……\r\n方闲_白袍造型：知道错了？\r\n明正卿（连连点头）：知道了。下次一定回！\r\n方闲_白袍造型：我来朝歌，还有第二件事。武比，夏叶要去。\r\n明正卿（看向夏叶）：啊？师兄看上头名的花红了？\r\n方闲_白袍造型：对。\r\n明正卿（恍然点头）：好，我明白了！\r\n△他重新端起酒，心里已另有打算。夏叶仍在吃饭，没有接到这层眼神。\r\n明正卿（OS）：真遇上了，我就装作竭尽全力之后惜败。武比罢了。展清秋，以后还有机会打。\r\n△一个储物袋落到他手边。明正卿打开，神色骤变，忙抬头看师兄。\r\n方闲_白袍造型：这些钱你拿上，别乱花，回去帮宗门还债。\r\n方闲_白袍造型（OS）：只要夏叶赢了，还能有一大笔银两进账，挂个明面上的官职，每月领取俸禄。宗门的债，总得慢慢还。\r\n明正卿：师兄你……\r\n方闲_白袍造型（催促）：快收起来，看久了我怕我后悔。另外告诉那帮老头，我玩够了就回去。\r\n△明正卿捧着装有师兄近半积蓄的袋子，一时没能接话。方闲_白袍造型将目光挪开，重新拿酒，仿佛再看就真舍不得了。\r\n\r\n40-3\r\n场景：朝歌客栈食堂，日，内\r\n人物：方闲_白袍造型、夏叶、明正卿\r\n\r\n明正卿：你不去洛阳了？！\r\n方闲_白袍造型：不去了。\r\n明正卿（收好储物袋）：为什么？\r\n明正卿（OS）：他一向挺负责的，在山上亲力亲为，也确实有点心累。现在说要回去，是打算放松完，再重新担起责任了。\r\n方闲_白袍造型：因为我很随性啊。说不定我某天又跑了呢。\r\n△明正卿看看他，原本准备好的问题在嘴边转了一圈，没问出。方闲_白袍造型用胳膊肘轻碰身边女孩。\r\n方闲_白袍造型：你怕冷么？\r\n△夏叶停住筷子，认真想了片刻。她低头，又抬眼看向方闲_白袍造型，轻轻摇头。\r\n夏叶（OS）：草木都喜欢暖和的地方。可掌柜的家就在雪山上……这么想，似乎也没那么怕了。\r\n夏叶：不怕。\r\n方闲_白袍造型（看向师弟）：好。明白了？\r\n△明正卿苦苦想了一会儿，终于点头。\r\n明正卿：明白了。\r\n△他低头再摸摸装钱的袋子，神色也温和下来。方闲_白袍造型没有再提洛阳，夏叶坐在他旁边，桌上的酒还带着淡淡蔷薇香。\r\n\r\n40-4\r\n场景：朝歌客栈客房，夜，内\r\n人物：方闲_白袍造型、夏叶、姜离\r\n\r\n△空房窗边，红衣少女姜离双手托腮，闻着楼下鸡鸭肉香。门栓一响，她立即消失，藏进床底。\r\n△方闲_白袍造型带夏叶进门，点灯时往床边扫了一眼，随后在摇椅上坐下。夏叶端来糖芋苗，一小勺一小勺吃着。\r\n△床底，姜离悄悄探看，目光一直追着那只碗。她终于忍不住吸一口气，红豆甜香随之散去，嘴唇满足地抿了抿。\r\n姜离（OS）：这两人深更半夜共处一室，就为了吃东西吊人胃口？什么关系啊？富家千金与她的清冷管家？\r\n△夏叶又喝一勺，却迟迟没咽，低头看碗，眉尖渐渐皱起。\r\n夏叶：掌柜的……\r\n方闲_白袍造型（睁眼）：怎么了？\r\n夏叶（指碗）：不甜了。\r\n△方闲_白袍造型看看碗，叹口气，取出蜜饯递给她。他走到床边弯腰，一伸手，从床底拎出红衣少女。\r\n△姜离被捏住后颈，原本虚幻的身体渐渐凝实，长发垂落，脸白得毫无血色。夏叶的目光立即从蜜饯移过来。\r\n方闲_白袍造型（把她丢上床）：我本来不想管你的。\r\n方闲_白袍造型（OS）：这姑娘居然没有戾气，老实藏在床下，既不吓人，也不杀生。方才对上眼，反倒是她在害怕，跟我见过的厉鬼差别太大了。\r\n姜离（哭丧着脸）：英雄！别杀我！\r\n方闲_白袍造型：首先，你已经死了，还谈什么杀不杀。其次，你应该叫我仙师，或者少侠，而不是英雄。\r\n△姜离缩坐在床上，不敢乱动。方闲_白袍造型打量她，她也偷偷看他，惶恐全写在脸上。夏叶捧着蜜饯，一口也没再吃。\r\n△烛火将红衣映得更鲜亮。方闲_白袍造型站在床前，女鬼低下头，方才偷吃糖芋苗的一点满足，此刻已经荡然无存。\r\n\r\n【第40集完】",
+      "scriptDigest": "18d384db20186b96863374e99a7f84f5459ab6a8a20fc20fda1538a8319221d9",
+      "allowedAssetIds": [
+        "chaoge-autumn-inn-street-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-zhengqing-white-031",
+        "chaoge-street-demons-default",
+        "chaoge-street-people-default",
+        "ming-fang-message-pendant-default",
+        "ming-personal-bag-040-default",
+        "chaoge-inn-dining-day",
+        "li-yaohuo-gift-rose-wine-default",
+        "wine-cup-default",
+        "chaoge-inn-meal-default",
+        "fang-debt-repayment-bag-default",
+        "chopsticks-default",
+        "chaoge-inn-room-night",
+        "jiang-li-ghost-transparent",
+        "jiang-li-ghost-solid",
+        "chaoge-inn-rocking-chair-default",
+        "chaoge-inn-candle-default",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default",
+        "candied-fruit-009-default",
+        "chaoge-inn-grand-sign-040-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "chaoge-autumn-inn-street-day",
+          "usage": "visual",
+          "label": "朝歌街头",
+          "quote": "场景：朝歌街头，初秋，日，外",
+          "offset": 21,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型也被眼前景象震了一下",
+          "offset": 133,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：我到朝歌了。",
+          "offset": 265,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶低头摸摸自己的发顶",
+          "offset": 228,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿从人群那头招手",
+          "offset": 291,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿（避开后一句）：我挺好的。",
+          "offset": 428,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "chaoge-street-demons-default",
+          "usage": "visual",
+          "label": "妖怪群像",
+          "quote": "妖怪堂而皇之走过",
+          "offset": 89,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "chaoge-street-people-default",
+          "usage": "visual",
+          "label": "百姓",
+          "quote": "挑担的、买东西的照常穿行其间",
+          "offset": 201,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "ming-fang-message-pendant-default",
+          "usage": "visual",
+          "label": "方闲传讯玉佩",
+          "quote": "取出传讯玉佩",
+          "offset": 153,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "ming-personal-bag-040-default",
+          "usage": "visual",
+          "label": "明正卿随身袋",
+          "quote": "摸摸自己的储物袋",
+          "offset": 590,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "chaoge-inn-dining-day",
+          "usage": "visual",
+          "label": "客栈食堂",
+          "quote": "场景：朝歌客栈食堂，日，内",
+          "offset": 617,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型拿出离曜火所赠的蔷薇露",
+          "offset": 658,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：知道错了？",
+          "offset": 1041,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶仍在吃饭",
+          "offset": 1180,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿捧着装有师兄近半积蓄的袋子",
+          "offset": 1420,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：我，我忘了。",
+          "offset": 996,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "li-yaohuo-gift-rose-wine-default",
+          "usage": "visual",
+          "label": "赠酒",
+          "quote": "方闲_白袍造型拿出离曜火所赠的蔷薇露",
+          "offset": 658,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "wine-cup-default",
+          "usage": "visual",
+          "label": "酒盅",
+          "quote": "推过去酒盅",
+          "offset": 677,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "chaoge-inn-meal-default",
+          "usage": "visual",
+          "label": "饭菜",
+          "quote": "明正卿看看菜",
+          "offset": 683,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "fang-debt-repayment-bag-default",
+          "usage": "visual",
+          "label": "还债储物袋",
+          "quote": "一个储物袋落到他手边",
+          "offset": 1244,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "chaoge-inn-dining-day",
+          "usage": "visual",
+          "label": "客栈食堂",
+          "quote": "场景：朝歌客栈食堂，日，内",
+          "offset": 1483,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型用胳膊肘轻碰身边女孩",
+          "offset": 1678,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：你怕冷么？",
+          "offset": 1698,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶停住筷子",
+          "offset": 1714,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：不怕。",
+          "offset": 1797,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "他低头再摸摸装钱的袋子",
+          "offset": 1857,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：明白了。",
+          "offset": 1846,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "fang-debt-repayment-bag-default",
+          "usage": "visual",
+          "label": "还债储物袋",
+          "quote": "明正卿（收好储物袋）",
+          "offset": 1547,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "chopsticks-default",
+          "usage": "visual",
+          "label": "筷子",
+          "quote": "夏叶停住筷子",
+          "offset": 1714,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "li-yaohuo-gift-rose-wine-default",
+          "usage": "mention",
+          "label": "桌上酒有蔷薇香，酒坛当镜不一定可见",
+          "quote": "桌上的酒还带着淡淡蔷薇香",
+          "offset": 1899,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "chaoge-inn-room-night",
+          "usage": "visual",
+          "label": "朝歌客房",
+          "quote": "场景：朝歌客栈客房，夜，内",
+          "offset": 1922,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型带夏叶进门",
+          "offset": 2002,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（把她丢上床）：我本来不想管你的。",
+          "offset": 2323,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶端来糖芋苗",
+          "offset": 2035,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶（指碗）：不甜了。",
+          "offset": 2212,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "jiang-li-ghost-transparent",
+          "usage": "visual",
+          "label": "姜离虚幻",
+          "quote": "红衣少女姜离双手托腮",
+          "offset": 1963,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "jiang-li-ghost-transparent",
+          "usage": "speaker",
+          "label": "姜离OS",
+          "quote": "姜离（OS）：这两人深更半夜共处一室",
+          "offset": 2106,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "jiang-li-ghost-solid",
+          "usage": "visual",
+          "label": "姜离凝实",
+          "quote": "原本虚幻的身体渐渐凝实",
+          "offset": 2282,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "jiang-li-ghost-solid",
+          "usage": "speaker",
+          "label": "姜离",
+          "quote": "姜离（哭丧着脸）：英雄！别杀我！",
+          "offset": 2417,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "chaoge-inn-rocking-chair-default",
+          "usage": "visual",
+          "label": "摇椅",
+          "quote": "随后在摇椅上坐下",
+          "offset": 2026,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "chaoge-inn-candle-default",
+          "usage": "visual",
+          "label": "烛灯",
+          "quote": "烛火将红衣映得更鲜亮",
+          "offset": 2541,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "sweet-taro-soup-default",
+          "usage": "visual",
+          "label": "糖芋苗",
+          "quote": "夏叶端来糖芋苗",
+          "offset": 2035,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "taro-bowl-default",
+          "usage": "visual",
+          "label": "碗",
+          "quote": "目光一直追着那只碗",
+          "offset": 2065,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "taro-spoon-default",
+          "usage": "visual",
+          "label": "勺",
+          "quote": "夏叶又喝一勺",
+          "offset": 2157,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "candied-fruit-009-default",
+          "usage": "visual",
+          "label": "蜜饯",
+          "quote": "取出蜜饯递给她",
+          "offset": 2241,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "chaoge-inn-grand-sign-040-default",
+          "usage": "visual",
+          "label": "客栈招牌",
+          "quote": "明正卿（看着气派招牌）",
+          "offset": 524,
+          "sceneId": "40-01"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿OS",
+          "quote": "明正卿（OS）：真遇上了",
+          "offset": 1198,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲OS",
+          "quote": "方闲_白袍造型（OS）：只要夏叶赢了",
+          "offset": 1304,
+          "sceneId": "40-02"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿OS",
+          "quote": "明正卿（OS）：他一向挺负责的",
+          "offset": 1564,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶OS",
+          "quote": "夏叶（OS）：草木都喜欢暖和的地方",
+          "offset": 1752,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "jiang-li-ghost-transparent",
+          "usage": "speaker",
+          "label": "姜离吸气",
+          "quote": "她终于忍不住吸一口气",
+          "offset": 2075,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲叹气",
+          "quote": "方闲_白袍造型看看碗，叹口气",
+          "offset": 2226,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲OS",
+          "quote": "方闲_白袍造型（OS）：这姑娘居然没有戾气",
+          "offset": 2349,
+          "sceneId": "40-04"
+        },
+        {
+          "assetId": "li-yaohuo-gift-rose-wine-default",
+          "usage": "visual",
+          "label": "离曜火赠予的蔷薇露",
+          "quote": "桌上的酒还带着淡淡蔷薇香",
+          "offset": 1899,
+          "sceneId": "40-03"
+        },
+        {
+          "assetId": "wine-cup-default",
+          "usage": "visual",
+          "label": "酒杯",
+          "quote": "桌上的酒还带着淡淡蔷薇香",
+          "offset": 1899,
+          "sceneId": "40-03"
+        }
+      ]
+    }
+  ]
+}

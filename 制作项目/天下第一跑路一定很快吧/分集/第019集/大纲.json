@@ -1,0 +1,177 @@
+{
+  "episodeId": "e019",
+  "scriptDigest": "2ff2ba17aae6c482a20002932a833babfe4bc7de9250c7ca5904bce23cc19c10",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "纸钱与蔷薇露",
+      "duration": 27,
+      "summary": "后半夜屋门前，方闲蹲在纸钱旁。 方闲和夏叶各持一杯，夏叶刚抿酒，方闲饮尽示意空杯。",
+      "assetIds": [
+        "fan-house-exterior-night",
+        "fang-white",
+        "miao-paper-offerings-default",
+        "yinyue-rose-wine-default",
+        "wine-cup-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "19-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "枕肩入睡",
+      "duration": 15,
+      "summary": "两人坐在门边，各自持杯，方闲刚晃过空杯。 夏叶枕肩熟睡，方闲靠稳门框，目光落在她脸上。",
+      "assetIds": [
+        "fan-house-exterior-night",
+        "xia-human-tied-hair",
+        "fang-white",
+        "wine-cup-default"
+      ],
+      "sourceSceneIds": [
+        "19-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "清晨报活",
+      "duration": 14,
+      "summary": "清晨门前，夏叶仍靠在方闲肩头，屋内声音尚未响起。 樊雨婷行礼说愿意给报酬，转身去枕边。",
+      "assetIds": [
+        "fan-house-exterior-morning",
+        "fang-white",
+        "xia-human-tied-hair",
+        "fan-yuting-common",
+        "fan-bedroom-day"
+      ],
+      "sourceSceneIds": [
+        "19-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "不收钱袋",
+      "duration": 18,
+      "summary": "樊雨婷刚道谢，方闲站在屋内门口。 樊答说有玉佩类物件，正要从枕下找。",
+      "assetIds": [
+        "fan-bedroom-day",
+        "fan-yuting-common",
+        "fang-white",
+        "fan-money-pouch-default"
+      ],
+      "sourceSceneIds": [
+        "19-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "翡翠澄清",
+      "duration": 28,
+      "summary": "樊雨婷在枕边，方闲站在他身旁。 方闲把处理后的翡翠交还樊雨婷，三人离开。",
+      "assetIds": [
+        "fan-bedroom-day",
+        "fan-yuting-common",
+        "fang-white",
+        "fan-jade-stone-cloudy",
+        "fan-jade-stone-clear",
+        "xia-human-tied-hair",
+        "ming-zhengqing-default"
+      ],
+      "sourceSceneIds": [
+        "19-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "握手与盘缠",
+      "duration": 29,
+      "summary": "白日县衙正堂，李县令双手握着方闲的手。 明正卿站近，方闲松手，李县令揉手，夏叶在旁唤他。",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "19-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "多加三成",
+      "duration": 30,
+      "summary": "夏叶望着方闲，李县令与明正卿在旁。 李县令请方闲收下追加的报酬。",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "xia-human-tied-hair",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default"
+      ],
+      "sourceSceneIds": [
+        "19-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "领赏去",
+      "duration": 22,
+      "summary": "县令刚请方闲收下赏金，明正卿和夏叶在旁。 方闲三人走远，李县令在堂门边嘴角抽动。",
+      "assetIds": [
+        "lushu-yamen-hall-day",
+        "fang-white",
+        "li-magistrate-lushu-default",
+        "ming-zhengqing-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "19-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "药草地的令牌",
+      "duration": 21,
+      "summary": "夜间北域山野，无骨老人正在采药；痕迹与令牌暂在画外。 老人以灵力托起不明令牌，转身飞往罗睺宫。",
+      "assetIds": [
+        "northern-herb-ground-clues-night",
+        "wugu-elder-default",
+        "northern-herb-default",
+        "northern-herb-bag-default",
+        "luohou-unknown-token-default"
+      ],
+      "sourceSceneIds": [
+        "19-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "密室抉择",
+      "duration": 26,
+      "summary": "罗睺宫密室夜里，老人把令牌放到桌中央。 老人装好令牌出密室，理衣快步往议事殿。",
+      "assetIds": [
+        "luohou-secret-room-night",
+        "wugu-elder-default",
+        "luohou-unknown-token-default",
+        "luohou-secret-room-day"
+      ],
+      "sourceSceneIds": [
+        "19-04"
+      ],
+      "combat": false
+    }
+  ]
+}

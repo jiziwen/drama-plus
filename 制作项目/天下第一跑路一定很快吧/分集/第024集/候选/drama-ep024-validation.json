@@ -1,0 +1,51 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 56,
+  "assets": 865,
+  "storyboards": 1,
+  "warnings": [
+    {
+      "code": "ASSET_AMBIGUOUS",
+      "cardId": "part1",
+      "message": "字条与易容 镜头 09的「夏叶」有多个匹配，请用 @ 选定具体素材（夏叶_扎发造型、夏叶_探亲易容）",
+      "episodeId": "e024"
+    },
+    {
+      "code": "ASSET_AMBIGUOUS",
+      "cardId": "part1",
+      "message": "字条与易容 镜头 09的「方闲」有多个匹配，请用 @ 选定具体素材（方闲_白袍造型、方闲_白袍扮妹妹）",
+      "episodeId": "e024"
+    },
+    {
+      "code": "ASSET_UNBOUND",
+      "cardId": "part1",
+      "message": "字条与易容尚未绑定 @兰若算命先生",
+      "episodeId": "e024"
+    },
+    {
+      "code": "ASSET_AMBIGUOUS",
+      "cardId": "part4",
+      "message": "纸人入屋 本段提示词的「纸人」有多个匹配，请用 @ 选定具体素材（兰若纸人、兰若纸人_长大覆肉）",
+      "episodeId": "e024"
+    },
+    {
+      "code": "ASSET_AMBIGUOUS",
+      "cardId": "part5",
+      "message": "暗中控纸人 本段提示词的「夏叶」有多个匹配，请用 @ 选定具体素材（夏叶_扎发造型、夏叶_探亲易容）",
+      "episodeId": "e024"
+    },
+    {
+      "code": "ASSET_AMBIGUOUS",
+      "cardId": "part7",
+      "message": "卦签围困 镜头 06的「方闲」有多个匹配，请用 @ 选定具体素材（方闲_白袍造型、方闲_白袍扮妹妹）",
+      "episodeId": "e024"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "cardId": "part1",
+      "message": "原文场次 24-01中「兰若县刘捕头」缺少该角色对应的画面。原句「△ 府衙里，方闲_白袍造型与刘捕头隔桌嗑瓜子。夏叶在旁靠着椅背午睡，方闲_白袍造型将落到地上的一角衣袖替她拢好。」。",
+      "episodeId": "e024"
+    }
+  ]
+}

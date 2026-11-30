@@ -1,0 +1,44 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 56,
+  "assets": 877,
+  "storyboards": 1,
+  "warnings": [
+    {
+      "code": "SOURCE_ROLE_MISSING_SPEECH",
+      "message": "原文场次 29-01中「年轻主事」缺少该角色对应的发声。原句「年轻主事：收，当然收！」。",
+      "episodeId": "e029"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 29-01中「夏叶_扎发造型」缺少该角色对应的画面。原句「△主事立即转向柜后，介绍装在匣中的材料。方闲_白袍造型看过几眼，摇头。夏叶站在他身侧，跟着看了一圈，仍等掌柜拿主意。」。",
+      "episodeId": "e029"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 29-03中「陆学真_中年文士」缺少该角色对应的画面。原句「△陆学真凑近，将银针夹起细看。针里掺着天晶石和庚精，他指腹擦过针身，收了起来，从袖中取出一把黑木般的长剑。」。",
+      "episodeId": "e029"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 29-04中「陆学真_中年文士」缺少该角色对应的画面。原句「△陆学真收敛笑容。方闲_白袍造型也将新得的剑放妥，回过身，夏叶停下剥橘子的手，坐在旁边听。」。",
+      "episodeId": "e029"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "交易柳木的镜头02的对白／音效栏中「收，当然收！」的原文说话人是年轻主事。",
+      "episodeId": "e029"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "交易柳木的镜头04的对白／音效栏中「眩光晶？五行玉？虽然比不上这块柳木，不过胜在量多。」的原文说话人是年轻主事。",
+      "episodeId": "e029"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "换回银票的镜头02的对白／音效栏中「真的？一言为定！」的原文说话人是年轻主事。",
+      "episodeId": "e029"
+    }
+  ]
+}

@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "linan-osmanthus-cake",
+      "name": "桂花糕",
+      "kind": "prop"
+    },
+    {
+      "id": "tea-cup",
+      "name": "茶杯",
+      "kind": "prop"
+    },
+    {
+      "id": "tea-pot",
+      "name": "茶壶",
+      "kind": "prop"
+    },
+    {
+      "id": "yang-shao",
+      "name": "杨邵",
+      "kind": "character"
+    },
+    {
+      "id": "guan-yuankui",
+      "name": "管元魁",
+      "kind": "character"
+    },
+    {
+      "id": "yinyue-owner-fan",
+      "name": "银月轩范掌柜",
+      "kind": "character"
+    },
+    {
+      "id": "yinyue-waiter",
+      "name": "银月轩店小二",
+      "kind": "character"
+    },
+    {
+      "id": "yang-companions",
+      "name": "杨邵随从群像",
+      "kind": "character"
+    },
+    {
+      "id": "guan-companions",
+      "name": "管元魁随从群像",
+      "kind": "character"
+    },
+    {
+      "id": "yinyue-patrons",
+      "name": "银月轩食客群像",
+      "kind": "character"
+    },
+    {
+      "id": "yinyue-hall",
+      "name": "渭城银月轩客堂",
+      "kind": "scene"
+    },
+    {
+      "id": "yinyue-entrance",
+      "name": "渭城银月轩门前",
+      "kind": "scene"
+    },
+    {
+      "id": "yang-silver-fan",
+      "name": "杨邵银边折扇",
+      "kind": "prop"
+    },
+    {
+      "id": "yinyue-menu",
+      "name": "银月轩菜牌",
+      "kind": "prop"
+    },
+    {
+      "id": "fan-handkerchief",
+      "name": "范掌柜手帕",
+      "kind": "prop"
+    },
+    {
+      "id": "fang-handkerchief",
+      "name": "方闲手帕",
+      "kind": "prop"
+    },
+    {
+      "id": "yinyue-dessert-plates-010",
+      "name": "银月轩点心碟",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "linan-osmanthus-cake-default",
+      "subjectId": "linan-osmanthus-cake",
+      "name": "桂花糕",
+      "versionLabel": "糕点",
+      "imagePrompt": "桂花糕，纯白无缝背景，居中单视图，一块古风桂花糕完整呈现，细腻糕体纹理清楚，形状与颜色可编辑，画面只出现桂花糕。",
+      "aliases": [
+        "桂花糕"
+      ]
+    },
+    {
+      "id": "tea-cup-default",
+      "subjectId": "tea-cup",
+      "name": "茶杯",
+      "versionLabel": "茶杯",
+      "imagePrompt": "茶杯，纯白无缝背景，居中单视图，一只古风茶杯完整入镜，材质与颜色可编辑，画面只出现茶杯。",
+      "aliases": [
+        "茶杯"
+      ]
+    },
+    {
+      "id": "tea-pot-default",
+      "subjectId": "tea-pot",
+      "name": "茶壶",
+      "versionLabel": "茶壶",
+      "imagePrompt": "茶壶，纯白无缝背景，居中单视图，一只古风茶壶完整入镜，壶身壶嘴和壶柄清晰，材质颜色可编辑，画面只出现茶壶。",
+      "aliases": [
+        "茶壶"
+      ]
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "yang-shao-default",
+      "subjectId": "yang-shao",
+      "name": "杨邵",
+      "versionLabel": "公子服",
+      "imagePrompt": "架空古风修仙三维动画，青年年龄感男性公子，古风华贵衣袍，仪容讲究，神情自信，服色、发型与年龄细节可编辑。",
+      "aliases": [
+        "杨邵",
+        "杨家公子"
+      ],
+      "voiceDescription": {
+        "text": "青年成年男声，中音明亮，表达流畅、口齿清楚，中等音量，中速，中文普通话；唱词按镜头唱出，口音细节可编辑。"
+      }
+    },
+    {
+      "id": "guan-yuankui-default",
+      "subjectId": "guan-yuankui",
+      "name": "管元魁",
+      "versionLabel": "锦衣",
+      "imagePrompt": "架空古风修仙三维动画，青年年龄感男性公子，一身古风锦衣，外貌服色可编辑，与杨邵形象区分。",
+      "aliases": [
+        "管元魁"
+      ],
+      "voiceDescription": {
+        "text": "青年成年男声，中低音明亮，表达直率清楚，中等偏响，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "yinyue-owner-fan-default",
+      "subjectId": "yinyue-owner-fan",
+      "name": "银月轩范掌柜",
+      "versionLabel": "掌柜常服",
+      "imagePrompt": "架空古风修仙三维动画，成年年龄感商铺掌柜，整洁古风商人衣袍，神态客气，性别、服色与年龄细节可编辑。",
+      "aliases": [
+        "范掌柜"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中音温和，迎客自然、吐字利落，中等音量，中速，中文普通话；性别及口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "yinyue-waiter-default",
+      "subjectId": "yinyue-waiter",
+      "name": "银月轩店小二",
+      "versionLabel": "店员常服",
+      "imagePrompt": "架空古风修仙三维动画，成年年龄感店伙计，朴素整洁古风短衫，性别、年龄细节与服色可编辑。",
+      "aliases": [
+        "店小二"
+      ]
+    },
+    {
+      "id": "yang-companions-default",
+      "subjectId": "yang-companions",
+      "name": "杨邵随从群像",
+      "versionLabel": "群像",
+      "imagePrompt": "架空古风修仙三维动画，几名身穿华贵古风衣服的杨邵同伴群像，人物可区分，年龄性别及服色可编辑。",
+      "aliases": [
+        "杨邵同伴",
+        "杨邵随从"
+      ],
+      "voiceDescription": {
+        "text": "年龄感未明，可编辑；群体中音区，具体人数与音色由试音调整；自然群体发声方式；常态中等音量建议；自然中速节奏建议；无原文逐字台词，语言与口音未指明，不补写词句。",
+        "sourceLabel": "原稿只有无词人声，试音建议可编辑"
+      }
+    },
+    {
+      "id": "guan-companions-default",
+      "subjectId": "guan-companions",
+      "name": "管元魁随从群像",
+      "versionLabel": "群像",
+      "imagePrompt": "架空古风修仙三维动画，几名身穿锦衣的管元魁同伴群像，人物可区分，年龄性别及服色可编辑，与另一拨同伴保持可辨区别。",
+      "aliases": [
+        "管元魁同伴",
+        "管元魁随从"
+      ],
+      "voiceDescription": {
+        "text": "年龄感未明，可编辑；群体中音区，具体人数与音色由试音调整；自然群体发声方式；常态中等音量建议；自然中速节奏建议；无原文逐字台词，语言与口音未指明，不补写词句。",
+        "sourceLabel": "原稿只有无词人声，试音建议可编辑"
+      }
+    },
+    {
+      "id": "yinyue-patrons-default",
+      "subjectId": "yinyue-patrons",
+      "name": "银月轩食客群像",
+      "versionLabel": "群像",
+      "imagePrompt": "架空古风修仙三维动画，几名古风客堂食客群像，人物可区分，年龄性别及服色可编辑。",
+      "aliases": [
+        "食客"
+      ]
+    },
+    {
+      "id": "yinyue-hall-day",
+      "subjectId": "yinyue-hall",
+      "name": "渭城银月轩客堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，傍晚自然光，无人无动物。[1.空间档案] 渭城银月轩客堂，有临窗小桌及堂内座席。[2.建筑骨架] 入口通街，临窗可望门前，楼梯通二楼，堂内有柜台。[3.五方十字坐标陈设] 前为大门，后为柜台，左为临窗小桌，右为楼梯，中为客座通道；方位可编辑。[4.光影与色彩] 傍晚暖光斜照，木质室内自然。",
+      "aliases": [
+        "银月轩客堂",
+        "客堂",
+        "临窗座位"
+      ]
+    },
+    {
+      "id": "yinyue-hall-night",
+      "subjectId": "yinyue-hall",
+      "name": "渭城银月轩客堂-夜",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，入夜室内暖灯，无人无动物。[1.空间档案] 渭城银月轩客堂，与傍晚景共用格局。[2.建筑骨架] 入口通街，临窗可望门前，楼梯通二楼，堂内有柜台。[3.五方十字坐标陈设] 前为大门，后为柜台，左为临窗小桌，右为楼梯，中为客座通道；方位可编辑。[4.光影与色彩] 门窗外夜色暗，室内灯光温暖。",
+      "aliases": [
+        "银月轩客堂",
+        "客堂"
+      ]
+    },
+    {
+      "id": "yinyue-entrance-day",
+      "subjectId": "yinyue-entrance",
+      "name": "渭城银月轩门前",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，傍晚日光，无人无动物。[1.空间档案] 银月轩门前街面。[2.建筑骨架] 店门与台阶接街，临窗与门可看见店内。[3.五方十字坐标陈设] 前为街道，后为门窗与台阶，左右街道延伸，中间空场；方位可编辑。[4.光影与色彩] 傍晚光线渐暗，门窗可透出室内暖色。",
+      "aliases": [
+        "银月轩门前"
+      ]
+    },
+    {
+      "id": "yang-silver-fan-default",
+      "subjectId": "yang-silver-fan",
+      "name": "杨邵银边折扇",
+      "versionLabel": "银边折扇",
+      "imagePrompt": "杨邵银边折扇，纯白无缝背景，居中单视图，一把古风折扇完整入镜，扇骨和扇面清晰，扇缘银色，画面只出现折扇。",
+      "aliases": [
+        "银边折扇",
+        "折扇"
+      ]
+    },
+    {
+      "id": "yinyue-menu-default",
+      "subjectId": "yinyue-menu",
+      "name": "银月轩菜牌",
+      "versionLabel": "菜牌",
+      "imagePrompt": "银月轩菜牌，纯白无缝背景，居中单视图，一件古风菜牌完整入镜，形制、材质与未给出的文字可编辑，画面只出现菜牌。",
+      "aliases": [
+        "菜牌"
+      ]
+    },
+    {
+      "id": "fan-handkerchief-default",
+      "subjectId": "fan-handkerchief",
+      "name": "范掌柜手帕",
+      "versionLabel": "手帕",
+      "imagePrompt": "范掌柜手帕，纯白无缝背景，居中单视图，一块手帕完整入镜，织纹、颜色和花纹可编辑，画面只出现手帕。",
+      "aliases": [
+        "手帕"
+      ]
+    },
+    {
+      "id": "fang-handkerchief-default",
+      "subjectId": "fang-handkerchief",
+      "name": "方闲手帕",
+      "versionLabel": "手帕",
+      "imagePrompt": "方闲手帕，纯白无缝背景，居中单视图，一块手帕完整入镜，织纹、颜色和花纹可编辑，画面只出现手帕。",
+      "aliases": [
+        "手帕"
+      ]
+    },
+    {
+      "id": "yinyue-dessert-plates-010-default",
+      "subjectId": "yinyue-dessert-plates-010",
+      "name": "银月轩点心碟",
+      "versionLabel": "点心碟",
+      "imagePrompt": "银月轩点心碟，纯白无缝背景，居中单视图，古风点心碟完整入镜，材质颜色和纹样原文未明，可编辑，画面只出现碟。",
+      "aliases": [
+        "点心碟"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e010",
+      "number": 10,
+      "title": "第十集",
+      "script": "第十集\r\n10-1\r\n场景：渭城·银月轩客堂，数日后傍晚，内\r\n人物：方闲_白袍造型、夏叶、杨邵、管元魁、范掌柜\r\n△ 方闲_白袍造型与夏叶坐在临窗的小桌旁。店小二提壶续水，杯里的茶色已经很淡。方闲_白袍造型翻开菜牌，手指在菜价处停住，将菜牌合回去。\r\n△ 夏叶望着面前的空点心碟，抬起眼睛看他。方闲_白袍造型对上她的目光，又朝店小二抬起手。\r\n方闲_白袍造型：两碟桂花糕。\r\n△ 店小二收走空碟。方闲_白袍造型靠回椅背，目光越过堂内食客，落在客堂门口。\r\n方闲_白袍造型（OS）：银月轩最近有不少客人失踪，时间大多都在天黑之后，原因不明。假如今天能抓住凶手找出原因，又能去衙门领到一笔不菲的赏钱，另外还要再加上银月轩的谢礼。\r\n△ 门外传来嬉笑声。杨邵带着几个衣着华贵的同伴走进来，抖开银边折扇。邻桌食客皱着眉望过去，看清来人，又转回身继续喝茶。\r\n△ 方闲_白袍造型仍盯着杨邵。杨邵迎上他的视线，脚步一顿，抚平前襟，昂起下巴。\r\n方闲_白袍造型（OS）：要来了！难道民间话本中的经典桥段，纨绔公子无端生事，年轻少侠仗义出手的剧情要在我这里复刻了？\r\n△ 杨邵轻咳两声，摇着折扇走向桌边，忽然拖长声音唱起来。\r\n杨邵（唱）：啊啊啊啊——西湖美景，三月天哎——春雨如酒，柳如烟哎——\r\n△ 方闲_白袍造型刚扬起的嘴角停住。杨邵身后的同伴抬袖掩脸，纷纷往旁边让开。\r\n杨邵（唱）：有缘千里来相会，无缘对面手难牵——十年修得同船渡，百年修得共枕眠——\r\n△ 方闲_白袍造型坐直身子，手掌探向夏叶的手腕。杨邵已经走到桌边，合起折扇，含笑俯身。\r\n杨邵：这个妹妹，我曾见过的。\r\n△ 桂花糕刚送上桌，夏叶咽下一大口，忽然捂住胸口，连拍两下。方闲_白袍造型收回探向她手腕的手，端起茶杯递过去。\r\n△ 夏叶连喝几口茶，缓过气，才抬头打量杨邵。她歪着脑袋，眉心一点点皱起来。杨邵仍站在桌旁，笑着等。\r\n△ 另一拨锦衣公子走进客堂。管元魁拨开同伴，径直来到桌边，斜眼打量杨邵。\r\n管元魁：呦呦呦，这不是杨家公子么，几天不见，又碰壁了？\r\n△ 他抬手拍向杨邵的脸。杨邵偏头躲开，挥臂将他推开半步。\r\n杨邵（沉下脸）：滚！\r\n△ 两拨随从拥上前，挤到小桌两边。夏叶往方闲_白袍造型身旁收了收胳膊，目光从杨邵移向管元魁。方闲_白袍造型端起茶杯，身体仍靠着椅背。\r\n△ 范掌柜从柜台后快步赶来，隔在两位公子中间，抬手向双方连连作揖。\r\n范掌柜：诸位，来者是客，店里还有这么多客人呢，打打杀杀的多煞风景。\r\n△ 管元魁伸向杨邵的手收回腰侧。范掌柜掏出手帕擦了擦额头，朝两边堆起笑脸。\r\n范掌柜：要不这样，今天我做东，给各位尝尝银月轩珍藏的蔷薇露？\r\n杨邵：既然范掌柜都这么说了，那便给银月轩一个面子……\r\n△ 范掌柜的肩膀松下来，侧身往楼梯方向让出半步。\r\n范掌柜：那咱们先去二楼……\r\n杨邵：咱们出去打。\r\n△ 范掌柜抬起的手停在半空。杨邵扭头朝方闲_白袍造型这边扬起嘴角，又向门口一偏头。\r\n管元魁：好！就出去打！\r\n△ 他顺着杨邵的视线看向桌旁两人，抬高的下巴慢慢放低，手掌拢到身前，整了整袖口。\r\n管元魁（躬身作揖）：在下管元魁，杨邵这人脑子有问题，唐突了美人，两位稍等片刻，等在下教训完这厮，再来亲自赔罪。\r\n△ 夏叶单手托住脸，瞥了他一眼，又转头看方闲_白袍造型。方闲_白袍造型夹起一块桂花糕，低头咬了一口。\r\n方闲_白袍造型（OS）：十倍价钱买的呢。\r\n杨邵（转身逼近管元魁）：好大的口气。\r\n△ 杨邵带人走向门外。管元魁跟上去，临出门前又回身向桌边一揖。范掌柜望着两拨人走出门，嘴角垮下来，转身快步赶向后堂。\r\n10-2\r\n场景：渭城·银月轩临窗座位及门前，傍晚，内／外\r\n人物：方闲_白袍造型、夏叶、杨邵、管元魁\r\n△ 窗外，杨邵把折扇交给随从，挽起袖口。管元魁绕到他对面，两拨随从各退到一边。\r\n△ 夏叶凑近方闲_白袍造型，压低声音，指了指自己的脑袋。\r\n夏叶：掌柜的，你说这些人是不是……\r\n方闲_白袍造型：可能真的沾点。为了刚见面的漂亮女孩大打出手，这种桥段连说书先生都嫌老土，居然还能在现实里发生，这帮人平时不听书的么？\r\n夏叶：漂亮女孩？\r\n△ 她托着脸转向窗外，轻轻吹开额前的刘海，露出另一只眼睛，嘴角翘起来。\r\n夏叶：是在说我嘛？\r\n△ 门前传来一声闷响。杨邵一拳挥过去，管元魁抬臂挡住，顺势推向他的肩膀。杨邵连退两步，站稳后又扑回去。\r\n△ 双方随从举手吆喝，始终站在两旁。夏叶从窗边探了探头，又缩回去，撑住下巴。\r\n夏叶：好弱。\r\n方闲_白袍造型：话不能这么说。这俩人应该都在练气境，不用灵力是怕惹麻烦，毕竟这里不是自家地盘，所以双方达成共同默契，出手留有余力。\r\n△ 管元魁揪住杨邵的衣袖，抬拳打向他胸前。杨邵拧身挣开，反手推回去，两人踉跄着分开，各自弯下腰喘气。\r\n△ 夏叶收回望向窗外的目光，打了个哈欠。方闲_白袍造型仍在吃桂花糕，窗外的助阵声渐渐稀疏。\r\n夏叶：掌柜的，他们要打到什么时候啊？这样下去又打不死人，天都快黑了。\r\n△ 方闲_白袍造型咽下最后一块桂花糕，取出手帕擦了擦嘴。\r\n方闲_白袍造型：差不多了。\r\n△ 管元魁后撤时脚下一顿，杨邵趁隙挥臂，击中他颈侧。管元魁的手松开，身体向旁边倒下。\r\n杨邵（喘着气，俯视地上）：哈哈！\r\n△ 他刚挺起胸膛，膝盖便一软，身体向前栽去。身后的随从赶忙扶住他。另一边的人背起管元魁，沿街快步离开。\r\n△ 杨邵攥着随从的胳膊，缓了几口气，又往客堂的窗边望去。\r\n杨邵（压低声音）：先扶我进去。等会跟范掌柜通通气，多给点银子，再买坛蔷薇露。\r\n△ 随从点头，将折扇递还给他，扶着他迈上门前台阶。夏叶收回目光，端起茶杯。\r\n10-3\r\n场景：渭城·银月轩客堂，入夜，内\r\n人物：方闲_白袍造型、夏叶、杨邵\r\n△ 杨邵在门内站定，抬手示意随从松开。他抚平衣角，试着往前迈了一步，稳住身子，才重新摇开折扇。\r\n△ 方闲_白袍造型把手帕收回袖中。杨邵笑着来到桌边，折扇合拢，向两人拱手。\r\n杨邵：在下杨邵。\r\n△ 方闲_白袍造型抬眼看他。杨邵微微俯身，笑意更深。\r\n杨邵：这个妹妹，我曾见过的。\r\n△ 夏叶放下茶杯，指尖点向自己，眉头皱起来。\r\n夏叶：啊？可我真的不认识你啊？\r\n△ 杨邵嘴角的笑停了片刻，转头与她对视。夏叶摊开手，摇了摇头。\r\n杨邵：你是不是误会了，我指的是这位姑娘。\r\n△ 他抬起折扇，轻轻点向方闲_白袍造型。\r\n△ 夏叶点着自己的手慢慢放下，目光沿着扇尖移过去，停在方闲_白袍造型脸上。\r\n△ 方闲_白袍造型缓缓抬起脸，迎上杨邵含笑的眼睛。他坐直身子，开口时特意压低了声线。\r\n方闲_白袍造型（清晰的男子声音）：你确定？\r\n△ 杨邵的笑僵在脸上，折扇停在两人之间。他的视线从方闲_白袍造型的脸移到喉颈，嘴巴微微张开。",
+      "scriptDigest": "2bdc6b819b6d288d96def4f8d8fc66c07d798c4fbcc0fd74d7383dfa36716026",
+      "allowedAssetIds": [
+        "yinyue-hall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yinyue-waiter-default",
+        "tea-pot-default",
+        "yinyue-menu-default",
+        "yang-shao-default",
+        "yang-companions-default",
+        "yinyue-patrons-default",
+        "yang-silver-fan-default",
+        "linan-osmanthus-cake-default",
+        "tea-cup-default",
+        "guan-yuankui-default",
+        "guan-companions-default",
+        "yinyue-owner-fan-default",
+        "fan-handkerchief-default",
+        "yinyue-entrance-day",
+        "fang-handkerchief-default",
+        "yinyue-hall-night",
+        "yinyue-dessert-plates-010-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "yinyue-hall-day",
+          "usage": "visual",
+          "label": "银月轩客堂",
+          "quote": "场景：渭城·银月轩客堂，数日后傍晚，内",
+          "offset": 11,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型与夏叶坐在临窗的小桌旁",
+          "offset": 60,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：两碟桂花糕。",
+          "offset": 173,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（OS）：银月轩最近有不少客人失踪，时间大多都在天黑之后，原因不明。假如今天能抓住凶手找出原因，又能去衙门领到一笔不菲的赏钱，另外还要再加上银月轩的谢礼。",
+          "offset": 229,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "方闲_白袍造型与夏叶坐在临窗的小桌旁",
+          "offset": 60,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yinyue-waiter-default",
+          "usage": "visual",
+          "label": "店小二",
+          "quote": "店小二提壶续水",
+          "offset": 79,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "tea-pot-default",
+          "usage": "visual",
+          "label": "壶",
+          "quote": "店小二提壶续水",
+          "offset": 79,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yinyue-menu-default",
+          "usage": "visual",
+          "label": "菜牌",
+          "quote": "方闲_白袍造型翻开菜牌，手指在菜价处停住",
+          "offset": 97,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yang-shao-default",
+          "usage": "visual",
+          "label": "杨邵",
+          "quote": "杨邵带着几个衣着华贵的同伴走进来",
+          "offset": 325,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yang-shao-default",
+          "usage": "speaker",
+          "label": "杨邵",
+          "quote": "杨邵（唱）：啊啊啊啊——西湖美景，三月天哎——春雨如酒，柳如烟哎——",
+          "offset": 507,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yang-shao-default",
+          "usage": "speaker",
+          "label": "杨邵",
+          "quote": "杨邵：这个妹妹，我曾见过的。",
+          "offset": 670,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yang-companions-default",
+          "usage": "visual",
+          "label": "杨邵同伴",
+          "quote": "杨邵带着几个衣着华贵的同伴走进来",
+          "offset": 325,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yinyue-patrons-default",
+          "usage": "visual",
+          "label": "食客",
+          "quote": "邻桌食客皱着眉望过去",
+          "offset": 349,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yang-silver-fan-default",
+          "usage": "visual",
+          "label": "折扇",
+          "quote": "抖开银边折扇",
+          "offset": 342,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "linan-osmanthus-cake-default",
+          "usage": "visual",
+          "label": "桂花糕",
+          "quote": "桂花糕刚送上桌",
+          "offset": 688,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "端起茶杯递过去",
+          "offset": 733,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "guan-yuankui-default",
+          "usage": "visual",
+          "label": "管元魁",
+          "quote": "管元魁拨开同伴，径直来到桌边",
+          "offset": 808,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "guan-yuankui-default",
+          "usage": "speaker",
+          "label": "管元魁",
+          "quote": "管元魁：呦呦呦，这不是杨家公子么，几天不见，又碰壁了？",
+          "offset": 832,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "guan-companions-default",
+          "usage": "visual",
+          "label": "管元魁同伴",
+          "quote": "另一拨锦衣公子走进客堂",
+          "offset": 796,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yinyue-owner-fan-default",
+          "usage": "visual",
+          "label": "范掌柜",
+          "quote": "范掌柜从柜台后快步赶来",
+          "offset": 973,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yinyue-owner-fan-default",
+          "usage": "speaker",
+          "label": "范掌柜",
+          "quote": "范掌柜：诸位，来者是客，店里还有这么多客人呢，打打杀杀的多煞风景。",
+          "offset": 1006,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "fan-handkerchief-default",
+          "usage": "visual",
+          "label": "手帕",
+          "quote": "范掌柜掏出手帕擦了擦额头",
+          "offset": 1057,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yinyue-hall-day",
+          "usage": "visual",
+          "label": "银月轩临窗座位",
+          "quote": "夏叶凑近方闲_白袍造型，压低声音，指了指自己的脑袋",
+          "offset": 1597,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "yinyue-entrance-day",
+          "usage": "visual",
+          "label": "银月轩门前",
+          "quote": "场景：渭城·银月轩临窗座位及门前，傍晚，内／外",
+          "offset": 1507,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型仍在吃桂花糕",
+          "offset": 2010,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：差不多了。",
+          "offset": 2103,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶凑近方闲_白袍造型，压低声音，指了指自己的脑袋",
+          "offset": 1597,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的，你说这些人是不是……",
+          "offset": 1625,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "yang-shao-default",
+          "usage": "visual",
+          "label": "杨邵",
+          "quote": "杨邵把折扇交给随从，挽起袖口",
+          "offset": 1559,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "yang-shao-default",
+          "usage": "speaker",
+          "label": "杨邵",
+          "quote": "杨邵（喘着气，俯视地上）：哈哈！",
+          "offset": 2162,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "guan-yuankui-default",
+          "usage": "visual",
+          "label": "管元魁",
+          "quote": "管元魁绕到他对面，两拨随从各退到一边",
+          "offset": 1574,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "yang-companions-default",
+          "usage": "visual",
+          "label": "杨邵随从",
+          "quote": "身后的随从赶忙扶住他",
+          "offset": 2202,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "guan-companions-default",
+          "usage": "visual",
+          "label": "管元魁随从",
+          "quote": "另一边的人背起管元魁，沿街快步离开",
+          "offset": 2213,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "yang-silver-fan-default",
+          "usage": "visual",
+          "label": "折扇",
+          "quote": "杨邵把折扇交给随从",
+          "offset": 1559,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "linan-osmanthus-cake-default",
+          "usage": "visual",
+          "label": "桂花糕",
+          "quote": "方闲_白袍造型仍在吃桂花糕",
+          "offset": 2010,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "fang-handkerchief-default",
+          "usage": "visual",
+          "label": "手帕",
+          "quote": "方闲_白袍造型咽下最后一块桂花糕，取出手帕擦了擦嘴",
+          "offset": 2075,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "夏叶收回目光，端起茶杯",
+          "offset": 2328,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "yinyue-hall-night",
+          "usage": "visual",
+          "label": "银月轩客堂",
+          "quote": "场景：渭城·银月轩客堂，入夜，内",
+          "offset": 2348,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型把手帕收回袖中",
+          "offset": 2435,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（清晰的男子声音）：你确定？",
+          "offset": 2727,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶放下茶杯，指尖点向自己",
+          "offset": 2528,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：啊？可我真的不认识你啊？",
+          "offset": 2550,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "yang-shao-default",
+          "usage": "visual",
+          "label": "杨邵",
+          "quote": "杨邵在门内站定，抬手示意随从松开",
+          "offset": 2386,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "yang-shao-default",
+          "usage": "speaker",
+          "label": "杨邵",
+          "quote": "杨邵：在下杨邵。",
+          "offset": 2472,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "yang-companions-default",
+          "usage": "visual",
+          "label": "杨邵随从",
+          "quote": "杨邵在门内站定，抬手示意随从松开",
+          "offset": 2386,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "yang-silver-fan-default",
+          "usage": "visual",
+          "label": "折扇",
+          "quote": "才重新摇开折扇",
+          "offset": 2423,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "fang-handkerchief-default",
+          "usage": "visual",
+          "label": "手帕",
+          "quote": "方闲_白袍造型把手帕收回袖中",
+          "offset": 2435,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "夏叶放下茶杯",
+          "offset": 2528,
+          "sceneId": "10-03"
+        },
+        {
+          "assetId": "yinyue-dessert-plates-010-default",
+          "usage": "visual",
+          "label": "点心碟",
+          "quote": "夏叶望着面前的空点心碟",
+          "offset": 129,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yinyue-dessert-plates-010-default",
+          "usage": "visual",
+          "label": "点心碟",
+          "quote": "店小二收走空碟",
+          "offset": 191,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yinyue-dessert-plates-010-default",
+          "usage": "visual",
+          "label": "点心碟",
+          "quote": "桂花糕刚送上桌",
+          "offset": 688,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yinyue-dessert-plates-010-default",
+          "usage": "mention",
+          "label": "点心碟",
+          "quote": "两碟桂花糕",
+          "offset": 181,
+          "sceneId": "10-01"
+        },
+        {
+          "assetId": "yang-companions-default",
+          "usage": "speaker",
+          "label": "双方随从举手吆喝",
+          "quote": "双方随从举手吆喝",
+          "offset": 1825,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "guan-companions-default",
+          "usage": "speaker",
+          "label": "双方随从举手吆喝",
+          "quote": "双方随从举手吆喝",
+          "offset": 1825,
+          "sceneId": "10-02"
+        },
+        {
+          "assetId": "guan-yuankui-default",
+          "usage": "speaker",
+          "label": "两人踉跄着分开，各自弯下腰喘气",
+          "quote": "两人踉跄着分开，各自弯下腰喘气",
+          "offset": 1972,
+          "sceneId": "10-02"
+        }
+      ]
+    }
+  ]
+}

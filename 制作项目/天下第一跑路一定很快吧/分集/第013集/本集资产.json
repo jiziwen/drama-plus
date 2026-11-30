@@ -1,0 +1,879 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "tao-zizhen",
+      "name": "陶子真",
+      "kind": "character"
+    },
+    {
+      "id": "qing-huai",
+      "name": "青槐",
+      "kind": "character"
+    },
+    {
+      "id": "farm-tall-man-011",
+      "name": "农家大院高大男子",
+      "kind": "character"
+    },
+    {
+      "id": "farm-courtyard",
+      "name": "渭城郊外农家大院",
+      "kind": "scene"
+    },
+    {
+      "id": "farm-main-hall",
+      "name": "农家大院正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "farm-young-cultivator",
+      "name": "农家魔修少年",
+      "kind": "character"
+    },
+    {
+      "id": "farm-five-cultivators",
+      "name": "农家另五名魔修",
+      "kind": "character"
+    },
+    {
+      "id": "zhao-captain",
+      "name": "赵捕头",
+      "kind": "character"
+    },
+    {
+      "id": "weicheng-yamen-hall",
+      "name": "渭城府衙正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "qing-huai-dagger",
+      "name": "青槐匕首",
+      "kind": "prop"
+    },
+    {
+      "id": "yinyue-case-file",
+      "name": "银月轩失踪案卷宗",
+      "kind": "prop"
+    },
+    {
+      "id": "liu-xiangling",
+      "name": "柳湘灵",
+      "kind": "character"
+    },
+    {
+      "id": "weicheng-yamen-officers",
+      "name": "渭城府衙捕快群像",
+      "kind": "character"
+    },
+    {
+      "id": "weicheng-yamen-forecourt",
+      "name": "渭城府衙正堂前",
+      "kind": "scene"
+    },
+    {
+      "id": "tingxue-kuaixue-forecourt",
+      "name": "听雪楼快雪堂外",
+      "kind": "scene"
+    },
+    {
+      "id": "weicheng-suburb-path",
+      "name": "渭城通往郊外小路",
+      "kind": "scene"
+    },
+    {
+      "id": "liu-xiangling-paired-swords",
+      "name": "柳湘灵双剑",
+      "kind": "prop"
+    },
+    {
+      "id": "fang-past-bundle",
+      "name": "昔年方闲包裹",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "xia-grass-default",
+      "subjectId": "xia-ye",
+      "name": "夏叶_草形本体_日常",
+      "versionLabel": "日常草形",
+      "imagePrompt": "夏叶草形本体，纯白无缝背景，居中单视图，一株细小杂草完整入镜，草叶自然舒展，古风修仙三维动画，草叶色彩可编辑，画面只出现小草。",
+      "aliases": [
+        "夏叶_草形本体",
+        "小草"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "tao-zizhen-default",
+      "subjectId": "tao-zizhen",
+      "name": "陶子真",
+      "versionLabel": "书生服",
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性书生，古风文士服，衣襟可微松，五官和服色可编辑。",
+      "aliases": [
+        "陶子真",
+        "醉酒书生"
+      ],
+      "voiceDescription": {
+        "text": "青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "farm-tall-man-011-default",
+      "subjectId": "farm-tall-man-011",
+      "name": "农家大院高大男子",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，高大成年男性，古风衣袍，身形结实，衣色及面容可编辑。",
+      "aliases": [
+        "高大男子"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中低音，干脆清楚，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "farm-young-cultivator-default",
+      "subjectId": "farm-young-cultivator",
+      "name": "农家魔修少年",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，瘦弱少年男性，古风衣装，外貌和服色可编辑。",
+      "aliases": [
+        "魔修少年",
+        "少年"
+      ],
+      "voiceDescription": {
+        "text": "少年男声，中高音清亮，表达灵活，中等音量，中速偏快，中文普通话；音色及口音细节可编辑。"
+      }
+    },
+    {
+      "id": "farm-five-cultivators-default",
+      "subjectId": "farm-five-cultivators",
+      "name": "农家另五名魔修",
+      "versionLabel": "五人群像",
+      "imagePrompt": "架空古风修仙三维动画，五名古风魔修群像，五人独立可辨，衣饰性别与年龄细节可编辑。",
+      "aliases": [
+        "五名魔修",
+        "其余五名魔修"
+      ]
+    },
+    {
+      "id": "zhao-captain-default",
+      "subjectId": "zhao-captain",
+      "name": "赵捕头",
+      "versionLabel": "捕头服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性捕头，古风差役服，神情干练，衣色及年龄细节可编辑。",
+      "aliases": [
+        "赵捕头"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。"
+      }
+    },
+    {
+      "id": "weicheng-yamen-hall-day",
+      "subjectId": "weicheng-yamen-hall",
+      "name": "渭城府衙正堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，清晨自然光，无人无动物。[1.空间档案] 渭城府衙正堂。[2.建筑骨架] 堂门通外，堂内设公案。[3.五方十字坐标陈设] 前堂门、后书案、左右走道、中为堂内空地；方位可编辑。[4.光影与色彩] 清晨淡暖日光，木石质感自然。",
+      "aliases": [
+        "渭城府衙正堂",
+        "府衙正堂"
+      ]
+    },
+    {
+      "id": "qing-huai-dagger-broken",
+      "subjectId": "qing-huai-dagger",
+      "name": "青槐匕首_断裂",
+      "versionLabel": "断刃与残柄",
+      "imagePrompt": "青槐匕首_断裂，青槐匕首断裂形态，纯白无缝背景，居中单视图，原匕首的几块断裂刀身及残柄各自完整可辨，材质纹样可编辑，画面只出现该匕首的残柄与碎片。",
+      "aliases": [
+        "碎匕首",
+        "残柄"
+      ]
+    },
+    {
+      "id": "yinyue-case-file-default",
+      "subjectId": "yinyue-case-file",
+      "name": "银月轩失踪案卷宗",
+      "versionLabel": "卷宗",
+      "imagePrompt": "银月轩失踪案卷宗，纯白无缝背景，居中单视图，一份展开的古风卷宗完整入镜，纸页与墨迹可见，具体正文和材质可编辑，画面只出现卷宗。",
+      "aliases": [
+        "卷宗"
+      ]
+    },
+    {
+      "id": "liu-xiangling-default",
+      "subjectId": "liu-xiangling",
+      "name": "柳湘灵",
+      "versionLabel": "莲红襦裙",
+      "imagePrompt": "架空古风修仙三维动画，成年女性，莲红色齐腰襦裙掩到鞋面，神态端雅，面容与发型可编辑。",
+      "aliases": [
+        "柳湘灵",
+        "柳姑娘"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。"
+      }
+    },
+    {
+      "id": "liu-xiangling-past-outerwear",
+      "subjectId": "liu-xiangling",
+      "name": "柳湘灵_昔年外衣",
+      "versionLabel": "昔年外衣",
+      "imagePrompt": "架空古风修仙三维动画，女性，外搭古风外衣，领襟适合御寒，面容沿用柳湘灵，服色、发型与年龄细节原文未明，可编辑。",
+      "aliases": [
+        "柳湘灵"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。"
+      }
+    },
+    {
+      "id": "qing-huai-injured-013",
+      "subjectId": "qing-huai",
+      "name": "青槐_唇边干血",
+      "versionLabel": "唇边干血",
+      "imagePrompt": "架空古风修仙三维动画，成年女性，青色古风衣裙，唇边留有干涸血迹，昏迷状态按镜头表演；面容延续青槐，发型和衣饰细节可编辑。",
+      "aliases": [
+        "青槐"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "weicheng-yamen-officers-default",
+      "subjectId": "weicheng-yamen-officers",
+      "name": "渭城府衙捕快群像",
+      "versionLabel": "捕快群像",
+      "imagePrompt": "架空古风修仙三维动画，几名古风捕快群像，各人可辨，穿差役服，性别年龄和服色可编辑。",
+      "aliases": [
+        "捕快"
+      ]
+    },
+    {
+      "id": "weicheng-yamen-forecourt-day",
+      "subjectId": "weicheng-yamen-forecourt",
+      "name": "渭城府衙正堂前",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，清晨自然光，无人无动物。[1.空间档案] 渭城府衙正堂前石板空地。[2.建筑骨架] 石板路连正堂门与外院。[3.五方十字坐标陈设] 前石板路、后堂门、左右墙与通行区、中为空地；方位可编辑。[4.光影与色彩] 清晨柔光，灰石与木色自然。",
+      "aliases": [
+        "府衙堂前"
+      ]
+    },
+    {
+      "id": "tingxue-kuaixue-forecourt-day",
+      "subjectId": "tingxue-kuaixue-forecourt",
+      "name": "听雪楼快雪堂外",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，昔年冬季傍晚，无人无动物。[1.空间档案] 听雪楼快雪堂外雪地与松树。[2.建筑骨架] 堂前通路经过松树连接院外。[3.五方十字坐标陈设] 前雪路、后快雪堂、左松树、右路沿、中为通路；方位可编辑。[4.光影与色彩] 冷雪与淡暖傍晚天光。",
+      "aliases": [
+        "快雪堂外"
+      ]
+    },
+    {
+      "id": "weicheng-suburb-path-day",
+      "subjectId": "weicheng-suburb-path",
+      "name": "渭城通往郊外小路",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，上午自然光，无人无动物。[1.空间档案] 渭城通郊外的小路。[2.建筑骨架] 小路通向郊外。[3.五方十字坐标陈设] 前后路段，左右路边树草，中间道路；方位可编辑。[4.光影与色彩] 上午自然光与自然木土色。",
+      "aliases": [
+        "渭城通郊外小路"
+      ]
+    },
+    {
+      "id": "farm-courtyard-day",
+      "subjectId": "farm-courtyard",
+      "name": "渭城郊外农家大院-日",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，上午雨后渐晴，无人无动物。[1.空间档案] 农家院、院门、正堂与东西厢房外立面，与夜景同布局。[2.建筑骨架] 入院通正堂与左右厢房，檐柱可望厢房窗。[3.五方十字坐标陈设] 前院门、后正堂、左右厢房与檐柱、角落草地、中为空院；方位可编辑。[4.光影与色彩] 雨后日光渐亮，地面可微湿。",
+      "aliases": [
+        "农家大院"
+      ]
+    },
+    {
+      "id": "farm-main-hall-day",
+      "subjectId": "farm-main-hall",
+      "name": "农家大院正堂-日",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，上午自然光，无人无动物。[1.空间档案] 农家大院正堂，与夜景共用格局。[2.建筑骨架] 堂门通院，室内两侧可坐多人。[3.五方十字坐标陈设] 前堂门、后墙与桌、左右椅座、中为通行空地；方位可编辑。[4.光影与色彩] 雨后日光透入堂内。",
+      "aliases": [
+        "农家大院正堂",
+        "正堂"
+      ]
+    },
+    {
+      "id": "liu-xiangling-paired-swords-default",
+      "subjectId": "liu-xiangling-paired-swords",
+      "name": "柳湘灵双剑",
+      "versionLabel": "青梅竹马双剑",
+      "imagePrompt": "柳湘灵双剑，纯白无缝背景，居中单视图，两柄古风长剑及各自固有剑鞘完整入镜，形制各可辨；原文未将青梅、竹马具体对应外观，映射待定，画面只出现双剑及固有剑鞘。",
+      "aliases": [
+        "青梅竹马双剑",
+        "两柄飞剑"
+      ]
+    },
+    {
+      "id": "fang-past-bundle-default",
+      "subjectId": "fang-past-bundle",
+      "name": "昔年方闲包裹",
+      "versionLabel": "包裹",
+      "imagePrompt": "昔年方闲包裹，纯白无缝背景，居中单视图，一只古风布包及固有结绳完整入镜，布色材质可编辑，画面只出现包裹。",
+      "aliases": [
+        "包裹"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e013",
+      "number": 13,
+      "title": "第十三集",
+      "script": "第十三集\r\n13-1\r\n场景：渭城·府衙正堂，同日清晨，内\r\n人物：柳湘灵、赵捕头、方闲_白袍造型（VO）、夏叶（VO）\r\n△ 赵捕头站在案旁。案前的柳湘灵垂眼看着卷宗，莲红色齐腰襦裙掩到鞋面，腰间并悬两柄佩剑。\r\n△ 她听完消息，眉心舒展开，将卷宗轻轻放回案上，起身朝门外走。\r\n柳湘灵：告辞。\r\n△ 赵捕头绕出书案，快步追到她身旁，抬手向桌边让。\r\n赵捕头：柳姑娘，要不您先喝口茶？想必这一路舟车劳顿……\r\n柳湘灵（垂眸）：我还有事。\r\n柳湘灵（OS）：我只想去听雪楼。\r\n△ 她向外迈步，赵捕头又跟上半步，拱起手。\r\n赵捕头：要不您再多停留些时日？渭城有不少仰慕柳姑娘的年轻后辈，您抽空给他们论道讲法，满足心愿，也是极好的。\r\n△ 柳湘灵的脚步加快。赵捕头伸着手，话声也急起来。\r\n赵捕头：况且渭城最近不太平，银月轩失踪案虽破，但难保魔门不会再派人报复，有您坐镇，那些宵小便不敢生乱。\r\n△ 话音落下，他嘴角的笑僵住，往堂门外看了一眼。柳湘灵始终朝门外走，手掌轻轻拢住裙侧。\r\n柳湘灵：我还有事。\r\n△ 赵捕头追出两步，伸出的手慢慢落下。堂外传来脚步声，夹着女子轻快的问话。\r\n夏叶（VO）：掌柜的，这次抓了这么多人，能领不少赏钱吧？\r\n方闲_白袍造型（VO）：说不准，应该比上次少些。\r\n△ 柳湘灵脚步骤停，抬起脸，袖中的手攥紧。她望住堂门，嘴唇微微张开，胸口的呼吸也快起来。\r\n13-2\r\n场景：北域·听雪楼快雪堂外，昔年傍晚，外（回忆）\r\n人物：柳湘灵、方闲_白袍造型\r\n△ 松树下，柳湘灵朝掌心呵了口气，拢紧外衣。方闲_白袍造型抱着一只包裹，从快雪堂前走过，低头嗅了嗅，又朝左右张望。\r\n△ 柳湘灵看着他的背影，嘴角浅浅扬起。她放开拢着衣襟的手，身体向前倾了些，脚却还停在树下。\r\n△ 树梢积雪忽然落下，砸在她前方的路上。两人同时一缩肩。方闲_白袍造型抱紧包裹，转头望来。\r\n△ 柳湘灵已经转过身，裙角掠过树干，匆匆走远。\r\n13-3\r\n场景：渭城·府衙正堂及堂前，同日清晨，内／外\r\n人物：方闲_白袍造型、夏叶、夏叶_草形本体、柳湘灵、赵捕头\r\n△ 回到堂前，柳湘灵松开攥紧的手，向门口迈出一步。赵捕头跟过来，脸上重新堆起笑容。\r\n赵捕头：柳姑娘决定留下了？正好我这还有罐岳山云雾，一直舍不得喝，今天拿出来给柳姑娘接风洗尘！\r\n△ 柳湘灵的目光仍停在门口。方闲_白袍造型与夏叶沿石板路走来，夏叶侧着脸，紧跟在他身旁。\r\n夏叶：掌柜的，陶子真今早说的贵香院是什么地方呀？\r\n方闲_白袍造型：唱戏听曲的，没什么好去的。\r\n△ 方闲_白袍造型跨近堂门，仍低头同夏叶说话。柳湘灵迎上去，眼睛直直看着他的脸。\r\n柳湘灵（声音微颤）：方闲……\r\n方闲_白袍造型：明天带你去银月轩吃……\r\n△ 他抬头，正撞上柳湘灵的目光。话声戛然而止，身体猛地后撤，攥住夏叶的手腕转身。\r\n方闲_白袍造型：我超！\r\n△ 两柄飞剑从柳湘灵腰间出鞘，越过两人，齐齐插进堂前石板，堵在方闲_白袍造型退去的路上。\r\n△ 方闲_白袍造型脚下一顿，松开转身的力道，扭头看柳湘灵。柳湘灵站在堂门前，嘴角绷紧，眼睛仍望着他。\r\n方闲_白袍造型：不是，你听我解释！\r\n柳湘灵：我不听！\r\n△ 方闲_白袍造型看了看身后的双剑，挪开脚，沿着剑旁退了半步。\r\n方闲_白袍造型：其实我和听雪楼……不是很熟。\r\n△ 柳湘灵眉头轻轻皱起，向前走近。方闲_白袍造型又往后让，话声越说越快。\r\n方闲_白袍造型：欠款你去找我师……去找钟不慎要。你如果实在着急用，我可以先帮钟不慎垫一点，这次衙门的赏金先给你。\r\n方闲_白袍造型：再多真没有了！主要我这边日子也困难，还有人等着吃饭呢，不信你看我这衣裳，都多久没换了，穿掉色了！\r\n△ 他扯起袖口，朝她抖了抖，又侧过脸，向夏叶使了个眼色，目光往堂外一偏。\r\n△ 夏叶看看他，再看看两柄飞剑。她歪了歪头，身上亮起微光，化成小草，沿着方闲_白袍造型手臂跃上肩头，草叶贴住他的衣领。【形态切换：夏叶→夏叶_草形本体】\r\n△ 柳湘灵的目光随草叶落到他肩上，绷紧的嘴角慢慢松开。\r\n柳湘灵：大可不必如此。我不是来要债的，赏钱你照领便是。\r\n△ 方闲_白袍造型肩膀放松，抬手拍了拍胸口，长长呼出一口气。\r\n方闲_白袍造型：那你早说嘛，这两柄飞剑一杵，还怪吓人的。\r\n△ 他侧头望向赵捕头，肩膀轻轻一弹。小草沿衣袖落向地面，光影散开，夏叶恢复人形，在他身旁站稳。【形态切换：夏叶_草形本体→夏叶】\r\n方闲_白袍造型：你就是渭城的捕头吧？银月轩失踪案的犯人我已经抓到了，什么时候拿人？\r\n△ 赵捕头的视线从夏叶身上移回方闲_白袍造型脸上，连忙拱手。\r\n赵捕头：嗯？啊？好。\r\n△ 柳湘灵看着方闲_白袍造型转向捕头的侧脸，手指在袖口轻轻一收。她上前半步，话声低下来。\r\n柳湘灵：这么久没见，你就没什么想跟我讲的？\r\n△ 方闲_白袍造型转回脸，迎上她的目光，脸上的笑意缓缓收住。他停了片刻，侧头看向夏叶，伸手牵住她。\r\n方闲_白袍造型：她叫夏叶！是来这帮我打下手的。\r\n△ 夏叶对上柳湘灵的视线，肩膀缩了缩。方闲_白袍造型握着她的手，她紧绷的手指渐渐放松，往他身旁靠近。\r\n△ 柳湘灵的目光落在两人牵着的手上，睫毛轻轻颤动。她嘴唇动了一下，将嘴角慢慢提起来，笑意却未能停稳。\r\n柳湘灵：这样啊……\r\n△ 她垂下眼睛，再抬起脸时，已经将手放到剑鞘旁。\r\n柳湘灵：不是还有犯人要抓么，先走吧。\r\n△ 青梅、竹马两柄飞剑从石板间拔起，齐齐回到鞘中。方闲_白袍造型握稳夏叶的手，转身带路。柳湘灵跟上，赵捕头落后几步，朝门边捕快招了招手。\r\n13-4\r\n场景：渭城通往郊外的小路，上午，外\r\n人物：方闲_白袍造型、夏叶、柳湘灵、赵捕头\r\n△ 方闲_白袍造型与夏叶走在前面，柳湘灵隔着几步跟随。赵捕头带人落在更后面，放慢脚步。\r\n夏叶：掌柜的，你昨天教我的志不可满，乐不可极，是什么意思呀？\r\n△ 方闲_白袍造型偏头看她，屈指轻轻敲了一下她的额头。\r\n方闲_白袍造型：笨死了，都说让你好好听课。\r\n△ 柳湘灵的目光停在他收回的手上。夏叶揉了揉额头，吐吐舌头，仰脸朝他笑。\r\n夏叶：可我真的没懂嘛。\r\n△ 方闲_白袍造型看着她，眉梢压下，嘴角却慢慢松开。他伸手在她额头上又轻点了一下。\r\n方闲_白袍造型：意思就是志向不可满足，欲望不可无尽。\r\n夏叶：好难。\r\n△ 她皱着眉想了片刻，又抬起脸，眼睛亮起来。\r\n夏叶：掌柜的，你刚刚是不是说过，明天要去银月轩吃点心？\r\n△ 方闲_白袍造型偏头看她，嘴角扬起，握着她的手晃了晃。\r\n方闲_白袍造型：这种事记得倒是清楚。乐不可极，吃点心要适度，明不明白？\r\n方闲_白袍造型：今天就让你知道什么叫身体力行。\r\n△ 夏叶看了看他，抿嘴弯起眼睛，跟上他的步子。柳湘灵望着两人，轻轻攥住剑鞘，随即一点点松开手。\r\n△ 她垂下眼睛，呼出一口气，再抬头时，前面的两道身影仍并肩走着。\r\n柳湘灵（OS）：再见啦。\r\n△ 她放下搭在剑鞘旁的手，继续向前走。\r\n13-5\r\n场景：渭城郊外·农家大院及正堂，上午，外／内\r\n人物：方闲_白袍造型、夏叶、柳湘灵、赵捕头、陶子真\r\n△ 方闲_白袍造型推开院门。陶子真已经醒来，坐在厢房门边，见到白袍身影，立刻站起，扬起胳膊。\r\n陶子真：妹妹！\r\n△ 方闲_白袍造型的脚步一顿，侧头瞥他。\r\n方闲_白袍造型（OS）：昨晚对陶子真下的术法早就消散。\r\n△ 陶子真满脸堆笑，快步凑近。方闲_白袍造型翻了个白眼，抬起手。\r\n方闲_白袍造型：我是你哥哥。\r\n△ 指尖灵光一闪，陶子真嘴唇合住，刚冒出的声音堵在喉间。他指指自己的嘴，连连摆手。方闲_白袍造型已经带夏叶走向正堂，柳湘灵安静地跟在后面。\r\n△ 正堂里，八名魔修仍躺在原处。青槐唇边留着干涸的血迹，断裂的匕首落在旁边。\r\n△ 赵捕头赶进院门，向几人点头致意，走入正堂。他俯身察看地上的人，绕着八人走过一圈，手指慢慢停在下巴上。\r\n赵捕头（OS）：活的得先押后审，牵扯重大还要再移交上峰。\r\n方闲_白袍造型：可能是无妄山的人。\r\n△ 赵捕头抬脸看他，随即点头，向门外招手。捕快进入正堂，逐一将昏迷的魔修架起，押向院外。\r\n△ 方闲_白袍造型站到门边，让开通道。夏叶靠在他身旁，望着院里走过的人。柳湘灵站在另一侧，指尖轻轻拢住袖口。\r\n△ 方闲_白袍造型抬眼望向雨后渐晴的天空，转回脸，看向夏叶。\r\n方闲_白袍造型：再过几天就是夏至了吧？\r\n△ 夏叶抬起头，迎上他的视线。方闲_白袍造型嘴角弯起来，重新牵住她的手。\r\n方闲_白袍造型：我会在渭城多留一阵子。\r\n△ 夏叶的眼睛弯起，靠近他站稳。柳湘灵看了看两人，垂下眼睛，将攥住的袖口轻轻抚平。",
+      "scriptDigest": "517024d4aee4bc91de9e31765ae68446bacdcf1d00a08b9c21f2013deba032f2",
+      "allowedAssetIds": [
+        "weicheng-yamen-hall-day",
+        "liu-xiangling-default",
+        "liu-xiangling-paired-swords-default",
+        "zhao-captain-default",
+        "yinyue-case-file-default",
+        "xia-human-tied-hair",
+        "fang-white",
+        "tingxue-kuaixue-forecourt-day",
+        "liu-xiangling-past-outerwear",
+        "fang-past-bundle-default",
+        "weicheng-yamen-forecourt-day",
+        "xia-grass-default",
+        "weicheng-yamen-officers-default",
+        "weicheng-suburb-path-day",
+        "farm-courtyard-day",
+        "farm-main-hall-day",
+        "tao-zizhen-default",
+        "qing-huai-injured-013",
+        "qing-huai-dagger-broken",
+        "farm-tall-man-011-default",
+        "farm-young-cultivator-default",
+        "farm-five-cultivators-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "weicheng-yamen-hall-day",
+          "usage": "visual",
+          "label": "渭城府衙正堂",
+          "quote": "场景：渭城·府衙正堂，同日清晨，内",
+          "offset": 12,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "visual",
+          "label": "柳湘灵",
+          "quote": "案前的柳湘灵垂眼看着卷宗，莲红色齐腰襦裙掩到鞋面",
+          "offset": 72,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "speaker",
+          "label": "柳湘灵",
+          "quote": "柳湘灵：告辞。",
+          "offset": 141,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "speaker",
+          "label": "柳湘灵",
+          "quote": "柳湘灵（OS）：我只想去听雪楼。",
+          "offset": 221,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "liu-xiangling-paired-swords-default",
+          "usage": "visual",
+          "label": "两柄佩剑",
+          "quote": "腰间并悬两柄佩剑",
+          "offset": 97,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "visual",
+          "label": "赵捕头",
+          "quote": "赵捕头站在案旁",
+          "offset": 64,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "speaker",
+          "label": "赵捕头",
+          "quote": "赵捕头：柳姑娘，要不您先喝口茶？想必这一路舟车劳顿……",
+          "offset": 177,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "yinyue-case-file-default",
+          "usage": "visual",
+          "label": "卷宗",
+          "quote": "柳湘灵垂眼看着卷宗",
+          "offset": 75,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶（VO）：掌柜的，这次抓了这么多人，能领不少赏钱吧？",
+          "offset": 492,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（VO）：说不准，应该比上次少些。",
+          "offset": 522,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "tingxue-kuaixue-forecourt-day",
+          "usage": "visual",
+          "label": "快雪堂外",
+          "quote": "场景：北域·听雪楼快雪堂外，昔年傍晚，外（回忆）",
+          "offset": 600,
+          "sceneId": "13-02"
+        },
+        {
+          "assetId": "liu-xiangling-past-outerwear",
+          "usage": "visual",
+          "label": "柳湘灵",
+          "quote": "柳湘灵朝掌心呵了口气，拢紧外衣",
+          "offset": 648,
+          "sceneId": "13-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型抱着一只包裹，从快雪堂前走过",
+          "offset": 664,
+          "sceneId": "13-02"
+        },
+        {
+          "assetId": "fang-past-bundle-default",
+          "usage": "visual",
+          "label": "包裹",
+          "quote": "方闲_白袍造型抱着一只包裹",
+          "offset": 664,
+          "sceneId": "13-02"
+        },
+        {
+          "assetId": "weicheng-yamen-hall-day",
+          "usage": "visual",
+          "label": "渭城府衙正堂",
+          "quote": "赵捕头跟过来，脸上重新堆起笑容",
+          "offset": 906,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "weicheng-yamen-forecourt-day",
+          "usage": "visual",
+          "label": "府衙堂前",
+          "quote": "两柄飞剑从柳湘灵腰间出鞘，越过两人，齐齐插进堂前石板",
+          "offset": 1203,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "visual",
+          "label": "柳湘灵",
+          "quote": "柳湘灵站在堂门前，嘴角绷紧",
+          "offset": 1276,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "speaker",
+          "label": "柳湘灵",
+          "quote": "柳湘灵（声音微颤）：方闲……",
+          "offset": 1109,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "liu-xiangling-paired-swords-default",
+          "usage": "visual",
+          "label": "两柄飞剑",
+          "quote": "青梅、竹马两柄飞剑从石板间拔起，齐齐回到鞘中",
+          "offset": 2236,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型与夏叶沿石板路走来",
+          "offset": 986,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：唱戏听曲的，没什么好去的。",
+          "offset": 1044,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "方闲_白袍造型与夏叶沿石板路走来",
+          "offset": 986,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的，陶子真今早说的贵香院是什么地方呀？",
+          "offset": 1018,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "xia-grass-default",
+          "usage": "visual",
+          "label": "夏叶_草形本体",
+          "quote": "化成小草，沿着方闲_白袍造型手臂跃上肩头",
+          "offset": 1606,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "visual",
+          "label": "赵捕头",
+          "quote": "赵捕头跟过来，脸上重新堆起笑容",
+          "offset": 906,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "speaker",
+          "label": "赵捕头",
+          "quote": "赵捕头：嗯？啊？好。",
+          "offset": 1916,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "weicheng-yamen-officers-default",
+          "usage": "visual",
+          "label": "捕快",
+          "quote": "赵捕头落后几步，朝门边捕快招了招手",
+          "offset": 2284,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "weicheng-suburb-path-day",
+          "usage": "visual",
+          "label": "渭城通郊外小路",
+          "quote": "场景：渭城通往郊外的小路，上午，外",
+          "offset": 2310,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型与夏叶走在前面",
+          "offset": 2354,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：笨死了，都说让你好好听课。",
+          "offset": 2458,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "方闲_白袍造型与夏叶走在前面",
+          "offset": 2354,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的，你昨天教我的志不可满，乐不可极，是什么意思呀？",
+          "offset": 2397,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "visual",
+          "label": "柳湘灵",
+          "quote": "柳湘灵隔着几步跟随",
+          "offset": 2369,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "speaker",
+          "label": "柳湘灵",
+          "quote": "柳湘灵（OS）：再见啦。",
+          "offset": 2839,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "liu-xiangling-paired-swords-default",
+          "usage": "visual",
+          "label": "剑鞘",
+          "quote": "柳湘灵望着两人，轻轻攥住剑鞘",
+          "offset": 2779,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "visual",
+          "label": "赵捕头",
+          "quote": "赵捕头带人落在更后面",
+          "offset": 2379,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "weicheng-yamen-officers-default",
+          "usage": "visual",
+          "label": "捕快",
+          "quote": "赵捕头带人落在更后面",
+          "offset": 2379,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "farm-courtyard-day",
+          "usage": "visual",
+          "label": "农家大院",
+          "quote": "方闲_白袍造型推开院门",
+          "offset": 2933,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "farm-main-hall-day",
+          "usage": "visual",
+          "label": "农家正堂",
+          "quote": "正堂里，八名魔修仍躺在原处",
+          "offset": 3162,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型推开院门",
+          "offset": 2933,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：我是你哥哥。",
+          "offset": 3073,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（OS）：昨晚对陶子真下的术法早就消散。",
+          "offset": 3010,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶靠在他身旁，望着院里走过的人",
+          "offset": 3368,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "visual",
+          "label": "柳湘灵",
+          "quote": "柳湘灵安静地跟在后面",
+          "offset": 3147,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "liu-xiangling-paired-swords-default",
+          "usage": "visual",
+          "label": "佩剑",
+          "quote": "柳湘灵安静地跟在后面",
+          "offset": 3147,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "tao-zizhen-default",
+          "usage": "visual",
+          "label": "陶子真",
+          "quote": "陶子真已经醒来，坐在厢房门边",
+          "offset": 2945,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "tao-zizhen-default",
+          "usage": "speaker",
+          "label": "陶子真",
+          "quote": "陶子真：妹妹！",
+          "offset": 2979,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "visual",
+          "label": "赵捕头",
+          "quote": "赵捕头赶进院门",
+          "offset": 3202,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "speaker",
+          "label": "赵捕头",
+          "quote": "赵捕头（OS）：活的得先押后审，牵扯重大还要再移交上峰。",
+          "offset": 3254,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "weicheng-yamen-officers-default",
+          "usage": "visual",
+          "label": "捕快",
+          "quote": "捕快进入正堂，逐一将昏迷的魔修架起",
+          "offset": 3324,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "qing-huai-injured-013",
+          "usage": "visual",
+          "label": "青槐",
+          "quote": "青槐唇边留着干涸的血迹",
+          "offset": 3176,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "qing-huai-dagger-broken",
+          "usage": "visual",
+          "label": "断裂的匕首",
+          "quote": "断裂的匕首落在旁边",
+          "offset": 3188,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "farm-tall-man-011-default",
+          "usage": "visual",
+          "label": "高大男子",
+          "quote": "正堂里，八名魔修仍躺在原处",
+          "offset": 3162,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "farm-young-cultivator-default",
+          "usage": "visual",
+          "label": "魔修少年",
+          "quote": "正堂里，八名魔修仍躺在原处",
+          "offset": 3162,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "farm-five-cultivators-default",
+          "usage": "visual",
+          "label": "五名魔修",
+          "quote": "正堂里，八名魔修仍躺在原处",
+          "offset": 3162,
+          "sceneId": "13-05"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "speaker",
+          "label": "柳湘灵急促呼吸",
+          "quote": "胸口的呼吸也快起来",
+          "offset": 582,
+          "sceneId": "13-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲长呼气",
+          "quote": "长长呼出一口气",
+          "offset": 1735,
+          "sceneId": "13-03"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "speaker",
+          "label": "柳湘灵呼气",
+          "quote": "呼出一口气，再抬头时",
+          "offset": 2813,
+          "sceneId": "13-04"
+        },
+        {
+          "assetId": "tao-zizhen-default",
+          "usage": "speaker",
+          "label": "陶子真封声前短促人声",
+          "quote": "刚冒出的声音堵在喉间",
+          "offset": 3106,
+          "sceneId": "13-05"
+        }
+      ]
+    }
+  ]
+}

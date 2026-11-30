@@ -1,0 +1,3644 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e023",
+  "scriptDigest": "bce4201c96a8a64a0798f4da5f0520b82b30ae9fc0a5b21fca9005b6467f7862",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fang-fractured-sword-default",
+      "digest": "331b1f616b04829b7d2151c34982288b3eb2dbb025fa69c5b7fb609eed15b69d"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "lanruo-brush-pots-default",
+      "digest": "416a3df80d288be37354503d2dccfa3d351b2c0f13226a6cd171aaf2cb4aaae6"
+    },
+    {
+      "assetId": "lanruo-captain-liu-default",
+      "digest": "2e9855ad2e9da6a5b91bfd82cbb43c833bdec90165118038333027478ac4d8d9"
+    },
+    {
+      "assetId": "lanruo-constables-default",
+      "digest": "17807a98884315db61580b0ae073dcbd82d934b5e941d07c36e0d5f6e1ff63d9"
+    },
+    {
+      "assetId": "lanruo-dark-street-night",
+      "digest": "8d1f04e153d5ff76488f1599e48f4c70ec4c465f1709b78e003915c8d946e576"
+    },
+    {
+      "assetId": "lanruo-folding-stool-default",
+      "digest": "3682fbb7ff9d919119ecc22d7d268eb43e1cde58f7071658ff243c656fd51a77"
+    },
+    {
+      "assetId": "lanruo-fortune-teller-default",
+      "digest": "e52ed6e2593236732be3b8599330de54238fd1b99b02070dff29b0c8797124a5"
+    },
+    {
+      "assetId": "lanruo-market-day",
+      "digest": "c5cd3a46c80f9337daa873882d5fb33aad47ed3a3312892967189e3f325bb3a3"
+    },
+    {
+      "assetId": "lanruo-market-passerby-default",
+      "digest": "c4e6a707734607ac5183040ecedd683ecd698ff4e8530f0b8db431cc99ad7f93"
+    },
+    {
+      "assetId": "lanruo-market-startled-crowd-voice",
+      "digest": "7f70092258eba3d18cff3552304773ccdc0829d0fb16e00b43367e0f88041adc"
+    },
+    {
+      "assetId": "lanruo-monkey-sugar-default",
+      "digest": "63a7a73e6fd2dd1217b1deb2486aa871865873647a58e30531cc6a99742e4f85"
+    },
+    {
+      "assetId": "lanruo-oil-barrel-default",
+      "digest": "2d5417bba4b67d9b65957c8b7aeae2d90c38b8e1812761334188dfc7ab85d86f"
+    },
+    {
+      "assetId": "lanruo-oil-jars-default",
+      "digest": "feffd09cdddd7a9ce0a75eabe06c7fb774d921fbbfcac4592d828361e8766df1"
+    },
+    {
+      "assetId": "lanruo-opening-passerby-voice-default",
+      "digest": "a58c0945cd9e3f56faf826dbcd182ab599b576826c96c5184fc09c6927a844f1"
+    },
+    {
+      "assetId": "lanruo-osmanthus-cake-default",
+      "digest": "7c6675ed1a32f16881c560af232d85ac1bbae145df76a74c6ec54c3ffea9d684"
+    },
+    {
+      "assetId": "lanruo-osmanthus-dish-default",
+      "digest": "5d19eeec81dcbd6682add921369bcae4b1d298f9ff6b0847a07f688c0369a813"
+    },
+    {
+      "assetId": "lanruo-passerby-voice-default",
+      "digest": "e78b9e80ea0b4aa62a9024f2c955afbafebf69497806311de18c23d2ea22e20f"
+    },
+    {
+      "assetId": "lanruo-scholar-courtyard-night",
+      "digest": "06b5a8b02599bb98bf861d3e953bb06c9dbe33c084c0e8453ccef522994a56d0"
+    },
+    {
+      "assetId": "lanruo-scholar-default",
+      "digest": "bda3bb82fb0b92472208f9e493f4226c6b4afef1f6d42e5ca19ad55c11b35c89"
+    },
+    {
+      "assetId": "lanruo-scholar-missing-shoe",
+      "digest": "37c10055ce48a1df077826cc8da2b047ec1b43b1edfada6cc8c7eb22336360d9"
+    },
+    {
+      "assetId": "lanruo-scholar-quilt-default",
+      "digest": "b9be8e040d5ec25d4236c153bbfd78c426e01c3e1b6431444b280d64f6181840"
+    },
+    {
+      "assetId": "lanruo-scholar-room-night",
+      "digest": "b1b5f73ab9ab255712b09c2536ab460d237d203af2c5247e918e5150604e07a6"
+    },
+    {
+      "assetId": "lanruo-tea-set-default",
+      "digest": "0cb7f6a4f28eb66ea351870cac8fcc3945b94d266bceea14151a443a84c42353"
+    },
+    {
+      "assetId": "lanruo-willow-day",
+      "digest": "24fa55931372e24117685d5d7b3c5fb0e941f721975d5e0a441a1f8a5890f3bc"
+    },
+    {
+      "assetId": "lanruo-yamen-day",
+      "digest": "f1d34c903fc653829002d79e24a1ddd624805e24a5bb8157fabc13ec99eb2f61"
+    },
+    {
+      "assetId": "tingxuelou-token-default",
+      "digest": "e21b0ea1bdd8324bb7f7b3df97cb977ee743845fcaae294ef613bfe32f0364e8"
+    },
+    {
+      "assetId": "toad-demon-donkey",
+      "digest": "2e7027dd5b80f811fa419b218759d5d19c6ae4ad9847ef5ecc04d9f3ea01d9ed"
+    },
+    {
+      "assetId": "toad-demon-true",
+      "digest": "bcc45a1473d90d9db1fb85ee74ba78d0455ff9426acb96b57e8eaf8bdda0a662"
+    },
+    {
+      "assetId": "white-mushroom-true",
+      "digest": "1bf7bbb0160d7a707acbbf3c1f6c4a8e2f7cb345d8d023535ce55a77a0d8d5ad"
+    },
+    {
+      "assetId": "white-mushroom-vendor",
+      "digest": "a4da548512464510c241124d5f05f598317dc1d4a2679493830d5cdd8177ceb9"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画，夜市暖灯与山林水幕、秘室形成区分。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音；行人与路人为不同画外声；心声不动嘴。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "卖油翁与白蘑菇同主体，驴与蛤蟆同主体。",
+    "sceneAndCamera": "街市、柳树、府衙、小院、城内阴影分别取景。",
+    "soundAndEditing": "路人惊叫、捕快干呕、书生喘气和夏叶哈欠保留。",
+    "continuityReview": "无血断头复原，双妖形态变化及押离，书生从府衙到小院，缺鞋延续但后场均裁出双脚；死亡气息淡去。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "兰若县行人",
+        "appearance": "架空古风三维动画，古风街市行人，性别年龄可编辑，未明确细节可编辑。",
+        "voice": "成年声音，中音，自然说话，中等音量，中速，普通话；音色待试音。"
+      },
+      {
+        "name": "兰若开场行人画外声",
+        "appearance": "架空古风修仙三维动画，仅有画外行人声音，原文未指定具体可见人物，不据此生成同步口型。",
+        "voice": "成年声音，中音，急切清楚，中等偏响，中速，普通话；性别、音色及口音待试音。"
+      },
+      {
+        "name": "白蘑菇_卖油翁",
+        "appearance": "架空古风三维动画，戴草帽的老翁，古风衣着，容貌服色可编辑。",
+        "voice": "老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。"
+      },
+      {
+        "name": "兰若街市路人声音",
+        "appearance": "架空古风三维动画，街市路人外观未指定，按镜头决定是否露面，未明确细节可编辑。",
+        "voice": "成年声音，中音，惊呼，中等音量，中速，普通话；性别待试音。"
+      },
+      {
+        "name": "兰若街市路人惊叫",
+        "appearance": "架空古风修仙三维动画，仅有街市路人群体惊叫；各声源外貌与具体身份未确定，不据此指定出镜形象。",
+        "voice": "多名成年感人声，中高低音混合，短促惊叫，中等偏响、错落，普通话环境，无可辨具体词句；具体声线可试音调整。"
+      },
+      {
+        "name": "白蘑菇",
+        "appearance": "白蘑菇，纯白无缝背景，居中单视图，白色伞盖及菌柄完整呈现，伞柄可弯，细节可编辑，仅单体。",
+        "voice": "老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。"
+      },
+      {
+        "name": "兰若县刘捕头",
+        "appearance": "架空古风三维动画，成年男性捕头，古风捕快服，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。"
+      },
+      {
+        "name": "兰若县捕快群像",
+        "appearance": "架空古风三维动画，若干古风捕快，人员可区分，未明确细节可编辑。",
+        "voice": "年龄感未明，可编辑；群体中音区，具体人数与音色由试音调整；自然群体发声方式；常态中等音量建议；自然中速节奏建议；无原文逐字台词，语言与口音未指明，不补写词句。"
+      },
+      {
+        "name": "兰若书生_缺一只草鞋",
+        "appearance": "架空古风修仙三维动画，成年男书生，古风布衣，仅一只脚穿草鞋，另一只草鞋已跑丢；面貌延续兰若书生，衣色细节可编辑。",
+        "voice": "青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。"
+      },
+      {
+        "name": "兰若书生",
+        "appearance": "架空古风三维动画，成年男书生，古风布衣，草鞋，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。"
+      },
+      {
+        "name": "兰若算命先生",
+        "appearance": "架空古风三维动画，成年男性算命先生，古风袍服，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "街市油摊",
+      "duration": 20,
+      "summary": "方闲与夏叶走在街市，夏叶咬着猴形糖画。 方闲知道油价便宜一半，准备牵夏叶排队。",
+      "assetIds": [
+        "lanruo-market-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-monkey-sugar-default",
+        "lanruo-market-passerby-default",
+        "lanruo-oil-jars-default",
+        "lanruo-opening-passerby-voice-default"
+      ],
+      "sourceSceneIds": [
+        "23-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "无血断头",
+      "duration": 24,
+      "summary": "方闲牵夏叶排到队尾。 老翁接回头颅牵驴逃，方闲和夏叶在后跟随。",
+      "assetIds": [
+        "lanruo-market-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "white-mushroom-vendor",
+        "toad-demon-donkey",
+        "lanruo-oil-barrel-default",
+        "lanruo-market-passerby-default",
+        "fang-fractured-sword-default",
+        "lanruo-monkey-sugar-default",
+        "lanruo-passerby-voice-default",
+        "lanruo-market-startled-crowd-voice"
+      ],
+      "sourceSceneIds": [
+        "23-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "柳树下现形",
+      "duration": 26,
+      "summary": "卖油翁与驴正逃到大柳树下，方闲夏叶赶到近前。 白蘑菇与蛤蟆均显出本体，方闲向它们解释油的危害。",
+      "assetIds": [
+        "lanruo-willow-day",
+        "fang-white",
+        "white-mushroom-vendor",
+        "toad-demon-donkey",
+        "white-mushroom-true",
+        "xia-human-tied-hair",
+        "toad-demon-true",
+        "lanruo-brush-pots-default"
+      ],
+      "sourceSceneIds": [
+        "23-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "两妖前往官府",
+      "duration": 25,
+      "summary": "柳树下白蘑菇与蛤蟆在方闲和夏叶面前。 卖油翁与驴走在前，方闲牵夏叶跟往官府。",
+      "assetIds": [
+        "lanruo-willow-day",
+        "white-mushroom-true",
+        "toad-demon-true",
+        "fang-white",
+        "xia-human-tied-hair",
+        "white-mushroom-vendor",
+        "toad-demon-donkey"
+      ],
+      "sourceSceneIds": [
+        "23-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "府衙求救",
+      "duration": 21,
+      "summary": "方闲夏叶与两妖在府衙正堂，刘捕头和捕快在旁。 书生抓膝眼红，坐着说起算命先生。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-captain-liu-default",
+        "lanruo-constables-default",
+        "tingxuelou-token-default",
+        "lanruo-oil-barrel-default",
+        "white-mushroom-vendor",
+        "toad-demon-donkey",
+        "lanruo-scholar-missing-shoe",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "23-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "抱腿与押解",
+      "duration": 26,
+      "summary": "书生坐着紧抓膝盖，刘捕头在旁。 书生抱刘大腿，卖油翁插话。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lanruo-scholar-missing-shoe",
+        "lanruo-captain-liu-default",
+        "lanruo-scholar-default",
+        "white-mushroom-vendor"
+      ],
+      "sourceSceneIds": [
+        "23-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "捕快押走两妖",
+      "duration": 7,
+      "summary": "书生抱着刘捕头的腿，卖油翁刚插话。 捕快押走两妖，书生仍抱刘腿。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "lanruo-constables-default",
+        "white-mushroom-vendor",
+        "toad-demon-donkey",
+        "lanruo-scholar-missing-shoe",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "23-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "仙师应允",
+      "duration": 16,
+      "summary": "两妖已被押离，书生仍抱住刘捕头的腿。 刘挣脱书生，方闲牵夏叶退到堂门，书生道谢。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "lanruo-scholar-missing-shoe",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "23-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "日暮关衙",
+      "duration": 12,
+      "summary": "一天过去，府衙内书生仍缩在座位，方闲夏叶在旁。 刘推书生过门槛并关门，方闲示意他带路。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "lanruo-captain-liu-default"
+      ],
+      "sourceSceneIds": [
+        "23-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "小院灯下",
+      "duration": 17,
+      "summary": "方闲和夏叶跟书生来到城外杂草碎石小院。 书生在床上放低被角，方闲夏叶坐灯下，桂花糕已推近。",
+      "assetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-quilt-default",
+        "lanruo-tea-set-default",
+        "lanruo-folding-stool-default",
+        "lanruo-osmanthus-cake-default",
+        "lanruo-osmanthus-dish-default"
+      ],
+      "sourceSceneIds": [
+        "23-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "算命先生暂缓",
+      "duration": 24,
+      "summary": "城中暗处，算命先生望向郊外，手指收回袖中。 算命先生坐在城中阴影里，决定今日不动手。",
+      "assetIds": [
+        "lanruo-dark-street-night",
+        "lanruo-fortune-teller-default"
+      ],
+      "sourceSceneIds": [
+        "23-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "街市油摊",
+      "opening": "方闲与夏叶走在街市，夏叶咬着猴形糖画。",
+      "ending": "方闲知道油价便宜一半，准备牵夏叶排队。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "街口中远景，随人群推移",
+          "action": "夏叶咬糖画随方闲，几名行人提空油罐朝街口挤去。独立远处声源喊话。",
+          "dialogue": "兰若开场行人画外声（VO）【成年声音，中音，急切清楚，中等偏响，中速，普通话；性别、音色及口音待试音。｜自然｜中等音量｜VO（1/1）｜普通话】：「那卖油翁又来了！快点！晚了就卖完了！」",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-monkey-sugar-default",
+            "lanruo-market-passerby-default",
+            "lanruo-oil-jars-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-opening-passerby-voice-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "跟在方闲_白袍造型身旁",
+              "offset": 71,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一口猴形糖画",
+              "offset": 60,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-monkey-sugar-default",
+              "usage": "visual",
+              "label": "糖画",
+              "quote": "夏叶咬下一口猴形糖画",
+              "offset": 60,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-market-passerby-default",
+              "usage": "visual",
+              "label": "行人",
+              "quote": "几名行人提着空油罐",
+              "offset": 92,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-oil-jars-default",
+              "usage": "visual",
+              "label": "油罐",
+              "quote": "几名行人提着空油罐",
+              "offset": 92,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-opening-passerby-voice-default",
+              "usage": "speaker",
+              "label": "兰若开场行人画外声",
+              "quote": "行人（VO）：那卖油翁又来了！快点！晚了就卖完了！",
+              "offset": 112,
+              "sceneId": "23-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "方闲侧向中景",
+          "action": "方闲向近旁行人问情况。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「老哥，前边什么情况，怎么忽然这么多人？」",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "fang-white",
+            "lanruo-market-passerby-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "跟在方闲_白袍造型身旁",
+              "offset": 71,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-market-passerby-default",
+              "usage": "visual",
+              "label": "行人",
+              "quote": "几名行人提着空油罐",
+              "offset": 92,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：老哥，前边什么情况，怎么忽然这么多人？",
+              "offset": 141,
+              "sceneId": "23-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 10,
+          "camera": "行人中近景，油罐入画",
+          "action": "行人说明来访频率和油价。",
+          "dialogue": "兰若县行人【成年声音，中音，自然说话，中等音量，中速，普通话；音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「是个卖油老翁，隔三差五就会来一趟，他家卖的油，好吃不说，还比旁人便宜一半！大家都争着买。」",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "lanruo-market-passerby-default",
+            "lanruo-oil-jars-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-market-passerby-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-market-passerby-default",
+              "usage": "visual",
+              "label": "行人",
+              "quote": "几名行人提着空油罐",
+              "offset": 92,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-oil-jars-default",
+              "usage": "visual",
+              "label": "油罐",
+              "quote": "几名行人提着空油罐",
+              "offset": 92,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-market-passerby-default",
+              "usage": "speaker",
+              "label": "兰若县行人",
+              "quote": "行人：是个卖油老翁，隔三差五就会来一趟，他家卖的油，好吃不说，还比旁人便宜一半！大家都争着买。",
+              "offset": 172,
+              "sceneId": "23-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "方闲近景",
+          "action": "方闲听见价格追问。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「便宜一半？」",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "跟在方闲_白袍造型身旁",
+              "offset": 71,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：便宜一半？",
+              "offset": 223,
+              "sceneId": "23-01"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "assetIds": [
+        "lanruo-market-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-monkey-sugar-default",
+        "lanruo-market-passerby-default",
+        "lanruo-oil-jars-default",
+        "lanruo-opening-passerby-voice-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-market-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-monkey-sugar-default",
+        "lanruo-market-passerby-default",
+        "lanruo-oil-jars-default"
+      ],
+      "sourceSceneIds": [
+        "23-01"
+      ],
+      "summary": "方闲与夏叶走在街市，夏叶咬着猴形糖画。 方闲知道油价便宜一半，准备牵夏叶排队。",
+      "combat": false,
+      "scene": "23-01 @兰若县街市 日 外 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 4
+      },
+      "prompt": "←承上：@方闲_白袍造型与@夏叶_扎发造型走在街市，@夏叶_扎发造型咬着@猴形糖画。\n场景：23-01 @兰若县街市 日 外 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：20秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：街口中远景，随人群推移\n画面与动作：@夏叶_扎发造型咬糖画随@方闲_白袍造型，几名@兰若县行人提空油罐朝街口挤去。独立远处声源喊话。\n对白／音效：@兰若开场行人画外声（VO）【成年声音，中音，急切清楚，中等偏响，中速，普通话；性别、音色及口音待试音。｜自然｜中等音量｜VO（1/1）｜普通话】：「那卖油翁又来了！快点！晚了就卖完了！」\n\n镜头 02（4–8秒）\n景别／机位／运动：方闲侧向中景\n画面与动作：@方闲_白袍造型向近旁@兰若县行人问情况。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「老哥，前边什么情况，怎么忽然这么多人？」\n\n镜头 03（8–18秒）\n景别／机位／运动：行人中近景，油罐入画\n画面与动作：@兰若县行人说明来访频率和油价。\n对白／音效：@兰若县行人【成年声音，中音，自然说话，中等音量，中速，普通话；音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「是个卖油老翁，隔三差五就会来一趟，他家卖的油，好吃不说，还比旁人便宜一半！大家都争着买。」\n\n镜头 04（18–20秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型听见价格追问。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「便宜一半？」\n\n→衔接：@方闲_白袍造型知道油价便宜一半，准备牵@夏叶_扎发造型排队。"
+    },
+    {
+      "id": "part2",
+      "title": "无血断头",
+      "opening": "方闲牵夏叶排到队尾。",
+      "ending": "老翁接回头颅牵驴逃，方闲和夏叶在后跟随。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "街市远景，队伍向前消散",
+          "action": "方牵夏叶排队；前方人散开，草帽老翁将木桶挂到驴背。",
+          "dialogue": "无台词",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "white-mushroom-vendor",
+            "toad-demon-donkey",
+            "lanruo-oil-barrel-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "跟在方闲_白袍造型身旁",
+              "offset": 71,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一口猴形糖画",
+              "offset": 60,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-oil-barrel-default",
+              "usage": "visual",
+              "label": "油桶",
+              "quote": "方闲_白袍造型取下油桶",
+              "offset": 401,
+              "sceneId": "23-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "老翁中近景",
+          "action": "老翁告知油卖完。",
+          "dialogue": "白蘑菇_卖油翁【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「没了没了，改天再来！」",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "white-mushroom-vendor",
+            "toad-demon-donkey",
+            "lanruo-oil-barrel-default"
+          ],
+          "speakerAssetIds": [
+            "white-mushroom-vendor"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-oil-barrel-default",
+              "usage": "visual",
+              "label": "油桶",
+              "quote": "方闲_白袍造型取下油桶",
+              "offset": 401,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "speaker",
+              "label": "白蘑菇_卖油翁",
+              "quote": "白蘑菇_卖油翁：没了没了，改天再来！",
+              "offset": 288,
+              "sceneId": "23-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "侧向双人中景，跟随擦肩后转身",
+          "action": "方闲走上前，老翁牵驴径直擦肩；方转身，手落油桶旁发问。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「老先生，让我看看你那油桶！老先生？」",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "fang-white",
+            "white-mushroom-vendor",
+            "toad-demon-donkey",
+            "lanruo-oil-barrel-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "跟在方闲_白袍造型身旁",
+              "offset": 71,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-oil-barrel-default",
+              "usage": "visual",
+              "label": "油桶",
+              "quote": "方闲_白袍造型取下油桶",
+              "offset": 401,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：老先生，让我看看你那油桶！老先生？",
+              "offset": 365,
+              "sceneId": "23-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "油桶和手指特写",
+          "action": "老翁不答、继续牵驴走；方闲取桶沾桶沿、放回后捻指。",
+          "dialogue": "无台词",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "fang-white",
+            "white-mushroom-vendor",
+            "toad-demon-donkey",
+            "lanruo-oil-barrel-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "跟在方闲_白袍造型身旁",
+              "offset": 71,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-oil-barrel-default",
+              "usage": "visual",
+              "label": "油桶",
+              "quote": "方闲_白袍造型取下油桶",
+              "offset": 401,
+              "sceneId": "23-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5,
+          "camera": "中景转低角度特写",
+          "action": "堂前燕一闪，老翁头落无血；路人惊叫散开，老翁弯腰捡头按回颈部长好，牵驴逃走。",
+          "dialogue": "无台词",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "fang-white",
+            "white-mushroom-vendor",
+            "toad-demon-donkey",
+            "lanruo-market-passerby-default",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-market-startled-crowd-voice"
+          ],
+          "soundNotes": [
+            "惊叫、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "跟在方闲_白袍造型身旁",
+              "offset": 71,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-market-passerby-default",
+              "usage": "visual",
+              "label": "行人",
+              "quote": "几名行人提着空油罐",
+              "offset": 92,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕一闪",
+              "offset": 452,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-market-startled-crowd-voice",
+              "usage": "speaker",
+              "label": "兰若街市路人惊叫",
+              "quote": "路人惊叫散开",
+              "offset": 473,
+              "sceneId": "23-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 7,
+          "camera": "逃离背影远景接方夏双人中景",
+          "action": "逃后路人先画外惊喊；方收剑，与夏不紧不慢跟上，夏叶咽下糖后才发问。",
+          "dialogue": "兰若街市路人声音（VO）【成年声音，中音，惊呼，中等音量，中速，普通话；性别待试音。｜惊恐｜中等音量｜VO（1/1）｜普通话】：「杀，杀人了！」\n夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那老人家是妖怪吧？」",
+          "sceneId": "23-01",
+          "visualAssetIds": [
+            "lanruo-market-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "white-mushroom-vendor",
+            "toad-demon-donkey",
+            "lanruo-monkey-sugar-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-passerby-voice-default",
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-market-day",
+              "usage": "visual",
+              "label": "兰若街市",
+              "quote": "场景：兰若县·街市，日，外",
+              "offset": 15,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "跟在方闲_白袍造型身旁",
+              "offset": 71,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶咬下一口猴形糖画",
+              "offset": 60,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "戴草帽的老翁正把木桶往驴背上挂",
+              "offset": 268,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-monkey-sugar-default",
+              "usage": "visual",
+              "label": "糖画",
+              "quote": "夏叶咬下一口猴形糖画",
+              "offset": 60,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "lanruo-passerby-voice-default",
+              "usage": "speaker",
+              "label": "兰若街市路人声音",
+              "quote": "路人（VO）：杀，杀人了！",
+              "offset": 510,
+              "sceneId": "23-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：那老人家是妖怪吧？",
+              "offset": 575,
+              "sceneId": "23-01"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "lanruo-market-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "white-mushroom-vendor",
+        "toad-demon-donkey",
+        "lanruo-oil-barrel-default",
+        "lanruo-market-passerby-default",
+        "fang-fractured-sword-default",
+        "lanruo-monkey-sugar-default",
+        "lanruo-passerby-voice-default",
+        "lanruo-market-startled-crowd-voice"
+      ],
+      "openingAssetIds": [
+        "lanruo-market-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "white-mushroom-vendor",
+        "toad-demon-donkey",
+        "lanruo-oil-barrel-default"
+      ],
+      "sourceSceneIds": [
+        "23-01"
+      ],
+      "summary": "方闲牵夏叶排到队尾。 老翁接回头颅牵驴逃，方闲和夏叶在后跟随。",
+      "combat": false,
+      "scene": "23-01 @兰若县街市 日 外 | 镜头01–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 8
+      },
+      "prompt": "←承上：@方闲_白袍造型牵@夏叶_扎发造型排到队尾。\n场景：23-01 @兰若县街市 日 外 | 镜头01–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：街市远景，队伍向前消散\n画面与动作：方牵@夏叶_扎发造型排队；前方人散开，草帽老翁将木桶挂到驴背。\n对白／音效：无台词\n\n镜头 02（3–5秒）\n景别／机位／运动：老翁中近景\n画面与动作：老翁告知油卖完。\n对白／音效：@白蘑菇_卖油翁【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「没了没了，改天再来！」\n\n镜头 03（5–9秒）\n景别／机位／运动：侧向双人中景，跟随擦肩后转身\n画面与动作：@方闲_白袍造型走上前，老翁牵驴径直擦肩；方转身，手落油桶旁发问。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「老先生，让我看看你那油桶！老先生？」\n\n镜头 04（9–12秒）\n景别／机位／运动：油桶和手指特写\n画面与动作：老翁不答、继续牵驴走；@方闲_白袍造型取桶沾桶沿、放回后捻指。\n对白／音效：无台词\n\n镜头 05（12–17秒）\n景别／机位／运动：中景转低角度特写\n画面与动作：堂前燕一闪，老翁头落无血；路人惊叫散开，老翁弯腰捡头按回颈部长好，牵驴逃走。\n对白／音效：无台词\n音效：惊叫、脚步\n\n镜头 06（17–24秒）\n景别／机位／运动：逃离背影远景接方夏双人中景\n画面与动作：逃后路人先画外惊喊；方收剑，与夏不紧不慢跟上，@夏叶_扎发造型咽下糖后才发问。\n对白／音效：@兰若街市路人声音（VO）【成年声音，中音，惊呼，中等音量，中速，普通话；性别待试音。｜惊恐｜中等音量｜VO（1/1）｜普通话】：「杀，杀人了！」\n@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「那老人家是妖怪吧？」\n\n→衔接：老翁接回头颅牵驴逃，@方闲_白袍造型和@夏叶_扎发造型在后跟随。"
+    },
+    {
+      "id": "part3",
+      "title": "柳树下现形",
+      "opening": "卖油翁与驴正逃到大柳树下，方闲夏叶赶到近前。",
+      "ending": "白蘑菇与蛤蟆均显出本体，方闲向它们解释油的危害。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "柳树远景，仰角看树冠",
+          "action": "卖油翁与驴消失；方闲划指截断最粗柳枝，两道剑气削空一片树冠。",
+          "dialogue": "无台词",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "fang-white",
+            "white-mushroom-vendor",
+            "toad-demon-donkey"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "树枝断落"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型停步",
+              "offset": 659,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "两妖恢复卖油翁与驴子的模样",
+              "offset": 1039,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "两妖恢复卖油翁与驴子的模样",
+              "offset": 1039,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "方闲中近景",
+          "action": "他望树下问。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「躲起来了？」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型停步",
+              "offset": 659,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：躲起来了？",
+              "offset": 731,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "树根近景，缓推",
+          "action": "白蘑菇先在画外回答，再从地面蹦出，伞盖摇晃。",
+          "dialogue": "白蘑菇【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，别砍了。」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "white-mushroom-true"
+          ],
+          "speakerAssetIds": [
+            "white-mushroom-true"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "visual",
+              "label": "白蘑菇",
+              "quote": "一朵白蘑菇从地面蹦出",
+              "offset": 765,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "speaker",
+              "label": "白蘑菇",
+              "quote": "白蘑菇：仙师，别砍了。",
+              "offset": 748,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "方夏双人侧面中景",
+          "action": "夏叶俯身看，方闲伸手拦她，追问另一个。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「另一个呢？」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "white-mushroom-true"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型停步",
+              "offset": 659,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶俯身看去",
+              "offset": 781,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "visual",
+              "label": "白蘑菇",
+              "quote": "一朵白蘑菇从地面蹦出",
+              "offset": 765,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：另一个呢？",
+              "offset": 816,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 5,
+          "camera": "草丛近景转蘑菇低机位",
+          "action": "蛤蟆先跳出，两侧各夹一只笔筒；白蘑菇柄弯下连连点头，然后才说话。",
+          "dialogue": "白蘑菇【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，我未曾伤人性命啊！」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "white-mushroom-true",
+            "toad-demon-true",
+            "lanruo-brush-pots-default"
+          ],
+          "speakerAssetIds": [
+            "white-mushroom-true"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "visual",
+              "label": "白蘑菇",
+              "quote": "一朵白蘑菇从地面蹦出",
+              "offset": 765,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "toad-demon-true",
+              "usage": "visual",
+              "label": "蛤蟆",
+              "quote": "蛤蟆从草丛跳出",
+              "offset": 835,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "lanruo-brush-pots-default",
+              "usage": "visual",
+              "label": "笔筒",
+              "quote": "两侧各夹着一只笔筒",
+              "offset": 843,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "speaker",
+              "label": "白蘑菇",
+              "quote": "白蘑菇：仙师，我未曾伤人性命啊！",
+              "offset": 878,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 11,
+          "camera": "方闲近景，蘑菇在画边",
+          "action": "方闲解释油长期损伤凡人阳气。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我知道。伤人性命的话，你早就死了。凡人喝下你卖的油，时间短倒没什么，日子一长，阳气受损是跑不了的吧？」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "fang-white",
+            "white-mushroom-true"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型停步",
+              "offset": 659,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "visual",
+              "label": "白蘑菇",
+              "quote": "一朵白蘑菇从地面蹦出",
+              "offset": 765,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我知道。伤人性命的话，你早就死了。凡人喝下你卖的油，时间短倒没什么，日子一长，阳气受损是跑不了的吧？",
+              "offset": 898,
+              "sceneId": "23-02"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "assetIds": [
+        "lanruo-willow-day",
+        "fang-white",
+        "white-mushroom-vendor",
+        "toad-demon-donkey",
+        "white-mushroom-true",
+        "xia-human-tied-hair",
+        "toad-demon-true",
+        "lanruo-brush-pots-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-willow-day",
+        "fang-white",
+        "white-mushroom-vendor",
+        "toad-demon-donkey"
+      ],
+      "sourceSceneIds": [
+        "23-02"
+      ],
+      "summary": "卖油翁与驴正逃到大柳树下，方闲夏叶赶到近前。 白蘑菇与蛤蟆均显出本体，方闲向它们解释油的危害。",
+      "combat": false,
+      "scene": "23-02 @兰若县外大柳树 日 外 | 镜头01–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：@白蘑菇_卖油翁与驴正逃到大柳树下，@方闲_白袍造型@夏叶_扎发造型赶到近前。\n场景：23-02 @兰若县外大柳树 日 外 | 镜头01–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：26秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：柳树远景，仰角看树冠\n画面与动作：@白蘑菇_卖油翁与驴消失；@方闲_白袍造型划指截断最粗柳枝，两道剑气削空一片树冠。\n对白／音效：无台词\n音效：树枝断落\n\n镜头 02（3–5秒）\n景别／机位／运动：方闲中近景\n画面与动作：他望树下问。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「躲起来了？」\n\n镜头 03（5–8秒）\n景别／机位／运动：树根近景，缓推\n画面与动作：@白蘑菇先在画外回答，再从地面蹦出，伞盖摇晃。\n对白／音效：@白蘑菇【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，别砍了。」\n\n镜头 04（8–10秒）\n景别／机位／运动：方夏双人侧面中景\n画面与动作：@夏叶_扎发造型俯身看，@方闲_白袍造型伸手拦她，追问另一个。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「另一个呢？」\n\n镜头 05（10–15秒）\n景别／机位／运动：草丛近景转蘑菇低机位\n画面与动作：@蛤蟆先跳出，两侧各夹一只笔筒；@白蘑菇柄弯下连连点头，然后才说话。\n对白／音效：@白蘑菇【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，我未曾伤人性命啊！」\n\n镜头 06（15–26秒）\n景别／机位／运动：方闲近景，蘑菇在画边\n画面与动作：@方闲_白袍造型解释油长期损伤凡人阳气。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我知道。伤人性命的话，你早就死了。凡人喝下你卖的油，时间短倒没什么，日子一长，阳气受损是跑不了的吧？」\n\n→衔接：@白蘑菇与蛤蟆均显出本体，@方闲_白袍造型向它们解释油的危害。"
+    },
+    {
+      "id": "part4",
+      "title": "两妖前往官府",
+      "opening": "柳树下白蘑菇与蛤蟆在方闲和夏叶面前。",
+      "ending": "卖油翁与驴走在前，方闲牵夏叶跟往官府。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "白蘑菇低机位近景",
+          "action": "白蘑菇辩解后伞盖慢垂；蛤蟆缩在旁边。",
+          "dialogue": "白蘑菇【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「可我只卖一半的钱……」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "white-mushroom-true",
+            "toad-demon-true"
+          ],
+          "speakerAssetIds": [
+            "white-mushroom-true"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "visual",
+              "label": "白蘑菇",
+              "quote": "一朵白蘑菇从地面蹦出",
+              "offset": 765,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "toad-demon-true",
+              "usage": "visual",
+              "label": "蛤蟆",
+              "quote": "蛤蟆从草丛跳出",
+              "offset": 835,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "speaker",
+              "label": "白蘑菇",
+              "quote": "白蘑菇：可我只卖一半的钱……",
+              "offset": 960,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "方闲中景",
+          "action": "方闲吩咐二妖去官府。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「跟我去趟官府。」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "fang-white",
+            "white-mushroom-true",
+            "toad-demon-true"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型停步",
+              "offset": 659,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "visual",
+              "label": "白蘑菇",
+              "quote": "一朵白蘑菇从地面蹦出",
+              "offset": 765,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "toad-demon-true",
+              "usage": "visual",
+              "label": "蛤蟆",
+              "quote": "蛤蟆从草丛跳出",
+              "offset": 835,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：跟我去趟官府。",
+              "offset": 1018,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "树下妖怪中景",
+          "action": "白蘑菇与蛤蟆在原地开始变化，每个主体只有一种形态。",
+          "dialogue": "无台词",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "white-mushroom-true",
+            "toad-demon-true"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型停步",
+              "offset": 659,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶俯身看去",
+              "offset": 781,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-true",
+              "usage": "visual",
+              "label": "白蘑菇",
+              "quote": "一朵白蘑菇从地面蹦出",
+              "offset": 765,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "toad-demon-true",
+              "usage": "visual",
+              "label": "蛤蟆",
+              "quote": "蛤蟆从草丛跳出",
+              "offset": 835,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "树下接续中景",
+          "action": "两妖在原位置分别变为卖油翁与驴，前镜两种本体替换，不新增身体；方示意走前，夏从其肩后探头。",
+          "dialogue": "无台词",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "white-mushroom-vendor",
+            "toad-demon-donkey"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型停步",
+              "offset": 659,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶俯身看去",
+              "offset": 781,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "两妖恢复卖油翁与驴子的模样",
+              "offset": 1039,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "两妖恢复卖油翁与驴子的模样",
+              "offset": 1039,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "夏叶近景",
+          "action": "夏叶看着前面的人与驴发问。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「妖怪也需要坐牢嘛？」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "xia-human-tied-hair",
+            "white-mushroom-vendor",
+            "toad-demon-donkey"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶俯身看去",
+              "offset": 781,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "两妖恢复卖油翁与驴子的模样",
+              "offset": 1039,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "两妖恢复卖油翁与驴子的模样",
+              "offset": 1039,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：妖怪也需要坐牢嘛？",
+              "offset": 1120,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 5,
+          "camera": "方夏双人中景，随队伍行进",
+          "action": "方闲回答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「一视同仁。大殷王朝的律法对妖怪同样适用。」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型停步",
+              "offset": 659,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶俯身看去",
+              "offset": 781,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：一视同仁。大殷王朝的律法对妖怪同样适用。",
+              "offset": 1136,
+              "sceneId": "23-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 11,
+          "camera": "队伍背影远景，缓跟",
+          "action": "老翁和驴在前，方闲与夏叶随后；方闲心声时不动嘴。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜OS（1/1）｜普通话】：「不仅处罚，保护也是。这两只妖怪进了衙门，好好改造改造，出来做个身份登记，不再作恶，也能在城内正常生活。」",
+          "sceneId": "23-02",
+          "visualAssetIds": [
+            "lanruo-willow-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "white-mushroom-vendor",
+            "toad-demon-donkey"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-willow-day",
+              "usage": "visual",
+              "label": "大柳树",
+              "quote": "场景：兰若县外·大柳树下，接前日，外",
+              "offset": 597,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型停步",
+              "offset": 659,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶俯身看去",
+              "offset": 781,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "两妖恢复卖油翁与驴子的模样",
+              "offset": 1039,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "两妖恢复卖油翁与驴子的模样",
+              "offset": 1039,
+              "sceneId": "23-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：不仅处罚，保护也是。这两只妖怪进了衙门，好好改造改造，出来做个身份登记，不再作恶，也能在城内正常生活。",
+              "offset": 1168,
+              "sceneId": "23-02"
+            }
+          ]
+        }
+      ],
+      "duration": 25,
+      "assetIds": [
+        "lanruo-willow-day",
+        "white-mushroom-true",
+        "toad-demon-true",
+        "fang-white",
+        "xia-human-tied-hair",
+        "white-mushroom-vendor",
+        "toad-demon-donkey"
+      ],
+      "openingAssetIds": [
+        "lanruo-willow-day",
+        "white-mushroom-true",
+        "toad-demon-true"
+      ],
+      "sourceSceneIds": [
+        "23-02"
+      ],
+      "summary": "柳树下白蘑菇与蛤蟆在方闲和夏叶面前。 卖油翁与驴走在前，方闲牵夏叶跟往官府。",
+      "combat": false,
+      "scene": "23-02 @兰若县外大柳树 日 外 | 镜头01–07",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 18
+      },
+      "prompt": "←承上：柳树下@白蘑菇与@蛤蟆在@方闲_白袍造型和@夏叶_扎发造型面前。\n场景：23-02 @兰若县外大柳树 日 外 | 镜头01–07\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：25秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：白蘑菇低机位近景\n画面与动作：@白蘑菇辩解后伞盖慢垂；@蛤蟆缩在旁边。\n对白／音效：@白蘑菇【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「可我只卖一半的钱……」\n\n镜头 02（2–5秒）\n景别／机位／运动：方闲中景\n画面与动作：@方闲_白袍造型吩咐二妖去官府。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「跟我去趟官府。」\n\n镜头 03（5–6秒）\n景别／机位／运动：树下妖怪中景\n画面与动作：@白蘑菇与@蛤蟆在原地开始变化，每个主体只有一种形态。\n对白／音效：无台词\n\n镜头 04（6–7秒）\n景别／机位／运动：树下接续中景\n画面与动作：两妖在原位置分别变为@白蘑菇_卖油翁与驴，前镜两种本体替换，不新增身体；方示意走前，夏从其肩后探头。\n对白／音效：无台词\n\n镜头 05（7–9秒）\n景别／机位／运动：夏叶近景\n画面与动作：@夏叶_扎发造型看着前面的人与驴发问。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「妖怪也需要坐牢嘛？」\n\n镜头 06（9–14秒）\n景别／机位／运动：方夏双人中景，随队伍行进\n画面与动作：@方闲_白袍造型回答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「一视同仁。大殷王朝的律法对妖怪同样适用。」\n\n镜头 07（14–25秒）\n景别／机位／运动：队伍背影远景，缓跟\n画面与动作：老翁和驴在前，@方闲_白袍造型与@夏叶_扎发造型随后；@方闲_白袍造型心声时不动嘴。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜OS（1/1）｜普通话】(OS) ：「不仅处罚，保护也是。这两只妖怪进了衙门，好好改造改造，出来做个身份登记，不再作恶，也能在城内正常生活。」\n\n→衔接：@白蘑菇_卖油翁与驴走在前，@方闲_白袍造型牵@夏叶_扎发造型跟往官府。"
+    },
+    {
+      "id": "part5",
+      "title": "府衙求救",
+      "opening": "方闲夏叶与两妖在府衙正堂，刘捕头和捕快在旁。",
+      "ending": "书生抓膝眼红，坐着说起算命先生。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "正堂中景，令牌和油桶入画",
+          "action": "方出示令牌并指油桶向刘作不可辨口述；刘捂嘴弯腰，捕快别脸干呕，两妖低头。",
+          "dialogue": "无台词",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-captain-liu-default",
+            "lanruo-constables-default",
+            "tingxuelou-token-default",
+            "lanruo-oil-barrel-default",
+            "white-mushroom-vendor",
+            "toad-demon-donkey"
+          ],
+          "speakerAssetIds": [
+            "fang-white",
+            "lanruo-constables-default"
+          ],
+          "soundNotes": [
+            "捕快干呕",
+            "方闲不可辨口述说明"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型出示听雪楼令牌",
+              "offset": 1292,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型提前牵着夏叶退到堂门边",
+              "offset": 1889,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-constables-default",
+              "usage": "visual",
+              "label": "捕快",
+              "quote": "身旁捕快也别开脸，干呕出声",
+              "offset": 1332,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "方闲_白袍造型出示听雪楼令牌",
+              "offset": 1292,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-oil-barrel-default",
+              "usage": "visual",
+              "label": "油桶",
+              "quote": "指过油桶",
+              "offset": 1307,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "两妖站在堂下，低着头",
+              "offset": 1352,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "两妖站在堂下，低着头",
+              "offset": 1352,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "向刘捕头说明",
+              "offset": 1312,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-constables-default",
+              "usage": "speaker",
+              "label": "身旁捕快干呕",
+              "quote": "身旁捕快也别开脸，干呕出声",
+              "offset": 1332,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "堂门中景，随书生扑门",
+          "action": "书生少一只草鞋，扶门框大口喘气呼救。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「救，救救我啊！」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-scholar-missing-shoe"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default",
+            "lanruo-scholar-missing-shoe"
+          ],
+          "soundNotes": [
+            "喘气"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：救，救救我啊！",
+              "offset": 1395,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "speaker",
+              "label": "兰若书生_缺一只草鞋",
+              "quote": "扶着门框，大口喘气",
+              "offset": 1381,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "刘捕头中景",
+          "action": "刘请书生坐下慢慢说。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「别急，坐下慢慢说。」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "lanruo-scholar-missing-shoe"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：别急，坐下慢慢说。",
+              "offset": 1409,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 13,
+          "camera": "书生近中景，固定机位",
+          "action": "书生坐下双手抓膝，眼睛泛红，诉说自己前日算命的经过。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我前日在城中遇到一个算命先生，本想借机算算前程，此行能否考取功名。结果那算命先生见我上前，皱眉蹙额，连连叹气。」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-scholar-missing-shoe"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：我前日在城中遇到一个算命先生，本想借机算算前程，此行能否考取功名。结果那算命先生见我上前，皱眉蹙额，连连叹气。",
+              "offset": 1453,
+              "sceneId": "23-03"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-captain-liu-default",
+        "lanruo-constables-default",
+        "tingxuelou-token-default",
+        "lanruo-oil-barrel-default",
+        "white-mushroom-vendor",
+        "toad-demon-donkey",
+        "lanruo-scholar-missing-shoe",
+        "lanruo-scholar-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-captain-liu-default",
+        "lanruo-constables-default",
+        "tingxuelou-token-default",
+        "lanruo-oil-barrel-default",
+        "white-mushroom-vendor",
+        "toad-demon-donkey"
+      ],
+      "sourceSceneIds": [
+        "23-03"
+      ],
+      "summary": "方闲夏叶与两妖在府衙正堂，刘捕头和捕快在旁。 书生抓膝眼红，坐着说起算命先生。",
+      "combat": false,
+      "scene": "23-03 @兰若县府衙正堂 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "prompt": "←承上：@方闲_白袍造型@夏叶_扎发造型与两妖在府衙正堂，@兰若县刘捕头和捕快在旁。\n场景：23-03 @兰若县府衙正堂 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：21秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：正堂中景，令牌和油桶入画\n画面与动作：方出示@听雪楼令牌并指油桶向刘作不可辨口述；刘捂嘴弯腰，捕快别脸干呕，两妖低头。\n对白／音效：无台词\n音效：捕快干呕\n音效：@方闲_白袍造型不可辨口述说明\n\n镜头 02（4–6秒）\n景别／机位／运动：堂门中景，随书生扑门\n画面与动作：@兰若书生少一只草鞋，扶门框大口喘气呼救。\n对白／音效：兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「救，救救我啊！」\n音效：喘气\n\n镜头 03（6–8秒）\n景别／机位／运动：刘捕头中景\n画面与动作：刘请@兰若书生坐下慢慢说。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「别急，坐下慢慢说。」\n\n镜头 04（8–21秒）\n景别／机位／运动：书生近中景，固定机位\n画面与动作：@兰若书生坐下双手抓膝，眼睛泛红，诉说自己前日算命的经过。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我前日在城中遇到一个算命先生，本想借机算算前程，此行能否考取功名。结果那算命先生见我上前，皱眉蹙额，连连叹气。」\n\n→衔接：@兰若书生抓膝眼红，坐着说起@兰若算命先生。"
+    },
+    {
+      "id": "part6",
+      "title": "抱腿与押解",
+      "opening": "书生坐着紧抓膝盖，刘捕头在旁。",
+      "ending": "书生抱刘大腿，卖油翁插话。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "书生和刘双人中景",
+          "action": "书生站起先抓住刘的衣袖。",
+          "dialogue": "无台词",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-scholar-missing-shoe",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 16,
+          "camera": "书生和刘双人中景",
+          "action": "书生抓住刘衣袖后说话，声音越说越急。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我心里一惊，赶忙追问，算命先生一开始闭口不言，被我缠的久了，便称我时日无多，三天之内必死无疑！现在已经是第三天了，大人，救救我啊！」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-scholar-missing-shoe",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：我心里一惊，赶忙追问，算命先生一开始闭口不言，被我缠的久了，便称我时日无多，三天之内必死无疑！现在已经是第三天了，大人，救救我啊！",
+              "offset": 1542,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "低机位中景",
+          "action": "书生说完扑地抱刘大腿，眼泪鼻涕蹭裤腿；刘拔腿不出，嘴角抽动。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「小倩，小倩还在老家等我啊！」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-scholar-missing-shoe",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：小倩，小倩还在老家等我啊！",
+              "offset": 1666,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "卖油翁中近景",
+          "action": "卖油翁在堂下插话。",
+          "dialogue": "白蘑菇_卖油翁【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「有没有一种可能，算命先生是个骗子呢？」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "white-mushroom-vendor"
+          ],
+          "speakerAssetIds": [
+            "white-mushroom-vendor"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "两妖站在堂下，低着头",
+              "offset": 1352,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "speaker",
+              "label": "白蘑菇_卖油翁",
+              "quote": "白蘑菇_卖油翁：有没有一种可能，算命先生是个骗子呢？",
+              "offset": 1686,
+              "sceneId": "23-03"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lanruo-scholar-missing-shoe",
+        "lanruo-captain-liu-default",
+        "lanruo-scholar-default",
+        "white-mushroom-vendor"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "lanruo-scholar-missing-shoe",
+        "lanruo-captain-liu-default"
+      ],
+      "sourceSceneIds": [
+        "23-03"
+      ],
+      "summary": "书生坐着紧抓膝盖，刘捕头在旁。 书生抱刘大腿，卖油翁插话。",
+      "combat": false,
+      "scene": "23-03 @兰若县府衙正堂 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：@兰若书生坐着紧抓膝盖，@兰若县刘捕头在旁。\n场景：23-03 @兰若县府衙正堂 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：26秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：书生和刘双人中景\n画面与动作：@兰若书生站起先抓住刘的衣袖。\n对白／音效：无台词\n\n镜头 02（2–18秒）\n景别／机位／运动：书生和刘双人中景\n画面与动作：@兰若书生抓住刘衣袖后说话，声音越说越急。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「我心里一惊，赶忙追问，算命先生一开始闭口不言，被我缠的久了，便称我时日无多，三天之内必死无疑！现在已经是第三天了，大人，救救我啊！」\n\n镜头 03（18–22秒）\n景别／机位／运动：低机位中景\n画面与动作：@兰若书生说完扑地抱刘大腿，眼泪鼻涕蹭裤腿；刘拔腿不出，嘴角抽动。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「小倩，小倩还在老家等我啊！」\n\n镜头 04（22–26秒）\n景别／机位／运动：卖油翁中近景\n画面与动作：@白蘑菇_卖油翁在堂下插话。\n对白／音效：@白蘑菇_卖油翁【老年男性声音，中低音略沙，平实清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「有没有一种可能，算命先生是个骗子呢？」\n\n→衔接：@兰若书生抱刘大腿，@白蘑菇_卖油翁插话。"
+    },
+    {
+      "id": "part7",
+      "title": "捕快押走两妖",
+      "opening": "书生抱着刘捕头的腿，卖油翁刚插话。",
+      "ending": "捕快押走两妖，书生仍抱刘腿。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "刘捕头中景转堂门",
+          "action": "刘吩咐捕快，捕快押着人驴两妖离开。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「去去去，把他带下去。」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "lanruo-constables-default",
+            "white-mushroom-vendor",
+            "toad-demon-donkey"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-constables-default",
+              "usage": "visual",
+              "label": "捕快",
+              "quote": "身旁捕快也别开脸，干呕出声",
+              "offset": 1332,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "white-mushroom-vendor",
+              "usage": "visual",
+              "label": "卖油翁",
+              "quote": "两妖站在堂下，低着头",
+              "offset": 1352,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "toad-demon-donkey",
+              "usage": "visual",
+              "label": "驴",
+              "quote": "两妖站在堂下，低着头",
+              "offset": 1352,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：去去去，把他带下去。",
+              "offset": 1716,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "低机位书生近景",
+          "action": "书生仍抱刘的腿，抬头补充。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「先生没收我钱。他就说我三天之内必死。」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-scholar-missing-shoe",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：先生没收我钱。他就说我三天之内必死。",
+              "offset": 1765,
+              "sceneId": "23-03"
+            }
+          ]
+        }
+      ],
+      "duration": 7,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "lanruo-constables-default",
+        "white-mushroom-vendor",
+        "toad-demon-donkey",
+        "lanruo-scholar-missing-shoe",
+        "lanruo-scholar-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "lanruo-constables-default",
+        "white-mushroom-vendor",
+        "toad-demon-donkey"
+      ],
+      "sourceSceneIds": [
+        "23-03"
+      ],
+      "summary": "书生抱着刘捕头的腿，卖油翁刚插话。 捕快押走两妖，书生仍抱刘腿。",
+      "combat": false,
+      "scene": "23-03 @兰若县府衙正堂 日 内 | 镜头01–02",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 26
+      },
+      "prompt": "←承上：@兰若书生抱着@兰若县刘捕头的腿，@白蘑菇_卖油翁刚插话。\n场景：23-03 @兰若县府衙正堂 日 内 | 镜头01–02\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：7秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：刘捕头中景转堂门\n画面与动作：刘吩咐捕快，捕快押着人驴两妖离开。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「去去去，把他带下去。」\n\n镜头 02（3–7秒）\n景别／机位／运动：低机位书生近景\n画面与动作：@兰若书生仍抱刘的腿，抬头补充。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「先生没收我钱。他就说我三天之内必死。」\n\n→衔接：捕快押走两妖，@兰若书生仍抱刘腿。"
+    },
+    {
+      "id": "part8",
+      "title": "仙师应允",
+      "opening": "两妖已被押离，书生仍抱住刘捕头的腿。",
+      "ending": "刘挣脱书生，方闲牵夏叶退到堂门，书生道谢。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "刘捕头和书生中景",
+          "action": "刘耐心劝书生别哭。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「行行行，我领着人，今天跟着你，把你看好了，别哭了。」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "lanruo-scholar-missing-shoe"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：行行行，我领着人，今天跟着你，把你看好了，别哭了。",
+              "offset": 1790,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "方闲中景",
+          "action": "方闲主动提出同行。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我也跟上吧。」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型出示听雪楼令牌",
+              "offset": 1292,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我也跟上吧。",
+              "offset": 1823,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "正堂中景，跟随退避",
+          "action": "刘指方闲，挣开书生手；书生转喜膝行要去抱方，方提前牵夏叶退到堂门。",
+          "dialogue": "无台词",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-captain-liu-default",
+            "lanruo-scholar-missing-shoe"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型出示听雪楼令牌",
+              "offset": 1292,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "方闲_白袍造型提前牵着夏叶退到堂门边",
+              "offset": 1889,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "刘捕头中景",
+          "action": "刘指着方闲宽慰书生。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「有仙师在，你就放心吧。」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头听着，捂住嘴弯下腰",
+              "offset": 1319,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型出示听雪楼令牌",
+              "offset": 1292,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：有仙师在，你就放心吧。",
+              "offset": 1912,
+              "sceneId": "23-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "书生近景",
+          "action": "书生向方闲道谢。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢仙师！」",
+          "sceneId": "23-03",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-scholar-missing-shoe"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "兰若府衙",
+              "quote": "场景：兰若县·府衙正堂，日，内",
+              "offset": 1241,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-missing-shoe",
+              "usage": "visual",
+              "label": "书生缺一只鞋",
+              "quote": "一名草鞋跑丢一只的书生忽然扑到门边",
+              "offset": 1363,
+              "sceneId": "23-03"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：多谢仙师！",
+              "offset": 1931,
+              "sceneId": "23-03"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "lanruo-scholar-missing-shoe",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "lanruo-scholar-missing-shoe"
+      ],
+      "sourceSceneIds": [
+        "23-03"
+      ],
+      "summary": "两妖已被押离，书生仍抱住刘捕头的腿。 刘挣脱书生，方闲牵夏叶退到堂门，书生道谢。",
+      "combat": false,
+      "scene": "23-03 @兰若县府衙正堂 日 内 | 镜头01–05",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：两妖已被押离，@兰若书生仍抱住@兰若县刘捕头的腿。\n场景：23-03 @兰若县府衙正堂 日 内 | 镜头01–05\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：16秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–5秒）\n景别／机位／运动：刘捕头和书生中景\n画面与动作：刘耐心劝@兰若书生别哭。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「行行行，我领着人，今天跟着你，把你看好了，别哭了。」\n\n镜头 02（5–7秒）\n景别／机位／运动：方闲中景\n画面与动作：@方闲_白袍造型主动提出同行。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我也跟上吧。」\n\n镜头 03（7–11秒）\n景别／机位／运动：正堂中景，跟随退避\n画面与动作：刘指@方闲_白袍造型，挣开@兰若书生手；@兰若书生转喜膝行要去抱方，方提前牵@夏叶_扎发造型退到堂门。\n对白／音效：无台词\n\n镜头 04（11–14秒）\n景别／机位／运动：刘捕头中景\n画面与动作：刘指着@方闲_白袍造型宽慰@兰若书生。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「有仙师在，你就放心吧。」\n\n镜头 05（14–16秒）\n景别／机位／运动：书生近景\n画面与动作：@兰若书生向@方闲_白袍造型道谢。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「多谢仙师！」\n\n→衔接：刘挣脱@兰若书生，@方闲_白袍造型牵@夏叶_扎发造型退到堂门，@兰若书生道谢。"
+    },
+    {
+      "id": "part9",
+      "title": "日暮关衙",
+      "opening": "一天过去，府衙内书生仍缩在座位，方闲夏叶在旁。",
+      "ending": "刘推书生过门槛并关门，方闲示意他带路。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "府衙内膝上中景，远处夕阳，书生双脚不入画",
+          "action": "书生缩坐，方闲喝完几杯茶，夏叶打哈欠看门外最后一线夕阳。",
+          "dialogue": "无台词",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夏叶哈欠"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "场景：兰若县府衙及城外书生住处，日暮至夜，内／外",
+              "offset": 1949,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型已经喝完几杯茶",
+              "offset": 2020,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶打了个哈欠",
+              "offset": 2035,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生仍缩在座位上",
+              "offset": 2011,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶打了个哈欠",
+              "offset": 2035,
+              "sceneId": "23-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "刘捕头中景",
+          "action": "刘宣布关门。",
+          "dialogue": "兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「关门了关门了。」",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "lanruo-captain-liu-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-captain-liu-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "场景：兰若县府衙及城外书生住处，日暮至夜，内／外",
+              "offset": 1949,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头将他推过门槛",
+              "offset": 2123,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "speaker",
+              "label": "兰若县刘捕头",
+              "quote": "刘捕头：关门了关门了。",
+              "offset": 2058,
+              "sceneId": "23-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方闲近中景",
+          "action": "方闲问书生住处。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「走吧。你有住处吧？」",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "场景：兰若县府衙及城外书生住处，日暮至夜，内／外",
+              "offset": 1949,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型已经喝完几杯茶",
+              "offset": 2020,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生仍缩在座位上",
+              "offset": 2011,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：走吧。你有住处吧？",
+              "offset": 2073,
+              "sceneId": "23-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5,
+          "camera": "堂门膝上中景，跟随过门槛，书生双脚不入画",
+          "action": "书生急点头却缩椅；刘将他推出门槛，立即关门，方闲拍拍他肩示意带路。",
+          "dialogue": "无台词",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-yamen-day",
+            "fang-white",
+            "lanruo-captain-liu-default",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-yamen-day",
+              "usage": "visual",
+              "label": "府衙",
+              "quote": "场景：兰若县府衙及城外书生住处，日暮至夜，内／外",
+              "offset": 1949,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型已经喝完几杯茶",
+              "offset": 2020,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-captain-liu-default",
+              "usage": "visual",
+              "label": "刘捕头",
+              "quote": "刘捕头将他推过门槛",
+              "offset": 2123,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生仍缩在座位上",
+              "offset": 2011,
+              "sceneId": "23-04"
+            }
+          ]
+        }
+      ],
+      "duration": 12,
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "lanruo-captain-liu-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "23-04"
+      ],
+      "summary": "一天过去，府衙内书生仍缩在座位，方闲夏叶在旁。 刘推书生过门槛并关门，方闲示意他带路。",
+      "combat": false,
+      "scene": "23-04 @兰若县府衙正堂 日 内 | 镜头01–04",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 32
+      },
+      "prompt": "←承上：一天过去，府衙内@兰若书生仍缩在座位，@方闲_白袍造型@夏叶_扎发造型在旁。\n场景：23-04 @兰若县府衙正堂 日 内 | 镜头01–04\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：12秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：府衙内膝上中景，远处夕阳，书生双脚不入画\n画面与动作：@兰若书生缩坐，@方闲_白袍造型喝完几杯茶，@夏叶_扎发造型打哈欠看门外最后一线夕阳。\n对白／音效：无台词\n音效：@夏叶_扎发造型哈欠\n\n镜头 02（3–5秒）\n景别／机位／运动：刘捕头中景\n画面与动作：刘宣布关门。\n对白／音效：@兰若县刘捕头【成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「关门了关门了。」\n\n镜头 03（5–7秒）\n景别／机位／运动：方闲近中景\n画面与动作：@方闲_白袍造型问@兰若书生住处。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「走吧。你有住处吧？」\n\n镜头 04（7–12秒）\n景别／机位／运动：堂门膝上中景，跟随过门槛，书生双脚不入画\n画面与动作：@兰若书生急点头却缩椅；刘将他推出门槛，立即关门，@方闲_白袍造型拍拍他肩示意带路。\n对白／音效：无台词\n\n→衔接：刘推@兰若书生过门槛并关门，@方闲_白袍造型示意他带路。"
+    },
+    {
+      "id": "part10",
+      "title": "小院灯下",
+      "opening": "方闲和夏叶跟书生来到城外杂草碎石小院。",
+      "ending": "书生在床上放低被角，方闲夏叶坐灯下，桂花糕已推近。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "院外膝上中景，书生双脚不入画",
+          "action": "方夏跟书生到郊外杂草碎石小院。",
+          "dialogue": "无台词",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-scholar-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "来到郊外小院",
+              "offset": 2172,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型已经喝完几杯茶",
+              "offset": 2020,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶打了个哈欠",
+              "offset": 2035,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生仍缩在座位上",
+              "offset": 2011,
+              "sceneId": "23-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "卧房床边中景",
+          "action": "书生进卧房钻床拉被盖住自己，床下和双脚不入画。",
+          "dialogue": "无台词",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-scholar-default",
+            "lanruo-scholar-quilt-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "卧房里只有一张床、方桌与两个马扎",
+              "offset": 2188,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生仍缩在座位上",
+              "offset": 2011,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "拉过被子盖住自己",
+              "offset": 2215,
+              "sceneId": "23-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "桌边中景接书生脸部特写",
+          "action": "方闲取茶具沏茶，看书生眉间死气渐淡，坐稳喝茶。",
+          "dialogue": "无台词",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white",
+            "lanruo-scholar-default",
+            "lanruo-scholar-quilt-default",
+            "lanruo-tea-set-default",
+            "lanruo-folding-stool-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "卧房里只有一张床、方桌与两个马扎",
+              "offset": 2188,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型已经喝完几杯茶",
+              "offset": 2020,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生仍缩在座位上",
+              "offset": 2011,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "拉过被子盖住自己",
+              "offset": 2215,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-tea-set-default",
+              "usage": "visual",
+              "label": "茶具",
+              "quote": "方闲_白袍造型取出茶具沏茶",
+              "offset": 2230,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-folding-stool-default",
+              "usage": "visual",
+              "label": "马扎",
+              "quote": "卧房里只有一张床、方桌与两个马扎",
+              "offset": 2188,
+              "sceneId": "23-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "方闲近景",
+          "action": "方闲平静安慰。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别抖了。死不了。」",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "卧房里只有一张床、方桌与两个马扎",
+              "offset": 2188,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型已经喝完几杯茶",
+              "offset": 2020,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：别抖了。死不了。",
+              "offset": 2282,
+              "sceneId": "23-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3,
+          "camera": "桂花糕特写转夏叶近景",
+          "action": "被子仍颤，夏叶托腮，方闲取灵力保存的桂花糕；她闻到后转身微笑道谢。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「谢谢掌柜的。」",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-osmanthus-cake-default",
+            "lanruo-osmanthus-dish-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "卧房里只有一张床、方桌与两个马扎",
+              "offset": 2188,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型已经喝完几杯茶",
+              "offset": 2020,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶打了个哈欠",
+              "offset": 2035,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-osmanthus-cake-default",
+              "usage": "visual",
+              "label": "桂花糕",
+              "quote": "一碟用灵力保存的桂花糕",
+              "offset": 2327,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-osmanthus-dish-default",
+              "usage": "visual",
+              "label": "桂花糕碟",
+              "quote": "一碟用灵力保存的桂花糕",
+              "offset": 2327,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：谢谢掌柜的。",
+              "offset": 2364,
+              "sceneId": "23-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3,
+          "camera": "桌床双区中景",
+          "action": "方把碟子推近，看夏叶脸上笑意，书生慢慢探出半脸，放低被角。",
+          "dialogue": "无台词",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-scholar-default",
+            "lanruo-osmanthus-cake-default",
+            "lanruo-osmanthus-dish-default",
+            "lanruo-scholar-quilt-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "卧房里只有一张床、方桌与两个马扎",
+              "offset": 2188,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型已经喝完几杯茶",
+              "offset": 2020,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶打了个哈欠",
+              "offset": 2035,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生仍缩在座位上",
+              "offset": 2011,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-osmanthus-cake-default",
+              "usage": "visual",
+              "label": "桂花糕",
+              "quote": "一碟用灵力保存的桂花糕",
+              "offset": 2327,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-osmanthus-dish-default",
+              "usage": "visual",
+              "label": "桂花糕碟",
+              "quote": "一碟用灵力保存的桂花糕",
+              "offset": 2327,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-scholar-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "拉过被子盖住自己",
+              "offset": 2215,
+              "sceneId": "23-04"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "assetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-quilt-default",
+        "lanruo-tea-set-default",
+        "lanruo-folding-stool-default",
+        "lanruo-osmanthus-cake-default",
+        "lanruo-osmanthus-dish-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "23-04"
+      ],
+      "summary": "方闲和夏叶跟书生来到城外杂草碎石小院。 书生在床上放低被角，方闲夏叶坐灯下，桂花糕已推近。",
+      "combat": false,
+      "scene": "23-04 @兰若书生住处小院 夜 外 | 镜头01\n23-04 @兰若书生卧房 夜 内 | 镜头02–06",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 34
+      },
+      "prompt": "←承上：@方闲_白袍造型和@夏叶_扎发造型跟@兰若书生来到城外杂草碎石小院。\n场景：23-04 @兰若书生住处小院 夜 外 | 镜头01\n23-04 @兰若书生卧房 夜 内 | 镜头02–06\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：17秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：院外膝上中景，书生双脚不入画\n画面与动作：方夏跟@兰若书生到郊外杂草碎石小院。\n对白／音效：无台词\n\n镜头 02（2–5秒）\n景别／机位／运动：卧房床边中景\n画面与动作：@兰若书生进卧房钻床拉被盖住自己，床下和双脚不入画。\n对白／音效：无台词\n\n镜头 03（5–9秒）\n景别／机位／运动：桌边中景接书生脸部特写\n画面与动作：@方闲_白袍造型取茶具沏茶，看@兰若书生眉间死气渐淡，坐稳喝茶。\n对白／音效：无台词\n\n镜头 04（9–11秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型平静安慰。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「别抖了。死不了。」\n\n镜头 05（11–14秒）\n景别／机位／运动：桂花糕特写转夏叶近景\n画面与动作：被子仍颤，@夏叶_扎发造型托腮，@方闲_白袍造型取灵力保存的@桂花糕；她闻到后转身微笑道谢。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「谢谢掌柜的。」\n\n镜头 06（14–17秒）\n景别／机位／运动：桌床双区中景\n画面与动作：方把碟子推近，看@夏叶_扎发造型脸上笑意，@兰若书生慢慢探出半脸，放低被角。\n对白／音效：无台词\n\n→衔接：@兰若书生在床上放低被角，@方闲_白袍造型@夏叶_扎发造型坐灯下，@桂花糕已推近。"
+    },
+    {
+      "id": "part11",
+      "title": "算命先生暂缓",
+      "opening": "城中暗处，算命先生望向郊外，手指收回袖中。",
+      "ending": "算命先生坐在城中阴影里，决定今日不动手。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "城中阴影中景",
+          "action": "灯火渐明，算命先生闭眼坐回阴影。",
+          "dialogue": "兰若算命先生【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「今天先算了。」",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-dark-street-night",
+            "lanruo-fortune-teller-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-fortune-teller-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-dark-street-night",
+              "usage": "visual",
+              "label": "城内暗处",
+              "quote": "城内暗处，算命先生望向郊外方向",
+              "offset": 2447,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "城内暗处，算命先生望向郊外方向",
+              "offset": 2447,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "speaker",
+              "label": "兰若算命先生",
+              "quote": "算命先生：今天先算了。",
+              "offset": 2492,
+              "sceneId": "23-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 22,
+          "camera": "算命先生近景，阴影与远处灯火保持",
+          "action": "算命先生心声时不动嘴，镜头保持城中本人近景。",
+          "dialogue": "兰若算命先生（OS）【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜OS（1/1）｜普通话】：「白天在府衙没机会动手，晚上有洞虚妖怪保护。多一事不如少一事，大不了再让那书生多活几日。胆大心细，这才叫能成大事的人，像无骨老人那种魔门之耻，只配在阴暗的角落里度过一段相对失败的人生。」",
+          "sceneId": "23-04",
+          "visualAssetIds": [
+            "lanruo-dark-street-night",
+            "lanruo-fortune-teller-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-fortune-teller-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-dark-street-night",
+              "usage": "visual",
+              "label": "城内暗处",
+              "quote": "城内暗处，算命先生望向郊外方向",
+              "offset": 2447,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "visual",
+              "label": "算命先生",
+              "quote": "城内暗处，算命先生望向郊外方向",
+              "offset": 2447,
+              "sceneId": "23-04"
+            },
+            {
+              "assetId": "lanruo-fortune-teller-default",
+              "usage": "speaker",
+              "label": "兰若算命先生",
+              "quote": "算命先生（OS）：白天在府衙没机会动手，晚上有洞虚妖怪保护。多一事不如少一事，大不了再让那书生多活几日。胆大心细，这才叫能成大事的人，像无骨老人那种魔门之耻，只配在阴暗的角落里度过一段相对失败的人生。",
+              "offset": 2507,
+              "sceneId": "23-04"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "lanruo-dark-street-night",
+        "lanruo-fortune-teller-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-dark-street-night",
+        "lanruo-fortune-teller-default"
+      ],
+      "sourceSceneIds": [
+        "23-04"
+      ],
+      "summary": "城中暗处，算命先生望向郊外，手指收回袖中。 算命先生坐在城中阴影里，决定今日不动手。",
+      "combat": false,
+      "scene": "23-04 @兰若城内暗处 夜 外 | 镜头01–02",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 36
+      },
+      "prompt": "←承上：城中暗处，@兰若算命先生望向郊外，手指收回袖中。\n场景：23-04 @兰若城内暗处 夜 外 | 镜头01–02\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：城中阴影中景\n画面与动作：灯火渐明，@兰若算命先生闭眼坐回阴影。\n对白／音效：@兰若算命先生【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「今天先算了。」\n\n镜头 02（2–24秒）\n景别／机位／运动：算命先生近景，阴影与远处灯火保持\n画面与动作：@兰若算命先生心声时不动嘴，镜头保持城中本人近景。\n对白／音效：@兰若算命先生【成年男声，中低音，平缓清楚，中等音量，中速，普通话；具体音色待试音。｜自然｜中等音量｜OS（1/1）｜普通话】(OS) ：「白天在府衙没机会动手，晚上有洞虚妖怪保护。多一事不如少一事，大不了再让那书生多活几日。胆大心细，这才叫能成大事的人，像无骨老人那种魔门之耻，只配在阴暗的角落里度过一段相对失败的人生。」\n\n→衔接：@兰若算命先生坐在城中阴影里，决定今日不动手。"
+    }
+  ]
+}

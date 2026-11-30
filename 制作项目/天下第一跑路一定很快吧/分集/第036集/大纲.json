@@ -1,0 +1,284 @@
+{
+  "episodeId": "e036",
+  "scriptDigest": "679e01db2a5e94634057eadccf276ceccbedcb4e2355577a69bf9c2ddbde392b",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "新的天机册",
+      "duration": 22,
+      "summary": "中原街市日间喧闹，北域已在身后。 方把册子递夏，夏指着柳湘灵名字。",
+      "assetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "zhongyuan-vendors-default",
+        "zhongyuan-crowd-default",
+        "tianji-book-036-news-default",
+        "candied-haw-default",
+        "zhongyuan-baixi-cheering-voice"
+      ],
+      "sourceSceneIds": [
+        "36-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "前辈约战",
+      "duration": 8,
+      "summary": "夏手持天机册，方放慢脚步。 夏翻页辨字，问两人为何约月圆之夜。",
+      "assetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-036-news-default"
+      ],
+      "sourceSceneIds": [
+        "36-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "新人换旧人",
+      "duration": 30,
+      "summary": "夏正看两位前辈约战的消息。 方牵夏手腕，邀她去喝茶。",
+      "assetIds": [
+        "zhongyuan-market-036-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tianji-book-036-news-default"
+      ],
+      "sourceSceneIds": [
+        "36-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "师徒谈传功",
+      "duration": 11,
+      "summary": "朝歌太师府，陆靠摇椅晒太阳，姬展眉在旁。 姬嗤笑，称先前遗憾没亲手打曹敬。",
+      "assetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-scholar-029",
+        "ji-zhanmei-025",
+        "chaoge-grand-tutor-rocking-chair-default",
+        "chaoge-taishi-news-sheet-default"
+      ],
+      "sourceSceneIds": [
+        "36-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "不与死人计较",
+      "duration": 22,
+      "summary": "陆靠在摇椅上，姬坦然站旁。 陆笑着拍手，姬没有为当初拒绝传功懊恼。",
+      "assetIds": [
+        "chaoge-taishi-hall-day",
+        "lu-xuezhen-scholar-029",
+        "chaoge-grand-tutor-rocking-chair-default",
+        "ji-zhanmei-025"
+      ],
+      "sourceSceneIds": [
+        "36-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "第三杯茶",
+      "duration": 15,
+      "summary": "太清殿茶楼内第三杯茶放下，三人对坐。 明称师姐神秘，展疑惑问师姐。",
+      "assetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "liu-xiangling-default",
+        "zhan-qingqiu-default",
+        "taiching-tea-set-default"
+      ],
+      "sourceSceneIds": [
+        "36-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "长得漂亮",
+      "duration": 22,
+      "summary": "展看着明，刚追问师姐。 明说见面就知道，展垂眼说拭目以待。",
+      "assetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "liu-xiangling-default"
+      ],
+      "sourceSceneIds": [
+        "36-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "三杯茶再满",
+      "duration": 17,
+      "summary": "展垂眼，明瞧见他的失落。 茉莉花旋落，三杯茶再次斟满。",
+      "assetIds": [
+        "chaoge-taiqing-teahouse-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "taiching-tea-set-default",
+        "liu-xiangling-default",
+        "chaoge-taiqing-jasmine-default"
+      ],
+      "sourceSceneIds": [
+        "36-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "无骨老人失望",
+      "duration": 14,
+      "summary": "无骨老人买天机册后躲进武治县小巷。 路人扶起老人，他弓腰道谢背行囊蹒跚离开。",
+      "assetIds": [
+        "wuzhi-alley-036-day",
+        "wugu-elder-black-robe",
+        "tianji-book-036-news-default",
+        "wugu-travel-bundle-default",
+        "wuzhi-helper-passer-default"
+      ],
+      "sourceSceneIds": [
+        "36-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "朝歌扛货",
+      "duration": 23,
+      "summary": "朝歌另一处街市，青槐挽袖扛货上马车。 雇主惊看她单手提货，青槐装完讨工钱。",
+      "assetIds": [
+        "chaoge-market-loading-day",
+        "qing-huai-mask-hood-030",
+        "chaoge-employer-default",
+        "chaoge-cargo-default",
+        "chaoge-cart-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "36-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "认出青姑娘",
+      "duration": 21,
+      "summary": "青槐装完货，雇主在旁。 青槐按寻常速度混进人流，明抓头猜她像青姑娘。",
+      "assetIds": [
+        "chaoge-market-loading-day",
+        "qing-huai-mask-hood-030",
+        "chaoge-employer-default",
+        "taiyin-demon-emperor-voice",
+        "ming-zhengqing-white-031",
+        "chaoge-city-crowd-default"
+      ],
+      "sourceSceneIds": [
+        "36-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "龙元换花",
+      "duration": 23,
+      "summary": "西域隐秘大殿，骷髅与白衣右护法并肩，白发君王坐雕龙宝座。 双方交换龙元与玉匣，掩日拿匣转身。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "wuzhi-right-guardian-white",
+        "du-e-king-default",
+        "du-e-carved-throne-default",
+        "du-e-giant-sword-default",
+        "du-e-dragon-essence-default",
+        "du-e-corpse-flower-case-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "度厄邀约",
+      "duration": 11,
+      "summary": "掩日拿玉匣转身向殿外走。 度厄关住秘境，右蓄势挡在掩日身旁。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "du-e-king-default",
+        "du-e-carved-throne-default",
+        "yanri-demon-emperor-default",
+        "wuzhi-right-guardian-white",
+        "du-e-corpse-flower-case-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "黑雾来历",
+      "duration": 13,
+      "summary": "秘境已被度厄关住，右护法蓄势护在掩日身旁。 黑雾灌殿，右吸入一点眼神空一瞬，掩日眼火轻颤。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-king-default",
+        "du-e-giant-sword-default",
+        "wuzhi-right-guardian-white"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "冥府代行者",
+      "duration": 22,
+      "summary": "黑雾充满大殿，掩日停下。 黑雾收回巨剑，掩日重新转向宝座。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-king-default",
+        "du-e-giant-sword-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "武比之机",
+      "duration": 20,
+      "summary": "黑雾收回巨剑，掩日已转向宝座。 掩日握玉匣留在殿内，巨剑仍残一缕黑雾。",
+      "assetIds": [
+        "xiyu-secret-hall-day",
+        "yanri-demon-emperor-default",
+        "du-e-corpse-flower-case-default",
+        "du-e-king-default",
+        "du-e-giant-sword-default"
+      ],
+      "sourceSceneIds": [
+        "36-05"
+      ],
+      "combat": false
+    }
+  ]
+}

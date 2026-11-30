@@ -1,0 +1,211 @@
+{
+  "episodeId": "e011",
+  "scriptDigest": "e98b34a17bb111eb04601f5c90ce959ada16da6c56c2e2a0f49f72f22bc2d7b6",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "令牌与打烊",
+      "duration": 16,
+      "summary": "入夜银月轩客堂，杨邵持合扇指方闲，夏叶坐在窗边。 方闲与夏叶离店，小二卸下招牌并关上店门。",
+      "assetIds": [
+        "yinyue-hall-night",
+        "yang-shao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yang-silver-fan-default",
+        "tingxuelou-token-default",
+        "yang-companions-default",
+        "tea-cup-default",
+        "yinyue-patrons-default",
+        "yinyue-waiter-default",
+        "yinyue-sign-default"
+      ],
+      "sourceSceneIds": [
+        "11-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "一句好看",
+      "duration": 17,
+      "summary": "夜间街巷，夏叶与方闲并肩行走。 方闲握着夏叶手腕走过醉酒书生，书生抬手又无力垂下。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "巷中相遇",
+      "duration": 27,
+      "summary": "陶子真瘫坐路边，首镜位于画外；方闲和夏叶走向巷口，青槐从另一侧走来。 陶子真挺胸整理衣领，青槐站在他前方。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "青槐诉说",
+      "duration": 27,
+      "summary": "陶子真与青槐在街巷面对面。 青槐低声擦泪，陶子真皱眉凑近听。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "答应相助",
+      "duration": 25,
+      "summary": "青槐在巷中擦泪，陶子真站近听她说。 青槐转身引路，回头前压平稍纵即逝的笑意。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "假称哥哥",
+      "duration": 25,
+      "summary": "巷口暗处，方闲与夏叶避在一侧，青槐和陶子真在另一方向画外。 陶子真看向夏叶，神情恍惚身形将要倾斜。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "fang-female-voice",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "tao-zizhen-default",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "11-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "松手与主观心声",
+      "duration": 24,
+      "summary": "陶子真看向夏叶，方闲站在他面前。 青槐望着三人，偏向巷外的脚停住。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "tao-zizhen-default",
+        "fang-female-voice",
+        "xia-human-tied-hair",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "11-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "再次讲述与引路",
+      "duration": 30,
+      "summary": "青槐停在旁边，方闲扶着陶子真；夏叶在其身后，首镜位于画外。 青槐侧身引路，方闲扶陶子真跟上，夏叶紧随。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "tao-zizhen-default",
+        "fang-female-voice",
+        "qing-huai-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "11-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "农家院与厢房",
+      "duration": 25,
+      "summary": "同夜农家院门外，青槐带三人来到门前。 青槐离开厢房门口；方闲饮茶嗅香后看向香炉。",
+      "assetIds": [
+        "farm-courtyard-night",
+        "qing-huai-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tao-zizhen-default",
+        "farm-side-room-night",
+        "qing-huai-room-key-default",
+        "tea-cup-default",
+        "farm-incense-burner-default",
+        "farm-incense-stick-011-default",
+        "farm-tea-pastry-default",
+        "farm-pastry-dish-011-default"
+      ],
+      "sourceSceneIds": [
+        "11-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "迷香与观察",
+      "duration": 21,
+      "summary": "厢房内方闲与陶子真在桌边，夏叶也在桌边但首镜位于画外，青槐在屋外。 青槐沿檐柱退开，快步去正堂；三人仍坐在桌边。",
+      "assetIds": [
+        "farm-side-room-night",
+        "tao-zizhen-default",
+        "tea-cup-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "farm-tea-pastry-default",
+        "farm-pastry-dish-011-default",
+        "farm-courtyard-night",
+        "qing-huai-default",
+        "farm-incense-burner-default",
+        "farm-incense-stick-011-default",
+        "farm-candle-011-default"
+      ],
+      "sourceSceneIds": [
+        "11-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "不对劲",
+      "duration": 13,
+      "summary": "正堂内高大男子坐在桌边端茶，青槐刚到门槛，随后快步走入。 青槐收回手望向亮着灯的厢房窗，高大男子仍坐桌边。",
+      "assetIds": [
+        "farm-main-hall-night",
+        "farm-tall-man-011-default",
+        "qing-huai-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "11-05"
+      ],
+      "combat": false
+    }
+  ]
+}

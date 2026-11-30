@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "pei-changzai",
+      "name": "裴长在",
+      "kind": "character"
+    },
+    {
+      "id": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-inn-room",
+      "name": "鹿水县客栈客房",
+      "kind": "scene"
+    },
+    {
+      "id": "ming-zhengqing",
+      "name": "明正卿",
+      "kind": "character"
+    },
+    {
+      "id": "luohou-unknown-token",
+      "name": "北域山野不明令牌",
+      "kind": "prop"
+    },
+    {
+      "id": "yan-qing",
+      "name": "燕庆",
+      "kind": "character"
+    },
+    {
+      "id": "jinsi-restaurant-exterior",
+      "name": "金丝酒楼外",
+      "kind": "scene"
+    },
+    {
+      "id": "lushu-hidden-grotto-exterior",
+      "name": "鹿水无名洞府林外",
+      "kind": "scene"
+    },
+    {
+      "id": "lushu-hidden-grotto-interior",
+      "name": "鹿水无名洞府内",
+      "kind": "scene"
+    },
+    {
+      "id": "lushu-grotto-illusion-needle",
+      "name": "虚影手中针",
+      "kind": "prop"
+    },
+    {
+      "id": "lushu-grotto-trap-swords",
+      "name": "洞府机关利剑",
+      "kind": "prop"
+    },
+    {
+      "id": "lushu-grotto-smile-manual",
+      "name": "洞府所得宝典",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-fang-message-pendant",
+      "name": "明正卿交给方闲的联络玉佩",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-personal-message-pendant",
+      "name": "明正卿自持联络玉佩",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-fried-rice",
+      "name": "明正卿炒米",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-fried-rice-box",
+      "name": "明正卿炒米盒",
+      "kind": "prop"
+    },
+    {
+      "id": "yan-storage-bag-021",
+      "name": "燕庆储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-storage-bag-021",
+      "name": "明正卿炒米储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "lushu-inn-exterior",
+      "name": "鹿水县客栈外",
+      "kind": "scene"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "fang-fractured-sword-fragment",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂纹剑单枚碎刃",
+      "versionLabel": "单枚碎刃",
+      "imagePrompt": "方闲裂纹剑单枚碎刃，纯白无缝背景，居中单视图，一枚雪白断裂剑身碎片完整入镜，断缘清晰，画面只出现碎刃。",
+      "aliases": [
+        "碎刃"
+      ]
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "pei-changzai-red-dress",
+      "subjectId": "pei-changzai",
+      "name": "裴长在",
+      "versionLabel": "红裙",
+      "imagePrompt": "架空古风修仙三维动画，成年人物，面容妩媚，一身红裙、发间有簪，细节可编辑；原稿以“他”和“父亲”称呼，外貌及性别认知按原文呈现。",
+      "aliases": [
+        "裴长在"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。"
+      }
+    },
+    {
+      "id": "ming-zhengqing-default",
+      "subjectId": "ming-zhengqing",
+      "name": "明正卿",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，古风弟子装，神态活跃，服色与发型可编辑。",
+      "aliases": [
+        "明正卿"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "fang-fractured-sword-hilt",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂剑半截剑柄",
+      "versionLabel": "半截剑柄",
+      "imagePrompt": "方闲裂剑半截剑柄，纯白无缝背景，居中单视图，一段不完整剑柄完整入镜，材质与细节可编辑，画面只出现该半截剑柄。",
+      "aliases": [
+        "半截剑柄"
+      ]
+    },
+    {
+      "id": "luohou-unknown-token-default",
+      "subjectId": "luohou-unknown-token",
+      "name": "北域山野不明令牌",
+      "versionLabel": "不明令牌",
+      "imagePrompt": "北域山野不明令牌，纯白无缝背景，居中单视图，一块古风令牌完整入镜，材质形制纹样原文未明，可编辑，画面只出现令牌。",
+      "aliases": [
+        "令牌"
+      ]
+    },
+    {
+      "id": "yan-qing-default",
+      "subjectId": "yan-qing",
+      "name": "燕庆",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，古风衣袍，神情威严，年龄细节与服色可编辑。",
+      "aliases": [
+        "燕庆"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，威严清楚，中等音量，中速，中文普通话；音色和口音为试音建议。"
+      }
+    },
+    {
+      "id": "jinsi-restaurant-exterior-day",
+      "subjectId": "jinsi-restaurant-exterior",
+      "name": "金丝酒楼外",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，日，无人无动物。[1.空间档案] 鹿水县金丝酒楼外与大路。[2.建筑骨架] 店门连接路面。[3.五方十字坐标陈设] 前大路、后店门、左右道路延伸、中为门前空地，方位可编辑。[4.光影与色彩] 白日自然光。",
+      "aliases": [
+        "金丝酒楼外"
+      ]
+    },
+    {
+      "id": "lushu-hidden-grotto-exterior-night",
+      "subjectId": "lushu-hidden-grotto-exterior",
+      "name": "鹿水无名洞府林外",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜，无人无动物。[1.空间档案] 山林空地及洞府入口，入口可由幻象遮掩。[2.建筑骨架] 空间连接依原文。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中为通道，方位可编辑。[4.光影与色彩] 夜色冷暗，动态光效单列。",
+      "aliases": [
+        "鹿水无名洞府林外"
+      ]
+    },
+    {
+      "id": "lushu-hidden-grotto-interior-night",
+      "subjectId": "lushu-hidden-grotto-interior",
+      "name": "鹿水无名洞府内",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜，无人无动物。[1.空间档案] 洞府通道、墙缝及深处高台。[2.建筑骨架] 空间连接依原文。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中为通道，方位可编辑。[4.光影与色彩] 夜色冷暗，动态光效单列。",
+      "aliases": [
+        "鹿水无名洞府内"
+      ]
+    },
+    {
+      "id": "lushu-inn-room-night",
+      "subjectId": "lushu-inn-room",
+      "name": "鹿水县客栈客房-夜",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，夜，无人无动物。[1.空间档案] 鹿水县客栈客房，是否与前集为同一间待核；作为同房参考沿用日版骨架。[2.建筑骨架] 房门连走廊，窗可向外望，床靠墙。[3.五方十字坐标陈设] 前房门、后窗、左桌案、右床、中通道，方位可编辑。[4.光影与色彩] 夜暗，窗外霞光属当镜状态。",
+      "aliases": [
+        "客栈客房"
+      ]
+    },
+    {
+      "id": "red-dress-illusion-021-default",
+      "subjectId": "taiyin-demon-emperor",
+      "name": "太阴魔帝_残魂声音虚影",
+      "versionLabel": "虚影",
+      "imagePrompt": "架空古风修仙三维动画，太阴魔帝的红裙女子虚影视觉状态，半透明，具体五官及发型原文未明可编辑；不加入龙凤、银针或剧情布景。",
+      "aliases": [
+        "红裙女子虚影",
+        "山林红裙女子虚影",
+        "太阴魔帝_残魂声音虚影"
+      ]
+    },
+    {
+      "id": "lushu-grotto-illusion-needle-default",
+      "subjectId": "lushu-grotto-illusion-needle",
+      "name": "虚影手中针",
+      "versionLabel": "常态",
+      "imagePrompt": "虚影手中针，纯白无缝背景，居中单视图，针状器物完整入镜，质地颜色未确定，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "虚影手中针"
+      ]
+    },
+    {
+      "id": "lushu-grotto-trap-swords-default",
+      "subjectId": "lushu-grotto-trap-swords",
+      "name": "洞府机关利剑",
+      "versionLabel": "常态",
+      "imagePrompt": "洞府机关利剑，纯白无缝背景，居中单视图，数把古风利剑完整入镜，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "洞府机关利剑"
+      ]
+    },
+    {
+      "id": "lushu-grotto-smile-manual-default",
+      "subjectId": "lushu-grotto-smile-manual",
+      "name": "洞府所得宝典",
+      "versionLabel": "常态",
+      "imagePrompt": "洞府所得宝典，纯白无缝背景，居中单视图，一本古风册本，纸页可见一个微笑符号，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "洞府所得宝典"
+      ]
+    },
+    {
+      "id": "ming-fang-message-pendant-default",
+      "subjectId": "ming-fang-message-pendant",
+      "name": "明正卿交给方闲的联络玉佩",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿交给方闲的联络玉佩，纯白无缝背景，居中单视图，一枚古风玉佩本体完整入镜，具体颜色与纹饰待定，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "明正卿交给方闲的联络玉佩"
+      ]
+    },
+    {
+      "id": "ming-personal-message-pendant-default",
+      "subjectId": "ming-personal-message-pendant",
+      "name": "明正卿自持联络玉佩",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿自持联络玉佩，纯白无缝背景，居中单视图，一枚古风玉佩本体完整入镜，与方闲持有玉佩可采用同系列，具体纹饰待定，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "明正卿自持联络玉佩"
+      ]
+    },
+    {
+      "id": "ming-fried-rice-default",
+      "subjectId": "ming-fried-rice",
+      "name": "明正卿炒米",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿炒米，纯白无缝背景，居中单视图，一份炒米，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "明正卿炒米"
+      ]
+    },
+    {
+      "id": "ming-fried-rice-box-default",
+      "subjectId": "ming-fried-rice-box",
+      "name": "明正卿炒米盒",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿炒米盒，纯白无缝背景，居中单视图，完整古风食盒，材质可编辑，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "明正卿炒米盒"
+      ]
+    },
+    {
+      "id": "yan-storage-bag-021-default",
+      "subjectId": "yan-storage-bag-021",
+      "name": "燕庆储物袋",
+      "versionLabel": "常态",
+      "imagePrompt": "燕庆储物袋，纯白无缝背景，居中单视图，一只古风储物袋，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "燕庆储物袋"
+      ]
+    },
+    {
+      "id": "ming-storage-bag-021-default",
+      "subjectId": "ming-storage-bag-021",
+      "name": "明正卿炒米储物袋",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿炒米储物袋，纯白无缝背景，居中单视图，一只古风储物袋，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "明正卿炒米储物袋"
+      ]
+    },
+    {
+      "id": "lushu-inn-exterior-night",
+      "subjectId": "lushu-inn-exterior",
+      "name": "鹿水县客栈外_夜",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜，无人无动物。[1.空间档案] 鹿水县客栈外、门前街路及上空，与同客栈客房空间相连。[2.建筑骨架] 客栈门窗连街，天空及远方山林可辨，剑片飞行由镜头呈现。[3.五方十字坐标陈设] 前街、后客栈、左右邻街、中留空，朝向是制作建议。[4.光影与色彩] 夜色，远山霞光依事件亮起。",
+      "aliases": [
+        "鹿水客栈外"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e021",
+      "number": 21,
+      "title": "第二十一集",
+      "script": "第二十一集\r\n\r\n21-1\r\n场景：鹿水县·金丝酒楼外，日，外\r\n人物：方闲_白袍造型、夏叶、明正卿\r\n\r\n△ 明正卿握着方闲_白袍造型的手，上下摇晃，眼角挤出几分湿意。方闲_白袍造型的肩膀被他晃得发颤，终于一把甩开。\r\n\r\n明正卿：师兄，此去经年，应是良辰好景虚设……\r\n\r\n方闲_白袍造型：快滚！刚说你读书少，现在还装起来了？肚子里就那点墨水，留着跟朝歌的妹妹们说去吧。\r\n\r\n△ 明正卿摸摸鼻子，从腰间取下玉佩，郑重放到他手中，直到方闲_白袍造型握稳，才松开指尖。\r\n\r\n明正卿：师兄，这个你收着。路途遥远，我去朝歌，你去洛阳，下次见面不知要等到什么时候，以后万一碰上急事，咱就用这块玉佩联系。\r\n\r\n△ 方闲_白袍造型掂了掂玉佩，翻着看成色。明正卿立即一掌按住，瞪圆眼睛。\r\n\r\n明正卿：这可不兴卖啊！下次见面记得还我！\r\n\r\n方闲_白袍造型：行行行，走吧。\r\n\r\n明正卿：山水有相逢！\r\n\r\n△ 明正卿转身，沿大路走远。方闲_白袍造型站在原地，直到那道背影消失，才收回目光。夏叶轻轻拉了拉他的衣角。\r\n\r\n夏叶：掌柜的。\r\n\r\n方闲_白袍造型：走，咱去书斋看看，今天教你诗词歌赋。\r\n\r\n夏叶：好。\r\n\r\n△ 她抱住他的胳膊。方闲_白袍造型将玉佩收好，带她转向书斋。\r\n\r\n21-2\r\n场景：鹿水附近·山林洞府，夜，外／内\r\n人物：燕庆、太阴魔帝_残魂声音虚影\r\n\r\n△ 燕庆停在林中空地，对照手中令牌，绕着空地走了几步。树林寂静，他向鹿水县方向看去，手指收紧。\r\n\r\n燕庆：来都来了！\r\n\r\n△ 他一拳轰出，空地上的遮掩幻象散去，露出无名洞府。燕庆走近，伸指触碰门上残阵，又将手收回，低头看看毫发无损的指尖。\r\n\r\n△ 他嘴角扬起，运起灵力，重击正门。门板洞开的瞬间，冲天霞光直上夜空，山林亮如白昼。\r\n\r\n△ 龙凤虚影掠过云层，红裙女子踏空而上，回眸望来。燕庆被威压逼得连退，跌坐在地，仰头睁大眼睛。\r\n\r\n△ 女子挥针，天幕裂开一道光缝，身影缓缓散去。风声重起，山林归暗。燕庆扶着地站起，脸上的惊惧转成愤怒。\r\n\r\n燕庆：裴长在……藏不住了。得加快动作。\r\n\r\n△ 他把令牌塞回怀中，冲进洞府。利剑从墙缝射出，燕庆侧身避过，脚下又窜出术光。他抬臂挡住，衣袖立即裂开。\r\n\r\n△ 宝典在洞府深处的高台发光。燕庆盯住它，抬掌撑起护罩，顶着一波波术法向前推。护罩不断颤动，他的脚步却越来越快。\r\n\r\n△ 距离高台只剩三丈，他的膝盖弯下，双手向前撑住护罩。利剑接连撞上黑色灵光，燕庆的肩膀被压得下沉，又一点点顶起。他盯住台上的书，嘴角绷紧，将最后一段路强行踏过去。\r\n\r\n21-3\r\n场景：鹿水县·客栈与山林，接前夜，内／外\r\n人物：方闲_白袍造型、夏叶、明正卿\r\n\r\n△ 客房窗外被霞光映亮。方闲_白袍造型推开窗，看了一眼，转身摇醒在床上打坐的夏叶。她睁开眼，打了个哈欠。\r\n\r\n夏叶：掌柜的……\r\n\r\n方闲_白袍造型：又睡着了是吧！走，去看热闹。\r\n\r\n夏叶：热闹？花灯那样的？\r\n\r\n方闲_白袍造型：花灯没有。但是应该有钱拿。\r\n\r\n△ 两人刚起身，玉佩忽然亮起，“危，速救”的灵光浮出。方闲_白袍造型笑容骤收，将玉佩握紧，另一只手立即牵住夏叶。\r\n\r\n△ 林中，明正卿躲在树后，朝洞府门口看去。残留的藏玄威压掠过，他把伸出去的脚收回，握紧自己的玉佩，朝远处传讯。\r\n\r\n明正卿：危，速救！\r\n\r\n△ 客栈外，堂前燕散成两拨剑片，承起方闲_白袍造型与夏叶，飞向山林。夏叶立稳在剑片上，抬手抓住他衣袖。方闲_白袍造型盯着玉佩指向的地方，衣袍被风吹得向后绷直。\r\n\r\n方闲_白袍造型（OS）：撑住。师兄来救你了！\r\n\r\n△ 明正卿收好玉佩，没有进洞。他靠着树干坐下，从储物袋里拿出炒米，一口一口地吃，目光仍不时往洞府方向望去。\r\n\r\n21-4\r\n场景：鹿水附近·洞府高台及林外，接前夜，内／外\r\n人物：燕庆、方闲_白袍造型、夏叶、明正卿\r\n\r\n△ 燕庆终于冲上高台，一把抓住宝典。四周术法骤停，碎光消散。他急急翻开第一页，纸面只有一个微笑的符号。\r\n\r\n燕庆（OS）：简简单单变个性而已，当断则断。他裴长在断得，我断不得？\r\n\r\n△ 燕庆的手顿住，再翻几页，看过其中功法，嘴角重新扬起。他抱紧宝典，收进储物袋，转身向外飞去。\r\n\r\n△ 树下，明正卿刚吃完炒米，放下盒子，眼皮开始打架。两道剑光落地，他猛地清醒，赶忙从地上跳起，拍平衣摆。\r\n\r\n明正卿：师兄！嫂子。\r\n\r\n△ 方闲_白袍造型盯着他脚边的炒米盒，呼吸重了一下，握玉佩的手慢慢放松。夏叶看看空盒，再看方闲_白袍造型，抿住嘴角。\r\n\r\n△ 方闲_白袍造型的目光先从明正卿脸上扫到衣袖，确认没有伤痕，才又落向那只饭盒。他刚才绷紧的肩膀松了下来，眉头却越皱越深。明正卿笑着站得笔直，悄悄把空盒往脚后挪了挪。\r\n\r\n方闲_白袍造型（从牙缝里挤出）：人呢？\r\n\r\n△ 明正卿向洞府努嘴。方闲_白袍造型转脸，眉梢扬起。\r\n\r\n方闲_白袍造型：藏玄巅峰？\r\n\r\n△ 燕庆冲出洞府，抱着储物袋，脸上还带着未散的笑。方闲_白袍造型从树旁迈出，堂前燕在袖边一闪，一道收敛的剑气追上燕庆。\r\n\r\n燕庆（OS）：我最辉煌的时刻，就是现在了。天人有望，已经没什么好怕的了！\r\n\r\n△ 燕庆的身影在空中一滞，随即坠落，宝典连同储物袋落在一旁。方闲_白袍造型走过去，确认对方已死，蹲下收取财物。\r\n\r\n明正卿：这种脏活让我来，血别溅你身上。不愧是师……\r\n\r\n△ 他伸手凑近，半截堂前燕立即横到面前。明正卿看了眼脚边的炒米盒，默默缩回手，侧身让开。夏叶站在后面，望住方闲_白袍造型。\r\n\r\n△ 方闲_白袍造型收好宝典与储物袋，转向夏叶时，脸上的冷意已散。他把储物袋往掌中一抛，稳稳接住，伸手揉了揉她的头发。\r\n\r\n方闲_白袍造型：发大财咯。\r\n\r\n方闲_白袍造型（OS）：赚了钱，明晚去看花灯。\r\n\r\n△ 夏叶弯起眼睛。方闲_白袍造型牵住她，哼起轻快的调子，明正卿抱起自己的空盒，跟在两人身后，一同走出山林。\r\n\r\n【第二十一集完】",
+      "scriptDigest": "f514373ed7e68758c4cd52a45825cfa6c3868d711c02c994448787254c98e0c6",
+      "allowedAssetIds": [
+        "jinsi-restaurant-exterior-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-zhengqing-default",
+        "ming-fang-message-pendant-default",
+        "lushu-hidden-grotto-exterior-night",
+        "lushu-hidden-grotto-interior-night",
+        "yan-qing-default",
+        "luohou-unknown-token-default",
+        "red-dress-illusion-021-default",
+        "lushu-grotto-illusion-needle-default",
+        "lushu-grotto-trap-swords-default",
+        "lushu-grotto-smile-manual-default",
+        "lushu-inn-room-night",
+        "ming-personal-message-pendant-default",
+        "fang-fractured-sword-fragment",
+        "ming-fried-rice-default",
+        "yan-storage-bag-021-default",
+        "ming-fried-rice-box-default",
+        "fang-fractured-sword-hilt",
+        "ming-storage-bag-021-default",
+        "lushu-inn-exterior-night"
+      ],
+      "evidence": [
+        {
+          "assetId": "jinsi-restaurant-exterior-day",
+          "usage": "visual",
+          "label": "酒楼外",
+          "quote": "场景：鹿水县·金丝酒楼外，日，外",
+          "offset": 15,
+          "sceneId": "21-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "明正卿握着方闲_白袍造型的手",
+          "offset": 56,
+          "sceneId": "21-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：快滚！刚说你读书少",
+          "offset": 139,
+          "sceneId": "21-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶轻轻拉了拉他的衣角",
+          "offset": 442,
+          "sceneId": "21-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的。",
+          "offset": 458,
+          "sceneId": "21-01"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿摸摸鼻子，从腰间取下玉佩",
+          "offset": 193,
+          "sceneId": "21-01"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：山水有相逢！",
+          "offset": 387,
+          "sceneId": "21-01"
+        },
+        {
+          "assetId": "ming-fang-message-pendant-default",
+          "usage": "visual",
+          "label": "联络玉佩",
+          "quote": "从腰间取下玉佩，郑重放到他手中",
+          "offset": 201,
+          "sceneId": "21-01"
+        },
+        {
+          "assetId": "lushu-hidden-grotto-exterior-night",
+          "usage": "visual",
+          "label": "山林洞府外",
+          "quote": "场景：鹿水附近·山林洞府，夜，外／内",
+          "offset": 548,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "lushu-hidden-grotto-interior-night",
+          "usage": "visual",
+          "label": "洞府内",
+          "quote": "宝典在洞府深处的高台发光",
+          "offset": 947,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "yan-qing-default",
+          "usage": "visual",
+          "label": "燕庆",
+          "quote": "燕庆停在林中空地，对照手中令牌",
+          "offset": 591,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "yan-qing-default",
+          "usage": "speaker",
+          "label": "燕庆",
+          "quote": "燕庆：来都来了！",
+          "offset": 640,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "luohou-unknown-token-default",
+          "usage": "visual",
+          "label": "定位令牌",
+          "quote": "燕庆停在林中空地，对照手中令牌",
+          "offset": 591,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "red-dress-illusion-021-default",
+          "usage": "visual",
+          "label": "红裙虚影",
+          "quote": "红裙女子踏空而上，回眸望来",
+          "offset": 771,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "lushu-grotto-illusion-needle-default",
+          "usage": "visual",
+          "label": "虚影针",
+          "quote": "女子挥针，天幕裂开一道光缝",
+          "offset": 813,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "lushu-grotto-trap-swords-default",
+          "usage": "visual",
+          "label": "机关剑",
+          "quote": "利剑从墙缝射出",
+          "offset": 905,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "lushu-grotto-smile-manual-default",
+          "usage": "visual",
+          "label": "宝典",
+          "quote": "宝典在洞府深处的高台发光",
+          "offset": 947,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "pei-changzai-red-dress",
+          "usage": "mention",
+          "label": "裴长在",
+          "quote": "燕庆：裴长在……藏不住了。",
+          "offset": 866,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "lushu-inn-room-night",
+          "usage": "visual",
+          "label": "客房",
+          "quote": "场景：鹿水县·客栈与山林，接前夜，内／外",
+          "offset": 1096,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "lushu-hidden-grotto-exterior-night",
+          "usage": "visual",
+          "label": "山林",
+          "quote": "林中，明正卿躲在树后",
+          "offset": 1336,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型推开窗",
+          "offset": 1151,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲OS",
+          "quote": "方闲_白袍造型（OS）：撑住。师兄来救你了！",
+          "offset": 1489,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "转身摇醒在床上打坐的夏叶",
+          "offset": 1167,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的……",
+          "offset": 1195,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "林中，明正卿躲在树后",
+          "offset": 1336,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：危，速救！",
+          "offset": 1393,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "ming-fang-message-pendant-default",
+          "usage": "visual",
+          "label": "方闲玉佩",
+          "quote": "两人刚起身，玉佩忽然亮起",
+          "offset": 1276,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "ming-personal-message-pendant-default",
+          "usage": "visual",
+          "label": "明正卿玉佩",
+          "quote": "握紧自己的玉佩，朝远处传讯",
+          "offset": 1375,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "fang-fractured-sword-fragment",
+          "usage": "visual",
+          "label": "堂前燕剑片",
+          "quote": "堂前燕散成两拨剑片",
+          "offset": 1412,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "ming-fried-rice-default",
+          "usage": "visual",
+          "label": "炒米",
+          "quote": "从储物袋里拿出炒米",
+          "offset": 1538,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "lushu-hidden-grotto-exterior-night",
+          "usage": "visual",
+          "label": "林外",
+          "quote": "场景：鹿水附近·洞府高台及林外，接前夜，内／外",
+          "offset": 1578,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "lushu-hidden-grotto-interior-night",
+          "usage": "visual",
+          "label": "洞府内",
+          "quote": "燕庆终于冲上高台，一把抓住宝典",
+          "offset": 1629,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "yan-qing-default",
+          "usage": "visual",
+          "label": "燕庆",
+          "quote": "燕庆终于冲上高台，一把抓住宝典",
+          "offset": 1629,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "yan-qing-default",
+          "usage": "speaker",
+          "label": "燕庆OS",
+          "quote": "燕庆（OS）：简简单单变个性而已",
+          "offset": 1682,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型盯着他脚边的炒米盒",
+          "offset": 1843,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：发大财咯。",
+          "offset": 2378,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶看看空盒",
+          "offset": 1877,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿刚吃完炒米",
+          "offset": 1776,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：师兄！嫂子。",
+          "offset": 1827,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "lushu-grotto-smile-manual-default",
+          "usage": "visual",
+          "label": "宝典",
+          "quote": "纸面只有一个微笑的符号",
+          "offset": 1666,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "yan-storage-bag-021-default",
+          "usage": "visual",
+          "label": "储物袋",
+          "quote": "燕庆冲出洞府，抱着储物袋",
+          "offset": 2062,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "ming-fried-rice-box-default",
+          "usage": "visual",
+          "label": "炒米盒",
+          "quote": "炒米盒",
+          "offset": 1856,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "ming-fang-message-pendant-default",
+          "usage": "visual",
+          "label": "玉佩",
+          "quote": "握玉佩的手慢慢放松",
+          "offset": 1867,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "fang-fractured-sword-hilt",
+          "usage": "visual",
+          "label": "半截堂前燕",
+          "quote": "半截堂前燕立即横到面前",
+          "offset": 2259,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "pei-changzai-red-dress",
+          "usage": "mention",
+          "label": "裴长在",
+          "quote": "他裴长在断得，我断不得？",
+          "offset": 1704,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "ming-storage-bag-021-default",
+          "usage": "visual",
+          "label": "明正卿储物袋",
+          "quote": "从储物袋里拿出炒米",
+          "offset": 1538,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "red-dress-illusion-021-default",
+          "usage": "mention",
+          "label": "人物栏关联，正文映射为推断",
+          "quote": "人物：燕庆、太阴魔帝_残魂声音虚影",
+          "offset": 568,
+          "sceneId": "21-02"
+        },
+        {
+          "assetId": "lushu-inn-exterior-night",
+          "usage": "visual",
+          "label": "鹿水县客栈外夜景",
+          "quote": "客栈外，堂前燕散成两拨剑片",
+          "offset": 1408,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶_扎发造型",
+          "quote": "她睁开眼，打了个哈欠",
+          "offset": 1180,
+          "sceneId": "21-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "呼吸重了一下",
+          "offset": 1860,
+          "sceneId": "21-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "哼起轻快的调子",
+          "offset": 2442,
+          "sceneId": "21-04"
+        }
+      ]
+    }
+  ]
+}

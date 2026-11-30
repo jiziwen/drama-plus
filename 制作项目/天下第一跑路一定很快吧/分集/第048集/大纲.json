@@ -1,0 +1,298 @@
+{
+  "episodeId": "e048",
+  "scriptDigest": "e67f1baa8989518808632add4cc81a21486edd7844d3865b4b48643cc561d599",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "贪心的人",
+      "duration": 8,
+      "summary": "太师府无旁人房中旧事刚讲完，陆喝茶，夏叶坐方闲身边。 夏叶歪头追问贪心。",
+      "assetIds": [
+        "chaoge-taishi-room-028-day",
+        "lu-xuezhen-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "tea-cup-default",
+        "tea-pot-default"
+      ],
+      "sourceSceneIds": [
+        "48-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "什么都想要",
+      "duration": 27,
+      "summary": "夏叶歪头问贪心，陆和方闲在桌边。 方闲说完度厄的贪心，给自己添茶、满杯停手，夏叶轻戳他。",
+      "assetIds": [
+        "chaoge-taishi-room-028-day",
+        "fang-white",
+        "lu-xuezhen-default",
+        "xia-competition-alias-xiaqian",
+        "tea-cup-default",
+        "tea-pot-default"
+      ],
+      "sourceSceneIds": [
+        "48-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "有人陪着",
+      "duration": 29,
+      "summary": "方闲添茶后手停壶边，夏叶已轻戳他。 夏叶问第一能否领钱，方闲回神敲桌，已答这次是来找陆要钱。",
+      "assetIds": [
+        "chaoge-taishi-room-028-day",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "tea-cup-default",
+        "tea-pot-default",
+        "lu-xuezhen-default"
+      ],
+      "sourceSceneIds": [
+        "48-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "月俸记着",
+      "duration": 29,
+      "summary": "陆学真面对方闲和夏叶，桌上茶具仍在。 方闲查看奖金袋，答将一路向南。",
+      "assetIds": [
+        "chaoge-taishi-room-028-day",
+        "lu-xuezhen-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "lu-prize-bag-048-default",
+        "tea-cup-default",
+        "tea-pot-default"
+      ],
+      "sourceSceneIds": [
+        "48-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "再拿一盒茶",
+      "duration": 24,
+      "summary": "方闲说要去南疆，陆学真听着。 方闲接茶，牵夏叶一起告辞。",
+      "assetIds": [
+        "chaoge-taishi-room-028-day",
+        "lu-xuezhen-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "tea-cup-default",
+        "lu-tea-gift-048-default"
+      ],
+      "sourceSceneIds": [
+        "48-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "一起坐",
+      "duration": 12,
+      "summary": "朝歌酒摊招旗沾油污，桌上凉菜和毛豆，明正卿刚坐下。 晏温和守正落座，明问输得快师傅会否生气。",
+      "assetIds": [
+        "chaoge-road-wine-stall-048-day",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "xia-human-tied-hair",
+        "chaoge-wine-stall-flag-048-default",
+        "chaoge-cold-dishes-048-default",
+        "wine-stall-edamame-dish-default",
+        "yan-wen-default",
+        "shouzheng-monk-default",
+        "wine-cup-default"
+      ],
+      "sourceSceneIds": [
+        "48-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "叫师姐",
+      "duration": 24,
+      "summary": "晏温、守正已经入座，明正卿问他比赛后回山庄。 晏温得知夏叶的身份，方闲不再维持义女说辞。",
+      "assetIds": [
+        "chaoge-road-wine-stall-048-day",
+        "yan-wen-default",
+        "ming-zhengqing-white-031",
+        "shouzheng-monk-default",
+        "wine-cup-default",
+        "chaoge-cold-dishes-048-default",
+        "wine-stall-edamame-dish-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wine-stall-edamame-default"
+      ],
+      "sourceSceneIds": [
+        "48-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "观众说我纯真",
+      "duration": 24,
+      "summary": "方闲剥着毛豆，明正卿在桌旁。 方闲喝尽酒、看长街，再垂眼夹菜。",
+      "assetIds": [
+        "chaoge-road-wine-stall-048-day",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "wine-stall-edamame-default",
+        "wine-stall-edamame-dish-default",
+        "chaoge-cold-dishes-048-default",
+        "wine-cup-default"
+      ],
+      "sourceSceneIds": [
+        "48-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "不会再来",
+      "duration": 19,
+      "summary": "酒摊桌边众人坐着，方闲刚看过长街。 晏温听后舒气，众人仍在桌旁。",
+      "assetIds": [
+        "chaoge-road-wine-stall-048-day",
+        "yan-wen-default",
+        "fang-white",
+        "shouzheng-monk-default",
+        "wine-cup-default",
+        "chaoge-cold-dishes-048-default"
+      ],
+      "sourceSceneIds": [
+        "48-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "我道法境啦",
+      "duration": 10,
+      "summary": "酒摊桌边，夏叶向方闲伸出手腕。 方闲仍握夏叶手腕，明正卿已问完“师兄你不说点……”。",
+      "assetIds": [
+        "chaoge-road-wine-stall-048-day",
+        "xia-human-tied-hair",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "yan-wen-default",
+        "shouzheng-monk-default",
+        "wine-cup-default",
+        "chaoge-sweet-wine-048-default"
+      ],
+      "sourceSceneIds": [
+        "48-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "一场雨",
+      "duration": 19,
+      "summary": "方闲握着夏叶手腕，明正卿刚欲追问。 雨被透明壁障隔开，方闲告诉明正卿灵气更充沛。",
+      "assetIds": [
+        "chaoge-road-wine-stall-048-day",
+        "xia-human-tied-hair",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "yan-wen-default",
+        "shouzheng-monk-default",
+        "wine-cup-default",
+        "chaoge-sweet-wine-048-default",
+        "chaoge-road-wine-stall-048-rain",
+        "chaoge-rain-passersby-048-default",
+        "chaoge-wine-stall-waiter-048-default",
+        "chaoge-waiter-umbrella-048-default",
+        "shouzheng-prayer-beads-045-default"
+      ],
+      "sourceSceneIds": [
+        "48-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "噤声与奖励",
+      "duration": 9,
+      "summary": "雨打在酒摊透明壁障外，方闲仍握着夏叶手腕。 夏叶收下桂花糕笑，方闲看雨中的叶子仍未松手。",
+      "assetIds": [
+        "chaoge-road-wine-stall-048-rain",
+        "ming-zhengqing-white-031",
+        "shouzheng-monk-default",
+        "shouzheng-prayer-beads-045-default",
+        "yan-wen-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "wine-cup-default",
+        "linan-osmanthus-cake-default"
+      ],
+      "sourceSceneIds": [
+        "48-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "还没有消息",
+      "duration": 20,
+      "summary": "时间稍早，三王岭溪边三妖围坐等待。 大鹏说再等半天，计划潜入大殷问江存幽。",
+      "assetIds": [
+        "three-kings-ridge-stream-048-day",
+        "green-maned-lion-king-048-default",
+        "golden-winged-peng-048-default",
+        "six-tusked-white-elephant-048-default"
+      ],
+      "sourceSceneIds": [
+        "48-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "青狮察觉",
+      "duration": 22,
+      "summary": "三妖仍围坐溪边，大鹏刚说明等待计划。 青狮吸气觉察天地灵气，白象猜测秘宝出世。",
+      "assetIds": [
+        "three-kings-ridge-stream-048-day",
+        "golden-winged-peng-048-default",
+        "green-maned-lion-king-048-default",
+        "six-tusked-white-elephant-048-default"
+      ],
+      "sourceSceneIds": [
+        "48-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "探查各地",
+      "duration": 14,
+      "summary": "白象刚猜秘宝出世，正低头看熟悉的土地。 白象摇头，大鹏站起命探查；东土暮晚君望天，雨中夏叶吃桂花糕。",
+      "assetIds": [
+        "three-kings-ridge-stream-048-day",
+        "six-tusked-white-elephant-048-default",
+        "golden-winged-peng-048-default",
+        "green-maned-lion-king-048-default",
+        "eastern-land-lookout-048-day",
+        "mu-wanjun-048-default",
+        "chaoge-road-wine-stall-048-rain",
+        "xia-human-tied-hair",
+        "linan-osmanthus-cake-default"
+      ],
+      "sourceSceneIds": [
+        "48-04"
+      ],
+      "combat": false
+    }
+  ]
+}

@@ -1,0 +1,5364 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e015",
+  "scriptDigest": "c5afb4f85aa7c22bf1a684cd3759042d7a3a9ec1a0a0f52ec2710589944b9a8e",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "chopsticks-default",
+      "digest": "1c451a7c2bcd10ab8a822b20bb641bccb40385026b762748e348b6e4666ffe2a"
+    },
+    {
+      "assetId": "courtyard-beef-default",
+      "digest": "9e4983fd3c21bb02dc1856bc714db0596f48fea8b1df008d0ae93a9ac559ab9f"
+    },
+    {
+      "assetId": "courtyard-dinner-bowl-default",
+      "digest": "d667b54cc8c1bfeab905b86378824daaa602b9cd04cbb95fbf8e0dccec5f1e7f"
+    },
+    {
+      "assetId": "courtyard-duck-intestine-default",
+      "digest": "3375e8bb536c46eeb66a56247faf02fa7de3a1ccf550390cb2f28b0c939ba741"
+    },
+    {
+      "assetId": "courtyard-pork-hock-default",
+      "digest": "7cda0c14391b46035887600aafee159db3b44b0dde467c693becb4001c2518f7"
+    },
+    {
+      "assetId": "courtyard-shredded-chicken-default",
+      "digest": "389138047e3ecb39a2dc085a2cf8d7d70135832423fa3bb8ee39278c331ef49d"
+    },
+    {
+      "assetId": "fang-courtyard-night",
+      "digest": "7251ed726a08160f2e145e1e1b4348de0c48c3964d13328aa9192aa2e69c0865"
+    },
+    {
+      "assetId": "fang-fractured-sword-default",
+      "digest": "331b1f616b04829b7d2151c34982288b3eb2dbb025fa69c5b7fb609eed15b69d"
+    },
+    {
+      "assetId": "fang-fractured-sword-fragment",
+      "digest": "9d703dab964f85b8dcae811713c5128778ef18c05cb753a74c20e1c0f7fa1e27"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "pei-changzai-red-dress",
+      "digest": "789d025b604156ea24d602e2503da628d504835ed8f118a8d71f9e1fea9ca93e"
+    },
+    {
+      "assetId": "pei-postmortem-record-default",
+      "digest": "b2473943644c122ad84e207f6df29237f75f8d9d15c161e9ebaf5d7b30975d9f"
+    },
+    {
+      "assetId": "pei-silver-needle-default",
+      "digest": "e564c21ed9011fc5110fae7084f1872134c320af62bcbc1b931b4b775782556c"
+    },
+    {
+      "assetId": "pei-storage-bag-default",
+      "digest": "417325d4e1d1ce3d5a820d554b5e9e1328ec7206dc1f50906286e9607224c2f2"
+    },
+    {
+      "assetId": "pei-stored-manuals-default",
+      "digest": "260034c01a718e92f17845447569def0fc92b5d5faf6989ec1fd3d82af137336"
+    },
+    {
+      "assetId": "pei-stored-medicine-default",
+      "digest": "f799f7079b74c07be7347ef449bdb614265a5cb4d28c96a97dcf3431057cf6ce"
+    },
+    {
+      "assetId": "qing-huai-default",
+      "digest": "ac5d7c3471a2f5c991c00f898a2216719e114556cad4fe3a756110ca6367c97f"
+    },
+    {
+      "assetId": "taiyin-demon-emperor-voice",
+      "digest": "043efc9ce27dcb284db6b7dc458463a4250f6d0aaf60c6b133dc6099bdcbf9e8"
+    },
+    {
+      "assetId": "tea-cup-default",
+      "digest": "cbc0acc14f47418cb34e4d1ffd8bff712379eb0e8f4880335d1c854cae80dd74"
+    },
+    {
+      "assetId": "tingxuelou-token-default",
+      "digest": "e21b0ea1bdd8324bb7f7b3df97cb977ee743845fcaae294ef613bfe32f0364e8"
+    },
+    {
+      "assetId": "weicheng-wild-grass-night",
+      "digest": "d3acf0a3ca32a066f5607f27fcea69e3dc80b529e1c94d03c8c700d3e730f78d"
+    },
+    {
+      "assetId": "weicheng-yamen-dish-015-default",
+      "digest": "e48879c71cc3d3959e7da456480f9adb0c387beda522c6e64e171c80f6c1eda8"
+    },
+    {
+      "assetId": "weicheng-yamen-hall-day",
+      "digest": "92f2dc12bf137a1013d3da73d7cc3c7df3305fb0efb7e838d77a66b2c62bb079"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "yamen-orange-default",
+      "digest": "de0b1cfb8b25d8791e41d7a287b33cdb685bedaca68abe02383ac4cf0bcdbec8"
+    },
+    {
+      "assetId": "yamen-sunflower-seeds-default",
+      "digest": "d1a08ce8a98579bf357f40bcf56cc41ab78eab1001f1ace1d6b0cf7d00328838"
+    },
+    {
+      "assetId": "zhao-captain-default",
+      "digest": "434803ad6a4b9d5bc49c65c3b7a6c0fdb5424f2ed9fe8f9989dbdffe0ac7607e"
+    },
+    {
+      "assetId": "zhao-writing-brush-default",
+      "digest": "a2afc46dcf288354fafb397971edc801ad33ad9b5ab0a1a0a2ce7ce40c022aab"
+    }
+  ],
+  "production": {
+    "coreRhythm": "全部原话按自然语速，声画并行但保留串行动作和反应。",
+    "visualSpecs": "架空古风修仙三维动画，小院夏至夜、城外草地同夜、次日府衙。",
+    "shotRhythm": "实际站坐、目光、手部与桌面道具分别设计景别及运镜。",
+    "dialogueRules": "太阴魔帝为女子VO，无实体入画；开场女笑声归于该声源为连续叙事推定；赵捕头OS不动嘴，夏叶四川话。",
+    "interfaceRules": "逐镜绑定实际入画和本人发声资产，同场原文及UTF-16偏移可追溯。",
+    "costumeRules": "裴长在延续红裙；青槐草地独自可见，不将声音实体化。",
+    "sceneAndCamera": "小院、城外草坡与府衙次日明确换场。",
+    "soundAndEditing": "银针、剑片、落地、咀嚼、茶杯及草叶声；女声笑与后续VO由同一女声表现。",
+    "continuityReview": "银针逼近后方闲一剑斩出，裴落地松针合眼；先尝菜再提下馆子，收针袋及尸身后离院。青槐先跌倒、仰卧、撑身坐直、听仙缘后站起。方闲要求对外说夏叶斩裴是公开说法，非实际击杀者。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "裴长在",
+        "appearance": "架空古风修仙三维动画，成年人物，面容妩媚，一身红裙、发间有簪，细节可编辑；原稿以“他”和“父亲”称呼，外貌及性别认知按原文呈现。",
+        "voice": "成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。"
+      },
+      {
+        "name": "青槐",
+        "appearance": "架空古风修仙三维动画，成年女性，青色古风衣裙，神态警觉，发型、年龄细节和衣饰可编辑。",
+        "voice": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      },
+      {
+        "name": "太阴魔帝",
+        "appearance": "架空古风修仙三维动画，仅有画外残魂声音，原文未提供可见容貌与身体，不据此指定入画形象。",
+        "voice": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      },
+      {
+        "name": "赵捕头",
+        "appearance": "架空古风修仙三维动画，成年男性捕头，古风差役服，神情干练，衣色及年龄细节可编辑。",
+        "voice": "成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "一剑与饭桌",
+      "duration": 20,
+      "summary": "夏至夜小院桌边，银针逼近方闲与夏叶，裴长在正向桌边袭来。 方闲尝过三道菜喝茶后，提议下馆子，夏叶立即答应。",
+      "assetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "pei-changzai-red-dress",
+        "pei-silver-needle-default",
+        "fang-fractured-sword-fragment",
+        "fang-fractured-sword-default",
+        "chopsticks-default",
+        "courtyard-dinner-bowl-default",
+        "courtyard-pork-hock-default",
+        "courtyard-shredded-chicken-default",
+        "courtyard-beef-default",
+        "courtyard-duck-intestine-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "15-01"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part2",
+      "title": "储物袋与银针",
+      "duration": 16,
+      "summary": "方闲在桌边，裴长在倒在院中，夏叶首镜位于画外。 方闲收好针、储物袋及尸身，牵夏叶走向院门。",
+      "assetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "pei-changzai-red-dress",
+        "pei-storage-bag-default",
+        "pei-stored-medicine-default",
+        "pei-stored-manuals-default",
+        "pei-silver-needle-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "15-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "夜路笑声",
+      "duration": 19,
+      "summary": "青槐从渭城外土坡踉跄冲向草地，身后无人追赶。 青槐仍往前挪，听见女声让她停下休息。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "跌入草地",
+      "duration": 19,
+      "summary": "青槐仍在夜路边，刚听见女声劝她停下。 青槐仰面躺草地，女声说出名字后停顿。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "魔帝自称",
+      "duration": 29,
+      "summary": "青槐闭眼仰卧草地，手背搭额。 青槐放下手睁眼，撑起半边身体看夜色。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "重塑肉身",
+      "duration": 22,
+      "summary": "青槐撑起半边身体望着夜色。 青槐仍半撑坐姿，听完女声的重生解释。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "不怕我甩掉你",
+      "duration": 16,
+      "summary": "青槐半撑在草地，女声在耳边。 青槐坐直，揉碎手中草，问女声不怕被甩掉吗。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "赌性",
+      "duration": 24,
+      "summary": "青槐坐直，手中揉碎一根草。 青槐坐着听完女子对赌性和往事的讲述。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "新的魔帝",
+      "duration": 29,
+      "summary": "青槐坐在草地，手中仍有揉碎的草。 青槐询问为何拖到现在，等待女声回答。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "仙缘与合作",
+      "duration": 10,
+      "summary": "青槐坐在草地，捏着手中碎草。 青槐回望渭城，转身向南走，脚步渐稳。",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "验尸与赏钱",
+      "duration": 27,
+      "summary": "次日府衙正堂，赵坐案后看验尸记录，方闲嗑瓜子，夏叶剥橘子。 方闲问赏钱并提出再来一盘瓜子。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "pei-postmortem-record-default",
+        "yamen-sunflower-seeds-default",
+        "yamen-orange-default",
+        "weicheng-yamen-dish-015-default",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "赵捕头追问",
+      "duration": 23,
+      "summary": "赵在案后准备向门边招手，桌旁人员暂不入画。 赵问完裴身边有无旁人或奇怪举动。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "传言与名字",
+      "duration": 22,
+      "summary": "赵握笔在案后，方闲在桌旁。 赵笔锋停住抬头，方闲点头后他伏案记录。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "fang-white",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "朝廷清剿",
+      "duration": 28,
+      "summary": "赵伏案记录，方闲仍在桌边。 赵扶正卷宗，神色恢复如常。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "fang-white",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "今晚就走",
+      "duration": 27,
+      "summary": "赵恢复神色坐在案后；案前的夏叶位于首镜画外。 方闲牵夏叶出堂，赵在记录旁添笔。",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yamen-sunflower-seeds-default",
+        "yamen-orange-default",
+        "weicheng-yamen-dish-015-default",
+        "tingxuelou-token-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "一剑与饭桌",
+      "opening": "夏至夜小院桌边，银针逼近方闲与夏叶，裴长在正向桌边袭来。",
+      "ending": "方闲尝过三道菜喝茶后，提议下馆子，夏叶立即答应。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "桌旁侧向中景，先见针逼近，再见同一剑的碎片汇合及一剑斩出，跟裴落院；完整剑与碎片只作连续形态。",
+          "action": "银针带寒光直逼桌边；方闲侧脸，袖中剑片汇起成剑，迎裴斩出一剑。裴抬针的手僵在半空，红裙掠桌角，身体落到院里。",
+          "dialogue": "无台词\n音效：银针破风、剑鸣及落地",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "pei-changzai-red-dress",
+            "pei-silver-needle-default",
+            "fang-fractured-sword-fragment",
+            "fang-fractured-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "银针破风、剑鸣及落地"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在撑着地面，望向方闲_白袍造型",
+              "offset": 128,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "银针滚落，眼睛慢慢合上",
+              "offset": 168,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "剑片",
+              "quote": "袖中剑片汇起，迎着裴长在斩出一剑",
+              "offset": 79,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "裂纹剑",
+              "quote": "袖中剑片汇起，迎着裴长在斩出一剑",
+              "offset": 79,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "院地低位近中景，跟松手、针滚落和合眼。",
+          "action": "裴撑地望方闲，嘴唇翕动未发出完整话声；手指松开，银针滚落，眼睛慢慢合上。",
+          "dialogue": "无台词\n音效：衣料、针落地",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "pei-changzai-red-dress",
+            "pei-silver-needle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料、针落地"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在撑着地面，望向方闲_白袍造型",
+              "offset": 128,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "银针滚落，眼睛慢慢合上",
+              "offset": 168,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "桌侧双人中景，先见收剑落座再见碗中肘子与悬筷。",
+          "action": "方闲收剑坐回原位重拿筷；夏叶低头看碗里剩余肘子，筷尖悬着。",
+          "dialogue": "无台词\n音效：椅脚、筷碗轻响",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "fang-fractured-sword-default",
+            "chopsticks-default",
+            "courtyard-dinner-bowl-default",
+            "courtyard-pork-hock-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "椅脚、筷碗轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "裂纹剑",
+              "quote": "袖中剑片汇起，迎着裴长在斩出一剑",
+              "offset": 79,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "方闲_白袍造型收剑坐回原位，重新拿起筷子",
+              "offset": 186,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-pork-hock-default",
+              "usage": "visual",
+              "label": "肘子",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.1,
+          "camera": "双人中近景，夏叶手中碗与筷可见。",
+          "action": "方闲看夏叶问是否倒胃口。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么？有点倒胃口？」\n音效：小院夜声",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "courtyard-dinner-bowl-default",
+            "courtyard-pork-hock-default",
+            "chopsticks-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "小院夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-pork-hock-default",
+              "usage": "visual",
+              "label": "肘子",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "方闲_白袍造型收剑坐回原位，重新拿起筷子",
+              "offset": 186,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：怎么？有点倒胃口？",
+              "offset": 230,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "夏叶中近景，筷与碗中肘子同框。",
+          "action": "夏叶低头回答不是。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「不是。」\n音效：小院夜声",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "courtyard-dinner-bowl-default",
+            "courtyard-pork-hock-default",
+            "chopsticks-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "小院夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-pork-hock-default",
+              "usage": "visual",
+              "label": "肘子",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "方闲_白袍造型收剑坐回原位，重新拿起筷子",
+              "offset": 186,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：不是。",
+              "offset": 251,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 5,
+          "camera": "桌侧中景，依次跟三道菜入筷、咀嚼皱眉、放肉和端杯饮茶。",
+          "action": "夏叶夹肉至嘴边停住；方闲先尝鸡丝，嚼许久皱眉，再尝牛肉与鸭肠，筷子落桌。夏叶悄悄放下肘子；方闲端茶喝一口，勉强扬嘴角。",
+          "dialogue": "无台词\n音效：筷碟轻碰、咀嚼、茶杯",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "courtyard-pork-hock-default",
+            "courtyard-shredded-chicken-default",
+            "courtyard-beef-default",
+            "courtyard-duck-intestine-default",
+            "chopsticks-default",
+            "courtyard-dinner-bowl-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "筷碟轻碰、咀嚼、茶杯"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-pork-hock-default",
+              "usage": "visual",
+              "label": "肘子",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-shredded-chicken-default",
+              "usage": "visual",
+              "label": "鸡丝",
+              "quote": "方闲_白袍造型先尝了一口鸡丝",
+              "offset": 281,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-beef-default",
+              "usage": "visual",
+              "label": "牛肉",
+              "quote": "他又尝牛肉、鸭肠",
+              "offset": 308,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-duck-intestine-default",
+              "usage": "visual",
+              "label": "鸭肠",
+              "quote": "他又尝牛肉、鸭肠",
+              "offset": 308,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "方闲_白袍造型收剑坐回原位，重新拿起筷子",
+              "offset": 186,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型端起茶杯，喝了一口",
+              "offset": 345,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 4.4,
+          "camera": "方闲与夏叶双人中近景，茶杯在桌边。",
+          "action": "方闲放松嘴角，提议下馆子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「今天又赚了不少钱，要不咱去下馆子？」\n音效：夜声",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tea-cup-default",
+            "courtyard-dinner-bowl-default",
+            "chopsticks-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型端起茶杯，喝了一口",
+              "offset": 345,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "chopsticks-default",
+              "usage": "visual",
+              "label": "筷子",
+              "quote": "方闲_白袍造型收剑坐回原位，重新拿起筷子",
+              "offset": 186,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：今天又赚了不少钱，要不咱去下馆子？",
+              "offset": 373,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 1.5,
+          "camera": "夏叶近中景，方闲在侧。",
+          "action": "夏叶立即抬头答应。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜立即抬头｜中等音量｜对白（1/1）｜四川话】：「好！」\n音效：夜声",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "courtyard-dinner-bowl-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "courtyard-dinner-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（立即抬头）：好！",
+              "offset": 402,
+              "sceneId": "15-01"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "id": "part1",
+      "assetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "pei-changzai-red-dress",
+        "pei-silver-needle-default",
+        "fang-fractured-sword-fragment",
+        "fang-fractured-sword-default",
+        "chopsticks-default",
+        "courtyard-dinner-bowl-default",
+        "courtyard-pork-hock-default",
+        "courtyard-shredded-chicken-default",
+        "courtyard-beef-default",
+        "courtyard-duck-intestine-default",
+        "tea-cup-default"
+      ],
+      "openingAssetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "pei-changzai-red-dress",
+        "pei-silver-needle-default"
+      ],
+      "sourceSceneIds": [
+        "15-01"
+      ],
+      "summary": "夏至夜小院桌边，银针逼近方闲与夏叶，裴长在正向桌边袭来。 方闲尝过三道菜喝茶后，提议下馆子，夏叶立即答应。",
+      "combat": true,
+      "scene": "15-01 方闲小院 夏至夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 4
+      },
+      "prompt": "←承上：夏至夜小院桌边，@裴长在银针逼近@方闲_白袍造型与@夏叶_扎发造型，@裴长在正向桌边袭来。\n场景：15-01 @渭城郊外方闲小院 夏至夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：20秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：桌旁侧向中景，先见针逼近，再见同一剑的碎片汇合及一剑斩出，跟裴落院；完整剑与碎片只作连续形态。\n画面与动作：@裴长在银针带寒光直逼桌边；@方闲_白袍造型侧脸，袖中剑片汇起成剑，迎裴斩出一剑。裴抬针的手僵在半空，红裙掠桌角，身体落到院里。\n对白／音效：无台词\n音效：银针破风、剑鸣及落地\n\n镜头 02（2.5–4.5秒）\n景别／机位／运动：院地低位近中景，跟松手、针滚落和合眼。\n画面与动作：裴撑地望@方闲_白袍造型，嘴唇翕动未发出完整话声；手指松开，@裴长在银针滚落，眼睛慢慢合上。\n对白／音效：无台词\n音效：衣料、针落地\n\n镜头 03（4.5–6秒）\n景别／机位／运动：桌侧双人中景，先见收剑落座再见碗中肘子与悬筷。\n画面与动作：@方闲_白袍造型收剑坐回原位重拿筷；@夏叶_扎发造型低头看碗里剩余@方闲小院肘子，筷尖悬着。\n对白／音效：无台词\n音效：椅脚、筷碗轻响\n\n镜头 04（6–8.1秒）\n景别／机位／运动：双人中近景，夏叶手中碗与筷可见。\n画面与动作：@方闲_白袍造型看@夏叶_扎发造型问是否倒胃口。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么？有点倒胃口？」\n音效：小院夜声\n\n镜头 05（8.1–9.1秒）\n景别／机位／运动：夏叶中近景，筷与碗中肘子同框。\n画面与动作：@夏叶_扎发造型低头回答不是。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「不是。」\n音效：小院夜声\n\n镜头 06（9.1–14.1秒）\n景别／机位／运动：桌侧中景，依次跟三道菜入筷、咀嚼皱眉、放肉和端杯饮茶。\n画面与动作：@夏叶_扎发造型夹肉至嘴边停住；@方闲_白袍造型先尝@方闲小院鸡丝，嚼许久皱眉，再尝@方闲小院牛肉与@方闲小院鸭肠，@筷子落桌。@夏叶_扎发造型悄悄放下@方闲小院肘子；@方闲_白袍造型端茶喝一口，勉强扬嘴角。\n对白／音效：无台词\n音效：筷碟轻碰、咀嚼、茶杯\n\n镜头 07（14.1–18.5秒）\n景别／机位／运动：方闲与夏叶双人中近景，茶杯在桌边。\n画面与动作：@方闲_白袍造型放松嘴角，提议下馆子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「今天又赚了不少钱，要不咱去下馆子？」\n音效：夜声\n\n镜头 08（18.5–20秒）\n景别／机位／运动：夏叶近中景，方闲在侧。\n画面与动作：@夏叶_扎发造型立即抬头答应。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜立即抬头｜中等音量｜对白（1/1）｜四川话】：「好！」\n音效：夜声\n\n→衔接：@方闲_白袍造型尝过三道菜喝茶后，提议下馆子，@夏叶_扎发造型立即答应。"
+    },
+    {
+      "title": "储物袋与银针",
+      "opening": "方闲在桌边，裴长在倒在院中，夏叶首镜位于画外。",
+      "ending": "方闲收好针、储物袋及尸身，牵夏叶走向院门。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.5,
+          "camera": "桌到院地中景，跟方闲起身走到裴身旁，再见取袋、落物、翻看和收回。",
+          "action": "方闲起身走到裴身旁取下储物袋；丹药、功法落地，他翻看几眼又收回袋。",
+          "dialogue": "无台词\n音效：袋口、物品落地",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "pei-changzai-red-dress",
+            "pei-storage-bag-default",
+            "pei-stored-medicine-default",
+            "pei-stored-manuals-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "袋口、物品落地"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在撑着地面，望向方闲_白袍造型",
+              "offset": 128,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "方闲_白袍造型起身走到裴长在身旁，取下储物袋",
+              "offset": 419,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-stored-medicine-default",
+              "usage": "visual",
+              "label": "丹药",
+              "quote": "丹药、功法落在地面",
+              "offset": 442,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-stored-manuals-default",
+              "usage": "visual",
+              "label": "功法",
+              "quote": "丹药、功法落在地面",
+              "offset": 442,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.3,
+          "camera": "方闲近中景，袋及裴在画面下缘。",
+          "action": "方闲看着袋子问这就没了。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这就没了？」\n音效：夜声",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "pei-changzai-red-dress",
+            "pei-storage-bag-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在撑着地面，望向方闲_白袍造型",
+              "offset": 128,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "方闲_白袍造型起身走到裴长在身旁，取下储物袋",
+              "offset": 419,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这就没了？",
+              "offset": 468,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "手部与脸的中近景，先见银针自地面拾起。",
+          "action": "方闲目光落在银针，拾起以指腹沿针身掠过，眼睛一亮。",
+          "dialogue": "无台词\n音效：针轻响",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "pei-silver-needle-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "针轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "银针滚落，眼睛慢慢合上",
+              "offset": 168,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在撑着地面，望向方闲_白袍造型",
+              "offset": 128,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.4,
+          "camera": "方闲与银针中近景。",
+          "action": "方闲看手中银针评价。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这个好像还可以啊？」\n音效：夜声",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "pei-silver-needle-default",
+            "pei-changzai-red-dress"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "银针滚落，眼睛慢慢合上",
+              "offset": 168,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在撑着地面，望向方闲_白袍造型",
+              "offset": 128,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：这个好像还可以啊？",
+              "offset": 521,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "双人中景，针在前景，夏叶站桌边。",
+          "action": "方闲把针比到掌中，回看身后的夏叶，再低头估量并轻摇头。",
+          "dialogue": "无台词\n音效：夜声",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "pei-silver-needle-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "银针滚落，眼睛慢慢合上",
+              "offset": 168,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.9,
+          "camera": "方闲中近景，银针与夏叶同框。",
+          "action": "方闲看银针感叹太少，不够铸剑。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「太少了……想铸剑都不够。」\n音效：夜声",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "pei-silver-needle-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "银针滚落，眼睛慢慢合上",
+              "offset": 168,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：太少了……想铸剑都不够。",
+              "offset": 579,
+              "sceneId": "15-01"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3.4,
+          "camera": "先院地中景交代收好状态，再跟方闲回身递手、两人出门；不设定收尸机制。",
+          "action": "夏叶站在饭桌旁等，方闲收好银针、储物袋及尸身；回身伸手，夏叶把手递给他，两人向院门走。",
+          "dialogue": "无台词\n音效：收物、脚步",
+          "sceneId": "15-01",
+          "visualAssetIds": [
+            "fang-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "pei-changzai-red-dress",
+            "pei-silver-needle-default",
+            "pei-storage-bag-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "收物、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-courtyard-night",
+              "usage": "visual",
+              "label": "方闲小院",
+              "quote": "场景：渭城郊外·方闲小院，夏至夜，外",
+              "offset": 14,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过脸，袖中剑片汇起",
+              "offset": 68,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶低头看着碗里剩下的肘子",
+              "offset": 207,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-changzai-red-dress",
+              "usage": "visual",
+              "label": "裴长在",
+              "quote": "裴长在撑着地面，望向方闲_白袍造型",
+              "offset": 128,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-silver-needle-default",
+              "usage": "visual",
+              "label": "银针",
+              "quote": "银针滚落，眼睛慢慢合上",
+              "offset": 168,
+              "sceneId": "15-01"
+            },
+            {
+              "assetId": "pei-storage-bag-default",
+              "usage": "visual",
+              "label": "储物袋",
+              "quote": "方闲_白袍造型起身走到裴长在身旁，取下储物袋",
+              "offset": 419,
+              "sceneId": "15-01"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part2",
+      "assetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "pei-changzai-red-dress",
+        "pei-storage-bag-default",
+        "pei-stored-medicine-default",
+        "pei-stored-manuals-default",
+        "pei-silver-needle-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "fang-courtyard-night",
+        "fang-white",
+        "pei-changzai-red-dress"
+      ],
+      "sourceSceneIds": [
+        "15-01"
+      ],
+      "summary": "方闲在桌边，裴长在倒在院中，夏叶首镜位于画外。 方闲收好针、储物袋及尸身，牵夏叶走向院门。",
+      "combat": false,
+      "scene": "15-01 方闲小院 夏至夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 7
+      },
+      "prompt": "←承上：@方闲_白袍造型在桌边，@裴长在倒在院中，@夏叶_扎发造型首镜位于画外。\n场景：15-01 @渭城郊外方闲小院 夏至夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：16秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–3.5秒）\n景别／机位／运动：桌到院地中景，跟方闲起身走到裴身旁，再见取袋、落物、翻看和收回。\n画面与动作：@方闲_白袍造型起身走到裴身旁取下@裴长在储物袋；@储物袋中的丹药、@储物袋中的功法落地，他翻看几眼又收回袋。\n对白／音效：无台词\n音效：袋口、物品落地\n\n镜头 02（3.5–4.8秒）\n景别／机位／运动：方闲近中景，袋及裴在画面下缘。\n画面与动作：@方闲_白袍造型看着袋子问这就没了。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这就没了？」\n音效：夜声\n\n镜头 03（4.8–6.3秒）\n景别／机位／运动：手部与脸的中近景，先见银针自地面拾起。\n画面与动作：@方闲_白袍造型目光落在@裴长在银针，拾起以指腹沿针身掠过，眼睛一亮。\n对白／音效：无台词\n音效：针轻响\n\n镜头 04（6.3–8.7秒）\n景别／机位／运动：方闲与银针中近景。\n画面与动作：@方闲_白袍造型看手中@裴长在银针评价。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这个好像还可以啊？」\n音效：夜声\n\n镜头 05（8.7–9.7秒）\n景别／机位／运动：双人中景，针在前景，夏叶站桌边。\n画面与动作：@方闲_白袍造型把针比到掌中，回看身后的@夏叶_扎发造型，再低头估量并轻摇头。\n对白／音效：无台词\n音效：夜声\n\n镜头 06（9.7–12.6秒）\n景别／机位／运动：方闲中近景，银针与夏叶同框。\n画面与动作：@方闲_白袍造型看@裴长在银针感叹太少，不够铸剑。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「太少了……想铸剑都不够。」\n音效：夜声\n\n镜头 07（12.6–16秒）\n景别／机位／运动：先院地中景交代收好状态，再跟方闲回身递手、两人出门；不设定收尸机制。\n画面与动作：@夏叶_扎发造型站在饭桌旁等，@方闲_白袍造型收好@裴长在银针、@裴长在储物袋及尸身；回身伸手，@夏叶_扎发造型把手递给他，两人向院门走。\n对白／音效：无台词\n音效：收物、脚步\n\n→衔接：@方闲_白袍造型收好针、@裴长在储物袋及尸身，牵@夏叶_扎发造型走向院门。"
+    },
+    {
+      "title": "夜路笑声",
+      "opening": "青槐从渭城外土坡踉跄冲向草地，身后无人追赶。",
+      "ending": "青槐仍往前挪，听见女声让她停下休息。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "坡下中景，跟青槐冲下、扶膝与抬头，空夜路留背景。",
+          "action": "青槐踉跄冲下土坡，扶膝急喘；身后没有追赶声，她刚抬头，耳边响起女子笑声。",
+          "dialogue": "无台词\n音效：青槐急喘、女子笑声",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice",
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "青槐急喘、女子笑声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝",
+              "quote": "耳边响起女子的笑声",
+              "offset": 744,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐急促呼吸",
+              "quote": "扶住膝盖，呼吸急促",
+              "offset": 720,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.6,
+          "camera": "青槐近中景，后方夜路空无一人。",
+          "action": "女子声音在青槐耳边说话，青槐听；不出现声音实体。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「是啊，安全了。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：是啊，安全了。",
+              "offset": 758,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "侧向中景跟她回身，带出空夜路。",
+          "action": "青槐猛地转身握紧手，望向无人的夜路。",
+          "dialogue": "无台词\n音效：衣料、脚步",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.3,
+          "camera": "青槐侧面近中景，夜路留空。",
+          "action": "青槐警惕望着空夜路，听见女子的画外声。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「不是幻觉。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：不是幻觉。",
+              "offset": 811,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.6,
+          "camera": "青槐近景，目光朝画外夜路。",
+          "action": "青槐朝空无一人的夜路发问或回应。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你到底在哪？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：你到底在哪？",
+              "offset": 834,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.4,
+          "camera": "青槐侧面近中景，夜路留空。",
+          "action": "青槐警惕望着空夜路，听见女子的画外声。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「当然是在你身上呀。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：当然是在你身上呀。",
+              "offset": 847,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1.3,
+          "camera": "青槐近景，目光朝画外夜路。",
+          "action": "青槐朝空无一人的夜路发问或回应。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「装神弄鬼！」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：装神弄鬼！",
+              "offset": 874,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 7.8,
+          "camera": "青槐侧面近中景，夜路留空。",
+          "action": "青槐警惕望着空夜路，听见女子的画外声。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「放心好了，我不会杀你的。别跑啦，没有人追你。休息一会吧，我们聊聊。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：放心好了，我不会杀你的。别跑啦，没有人追你。休息一会吧，我们聊聊。",
+              "offset": 886,
+              "sceneId": "15-02"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "id": "part3",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "summary": "青槐从渭城外土坡踉跄冲向草地，身后无人追赶。 青槐仍往前挪，听见女声让她停下休息。",
+      "combat": false,
+      "scene": "15-02 渭城外乡野草地 同夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：@青槐从渭城外土坡踉跄冲向草地，身后无人追赶。\n场景：15-02 @渭城外乡野草地 同夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：19秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–2秒）\n景别／机位／运动：坡下中景，跟青槐冲下、扶膝与抬头，空夜路留背景。\n画面与动作：@青槐踉跄冲下土坡，扶膝急喘；身后没有追赶声，她刚抬头，耳边响起女子笑声。\n对白／音效：无台词\n音效：@青槐急喘、女子笑声\n\n镜头 02（2–3.6秒）\n景别／机位／运动：青槐近中景，后方夜路空无一人。\n画面与动作：女子声音在@青槐耳边说话，@青槐听；不出现声音实体。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「是啊，安全了。」\n音效：夜风\n\n镜头 03（3.6–4.6秒）\n景别／机位／运动：侧向中景跟她回身，带出空夜路。\n画面与动作：@青槐猛地转身握紧手，望向无人的夜路。\n对白／音效：无台词\n音效：衣料、脚步\n\n镜头 04（4.6–5.9秒）\n景别／机位／运动：青槐侧面近中景，夜路留空。\n画面与动作：@青槐警惕望着空夜路，听见女子的画外声。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「不是幻觉。」\n音效：夜风\n\n镜头 05（5.9–7.5秒）\n景别／机位／运动：青槐近景，目光朝画外夜路。\n画面与动作：@青槐朝空无一人的夜路发问或回应。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你到底在哪？」\n音效：夜风\n\n镜头 06（7.5–9.9秒）\n景别／机位／运动：青槐侧面近中景，夜路留空。\n画面与动作：@青槐警惕望着空夜路，听见女子的画外声。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「当然是在你身上呀。」\n音效：夜风\n\n镜头 07（9.9–11.2秒）\n景别／机位／运动：青槐近景，目光朝画外夜路。\n画面与动作：@青槐朝空无一人的夜路发问或回应。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「装神弄鬼！」\n音效：夜风\n\n镜头 08（11.2–19秒）\n景别／机位／运动：青槐侧面近中景，夜路留空。\n画面与动作：@青槐警惕望着空夜路，听见女子的画外声。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「放心好了，我不会杀你的。别跑啦，没有人追你。休息一会吧，我们聊聊。」\n音效：夜风\n\n→衔接：@青槐仍往前挪，听见女声让她停下休息。"
+    },
+    {
+      "title": "跌入草地",
+      "opening": "青槐仍在夜路边，刚听见女声劝她停下。",
+      "ending": "青槐仰面躺草地，女声说出名字后停顿。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "坡下侧面中景，跟绊倒、撑地及仰卧全过程。",
+          "action": "青槐继续前挪，脚尖绊到石块摔进草里；她撑两下，胳膊软下来，仰面躺住胸口起伏。",
+          "dialogue": "无台词\n音效：脚步、跌草、急喘",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、跌草、急喘"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.6,
+          "camera": "草地侧面中近景，青槐仰卧。",
+          "action": "青槐仰卧草地听着近耳女声，不出现发声实体。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你父亲死了。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：你父亲死了。",
+              "offset": 985,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.0,
+          "camera": "青槐上方斜侧近中景，草与肩部可见。",
+          "action": "青槐仰躺在草地回应。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你说是，就是吧，死了最好。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：你说是，就是吧，死了最好。",
+              "offset": 1009,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4.9,
+          "camera": "草地侧面中近景，青槐仰卧。",
+          "action": "青槐仰卧草地听着近耳女声，不出现发声实体。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「还真是父慈女孝。你就不想知道我是谁么？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：还真是父慈女孝。你就不想知道我是谁么？",
+              "offset": 1029,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.6,
+          "camera": "青槐上方斜侧近中景，草与肩部可见。",
+          "action": "青槐仰躺在草地回应。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「不想，没兴趣。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：不想，没兴趣。",
+              "offset": 1066,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3.8,
+          "camera": "草地侧面中近景，青槐仰卧。",
+          "action": "青槐仰卧草地听着近耳女声，不出现发声实体。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你听好了，我的名字是——太！阴！魔！帝！」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：你听好了，我的名字是——太！阴！魔！帝！",
+              "offset": 1080,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1.6,
+          "camera": "青槐仰卧近景，手背与脸同框。",
+          "action": "青槐闭眼，手背搭额；女声说完名字停顿片刻。",
+          "dialogue": "无台词\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "id": "part4",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "summary": "青槐仍在夜路边，刚听见女声劝她停下。 青槐仰面躺草地，女声说出名字后停顿。",
+      "combat": false,
+      "scene": "15-02 渭城外乡野草地 同夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 18
+      },
+      "prompt": "←承上：@青槐仍在夜路边，刚听见女声劝她停下。\n场景：15-02 @渭城外乡野草地 同夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：19秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：坡下侧面中景，跟绊倒、撑地及仰卧全过程。\n画面与动作：@青槐继续前挪，脚尖绊到石块摔进草里；她撑两下，胳膊软下来，仰面躺住胸口起伏。\n对白／音效：无台词\n音效：脚步、跌草、急喘\n\n镜头 02（2.5–4.1秒）\n景别／机位／运动：草地侧面中近景，青槐仰卧。\n画面与动作：@青槐仰卧草地听着近耳女声，不出现发声实体。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你父亲死了。」\n音效：夜风\n\n镜头 03（4.1–7.1秒）\n景别／机位／运动：青槐上方斜侧近中景，草与肩部可见。\n画面与动作：@青槐仰躺在草地回应。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「你说是，就是吧，死了最好。」\n音效：夜风\n\n镜头 04（7.1–12秒）\n景别／机位／运动：草地侧面中近景，青槐仰卧。\n画面与动作：@青槐仰卧草地听着近耳女声，不出现发声实体。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「还真是父慈女孝。你就不想知道我是谁么？」\n音效：夜风\n\n镜头 05（12–13.6秒）\n景别／机位／运动：青槐上方斜侧近中景，草与肩部可见。\n画面与动作：@青槐仰躺在草地回应。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「不想，没兴趣。」\n音效：夜风\n\n镜头 06（13.6–17.4秒）\n景别／机位／运动：草地侧面中近景，青槐仰卧。\n画面与动作：@青槐仰卧草地听着近耳女声，不出现发声实体。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你听好了，我的名字是——太！阴！魔！帝！」\n音效：夜风\n\n镜头 07（17.4–19秒）\n景别／机位／运动：青槐仰卧近景，手背与脸同框。\n画面与动作：@青槐闭眼，手背搭额；女声说完名字停顿片刻。\n对白／音效：无台词\n音效：夜风\n\n→衔接：@青槐仰面躺草地，女声说出名字后停顿。"
+    },
+    {
+      "title": "魔帝自称",
+      "opening": "青槐闭眼仰卧草地，手背搭额。",
+      "ending": "青槐放下手睁眼，撑起半边身体看夜色。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 7.7,
+          "camera": "青槐斜侧近景，手背与脸同框。",
+          "action": "女声在耳边说话，青槐仰卧听，不出现实体；第19句音量突然拔高。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜情绪拔高，仍保证原词可听｜对白（1/1）｜普通话】：「你就没什么反应？！现在是魔帝主动找上你诶！要送你天大的造化诶！」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：你就没什么反应？！现在是魔帝主动找上你诶！要送你天大的造化诶！",
+              "offset": 1151,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "草地低位中近景，青槐的仰卧姿势清楚。",
+          "action": "青槐闭眼仰卧答话，手仍搭额。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：哦。",
+              "offset": 1200,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.4,
+          "camera": "青槐斜侧近景，手背与脸同框。",
+          "action": "女声在耳边说话，青槐仰卧听，不出现实体；第19句音量突然拔高。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你到底懂不懂太阴魔帝的含金量啊？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：你到底懂不懂太阴魔帝的含金量啊？",
+              "offset": 1209,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.8,
+          "camera": "草地低位中近景，青槐的仰卧姿势清楚。",
+          "action": "青槐闭眼仰卧答话，手仍搭额。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「裴长在有你的传承，不还是死了？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：裴长在有你的传承，不还是死了？",
+              "offset": 1243,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 9.9,
+          "camera": "青槐斜侧近景，手背与脸同框。",
+          "action": "女声在耳边说话，青槐仰卧听，不出现实体；第19句音量突然拔高。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「那不一样，裴长在老了，而你还年轻。年轻人总有机会，我在你这个年纪时，才刚入神窍境。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：那不一样，裴长在老了，而你还年轻。年轻人总有机会，我在你这个年纪时，才刚入神窍境。",
+              "offset": 1265,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.2,
+          "camera": "侧面中景，跟手放下、睁眼及撑起身体。",
+          "action": "青槐放下额上手，重新睁眼，撑起半边身望眼前夜色。",
+          "dialogue": "无台词\n音效：草叶、衣料",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "草叶、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "id": "part5",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "summary": "青槐闭眼仰卧草地，手背搭额。 青槐放下手睁眼，撑起半边身体看夜色。",
+      "combat": false,
+      "scene": "15-02 渭城外乡野草地 同夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 23
+      },
+      "prompt": "←承上：@青槐闭眼仰卧草地，手背搭额。\n场景：15-02 @渭城外乡野草地 同夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：29秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–7.7秒）\n景别／机位／运动：青槐斜侧近景，手背与脸同框。\n画面与动作：女声在耳边说话，@青槐仰卧听，不出现实体；第19句音量突然拔高。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜情绪拔高，仍保证原词可听｜对白（1/1）｜普通话】：「你就没什么反应？！现在是魔帝主动找上你诶！要送你天大的造化诶！」\n音效：夜风\n\n镜头 02（7.7–8.7秒）\n景别／机位／运动：草地低位中近景，青槐的仰卧姿势清楚。\n画面与动作：@青槐闭眼仰卧答话，手仍搭额。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「哦。」\n音效：夜风\n\n镜头 03（8.7–13.1秒）\n景别／机位／运动：青槐斜侧近景，手背与脸同框。\n画面与动作：女声在耳边说话，@青槐仰卧听，不出现实体；第19句音量突然拔高。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你到底懂不懂太阴魔帝的含金量啊？」\n音效：夜风\n\n镜头 04（13.1–16.9秒）\n景别／机位／运动：草地低位中近景，青槐的仰卧姿势清楚。\n画面与动作：@青槐闭眼仰卧答话，手仍搭额。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「裴长在有你的传承，不还是死了？」\n音效：夜风\n\n镜头 05（16.9–26.8秒）\n景别／机位／运动：青槐斜侧近景，手背与脸同框。\n画面与动作：女声在耳边说话，@青槐仰卧听，不出现实体；第19句音量突然拔高。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「那不一样，裴长在老了，而你还年轻。年轻人总有机会，我在你这个年纪时，才刚入神窍境。」\n音效：夜风\n\n镜头 06（26.8–29秒）\n景别／机位／运动：侧面中景，跟手放下、睁眼及撑起身体。\n画面与动作：@青槐放下额上手，重新睁眼，撑起半边身望眼前夜色。\n对白／音效：无台词\n音效：草叶、衣料\n\n→衔接：@青槐放下手睁眼，撑起半边身体看夜色。"
+    },
+    {
+      "title": "重塑肉身",
+      "opening": "青槐撑起半边身体望着夜色。",
+      "ending": "青槐仍半撑坐姿，听完女声的重生解释。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.9,
+          "camera": "青槐近中景，夜色在视线方向。",
+          "action": "青槐半撑身体对声音提问或回应。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「我需要做什么？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：我需要做什么？",
+              "offset": 1363,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.7,
+          "camera": "草地侧面中近景，支撑手与脸同框。",
+          "action": "青槐半撑身体看夜色，听耳边女子VO，不出现其他人物。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我要你帮我重塑肉身。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：我要你帮我重塑肉身。",
+              "offset": 1377,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.6,
+          "camera": "青槐近中景，夜色在视线方向。",
+          "action": "青槐半撑身体对声音提问或回应。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「重塑肉身？闻所未闻，这太难了，我做不到。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：重塑肉身？闻所未闻，这太难了，我做不到。",
+              "offset": 1405,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 12.8,
+          "camera": "草地侧面中近景，支撑手与脸同框。",
+          "action": "青槐半撑身体看夜色，听耳边女子VO，不出现其他人物。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「有我在，你就能。假如你父亲没死，等他按照太阴宝典的修行方法突破至天人境，我就会在他身上重生，省心省力。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：有我在，你就能。假如你父亲没死，等他按照太阴宝典的修行方法突破至天人境，我就会在他身上重生，省心省力。",
+              "offset": 1432,
+              "sceneId": "15-02"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "id": "part6",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "summary": "青槐撑起半边身体望着夜色。 青槐仍半撑坐姿，听完女声的重生解释。",
+      "combat": false,
+      "scene": "15-02 渭城外乡野草地 同夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 27
+      },
+      "prompt": "←承上：@青槐撑起半边身体望着夜色。\n场景：15-02 @渭城外乡野草地 同夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：22秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–1.9秒）\n景别／机位／运动：青槐近中景，夜色在视线方向。\n画面与动作：@青槐半撑身体对声音提问或回应。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「我需要做什么？」\n音效：夜风\n\n镜头 02（1.9–4.6秒）\n景别／机位／运动：草地侧面中近景，支撑手与脸同框。\n画面与动作：@青槐半撑身体看夜色，听耳边女子VO，不出现其他人物。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我要你帮我重塑肉身。」\n音效：夜风\n\n镜头 03（4.6–9.2秒）\n景别／机位／运动：青槐近中景，夜色在视线方向。\n画面与动作：@青槐半撑身体对声音提问或回应。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「重塑肉身？闻所未闻，这太难了，我做不到。」\n音效：夜风\n\n镜头 04（9.2–22秒）\n景别／机位／运动：草地侧面中近景，支撑手与脸同框。\n画面与动作：@青槐半撑身体看夜色，听耳边女子VO，不出现其他人物。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「有我在，你就能。假如你父亲没死，等他按照太阴宝典的修行方法突破至天人境，我就会在他身上重生，省心省力。」\n音效：夜风\n\n→衔接：@青槐仍半撑坐姿，听完女声的重生解释。"
+    },
+    {
+      "title": "不怕我甩掉你",
+      "opening": "青槐半撑在草地，女声在耳边。",
+      "ending": "青槐坐直，揉碎手中草，问女声不怕被甩掉吗。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.0,
+          "camera": "青槐侧面中近景，背景空无他人。",
+          "action": "青槐半撑身体问女声。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「裴长在不知道你还活着？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：裴长在不知道你还活着？",
+              "offset": 1501,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5.8,
+          "camera": "青槐侧面中近景，背景空无他人。",
+          "action": "青槐半撑听女声；不显示声源。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「当然不知道，我之前从来没说过话，我不太喜欢他。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：当然不知道，我之前从来没说过话，我不太喜欢他。",
+              "offset": 1519,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "草地中近景，先跟坐直再近拍手中草。",
+          "action": "青槐慢慢坐直，拔起身旁一根草，揉碎在掌中。",
+          "dialogue": "无台词\n音效：草叶摩擦",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "草叶摩擦"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.7,
+          "camera": "青槐中近景，手中碎草可见。",
+          "action": "青槐坐直，揉着草问女声。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「这种事你都敢告诉我，不怕我找机会甩掉你？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：这种事你都敢告诉我，不怕我找机会甩掉你？",
+              "offset": 1589,
+              "sceneId": "15-02"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part7",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "summary": "青槐半撑在草地，女声在耳边。 青槐坐直，揉碎手中草，问女声不怕被甩掉吗。",
+      "combat": false,
+      "scene": "15-02 渭城外乡野草地 同夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：@青槐半撑在草地，女声在耳边。\n场景：15-02 @渭城外乡野草地 同夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：16秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–3秒）\n景别／机位／运动：青槐侧面中近景，背景空无他人。\n画面与动作：@青槐半撑身体问女声。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「裴长在不知道你还活着？」\n音效：夜风\n\n镜头 02（3–8.8秒）\n景别／机位／运动：青槐侧面中近景，背景空无他人。\n画面与动作：@青槐半撑听女声；不显示声源。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「当然不知道，我之前从来没说过话，我不太喜欢他。」\n音效：夜风\n\n镜头 03（8.8–10.3秒）\n景别／机位／运动：草地中近景，先跟坐直再近拍手中草。\n画面与动作：@青槐慢慢坐直，拔起身旁一根草，揉碎在掌中。\n对白／音效：无台词\n音效：草叶摩擦\n\n镜头 04（10.3–16秒）\n景别／机位／运动：青槐中近景，手中碎草可见。\n画面与动作：@青槐坐直，揉着草问女声。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「这种事你都敢告诉我，不怕我找机会甩掉你？」\n音效：夜风\n\n→衔接：@青槐坐直，揉碎手中草，问女声不怕被甩掉吗。"
+    },
+    {
+      "title": "赌性",
+      "opening": "青槐坐直，手中揉碎一根草。",
+      "ending": "青槐坐着听完女子对赌性和往事的讲述。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8.5,
+          "camera": "草地侧面中近景，青槐和手中草清楚。",
+          "action": "女声继续在青槐耳边讲述，青槐坐着听；不显示女声实体。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你不会，我们可以赌赌看。大不了就是死嘛，你死，我死，或者两个人一起活着。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：你不会，我们可以赌赌看。大不了就是死嘛，你死，我死，或者两个人一起活着。",
+              "offset": 1616,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 15.5,
+          "camera": "青槐侧脸近景，夜色留在目光方向。",
+          "action": "女声继续在青槐耳边讲述，青槐坐着听；不显示女声实体。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你和裴长在的对话我都有听，你敢用命去赌一个逃跑的机会，巧了，我也是个赌性很重的人，这份赌性让我从无名之辈变成太阴魔帝。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：你和裴长在的对话我都有听，你敢用命去赌一个逃跑的机会，巧了，我也是个赌性很重的人，这份赌性让我从无名之辈变成太阴魔帝。",
+              "offset": 1670,
+              "sceneId": "15-02"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "id": "part8",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "summary": "青槐坐直，手中揉碎一根草。 青槐坐着听完女子对赌性和往事的讲述。",
+      "combat": false,
+      "scene": "15-02 渭城外乡野草地 同夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 32
+      },
+      "prompt": "←承上：@青槐坐直，手中揉碎一根草。\n场景：15-02 @渭城外乡野草地 同夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：24秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–8.5秒）\n景别／机位／运动：草地侧面中近景，青槐和手中草清楚。\n画面与动作：女声继续在@青槐耳边讲述，@青槐坐着听；不显示女声实体。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你不会，我们可以赌赌看。大不了就是死嘛，你死，我死，或者两个人一起活着。」\n音效：夜风\n\n镜头 02（8.5–24秒）\n景别／机位／运动：青槐侧脸近景，夜色留在目光方向。\n画面与动作：女声继续在@青槐耳边讲述，@青槐坐着听；不显示女声实体。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「你和裴长在的对话我都有听，你敢用命去赌一个逃跑的机会，巧了，我也是个赌性很重的人，这份赌性让我从无名之辈变成太阴魔帝。」\n音效：夜风\n\n→衔接：@青槐坐着听完女子对赌性和往事的讲述。"
+    },
+    {
+      "title": "新的魔帝",
+      "opening": "青槐坐在草地，手中仍有揉碎的草。",
+      "ending": "青槐询问为何拖到现在，等待女声回答。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 6.3,
+          "camera": "青槐近中景，手中草位于画面下缘。",
+          "action": "青槐坐着向女声提问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「那我有什么好处呢？遵守约定的前提是双方付出对等。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：那我有什么好处呢？遵守约定的前提是双方付出对等。",
+              "offset": 1747,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.0,
+          "camera": "青槐侧脸近景，空夜色在背景。",
+          "action": "青槐坐着听耳边女声，不显示声源。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我会让你成为新的魔帝。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：我会让你成为新的魔帝。",
+              "offset": 1778,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.1,
+          "camera": "青槐近中景，手中草位于画面下缘。",
+          "action": "青槐坐着向女声提问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「掩日魔帝那样的？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：掩日魔帝那样的？",
+              "offset": 1807,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 9.4,
+          "camera": "青槐侧脸近景，空夜色在背景。",
+          "action": "青槐坐着听耳边女声，不显示声源。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「掩日魔帝？什么臭鱼烂虾。在我那个年代，敢称魔帝的只有我一个，谁不服，杀了便是。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：掩日魔帝？什么臭鱼烂虾。在我那个年代，敢称魔帝的只有我一个，谁不服，杀了便是。",
+              "offset": 1822,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 8.2,
+          "camera": "青槐近中景，手中草位于画面下缘。",
+          "action": "青槐坐着向女声提问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「最后一个问题，千年里，你有很多次重生的机会吧？为何偏偏拖到现在？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：最后一个问题，千年里，你有很多次重生的机会吧？为何偏偏拖到现在？",
+              "offset": 1879,
+              "sceneId": "15-02"
+            }
+          ]
+        }
+      ],
+      "duration": 29,
+      "id": "part9",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "summary": "青槐坐在草地，手中仍有揉碎的草。 青槐询问为何拖到现在，等待女声回答。",
+      "combat": false,
+      "scene": "15-02 渭城外乡野草地 同夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 37
+      },
+      "prompt": "←承上：@青槐坐在草地，手中仍有揉碎的草。\n场景：15-02 @渭城外乡野草地 同夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：29秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–6.3秒）\n景别／机位／运动：青槐近中景，手中草位于画面下缘。\n画面与动作：@青槐坐着向女声提问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「那我有什么好处呢？遵守约定的前提是双方付出对等。」\n音效：夜风\n\n镜头 02（6.3–9.3秒）\n景别／机位／运动：青槐侧脸近景，空夜色在背景。\n画面与动作：@青槐坐着听耳边女声，不显示声源。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「我会让你成为新的魔帝。」\n音效：夜风\n\n镜头 03（9.3–11.4秒）\n景别／机位／运动：青槐近中景，手中草位于画面下缘。\n画面与动作：@青槐坐着向女声提问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「掩日魔帝那样的？」\n音效：夜风\n\n镜头 04（11.4–20.8秒）\n景别／机位／运动：青槐侧脸近景，空夜色在背景。\n画面与动作：@青槐坐着听耳边女声，不显示声源。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「掩日魔帝？什么臭鱼烂虾。在我那个年代，敢称魔帝的只有我一个，谁不服，杀了便是。」\n音效：夜风\n\n镜头 05（20.8–29秒）\n景别／机位／运动：青槐近中景，手中草位于画面下缘。\n画面与动作：@青槐坐着向女声提问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「最后一个问题，千年里，你有很多次重生的机会吧？为何偏偏拖到现在？」\n音效：夜风\n\n→衔接：@青槐询问为何拖到现在，等待女声回答。"
+    },
+    {
+      "title": "仙缘与合作",
+      "opening": "青槐坐在草地，捏着手中碎草。",
+      "ending": "青槐回望渭城，转身向南走，脚步渐稳。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.9,
+          "camera": "青槐近景，捏草的手在画面下缘。",
+          "action": "耳边女子VO说这一世有仙缘，青槐听着。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「这一世，有仙缘。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：这一世，有仙缘。",
+              "offset": 1918,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "先手部近景转至抬脸，再跟撑膝站起。",
+          "action": "青槐捏草的手停住，猛抬脸；夜风掠过，她撑膝站起。",
+          "dialogue": "无台词\n音效：夜风、衣料",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "青槐中近景，脸与站姿清楚。",
+          "action": "青槐站起，声音略颤重复仙缘。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙缘。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：仙缘。",
+              "offset": 1988,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.1,
+          "camera": "青槐侧脸近中景，空夜色在前。",
+          "action": "耳边女子VO问是否相信，青槐站着听。",
+          "dialogue": "太阴魔帝_残魂声音（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「可以相信我了么？」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-demon-emperor-voice"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "taiyin-demon-emperor-voice",
+              "usage": "speaker",
+              "label": "太阴魔帝_残魂声音",
+              "quote": "太阴魔帝_残魂声音（VO）：可以相信我了么？",
+              "offset": 1998,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.3,
+          "camera": "青槐近中景，平视。",
+          "action": "青槐回应合作愉快。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「合作愉快。」\n音效：夜风",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：合作愉快。",
+              "offset": 2024,
+              "sceneId": "15-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.2,
+          "camera": "侧后中景，先跟回望再随转身走向南方。",
+          "action": "青槐回望渭城方向，转身继续向南走，脚步比刚才稳。",
+          "dialogue": "无台词\n音效：夜风、脚步",
+          "sceneId": "15-02",
+          "visualAssetIds": [
+            "weicheng-wild-grass-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-wild-grass-night",
+              "usage": "visual",
+              "label": "乡野草地",
+              "quote": "场景：渭城外·乡野草地，同夜，外",
+              "offset": 667,
+              "sceneId": "15-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐踉跄着冲下土坡，扶住膝盖",
+              "offset": 710,
+              "sceneId": "15-02"
+            }
+          ]
+        }
+      ],
+      "duration": 10,
+      "id": "part10",
+      "assetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "openingAssetIds": [
+        "weicheng-wild-grass-night",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "15-02"
+      ],
+      "summary": "青槐坐在草地，捏着手中碎草。 青槐回望渭城，转身向南走，脚步渐稳。",
+      "combat": false,
+      "scene": "15-02 渭城外乡野草地 同夜 外",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 41
+      },
+      "prompt": "←承上：@青槐坐在草地，捏着手中碎草。\n场景：15-02 @渭城外乡野草地 同夜 外\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：10秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–1.9秒）\n景别／机位／运动：青槐近景，捏草的手在画面下缘。\n画面与动作：耳边女子VO说这一世有仙缘，@青槐听着。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「这一世，有仙缘。」\n音效：夜风\n\n镜头 02（1.9–3.4秒）\n景别／机位／运动：先手部近景转至抬脸，再跟撑膝站起。\n画面与动作：@青槐捏草的手停住，猛抬脸；夜风掠过，她撑膝站起。\n对白／音效：无台词\n音效：夜风、衣料\n\n镜头 03（3.4–4.4秒）\n景别／机位／运动：青槐中近景，脸与站姿清楚。\n画面与动作：@青槐站起，声音略颤重复仙缘。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙缘。」\n音效：夜风\n\n镜头 04（4.4–6.5秒）\n景别／机位／运动：青槐侧脸近中景，空夜色在前。\n画面与动作：耳边女子VO问是否相信，@青槐站着听。\n对白／音效：@太阴魔帝（VO）【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜VO｜中等音量｜对白（1/1）｜普通话】：「可以相信我了么？」\n音效：夜风\n\n镜头 05（6.5–7.8秒）\n景别／机位／运动：青槐近中景，平视。\n画面与动作：@青槐回应合作愉快。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜对白（1/1）｜普通话】：「合作愉快。」\n音效：夜风\n\n镜头 06（7.8–10秒）\n景别／机位／运动：侧后中景，先跟回望再随转身走向南方。\n画面与动作：@青槐回望渭城方向，转身继续向南走，脚步比刚才稳。\n对白／音效：无台词\n音效：夜风、脚步\n\n→衔接：@青槐回望渭城，转身向南走，脚步渐稳。"
+    },
+    {
+      "title": "验尸与赏钱",
+      "opening": "次日府衙正堂，赵坐案后看验尸记录，方闲嗑瓜子，夏叶剥橘子。",
+      "ending": "方闲问赏钱并提出再来一盘瓜子。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "府衙桌侧宽中景，三人、记录、瓜子、橘子和令牌位置清楚。",
+          "action": "@赵捕头 坐案后盯验尸记录，方闲嗑瓜子，夏叶在旁剥橘子、橘皮堆碟旁；听雪楼令牌摆在桌上。",
+          "dialogue": "无台词\n音效：瓜子、橘皮与纸页轻响",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "pei-postmortem-record-default",
+            "yamen-sunflower-seeds-default",
+            "yamen-orange-default",
+            "weicheng-yamen-dish-015-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "瓜子、橘皮与纸页轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-sunflower-seeds-default",
+              "usage": "visual",
+              "label": "瓜子",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "weicheng-yamen-dish-015-default",
+              "usage": "visual",
+              "label": "果碟",
+              "quote": "夏叶在旁边剥橘子，橘皮堆在碟旁",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "方闲_白袍造型收回令牌",
+              "offset": 2915,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.6,
+          "camera": "桌侧三人中景，桌上记录与零食可见。",
+          "action": "方闲边嗑瓜子边向赵说明裴已死。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「事情就是这样，无妄山掌门，裴长在，死了。」\n音效：府衙环境声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "zhao-captain-default",
+            "xia-human-tied-hair",
+            "pei-postmortem-record-default",
+            "yamen-sunflower-seeds-default",
+            "yamen-orange-default",
+            "weicheng-yamen-dish-015-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "府衙环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-sunflower-seeds-default",
+              "usage": "visual",
+              "label": "瓜子",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "weicheng-yamen-dish-015-default",
+              "usage": "visual",
+              "label": "果碟",
+              "quote": "夏叶在旁边剥橘子，橘皮堆在碟旁",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "方闲_白袍造型收回令牌",
+              "offset": 2915,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：事情就是这样，无妄山掌门，裴长在，死了。",
+              "offset": 2160,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 10.5,
+          "camera": "赵与方闲过肩中景，桌面物件在下缘。",
+          "action": "赵看方闲确认他的叙述。",
+          "dialogue": "赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「方公子是说，裴长在已修至半步天人，然后主动找上你们，二话不说直接动手，最后被你斩了？」\n音效：府衙环境声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "pei-postmortem-record-default",
+            "yamen-sunflower-seeds-default",
+            "yamen-orange-default",
+            "weicheng-yamen-dish-015-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-captain-default"
+          ],
+          "soundNotes": [
+            "府衙环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-sunflower-seeds-default",
+              "usage": "visual",
+              "label": "瓜子",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "weicheng-yamen-dish-015-default",
+              "usage": "visual",
+              "label": "果碟",
+              "quote": "夏叶在旁边剥橘子，橘皮堆在碟旁",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "方闲_白袍造型收回令牌",
+              "offset": 2915,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "speaker",
+              "label": "赵捕头",
+              "quote": "赵捕头：方公子是说，裴长在已修至半步天人，然后主动找上你们，二话不说直接动手，最后被你斩了？",
+              "offset": 2192,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 10.4,
+          "camera": "方闲中景，令牌、瓜子及夏叶剥橘同框。",
+          "action": "方闲指桌上令牌并问赏钱，嗑着瓜子。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我听雪楼来的，还能骗你不成？令牌就摆在这，验尸也验过了，赏钱呢？瓜子不错，再来一盘。」\n音效：瓜子轻响",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "zhao-captain-default",
+            "xia-human-tied-hair",
+            "pei-postmortem-record-default",
+            "yamen-sunflower-seeds-default",
+            "yamen-orange-default",
+            "weicheng-yamen-dish-015-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "瓜子轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-sunflower-seeds-default",
+              "usage": "visual",
+              "label": "瓜子",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "weicheng-yamen-dish-015-default",
+              "usage": "visual",
+              "label": "果碟",
+              "quote": "夏叶在旁边剥橘子，橘皮堆在碟旁",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "方闲_白袍造型收回令牌",
+              "offset": 2915,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我听雪楼来的，还能骗你不成？令牌就摆在这，验尸也验过了，赏钱呢？瓜子不错，再来一盘。",
+              "offset": 2242,
+              "sceneId": "15-03"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part11",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "pei-postmortem-record-default",
+        "yamen-sunflower-seeds-default",
+        "yamen-orange-default",
+        "weicheng-yamen-dish-015-default",
+        "tingxuelou-token-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "pei-postmortem-record-default",
+        "yamen-sunflower-seeds-default",
+        "yamen-orange-default",
+        "weicheng-yamen-dish-015-default",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "summary": "次日府衙正堂，赵坐案后看验尸记录，方闲嗑瓜子，夏叶剥橘子。 方闲问赏钱并提出再来一盘瓜子。",
+      "combat": false,
+      "scene": "15-03 渭城府衙正堂 次日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 44
+      },
+      "prompt": "←承上：次日@渭城府衙正堂，赵坐案后看@裴长在验尸记录，@方闲_白袍造型嗑@府衙瓜子，@夏叶_扎发造型剥@县衙待客橘子。\n场景：15-03 @渭城府衙正堂 次日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：27秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：府衙桌侧宽中景，三人、记录、瓜子、橘子和令牌位置清楚。\n画面与动作：@赵捕头 坐案后盯@裴长在验尸记录，@方闲_白袍造型嗑@府衙瓜子，@夏叶_扎发造型在旁剥@县衙待客橘子、橘皮堆碟旁；@听雪楼令牌摆在桌上。\n对白／音效：无台词\n音效：瓜子、橘皮与纸页轻响\n\n镜头 02（1.5–6.1秒）\n景别／机位／运动：桌侧三人中景，桌上记录与零食可见。\n画面与动作：@方闲_白袍造型边嗑@府衙瓜子边向赵说明裴已死。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「事情就是这样，无妄山掌门，裴长在，死了。」\n音效：府衙环境声\n\n镜头 03（6.1–16.6秒）\n景别／机位／运动：赵与方闲过肩中景，桌面物件在下缘。\n画面与动作：赵看@方闲_白袍造型确认他的叙述。\n对白／音效：@赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「方公子是说，裴长在已修至半步天人，然后主动找上你们，二话不说直接动手，最后被你斩了？」\n音效：府衙环境声\n\n镜头 04（16.6–27秒）\n景别／机位／运动：方闲中景，令牌、瓜子及夏叶剥橘同框。\n画面与动作：@方闲_白袍造型指桌上@听雪楼令牌并问赏钱，嗑着@府衙瓜子。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我听雪楼来的，还能骗你不成？令牌就摆在这，验尸也验过了，赏钱呢？瓜子不错，再来一盘。」\n音效：瓜子轻响\n\n→衔接：@方闲_白袍造型问赏钱并提出再来一盘@府衙瓜子。"
+    },
+    {
+      "title": "赵捕头追问",
+      "opening": "赵在案后准备向门边招手，桌旁人员暂不入画。",
+      "ending": "赵问完裴身边有无旁人或奇怪举动。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "赵案旁中景，先跟招手再见提笔。",
+          "action": "赵忙向门边招手，转回案前提笔。",
+          "dialogue": "无台词\n音效：纸笔轻响",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "zhao-writing-brush-default",
+            "pei-postmortem-record-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸笔轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-writing-brush-default",
+              "usage": "visual",
+              "label": "笔",
+              "quote": "赵捕头忙向门边招手，又转回案前，提起笔",
+              "offset": 2298,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 8.3,
+          "camera": "赵中近景，案上记录与笔可见。",
+          "action": "赵握笔说明会取赏钱，还想问问题。",
+          "dialogue": "赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「赏钱等下我亲自取给您。不过此事事关重大，有些问题，还望方公子解惑。」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "zhao-writing-brush-default",
+            "pei-postmortem-record-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-captain-default"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-writing-brush-default",
+              "usage": "visual",
+              "label": "笔",
+              "quote": "赵捕头忙向门边招手，又转回案前，提起笔",
+              "offset": 2298,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "speaker",
+              "label": "赵捕头",
+              "quote": "赵捕头：赏钱等下我亲自取给您。不过此事事关重大，有些问题，还望方公子解惑。",
+              "offset": 2322,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.3,
+          "camera": "方闲近中景，案后赵侧肩前景；桌面裁出。",
+          "action": "方闲回应但说无妨。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「但说无妨。」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "zhao-captain-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：但说无妨。",
+              "offset": 2363,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 12.4,
+          "camera": "赵案后中近景，笔与记录同框。",
+          "action": "赵问劫狱后裴有无旁人及奇怪举动。",
+          "dialogue": "赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「成功劫狱后，裴长在没选择逃跑，而是主动找上方公子，当时他身边有没有旁人？或者作出奇怪的举动？」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "zhao-writing-brush-default",
+            "pei-postmortem-record-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-captain-default"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-writing-brush-default",
+              "usage": "visual",
+              "label": "笔",
+              "quote": "赵捕头忙向门边招手，又转回案前，提起笔",
+              "offset": 2298,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "speaker",
+              "label": "赵捕头",
+              "quote": "赵捕头：成功劫狱后，裴长在没选择逃跑，而是主动找上方公子，当时他身边有没有旁人？或者作出奇怪的举动？",
+              "offset": 2380,
+              "sceneId": "15-03"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "id": "part12",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "summary": "赵在案后准备向门边招手，桌旁人员暂不入画。 赵问完裴身边有无旁人或奇怪举动。",
+      "combat": false,
+      "scene": "15-03 渭城府衙正堂 次日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 47
+      },
+      "prompt": "←承上：赵在案后准备向门边招手，桌旁人员暂不入画。\n场景：15-03 @渭城府衙正堂 次日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：23秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–1秒）\n景别／机位／运动：赵案旁中景，先跟招手再见提笔。\n画面与动作：赵忙向门边招手，转回案前提笔。\n对白／音效：无台词\n音效：纸笔轻响\n\n镜头 02（1–9.3秒）\n景别／机位／运动：赵中近景，案上记录与笔可见。\n画面与动作：赵握笔说明会取赏钱，还想问问题。\n对白／音效：@赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「赏钱等下我亲自取给您。不过此事事关重大，有些问题，还望方公子解惑。」\n音效：府衙静声\n\n镜头 03（9.3–10.6秒）\n景别／机位／运动：方闲近中景，案后赵侧肩前景；桌面裁出。\n画面与动作：@方闲_白袍造型回应但说无妨。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「但说无妨。」\n音效：府衙静声\n\n镜头 04（10.6–23秒）\n景别／机位／运动：赵案后中近景，笔与记录同框。\n画面与动作：赵问劫狱后裴有无旁人及奇怪举动。\n对白／音效：@赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「成功劫狱后，裴长在没选择逃跑，而是主动找上方公子，当时他身边有没有旁人？或者作出奇怪的举动？」\n音效：府衙静声\n\n→衔接：赵问完裴身边有无旁人或奇怪举动。"
+    },
+    {
+      "title": "传言与名字",
+      "opening": "赵握笔在案后，方闲在桌旁。",
+      "ending": "赵笔锋停住抬头，方闲点头后他伏案记录。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8.8,
+          "camera": "方闲近中景，赵侧肩前景。",
+          "action": "方闲回答当时只有裴，不能把其说法扩写成全知事实。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「只有他一个，没有旁人。我和裴长在无冤无仇，他来找我这件事本身便很奇怪。」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "zhao-captain-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：只有他一个，没有旁人。我和裴长在无冤无仇，他来找我这件事本身便很奇怪。",
+              "offset": 2434,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 10.2,
+          "camera": "赵案后中近景，笔及记录可见。",
+          "action": "赵持笔说明传言与验尸所见。",
+          "dialogue": "赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「裴长在闭关潜修多年，江湖传言皆说他是中年男子形象，可方才验尸，分明是个妖娆女子。」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "zhao-writing-brush-default",
+            "pei-postmortem-record-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-captain-default"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-writing-brush-default",
+              "usage": "visual",
+              "label": "笔",
+              "quote": "赵捕头忙向门边招手，又转回案前，提起笔",
+              "offset": 2298,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "speaker",
+              "label": "赵捕头",
+              "quote": "赵捕头：裴长在闭关潜修多年，江湖传言皆说他是中年男子形象，可方才验尸，分明是个妖娆女子。",
+              "offset": 2481,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.3,
+          "camera": "方闲近景，赵侧肩前景。",
+          "action": "方闲说出名字。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「太阴魔帝。」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "zhao-captain-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：太阴魔帝。",
+              "offset": 2529,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.7,
+          "camera": "桌侧双人中景，先见停笔对视，再跟赵伏案。",
+          "action": "赵笔锋停住抬脸看方闲；方闲点头，赵立即伏案记录。",
+          "dialogue": "无台词\n音效：笔落纸声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "zhao-writing-brush-default",
+            "pei-postmortem-record-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "笔落纸声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-writing-brush-default",
+              "usage": "visual",
+              "label": "笔",
+              "quote": "赵捕头忙向门边招手，又转回案前，提起笔",
+              "offset": 2298,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "id": "part13",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "fang-white",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-yamen-hall-day",
+        "fang-white",
+        "zhao-captain-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "summary": "赵握笔在案后，方闲在桌旁。 赵笔锋停住抬头，方闲点头后他伏案记录。",
+      "combat": false,
+      "scene": "15-03 渭城府衙正堂 次日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 50
+      },
+      "prompt": "←承上：赵握笔在案后，@方闲_白袍造型在桌旁。\n场景：15-03 @渭城府衙正堂 次日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：22秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–8.8秒）\n景别／机位／运动：方闲近中景，赵侧肩前景。\n画面与动作：@方闲_白袍造型回答当时只有裴，不能把其说法扩写成全知事实。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「只有他一个，没有旁人。我和裴长在无冤无仇，他来找我这件事本身便很奇怪。」\n音效：府衙静声\n\n镜头 02（8.8–19秒）\n景别／机位／运动：赵案后中近景，笔及记录可见。\n画面与动作：赵持笔说明传言与验尸所见。\n对白／音效：@赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「裴长在闭关潜修多年，江湖传言皆说他是中年男子形象，可方才验尸，分明是个妖娆女子。」\n音效：府衙静声\n\n镜头 03（19–20.3秒）\n景别／机位／运动：方闲近景，赵侧肩前景。\n画面与动作：@方闲_白袍造型说出名字。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「太阴魔帝。」\n音效：府衙静声\n\n镜头 04（20.3–22秒）\n景别／机位／运动：桌侧双人中景，先见停笔对视，再跟赵伏案。\n画面与动作：赵笔锋停住抬脸看@方闲_白袍造型；@方闲_白袍造型点头，赵立即伏案记录。\n对白／音效：无台词\n音效：笔落纸声\n\n→衔接：赵笔锋停住抬头，@方闲_白袍造型点头后他伏案记录。"
+    },
+    {
+      "title": "朝廷清剿",
+      "opening": "赵伏案记录，方闲仍在桌边。",
+      "ending": "赵扶正卷宗，神色恢复如常。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4.9,
+          "camera": "方闲近中景，赵在对面。",
+          "action": "方闲问朝廷何时清剿无妄山。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「话说回来，朝廷什么时候派人清剿无妄山？」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "zhao-captain-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：话说回来，朝廷什么时候派人清剿无妄山？",
+              "offset": 2585,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 9.4,
+          "camera": "赵案后中景，笔及记录在手边。",
+          "action": "赵答明日并问听雪楼是否有动作。",
+          "dialogue": "赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「明日便到。裴长在如此放肆，朝廷震怒之下，请左文宣出手。听雪楼应该也有动作吧？」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "zhao-writing-brush-default",
+            "pei-postmortem-record-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-captain-default"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-writing-brush-default",
+              "usage": "visual",
+              "label": "笔",
+              "quote": "赵捕头忙向门边招手，又转回案前，提起笔",
+              "offset": 2298,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "speaker",
+              "label": "赵捕头",
+              "quote": "赵捕头：明日便到。裴长在如此放肆，朝廷震怒之下，请左文宣出手。听雪楼应该也有动作吧？",
+              "offset": 2616,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "赵中近景，依次跟放笔、停笑、扶正卷宗与抬脸。",
+          "action": "赵放笔看方闲年轻的脸，笑停一瞬；低头扶正卷宗，再抬脸神色恢复。",
+          "dialogue": "无台词\n音效：笔、纸轻响",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "zhao-writing-brush-default",
+            "pei-postmortem-record-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "笔、纸轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-writing-brush-default",
+              "usage": "visual",
+              "label": "笔",
+              "quote": "赵捕头忙向门边招手，又转回案前，提起笔",
+              "offset": 2298,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 12.2,
+          "camera": "赵近景，方闲在他视线方向。",
+          "action": "赵的推断以OS表达，嘴不动，不将其猜测写成事实。",
+          "dialogue": "赵捕头（OS）【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】：「方闲是听雪楼继承人，算算年纪，应该和柳湘灵一般大，怎么可能是陆地神仙？难不成是门中前辈假冒的？」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "pei-postmortem-record-default"
+          ],
+          "speakerAssetIds": [
+            "zhao-captain-default"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "speaker",
+              "label": "赵捕头",
+              "quote": "赵捕头（OS）：方闲是听雪楼继承人，算算年纪，应该和柳湘灵一般大，怎么可能是陆地神仙？难不成是门中前辈假冒的？",
+              "offset": 2723,
+              "sceneId": "15-03"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "id": "part14",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "fang-white",
+        "zhao-captain-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-yamen-hall-day",
+        "fang-white",
+        "zhao-captain-default"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "summary": "赵伏案记录，方闲仍在桌边。 赵扶正卷宗，神色恢复如常。",
+      "combat": false,
+      "scene": "15-03 渭城府衙正堂 次日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 53
+      },
+      "prompt": "←承上：赵伏案记录，@方闲_白袍造型仍在桌边。\n场景：15-03 @渭城府衙正堂 次日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：28秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–4.9秒）\n景别／机位／运动：方闲近中景，赵在对面。\n画面与动作：@方闲_白袍造型问朝廷何时清剿无妄山。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「话说回来，朝廷什么时候派人清剿无妄山？」\n音效：府衙静声\n\n镜头 02（4.9–14.3秒）\n景别／机位／运动：赵案后中景，笔及记录在手边。\n画面与动作：赵答明日并问听雪楼是否有动作。\n对白／音效：@赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「明日便到。裴长在如此放肆，朝廷震怒之下，请左文宣出手。听雪楼应该也有动作吧？」\n音效：府衙静声\n\n镜头 03（14.3–15.8秒）\n景别／机位／运动：赵中近景，依次跟放笔、停笑、扶正卷宗与抬脸。\n画面与动作：赵放笔看@方闲_白袍造型年轻的脸，笑停一瞬；低头扶正卷宗，再抬脸神色恢复。\n对白／音效：无台词\n音效：笔、纸轻响\n\n镜头 04（15.8–28秒）\n景别／机位／运动：赵近景，方闲在他视线方向。\n画面与动作：赵的推断以OS表达，嘴不动，不将其猜测写成事实。\n对白／音效：@赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「方闲是听雪楼继承人，算算年纪，应该和柳湘灵一般大，怎么可能是陆地神仙？难不成是门中前辈假冒的？」\n音效：府衙静声\n\n→衔接：赵扶正卷宗，神色恢复如常。"
+    },
+    {
+      "title": "今晚就走",
+      "opening": "赵恢复神色坐在案后；案前的夏叶位于首镜画外。",
+      "ending": "方闲牵夏叶出堂，赵在记录旁添笔。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 7.4,
+          "camera": "赵与方闲双人中近景。",
+          "action": "赵请方闲多留几日。",
+          "dialogue": "赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「方公子，要不您在渭城多留些时日？正好听雪楼的人也快到了吧？」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "zhao-captain-default"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "speaker",
+              "label": "赵捕头",
+              "quote": "赵捕头：方公子，要不您在渭城多留些时日？正好听雪楼的人也快到了吧？",
+              "offset": 2782,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "桌侧双人中景，先见停手，再跟方闲站起拍额。",
+          "action": "方闲嗑瓜子的手停住，夏叶仍剥橘；他站起抬手拍额头。",
+          "dialogue": "无台词\n音效：瓜子、椅脚",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "yamen-sunflower-seeds-default",
+            "yamen-orange-default",
+            "weicheng-yamen-dish-015-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "瓜子、椅脚"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-sunflower-seeds-default",
+              "usage": "visual",
+              "label": "瓜子",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "weicheng-yamen-dish-015-default",
+              "usage": "visual",
+              "label": "果碟",
+              "quote": "夏叶在旁边剥橘子，橘皮堆在碟旁",
+              "offset": 2140,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.9,
+          "camera": "双人中近景，夏叶和手中橘子在一侧。",
+          "action": "方闲站着说今晚就得走，夏叶仍在桌旁。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哎呦！差点忘了，我还有事，恐怕今晚就得走。」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "yamen-orange-default",
+            "weicheng-yamen-dish-015-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "weicheng-yamen-dish-015-default",
+              "usage": "visual",
+              "label": "果碟",
+              "quote": "夏叶在旁边剥橘子，橘皮堆在碟旁",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：哎呦！差点忘了，我还有事，恐怕今晚就得走。",
+              "offset": 2862,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.7,
+          "camera": "赵近中景，方闲侧肩在前。",
+          "action": "赵答不耽误他。",
+          "dialogue": "赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「那就不耽误方公子了。」\n音效：府衙静声",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "zhao-captain-default"
+          ],
+          "soundNotes": [
+            "府衙静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "speaker",
+              "label": "赵捕头",
+              "quote": "赵捕头：那就不耽误方公子了。",
+              "offset": 2895,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.5,
+          "camera": "桌到门中景，先见收牌、拉腕，再跟两人起步。",
+          "action": "方闲收回令牌，拉住夏叶手腕；夏叶带上剥好的橘子快步跟上。",
+          "dialogue": "无台词\n音效：物品、脚步",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tingxuelou-token-default",
+            "yamen-orange-default",
+            "weicheng-yamen-dish-015-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "物品、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "方闲_白袍造型收回令牌",
+              "offset": 2915,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "weicheng-yamen-dish-015-default",
+              "usage": "visual",
+              "label": "果碟",
+              "quote": "夏叶在旁边剥橘子，橘皮堆在碟旁",
+              "offset": 2140,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 6.6,
+          "camera": "堂门侧向中景，牵手与夏叶手中橘子清楚。",
+          "action": "方闲边走嘱咐对外宣称由夏叶斩杀裴；这是他说的公开说法。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「对了，斩杀裴长在的事，记得对外宣称是听雪楼夏叶干的！」\n音效：脚步",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：对了，斩杀裴长在的事，记得对外宣称是听雪楼夏叶干的！",
+              "offset": 2953,
+              "sceneId": "15-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2.4,
+          "camera": "先赵案旁中景再摇向门口两人，记录与橘子可见。",
+          "action": "赵连连点头，在记录旁添一笔；夏叶回望案边，方闲牵她走出堂门。",
+          "dialogue": "无台词\n音效：纸笔、脚步",
+          "sceneId": "15-03",
+          "visualAssetIds": [
+            "weicheng-yamen-hall-day",
+            "zhao-captain-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "zhao-writing-brush-default",
+            "pei-postmortem-record-default",
+            "yamen-orange-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "纸笔、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-yamen-hall-day",
+              "usage": "visual",
+              "label": "渭城府衙正堂",
+              "quote": "场景：渭城·府衙正堂，次日，内",
+              "offset": 2073,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-captain-default",
+              "usage": "visual",
+              "label": "赵捕头",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型嗑着瓜子",
+              "offset": 2128,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "zhao-writing-brush-default",
+              "usage": "visual",
+              "label": "笔",
+              "quote": "赵捕头忙向门边招手，又转回案前，提起笔",
+              "offset": 2298,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "pei-postmortem-record-default",
+              "usage": "visual",
+              "label": "验尸记录",
+              "quote": "赵捕头坐在案后，盯着验尸记录",
+              "offset": 2113,
+              "sceneId": "15-03"
+            },
+            {
+              "assetId": "yamen-orange-default",
+              "usage": "visual",
+              "label": "橘子",
+              "quote": "夏叶在旁边剥橘子",
+              "offset": 2140,
+              "sceneId": "15-03"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part15",
+      "assetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yamen-sunflower-seeds-default",
+        "yamen-orange-default",
+        "weicheng-yamen-dish-015-default",
+        "tingxuelou-token-default",
+        "zhao-writing-brush-default",
+        "pei-postmortem-record-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "15-03"
+      ],
+      "summary": "赵恢复神色坐在案后；案前的夏叶位于首镜画外。 方闲牵夏叶出堂，赵在记录旁添笔。",
+      "combat": false,
+      "scene": "15-03 渭城府衙正堂 次日 内",
+      "characters": "逐镜所列的可见主体在画内，画外声音按镜头标注。",
+      "independentGeneration": "遵循首帧和逐镜人物站位、道具状态和前后动作因果。",
+      "dialogueThrough": {
+        "line": 57
+      },
+      "prompt": "←承上：赵恢复神色坐在案后；案前的@夏叶_扎发造型位于首镜画外。\n场景：15-03 @渭城府衙正堂 次日 内\n人物：逐镜所列的可见主体在画内，画外声音按镜头标注。\n总时长：27秒\n独立生成：遵循首帧和逐镜人物站位、道具状态和前后动作因果。\n\n镜头 01（0–7.4秒）\n景别／机位／运动：赵与方闲双人中近景。\n画面与动作：赵请@方闲_白袍造型多留几日。\n对白／音效：@赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「方公子，要不您在渭城多留些时日？正好听雪楼的人也快到了吧？」\n音效：府衙静声\n\n镜头 02（7.4–8.9秒）\n景别／机位／运动：桌侧双人中景，先见停手，再跟方闲站起拍额。\n画面与动作：@方闲_白袍造型嗑@府衙瓜子的手停住，@夏叶_扎发造型仍剥橘；他站起抬手拍额头。\n对白／音效：无台词\n音效：瓜子、椅脚\n\n镜头 03（8.9–13.8秒）\n景别／机位／运动：双人中近景，夏叶和手中橘子在一侧。\n画面与动作：@方闲_白袍造型站着说今晚就得走，@夏叶_扎发造型仍在桌旁。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「哎呦！差点忘了，我还有事，恐怕今晚就得走。」\n音效：府衙静声\n\n镜头 04（13.8–16.5秒）\n景别／机位／运动：赵近中景，方闲侧肩在前。\n画面与动作：赵答不耽误他。\n对白／音效：@赵捕头【成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「那就不耽误方公子了。」\n音效：府衙静声\n\n镜头 05（16.5–18秒）\n景别／机位／运动：桌到门中景，先见收牌、拉腕，再跟两人起步。\n画面与动作：@方闲_白袍造型收回@听雪楼令牌，拉住@夏叶_扎发造型手腕；@夏叶_扎发造型带上剥好的@县衙待客橘子快步跟上。\n对白／音效：无台词\n音效：物品、脚步\n\n镜头 06（18–24.6秒）\n景别／机位／运动：堂门侧向中景，牵手与夏叶手中橘子清楚。\n画面与动作：@方闲_白袍造型边走嘱咐对外宣称由@夏叶_扎发造型斩杀裴；这是他说的公开说法。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「对了，斩杀裴长在的事，记得对外宣称是听雪楼夏叶干的！」\n音效：脚步\n\n镜头 07（24.6–27秒）\n景别／机位／运动：先赵案旁中景再摇向门口两人，记录与橘子可见。\n画面与动作：赵连连点头，在记录旁添一笔；@夏叶_扎发造型回望案边，@方闲_白袍造型牵她走出堂门。\n对白／音效：无台词\n音效：纸笔、脚步\n\n→衔接：@方闲_白袍造型牵@夏叶_扎发造型出堂，赵在记录旁添笔。"
+    }
+  ]
+}

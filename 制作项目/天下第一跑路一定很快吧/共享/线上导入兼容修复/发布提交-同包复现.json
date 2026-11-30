@@ -1,0 +1,54 @@
+{
+  "canCommit": false,
+  "errors": [
+    {
+      "code": "ASSET_PLAN_MISSING",
+      "path": "episode:e018/",
+      "message": "请补齐「明正卿与幻境_樊雨婷幻象」对应的素材。",
+      "severity": "error"
+    },
+    {
+      "code": "ASSET_PLAN_MISSING",
+      "path": "episode:e023/",
+      "message": "请补齐「行人」对应的素材。",
+      "severity": "error"
+    },
+    {
+      "code": "ASSET_PLAN_MISSING",
+      "path": "episode:e025/",
+      "message": "请补齐「太阴魔帝_残魂声音」对应的素材。",
+      "severity": "error"
+    },
+    {
+      "code": "ASSET_PLAN_MISSING",
+      "path": "episode:e031/",
+      "message": "请补齐「五名灰衣魔修」对应的素材。",
+      "severity": "error"
+    },
+    {
+      "code": "ASSET_PLAN_MISSING",
+      "path": "episode:e032/",
+      "message": "请补齐「两家点心铺掌柜」对应的素材。",
+      "severity": "error"
+    },
+    {
+      "code": "ASSET_PLAN_MISSING",
+      "path": "episode:e040/",
+      "message": "请补齐「妖怪与百姓」对应的素材。",
+      "severity": "error"
+    },
+    {
+      "code": "ASSET_PLAN_MISSING",
+      "path": "episode:e043/",
+      "message": "请补齐「百姓」对应的素材。",
+      "severity": "error"
+    },
+    {
+      "code": "ASSET_PLAN_MISSING",
+      "path": "episode:e053/",
+      "message": "请补齐「三妖王」对应的素材。",
+      "severity": "error"
+    }
+  ],
+  "conflicts": []
+}

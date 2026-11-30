@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 56,
+  "assets": 864,
+  "storyboards": 1,
+  "warnings": [
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 18-02中「明正卿」缺少该角色对应的画面。原句「△ 方闲_白袍造型一闪身，已经站到明正卿旁边。幻境_假夏叶的手落空，嘴角僵住。他继续走向门口，伸手推开门，门外大雨倾盆，抓挠声却戛然而止。」。",
+      "episodeId": "e018"
+    }
+  ]
+}

@@ -1,0 +1,907 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "elder-yi",
+      "name": "易长老",
+      "kind": "character"
+    },
+    {
+      "id": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "chopsticks",
+      "name": "筷子",
+      "kind": "prop"
+    },
+    {
+      "id": "tea-cup",
+      "name": "茶杯",
+      "kind": "prop"
+    },
+    {
+      "id": "tao-zizhen",
+      "name": "陶子真",
+      "kind": "character"
+    },
+    {
+      "id": "qing-huai",
+      "name": "青槐",
+      "kind": "character"
+    },
+    {
+      "id": "farm-tall-man-011",
+      "name": "农家大院高大男子",
+      "kind": "character"
+    },
+    {
+      "id": "farm-courtyard",
+      "name": "渭城郊外农家大院",
+      "kind": "scene"
+    },
+    {
+      "id": "farm-side-room",
+      "name": "农家大院厢房",
+      "kind": "scene"
+    },
+    {
+      "id": "farm-main-hall",
+      "name": "农家大院正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "farm-tea-pastry",
+      "name": "农家厢房茶点",
+      "kind": "prop"
+    },
+    {
+      "id": "farm-young-cultivator",
+      "name": "农家魔修少年",
+      "kind": "character"
+    },
+    {
+      "id": "farm-five-cultivators",
+      "name": "农家另五名魔修",
+      "kind": "character"
+    },
+    {
+      "id": "zhao-captain",
+      "name": "赵捕头",
+      "kind": "character"
+    },
+    {
+      "id": "weicheng-yamen-hall",
+      "name": "渭城府衙正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "qing-huai-dagger",
+      "name": "青槐匕首",
+      "kind": "prop"
+    },
+    {
+      "id": "yinyue-case-file",
+      "name": "银月轩失踪案卷宗",
+      "kind": "prop"
+    },
+    {
+      "id": "farm-pastry-dish-011",
+      "name": "农家厢房点心碟",
+      "kind": "prop"
+    },
+    {
+      "id": "fang-separated-hilt",
+      "name": "方闲裂剑分离残柄",
+      "kind": "prop"
+    },
+    {
+      "id": "fang-blade-shards",
+      "name": "方闲裂剑碎片群",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "elder-yi-default",
+      "subjectId": "elder-yi",
+      "name": "易长老",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，年长男性，束发，古风长老袍，神情讲究，区别于大长老。",
+      "voiceDescription": {
+        "text": "老年男性声感，中低音区，吐字讲究平稳，中等音量，中速，中文普通话。"
+      }
+    },
+    {
+      "id": "fang-fractured-sword-default",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "versionLabel": "雪白裂纹剑",
+      "imagePrompt": "方闲裂纹长剑，纯白无缝背景，居中单视图，剑身及剑柄完整入镜，雪白长剑剑身布满清晰裂痕，古风修仙三维动画，画面只出现长剑。",
+      "aliases": [
+        "雪白长剑",
+        "长剑"
+      ]
+    },
+    {
+      "id": "chopsticks-default",
+      "subjectId": "chopsticks",
+      "name": "筷子",
+      "versionLabel": "筷子",
+      "imagePrompt": "筷子，纯白无缝背景，居中单视图，一双古风筷子平行摆放、完整呈现，木质纹理为可编辑建议，画面只出现筷子。",
+      "aliases": [
+        "筷子"
+      ]
+    },
+    {
+      "id": "tea-cup-default",
+      "subjectId": "tea-cup",
+      "name": "茶杯",
+      "versionLabel": "茶杯",
+      "imagePrompt": "茶杯，纯白无缝背景，居中单视图，一只古风茶杯完整入镜，材质与颜色可编辑，画面只出现茶杯。",
+      "aliases": [
+        "茶杯"
+      ]
+    },
+    {
+      "id": "fang-fractured-sword-fragment",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂纹剑单枚碎刃",
+      "versionLabel": "单枚碎刃",
+      "imagePrompt": "方闲裂纹剑单枚碎刃，纯白无缝背景，居中单视图，一枚雪白断裂剑身碎片完整入镜，断缘清晰，画面只出现碎刃。",
+      "aliases": [
+        "碎刃"
+      ]
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "tao-zizhen-default",
+      "subjectId": "tao-zizhen",
+      "name": "陶子真",
+      "versionLabel": "书生服",
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性书生，古风文士服，衣襟可微松，五官和服色可编辑。",
+      "aliases": [
+        "陶子真",
+        "醉酒书生"
+      ],
+      "voiceDescription": {
+        "text": "青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "qing-huai-default",
+      "subjectId": "qing-huai",
+      "name": "青槐",
+      "versionLabel": "青衣",
+      "imagePrompt": "架空古风修仙三维动画，成年女性，青色古风衣裙，神态警觉，发型、年龄细节和衣饰可编辑。",
+      "aliases": [
+        "青槐"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "farm-tall-man-011-default",
+      "subjectId": "farm-tall-man-011",
+      "name": "农家大院高大男子",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，高大成年男性，古风衣袍，身形结实，衣色及面容可编辑。",
+      "aliases": [
+        "高大男子"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中低音，干脆清楚，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "farm-courtyard-night",
+      "subjectId": "farm-courtyard",
+      "name": "渭城郊外农家大院",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，冷暗夜色，无人无动物。[1.空间档案] 农家院、院门、正堂与东西厢房外立面。[2.建筑骨架] 入院通正堂与左右厢房，檐柱可望厢房窗。[3.五方十字坐标陈设] 前院门、后正堂、左右厢房与檐柱、角落有杂草、中为活动空院；方位可编辑。[4.光影与色彩] 夜色冷暗，窗透少量暖光。",
+      "aliases": [
+        "农家大院"
+      ]
+    },
+    {
+      "id": "farm-side-room-night",
+      "subjectId": "farm-side-room",
+      "name": "农家大院厢房",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，室内暖暗，无人无动物。[1.空间档案] 农家大院厢房。[2.建筑骨架] 房门通院，窗可望院内檐柱。[3.五方十字坐标陈设] 前房门、后窗、左为香炉位置、右为墙与走道、中为桌椅；方位可编辑。[4.光影与色彩] 室内烛光暖色，窗外夜色微冷。",
+      "aliases": [
+        "厢房"
+      ]
+    },
+    {
+      "id": "farm-main-hall-night",
+      "subjectId": "farm-main-hall",
+      "name": "农家大院正堂",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间暖暗，无人无动物。[1.空间档案] 农家大院正堂。[2.建筑骨架] 堂门通院，室内两侧可坐多人。[3.五方十字坐标陈设] 前堂门、后墙与桌、左右椅座、中间通行空地；方位可编辑。[4.光影与色彩] 烛光暖色与门口冷夜色相接。",
+      "aliases": [
+        "农家大院正堂",
+        "正堂"
+      ]
+    },
+    {
+      "id": "farm-tea-pastry-default",
+      "subjectId": "farm-tea-pastry",
+      "name": "农家厢房茶点",
+      "versionLabel": "茶点",
+      "imagePrompt": "农家厢房茶点，纯白无缝背景，居中单视图，一份古风茶点完整入镜，颜色形状可编辑，画面只出现茶点。",
+      "aliases": [
+        "茶点",
+        "点心"
+      ]
+    },
+    {
+      "id": "farm-young-cultivator-default",
+      "subjectId": "farm-young-cultivator",
+      "name": "农家魔修少年",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，瘦弱少年男性，古风衣装，外貌和服色可编辑。",
+      "aliases": [
+        "魔修少年",
+        "少年"
+      ],
+      "voiceDescription": {
+        "text": "少年男声，中高音清亮，表达灵活，中等音量，中速偏快，中文普通话；音色及口音细节可编辑。"
+      }
+    },
+    {
+      "id": "farm-five-cultivators-default",
+      "subjectId": "farm-five-cultivators",
+      "name": "农家另五名魔修",
+      "versionLabel": "五人群像",
+      "imagePrompt": "架空古风修仙三维动画，五名古风魔修群像，五人独立可辨，衣饰性别与年龄细节可编辑。",
+      "aliases": [
+        "五名魔修",
+        "其余五名魔修"
+      ]
+    },
+    {
+      "id": "zhao-captain-default",
+      "subjectId": "zhao-captain",
+      "name": "赵捕头",
+      "versionLabel": "捕头服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性捕头，古风差役服，神情干练，衣色及年龄细节可编辑。",
+      "aliases": [
+        "赵捕头"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，吐字清楚干练，中等音量，中速，中文普通话；音色与口音可供试音调整。"
+      }
+    },
+    {
+      "id": "weicheng-yamen-hall-day",
+      "subjectId": "weicheng-yamen-hall",
+      "name": "渭城府衙正堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，清晨自然光，无人无动物。[1.空间档案] 渭城府衙正堂。[2.建筑骨架] 堂门通外，堂内设公案。[3.五方十字坐标陈设] 前堂门、后书案、左右走道、中为堂内空地；方位可编辑。[4.光影与色彩] 清晨淡暖日光，木石质感自然。",
+      "aliases": [
+        "渭城府衙正堂",
+        "府衙正堂"
+      ]
+    },
+    {
+      "id": "qing-huai-dagger-default",
+      "subjectId": "qing-huai-dagger",
+      "name": "青槐匕首",
+      "versionLabel": "完整匕首",
+      "imagePrompt": "青槐匕首，纯白无缝背景，居中单视图，一把古风匕首完整入镜，刀刃与柄清晰，材质纹样可编辑，画面只出现匕首。",
+      "aliases": [
+        "匕首"
+      ]
+    },
+    {
+      "id": "qing-huai-dagger-broken",
+      "subjectId": "qing-huai-dagger",
+      "name": "青槐匕首_断裂",
+      "versionLabel": "断刃与残柄",
+      "imagePrompt": "青槐匕首_断裂，青槐匕首断裂形态，纯白无缝背景，居中单视图，原匕首的几块断裂刀身及残柄各自完整可辨，材质纹样可编辑，画面只出现该匕首的残柄与碎片。",
+      "aliases": [
+        "碎匕首",
+        "残柄"
+      ]
+    },
+    {
+      "id": "yinyue-case-file-default",
+      "subjectId": "yinyue-case-file",
+      "name": "银月轩失踪案卷宗",
+      "versionLabel": "卷宗",
+      "imagePrompt": "银月轩失踪案卷宗，纯白无缝背景，居中单视图，一份展开的古风卷宗完整入镜，纸页与墨迹可见，具体正文和材质可编辑，画面只出现卷宗。",
+      "aliases": [
+        "卷宗"
+      ]
+    },
+    {
+      "id": "fang-fractured-sword-hilt",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂剑半截剑柄",
+      "versionLabel": "半截剑柄",
+      "imagePrompt": "方闲裂剑半截剑柄，纯白无缝背景，居中单视图，一段不完整剑柄完整入镜，材质与细节可编辑，画面只出现该半截剑柄。",
+      "aliases": [
+        "半截剑柄"
+      ]
+    },
+    {
+      "id": "farm-pastry-dish-011-default",
+      "subjectId": "farm-pastry-dish-011",
+      "name": "农家厢房点心碟",
+      "versionLabel": "常态",
+      "imagePrompt": "农家厢房点心碟，纯白无缝背景，居中单视图，一只点心碟完整呈现，食物按镜头另行添加，画面只出现该资产。",
+      "aliases": [
+        "农家厢房点心碟"
+      ]
+    },
+    {
+      "id": "fang-separated-hilt-default",
+      "subjectId": "fang-separated-hilt",
+      "name": "方闲裂剑分离残柄",
+      "versionLabel": "半截剑柄",
+      "imagePrompt": "方闲裂剑分离残柄，一段不完整的古风长剑剑柄，纯白无缝背景，居中单视图，完整展示握柄与断口，材质细节可编辑。",
+      "aliases": []
+    },
+    {
+      "id": "fang-blade-shards-default",
+      "subjectId": "fang-blade-shards",
+      "name": "方闲裂剑碎片群",
+      "versionLabel": "碎剑片",
+      "imagePrompt": "方闲裂剑碎片群，数枚大小不一的雪白剑身碎片，纯白无缝背景，碎片之间留出清晰间隙，完整展示锋利刃缘与不规则断口，古风修仙三维动画。",
+      "aliases": []
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e012",
+      "number": 12,
+      "title": "第十二集",
+      "script": "第十二集\r\n12-1\r\n场景：渭城郊外·农家大院正堂及院门，同夜，内／外\r\n人物：青槐、高大男子、魔修少年\r\n△ 青槐站在高大男子身旁，垂在身侧的手攥紧。高大男子放下茶杯，转脸盯住她。\r\n青槐：我已经够小心了！\r\n△ 她迎着他的目光，嘴唇又动了一下，随即抿住。高大男子站起身，往厢房方向望去。青槐上前半步，压低声音。\r\n青槐：他们应该是有什么遮掩气息的法宝或者术法。他们没选择动手，而是老老实实待在厢房，说明他们也没有足够的把握。\r\n青槐：换做是我，这种情况下肯定要虚张声势，越随意越好，让对方心怀忌惮，不敢轻举妄动，再找机会联系其他同伴。\r\n△ 高大男子转回脸，与她对视一眼。青槐向院门方向偏了偏头。\r\n高大男子：跑！\r\n△ 他甩开椅子，大步冲出正堂。青槐紧跟上去，院内其余魔修纷纷从藏身处奔出，一个瘦弱少年回头望着屋门，脚步落在最后。\r\n魔修少年（回头望向屋内）：诶！头！东西怎么办？银子，还有聚气丹，都还没收拾呢！\r\n青槐：什么时候了还惦记那点银子。再不跑，我们都得变成官府的银子。\r\n△ 高大男子抢到院门前，双手扳住门扉，猛地往里拉。门没有动。他换手再拽，肩背绷紧，脚下的尘土被蹬开一小片。\r\n高大男子：坏了。\r\n△ 青槐停在他身后，身体向旁边一闪，退开两步，望向门缝。\r\n青槐：怎么？外面有人？\r\n△ 高大男子松开门扉，摇了摇头，膝盖一屈，跌坐在地。\r\n高大男子：完了，出不去了。\r\n青槐：出不去？\r\n△ 她拨开高大男子，抬拳运起灵力，重重砸在院门上。拳风震得衣袖扬起，门上的灰尘簌簌落下，门扉仍合得严实。\r\n△ 青槐的手臂被震回，脚跟向后滑了半步。她咬住牙，双掌重新抵上门扉。\r\n青槐：大家一块来！\r\n△ 高大男子撑着地爬起，站到她身旁。魔修少年与另外五名魔修挤上前，八人的手掌一齐压在门上。\r\n高大男子（弓起背）：再加把劲。\r\n魔修少年（牙关咬紧）：我刚攒够的功勋，还没来得及换成法宝。\r\n△ 各色灵光在门前亮起。青槐手背上青筋绷出，额头抵近门板，脚下一步也未能往前挪。\r\n△ 灵光逐渐暗下，魔修少年先撑不住，胳膊一软，顺着门板滑坐下去。\r\n魔修少年：我不行了，我力竭了。\r\n△ 高大男子撤回手，扶着膝盖喘气。青槐仍死死抵住门扉，唇色已经发白。\r\n魔修少年（抬脸望她）：青槐姐，快用你神窍巅峰的修为想想办法啊！\r\n△ 青槐猛地收手，一拳砸回门板。拳头随即缩回来，指节发红。她攥住自己的手，抬眼望向远处亮着灯的厢房。\r\n△ 厢房窗内，夏叶还在低头吃点心。青槐嘴角扯起，松开攥疼的手，抚平袖口。\r\n青槐：回正堂。\r\n△ 她转身走开。高大男子和少年互看一眼，跟着离开院门，其余人垂着胳膊，陆续退回正堂。\r\n12-2\r\n场景：渭城郊外·农家大院厢房，同夜，内\r\n人物：方闲_白袍造型、夏叶、陶子真\r\n△ 点心碟已经空了。夏叶放下筷子，看看空碟，又看向方闲_白袍造型。陶子真仍托腮坐在桌边，闭着眼睛。\r\n夏叶（轻声）：吃完了……\r\n△ 方闲_白袍造型端起刚沏的茶，吹了吹杯面，目光落在她面前的碟子上。\r\n方闲_白袍造型：你还真不把自己当外人。也不怕人家给你下毒。\r\n夏叶（望向他手里的茶）：掌柜的不也才沏了一盏热茶……\r\n△ 方闲_白袍造型朝正堂方向看了一眼，放下茶杯，站起身。\r\n方闲_白袍造型：这帮人应该发现了。走，去正堂数钱。\r\n夏叶：数钱？要打架么？\r\n方闲_白袍造型：不用打，钱掉地上了。\r\n△ 夏叶起身跟上。方闲_白袍造型回头看了眼陶子真，带着她走出厢房。陶子真仍坐在原位，手掌撑着脸颊。\r\n12-3\r\n场景：渭城郊外·农家大院正堂，同夜，内\r\n人物：方闲_白袍造型、夏叶、青槐、高大男子、魔修少年\r\n△ 青槐坐在堂中，背脊挺直。高大男子靠着椅背，其余六名魔修散坐在两侧，魔修少年揉着自己的胳膊。\r\n△ 方闲_白袍造型来到门前，抬手从脖颈处抹过，走进堂内。夏叶跟在他身后，停在门侧。\r\n方闲_白袍造型（恢复原本声线，嘴角弯起）：这位姑娘，你父亲……好像挺多啊？\r\n△ 青槐的目光从他眉眼移到喉颈，嘴唇微微张开，随即又合住。她将放在膝上的双手收拢，抬起脸。\r\n青槐：呵，前辈说笑了。\r\n△ 方闲_白袍造型转了转手腕，目光扫过堂中几人。\r\n方闲_白袍造型：你们是哪个门派的？无妄山？还是罗睺宫？当然，不说也没关系，我又不是衙门的人。\r\n△ 高大男子低下头，避开他的视线。青槐深吸一口气，仍直直看着方闲_白袍造型。\r\n方闲_白袍造型：口风还挺紧。那就是无妄山咯？\r\n△ 青槐抿紧嘴唇。方闲_白袍造型看过两侧垂着头的魔修，摊开手。\r\n方闲_白袍造型：算了，无论你们从哪来都没关系。反正马上就要蹲大牢咯。\r\n△ 他隔空弹指，高大男子身体一歪，从椅上滑下。方闲_白袍造型的手指接连弹出，另外五名魔修先后倒在椅旁。\r\n△ 魔修少年瞪大眼睛，看看身旁倒下的人，又盯住方闲_白袍造型的手。方闲_白袍造型刚转向他，他便一闭眼，往地上一躺。\r\n△ 方闲_白袍造型的手停住，低头看他。青槐偏过脸，眉心拧紧。\r\n方闲_白袍造型：你怎么回事？我还没动手，你就倒了？想装晕？你不会以为我这么好骗吧？\r\n△ 少年睁开一只眼，撑着地面爬起来，缩着肩膀朝他赔笑。\r\n魔修少年：这不显得您修为高么……\r\n△ 方闲_白袍造型翻了个白眼，弹指一挥。少年笑容还挂在脸上，身体已经向后倒下。\r\n△ 青槐仍坐在原位，目光从倒下的少年移回方闲_白袍造型脸上。方闲_白袍造型来到她面前，俯身迎上她的视线。\r\n方闲_白袍造型：要不要试试看，假如我是装的呢？说不定我的真实修为只比你们高一点点？气息遮断，空间禁制，这些都可以通过外力做到。\r\n△ 青槐咬紧牙关，按在膝上的手指越收越紧。方闲_白袍造型等了片刻，抬起手。\r\n方闲_白袍造型：不说话？不说话我就当你认输了。\r\n青槐（声音从牙缝里挤出）：不是装的。\r\n△ 方闲_白袍造型抬起的手停下来。青槐缓缓站起，始终盯着他。\r\n青槐：你很强，至少比我师傅都强，我打不过你。\r\n△ 她垂在身侧的手猛地探入怀中。\r\n青槐：但我依然要试一试！\r\n△ 匕首出鞘，青槐一步抢近，刺向方闲_白袍造型小腹。方闲_白袍造型身形未动，几块雪白的剑身碎片已自行浮到腹前，挡在刀尖下。\r\n△ 金铁交鸣。青槐连退三步，弯腰咳出一口血。她勉强站稳，低头看向手里的匕首。\r\n△ 刀身裂开，碎成几块，从她指间掉落。青槐握着残柄，手背止不住地发颤，再抬眼时，方闲_白袍造型仍站在原处，抬起的手还未落下。\r\n方闲_白袍造型：终于服气了？\r\n△ 他弹指点出。青槐眼睛一合，身体向旁边倒去，手中的残柄落在脚边。\r\n12-4\r\n场景：渭城郊外·农家大院正堂，同夜，内\r\n人物：方闲_白袍造型、夏叶\r\n△ 堂中八名魔修已经昏倒。夏叶从门边走近，目光一直追着悬在方闲_白袍造型腹前的几块碎片。\r\n夏叶：掌柜的……\r\n△ 方闲_白袍造型收回停在半空的手，转头看她，抬手拍拍她的脑袋。她身上遮掩气息的微光一闪，随即散去。\r\n方闲_白袍造型：怎么了？\r\n夏叶：掌柜的你这把剑叫什么名字呀？\r\n方闲_白袍造型：堂前燕。\r\n△ 他抬起手，剑身碎片从袖中涌出，连同腹前几块一起，拼合在半截剑柄上，汇成满是裂痕的雪白长剑。\r\n△ 方闲_白袍造型动了动指尖，长剑再次散开，碎片随指尖的方向掠过，在两人身前飞旋。\r\n方闲_白袍造型（眉梢扬起）：因为这把剑散开的时候很像庭院内受惊飞起的燕子，怎么样，这名取的好听吧？\r\n△ 夏叶仰着脸，目光跟着碎片转了一圈，点点头。\r\n夏叶：哦。\r\n△ 方闲_白袍造型扬起的眉梢落下来，叹了口气，将碎片收回袖中。夏叶往他袖口又看了一眼。\r\n夏叶：掌柜的，堂前燕这么厉害，来头肯定很大吧？\r\n△ 方闲_白袍造型的嘴角僵住，搭在袖口的手停了一瞬。\r\n方闲_白袍造型（OS）：从门内易长老那捡来的，彻彻底底的失败品。连卖都卖不出去的那种。\r\n△ 他放下手，迎着夏叶亮晶晶的眼睛，神色重新舒展开。\r\n方闲_白袍造型：是啊，来头不小。这把剑出自仙门长老之手，后面由天下第一亲自日夜温养，堪称世间独一份。\r\n△ 夏叶抬脸看着他，眼睛睁得更圆。方闲_白袍造型嘴角扬起，抬手在堂中一拂。\r\n△ 一道灵光掠过地上的八人，收拢在他们身侧，随即隐去。方闲_白袍造型看过堂中，带夏叶走出门，将正堂门扉掩好。\r\n12-5\r\n场景：渭城·府衙正堂，次日清晨，内\r\n人物：赵捕头\r\n△ 赵捕头听完门边的低声通报，转身回到案旁。桌上摊着银月轩失踪案的卷宗，他的手在卷宗边停住，抬头朝堂内开口。\r\n赵捕头：刚刚传来消息，银月轩失踪案的犯人被抓住了！",
+      "scriptDigest": "eed55a9bd58af758a45ded4ba281d16eceadd41ba7fd7f8a46fece77cd398969",
+      "allowedAssetIds": [
+        "farm-main-hall-night",
+        "farm-courtyard-night",
+        "farm-side-room-night",
+        "qing-huai-default",
+        "farm-tall-man-011-default",
+        "tea-cup-default",
+        "farm-young-cultivator-default",
+        "farm-five-cultivators-default",
+        "xia-human-tied-hair",
+        "farm-tea-pastry-default",
+        "fang-white",
+        "tao-zizhen-default",
+        "chopsticks-default",
+        "qing-huai-dagger-default",
+        "qing-huai-dagger-broken",
+        "fang-fractured-sword-fragment",
+        "fang-fractured-sword-default",
+        "weicheng-yamen-hall-day",
+        "zhao-captain-default",
+        "yinyue-case-file-default",
+        "farm-pastry-dish-011-default",
+        "fang-fractured-sword-hilt",
+        "fang-blade-shards-default",
+        "fang-separated-hilt-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "farm-main-hall-night",
+          "usage": "visual",
+          "label": "农家正堂",
+          "quote": "场景：渭城郊外·农家大院正堂及院门，同夜，内／外",
+          "offset": 12,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "farm-courtyard-night",
+          "usage": "visual",
+          "label": "农家院门",
+          "quote": "高大男子抢到院门前，双手扳住门扉",
+          "offset": 448,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "farm-side-room-night",
+          "usage": "visual",
+          "label": "厢房窗内",
+          "quote": "厢房窗内，夏叶还在低头吃点心",
+          "offset": 1018,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "qing-huai-default",
+          "usage": "visual",
+          "label": "青槐",
+          "quote": "青槐站在高大男子身旁",
+          "offset": 57,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "qing-huai-default",
+          "usage": "speaker",
+          "label": "青槐",
+          "quote": "青槐：我已经够小心了！",
+          "offset": 94,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "farm-tall-man-011-default",
+          "usage": "visual",
+          "label": "高大男子",
+          "quote": "高大男子放下茶杯，转脸盯住她",
+          "offset": 77,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "farm-tall-man-011-default",
+          "usage": "speaker",
+          "label": "高大男子",
+          "quote": "高大男子：跑！",
+          "offset": 303,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "高大男子放下茶杯，转脸盯住她",
+          "offset": 77,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "farm-young-cultivator-default",
+          "usage": "visual",
+          "label": "魔修少年",
+          "quote": "一个瘦弱少年回头望着屋门，脚步落在最后",
+          "offset": 349,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "farm-young-cultivator-default",
+          "usage": "speaker",
+          "label": "魔修少年",
+          "quote": "魔修少年（回头望向屋内）：诶！头！东西怎么办？银子，还有聚气丹，都还没收拾呢！",
+          "offset": 371,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "farm-five-cultivators-default",
+          "usage": "visual",
+          "label": "五名魔修",
+          "quote": "魔修少年与另外五名魔修挤上前，八人的手掌一齐压在门上",
+          "offset": 725,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "厢房窗内，夏叶还在低头吃点心",
+          "offset": 1018,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "farm-tea-pastry-default",
+          "usage": "visual",
+          "label": "点心",
+          "quote": "厢房窗内，夏叶还在低头吃点心",
+          "offset": 1018,
+          "sceneId": "12-01"
+        },
+        {
+          "assetId": "farm-side-room-night",
+          "usage": "visual",
+          "label": "厢房",
+          "quote": "场景：渭城郊外·农家大院厢房，同夜，内",
+          "offset": 1113,
+          "sceneId": "12-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型端起刚沏的茶",
+          "offset": 1220,
+          "sceneId": "12-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：你还真不把自己当外人。也不怕人家给你下毒。",
+          "offset": 1254,
+          "sceneId": "12-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶放下筷子，看看空碟",
+          "offset": 1163,
+          "sceneId": "12-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶（轻声）：吃完了……",
+          "offset": 1204,
+          "sceneId": "12-02"
+        },
+        {
+          "assetId": "tao-zizhen-default",
+          "usage": "visual",
+          "label": "陶子真",
+          "quote": "陶子真仍托腮坐在桌边，闭着眼睛",
+          "offset": 1186,
+          "sceneId": "12-02"
+        },
+        {
+          "assetId": "chopsticks-default",
+          "usage": "visual",
+          "label": "筷子",
+          "quote": "夏叶放下筷子，看看空碟",
+          "offset": 1163,
+          "sceneId": "12-02"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "方闲_白袍造型朝正堂方向看了一眼，放下茶杯",
+          "offset": 1315,
+          "sceneId": "12-02"
+        },
+        {
+          "assetId": "farm-main-hall-night",
+          "usage": "visual",
+          "label": "农家正堂",
+          "quote": "场景：渭城郊外·农家大院正堂，同夜，内",
+          "offset": 1460,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型来到门前，抬手从脖颈处抹过，走进堂内",
+          "offset": 1560,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（恢复原本声线，嘴角弯起）：这位姑娘，你父亲……好像挺多啊？",
+          "offset": 1601,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶跟在他身后，停在门侧",
+          "offset": 1586,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "qing-huai-default",
+          "usage": "visual",
+          "label": "青槐",
+          "quote": "青槐坐在堂中，背脊挺直",
+          "offset": 1511,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "qing-huai-default",
+          "usage": "speaker",
+          "label": "青槐",
+          "quote": "青槐：呵，前辈说笑了。",
+          "offset": 1687,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "farm-tall-man-011-default",
+          "usage": "visual",
+          "label": "高大男子",
+          "quote": "高大男子靠着椅背，其余六名魔修散坐在两侧",
+          "offset": 1523,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "farm-young-cultivator-default",
+          "usage": "visual",
+          "label": "魔修少年",
+          "quote": "魔修少年揉着自己的胳膊",
+          "offset": 1544,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "farm-young-cultivator-default",
+          "usage": "speaker",
+          "label": "魔修少年",
+          "quote": "魔修少年：这不显得您修为高么……",
+          "offset": 2123,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "farm-five-cultivators-default",
+          "usage": "visual",
+          "label": "五名魔修",
+          "quote": "另外五名魔修先后倒在椅旁",
+          "offset": 1945,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "qing-huai-dagger-default",
+          "usage": "visual",
+          "label": "青槐匕首",
+          "quote": "匕首出鞘，青槐一步抢近",
+          "offset": 2475,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "qing-huai-dagger-broken",
+          "usage": "visual",
+          "label": "匕首残柄",
+          "quote": "刀身裂开，碎成几块，从她指间掉落",
+          "offset": 2578,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "fang-fractured-sword-fragment",
+          "usage": "visual",
+          "label": "方闲剑身碎片",
+          "quote": "几块雪白的剑身碎片已自行浮到腹前",
+          "offset": 2511,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "farm-main-hall-night",
+          "usage": "visual",
+          "label": "农家正堂",
+          "quote": "场景：渭城郊外·农家大院正堂，同夜，内",
+          "offset": 2697,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型收回停在半空的手，转头看她",
+          "offset": 2791,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：堂前燕。",
+          "offset": 2874,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（OS）：从门内易长老那捡来的，彻彻底底的失败品。连卖都卖不出去的那种。",
+          "offset": 3161,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶从门边走近，目光一直追着悬在方闲_白袍造型腹前的几块碎片",
+          "offset": 2746,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的你这把剑叫什么名字呀？",
+          "offset": 2855,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "fang-fractured-sword-default",
+          "usage": "visual",
+          "label": "雪白长剑",
+          "quote": "拼合在半截剑柄上，汇成满是裂痕的雪白长剑",
+          "offset": 2914,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "fang-fractured-sword-fragment",
+          "usage": "visual",
+          "label": "剑身碎片",
+          "quote": "剑身碎片从袖中涌出，连同腹前几块一起",
+          "offset": 2895,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "fang-fractured-sword-default",
+          "usage": "mention",
+          "label": "堂前燕",
+          "quote": "方闲_白袍造型：堂前燕。",
+          "offset": 2874,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "elder-yi-default",
+          "usage": "mention",
+          "label": "易长老",
+          "quote": "从门内易长老那捡来的",
+          "offset": 3173,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "qing-huai-default",
+          "usage": "visual",
+          "label": "青槐",
+          "quote": "堂中八名魔修已经昏倒",
+          "offset": 2735,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "farm-tall-man-011-default",
+          "usage": "visual",
+          "label": "高大男子",
+          "quote": "堂中八名魔修已经昏倒",
+          "offset": 2735,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "farm-young-cultivator-default",
+          "usage": "visual",
+          "label": "魔修少年",
+          "quote": "堂中八名魔修已经昏倒",
+          "offset": 2735,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "farm-five-cultivators-default",
+          "usage": "visual",
+          "label": "五名魔修",
+          "quote": "堂中八名魔修已经昏倒",
+          "offset": 2735,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "weicheng-yamen-hall-day",
+          "usage": "visual",
+          "label": "渭城府衙正堂",
+          "quote": "场景：渭城·府衙正堂，次日清晨，内",
+          "offset": 3387,
+          "sceneId": "12-05"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "visual",
+          "label": "赵捕头",
+          "quote": "赵捕头听完门边的低声通报，转身回到案旁",
+          "offset": 3416,
+          "sceneId": "12-05"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "speaker",
+          "label": "赵捕头",
+          "quote": "赵捕头：刚刚传来消息，银月轩失踪案的犯人被抓住了！",
+          "offset": 3470,
+          "sceneId": "12-05"
+        },
+        {
+          "assetId": "yinyue-case-file-default",
+          "usage": "visual",
+          "label": "银月轩失踪案卷宗",
+          "quote": "桌上摊着银月轩失踪案的卷宗",
+          "offset": 3436,
+          "sceneId": "12-05"
+        },
+        {
+          "assetId": "farm-pastry-dish-011-default",
+          "usage": "visual",
+          "label": "点心碟",
+          "quote": "点心碟已经空了。夏叶放下筷子，看看空碟",
+          "offset": 1155,
+          "sceneId": "12-02"
+        },
+        {
+          "assetId": "farm-young-cultivator-default",
+          "usage": "visual",
+          "label": "魔修少年",
+          "quote": "魔修少年瞪大眼睛，看看身旁倒下的人，又盯住方闲_白袍造型的手。方闲_白袍造型刚转向他，他便一闭眼",
+          "offset": 1962,
+          "sceneId": "12-03"
+        },
+        {
+          "assetId": "zhao-captain-default",
+          "usage": "visual",
+          "label": "赵捕头",
+          "quote": "赵捕头听完门边的低声通报，转身回到案旁。桌上摊着银月轩失踪案的卷宗，他的手在卷宗边停住",
+          "offset": 3416,
+          "sceneId": "12-05"
+        },
+        {
+          "assetId": "fang-fractured-sword-hilt",
+          "usage": "visual",
+          "label": "堂前燕半截剑柄",
+          "quote": "拼合在半截剑柄上",
+          "offset": 2914,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "fang-blade-shards-default",
+          "usage": "visual",
+          "label": "剑身碎片",
+          "quote": "剑身碎片从袖中涌出，连同腹前几块一起",
+          "offset": 2895,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "fang-separated-hilt-default",
+          "usage": "visual",
+          "label": "堂前燕半截剑柄",
+          "quote": "拼合在半截剑柄上",
+          "offset": 2914,
+          "sceneId": "12-04"
+        },
+        {
+          "assetId": "qing-huai-default",
+          "usage": "speaker",
+          "label": "青槐深吸气",
+          "quote": "青槐深吸一口气，仍直直看着方闲_白袍造型。",
+          "offset": 1791,
+          "sceneId": "12-03"
+        }
+      ]
+    }
+  ]
+}

@@ -246,13 +246,21 @@ function withoutOpeningDirections(text: string) {
   // opening quotes (including a literal “【警报】”) belongs to the actor.
   return text.replace(/^(?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))+\s*/u, '')
 }
-const quotes = /[“「『"]([^”」』"\n]+)[”」』"]/gu
+const quotes = /“([^”\r\n]+)”|「([^」\r\n]+)」|『([^』\r\n]+)』|"([^"\r\n]+)"/gu
 const speakerLabel =
   /^\s*@?([\p{L}\p{N}·・、_ /-]{1,64})(?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))*\s*[：:]\s*(.*)$/u
 const speechDirection = /（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]/u
 const quoteAttribution =
   /([\p{L}\p{N}·・、_ /-]{1,64})((?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))*)\s*[：:]((?:\s*(?:（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]))*)\s*$/u
 const speechToken = new RegExp(quotes.source + '|' + speechDirection.source, 'gu')
+// Match the closing mark of the outer quote. A nested “title” inside 「speech」
+// belongs to that utterance rather than ending it at the inner closing mark.
+function* speechTokens(text: string) {
+  for (const token of text.matchAll(speechToken)) {
+    token[1] = token.slice(1).find(value => value !== undefined)!
+    yield token
+  }
+}
 const nonSpeaker =
   /^(?:(?:3D)?场景\s*[\d一二三四五六七八九十-]*|场次\s*[\d-]*|第[零一二三四五六七八九十百\d]+[集章场幕]|地点|时间|天气(?:\/环境)?|身份\/阶级|角色|人物|出场人物|镜头\s*\d*|镜号|画面|动作|转场|道具|生物|群众|音色|场景描述|环境|环境音|音效|枪声|呼吸声|脚步声|撞击声|衣料声|拟音|环境音效|字幕|提示词|视频编号|承上|衔接|时长|标题|集数|题材|背景|内景|外景)$/u
 const soundOnly =
@@ -282,7 +290,7 @@ function shotSpeech(cell: string, declared: ReadonlySet<string>, withVoice = fal
     let attributed = false
     let afterQuote = 0
     let previous: Utterance | undefined
-    for (const quote of line.matchAll(speechToken)) {
+    for (const quote of speechTokens(line)) {
       if (quote[1] === undefined) continue
       const between = line.slice(afterQuote, quote.index)
       const firstQuote = afterQuote === 0
@@ -349,7 +357,7 @@ function promptQuoteSpeech(before: string, text: string, declared: ReadonlySet<s
 function legacyPromptSpeech(text: string, declared: ReadonlySet<string>, names: readonly string[]) {
   const utterances: Utterance[] = []
   for (const line of text.split(/\r\n|[\r\n]/u)) {
-    const quoted = [...line.matchAll(speechToken)].filter(quote => quote[1] !== undefined)
+    const quoted = [...speechTokens(line)].filter(quote => quote[1] !== undefined)
     if (!quoted.length) {
       const speech = shotSpeech(line, declared, true)
       utterances.push(...speech.filter(item => names.includes(item.speaker)))
@@ -442,7 +450,8 @@ function linesOfSpeech(
         if (tail) sourceLine = tail
         // Preserve the existing quoted-prose fallback when there is no
         // reliably attributed tail, except for visible text and signs.
-        else if (prefix && /(?:屏幕|画面|字幕|告示|招牌|书页|纸上|墙上|柜台)/u.test(prefix[1])) continue
+        else if (prefix && (/(?:屏幕|画面|字幕|告示|招牌|书页|纸上|墙上|柜台)/u.test(prefix[1]) ||
+          /^(?:往事回溯|回忆画面|回忆|闪回)$/u.test(prefix[1].trim()))) continue
       }
     }
     const label = speakerLabel.exec(sourceLine)
@@ -451,7 +460,7 @@ function linesOfSpeech(
       const spoken = withoutOpeningDirections(label[2])
       let cue = sourceLine.slice(label[1].length, sourceLine.length - spoken.length)
       // Some scripts put two speakers in one paragraph. A later attribution belongs to the next quote.
-      const quoted = [...spoken.matchAll(speechToken)].filter(match => match[1] !== undefined)
+      const quoted = [...speechTokens(spoken)].filter(match => match[1] !== undefined)
       if (quoted.length && /^[“「『"]/u.test(spoken)) {
         let speaker = label[1].trim()
         let end = 0
@@ -472,9 +481,10 @@ function linesOfSpeech(
       continue
     }
     if (label && nonSpeaker.test(label[1].trim())) continue
-    const quoted = [...trimmed.matchAll(speechToken)].filter(
-      (m) => m[1] !== undefined && (m.index === 0 ||
-        /[：:道说问喊答喝叫吼念叹]，?\s*$/u.test(trimmed.slice(0, m.index))),
+    const quoted = [...speechTokens(trimmed)].filter(
+      (m) => m[1] !== undefined && ((m.index === 0 && !(isAction &&
+        /^\s*(?:牌子|牌匾|招牌|(?:这几个|那几个|[一二两三四五六七八九十\d]+个?)字)/u.test(trimmed.slice(m[0].length)))) ||
+        /(?:[：:说问喊答喝叫吼念叹]|[说问喊答喝叫吼念叹]道)，?\s*$/u.test(trimmed.slice(0, m.index))),
     )
     if (quoted.length) {
       for (const match of quoted) {
@@ -671,7 +681,7 @@ function checkDialogue(
     // excerpt, including adjacent source dialogue, never consumes current speech.
     for (const context of parsed.contexts) {
       if (!parsed.numbered && !parsed.sounds.length && context.kind === 'unscoped') continue
-      for (const quote of context.text.matchAll(speechToken)) {
+      for (const quote of speechTokens(context.text)) {
         if (quote[1] === undefined) continue
         const utterance = promptQuoteSpeech(context.text.slice(0, quote.index), quote[1], declared, promptSpeakers)
         if (!utterance) continue

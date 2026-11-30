@@ -1,0 +1,235 @@
+{
+  "episodeId": "e050",
+  "scriptDigest": "c8f0fbd7a07d1be0f80d41cbdbc59026a012a1a223a7cb22811e83ebcacfcf02",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "精美礼盒",
+      "duration": 16,
+      "summary": "中秋白日，月饼摊摆满雕花三层黄花梨木礼盒。 方闲从出神中回神，决定要两盒月饼。",
+      "assetIds": [
+        "central-mooncake-stall-050-day",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default",
+        "fang-white",
+        "xia-red-jacket-049",
+        "central-festival-crowd-050-default",
+        "moon-cake-vendor-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "买下两盒",
+      "duration": 27,
+      "summary": "店家准备包两盒月饼，方闲和夏叶在摊前。 夏叶已接到另一盒，方闲心中想及时陪她开心。",
+      "assetIds": [
+        "central-mooncake-stall-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-vendor-050-default",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "及时行乐",
+      "duration": 11,
+      "summary": "夏叶手中已拿着月饼盒，方闲刚想过及时行乐。 夏叶抱着已接过的礼盒，两人约看水灯并牵手离摊。",
+      "assetIds": [
+        "central-mooncake-stall-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "mooncake-small-050-default",
+        "central-festival-crowd-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "河岸等灯",
+      "duration": 18,
+      "summary": "夜间城外河岸树下，水面空荡，方闲与夏叶等待。 两人在河岸树下坐好，夏叶已问月亮上是否有另一个世界。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "river-passerby-050-default",
+        "river-no-lantern-notice-050-default",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "没有水灯",
+      "duration": 18,
+      "summary": "两人靠树坐着，夏叶刚问过月上是否有另一个世界。 夏叶问兔子是否吃草，方闲沉吟后回答应该只会捣药。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "神仙也得干活",
+      "duration": 24,
+      "summary": "两人靠树坐着，方闲刚说玉兔应该只会捣药。 方闲望月，心想仙人也有各种劳作。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "xia-red-jacket-049",
+        "fang-white",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "另一个故事 上",
+      "duration": 27,
+      "summary": "两人仍在河岸树下，夏叶抱膝，礼盒在毯边。 方闲讲至狐狸和猴子接济老人，故事继续。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "另一个故事 下",
+      "duration": 28,
+      "summary": "方闲讲到狐狸和猴子接济老人，夏叶抱膝听着。 方闲讲完兔子故事，夏叶震惊后追问。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "为什么送广寒宫",
+      "duration": 23,
+      "summary": "夏叶震惊追问讨食，方闲坐在旁。 夏叶看水纹消散，方闲猜仙界缺人手。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default",
+        "river-pebble-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "嫦娥做什么",
+      "duration": 8,
+      "summary": "夏叶蜷得更紧，听完方闲的猜测。 方闲掰手指解释，望月片刻又继续。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "xia-red-jacket-049",
+        "fang-white",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "神仙很忙",
+      "duration": 28,
+      "summary": "方闲望月片刻，夏叶认真听他讲。 方闲说完自己编出的神仙差事，夏叶认真听。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "假如能去仙界",
+      "duration": 23,
+      "summary": "深夜河岸树下，两人仍坐在毯上。 夏叶说不要去仙界，方闲释然答明天再走。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "月影散了又圆",
+      "duration": 25,
+      "summary": "夏叶倚在方闲身上，挽着的手没松，两人靠树。 两人仍靠树，月影随水纹散了又圆。",
+      "assetIds": [
+        "central-river-tree-050-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "moon-cake-gift-box-050-default",
+        "river-blanket-050-default"
+      ],
+      "sourceSceneIds": [
+        "50-04"
+      ],
+      "combat": false
+    }
+  ]
+}

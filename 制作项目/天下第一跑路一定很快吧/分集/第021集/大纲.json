@@ -1,0 +1,157 @@
+{
+  "episodeId": "e021",
+  "scriptDigest": "f514373ed7e68758c4cd52a45825cfa6c3868d711c02c994448787254c98e0c6",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "酒楼外送别",
+      "duration": 29.0,
+      "summary": "酒楼外明正卿握方闲的手摇晃，夏叶在旁。 明正卿将玉佩交到方闲手里，方闲握稳。",
+      "assetIds": [
+        "jinsi-restaurant-exterior-day",
+        "fang-white",
+        "ming-zhengqing-default",
+        "xia-human-tied-hair",
+        "ming-fang-message-pendant-default"
+      ],
+      "sourceSceneIds": [
+        "21-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "目送与书斋",
+      "duration": 19.0,
+      "summary": "明正卿在方闲身旁，玉佩已在方闲手里。 明的背影消失，方闲收玉佩，夏叶抱住其胳膊，二人转向书斋。",
+      "assetIds": [
+        "jinsi-restaurant-exterior-day",
+        "fang-white",
+        "ming-zhengqing-default",
+        "ming-fang-message-pendant-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "21-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "洞府现形",
+      "duration": 24,
+      "summary": "夜间山林空地，燕庆持令牌对照。 霞光和红裙虚影散去，燕庆起身说话，收起令牌冲入洞府。",
+      "assetIds": [
+        "lushu-hidden-grotto-exterior-night",
+        "yan-qing-default",
+        "luohou-unknown-token-default",
+        "red-dress-illusion-021-default",
+        "lushu-grotto-illusion-needle-default"
+      ],
+      "sourceSceneIds": [
+        "21-02"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part4",
+      "title": "闯阵逼近宝典",
+      "duration": 18,
+      "summary": "燕庆进入洞府，外面的霞光与虚影已消散。 燕庆双手撑罩顶住利剑逼近高台，尚未抓住宝典。",
+      "assetIds": [
+        "lushu-hidden-grotto-interior-night",
+        "yan-qing-default",
+        "lushu-grotto-trap-swords-default",
+        "lushu-grotto-smile-manual-default"
+      ],
+      "sourceSceneIds": [
+        "21-02"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part5",
+      "title": "玉佩求救",
+      "duration": 25,
+      "summary": "夜里霞光映亮客房窗外，夏叶在床上打坐睡着。 两拨剑片承方闲与夏叶飞向山林；明正卿在树下吃炒米。",
+      "assetIds": [
+        "lushu-inn-room-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-fang-message-pendant-default",
+        "lushu-hidden-grotto-exterior-night",
+        "ming-zhengqing-default",
+        "ming-personal-message-pendant-default",
+        "lushu-inn-exterior-night",
+        "fang-fractured-sword-fragment",
+        "ming-storage-bag-021-default",
+        "ming-fried-rice-default"
+      ],
+      "sourceSceneIds": [
+        "21-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "夺书与重逢",
+      "duration": 23,
+      "summary": "燕庆刚抵洞内高台；明正卿仍在林外树下、首镜画外。 明朝洞口努嘴，方闲转脸问藏玄巅峰。",
+      "assetIds": [
+        "lushu-hidden-grotto-interior-night",
+        "yan-qing-default",
+        "lushu-grotto-smile-manual-default",
+        "yan-storage-bag-021-default",
+        "lushu-hidden-grotto-exterior-night",
+        "ming-zhengqing-default",
+        "ming-fried-rice-box-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-fang-message-pendant-default"
+      ],
+      "sourceSceneIds": [
+        "21-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "剑气与收获",
+      "duration": 24,
+      "summary": "方闲等人在洞口林外，燕庆正向洞外飞。 燕庆已死，方闲收好财物，揉夏叶头发。",
+      "assetIds": [
+        "lushu-hidden-grotto-exterior-night",
+        "yan-qing-default",
+        "fang-white",
+        "yan-storage-bag-021-default",
+        "lushu-grotto-smile-manual-default",
+        "fang-fractured-sword-hilt",
+        "ming-zhengqing-default",
+        "xia-human-tied-hair",
+        "ming-fried-rice-box-default"
+      ],
+      "sourceSceneIds": [
+        "21-04"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part8",
+      "title": "哼歌离山",
+      "duration": 7,
+      "summary": "方收好财物并揉夏叶头发。 方牵夏叶离山，明抱自己的空盒跟随。",
+      "assetIds": [
+        "lushu-hidden-grotto-exterior-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-zhengqing-default",
+        "ming-fried-rice-box-default"
+      ],
+      "sourceSceneIds": [
+        "21-04"
+      ],
+      "combat": false
+    }
+  ]
+}

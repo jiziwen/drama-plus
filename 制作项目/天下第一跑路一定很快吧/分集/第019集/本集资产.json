@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "wine-cup",
+      "name": "酒杯",
+      "kind": "prop"
+    },
+    {
+      "id": "wugu-elder",
+      "name": "无骨老人",
+      "kind": "character"
+    },
+    {
+      "id": "pei-changzai",
+      "name": "裴长在",
+      "kind": "character"
+    },
+    {
+      "id": "fan-yuting",
+      "name": "樊雨婷",
+      "kind": "character"
+    },
+    {
+      "id": "ming-zhengqing",
+      "name": "明正卿",
+      "kind": "character"
+    },
+    {
+      "id": "li-magistrate-lushu",
+      "name": "鹿水县李县令",
+      "kind": "character"
+    },
+    {
+      "id": "fan-bedroom",
+      "name": "樊雨婷卧房",
+      "kind": "scene"
+    },
+    {
+      "id": "lushu-yamen-hall",
+      "name": "鹿水县县衙正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "fan-house-exterior",
+      "name": "樊雨婷家与村道",
+      "kind": "scene"
+    },
+    {
+      "id": "northern-herb-ground",
+      "name": "北域山野药草地",
+      "kind": "scene"
+    },
+    {
+      "id": "luohou-secret-room",
+      "name": "罗睺宫密室",
+      "kind": "scene"
+    },
+    {
+      "id": "miao-paper-offerings",
+      "name": "为缪婴烧的纸钱",
+      "kind": "prop"
+    },
+    {
+      "id": "yinyue-rose-wine",
+      "name": "银月轩蔷薇露",
+      "kind": "prop"
+    },
+    {
+      "id": "fan-money-pouch",
+      "name": "樊雨婷钱袋",
+      "kind": "prop"
+    },
+    {
+      "id": "fan-jade-stone",
+      "name": "樊雨婷翡翠",
+      "kind": "prop"
+    },
+    {
+      "id": "northern-herb",
+      "name": "无骨老人采集药草",
+      "kind": "prop"
+    },
+    {
+      "id": "northern-herb-bag",
+      "name": "无骨老人药草袋",
+      "kind": "prop"
+    },
+    {
+      "id": "luohou-unknown-token",
+      "name": "北域山野不明令牌",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "wine-cup-default",
+      "subjectId": "wine-cup",
+      "name": "酒杯",
+      "versionLabel": "酒杯",
+      "imagePrompt": "酒杯，纯白无缝背景，居中单视图，一只古风酒杯完整呈现，杯口与杯身清晰，材质及颜色可编辑，画面只出现酒杯。",
+      "aliases": [
+        "酒杯"
+      ]
+    },
+    {
+      "id": "wugu-elder-default",
+      "subjectId": "wugu-elder",
+      "name": "无骨老人",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，年长男性，古风衣袍，身形和衣色可编辑，面部显苍老。",
+      "aliases": [
+        "无骨老人"
+      ],
+      "voiceDescription": {
+        "text": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "pei-changzai-red-dress",
+      "subjectId": "pei-changzai",
+      "name": "裴长在",
+      "versionLabel": "红裙",
+      "imagePrompt": "架空古风修仙三维动画，成年人物，面容妩媚，一身红裙、发间有簪，细节可编辑；原稿以“他”和“父亲”称呼，外貌及性别认知按原文呈现。",
+      "aliases": [
+        "裴长在"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，中高音、柔和略冷，婉转清晰，中等音量，中速，中文普通话；原文未指定声线和口音，供试音调整。"
+      }
+    },
+    {
+      "id": "fan-yuting-common",
+      "subjectId": "fan-yuting",
+      "name": "樊雨婷",
+      "versionLabel": "粗布常服",
+      "imagePrompt": "架空古风修仙三维动画，男性小胖子，身形圆胖，穿朴素粗布衣裳，年龄与面容细节可编辑。",
+      "aliases": [
+        "樊雨婷"
+      ],
+      "voiceDescription": {
+        "text": "成年男性感声音，中音略厚，质朴、吐字清楚，中等音量，中速，中文普通话；年龄细节与口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "ming-zhengqing-default",
+      "subjectId": "ming-zhengqing",
+      "name": "明正卿",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，古风弟子装，神态活跃，服色与发型可编辑。",
+      "aliases": [
+        "明正卿"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "li-magistrate-lushu-default",
+      "subjectId": "li-magistrate-lushu",
+      "name": "鹿水县李县令",
+      "versionLabel": "县令常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性县令，古风官服，神态谨慎，年龄细节与服色可编辑。",
+      "aliases": [
+        "李县令"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。"
+      }
+    },
+    {
+      "id": "fan-bedroom-day",
+      "subjectId": "fan-bedroom",
+      "name": "樊雨婷卧房-日",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，清晨天光，无人无动物。[1.空间档案] 樊家村樊雨婷卧房，与夜景共用骨架。[2.建筑骨架] 房门通檐下，窗临外，床靠墙。[3.五方十字坐标陈设] 前门、后床铺、左窗、右墙角、中间桌椅；方位可编辑。[4.光影与色彩] 清晨天光透进窗缝。",
+      "aliases": [
+        "樊雨婷卧房"
+      ]
+    },
+    {
+      "id": "lushu-yamen-hall-day",
+      "subjectId": "lushu-yamen-hall",
+      "name": "鹿水县县衙正堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，午间自然光，无人无动物。[1.空间档案] 鹿水县衙正堂。[2.建筑骨架] 堂门接外部，堂内有通往侧处的通道。[3.五方十字坐标陈设] 前堂门、后公案、左右椅及侧通道、中会客空地；方位可编辑。[4.光影与色彩] 午间自然光。",
+      "aliases": [
+        "鹿水县县衙正堂",
+        "县衙正堂"
+      ]
+    },
+    {
+      "id": "fan-house-exterior-day",
+      "subjectId": "fan-house-exterior",
+      "name": "樊雨婷家与村道",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，中元日阴天，无人无动物。[1.空间档案] 樊家村村道、田地与樊雨婷家门口。[2.建筑骨架] 村道连接家门及田地。[3.五方十字坐标陈设] 前村道、后家门、左田地、右屋墙、中门前空地；方位可编辑。[4.光影与色彩] 阴沉日光，自然土木色。",
+      "aliases": [
+        "樊雨婷家外",
+        "樊家村村道"
+      ]
+    },
+    {
+      "id": "fan-house-exterior-night",
+      "subjectId": "fan-house-exterior",
+      "name": "樊雨婷家与村道-夜",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，后半夜低光，无人无动物。[1.空间档案] 樊家村村道、田地与樊雨婷家门口，与日景共用骨架。[2.建筑骨架] 村道连接家门及田地。[3.五方十字坐标陈设] 前村道、后家门、左田地、右屋墙、中门前空地；方位可编辑。[4.光影与色彩] 后半夜夜色，门前微光。",
+      "aliases": [
+        "樊雨婷家外"
+      ]
+    },
+    {
+      "id": "northern-herb-ground-night",
+      "subjectId": "northern-herb-ground",
+      "name": "北域山野药草地",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间冷暗，无人无动物。[1.空间档案] 北域山野药草地。[2.建筑骨架] 山地小径穿过草丛。[3.五方十字坐标陈设] 前草地、后山野、左右药草与石地、中为可发现物件的位置；方位可编辑。[4.光影与色彩] 冷暗夜色。",
+      "aliases": [
+        "药草生长处"
+      ]
+    },
+    {
+      "id": "luohou-secret-room-night",
+      "subjectId": "luohou-secret-room",
+      "name": "罗睺宫密室",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间低照度，无人无动物。[1.空间档案] 罗睺宫密室。[2.建筑骨架] 门连殿外，窗可见天色。[3.五方十字坐标陈设] 前门、后窗、左右墙与通道、中桌椅；方位可编辑。[4.光影与色彩] 夜间低光，桌面可辨。",
+      "aliases": [
+        "罗睺宫密室",
+        "密室"
+      ]
+    },
+    {
+      "id": "luohou-secret-room-day",
+      "subjectId": "luohou-secret-room",
+      "name": "罗睺宫密室-日",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，次日晨光，无人无动物。[1.空间档案] 罗睺宫密室，与夜景共用骨架。[2.建筑骨架] 门连殿外，窗可见天色。[3.五方十字坐标陈设] 前门、后窗、左右墙与通道、中桌椅；方位可编辑。[4.光影与色彩] 窗外晨光渐亮。",
+      "aliases": [
+        "罗睺宫密室",
+        "密室"
+      ]
+    },
+    {
+      "id": "miao-paper-offerings-default",
+      "subjectId": "miao-paper-offerings",
+      "name": "为缪婴烧的纸钱",
+      "versionLabel": "黄纸",
+      "imagePrompt": "为缪婴烧的纸钱，纯白无缝背景，居中单视图，一份黄纸纸钱完整入镜，纹样未明可编辑，画面只出现纸钱。",
+      "aliases": [
+        "纸钱"
+      ]
+    },
+    {
+      "id": "yinyue-rose-wine-default",
+      "subjectId": "yinyue-rose-wine",
+      "name": "银月轩蔷薇露",
+      "versionLabel": "酒坛",
+      "imagePrompt": "银月轩蔷薇露酒坛，纯白无缝背景，居中单视图，一只古风酒坛及固有坛封完整入镜，材质颜色可编辑，画面只出现酒坛。",
+      "aliases": [
+        "蔷薇露"
+      ]
+    },
+    {
+      "id": "fan-money-pouch-default",
+      "subjectId": "fan-money-pouch",
+      "name": "樊雨婷钱袋",
+      "versionLabel": "钱袋",
+      "imagePrompt": "樊雨婷钱袋，纯白无缝背景，居中单视图，一只古风钱袋与固有束绳完整入镜，材质颜色可编辑，画面只出现钱袋。",
+      "aliases": [
+        "钱袋"
+      ]
+    },
+    {
+      "id": "fan-jade-stone-cloudy",
+      "subjectId": "fan-jade-stone",
+      "name": "樊雨婷翡翠",
+      "versionLabel": "浑浊",
+      "imagePrompt": "樊雨婷翡翠，纯白无缝背景，居中单视图，一枚翡翠完整入镜，色泽浑浊，具体形制颜色可编辑，画面只出现翡翠。",
+      "aliases": [
+        "翡翠"
+      ]
+    },
+    {
+      "id": "fan-jade-stone-clear",
+      "subjectId": "fan-jade-stone",
+      "name": "樊雨婷翡翠_澄清",
+      "versionLabel": "注灵澄清",
+      "imagePrompt": "樊雨婷翡翠_澄清，樊雨婷翡翠注灵后，纯白无缝背景，居中单视图，同一翡翠缩小一圈、色泽渐趋澄清，具体形制颜色可编辑，画面只出现翡翠；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "翡翠"
+      ]
+    },
+    {
+      "id": "northern-herb-default",
+      "subjectId": "northern-herb",
+      "name": "无骨老人采集药草",
+      "versionLabel": "药草",
+      "imagePrompt": "无骨老人采集药草，纯白无缝背景，居中单视图，一份药草完整入镜，物种与形态原文未明，可编辑，画面只出现药草。",
+      "aliases": [
+        "药草"
+      ]
+    },
+    {
+      "id": "northern-herb-bag-default",
+      "subjectId": "northern-herb-bag",
+      "name": "无骨老人药草袋",
+      "versionLabel": "药草袋",
+      "imagePrompt": "无骨老人药草袋，纯白无缝背景，居中单视图，一只古风袋及固有系绳完整入镜，材质颜色可编辑，画面只出现袋子。",
+      "aliases": [
+        "袋"
+      ]
+    },
+    {
+      "id": "luohou-unknown-token-default",
+      "subjectId": "luohou-unknown-token",
+      "name": "北域山野不明令牌",
+      "versionLabel": "不明令牌",
+      "imagePrompt": "北域山野不明令牌，纯白无缝背景，居中单视图，一块古风令牌完整入镜，材质形制纹样原文未明，可编辑，画面只出现令牌。",
+      "aliases": [
+        "令牌"
+      ]
+    },
+    {
+      "id": "fan-house-exterior-morning",
+      "subjectId": "fan-house-exterior",
+      "name": "樊雨婷家门前_晨光",
+      "versionLabel": "晨光",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，清晨日光，无人无动物。[1.空间档案] 樊家村村道与樊雨婷家门口，旁有柳树。[2.建筑骨架] 村道连接家门及田地，沿用原场景格局。[3.五方十字坐标陈设] 前村道、后家门、左田地、右屋墙与柳树、中门前空地；方位可编辑。[4.光影与色彩] 清晨阳光透过柳叶形成光影。",
+      "aliases": [
+        "樊雨婷家门前"
+      ]
+    },
+    {
+      "id": "northern-herb-ground-clues-night",
+      "subjectId": "northern-herb-ground",
+      "name": "北域药草地_现场痕迹",
+      "versionLabel": "夜间线索",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间冷暗，无人无动物。[1.空间档案] 北域山野药草地，断裂兽骨、发黑血迹与几道刀痕相邻；令牌作为单独道具置于痕迹旁。[2.建筑骨架] 山地小径穿过草丛，沿用原有骨架。[3.五方十字坐标陈设] 前草地、后山野、左右药草与石地、中为痕迹位置，方位可编辑。[4.光影与色彩] 夜色冷暗；不出现活兽。",
+      "aliases": [
+        "北域药草现场"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e019",
+      "number": 19,
+      "title": "第十九集",
+      "script": "第十九集\r\n\r\n19-1\r\n场景：樊雨婷家·门前，后半夜，外\r\n人物：方闲_白袍造型、夏叶\r\n\r\n△ 方闲_白袍造型蹲在门前，指尖点燃纸钱。黄纸卷曲，火星飞起。他看着最后一片纸烧尽，掌心在膝上停了一会儿。\r\n\r\n方闲_白袍造型（OS）：再见。下辈子投个好胎，平平安安，福寿康宁。\r\n\r\n△ 他靠着门框坐下，取出银月轩赠的蔷薇露。手指抚过坛封，迟疑片刻，才拆开封口，倒出一杯。\r\n\r\n△ 夏叶从身后走来，挨着他坐下，抱住膝盖。方闲_白袍造型转脸看她，杯口还停在手边。\r\n\r\n方闲_白袍造型：怎么不去休息？\r\n\r\n夏叶：我睡不着。\r\n\r\n△ 她低头靠着手臂，侧脸却朝着他。方闲_白袍造型摸摸她的头发，另倒一杯递过去。夏叶接住，凑到鼻前嗅了嗅。\r\n\r\n方闲_白袍造型：甜的。\r\n\r\n△ 夏叶小心抿一口，眉头慢慢松开。方闲_白袍造型仰头饮尽，向她晃了晃空杯。\r\n\r\n方闲_白袍造型：没骗你吧？\r\n\r\n夏叶：嗯。\r\n\r\n△ 她也把杯里的酒喝完，脸颊渐渐泛红。方闲_白袍造型接走她手中的空杯，她已经侧过身，脑袋轻轻落在他肩上。\r\n\r\n夏叶：掌柜的。我困了。\r\n\r\n方闲_白袍造型：好好休息。晚安。\r\n\r\n△ 夏叶闭上眼，呼吸渐渐平稳。方闲_白袍造型抬起的胳膊缓缓放下，坐得笔直，连肩膀也未再挪动。\r\n\r\n△ 他低下头，看着女孩的睫毛，目光一点点移动。夏叶嘴角翘着，额前一缕发丝落到他肩上，他伸到半空的手又轻轻收回来。\r\n\r\n△ 杯中残酒映着门前的微光。方闲_白袍造型重新靠稳门框，任她枕着肩，目光从夜空移回她安睡的脸。\r\n\r\n19-2\r\n场景：樊雨婷家·卧房及门前，清晨，内／外\r\n人物：方闲_白袍造型、夏叶、明正卿、樊雨婷\r\n\r\n樊雨婷（VO）：我还活着！\r\n\r\n△ 夏叶一个激灵，睁开眼，先看见方闲_白袍造型的侧脸。阳光透过柳叶落在他肩上，他确认她醒了，才扶着门框站起来，走进屋里。\r\n\r\n△ 樊雨婷摸着胸口与胳膊，来回转身，喜得直跺脚。见方闲_白袍造型进来，他赶忙俯身行礼。\r\n\r\n樊雨婷：多谢仙师！对了，仙师救我一命，理应取些报酬才是。\r\n\r\n△ 他转身去翻枕边，方闲_白袍造型伸手叫住他。\r\n\r\n方闲_白袍造型：别别别。我用不上。\r\n\r\n△ 樊雨婷捧着钱袋回身，停在原地。方闲_白袍造型看过屋里简单的铺盖，伸手将钱袋推回他怀里。\r\n\r\n方闲_白袍造型：救你的另有其人。以后每年七月十五，记得烧纸。\r\n\r\n△ 樊雨婷忙点头，脸上的笑收敛下来，双手把钱袋拢好。方闲_白袍造型朝他枕边望了一眼。\r\n\r\n方闲_白袍造型：你这有没有玉佩之类的物件？\r\n\r\n樊雨婷：还真有。\r\n\r\n△ 他从枕下翻出一枚翡翠。方闲_白袍造型接过掂量，灵力注入，翡翠缩小一圈，浑浊的颜色渐渐澄清。\r\n\r\n方闲_白袍造型：好生保留。\r\n\r\n方闲_白袍造型（OS）：除了辟邪，这块翡翠还能帮樊家村伪装成有大凶占据的假象。妖魔鬼怪讲究地盘，小鱼小虾见到樊家村有主，自然不敢接近。\r\n\r\n△ 翡翠抛回樊雨婷手里，他慌忙接住，捧到胸前。方闲_白袍造型拍拍他的肩，看着他的眼睛，声音放缓。\r\n\r\n方闲_白袍造型：人各有命。好好活着。\r\n\r\n△ 樊雨婷低头看着翡翠，再抬眼时，方闲_白袍造型已领两人走到门口。他追到门边，站在晨光里，直到三人的背影渐渐远去。\r\n\r\n19-3\r\n场景：鹿水县·县衙正堂，日，内\r\n人物：方闲_白袍造型、夏叶、明正卿、李县令\r\n\r\n△ 李县令双手握着方闲_白袍造型的手，连连点头。方闲_白袍造型嘴角含笑，握着的手却越收越紧。李县令眉心一跳，笑容仍挂在脸上。\r\n\r\n方闲_白袍造型：除魔卫道，不为虚名，本分而已。\r\n\r\n李县令：道长高义！方道长年少有为，淡泊名利，实乃我辈楷模，今生一见三生有幸……\r\n\r\n△ 明正卿从椅上站起，向前凑近，方闲_白袍造型终于松开手。李县令将手收回袖中，轻轻揉了揉。\r\n\r\n明正卿：哎呦，师兄！这回去朝歌的盘缠还没着落呢，虽然咱听雪楼不是爱钱的人，但总归要吃饭的吧？\r\n\r\n夏叶：掌柜的……\r\n\r\n△ 夏叶抬脸看方闲_白袍造型，眼巴巴地等着。方闲_白袍造型看她，又看李县令，眉头轻轻皱起。\r\n\r\n李县令：我懂我懂。听雪楼堂堂九大仙门之首，三位仙师更是人中龙凤，怎么会在乎这些凡间俗物呢？可鹿水县地方小，也只剩下俗物了。这样，在下仅以我个人的名义，在原本的报酬上，再加三成！\r\n\r\n方闲_白袍造型：这多不好意思……\r\n\r\n明正卿：师兄！\r\n\r\n夏叶：掌柜的！\r\n\r\n李县令：仙师，你就勉为其难的收下吧！\r\n\r\n△ 方闲_白袍造型垂眼笑了笑，向他拱手。李县令立即让出通往账房的路，明正卿推着方闲_白袍造型往外走。\r\n\r\n方闲_白袍造型：那就多谢李县令了。\r\n\r\n明正卿：走走走，领赏去。我这一趟，没有功劳也有苦劳，是不是得意思意思？\r\n\r\n方闲_白袍造型：其实我仔细想了想，咱俩也不是很熟。\r\n\r\n明正卿：诶！你可别忘了，五岁那年……\r\n\r\n△ 方闲_白袍造型扭头瞪他，明正卿笑着往旁一让。夏叶跟上两人的步子。李县令立在堂门边，望着三人远去，嘴角抽动了一下。\r\n\r\n19-4\r\n场景：北域·药草生长处及罗睺宫密室，夜至次日，外／内\r\n人物：无骨老人\r\n\r\n△ 无骨老人采好药草，收进袋中。刚转身，他的目光落到草丛间：断裂兽骨、发黑血迹与几道刀痕旁，躺着一块令牌。\r\n\r\n△ 他停在原地，手伸到一半，又收回袖中，神识向四周扩散。远处妖兽低吼，他循声看去，确认山野无人，才回头望那块令牌。\r\n\r\n无骨老人（OS）：一个受伤的修士，来到疗伤的药草旁，即将得救时却撞上聚集的妖兽，不敌，身死。一切都蛮合理的嘛。\r\n\r\n△ 他用灵力托起令牌，没有直接抓握，转身飞向罗睺宫。密室里，令牌被放到桌子中央，他隔着桌沿看了许久。\r\n\r\n△ 窗外天色由暗转亮。无骨老人沿桌边踱步，靠近令牌上的禁制，指尖停住，随即又背到身后。\r\n\r\n无骨老人（OS）：裴长在资质比燕庆略高一丝，更比自己高上一大筹，这样的人物，都卡在半步天人。\r\n\r\n△ 他坐回椅中，望着那块令牌，神情一点点松开。片刻后，他起身，将令牌装好，推门走出密室。\r\n\r\n无骨老人（OS）：把传承让给燕庆，换取实实在在的好处，才是最优选择。\r\n\r\n△ 他理平衣襟，朝议事殿方向快步走去，脸上浮起笑意。\r\n\r\n【第十九集完】",
+      "scriptDigest": "2ff2ba17aae6c482a20002932a833babfe4bc7de9250c7ca5904bce23cc19c10",
+      "allowedAssetIds": [
+        "fan-house-exterior-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "miao-paper-offerings-default",
+        "yinyue-rose-wine-default",
+        "wine-cup-default",
+        "fan-house-exterior-day",
+        "fan-bedroom-day",
+        "fan-yuting-common",
+        "ming-zhengqing-default",
+        "fan-money-pouch-default",
+        "fan-jade-stone-cloudy",
+        "fan-jade-stone-clear",
+        "lushu-yamen-hall-day",
+        "li-magistrate-lushu-default",
+        "northern-herb-ground-night",
+        "luohou-secret-room-night",
+        "luohou-secret-room-day",
+        "wugu-elder-default",
+        "northern-herb-default",
+        "northern-herb-bag-default",
+        "luohou-unknown-token-default",
+        "fan-house-exterior-morning",
+        "northern-herb-ground-clues-night"
+      ],
+      "evidence": [
+        {
+          "assetId": "fan-house-exterior-night",
+          "usage": "visual",
+          "label": "樊雨婷家门前",
+          "quote": "场景：樊雨婷家·门前，后半夜，外",
+          "offset": 14,
+          "sceneId": "19-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型蹲在门前，指尖点燃纸钱",
+          "offset": 51,
+          "sceneId": "19-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（OS）：再见。下辈子投个好胎，平平安安，福寿康宁。",
+          "offset": 106,
+          "sceneId": "19-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶从身后走来，挨着他坐下",
+          "offset": 193,
+          "sceneId": "19-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：我睡不着。",
+          "offset": 255,
+          "sceneId": "19-01"
+        },
+        {
+          "assetId": "miao-paper-offerings-default",
+          "usage": "visual",
+          "label": "纸钱",
+          "quote": "指尖点燃纸钱",
+          "offset": 63,
+          "sceneId": "19-01"
+        },
+        {
+          "assetId": "yinyue-rose-wine-default",
+          "usage": "visual",
+          "label": "蔷薇露",
+          "quote": "取出银月轩赠的蔷薇露",
+          "offset": 153,
+          "sceneId": "19-01"
+        },
+        {
+          "assetId": "wine-cup-default",
+          "usage": "visual",
+          "label": "杯",
+          "quote": "拆开封口，倒出一杯",
+          "offset": 177,
+          "sceneId": "19-01"
+        },
+        {
+          "assetId": "fan-house-exterior-day",
+          "usage": "visual",
+          "label": "樊雨婷家门前",
+          "quote": "阳光透过柳叶落在他肩上",
+          "offset": 754,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fan-bedroom-day",
+          "usage": "visual",
+          "label": "樊雨婷卧房",
+          "quote": "场景：樊雨婷家·卧房及门前，清晨，内／外",
+          "offset": 663,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fan-yuting-common",
+          "usage": "visual",
+          "label": "樊雨婷",
+          "quote": "樊雨婷摸着胸口与胳膊，来回转身",
+          "offset": 793,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fan-yuting-common",
+          "usage": "speaker",
+          "label": "樊雨婷",
+          "quote": "樊雨婷（VO）：我还活着！",
+          "offset": 710,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fan-yuting-common",
+          "usage": "speaker",
+          "label": "樊雨婷",
+          "quote": "樊雨婷：还真有。",
+          "offset": 1072,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "他确认她醒了，才扶着门框站起来，走进屋里",
+          "offset": 766,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：别别别。我用不上。",
+          "offset": 897,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（OS）：除了辟邪，这块翡翠还能帮樊家村伪装成有大凶占据的假象。妖魔鬼怪讲究地盘，小鱼小虾见到樊家村有主，自然不敢接近。",
+          "offset": 1152,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶一个激灵，睁开眼",
+          "offset": 729,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "方闲_白袍造型已领两人走到门口",
+          "offset": 1314,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fan-money-pouch-default",
+          "usage": "visual",
+          "label": "钱袋",
+          "quote": "樊雨婷捧着钱袋回身",
+          "offset": 920,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fan-jade-stone-cloudy",
+          "usage": "visual",
+          "label": "翡翠",
+          "quote": "他从枕下翻出一枚翡翠",
+          "offset": 1086,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "fan-jade-stone-clear",
+          "usage": "visual",
+          "label": "翡翠",
+          "quote": "翡翠缩小一圈，浑浊的颜色渐渐澄清",
+          "offset": 1114,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "lushu-yamen-hall-day",
+          "usage": "visual",
+          "label": "鹿水县县衙正堂",
+          "quote": "场景：鹿水县·县衙正堂，日，内",
+          "offset": 1364,
+          "sceneId": "19-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "李县令双手握着方闲_白袍造型的手",
+          "offset": 1408,
+          "sceneId": "19-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：除魔卫道，不为虚名，本分而已。",
+          "offset": 1472,
+          "sceneId": "19-03"
+        },
+        {
+          "assetId": "li-magistrate-lushu-default",
+          "usage": "visual",
+          "label": "李县令",
+          "quote": "李县令双手握着方闲_白袍造型的手",
+          "offset": 1408,
+          "sceneId": "19-03"
+        },
+        {
+          "assetId": "li-magistrate-lushu-default",
+          "usage": "speaker",
+          "label": "李县令",
+          "quote": "李县令：道长高义！方道长年少有为，淡泊名利，实乃我辈楷模，今生一见三生有幸……",
+          "offset": 1499,
+          "sceneId": "19-03"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿从椅上站起，向前凑近",
+          "offset": 1544,
+          "sceneId": "19-03"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：师兄！",
+          "offset": 1814,
+          "sceneId": "19-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶抬脸看方闲_白袍造型，眼巴巴地等着",
+          "offset": 1655,
+          "sceneId": "19-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的……",
+          "offset": 1641,
+          "sceneId": "19-03"
+        },
+        {
+          "assetId": "northern-herb-ground-night",
+          "usage": "visual",
+          "label": "北域药草地",
+          "quote": "无骨老人采好药草，收进袋中",
+          "offset": 2132,
+          "sceneId": "19-04"
+        },
+        {
+          "assetId": "luohou-secret-room-night",
+          "usage": "visual",
+          "label": "罗睺宫密室",
+          "quote": "密室里，令牌被放到桌子中央",
+          "offset": 2333,
+          "sceneId": "19-04"
+        },
+        {
+          "assetId": "luohou-secret-room-day",
+          "usage": "visual",
+          "label": "罗睺宫密室",
+          "quote": "窗外天色由暗转亮",
+          "offset": 2363,
+          "sceneId": "19-04"
+        },
+        {
+          "assetId": "wugu-elder-default",
+          "usage": "visual",
+          "label": "无骨老人",
+          "quote": "无骨老人采好药草，收进袋中",
+          "offset": 2132,
+          "sceneId": "19-04"
+        },
+        {
+          "assetId": "wugu-elder-default",
+          "usage": "speaker",
+          "label": "无骨老人",
+          "quote": "无骨老人（OS）：把传承让给燕庆，换取实实在在的好处，才是最优选择。",
+          "offset": 2506,
+          "sceneId": "19-04"
+        },
+        {
+          "assetId": "northern-herb-default",
+          "usage": "visual",
+          "label": "药草",
+          "quote": "无骨老人采好药草，收进袋中",
+          "offset": 2132,
+          "sceneId": "19-04"
+        },
+        {
+          "assetId": "northern-herb-bag-default",
+          "usage": "visual",
+          "label": "袋",
+          "quote": "无骨老人采好药草，收进袋中",
+          "offset": 2132,
+          "sceneId": "19-04"
+        },
+        {
+          "assetId": "luohou-unknown-token-default",
+          "usage": "visual",
+          "label": "令牌",
+          "quote": "躺着一块令牌",
+          "offset": 2176,
+          "sceneId": "19-04"
+        },
+        {
+          "assetId": "pei-changzai-red-dress",
+          "usage": "mention",
+          "label": "裴长在",
+          "quote": "裴长在资质比燕庆略高一丝",
+          "offset": 2417,
+          "sceneId": "19-04"
+        },
+        {
+          "assetId": "fan-house-exterior-morning",
+          "usage": "visual",
+          "label": "樊家门前晨光",
+          "quote": "阳光透过柳叶落在他肩上",
+          "offset": 754,
+          "sceneId": "19-02"
+        },
+        {
+          "assetId": "northern-herb-ground-clues-night",
+          "usage": "visual",
+          "label": "药草地现场痕迹",
+          "quote": "断裂兽骨、发黑血迹与几道刀痕旁，躺着一块令牌",
+          "offset": 2160,
+          "sceneId": "19-04"
+        }
+      ]
+    }
+  ]
+}

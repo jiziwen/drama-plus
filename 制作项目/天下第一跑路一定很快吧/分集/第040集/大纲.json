@@ -1,0 +1,231 @@
+{
+  "episodeId": "e040",
+  "scriptDigest": "18d384db20186b96863374e99a7f84f5459ab6a8a20fc20fda1538a8319221d9",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "初秋朝歌",
+      "duration": 7,
+      "summary": "初秋朝歌街头，梧桐叶泛黄，人与妖怪在街上同行。 方闲传讯说明抵达位置，夏叶看狐耳。",
+      "assetIds": [
+        "chaoge-autumn-inn-street-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "chaoge-street-demons-default",
+        "chaoge-street-people-default",
+        "ming-fang-message-pendant-default"
+      ],
+      "sourceSceneIds": [
+        "40-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "师姐来看我",
+      "duration": 20,
+      "summary": "方闲刚发出位置，夏叶在身边。 明正卿回避钱是否够用，方闲指向客栈。",
+      "assetIds": [
+        "chaoge-autumn-inn-street-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-zhengqing-white-031",
+        "chaoge-street-people-default",
+        "chaoge-inn-grand-sign-040-default"
+      ],
+      "sourceSceneIds": [
+        "40-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "爱来不来",
+      "duration": 17,
+      "summary": "三人站在客栈门前，明正卿尚未吃饭。 方闲领夏叶进门，明正卿摸自己的袋子迟疑后跟入。",
+      "assetIds": [
+        "chaoge-autumn-inn-street-day",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "xia-human-tied-hair",
+        "chaoge-inn-grand-sign-040-default",
+        "ming-personal-bag-040-default"
+      ],
+      "sourceSceneIds": [
+        "40-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "展清秋问过你",
+      "duration": 23,
+      "summary": "白日食堂桌边，菜已点好，三人入座。 明正卿说完展清秋的问话，脚悄悄后挪。",
+      "assetIds": [
+        "chaoge-inn-dining-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-zhengqing-white-031",
+        "li-yaohuo-gift-rose-wine-default",
+        "wine-cup-default",
+        "chaoge-inn-meal-default"
+      ],
+      "sourceSceneIds": [
+        "40-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "为什么没回",
+      "duration": 29,
+      "summary": "明正卿脚悄悄后挪，方闲只是点头。 明正卿解释自己忘记了。",
+      "assetIds": [
+        "chaoge-inn-dining-day",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "wine-cup-default",
+        "li-yaohuo-gift-rose-wine-default"
+      ],
+      "sourceSceneIds": [
+        "40-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "武比的打算",
+      "duration": 25,
+      "summary": "明正卿称忘记回传讯，夏叶坐在旁吃饭。 明正卿心里计划故意惜败，夏叶仍在吃饭。",
+      "assetIds": [
+        "chaoge-inn-dining-day",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "wine-cup-default",
+        "xia-human-tied-hair",
+        "chaoge-inn-meal-default"
+      ],
+      "sourceSceneIds": [
+        "40-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "还债的钱",
+      "duration": 30,
+      "summary": "明正卿端杯沉思，方闲在桌对面。 明正卿捧着袋子说不出话，方闲移开目光重新拿酒。",
+      "assetIds": [
+        "chaoge-inn-dining-day",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "fang-debt-repayment-bag-default",
+        "wine-cup-default"
+      ],
+      "sourceSceneIds": [
+        "40-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "不去洛阳",
+      "duration": 16,
+      "summary": "同一食堂桌边，明正卿捧袋，方闲移开目光拿酒。 明正卿收好袋子，心想师兄会放松后再担责任。",
+      "assetIds": [
+        "chaoge-inn-dining-day",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "fang-debt-repayment-bag-default",
+        "wine-cup-default",
+        "li-yaohuo-gift-rose-wine-default"
+      ],
+      "sourceSceneIds": [
+        "40-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "你怕冷么",
+      "duration": 27,
+      "summary": "明正卿收好袋子，心里揣测师兄回山原因。 夏叶答不怕，明正卿想过后点头，摸摸钱袋。",
+      "assetIds": [
+        "chaoge-inn-dining-day",
+        "fang-white",
+        "ming-zhengqing-white-031",
+        "xia-human-tied-hair",
+        "wine-cup-default",
+        "li-yaohuo-gift-rose-wine-default",
+        "chopsticks-default",
+        "fang-debt-repayment-bag-default"
+      ],
+      "sourceSceneIds": [
+        "40-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "床底的客人",
+      "duration": 29,
+      "summary": "夜间空房，红衣少女在窗边托腮闻楼下饭香。 少女藏床底吸走糖芋苗甜香，心里猜两人的关系。",
+      "assetIds": [
+        "chaoge-inn-room-night",
+        "jiang-li-ghost-transparent",
+        "fang-white",
+        "xia-human-tied-hair",
+        "chaoge-inn-candle-default",
+        "chaoge-inn-rocking-chair-default",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default"
+      ],
+      "sourceSceneIds": [
+        "40-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "糖芋苗不甜",
+      "duration": 18,
+      "summary": "姜离藏床底，夏叶仍端着糖芋苗。 方闲取蜜饯给夏叶，从床底拎出半透明少女，少女逐渐凝实。",
+      "assetIds": [
+        "chaoge-inn-room-night",
+        "xia-human-tied-hair",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default",
+        "fang-white",
+        "chaoge-inn-rocking-chair-default",
+        "candied-fruit-009-default",
+        "jiang-li-ghost-transparent",
+        "jiang-li-ghost-solid"
+      ],
+      "sourceSceneIds": [
+        "40-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "别杀我",
+      "duration": 29,
+      "summary": "方闲拎住逐渐凝实的姜离，夏叶捧着蜜饯看过来。 姜离惶恐缩在床上，方闲站床前，夏叶捧蜜饯不再吃。",
+      "assetIds": [
+        "chaoge-inn-room-night",
+        "fang-white",
+        "jiang-li-ghost-solid",
+        "xia-human-tied-hair",
+        "candied-fruit-009-default",
+        "chaoge-inn-candle-default"
+      ],
+      "sourceSceneIds": [
+        "40-04"
+      ],
+      "combat": false
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "episodeId": "e046",
+  "scriptDigest": "f13d2c8952409b4385d41609f760a1825d500183c94fabe2710bf030ef6c4964",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "两剑将交",
+      "duration": 7,
+      "summary": "武比小天地内，两把剑刚要交上；朝歌另一条长街另有动静。 长街上度厄王抽青色巨剑，伪装褪去，威压笼罩百姓。",
+      "assetIds": [
+        "competition-final-woodland-day",
+        "ming-zhengqing-white-031",
+        "xia-competition-alias-xiaqian",
+        "junzi-sword-kurong",
+        "ming-long-sword-default",
+        "chaoge-main-street-crisis-day",
+        "du-e-king-chaoge-043",
+        "du-e-giant-sword-blue-046",
+        "chaoge-civilians-crisis-default",
+        "du-e-king-default"
+      ],
+      "sourceSceneIds": [
+        "46-01"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part2",
+      "title": "锁链贯胸",
+      "duration": 8,
+      "summary": "长街百姓承受威压，右护法在度厄王身旁。 右护法收链退回，修士倒地。",
+      "assetIds": [
+        "chaoge-main-street-crisis-day",
+        "wuzhi-right-guardian-chaoge-disguise",
+        "du-e-king-default",
+        "du-e-giant-sword-blue-046",
+        "wuzhi-right-guardian-white",
+        "right-guardian-soul-chain-046-default",
+        "chaoge-court-cultivator-default",
+        "chaoge-civilians-crisis-default"
+      ],
+      "sourceSceneIds": [
+        "46-01"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part3",
+      "title": "黑雾控人",
+      "duration": 23,
+      "summary": "修士倒下，百姓伏低护住孩子；度厄王和右护法在长街。 雾越屋脊蔓延，受控百姓沉默；二人向武比方向飞去。",
+      "assetIds": [
+        "chaoge-main-street-crisis-day",
+        "du-e-king-default",
+        "wuzhi-right-guardian-white",
+        "du-e-giant-sword-blue-046",
+        "chaoge-civilians-crisis-default"
+      ],
+      "sourceSceneIds": [
+        "46-01"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part4",
+      "title": "先保住最近的人",
+      "duration": 17,
+      "summary": "武比场外黑雾骤临，天光暗下，人群混乱。 陆学真驱雾布屏障，洪声安抚后众人停止推搡。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "lu-xuezhen-default",
+        "competition-spectators-default",
+        "zhan-qingqiu-default",
+        "zhan-fan-045-default",
+        "shouzheng-monk-default",
+        "shouzheng-prayer-beads-045-default"
+      ],
+      "sourceSceneIds": [
+        "46-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "旧人来临",
+      "duration": 16,
+      "summary": "屏障内人群刚稳定，方闲望向外侧黑雾。 度厄王与右护法出现上空，方闲退回人群。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "fang-white",
+        "lu-xuezhen-default",
+        "competition-spectators-default",
+        "du-e-king-default",
+        "wuzhi-right-guardian-white"
+      ],
+      "sourceSceneIds": [
+        "46-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "旧人相认",
+      "duration": 18,
+      "summary": "年轻君王与右护法停在上空，方闲已退回人群。 陆认出旧人，双方对话，曹敬和洛晓晓承受威压。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "lu-xuezhen-default",
+        "fang-white",
+        "competition-spectators-default",
+        "du-e-king-default",
+        "wuzhi-right-guardian-white",
+        "du-e-giant-sword-blue-046",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "luo-sword-sheath-default"
+      ],
+      "sourceSceneIds": [
+        "46-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "鬼门出现",
+      "duration": 13,
+      "summary": "度厄王和右护法在武比场上空，屏障中人群保持清醒。 鬼门已开，掩日与右护法分站度厄两侧，度厄询问众人。",
+      "assetIds": [
+        "competition-ghost-gate-sky-day",
+        "du-e-king-default",
+        "wuzhi-right-guardian-white",
+        "right-guardian-soul-chain-046-default",
+        "underworld-ghost-gate-046-default",
+        "yanri-demon-emperor-purple-046"
+      ],
+      "sourceSceneIds": [
+        "46-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "故事与拖延",
+      "duration": 22,
+      "summary": "鬼门已开，度厄望向屏障中的人群。 方闲吐瓜子皮，爽快答应听故事。",
+      "assetIds": [
+        "competition-ghost-gate-sky-day",
+        "du-e-king-default",
+        "yanri-demon-emperor-purple-046",
+        "wuzhi-right-guardian-white",
+        "underworld-ghost-gate-046-default",
+        "right-guardian-soul-chain-046-default",
+        "competition-outer-hall-day",
+        "fang-white",
+        "lanruo-sunflower-seeds-default",
+        "lu-xuezhen-default",
+        "zhan-qingqiu-default",
+        "shouzheng-monk-default",
+        "competition-spectators-default"
+      ],
+      "sourceSceneIds": [
+        "46-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "猜他拖延",
+      "duration": 26,
+      "summary": "方闲答应听故事，展与守正看着他。 晏温说出拖延的推测，度厄王赞许并许诺国师。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "fang-white",
+        "lu-xuezhen-default",
+        "zhan-qingqiu-default",
+        "shouzheng-monk-default",
+        "yan-wen-default",
+        "competition-spectators-default",
+        "competition-ghost-gate-sky-day",
+        "du-e-king-default",
+        "yanri-demon-emperor-purple-046",
+        "wuzhi-right-guardian-white",
+        "underworld-ghost-gate-046-default",
+        "right-guardian-soul-chain-046-default"
+      ],
+      "sourceSceneIds": [
+        "46-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "不能让他说",
+      "duration": 16,
+      "summary": "度厄王刚赞许方闲，陆学真在屏障前。 陆打断并催贤侄动手，众人看向方闲。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "lu-xuezhen-default",
+        "fang-white",
+        "zhan-qingqiu-default",
+        "shouzheng-monk-default",
+        "yan-wen-default",
+        "competition-spectators-default",
+        "competition-ghost-gate-sky-day",
+        "du-e-king-default",
+        "yanri-demon-emperor-purple-046",
+        "wuzhi-right-guardian-white",
+        "underworld-ghost-gate-046-default",
+        "right-guardian-soul-chain-046-default"
+      ],
+      "sourceSceneIds": [
+        "46-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "封口费",
+      "duration": 27,
+      "summary": "度厄王的笑容停住，屏障里众人看着方闲。 陆许封口费，方闲立刻答应。",
+      "assetIds": [
+        "competition-ghost-gate-sky-day",
+        "du-e-king-default",
+        "yanri-demon-emperor-purple-046",
+        "wuzhi-right-guardian-white",
+        "underworld-ghost-gate-046-default",
+        "du-e-giant-sword-blue-046",
+        "competition-outer-hall-day",
+        "lu-xuezhen-default",
+        "fang-white",
+        "competition-spectators-default"
+      ],
+      "sourceSceneIds": [
+        "46-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "剑指鬼门",
+      "duration": 12,
+      "summary": "方闲答应陆学真，双手尚未抬起，袖中碎剑尚未飞出；鬼门仍在上空。 堂前燕剑锋指向鬼门，稳悬朝歌上空，尚未击中。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "fang-white",
+        "lu-xuezhen-default",
+        "competition-spectators-default",
+        "fang-fractured-sword-fragment",
+        "fang-fractured-sword-default",
+        "competition-ghost-gate-sky-day",
+        "underworld-ghost-gate-046-default",
+        "du-e-king-default",
+        "yanri-demon-emperor-purple-046",
+        "wuzhi-right-guardian-white",
+        "du-e-giant-sword-blue-046"
+      ],
+      "sourceSceneIds": [
+        "46-04"
+      ],
+      "combat": true
+    }
+  ]
+}

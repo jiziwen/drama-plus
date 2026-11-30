@@ -1,0 +1,158 @@
+{
+  "episodeId": "e028",
+  "scriptDigest": "19161762d167a7f5eb084416c06b72068e4d437a46ca20632aa6255c480ccb92",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "废墟雾中",
+      "duration": 23,
+      "summary": "黑山寺梁柱正在砸落，夏叶与宁才辰处在各自的护罩中。 方闲辨认四面传来的声源，察觉脚下气息。",
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "heishan-ten-kings-statues-default",
+        "heishan-elder-voice-default"
+      ],
+      "sourceSceneIds": [
+        "28-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "劈开山体",
+      "duration": 25,
+      "summary": "雾和死气围着废墟，夏叶与宁才辰仍在护罩里。 三人平稳落地，碎石消融，裸地只余白骨和半棵柳树。",
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "heishan-elder-voice-default",
+        "fang-fractured-sword-default",
+        "heishan-ten-kings-statues-default",
+        "ning-caichen-default",
+        "heishan-bones-028-default",
+        "heishan-half-willow-028-default"
+      ],
+      "sourceSceneIds": [
+        "28-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "石中黑门",
+      "duration": 19,
+      "summary": "原黑山寺山址只剩裸地、白骨与半棵柳树。 黑门和巨石被斩消失，方闲确认只余普通泥土。",
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "fang-white",
+        "heishan-hidden-black-door-default",
+        "xia-human-tied-hair",
+        "ning-caichen-default",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "28-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "离开山址",
+      "duration": 9,
+      "summary": "黑门消失，三人仍在原黑山寺山址。 方夏与宁走远，宁回望已无山无庙的空地。",
+      "assetIds": [
+        "heishan-temple-ruins-night",
+        "xia-human-tied-hair",
+        "fang-white",
+        "ning-caichen-default"
+      ],
+      "sourceSceneIds": [
+        "28-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "县衙记案",
+      "duration": 26,
+      "summary": "次日县衙内旧卷宗铺开，刘捕头执笔，方闲在桌旁。 方闲要求额外派人和银两，刘继续写。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "lanruo-captain-liu-default",
+        "lanruo-case-files-default",
+        "lanruo-ink-brush-default",
+        "yamen-orange-default",
+        "lanruo-sunflower-seeds-default"
+      ],
+      "sourceSceneIds": [
+        "28-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "宁兄的一份",
+      "duration": 24,
+      "summary": "刘捕头继续写，宁才辰端坐在一旁。 方夏带整筐橘子离开，刘抱卷宗上报，宁再行一礼。",
+      "assetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "ning-caichen-default",
+        "lanruo-captain-liu-default",
+        "lanruo-ink-brush-default",
+        "lanruo-case-files-default",
+        "xia-human-tied-hair",
+        "yamen-orange-default",
+        "lanruo-orange-basket-default"
+      ],
+      "sourceSceneIds": [
+        "28-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "白云宗传功",
+      "duration": 29,
+      "summary": "白云宗静室，丹药在曹敬面前，孔奇志与弟子、洛晓晓在旁。 孔的弟子离去，洛抱剑鞘关门守在台阶，曹与孔在室内相对。",
+      "assetIds": [
+        "baiyun-quiet-room-day",
+        "kong-qizhi-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "baiyun-transfer-pills-default",
+        "kong-qizhi-disciple-default",
+        "luo-sword-sheath-default"
+      ],
+      "sourceSceneIds": [
+        "28-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "传功与急报",
+      "duration": 12,
+      "summary": "静室门内曹敬、孔奇志相对而坐。 陆学真在太师府握兰若县卷宗踱步，眉头紧皱。",
+      "assetIds": [
+        "baiyun-quiet-room-day",
+        "kong-qizhi-default",
+        "cao-jing-default",
+        "chaoge-taishi-room-028-day",
+        "lu-xuezhen-default",
+        "chaoge-lanruo-urgent-file-default"
+      ],
+      "sourceSceneIds": [
+        "28-04"
+      ],
+      "combat": false
+    }
+  ]
+}

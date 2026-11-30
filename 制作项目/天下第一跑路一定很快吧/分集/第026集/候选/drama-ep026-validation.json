@@ -1,0 +1,40 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 56,
+  "assets": 877,
+  "storyboards": 1,
+  "warnings": [
+    {
+      "code": "SOURCE_ROLE_MISSING_SPEECH",
+      "cardId": "part5",
+      "message": "原文场次 26-02中「梦魇」缺少该角色对应的发声。原句「梦魇（VO）：那个黑裙女孩，我还没施法，她怎么就入梦了？旁边那个白衣女孩是我的！都别跟我抢！」。",
+      "episodeId": "e026"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 26-03中「梦魇_展清秋幻象」缺少该角色对应的画面。原句「△ 方闲_梦境凤冠红袍眼皮一跳，立即把他推开，扶稳歪斜的凤冠。另一名黑服少年走入殿中，容貌正是画像中的展清秋，展开折扇起舞。【形态提示：梦魇_展清秋幻象】」。",
+      "episodeId": "e026"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_SPEECH",
+      "message": "原文场次 26-03中「梦魇」缺少该角色对应的发声。原句「梦魇：死到临头还敢强装镇定？」。",
+      "episodeId": "e026"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "夜入梦的镜头08的对白／音效栏中「那个黑裙女孩，我还没施法，她怎么就入梦了？旁边那个白衣女孩是我的！都别跟我抢！」的原文说话人是梦魇。",
+      "episodeId": "e026"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "黑幕与天雷的镜头02的对白／音效栏中「死到临头还敢强装镇定？」的原文说话人是梦魇。",
+      "episodeId": "e026"
+    },
+    {
+      "code": "DIALOGUE_SPEAKER",
+      "message": "一剑破梦的镜头01的对白／音效栏中「怎么可能！你是天人！」的原文说话人是梦魇。",
+      "episodeId": "e026"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "episodeId": "e045",
+  "scriptDigest": "acb114926cfa76f2563b3b1f4f19764adc9a77bd0ba2eb0e323054376fff145e",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "场边与提醒",
+      "duration": 13,
+      "summary": "场外姑娘们挤在一起，看投影内的比试。 明正卿想开口又咽回，听见上台前方闲的回忆声。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "competition-young-women-default",
+        "competition-spectator-a-default",
+        "competition-spectator-b-default",
+        "zhan-qingqiu-default",
+        "ming-zhengqing-white-031",
+        "zhan-fan-045-default",
+        "ming-long-sword-default",
+        "competition-viewing-projection-default",
+        "competition-ming-zhan-realm-day",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "45-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "退无可退",
+      "duration": 26,
+      "summary": "小天地内明正卿背剑面对持扇展清秋。 明正卿退至边界，稳住剑看向对手。",
+      "assetIds": [
+        "competition-ming-zhan-realm-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "ming-long-sword-default",
+        "zhan-fan-045-default"
+      ],
+      "sourceSceneIds": [
+        "45-01"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part3",
+      "title": "双剑与停顿",
+      "duration": 19,
+      "summary": "明正卿被逼至小天地边界，展清秋持扇逼近。 明被反震掀飞并落稳，陆点头、方兴味渐浓，夏仍不明白停顿。",
+      "assetIds": [
+        "competition-ming-zhan-realm-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-default",
+        "ming-long-sword-default",
+        "zhan-fan-045-default",
+        "zhan-hair-ribbon-045-default",
+        "zhan-qingqiu-loose-hair-045",
+        "ming-second-sword-045-default",
+        "competition-outer-hall-day",
+        "lu-xuezhen-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "competition-viewing-projection-default"
+      ],
+      "sourceSceneIds": [
+        "45-02"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part4",
+      "title": "眼睛的可能性",
+      "duration": 21,
+      "summary": "明正卿卸力站稳，展清秋散发握扇站在对面。 展说出自己能看见所有事物的可能性。",
+      "assetIds": [
+        "competition-ming-zhan-realm-day",
+        "zhan-qingqiu-loose-hair-045",
+        "ming-zhengqing-white-031",
+        "ming-long-sword-default",
+        "ming-second-sword-045-default",
+        "zhan-fan-045-default"
+      ],
+      "sourceSceneIds": [
+        "45-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "钉住可能性",
+      "duration": 30,
+      "summary": "明与散发展清秋对立，双方仍站稳。 明想通先前停顿，展显出消耗；方闲在场外心中分析。",
+      "assetIds": [
+        "competition-ming-zhan-realm-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-loose-hair-045",
+        "ming-long-sword-default",
+        "ming-second-sword-045-default",
+        "zhan-fan-045-default",
+        "competition-outer-hall-day",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "lu-xuezhen-default"
+      ],
+      "sourceSceneIds": [
+        "45-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "只削衣领",
+      "duration": 15,
+      "summary": "两人站在小天地内，明正卿握剑面对散发展清秋。 明只削衣领，展称赞、明收剑，明已在心中说完自己虽不通文艺但能打。",
+      "assetIds": [
+        "competition-ming-zhan-realm-day",
+        "ming-zhengqing-white-031",
+        "zhan-qingqiu-loose-hair-045",
+        "ming-long-sword-default",
+        "zhan-fan-045-default",
+        "zhan-collar-cloth-045-default",
+        "competition-outer-hall-day",
+        "lu-xuezhen-default"
+      ],
+      "sourceSceneIds": [
+        "45-03"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part7",
+      "title": "坦然接受败北",
+      "duration": 25,
+      "summary": "比赛后展清秋走出场外，长发仍散着。 展谢幕后重新束发，心里平和接受败北。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "zhan-qingqiu-loose-hair-045",
+        "zhan-fan-045-default",
+        "competition-young-women-default",
+        "competition-spectator-comfort-default",
+        "competition-attendant-default",
+        "zhan-qingqiu-default"
+      ],
+      "sourceSceneIds": [
+        "45-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "因果与眼睛",
+      "duration": 22,
+      "summary": "方闲目送刚离去的人，夏叶在身旁。 明正卿来到近前，夏叶转头看即将争魁的同门。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "ming-zhengqing-white-031"
+      ],
+      "sourceSceneIds": [
+        "45-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "大师看法",
+      "duration": 20,
+      "summary": "决胜场边，守正盘佛珠，晏温拿梨站在旁边。 守正提醒晏温注意参赛者与师兄的关系。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "yan-wen-default",
+        "shouzheng-monk-default",
+        "shouzheng-prayer-beads-045-default",
+        "yan-pear-045-default"
+      ],
+      "sourceSceneIds": [
+        "45-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "决胜将至",
+      "duration": 20,
+      "summary": "晏温听见守正提示，手里仍拿着梨。 夏叶枯荣出鞘，明的笑僵住，展在场外说要来了。",
+      "assetIds": [
+        "competition-outer-hall-day",
+        "yan-wen-default",
+        "shouzheng-monk-default",
+        "shouzheng-prayer-beads-045-default",
+        "yan-pear-045-default",
+        "competition-final-woodland-day",
+        "ming-zhengqing-white-031",
+        "xia-competition-alias-xiaqian",
+        "junzi-sword-kurong",
+        "kurong-jade-sheath-default",
+        "fang-white",
+        "zhan-qingqiu-default",
+        "competition-viewing-projection-default"
+      ],
+      "sourceSceneIds": [
+        "45-04"
+      ],
+      "combat": false
+    }
+  ]
+}

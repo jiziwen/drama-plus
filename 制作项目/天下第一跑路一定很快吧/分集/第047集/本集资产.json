@@ -1,0 +1,1403 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "cao-jing",
+      "name": "曹敬",
+      "kind": "character"
+    },
+    {
+      "id": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "kind": "character"
+    },
+    {
+      "id": "liu-xiangling",
+      "name": "柳湘灵",
+      "kind": "character"
+    },
+    {
+      "id": "lu-xuezhen",
+      "name": "陆学真",
+      "kind": "character"
+    },
+    {
+      "id": "ji-zhanmei",
+      "name": "姬展眉",
+      "kind": "character"
+    },
+    {
+      "id": "ming-zhengqing",
+      "name": "明正卿",
+      "kind": "character"
+    },
+    {
+      "id": "junzi-sword-029",
+      "name": "陆学真黑木长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "kurong-jade-sheath",
+      "name": "枯荣玉饰剑鞘",
+      "kind": "prop"
+    },
+    {
+      "id": "wuzhi-right-guardian",
+      "name": "武治右护法",
+      "kind": "character"
+    },
+    {
+      "id": "yanri-demon-emperor",
+      "name": "掩日魔帝",
+      "kind": "character"
+    },
+    {
+      "id": "zhan-qingqiu",
+      "name": "展清秋",
+      "kind": "character"
+    },
+    {
+      "id": "du-e-king",
+      "name": "度厄王",
+      "kind": "character"
+    },
+    {
+      "id": "du-e-giant-sword",
+      "name": "度厄王双手巨剑",
+      "kind": "prop"
+    },
+    {
+      "id": "shouzheng-monk",
+      "name": "守正和尚",
+      "kind": "character"
+    },
+    {
+      "id": "yan-wen",
+      "name": "晏温",
+      "kind": "character"
+    },
+    {
+      "id": "competition-outer-hall",
+      "name": "武比场外",
+      "kind": "scene"
+    },
+    {
+      "id": "competition-spectators",
+      "name": "武比观众",
+      "kind": "character"
+    },
+    {
+      "id": "competition-final-woodland",
+      "name": "武比决胜林间小天地",
+      "kind": "scene"
+    },
+    {
+      "id": "shouzheng-prayer-beads-045",
+      "name": "守正佛珠",
+      "kind": "prop"
+    },
+    {
+      "id": "yan-pear-045",
+      "name": "晏温梨子",
+      "kind": "prop"
+    },
+    {
+      "id": "competition-ghost-gate-sky",
+      "name": "武比场外上空鬼门",
+      "kind": "scene"
+    },
+    {
+      "id": "right-guardian-soul-chain-046",
+      "name": "右护法勾魂锁链",
+      "kind": "prop"
+    },
+    {
+      "id": "underworld-ghost-gate-046",
+      "name": "冥府巨大鬼门",
+      "kind": "prop"
+    },
+    {
+      "id": "chaoge-palace-exterior-047",
+      "name": "朝歌皇宫外",
+      "kind": "scene"
+    },
+    {
+      "id": "zuo-wenxuan",
+      "name": "左文宣",
+      "kind": "character"
+    },
+    {
+      "id": "yan-heng",
+      "name": "严衡",
+      "kind": "character"
+    },
+    {
+      "id": "rakshasa-first-047",
+      "name": "第一位八臂罗刹",
+      "kind": "character"
+    },
+    {
+      "id": "rakshasa-second-047",
+      "name": "第二位八臂罗刹",
+      "kind": "character"
+    },
+    {
+      "id": "ox-headed-ghost-047",
+      "name": "牛头恶鬼",
+      "kind": "character"
+    },
+    {
+      "id": "small-ghosts-047",
+      "name": "鬼门小鬼群",
+      "kind": "character"
+    },
+    {
+      "id": "du-e-gate-token-047",
+      "name": "度厄鬼门令牌",
+      "kind": "prop"
+    },
+    {
+      "id": "rakshasa-first-blades-047",
+      "name": "第一罗刹双刀",
+      "kind": "prop"
+    },
+    {
+      "id": "yan-heng-flying-sword-047",
+      "name": "严衡飞剑",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-payment-bags-047",
+      "name": "陆学真封口费储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "competition-viewing-projection",
+      "name": "武比场外观战投影",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "fang-fractured-sword-default",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "versionLabel": "雪白裂纹剑",
+      "imagePrompt": "方闲裂纹长剑，纯白无缝背景，居中单视图，剑身及剑柄完整入镜，雪白长剑剑身布满清晰裂痕，古风修仙三维动画，画面只出现长剑。",
+      "aliases": [
+        "雪白长剑",
+        "长剑"
+      ]
+    },
+    {
+      "id": "cao-jing-default",
+      "subjectId": "cao-jing",
+      "name": "曹敬",
+      "versionLabel": "公子装",
+      "imagePrompt": "架空古风修仙三维动画，青年男性，一身公子打扮，束发，神情灵动；服色与具体外貌可编辑。",
+      "aliases": [
+        "曹敬"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "luo-xiaoxiao-default",
+      "subjectId": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "versionLabel": "玄衣高马尾",
+      "imagePrompt": "架空古风修仙三维动画，少女，玄色衣装，高马尾，身姿利落，面容清秀，细节可编辑。",
+      "aliases": [
+        "洛晓晓",
+        "黑衣少女"
+      ],
+      "voiceDescription": {
+        "text": "少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "fang-fractured-sword-fragment",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂纹剑单枚碎刃",
+      "versionLabel": "单枚碎刃",
+      "imagePrompt": "方闲裂纹剑单枚碎刃，纯白无缝背景，居中单视图，一枚雪白断裂剑身碎片完整入镜，断缘清晰，画面只出现碎刃。",
+      "aliases": [
+        "碎刃"
+      ]
+    },
+    {
+      "id": "liu-xiangling-default",
+      "subjectId": "liu-xiangling",
+      "name": "柳湘灵",
+      "versionLabel": "莲红襦裙",
+      "imagePrompt": "架空古风修仙三维动画，成年女性，莲红色齐腰襦裙掩到鞋面，神态端雅，面容与发型可编辑。",
+      "aliases": [
+        "柳湘灵",
+        "柳姑娘"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。"
+      }
+    },
+    {
+      "id": "lu-xuezhen-default",
+      "subjectId": "lu-xuezhen",
+      "name": "陆学真",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，古风衣袍，仪态稳重，服色与年龄细节可编辑。",
+      "aliases": [
+        "陆学真"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。"
+      }
+    },
+    {
+      "id": "ji-zhanmei-025",
+      "subjectId": "ji-zhanmei",
+      "name": "姬展眉_回城",
+      "versionLabel": "回城",
+      "imagePrompt": "架空古风修仙三维动画，姬展眉本人，成年女性，古风服饰，衣服颜色形制可编辑；枪和坐骑由具体镜头另行配置。",
+      "aliases": [
+        "姬展眉"
+      ],
+      "voiceDescription": {
+        "text": "青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。"
+      }
+    },
+    {
+      "id": "junzi-sword-kurong",
+      "subjectId": "junzi-sword-029",
+      "name": "枯荣",
+      "versionLabel": "枯荣成形",
+      "imagePrompt": "枯荣，纯白无缝背景，居中单视图，同一黑木长剑变化后的剑身，锋刃显露、颜色改变；具体色泽未明，可编辑，仅呈剑体；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "枯荣"
+      ]
+    },
+    {
+      "id": "kurong-jade-sheath-default",
+      "subjectId": "kurong-jade-sheath",
+      "name": "枯荣玉饰剑鞘",
+      "versionLabel": "常态",
+      "imagePrompt": "枯荣玉饰剑鞘，纯白无缝背景，居中单视图，一柄古风剑鞘，配温润玉饰，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "枯荣玉饰剑鞘"
+      ]
+    },
+    {
+      "id": "ming-zhengqing-white-031",
+      "subjectId": "ming-zhengqing",
+      "name": "明正卿_白衣",
+      "versionLabel": "白衣",
+      "imagePrompt": "古风修仙三维动画，明正卿本人，白衣少年，面貌连续，衣饰细节可编辑。",
+      "aliases": [
+        "明正卿"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "wuzhi-right-guardian-white",
+      "subjectId": "wuzhi-right-guardian",
+      "name": "右护法_白衣",
+      "versionLabel": "白衣",
+      "imagePrompt": "古风修仙三维动画，女性右护法，白色古装，面容与衣饰细节可编辑。",
+      "aliases": [
+        "右护法"
+      ],
+      "voiceDescription": {
+        "text": "成年女性声音，中音清楚，稳重谨慎，中等音量，中速，普通话；音色与口音待试音。"
+      }
+    },
+    {
+      "id": "zhan-qingqiu-default",
+      "subjectId": "zhan-qingqiu",
+      "name": "展清秋",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，男性，黑衣金边、赤龙纹、蓝眼睛，年龄和其他细节可编辑。",
+      "aliases": [
+        "展清秋"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "du-e-king-default",
+      "subjectId": "du-e-king",
+      "name": "度厄王",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，年轻君王，满头白发，古风君王服，性别与服色可编辑；未明细节可编辑。",
+      "aliases": [
+        "度厄王"
+      ],
+      "voiceDescription": {
+        "text": "青年成年感声音，中低音，平静清晰，中等音量，中速，普通话；性别口音待试音。"
+      }
+    },
+    {
+      "id": "xia-competition-alias-xiaqian",
+      "subjectId": "xia-ye",
+      "name": "夏叶_化名夏芊",
+      "versionLabel": "化名夏芊",
+      "imagePrompt": "架空古风修仙三维动画，夏叶本人，沿用已选人形外貌与服饰，夏芊是临时化名，不另生一人。",
+      "aliases": [
+        "夏芊",
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "shouzheng-monk-default",
+      "subjectId": "shouzheng-monk",
+      "name": "守正和尚",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，灰衣和尚，身形健硕，面目清秀；发式未明可编辑；未明细节可编辑。",
+      "aliases": [
+        "守正和尚"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中音温润，沉稳清晰，中等音量，中速，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "yan-wen-default",
+      "subjectId": "yan-wen",
+      "name": "晏温",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，青年成年道人，衣饰与面貌可编辑；无味道人是同一人别名；未明细节可编辑。",
+      "aliases": [
+        "晏温"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音柔和，言语平实，中等音量，中速，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "competition-outer-hall-day",
+      "subjectId": "competition-outer-hall",
+      "name": "武比场外",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 武比场外观众与主持者所在处，可看小天地投影。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "武比场外"
+      ]
+    },
+    {
+      "id": "competition-spectators-default",
+      "subjectId": "competition-spectators",
+      "name": "武比观众",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，场外观众群像，人物相互区分；未明细节可编辑。",
+      "aliases": [
+        "武比观众",
+        "观众"
+      ],
+      "voiceDescription": {
+        "text": "多人混合人声，中音至中高音区，现场欢呼或惊惶呼喊按剧情调节音量和节奏；原稿无逐字呼声保持无词，不限定性别，人数音色口音可试音。"
+      }
+    },
+    {
+      "id": "competition-final-woodland-day",
+      "subjectId": "competition-final-woodland",
+      "name": "武比决胜林间小天地",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 决胜小天地，林间空地与苍松可供走位，地貌延续后续47集明确的林间。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "武比决胜林间小天地"
+      ]
+    },
+    {
+      "id": "shouzheng-prayer-beads-045-default",
+      "subjectId": "shouzheng-prayer-beads-045",
+      "name": "守正佛珠",
+      "versionLabel": "常态",
+      "imagePrompt": "守正佛珠，纯白无缝背景，居中单视图，一串完整佛珠，材质颜色未明，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "守正佛珠"
+      ]
+    },
+    {
+      "id": "yan-pear-045-default",
+      "subjectId": "yan-pear-045",
+      "name": "晏温梨子",
+      "versionLabel": "常态",
+      "imagePrompt": "晏温梨子，纯白无缝背景，居中单视图，一只完整梨子，外观可编辑，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "晏温梨子"
+      ]
+    },
+    {
+      "id": "competition-ghost-gate-sky-day",
+      "subjectId": "competition-ghost-gate-sky",
+      "name": "武比场外上空鬼门",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 武比场外广场与上空，地面屏障与上空鬼门空间分开，黑雾和门的出现为动态层。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "武比场外上空鬼门"
+      ]
+    },
+    {
+      "id": "du-e-giant-sword-blue-046",
+      "subjectId": "du-e-giant-sword",
+      "name": "度厄王青色巨剑",
+      "versionLabel": "青色巨剑",
+      "imagePrompt": "度厄王青色巨剑，纯白无缝背景，居中单视图，一柄青色巨剑完整入镜，沿用双手巨剑主体为制作关联，装饰材质未明；黑雾为镜头效果。",
+      "aliases": [
+        "青色巨剑"
+      ]
+    },
+    {
+      "id": "yanri-demon-emperor-purple-046",
+      "subjectId": "yanri-demon-emperor",
+      "name": "掩日魔帝_紫袍骷髅",
+      "versionLabel": "紫袍骷髅",
+      "imagePrompt": "架空古风修仙三维动画，高大骷髅披紫袍，眼窝幽火跳动，与掩日魔帝既有骷髅同主体，骨色衣纹可编辑。",
+      "aliases": [
+        "紫袍骷髅"
+      ],
+      "voiceDescription": {
+        "text": "成年低音感声音，低沉略带空腔，平静清楚，中等音量，中速偏慢，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "right-guardian-soul-chain-046-default",
+      "subjectId": "right-guardian-soul-chain-046",
+      "name": "右护法勾魂锁链",
+      "versionLabel": "常态",
+      "imagePrompt": "右护法勾魂锁链，纯白无缝背景，居中单视图，一条完整锁链，勾魂功能有原文支持，细部材质形制未明，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "右护法勾魂锁链"
+      ]
+    },
+    {
+      "id": "underworld-ghost-gate-046-default",
+      "subjectId": "underworld-ghost-gate-046",
+      "name": "冥府巨大鬼门",
+      "versionLabel": "常态",
+      "imagePrompt": "冥府巨大鬼门，纯白无缝背景，居中单视图，巨大门户单体，门上刻剑树刀山、恶鬼罗刹，与黑山寺门不强认同物，尺寸依镜头）；，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "冥府巨大鬼门"
+      ]
+    },
+    {
+      "id": "chaoge-palace-exterior-047-day",
+      "subjectId": "chaoge-palace-exterior-047",
+      "name": "朝歌皇宫外",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 朝歌宫外道路与宫门，通向武比场方向。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "朝歌皇宫外"
+      ]
+    },
+    {
+      "id": "zuo-wenxuan-default",
+      "subjectId": "zuo-wenxuan",
+      "name": "左文宣",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，白发朱颜老人，古风修行服，服色及性别细节为建议；未明细节可编辑。",
+      "aliases": [
+        "左文宣"
+      ],
+      "voiceDescription": {
+        "text": "老年感声音，中低音，沉稳清楚，中等音量，中速偏慢，普通话；性别音色口音待试音"
+      }
+    },
+    {
+      "id": "yan-heng-default",
+      "subjectId": "yan-heng",
+      "name": "严衡",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，身穿官服的修士，年龄性别及面貌待定；未明细节可编辑。",
+      "aliases": [
+        "严衡"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，中低音，有力清晰，中等偏响，中速，普通话；性别音色口音待试音"
+      }
+    },
+    {
+      "id": "rakshasa-first-047-default",
+      "subjectId": "rakshasa-first-047",
+      "name": "第一位八臂罗刹",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，青面獠牙，八臂高大，披甲，武器独立呈现；未明细节可编辑。",
+      "aliases": [
+        "第一位八臂罗刹",
+        "八臂罗刹"
+      ],
+      "voiceDescription": {
+        "text": "成年低音感声音，粗重破碎、断续，中等音量，慢，普通话；音色口音待试音"
+      }
+    },
+    {
+      "id": "rakshasa-second-047-default",
+      "subjectId": "rakshasa-second-047",
+      "name": "第二位八臂罗刹",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，第二位八臂罗刹，身体形貌衣甲未详，和第一位为不同个体；未明细节可编辑。",
+      "aliases": [
+        "第二位八臂罗刹",
+        "第二位罗刹"
+      ]
+    },
+    {
+      "id": "ox-headed-ghost-047-default",
+      "subjectId": "ox-headed-ghost-047",
+      "name": "牛头恶鬼",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，牛头恶鬼，体貌未明，烈焰为镜头效果，不强定衣饰；未明细节可编辑。",
+      "aliases": [
+        "牛头恶鬼"
+      ]
+    },
+    {
+      "id": "small-ghosts-047-default",
+      "subjectId": "small-ghosts-047",
+      "name": "鬼门小鬼群",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，成群小鬼，形貌数量未详，各个体可区分；未明细节可编辑。",
+      "aliases": [
+        "鬼门小鬼群",
+        "小鬼"
+      ]
+    },
+    {
+      "id": "du-e-gate-token-047-default",
+      "subjectId": "du-e-gate-token-047",
+      "name": "度厄鬼门令牌",
+      "versionLabel": "常态",
+      "imagePrompt": "度厄鬼门令牌，纯白无缝背景，居中单视图，一枚令牌，外观材质未详，与其他令牌无同一证据，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "度厄鬼门令牌"
+      ]
+    },
+    {
+      "id": "rakshasa-first-blades-047-default",
+      "subjectId": "rakshasa-first-blades-047",
+      "name": "第一罗刹双刀",
+      "versionLabel": "常态",
+      "imagePrompt": "第一罗刹双刀，纯白无缝背景，居中单视图，两把刀，形制未明，第一罗刹各持一把，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "第一罗刹双刀"
+      ]
+    },
+    {
+      "id": "yan-heng-flying-sword-047-default",
+      "subjectId": "yan-heng-flying-sword-047",
+      "name": "严衡飞剑",
+      "versionLabel": "常态",
+      "imagePrompt": "严衡飞剑，纯白无缝背景，居中单视图，一柄飞剑，具体形制材质未明，金光为镜头效果，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "严衡飞剑"
+      ]
+    },
+    {
+      "id": "lu-payment-bags-047-default",
+      "subjectId": "lu-payment-bags-047",
+      "name": "陆学真封口费储物袋",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真封口费储物袋，纯白无缝背景，居中单视图，数个储物袋，数量材质未详，为不同袋子实例，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "陆学真封口费储物袋"
+      ]
+    },
+    {
+      "id": "competition-viewing-projection-default",
+      "subjectId": "competition-viewing-projection",
+      "name": "武比场外观战投影",
+      "versionLabel": "常态",
+      "imagePrompt": "古风修仙三维动画，纯白无缝背景、居中单视图；场外观看比试的悬浮光影画面，具体大小和载体未指明可编辑，画面内容由镜头决定。",
+      "aliases": [
+        "武比场外观战投影"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e047",
+      "number": 47,
+      "title": "第四十七集",
+      "script": "第47集　两剑定朝歌\r\n\r\n47-1\r\n场景：武比场外及鬼门前，日，外\r\n人物：方闲_白袍造型、度厄王、掩日魔帝、右护法、陆学真、八臂罗刹、观众\r\n\r\n△堂前燕横在空中。度厄王攥紧巨剑，一枚令牌从掌中飞出，投向黑色门户。\r\n度厄王：你敢出剑？！掩日！右护法！\r\n△鬼门骤然拔高至百丈。青面獠牙的八臂巨人披甲而出，两手持刀，山岭般挡在人前。他弯腰，两指捏向那柄细小碎剑，灼热呼吸扑得近处百姓身形摇晃。\r\n度厄王（只看陆学真）：蚍蜉撼树。\r\n方闲_白袍造型（厌恶退一步）：真丑陋啊……\r\n△他挥手，堂前燕滑翔而起，汹涌剑气洞穿巨眼。罗刹仰倒，巨响滚过全城。有人捂耳蹲下，有人眼前一黑，被身边人扶住。\r\n△罗刹尚未彻底断气，剩下的一只眼紧盯鬼门，声音残破。\r\n八臂罗刹：关……\r\n△第二道剑光轻轻落下，未说完的话停在喉间。巨躯不再动，焦黑血液从伤处淌出。\r\n△度厄王终于转过头。他望着地上尸身，再望碎剑，难以相信刚才发生了什么，握剑的手仍停在原处。\r\n\r\n47-2\r\n场景：皇宫外、武比场外鬼门前，日，外\r\n人物：左文宣、严衡、方闲_白袍造型、陆学真、度厄王、掩日魔帝、右护法、第二位罗刹、牛头恶鬼、小鬼\r\n\r\n△宫外，白发朱颜的老人抬头，一步踏出。身穿官服的严衡紧随其后，直奔黑雾源头，没有在受控人群旁停留。\r\n左文宣：来了。\r\n△鬼门再度扩张。成群小鬼争涌，被陆学真的屏障挡在外面。第二位八臂罗刹刚踏出来，便看见同类尸体，立即想退。\r\n△后方一只燃着烈焰的牛头恶鬼却急不可待，硬将它推出来，自己也跨过门槛。\r\n严衡（飞剑携金光至）：区区鬼物，安敢在此生乱！\r\n△牛头立即缩回门后。严衡一剑斩向门户，爆响过去，门仍完好。牛头这才讥笑着重新露面。\r\n度厄王（重获镇定）：这才对。\r\n左文宣：这么多年过去了，还是只会求助外力。当年是弘光菩萨，现在是冥府鬼国，就这点出息。\r\n度厄王（厉声）：烦死了！动手！\r\n陆学真（急忙）：贤侄，留他一口气！\r\n方闲_白袍造型：好嘞。\r\n△寒气结笼，逼向方闲_白袍造型。勾魂锁链同时冲出，脚下黑洞牵引。三名天人几乎不分先后出手，方闲_白袍造型却只抬起手，堂前燕随之转向。\r\n△剑光掠过，寒笼碎、锁链落、黑洞散。度厄王与右护法砸向地面，骷髅眼里的灵火也骤然暗淡，三者再无站起的力气。\r\n△严衡尚未来得及再攻，剑光已经穿透第二位罗刹，又贯过牛头恶鬼。满地张牙舞爪的小鬼一齐化灰，屏障前终于空下来。\r\n△三具庞大鬼尸横在地上，方闲_白袍造型走到门户前，轻轻敲门。\r\n方闲_白袍造型：还有吗？\r\n△连敲三声，门里空空荡荡。方闲_白袍造型再挥两剑，一剑斩入内部，一剑削去门户。黑门片片消散，漫天死气随之退净，天光重新照回朝歌。\r\n\r\n47-3\r\n场景：武比场外，日，外\r\n人物：方闲_白袍造型、陆学真、左文宣、严衡、度厄王、掩日魔帝、右护法、展清秋、晏温、守正和尚、洛晓晓、曹敬、柳湘灵、姬展眉\r\n\r\n△掩日倒在地上，眼窝幽火将灭未灭。他望着走近的白袍道士，已无力后退。度厄王伏地咳血，仍挣扎着抬头。\r\n掩日魔帝（OS）：当初换了尸骨花，就该掉头走。他不是人间绝顶……绝顶之上，是真仙？近千年前，太阴魔帝忽然消失，难道她已飞升？真令人羡慕啊。\r\n度厄王：很多年以前……\r\n陆学真（立即封住他的嘴）：你累了。\r\n△方闲_白袍造型走到近前，掌心摊开，陆学真痛快抛出几个储物袋。\r\n方闲_白袍造型：给钱。\r\n陆学真：好说，好说。\r\n方闲_白袍造型（接好钱）：故事呢？\r\n陆学真（瞟人群）：这里人多。等下再讲。\r\n△左文宣看过方闲_白袍造型，一时不敢确定。严衡立在旁边，先前的火气早已敛尽。\r\n左文宣：你是……方闲？\r\n方闲_白袍造型（拱手）：左前辈。\r\n左文宣（感叹）：年少有为啊。\r\n左文宣（OS）：听雪楼藏得真好，十几年都不让他出世。也对，没到独步天下之前，怎敢放这样的人下山。原来我也老了。\r\n△严衡看过地上鬼尸，握剑的手慢慢松开。他没有再向前试剑，站位也退让出些，任方闲_白袍造型从身侧走过。方闲_白袍造型向左文宣行完礼，才重新检查手中几个储物袋，神态与方才出剑前全无分别。\r\n△晏温的梨掉在地上。他没去捡，只看着那三具鬼尸。守正闭眼念经，手中佛珠却转得飞快。\r\n晏温（碰他）：要不，咱走？别念了，我请你喝酒去。\r\n守正和尚：我是出家人。\r\n晏温：那还真是遗憾。你看着我喝呗。\r\n△洛晓晓与曹敬隔人相望，都想起当初方闲_白袍造型说过的话，谁也没有开口。展清秋站在原处，神情比旁人平静些，却仍望着方闲_白袍造型。\r\n△柳湘灵看过他，忽然拉回身边公主的注意。\r\n柳湘灵：走啦。去看湖。\r\n△姬展眉随她离开。地上三名魔修仍留着命，陆学真朝方闲_白袍造型使眼色，示意离开人群。\r\n陆学真：回太师府，我们详谈。\r\n方闲_白袍造型（朝投影处示意）：武比。\r\n陆学真：差点忘了。\r\n\r\n47-4\r\n场景：决胜小天地及场外，日，内外\r\n人物：明正卿、夏叶、方闲_白袍造型、陆学真、观众\r\n\r\n△投影重新亮起。明正卿正在林间上蹿下跳，枯荣剑光追着他落，又一棵苍松被拦腰斩断。\r\n明正卿：师姐，师姐别打了！那姓陆的老头是不是睡着了啊？！我说了多少遍认输了？陆学真该不会收了黑钱吧？这么恨我？倒是放我出去啊！\r\n△半个时辰，他已单方面挨打到腰酸，起初还能闭嘴，后来实在憋不住。树干接连倒下，他踩过断枝再翻身，连喘息都夹在求饶里。\r\n△夏叶不接话，仍照掌柜叮嘱，认真出剑。明正卿翻身避开，身后能落脚的树又少一棵。\r\n明正卿：朝廷不会连国师的俸禄都克扣吧？听说陆学真在朝歌有几套宅子，都是这样赚来的？\r\n△场外刚看完鬼门覆灭的人，再度呆住。陆学真脸黑，立刻撤去投影，打开小天地。\r\n△明正卿揉着腰出来，话还没说完，便看见昏倒的人、罗刹尸身、将灭的骷髅灵火和倒地的白衣女子。\r\n明正卿：哎呦，我都说了我认输……我是不是……错过了什么？\r\n△陆学真狠狠瞪他。夏叶却已笑着跑向方闲_白袍造型，手里枯荣稳稳收回鞘中。\r\n夏叶：掌柜的！我赢了！\r\n△方闲_白袍造型转身迎住她。身后鬼尸未收，人群仍未回神，女孩眼里却只有自己的掌柜，与刚赢下的那场比试。\r\n\r\n【第47集完】",
+      "scriptDigest": "a1f62e62d50d90c3f42cc266e48bc346ce514d0d4f25bfbf4294b933b2afd654",
+      "allowedAssetIds": [
+        "competition-ghost-gate-sky-day",
+        "underworld-ghost-gate-046-default",
+        "fang-white",
+        "du-e-king-default",
+        "du-e-giant-sword-blue-046",
+        "du-e-gate-token-047-default",
+        "rakshasa-first-047-default",
+        "rakshasa-first-blades-047-default",
+        "competition-spectators-default",
+        "chaoge-palace-exterior-047-day",
+        "zuo-wenxuan-default",
+        "yan-heng-default",
+        "yan-heng-flying-sword-047-default",
+        "small-ghosts-047-default",
+        "rakshasa-second-047-default",
+        "ox-headed-ghost-047-default",
+        "lu-xuezhen-default",
+        "wuzhi-right-guardian-white",
+        "right-guardian-soul-chain-046-default",
+        "yanri-demon-emperor-purple-046",
+        "competition-outer-hall-day",
+        "lu-payment-bags-047-default",
+        "yan-wen-default",
+        "yan-pear-045-default",
+        "shouzheng-monk-default",
+        "shouzheng-prayer-beads-045-default",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "zhan-qingqiu-default",
+        "liu-xiangling-default",
+        "ji-zhanmei-025",
+        "competition-final-woodland-day",
+        "ming-zhengqing-white-031",
+        "xia-competition-alias-xiaqian",
+        "junzi-sword-kurong",
+        "kurong-jade-sheath-default",
+        "fang-fractured-sword-fragment",
+        "fang-fractured-sword-default",
+        "competition-viewing-projection-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "competition-ghost-gate-sky-day",
+          "usage": "visual",
+          "label": "鬼门和场外",
+          "quote": "场景：武比场外及鬼门前，日，外",
+          "offset": 20,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "underworld-ghost-gate-046-default",
+          "usage": "visual",
+          "label": "鬼门",
+          "quote": "鬼门骤然拔高至百丈",
+          "offset": 132,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（厌恶退一步）",
+          "offset": 219,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（厌恶退一步）：真丑陋啊",
+          "offset": 219,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "fang-fractured-sword-fragment",
+          "usage": "visual",
+          "label": "堂前燕碎剑状态",
+          "quote": "堂前燕横在空中",
+          "offset": 77,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "du-e-king-default",
+          "usage": "visual",
+          "label": "度厄王",
+          "quote": "度厄王攥紧巨剑",
+          "offset": 85,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "du-e-king-default",
+          "usage": "speaker",
+          "label": "度厄王",
+          "quote": "度厄王：你敢出剑？！",
+          "offset": 112,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "du-e-giant-sword-blue-046",
+          "usage": "visual",
+          "label": "青色巨剑",
+          "quote": "度厄王攥紧巨剑",
+          "offset": 85,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "du-e-gate-token-047-default",
+          "usage": "visual",
+          "label": "鬼门令牌",
+          "quote": "一枚令牌从掌中飞出，投向黑色门户",
+          "offset": 93,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "rakshasa-first-047-default",
+          "usage": "visual",
+          "label": "第一罗刹",
+          "quote": "青面獠牙的八臂巨人披甲而出",
+          "offset": 142,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "rakshasa-first-047-default",
+          "usage": "speaker",
+          "label": "第一罗刹残声",
+          "quote": "八臂罗刹：关",
+          "offset": 327,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "rakshasa-first-blades-047-default",
+          "usage": "visual",
+          "label": "罗刹双刀",
+          "quote": "两手持刀",
+          "offset": 156,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "competition-spectators-default",
+          "usage": "visual",
+          "label": "观众",
+          "quote": "有人捂耳蹲下，有人眼前一黑",
+          "offset": 276,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "chaoge-palace-exterior-047-day",
+          "usage": "visual",
+          "label": "宫外",
+          "quote": "宫外，白发朱颜的老人抬头",
+          "offset": 504,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "competition-ghost-gate-sky-day",
+          "usage": "visual",
+          "label": "鬼门与场外",
+          "quote": "场景：皇宫外、武比场外鬼门前，日，外",
+          "offset": 431,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "zuo-wenxuan-default",
+          "usage": "visual",
+          "label": "左文宣",
+          "quote": "白发朱颜的老人抬头",
+          "offset": 507,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "zuo-wenxuan-default",
+          "usage": "speaker",
+          "label": "左文宣",
+          "quote": "左文宣：来了。",
+          "offset": 554,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "yan-heng-default",
+          "usage": "visual",
+          "label": "严衡",
+          "quote": "身穿官服的严衡紧随其后",
+          "offset": 522,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "yan-heng-default",
+          "usage": "speaker",
+          "label": "严衡",
+          "quote": "严衡（飞剑携金光至）：区区鬼物",
+          "offset": 654,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "yan-heng-flying-sword-047-default",
+          "usage": "visual",
+          "label": "严衡飞剑",
+          "quote": "严衡（飞剑携金光至）",
+          "offset": 654,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "underworld-ghost-gate-046-default",
+          "usage": "visual",
+          "label": "鬼门",
+          "quote": "鬼门再度扩张",
+          "offset": 564,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "small-ghosts-047-default",
+          "usage": "visual",
+          "label": "小鬼群",
+          "quote": "成群小鬼争涌",
+          "offset": 571,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "rakshasa-first-047-default",
+          "usage": "visual",
+          "label": "第一罗刹尸身",
+          "quote": "看见同类尸体",
+          "offset": 603,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "rakshasa-second-047-default",
+          "usage": "visual",
+          "label": "第二罗刹",
+          "quote": "第二位八臂罗刹刚踏出来",
+          "offset": 590,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "ox-headed-ghost-047-default",
+          "usage": "visual",
+          "label": "牛头恶鬼",
+          "quote": "一只燃着烈焰的牛头恶鬼",
+          "offset": 620,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "被陆学真的屏障挡在外面",
+          "offset": 578,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "speaker",
+          "label": "陆学真",
+          "quote": "陆学真（急忙）：贤侄，留他一口气！",
+          "offset": 800,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型却只抬起手",
+          "offset": 877,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：好嘞。",
+          "offset": 819,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "fang-fractured-sword-fragment",
+          "usage": "visual",
+          "label": "堂前燕碎剑状态",
+          "quote": "堂前燕随之转向",
+          "offset": 890,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "du-e-king-default",
+          "usage": "visual",
+          "label": "度厄王",
+          "quote": "度厄王与右护法砸向地面",
+          "offset": 918,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "du-e-king-default",
+          "usage": "speaker",
+          "label": "度厄王",
+          "quote": "度厄王（重获镇定）：这才对。",
+          "offset": 722,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "wuzhi-right-guardian-white",
+          "usage": "visual",
+          "label": "右护法",
+          "quote": "度厄王与右护法砸向地面",
+          "offset": 918,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "right-guardian-soul-chain-046-default",
+          "usage": "visual",
+          "label": "勾魂锁链",
+          "quote": "勾魂锁链同时冲出",
+          "offset": 848,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "yanri-demon-emperor-purple-046",
+          "usage": "visual",
+          "label": "掩日骷髅",
+          "quote": "骷髅眼里的灵火也骤然暗淡",
+          "offset": 930,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "competition-outer-hall-day",
+          "usage": "visual",
+          "label": "场外",
+          "quote": "场景：武比场外，日，外",
+          "offset": 1131,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "yanri-demon-emperor-purple-046",
+          "usage": "visual",
+          "label": "掩日",
+          "quote": "掩日倒在地上，眼窝幽火将灭未灭",
+          "offset": 1210,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "yanri-demon-emperor-purple-046",
+          "usage": "speaker",
+          "label": "掩日OS",
+          "quote": "掩日魔帝（OS）：当初换了尸骨花",
+          "offset": 1260,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "du-e-king-default",
+          "usage": "visual",
+          "label": "度厄王",
+          "quote": "度厄王伏地咳血",
+          "offset": 1243,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "du-e-king-default",
+          "usage": "speaker",
+          "label": "度厄王",
+          "quote": "度厄王：很多年以前",
+          "offset": 1331,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "wuzhi-right-guardian-white",
+          "usage": "visual",
+          "label": "右护法",
+          "quote": "地上三名魔修仍留着命",
+          "offset": 1910,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型走到近前",
+          "offset": 1364,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：给钱。",
+          "offset": 1396,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真痛快抛出几个储物袋",
+          "offset": 1381,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "speaker",
+          "label": "陆学真",
+          "quote": "陆学真：好说，好说。",
+          "offset": 1409,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "lu-payment-bags-047-default",
+          "usage": "visual",
+          "label": "储物袋",
+          "quote": "陆学真痛快抛出几个储物袋",
+          "offset": 1381,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "zuo-wenxuan-default",
+          "usage": "visual",
+          "label": "左文宣",
+          "quote": "左文宣看过方闲_白袍造型",
+          "offset": 1462,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "zuo-wenxuan-default",
+          "usage": "speaker",
+          "label": "左文宣",
+          "quote": "左文宣：你是……方闲？",
+          "offset": 1501,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "yan-heng-default",
+          "usage": "visual",
+          "label": "严衡",
+          "quote": "严衡立在旁边",
+          "offset": 1482,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "yan-wen-default",
+          "usage": "visual",
+          "label": "晏温",
+          "quote": "晏温的梨掉在地上",
+          "offset": 1699,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "yan-wen-default",
+          "usage": "speaker",
+          "label": "晏温",
+          "quote": "晏温（碰他）：要不，咱走？",
+          "offset": 1741,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "yan-pear-045-default",
+          "usage": "visual",
+          "label": "梨",
+          "quote": "晏温的梨掉在地上",
+          "offset": 1699,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "shouzheng-monk-default",
+          "usage": "visual",
+          "label": "守正",
+          "quote": "守正闭眼念经",
+          "offset": 1722,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "shouzheng-monk-default",
+          "usage": "speaker",
+          "label": "守正",
+          "quote": "守正和尚：我是出家人。",
+          "offset": 1767,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "shouzheng-prayer-beads-045-default",
+          "usage": "visual",
+          "label": "佛珠",
+          "quote": "手中佛珠却转得飞快",
+          "offset": 1729,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "visual",
+          "label": "洛晓晓",
+          "quote": "洛晓晓与曹敬隔人相望",
+          "offset": 1800,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "visual",
+          "label": "曹敬",
+          "quote": "洛晓晓与曹敬隔人相望",
+          "offset": 1800,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "zhan-qingqiu-default",
+          "usage": "visual",
+          "label": "展清秋",
+          "quote": "展清秋站在原处",
+          "offset": 1835,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "visual",
+          "label": "柳湘灵",
+          "quote": "柳湘灵看过他",
+          "offset": 1867,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "speaker",
+          "label": "柳湘灵",
+          "quote": "柳湘灵：走啦。去看湖。",
+          "offset": 1888,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "ji-zhanmei-025",
+          "usage": "visual",
+          "label": "姬展眉",
+          "quote": "姬展眉随她离开",
+          "offset": 1902,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "rakshasa-first-047-default",
+          "usage": "visual",
+          "label": "第一罗刹尸体",
+          "quote": "那三具鬼尸",
+          "offset": 1716,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "rakshasa-second-047-default",
+          "usage": "visual",
+          "label": "第二罗刹尸体",
+          "quote": "那三具鬼尸",
+          "offset": 1716,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "ox-headed-ghost-047-default",
+          "usage": "visual",
+          "label": "牛头鬼尸体",
+          "quote": "那三具鬼尸",
+          "offset": 1716,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "competition-final-woodland-day",
+          "usage": "visual",
+          "label": "决胜林间",
+          "quote": "明正卿正在林间上蹿下跳",
+          "offset": 2055,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "competition-outer-hall-day",
+          "usage": "visual",
+          "label": "比赛场外",
+          "quote": "场外刚看完鬼门覆灭的人",
+          "offset": 2299,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿正在林间上蹿下跳",
+          "offset": 2055,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：师姐，师姐别打了！",
+          "offset": 2089,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "xia-competition-alias-xiaqian",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶不接话",
+          "offset": 2215,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "xia-competition-alias-xiaqian",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的！我赢了！",
+          "offset": 2452,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "junzi-sword-kurong",
+          "usage": "visual",
+          "label": "枯荣",
+          "quote": "手里枯荣稳稳收回鞘中",
+          "offset": 2439,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "kurong-jade-sheath-default",
+          "usage": "visual",
+          "label": "枯荣剑鞘",
+          "quote": "手里枯荣稳稳收回鞘中",
+          "offset": 2439,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型转身迎住她",
+          "offset": 2466,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真脸黑",
+          "offset": 2316,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "competition-spectators-default",
+          "usage": "visual",
+          "label": "场外观众",
+          "quote": "场外刚看完鬼门覆灭的人",
+          "offset": 2299,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "rakshasa-first-047-default",
+          "usage": "visual",
+          "label": "罗刹尸身",
+          "quote": "罗刹尸身",
+          "offset": 2361,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "yanri-demon-emperor-purple-046",
+          "usage": "visual",
+          "label": "掩日残余灵火",
+          "quote": "将灭的骷髅灵火",
+          "offset": 2366,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "wuzhi-right-guardian-white",
+          "usage": "visual",
+          "label": "右护法",
+          "quote": "倒地的白衣女子",
+          "offset": 2374,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "fang-fractured-sword-fragment",
+          "usage": "visual",
+          "label": "罗刹捏向细小碎剑",
+          "quote": "两指捏向那柄细小碎剑",
+          "offset": 173,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "fang-fractured-sword-default",
+          "usage": "visual",
+          "label": "方闲裂纹长剑",
+          "quote": "堂前燕横在空中",
+          "offset": 77,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "fang-fractured-sword-default",
+          "usage": "visual",
+          "label": "方闲裂纹长剑",
+          "quote": "堂前燕随之转向",
+          "offset": 890,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "competition-outer-hall-day",
+          "usage": "visual",
+          "label": "武比场外",
+          "quote": "有人捂耳蹲下",
+          "offset": 276,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "competition-outer-hall-day",
+          "usage": "visual",
+          "label": "武比场外",
+          "quote": "被陆学真的屏障挡在外面",
+          "offset": 578,
+          "sceneId": "47-02"
+        },
+        {
+          "assetId": "rakshasa-first-047-default",
+          "usage": "speaker",
+          "label": "第一罗刹灼热无词呼吸",
+          "quote": "灼热呼吸扑得近处百姓身形摇晃",
+          "offset": 184,
+          "sceneId": "47-01"
+        },
+        {
+          "assetId": "du-e-king-default",
+          "usage": "speaker",
+          "label": "度厄王伏地无词咳血",
+          "quote": "度厄王伏地咳血",
+          "offset": 1243,
+          "sceneId": "47-03"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿求饶时喘息",
+          "quote": "连喘息都夹在求饶里",
+          "offset": 2202,
+          "sceneId": "47-04"
+        },
+        {
+          "assetId": "competition-viewing-projection-default",
+          "usage": "visual",
+          "label": "重新亮起的投影",
+          "quote": "投影重新亮起",
+          "offset": 2048,
+          "sceneId": "47-04"
+        }
+      ]
+    }
+  ]
+}

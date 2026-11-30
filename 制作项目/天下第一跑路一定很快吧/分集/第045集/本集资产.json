@@ -1,0 +1,1043 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "lu-xuezhen",
+      "name": "陆学真",
+      "kind": "character"
+    },
+    {
+      "id": "ming-zhengqing",
+      "name": "明正卿",
+      "kind": "character"
+    },
+    {
+      "id": "ming-long-sword",
+      "name": "明正卿长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "junzi-sword-029",
+      "name": "陆学真黑木长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "kurong-jade-sheath",
+      "name": "枯荣玉饰剑鞘",
+      "kind": "prop"
+    },
+    {
+      "id": "zhan-qingqiu",
+      "name": "展清秋",
+      "kind": "character"
+    },
+    {
+      "id": "shouzheng-monk",
+      "name": "守正和尚",
+      "kind": "character"
+    },
+    {
+      "id": "yan-wen",
+      "name": "晏温",
+      "kind": "character"
+    },
+    {
+      "id": "competition-outer-hall",
+      "name": "武比场外",
+      "kind": "scene"
+    },
+    {
+      "id": "competition-young-women",
+      "name": "武比场外姑娘们",
+      "kind": "character"
+    },
+    {
+      "id": "competition-ming-zhan-realm",
+      "name": "明正卿展清秋对阵小天地",
+      "kind": "scene"
+    },
+    {
+      "id": "competition-final-woodland",
+      "name": "武比决胜林间小天地",
+      "kind": "scene"
+    },
+    {
+      "id": "competition-spectator-a",
+      "name": "观众甲",
+      "kind": "character"
+    },
+    {
+      "id": "competition-spectator-b",
+      "name": "观众乙",
+      "kind": "character"
+    },
+    {
+      "id": "competition-attendant",
+      "name": "武比场外侍者",
+      "kind": "character"
+    },
+    {
+      "id": "competition-spectator-comfort",
+      "name": "场外安慰展清秋观众",
+      "kind": "character"
+    },
+    {
+      "id": "zhan-fan-045",
+      "name": "展清秋折扇",
+      "kind": "prop"
+    },
+    {
+      "id": "zhan-hair-ribbon-045",
+      "name": "展清秋发带",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-second-sword-045",
+      "name": "明正卿第二把剑",
+      "kind": "prop"
+    },
+    {
+      "id": "shouzheng-prayer-beads-045",
+      "name": "守正佛珠",
+      "kind": "prop"
+    },
+    {
+      "id": "yan-pear-045",
+      "name": "晏温梨子",
+      "kind": "prop"
+    },
+    {
+      "id": "zhan-collar-cloth-045",
+      "name": "展清秋衣领落布",
+      "kind": "prop"
+    },
+    {
+      "id": "competition-viewing-projection",
+      "name": "武比场外观战投影",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "lu-xuezhen-default",
+      "subjectId": "lu-xuezhen",
+      "name": "陆学真",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，古风衣袍，仪态稳重，服色与年龄细节可编辑。",
+      "aliases": [
+        "陆学真"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，沉稳清楚，中等音量，中速，中文普通话；音色及口音可编辑。"
+      }
+    },
+    {
+      "id": "ming-long-sword-default",
+      "subjectId": "ming-long-sword",
+      "name": "明正卿长剑",
+      "versionLabel": "长剑",
+      "imagePrompt": "明正卿长剑，纯白无缝背景，居中单视图，一柄古风长剑及固有剑鞘完整入镜，材质颜色可编辑，画面只出现长剑与剑鞘。",
+      "aliases": [
+        "明正卿长剑"
+      ]
+    },
+    {
+      "id": "junzi-sword-kurong",
+      "subjectId": "junzi-sword-029",
+      "name": "枯荣",
+      "versionLabel": "枯荣成形",
+      "imagePrompt": "枯荣，纯白无缝背景，居中单视图，同一黑木长剑变化后的剑身，锋刃显露、颜色改变；具体色泽未明，可编辑，仅呈剑体；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "枯荣"
+      ]
+    },
+    {
+      "id": "kurong-jade-sheath-default",
+      "subjectId": "kurong-jade-sheath",
+      "name": "枯荣玉饰剑鞘",
+      "versionLabel": "常态",
+      "imagePrompt": "枯荣玉饰剑鞘，纯白无缝背景，居中单视图，一柄古风剑鞘，配温润玉饰，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "枯荣玉饰剑鞘"
+      ]
+    },
+    {
+      "id": "ming-zhengqing-white-031",
+      "subjectId": "ming-zhengqing",
+      "name": "明正卿_白衣",
+      "versionLabel": "白衣",
+      "imagePrompt": "古风修仙三维动画，明正卿本人，白衣少年，面貌连续，衣饰细节可编辑。",
+      "aliases": [
+        "明正卿"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "zhan-qingqiu-default",
+      "subjectId": "zhan-qingqiu",
+      "name": "展清秋",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，男性，黑衣金边、赤龙纹、蓝眼睛，年龄和其他细节可编辑。",
+      "aliases": [
+        "展清秋"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "xia-competition-alias-xiaqian",
+      "subjectId": "xia-ye",
+      "name": "夏叶_化名夏芊",
+      "versionLabel": "化名夏芊",
+      "imagePrompt": "架空古风修仙三维动画，夏叶本人，沿用已选人形外貌与服饰，夏芊是临时化名，不另生一人。",
+      "aliases": [
+        "夏芊",
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "shouzheng-monk-default",
+      "subjectId": "shouzheng-monk",
+      "name": "守正和尚",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，灰衣和尚，身形健硕，面目清秀；发式未明可编辑；未明细节可编辑。",
+      "aliases": [
+        "守正和尚"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中音温润，沉稳清晰，中等音量，中速，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "yan-wen-default",
+      "subjectId": "yan-wen",
+      "name": "晏温",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，青年成年道人，衣饰与面貌可编辑；无味道人是同一人别名；未明细节可编辑。",
+      "aliases": [
+        "晏温"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音柔和，言语平实，中等音量，中速，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "competition-outer-hall-day",
+      "subjectId": "competition-outer-hall",
+      "name": "武比场外",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 武比场外观众与主持者所在处，可看小天地投影。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "武比场外"
+      ]
+    },
+    {
+      "id": "competition-young-women-default",
+      "subjectId": "competition-young-women",
+      "name": "武比场外姑娘们",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，站在两旁的姑娘群像，人物相互区分；未明细节可编辑。",
+      "aliases": [
+        "武比场外姑娘们"
+      ],
+      "voiceDescription": {
+        "text": "青年女性群声，中高音区，呼喊及尖叫音量较高、节奏随现场起伏；未给逐字内容部分保持无词，人数、音色、口音与语言可试音调整。"
+      }
+    },
+    {
+      "id": "competition-ming-zhan-realm-day",
+      "subjectId": "competition-ming-zhan-realm",
+      "name": "明正卿展清秋对阵小天地",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 比赛小天地，平坦对阵空间及可抵达的边界；地貌未明，可编辑。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "明正卿展清秋对阵小天地"
+      ]
+    },
+    {
+      "id": "competition-final-woodland-day",
+      "subjectId": "competition-final-woodland",
+      "name": "武比决胜林间小天地",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 决胜小天地，林间空地与苍松可供走位，地貌延续后续47集明确的林间。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "武比决胜林间小天地"
+      ]
+    },
+    {
+      "id": "competition-spectator-a-default",
+      "subjectId": "competition-spectator-a",
+      "name": "观众甲",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，观赛女孩，年龄及衣色可编辑；未明细节可编辑。",
+      "aliases": [
+        "观众甲"
+      ],
+      "voiceDescription": {
+        "text": "青年感女声，中高音清亮，热烈清楚，偏响，中速偏快，普通话；口音待试音"
+      }
+    },
+    {
+      "id": "competition-spectator-b-default",
+      "subjectId": "competition-spectator-b",
+      "name": "观众乙",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，与甲可区分的观赛女孩，年龄及衣色可编辑；未明细节可编辑。",
+      "aliases": [
+        "观众乙"
+      ],
+      "voiceDescription": {
+        "text": "青年感女声，中高音明亮，热烈清楚，偏响，中速偏快，普通话；口音待试音"
+      }
+    },
+    {
+      "id": "competition-attendant-default",
+      "subjectId": "competition-attendant",
+      "name": "武比场外侍者",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，比赛现场侍者，性别和外貌未明可编辑；未明细节可编辑。",
+      "aliases": [
+        "武比场外侍者"
+      ]
+    },
+    {
+      "id": "competition-spectator-comfort-default",
+      "subjectId": "competition-spectator-comfort",
+      "name": "场外安慰展清秋观众",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，观赛群体，人物可区分，未确认与观众甲乙同一人；未明细节可编辑。",
+      "aliases": [
+        "场外安慰展清秋观众",
+        "观众"
+      ],
+      "voiceDescription": {
+        "text": "青年感女声，清亮，扬声安慰，中等偏响，中速，普通话；群声不虚构其他词句"
+      }
+    },
+    {
+      "id": "zhan-qingqiu-loose-hair-045",
+      "subjectId": "zhan-qingqiu",
+      "name": "展清秋_散发",
+      "versionLabel": "发带斩断散发",
+      "imagePrompt": "架空古风修仙三维动画，展清秋男性本人，蓝眼，玄衣，与原本人面貌一致，长发散下；色纹细节可编辑。",
+      "aliases": [
+        "展清秋散发"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音清亮，温和平稳清晰，中等音量，中速，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "zhan-fan-045-default",
+      "subjectId": "zhan-fan-045",
+      "name": "展清秋折扇",
+      "versionLabel": "常态",
+      "imagePrompt": "展清秋折扇，纯白无缝背景，居中单视图，一把完整古风折扇，开合状态按镜头，扇面材质纹样未明，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "展清秋折扇"
+      ]
+    },
+    {
+      "id": "zhan-hair-ribbon-045-default",
+      "subjectId": "zhan-hair-ribbon-045",
+      "name": "展清秋发带",
+      "versionLabel": "常态",
+      "imagePrompt": "展清秋发带，纯白无缝背景，居中单视图，一条古风发带，颜色材质未明，断裂时用碎带状态，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "展清秋发带"
+      ]
+    },
+    {
+      "id": "ming-second-sword-045-default",
+      "subjectId": "ming-second-sword-045",
+      "name": "明正卿第二把剑",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿第二把剑，纯白无缝背景，居中单视图，一柄古风长剑，与第一柄剑是同时存在的两个实例，具体样式未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "明正卿第二把剑"
+      ]
+    },
+    {
+      "id": "shouzheng-prayer-beads-045-default",
+      "subjectId": "shouzheng-prayer-beads-045",
+      "name": "守正佛珠",
+      "versionLabel": "常态",
+      "imagePrompt": "守正佛珠，纯白无缝背景，居中单视图，一串完整佛珠，材质颜色未明，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "守正佛珠"
+      ]
+    },
+    {
+      "id": "yan-pear-045-default",
+      "subjectId": "yan-pear-045",
+      "name": "晏温梨子",
+      "versionLabel": "常态",
+      "imagePrompt": "晏温梨子，纯白无缝背景，居中单视图，一只完整梨子，外观可编辑，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "晏温梨子"
+      ]
+    },
+    {
+      "id": "zhan-collar-cloth-045-default",
+      "subjectId": "zhan-collar-cloth-045",
+      "name": "展清秋衣领落布",
+      "versionLabel": "常态",
+      "imagePrompt": "展清秋衣领落布，纯白无缝背景，居中单视图，一小缕被剑削落的黑色衣领布片，画面只出现该资产，形状未明确可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "展清秋衣领落布"
+      ]
+    },
+    {
+      "id": "competition-viewing-projection-default",
+      "subjectId": "competition-viewing-projection",
+      "name": "武比场外观战投影",
+      "versionLabel": "常态",
+      "imagePrompt": "古风修仙三维动画，纯白无缝背景、居中单视图；场外观看比试的悬浮光影画面，具体大小和载体未指明可编辑，画面内容由镜头决定。",
+      "aliases": [
+        "武比场外观战投影"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e045",
+      "number": 45,
+      "title": "第四十五集",
+      "script": "第45集　两双不一样的眼睛\r\n\r\n45-1\r\n场景：武比场外及小天地，日，外转内\r\n人物：方闲_白袍造型、明正卿、展清秋、夏叶、陆学真、观众\r\n\r\n△场边女孩们挤在一起，喊声此起彼伏。投影里的展清秋身着玄衣，手持折扇，遥对背剑少年。\r\n观众甲：人间理想展清秋！星河滚烫展清秋！\r\n观众乙：相公相公！看我一眼！\r\n△明正卿张了张嘴，又把话咽回去。上台前，方闲_白袍造型的叮嘱还留在耳边。\r\n方闲_白袍造型（回忆声）：闭嘴，等会直接动手。\r\n△明正卿不再客套，点头，拔剑便斩向展清秋左腿，左手同时按向折扇，抢攻之余封住反击。\r\n△展清秋蓝眼微亮，折扇展开，正好挡住剑锋。明正卿左手抓空，眼前对手的身影仿佛缺失了一瞬，忽然已近到身前。\r\n△明正卿迅速后退，脚跟贴地滑开，始终不肯轻率追击。展清秋却从容逼近，折扇随步而动，让他找不到停下来观察的空隙。\r\n△小天地边界渐近，明正卿再退一步，便无处可避。他沉住气，身形绷紧，握剑的手稳稳压住，抬眼迎上那双淡蓝眼睛。\r\n明正卿（OS）：都说他花时间学六艺，修行难免落后。可他真的全做到了。现在还看不出套路，不能贸然出剑露出破绽。但这方小天地，已经退无可退。\r\n\r\n45-2\r\n场景：武比小天地及场外，日，内外\r\n人物：明正卿、展清秋、方闲_白袍造型、夏叶、陆学真、观众\r\n\r\n△明正卿横剑斩出，气势凌厉，仿佛宁可两败俱伤。展清秋像早已看穿，干脆俯身，折扇合拢，准备直刺。\r\n△剑刃擦过发带，发带断开。展清秋长发散下，还未完全飘落，耳边便响起第二道风声。\r\n△明正卿另一只手中已多出一把剑，借着横斩掩护，直取展清秋脖颈。先前让出的那点空隙，恰好被这一剑封死。\r\n△场外有人急得屏住呼吸。陆学真目光始终跟着二人，随时能挡下超出分寸的杀招。\r\n△就在剑锋将至的刹那，明正卿忽然停了一瞬。他没有收力的意思，身体却不由自主顿住。\r\n△展清秋折扇从直刺改成格挡，弹开剑身，巨大的反震将明正卿掀飞。两把剑一起偏出，未能碰上衣襟。\r\n△明正卿飞出数丈，卸力落稳，胸口仍在起伏。他看一眼自己的手，神色从错愕变成凝重。\r\n△陆学真微微点头，方闲_白袍造型却像发现新鲜物件，越看越有兴味。夏叶在旁专心盯着投影，眼神又随着两把剑转回，还没弄明白那一下为什么停住。\r\n展清秋（握紧折扇）：你的眼睛能看到万物死线对吧？有形的，无形的，连概念性的存在都能斩断。\r\n明正卿（调整呼吸）：过誉了，以后或许可以做到，但不是现在。\r\n展清秋（抬手）：我的眼睛和你一样，都是特别的。我能看到所有事物的可能性。\r\n明正卿：不止如此吧。\r\n展清秋：我还能把看到的可能性“钉住”。\r\n展清秋（OS）：短时间不能再用这双眼睛了。看到并选择未来，消耗太大。现在也只能延迟，等境界提高，才能有更大作用。\r\n△明正卿想通先前那一瞬，神情反而轻松下来。展清秋握着扇柄，仍保持端正站姿，额间却已显出消耗。\r\n方闲_白袍造型（OS）：原来如此。现在能让不利于自己的事延迟发生，比起时间，更偏向因果。这种能力，我也模拟不来。\r\n\r\n45-3\r\n场景：武比小天地及场外，日，内外\r\n人物：明正卿、展清秋、方闲_白袍造型、夏叶、陆学真、观众\r\n\r\n明正卿（奋起）：好了，继续！\r\n△话落不过须臾，剑已再次逼近展清秋脖颈。明正卿不再试探，先手里凝着足够击穿眼前防御的力量。\r\n△这一次，展清秋没有提前闪开，也没能再让那一剑停住。剑刃贴着领口过去，一缕黑布飘下来，落向地面。\r\n△陆学真并未出手挡招。明正卿稳稳收住分寸，只削去衣领，没有留下伤口。展清秋看看那片落布，终于失笑。\r\n展清秋：明兄好身手。\r\n△明正卿站了好一会儿才收剑。那点久违的自信回到眉眼间，他看看对面，不再像进茶楼时那般拘谨。\r\n明正卿（OS）：不读诗书，不通礼乐，可我能打啊。\r\n△走出场外，展清秋还没站稳，女孩们的安慰便一齐涌来。他停步，折扇横在身前，微微躬身谢幕。\r\n观众：展清秋你别在意！\r\n展清秋：谢谢。\r\n△尖叫声再起。展清秋最后朝明正卿笑笑，才随侍者离开。他重新束好长发，动作比平常慢了一些，神色却很平和。\r\n展清秋（OS）：原来输了，也能坦然接受。过去太依赖这双眼睛，连可能失态的麻烦都提前避开，反倒没想过败北是什么滋味。\r\n方闲_白袍造型（轻叹）：了不得啊。\r\n方闲_白袍造型（OS）：怪不得他猜我不参比。看见未来一角，就能推测许多事。可凡事都尽在掌握，也会无趣吧。这次败北，对他反而新鲜。\r\n方闲_白袍造型（OS）：以我的修为，用这双眼睛，大概能做到更多不可思议的事。\r\n△他目送展清秋，仍在回想刚才的那一瞬。明正卿来到近前，夏叶也转过头，看向这位即将与自己争魁的同门。\r\n\r\n45-4\r\n场景：武比场边及决胜小天地，日，外转内\r\n人物：夏叶、明正卿、方闲_白袍造型、展清秋、守正和尚、晏温\r\n\r\n△守正盘着佛珠，晏温拿着梨子，在旁边看即将开始的决胜。\r\n晏温：大师，你觉得他俩谁能夺魁？\r\n守正和尚：夏芊。\r\n晏温：哦？大师何出此言？明正卿天生仙体，可斩万物，称不上英雄么？\r\n守正和尚（叹气）：你着相了。难道你没发现，夏芊和明正卿那位师兄，关系很密切么……\r\n△晏温被梨汁呛得咳起来，连连捶胸。场内，明正卿看看夏叶，小心换好称呼。\r\n明正卿：嫂……师姐啊，看在师兄的份上，你下手可得轻点啊……\r\n△夏叶没回答，认真拔出枯荣，握剑的姿势比武治县练习时稳了许多。\r\n方闲_白袍造型（回忆声）：面对明正卿不用留手，必须要出重拳。明正卿身子骨结实，不怕疼的。\r\n△场外，展清秋屏息看向投影，生怕漏过任何细节。夏叶的剑已经出鞘，明正卿的笑慢慢僵在脸上。\r\n展清秋：要来了！\r\n\r\n【第45集完】",
+      "scriptDigest": "acb114926cfa76f2563b3b1f4f19764adc9a77bd0ba2eb0e323054376fff145e",
+      "allowedAssetIds": [
+        "competition-outer-hall-day",
+        "competition-ming-zhan-realm-day",
+        "competition-young-women-default",
+        "competition-spectator-a-default",
+        "competition-spectator-b-default",
+        "zhan-qingqiu-default",
+        "zhan-fan-045-default",
+        "ming-zhengqing-white-031",
+        "ming-long-sword-default",
+        "fang-white",
+        "ming-second-sword-045-default",
+        "zhan-qingqiu-loose-hair-045",
+        "zhan-hair-ribbon-045-default",
+        "lu-xuezhen-default",
+        "xia-competition-alias-xiaqian",
+        "competition-spectator-comfort-default",
+        "competition-attendant-default",
+        "competition-final-woodland-day",
+        "shouzheng-monk-default",
+        "shouzheng-prayer-beads-045-default",
+        "yan-wen-default",
+        "yan-pear-045-default",
+        "junzi-sword-kurong",
+        "kurong-jade-sheath-default",
+        "zhan-collar-cloth-045-default",
+        "competition-viewing-projection-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "competition-outer-hall-day",
+          "usage": "visual",
+          "label": "场外",
+          "quote": "场边女孩们挤在一起",
+          "offset": 75,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "competition-ming-zhan-realm-day",
+          "usage": "visual",
+          "label": "比赛小天地",
+          "quote": "小天地边界渐近",
+          "offset": 374,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "competition-young-women-default",
+          "usage": "visual",
+          "label": "场边女孩",
+          "quote": "场边女孩们挤在一起",
+          "offset": 75,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "competition-spectator-a-default",
+          "usage": "visual",
+          "label": "观众甲",
+          "quote": "观众甲：人间理想展清秋！",
+          "offset": 118,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "competition-spectator-a-default",
+          "usage": "speaker",
+          "label": "观众甲",
+          "quote": "观众甲：人间理想展清秋！",
+          "offset": 118,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "competition-spectator-b-default",
+          "usage": "visual",
+          "label": "观众乙",
+          "quote": "观众乙：相公相公！看我一眼！",
+          "offset": 140,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "competition-spectator-b-default",
+          "usage": "speaker",
+          "label": "观众乙",
+          "quote": "观众乙：相公相公！看我一眼！",
+          "offset": 140,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "zhan-qingqiu-default",
+          "usage": "visual",
+          "label": "展清秋",
+          "quote": "投影里的展清秋身着玄衣，手持折扇",
+          "offset": 92,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "zhan-fan-045-default",
+          "usage": "visual",
+          "label": "展清秋折扇",
+          "quote": "投影里的展清秋身着玄衣，手持折扇",
+          "offset": 92,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿不再客套，点头，拔剑便斩向展清秋左腿",
+          "offset": 220,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿OS",
+          "quote": "明正卿（OS）：都说他花时间学六艺",
+          "offset": 428,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "ming-long-sword-default",
+          "usage": "visual",
+          "label": "明正卿长剑",
+          "quote": "拔剑便斩向展清秋左腿",
+          "offset": 231,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲回忆声",
+          "quote": "方闲_白袍造型（回忆声）：闭嘴，等会直接动手。",
+          "offset": 194,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "competition-ming-zhan-realm-day",
+          "usage": "visual",
+          "label": "小天地",
+          "quote": "场景：武比小天地及场外，日，内外",
+          "offset": 506,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "competition-outer-hall-day",
+          "usage": "visual",
+          "label": "场外",
+          "quote": "场外有人急得屏住呼吸",
+          "offset": 699,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿横剑斩出",
+          "offset": 557,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿（调整呼吸）：过誉了",
+          "offset": 985,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "ming-long-sword-default",
+          "usage": "visual",
+          "label": "第一剑",
+          "quote": "明正卿横剑斩出",
+          "offset": 557,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "ming-second-sword-045-default",
+          "usage": "visual",
+          "label": "第二剑",
+          "quote": "明正卿另一只手中已多出一把剑",
+          "offset": 647,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "zhan-qingqiu-default",
+          "usage": "visual",
+          "label": "展清秋束发",
+          "quote": "剑刃擦过发带，发带断开",
+          "offset": 606,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "zhan-qingqiu-loose-hair-045",
+          "usage": "visual",
+          "label": "展清秋散发",
+          "quote": "展清秋长发散下",
+          "offset": 618,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "zhan-qingqiu-loose-hair-045",
+          "usage": "speaker",
+          "label": "展清秋",
+          "quote": "展清秋（握紧折扇）：你的眼睛能看到万物死线对吧？",
+          "offset": 939,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "zhan-fan-045-default",
+          "usage": "visual",
+          "label": "折扇",
+          "quote": "展清秋折扇从直刺改成格挡",
+          "offset": 780,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "zhan-hair-ribbon-045-default",
+          "usage": "visual",
+          "label": "发带",
+          "quote": "剑刃擦过发带，发带断开",
+          "offset": 606,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真目光始终跟着二人",
+          "offset": 710,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型却像发现新鲜物件",
+          "offset": 878,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲OS",
+          "quote": "方闲_白袍造型（OS）：原来如此。",
+          "offset": 1193,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "xia-competition-alias-xiaqian",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶在旁专心盯着投影",
+          "offset": 901,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "competition-ming-zhan-realm-day",
+          "usage": "visual",
+          "label": "小天地",
+          "quote": "剑刃贴着领口过去",
+          "offset": 1398,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "competition-outer-hall-day",
+          "usage": "visual",
+          "label": "场外",
+          "quote": "走出场外，展清秋还没站稳",
+          "offset": 1559,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿站了好一会儿才收剑",
+          "offset": 1486,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿（奋起）：好了，继续！",
+          "offset": 1309,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "ming-long-sword-default",
+          "usage": "visual",
+          "label": "明正卿剑",
+          "quote": "剑刃贴着领口过去",
+          "offset": 1398,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "zhan-qingqiu-loose-hair-045",
+          "usage": "visual",
+          "label": "展清秋散发",
+          "quote": "展清秋看看那片落布",
+          "offset": 1456,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "zhan-qingqiu-loose-hair-045",
+          "usage": "speaker",
+          "label": "展清秋",
+          "quote": "展清秋：明兄好身手。",
+          "offset": 1473,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "zhan-qingqiu-default",
+          "usage": "visual",
+          "label": "展清秋重新束发",
+          "quote": "他重新束好长发",
+          "offset": 1652,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "zhan-qingqiu-default",
+          "usage": "speaker",
+          "label": "展清秋OS",
+          "quote": "展清秋（OS）：原来输了",
+          "offset": 1679,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "zhan-fan-045-default",
+          "usage": "visual",
+          "label": "折扇",
+          "quote": "折扇横在身前",
+          "offset": 1588,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "competition-spectator-comfort-default",
+          "usage": "visual",
+          "label": "安慰展清秋观众",
+          "quote": "女孩们的安慰便一齐涌来",
+          "offset": 1572,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "competition-spectator-comfort-default",
+          "usage": "speaker",
+          "label": "安慰声",
+          "quote": "观众：展清秋你别在意！",
+          "offset": 1604,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "competition-young-women-default",
+          "usage": "visual",
+          "label": "场边女孩",
+          "quote": "女孩们的安慰便一齐涌来",
+          "offset": 1572,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "competition-attendant-default",
+          "usage": "visual",
+          "label": "侍者",
+          "quote": "才随侍者离开",
+          "offset": 1645,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "lu-xuezhen-default",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真并未出手挡招",
+          "offset": 1423,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "他目送展清秋",
+          "offset": 1864,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（轻叹）：了不得啊。",
+          "offset": 1738,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "xia-competition-alias-xiaqian",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶也转过头",
+          "offset": 1890,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "competition-outer-hall-day",
+          "usage": "visual",
+          "label": "武比场边",
+          "quote": "场景：武比场边及决胜小天地，日，外转内",
+          "offset": 1922,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "competition-final-woodland-day",
+          "usage": "visual",
+          "label": "决胜小天地",
+          "quote": "场景：武比场边及决胜小天地，日，外转内",
+          "offset": 1922,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "shouzheng-monk-default",
+          "usage": "visual",
+          "label": "守正和尚",
+          "quote": "守正盘着佛珠",
+          "offset": 1977,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "shouzheng-monk-default",
+          "usage": "speaker",
+          "label": "守正和尚",
+          "quote": "守正和尚：夏芊。",
+          "offset": 2023,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "shouzheng-prayer-beads-045-default",
+          "usage": "visual",
+          "label": "佛珠",
+          "quote": "守正盘着佛珠",
+          "offset": 1977,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "yan-wen-default",
+          "usage": "visual",
+          "label": "晏温",
+          "quote": "晏温拿着梨子",
+          "offset": 1984,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "yan-wen-default",
+          "usage": "speaker",
+          "label": "晏温",
+          "quote": "晏温：大师，你觉得他俩谁能夺魁？",
+          "offset": 2005,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "yan-wen-default",
+          "usage": "speaker",
+          "label": "晏温咳",
+          "quote": "晏温被梨汁呛得咳起来",
+          "offset": 2110,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "yan-pear-045-default",
+          "usage": "visual",
+          "label": "梨子",
+          "quote": "晏温拿着梨子",
+          "offset": 1984,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "场内，明正卿看看夏叶",
+          "offset": 2126,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：嫂……师姐啊",
+          "offset": 2146,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "xia-competition-alias-xiaqian",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶没回答，认真拔出枯荣",
+          "offset": 2178,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "junzi-sword-kurong",
+          "usage": "visual",
+          "label": "枯荣",
+          "quote": "夏叶没回答，认真拔出枯荣",
+          "offset": 2178,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "kurong-jade-sheath-default",
+          "usage": "visual",
+          "label": "枯荣剑鞘",
+          "quote": "夏叶没回答，认真拔出枯荣",
+          "offset": 2178,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "zhan-qingqiu-default",
+          "usage": "visual",
+          "label": "展清秋",
+          "quote": "场外，展清秋屏息看向投影",
+          "offset": 2257,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "zhan-qingqiu-default",
+          "usage": "speaker",
+          "label": "展清秋",
+          "quote": "展清秋：要来了！",
+          "offset": 2302,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲回忆声",
+          "quote": "方闲_白袍造型（回忆声）：面对明正卿不用留手",
+          "offset": 2210,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "zhan-collar-cloth-045-default",
+          "usage": "visual",
+          "label": "展清秋衣领落布",
+          "quote": "一缕黑布飘下来，落向地面",
+          "offset": 1407,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "competition-young-women-default",
+          "usage": "speaker",
+          "label": "场边女孩无词呼喊",
+          "quote": "喊声此起彼伏",
+          "offset": 85,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "competition-young-women-default",
+          "usage": "speaker",
+          "label": "场边女孩无词安慰",
+          "quote": "女孩们的安慰便一齐涌来",
+          "offset": 1572,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "competition-young-women-default",
+          "usage": "speaker",
+          "label": "场边女孩无词尖叫",
+          "quote": "尖叫声再起",
+          "offset": 1627,
+          "sceneId": "45-03"
+        },
+        {
+          "assetId": "competition-viewing-projection-default",
+          "usage": "visual",
+          "label": "场外观战投影",
+          "quote": "投影里的展清秋",
+          "offset": 92,
+          "sceneId": "45-01"
+        },
+        {
+          "assetId": "competition-viewing-projection-default",
+          "usage": "visual",
+          "label": "场外观战投影",
+          "quote": "夏叶在旁专心盯着投影",
+          "offset": 901,
+          "sceneId": "45-02"
+        },
+        {
+          "assetId": "competition-viewing-projection-default",
+          "usage": "visual",
+          "label": "场外观战投影",
+          "quote": "展清秋屏息看向投影",
+          "offset": 2260,
+          "sceneId": "45-04"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "speaker",
+          "label": "明正卿落稳后的无词呼吸",
+          "quote": "胸口仍在起伏",
+          "offset": 841,
+          "sceneId": "45-02"
+        }
+      ]
+    }
+  ]
+}

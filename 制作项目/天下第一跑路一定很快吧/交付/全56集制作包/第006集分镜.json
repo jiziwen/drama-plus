@@ -1,0 +1,5047 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e006",
+  "scriptDigest": "51eee25e18bde6435bcc3c58ebed37c1d16e87bf0bb3fa11f19cad4845dbe3d4",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "blood-bladesman-saber-default",
+      "digest": "5e0d9ee3079adf640c3fcfbb2f22efb0caa69433d7f8ca9b7dae79eb12c6a966"
+    },
+    {
+      "assetId": "blood-robed-bladesman-default",
+      "digest": "31dbba48d5b434a01bf063893fa8233b609aecc289b6aa46b024c3c15540cb25"
+    },
+    {
+      "assetId": "blue-robed-man-006-default",
+      "digest": "b4ccec9b4b2b09c0041eacbdd4e8e12750c97eef73a40a2d6a0a52ec3bda8ac8"
+    },
+    {
+      "assetId": "blue-robed-man-dagger-default",
+      "digest": "13217dd3e9e7c6041b94f7101716eee474c7d390012e41ab175869ece410f17f"
+    },
+    {
+      "assetId": "cao-jing-default",
+      "digest": "9d2b948ef5f62eb40d89152909b64b356df6947b666979401bf1abb39c8b87d2"
+    },
+    {
+      "assetId": "fang-blade-shards-default",
+      "digest": "2a239b0d476e0f5984323eae2b593a029b402f58ea44e870823ca3281dd5c384"
+    },
+    {
+      "assetId": "fang-fractured-sword-default",
+      "digest": "331b1f616b04829b7d2151c34982288b3eb2dbb025fa69c5b7fb609eed15b69d"
+    },
+    {
+      "assetId": "fang-fractured-sword-fragment",
+      "digest": "9d703dab964f85b8dcae811713c5128778ef18c05cb753a74c20e1c0f7fa1e27"
+    },
+    {
+      "assetId": "fang-fractured-sword-hilt",
+      "digest": "fbfad27adebddde96b187d95ccfe6aa34ac68606be74de8f2635d0e8ef8efe69"
+    },
+    {
+      "assetId": "fang-separated-hilt-default",
+      "digest": "fcf3b7f677ce77a3754bceff8d5f433848d794760bcb8d24647c5a00a456fa4e"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "forest-horse-reins-default",
+      "digest": "98006bfff583284d02e6097ac72768c157217f019c9c05c213d7a84ecd294057"
+    },
+    {
+      "assetId": "forest-thin-horse-default",
+      "digest": "dd33430bb7fcc68dd5ee82cbfbc148b32642fc615714e7522e3ce58ed74bf517"
+    },
+    {
+      "assetId": "hei-feng-bald-hood",
+      "digest": "e5a91605ab16f10298a1a31e86aad8dee030cbc29d22a71148d1090041d80009"
+    },
+    {
+      "assetId": "linan-forest-path-night",
+      "digest": "033e9a9f6c4dbb5b6f5c5ae029b3a68a372eba6183a9dd9b7bcff4a4d5a4a5ce"
+    },
+    {
+      "assetId": "luo-sword-default",
+      "digest": "5f5471db3021a29a7032a4caa67bae3567b4541a11872dfb6d038056fc147b07"
+    },
+    {
+      "assetId": "luo-sword-sheath-default",
+      "digest": "e601de0e6e9d59f227d0028a91c734953dddc7c189cdb429b566c3cfa6f82b90"
+    },
+    {
+      "assetId": "luo-xiaoxiao-default",
+      "digest": "e6fa23e1ec67f70950296290145e726a00085c39fafa4c5efe70f8106e812c2f"
+    },
+    {
+      "assetId": "shigu-hall-night",
+      "digest": "5cd7497af6ef6c3ef53b27978ec57e6d43ffab8325f9a65e95343443e7034f00"
+    },
+    {
+      "assetId": "shigu-side-hall-night",
+      "digest": "85666138538fcea057130319fe583af5ed7830daeecf40aecd16a72cc392b083"
+    },
+    {
+      "assetId": "suantian-gourd-default",
+      "digest": "2324ac3b0698a3b3399b08773e99e31ca8d950cfe25897b453f30fe98e509528"
+    },
+    {
+      "assetId": "suantian-mojun-default",
+      "digest": "afb1e316cc3586d8a58179224e33e7792cbd66995c274790c086abfa3341851d"
+    },
+    {
+      "assetId": "tiger-elder-default",
+      "digest": "dbecf4867a0bd8cbb5b11ef5080915dbff19f0a69699ce59472d27f2b2010419"
+    },
+    {
+      "assetId": "wugu-elder-default",
+      "digest": "0620b69ec12912121f08d1fe2e6f0b257e81f807b54f49b171379e2b462b0d3f"
+    },
+    {
+      "assetId": "xia-grass-default",
+      "digest": "4a6b7ab800ba89f096e5437a6074afeefe07145f24b2a9b073b47652e7b83b3e"
+    },
+    {
+      "assetId": "xia-human",
+      "digest": "5a8984d108b65a2e8cc85a3492d4dc604a3d0359f9810d815e0dfb79c93db99c"
+    },
+    {
+      "assetId": "xia-picture-book-default",
+      "digest": "2e33a8799215cebe405ca923da80a882ab4892b6f85e48b3dca13deacdaa9ab5"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，按动作先后和真实表演估时，声画可并行则并行。",
+    "visualSpecs": "架空古风修仙三维动画，蚀骨殿与林间夜景。",
+    "shotRhythm": "镜头保持角色前后位置，刺颈闪避与四道剑影各自受击、落地反馈可辨。",
+    "dialogueRules": "原话逐句保留；洛晓晓OS无口型；洛晓晓截断的话保持原文。",
+    "interfaceRules": "逐镜画面／声音资产和对应原句证据绑定；叙述提及不自动入画。",
+    "costumeRules": "人物外观沿资产；夏叶由人形切为同主体日常草形，不出现两个夏叶。",
+    "sceneAndCamera": "议事厅、偏殿、林间路；四人从前方、两侧和后方围堵，方闲站树下。",
+    "soundAndEditing": "多处咳嗽、马响鼻、青衣两声拍手与剑器碰撞可闻；非对白声音不新增词句。",
+    "continuityReview": "掌门未批准出击，偏殿四人瞒掌门出门、黑风留下；夏叶化草在方闲肩上；截话后匕首来袭，洛避开护曹；方闲一剑化四影命中四人，剑片回袖。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶",
+        "appearance": "架空古风修仙三维动画，少女年龄感，长发铺肩，头顶一缕呆毛，穿黑裙，神情灵动。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "曹敬",
+        "appearance": "架空古风修仙三维动画，青年男性，一身公子打扮，束发，神情灵动；服色与具体外貌可编辑。",
+        "voice": "青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "洛晓晓",
+        "appearance": "架空古风修仙三维动画，少女，玄色衣装，高马尾，身姿利落，面容清秀，细节可编辑。",
+        "voice": "少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。"
+      },
+      {
+        "name": "无骨老人",
+        "appearance": "架空古风修仙三维动画，年长男性，古风衣袍，身形和衣色可编辑，面部显苍老。",
+        "voice": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      },
+      {
+        "name": "黑风_光头兜帽",
+        "appearance": "架空古风修仙三维动画，成年年龄感人物，光头，身着带兜帽的古风外袍，兜帽可拉起遮住光头，服色与五官可编辑；性别未明确。",
+        "voice": "成年年龄感声音，中低音，利落清楚，中等音量，中速，中文普通话；性别及口音原文未明确，供试音调整。"
+      },
+      {
+        "name": "血衣刀客",
+        "appearance": "架空古风修仙三维动画，成年年龄感人物，血色古风衣袍，持刀者的利落身形，面容与衣饰细节可编辑；性别原文未明确。",
+        "voice": "成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。"
+      },
+      {
+        "name": "第六集青衣男子",
+        "appearance": "架空古风修仙三维动画，成年男性，青色古风衣袍，身形灵巧，外貌与服饰细节可编辑。",
+        "voice": "成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      },
+      {
+        "name": "算天魔君",
+        "appearance": "架空古风修仙三维动画，青年男性，身形瘦削，气色稍弱，古风衣袍，外貌及服色可编辑。",
+        "voice": "青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。"
+      },
+      {
+        "name": "虎长老",
+        "appearance": "架空古风修仙三维动画，成年年龄感人物，古风长老服饰，神情严肃；性别、年龄细节及服色原文未明确，均可编辑。",
+        "voice": "成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。"
+      },
+      {
+        "name": "夏叶_草形本体_日常",
+        "appearance": "夏叶草形本体，纯白无缝背景，居中单视图，一株细小杂草完整入镜，草叶自然舒展，古风修仙三维动画，草叶色彩可编辑，画面只出现小草。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "厅中争论",
+      "duration": 28,
+      "summary": "蚀骨殿议事厅，无骨老人坐桌后敲桌，黑风半跪桌前。 无骨老人停止敲桌、靠椅表示不追究。",
+      "assetIds": [
+        "shigu-hall-night",
+        "hei-feng-bald-hood",
+        "wugu-elder-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "不肯忍让",
+      "duration": 28,
+      "summary": "血衣刀客站在议事厅桌前，手按刀柄。 几人仍在厅内争论，青衣男子声音抬高。",
+      "assetIds": [
+        "shigu-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "tiger-elder-default",
+        "blue-robed-man-006-default"
+      ],
+      "sourceSceneIds": [
+        "6-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "拍桌散会",
+      "duration": 17,
+      "summary": "算天魔君站在议事厅中，桌后老人在画外。 黑风及四位长老依次离厅，无骨老人仍在桌后。",
+      "assetIds": [
+        "shigu-hall-night",
+        "suantian-mojun-default",
+        "wugu-elder-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default",
+        "hei-feng-bald-hood",
+        "blood-bladesman-saber-default"
+      ],
+      "sourceSceneIds": [
+        "6-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "偏殿抱怨",
+      "duration": 29,
+      "summary": "偏殿门口，血衣刀客正跨门而入，青衣男子随后，黑风在门边。 偏殿刀客手按佩刀，几人继续议论。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "hei-feng-bald-hood",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "密议出手",
+      "duration": 21,
+      "summary": "黑风在偏殿门边，其他人在画外桌旁。 算天魔君咳后提出隐瞒掌门，虎长老说起杀阵。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "hei-feng-bald-hood",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "suantian-mojun-default",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "三人请战",
+      "duration": 23,
+      "summary": "血衣刀客在偏殿桌前，佩刀在桌上。 算天魔君咳后饮葫芦水，提出一同前往。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "suantian-mojun-default",
+        "suantian-gourd-default"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "瞒掌门出发",
+      "duration": 26,
+      "summary": "算天魔君在偏殿桌旁，血衣刀客在一侧；葫芦位于画面下缘外。 刀客带三位长老离开，黑风让门并留在偏殿。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default",
+        "suantian-gourd-default",
+        "hei-feng-bald-hood"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "夜路化草",
+      "duration": 15,
+      "summary": "夜间林间小路，洛晓晓与曹敬牵马在前，方闲与夏叶在后。 夏叶化成草伏在方闲肩上，洛晓晓话未说完。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-human",
+        "xia-picture-book-default",
+        "xia-grass-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "匕首突袭",
+      "duration": 17,
+      "summary": "洛晓晓走在夜间小路前方，同行者在后方画外。 洛晓晓挡住匕首、青衣拍手，曹敬牵马退向方闲。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "blue-robed-man-006-default",
+        "blue-robed-man-dagger-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "luo-sword-sheath-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-grass-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part10",
+      "title": "四人围堵",
+      "duration": 26,
+      "summary": "青衣男子站在林间路前，其他三人尚未从林间露面。 三人出林封路，马停住响鼻，洛晓晓评估局势。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "blue-robed-man-006-default",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "tiger-elder-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-grass-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "一剑破局",
+      "duration": 26,
+      "summary": "洛晓晓持剑回望曹敬；马及后方同伴在画外。 方闲召剑，一剑四影击倒四人，碎片回袖；洛晓晓唤前辈。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "blue-robed-man-006-default",
+        "blue-robed-man-dagger-default",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "tiger-elder-default",
+        "fang-white",
+        "xia-grass-default",
+        "fang-fractured-sword-default",
+        "fang-fractured-sword-hilt",
+        "fang-fractured-sword-fragment",
+        "suantian-mojun-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part12",
+      "title": "出手之后",
+      "duration": 15,
+      "summary": "洛晓晓面向方闲、准备收剑，倒地的来袭者位于画外。 洛晓晓低声问曹敬，曹敬望向蹲在尸身旁的方闲袖口。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "luo-sword-sheath-default",
+        "fang-white",
+        "cao-jing-default",
+        "blue-robed-man-006-default",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "厅中争论",
+      "duration": 28,
+      "summary": "蚀骨殿议事厅，无骨老人坐桌后敲桌，黑风半跪桌前。 无骨老人停止敲桌、靠椅表示不追究。",
+      "assetIds": [
+        "shigu-hall-night",
+        "hei-feng-bald-hood",
+        "wugu-elder-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-01"
+      ],
+      "combat": false,
+      "opening": "蚀骨殿议事厅，无骨老人坐桌后敲桌，黑风半跪桌前。",
+      "openingAssetIds": [
+        "shigu-hall-night",
+        "hei-feng-bald-hood",
+        "wugu-elder-default"
+      ],
+      "scene": "6-01 @北域蚀骨殿议事厅-夜 夜 内",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "无骨老人停止敲桌、靠椅表示不追究。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 10.7,
+          "camera": "议事厅桌侧中景，半跪黑风与桌后老人同框。",
+          "action": "黑风半跪在桌前抬头报告；无骨老人坐在桌后，手指敲桌。",
+          "dialogue": "黑风【成年年龄感声音，中低音，利落清楚，中等音量，中速，中文普通话；性别及口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我在远处看到洛晓晓出手，她现在的实力应该在洞虚境圆满，到道法境初期之间，外界都低估她了。」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "hei-feng-bald-hood",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [
+            "hei-feng-bald-hood"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "hei-feng-bald-hood",
+              "usage": "visual",
+              "label": "黑风",
+              "quote": "黑风半跪在他面前，抬起头",
+              "offset": 80,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人坐在桌后，手指一下下敲着桌面",
+              "offset": 61,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "hei-feng-bald-hood",
+              "usage": "speaker",
+              "label": "黑风",
+              "quote": "黑风：我在远处看到洛晓晓出手，她现在的实力应该在洞虚境圆满，到道法境初期之间，外界都低估她了。",
+              "offset": 95,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "血衣刀客面部中近景，跟随转头。",
+          "action": "血衣刀客猛地转头。",
+          "dialogue": "血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜猛地转头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「道法境！她才多大？」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "blood-robed-bladesman-default"
+          ],
+          "speakerAssetIds": [
+            "blood-robed-bladesman-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨前一步，按刀的手扣紧",
+              "offset": 286,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "speaker",
+              "label": "血衣刀客",
+              "quote": "血衣刀客（猛地转头）：道法境！她才多大？",
+              "offset": 144,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.9,
+          "camera": "青衣男子中近景，平视固定。",
+          "action": "青衣男子望向桌后说话。",
+          "dialogue": "青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「那些仙门鼓吹的天骄也才洞虚境！」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "blue-robed-man-006-default"
+          ],
+          "speakerAssetIds": [
+            "blue-robed-man-006-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "其余几人闭上嘴，转向桌后",
+              "offset": 517,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "speaker",
+              "label": "青衣男子",
+              "quote": "青衣男子：那些仙门鼓吹的天骄也才洞虚境！",
+              "offset": 166,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.9,
+          "camera": "虎长老中近景，握拳与面部同框，轻推。",
+          "action": "虎长老握紧拳头。",
+          "dialogue": "虎长老【成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜握紧拳头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「此子断不可留，否则日后必成大患！」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [
+            "tiger-elder-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老（握紧拳头）：此子断不可留，否则日后必成大患！",
+              "offset": 188,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "speaker",
+              "label": "虎长老",
+              "quote": "虎长老（握紧拳头）：此子断不可留，否则日后必成大患！",
+              "offset": 188,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.5,
+          "camera": "桌后老人中近景，固定捕捉停手、抬眼和靠背。",
+          "action": "无骨老人停止敲桌，抬眼扫过几人，身体靠回椅背。",
+          "dialogue": "无台词\n音效：桌声停止、椅子轻响",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "桌声停止、椅子轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人坐在桌后，手指一下下敲着桌面",
+              "offset": 61,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 6,
+          "camera": "桌后老人中近景，平视固定。",
+          "action": "无骨老人已停止敲桌，扫过几人后靠回椅背。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜嗓音沙哑｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「算了吧……既然这事与听雪楼无关，那我们就当没看见。」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人坐在桌后，手指一下下敲着桌面",
+              "offset": 61,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（嗓音沙哑）：算了吧……既然这事与听雪楼无关，那我们就当没看见。",
+              "offset": 246,
+              "sceneId": "6-01"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@北域蚀骨殿议事厅-夜，@无骨老人坐桌后敲桌，@黑风_光头兜帽半跪桌前。\n场景：6-01 @北域蚀骨殿议事厅-夜 夜 内\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：28秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–10.7秒）\n景别／机位／运动：议事厅桌侧中景，半跪黑风与桌后老人同框。\n画面与动作：@黑风_光头兜帽半跪在桌前抬头报告；@无骨老人坐在桌后，手指敲桌。\n对白／音效：@黑风_光头兜帽【成年年龄感声音，中低音，利落清楚，中等音量，中速，中文普通话；性别及口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我在远处看到洛晓晓出手，她现在的实力应该在洞虚境圆满，到道法境初期之间，外界都低估她了。」\n音效：殿内环境声\n\n镜头 02（10.7–12.7秒）\n景别／机位／运动：血衣刀客面部中近景，跟随转头。\n画面与动作：@血衣刀客猛地转头。\n对白／音效：@血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜猛地转头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「道法境！她才多大？」\n音效：殿内环境声\n\n镜头 03（12.7–16.6秒）\n景别／机位／运动：青衣男子中近景，平视固定。\n画面与动作：@第六集青衣男子望向桌后说话。\n对白／音效：@第六集青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「那些仙门鼓吹的天骄也才洞虚境！」\n音效：殿内环境声\n\n镜头 04（16.6–20.5秒）\n景别／机位／运动：虎长老中近景，握拳与面部同框，轻推。\n画面与动作：@虎长老握紧拳头。\n对白／音效：@虎长老【成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜握紧拳头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「此子断不可留，否则日后必成大患！」\n音效：殿内环境声\n\n镜头 05（20.5–22秒）\n景别／机位／运动：桌后老人中近景，固定捕捉停手、抬眼和靠背。\n画面与动作：@无骨老人停止敲桌，抬眼扫过几人，身体靠回椅背。\n对白／音效：无台词\n音效：桌声停止、椅子轻响\n\n镜头 06（22–28秒）\n景别／机位／运动：桌后老人中近景，平视固定。\n画面与动作：@无骨老人已停止敲桌，扫过几人后靠回椅背。\n对白／音效：@无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜嗓音沙哑｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「算了吧……既然这事与听雪楼无关，那我们就当没看见。」\n音效：殿内环境声\n\n→衔接：@无骨老人停止敲桌、靠椅表示不追究。"
+    },
+    {
+      "id": "part2",
+      "title": "不肯忍让",
+      "duration": 28,
+      "summary": "血衣刀客站在议事厅桌前，手按刀柄。 几人仍在厅内争论，青衣男子声音抬高。",
+      "assetIds": [
+        "shigu-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "tiger-elder-default",
+        "blue-robed-man-006-default"
+      ],
+      "sourceSceneIds": [
+        "6-01"
+      ],
+      "combat": false,
+      "opening": "血衣刀客站在议事厅桌前，手按刀柄。",
+      "openingAssetIds": [
+        "shigu-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default"
+      ],
+      "scene": "6-01 @北域蚀骨殿议事厅-夜 夜 内",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "几人仍在厅内争论，青衣男子声音抬高。",
+      "dialogueThrough": {
+        "line": 8
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "刀客中景，跟随前跨并落到握柄的手。",
+          "action": "血衣刀客跨前一步，按刀的手扣紧。",
+          "dialogue": "无台词\n音效：脚步与刀柄轻响",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步与刀柄轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨前一步，按刀的手扣紧",
+              "offset": 286,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "刀",
+              "quote": "血衣刀客跨前一步，按刀的手扣紧",
+              "offset": 286,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6.3,
+          "camera": "刀客与刀柄中近景，平视轻推。",
+          "action": "血衣刀客已跨前一步，手扣紧佩刀刀柄。",
+          "dialogue": "血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「掌门！这次还要忍？之前任长老的仇还没报，现在白执事又……」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default"
+          ],
+          "speakerAssetIds": [
+            "blood-robed-bladesman-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨前一步，按刀的手扣紧",
+              "offset": 286,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "刀",
+              "quote": "血衣刀客跨前一步，按刀的手扣紧",
+              "offset": 286,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "speaker",
+              "label": "血衣刀客",
+              "quote": "血衣刀客：掌门！这次还要忍？之前任长老的仇还没报，现在白执事又……",
+              "offset": 304,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 11.8,
+          "camera": "虎长老中近景，平视固定。",
+          "action": "虎长老面对桌后质问。",
+          "dialogue": "虎长老【成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「掌门！她洛晓晓不过一介散修，道法境初期而已，我们蚀骨殿高手齐出，掌门您又是藏玄境，难道还怕了她不成？」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [
+            "tiger-elder-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老（握紧拳头）：此子断不可留，否则日后必成大患！",
+              "offset": 188,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "speaker",
+              "label": "虎长老",
+              "quote": "虎长老：掌门！她洛晓晓不过一介散修，道法境初期而已，我们蚀骨殿高手齐出，掌门您又是藏玄境，难道还怕了她不成？",
+              "offset": 339,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 8.9,
+          "camera": "青衣男子中近景，固定。",
+          "action": "青衣男子提高声音，望向桌后。",
+          "dialogue": "青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜声音抬高｜本句提高声音，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「这次都能忍，要是传出去，我们蚀骨殿在其他魔门面前就再也抬不起头了！」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "blue-robed-man-006-default"
+          ],
+          "speakerAssetIds": [
+            "blue-robed-man-006-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "其余几人闭上嘴，转向桌后",
+              "offset": 517,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "speaker",
+              "label": "青衣男子",
+              "quote": "青衣男子（声音抬高）：这次都能忍，要是传出去，我们蚀骨殿在其他魔门面前就再也抬不起头了！",
+              "offset": 395,
+              "sceneId": "6-01"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@血衣刀客站在@北域蚀骨殿议事厅-夜桌前，手按刀柄。\n场景：6-01 @北域蚀骨殿议事厅-夜 夜 内\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：28秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–1秒）\n景别／机位／运动：刀客中景，跟随前跨并落到握柄的手。\n画面与动作：@血衣刀客跨前一步，按刀的手扣紧。\n对白／音效：无台词\n音效：脚步与刀柄轻响\n\n镜头 02（1–7.3秒）\n景别／机位／运动：刀客与刀柄中近景，平视轻推。\n画面与动作：@血衣刀客已跨前一步，手扣紧@血衣刀客佩刀刀柄。\n对白／音效：@血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「掌门！这次还要忍？之前任长老的仇还没报，现在白执事又……」\n音效：殿内环境声\n\n镜头 03（7.3–19.1秒）\n景别／机位／运动：虎长老中近景，平视固定。\n画面与动作：@虎长老面对桌后质问。\n对白／音效：@虎长老【成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「掌门！她洛晓晓不过一介散修，道法境初期而已，我们蚀骨殿高手齐出，掌门您又是藏玄境，难道还怕了她不成？」\n音效：殿内环境声\n\n镜头 04（19.1–28秒）\n景别／机位／运动：青衣男子中近景，固定。\n画面与动作：@第六集青衣男子提高声音，望向桌后。\n对白／音效：@第六集青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜声音抬高｜本句提高声音，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「这次都能忍，要是传出去，我们蚀骨殿在其他魔门面前就再也抬不起头了！」\n音效：殿内环境声\n\n→衔接：几人仍在厅内争论，@第六集青衣男子声音抬高。"
+    },
+    {
+      "id": "part3",
+      "title": "拍桌散会",
+      "duration": 17,
+      "summary": "算天魔君站在议事厅中，桌后老人在画外。 黑风及四位长老依次离厅，无骨老人仍在桌后。",
+      "assetIds": [
+        "shigu-hall-night",
+        "suantian-mojun-default",
+        "wugu-elder-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default",
+        "hei-feng-bald-hood",
+        "blood-bladesman-saber-default"
+      ],
+      "sourceSceneIds": [
+        "6-01"
+      ],
+      "combat": false,
+      "opening": "算天魔君站在议事厅中，桌后老人在画外。",
+      "openingAssetIds": [
+        "shigu-hall-night",
+        "suantian-mojun-default"
+      ],
+      "scene": "6-01 @北域蚀骨殿议事厅-夜 夜 内",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "黑风及四位长老依次离厅，无骨老人仍在桌后。",
+      "dialogueThrough": {
+        "line": 10
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "算天魔君中景，平视跟随弯腰。",
+          "action": "算天魔君一手掩嘴，咳得弯下腰。",
+          "dialogue": "无台词\n音效：算天魔君咳嗽声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "suantian-mojun-default"
+          ],
+          "speakerAssetIds": [
+            "suantian-mojun-default"
+          ],
+          "soundNotes": [
+            "算天魔君咳嗽声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君身形瘦削，一手掩着嘴，咳得弯下了腰",
+              "offset": 443,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "speaker",
+              "label": "算天魔君咳嗽",
+              "quote": "一手掩着嘴，咳得弯下了腰。",
+              "offset": 452,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5.2,
+          "camera": "算天魔君中近景，侧面固定。",
+          "action": "算天魔君掩嘴咳过，弯腰接话。",
+          "dialogue": "算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「对呀，以后连门内弟子出去都会觉得低人一等。」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "suantian-mojun-default"
+          ],
+          "speakerAssetIds": [
+            "suantian-mojun-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君身形瘦削，一手掩着嘴，咳得弯下了腰",
+              "offset": 443,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "speaker",
+              "label": "算天魔君",
+              "quote": "算天魔君：对呀，以后连门内弟子出去都会觉得低人一等。",
+              "offset": 467,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "议事厅全景，桌后老人与前方五人的反应同框。",
+          "action": "无骨老人一掌拍桌；血衣刀客脚步停住，其余几人闭嘴转向桌后。",
+          "dialogue": "无台词\n音效：掌拍桌的闷响、众人动作停止",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-default",
+            "blood-robed-bladesman-default",
+            "blue-robed-man-006-default",
+            "tiger-elder-default",
+            "suantian-mojun-default",
+            "hei-feng-bald-hood",
+            "blood-bladesman-saber-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "掌拍桌的闷响、众人动作停止"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人坐在桌后，手指一下下敲着桌面",
+              "offset": 61,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨前一步，按刀的手扣紧",
+              "offset": 286,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "其余几人闭上嘴，转向桌后",
+              "offset": 517,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老（握紧拳头）：此子断不可留，否则日后必成大患！",
+              "offset": 188,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君身形瘦削，一手掩着嘴，咳得弯下了腰",
+              "offset": 443,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "hei-feng-bald-hood",
+              "usage": "visual",
+              "label": "黑风",
+              "quote": "黑风半跪在他面前，抬起头",
+              "offset": 80,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "刀",
+              "quote": "血衣刀客跨前一步，按刀的手扣紧",
+              "offset": 286,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.3,
+          "camera": "桌后老人中近景，手与面部同框。",
+          "action": "无骨老人低头，手已拍过桌。",
+          "dialogue": "无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜低着头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「都散了吧……」\n音效：殿内环境声",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "wugu-elder-default"
+          ],
+          "speakerAssetIds": [
+            "wugu-elder-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人坐在桌后，手指一下下敲着桌面",
+              "offset": 61,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "speaker",
+              "label": "无骨老人",
+              "quote": "无骨老人（低着头）：都散了吧……",
+              "offset": 532,
+              "sceneId": "6-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6.5,
+          "camera": "议事厅全景，先见黑风退出，再跟刀客和其余三人依次出厅。",
+          "action": "黑风起身退下；血衣刀客站住盯了无骨老人片刻后转身出厅，青衣男子、算天魔君和虎长老随后离开。",
+          "dialogue": "无台词\n音效：先后起身及离堂脚步",
+          "sceneId": "6-01",
+          "visualAssetIds": [
+            "shigu-hall-night",
+            "hei-feng-bald-hood",
+            "blood-robed-bladesman-default",
+            "wugu-elder-default",
+            "blue-robed-man-006-default",
+            "suantian-mojun-default",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "先后起身及离堂脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿议事厅",
+              "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+              "offset": 10,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "hei-feng-bald-hood",
+              "usage": "visual",
+              "label": "黑风",
+              "quote": "黑风半跪在他面前，抬起头",
+              "offset": 80,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨前一步，按刀的手扣紧",
+              "offset": 286,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "wugu-elder-default",
+              "usage": "visual",
+              "label": "无骨老人",
+              "quote": "无骨老人坐在桌后，手指一下下敲着桌面",
+              "offset": 61,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "其余几人闭上嘴，转向桌后",
+              "offset": 517,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君身形瘦削，一手掩着嘴，咳得弯下了腰",
+              "offset": 443,
+              "sceneId": "6-01"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老（握紧拳头）：此子断不可留，否则日后必成大患！",
+              "offset": 188,
+              "sceneId": "6-01"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@算天魔君站在@北域蚀骨殿议事厅-夜中，桌后老人在画外。\n场景：6-01 @北域蚀骨殿议事厅-夜 夜 内\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：17秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–2秒）\n景别／机位／运动：算天魔君中景，平视跟随弯腰。\n画面与动作：@算天魔君一手掩嘴，咳得弯下腰。\n对白／音效：无台词\n音效：@算天魔君咳嗽声\n\n镜头 02（2–7.2秒）\n景别／机位／运动：算天魔君中近景，侧面固定。\n画面与动作：@算天魔君掩嘴咳过，弯腰接话。\n对白／音效：@算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「对呀，以后连门内弟子出去都会觉得低人一等。」\n音效：殿内环境声\n\n镜头 03（7.2–9.2秒）\n景别／机位／运动：议事厅全景，桌后老人与前方五人的反应同框。\n画面与动作：@无骨老人一掌拍桌；@血衣刀客脚步停住，其余几人闭嘴转向桌后。\n对白／音效：无台词\n音效：掌拍桌的闷响、众人动作停止\n\n镜头 04（9.2–10.5秒）\n景别／机位／运动：桌后老人中近景，手与面部同框。\n画面与动作：@无骨老人低头，手已拍过桌。\n对白／音效：@无骨老人【老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。｜低着头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「都散了吧……」\n音效：殿内环境声\n\n镜头 05（10.5–17秒）\n景别／机位／运动：议事厅全景，先见黑风退出，再跟刀客和其余三人依次出厅。\n画面与动作：@黑风_光头兜帽起身退下；@血衣刀客站住盯了@无骨老人片刻后转身出厅，@第六集青衣男子、@算天魔君和@虎长老随后离开。\n对白／音效：无台词\n音效：先后起身及离堂脚步\n\n→衔接：@黑风_光头兜帽及四位长老依次离厅，@无骨老人仍在桌后。"
+    },
+    {
+      "id": "part4",
+      "title": "偏殿抱怨",
+      "duration": 29,
+      "summary": "偏殿门口，血衣刀客正跨门而入，青衣男子随后，黑风在门边。 偏殿刀客手按佩刀，几人继续议论。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "hei-feng-bald-hood",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false,
+      "opening": "偏殿门口，血衣刀客正跨门而入，青衣男子随后，黑风在门边。",
+      "openingAssetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "hei-feng-bald-hood"
+      ],
+      "scene": "6-02 @蚀骨殿偏殿 夜 内",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "偏殿刀客手按佩刀，几人继续议论。",
+      "dialogueThrough": {
+        "line": 14
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.5,
+          "camera": "偏殿门内中景，跟刀客入门至放刀，保留门边黑风。",
+          "action": "血衣刀客跨进偏殿，把佩刀重重放在桌上；青衣男子跟进回头看门外，黑风站在门边。",
+          "dialogue": "无台词\n音效：刀落桌声、进门脚步",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default",
+            "blue-robed-man-006-default",
+            "hei-feng-bald-hood"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "刀落桌声、进门脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子跟进来，回头看了眼门外",
+              "offset": 667,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "hei-feng-bald-hood",
+              "usage": "visual",
+              "label": "黑风",
+              "quote": "黑风站在门边",
+              "offset": 683,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.4,
+          "camera": "偏殿桌侧双人中景，刀和两人同框。",
+          "action": "血衣刀客在偏殿桌前，刀已放桌；青衣男子在旁。",
+          "dialogue": "血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「依我说，掌门什么都好，就是缺了点魄力。」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default",
+            "blue-robed-man-006-default"
+          ],
+          "speakerAssetIds": [
+            "blood-robed-bladesman-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子跟进来，回头看了眼门外",
+              "offset": 667,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "speaker",
+              "label": "血衣刀客",
+              "quote": "血衣刀客：依我说，掌门什么都好，就是缺了点魄力。",
+              "offset": 692,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7.8,
+          "camera": "偏殿青衣男子中近景，固定。",
+          "action": "青衣男子望着桌前同伴说话。",
+          "dialogue": "青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「他年纪大了，站在掌门的角度如履薄冰，都忘记咱们魔道中人的初心了。」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blue-robed-man-006-default"
+          ],
+          "speakerAssetIds": [
+            "blue-robed-man-006-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子跟进来，回头看了眼门外",
+              "offset": 667,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "speaker",
+              "label": "青衣男子",
+              "quote": "青衣男子：他年纪大了，站在掌门的角度如履薄冰，都忘记咱们魔道中人的初心了。",
+              "offset": 718,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.7,
+          "camera": "虎长老中近景，固定。",
+          "action": "虎长老面对众人开口。",
+          "dialogue": "虎长老【成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「修魔，杀人，不择手段，这一切，不都是为了无拘无束么？」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [
+            "tiger-elder-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老点头",
+              "offset": 1318,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "speaker",
+              "label": "虎长老",
+              "quote": "虎长老：修魔，杀人，不择手段，这一切，不都是为了无拘无束么？",
+              "offset": 757,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 8.6,
+          "camera": "桌沿中近景，刀柄上的手和刀客面部同框。",
+          "action": "血衣刀客手掌按在佩刀刀柄上。",
+          "dialogue": "血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜手掌按在刀柄上｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「之前就有同道私下嘲笑我们，说蚀骨殿只会苟，这事倘若再传出去，那还了得！」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default"
+          ],
+          "speakerAssetIds": [
+            "blood-robed-bladesman-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "speaker",
+              "label": "血衣刀客",
+              "quote": "血衣刀客（手掌按在刀柄上）：之前就有同道私下嘲笑我们，说蚀骨殿只会苟，这事倘若再传出去，那还了得！",
+              "offset": 789,
+              "sceneId": "6-02"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@蚀骨殿偏殿门口，@血衣刀客正跨门而入，@第六集青衣男子随后，@黑风_光头兜帽在门边。\n场景：6-02 @蚀骨殿偏殿 夜 内\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：29秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–2.5秒）\n景别／机位／运动：偏殿门内中景，跟刀客入门至放刀，保留门边黑风。\n画面与动作：@血衣刀客跨进@蚀骨殿偏殿，把@血衣刀客佩刀重重放在桌上；@第六集青衣男子跟进回头看门外，@黑风_光头兜帽站在门边。\n对白／音效：无台词\n音效：刀落桌声、进门脚步\n\n镜头 02（2.5–6.9秒）\n景别／机位／运动：偏殿桌侧双人中景，刀和两人同框。\n画面与动作：@血衣刀客在@蚀骨殿偏殿桌前，刀已放桌；@第六集青衣男子在旁。\n对白／音效：@血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「依我说，掌门什么都好，就是缺了点魄力。」\n音效：殿内环境声\n\n镜头 03（6.9–14.7秒）\n景别／机位／运动：偏殿青衣男子中近景，固定。\n画面与动作：@第六集青衣男子望着桌前同伴说话。\n对白／音效：@第六集青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「他年纪大了，站在掌门的角度如履薄冰，都忘记咱们魔道中人的初心了。」\n音效：殿内环境声\n\n镜头 04（14.7–20.4秒）\n景别／机位／运动：虎长老中近景，固定。\n画面与动作：@虎长老面对众人开口。\n对白／音效：@虎长老【成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「修魔，杀人，不择手段，这一切，不都是为了无拘无束么？」\n音效：殿内环境声\n\n镜头 05（20.4–29秒）\n景别／机位／运动：桌沿中近景，刀柄上的手和刀客面部同框。\n画面与动作：@血衣刀客手掌按在@血衣刀客佩刀刀柄上。\n对白／音效：@血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜手掌按在刀柄上｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「之前就有同道私下嘲笑我们，说蚀骨殿只会苟，这事倘若再传出去，那还了得！」\n音效：殿内环境声\n\n→衔接：@蚀骨殿偏殿刀客手按@血衣刀客佩刀，几人继续议论。"
+    },
+    {
+      "id": "part5",
+      "title": "密议出手",
+      "duration": 21,
+      "summary": "黑风在偏殿门边，其他人在画外桌旁。 算天魔君咳后提出隐瞒掌门，虎长老说起杀阵。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "hei-feng-bald-hood",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "suantian-mojun-default",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false,
+      "opening": "黑风在偏殿门边，其他人在画外桌旁。",
+      "openingAssetIds": [
+        "shigu-side-hall-night",
+        "hei-feng-bald-hood"
+      ],
+      "scene": "6-02 @蚀骨殿偏殿 夜 内",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "算天魔君咳后提出隐瞒掌门，虎长老说起杀阵。",
+      "dialogueThrough": {
+        "line": 18
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.3,
+          "camera": "门侧黑风中近景，平视固定。",
+          "action": "黑风站在门边，看向几名长老。",
+          "dialogue": "黑风【成年年龄感声音，中低音，利落清楚，中等音量，中速，中文普通话；性别及口音原文未明确，供试音调整。｜看向几人｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「诸位长老的意思是？」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "hei-feng-bald-hood"
+          ],
+          "speakerAssetIds": [
+            "hei-feng-bald-hood"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "hei-feng-bald-hood",
+              "usage": "visual",
+              "label": "黑风",
+              "quote": "黑风站在门边",
+              "offset": 683,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "hei-feng-bald-hood",
+              "usage": "speaker",
+              "label": "黑风",
+              "quote": "黑风（看向几人）：诸位长老的意思是？",
+              "offset": 840,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "血衣刀客中近景，轻推面部。",
+          "action": "血衣刀客抬头，手仍靠刀柄。",
+          "dialogue": "血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜抬起头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「动手！」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default"
+          ],
+          "speakerAssetIds": [
+            "blood-robed-bladesman-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "speaker",
+              "label": "血衣刀客",
+              "quote": "血衣刀客（抬起头）：动手！",
+              "offset": 860,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "偏殿桌侧中景，固定拍弯腰咳嗽到直身。",
+          "action": "算天魔君一手扶住桌沿，弯腰咳了好一阵，再直起身。",
+          "dialogue": "无台词\n音效：算天魔君咳嗽、扶桌声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "suantian-mojun-default"
+          ],
+          "speakerAssetIds": [
+            "suantian-mojun-default"
+          ],
+          "soundNotes": [
+            "算天魔君咳嗽、扶桌声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+              "offset": 877,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "speaker",
+              "label": "算天魔君咳嗽",
+              "quote": "一手扶着桌沿，弯腰咳了好一阵，才直起身。",
+              "offset": 881,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.2,
+          "camera": "偏殿桌侧算天魔君中景，平视固定。",
+          "action": "算天魔君咳过后已直起身，一手扶桌说话。",
+          "dialogue": "算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「必须动手……但这件事要瞒着掌门，咱们不能全去。」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "suantian-mojun-default"
+          ],
+          "speakerAssetIds": [
+            "suantian-mojun-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+              "offset": 877,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "speaker",
+              "label": "算天魔君",
+              "quote": "算天魔君：必须动手……但这件事要瞒着掌门，咱们不能全去。",
+              "offset": 903,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 9.5,
+          "camera": "同侧双人中景，虎长老面向刀客。",
+          "action": "虎长老看向血衣刀客。",
+          "dialogue": "虎长老【成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜看向血衣刀客｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「放在往常，杀一个道法境，就得动用六个道法境，组成杀阵，另加上掌门这个藏玄境。」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "tiger-elder-default",
+            "blood-robed-bladesman-default"
+          ],
+          "speakerAssetIds": [
+            "tiger-elder-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老点头",
+              "offset": 1318,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "speaker",
+              "label": "虎长老",
+              "quote": "虎长老（看向血衣刀客）：放在往常，杀一个道法境，就得动用六个道法境，组成杀阵，另加上掌门这个藏玄境。",
+              "offset": 933,
+              "sceneId": "6-02"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@黑风_光头兜帽在@蚀骨殿偏殿门边，其他人在画外桌旁。\n场景：6-02 @蚀骨殿偏殿 夜 内\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：21秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–2.3秒）\n景别／机位／运动：门侧黑风中近景，平视固定。\n画面与动作：@黑风_光头兜帽站在门边，看向几名长老。\n对白／音效：@黑风_光头兜帽【成年年龄感声音，中低音，利落清楚，中等音量，中速，中文普通话；性别及口音原文未明确，供试音调整。｜看向几人｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「诸位长老的意思是？」\n音效：殿内环境声\n\n镜头 02（2.3–3.3秒）\n景别／机位／运动：血衣刀客中近景，轻推面部。\n画面与动作：@血衣刀客抬头，手仍靠刀柄。\n对白／音效：@血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜抬起头｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「动手！」\n音效：殿内环境声\n\n镜头 03（3.3–6.3秒）\n景别／机位／运动：偏殿桌侧中景，固定拍弯腰咳嗽到直身。\n画面与动作：@算天魔君一手扶住桌沿，弯腰咳了好一阵，再直起身。\n对白／音效：无台词\n音效：@算天魔君咳嗽、扶桌声\n\n镜头 04（6.3–11.5秒）\n景别／机位／运动：偏殿桌侧算天魔君中景，平视固定。\n画面与动作：@算天魔君咳过后已直起身，一手扶桌说话。\n对白／音效：@算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「必须动手……但这件事要瞒着掌门，咱们不能全去。」\n音效：殿内环境声\n\n镜头 05（11.5–21秒）\n景别／机位／运动：同侧双人中景，虎长老面向刀客。\n画面与动作：@虎长老看向@血衣刀客。\n对白／音效：@虎长老【成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜看向血衣刀客｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「放在往常，杀一个道法境，就得动用六个道法境，组成杀阵，另加上掌门这个藏玄境。」\n音效：殿内环境声\n\n→衔接：@算天魔君咳后提出隐瞒掌门，@虎长老说起杀阵。"
+    },
+    {
+      "id": "part6",
+      "title": "三人请战",
+      "duration": 23,
+      "summary": "血衣刀客在偏殿桌前，佩刀在桌上。 算天魔君咳后饮葫芦水，提出一同前往。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "suantian-mojun-default",
+        "suantian-gourd-default"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false,
+      "opening": "血衣刀客在偏殿桌前，佩刀在桌上。",
+      "openingAssetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default"
+      ],
+      "scene": "6-02 @蚀骨殿偏殿 夜 内",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "算天魔君咳后饮葫芦水，提出一同前往。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 11.8,
+          "camera": "刀客及佩刀中近景，平视固定。",
+          "action": "血衣刀客站在偏殿桌前，手靠佩刀说话。",
+          "dialogue": "血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「那就挑三个实力最强的过去。我前些日子突破至道法境巅峰，现在隐约摸到了藏玄境的门槛，这趟算我一个。」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default"
+          ],
+          "speakerAssetIds": [
+            "blood-robed-bladesman-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "speaker",
+              "label": "血衣刀客",
+              "quote": "血衣刀客：那就挑三个实力最强的过去。我前些日子突破至道法境巅峰，现在隐约摸到了藏玄境的门槛，这趟算我一个。",
+              "offset": 985,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.9,
+          "camera": "青衣男子中景，随迈步轻推。",
+          "action": "青衣男子向前迈一步。",
+          "dialogue": "青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜往前迈了一步｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「那我也去！有刀哥你带路，这次稳了！」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blue-robed-man-006-default"
+          ],
+          "speakerAssetIds": [
+            "blue-robed-man-006-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子跟进来，回头看了眼门外",
+              "offset": 667,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "speaker",
+              "label": "青衣男子",
+              "quote": "青衣男子（往前迈了一步）：那我也去！有刀哥你带路，这次稳了！",
+              "offset": 1040,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "桌侧中近景，跟随葫芦从怀中至口边，再落到握紧的手。",
+          "action": "算天魔君咳得肩膀颤动，从怀里取出葫芦仰头喝一口；他放下葫芦，扶桌的手慢慢握紧。",
+          "dialogue": "无台词\n音效：算天魔君咳嗽、拔塞及饮水声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "suantian-mojun-default",
+            "suantian-gourd-default"
+          ],
+          "speakerAssetIds": [
+            "suantian-mojun-default"
+          ],
+          "soundNotes": [
+            "算天魔君咳嗽、拔塞及饮水声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+              "offset": 877,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-gourd-default",
+              "usage": "visual",
+              "label": "葫芦",
+              "quote": "从怀里取出葫芦，仰头灌了一口",
+              "offset": 1085,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "speaker",
+              "label": "算天魔君咳嗽",
+              "quote": "算天魔君咳得肩膀颤动，从怀里取出葫芦",
+              "offset": 1074,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4.3,
+          "camera": "桌侧中近景，葫芦与握紧的手同框。",
+          "action": "算天魔君放下葫芦，扶桌的手握紧。",
+          "dialogue": "算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「带我一个，我的实力……各位也是知道的。」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "suantian-mojun-default",
+            "suantian-gourd-default"
+          ],
+          "speakerAssetIds": [
+            "suantian-mojun-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+              "offset": 877,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-gourd-default",
+              "usage": "visual",
+              "label": "葫芦",
+              "quote": "从怀里取出葫芦，仰头灌了一口",
+              "offset": 1085,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "speaker",
+              "label": "算天魔君",
+              "quote": "算天魔君：带我一个，我的实力……各位也是知道的。",
+              "offset": 1119,
+              "sceneId": "6-02"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@血衣刀客在@蚀骨殿偏殿桌前，@血衣刀客佩刀在桌上。\n场景：6-02 @蚀骨殿偏殿 夜 内\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：23秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–11.8秒）\n景别／机位／运动：刀客及佩刀中近景，平视固定。\n画面与动作：@血衣刀客站在@蚀骨殿偏殿桌前，手靠@血衣刀客佩刀说话。\n对白／音效：@血衣刀客【成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「那就挑三个实力最强的过去。我前些日子突破至道法境巅峰，现在隐约摸到了藏玄境的门槛，这趟算我一个。」\n音效：殿内环境声\n\n镜头 02（11.8–15.7秒）\n景别／机位／运动：青衣男子中景，随迈步轻推。\n画面与动作：@第六集青衣男子向前迈一步。\n对白／音效：@第六集青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜往前迈了一步｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「那我也去！有刀哥你带路，这次稳了！」\n音效：殿内环境声\n\n镜头 03（15.7–18.7秒）\n景别／机位／运动：桌侧中近景，跟随葫芦从怀中至口边，再落到握紧的手。\n画面与动作：@算天魔君咳得肩膀颤动，从怀里取出@算天魔君葫芦仰头喝一口；他放下@算天魔君葫芦，扶桌的手慢慢握紧。\n对白／音效：无台词\n音效：@算天魔君咳嗽、拔塞及饮水声\n\n镜头 04（18.7–23秒）\n景别／机位／运动：桌侧中近景，葫芦与握紧的手同框。\n画面与动作：@算天魔君放下@算天魔君葫芦，扶桌的手握紧。\n对白／音效：@算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「带我一个，我的实力……各位也是知道的。」\n音效：殿内环境声\n\n→衔接：@算天魔君咳后饮@算天魔君葫芦水，提出一同前往。"
+    },
+    {
+      "id": "part7",
+      "title": "瞒掌门出发",
+      "duration": 26,
+      "summary": "算天魔君在偏殿桌旁，血衣刀客在一侧；葫芦位于画面下缘外。 刀客带三位长老离开，黑风让门并留在偏殿。",
+      "assetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "blood-bladesman-saber-default",
+        "blue-robed-man-006-default",
+        "tiger-elder-default",
+        "suantian-gourd-default",
+        "hei-feng-bald-hood"
+      ],
+      "sourceSceneIds": [
+        "6-02"
+      ],
+      "combat": false,
+      "opening": "算天魔君在偏殿桌旁，血衣刀客在一侧；葫芦位于画面下缘外。",
+      "openingAssetIds": [
+        "shigu-side-hall-night",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "blood-bladesman-saber-default"
+      ],
+      "scene": "6-02 @蚀骨殿偏殿 夜 内",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "刀客带三位长老离开，黑风让门并留在偏殿。",
+      "dialogueThrough": {
+        "line": 23
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "桌侧双人中景，跟刀客转头与点头。",
+          "action": "血衣刀客转头看算天魔君，松开按刀柄的手，点了点头。",
+          "dialogue": "无台词\n音效：衣料轻响",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blood-robed-bladesman-default",
+            "suantian-mojun-default",
+            "blood-bladesman-saber-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+              "offset": 877,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 9.1,
+          "camera": "桌侧双人中景，刀客与算天魔君同框。",
+          "action": "血衣刀客已经点头，算天魔君向众人说话。",
+          "dialogue": "算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「此行不止是为了给白执事报仇，也有我的一份私心在，实不相瞒，我需要洛晓晓的血。」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blood-robed-bladesman-default",
+            "suantian-mojun-default",
+            "blood-bladesman-saber-default"
+          ],
+          "speakerAssetIds": [
+            "suantian-mojun-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+              "offset": 877,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "speaker",
+              "label": "算天魔君",
+              "quote": "算天魔君：此行不止是为了给白执事报仇，也有我的一份私心在，实不相瞒，我需要洛晓晓的血。",
+              "offset": 1173,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "桌侧三人中景，跟青衣目光到葫芦，再至指向虎长老的手。",
+          "action": "青衣男子看向葫芦又移回算天魔君脸上；算天魔君将葫芦塞回怀中，指向虎长老。",
+          "dialogue": "无台词\n音效：衣料与葫芦轻响",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "blue-robed-man-006-default",
+            "suantian-mojun-default",
+            "tiger-elder-default",
+            "suantian-gourd-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料与葫芦轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子跟进来，回头看了眼门外",
+              "offset": 667,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+              "offset": 877,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老点头",
+              "offset": 1318,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-gourd-default",
+              "usage": "visual",
+              "label": "葫芦",
+              "quote": "从怀里取出葫芦，仰头灌了一口",
+              "offset": 1085,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 10.2,
+          "camera": "双人中景，指向手与虎长老同框。",
+          "action": "算天魔君已收妥随身物件，手指向虎长老。",
+          "dialogue": "算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「事关重大，不容有失，除了我们三个，虎长老，你也一起来，事成之后，我会给各位一笔不菲的报酬。」\n音效：殿内环境声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "suantian-mojun-default",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [
+            "suantian-mojun-default"
+          ],
+          "soundNotes": [
+            "殿内环境声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+              "offset": 877,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老点头",
+              "offset": 1318,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "speaker",
+              "label": "算天魔君",
+              "quote": "算天魔君：事关重大，不容有失，除了我们三个，虎长老，你也一起来，事成之后，我会给各位一笔不菲的报酬。",
+              "offset": 1264,
+              "sceneId": "6-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3.7,
+          "camera": "偏殿门侧全景，跟四人出门，黑风停在门内。",
+          "action": "虎长老点头；血衣刀客提起佩刀，带青衣男子、算天魔君、虎长老走出偏殿，黑风侧身让开并留在门内。",
+          "dialogue": "无台词\n音效：取刀与出门脚步声",
+          "sceneId": "6-02",
+          "visualAssetIds": [
+            "shigu-side-hall-night",
+            "tiger-elder-default",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default",
+            "blue-robed-man-006-default",
+            "suantian-mojun-default",
+            "hei-feng-bald-hood"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "取刀与出门脚步声"
+          ],
+          "evidence": [
+            {
+              "assetId": "shigu-side-hall-night",
+              "usage": "visual",
+              "label": "蚀骨殿偏殿",
+              "quote": "场景：北域·蚀骨殿偏殿，夜，内",
+              "offset": 603,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老点头",
+              "offset": 1318,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客跨进偏殿，把佩刀重重放在桌上",
+              "offset": 648,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子跟进来，回头看了眼门外",
+              "offset": 667,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君一手扶着桌沿，弯腰咳了好一阵",
+              "offset": 877,
+              "sceneId": "6-02"
+            },
+            {
+              "assetId": "hei-feng-bald-hood",
+              "usage": "visual",
+              "label": "黑风",
+              "quote": "黑风站在门边",
+              "offset": 683,
+              "sceneId": "6-02"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@算天魔君在@蚀骨殿偏殿桌旁，@血衣刀客在一侧；葫芦位于画面下缘外。\n场景：6-02 @蚀骨殿偏殿 夜 内\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：26秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–1秒）\n景别／机位／运动：桌侧双人中景，跟刀客转头与点头。\n画面与动作：@血衣刀客转头看@算天魔君，松开按刀柄的手，点了点头。\n对白／音效：无台词\n音效：衣料轻响\n\n镜头 02（1–10.1秒）\n景别／机位／运动：桌侧双人中景，刀客与算天魔君同框。\n画面与动作：@血衣刀客已经点头，@算天魔君向众人说话。\n对白／音效：@算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「此行不止是为了给白执事报仇，也有我的一份私心在，实不相瞒，我需要洛晓晓的血。」\n音效：殿内环境声\n\n镜头 03（10.1–12.1秒）\n景别／机位／运动：桌侧三人中景，跟青衣目光到葫芦，再至指向虎长老的手。\n画面与动作：@第六集青衣男子看向@算天魔君葫芦又移回@算天魔君脸上；@算天魔君将@算天魔君葫芦塞回怀中，指向@虎长老。\n对白／音效：无台词\n音效：衣料与葫芦轻响\n\n镜头 04（12.1–22.3秒）\n景别／机位／运动：双人中景，指向手与虎长老同框。\n画面与动作：@算天魔君已收妥随身物件，手指向@虎长老。\n对白／音效：@算天魔君【青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「事关重大，不容有失，除了我们三个，虎长老，你也一起来，事成之后，我会给各位一笔不菲的报酬。」\n音效：殿内环境声\n\n镜头 05（22.3–26秒）\n景别／机位／运动：偏殿门侧全景，跟四人出门，黑风停在门内。\n画面与动作：@虎长老点头；@血衣刀客提起@血衣刀客佩刀，带@第六集青衣男子、@算天魔君、@虎长老走出@蚀骨殿偏殿，@黑风_光头兜帽侧身让开并留在门内。\n对白／音效：无台词\n音效：取刀与出门脚步声\n\n→衔接：刀客带三位长老离开，@黑风_光头兜帽让门并留在@蚀骨殿偏殿。"
+    },
+    {
+      "id": "part8",
+      "title": "夜路化草",
+      "duration": 15,
+      "summary": "夜间林间小路，洛晓晓与曹敬牵马在前，方闲与夏叶在后。 夏叶化成草伏在方闲肩上，洛晓晓话未说完。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-human",
+        "xia-picture-book-default",
+        "xia-grass-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": false,
+      "opening": "夜间林间小路，洛晓晓与曹敬牵马在前，方闲与夏叶在后。",
+      "openingAssetIds": [
+        "linan-forest-path-night",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-human",
+        "xia-picture-book-default"
+      ],
+      "scene": "6-03 @临安城外林间小路及路旁草地 夜 外",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "@夏叶_草形本体_日常 伏在方闲肩上，洛晓晓话未说完。",
+      "dialogueThrough": {
+        "line": 26
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "林间道路侧向全景，前方两人一马与后方两人位置清楚。",
+          "action": "洛晓晓与曹敬牵瘦马走在前面；方闲在后，夏叶抱画本靠他肩，困倦脚步渐慢。",
+          "dialogue": "无台词\n音效：夜风、马蹄与脚步",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "cao-jing-default",
+            "forest-thin-horse-default",
+            "forest-horse-reins-default",
+            "fang-white",
+            "xia-human",
+            "xia-picture-book-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风、马蹄与脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "forest-thin-horse-default",
+              "usage": "visual",
+              "label": "瘦马",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "forest-horse-reins-default",
+              "usage": "visual",
+              "label": "缰绳",
+              "quote": "曹敬（牵紧缰绳，四处张望）：怎么？又有人追来了？",
+              "offset": 1620,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱着画本靠着他的肩",
+              "offset": 1458,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-picture-book-default",
+              "usage": "visual",
+              "label": "画本",
+              "quote": "方闲_白袍造型接过她手里的画本，收入袖中",
+              "offset": 1488,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "林间双人中近景，镜头跟画本从夏叶手中交到方闲袖口。",
+          "action": "方闲接过夏叶手里的画本，收进袖中。",
+          "dialogue": "无台词\n音效：画本与衣袖轻响",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "xia-human",
+            "xia-picture-book-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "画本与衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱着画本靠着他的肩",
+              "offset": 1458,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-picture-book-default",
+              "usage": "visual",
+              "label": "画本",
+              "quote": "方闲_白袍造型接过她手里的画本，收入袖中",
+              "offset": 1488,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "方闲掌心与夏叶中景，固定记录同一人的形态切换。",
+          "action": "@夏叶_人形 身上亮起微光，缩小并变成同一主体的 @夏叶_草形本体_日常 ，伏在方闲掌心；人形消失后才显出草形，画面只呈现同一主体。",
+          "dialogue": "无台词\n音效：微光轻响、夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "xia-human",
+            "xia-grass-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "微光轻响、夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-human",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抱着画本靠着他的肩",
+              "offset": 1458,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.5,
+          "camera": "方闲上身近景，镜头跟草从掌心移到肩头。",
+          "action": "方闲把掌心的小草放到肩头，草叶贴着衣领垂下。",
+          "dialogue": "无台词\n音效：衣料轻响",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "xia-grass-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.5,
+          "camera": "林间洛晓晓中近景，侧向跟步。",
+          "action": "洛晓晓已望过林深处，加快脚步压低声音。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜压低声音｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「我们得快点。」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓（压低声音）：我们得快点。",
+              "offset": 1602,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.3,
+          "camera": "路上中景，曹敬手、缰绳与马头同框。",
+          "action": "曹敬牵紧瘦马缰绳，四处张望。",
+          "dialogue": "曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜牵紧缰绳，四处张望｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「怎么？又有人追来了？」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "cao-jing-default",
+            "forest-thin-horse-default",
+            "forest-horse-reins-default"
+          ],
+          "speakerAssetIds": [
+            "cao-jing-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "forest-thin-horse-default",
+              "usage": "visual",
+              "label": "瘦马",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "forest-horse-reins-default",
+              "usage": "visual",
+              "label": "缰绳",
+              "quote": "曹敬（牵紧缰绳，四处张望）：怎么？又有人追来了？",
+              "offset": 1620,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "speaker",
+              "label": "曹敬",
+              "quote": "曹敬（牵紧缰绳，四处张望）：怎么？又有人追来了？",
+              "offset": 1620,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2.2,
+          "camera": "洛晓晓近景，固定，话语按原稿截断。",
+          "action": "洛晓晓说到一半，目光看向前方。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我也不确……」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓：我也不确……",
+              "offset": 1646,
+              "sceneId": "6-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：夜间@临安城外林间小路及路旁草地，@洛晓晓与@曹敬牵马在前，@方闲_白袍造型与@夏叶_人形在后。\n场景：6-03 @临安城外林间小路及路旁草地 夜 外\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：15秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–3秒）\n景别／机位／运动：林间道路侧向全景，前方两人一马与后方两人位置清楚。\n画面与动作：@洛晓晓与@曹敬牵@路边瘦马走在前面；@方闲_白袍造型在后，@夏叶_人形抱@夏叶画本靠他肩，困倦脚步渐慢。\n对白／音效：无台词\n音效：夜风、马蹄与脚步\n\n镜头 02（3–5秒）\n景别／机位／运动：林间双人中近景，镜头跟画本从夏叶手中交到方闲袖口。\n画面与动作：@方闲_白袍造型接过@夏叶_人形手里的@夏叶画本，收进袖中。\n对白／音效：无台词\n音效：画本与衣袖轻响\n\n镜头 03（5–7.5秒）\n景别／机位／运动：方闲掌心与夏叶中景，固定记录同一人的形态切换。\n画面与动作：@夏叶_人形 身上亮起微光，缩小并变成同一主体的 @夏叶_草形本体_日常 ，伏在@方闲_白袍造型掌心；人形消失后才显出草形，画面只呈现同一主体。\n对白／音效：无台词\n音效：微光轻响、夜风\n\n镜头 04（7.5–9秒）\n景别／机位／运动：方闲上身近景，镜头跟草从掌心移到肩头。\n画面与动作：@方闲_白袍造型把掌心的@夏叶_草形本体_日常放到肩头，草叶贴着衣领垂下。\n对白／音效：无台词\n音效：衣料轻响\n\n镜头 05（9–10.5秒）\n景别／机位／运动：林间洛晓晓中近景，侧向跟步。\n画面与动作：@洛晓晓已望过林深处，加快脚步压低声音。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜压低声音｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「我们得快点。」\n音效：林间夜风\n\n镜头 06（10.5–12.8秒）\n景别／机位／运动：路上中景，曹敬手、缰绳与马头同框。\n画面与动作：@曹敬牵紧@瘦马缰绳，四处张望。\n对白／音效：@曹敬【青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。｜牵紧缰绳，四处张望｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「怎么？又有人追来了？」\n音效：林间夜风\n\n镜头 07（12.8–15秒）\n景别／机位／运动：洛晓晓近景，固定，话语按原稿截断。\n画面与动作：@洛晓晓说到一半，目光看向前方。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我也不确……」\n音效：林间夜风\n\n→衔接：@夏叶_草形本体_日常 伏在@方闲_白袍造型肩上，@洛晓晓话未说完。"
+    },
+    {
+      "id": "part9",
+      "title": "匕首突袭",
+      "duration": 17,
+      "summary": "洛晓晓走在夜间小路前方，同行者在后方画外。 洛晓晓挡住匕首、青衣拍手，曹敬牵马退向方闲。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "blue-robed-man-006-default",
+        "blue-robed-man-dagger-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "luo-sword-sheath-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-grass-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": true,
+      "opening": "洛晓晓走在夜间小路前方，同行者在后方画外。",
+      "openingAssetIds": [
+        "linan-forest-path-night",
+        "luo-xiaoxiao-default"
+      ],
+      "scene": "6-03 @临安城外林间小路及路旁草地 夜 外",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "洛晓晓挡住匕首、青衣拍手，曹敬牵马退向方闲。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "林间侧面中景，突现者与目标同框，刺向及侧避距离可辨。",
+          "action": "青衣男子骤然出现在洛晓晓面前，带淡蓝微光的匕首刺向她脖颈；她侧身避开，匕首贴颈侧划过。",
+          "dialogue": "无台词\n音效：匕首破风、衣料轻响",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "blue-robed-man-006-default",
+            "blue-robed-man-dagger-default",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "匕首破风、衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-dagger-default",
+              "usage": "visual",
+              "label": "匕首",
+              "quote": "匕首带着淡蓝微光，刺向她脖颈",
+              "offset": 1676,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "道路中景，跟洛晓晓后跃，明确长剑由剑鞘中拔出，曹敬在她身后。",
+          "action": "洛晓晓向后跃开，从 @洛晓晓长剑剑鞘 中拔出 @洛晓晓长剑 横在身前，把曹敬挡在身后。",
+          "dialogue": "无台词\n音效：落地脚步、拔剑声",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "luo-sword-default",
+            "luo-sword-sheath-default",
+            "cao-jing-default",
+            "blue-robed-man-006-default",
+            "blue-robed-man-dagger-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "落地脚步、拔剑声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-sheath-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑剑鞘",
+              "quote": "洛晓晓把剑收回鞘中",
+              "offset": 2758,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-dagger-default",
+              "usage": "visual",
+              "label": "匕首",
+              "quote": "匕首带着淡蓝微光，刺向她脖颈",
+              "offset": 1676,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "道路侧向双人中景，匕首与横剑间距离清楚。",
+          "action": "青衣男子持匕首站定轻笑，洛晓晓持剑隔开他。",
+          "dialogue": "青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜站定，轻笑｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「果然没那么容易。」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "blue-robed-man-006-default",
+            "blue-robed-man-dagger-default",
+            "luo-xiaoxiao-default",
+            "luo-sword-default"
+          ],
+          "speakerAssetIds": [
+            "blue-robed-man-006-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-dagger-default",
+              "usage": "visual",
+              "label": "匕首",
+              "quote": "匕首带着淡蓝微光，刺向她脖颈",
+              "offset": 1676,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "speaker",
+              "label": "青衣男子",
+              "quote": "青衣男子（站定，轻笑）：果然没那么容易。",
+              "offset": 1739,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4.4,
+          "camera": "道路双人中景，平视固定。",
+          "action": "洛晓晓握住长剑剑柄、调整呼吸；青衣男子在对面。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜握住剑柄，调整呼吸｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「确实不容易，想杀我的话，一个人不太够。」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "luo-sword-default",
+            "blue-robed-man-006-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓（握住剑柄，调整呼吸）：确实不容易，想杀我的话，一个人不太够。",
+              "offset": 1761,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "道路侧向中景，镜头由洛晓晓回望摇至马旁两人后退。",
+          "action": "洛晓晓向后看；曹敬牵马退到方闲身边，拉住他的胳膊，两人沿路边后退。",
+          "dialogue": "无台词\n音效：马蹄与后退脚步",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "cao-jing-default",
+            "forest-thin-horse-default",
+            "forest-horse-reins-default",
+            "fang-white",
+            "xia-grass-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "马蹄与后退脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "forest-thin-horse-default",
+              "usage": "visual",
+              "label": "瘦马",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "forest-horse-reins-default",
+              "usage": "visual",
+              "label": "缰绳",
+              "quote": "曹敬（牵紧缰绳，四处张望）：怎么？又有人追来了？",
+              "offset": 1620,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4.6,
+          "camera": "青衣男子中近景，双手拍击清楚入画。",
+          "action": "青衣男子抬手拍两下，望向画外。",
+          "dialogue": "青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜抬手拍了两下｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「你们这些正道天骄，说话就是傲气。」\n音效：青衣男子拍手两声，林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "blue-robed-man-006-default"
+          ],
+          "speakerAssetIds": [
+            "blue-robed-man-006-default"
+          ],
+          "soundNotes": [
+            "青衣男子拍手两声，林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "speaker",
+              "label": "青衣男子",
+              "quote": "青衣男子（抬手拍了两下）：你们这些正道天骄，说话就是傲气。",
+              "offset": 1845,
+              "sceneId": "6-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@洛晓晓走在夜间小路前方，同行者在后方画外。\n场景：6-03 @临安城外林间小路及路旁草地 夜 外\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：17秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–2秒）\n景别／机位／运动：林间侧面中景，突现者与目标同框，刺向及侧避距离可辨。\n画面与动作：@第六集青衣男子骤然出现在@洛晓晓面前，带淡蓝微光的@青衣男子匕首刺向她脖颈；她侧身避开，@青衣男子匕首贴颈侧划过。\n对白／音效：无台词\n音效：匕首破风、衣料轻响\n\n镜头 02（2–4秒）\n景别／机位／运动：道路中景，跟洛晓晓后跃，明确长剑由剑鞘中拔出，曹敬在她身后。\n画面与动作：@洛晓晓向后跃开，从 @洛晓晓长剑剑鞘 中拔出 @洛晓晓长剑 横在身前，把@曹敬挡在身后。\n对白／音效：无台词\n音效：落地脚步、拔剑声\n\n镜头 03（4–6秒）\n景别／机位／运动：道路侧向双人中景，匕首与横剑间距离清楚。\n画面与动作：@第六集青衣男子持@青衣男子匕首站定轻笑，@洛晓晓持剑隔开他。\n对白／音效：@第六集青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜站定，轻笑｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「果然没那么容易。」\n音效：林间夜风\n\n镜头 04（6–10.4秒）\n景别／机位／运动：道路双人中景，平视固定。\n画面与动作：@洛晓晓握住@洛晓晓长剑剑柄、调整呼吸；@第六集青衣男子在对面。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜握住剑柄，调整呼吸｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「确实不容易，想杀我的话，一个人不太够。」\n音效：林间夜风\n\n镜头 05（10.4–12.4秒）\n景别／机位／运动：道路侧向中景，镜头由洛晓晓回望摇至马旁两人后退。\n画面与动作：@洛晓晓向后看；@曹敬牵马退到@方闲_白袍造型身边，拉住他的胳膊，两人沿路边后退。\n对白／音效：无台词\n音效：马蹄与后退脚步\n\n镜头 06（12.4–17秒）\n景别／机位／运动：青衣男子中近景，双手拍击清楚入画。\n画面与动作：@第六集青衣男子抬手拍两下，望向画外。\n对白／音效：@第六集青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜抬手拍了两下｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「你们这些正道天骄，说话就是傲气。」\n音效：@第六集青衣男子拍手两声，林间夜风\n\n→衔接：@洛晓晓挡住匕首、青衣拍手，@曹敬牵马退向@方闲_白袍造型。"
+    },
+    {
+      "id": "part10",
+      "title": "四人围堵",
+      "duration": 26,
+      "summary": "青衣男子站在林间路前，其他三人尚未从林间露面。 三人出林封路，马停住响鼻，洛晓晓评估局势。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "blue-robed-man-006-default",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "tiger-elder-default",
+        "cao-jing-default",
+        "forest-thin-horse-default",
+        "forest-horse-reins-default",
+        "fang-white",
+        "xia-grass-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": false,
+      "opening": "青衣男子站在林间路前，其他三人尚未从林间露面。",
+      "openingAssetIds": [
+        "linan-forest-path-night",
+        "blue-robed-man-006-default"
+      ],
+      "scene": "6-03 @临安城外林间小路及路旁草地 夜 外",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "三人出林封路，马停住响鼻，洛晓晓评估局势。",
+      "dialogueThrough": {
+        "line": 32
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "道路全景，先留住青衣男子，再分别交代左右和后方三人露面。",
+          "action": "青衣男子仍站在路前；血衣刀客从右侧林中走出，算天魔君出现在另一侧，虎长老踏上后方小路挡住退路。",
+          "dialogue": "无台词\n音效：林叶、脚步声",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "blue-robed-man-006-default",
+            "blood-robed-bladesman-default",
+            "suantian-mojun-default",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "林叶、脚步声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客从右侧林中走出",
+              "offset": 1878,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君出现在另一侧",
+              "offset": 1890,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老踏上几人身后的小路，挡住退路",
+              "offset": 1901,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.7,
+          "camera": "林间横向全景，四个来袭者的前后左右位置清楚。",
+          "action": "青衣男子站在前方说话，其他三人已封住四周。",
+          "dialogue": "青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我承认你有傲气的资本，所以……我选择叫人。」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "blue-robed-man-006-default",
+            "blood-robed-bladesman-default",
+            "suantian-mojun-default",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [
+            "blue-robed-man-006-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客从右侧林中走出",
+              "offset": 1878,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君出现在另一侧",
+              "offset": 1890,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老踏上几人身后的小路，挡住退路",
+              "offset": 1901,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "speaker",
+              "label": "青衣男子",
+              "quote": "青衣男子：我承认你有傲气的资本，所以……我选择叫人。",
+              "offset": 1921,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "马旁双人中景，马头、缰绳及方闲肩上草依次入画。",
+          "action": "曹敬停住，攥紧缰绳；瘦马仰头打响鼻、四蹄停住。方闲扫过四人，抬手护住肩头草叶。",
+          "dialogue": "无台词\n音效：瘦马响鼻、马蹄停止、夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "cao-jing-default",
+            "forest-thin-horse-default",
+            "forest-horse-reins-default",
+            "fang-white",
+            "xia-grass-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "瘦马响鼻、马蹄停止、夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "forest-thin-horse-default",
+              "usage": "visual",
+              "label": "瘦马",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "forest-horse-reins-default",
+              "usage": "visual",
+              "label": "缰绳",
+              "quote": "曹敬（牵紧缰绳，四处张望）：怎么？又有人追来了？",
+              "offset": 1620,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4.1,
+          "camera": "洛晓晓中近景，镜头随视线轻摇。",
+          "action": "洛晓晓握剑，视线逐个扫过四人。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜视线逐个扫过四人｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「两个道法境，一个道法巅峰，还有一个……」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "luo-sword-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓（视线逐个扫过四人）：两个道法境，一个道法巅峰，还有一个……",
+              "offset": 2049,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.5,
+          "camera": "林间对向中景，从洛晓晓目光轻摇到算天魔君弯腰咳嗽。",
+          "action": "洛晓晓视线停在算天魔君身上；算天魔君弯腰咳两声，抬脸盯住她。",
+          "dialogue": "无台词\n音效：算天魔君咳嗽两声",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "suantian-mojun-default"
+          ],
+          "speakerAssetIds": [
+            "suantian-mojun-default"
+          ],
+          "soundNotes": [
+            "算天魔君咳嗽两声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君出现在另一侧",
+              "offset": 1890,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "speaker",
+              "label": "算天魔君咳嗽",
+              "quote": "青年弯腰咳了两声，抬起脸，盯住她。",
+              "offset": 2099,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 9.2,
+          "camera": "道路侧向中景，由洛晓晓回望摇至马旁两人与肩头草，心声时她嘴唇不动。",
+          "action": "洛晓晓望向身后，握剑的手绷紧；曹敬在马旁抓住方闲胳膊，草伏在方闲肩头。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「我还有压箱底的手段，能带上曹敬一起远遁。但我们跑了，留下来的方闲就得死。」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "luo-sword-default",
+            "cao-jing-default",
+            "forest-thin-horse-default",
+            "fang-white",
+            "xia-grass-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "forest-thin-horse-default",
+              "usage": "visual",
+              "label": "瘦马",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓（OS）：我还有压箱底的手段，能带上曹敬一起远遁。但我们跑了，留下来的方闲就得死。",
+              "offset": 2185,
+              "sceneId": "6-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@第六集青衣男子站在林间路前，其他三人尚未从林间露面。\n场景：6-03 @临安城外林间小路及路旁草地 夜 外\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：26秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–3秒）\n景别／机位／运动：道路全景，先留住青衣男子，再分别交代左右和后方三人露面。\n画面与动作：@第六集青衣男子仍站在路前；@血衣刀客从右侧林中走出，@算天魔君出现在另一侧，@虎长老踏上后方小路挡住退路。\n对白／音效：无台词\n音效：林叶、脚步声\n\n镜头 02（3–7.7秒）\n景别／机位／运动：林间横向全景，四个来袭者的前后左右位置清楚。\n画面与动作：@第六集青衣男子站在前方说话，其他三人已封住四周。\n对白／音效：@第六集青衣男子【成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「我承认你有傲气的资本，所以……我选择叫人。」\n音效：林间夜风\n\n镜头 03（7.7–10.2秒）\n景别／机位／运动：马旁双人中景，马头、缰绳及方闲肩上草依次入画。\n画面与动作：@曹敬停住，攥紧@瘦马缰绳；@路边瘦马仰头打响鼻、四蹄停住。@方闲_白袍造型扫过四人，抬手护住肩头草叶。\n对白／音效：无台词\n音效：瘦马响鼻、马蹄停止、夜风\n\n镜头 04（10.2–14.3秒）\n景别／机位／运动：洛晓晓中近景，镜头随视线轻摇。\n画面与动作：@洛晓晓握剑，视线逐个扫过四人。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜视线逐个扫过四人｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「两个道法境，一个道法巅峰，还有一个……」\n音效：林间夜风\n\n镜头 05（14.3–16.8秒）\n景别／机位／运动：林间对向中景，从洛晓晓目光轻摇到算天魔君弯腰咳嗽。\n画面与动作：@洛晓晓视线停在@算天魔君身上；@算天魔君弯腰咳两声，抬脸盯住她。\n对白／音效：无台词\n音效：@算天魔君咳嗽两声\n\n镜头 06（16.8–26秒）\n景别／机位／运动：道路侧向中景，由洛晓晓回望摇至马旁两人与肩头草，心声时她嘴唇不动。\n画面与动作：@洛晓晓望向身后，握剑的手绷紧；@曹敬在马旁抓住@方闲_白袍造型胳膊，草伏在@方闲_白袍造型肩头。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜OS｜中等音量｜自然语速｜OS（1/1）｜中文普通话】：「我还有压箱底的手段，能带上曹敬一起远遁。但我们跑了，留下来的方闲就得死。」\n音效：林间夜风\n\n→衔接：三人出林封路，马停住响鼻，@洛晓晓评估局势。"
+    },
+    {
+      "id": "part11",
+      "title": "一剑破局",
+      "duration": 26,
+      "summary": "洛晓晓持剑回望曹敬；马及后方同伴在画外。 方闲召剑，一剑四影击倒四人，碎片回袖；洛晓晓唤前辈。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "blue-robed-man-006-default",
+        "blue-robed-man-dagger-default",
+        "blood-robed-bladesman-default",
+        "blood-bladesman-saber-default",
+        "tiger-elder-default",
+        "fang-white",
+        "xia-grass-default",
+        "fang-fractured-sword-default",
+        "fang-separated-hilt-default",
+        "fang-blade-shards-default",
+        "suantian-mojun-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": true,
+      "opening": "洛晓晓持剑回望曹敬；马及后方同伴在画外。",
+      "openingAssetIds": [
+        "linan-forest-path-night",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "luo-sword-default"
+      ],
+      "scene": "6-03 @临安城外林间小路及路旁草地 夜 外",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "方闲召剑，一剑四影击倒四人，碎片回袖；洛晓晓唤前辈。",
+      "dialogueThrough": {
+        "line": 35
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "道路中景由曹敬望向洛晓晓，跟她转身踏前。",
+          "action": "曹敬迎上洛晓晓目光；她收回视线面向四人，握稳长剑往前一步。",
+          "dialogue": "无台词\n音效：脚步、衣料轻响",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "luo-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "道路全景，明确洛晓晓在前、对手左右及后方的相对位置。",
+          "action": "青衣男子屈膝持匕首，血衣刀客抬佩刀，虎长老从后方逼近半步；洛晓晓剑尖平举。",
+          "dialogue": "无台词\n音效：衣料与兵器轻响",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "blue-robed-man-006-default",
+            "blue-robed-man-dagger-default",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default",
+            "tiger-elder-default",
+            "luo-xiaoxiao-default",
+            "luo-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料与兵器轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-dagger-default",
+              "usage": "visual",
+              "label": "匕首",
+              "quote": "匕首带着淡蓝微光，刺向她脖颈",
+              "offset": 1676,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客从右侧林中走出",
+              "offset": 1878,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客抬起佩刀",
+              "offset": 2290,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老踏上几人身后的小路，挡住退路",
+              "offset": 1901,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "肩头小草近景跟手指弹叶，再摇至前方洛晓晓挥剑。",
+          "action": "落叶盖在方闲肩头的小草上，方闲伸指弹开，草叶在他指边轻卷；洛晓晓向前挥剑。",
+          "dialogue": "无台词\n音效：夜风、叶片和剑风声",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "xia-grass-default",
+            "luo-xiaoxiao-default",
+            "luo-sword-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风、叶片和剑风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "树下方闲中近景，肩头草与嘴部同框。",
+          "action": "方闲低声发出召剑声，肩上的小草贴着衣领。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜低声｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「剑来！」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "xia-grass-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（低声）：剑来！",
+              "offset": 2406,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.5,
+          "camera": "树下方闲中近景，先见掌中半截柄和袖口散出碎片，再跟碎片汇成完整剑。",
+          "action": "方闲握着 @方闲裂剑分离残柄 ，袖中 @方闲裂剑碎片群 涌出，在柄前汇成 @方闲裂纹长剑 ；先见半截柄和碎片，再见同一把剑完整成形，不出现三把独立的剑。",
+          "dialogue": "无台词\n音效：碎片汇聚与剑鸣",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "xia-grass-default",
+            "fang-fractured-sword-default",
+            "fang-separated-hilt-default",
+            "fang-blade-shards-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "碎片汇聚与剑鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "方闲裂纹长剑",
+              "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+              "offset": 2425,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-separated-hilt-default",
+              "usage": "visual",
+              "label": "半截剑柄",
+              "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+              "offset": 2425,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-blade-shards-default",
+              "usage": "visual",
+              "label": "碎剑片",
+              "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+              "offset": 2425,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "道路全景，从方闲挥剑跟四道剑影越过洛晓晓向四人扩散。",
+          "action": "方闲一剑斩出，剑影分成四道越过洛晓晓，分别斩向四名魔修。",
+          "dialogue": "无台词\n音效：剑气破空",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "fang-fractured-sword-default",
+            "luo-xiaoxiao-default",
+            "luo-sword-default",
+            "blue-robed-man-006-default",
+            "blood-robed-bladesman-default",
+            "suantian-mojun-default",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "剑气破空"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "方闲裂纹长剑",
+              "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+              "offset": 2425,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客从右侧林中走出",
+              "offset": 1878,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君出现在另一侧",
+              "offset": 1890,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老踏上几人身后的小路，挡住退路",
+              "offset": 1901,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3,
+          "camera": "四名来袭者横向中景，分开可见四道命中及各自受击反应。",
+          "action": "青衣男子刚抬匕首，剑光穿过胸口；血衣刀客举刀手僵住，算天魔君踉跄，虎长老后退未落稳，三人同时被剑影贯穿。",
+          "dialogue": "无台词\n音效：剑影贯穿与衣料声",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "blue-robed-man-006-default",
+            "blue-robed-man-dagger-default",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default",
+            "suantian-mojun-default",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "剑影贯穿与衣料声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-dagger-default",
+              "usage": "visual",
+              "label": "匕首",
+              "quote": "匕首带着淡蓝微光，刺向她脖颈",
+              "offset": 1676,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客从右侧林中走出",
+              "offset": 1878,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客抬起佩刀",
+              "offset": 2290,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君出现在另一侧",
+              "offset": 1890,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老踏上几人身后的小路，挡住退路",
+              "offset": 1901,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 4,
+          "camera": "道路全景先落于青衣男子，再横移收其余三人先后倒下。",
+          "action": "青衣男子匕首脱手落地，目光越过洛晓晓看向方闲后倒下；其余三人先后倒地，兵器散落路边。",
+          "dialogue": "无台词\n音效：匕首落地、先后倒地声",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "blue-robed-man-006-default",
+            "blue-robed-man-dagger-default",
+            "blood-robed-bladesman-default",
+            "blood-bladesman-saber-default",
+            "suantian-mojun-default",
+            "tiger-elder-default",
+            "luo-xiaoxiao-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "匕首落地、先后倒地声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-dagger-default",
+              "usage": "visual",
+              "label": "匕首",
+              "quote": "匕首带着淡蓝微光，刺向她脖颈",
+              "offset": 1676,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客从右侧林中走出",
+              "offset": 1878,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-bladesman-saber-default",
+              "usage": "visual",
+              "label": "佩刀",
+              "quote": "血衣刀客抬起佩刀",
+              "offset": 2290,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君出现在另一侧",
+              "offset": 1890,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老踏上几人身后的小路，挡住退路",
+              "offset": 1901,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 2,
+          "camera": "洛晓晓及前方倒地四人的中景，跟随她低头再回身。",
+          "action": "洛晓晓挥剑的手停在身前，看四人倒地又低头看剑，猛地转身。",
+          "dialogue": "无台词\n音效：剑风止、转身衣料声",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "luo-sword-default",
+            "blue-robed-man-006-default",
+            "blood-robed-bladesman-default",
+            "suantian-mojun-default",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "剑风止、转身衣料声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客从右侧林中走出",
+              "offset": 1878,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君出现在另一侧",
+              "offset": 1890,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老踏上几人身后的小路，挡住退路",
+              "offset": 1901,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot10",
+          "duration": 1.5,
+          "camera": "树下方闲中近景，先见完整剑，再跟剑身碎片回袖，最后停在掌中残柄与肩头草。",
+          "action": "方闲手中 @方闲裂纹长剑 的剑身重新散成 @方闲裂剑碎片群 流回袖中，只剩 @方闲裂剑分离残柄 在掌中；他收低手臂侧头看肩上的草。",
+          "dialogue": "无台词\n音效：碎片回袖轻响",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "fang-fractured-sword-default",
+            "xia-grass-default",
+            "fang-separated-hilt-default",
+            "fang-blade-shards-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "碎片回袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "方闲裂纹长剑",
+              "quote": "剑身碎片从方闲_白袍造型袖中涌出，在半截剑柄前汇成长剑",
+              "offset": 2425,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-separated-hilt-default",
+              "usage": "visual",
+              "label": "半截剑柄",
+              "quote": "方闲_白袍造型握着半截剑柄，剑身重新散成碎片",
+              "offset": 2666,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-blade-shards-default",
+              "usage": "visual",
+              "label": "碎剑片",
+              "quote": "剑身重新散成碎片，流回袖中",
+              "offset": 2680,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot11",
+          "duration": 1,
+          "camera": "洛晓晓近景，平视捕捉紧张。",
+          "action": "洛晓晓已经转身，看向画外树下。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜声音发紧｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「前辈……」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓（声音发紧）：前辈……",
+              "offset": 2713,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot12",
+          "duration": 3,
+          "camera": "树下方闲中近景，残柄、袖口与肩头草同框。",
+          "action": "方闲手握 @方闲裂剑分离残柄 ，碎片已收回袖中；草伏在他肩上。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜压着声音｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「别叫我前辈，容易折寿。」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "xia-grass-default",
+            "fang-separated-hilt-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "xia-grass-default",
+              "usage": "visual",
+              "label": "夏叶_草形本体",
+              "quote": "夏叶身上亮起微光，缩成一株小草，伏在他掌心",
+              "offset": 1509,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（压着声音）：别叫我前辈，容易折寿。",
+              "offset": 2729,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-separated-hilt-default",
+              "usage": "visual",
+              "label": "半截剑柄",
+              "quote": "方闲_白袍造型握着半截剑柄，剑身重新散成碎片",
+              "offset": 2666,
+              "sceneId": "6-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@洛晓晓持剑回望@曹敬；马及后方同伴在画外。\n场景：6-03 @临安城外林间小路及路旁草地 夜 外\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：26秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–2秒）\n景别／机位／运动：道路中景由曹敬望向洛晓晓，跟她转身踏前。\n画面与动作：@曹敬迎上@洛晓晓目光；她收回视线面向四人，握稳@洛晓晓长剑往前一步。\n对白／音效：无台词\n音效：脚步、衣料轻响\n\n镜头 02（2–3.5秒）\n景别／机位／运动：道路全景，明确洛晓晓在前、对手左右及后方的相对位置。\n画面与动作：@第六集青衣男子屈膝持@青衣男子匕首，@血衣刀客抬@血衣刀客佩刀，@虎长老从后方逼近半步；@洛晓晓剑尖平举。\n对白／音效：无台词\n音效：衣料与兵器轻响\n\n镜头 03（3.5–6秒）\n景别／机位／运动：肩头小草近景跟手指弹叶，再摇至前方洛晓晓挥剑。\n画面与动作：落叶盖在@方闲_白袍造型肩头的@夏叶_草形本体_日常上，@方闲_白袍造型伸指弹开，草叶在他指边轻卷；@洛晓晓向前挥剑。\n对白／音效：无台词\n音效：夜风、叶片和剑风声\n\n镜头 04（6–7秒）\n景别／机位／运动：树下方闲中近景，肩头草与嘴部同框。\n画面与动作：@方闲_白袍造型低声发出召剑声，肩上的@夏叶_草形本体_日常贴着衣领。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜低声｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「剑来！」\n音效：林间夜风\n\n镜头 05（7–9.5秒）\n景别／机位／运动：树下方闲中近景，先见掌中半截柄和袖口散出碎片，再跟碎片汇成完整剑。\n画面与动作：@方闲_白袍造型握着 @方闲裂剑分离残柄 ，袖中 @方闲裂剑碎片群 涌出，在柄前汇成 @方闲裂纹长剑 ；先见半截柄和碎片，再见同一把剑完整成形，不出现三把独立的剑。\n对白／音效：无台词\n音效：碎片汇聚与剑鸣\n\n镜头 06（9.5–11.5秒）\n景别／机位／运动：道路全景，从方闲挥剑跟四道剑影越过洛晓晓向四人扩散。\n画面与动作：@方闲_白袍造型一剑斩出，剑影分成四道越过@洛晓晓，分别斩向四名魔修。\n对白／音效：无台词\n音效：剑气破空\n\n镜头 07（11.5–14.5秒）\n景别／机位／运动：四名来袭者横向中景，分开可见四道命中及各自受击反应。\n画面与动作：@第六集青衣男子刚抬@青衣男子匕首，剑光穿过胸口；@血衣刀客举刀手僵住，@算天魔君踉跄，@虎长老后退未落稳，三人同时被剑影贯穿。\n对白／音效：无台词\n音效：剑影贯穿与衣料声\n\n镜头 08（14.5–18.5秒）\n景别／机位／运动：道路全景先落于青衣男子，再横移收其余三人先后倒下。\n画面与动作：@青衣男子匕首脱手落地，目光越过@洛晓晓看向@方闲_白袍造型后倒下；其余三人先后倒地，兵器散落路边。\n对白／音效：无台词\n音效：匕首落地、先后倒地声\n\n镜头 09（18.5–20.5秒）\n景别／机位／运动：洛晓晓及前方倒地四人的中景，跟随她低头再回身。\n画面与动作：@洛晓晓挥剑的手停在身前，看四人倒地又低头看剑，猛地转身。\n对白／音效：无台词\n音效：剑风止、转身衣料声\n\n镜头 10（20.5–22秒）\n景别／机位／运动：树下方闲中近景，先见完整剑，再跟剑身碎片回袖，最后停在掌中残柄与肩头草。\n画面与动作：@方闲_白袍造型手中 @方闲裂纹长剑 的剑身重新散成 @方闲裂剑碎片群 流回袖中，只剩 @方闲裂剑分离残柄 在掌中；他收低手臂侧头看肩上的草。\n对白／音效：无台词\n音效：碎片回袖轻响\n\n镜头 11（22–23秒）\n景别／机位／运动：洛晓晓近景，平视捕捉紧张。\n画面与动作：@洛晓晓已经转身，看向画外树下。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜声音发紧｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「前辈……」\n音效：林间夜风\n\n镜头 12（23–26秒）\n景别／机位／运动：树下方闲中近景，残柄、袖口与肩头草同框。\n画面与动作：@方闲_白袍造型手握 @方闲裂剑分离残柄 ，碎片已收回袖中；草伏在他肩上。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜压着声音｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「别叫我前辈，容易折寿。」\n音效：林间夜风\n\n→衔接：@方闲_白袍造型召剑，一剑四影击倒四人，碎片回袖；@洛晓晓唤前辈。"
+    },
+    {
+      "id": "part12",
+      "title": "出手之后",
+      "duration": 15,
+      "summary": "洛晓晓面向方闲、准备收剑，倒地的来袭者位于画外。 洛晓晓低声问曹敬，曹敬望向蹲在尸身旁的方闲袖口。",
+      "assetIds": [
+        "linan-forest-path-night",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "luo-sword-sheath-default",
+        "fang-white",
+        "cao-jing-default",
+        "blue-robed-man-006-default",
+        "blood-robed-bladesman-default",
+        "suantian-mojun-default",
+        "tiger-elder-default"
+      ],
+      "sourceSceneIds": [
+        "6-03"
+      ],
+      "combat": false,
+      "opening": "洛晓晓面向方闲、准备收剑，倒地的来袭者位于画外。",
+      "openingAssetIds": [
+        "linan-forest-path-night",
+        "luo-xiaoxiao-default",
+        "luo-sword-default",
+        "luo-sword-sheath-default",
+        "fang-white",
+        "cao-jing-default"
+      ],
+      "scene": "6-03 @临安城外林间小路及路旁草地 夜 外",
+      "characters": "按逐镜绑定表表现画内人物；叙述中的人物不自动入画。",
+      "independentGeneration": "从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。",
+      "ending": "洛晓晓低声问曹敬，曹敬望向蹲在尸身旁的方闲袖口。",
+      "dialogueThrough": {
+        "line": 38
+      },
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "道路三人中景，先见长剑收回剑鞘及行礼，再见曹敬松手。",
+          "action": "洛晓晓把剑收回鞘中，向方闲行礼；曹敬仍抓着方闲胳膊，愣片刻后松手。",
+          "dialogue": "无台词\n音效：收剑、衣料声",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "luo-sword-default",
+            "luo-sword-sheath-default",
+            "fang-white",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "收剑、衣料声"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑",
+              "quote": "她向后跃开，长剑出鞘，横在身前",
+              "offset": 1713,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-sheath-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑剑鞘",
+              "quote": "洛晓晓把剑收回鞘中",
+              "offset": 2758,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.6,
+          "camera": "道路三人中景，行礼与松手后的站位清楚。",
+          "action": "洛晓晓已收剑入鞘，她向方闲行礼，曹敬刚松开方闲胳膊。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜放缓语气｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「那，方掌柜……多谢方掌柜出手相救。」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "luo-sword-sheath-default",
+            "cao-jing-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-sword-sheath-default",
+              "usage": "visual",
+              "label": "洛晓晓长剑剑鞘",
+              "quote": "洛晓晓把剑收回鞘中",
+              "offset": 2758,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓（放缓语气）：那，方掌柜……多谢方掌柜出手相救。",
+              "offset": 2801,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.8,
+          "camera": "双人中近景，平视固定。",
+          "action": "方闲神色缓下来，洛晓晓在对面。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜神色缓下来｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「不用谢，还你的。」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "luo-xiaoxiao-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（神色缓下来）：不用谢，还你的。",
+              "offset": 2830,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "道路横向中景，跟方闲经过，再回到洛晓晓拉袖。",
+          "action": "方闲越过两人走向路边四具尸身；洛晓晓目送后拉了拉曹敬衣袖。",
+          "dialogue": "无台词\n音效：脚步与衣袖轻响",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "fang-white",
+            "luo-xiaoxiao-default",
+            "cao-jing-default",
+            "blue-robed-man-006-default",
+            "blood-robed-bladesman-default",
+            "suantian-mojun-default",
+            "tiger-elder-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步与衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blue-robed-man-006-default",
+              "usage": "visual",
+              "label": "青衣男子",
+              "quote": "青衣男子的身影骤然出现在她面前",
+              "offset": 1660,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "blood-robed-bladesman-default",
+              "usage": "visual",
+              "label": "血衣刀客",
+              "quote": "血衣刀客从右侧林中走出",
+              "offset": 1878,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "suantian-mojun-default",
+              "usage": "visual",
+              "label": "算天魔君",
+              "quote": "算天魔君出现在另一侧",
+              "offset": 1890,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "tiger-elder-default",
+              "usage": "visual",
+              "label": "虎长老",
+              "quote": "虎长老踏上几人身后的小路，挡住退路",
+              "offset": 1901,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.3,
+          "camera": "道路双人中近景，衣袖接触与两人表情同框，方闲在画外。",
+          "action": "洛晓晓已拉住曹敬衣袖，低声问他。",
+          "dialogue": "洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜低声问曹敬｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「这位前辈，到底是谁？」\n音效：林间夜风",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "luo-xiaoxiao-default",
+            "cao-jing-default"
+          ],
+          "speakerAssetIds": [
+            "luo-xiaoxiao-default"
+          ],
+          "soundNotes": [
+            "林间夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "speaker",
+              "label": "洛晓晓",
+              "quote": "洛晓晓（低声问曹敬）：这位前辈，到底是谁？",
+              "offset": 2910,
+              "sceneId": "6-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.3,
+          "camera": "道路双人至背景中景，跟曹敬视线落到蹲着的方闲袖口。",
+          "action": "曹敬转头看洛晓晓，又看向蹲下的方闲，嘴唇微张、目光停在他袖口。",
+          "dialogue": "无台词\n音效：夜风与衣料轻响",
+          "sceneId": "6-03",
+          "visualAssetIds": [
+            "linan-forest-path-night",
+            "cao-jing-default",
+            "luo-xiaoxiao-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风与衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "linan-forest-path-night",
+              "usage": "visual",
+              "label": "林间小路",
+              "quote": "场景：临安城外·林间小路，夜，外",
+              "offset": 1370,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "cao-jing-default",
+              "usage": "visual",
+              "label": "曹敬",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "luo-xiaoxiao-default",
+              "usage": "visual",
+              "label": "洛晓晓",
+              "quote": "洛晓晓与曹敬牵着瘦马走在前面",
+              "offset": 1431,
+              "sceneId": "6-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型跟在后面",
+              "offset": 1446,
+              "sceneId": "6-03"
+            }
+          ]
+        }
+      ],
+      "prompt": "←承上：@洛晓晓面向@方闲_白袍造型、准备收剑，倒地的来袭者位于画外。\n场景：6-03 @临安城外林间小路及路旁草地 夜 外\n人物：按逐镜绑定表表现画内人物；叙述中的人物不自动入画。\n总时长：15秒\n独立生成：从开场状态按逐镜顺序完成动作，保留原话、受击反馈与声画关系。\n\n镜头 01（0–3秒）\n景别／机位／运动：道路三人中景，先见长剑收回剑鞘及行礼，再见曹敬松手。\n画面与动作：@洛晓晓把剑收回鞘中，向@方闲_白袍造型行礼；@曹敬仍抓着@方闲_白袍造型胳膊，愣片刻后松手。\n对白／音效：无台词\n音效：收剑、衣料声\n\n镜头 02（3–6.6秒）\n景别／机位／运动：道路三人中景，行礼与松手后的站位清楚。\n画面与动作：@洛晓晓已收剑入鞘，她向@方闲_白袍造型行礼，@曹敬刚松开@方闲_白袍造型胳膊。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜放缓语气｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「那，方掌柜……多谢方掌柜出手相救。」\n音效：林间夜风\n\n镜头 03（6.6–8.4秒）\n景别／机位／运动：双人中近景，平视固定。\n画面与动作：@方闲_白袍造型神色缓下来，@洛晓晓在对面。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜神色缓下来｜中等音量｜自然语速｜对白（1/1）｜中文普通话】：「不用谢，还你的。」\n音效：林间夜风\n\n镜头 04（8.4–10.4秒）\n景别／机位／运动：道路横向中景，跟方闲经过，再回到洛晓晓拉袖。\n画面与动作：@方闲_白袍造型越过两人走向路边四具尸身；@洛晓晓目送后拉了拉@曹敬衣袖。\n对白／音效：无台词\n音效：脚步与衣袖轻响\n\n镜头 05（10.4–12.7秒）\n景别／机位／运动：道路双人中近景，衣袖接触与两人表情同框，方闲在画外。\n画面与动作：@洛晓晓已拉住@曹敬衣袖，低声问他。\n对白／音效：@洛晓晓【少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。｜低声问曹敬｜本句低声，覆盖基础音量｜自然语速｜对白（1/1）｜中文普通话】：「这位前辈，到底是谁？」\n音效：林间夜风\n\n镜头 06（12.7–15秒）\n景别／机位／运动：道路双人至背景中景，跟曹敬视线落到蹲着的方闲袖口。\n画面与动作：@曹敬转头看@洛晓晓，又看向蹲下的@方闲_白袍造型，嘴唇微张、目光停在他袖口。\n对白／音效：无台词\n音效：夜风与衣料轻响\n\n→衔接：@洛晓晓低声问@曹敬，@曹敬望向蹲在尸身旁的@方闲_白袍造型袖口。"
+    }
+  ]
+}

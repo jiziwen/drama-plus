@@ -1,0 +1,3517 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e026",
+  "scriptDigest": "5953dc19b7b778f92acbdb05dab4ae7c2bffd9ab87bde8189484145c3dd94532",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "dream-imitation-comb-default",
+      "digest": "7f620bad5b9b4b294a6e9b8add80b6c8a9cf4db94c18919f87419d2034cab9f1"
+    },
+    {
+      "assetId": "dream-imitation-folding-fan-default",
+      "digest": "30d40ca9b75273326188d9f01b0bf2812eb7ae442b28a9380632d2d0d5c7e088"
+    },
+    {
+      "assetId": "dream-imitation-spear-default",
+      "digest": "675ca1f6611edbede4aaa125fdaaaf44a428b65ef44775e97b210bc9c453611d"
+    },
+    {
+      "assetId": "dream-palace-night",
+      "digest": "6854acdf1556657df2657b60c64d7d26ccd54c4088fe235a787f1733b3a1468d"
+    },
+    {
+      "assetId": "dream-palace-throne-default",
+      "digest": "36dbecffe42c4f57fd86d41239b6b6b18414306dcf7cb08af53dec7cf5f3a31a"
+    },
+    {
+      "assetId": "dream-tuanzi-default",
+      "digest": "f5de4f7ee8e65a607fd2b490fa8071e0589b1a06cbd1eaed415ee7fa9784aeb8"
+    },
+    {
+      "assetId": "fang-dream-red-robe",
+      "digest": "7ffc2c9f9377bc4307bedb7d6d20476a74c4a2e78a163146d4e01d64e4ab5761"
+    },
+    {
+      "assetId": "fang-fractured-sword-default",
+      "digest": "331b1f616b04829b7d2151c34982288b3eb2dbb025fa69c5b7fb609eed15b69d"
+    },
+    {
+      "assetId": "fang-fractured-sword-fragment",
+      "digest": "9d703dab964f85b8dcae811713c5128778ef18c05cb753a74c20e1c0f7fa1e27"
+    },
+    {
+      "assetId": "fang-handkerchief-default",
+      "digest": "fc9e1180c423de6312af73b70c9a83b89596718b6c32a243c69d1750633ac324"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "lanruo-scholar-courtyard-night",
+      "digest": "06b5a8b02599bb98bf861d3e953bb06c9dbe33c084c0e8453ccef522994a56d0"
+    },
+    {
+      "assetId": "lanruo-scholar-default",
+      "digest": "bda3bb82fb0b92472208f9e493f4226c6b4afef1f6d42e5ca19ad55c11b35c89"
+    },
+    {
+      "assetId": "lanruo-scholar-quilt-default",
+      "digest": "b9be8e040d5ec25d4236c153bbfd78c426e01c3e1b6431444b280d64f6181840"
+    },
+    {
+      "assetId": "lanruo-scholar-room-day",
+      "digest": "ae8b84e04e815ba0d3acb3867f604aafaec533fa2ededede7210362254ac0be8"
+    },
+    {
+      "assetId": "lanruo-scholar-room-night",
+      "digest": "b1b5f73ab9ab255712b09c2536ab460d237d203af2c5247e918e5150604e07a6"
+    },
+    {
+      "assetId": "lanruo-taro-stall-day",
+      "digest": "7416845df37351185e849f5f123ae93606a76ad2c40e24200abb66984dc2d961"
+    },
+    {
+      "assetId": "nightmare-group-026-default",
+      "digest": "e77a1d6f612afa404b9f04630965f1b84a46293a0b49810e055d7c88b0df5e7b"
+    },
+    {
+      "assetId": "nightmare-ji-illusion-default",
+      "digest": "bae78ec8bb124f5c2027ffb663aea6e55e43a96b99b7808e7eb05d0bee05c3ce"
+    },
+    {
+      "assetId": "nightmare-ming-illusion-default",
+      "digest": "e0c2bdb81117098b02c1d660e5f84a8cb689fb016327cd09ec00e6e543b06820"
+    },
+    {
+      "assetId": "nightmare-zhan-illusion-default",
+      "digest": "82efb7ad1cfc727dc990d40a81897ca4131f195ad0f44d3954357c4b776efcb4"
+    },
+    {
+      "assetId": "sweet-taro-soup-default",
+      "digest": "b385ddb9ad6d2a549f482536f18ca0aa6f90b20e84e3dafa3a67cfb16a95f2df"
+    },
+    {
+      "assetId": "taro-bowl-default",
+      "digest": "099fa16d1207e6722f0fcb2260e01548fa1e5ca7a61e2ce06917f74fb26777ee"
+    },
+    {
+      "assetId": "taro-spoon-default",
+      "digest": "2227fd0214faef893579cccc397750f7745ee487842a8bb8876729e092145ba0"
+    },
+    {
+      "assetId": "tea-cup-default",
+      "digest": "cbc0acc14f47418cb34e4d1ffd8bff712379eb0e8f4880335d1c854cae80dd74"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    }
+  ],
+  "production": {
+    "coreRhythm": "保留原文对白，声画自然并行。",
+    "visualSpecs": "架空古风修仙三维动画，夜市暖灯与山林水幕、秘室形成区分。",
+    "shotRhythm": "根据视线、动作因果与道具变化选择景别。",
+    "dialogueRules": "夏叶四川口音，梦呓为睡中发声；院外梦魇为画外声，三种人形梦魇幻象不是本尊。",
+    "interfaceRules": "按逐镜实际声画资产引用同场原文。",
+    "costumeRules": "梦境凤冠红袍与白袍为同一方闲，三道幻象与现实人物分开。",
+    "sceneAndCamera": "糖芋苗摊、书生卧室及梦境宫殿分开，夜至晨转场明确。",
+    "soundAndEditing": "梦魇声、雷声、响指、鼾声和哈欠按动作保留。",
+    "continuityReview": "书生拍颈安置，梦魇先入梦再受雷反制，团子收回现实，书生始终熟睡。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "兰若书生",
+        "appearance": "架空古风三维动画，成年男书生，古风布衣，草鞋，外貌服色可编辑，未明确细节可编辑。",
+        "voice": "青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。"
+      },
+      {
+        "name": "梦魇群像",
+        "appearance": "架空古风修仙三维动画，三只模糊暗影，同类三实例，五官和轮廓未明；这三只是三道人形幻象变化后的梦魇，不额外并列生成三位人形敌人，逐只映射未明。",
+        "voice": "成年感声音，低中音含混，阴冷清楚，中等音量，中速，中文普通话；性别与口音待试音。"
+      },
+      {
+        "name": "方闲_梦境凤冠红袍",
+        "appearance": "架空古风修仙三维动画，青年男性方闲本人，凤冠、红袍及金纹，面貌延续本人；冠饰细节可编辑。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "梦魇_明正卿幻象",
+        "appearance": "架空古风修仙三维动画，外观似明正卿的少年幻象，不是真人；原文未说明的细节可编辑。",
+        "voice": "青年男声，清亮中音，轻声清楚，中等音量，中速，普通话；模拟声建议。"
+      },
+      {
+        "name": "梦魇_姬展眉幻象",
+        "appearance": "架空古风修仙三维动画，模拟姬展眉外貌的女性幻象，非真人；原文未说明的细节可编辑。",
+        "voice": "青年女声，中高音清亮，亲昵清楚，中等音量，中速，普通话；模拟音色待试音。"
+      },
+      {
+        "name": "团子",
+        "appearance": "团子，纯白无缝背景，居中完整单体，小团透明柔软影状实体，圆润可变形，边缘淡淡，具体轮廓色彩可编辑，仅单体。",
+        "voice": "偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "再遇书生",
+      "duration": 23,
+      "summary": "糖芋苗摊前，方闲把新添的糖芋苗推给夏叶。 书生被方闲叫到摊前，方闲询问身体不适。",
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "死气与梦",
+      "duration": 28,
+      "summary": "方闲与书生在摊旁，夏叶仍在吃糖芋苗。 书生脸红说起小倩，方闲让他讲明。",
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "今晚再去",
+      "duration": 28,
+      "summary": "书生在摊边，正准备讲小倩的事。 方闲答应晚上去书生家，安慰对方。",
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "lanruo-scholar-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "结账离摊",
+      "duration": 13,
+      "summary": "夏叶在桌旁吃糖芋苗，方闲与书生同桌。 夏叶摇头，方闲结账，书生抱茶杯望着他。",
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "xia-human-tied-hair",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default",
+        "fang-white",
+        "lanruo-scholar-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "夜入梦",
+      "duration": 22,
+      "summary": "书生床上辗转，方闲在窗边，夏叶伏桌熟睡。 院外影子进入院中，方闲伏桌顺睡意闭眼。",
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default",
+        "lanruo-scholar-quilt-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-courtyard-night",
+        "nightmare-group-026-default"
+      ],
+      "sourceSceneIds": [
+        "26-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "梦殿群像",
+      "duration": 20,
+      "summary": "梦境宫殿，凤冠红袍的方闲坐龙椅。 三个人形幻象在阶下，方闲坐直抬手阻拦。",
+      "assetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-palace-throne-default",
+        "nightmare-ming-illusion-default",
+        "nightmare-zhan-illusion-default",
+        "dream-imitation-folding-fan-default",
+        "nightmare-ji-illusion-default",
+        "dream-imitation-spear-default",
+        "dream-imitation-comb-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "黑幕与天雷",
+      "duration": 15,
+      "summary": "三个人形幻象停在阶下，方闲坐在龙椅上。 九道天雷消散，方闲与龙椅安然无损。",
+      "assetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-palace-throne-default",
+        "nightmare-ming-illusion-default",
+        "nightmare-zhan-illusion-default",
+        "nightmare-ji-illusion-default",
+        "nightmare-group-026-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part8",
+      "title": "一剑破梦",
+      "duration": 14,
+      "summary": "方闲坐在完好的龙椅上，三只梦魇退到一起。 方闲一剑破开黑幕，三梦魇与宫殿碎裂。",
+      "assetIds": [
+        "dream-palace-night",
+        "nightmare-group-026-default",
+        "fang-dream-red-robe",
+        "fang-fractured-sword-fragment",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "combat": true
+    },
+    {
+      "id": "part9",
+      "title": "梦里救团子",
+      "duration": 15,
+      "summary": "梦殿废墟中，方闲身上的凤袍金纹仍在。 方闲收好团子并打响指，梦殿及凤袍散去。",
+      "assetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-tuanzi-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "夜醒与晨起",
+      "duration": 13,
+      "summary": "夜里方闲醒来，书生床上熟睡，夏叶伏桌。 清晨团子滚开又弹回，方闲把它拿到掌中。",
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "dream-tuanzi-default",
+        "fang-handkerchief-default",
+        "lanruo-scholar-room-day"
+      ],
+      "sourceSceneIds": [
+        "26-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "姥姥与黑山",
+      "duration": 24,
+      "summary": "清晨方闲掌中托住渐淡的团子，夏叶凑近。 方闲与夏叶望向熟睡书生，团子仍被托稳。",
+      "assetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "dream-tuanzi-default",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "26-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "part1",
+      "title": "再遇书生",
+      "opening": "糖芋苗摊前，方闲把新添的糖芋苗推给夏叶。",
+      "ending": "书生被方闲叫到摊前，方闲询问身体不适。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "桌边双人中景",
+          "action": "方闲推过新碗糖芋苗，夏叶捧碗笑着吹热气。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「再来一碗！今天糖芋苗管够。」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "sweet-taro-soup-default",
+            "taro-bowl-default",
+            "taro-spoon-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "她捧起碗，笑着吹开热气",
+              "offset": 73,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "sweet-taro-soup-default",
+              "usage": "visual",
+              "label": "糖芋苗",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "taro-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "她捧起碗，笑着吹开热气",
+              "offset": 73,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "taro-spoon-default",
+              "usage": "visual",
+              "label": "勺",
+              "quote": "她放下碗勺",
+              "offset": 752,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：再来一碗！今天糖芋苗管够。",
+              "offset": 89,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "夏叶近景",
+          "action": "夏叶捧碗笑着回应。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的真好。」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "xia-human-tied-hair",
+            "sweet-taro-soup-default",
+            "taro-bowl-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "她捧起碗，笑着吹开热气",
+              "offset": 73,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "sweet-taro-soup-default",
+              "usage": "visual",
+              "label": "糖芋苗",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "taro-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "她捧起碗，笑着吹开热气",
+              "offset": 73,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的真好。",
+              "offset": 114,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "方闲近景接街边中景",
+          "action": "方闲抬眼朝街边书生招手，书生循声回头，小跑过来。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「诶诶！留步！这呢！」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "方闲_白袍造型抬眼，忽然朝街边一个书生招手",
+              "offset": 129,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：诶诶！留步！这呢！",
+              "offset": 173,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 8,
+          "camera": "书生中近景",
+          "action": "书生连声谢救命之恩。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师！仙师救命之恩，小生没齿难忘。感荷高情，非只语片言所能鸣谢……」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "方闲_白袍造型抬眼，忽然朝街边一个书生招手",
+              "offset": 129,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：仙师！仙师救命之恩，小生没齿难忘。感荷高情，非只语片言所能鸣谢……",
+              "offset": 194,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 7,
+          "camera": "方闲中近景",
+          "action": "方闲打断，转问身体。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「停停停，我不是来听这些的。你最近……有没有感觉到身体不适？」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：停停停，我不是来听这些的。你最近……有没有感觉到身体不适？",
+              "offset": 234,
+              "sceneId": "26-01"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default",
+        "lanruo-scholar-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-taro-stall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "summary": "糖芋苗摊前，方闲把新添的糖芋苗推给夏叶。 书生被方闲叫到摊前，方闲询问身体不适。",
+      "combat": false,
+      "scene": "26-01 @兰若糖芋苗摊 日 外",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：@糖芋苗摊前，@方闲_白袍造型把新添的@糖芋苗推给@夏叶_扎发造型。\n场景：26-01 @兰若糖芋苗摊 日 外\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：23秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：桌边双人中景\n画面与动作：@方闲_白袍造型推过新碗@糖芋苗，@夏叶_扎发造型捧碗笑着吹热气。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「再来一碗！今天糖芋苗管够。」\n\n镜头 02（3–5秒）\n景别／机位／运动：夏叶近景\n画面与动作：@夏叶_扎发造型捧碗笑着回应。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的真好。」\n\n镜头 03（5–8秒）\n景别／机位／运动：方闲近景接街边中景\n画面与动作：@方闲_白袍造型抬眼朝街边@兰若书生招手，@兰若书生循声回头，小跑过来。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「诶诶！留步！这呢！」\n\n镜头 04（8–16秒）\n景别／机位／运动：书生中近景\n画面与动作：@兰若书生连声谢救命之恩。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师！仙师救命之恩，小生没齿难忘。感荷高情，非只语片言所能鸣谢……」\n\n镜头 05（16–23秒）\n景别／机位／运动：方闲中近景\n画面与动作：@方闲_白袍造型打断，转问身体。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「停停停，我不是来听这些的。你最近……有没有感觉到身体不适？」\n\n→衔接：@兰若书生被@方闲_白袍造型叫到摊前，@方闲_白袍造型询问身体不适。"
+    },
+    {
+      "id": "part2",
+      "title": "死气与梦",
+      "opening": "方闲与书生在摊旁，夏叶仍在吃糖芋苗。",
+      "ending": "书生脸红说起小倩，方闲让他讲明。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 14,
+          "camera": "桌边双人中景转书生近景",
+          "action": "书生睁眼惊喜点头，方闲倒茶，目光停在他眉间重新浓起的死气；夏叶在桌旁。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师果真料事如神！我这几天精神恍惚，夜里睡不好，白天魂不守舍，刚准备去瞧瞧郎中。仙师，你说我是不是读书太用功，压力过大了？」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-scholar-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "她捧起碗，笑着吹开热气",
+              "offset": 73,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "方闲_白袍造型抬眼，忽然朝街边一个书生招手",
+              "offset": 129,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型给他倒上一杯茶",
+              "offset": 289,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：仙师果真料事如神！我这几天精神恍惚，夜里睡不好，白天魂不守舍，刚准备去瞧瞧郎中。仙师，你说我是不是读书太用功，压力过大了？",
+              "offset": 325,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6.5,
+          "camera": "方闲中近景",
+          "action": "方闲问他夜里梦见什么。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「有这方面的原因。那你夜里休息的时候，有没有梦见什么？」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：有这方面的原因。那你夜里休息的时候，有没有梦见什么？",
+              "offset": 393,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "书生近景",
+          "action": "书生低头捏衣角，脸泛红、眼神躲闪。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「是，是我一个朋友……」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "方闲_白袍造型抬眼，忽然朝街边一个书生招手",
+              "offset": 129,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：是，是我一个朋友……",
+              "offset": 475,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "方闲近景",
+          "action": "方闲靠近并放下茶杯。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「说实话。」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型给他倒上一杯茶",
+              "offset": 289,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：说实话。",
+              "offset": 492,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.5,
+          "camera": "书生近景",
+          "action": "书生犹豫说出名字。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「是，是小倩……」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "方闲_白袍造型抬眼，忽然朝街边一个书生招手",
+              "offset": 129,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：是，是小倩……",
+              "offset": 508,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.5,
+          "camera": "方闲近景",
+          "action": "方闲让他说清楚。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「小倩是谁，你好好讲讲。」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：小倩是谁，你好好讲讲。",
+              "offset": 522,
+              "sceneId": "26-01"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "tea-cup-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-taro-stall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "summary": "方闲与书生在摊旁，夏叶仍在吃糖芋苗。 书生脸红说起小倩，方闲让他讲明。",
+      "combat": false,
+      "scene": "26-01 @兰若糖芋苗摊 日 外",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 11
+      },
+      "prompt": "←承上：@方闲_白袍造型与@兰若书生在摊旁，@夏叶_扎发造型仍在吃糖芋苗。\n场景：26-01 @兰若糖芋苗摊 日 外\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：28秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–14秒）\n景别／机位／运动：桌边双人中景转书生近景\n画面与动作：@兰若书生睁眼惊喜点头，@方闲_白袍造型倒茶，目光停在他眉间重新浓起的死气；@夏叶_扎发造型在桌旁。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师果真料事如神！我这几天精神恍惚，夜里睡不好，白天魂不守舍，刚准备去瞧瞧郎中。仙师，你说我是不是读书太用功，压力过大了？」\n\n镜头 02（14–20.5秒）\n景别／机位／运动：方闲中近景\n画面与动作：@方闲_白袍造型问他夜里梦见什么。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「有这方面的原因。那你夜里休息的时候，有没有梦见什么？」\n\n镜头 03（20.5–23秒）\n景别／机位／运动：书生近景\n画面与动作：@兰若书生低头捏衣角，脸泛红、眼神躲闪。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「是，是我一个朋友……」\n\n镜头 04（23–24秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型靠近并放下@茶杯。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「说实话。」\n\n镜头 05（24–25.5秒）\n景别／机位／运动：书生近景\n画面与动作：@兰若书生犹豫说出名字。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「是，是小倩……」\n\n镜头 06（25.5–28秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型让他说清楚。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「小倩是谁，你好好讲讲。」\n\n→衔接：@兰若书生脸红说起小倩，@方闲_白袍造型让他讲明。"
+    },
+    {
+      "id": "part3",
+      "title": "今晚再去",
+      "opening": "书生在摊边，正准备讲小倩的事。",
+      "ending": "方闲答应晚上去书生家，安慰对方。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 16,
+          "camera": "书生近景，眼神回忆",
+          "action": "书生讲邻家姑娘及婚约，不插入未出现的真实小倩画面。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「小倩是和我从小一起长大的邻家姑娘，我俩临走前约定好了，此行无论是否考取功名，回来都要娶她。小倩可好了，既贤惠又漂亮，还不嫌我家里穷。」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "方闲_白袍造型抬眼，忽然朝街边一个书生招手",
+              "offset": 129,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：小倩是和我从小一起长大的邻家姑娘，我俩临走前约定好了，此行无论是否考取功名，回来都要娶她。小倩可好了，既贤惠又漂亮，还不嫌我家里穷。",
+              "offset": 545,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "方闲与书生对切",
+          "action": "方眉心轻蹙，书生收笑慢摸腮帮，方说明今晚再去。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「今晚，我再去你家里一趟。」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "方闲_白袍造型抬眼，忽然朝街边一个书生招手",
+              "offset": 129,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：今晚，我再去你家里一趟。",
+              "offset": 658,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "书生近景",
+          "action": "书生担心邪祟。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「难道我家里又招邪祟了？仙师，你看我还有救么？」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "方闲_白袍造型抬眼，忽然朝街边一个书生招手",
+              "offset": 129,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：难道我家里又招邪祟了？仙师，你看我还有救么？",
+              "offset": 682,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "方闲近景",
+          "action": "方闲宽慰。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「小事，小事。有我在，你就放心吧。」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：小事，小事。有我在，你就放心吧。",
+              "offset": 711,
+              "sceneId": "26-01"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "lanruo-scholar-default",
+        "fang-white"
+      ],
+      "openingAssetIds": [
+        "lanruo-taro-stall-day",
+        "lanruo-scholar-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "summary": "书生在摊边，正准备讲小倩的事。 方闲答应晚上去书生家，安慰对方。",
+      "combat": false,
+      "scene": "26-01 @兰若糖芋苗摊 日 外",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 15
+      },
+      "prompt": "←承上：@兰若书生在摊边，正准备讲小倩的事。\n场景：26-01 @兰若糖芋苗摊 日 外\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：28秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–16秒）\n景别／机位／运动：书生近景，眼神回忆\n画面与动作：@兰若书生讲邻家姑娘及婚约，不插入未出现的真实小倩画面。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「小倩是和我从小一起长大的邻家姑娘，我俩临走前约定好了，此行无论是否考取功名，回来都要娶她。小倩可好了，既贤惠又漂亮，还不嫌我家里穷。」\n\n镜头 02（16–19秒）\n景别／机位／运动：方闲与书生对切\n画面与动作：方眉心轻蹙，@兰若书生收笑慢摸腮帮，方说明今晚再去。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「今晚，我再去你家里一趟。」\n\n镜头 03（19–24秒）\n景别／机位／运动：书生近景\n画面与动作：@兰若书生担心邪祟。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「难道我家里又招邪祟了？仙师，你看我还有救么？」\n\n镜头 04（24–28秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型宽慰。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「小事，小事。有我在，你就放心吧。」\n\n→衔接：@方闲_白袍造型答应晚上去@兰若书生家，安慰对方。"
+    },
+    {
+      "id": "part4",
+      "title": "结账离摊",
+      "opening": "夏叶在桌旁吃糖芋苗，方闲与书生同桌。",
+      "ending": "夏叶摇头，方闲结账，书生抱茶杯望着他。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4,
+          "camera": "夏叶近景",
+          "action": "夏叶先唤掌柜，台词说完才放下碗勺并抹去嘴角糖汁。",
+          "dialogue": "夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的。」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "xia-human-tied-hair",
+            "sweet-taro-soup-default",
+            "taro-bowl-default",
+            "taro-spoon-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "她捧起碗，笑着吹开热气",
+              "offset": 73,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "sweet-taro-soup-default",
+              "usage": "visual",
+              "label": "糖芋苗",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "taro-bowl-default",
+              "usage": "visual",
+              "label": "碗",
+              "quote": "她捧起碗，笑着吹开热气",
+              "offset": 73,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "taro-spoon-default",
+              "usage": "visual",
+              "label": "勺",
+              "quote": "她放下碗勺",
+              "offset": 752,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶：掌柜的。",
+              "offset": 739,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "方夏双人中景",
+          "action": "方转脸，神情松下来，问还要不要。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还要不？今天管够，过了这村儿没这店儿。」",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "她捧起碗，笑着吹开热气",
+              "offset": 73,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：还要不？今天管够，过了这村儿没这店儿。",
+              "offset": 787,
+              "sceneId": "26-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "桌边中景",
+          "action": "夏叶摇头；方笑着起身结账，书生抱茶杯目光跟住他。",
+          "dialogue": "无台词",
+          "sceneId": "26-01",
+          "visualAssetIds": [
+            "lanruo-taro-stall-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-scholar-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-taro-stall-day",
+              "usage": "visual",
+              "label": "糖芋苗摊",
+              "quote": "场景：兰若县·糖芋苗摊，日，外",
+              "offset": 15,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型将新添的糖芋苗推给夏叶",
+              "offset": 54,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "她捧起碗，笑着吹开热气",
+              "offset": 73,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "方闲_白袍造型抬眼，忽然朝街边一个书生招手",
+              "offset": 129,
+              "sceneId": "26-01"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型给他倒上一杯茶",
+              "offset": 289,
+              "sceneId": "26-01"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "assetIds": [
+        "lanruo-taro-stall-day",
+        "xia-human-tied-hair",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default",
+        "fang-white",
+        "lanruo-scholar-default",
+        "tea-cup-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-taro-stall-day",
+        "xia-human-tied-hair",
+        "sweet-taro-soup-default",
+        "taro-bowl-default",
+        "taro-spoon-default"
+      ],
+      "sourceSceneIds": [
+        "26-01"
+      ],
+      "summary": "夏叶在桌旁吃糖芋苗，方闲与书生同桌。 夏叶摇头，方闲结账，书生抱茶杯望着他。",
+      "combat": false,
+      "scene": "26-01 @兰若糖芋苗摊 日 外",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 17
+      },
+      "prompt": "←承上：@夏叶_扎发造型在桌旁吃@糖芋苗，@方闲_白袍造型与@兰若书生同桌。\n场景：26-01 @兰若糖芋苗摊 日 外\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：13秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–4秒）\n景别／机位／运动：夏叶近景\n画面与动作：@夏叶_扎发造型先唤掌柜，台词说完才放下碗勺并抹去嘴角糖汁。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜对白（1/1）｜四川话】：「掌柜的。」\n\n镜头 02（4–9秒）\n景别／机位／运动：方夏双人中景\n画面与动作：方转脸，神情松下来，问还要不要。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「还要不？今天管够，过了这村儿没这店儿。」\n\n镜头 03（9–13秒）\n景别／机位／运动：桌边中景\n画面与动作：@夏叶_扎发造型摇头；方笑着起身结账，@兰若书生抱@茶杯目光跟住他。\n对白／音效：无台词\n\n→衔接：@夏叶_扎发造型摇头，@方闲_白袍造型结账，@兰若书生抱@茶杯望着他。"
+    },
+    {
+      "id": "part5",
+      "title": "夜入梦",
+      "opening": "书生床上辗转，方闲在窗边，夏叶伏桌熟睡。",
+      "ending": "院外影子进入院中，方闲伏桌顺睡意闭眼。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "床边中景",
+          "action": "书生仍睁眼，向窗边方闲说睡不着。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，我睡不着。」",
+          "sceneId": "26-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-scholar-default",
+            "lanruo-scholar-quilt-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，夜，内／外",
+              "offset": 869,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生在床上辗转",
+              "offset": 913,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "lanruo-scholar-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "书生在床上辗转，被子翻了几次",
+              "offset": 913,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型守在窗边",
+              "offset": 934,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶伏在桌上，已经睡熟",
+              "offset": 946,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：仙师，我睡不着。",
+              "offset": 962,
+              "sceneId": "26-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.5,
+          "camera": "方闲近景",
+          "action": "方闲问。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你怕痛么？」",
+          "sceneId": "26-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，夜，内／外",
+              "offset": 869,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型守在窗边",
+              "offset": 934,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你怕痛么？",
+              "offset": 977,
+              "sceneId": "26-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "书生近景",
+          "action": "书生回答。",
+          "dialogue": "兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「当然怕啊。」",
+          "sceneId": "26-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，夜，内／外",
+              "offset": 869,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生在床上辗转",
+              "offset": 913,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "兰若书生",
+              "quote": "书生：当然怕啊。",
+              "offset": 994,
+              "sceneId": "26-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "方闲近景",
+          "action": "方闲回话。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怕就好。」",
+          "sceneId": "26-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，夜，内／外",
+              "offset": 869,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型守在窗边",
+              "offset": 934,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：怕就好。",
+              "offset": 1006,
+              "sceneId": "26-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "床边中景，动作清楚连贯",
+          "action": "方到床边托起书生，拍向后颈，放回枕上并拉好被角。",
+          "dialogue": "无台词",
+          "sceneId": "26-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white",
+            "lanruo-scholar-default",
+            "lanruo-scholar-quilt-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，夜，内／外",
+              "offset": 869,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型守在窗边",
+              "offset": 934,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生在床上辗转",
+              "offset": 913,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "lanruo-scholar-quilt-default",
+              "usage": "visual",
+              "label": "被子",
+              "quote": "书生在床上辗转，被子翻了几次",
+              "offset": 913,
+              "sceneId": "26-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "夏叶近景",
+          "action": "夏叶伏桌睡熟，梦呓。",
+          "dialogue": "夏叶_扎发造型（梦呓）【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜轻声｜中等音量｜梦呓（1/1）｜四川话】：「糖芋苗……掌柜的……」",
+          "sceneId": "26-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，夜，内／外",
+              "offset": 869,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶伏在桌上，已经睡熟",
+              "offset": 946,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶_扎发造型",
+              "quote": "夏叶（梦呓）：糖芋苗……掌柜的……",
+              "offset": 1090,
+              "sceneId": "26-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1,
+          "camera": "方闲近景",
+          "action": "方闲轻声答。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜轻声｜中等音量｜对白（1/1）｜普通话】：「在的。」",
+          "sceneId": "26-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，夜，内／外",
+              "offset": 869,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型守在窗边",
+              "offset": 934,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（轻声）：在的。",
+              "offset": 1111,
+              "sceneId": "26-02"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 9,
+          "camera": "院外暗影中景接室内中景",
+          "action": "方看夏叶安睡，双手叠桌沿慢慢伏下；院外数道模糊影子望窗，声音从院外传来，之后争相钻入院中。方顺睡意闭眼。",
+          "dialogue": "梦魇群像（VO）【成年感声音，低中音含混，阴冷清楚，中等音量，中速，中文普通话；性别与口音待试音。｜自然｜中等音量｜VO（1/1）｜普通话】：「那个黑裙女孩，我还没施法，她怎么就入梦了？旁边那个白衣女孩是我的！都别跟我抢！」",
+          "sceneId": "26-02",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "lanruo-scholar-courtyard-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "nightmare-group-026-default"
+          ],
+          "speakerAssetIds": [
+            "nightmare-group-026-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "卧房",
+              "quote": "场景：书生住处，夜，内／外",
+              "offset": 869,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "lanruo-scholar-courtyard-night",
+              "usage": "visual",
+              "label": "小院",
+              "quote": "院外，几道模糊影子聚在风中",
+              "offset": 1154,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型守在窗边",
+              "offset": 934,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶伏在桌上，已经睡熟",
+              "offset": 946,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "nightmare-group-026-default",
+              "usage": "visual",
+              "label": "梦魇影子",
+              "quote": "院外，几道模糊影子聚在风中",
+              "offset": 1154,
+              "sceneId": "26-02"
+            },
+            {
+              "assetId": "nightmare-group-026-default",
+              "usage": "speaker",
+              "label": "梦魇群像",
+              "quote": "梦魇（VO）：那个黑裙女孩，我还没施法，她怎么就入梦了？旁边那个白衣女孩是我的！都别跟我抢！",
+              "offset": 1177,
+              "sceneId": "26-02"
+            }
+          ]
+        }
+      ],
+      "duration": 22,
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default",
+        "lanruo-scholar-quilt-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-courtyard-night",
+        "nightmare-group-026-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-night",
+        "lanruo-scholar-default",
+        "lanruo-scholar-quilt-default",
+        "fang-white",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "26-02"
+      ],
+      "summary": "书生床上辗转，方闲在窗边，夏叶伏桌熟睡。 院外影子进入院中，方闲伏桌顺睡意闭眼。",
+      "combat": false,
+      "scene": "26-02 @兰若书生卧房 夜 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 24
+      },
+      "prompt": "←承上：@兰若书生床上辗转，@方闲_白袍造型在窗边，@夏叶_扎发造型伏桌熟睡。\n场景：26-02 @兰若书生卧房 夜 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：22秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–2秒）\n景别／机位／运动：床边中景\n画面与动作：@兰若书生仍睁眼，向窗边@方闲_白袍造型说睡不着。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「仙师，我睡不着。」\n\n镜头 02（2–3.5秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型问。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你怕痛么？」\n\n镜头 03（3.5–5秒）\n景别／机位／运动：书生近景\n画面与动作：@兰若书生回答。\n对白／音效：@兰若书生【青年成年男声，中音清亮，斯文清楚，中等音量，中速，普通话；哭腔按表演调整。｜自然｜中等音量｜对白（1/1）｜普通话】：「当然怕啊。」\n\n镜头 04（5–6秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型回话。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「怕就好。」\n\n镜头 05（6–10秒）\n景别／机位／运动：床边中景，动作清楚连贯\n画面与动作：方到床边托起@兰若书生，拍向后颈，放回枕上并拉好被角。\n对白／音效：无台词\n\n镜头 06（10–12秒）\n景别／机位／运动：夏叶近景\n画面与动作：@夏叶_扎发造型伏桌睡熟，梦呓。\n对白／音效：@夏叶_扎发造型（梦呓）【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜轻声｜中等音量｜梦呓（1/1）｜四川话】：「糖芋苗……掌柜的……」\n\n镜头 07（12–13秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型轻声答。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜轻声｜中等音量｜对白（1/1）｜普通话】：「在的。」\n\n镜头 08（13–22秒）\n景别／机位／运动：院外暗影中景接室内中景\n画面与动作：方看@夏叶_扎发造型安睡，双手叠桌沿慢慢伏下；院外数道模糊影子望窗，声音从院外传来，之后争相钻入院中。方顺睡意闭眼。\n对白／音效：@梦魇群像（VO）【成年感声音，低中音含混，阴冷清楚，中等音量，中速，中文普通话；性别与口音待试音。｜自然｜中等音量｜VO（1/1）｜普通话】：「那个黑裙女孩，我还没施法，她怎么就入梦了？旁边那个白衣女孩是我的！都别跟我抢！」\n\n→衔接：院外影子进入院中，@方闲_白袍造型伏桌顺睡意闭眼。"
+    },
+    {
+      "id": "part6",
+      "title": "梦殿群像",
+      "opening": "梦境宫殿，凤冠红袍的方闲坐龙椅。",
+      "ending": "三个人形幻象在阶下，方闲坐直抬手阻拦。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "梦殿远景推至龙椅",
+          "action": "酒池泛光、玉树悬肉；方闲看衣袖、抬脸环视微笑。",
+          "dialogue": "方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这要是真的该多好。」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "dream-palace-throne-default"
+          ],
+          "speakerAssetIds": [
+            "fang-dream-red-robe"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-palace-throne-default",
+              "usage": "visual",
+              "label": "龙椅",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "speaker",
+              "label": "方闲_梦境凤冠红袍",
+              "quote": "方闲_梦境凤冠红袍：这要是真的该多好。",
+              "offset": 1413,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "椅侧中景",
+          "action": "明正卿模样的幻象凑近。",
+          "dialogue": "梦魇_明正卿幻象【青年男声，清亮中音，轻声清楚，中等音量，中速，普通话；模拟声建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「陛下……」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "dream-palace-throne-default",
+            "nightmare-ming-illusion-default"
+          ],
+          "speakerAssetIds": [
+            "nightmare-ming-illusion-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-palace-throne-default",
+              "usage": "visual",
+              "label": "龙椅",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-ming-illusion-default",
+              "usage": "visual",
+              "label": "明正卿幻象",
+              "quote": "一名长得与明正卿一模一样的少年靠到椅旁",
+              "offset": 1438,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-ming-illusion-default",
+              "usage": "speaker",
+              "label": "梦魇_明正卿幻象",
+              "quote": "梦魇_明正卿幻象：陛下……",
+              "offset": 1467,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "椅侧近景接殿门",
+          "action": "方眼皮一跳推开幻象，扶稳歪凤冠；@梦魇_展清秋幻象进殿展开折扇起舞。",
+          "dialogue": "无台词",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "dream-palace-throne-default",
+            "nightmare-ming-illusion-default",
+            "nightmare-zhan-illusion-default",
+            "dream-imitation-folding-fan-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-palace-throne-default",
+              "usage": "visual",
+              "label": "龙椅",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-ming-illusion-default",
+              "usage": "visual",
+              "label": "明正卿幻象",
+              "quote": "一名长得与明正卿一模一样的少年靠到椅旁",
+              "offset": 1438,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-zhan-illusion-default",
+              "usage": "visual",
+              "label": "展清秋幻象",
+              "quote": "另一名黑服少年走入殿中，容貌正是画像中的展清秋",
+              "offset": 1515,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-imitation-folding-fan-default",
+              "usage": "visual",
+              "label": "幻象折扇",
+              "quote": "展开折扇起舞",
+              "offset": 1539,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 4,
+          "camera": "方闲近景与阶下对切",
+          "action": "方敷衍拍手，两个幻象对视停步。",
+          "dialogue": "方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好好好。跳的很好，下次不许跳了。」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "nightmare-ming-illusion-default",
+            "nightmare-zhan-illusion-default"
+          ],
+          "speakerAssetIds": [
+            "fang-dream-red-robe"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-ming-illusion-default",
+              "usage": "visual",
+              "label": "明正卿幻象",
+              "quote": "一名长得与明正卿一模一样的少年靠到椅旁",
+              "offset": 1438,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-zhan-illusion-default",
+              "usage": "visual",
+              "label": "展清秋幻象",
+              "quote": "另一名黑服少年走入殿中，容貌正是画像中的展清秋",
+              "offset": 1515,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "speaker",
+              "label": "方闲_梦境凤冠红袍",
+              "quote": "方闲_梦境凤冠红袍：好好好。跳的很好，下次不许跳了。",
+              "offset": 1614,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 4,
+          "camera": "殿门中景跟至椅前",
+          "action": "姬展眉模样幻象提枪入殿，收枪，拿梳篦走近。",
+          "dialogue": "梦魇_姬展眉幻象【青年女声，中高音清亮，亲昵清楚，中等音量，中速，普通话；模拟音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「姐姐！姐姐，我来帮你梳梳头发……」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "nightmare-ji-illusion-default",
+            "dream-imitation-spear-default",
+            "dream-imitation-comb-default"
+          ],
+          "speakerAssetIds": [
+            "nightmare-ji-illusion-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-ji-illusion-default",
+              "usage": "visual",
+              "label": "姬展眉幻象",
+              "quote": "又一道身影从殿门走来，这次变成提枪丽人姬展眉",
+              "offset": 1646,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-imitation-spear-default",
+              "usage": "visual",
+              "label": "幻象长枪",
+              "quote": "又一道身影从殿门走来，这次变成提枪丽人姬展眉",
+              "offset": 1646,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-imitation-comb-default",
+              "usage": "visual",
+              "label": "幻象梳篦",
+              "quote": "拿着梳篦走近龙椅",
+              "offset": 1674,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-ji-illusion-default",
+              "usage": "speaker",
+              "label": "梦魇_姬展眉幻象",
+              "quote": "梦魇_姬展眉幻象：姐姐！姐姐，我来帮你梳梳头发……",
+              "offset": 1687,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4,
+          "camera": "龙椅侧面中景",
+          "action": "方闲抬手拦住来人，坐得更直。",
+          "dialogue": "方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我头发挺好的。你只可到此，不可越过。」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "dream-palace-throne-default",
+            "nightmare-ji-illusion-default",
+            "dream-imitation-comb-default"
+          ],
+          "speakerAssetIds": [
+            "fang-dream-red-robe"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-palace-throne-default",
+              "usage": "visual",
+              "label": "龙椅",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-ji-illusion-default",
+              "usage": "visual",
+              "label": "姬展眉幻象",
+              "quote": "又一道身影从殿门走来，这次变成提枪丽人姬展眉",
+              "offset": 1646,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-imitation-comb-default",
+              "usage": "visual",
+              "label": "幻象梳篦",
+              "quote": "拿着梳篦走近龙椅",
+              "offset": 1674,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "speaker",
+              "label": "方闲_梦境凤冠红袍",
+              "quote": "方闲_梦境凤冠红袍：我头发挺好的。你只可到此，不可越过。",
+              "offset": 1716,
+              "sceneId": "26-03"
+            }
+          ]
+        }
+      ],
+      "duration": 20,
+      "assetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-palace-throne-default",
+        "nightmare-ming-illusion-default",
+        "nightmare-zhan-illusion-default",
+        "dream-imitation-folding-fan-default",
+        "nightmare-ji-illusion-default",
+        "dream-imitation-spear-default",
+        "dream-imitation-comb-default"
+      ],
+      "openingAssetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-palace-throne-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "summary": "梦境宫殿，凤冠红袍的方闲坐龙椅。 三个人形幻象在阶下，方闲坐直抬手阻拦。",
+      "combat": false,
+      "scene": "26-03 @梦境宫殿 夜 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 30
+      },
+      "prompt": "←承上：@梦境宫殿，凤冠红袍的@方闲_梦境凤冠红袍坐龙椅。\n场景：26-03 @梦境宫殿 夜 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：20秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：梦殿远景推至龙椅\n画面与动作：酒池泛光、玉树悬肉；@方闲_梦境凤冠红袍看衣袖、抬脸环视微笑。\n对白／音效：@方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这要是真的该多好。」\n\n镜头 02（3–5秒）\n景别／机位／运动：椅侧中景\n画面与动作：明正卿模样的幻象凑近。\n对白／音效：@梦魇_明正卿幻象【青年男声，清亮中音，轻声清楚，中等音量，中速，普通话；模拟声建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「陛下……」\n\n镜头 03（5–8秒）\n景别／机位／运动：椅侧近景接殿门\n画面与动作：方眼皮一跳推开幻象，扶稳歪凤冠；@梦魇_展清秋幻象进殿展开折扇起舞。\n对白／音效：无台词\n\n镜头 04（8–12秒）\n景别／机位／运动：方闲近景与阶下对切\n画面与动作：方敷衍拍手，两个幻象对视停步。\n对白／音效：@方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「好好好。跳的很好，下次不许跳了。」\n\n镜头 05（12–16秒）\n景别／机位／运动：殿门中景跟至椅前\n画面与动作：姬展眉模样幻象提枪入殿，收枪，拿梳篦走近。\n对白／音效：@梦魇_姬展眉幻象【青年女声，中高音清亮，亲昵清楚，中等音量，中速，普通话；模拟音色待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「姐姐！姐姐，我来帮你梳梳头发……」\n\n镜头 06（16–20秒）\n景别／机位／运动：龙椅侧面中景\n画面与动作：@方闲_梦境凤冠红袍抬手拦住来人，坐得更直。\n对白／音效：@方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「我头发挺好的。你只可到此，不可越过。」\n\n→衔接：三个人形幻象在阶下，@方闲_梦境凤冠红袍坐直抬手阻拦。"
+    },
+    {
+      "id": "part7",
+      "title": "黑幕与天雷",
+      "opening": "三个人形幻象停在阶下，方闲坐在龙椅上。",
+      "ending": "九道天雷消散，方闲与龙椅安然无损。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "阶前中景",
+          "action": "三人形幻象笑容退去、身形渐淡成三只梦魇暗影，同一批角色而非六人；方闲发问。",
+          "dialogue": "方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这就不装了？」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "dream-palace-throne-default",
+            "nightmare-ming-illusion-default",
+            "nightmare-zhan-illusion-default",
+            "nightmare-ji-illusion-default",
+            "nightmare-group-026-default"
+          ],
+          "speakerAssetIds": [
+            "fang-dream-red-robe"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-palace-throne-default",
+              "usage": "visual",
+              "label": "龙椅",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-ming-illusion-default",
+              "usage": "visual",
+              "label": "明正卿幻象",
+              "quote": "一名长得与明正卿一模一样的少年靠到椅旁",
+              "offset": 1438,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-zhan-illusion-default",
+              "usage": "visual",
+              "label": "展清秋幻象",
+              "quote": "另一名黑服少年走入殿中，容貌正是画像中的展清秋",
+              "offset": 1515,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-ji-illusion-default",
+              "usage": "visual",
+              "label": "姬展眉幻象",
+              "quote": "又一道身影从殿门走来，这次变成提枪丽人姬展眉",
+              "offset": 1646,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-group-026-default",
+              "usage": "visual",
+              "label": "梦魇",
+              "quote": "三只梦魇退到一起",
+              "offset": 1969,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "speaker",
+              "label": "方闲_梦境凤冠红袍",
+              "quote": "方闲_梦境凤冠红袍：这就不装了？",
+              "offset": 1801,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "暗影中景",
+          "action": "梦魇威胁。",
+          "dialogue": "梦魇群像【成年感声音，低中音含混，阴冷清楚，中等音量，中速，中文普通话；性别与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「死到临头还敢强装镇定？」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "nightmare-group-026-default"
+          ],
+          "speakerAssetIds": [
+            "nightmare-group-026-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-group-026-default",
+              "usage": "visual",
+              "label": "梦魇",
+              "quote": "三只梦魇退到一起",
+              "offset": 1969,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-group-026-default",
+              "usage": "speaker",
+              "label": "梦魇群像",
+              "quote": "梦魇：死到临头还敢强装镇定？",
+              "offset": 1821,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7,
+          "camera": "梦殿广角，随黑幕和雷光变化",
+          "action": "一只梦魇膨胀成黑幕，另外两只掀翻殿柱；九道天雷接连落下吞没龙椅。",
+          "dialogue": "无台词",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "nightmare-group-026-default",
+            "fang-dream-red-robe",
+            "dream-palace-throne-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "柱倒、连续雷声"
+          ],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-group-026-default",
+              "usage": "visual",
+              "label": "梦魇",
+              "quote": "三只梦魇退到一起",
+              "offset": 1969,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-palace-throne-default",
+              "usage": "visual",
+              "label": "龙椅",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上",
+              "offset": 1349,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "雷光散后龙椅中景",
+          "action": "雷光消散，方仍坐原处，扶正凤冠，衣袍和龙椅未损。",
+          "dialogue": "方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「就这啊。」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "dream-palace-throne-default"
+          ],
+          "speakerAssetIds": [
+            "fang-dream-red-robe"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-palace-throne-default",
+              "usage": "visual",
+              "label": "龙椅",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "speaker",
+              "label": "方闲_梦境凤冠红袍",
+              "quote": "方闲_梦境凤冠红袍：就这啊。",
+              "offset": 1932,
+              "sceneId": "26-03"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "assetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-palace-throne-default",
+        "nightmare-ming-illusion-default",
+        "nightmare-zhan-illusion-default",
+        "nightmare-ji-illusion-default",
+        "nightmare-group-026-default"
+      ],
+      "openingAssetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-palace-throne-default",
+        "nightmare-ming-illusion-default",
+        "nightmare-zhan-illusion-default",
+        "nightmare-ji-illusion-default",
+        "nightmare-group-026-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "summary": "三个人形幻象停在阶下，方闲坐在龙椅上。 九道天雷消散，方闲与龙椅安然无损。",
+      "combat": true,
+      "scene": "26-03 @梦境宫殿 夜 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 32
+      },
+      "prompt": "←承上：三个人形幻象停在阶下，@方闲_梦境凤冠红袍坐在龙椅上。\n场景：26-03 @梦境宫殿 夜 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：15秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：阶前中景\n画面与动作：三人形幻象笑容退去、身形渐淡成三只@梦魇群像暗影，同一批角色而非六人；@方闲_梦境凤冠红袍发问。\n对白／音效：@方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「这就不装了？」\n\n镜头 02（3–6秒）\n景别／机位／运动：暗影中景\n画面与动作：@梦魇群像威胁。\n对白／音效：@梦魇群像【成年感声音，低中音含混，阴冷清楚，中等音量，中速，中文普通话；性别与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「死到临头还敢强装镇定？」\n\n镜头 03（6–13秒）\n景别／机位／运动：梦殿广角，随黑幕和雷光变化\n画面与动作：一只@梦魇群像膨胀成黑幕，另外两只掀翻殿柱；九道天雷接连落下吞没龙椅。\n对白／音效：无台词\n音效：柱倒、连续雷声\n\n镜头 04（13–15秒）\n景别／机位／运动：雷光散后龙椅中景\n画面与动作：雷光消散，方仍坐原处，扶正凤冠，衣袍和龙椅未损。\n对白／音效：@方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「就这啊。」\n\n→衔接：九道天雷消散，@方闲_梦境凤冠红袍与龙椅安然无损。"
+    },
+    {
+      "id": "part8",
+      "title": "一剑破梦",
+      "opening": "方闲坐在完好的龙椅上，三只梦魇退到一起。",
+      "ending": "方闲一剑破开黑幕，三梦魇与宫殿碎裂。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "梦魇群中景",
+          "action": "三只梦魇退到一起剧烈发颤。",
+          "dialogue": "梦魇群像【成年感声音，低中音含混，阴冷清楚，中等音量，中速，中文普通话；性别与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么可能！你是天人！」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "nightmare-group-026-default"
+          ],
+          "speakerAssetIds": [
+            "nightmare-group-026-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-group-026-default",
+              "usage": "visual",
+              "label": "梦魇",
+              "quote": "三只梦魇退到一起",
+              "offset": 1969,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-group-026-default",
+              "usage": "speaker",
+              "label": "梦魇群像",
+              "quote": "梦魇：怎么可能！你是天人！",
+              "offset": 1950,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "方闲抬袖特写",
+          "action": "方闲举袖，堂前燕由碎片汇起。",
+          "dialogue": "方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「到我了。」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "fang-fractured-sword-fragment"
+          ],
+          "speakerAssetIds": [
+            "fang-dream-red-robe"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-fragment",
+              "usage": "visual",
+              "label": "剑片",
+              "quote": "堂前燕在梦中仍由碎片汇起",
+              "offset": 1999,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "speaker",
+              "label": "方闲_梦境凤冠红袍",
+              "quote": "方闲_梦境凤冠红袍：到我了。",
+              "offset": 2016,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4,
+          "camera": "剑光中远景",
+          "action": "方一剑斩破黑幕，三影随宫殿碎裂；他站在废墟扯凤袍，看仍未散的金纹。",
+          "dialogue": "无台词",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "fang-fractured-sword-default",
+            "nightmare-group-026-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "破裂"
+          ],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-fractured-sword-default",
+              "usage": "visual",
+              "label": "堂前燕",
+              "quote": "堂前燕在梦中仍由碎片汇起",
+              "offset": 1999,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "nightmare-group-026-default",
+              "usage": "visual",
+              "label": "梦魇",
+              "quote": "三只梦魇退到一起",
+              "offset": 1969,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5,
+          "camera": "方闲近景",
+          "action": "方闲说话。",
+          "dialogue": "方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「什么天人，都做梦了也不知道猜的高一点。」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe"
+          ],
+          "speakerAssetIds": [
+            "fang-dream-red-robe"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "speaker",
+              "label": "方闲_梦境凤冠红袍",
+              "quote": "方闲_梦境凤冠红袍：什么天人，都做梦了也不知道猜的高一点。",
+              "offset": 2098,
+              "sceneId": "26-03"
+            }
+          ]
+        }
+      ],
+      "duration": 14,
+      "assetIds": [
+        "dream-palace-night",
+        "nightmare-group-026-default",
+        "fang-dream-red-robe",
+        "fang-fractured-sword-fragment",
+        "fang-fractured-sword-default"
+      ],
+      "openingAssetIds": [
+        "dream-palace-night",
+        "nightmare-group-026-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "summary": "方闲坐在完好的龙椅上，三只梦魇退到一起。 方闲一剑破开黑幕，三梦魇与宫殿碎裂。",
+      "combat": true,
+      "scene": "26-03 @梦境宫殿 夜 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 35
+      },
+      "prompt": "←承上：@方闲_梦境凤冠红袍坐在完好的龙椅上，三只@梦魇群像退到一起。\n场景：26-03 @梦境宫殿 夜 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：14秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：梦魇群中景\n画面与动作：三只@梦魇群像退到一起剧烈发颤。\n对白／音效：@梦魇群像【成年感声音，低中音含混，阴冷清楚，中等音量，中速，中文普通话；性别与口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「怎么可能！你是天人！」\n\n镜头 02（3–5秒）\n景别／机位／运动：方闲抬袖特写\n画面与动作：@方闲_梦境凤冠红袍举袖，堂前燕由碎片汇起。\n对白／音效：@方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「到我了。」\n\n镜头 03（5–9秒）\n景别／机位／运动：剑光中远景\n画面与动作：方一剑斩破黑幕，三影随宫殿碎裂；他站在废墟扯凤袍，看仍未散的金纹。\n对白／音效：无台词\n音效：破裂\n\n镜头 04（9–14秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_梦境凤冠红袍说话。\n对白／音效：@方闲_梦境凤冠红袍【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「什么天人，都做梦了也不知道猜的高一点。」\n\n→衔接：@方闲_梦境凤冠红袍一剑破开黑幕，三@梦魇群像与宫殿碎裂。"
+    },
+    {
+      "id": "part9",
+      "title": "梦里救团子",
+      "opening": "梦殿废墟中，方闲身上的凤袍金纹仍在。",
+      "ending": "方闲收好团子并打响指，梦殿及凤袍散去。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "废墟角落近景转方闲手前",
+          "action": "一团透明小影在角落发抖；方以灵力托至面前，它缩成一团。",
+          "dialogue": "无台词",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "一团透明小影子正在发抖",
+              "offset": 2143,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7,
+          "camera": "团子近景",
+          "action": "团子颤声解释。",
+          "dialogue": "团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我，我没害过人，别杀我……我只帮它们构筑梦境，否则会被吃掉的。」",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "dream-tuanzi-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "一团透明小影子正在发抖",
+              "offset": 2143,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "speaker",
+              "label": "团子",
+              "quote": "团子：我，我没害过人，别杀我……我只帮它们构筑梦境，否则会被吃掉的。",
+              "offset": 2177,
+              "sceneId": "26-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 5,
+          "camera": "手部特写转中景",
+          "action": "方伸指戳小影，小影弹回；方查看清澈气息，将其拢进怀里收好，打响指。宫殿与凤袍散去。",
+          "dialogue": "无台词",
+          "sceneId": "26-03",
+          "visualAssetIds": [
+            "dream-palace-night",
+            "fang-dream-red-robe",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "响指"
+          ],
+          "evidence": [
+            {
+              "assetId": "dream-palace-night",
+              "usage": "visual",
+              "label": "梦境宫殿",
+              "quote": "场景：梦境·宫殿，夜，内",
+              "offset": 1280,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "fang-dream-red-robe",
+              "usage": "visual",
+              "label": "方闲梦境红袍",
+              "quote": "方闲_梦境凤冠红袍坐在龙椅上，凤冠红袍加身",
+              "offset": 1349,
+              "sceneId": "26-03"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "一团透明小影子正在发抖",
+              "offset": 2143,
+              "sceneId": "26-03"
+            }
+          ]
+        }
+      ],
+      "duration": 15,
+      "assetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-tuanzi-default"
+      ],
+      "openingAssetIds": [
+        "dream-palace-night",
+        "fang-dream-red-robe",
+        "dream-tuanzi-default"
+      ],
+      "sourceSceneIds": [
+        "26-03"
+      ],
+      "summary": "梦殿废墟中，方闲身上的凤袍金纹仍在。 方闲收好团子并打响指，梦殿及凤袍散去。",
+      "combat": false,
+      "scene": "26-03 @梦境宫殿 夜 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 36
+      },
+      "prompt": "←承上：梦殿废墟中，@方闲_梦境凤冠红袍身上的凤袍金纹仍在。\n场景：26-03 @梦境宫殿 夜 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：15秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–3秒）\n景别／机位／运动：废墟角落近景转方闲手前\n画面与动作：一团透明小影在角落发抖；方以灵力托至面前，它缩成一团。\n对白／音效：无台词\n\n镜头 02（3–10秒）\n景别／机位／运动：团子近景\n画面与动作：@团子颤声解释。\n对白／音效：@团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「我，我没害过人，别杀我……我只帮它们构筑梦境，否则会被吃掉的。」\n\n镜头 03（10–15秒）\n景别／机位／运动：手部特写转中景\n画面与动作：方伸指戳小影，小影弹回；方查看清澈气息，将其拢进怀里收好，打响指。宫殿与凤袍散去。\n对白／音效：无台词\n音效：响指\n\n→衔接：@方闲_梦境凤冠红袍收好@团子并打响指，梦殿及凤袍散去。"
+    },
+    {
+      "id": "part10",
+      "title": "夜醒与晨起",
+      "opening": "夜里方闲醒来，书生床上熟睡，夏叶伏桌。",
+      "ending": "清晨团子滚开又弹回，方闲把它拿到掌中。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 6,
+          "camera": "卧室中景",
+          "action": "方醒来，书生鼾声正响，夏叶嘴角有口水；方取手帕擦净，把团子垫她脸下并挪开压麻手臂。",
+          "dialogue": "无台词",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-scholar-default",
+            "dream-tuanzi-default",
+            "fang-handkerchief-default"
+          ],
+          "speakerAssetIds": [
+            "lanruo-scholar-default"
+          ],
+          "soundNotes": [
+            "书生鼾声"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-night",
+              "usage": "visual",
+              "label": "书生卧房夜",
+              "quote": "场景：书生卧房，夜至清晨，内",
+              "offset": 2288,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型醒来",
+              "offset": 2329,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶嘴角挂着口水",
+              "offset": 2351,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生在床上睡得鼾声正响",
+              "offset": 2339,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "透明团子随之弹了一下",
+              "offset": 2413,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-handkerchief-default",
+              "usage": "visual",
+              "label": "手帕",
+              "quote": "他取出手帕，轻轻替她擦净",
+              "offset": 2360,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "speaker",
+              "label": "熟睡书生鼾声",
+              "quote": "书生在床上睡得鼾声正响",
+              "offset": 2339,
+              "sceneId": "26-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5,
+          "camera": "清晨窗光中景，时间转场",
+          "action": "清晨夏叶打哈欠抬头，团子弹动；她睁圆眼戳它，小团滚开后弹回。",
+          "dialogue": "无台词",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "xia-human-tied-hair",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "夏叶哈欠"
+          ],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "书生卧房晨",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶嘴角挂着口水",
+              "offset": 2351,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "透明团子随之弹了一下",
+              "offset": 2413,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶哈欠",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方闲手部近景",
+          "action": "方说先收起来，将团子拿到掌中护住其渐淡的身影。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「先收起来。」",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "书生卧房晨",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型醒来",
+              "offset": 2329,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶嘴角挂着口水",
+              "offset": 2351,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "透明团子随之弹了一下",
+              "offset": 2413,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：先收起来。",
+              "offset": 2456,
+              "sceneId": "26-04"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "assetIds": [
+        "lanruo-scholar-room-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "dream-tuanzi-default",
+        "fang-handkerchief-default",
+        "lanruo-scholar-room-day"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-scholar-default",
+        "dream-tuanzi-default",
+        "fang-handkerchief-default"
+      ],
+      "sourceSceneIds": [
+        "26-04"
+      ],
+      "summary": "夜里方闲醒来，书生床上熟睡，夏叶伏桌。 清晨团子滚开又弹回，方闲把它拿到掌中。",
+      "combat": false,
+      "scene": "场景：26-04 @兰若书生卧房 夜 内 | 镜头1\n场景：26-04 @兰若书生卧房-日 日 内 | 镜头2-3",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 37
+      },
+      "prompt": "←承上：夜里@方闲_白袍造型醒来，@兰若书生床上熟睡，@夏叶_扎发造型伏桌。\n场景：场景：26-04 @兰若书生卧房 夜 内 | 镜头1\n场景：26-04 @兰若书生卧房-日 日 内 | 镜头2-3\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：13秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–6秒）\n景别／机位／运动：卧室中景\n画面与动作：方醒来，@兰若书生鼾声正响，@夏叶_扎发造型嘴角有口水；方取@方闲手帕擦净，把@团子垫她脸下并挪开压麻手臂。\n对白／音效：无台词\n音效：@兰若书生鼾声\n\n镜头 02（6–11秒）\n景别／机位／运动：清晨窗光中景，时间转场\n画面与动作：清晨@夏叶_扎发造型打哈欠抬头，@团子弹动；她睁圆眼戳它，小团滚开后弹回。\n对白／音效：无台词\n音效：@夏叶_扎发造型哈欠\n\n镜头 03（11–13秒）\n景别／机位／运动：方闲手部近景\n画面与动作：方说先收起来，将@团子拿到掌中护住其渐淡的身影。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「先收起来。」\n\n→衔接：清晨@团子滚开又弹回，@方闲_白袍造型把它拿到掌中。"
+    },
+    {
+      "id": "part11",
+      "title": "姥姥与黑山",
+      "opening": "清晨方闲掌中托住渐淡的团子，夏叶凑近。",
+      "ending": "方闲与夏叶望向熟睡书生，团子仍被托稳。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 12,
+          "camera": "方闲与掌中团子近景",
+          "action": "方拍拍团子，压低声音介绍自己并问妖怪缘由。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜压低声音｜中等音量｜对白（1/1）｜普通话】：「为什么兰若县这么多妖怪，你有头绪么？我是……嗯……天人境。天人境你懂吧，陆地神仙，我是正道，来驱邪的，你别怕。」",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "书生卧房晨",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型醒来",
+              "offset": 2329,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶嘴角挂着口水",
+              "offset": 2351,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "透明团子随之弹了一下",
+              "offset": 2413,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：为什么兰若县这么多妖怪，你有头绪么？我是……嗯……天人境。天人境你懂吧，陆地神仙，我是正道，来驱邪的，你别怕。",
+              "offset": 2521,
+              "sceneId": "26-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "团子近景",
+          "action": "团子细声回答。",
+          "dialogue": "团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「姥姥。」",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "dream-tuanzi-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "书生卧房晨",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "透明团子随之弹了一下",
+              "offset": 2413,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "speaker",
+              "label": "团子",
+              "quote": "团子：姥姥。",
+              "offset": 2588,
+              "sceneId": "26-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "方闲近景",
+          "action": "方闲追问。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「姥姥？姥姥是谁？」",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "书生卧房晨",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型醒来",
+              "offset": 2329,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：姥姥？姥姥是谁？",
+              "offset": 2598,
+              "sceneId": "26-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "空间与团子中近景",
+          "action": "方闲封起四周空间托稳团子，团子缩着细声说。",
+          "dialogue": "团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜极轻｜中等音量｜对白（1/1）｜普通话】：「姥姥，就是姥姥。」",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "dream-tuanzi-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "书生卧房晨",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型醒来",
+              "offset": 2329,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "透明团子随之弹了一下",
+              "offset": 2413,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "speaker",
+              "label": "团子",
+              "quote": "团子：姥姥，就是姥姥。",
+              "offset": 2662,
+              "sceneId": "26-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "方闲近景",
+          "action": "方闲试探。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「妖怪？冤魂？魔修？」",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "书生卧房晨",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型醒来",
+              "offset": 2329,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：妖怪？冤魂？魔修？",
+              "offset": 2677,
+              "sceneId": "26-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2,
+          "camera": "团子近景",
+          "action": "团子回答。",
+          "dialogue": "团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「黑山，古刹。」",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "dream-tuanzi-default"
+          ],
+          "speakerAssetIds": [
+            "dream-tuanzi-default"
+          ],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "书生卧房晨",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "visual",
+              "label": "团子",
+              "quote": "透明团子随之弹了一下",
+              "offset": 2413,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "dream-tuanzi-default",
+              "usage": "speaker",
+              "label": "团子",
+              "quote": "团子：黑山，古刹。",
+              "offset": 2698,
+              "sceneId": "26-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 2,
+          "camera": "窗外山影切床边中景",
+          "action": "方抬眼看窗外山影，再看床上睡着的书生；夏叶靠桌，沿他的目光望去。",
+          "dialogue": "无台词",
+          "sceneId": "26-04",
+          "visualAssetIds": [
+            "lanruo-scholar-room-day",
+            "fang-white",
+            "xia-human-tied-hair",
+            "lanruo-scholar-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [],
+          "evidence": [
+            {
+              "assetId": "lanruo-scholar-room-day",
+              "usage": "visual",
+              "label": "书生卧房晨",
+              "quote": "清晨，夏叶打着哈欠抬起头",
+              "offset": 2400,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型醒来",
+              "offset": 2329,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶嘴角挂着口水",
+              "offset": 2351,
+              "sceneId": "26-04"
+            },
+            {
+              "assetId": "lanruo-scholar-default",
+              "usage": "visual",
+              "label": "书生",
+              "quote": "书生在床上睡得鼾声正响",
+              "offset": 2339,
+              "sceneId": "26-04"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "assetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "dream-tuanzi-default",
+        "lanruo-scholar-default"
+      ],
+      "openingAssetIds": [
+        "lanruo-scholar-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "dream-tuanzi-default"
+      ],
+      "sourceSceneIds": [
+        "26-04"
+      ],
+      "summary": "清晨方闲掌中托住渐淡的团子，夏叶凑近。 方闲与夏叶望向熟睡书生，团子仍被托稳。",
+      "combat": false,
+      "scene": "26-04 @兰若书生卧房-日 日 内",
+      "characters": "按逐镜实际声画绑定；OS不动嘴。",
+      "independentGeneration": "严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。",
+      "dialogueThrough": {
+        "line": 43
+      },
+      "prompt": "←承上：清晨@方闲_白袍造型掌中托住渐淡的@团子，@夏叶_扎发造型凑近。\n场景：26-04 @兰若书生卧房-日 日 内\n人物：按逐镜实际声画绑定；OS不动嘴。\n总时长：24秒\n独立生成：严格保持段首与段尾人物、道具及视线连续，剪辑空间位置清楚。\n\n镜头 01（0–12秒）\n景别／机位／运动：方闲与掌中团子近景\n画面与动作：方拍拍@团子，压低声音介绍自己并问妖怪缘由。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜压低声音｜中等音量｜对白（1/1）｜普通话】：「为什么兰若县这么多妖怪，你有头绪么？我是……嗯……天人境。天人境你懂吧，陆地神仙，我是正道，来驱邪的，你别怕。」\n\n镜头 02（12–13秒）\n景别／机位／运动：团子近景\n画面与动作：@团子细声回答。\n对白／音效：@团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「姥姥。」\n\n镜头 03（13–15秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型追问。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「姥姥？姥姥是谁？」\n\n镜头 04（15–18秒）\n景别／机位／运动：空间与团子中近景\n画面与动作：@方闲_白袍造型封起四周空间托稳@团子，@团子缩着细声说。\n对白／音效：@团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜极轻｜中等音量｜对白（1/1）｜普通话】：「姥姥，就是姥姥。」\n\n镜头 05（18–20秒）\n景别／机位／运动：方闲近景\n画面与动作：@方闲_白袍造型试探。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「妖怪？冤魂？魔修？」\n\n镜头 06（20–22秒）\n景别／机位／运动：团子近景\n画面与动作：@团子回答。\n对白／音效：@团子【偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。｜自然｜中等音量｜对白（1/1）｜普通话】：「黑山，古刹。」\n\n镜头 07（22–24秒）\n景别／机位／运动：窗外山影切床边中景\n画面与动作：方抬眼看窗外山影，再看床上睡着的@兰若书生；@夏叶_扎发造型靠桌，沿他的目光望去。\n对白／音效：无台词\n\n→衔接：@方闲_白袍造型与@夏叶_扎发造型望向熟睡@兰若书生，@团子仍被托稳。"
+    }
+  ]
+}

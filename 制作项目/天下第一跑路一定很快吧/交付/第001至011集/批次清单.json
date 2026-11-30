@@ -1,0 +1,53 @@
+{
+  "scope": "全剧资产880项及第001至011集分镜",
+  "files": [
+    {
+      "path": "项目资产.json",
+      "sha256": "f9af55fe703235509bba4df3f8cc5008295120eb9a7e1e749684113fca35a773"
+    },
+    {
+      "path": "第001集分镜.json",
+      "sha256": "dc23bc869561961a3df9a70cc742910cc2495726ace2ff9cfca414e140b74327"
+    },
+    {
+      "path": "第002集分镜.json",
+      "sha256": "5074ef9b1299d6c599b19e3a28904fde2cb5312f08c6055209ecb242ac6e6fec"
+    },
+    {
+      "path": "第003集分镜.json",
+      "sha256": "3de775cb780457a664cc5508032cec9401b22f1f92107ae09e44a1574e0bed1b"
+    },
+    {
+      "path": "第004集分镜.json",
+      "sha256": "67404cc0f7f1e7156a4a0205420f487cecb722c09fae0f143633be3a35ae0157"
+    },
+    {
+      "path": "第005集分镜.json",
+      "sha256": "c62f1d8ab37352f49bae9b873deba09fcf38f7958c4d976c14eaaf9a27708370"
+    },
+    {
+      "path": "第006集分镜.json",
+      "sha256": "705946da344efd3493ee38f2c2a3cd8b15cf3f41ef9797d6ed48962c3f096011"
+    },
+    {
+      "path": "第007集分镜.json",
+      "sha256": "3d1ba2829d704deeeb8e6c34d1e64b89cb13fe54e36631925f61fc069e7bedc5"
+    },
+    {
+      "path": "第008集分镜.json",
+      "sha256": "13685cadbe95d61be673536033ce3080ed647a262b4dfc92251b102be12fba5c"
+    },
+    {
+      "path": "第009集分镜.json",
+      "sha256": "7b8c357582c0151c3bea547e1b62a0631c66c2e93e8259bc78fbd86faf197fc6"
+    },
+    {
+      "path": "第010集分镜.json",
+      "sha256": "d1f5f190e4fb23b30951e775fa6842b927127ec46fbb3a52b753915fd0a9a927"
+    },
+    {
+      "path": "第011集分镜.json",
+      "sha256": "076a07ee323c9f4f07c17962dc47e3adee88e7a04ca2e59599292fc8480ce40b"
+    }
+  ]
+}

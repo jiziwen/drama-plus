@@ -1,0 +1,248 @@
+{
+  "episodeId": "e042",
+  "scriptDigest": "2ab41d5d341d5b749e036f5b7a6d1c79a771f9e00dc98e928bd38009af9242e2",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "和尚与指环声",
+      "duration": 17,
+      "summary": "日间街头，灰衣守正穿街，追随者呼声不断。 守正走到树前叫青槐，青槐戴兜帽准备离开。",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "shouzheng-monk-default",
+        "shouzheng-followers-default",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-green-ring-default",
+        "taiyin-demon-emperor-voice",
+        "qing-huai-mask-hood-030"
+      ],
+      "sourceSceneIds": [
+        "42-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "真正懂佛理的人",
+      "duration": 22,
+      "summary": "守正叫住戴帽的青槐，众人目视。 守正心中揣测她是懂佛理的俗家弟子。",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "shouzheng-monk-default",
+        "qing-huai-mask-hood-030",
+        "shouzheng-followers-default",
+        "taiyin-green-ring-default",
+        "taiyin-demon-emperor-voice"
+      ],
+      "sourceSceneIds": [
+        "42-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "朝东边看",
+      "duration": 13,
+      "summary": "守正注视青槐，似乎想知道禅意出处。 青槐看到方闲一行背脊僵住，已问完他能否看穿伪装。",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "qing-huai-mask-hood-030",
+        "shouzheng-monk-default",
+        "taiyin-green-ring-default",
+        "taiyin-demon-emperor-voice",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-zhengqing-white-031",
+        "jiang-li-paper-body"
+      ],
+      "sourceSceneIds": [
+        "42-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "趁他没注意",
+      "duration": 19,
+      "summary": "青槐问完能否看穿伪装，仍望着远处熟悉的面容。 青槐绕开守正急走，守正目送并低头反省。",
+      "assetIds": [
+        "chaoge-teahouse-street-day",
+        "qing-huai-mask-hood-030",
+        "taiyin-green-ring-default",
+        "taiyin-demon-emperor-voice",
+        "shouzheng-monk-default",
+        "shouzheng-followers-default"
+      ],
+      "sourceSceneIds": [
+        "42-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "真有钱",
+      "duration": 30,
+      "summary": "日间太清殿茶楼玉石台阶、雕栏切分日光，四人刚入门。 明正卿被按肩喊痛，姜离上前叫完“展，展公子……”。",
+      "assetIds": [
+        "chaoge-taiqing-upper-room",
+        "fang-white",
+        "xia-human-tied-hair",
+        "ming-zhengqing-white-031",
+        "jiang-li-paper-body",
+        "taiqing-teahouse-attendant-default",
+        "zhan-qingqiu-default",
+        "zhan-landscape-painting-default",
+        "zhan-painting-brush-042-default"
+      ],
+      "sourceSceneIds": [
+        "42-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "替师妹收下",
+      "duration": 17,
+      "summary": "姜离站到展清秋面前，双手仍轻抖。 方闲接画，展清秋拿起茶具去沏茶。",
+      "assetIds": [
+        "chaoge-taiqing-upper-room",
+        "fang-white",
+        "jiang-li-paper-body",
+        "zhan-qingqiu-default",
+        "ming-zhengqing-white-031",
+        "zhan-landscape-painting-default",
+        "taiqing-purple-clay-teapot-default",
+        "taiqing-teacups-default"
+      ],
+      "sourceSceneIds": [
+        "42-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "守龙茶",
+      "duration": 25,
+      "summary": "紫砂壶口白雾升起，方闲仍握着画。 方闲想起旧事，展清秋斟完茶、放下壶。",
+      "assetIds": [
+        "chaoge-taiqing-upper-room",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "ming-zhengqing-white-031",
+        "jiang-li-paper-body",
+        "zhan-qingqiu-default",
+        "taiqing-purple-clay-teapot-default",
+        "taiqing-teacups-default",
+        "zhan-landscape-painting-default"
+      ],
+      "sourceSceneIds": [
+        "42-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "她替我",
+      "duration": 12,
+      "summary": "展清秋斟完茶，方闲端杯坐着。 展清秋听见化名夏芊，方闲捂住夏叶的嘴。",
+      "assetIds": [
+        "chaoge-taiqing-upper-room",
+        "zhan-qingqiu-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "taiqing-purple-clay-teapot-default",
+        "taiqing-teacups-default",
+        "zhan-landscape-painting-default",
+        "ming-zhengqing-white-031",
+        "jiang-li-paper-body"
+      ],
+      "sourceSceneIds": [
+        "42-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "夏叶的义女",
+      "duration": 20,
+      "summary": "方闲已捂住夏叶的嘴，展清秋面对二人。 方闲解释义女身份后，展看向二人相牵的手。",
+      "assetIds": [
+        "chaoge-taiqing-upper-room",
+        "zhan-qingqiu-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "taiqing-teacups-default",
+        "zhan-landscape-painting-default",
+        "taiqing-purple-clay-teapot-default"
+      ],
+      "sourceSceneIds": [
+        "42-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "贵圈真乱",
+      "duration": 17,
+      "summary": "方闲和夏叶仍牵手，展清秋收回目光。 展邀众人下楼，方闲起身，姜离离门前再看画。",
+      "assetIds": [
+        "chaoge-taiqing-upper-room",
+        "zhan-qingqiu-default",
+        "fang-white",
+        "xia-competition-alias-xiaqian",
+        "taiqing-purple-clay-teapot-default",
+        "taiqing-teacups-default",
+        "zhan-landscape-painting-default",
+        "ming-zhengqing-white-031",
+        "jiang-li-paper-body"
+      ],
+      "sourceSceneIds": [
+        "42-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "同时点汤",
+      "duration": 16,
+      "summary": "日间酸梅汤摊前，晏温走来，洛晓晓正拽着曹敬。 两人同时点汤，相视认出彼此；洛请客，晏温已道谢。",
+      "assetIds": [
+        "chaoge-plum-stall-day",
+        "yan-wen-default",
+        "luo-xiaoxiao-default",
+        "cao-jing-default",
+        "chaoge-plum-vendor-default",
+        "chaoge-plum-crowd-default",
+        "chaoge-plum-soup-bowls-default"
+      ],
+      "sourceSceneIds": [
+        "42-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "十丈外",
+      "duration": 23,
+      "summary": "曹敬刚被松开，摊前几人还在。 姬展眉在十丈外停步，晏温打碎空瓷碗。",
+      "assetIds": [
+        "chaoge-plum-stall-day",
+        "cao-jing-default",
+        "ji-zhanmei-025",
+        "ji-zhanmei-face-veil-default",
+        "chaoge-jasmine-petals-042-default",
+        "chaoge-plum-crowd-default",
+        "chaoge-plum-soup-bowls-default",
+        "luo-xiaoxiao-default",
+        "yan-wen-default",
+        "chaoge-plum-vendor-default",
+        "chaoge-plum-broken-bowl-default"
+      ],
+      "sourceSceneIds": [
+        "42-04"
+      ],
+      "combat": false
+    }
+  ]
+}

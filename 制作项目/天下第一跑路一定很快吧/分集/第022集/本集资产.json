@@ -1,0 +1,1001 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "wugu-elder",
+      "name": "无骨老人",
+      "kind": "character"
+    },
+    {
+      "id": "qing-huai",
+      "name": "青槐",
+      "kind": "character"
+    },
+    {
+      "id": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "kind": "character"
+    },
+    {
+      "id": "li-magistrate-lushu",
+      "name": "鹿水县李县令",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-yamen-hall",
+      "name": "鹿水县县衙正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "fang-storage-bag-018",
+      "name": "方闲第十八集储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "yan-qing",
+      "name": "燕庆",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-grotto-smile-manual",
+      "name": "洞府所得宝典",
+      "kind": "prop"
+    },
+    {
+      "id": "lushu-night-market",
+      "name": "鹿水县夜市",
+      "kind": "scene"
+    },
+    {
+      "id": "northern-unnamed-mountain-road",
+      "name": "北域无名魔门山道",
+      "kind": "scene"
+    },
+    {
+      "id": "taiyin-waterfall-exterior",
+      "name": "北域瀑布秘藏外",
+      "kind": "scene"
+    },
+    {
+      "id": "taiyin-secret-room",
+      "name": "北域瀑布后秘藏",
+      "kind": "scene"
+    },
+    {
+      "id": "lushu-window-women",
+      "name": "夜市倚窗女子",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-fine-clothes-patron",
+      "name": "夜市华服公子",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-night-market-crowd",
+      "name": "夜市行人群像",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-middle-aged-patron",
+      "name": "夜市酒摊中年人",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-patron-friend",
+      "name": "夜市酒摊友人",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-pink-handkerchief",
+      "name": "夜市桃粉手绢",
+      "kind": "prop"
+    },
+    {
+      "id": "lushu-lanterns",
+      "name": "夜市花灯",
+      "kind": "prop"
+    },
+    {
+      "id": "wugu-travel-bundle",
+      "name": "无骨包袱",
+      "kind": "prop"
+    },
+    {
+      "id": "wugu-travel-quilt",
+      "name": "无骨被子",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-cloud-box",
+      "name": "云纹漆盒",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-jade-case",
+      "name": "秘藏玉匣",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-blue-pill",
+      "name": "秘藏蓝色丹药",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-pink-liquid-bottle",
+      "name": "粉红药液瓶",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-seven-kill-manual",
+      "name": "七杀诀",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-crystal-skeleton",
+      "name": "秘藏晶莹尸骨",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-secret-wall-needle",
+      "name": "秘藏墙上银针",
+      "kind": "prop"
+    },
+    {
+      "id": "yan-identity-token-022",
+      "name": "燕庆身份令牌",
+      "kind": "prop"
+    },
+    {
+      "id": "yan-autopsy-record",
+      "name": "燕庆验尸记录",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-vanity-mirror",
+      "name": "太阴秘藏梳妆镜",
+      "kind": "prop"
+    },
+    {
+      "id": "lushu-ordinary-handkerchief",
+      "name": "夜市公子接到的手绢",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "wugu-elder-black-robe",
+      "subjectId": "wugu-elder",
+      "name": "无骨老人_黑袍",
+      "versionLabel": "黑袍",
+      "imagePrompt": "架空古风修仙三维动画，年长男性，一身黑色古风衣袍，面部显苍老，其他外貌细节可编辑。",
+      "aliases": [
+        "无骨老人"
+      ],
+      "voiceDescription": {
+        "text": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "qing-huai-default",
+      "subjectId": "qing-huai",
+      "name": "青槐",
+      "versionLabel": "青衣",
+      "imagePrompt": "架空古风修仙三维动画，成年女性，青色古风衣裙，神态警觉，发型、年龄细节和衣饰可编辑。",
+      "aliases": [
+        "青槐"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "taiyin-demon-emperor-voice",
+      "subjectId": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "versionLabel": "残魂声音",
+      "imagePrompt": "架空古风修仙三维动画，仅有画外残魂声音，原文未提供可见容貌与身体，不据此指定入画形象。",
+      "aliases": [
+        "太阴魔帝_残魂声音"
+      ],
+      "voiceDescription": {
+        "text": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "qing-huai-coarse-cloth",
+      "subjectId": "qing-huai",
+      "name": "青槐_粗布麻衣",
+      "versionLabel": "粗布麻衣",
+      "imagePrompt": "架空古风修仙三维动画，成年女性，穿朴素粗布麻衣，容貌沿用青槐，服色和发型细节可编辑。",
+      "aliases": [
+        "青槐"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "li-magistrate-lushu-default",
+      "subjectId": "li-magistrate-lushu",
+      "name": "鹿水县李县令",
+      "versionLabel": "县令常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性县令，古风官服，神态谨慎，年龄细节与服色可编辑。",
+      "aliases": [
+        "李县令"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中音偏低，谨慎清楚，中等音量，中速，中文普通话；音色与口音可编辑试音。"
+      }
+    },
+    {
+      "id": "lushu-yamen-hall-day",
+      "subjectId": "lushu-yamen-hall",
+      "name": "鹿水县县衙正堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，午间自然光，无人无动物。[1.空间档案] 鹿水县衙正堂。[2.建筑骨架] 堂门接外部，堂内有通往侧处的通道。[3.五方十字坐标陈设] 前堂门、后公案、左右椅及侧通道、中会客空地；方位可编辑。[4.光影与色彩] 午间自然光。",
+      "aliases": [
+        "鹿水县县衙正堂",
+        "县衙正堂"
+      ]
+    },
+    {
+      "id": "fang-storage-bag-018-default",
+      "subjectId": "fang-storage-bag-018",
+      "name": "方闲第十八集储物袋",
+      "versionLabel": "储物袋",
+      "imagePrompt": "方闲第十八集储物袋，纯白无缝背景，居中单视图，一只古风束口袋及固有束绳完整入镜，材质颜色可编辑，画面只出现储物袋。",
+      "aliases": [
+        "储物袋"
+      ]
+    },
+    {
+      "id": "yan-qing-default",
+      "subjectId": "yan-qing",
+      "name": "燕庆",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，古风衣袍，神情威严，年龄细节与服色可编辑。",
+      "aliases": [
+        "燕庆"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，威严清楚，中等音量，中速，中文普通话；音色和口音为试音建议。"
+      }
+    },
+    {
+      "id": "lushu-grotto-smile-manual-default",
+      "subjectId": "lushu-grotto-smile-manual",
+      "name": "洞府所得宝典",
+      "versionLabel": "常态",
+      "imagePrompt": "洞府所得宝典，纯白无缝背景，居中单视图，一本古风册本，纸页可见一个微笑符号，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "洞府所得宝典"
+      ]
+    },
+    {
+      "id": "lushu-night-market-night",
+      "subjectId": "lushu-night-market",
+      "name": "鹿水县夜市",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物。[1.空间档案] 夜市街道与楼、酒摊、灯架。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 按原文时段及室内照明。",
+      "aliases": [
+        "鹿水县夜市"
+      ]
+    },
+    {
+      "id": "northern-unnamed-mountain-road-night",
+      "subjectId": "northern-unnamed-mountain-road",
+      "name": "北域无名魔门山道",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物。[1.空间档案] 魔门山门、山道和树下空地，门派名称未明。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 按原文时段及室内照明。",
+      "aliases": [
+        "北域无名魔门山道"
+      ]
+    },
+    {
+      "id": "taiyin-waterfall-exterior-unknown",
+      "subjectId": "taiyin-waterfall-exterior",
+      "name": "北域瀑布秘藏外",
+      "versionLabel": "同期",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物。[1.空间档案] 瀑布与进入水幕后狭窄通道，原文同期未注明日夜。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 按原文时段及室内照明。",
+      "aliases": [
+        "北域瀑布秘藏外"
+      ]
+    },
+    {
+      "id": "taiyin-secret-room-unknown",
+      "subjectId": "taiyin-secret-room",
+      "name": "北域瀑布后秘藏",
+      "versionLabel": "同期",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物。[1.空间档案] 石门、柜架、纱帐、梳妆台和床榻，灯火照明。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 按原文时段及室内照明。",
+      "aliases": [
+        "北域瀑布后秘藏"
+      ]
+    },
+    {
+      "id": "lushu-window-women-default",
+      "subjectId": "lushu-window-women",
+      "name": "夜市倚窗女子",
+      "versionLabel": "常态",
+      "imagePrompt": "古风修仙三维动画，若干倚窗女子，衣饰发型可编辑，外貌细节未明确处可编辑。",
+      "aliases": [
+        "夜市倚窗女子"
+      ]
+    },
+    {
+      "id": "lushu-fine-clothes-patron-default",
+      "subjectId": "lushu-fine-clothes-patron",
+      "name": "夜市华服公子",
+      "versionLabel": "常态",
+      "imagePrompt": "古风修仙三维动画，身穿华服的公子，外貌衣色可编辑，外貌细节未明确处可编辑。",
+      "aliases": [
+        "夜市华服公子"
+      ]
+    },
+    {
+      "id": "lushu-night-market-crowd-default",
+      "subjectId": "lushu-night-market-crowd",
+      "name": "夜市行人群像",
+      "versionLabel": "常态",
+      "imagePrompt": "古风修仙三维动画，夜市中若干行人，人物可区分，外貌细节未明确处可编辑。",
+      "aliases": [
+        "夜市行人群像"
+      ]
+    },
+    {
+      "id": "lushu-middle-aged-patron-default",
+      "subjectId": "lushu-middle-aged-patron",
+      "name": "夜市酒摊中年人",
+      "versionLabel": "常态",
+      "imagePrompt": "古风修仙三维动画，中年人，头发斑白，外貌细节未明确处可编辑。",
+      "aliases": [
+        "夜市酒摊中年人",
+        "中年人"
+      ],
+      "voiceDescription": {
+        "text": "中年男性声音，中音略哑，自然倾诉，中等音量，中速，普通话；除年龄外细节待试音。"
+      }
+    },
+    {
+      "id": "lushu-patron-friend-default",
+      "subjectId": "lushu-patron-friend",
+      "name": "夜市酒摊友人",
+      "versionLabel": "常态",
+      "imagePrompt": "古风修仙三维动画，中年人身旁的朋友，性别与外观可编辑，外貌细节未明确处可编辑。",
+      "aliases": [
+        "夜市酒摊友人"
+      ]
+    },
+    {
+      "id": "lushu-pink-handkerchief-default",
+      "subjectId": "lushu-pink-handkerchief",
+      "name": "夜市桃粉手绢",
+      "versionLabel": "常态",
+      "imagePrompt": "夜市桃粉手绢，纯白无缝背景，居中单视图，一方桃粉手绢自然展开，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "夜市桃粉手绢"
+      ]
+    },
+    {
+      "id": "lushu-lanterns-default",
+      "subjectId": "lushu-lanterns",
+      "name": "夜市花灯",
+      "versionLabel": "常态",
+      "imagePrompt": "夜市花灯，纯白无缝背景，居中单视图，古风花灯若干，纹样可编辑，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "夜市花灯"
+      ]
+    },
+    {
+      "id": "wugu-travel-bundle-default",
+      "subjectId": "wugu-travel-bundle",
+      "name": "无骨包袱",
+      "versionLabel": "常态",
+      "imagePrompt": "无骨包袱，纯白无缝背景，居中单视图，一只古风包袱，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "无骨包袱"
+      ]
+    },
+    {
+      "id": "wugu-travel-quilt-default",
+      "subjectId": "wugu-travel-quilt",
+      "name": "无骨被子",
+      "versionLabel": "常态",
+      "imagePrompt": "无骨被子，纯白无缝背景，居中单视图，一床被子，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "无骨被子"
+      ]
+    },
+    {
+      "id": "taiyin-cloud-box-default",
+      "subjectId": "taiyin-cloud-box",
+      "name": "云纹漆盒",
+      "versionLabel": "常态",
+      "imagePrompt": "云纹漆盒，纯白无缝背景，居中单视图，一只带云纹的漆盒，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "云纹漆盒"
+      ]
+    },
+    {
+      "id": "taiyin-green-ring-default",
+      "subjectId": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "versionLabel": "常态",
+      "imagePrompt": "翠绿指环，纯白无缝背景，居中单视图，一枚翠绿指环，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "翠绿指环"
+      ]
+    },
+    {
+      "id": "taiyin-jade-case-default",
+      "subjectId": "taiyin-jade-case",
+      "name": "秘藏玉匣",
+      "versionLabel": "常态",
+      "imagePrompt": "秘藏玉匣，纯白无缝背景，居中单视图，一只玉匣，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "秘藏玉匣"
+      ]
+    },
+    {
+      "id": "taiyin-blue-pill-default",
+      "subjectId": "taiyin-blue-pill",
+      "name": "秘藏蓝色丹药",
+      "versionLabel": "常态",
+      "imagePrompt": "秘藏蓝色丹药，纯白无缝背景，居中单视图，一枚蓝色丹药，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "秘藏蓝色丹药"
+      ]
+    },
+    {
+      "id": "taiyin-pink-liquid-bottle-default",
+      "subjectId": "taiyin-pink-liquid-bottle",
+      "name": "粉红药液瓶",
+      "versionLabel": "常态",
+      "imagePrompt": "粉红药液瓶，纯白无缝背景，居中单视图，一只内装粉红药液的瓶子，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "粉红药液瓶"
+      ]
+    },
+    {
+      "id": "taiyin-seven-kill-manual-default",
+      "subjectId": "taiyin-seven-kill-manual",
+      "name": "七杀诀",
+      "versionLabel": "常态",
+      "imagePrompt": "七杀诀，纯白无缝背景，居中单视图，一本古风册本，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "七杀诀"
+      ]
+    },
+    {
+      "id": "taiyin-crystal-skeleton-default",
+      "subjectId": "taiyin-crystal-skeleton",
+      "name": "秘藏晶莹尸骨",
+      "versionLabel": "常态",
+      "imagePrompt": "秘藏晶莹尸骨，纯白无缝背景，居中单视图，一具晶莹尸骨完整呈现；是否人形、身份与细部未明，造型可编辑，画面只出现尸骨。",
+      "aliases": [
+        "秘藏晶莹尸骨"
+      ]
+    },
+    {
+      "id": "taiyin-secret-wall-needle-default",
+      "subjectId": "taiyin-secret-wall-needle",
+      "name": "秘藏墙上银针",
+      "versionLabel": "常态",
+      "imagePrompt": "秘藏墙上银针，纯白无缝背景，居中单视图，一枚银针，是否与其他针同物未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "秘藏墙上银针"
+      ]
+    },
+    {
+      "id": "yan-identity-token-022-default",
+      "subjectId": "yan-identity-token-022",
+      "name": "燕庆身份令牌",
+      "versionLabel": "常态",
+      "imagePrompt": "燕庆身份令牌，纯白无缝背景，居中单视图，燕庆身份令牌，具体纹饰未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "燕庆身份令牌"
+      ]
+    },
+    {
+      "id": "yan-autopsy-record-default",
+      "subjectId": "yan-autopsy-record",
+      "name": "燕庆验尸记录",
+      "versionLabel": "常态",
+      "imagePrompt": "燕庆验尸记录，纯白无缝背景，居中单视图，一份古风验尸记录，文字未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "燕庆验尸记录"
+      ]
+    },
+    {
+      "id": "taiyin-vanity-mirror-default",
+      "subjectId": "taiyin-vanity-mirror",
+      "name": "太阴秘藏梳妆镜",
+      "versionLabel": "常态",
+      "imagePrompt": "太阴秘藏梳妆镜，纯白无缝背景，居中单视图，一面完整梳妆镜及镜框，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "太阴秘藏梳妆镜"
+      ]
+    },
+    {
+      "id": "lushu-ordinary-handkerchief-default",
+      "subjectId": "lushu-ordinary-handkerchief",
+      "name": "夜市公子接到的手绢",
+      "versionLabel": "常态",
+      "imagePrompt": "夜市公子接到的手绢，纯白无缝背景，居中单视图，一方完整手绢，颜色原文未明，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "夜市公子接到的手绢"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e022",
+      "number": 22,
+      "title": "第二十二集",
+      "script": "第二十二集\r\n\r\n22-1\r\n场景：鹿水县·夜市，次日夜，外\r\n人物：方闲_白袍造型、夏叶\r\n\r\n△ 方闲_白袍造型牵着夏叶穿过夜市。楼上有女子倚窗，手绢向街面飘落。一位华服公子取下蒙在脸上的手绢，含笑登楼，夏叶的目光追着他。\r\n\r\n夏叶：掌柜的，这些人丢手绢是什么意思呀？\r\n\r\n方闲_白袍造型：她们手滑了。\r\n\r\n夏叶：那被手绢丢中的人为什么这么高兴呀？\r\n\r\n方闲_白袍造型：可能是当地习俗吧，被手绢丢中的人会有好运气。\r\n\r\n夏叶：好运气？\r\n\r\n△ 她抬起脸，眼睛亮起来。一方桃粉手绢恰好飘到方闲_白袍造型头顶。夏叶指着他，笑出了声。\r\n\r\n夏叶：掌柜的！咱们要来好运气啦！\r\n\r\n△ 路人望过来。方闲_白袍造型两颊发热，迅速扯下手绢丢开，拉着她快步跑出那段街道。\r\n\r\n夏叶：掌柜的，手绢不用还回去吗？刚刚被丢中的人都上楼了呀？\r\n\r\n方闲_白袍造型：手绢不还，好运气就留在咱们这了。\r\n\r\n△ 夏叶点头。两人经过酒摊，一个中年人捂着脸，伏在桌上，朋友在旁拍背。夏叶已经看向前面的花灯，方闲_白袍造型却侧头停了一瞬。\r\n\r\n中年人（VO）：她说对我没有任何感情，包括同情！\r\n\r\n△ 方闲_白袍造型的目光落在男人斑白的发间，笑意微收。夏叶戳了戳他的肩，指向另一侧的灯架。\r\n\r\n夏叶：掌柜的。\r\n\r\n方闲_白袍造型：嗯？\r\n\r\n△ 他转回头。花灯映红夏叶的脸，她仰着头，一盏一盏地看过去，眼睛里映满光点。方闲_白袍造型也停下来，目光从灯火移到她脸上。\r\n\r\n△ 人流从身旁经过，两人仍站在一起。夏叶指给他看灯上纹样，他俯身听着，神情慢慢舒展开，握住她的手也放松下来。\r\n\r\n22-2\r\n场景：北域·山道，夜，外\r\n人物：无骨老人\r\n\r\n△ 无骨老人抱着包袱，从一座魔门的山门前退下。门在身后合拢。他回头望了望，又沿山道走远。\r\n\r\n△ 空地上，他取出被子，铺在草间，背靠树干坐下。夜风吹来，他打了个喷嚏，将黑袍裹得更紧。\r\n\r\n无骨老人（OS）：一手建立的蚀骨殿，散了。实力强劲的无妄山，被朝廷剿了。刚加入的罗睺宫，屁股还没坐热，掌门就死了。\r\n\r\n△ 他低头看自己的双手，慢慢躺下，拉过被角，望着树梢上方的月亮。包袱靠在身旁，他伸手摸了摸，才闭上眼。\r\n\r\n22-3\r\n场景：北域·瀑布后秘藏，同期，外／内\r\n人物：青槐、太阴魔帝_残魂声音（VO）\r\n\r\n△ 青槐站在瀑布前，水珠打湿发梢。她等了许久，抬手拍了拍自己的脑袋。\r\n\r\n青槐：怎么进去？喂？在吗？\r\n\r\n太阴魔帝_残魂声音（VO）：不在。来了来了，别晃了。\r\n\r\n△ 红光从青槐手中飞出，射入瀑布。她撑起护身灵力，跃进水幕后，沿狭窄通道向前走，掌心火焰照亮石壁。\r\n\r\n青槐：阴森森的，跟盗墓一样。\r\n\r\n太阴魔帝_残魂声音（VO）：这里就是我的墓啊。你继续向前，有惊喜。\r\n\r\n△ 石门被推开，柜架、纱帐、梳妆台出现在灯火下。青槐的脚步慢下来，手掌抚过桌边，望向墙上悬着的银针。\r\n\r\n太阴魔帝_残魂声音（VO）：别急，我把一切都藏在这里了。你先去梳妆台上找一个小盒子，里面有一枚指环。\r\n\r\n△ 青槐打开云纹漆盒，取出翠绿指环。一缕黑烟从她身上飘出，钻入指环，熟悉的声音随即从环中传来。\r\n\r\n太阴魔帝_残魂声音（VO）：舒服啦！\r\n\r\n青槐：那你以后是不是不用休息了？你究竟还剩下多少实力？\r\n\r\n太阴魔帝_残魂声音（VO）：大部分情况下不用，除非出手帮你。不到一半吧……\r\n\r\n△ 青槐低头盯住指环，手指轻轻敲了敲环面。\r\n\r\n太阴魔帝_残魂声音（VO）：大概一，一成吧……已经很够用了！有了这枚指环，我便能逐渐恢复，而且我还有些特殊手段！\r\n\r\n青槐：哦。\r\n\r\n△ 她戴好指环，按指引打开玉匣，取出蓝色丹药与粉红药液。她先看指环，又举起瓶子闻过，眉心蹙紧。\r\n\r\n青槐：你是不是记错了？\r\n\r\n太阴魔帝_残魂声音（VO）：没错，就是这俩！直接吃掉就好，先服下丹药，再配合那瓶液体。\r\n\r\n△ 青槐服下丹药，喝过药液，额头渐渐冒汗，手臂支住梳妆台。她的膝盖一软，身体倒下，眼前的灯火模糊。\r\n\r\n△ 再醒来时，她立即摸向指环。听见女声，才松开攥紧的手，坐到镜前。\r\n\r\n太阴魔帝_残魂声音（VO）：去照照镜子。\r\n\r\n青槐：我是不是，漂亮了一点？你说的好东西，指的是驻颜养容？\r\n\r\n太阴魔帝_残魂声音（VO）：这只是顺带的，我喜欢漂亮。你再检查下身体……\r\n\r\n△ 青槐运转灵力，掌心的光流畅地越过指节。她挺直腰，抬眼看向镜中的自己，眼睛一点点睁大。\r\n\r\n太阴魔帝_残魂声音（VO）：我承诺的事，一定会办到。继续找，我留下的东西，远比你想象的要多。\r\n\r\n△ 她依言取出七杀诀，再掀开床帐。榻上，一具晶莹尸骨静静躺着。青槐停在床边，手指慢慢收拢。\r\n\r\n青槐：帮你收尸么？想埋在哪？\r\n\r\n太阴魔帝_残魂声音（VO）：埋？暴殄天物啊！这可是好东西！炼器的时候，往里面加上一点……\r\n\r\n△ 青槐看看指环，又看向尸骨，嘴唇张了张，最终收起尸骨与册子。她的目光从陈列的玉匣一路移过，指环在灯下泛着温润的光。\r\n\r\n22-4\r\n场景：鹿水县·县衙正堂，日，内\r\n人物：方闲_白袍造型、夏叶、李县令\r\n\r\n△ 方闲_白袍造型将燕庆的身份令牌放到案上。李县令看过令牌，朝地上的验尸记录连连点头。\r\n\r\n方闲_白袍造型：这人是罗睺宫掌门吧？我记得是叫……燕庆？对了，太阴宝典你们收不收？\r\n\r\n△ 他取出宝典，推到案前。李县令的手停在书边，脸上的笑意转成苦笑。\r\n\r\n李县令：现在不好收，得等朝廷派人。\r\n\r\n方闲_白袍造型：那还是算了。\r\n\r\n△ 方闲_白袍造型将宝典收回储物袋。李县令松开按在案边的手，转而向两人欠身。\r\n\r\n李县令：朝廷打算办一场武比，总共五阶，从锻体境到道法境，同阶最强者，朝廷会给奖励。除了官职，还有这个。\r\n\r\n△ 他做了个数钱的手势。方闲_白袍造型目光一动，转脸看夏叶。夏叶仰起脸，他便抬手摸了摸她的头顶，嘴角越提越高。\r\n\r\n方闲_白袍造型：告辞！\r\n\r\n△ 他牵起夏叶，走出县衙。李县令送到门口，两人的身影渐渐走远，太阴宝典仍收在方闲_白袍造型的储物袋里。\r\n\r\n【第二十二集完】",
+      "scriptDigest": "eec1b4a21375408933d3de16ce4b108ef7df54900003f858a4c0581898a098d8",
+      "allowedAssetIds": [
+        "lushu-night-market-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lushu-window-women-default",
+        "lushu-fine-clothes-patron-default",
+        "lushu-night-market-crowd-default",
+        "lushu-middle-aged-patron-default",
+        "lushu-patron-friend-default",
+        "lushu-pink-handkerchief-default",
+        "lushu-lanterns-default",
+        "northern-unnamed-mountain-road-night",
+        "wugu-elder-black-robe",
+        "wugu-travel-bundle-default",
+        "wugu-travel-quilt-default",
+        "taiyin-waterfall-exterior-unknown",
+        "taiyin-secret-room-unknown",
+        "qing-huai-default",
+        "taiyin-demon-emperor-voice",
+        "taiyin-secret-wall-needle-default",
+        "taiyin-cloud-box-default",
+        "taiyin-green-ring-default",
+        "taiyin-jade-case-default",
+        "taiyin-blue-pill-default",
+        "taiyin-pink-liquid-bottle-default",
+        "taiyin-seven-kill-manual-default",
+        "taiyin-crystal-skeleton-default",
+        "lushu-yamen-hall-day",
+        "li-magistrate-lushu-default",
+        "yan-identity-token-022-default",
+        "yan-autopsy-record-default",
+        "lushu-grotto-smile-manual-default",
+        "fang-storage-bag-018-default",
+        "taiyin-vanity-mirror-default",
+        "lushu-ordinary-handkerchief-default",
+        "qing-huai-coarse-cloth"
+      ],
+      "evidence": [
+        {
+          "assetId": "lushu-night-market-night",
+          "usage": "visual",
+          "label": "夜市",
+          "quote": "场景：鹿水县·夜市，次日夜，外",
+          "offset": 15,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+          "offset": 51,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：她们手滑了。",
+          "offset": 141,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "方闲_白袍造型牵着夏叶穿过夜市",
+          "offset": 51,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：好运气？",
+          "offset": 217,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "lushu-window-women-default",
+          "usage": "visual",
+          "label": "倚窗女子",
+          "quote": "楼上有女子倚窗",
+          "offset": 67,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "lushu-fine-clothes-patron-default",
+          "usage": "visual",
+          "label": "华服公子",
+          "quote": "一位华服公子取下蒙在脸上的手绢",
+          "offset": 83,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "lushu-night-market-crowd-default",
+          "usage": "visual",
+          "label": "路人",
+          "quote": "路人望过来",
+          "offset": 298,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "lushu-middle-aged-patron-default",
+          "usage": "visual",
+          "label": "酒摊中年人",
+          "quote": "一个中年人捂着脸，伏在桌上",
+          "offset": 416,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "lushu-middle-aged-patron-default",
+          "usage": "speaker",
+          "label": "中年人VO",
+          "quote": "中年人（VO）：她说对我没有任何感情，包括同情！",
+          "offset": 468,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "lushu-patron-friend-default",
+          "usage": "visual",
+          "label": "朋友",
+          "quote": "朋友在旁拍背",
+          "offset": 430,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "lushu-pink-handkerchief-default",
+          "usage": "visual",
+          "label": "手绢",
+          "quote": "一方桃粉手绢恰好飘到方闲_白袍造型头顶",
+          "offset": 241,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "lushu-lanterns-default",
+          "usage": "visual",
+          "label": "花灯",
+          "quote": "花灯映红夏叶的脸",
+          "offset": 577,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "northern-unnamed-mountain-road-night",
+          "usage": "visual",
+          "label": "山道",
+          "quote": "场景：北域·山道，夜，外",
+          "offset": 699,
+          "sceneId": "22-02"
+        },
+        {
+          "assetId": "wugu-elder-black-robe",
+          "usage": "visual",
+          "label": "无骨老人",
+          "quote": "将黑袍裹得更紧",
+          "offset": 808,
+          "sceneId": "22-02"
+        },
+        {
+          "assetId": "wugu-elder-black-robe",
+          "usage": "speaker",
+          "label": "无骨OS",
+          "quote": "无骨老人（OS）：一手建立的蚀骨殿，散了",
+          "offset": 820,
+          "sceneId": "22-02"
+        },
+        {
+          "assetId": "wugu-travel-bundle-default",
+          "usage": "visual",
+          "label": "包袱",
+          "quote": "无骨老人抱着包袱",
+          "offset": 726,
+          "sceneId": "22-02"
+        },
+        {
+          "assetId": "wugu-travel-quilt-default",
+          "usage": "visual",
+          "label": "被子",
+          "quote": "他取出被子，铺在草间",
+          "offset": 778,
+          "sceneId": "22-02"
+        },
+        {
+          "assetId": "taiyin-waterfall-exterior-unknown",
+          "usage": "visual",
+          "label": "瀑布外",
+          "quote": "青槐站在瀑布前",
+          "offset": 987,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-secret-room-unknown",
+          "usage": "visual",
+          "label": "秘藏",
+          "quote": "石门被推开，柜架、纱帐、梳妆台出现在灯火下",
+          "offset": 1180,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "qing-huai-default",
+          "usage": "visual",
+          "label": "青槐",
+          "quote": "青槐站在瀑布前",
+          "offset": 987,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "qing-huai-default",
+          "usage": "speaker",
+          "label": "青槐",
+          "quote": "青槐：怎么进去？喂？在吗？",
+          "offset": 1023,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-demon-emperor-voice",
+          "usage": "speaker",
+          "label": "太阴魔帝残魂VO",
+          "quote": "太阴魔帝_残魂声音（VO）：不在。来了来了，别晃了。",
+          "offset": 1040,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-secret-wall-needle-default",
+          "usage": "visual",
+          "label": "银针",
+          "quote": "望向墙上悬着的银针",
+          "offset": 1218,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-cloud-box-default",
+          "usage": "visual",
+          "label": "云纹漆盒",
+          "quote": "青槐打开云纹漆盒，取出翠绿指环",
+          "offset": 1288,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-green-ring-default",
+          "usage": "visual",
+          "label": "指环",
+          "quote": "青槐打开云纹漆盒，取出翠绿指环",
+          "offset": 1288,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-jade-case-default",
+          "usage": "visual",
+          "label": "玉匣",
+          "quote": "按指引打开玉匣",
+          "offset": 1533,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-blue-pill-default",
+          "usage": "visual",
+          "label": "蓝色丹药",
+          "quote": "取出蓝色丹药与粉红药液",
+          "offset": 1541,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-pink-liquid-bottle-default",
+          "usage": "visual",
+          "label": "粉红药液",
+          "quote": "取出蓝色丹药与粉红药液",
+          "offset": 1541,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-seven-kill-manual-default",
+          "usage": "visual",
+          "label": "七杀诀",
+          "quote": "她依言取出七杀诀",
+          "offset": 1925,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "taiyin-crystal-skeleton-default",
+          "usage": "visual",
+          "label": "尸骨",
+          "quote": "一具晶莹尸骨静静躺着",
+          "offset": 1943,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "lushu-yamen-hall-day",
+          "usage": "visual",
+          "label": "鹿水县衙",
+          "quote": "场景：鹿水县·县衙正堂，日，内",
+          "offset": 2106,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型将燕庆的身份令牌放到案上",
+          "offset": 2146,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：那还是算了。",
+          "offset": 2294,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "转脸看夏叶。夏叶仰起脸",
+          "offset": 2433,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "li-magistrate-lushu-default",
+          "usage": "visual",
+          "label": "李县令",
+          "quote": "李县令看过令牌",
+          "offset": 2166,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "li-magistrate-lushu-default",
+          "usage": "speaker",
+          "label": "李县令",
+          "quote": "李县令：现在不好收，得等朝廷派人。",
+          "offset": 2273,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "yan-identity-token-022-default",
+          "usage": "visual",
+          "label": "身份令牌",
+          "quote": "燕庆的身份令牌",
+          "offset": 2154,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "yan-autopsy-record-default",
+          "usage": "visual",
+          "label": "验尸记录",
+          "quote": "地上的验尸记录",
+          "offset": 2175,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "lushu-grotto-smile-manual-default",
+          "usage": "visual",
+          "label": "宝典",
+          "quote": "他取出宝典，推到案前",
+          "offset": 2238,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "fang-storage-bag-018-default",
+          "usage": "visual",
+          "label": "方闲储物袋",
+          "quote": "方闲_白袍造型将宝典收回储物袋",
+          "offset": 2314,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "yan-qing-default",
+          "usage": "mention",
+          "label": "燕庆",
+          "quote": "我记得是叫……燕庆？",
+          "offset": 2209,
+          "sceneId": "22-04"
+        },
+        {
+          "assetId": "taiyin-vanity-mirror-default",
+          "usage": "visual",
+          "label": "秘藏梳妆镜",
+          "quote": "坐到镜前",
+          "offset": 1719,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "lushu-ordinary-handkerchief-default",
+          "usage": "visual",
+          "label": "公子接到的手绢",
+          "quote": "一位华服公子取下蒙在脸上的手绢",
+          "offset": 83,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "qing-huai-coarse-cloth",
+          "usage": "visual",
+          "label": "青槐延续麻衣候选，换装未明确",
+          "quote": "青槐站在瀑布前",
+          "offset": 987,
+          "sceneId": "22-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶_扎发造型",
+          "quote": "夏叶指着他，笑出了声",
+          "offset": 261,
+          "sceneId": "22-01"
+        },
+        {
+          "assetId": "wugu-elder-black-robe",
+          "usage": "speaker",
+          "label": "无骨老人_黑袍",
+          "quote": "他打了个喷嚏",
+          "offset": 801,
+          "sceneId": "22-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "valid": true,
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodes": 56,
+  "assets": 877,
+  "storyboards": 1,
+  "warnings": [
+    {
+      "code": "ASSET_UNBOUND",
+      "cardId": "part8",
+      "message": "传功与急报尚未绑定 @夏叶_扎发造型",
+      "episodeId": "e028"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 28-02中「宁才辰」缺少该角色对应的画面。原句「△宁才辰站得很远，眼睛一碰到门上的恶鬼，就转去盯方闲_白袍造型背影。夏叶走近一点，仍在他身后，没有贸然去碰。」。",
+      "episodeId": "e028"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 28-02中「夏叶_扎发造型」缺少该角色对应的画面。原句「△宁才辰站得很远，眼睛一碰到门上的恶鬼，就转去盯方闲_白袍造型背影。夏叶走近一点，仍在他身后，没有贸然去碰。」。",
+      "episodeId": "e028"
+    },
+    {
+      "code": "SOURCE_ROLE_MISSING_VISUAL",
+      "message": "原文场次 28-04中「夏叶_扎发造型」缺少该角色对应的画面。原句「△他按住卷角，目光停在听雪楼与夏叶的名字上。窗外朝歌一片平静，卷里那扇不该开启的门，却让他的眉头越皱越紧。」。",
+      "episodeId": "e028"
+    }
+  ]
+}

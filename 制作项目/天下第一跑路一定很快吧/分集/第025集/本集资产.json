@@ -1,0 +1,1111 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "wine-cup",
+      "name": "酒杯",
+      "kind": "prop"
+    },
+    {
+      "id": "cao-jing",
+      "name": "曹敬",
+      "kind": "character"
+    },
+    {
+      "id": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "kind": "character"
+    },
+    {
+      "id": "qing-huai",
+      "name": "青槐",
+      "kind": "character"
+    },
+    {
+      "id": "liu-xiangling",
+      "name": "柳湘灵",
+      "kind": "character"
+    },
+    {
+      "id": "jiang-huai",
+      "name": "江淮",
+      "kind": "character"
+    },
+    {
+      "id": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "kind": "character"
+    },
+    {
+      "id": "ji-zhanmei",
+      "name": "姬展眉",
+      "kind": "character"
+    },
+    {
+      "id": "ji-zhanmei-spear",
+      "name": "姬展眉长枪",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-zhengqing",
+      "name": "明正卿",
+      "kind": "character"
+    },
+    {
+      "id": "ming-long-sword",
+      "name": "明正卿长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "fang-storage-bag-018",
+      "name": "方闲第十八集储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "lushu-grotto-smile-manual",
+      "name": "洞府所得宝典",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-secret-room",
+      "name": "北域瀑布后秘藏",
+      "kind": "scene"
+    },
+    {
+      "id": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-seven-kill-manual",
+      "name": "七杀诀",
+      "kind": "prop"
+    },
+    {
+      "id": "northern-border-road",
+      "name": "北域边缘官道",
+      "kind": "scene"
+    },
+    {
+      "id": "chaoge-city-street",
+      "name": "朝歌城门长街",
+      "kind": "scene"
+    },
+    {
+      "id": "lanruo-inn-room",
+      "name": "兰若客栈客房",
+      "kind": "scene"
+    },
+    {
+      "id": "roadside-wine-stall",
+      "name": "路边酒摊",
+      "kind": "scene"
+    },
+    {
+      "id": "chaoge-fine-patron-025",
+      "name": "朝歌华服公子",
+      "kind": "character"
+    },
+    {
+      "id": "chaoge-fallen-man-025",
+      "name": "朝歌倒地男子",
+      "kind": "character"
+    },
+    {
+      "id": "chaoge-patron-attendants",
+      "name": "朝歌公子随从",
+      "kind": "character"
+    },
+    {
+      "id": "chaoge-city-crowd",
+      "name": "朝歌人群",
+      "kind": "character"
+    },
+    {
+      "id": "northern-old-horse-025",
+      "name": "北域官道老马",
+      "kind": "creature"
+    },
+    {
+      "id": "chaoge-princess-horse",
+      "name": "姬展眉回城坐骑",
+      "kind": "creature"
+    },
+    {
+      "id": "northern-old-horse-reins-025",
+      "name": "北域老马缰绳",
+      "kind": "prop"
+    },
+    {
+      "id": "chaoge-princess-reins-025",
+      "name": "姬展眉坐骑缰绳",
+      "kind": "prop"
+    },
+    {
+      "id": "wutingxin-guan-manual",
+      "name": "五停心观",
+      "kind": "prop"
+    },
+    {
+      "id": "tianji-book-025-wubi",
+      "name": "天机册_第二十五集武比一期",
+      "kind": "prop"
+    },
+    {
+      "id": "tianji-book-025-ming",
+      "name": "天机册_明正卿所读一期",
+      "kind": "prop"
+    },
+    {
+      "id": "wine-stall-edamame",
+      "name": "酒摊毛豆",
+      "kind": "prop"
+    },
+    {
+      "id": "ji-zhanmei-spear-attendant-025",
+      "name": "姬展眉接枪随行者",
+      "kind": "character"
+    },
+    {
+      "id": "luo-grass-stem-025",
+      "name": "洛晓晓草根",
+      "kind": "prop"
+    },
+    {
+      "id": "wine-stall-edamame-dish",
+      "name": "酒摊毛豆碟",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "wine-cup-default",
+      "subjectId": "wine-cup",
+      "name": "酒杯",
+      "versionLabel": "酒杯",
+      "imagePrompt": "酒杯，纯白无缝背景，居中单视图，一只古风酒杯完整呈现，杯口与杯身清晰，材质及颜色可编辑，画面只出现酒杯。",
+      "aliases": [
+        "酒杯"
+      ]
+    },
+    {
+      "id": "cao-jing-default",
+      "subjectId": "cao-jing",
+      "name": "曹敬",
+      "versionLabel": "公子装",
+      "imagePrompt": "架空古风修仙三维动画，青年男性，一身公子打扮，束发，神情灵动；服色与具体外貌可编辑。",
+      "aliases": [
+        "曹敬"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "luo-xiaoxiao-default",
+      "subjectId": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "versionLabel": "玄衣高马尾",
+      "imagePrompt": "架空古风修仙三维动画，少女，玄色衣装，高马尾，身姿利落，面容清秀，细节可编辑。",
+      "aliases": [
+        "洛晓晓",
+        "黑衣少女"
+      ],
+      "voiceDescription": {
+        "text": "少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "liu-xiangling-default",
+      "subjectId": "liu-xiangling",
+      "name": "柳湘灵",
+      "versionLabel": "莲红襦裙",
+      "imagePrompt": "架空古风修仙三维动画，成年女性，莲红色齐腰襦裙掩到鞋面，神态端雅，面容与发型可编辑。",
+      "aliases": [
+        "柳湘灵",
+        "柳姑娘"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中高音清亮，言语含蓄、吐字清晰，中等偏轻音量，中速，中文普通话；原文未给常态声线及口音，供试音调整。"
+      }
+    },
+    {
+      "id": "taiyin-demon-emperor-voice",
+      "subjectId": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "versionLabel": "残魂声音",
+      "imagePrompt": "架空古风修仙三维动画，仅有画外残魂声音，原文未提供可见容貌与身体，不据此指定入画形象。",
+      "aliases": [
+        "太阴魔帝_残魂声音"
+      ],
+      "voiceDescription": {
+        "text": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "ji-zhanmei-spear-default",
+      "subjectId": "ji-zhanmei-spear",
+      "name": "姬展眉长枪",
+      "versionLabel": "长枪",
+      "imagePrompt": "姬展眉长枪，纯白无缝背景，居中单视图，一杆古风长枪完整入镜，枪尖和枪杆清晰，材质纹样可编辑，画面只出现长枪。",
+      "aliases": [
+        "长枪"
+      ]
+    },
+    {
+      "id": "ming-zhengqing-default",
+      "subjectId": "ming-zhengqing",
+      "name": "明正卿",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，古风弟子装，神态活跃，服色与发型可编辑。",
+      "aliases": [
+        "明正卿"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "ming-long-sword-default",
+      "subjectId": "ming-long-sword",
+      "name": "明正卿长剑",
+      "versionLabel": "长剑",
+      "imagePrompt": "明正卿长剑，纯白无缝背景，居中单视图，一柄古风长剑及固有剑鞘完整入镜，材质颜色可编辑，画面只出现长剑与剑鞘。",
+      "aliases": [
+        "明正卿长剑"
+      ]
+    },
+    {
+      "id": "fang-storage-bag-018-default",
+      "subjectId": "fang-storage-bag-018",
+      "name": "方闲第十八集储物袋",
+      "versionLabel": "储物袋",
+      "imagePrompt": "方闲第十八集储物袋，纯白无缝背景，居中单视图，一只古风束口袋及固有束绳完整入镜，材质颜色可编辑，画面只出现储物袋。",
+      "aliases": [
+        "储物袋"
+      ]
+    },
+    {
+      "id": "lushu-grotto-smile-manual-default",
+      "subjectId": "lushu-grotto-smile-manual",
+      "name": "洞府所得宝典",
+      "versionLabel": "常态",
+      "imagePrompt": "洞府所得宝典，纯白无缝背景，居中单视图，一本古风册本，纸页可见一个微笑符号，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "洞府所得宝典"
+      ]
+    },
+    {
+      "id": "taiyin-green-ring-default",
+      "subjectId": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "versionLabel": "常态",
+      "imagePrompt": "翠绿指环，纯白无缝背景，居中单视图，一枚翠绿指环，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "翠绿指环"
+      ]
+    },
+    {
+      "id": "taiyin-seven-kill-manual-default",
+      "subjectId": "taiyin-seven-kill-manual",
+      "name": "七杀诀",
+      "versionLabel": "常态",
+      "imagePrompt": "七杀诀，纯白无缝背景，居中单视图，一本古风册本，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "七杀诀"
+      ]
+    },
+    {
+      "id": "taiyin-secret-room-day",
+      "subjectId": "taiyin-secret-room",
+      "name": "太阴魔帝秘藏-日",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物。[1.空间档案] 瀑布后秘藏内室。[2.建筑骨架] 石门连接水幕后狭道，柜架床榻沿墙。[3.五方十字坐标陈设] 前门后床，左右柜架梳妆台，中为空地，方向可编辑。[4.光影与色彩] 日间入口水光与室内灯火。",
+      "aliases": [
+        "太阴魔帝秘藏"
+      ]
+    },
+    {
+      "id": "northern-border-road-day",
+      "subjectId": "northern-border-road",
+      "name": "北域边缘官道",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，日，无人无动物。[1.空间档案] 北域边缘官道与荒野路段。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按场景时段自然光。",
+      "aliases": [
+        "北域边缘官道"
+      ]
+    },
+    {
+      "id": "chaoge-city-street-day",
+      "subjectId": "chaoge-city-street",
+      "name": "朝歌城门长街",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，日，无人无动物。[1.空间档案] 朝歌城门、临街楼窗与长街。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按场景时段自然光。",
+      "aliases": [
+        "朝歌城门长街"
+      ]
+    },
+    {
+      "id": "lanruo-inn-room-day",
+      "subjectId": "lanruo-inn-room",
+      "name": "兰若客栈客房",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，日，无人无动物。[1.空间档案] 兰若县客栈客房、窗、桌及床。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按场景时段自然光。",
+      "aliases": [
+        "兰若客栈客房"
+      ]
+    },
+    {
+      "id": "roadside-wine-stall-unknown",
+      "subjectId": "roadside-wine-stall",
+      "name": "路边酒摊",
+      "versionLabel": "同期",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物，日夜未明确。[1.空间档案] 路边露天酒摊。[2.建筑骨架] 摊位连道路。[3.五方十字坐标陈设] 前路、后摊、左右通道、中桌椅，方向可编辑。[4.光影与色彩] 时段待核。",
+      "aliases": [
+        "酒摊"
+      ]
+    },
+    {
+      "id": "qing-huai-after-beauty-hood",
+      "subjectId": "qing-huai",
+      "name": "青槐_养容后兜帽",
+      "versionLabel": "养容后兜帽",
+      "imagePrompt": "架空古风修仙三维动画，成年女性，青槐戴兜帽，眉眼比先前柔和；具体变化及服色可编辑。",
+      "aliases": [
+        "青槐"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "jiang-huai-white-veil",
+      "subjectId": "jiang-huai",
+      "name": "江淮_白纱",
+      "versionLabel": "蒙白纱",
+      "imagePrompt": "架空古风修仙三维动画，延续江淮，面蒙白纱，衣饰细节可编辑。",
+      "aliases": [
+        "江淮"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音温暖，舒缓清晰、平和自然，中等音量，中速，中文普通话；声线与口音为试音建议。"
+      }
+    },
+    {
+      "id": "ji-zhanmei-025",
+      "subjectId": "ji-zhanmei",
+      "name": "姬展眉_回城",
+      "versionLabel": "回城",
+      "imagePrompt": "架空古风修仙三维动画，姬展眉本人，成年女性，古风服饰，衣服颜色形制可编辑；枪和坐骑由具体镜头另行配置。",
+      "aliases": [
+        "姬展眉"
+      ],
+      "voiceDescription": {
+        "text": "青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。"
+      }
+    },
+    {
+      "id": "chaoge-fine-patron-025-default",
+      "subjectId": "chaoge-fine-patron-025",
+      "name": "朝歌华服公子",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，成年男性公子身穿华服，神态张扬；原文未说明的细节可编辑。",
+      "aliases": [
+        "朝歌华服公子",
+        "华服公子"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音明亮，吐字清楚，中等偏响，中速，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "chaoge-fallen-man-025-default",
+      "subjectId": "chaoge-fallen-man-025",
+      "name": "朝歌倒地男子",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，古风衣服，服色形貌可编辑；原文未说明的细节可编辑。",
+      "aliases": [
+        "朝歌倒地男子"
+      ]
+    },
+    {
+      "id": "chaoge-patron-attendants-default",
+      "subjectId": "chaoge-patron-attendants",
+      "name": "朝歌公子随从",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，若干随从，人物彼此可区分；原文未说明的细节可编辑。",
+      "aliases": [
+        "朝歌公子随从"
+      ]
+    },
+    {
+      "id": "chaoge-city-crowd-default",
+      "subjectId": "chaoge-city-crowd",
+      "name": "朝歌人群",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，街头人群及窗前姑娘，人物可区分；原文未说明的细节可编辑。",
+      "aliases": [
+        "朝歌人群"
+      ],
+      "voiceDescription": {
+        "text": "年龄感未明，可编辑；群体中音区，具体人数与音色由试音调整；自然群体发声方式；常态中等音量建议；自然中速节奏建议；无原文逐字台词，语言与口音未指明，不补写词句。",
+        "sourceLabel": "原稿只有无词人声，试音建议可编辑"
+      }
+    },
+    {
+      "id": "northern-old-horse-025-default",
+      "subjectId": "northern-old-horse-025",
+      "name": "北域官道老马",
+      "versionLabel": "老马",
+      "imagePrompt": "北域官道老马，老马，纯白无缝背景，居中全身完整单体，老马自然站姿，毛色可编辑，仅单体。",
+      "aliases": [
+        "老马"
+      ]
+    },
+    {
+      "id": "chaoge-princess-horse-default",
+      "subjectId": "chaoge-princess-horse",
+      "name": "姬展眉回城坐骑",
+      "versionLabel": "坐骑",
+      "imagePrompt": "姬展眉回城坐骑，马，纯白无缝背景，居中全身完整单体，毛色可编辑，仅单体。",
+      "aliases": [
+        "姬展眉坐骑"
+      ]
+    },
+    {
+      "id": "northern-old-horse-reins-025-default",
+      "subjectId": "northern-old-horse-reins-025",
+      "name": "北域老马缰绳",
+      "versionLabel": "常态",
+      "imagePrompt": "北域老马缰绳，纯白无缝背景，居中单视图，一副完整缰绳，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "北域老马缰绳"
+      ]
+    },
+    {
+      "id": "chaoge-princess-reins-025-default",
+      "subjectId": "chaoge-princess-reins-025",
+      "name": "姬展眉坐骑缰绳",
+      "versionLabel": "常态",
+      "imagePrompt": "姬展眉坐骑缰绳，纯白无缝背景，居中单视图，一副完整缰绳，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "姬展眉坐骑缰绳"
+      ]
+    },
+    {
+      "id": "wutingxin-guan-manual-default",
+      "subjectId": "wutingxin-guan-manual",
+      "name": "五停心观",
+      "versionLabel": "常态",
+      "imagePrompt": "五停心观，纯白无缝背景，居中单视图，一本古风册子，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "五停心观"
+      ]
+    },
+    {
+      "id": "tianji-book-025-wubi-default",
+      "subjectId": "tianji-book-025-wubi",
+      "name": "天机册_第二十五集武比一期",
+      "versionLabel": "常态",
+      "imagePrompt": "天机册_第二十五集武比一期，纯白无缝背景，居中单视图，一本古风册子，页面可见“同阶武比”，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "天机册_第二十五集武比一期"
+      ]
+    },
+    {
+      "id": "tianji-book-025-ming-default",
+      "subjectId": "tianji-book-025-ming",
+      "name": "天机册_明正卿所读一期",
+      "versionLabel": "常态",
+      "imagePrompt": "天机册_明正卿所读一期，纯白无缝背景，居中单视图，一本古风册子，可辨题目“资质或与方闲_白袍造型难分伯仲”，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "天机册_明正卿所读一期"
+      ]
+    },
+    {
+      "id": "wine-stall-edamame-default",
+      "subjectId": "wine-stall-edamame",
+      "name": "酒摊毛豆",
+      "versionLabel": "常态",
+      "imagePrompt": "酒摊毛豆，纯白无缝背景，居中单视图，一份毛豆，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "酒摊毛豆"
+      ]
+    },
+    {
+      "id": "ji-zhanmei-spear-attendant-025-default",
+      "subjectId": "ji-zhanmei-spear-attendant-025",
+      "name": "姬展眉接枪随行者",
+      "versionLabel": "随行者",
+      "imagePrompt": "架空古风三维动画，姬展眉身后接过长枪的未具名随行者，性别年龄衣色与面貌未明可编辑。",
+      "aliases": [
+        "接枪随行者"
+      ]
+    },
+    {
+      "id": "luo-grass-stem-025-default",
+      "subjectId": "luo-grass-stem-025",
+      "name": "洛晓晓草根",
+      "versionLabel": "草根",
+      "imagePrompt": "洛晓晓草根，纯白无缝背景，居中单视图，一小根草根完整呈现，形态及颜色可编辑。",
+      "aliases": [
+        "草根"
+      ]
+    },
+    {
+      "id": "wine-stall-edamame-dish-default",
+      "subjectId": "wine-stall-edamame-dish",
+      "name": "酒摊毛豆碟",
+      "versionLabel": "碟子",
+      "imagePrompt": "酒摊毛豆碟，纯白无缝背景，居中单视图，一只古风小碟完整呈现，材质与颜色可编辑，仅显示碟子。",
+      "aliases": [
+        "毛豆碟"
+      ]
+    },
+    {
+      "id": "qing-huai-after-beauty-no-hood-025",
+      "subjectId": "qing-huai",
+      "name": "青槐_养容后未戴兜帽",
+      "versionLabel": "养容后未戴兜帽",
+      "imagePrompt": "架空古风修仙三维动画，同一青槐，兜帽尚未戴起，可落在肩后，容貌与养容后兜帽版本连续；眉眼具体变化及服色可编辑。",
+      "aliases": [
+        "青槐_养容后未戴兜帽"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e025",
+      "number": 25,
+      "title": "第二十五集",
+      "script": "第二十五集\r\n\r\n25-1\r\n场景：北域·太阴魔帝秘藏，日，内\r\n人物：青槐、太阴魔帝_残魂声音（VO）\r\n\r\n△ 青槐盘膝吐纳，面前放着五停心观，先前得到的七杀诀已收在旁边。她缓缓睁眼，气息越过神窍，稳定在洞虚境。\r\n\r\n青槐：我练成了。洞虚境，可以出去了，看看这段时间里外界发生了什么。\r\n\r\n△ 她戴好兜帽，将指环与衣袖拢在一起，推开秘藏石门。水光落在脸上，她的眉眼比先前柔和，举止也沉静许多。\r\n\r\n25-2\r\n场景：北域边缘·官道，日，外\r\n人物：曹敬、洛晓晓\r\n\r\n△ 曹敬拽着缰绳，老马不动。洛晓晓回过身，轻拍一下他的脑门，接过缰绳，顺着马鬃抚过，老马便慢慢往前走。\r\n\r\n洛晓晓：你看看你，还能干点什么。\r\n\r\n曹敬：这老马它不走啊。那个，晓晓……朝歌有个同阶武比，你知道吧？\r\n\r\n洛晓晓：当然知道，刚才街上都在说这事呢，你当我没听见啊？\r\n\r\n曹敬：要不……咱们去试试？\r\n\r\n△ 洛晓晓停住，绕着他看了一圈。曹敬的视线从她脸上滑向地面，手指捏着缰绳一角。\r\n\r\n洛晓晓：嗯……咱们去洛阳！\r\n\r\n曹敬：洛，洛阳？咱们不是去过了么……\r\n\r\n洛晓晓：我想再去一趟，怎么，不行么？\r\n\r\n曹敬：行是行，但我觉得……\r\n\r\n△ 洛晓晓不走，站在原地望他。曹敬终于拍了拍脑门，直起腰，迎上她的眼睛。\r\n\r\n曹敬：好，好吧。朝歌的武比，我要参加！姬展眉要参加，我去和她打一架！\r\n\r\n△ 洛晓晓先笑弯腰，见他始终神色认真，笑意渐渐收住。\r\n\r\n洛晓晓：你认真的？\r\n\r\n△ 曹敬重重点头。洛晓晓将草根重新叼回嘴里，牵着马，转身朝南走去。\r\n\r\n洛晓晓：好，那咱就去朝歌！\r\n\r\n25-3\r\n场景：朝歌·城门长街，日，外\r\n人物：柳湘灵、江淮、姬展眉、华服公子\r\n\r\n△ 柳湘灵与蒙着白纱的江淮并肩走在人群边缘。听到武比议论，柳湘灵转头看她。\r\n\r\n柳湘灵：师姐，你这次还不出手？\r\n\r\n江淮：没入道法境，我脸都不敢露，这次武比你先替我顶上。\r\n\r\n柳湘灵：人一多我就慌，师姐你又不是不知道……\r\n\r\n江淮：别管实力发挥几成，打不打得过，总之保持风度就好，输了别人会帮你找理由的。你身上没有压力，输了也无所谓，真正输不起的，是那位嫡公主，不过咱也碰不到她。\r\n\r\n柳湘灵：唉，怎么都这么好面子。\r\n\r\n江淮：名气大了，身不由己啊，一举一动代表师门，你不要面子，别人也会逼你要面子……\r\n\r\n△ 街头忽然响起公主回城的欢呼。两人退到一旁，姬展眉提枪纵马入城，看见前面行人密集，立即勒缰。\r\n\r\n△ 一名男子忽然倒到路边，华服公子上前，指着他放声威吓。姬展眉坐在马背上，面无表情地看着。\r\n\r\n华服公子：今日你不交出你女儿，我定让你家破人亡！\r\n\r\n△ 姬展眉始终未动。华服公子张着嘴，笑声卡住，偷偷朝地上的人使眼色。对方也抬头望他，两人一起僵在原地。\r\n\r\n姬展眉：演完了？演完快滚。\r\n\r\n华服公子：这就滚，这就滚。\r\n\r\n△ 他扶起地上的人，带随从匆匆退走。姬展眉将长枪递给身后的人，向窗前姑娘们挥了挥手。茉莉花瓣从高处落下，她的眉眼才缓和几分。\r\n\r\n柳湘灵：师姐，你说姬展眉有希望么？\r\n\r\n江淮：有机会吧。\r\n\r\n△ 柳湘灵望着马背上挺直的身影，目光停了一会儿，才随着江淮退进人群。\r\n\r\n25-4\r\n场景：路边酒摊，同期，外\r\n人物：明正卿\r\n\r\n△ 明正卿合起天机册，封面还露着“资质或与方闲_白袍造型难分伯仲”的题目。他低头笑了一声，摇晃酒杯，目光落向碟里的毛豆。\r\n\r\n明正卿：哎呦，还难分伯仲，我自己听了都脸红。我师姐何等人物，拿我跟她比，我配么？\r\n\r\n△ 他将酒喝尽，手指在杯沿停了片刻，重新看向书上展清秋的名字。明正卿慢慢挺直背，掌心落在腰间剑柄上。\r\n\r\n明正卿：同阶武比，那就让我来会会你。小二，再温两壶酒！\r\n\r\n△ 他把酒杯往前推，杯底在桌上发出一声轻响。风翻开天机册，他伸手压住，将同阶武比的那一页端端正正铺开。\r\n\r\n25-5\r\n场景：兰若县·客栈客房，日，内\r\n人物：方闲_白袍造型、夏叶\r\n\r\n△ 桌角放着新一期天机册，“同阶武比”的消息印在页上。方闲_白袍造型却在翻太阴宝典，手指停在第一页微笑符号上，眉毛轻轻一挑。\r\n\r\n△ 他继续翻页，神情逐渐认真，刚才随意敲桌的手也停下来。书页上，“天地逆转，阴阳相济”的字迹映在灯下。\r\n\r\n方闲_白袍造型（OS）：这玩意居然能改变资质。资质天注定，多少怀梦的年轻游侠都倒在这一关上。太阴宝典，是给凡人的第二条路。\r\n\r\n方闲_白袍造型（OS）：很多地方，天道并不合理。比如先前的水鬼修河神，再比如资质天注定。太阴魔帝打碎了桎梏。\r\n\r\n△ 他将那页往前翻回，重新看过一遍，目光渐渐沉下来。窗边，夏叶正练着上午学的灵犀一指，两指并合，手腕变换。\r\n\r\n方闲_白袍造型：假如能和太阴魔帝本人聊聊该多好……\r\n\r\n△ 他合上书，没有毁去，仔细收回储物袋。夏叶转过身，满脸兴奋，快步来到他身边。\r\n\r\n夏叶：掌柜的，我练成啦！\r\n\r\n方闲_白袍造型：哦？学得真快。\r\n\r\n△ 他抬手准备戳她额头，夏叶忽然两指一夹，将他的手指牢牢夹住。她挺起胸膛，眼睛弯成月牙。方闲_白袍造型低头看看自己的手，又看看她，笑出声。\r\n\r\n方闲_白袍造型：现学现卖是吧！\r\n\r\n△ 他没有用修为强行挣开，只轻轻转了转手腕，任她继续夹着。夏叶抬起脸，迫不及待地望他。\r\n\r\n夏叶：掌柜的，你说过我学会这招，有奖励。\r\n\r\n方闲_白袍造型：好好好，我服输了。走，带你去喝糖芋苗。\r\n\r\n夏叶：说话算话！\r\n\r\n△ 她立即松开两指，挽住他的胳膊，整个人贴近。方闲_白袍造型用另一只手顺平她的头发，拿起储物袋，带她往门外走。\r\n\r\n方闲_白袍造型：这叫言而有信。\r\n\r\n夏叶：明明是一个意思嘛。\r\n\r\n△ 方闲_白袍造型垂眼看她，嘴角始终扬着。夏叶拉着他加快脚步，他随她往前走，门外街市的声音渐渐清晰。\r\n\r\n【第二十五集完】",
+      "scriptDigest": "c8df8f7c4def442beb0c14a9127abc856fe97d587661ce69ab4849efb281d00d",
+      "allowedAssetIds": [
+        "taiyin-secret-room-day",
+        "qing-huai-after-beauty-hood",
+        "wutingxin-guan-manual-default",
+        "taiyin-seven-kill-manual-default",
+        "taiyin-green-ring-default",
+        "northern-border-road-day",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "northern-old-horse-025-default",
+        "northern-old-horse-reins-025-default",
+        "chaoge-city-street-day",
+        "liu-xiangling-default",
+        "jiang-huai-white-veil",
+        "ji-zhanmei-025",
+        "chaoge-fine-patron-025-default",
+        "chaoge-fallen-man-025-default",
+        "chaoge-patron-attendants-default",
+        "chaoge-city-crowd-default",
+        "chaoge-princess-horse-default",
+        "chaoge-princess-reins-025-default",
+        "ji-zhanmei-spear-default",
+        "roadside-wine-stall-unknown",
+        "ming-zhengqing-default",
+        "tianji-book-025-ming-default",
+        "wine-stall-edamame-default",
+        "wine-cup-default",
+        "ming-long-sword-default",
+        "lanruo-inn-room-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lushu-grotto-smile-manual-default",
+        "tianji-book-025-wubi-default",
+        "fang-storage-bag-018-default",
+        "ji-zhanmei-spear-attendant-025-default",
+        "luo-grass-stem-025-default",
+        "wine-stall-edamame-dish-default",
+        "qing-huai-after-beauty-no-hood-025"
+      ],
+      "evidence": [
+        {
+          "assetId": "taiyin-secret-room-day",
+          "usage": "visual",
+          "label": "秘藏",
+          "quote": "场景：北域·太阴魔帝秘藏，日，内",
+          "offset": 15,
+          "sceneId": "25-01"
+        },
+        {
+          "assetId": "qing-huai-after-beauty-hood",
+          "usage": "visual",
+          "label": "青槐",
+          "quote": "她戴好兜帽，将指环与衣袖拢在一起",
+          "offset": 151,
+          "sceneId": "25-01"
+        },
+        {
+          "assetId": "qing-huai-after-beauty-no-hood-025",
+          "usage": "speaker",
+          "label": "青槐戴帽前说话",
+          "quote": "青槐：我练成了。",
+          "offset": 112,
+          "sceneId": "25-01"
+        },
+        {
+          "assetId": "wutingxin-guan-manual-default",
+          "usage": "visual",
+          "label": "五停心观",
+          "quote": "面前放着五停心观",
+          "offset": 65,
+          "sceneId": "25-01"
+        },
+        {
+          "assetId": "taiyin-seven-kill-manual-default",
+          "usage": "visual",
+          "label": "七杀诀",
+          "quote": "先前得到的七杀诀已收在旁边",
+          "offset": 74,
+          "sceneId": "25-01"
+        },
+        {
+          "assetId": "taiyin-green-ring-default",
+          "usage": "visual",
+          "label": "指环",
+          "quote": "将指环与衣袖拢在一起",
+          "offset": 157,
+          "sceneId": "25-01"
+        },
+        {
+          "assetId": "northern-border-road-day",
+          "usage": "visual",
+          "label": "官道",
+          "quote": "场景：北域边缘·官道，日，外",
+          "offset": 210,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "visual",
+          "label": "曹敬",
+          "quote": "曹敬拽着缰绳，老马不动",
+          "offset": 241,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "speaker",
+          "label": "曹敬",
+          "quote": "曹敬：这老马它不走啊",
+          "offset": 314,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "visual",
+          "label": "洛晓晓",
+          "quote": "洛晓晓回过身",
+          "offset": 253,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "speaker",
+          "label": "洛晓晓",
+          "quote": "洛晓晓：你看看你，还能干点什么。",
+          "offset": 294,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "northern-old-horse-025-default",
+          "usage": "visual",
+          "label": "老马",
+          "quote": "曹敬拽着缰绳，老马不动",
+          "offset": 241,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "northern-old-horse-reins-025-default",
+          "usage": "visual",
+          "label": "缰绳",
+          "quote": "曹敬拽着缰绳",
+          "offset": 241,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "ji-zhanmei-025",
+          "usage": "mention",
+          "label": "姬展眉",
+          "quote": "姬展眉要参加，我去和她打一架！",
+          "offset": 579,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "chaoge-city-street-day",
+          "usage": "visual",
+          "label": "朝歌城门长街",
+          "quote": "场景：朝歌·城门长街，日，外",
+          "offset": 701,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "visual",
+          "label": "柳湘灵",
+          "quote": "柳湘灵与蒙着白纱的江淮并肩走在人群边缘",
+          "offset": 741,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "liu-xiangling-default",
+          "usage": "speaker",
+          "label": "柳湘灵",
+          "quote": "柳湘灵：师姐，你这次还不出手？",
+          "offset": 780,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "jiang-huai-white-veil",
+          "usage": "visual",
+          "label": "江淮",
+          "quote": "柳湘灵与蒙着白纱的江淮并肩走在人群边缘",
+          "offset": 741,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "jiang-huai-white-veil",
+          "usage": "speaker",
+          "label": "江淮",
+          "quote": "江淮：没入道法境",
+          "offset": 799,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "ji-zhanmei-025",
+          "usage": "visual",
+          "label": "姬展眉",
+          "quote": "姬展眉提枪纵马入城",
+          "offset": 1023,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "ji-zhanmei-025",
+          "usage": "speaker",
+          "label": "姬展眉",
+          "quote": "姬展眉：演完了？演完快滚。",
+          "offset": 1183,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "chaoge-fine-patron-025-default",
+          "usage": "visual",
+          "label": "华服公子",
+          "quote": "华服公子上前，指着他放声威吓",
+          "offset": 1064,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "chaoge-fine-patron-025-default",
+          "usage": "speaker",
+          "label": "华服公子",
+          "quote": "华服公子：今日你不交出你女儿",
+          "offset": 1100,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "chaoge-fallen-man-025-default",
+          "usage": "visual",
+          "label": "倒地男子",
+          "quote": "一名男子忽然倒到路边",
+          "offset": 1053,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "chaoge-patron-attendants-default",
+          "usage": "visual",
+          "label": "随从",
+          "quote": "带随从匆匆退走",
+          "offset": 1227,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "chaoge-city-crowd-default",
+          "usage": "visual",
+          "label": "人群",
+          "quote": "街头忽然响起公主回城的欢呼",
+          "offset": 1002,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "chaoge-princess-horse-default",
+          "usage": "visual",
+          "label": "坐骑",
+          "quote": "姬展眉提枪纵马入城",
+          "offset": 1023,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "chaoge-princess-reins-025-default",
+          "usage": "visual",
+          "label": "缰绳",
+          "quote": "立即勒缰",
+          "offset": 1042,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "ji-zhanmei-spear-default",
+          "usage": "visual",
+          "label": "长枪",
+          "quote": "姬展眉将长枪递给身后的人",
+          "offset": 1235,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "roadside-wine-stall-unknown",
+          "usage": "visual",
+          "label": "酒摊",
+          "quote": "场景：路边酒摊，同期，外",
+          "offset": 1360,
+          "sceneId": "25-04"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿合起天机册",
+          "offset": 1386,
+          "sceneId": "25-04"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "明正卿：同阶武比",
+          "offset": 1546,
+          "sceneId": "25-04"
+        },
+        {
+          "assetId": "tianji-book-025-ming-default",
+          "usage": "visual",
+          "label": "天机册",
+          "quote": "封面还露着“资质或与方闲_白袍造型难分伯仲”的题目",
+          "offset": 1395,
+          "sceneId": "25-04"
+        },
+        {
+          "assetId": "wine-stall-edamame-default",
+          "usage": "visual",
+          "label": "毛豆",
+          "quote": "目光落向碟里的毛豆",
+          "offset": 1434,
+          "sceneId": "25-04"
+        },
+        {
+          "assetId": "wine-cup-default",
+          "usage": "visual",
+          "label": "酒杯",
+          "quote": "摇晃酒杯",
+          "offset": 1429,
+          "sceneId": "25-04"
+        },
+        {
+          "assetId": "ming-long-sword-default",
+          "usage": "visual",
+          "label": "佩剑",
+          "quote": "掌心落在腰间剑柄上",
+          "offset": 1532,
+          "sceneId": "25-04"
+        },
+        {
+          "assetId": "lanruo-inn-room-day",
+          "usage": "visual",
+          "label": "兰若客栈",
+          "quote": "场景：兰若县·客栈客房，日，内",
+          "offset": 1638,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型却在翻太阴宝典",
+          "offset": 1699,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲OS",
+          "quote": "方闲_白袍造型（OS）：这玩意居然能改变资质",
+          "offset": 1793,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "窗边，夏叶正练着上午学的灵犀一指",
+          "offset": 1942,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的，我练成啦！",
+          "offset": 2045,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "lushu-grotto-smile-manual-default",
+          "usage": "visual",
+          "label": "太阴宝典",
+          "quote": "手指停在第一页微笑符号上",
+          "offset": 1714,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "tianji-book-025-wubi-default",
+          "usage": "visual",
+          "label": "天机册",
+          "quote": "桌角放着新一期天机册，“同阶武比”的消息印在页上",
+          "offset": 1674,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "fang-storage-bag-018-default",
+          "usage": "visual",
+          "label": "储物袋",
+          "quote": "仔细收回储物袋",
+          "offset": 2014,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "taiyin-demon-emperor-voice",
+          "usage": "mention",
+          "label": "太阴魔帝",
+          "quote": "假如能和太阴魔帝本人聊聊该多好",
+          "offset": 1981,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "ji-zhanmei-spear-attendant-025-default",
+          "usage": "visual",
+          "label": "姬展眉接枪者",
+          "quote": "姬展眉将长枪递给身后的人",
+          "offset": 1235,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "chaoge-city-crowd-default",
+          "usage": "speaker",
+          "label": "街头无词欢呼",
+          "quote": "街头忽然响起公主回城的欢呼",
+          "offset": 1002,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "luo-grass-stem-025-default",
+          "usage": "visual",
+          "label": "洛晓晓草根",
+          "quote": "洛晓晓将草根重新叼回嘴里",
+          "offset": 650,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "wine-stall-edamame-dish-default",
+          "usage": "visual",
+          "label": "毛豆碟",
+          "quote": "目光落向碟里的毛豆",
+          "offset": 1434,
+          "sceneId": "25-04"
+        },
+        {
+          "assetId": "qing-huai-after-beauty-no-hood-025",
+          "usage": "visual",
+          "label": "青槐戴帽前盘膝",
+          "quote": "青槐盘膝吐纳",
+          "offset": 58,
+          "sceneId": "25-01"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "speaker",
+          "label": "洛晓晓",
+          "quote": "洛晓晓先笑弯腰",
+          "offset": 600,
+          "sceneId": "25-02"
+        },
+        {
+          "assetId": "chaoge-fine-patron-025-default",
+          "usage": "speaker",
+          "label": "朝歌华服公子",
+          "quote": "华服公子张着嘴，笑声卡住",
+          "offset": 1138,
+          "sceneId": "25-03"
+        },
+        {
+          "assetId": "ming-zhengqing-default",
+          "usage": "speaker",
+          "label": "明正卿",
+          "quote": "他低头笑了一声",
+          "offset": 1421,
+          "sceneId": "25-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "笑出声",
+          "offset": 2145,
+          "sceneId": "25-05"
+        },
+        {
+          "assetId": "chaoge-city-crowd-default",
+          "usage": "speaker",
+          "label": "朝歌人群",
+          "quote": "听到武比议论",
+          "offset": 761,
+          "sceneId": "25-03"
+        }
+      ]
+    }
+  ]
+}

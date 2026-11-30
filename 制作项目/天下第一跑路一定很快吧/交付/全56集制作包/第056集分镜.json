@@ -1,0 +1,5330 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e056",
+  "scriptDigest": "e62b143f116b2c4b325e0fe9b8603872e1b5b7a4eab1ee26b2cbec82b224e949",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fang-unnamed-sword-hilt-056-default",
+      "digest": "60037b721812ea11a267c87ef4677506c97c7096bdefef702352d3e3c2d21e73"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "jiang-cunyou-crystalline-bones-056",
+      "digest": "9f83f7362858891befb43579382dd0e3bf4abda44fcc5cd9fd61d691a489b6c1"
+    },
+    {
+      "assetId": "liuqingcheng-055-default",
+      "digest": "60fdb5cdb8247ee24eca18b4eae015e00bc5479073ae117bfa280c75efa6943b"
+    },
+    {
+      "assetId": "lu-xuezhen-scholar-029",
+      "digest": "f30942c84f88307c10407012ac0cc432377b089f90bdab1f22992677b56b1161"
+    },
+    {
+      "assetId": "ming-zhengqing-white-031",
+      "digest": "91a15dff3ac23bec0555b4d9875607156ada18cfcd51f0f1b0a21ea35855bc16"
+    },
+    {
+      "assetId": "nanjiang-restaurant-hall-056-sunset",
+      "digest": "1e134981b2f9df1dcf54119082d2a8a42e1f8342d0ed94e614140df4a08cf4ff"
+    },
+    {
+      "assetId": "nanjiang-restaurant-hall-snow-056",
+      "digest": "9233be65cfa17a56ccf25693960ca7750d32d96b32d59de17d0551aca7c17802"
+    },
+    {
+      "assetId": "nanjiang-restaurant-street-056-day",
+      "digest": "1a8439254ea7a3ed550f62f0a8f086a079ee3799475c26e57b27548f447edf6e"
+    },
+    {
+      "assetId": "nanjiang-restaurant-street-056-sunset",
+      "digest": "2c9bf8866735c9613230422da3f6b11d301e8b76115555a2fe8b4f051db1388d"
+    },
+    {
+      "assetId": "nanjiang-street-families-056-default",
+      "digest": "1142ed181869865316a02316af57b467a912f624a20c1d1e95105e8c487a8d4c"
+    },
+    {
+      "assetId": "qing-huai-blue-disguise-056",
+      "digest": "7526e3580c882bdd555f48855a2d0c6ff6f714376a7a1acea4d257547fd619a7"
+    },
+    {
+      "assetId": "street-children-056-default",
+      "digest": "aa027155e95b3a0491aa97d9597efa7294ee37534481cba5379110de4acd5038"
+    },
+    {
+      "assetId": "taiyin-revived-red-054",
+      "digest": "1042ba004f281bfa26c0d20fe387a2879024d0ea0c8da85e1f45a348da6b006b"
+    },
+    {
+      "assetId": "taiyin-stool-056-default",
+      "digest": "b6d978aaab6aa11ac7e3a03cb3070dba41aa01819b6d22e93c012e1fb882e2a4"
+    },
+    {
+      "assetId": "xia-red-jacket-049",
+      "digest": "2543abc1d5bf0379a8807629f844b9f1ed61cb885f3c6b054e5462ab3b15ab7b"
+    },
+    {
+      "assetId": "zhong-default",
+      "digest": "c077232d7d368e0b227251ab02e364f89a1b07ed816d98746109d6c73bd3db54"
+    }
+  ],
+  "production": {
+    "coreRhythm": "结局人声逐字，静街落雪、谈判、登天和时间复动循序完成。",
+    "visualSpecs": "古风修仙三维动画，南疆酒楼及雪中长街。",
+    "shotRhythm": "室内重聚、静止街中对视、坐谈、通天与回家拥抱。",
+    "dialogueRules": "两处方闲OS不动嘴，太阴交易低声；不宣告青槐无罪。",
+    "interfaceRules": "逐镜可见和发声资产分开，附原文证据。",
+    "costumeRules": "太阴复活红裙，青槐青衣面具；街上孩子时停维持姿势。",
+    "sceneAndCamera": "酒楼内和门外按实际镜头分场；静街雪仍落，通天后雪停，日暮后时间复动。",
+    "soundAndEditing": "孩子和街声在时停后消隐、复动后重新出现，结尾留拥抱。",
+    "continuityReview": "方闲放手离剑柄后不再摸回；夏叶始终不越门槛；太阴与青槐登天；方闲回门内抱夏叶。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "夏叶_绛红袄裙",
+        "appearance": "架空古风修仙三维动画，同一夏叶，少女苍白面容，绛红袄裙衬得多了光彩；发式沿本人造型，细节可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "钟不慎",
+        "appearance": "架空古风修仙三维动画，成年男性，束发，古风长袍，神情活络、议事姿态从容。",
+        "voice": "成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。"
+      },
+      {
+        "name": "柳倾城",
+        "appearance": "架空古风修仙三维动画，成年女性修士，古风衣饰，年龄衣色面容未明可编辑；未明细节可编辑。",
+        "voice": "成年女声，中音温和，清楚亲切，中等音量，中速，普通话；音色口音待试音"
+      },
+      {
+        "name": "明正卿_白衣",
+        "appearance": "古风修仙三维动画，明正卿本人，白衣少年，面貌连续，衣饰细节可编辑。",
+        "voice": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      },
+      {
+        "name": "陆学真_中年文士",
+        "appearance": "架空古风修仙三维动画，陆学真本人，中年男性，宽袍软巾，服色面貌细节可编辑。",
+        "voice": "中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。"
+      },
+      {
+        "name": "太阴魔帝_复活红裙",
+        "appearance": "架空古风修仙三维动画，太阴魔帝同一主体复生后的实体女子，红裙，面容发式及年龄未明可编辑。",
+        "voice": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      },
+      {
+        "name": "青槐_青衣易容",
+        "appearance": "古风修仙三维动画，同一青槐，青衣少女，以面具保留改面貌的易容特征；青衣与面具明确，面具遮挡原本真容，具体颜色样式、面貌和发型原文未明可编辑。",
+        "voice": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "夏叶是好姑娘",
+      "duration": 17,
+      "summary": "柳倾城带夏叶回桌，方闲与钟不慎仍在。 窗外南疆降雪，柳倾城呵气说冷。",
+      "assetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default",
+        "nanjiang-street-families-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "师弟来了",
+      "duration": 7,
+      "summary": "南疆酒楼窗外落雪，众人在桌边。 明正卿进门，钟不慎盯住他。",
+      "assetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default",
+        "ming-zhengqing-white-031"
+      ],
+      "sourceSceneIds": [
+        "56-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "陆伯伯",
+      "duration": 11,
+      "summary": "明正卿进门，钟不慎看着他。 陆学真拂雪进门，方闲起身后已问“陆伯伯。你不是来找我的？”",
+      "assetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default",
+        "lu-xuezhen-scholar-029"
+      ],
+      "sourceSceneIds": [
+        "56-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "雪化灵气",
+      "duration": 19,
+      "summary": "陆学真在酒楼门内。 陆坐下，拂落雪未及地化灵气，方闲盯光出门。",
+      "assetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "lu-xuezhen-scholar-029",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default"
+      ],
+      "sourceSceneIds": [
+        "56-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "静止的街",
+      "duration": 10,
+      "summary": "方闲走出酒楼，夏叶仍在门边。 追逐孩子动作停住，雪仍降落；夏叶没有跨过门槛。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "street-children-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "不辞长路",
+      "duration": 21,
+      "summary": "静街落雪，方闲在门外，夏叶在门边。 太阴与青槐出现，方闲压剑柄注视太阴。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "street-children-056-default",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-unnamed-sword-hilt-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "不是坏人",
+      "duration": 23,
+      "summary": "方闲手压剑柄，太阴与青槐在前。 太阴自辩其第一世与这一世。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "fang-unnamed-sword-hilt-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "晶莹尸骨",
+      "duration": 28,
+      "summary": "方闲手已离剑柄，听太阴说话，并未出剑。 方闲辨认尸骨气息，说太阴巧舌如簧。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "jiang-cunyou-crystalline-bones-056"
+      ],
+      "sourceSceneIds": [
+        "56-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "坐下聊聊",
+      "duration": 26,
+      "summary": "静止长街仍在落雪，方闲与太阴对面，青槐稍后低头。 太阴坐凳与方闲谈仙缘，方闲已问她是否厌烦。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "xia-red-jacket-049",
+        "taiyin-stool-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "自己看",
+      "duration": 23,
+      "summary": "太阴坐在凳上，方闲站对面。 太阴叹气，方闲追问她若错失仙缘怎么办。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "taiyin-stool-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "死呗",
+      "duration": 17,
+      "summary": "太阴坐着，方闲看她。 方闲认出青槐并已说“你不是恶人，她是”。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "taiyin-stool-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "换一线生机",
+      "duration": 28,
+      "summary": "青槐低头沉默，太阴没有否认。 太阴低声提出以宝换妹妹生机，方闲叹气。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "qing-huai-blue-disguise-056",
+        "taiyin-revived-red-054",
+        "fang-white",
+        "taiyin-stool-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "亲与理",
+      "duration": 16,
+      "summary": "方闲未将手放回剑柄；青槐仍低头。 雪渐轻，方闲看回酒楼门边等待的夏叶。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "taiyin-stool-056-default",
+        "xia-red-jacket-049"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "通天路",
+      "duration": 13,
+      "summary": "雪渐轻，方闲在酒楼门外。 雪停、融雪生叶，通天路开启；太阴站起回望并已问“你真不后悔？”",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "street-children-056-default",
+        "nanjiang-restaurant-street-056-sunset"
+      ],
+      "sourceSceneIds": [
+        "56-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "一步登天",
+      "duration": 7,
+      "summary": "通天路已开，太阴与青槐在方闲身后。 太阴拉青槐一步登天，两人离开人间。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-sunset",
+        "fang-white",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056"
+      ],
+      "sourceSceneIds": [
+        "56-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part16",
+      "title": "时间重新流动",
+      "duration": 8,
+      "summary": "太阴与青槐已离人间，方闲向酒楼门口。 日暮天际殷红，孩子恢复追逐并疑惑雪已消失。",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-sunset",
+        "fang-white",
+        "street-children-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part17",
+      "title": "我们回家",
+      "duration": 7,
+      "summary": "时间重新流动，酒楼门边夏叶仍在原处。 方闲拥抱夏叶说回家，新叶映余光。",
+      "assetIds": [
+        "nanjiang-restaurant-hall-056-sunset",
+        "fang-white",
+        "xia-red-jacket-049"
+      ],
+      "sourceSceneIds": [
+        "56-04"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "夏叶是好姑娘",
+      "opening": "柳倾城带夏叶回桌，方闲与钟不慎仍在。",
+      "ending": "窗外南疆降雪，柳倾城呵气说冷。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "桌边中景，跟柳坐下与夏叶位置。",
+          "action": "柳倾城带夏叶回来坐桌边；夏叶站方闲椅背后，双手叠起垫着下巴看他。",
+          "dialogue": "无台词\n音效：酒楼声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "酒楼声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.2,
+          "camera": "轮切说话者近景。",
+          "action": "柳倾城说夏叶是好姑娘。",
+          "dialogue": "柳倾城【成年女声，中音温和，清楚亲切，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「夏叶是个好姑娘。」\n音效：酒楼声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "liuqingcheng-055-default",
+            "xia-red-jacket-049",
+            "fang-white",
+            "zhong-default"
+          ],
+          "speakerAssetIds": [
+            "liuqingcheng-055-default"
+          ],
+          "soundNotes": [
+            "酒楼声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "speaker",
+              "label": "柳倾城",
+              "quote": "柳倾城：夏叶是个好姑娘。",
+              "offset": 115,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.2,
+          "camera": "轮切说话者近景。",
+          "action": "方闲回头看夏叶。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜回头看女孩｜中等音量｜对白（1/1）｜普通话】：「如果没别的事……」\n音效：酒楼声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "liuqingcheng-055-default",
+            "xia-red-jacket-049",
+            "fang-white",
+            "zhong-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "酒楼声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（回头看女孩）：如果没别的事……",
+              "offset": 129,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.0,
+          "camera": "轮切说话者近景。",
+          "action": "钟不慎看窗外。",
+          "dialogue": "钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜看窗外｜中等音量｜对白（1/1）｜普通话】：「这就想赶人了？」\n音效：酒楼声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "liuqingcheng-055-default",
+            "xia-red-jacket-049",
+            "fang-white",
+            "zhong-default"
+          ],
+          "speakerAssetIds": [
+            "zhong-default"
+          ],
+          "soundNotes": [
+            "酒楼声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "speaker",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）：这就想赶人了？",
+              "offset": 154,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "窗边中景望外，成人与孩子缓步。",
+          "action": "南疆开始下雪，窗外 @南疆雪街成人与孩童 中的成人领孩子回家，青石路覆薄雪，树只剩秃枝。",
+          "dialogue": "无台词\n音效：风雪",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default",
+            "nanjiang-street-families-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "nanjiang-street-families-056-default",
+              "usage": "visual",
+              "sceneId": "56-01",
+              "label": "成人与孩子",
+              "quote": "成人领着孩子回家",
+              "offset": 190
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 6.6,
+          "camera": "柳倾城呵气近景。",
+          "action": "柳倾城朝掌心呵气，说往年南疆不下雪。",
+          "dialogue": "柳倾城【成年女声，中音温和，清楚亲切，中等音量，中速，普通话；音色口音待试音｜朝掌心呵气｜中等音量｜对白（1/1）｜普通话】：「今年冬天格外冷啊，我之前来过南疆，这边不下雪。」\n音效：风雪",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "liuqingcheng-055-default",
+            "xia-red-jacket-049",
+            "fang-white",
+            "zhong-default"
+          ],
+          "speakerAssetIds": [
+            "liuqingcheng-055-default"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "speaker",
+              "label": "柳倾城",
+              "quote": "柳倾城（朝掌心呵气）：今年冬天格外冷啊，我之前来过南疆，这边不下雪。",
+              "offset": 212,
+              "sceneId": "56-01"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "id": "part1",
+      "assetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default",
+        "nanjiang-street-families-056-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default"
+      ],
+      "sourceSceneIds": [
+        "56-01"
+      ],
+      "summary": "柳倾城带夏叶回桌，方闲与钟不慎仍在。 窗外南疆降雪，柳倾城呵气说冷。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 4
+      },
+      "prompt": "←承上：@柳倾城带@夏叶_绛红袄裙回桌，@方闲_白袍造型与@钟不慎仍在。\n场景：56-01 @南疆酒楼_冬雪 日 内 | 镜头01–06\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：17秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–2秒）\n景别／机位／运动：桌边中景，跟柳坐下与夏叶位置。\n画面与动作：@柳倾城带@夏叶_绛红袄裙回来坐桌边；@夏叶_绛红袄裙站@方闲_白袍造型椅背后，双手叠起垫着下巴看他。\n对白／音效：无台词\n音效：酒楼声\n\n镜头 02（2–4.2秒）\n景别／机位／运动：轮切说话者近景。\n画面与动作：@柳倾城说@夏叶_绛红袄裙是好姑娘。\n对白／音效：@柳倾城【成年女声，中音温和，清楚亲切，中等音量，中速，普通话；音色口音待试音｜自然｜中等音量｜对白（1/1）｜普通话】：「夏叶是个好姑娘。」\n音效：酒楼声\n\n镜头 03（4.2–6.4秒）\n景别／机位／运动：轮切说话者近景。\n画面与动作：@方闲_白袍造型回头看@夏叶_绛红袄裙。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜回头看女孩｜中等音量｜对白（1/1）｜普通话】：「如果没别的事……」\n音效：酒楼声\n\n镜头 04（6.4–8.4秒）\n景别／机位／运动：轮切说话者近景。\n画面与动作：@钟不慎看窗外。\n对白／音效：@钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜看窗外｜中等音量｜对白（1/1）｜普通话】：「这就想赶人了？」\n音效：酒楼声\n\n镜头 05（8.4–10.4秒）\n景别／机位／运动：窗边中景望外，成人与孩子缓步。\n画面与动作：南疆开始下雪，窗外 @南疆雪街成人与孩童 中的成人领孩子回家，青石路覆薄雪，树只剩秃枝。\n对白／音效：无台词\n音效：风雪\n\n镜头 06（10.4–17秒）\n景别／机位／运动：柳倾城呵气近景。\n画面与动作：@柳倾城朝掌心呵气，说往年南疆不下雪。\n对白／音效：@柳倾城【成年女声，中音温和，清楚亲切，中等音量，中速，普通话；音色口音待试音｜朝掌心呵气｜中等音量｜对白（1/1）｜普通话】：「今年冬天格外冷啊，我之前来过南疆，这边不下雪。」\n音效：风雪\n\n→衔接：窗外南疆降雪，@柳倾城呵气说冷。",
+      "scene": "56-01 @南疆酒楼_冬雪 日 内 | 镜头01–06"
+    },
+    {
+      "title": "师弟来了",
+      "opening": "南疆酒楼窗外落雪，众人在桌边。",
+      "ending": "明正卿进门，钟不慎盯住他。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.2,
+          "camera": "方闲近景。",
+          "action": "方闲说总有例外。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「总有例外的时候。」\n音效：风雪",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：总有例外的时候。",
+              "offset": 248,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "由窗外方向转门口，明正卿进门切钟视线。",
+          "action": "远处熟悉吆喝渐近，明正卿招手跑来并进门，师傅立刻盯住他。",
+          "dialogue": "无台词\n音效：远处熟悉的无词吆喝、脚步",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default",
+            "ming-zhengqing-white-031"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [
+            "熟悉吆喝按随后跑近的明正卿推定，不编词",
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "远处熟悉吆喝，依明随后出现作推定",
+              "quote": "远处传来熟悉吆喝",
+              "offset": 267,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.8,
+          "camera": "明正卿近景。",
+          "action": "明正卿朝方闲喊师兄。",
+          "dialogue": "明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「师兄！」\n音效：风雪",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "ming-zhengqing-white-031",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿",
+              "quote": "明正卿：师兄！",
+              "offset": 296,
+              "sceneId": "56-01"
+            }
+          ]
+        }
+      ],
+      "duration": 7,
+      "id": "part2",
+      "assetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default",
+        "ming-zhengqing-white-031"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default"
+      ],
+      "sourceSceneIds": [
+        "56-01"
+      ],
+      "summary": "南疆酒楼窗外落雪，众人在桌边。 明正卿进门，钟不慎盯住他。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 6
+      },
+      "prompt": "←承上：南疆酒楼窗外落雪，众人在桌边。\n场景：56-01 @南疆酒楼_冬雪 日 内 | 镜头01–03\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：7秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–2.2秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型说总有例外。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「总有例外的时候。」\n音效：风雪\n\n镜头 02（2.2–5.2秒）\n景别／机位／运动：由窗外方向转门口，明正卿进门切钟视线。\n画面与动作：远处熟悉吆喝渐近，@明正卿_白衣招手跑来并进门，师傅立刻盯住他。\n对白／音效：无台词\n音效：远处熟悉的无词吆喝、脚步\n音效：熟悉吆喝按随后跑近的@明正卿_白衣推定，不编词\n\n镜头 03（5.2–7秒）\n景别／机位／运动：明正卿近景。\n画面与动作：@明正卿_白衣朝@方闲_白袍造型喊师兄。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「师兄！」\n音效：风雪\n\n→衔接：@明正卿_白衣进门，@钟不慎盯住他。",
+      "scene": "56-01 @南疆酒楼_冬雪 日 内 | 镜头01–03"
+    },
+    {
+      "title": "陆伯伯",
+      "opening": "明正卿进门，钟不慎看着他。",
+      "ending": "陆学真拂雪进门，方闲起身后已问“陆伯伯。你不是来找我的？”",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.7,
+          "camera": "钟与明交替近景。",
+          "action": "钟不慎说原话。",
+          "dialogue": "钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你怎么来了？」\n音效：室内声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "ming-zhengqing-white-031",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default"
+          ],
+          "speakerAssetIds": [
+            "zhong-default"
+          ],
+          "soundNotes": [
+            "室内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "speaker",
+              "label": "钟不慎",
+              "quote": "钟不慎：你怎么来了？",
+              "offset": 305,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.4,
+          "camera": "钟与明交替近景。",
+          "action": "明正卿搓手后退。",
+          "dialogue": "明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜搓手后退｜中等音量｜对白（1/1）｜普通话】：「我在山上待不住……」\n音效：室内声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "ming-zhengqing-white-031",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [
+            "室内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿",
+              "quote": "明正卿（搓手后退）：我在山上待不住……",
+              "offset": 317,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "钟与明交替近景。",
+          "action": "钟不慎说原话。",
+          "dialogue": "钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「算了。」\n音效：室内声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "ming-zhengqing-white-031",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default"
+          ],
+          "speakerAssetIds": [
+            "zhong-default"
+          ],
+          "soundNotes": [
+            "室内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "speaker",
+              "label": "钟不慎",
+              "quote": "钟不慎：算了。",
+              "offset": 338,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "门口陆拂雪，切方闲站起视线。",
+          "action": "陆学真拂雪进门，方闲站起越过师弟看向他。",
+          "dialogue": "无台词\n音效：脚步、落雪",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "ming-zhengqing-white-031",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、落雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真中年文士",
+              "quote": "看向后面拂雪进门的中年文士",
+              "offset": 363,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 3.9,
+          "camera": "方闲近景，陆在视线方向。",
+          "action": "方闲问陆伯伯是不是来找自己。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「陆伯伯。你不是来找我的？」\n音效：室内声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "ming-zhengqing-white-031",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default",
+            "lu-xuezhen-scholar-029"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "室内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真中年文士",
+              "quote": "看向后面拂雪进门的中年文士",
+              "offset": 363,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：陆伯伯。你不是来找我的？",
+              "offset": 379,
+              "sceneId": "56-01"
+            }
+          ]
+        }
+      ],
+      "duration": 11,
+      "id": "part3",
+      "assetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default",
+        "lu-xuezhen-scholar-029"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default"
+      ],
+      "sourceSceneIds": [
+        "56-01"
+      ],
+      "summary": "明正卿进门，钟不慎看着他。 陆学真拂雪进门，方闲起身后已问“陆伯伯。你不是来找我的？”",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 10
+      },
+      "prompt": "←承上：@明正卿_白衣进门，@钟不慎看着他。\n场景：56-01 @南疆酒楼_冬雪 日 内 | 镜头01–05\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：11秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–1.7秒）\n景别／机位／运动：钟与明交替近景。\n画面与动作：@钟不慎说原话。\n对白／音效：@钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你怎么来了？」\n音效：室内声\n\n镜头 02（1.7–4.1秒）\n景别／机位／运动：钟与明交替近景。\n画面与动作：@明正卿_白衣搓手后退。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜搓手后退｜中等音量｜对白（1/1）｜普通话】：「我在山上待不住……」\n音效：室内声\n\n镜头 03（4.1–5.1秒）\n景别／机位／运动：钟与明交替近景。\n画面与动作：@钟不慎说原话。\n对白／音效：@钟不慎【成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「算了。」\n音效：室内声\n\n镜头 04（5.1–7.1秒）\n景别／机位／运动：门口陆拂雪，切方闲站起视线。\n画面与动作：@陆学真_中年文士拂雪进门，@方闲_白袍造型站起越过师弟看向他。\n对白／音效：无台词\n音效：脚步、落雪\n\n镜头 05（7.1–11秒）\n景别／机位／运动：方闲近景，陆在视线方向。\n画面与动作：@方闲_白袍造型问陆伯伯是不是来找自己。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「陆伯伯。你不是来找我的？」\n音效：室内声\n\n→衔接：@陆学真_中年文士拂雪进门，@方闲_白袍造型起身后已问“陆伯伯。你不是来找我的？”",
+      "scene": "56-01 @南疆酒楼_冬雪 日 内 | 镜头01–05"
+    },
+    {
+      "title": "雪化灵气",
+      "opening": "陆学真在酒楼门内。",
+      "ending": "陆坐下，拂落雪未及地化灵气，方闲盯光出门。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 11.4,
+          "camera": "陆学真近景。",
+          "action": "陆学真苦笑说后面还有人，修为强但似乎不动手。",
+          "dialogue": "陆学真【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜苦笑｜中等音量｜对白（1/1）｜普通话】：「本来是，但现在来不及了。后面还有人。比我强，而且也是冲着这边来的，不过她好像没有动手的意思。」\n音效：室内声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "lu-xuezhen-scholar-029",
+            "ming-zhengqing-white-031",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default"
+          ],
+          "speakerAssetIds": [
+            "lu-xuezhen-scholar-029"
+          ],
+          "soundNotes": [
+            "室内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真中年文士",
+              "quote": "看向后面拂雪进门的中年文士",
+              "offset": 363,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "speaker",
+              "label": "陆学真",
+              "quote": "陆学真（苦笑）：本来是，但现在来不及了。后面还有人。比我强，而且也是冲着这边来的，不过她好像没有动手的意思。",
+              "offset": 401,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.2,
+          "camera": "明正卿近景。",
+          "action": "明正卿探头追问。",
+          "dialogue": "明正卿【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜探头｜中等音量｜对白（1/1）｜普通话】：「后面有人？国师大人你怎么不早说？」\n音效：室内声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "ming-zhengqing-white-031",
+            "lu-xuezhen-scholar-029",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default"
+          ],
+          "speakerAssetIds": [
+            "ming-zhengqing-white-031"
+          ],
+          "soundNotes": [
+            "室内声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真中年文士",
+              "quote": "看向后面拂雪进门的中年文士",
+              "offset": 363,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "speaker",
+              "label": "明正卿",
+              "quote": "明正卿（探头）：后面有人？国师大人你怎么不早说？",
+              "offset": 457,
+              "sceneId": "56-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.4,
+          "camera": "落雪化光特写，跟方闲走向门。",
+          "action": "陆学真坐下；拂落的雪花未触地便化为纯净灵气，方闲盯住一点光向门外走。",
+          "dialogue": "无台词\n音效：椅声、轻微灵气声",
+          "sceneId": "56-01",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-snow-056",
+            "lu-xuezhen-scholar-029",
+            "ming-zhengqing-white-031",
+            "fang-white",
+            "xia-red-jacket-049",
+            "zhong-default",
+            "liuqingcheng-055-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "椅声、轻微灵气声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-hall-snow-056",
+              "usage": "visual",
+              "label": "冬日南疆酒楼",
+              "quote": "场景：南疆酒楼，日，内",
+              "offset": 24,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "lu-xuezhen-scholar-029",
+              "usage": "visual",
+              "label": "陆学真中年文士",
+              "quote": "看向后面拂雪进门的中年文士",
+              "offset": 363,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "ming-zhengqing-white-031",
+              "usage": "visual",
+              "label": "明正卿",
+              "quote": "明正卿招手跑近",
+              "offset": 276,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶衣装延续推定",
+              "quote": "女孩站在方闲_白袍造型椅背后",
+              "offset": 86,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "zhong-default",
+              "usage": "visual",
+              "label": "钟不慎",
+              "quote": "钟不慎（看窗外）",
+              "offset": 154,
+              "sceneId": "56-01"
+            },
+            {
+              "assetId": "liuqingcheng-055-default",
+              "usage": "visual",
+              "label": "柳倾城",
+              "quote": "柳倾城带夏叶回来",
+              "offset": 71,
+              "sceneId": "56-01"
+            }
+          ]
+        }
+      ],
+      "duration": 19,
+      "id": "part4",
+      "assetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "lu-xuezhen-scholar-029",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-hall-snow-056",
+        "lu-xuezhen-scholar-029",
+        "ming-zhengqing-white-031",
+        "fang-white",
+        "xia-red-jacket-049",
+        "zhong-default",
+        "liuqingcheng-055-default"
+      ],
+      "sourceSceneIds": [
+        "56-01"
+      ],
+      "summary": "陆学真在酒楼门内。 陆坐下，拂落雪未及地化灵气，方闲盯光出门。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 12
+      },
+      "prompt": "←承上：@陆学真_中年文士在酒楼门内。\n场景：56-01 @南疆酒楼_冬雪 日 内 | 镜头01–03\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：19秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–11.4秒）\n景别／机位／运动：陆学真近景。\n画面与动作：@陆学真_中年文士苦笑说后面还有人，修为强但似乎不动手。\n对白／音效：@陆学真_中年文士【中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。｜苦笑｜中等音量｜对白（1/1）｜普通话】：「本来是，但现在来不及了。后面还有人。比我强，而且也是冲着这边来的，不过她好像没有动手的意思。」\n音效：室内声\n\n镜头 02（11.4–15.6秒）\n景别／机位／运动：明正卿近景。\n画面与动作：@明正卿_白衣探头追问。\n对白／音效：@明正卿_白衣【青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。｜探头｜中等音量｜对白（1/1）｜普通话】：「后面有人？国师大人你怎么不早说？」\n音效：室内声\n\n镜头 03（15.6–19秒）\n景别／机位／运动：落雪化光特写，跟方闲走向门。\n画面与动作：@陆学真_中年文士坐下；拂落的雪花未触地便化为纯净灵气，@方闲_白袍造型盯住一点光向门外走。\n对白／音效：无台词\n音效：椅声、轻微灵气声\n\n→衔接：陆坐下，拂落雪未及地化灵气，@方闲_白袍造型盯光出门。",
+      "scene": "56-01 @南疆酒楼_冬雪 日 内 | 镜头01–03"
+    },
+    {
+      "title": "静止的街",
+      "opening": "方闲走出酒楼，夏叶仍在门边。",
+      "ending": "追逐孩子动作停住，雪仍降落；夏叶没有跨过门槛。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8,
+          "camera": "街景跟孩子减速，停住后转酒楼门口。",
+          "action": "孩子追逐渐慢，跳起一腿停在空中、笑容凝固；整街静止，雪仍落，以时间叠化呈现积雪逐渐把孩子堆成小雪人。方闲转身看门边夏叶，她始终没有迈过门槛，不判断她是否被时停。",
+          "dialogue": "无台词\n音效：风雪持续，街声消隐",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "street-children-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风雪持续，街声消隐"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍乖乖站在门边",
+              "offset": 661,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "street-children-056-default",
+              "usage": "visual",
+              "label": "静止追逐孩童",
+              "quote": "追逐的孩子动作越来越慢",
+              "offset": 594,
+              "sceneId": "56-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.0,
+          "camera": "门外看方闲与门边夏叶，孩子在远处静止。",
+          "action": "方闲对门边夏叶说等一会；不假定她是否被时停。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜对她｜中等音量｜对白（1/1）｜普通话】：「等我一会儿。」\n音效：雪声",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "street-children-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "雪声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍乖乖站在门边",
+              "offset": 661,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "street-children-056-default",
+              "usage": "visual",
+              "label": "静止追逐孩童",
+              "quote": "追逐的孩子动作越来越慢",
+              "offset": 594,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（对她）：等我一会儿。",
+              "offset": 687,
+              "sceneId": "56-02"
+            }
+          ]
+        }
+      ],
+      "duration": 10,
+      "id": "part5",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "street-children-056-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "street-children-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-02"
+      ],
+      "summary": "方闲走出酒楼，夏叶仍在门边。 追逐孩子动作停住，雪仍降落；夏叶没有跨过门槛。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：@方闲_白袍造型走出酒楼，@夏叶_绛红袄裙仍在门边。\n场景：56-02 @南疆酒楼门前长街 日 外 | 镜头01–02\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：10秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–8秒）\n景别／机位／运动：街景跟孩子减速，停住后转酒楼门口。\n画面与动作：孩子追逐渐慢，跳起一腿停在空中、笑容凝固；整街静止，雪仍落，以时间叠化呈现积雪逐渐把孩子堆成小雪人。@方闲_白袍造型转身看门边@夏叶_绛红袄裙，她始终没有迈过门槛，不判断她是否被时停。\n对白／音效：无台词\n音效：风雪持续，街声消隐\n\n镜头 02（8–10秒）\n景别／机位／运动：门外看方闲与门边夏叶，孩子在远处静止。\n画面与动作：@方闲_白袍造型对门边@夏叶_绛红袄裙说等一会；不假定她是否被时停。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜对她｜中等音量｜对白（1/1）｜普通话】：「等我一会儿。」\n音效：雪声\n\n→衔接：追逐孩子动作停住，雪仍降落；@夏叶_绛红袄裙没有跨过门槛。",
+      "scene": "56-02 @南疆酒楼门前长街 日 外 | 镜头01–02"
+    },
+    {
+      "title": "不辞长路",
+      "opening": "静街落雪，方闲在门外，夏叶在门边。",
+      "ending": "太阴与青槐出现，方闲压剑柄注视太阴。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "松枝落雪转街中二人，清楚交代前后。",
+          "action": "松枝震落积雪；红裙太阴昂首走来，青衣青槐跟在身后。",
+          "dialogue": "无台词\n音效：落雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "street-children-056-default",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "落雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍乖乖站在门边",
+              "offset": 661,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "street-children-056-default",
+              "usage": "visual",
+              "label": "静止追逐孩童",
+              "quote": "追逐的孩子动作越来越慢",
+              "offset": 594,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.6,
+          "camera": "太阴近中景，青槐在后。",
+          "action": "太阴自报身份说来见仙缘。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「太阴魔帝，不辞长路，来见仙缘。」\n音效：风雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "street-children-056-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍乖乖站在门边",
+              "offset": 661,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "street-children-056-default",
+              "usage": "visual",
+              "label": "静止追逐孩童",
+              "quote": "追逐的孩子动作越来越慢",
+              "offset": 594,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：太阴魔帝，不辞长路，来见仙缘。",
+              "offset": 743,
+              "sceneId": "56-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "剑柄与手特写抬到方闲。",
+          "action": "方闲手压住剑柄，看着来人。",
+          "dialogue": "无台词\n音效：风雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "street-children-056-default",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-unnamed-sword-hilt-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍乖乖站在门边",
+              "offset": 661,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "street-children-056-default",
+              "usage": "visual",
+              "label": "静止追逐孩童",
+              "quote": "追逐的孩子动作越来越慢",
+              "offset": 594,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-unnamed-sword-hilt-056-default",
+              "usage": "visual",
+              "label": "方闲所按剑柄身份未定",
+              "quote": "方闲_白袍造型的手压住剑柄",
+              "offset": 771,
+              "sceneId": "56-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 14.4,
+          "camera": "方闲沉思近景，背景是静止雪街。",
+          "action": "方闲心声评价太阴；嘴唇不动，手仍压剑柄。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】：「她是个怪才。既然能打碎先天桎梏，越过千年来到此世也不稀奇。总有人不受规则约束，当初读那本宝典时，就该想到这一点。」\n音效：风雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-unnamed-sword-hilt-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-unnamed-sword-hilt-056-default",
+              "usage": "visual",
+              "label": "方闲所按剑柄身份未定",
+              "quote": "方闲_白袍造型的手压住剑柄",
+              "offset": 771,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：她是个怪才。既然能打碎先天桎梏，越过千年来到此世也不稀奇。总有人不受规则约束，当初读那本宝典时，就该想到这一点。",
+              "offset": 814,
+              "sceneId": "56-02"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "id": "part6",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "street-children-056-default",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-unnamed-sword-hilt-056-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "street-children-056-default",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056"
+      ],
+      "sourceSceneIds": [
+        "56-02"
+      ],
+      "summary": "静街落雪，方闲在门外，夏叶在门边。 太阴与青槐出现，方闲压剑柄注视太阴。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 15
+      },
+      "prompt": "←承上：静街落雪，@方闲_白袍造型在门外，@夏叶_绛红袄裙在门边。\n场景：56-02 @南疆酒楼门前长街 日 外 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：21秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–2秒）\n景别／机位／运动：松枝落雪转街中二人，清楚交代前后。\n画面与动作：松枝震落积雪；红裙太阴昂首走来，青衣@青槐_青衣易容跟在身后。\n对白／音效：无台词\n音效：落雪\n\n镜头 02（2–5.6秒）\n景别／机位／运动：太阴近中景，青槐在后。\n画面与动作：太阴自报身份说来见仙缘。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「太阴魔帝，不辞长路，来见仙缘。」\n音效：风雪\n\n镜头 03（5.6–6.6秒）\n景别／机位／运动：剑柄与手特写抬到方闲。\n画面与动作：@方闲_白袍造型手压住剑柄，看着来人。\n对白／音效：无台词\n音效：风雪\n\n镜头 04（6.6–21秒）\n景别／机位／运动：方闲沉思近景，背景是静止雪街。\n画面与动作：@方闲_白袍造型心声评价太阴；嘴唇不动，手仍压剑柄。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「她是个怪才。既然能打碎先天桎梏，越过千年来到此世也不稀奇。总有人不受规则约束，当初读那本宝典时，就该想到这一点。」\n音效：风雪\n\n→衔接：太阴与@青槐_青衣易容出现，@方闲_白袍造型压剑柄注视太阴。",
+      "scene": "56-02 @南疆酒楼门前长街 日 外 | 镜头01–04"
+    },
+    {
+      "title": "不是坏人",
+      "opening": "方闲手压剑柄，太阴与青槐在前。",
+      "ending": "太阴自辩其第一世与这一世。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.7,
+          "camera": "太阴近景。",
+          "action": "太阴坦言打不过方闲。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我打不过你。」\n音效：风雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "fang-unnamed-sword-hilt-056-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-unnamed-sword-hilt-056-default",
+              "usage": "visual",
+              "label": "方闲所按剑柄身份未定",
+              "quote": "方闲_白袍造型的手压住剑柄",
+              "offset": 771,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：我打不过你。",
+              "offset": 884,
+              "sceneId": "56-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.7,
+          "camera": "方闲手离柄特写抬到轻笑。",
+          "action": "方闲笑一下，手离开剑柄，称她坏人。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜笑了一下，手离剑柄｜中等音量｜对白（1/1）｜普通话】：「可你是坏人。」\n音效：风雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-unnamed-sword-hilt-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-unnamed-sword-hilt-056-default",
+              "usage": "visual",
+              "label": "方闲所按剑柄身份未定",
+              "quote": "方闲_白袍造型的手压住剑柄",
+              "offset": 771,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（笑了一下，手离剑柄）：可你是坏人。",
+              "offset": 902,
+              "sceneId": "56-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 19.6,
+          "camera": "太阴近景，身后青槐低头。",
+          "action": "太阴摇头，完整说两世和千年前律法。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜摇头｜中等音量｜对白（1/1）｜普通话】：「我不是坏人。我才刚复活，坏人……那是第一世的事情了。千年前的人早就死光啦，活到现在的仅有我一个，尘归尘，土归土。那时候连大殷王朝都还没建立呢，哪来的律法？」\n音效：风雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙（摇头）：我不是坏人。我才刚复活，坏人……那是第一世的事情了。千年前的人早就死光啦，活到现在的仅有我一个，尘归尘，土归土。那时候连大殷王朝都还没建立呢，哪来的律法？",
+              "offset": 929,
+              "sceneId": "56-02"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "id": "part7",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "fang-unnamed-sword-hilt-056-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "fang-unnamed-sword-hilt-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-02"
+      ],
+      "summary": "方闲手压剑柄，太阴与青槐在前。 太阴自辩其第一世与这一世。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 18
+      },
+      "prompt": "←承上：@方闲_白袍造型手压剑柄，太阴与@青槐_青衣易容在前。\n场景：56-02 @南疆酒楼门前长街 日 外 | 镜头01–03\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：23秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–1.7秒）\n景别／机位／运动：太阴近景。\n画面与动作：太阴坦言打不过@方闲_白袍造型。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「我打不过你。」\n音效：风雪\n\n镜头 02（1.7–3.4秒）\n景别／机位／运动：方闲手离柄特写抬到轻笑。\n画面与动作：@方闲_白袍造型笑一下，手离开剑柄，称她坏人。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜笑了一下，手离剑柄｜中等音量｜对白（1/1）｜普通话】：「可你是坏人。」\n音效：风雪\n\n镜头 03（3.4–23秒）\n景别／机位／运动：太阴近景，身后青槐低头。\n画面与动作：太阴摇头，完整说两世和千年前律法。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜摇头｜中等音量｜对白（1/1）｜普通话】：「我不是坏人。我才刚复活，坏人……那是第一世的事情了。千年前的人早就死光啦，活到现在的仅有我一个，尘归尘，土归土。那时候连大殷王朝都还没建立呢，哪来的律法？」\n音效：风雪\n\n→衔接：太阴自辩其第一世与这一世。",
+      "scene": "56-02 @南疆酒楼门前长街 日 外 | 镜头01–03"
+    },
+    {
+      "title": "晶莹尸骨",
+      "opening": "方闲手已离剑柄，听太阴说话，并未出剑。",
+      "ending": "方闲辨认尸骨气息，说太阴巧舌如簧。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 14.5,
+          "camera": "太阴近景切方闲听。",
+          "action": "太阴自称丢宝典、杀江存幽是为民除害；江仅被提及，活体不入画。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「说起来我这一世还是个好人呢，太阴宝典是我自己丢出去的，江存幽也是我杀的，妥妥的为民除害啊，朝廷不得给我发块牌匾？」\n音效：风雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：说起来我这一世还是个好人呢，太阴宝典是我自己丢出去的，江存幽也是我杀的，妥妥的为民除害啊，朝廷不得给我发块牌匾？",
+              "offset": 1053,
+              "sceneId": "56-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3.5,
+          "camera": "骨落地近景跟方闲低头。",
+          "action": "晶莹尸骨落地；方闲低头辨认残存气息，眼神微变。",
+          "dialogue": "无台词\n音效：骨落声",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "jiang-cunyou-crystalline-bones-056"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "骨落声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "jiang-cunyou-crystalline-bones-056",
+              "usage": "visual",
+              "label": "江存幽晶莹尸骨",
+              "quote": "一具晶莹尸骨落地",
+              "offset": 1122,
+              "sceneId": "56-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8.1,
+          "camera": "太阴摊手中景。",
+          "action": "太阴摊手问是否有资格登仙。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜摊手｜中等音量｜对白（1/1）｜普通话】：「看，我是好人吧？有资格登仙吧？如果你觉得魔帝称号不合适，我可以改。」\n音效：风雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "jiang-cunyou-crystalline-bones-056"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "jiang-cunyou-crystalline-bones-056",
+              "usage": "visual",
+              "label": "江存幽晶莹尸骨",
+              "quote": "一具晶莹尸骨落地",
+              "offset": 1122,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙（摊手）：看，我是好人吧？有资格登仙吧？如果你觉得魔帝称号不合适，我可以改。",
+              "offset": 1163,
+              "sceneId": "56-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.9,
+          "camera": "方闲近景。",
+          "action": "方闲说巧舌如簧。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「巧舌如簧。」\n音效：风雪",
+          "sceneId": "56-02",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "jiang-cunyou-crystalline-bones-056"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门外雪街",
+              "quote": "场景：酒楼门外长街，雪中，外",
+              "offset": 537,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型转身",
+              "offset": 651,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙实体",
+              "quote": "红裙女子与雪霰一同出现",
+              "offset": 715,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣易容",
+              "quote": "身后跟着青衣少女",
+              "offset": 732,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "jiang-cunyou-crystalline-bones-056",
+              "usage": "visual",
+              "label": "江存幽晶莹尸骨",
+              "quote": "一具晶莹尸骨落地",
+              "offset": 1122,
+              "sceneId": "56-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：巧舌如簧。",
+              "offset": 1212,
+              "sceneId": "56-02"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "id": "part8",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "jiang-cunyou-crystalline-bones-056"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "56-02"
+      ],
+      "summary": "方闲手已离剑柄，听太阴说话，并未出剑。 方闲辨认尸骨气息，说太阴巧舌如簧。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 21
+      },
+      "prompt": "←承上：@方闲_白袍造型手已离剑柄，听太阴说话，并未出剑。\n场景：56-02 @南疆酒楼门前长街 日 外 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：28秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–14.5秒）\n景别／机位／运动：太阴近景切方闲听。\n画面与动作：太阴自称丢宝典、杀江存幽是为民除害；江仅被提及，活体不入画。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「说起来我这一世还是个好人呢，太阴宝典是我自己丢出去的，江存幽也是我杀的，妥妥的为民除害啊，朝廷不得给我发块牌匾？」\n音效：风雪\n\n镜头 02（14.5–18秒）\n景别／机位／运动：骨落地近景跟方闲低头。\n画面与动作：晶莹尸骨落地；@方闲_白袍造型低头辨认残存气息，眼神微变。\n对白／音效：无台词\n音效：骨落声\n\n镜头 03（18–26.1秒）\n景别／机位／运动：太阴摊手中景。\n画面与动作：太阴摊手问是否有资格登仙。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜摊手｜中等音量｜对白（1/1）｜普通话】：「看，我是好人吧？有资格登仙吧？如果你觉得魔帝称号不合适，我可以改。」\n音效：风雪\n\n镜头 04（26.1–28秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型说巧舌如簧。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「巧舌如簧。」\n音效：风雪\n\n→衔接：@方闲_白袍造型辨认尸骨气息，说太阴巧舌如簧。",
+      "scene": "56-02 @南疆酒楼门前长街 日 外 | 镜头01–04"
+    },
+    {
+      "title": "坐下聊聊",
+      "opening": "静止长街仍在落雪，方闲与太阴对面，青槐稍后低头。",
+      "ending": "太阴坐凳与方闲谈仙缘，方闲已问她是否厌烦。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.5,
+          "camera": "街中宽中景，凳子出现、落地和入座清楚。",
+          "action": "太阴从虚空抽出凳子坐下，青槐在后低头，夏叶仍在酒楼门边。",
+          "dialogue": "无台词\n音效：凳落声、风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "凳落声、风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍在门边",
+              "offset": 1330,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 5.3,
+          "camera": "按说话者切中近景，远处门边夏叶静候。",
+          "action": "太阴魔帝_复活红裙说原话，其他人各守位置。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不想登仙，对吧？不如趁这段时间，我们聊聊？」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍在门边",
+              "offset": 1330,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：你不想登仙，对吧？不如趁这段时间，我们聊聊？",
+              "offset": 1339,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.4,
+          "camera": "按说话者切中近景，远处门边夏叶静候。",
+          "action": "方闲_白袍造型说原话，其他人各守位置。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你说，我听。」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍在门边",
+              "offset": 1330,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你说，我听。",
+              "offset": 1373,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 13.9,
+          "camera": "按说话者切中近景，远处门边夏叶静候。",
+          "action": "太阴魔帝_复活红裙说原话，其他人各守位置。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜懒懒｜中等音量｜对白（1/1）｜普通话】：「虽然很想去仙界，可我还是要劝你一句，机会说不定只有一次，日后难免后悔。对长生者而言，再大的世界也有看尽的一天。」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍在门边",
+              "offset": 1330,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙（懒懒）：虽然很想去仙界，可我还是要劝你一句，机会说不定只有一次，日后难免后悔。对长生者而言，再大的世界也有看尽的一天。",
+              "offset": 1389,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.9,
+          "camera": "按说话者切中近景，远处门边夏叶静候。",
+          "action": "方闲_白袍造型说原话，其他人各守位置。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你厌烦了？」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "xia-red-jacket-049",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍在门边",
+              "offset": 1330,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你厌烦了？",
+              "offset": 1460,
+              "sceneId": "56-03"
+            }
+          ]
+        }
+      ],
+      "duration": 26,
+      "id": "part9",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "xia-red-jacket-049",
+        "taiyin-stool-056-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "xia-red-jacket-049",
+        "taiyin-stool-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "summary": "静止长街仍在落雪，方闲与太阴对面，青槐稍后低头。 太阴坐凳与方闲谈仙缘，方闲已问她是否厌烦。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：静止长街仍在落雪，@方闲_白袍造型与太阴对面，@青槐_青衣易容稍后低头。\n场景：56-03 @南疆酒楼门前长街 日 外 | 镜头01–05\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：26秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–3.5秒）\n景别／机位／运动：街中宽中景，凳子出现、落地和入座清楚。\n画面与动作：太阴从虚空抽出凳子坐下，@青槐_青衣易容在后低头，@夏叶_绛红袄裙仍在酒楼门边。\n对白／音效：无台词\n音效：凳落声、风雪\n\n镜头 02（3.5–8.8秒）\n景别／机位／运动：按说话者切中近景，远处门边夏叶静候。\n画面与动作：@太阴魔帝_复活红裙说原话，其他人各守位置。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不想登仙，对吧？不如趁这段时间，我们聊聊？」\n音效：风雪\n\n镜头 03（8.8–10.2秒）\n景别／机位／运动：按说话者切中近景，远处门边夏叶静候。\n画面与动作：@方闲_白袍造型说原话，其他人各守位置。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你说，我听。」\n音效：风雪\n\n镜头 04（10.2–24.1秒）\n景别／机位／运动：按说话者切中近景，远处门边夏叶静候。\n画面与动作：@太阴魔帝_复活红裙说原话，其他人各守位置。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜懒懒｜中等音量｜对白（1/1）｜普通话】：「虽然很想去仙界，可我还是要劝你一句，机会说不定只有一次，日后难免后悔。对长生者而言，再大的世界也有看尽的一天。」\n音效：风雪\n\n镜头 05（24.1–26秒）\n景别／机位／运动：按说话者切中近景，远处门边夏叶静候。\n画面与动作：@方闲_白袍造型说原话，其他人各守位置。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你厌烦了？」\n音效：风雪\n\n→衔接：太阴坐凳与@方闲_白袍造型谈仙缘，@方闲_白袍造型已问她是否厌烦。",
+      "scene": "56-03 @南疆酒楼门前长街 日 外 | 镜头01–05"
+    },
+    {
+      "title": "自己看",
+      "opening": "太阴坐在凳上，方闲站对面。",
+      "ending": "太阴叹气，方闲追问她若错失仙缘怎么办。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 9.7,
+          "camera": "太阴近景；海只由语言描述，不转实景。",
+          "action": "太阴说厌烦，看过东土尽头的海。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「早就烦啦，东土尽头的海我都去过了，那边和传说中一样，有鲲鹏击水，浪潮像是雷鸣。」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：早就烦啦，东土尽头的海我都去过了，那边和传说中一样，有鲲鹏击水，浪潮像是雷鸣。",
+              "offset": 1475,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 6.1,
+          "camera": "方闲抬手中近景。",
+          "action": "方闲抬手说自己现在不后悔，要亲眼去看。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜抬手｜中等音量｜对白（1/1）｜普通话】：「起码我现在不后悔。不用说了，我自己会亲眼去看的。」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（抬手）：起码我现在不后悔。不用说了，我自己会亲眼去看的。",
+              "offset": 1526,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "太阴近景，呼气清楚。",
+          "action": "太阴叹气，方闲望着她。",
+          "dialogue": "无台词\n音效：太阴叹气、风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "太阴叹气、风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙叹气",
+              "offset": 1565,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6.2,
+          "camera": "方闲近景。",
+          "action": "方闲直接问若自己心动，她千年岂非白等。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你劝我登仙，假如我心动了，你怎么办？千年白等？」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你劝我登仙，假如我心动了，你怎么办？千年白等？",
+              "offset": 1599,
+              "sceneId": "56-03"
+            }
+          ]
+        }
+      ],
+      "duration": 23,
+      "id": "part10",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "taiyin-stool-056-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "taiyin-stool-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "summary": "太阴坐在凳上，方闲站对面。 太阴叹气，方闲追问她若错失仙缘怎么办。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 28
+      },
+      "prompt": "←承上：太阴坐在凳上，@方闲_白袍造型站对面。\n场景：56-03 @南疆酒楼门前长街 日 外 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：23秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–9.7秒）\n景别／机位／运动：太阴近景；海只由语言描述，不转实景。\n画面与动作：太阴说厌烦，看过东土尽头的海。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「早就烦啦，东土尽头的海我都去过了，那边和传说中一样，有鲲鹏击水，浪潮像是雷鸣。」\n音效：风雪\n\n镜头 02（9.7–15.8秒）\n景别／机位／运动：方闲抬手中近景。\n画面与动作：@方闲_白袍造型抬手说自己现在不后悔，要亲眼去看。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜抬手｜中等音量｜对白（1/1）｜普通话】：「起码我现在不后悔。不用说了，我自己会亲眼去看的。」\n音效：风雪\n\n镜头 03（15.8–16.8秒）\n景别／机位／运动：太阴近景，呼气清楚。\n画面与动作：太阴叹气，@方闲_白袍造型望着她。\n对白／音效：无台词\n音效：太阴叹气、风雪\n\n镜头 04（16.8–23秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型直接问若自己心动，她千年岂非白等。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你劝我登仙，假如我心动了，你怎么办？千年白等？」\n音效：风雪\n\n→衔接：太阴叹气，@方闲_白袍造型追问她若错失仙缘怎么办。",
+      "scene": "56-03 @南疆酒楼门前长街 日 外 | 镜头01–04"
+    },
+    {
+      "title": "死呗",
+      "opening": "太阴坐着，方闲看她。",
+      "ending": "方闲认出青槐并已说“你不是恶人，她是”。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 8.3,
+          "camera": "太阴近景。",
+          "action": "太阴说自己活够，方闲也不会放心她留在人世。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「还能怎么办？死呗。一来活够了，二来……你要走，肯定不放心我留在人世吧？」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：还能怎么办？死呗。一来活够了，二来……你要走，肯定不放心我留在人世吧？",
+              "offset": 1632,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.2,
+          "camera": "方闲近景。",
+          "action": "方闲说话被她说尽。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「话都被你说尽了。」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：话都被你说尽了。",
+              "offset": 1679,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "方闲视线越肩转青槐面具。",
+          "action": "方闲视线越过红裙落到青槐面具上，认出渭城旧人；不插入未被看到的回忆人物。",
+          "dialogue": "无台词\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.5,
+          "camera": "方闲近景，目光指向青槐。",
+          "action": "方闲说你不是恶人，她是。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不是恶人，她是。」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：你不是恶人，她是。",
+              "offset": 1742,
+              "sceneId": "56-03"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "id": "part11",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "taiyin-stool-056-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "fang-white",
+        "taiyin-stool-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "summary": "太阴坐着，方闲看她。 方闲认出青槐并已说“你不是恶人，她是”。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 31
+      },
+      "prompt": "←承上：太阴坐着，@方闲_白袍造型看她。\n场景：56-03 @南疆酒楼门前长街 日 外 | 镜头01–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：17秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–8.3秒）\n景别／机位／运动：太阴近景。\n画面与动作：太阴说自己活够，@方闲_白袍造型也不会放心她留在人世。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「还能怎么办？死呗。一来活够了，二来……你要走，肯定不放心我留在人世吧？」\n音效：风雪\n\n镜头 02（8.3–10.5秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型说话被她说尽。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「话都被你说尽了。」\n音效：风雪\n\n镜头 03（10.5–13.5秒）\n景别／机位／运动：方闲视线越肩转青槐面具。\n画面与动作：@方闲_白袍造型视线越过红裙落到@青槐_青衣易容面具上，认出渭城旧人；不插入未被看到的回忆人物。\n对白／音效：无台词\n音效：风雪\n\n镜头 04（13.5–17秒）\n景别／机位／运动：方闲近景，目光指向青槐。\n画面与动作：@方闲_白袍造型说你不是恶人，她是。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「你不是恶人，她是。」\n音效：风雪\n\n→衔接：@方闲_白袍造型认出@青槐_青衣易容并已说“你不是恶人，她是”。",
+      "scene": "56-03 @南疆酒楼门前长街 日 外 | 镜头01–04"
+    },
+    {
+      "title": "换一线生机",
+      "opening": "青槐低头沉默，太阴没有否认。",
+      "ending": "太阴低声提出以宝换妹妹生机，方闲叹气。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "青槐面具近景切太阴。",
+          "action": "青槐低头沉默，太阴没有否认。",
+          "dialogue": "无台词\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "qing-huai-blue-disguise-056",
+            "taiyin-revived-red-054",
+            "fang-white",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.6,
+          "camera": "方闲近景。",
+          "action": "方闲说按照律法。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「按照律法……」\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：按照律法……",
+              "offset": 1801,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 11.1,
+          "camera": "太阴中景，换坐姿。",
+          "action": "太阴换个坐姿，说师弟的分量。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜换个坐姿｜中等音量｜对白（1/1）｜普通话】：「别这么死板嘛。她死了，你师弟会伤心的。师弟在你心里的分量总比什么乱七八糟的律法重要吧？」\n音效：衣料、风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "衣料、风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙（换个坐姿）：别这么死板嘛。她死了，你师弟会伤心的。师弟在你心里的分量总比什么乱七八糟的律法重要吧？",
+              "offset": 1817,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "方闲视线与面具反打。",
+          "action": "方闲视线在青槐脸上停片刻。",
+          "dialogue": "无台词\n音效：风雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 9.5,
+          "camera": "太阴近景，低声。",
+          "action": "太阴压低声音，向方闲商量拿宝物换妹妹一线生机。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜低声｜对白（1/1）｜普通话】：「咱俩做个交易，我在北域还留了些宝物，我用这些宝物换自家妹妹一线生机，成不？」\n音效：雪声",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "fang-white",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "雪声"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：咱俩做个交易，我在北域还留了些宝物，我用这些宝物换自家妹妹一线生机，成不？",
+              "offset": 1937,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.8,
+          "camera": "方闲近景。",
+          "action": "方闲终于叹气。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜终于叹气｜中等音量｜对白（1/1）｜普通话】：「唉……」\n音效：叹气",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "叹气"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（终于叹气）：唉……",
+              "offset": 1986,
+              "sceneId": "56-03"
+            }
+          ]
+        }
+      ],
+      "duration": 28,
+      "id": "part12",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "qing-huai-blue-disguise-056",
+        "taiyin-revived-red-054",
+        "fang-white",
+        "taiyin-stool-056-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "qing-huai-blue-disguise-056",
+        "taiyin-revived-red-054",
+        "fang-white",
+        "taiyin-stool-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "summary": "青槐低头沉默，太阴没有否认。 太阴低声提出以宝换妹妹生机，方闲叹气。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 35
+      },
+      "prompt": "←承上：@青槐_青衣易容低头沉默，太阴没有否认。\n场景：56-03 @南疆酒楼门前长街 日 外 | 镜头01–06\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：28秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–2秒）\n景别／机位／运动：青槐面具近景切太阴。\n画面与动作：@青槐_青衣易容低头沉默，太阴没有否认。\n对白／音效：无台词\n音效：风雪\n\n镜头 02（2–3.6秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型说按照律法。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜对白（1/1）｜普通话】：「按照律法……」\n音效：风雪\n\n镜头 03（3.6–14.7秒）\n景别／机位／运动：太阴中景，换坐姿。\n画面与动作：太阴换个坐姿，说师弟的分量。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜换个坐姿｜中等音量｜对白（1/1）｜普通话】：「别这么死板嘛。她死了，你师弟会伤心的。师弟在你心里的分量总比什么乱七八糟的律法重要吧？」\n音效：衣料、风雪\n\n镜头 04（14.7–16.7秒）\n景别／机位／运动：方闲视线与面具反打。\n画面与动作：@方闲_白袍造型视线在@青槐_青衣易容脸上停片刻。\n对白／音效：无台词\n音效：风雪\n\n镜头 05（16.7–26.2秒）\n景别／机位／运动：太阴近景，低声。\n画面与动作：太阴压低声音，向@方闲_白袍造型商量拿宝物换妹妹一线生机。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜低声｜对白（1/1）｜普通话】：「咱俩做个交易，我在北域还留了些宝物，我用这些宝物换自家妹妹一线生机，成不？」\n音效：雪声\n\n镜头 06（26.2–28秒）\n景别／机位／运动：方闲近景。\n画面与动作：@方闲_白袍造型终于叹气。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜终于叹气｜中等音量｜对白（1/1）｜普通话】：「唉……」\n音效：叹气\n\n→衔接：太阴低声提出以宝换妹妹生机，@方闲_白袍造型叹气。",
+      "scene": "56-03 @南疆酒楼门前长街 日 外 | 镜头01–06"
+    },
+    {
+      "title": "亲与理",
+      "opening": "方闲未将手放回剑柄；青槐仍低头。",
+      "ending": "雪渐轻，方闲看回酒楼门边等待的夏叶。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 14.1,
+          "camera": "方闲沉思近景，青槐低头在背景。",
+          "action": "方闲心声说选择亲，嘴唇不动；没有宣告青槐无罪。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】：「我接触人世还不满一年，远远成不了圣人。她若真和师弟有什么瓜葛……亲和理之间，我还是选了亲。宁愿假装看不穿这张脸。」\n音效：风雪渐轻",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "taiyin-stool-056-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风雪渐轻"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐_面具易容留在稍后的位置",
+              "offset": 1311,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "taiyin-stool-056-default",
+              "usage": "visual",
+              "label": "太阴凳子",
+              "quote": "太阴魔帝_复活红裙从虚空抽出凳子",
+              "offset": 1286,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：我接触人世还不满一年，远远成不了圣人。她若真和师弟有什么瓜葛……亲和理之间，我还是选了亲。宁愿假装看不穿这张脸。",
+              "offset": 2063,
+              "sceneId": "56-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.9,
+          "camera": "视线反打门边夏叶。",
+          "action": "方闲侧身看回酒楼门边，夏叶仍等着，始终没有跨过门槛。",
+          "dialogue": "无台词\n音效：轻雪",
+          "sceneId": "56-03",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "轻雪"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "静止长街",
+              "quote": "场景：静止的长街，雪中，外",
+              "offset": 1235,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型望着她",
+              "offset": 1577,
+              "sceneId": "56-03"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "夏叶门边",
+              "quote": "夏叶仍在门边",
+              "offset": 1330,
+              "sceneId": "56-03"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part13",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "taiyin-stool-056-default",
+        "xia-red-jacket-049"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "taiyin-stool-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-03"
+      ],
+      "summary": "方闲未将手放回剑柄；青槐仍低头。 雪渐轻，方闲看回酒楼门边等待的夏叶。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 36
+      },
+      "prompt": "←承上：@方闲_白袍造型未将手放回剑柄；@青槐_青衣易容仍低头。\n场景：56-03 @南疆酒楼门前长街 日 外 | 镜头01–02\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：16秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–14.1秒）\n景别／机位／运动：方闲沉思近景，青槐低头在背景。\n画面与动作：@方闲_白袍造型心声说选择亲，嘴唇不动；没有宣告@青槐_青衣易容无罪。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜对白（1/1）｜普通话】(OS) ：「我接触人世还不满一年，远远成不了圣人。她若真和师弟有什么瓜葛……亲和理之间，我还是选了亲。宁愿假装看不穿这张脸。」\n音效：风雪渐轻\n\n镜头 02（14.1–16秒）\n景别／机位／运动：视线反打门边夏叶。\n画面与动作：@方闲_白袍造型侧身看回酒楼门边，@夏叶_绛红袄裙仍等着，始终没有跨过门槛。\n对白／音效：无台词\n音效：轻雪\n\n→衔接：雪渐轻，@方闲_白袍造型看回酒楼门边等待的@夏叶_绛红袄裙。",
+      "scene": "56-03 @南疆酒楼门前长街 日 外 | 镜头01–02"
+    },
+    {
+      "title": "通天路",
+      "opening": "雪渐轻，方闲在酒楼门外。",
+      "ending": "雪停、融雪生叶，通天路开启；太阴站起回望并已问“你真不后悔？”",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3,
+          "camera": "雪停与天光打开的街景，保留静止的人。",
+          "action": "雪停止；天幕像被揭开，微光透下来，街道与孩子仍静止。",
+          "dialogue": "无台词\n音效：雪声停、通天路低鸣",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-day",
+            "fang-white",
+            "xia-red-jacket-049",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "street-children-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "雪声停、通天路低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "nanjiang-restaurant-street-056-day",
+              "usage": "visual",
+              "label": "酒楼门前及通天路",
+              "quote": "场景：酒楼门前及通天路，日暮，内外",
+              "offset": 2185,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "门内夏叶",
+              "quote": "夏叶还站在原处",
+              "offset": 2563,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙",
+              "quote": "太阴魔帝_复活红裙拉起失魂落魄的青槐_面具易容",
+              "offset": 2381,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣",
+              "quote": "红裙与青衣一同离开人间",
+              "offset": 2410,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "street-children-056-default",
+              "usage": "visual",
+              "label": "恢复追逐的孩子",
+              "quote": "街上的孩子忽然落下脚",
+              "offset": 2462,
+              "sceneId": "56-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.5,
+          "camera": "由融雪、新叶抬向通天路，保留静止街道。",
+          "action": "阳光所及，积雪消融，光秃枝头生出嫩绿新叶；通天的路在眼前打开，孩子仍静止。",
+          "dialogue": "无台词\n音效：融雪滴水、通天路低鸣",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-sunset",
+            "fang-white",
+            "xia-red-jacket-049",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056",
+            "street-children-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "融雪滴水、通天路低鸣"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "门内夏叶",
+              "quote": "夏叶还站在原处",
+              "offset": 2563,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙",
+              "quote": "太阴魔帝_复活红裙拉起失魂落魄的青槐_面具易容",
+              "offset": 2381,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣",
+              "quote": "红裙与青衣一同离开人间",
+              "offset": 2410,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "street-children-056-default",
+              "usage": "visual",
+              "label": "恢复追逐的孩子",
+              "quote": "街上的孩子忽然落下脚",
+              "offset": 2462,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-street-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "最后一道光将天际映成殷红",
+              "offset": 2449,
+              "sceneId": "56-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3,
+          "camera": "太阴站起侧中景转视线。",
+          "action": "太阴站起转身，最后一次看向方闲，未急着迈步。",
+          "dialogue": "无台词\n音效：风声",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-sunset",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙",
+              "quote": "太阴魔帝_复活红裙拉起失魂落魄的青槐_面具易容",
+              "offset": 2381,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣",
+              "quote": "红裙与青衣一同离开人间",
+              "offset": 2410,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-street-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "最后一道光将天际映成殷红",
+              "offset": 2449,
+              "sceneId": "56-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2.5,
+          "camera": "太阴近景。",
+          "action": "太阴问是否真不后悔。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「你真不后悔？」\n音效：风声",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-sunset",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙",
+              "quote": "太阴魔帝_复活红裙拉起失魂落魄的青槐_面具易容",
+              "offset": 2381,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣",
+              "quote": "红裙与青衣一同离开人间",
+              "offset": 2410,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：你真不后悔？",
+              "offset": 2336,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-street-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "最后一道光将天际映成殷红",
+              "offset": 2449,
+              "sceneId": "56-04"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "id": "part14",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "street-children-056-default",
+        "nanjiang-restaurant-street-056-sunset"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056",
+        "street-children-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-04"
+      ],
+      "summary": "雪渐轻，方闲在酒楼门外。 雪停、融雪生叶，通天路开启；太阴站起回望并已问“你真不后悔？”",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 37
+      },
+      "prompt": "←承上：雪渐轻，@方闲_白袍造型在酒楼门外。\n场景：56-04 @南疆酒楼门前长街 日 外 | 镜头01\n56-04 @南疆酒楼外长街-日暮新叶 日 外 | 镜头02–04\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：13秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–3秒）\n景别／机位／运动：雪停与天光打开的街景，保留静止的人。\n画面与动作：雪停止；天幕像被揭开，微光透下来，街道与孩子仍静止。\n对白／音效：无台词\n音效：雪声停、通天路低鸣\n\n镜头 02（3–7.5秒）\n景别／机位／运动：由融雪、新叶抬向通天路，保留静止街道。\n画面与动作：阳光所及，积雪消融，光秃枝头生出嫩绿新叶；通天的路在眼前打开，孩子仍静止。\n对白／音效：无台词\n音效：融雪滴水、通天路低鸣\n\n镜头 03（7.5–10.5秒）\n景别／机位／运动：太阴站起侧中景转视线。\n画面与动作：太阴站起转身，最后一次看向@方闲_白袍造型，未急着迈步。\n对白／音效：无台词\n音效：风声\n\n镜头 04（10.5–13秒）\n景别／机位／运动：太阴近景。\n画面与动作：太阴问是否真不后悔。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「你真不后悔？」\n音效：风声\n\n→衔接：雪停、融雪生叶，通天路开启；太阴站起回望并已问“你真不后悔？”",
+      "scene": "56-04 @南疆酒楼门前长街 日 外 | 镜头01\n56-04 @南疆酒楼外长街-日暮新叶 日 外 | 镜头02–04"
+    },
+    {
+      "title": "一步登天",
+      "opening": "通天路已开，太阴与青槐在方闲身后。",
+      "ending": "太阴拉青槐一步登天，两人离开人间。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.1,
+          "camera": "方闲背侧近景，不回头。",
+          "action": "方闲头也不回说不后悔。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜头也不回｜中等音量｜对白（1/1）｜普通话】：「不后悔。」\n音效：风声",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-sunset",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙",
+              "quote": "太阴魔帝_复活红裙拉起失魂落魄的青槐_面具易容",
+              "offset": 2381,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣",
+              "quote": "红裙与青衣一同离开人间",
+              "offset": 2410,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（头也不回）：不后悔。",
+              "offset": 2354,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-street-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "最后一道光将天际映成殷红",
+              "offset": 2449,
+              "sceneId": "56-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4,
+          "camera": "先跟方闲转身，再仰拍两人携手升向通天路。",
+          "action": "方闲转向酒楼；太阴拉起失魂落魄的青槐，两人一步登天。",
+          "dialogue": "无台词\n音效：风声",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-sunset",
+            "fang-white",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙",
+              "quote": "太阴魔帝_复活红裙拉起失魂落魄的青槐_面具易容",
+              "offset": 2381,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣",
+              "quote": "红裙与青衣一同离开人间",
+              "offset": 2410,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-street-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "最后一道光将天际映成殷红",
+              "offset": 2449,
+              "sceneId": "56-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.9,
+          "camera": "上升的两人背影，红青衣可辨。",
+          "action": "太阴与青槐登天途中喊走着。",
+          "dialogue": "太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「走着！」\n音效：风声",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-sunset",
+            "taiyin-revived-red-054",
+            "qing-huai-blue-disguise-056"
+          ],
+          "speakerAssetIds": [
+            "taiyin-revived-red-054"
+          ],
+          "soundNotes": [
+            "风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "visual",
+              "label": "太阴红裙",
+              "quote": "太阴魔帝_复活红裙拉起失魂落魄的青槐_面具易容",
+              "offset": 2381,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "qing-huai-blue-disguise-056",
+              "usage": "visual",
+              "label": "青槐青衣",
+              "quote": "红裙与青衣一同离开人间",
+              "offset": 2410,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "taiyin-revived-red-054",
+              "usage": "speaker",
+              "label": "太阴魔帝_复活红裙",
+              "quote": "太阴魔帝_复活红裙：走着！",
+              "offset": 2424,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-street-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "最后一道光将天际映成殷红",
+              "offset": 2449,
+              "sceneId": "56-04"
+            }
+          ]
+        }
+      ],
+      "duration": 7,
+      "id": "part15",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-sunset",
+        "fang-white",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-sunset",
+        "fang-white",
+        "taiyin-revived-red-054",
+        "qing-huai-blue-disguise-056"
+      ],
+      "sourceSceneIds": [
+        "56-04"
+      ],
+      "summary": "通天路已开，太阴与青槐在方闲身后。 太阴拉青槐一步登天，两人离开人间。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 39
+      },
+      "prompt": "←承上：通天路已开，太阴与@青槐_青衣易容在@方闲_白袍造型身后。\n场景：56-04 @南疆酒楼外长街-日暮新叶 日 外 | 镜头01–03\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：7秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–1.1秒）\n景别／机位／运动：方闲背侧近景，不回头。\n画面与动作：@方闲_白袍造型头也不回说不后悔。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜头也不回｜中等音量｜对白（1/1）｜普通话】：「不后悔。」\n音效：风声\n\n镜头 02（1.1–5.1秒）\n景别／机位／运动：先跟方闲转身，再仰拍两人携手升向通天路。\n画面与动作：@方闲_白袍造型转向酒楼；太阴拉起失魂落魄的@青槐_青衣易容，两人一步登天。\n对白／音效：无台词\n音效：风声\n\n镜头 03（5.1–7秒）\n景别／机位／运动：上升的两人背影，红青衣可辨。\n画面与动作：太阴与@青槐_青衣易容登天途中喊走着。\n对白／音效：@太阴魔帝_复活红裙【成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。｜自然｜中等音量｜对白（1/1）｜普通话】：「走着！」\n音效：风声\n\n→衔接：太阴拉@青槐_青衣易容一步登天，两人离开人间。",
+      "scene": "56-04 @南疆酒楼外长街-日暮新叶 日 外 | 镜头01–03"
+    },
+    {
+      "title": "时间重新流动",
+      "opening": "太阴与青槐已离人间，方闲向酒楼门口。",
+      "ending": "日暮天际殷红，孩子恢复追逐并疑惑雪已消失。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 5,
+          "camera": "天际渐变下移至孩子落脚、重新跑动。",
+          "action": "余晖渐收，天际变殷红；孩子悬空的脚落下，继续之前的追逐。",
+          "dialogue": "无台词\n音效：街声渐起",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-sunset",
+            "fang-white",
+            "street-children-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "街声渐起"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "street-children-056-default",
+              "usage": "visual",
+              "label": "恢复追逐的孩子",
+              "quote": "街上的孩子忽然落下脚",
+              "offset": 2462,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-street-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "最后一道光将天际映成殷红",
+              "offset": 2449,
+              "sceneId": "56-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 3,
+          "camera": "孩子近景跟视线、伸手。",
+          "action": "一孩子停下看干净地面并仰头找雪，同伴伸手，掌中不再落雪。",
+          "dialogue": "无台词\n音效：孩子脚步、风声",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-street-056-sunset",
+            "street-children-056-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "孩子脚步、风声"
+          ],
+          "evidence": [
+            {
+              "assetId": "street-children-056-default",
+              "usage": "visual",
+              "label": "恢复追逐的孩子",
+              "quote": "街上的孩子忽然落下脚",
+              "offset": 2462,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-street-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "最后一道光将天际映成殷红",
+              "offset": 2449,
+              "sceneId": "56-04"
+            }
+          ]
+        }
+      ],
+      "duration": 8,
+      "id": "part16",
+      "assetIds": [
+        "nanjiang-restaurant-street-056-sunset",
+        "fang-white",
+        "street-children-056-default"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-street-056-sunset",
+        "fang-white",
+        "street-children-056-default"
+      ],
+      "sourceSceneIds": [
+        "56-04"
+      ],
+      "summary": "太阴与青槐已离人间，方闲向酒楼门口。 日暮天际殷红，孩子恢复追逐并疑惑雪已消失。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 39
+      },
+      "prompt": "←承上：太阴与@青槐_青衣易容已离人间，@方闲_白袍造型向酒楼门口。\n场景：56-04 @南疆酒楼外长街-日暮新叶 日 外 | 镜头01–02\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：8秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–5秒）\n景别／机位／运动：天际渐变下移至孩子落脚、重新跑动。\n画面与动作：余晖渐收，天际变殷红；孩子悬空的脚落下，继续之前的追逐。\n对白／音效：无台词\n音效：街声渐起\n\n镜头 02（5–8秒）\n景别／机位／运动：孩子近景跟视线、伸手。\n画面与动作：一孩子停下看干净地面并仰头找雪，同伴伸手，掌中不再落雪。\n对白／音效：无台词\n音效：孩子脚步、风声\n\n→衔接：日暮天际殷红，孩子恢复追逐并疑惑雪已消失。",
+      "scene": "56-04 @南疆酒楼外长街-日暮新叶 日 外 | 镜头01–02"
+    },
+    {
+      "title": "我们回家",
+      "opening": "时间重新流动，酒楼门边夏叶仍在原处。",
+      "ending": "方闲拥抱夏叶说回家，新叶映余光。",
+      "combat": false,
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "从门内看方闲退回，转夏叶抬眼。",
+          "action": "方闲退回门内；夏叶还在原处，抬眼望他，窗外新叶轻晃。",
+          "dialogue": "无台词\n音效：街上脚步声恢复",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-056-sunset",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "街上脚步声恢复"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "门内夏叶",
+              "quote": "夏叶还站在原处",
+              "offset": 2563,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-hall-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "窗边的新叶映着最后一点天光",
+              "offset": 2649,
+              "sceneId": "56-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.0,
+          "camera": "双人中近景，拥抱清楚。",
+          "action": "方闲轻轻抱住夏叶，完整说走着，我们回家。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜轻轻抱住她｜中等音量｜对白（1/1）｜普通话】：「走着！我们回家！」\n音效：街声、衣料",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-056-sunset",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "街声、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "门内夏叶",
+              "quote": "夏叶还站在原处",
+              "offset": 2563,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（轻轻抱住她）：走着！我们回家！",
+              "offset": 2579,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-hall-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "窗边的新叶映着最后一点天光",
+              "offset": 2649,
+              "sceneId": "56-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 3.0,
+          "camera": "固定双人中景留给拥抱，窗外余光。",
+          "action": "方闲没有松开拥抱，门外重新热闹，窗边新叶映最后一点天光。",
+          "dialogue": "无台词\n音效：人间街声",
+          "sceneId": "56-04",
+          "visualAssetIds": [
+            "nanjiang-restaurant-hall-056-sunset",
+            "fang-white",
+            "xia-red-jacket-049"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "人间街声"
+          ],
+          "evidence": [
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲",
+              "quote": "方闲_白袍造型退回门内",
+              "offset": 2551,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "xia-red-jacket-049",
+              "usage": "visual",
+              "label": "门内夏叶",
+              "quote": "夏叶还站在原处",
+              "offset": 2563,
+              "sceneId": "56-04"
+            },
+            {
+              "assetId": "nanjiang-restaurant-hall-056-sunset",
+              "usage": "visual",
+              "label": "日暮融雪新叶场景",
+              "quote": "窗边的新叶映着最后一点天光",
+              "offset": 2649,
+              "sceneId": "56-04"
+            }
+          ]
+        }
+      ],
+      "duration": 7,
+      "id": "part17",
+      "assetIds": [
+        "nanjiang-restaurant-hall-056-sunset",
+        "fang-white",
+        "xia-red-jacket-049"
+      ],
+      "openingAssetIds": [
+        "nanjiang-restaurant-hall-056-sunset",
+        "fang-white",
+        "xia-red-jacket-049"
+      ],
+      "sourceSceneIds": [
+        "56-04"
+      ],
+      "summary": "时间重新流动，酒楼门边夏叶仍在原处。 方闲拥抱夏叶说回家，新叶映余光。",
+      "characters": "逐镜真实可见与发声；魂影和同一躯体前后明确。",
+      "independentGeneration": "原话逐字，炼身、重生和空间行动按因果。",
+      "dialogueThrough": {
+        "line": 40
+      },
+      "prompt": "←承上：时间重新流动，酒楼门边@夏叶_绛红袄裙仍在原处。\n场景：56-04 @南疆酒楼内-日暮新叶 日 内 | 镜头01–03\n人物：逐镜真实可见与发声；魂影和同一躯体前后明确。\n总时长：7秒\n独立生成：原话逐字，炼身、重生和空间行动按因果。\n\n镜头 01（0–2秒）\n景别／机位／运动：从门内看方闲退回，转夏叶抬眼。\n画面与动作：@方闲_白袍造型退回门内；@夏叶_绛红袄裙还在原处，抬眼望他，窗外新叶轻晃。\n对白／音效：无台词\n音效：街上脚步声恢复\n\n镜头 02（2–4秒）\n景别／机位／运动：双人中近景，拥抱清楚。\n画面与动作：@方闲_白袍造型轻轻抱住@夏叶_绛红袄裙，完整说走着，我们回家。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜轻轻抱住她｜中等音量｜对白（1/1）｜普通话】：「走着！我们回家！」\n音效：街声、衣料\n\n镜头 03（4–7秒）\n景别／机位／运动：固定双人中景留给拥抱，窗外余光。\n画面与动作：@方闲_白袍造型没有松开拥抱，门外重新热闹，窗边新叶映最后一点天光。\n对白／音效：无台词\n音效：人间街声\n\n→衔接：@方闲_白袍造型拥抱@夏叶_绛红袄裙说回家，新叶映余光。",
+      "scene": "56-04 @南疆酒楼内-日暮新叶 日 内 | 镜头01–03"
+    }
+  ]
+}

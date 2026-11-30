@@ -1,0 +1,4977 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-storyboard",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "episodeId": "e011",
+  "scriptDigest": "e98b34a17bb111eb04601f5c90ce959ada16da6c56c2e2a0f49f72f22bc2d7b6",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "dependencies": [
+    {
+      "assetId": "fang-female-voice",
+      "digest": "dd31c3d22f94ba35ba996c30e4f8fa44497b128e47811015d0d7dc921131b606"
+    },
+    {
+      "assetId": "fang-white",
+      "digest": "17b3d4e4b9e111ec845ec2ab8168580edaf8dac309f9a005e187ed9c9fb14580"
+    },
+    {
+      "assetId": "farm-candle-011-default",
+      "digest": "1f2a614bb04dfd2aef9470995ecaedbcd9eab436314e52ff50a8d030faf66590"
+    },
+    {
+      "assetId": "farm-courtyard-night",
+      "digest": "c7608898c721b9145e3a325a6774eb73e0732650d467dc1ed6dcced9bd90304f"
+    },
+    {
+      "assetId": "farm-incense-burner-default",
+      "digest": "a918ea5123b6e21900fbb73764a917d6ec4ba0c5ba244b7ab89338ec85fadc1f"
+    },
+    {
+      "assetId": "farm-incense-stick-011-default",
+      "digest": "918a3278d684d68bdf1705e209df23776cedb84f0fecab17f528c35705a38aa6"
+    },
+    {
+      "assetId": "farm-main-hall-night",
+      "digest": "049ca7d8689077858a34e35b05508edb2b218c0826b3e5f8de92107b559d14ee"
+    },
+    {
+      "assetId": "farm-pastry-dish-011-default",
+      "digest": "5604e2d06c65cdb0fd21d3889c082f851e68b438d00b36367fce07a59d105826"
+    },
+    {
+      "assetId": "farm-side-room-night",
+      "digest": "87acc0f8eda4d35259d459fc37372aec6684d25ead02bb280c52171393fe4ab9"
+    },
+    {
+      "assetId": "farm-tall-man-011-default",
+      "digest": "073f23c7dbee09e6554f2029715ca2437d4265943006fd0c5f65d8ee104d270d"
+    },
+    {
+      "assetId": "farm-tea-pastry-default",
+      "digest": "906982ea33cb23c900aa439cc43167f8a1b9c2f0f59d1926639234dcd3c4e797"
+    },
+    {
+      "assetId": "qing-huai-default",
+      "digest": "ac5d7c3471a2f5c991c00f898a2216719e114556cad4fe3a756110ca6367c97f"
+    },
+    {
+      "assetId": "qing-huai-room-key-default",
+      "digest": "49962bddc1cf43668927b38d3e490fd1d0379c4bda7ea2112d101746da794cc3"
+    },
+    {
+      "assetId": "tao-zizhen-default",
+      "digest": "4f38a40781c2190207ed76da0877057fdaded522a199dddcae1027a16ef2ab82"
+    },
+    {
+      "assetId": "tea-cup-default",
+      "digest": "cbc0acc14f47418cb34e4d1ffd8bff712379eb0e8f4880335d1c854cae80dd74"
+    },
+    {
+      "assetId": "tingxuelou-token-default",
+      "digest": "e21b0ea1bdd8324bb7f7b3df97cb977ee743845fcaae294ef613bfe32f0364e8"
+    },
+    {
+      "assetId": "weicheng-alley-night",
+      "digest": "fd722302bca168da3c1cc9e2b8887b63e46436a1445ebe68a68fa01cb7179277"
+    },
+    {
+      "assetId": "xia-human-tied-hair",
+      "digest": "80c4fa5e9f06d4a4921f3f0e35ce4bde231174e08042f3764b93ac6488ddbf11"
+    },
+    {
+      "assetId": "yang-companions-default",
+      "digest": "000a544e5bd0384623c1f84f753b7083c55393ccc3b100afd1bed7b25d54d982"
+    },
+    {
+      "assetId": "yang-shao-default",
+      "digest": "c4a7f6662999b95f8ae2781ad3949fd7e5c83edde2db9dca2bb39e28ffa39b30"
+    },
+    {
+      "assetId": "yang-silver-fan-default",
+      "digest": "55aa1f23106202718420937cf4669cb37b364ed47098d0172abafac3c6c2e97c"
+    },
+    {
+      "assetId": "yinyue-hall-night",
+      "digest": "7cb477ca875b48a00ea65e7a6eee6196a842fa60ee53f82bfe7db16794487405"
+    },
+    {
+      "assetId": "yinyue-patrons-default",
+      "digest": "fd703f657cab7192ca9d3b15c82fd00c20c606dbdb54076e9472b646707cf0d6"
+    },
+    {
+      "assetId": "yinyue-sign-default",
+      "digest": "23eb1571aef2e01d7b510fd265429192293ff704aadbdfbbc039727e205c7a38"
+    },
+    {
+      "assetId": "yinyue-waiter-default",
+      "digest": "05a595454e0a0585eb69d8faa0043b3cae432e8e3fbfbc01b2f6f021fef86df1"
+    }
+  ],
+  "production": {
+    "coreRhythm": "逐字保留人声，动作、反应、走位与普通语速核算，充分体现并行。",
+    "visualSpecs": "架空古风修仙三维动画，夜间客堂、街巷及农家大院。",
+    "shotRhythm": "按相对站位、目光及手的接触设计景别与运镜，避免动作先后错乱。",
+    "dialogueRules": "四川话夏叶；方闲仅在11-3有意切换女子声线，仍为同一白袍角色；OS不动嘴，陶子真心声为主观误认。",
+    "interfaceRules": "逐镜绑定真实可见资产和发声资产，以本场原文为证。",
+    "costumeRules": "同一方闲白袍、夏叶扎发；令牌先展示后收入衣襟。",
+    "sceneAndCamera": "银月轩临窗到巷口暗处，再由农家院门进厢房，青槐在窗外及正堂。",
+    "soundAndEditing": "青槐抽泣先出现；夜风、衣袖、茶杯、开门脚步按动作设置。",
+    "continuityReview": "杨邵见令牌撤退，关门后移街巷；女子声线是假称妹妹的本人表演；陶子真伏桌后方闲才抬指扶正，普通茶与迷香不混淆；香烛时间过去后青槐再离开。 11-1已见令牌放回胸前，11-2延续佩戴为跨场制作推定；11-3才明确收入衣襟。",
+    "characters": [
+      {
+        "name": "方闲_白袍造型",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      },
+      {
+        "name": "方闲_白袍女子声线",
+        "appearance": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+        "voice": "青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。"
+      },
+      {
+        "name": "夏叶_扎发造型",
+        "appearance": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+        "voice": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      {
+        "name": "陶子真",
+        "appearance": "架空古风修仙三维动画，青年成年男性书生，古风文士服，衣襟可微松，五官和服色可编辑。",
+        "voice": "青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。"
+      },
+      {
+        "name": "青槐",
+        "appearance": "架空古风修仙三维动画，成年女性，青色古风衣裙，神态警觉，发型、年龄细节和衣饰可编辑。",
+        "voice": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      },
+      {
+        "name": "农家大院高大男子",
+        "appearance": "架空古风修仙三维动画，高大成年男性，古风衣袍，身形结实，衣色及面容可编辑。",
+        "voice": "成年男声，中低音，干脆清楚，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    ]
+  },
+  "outline": [
+    {
+      "id": "part1",
+      "title": "令牌与打烊",
+      "duration": 16,
+      "summary": "入夜银月轩客堂，杨邵持合扇指方闲，夏叶坐在窗边。 方闲与夏叶离店，小二卸下招牌并关上店门。",
+      "assetIds": [
+        "yinyue-hall-night",
+        "yang-shao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yang-silver-fan-default",
+        "tingxuelou-token-default",
+        "yang-companions-default",
+        "tea-cup-default",
+        "yinyue-patrons-default",
+        "yinyue-waiter-default",
+        "yinyue-sign-default"
+      ],
+      "sourceSceneIds": [
+        "11-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "一句好看",
+      "duration": 17,
+      "summary": "夜间街巷，夏叶与方闲并肩行走。 方闲握着夏叶手腕走过醉酒书生，书生抬手又无力垂下。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "巷中相遇",
+      "duration": 27,
+      "summary": "陶子真瘫坐路边，首镜位于画外；方闲和夏叶走向巷口，青槐从另一侧走来。 陶子真挺胸整理衣领，青槐站在他前方。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "青槐诉说",
+      "duration": 27,
+      "summary": "陶子真与青槐在街巷面对面。 青槐低声擦泪，陶子真皱眉凑近听。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "答应相助",
+      "duration": 25,
+      "summary": "青槐在巷中擦泪，陶子真站近听她说。 青槐转身引路，回头前压平稍纵即逝的笑意。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "假称哥哥",
+      "duration": 25,
+      "summary": "巷口暗处，方闲与夏叶避在一侧，青槐和陶子真在另一方向画外。 陶子真看向夏叶，神情恍惚身形将要倾斜。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "fang-female-voice",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "tao-zizhen-default",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "11-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "松手与主观心声",
+      "duration": 24,
+      "summary": "陶子真看向夏叶，方闲站在他面前。 青槐望着三人，偏向巷外的脚停住。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "tao-zizhen-default",
+        "fang-female-voice",
+        "xia-human-tied-hair",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "11-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "再次讲述与引路",
+      "duration": 30,
+      "summary": "青槐停在旁边，方闲扶着陶子真；夏叶在其身后，首镜位于画外。 青槐侧身引路，方闲扶陶子真跟上，夏叶紧随。",
+      "assetIds": [
+        "weicheng-alley-night",
+        "tao-zizhen-default",
+        "fang-female-voice",
+        "qing-huai-default",
+        "xia-human-tied-hair"
+      ],
+      "sourceSceneIds": [
+        "11-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "农家院与厢房",
+      "duration": 25,
+      "summary": "同夜农家院门外，青槐带三人来到门前。 青槐离开厢房门口；方闲饮茶嗅香后看向香炉。",
+      "assetIds": [
+        "farm-courtyard-night",
+        "qing-huai-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tao-zizhen-default",
+        "farm-side-room-night",
+        "qing-huai-room-key-default",
+        "tea-cup-default",
+        "farm-incense-burner-default",
+        "farm-incense-stick-011-default",
+        "farm-tea-pastry-default",
+        "farm-pastry-dish-011-default"
+      ],
+      "sourceSceneIds": [
+        "11-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "迷香与观察",
+      "duration": 21,
+      "summary": "厢房内方闲与陶子真在桌边，夏叶也在桌边但首镜位于画外，青槐在屋外。 青槐沿檐柱退开，快步去正堂；三人仍坐在桌边。",
+      "assetIds": [
+        "farm-side-room-night",
+        "tao-zizhen-default",
+        "tea-cup-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "farm-tea-pastry-default",
+        "farm-pastry-dish-011-default",
+        "farm-courtyard-night",
+        "qing-huai-default",
+        "farm-incense-burner-default",
+        "farm-incense-stick-011-default",
+        "farm-candle-011-default"
+      ],
+      "sourceSceneIds": [
+        "11-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "不对劲",
+      "duration": 13,
+      "summary": "正堂内高大男子坐在桌边端茶，青槐刚到门槛，随后快步走入。 青槐收回手望向亮着灯的厢房窗，高大男子仍坐桌边。",
+      "assetIds": [
+        "farm-main-hall-night",
+        "farm-tall-man-011-default",
+        "qing-huai-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "11-05"
+      ],
+      "combat": false
+    }
+  ],
+  "cards": [
+    {
+      "title": "令牌与打烊",
+      "opening": "同日入夜至打烊，入夜银月轩客堂，杨邵持合扇指方闲，夏叶坐在窗边。",
+      "ending": "方闲与夏叶离店，小二卸下招牌并关上店门。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2.2,
+          "camera": "桌侧三人中景，扇尖、牌面与杨邵目光同框。",
+          "action": "杨邵持合扇指向方闲，嘴唇动了动；夏叶抬起颈前听雪楼令牌，将牌面朝向杨邵。",
+          "dialogue": "无台词\n音效：客堂轻声",
+          "sceneId": "11-01",
+          "visualAssetIds": [
+            "yinyue-hall-night",
+            "yang-shao-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "yang-silver-fan-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "客堂轻声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yinyue-hall-night",
+              "usage": "visual",
+              "label": "银月轩客堂",
+              "quote": "场景：渭城·银月轩客堂，同日入夜至打烊，内",
+              "offset": 12,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yang-shao-default",
+              "usage": "visual",
+              "label": "杨邵",
+              "quote": "杨邵站在桌边，合起的折扇还指着方闲_白袍造型",
+              "offset": 55,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型仍坐在原位，给自己续上茶",
+              "offset": 185,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬起颈前的听雪楼令牌",
+              "offset": 84,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yang-silver-fan-default",
+              "usage": "visual",
+              "label": "折扇",
+              "quote": "合起的折扇还指着方闲_白袍造型",
+              "offset": 62,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "夏叶抬起颈前的听雪楼令牌",
+              "offset": 84,
+              "sceneId": "11-01"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.5,
+          "camera": "杨邵中景，先捕捉落目与垂扇，再跟转身被扶。",
+          "action": "杨邵看见牌面，扇立刻垂下；他收回前倾姿势，匆匆拱手，转身脚软由身后随从扶住。",
+          "dialogue": "无台词\n音效：扇骨及脚步",
+          "sceneId": "11-01",
+          "visualAssetIds": [
+            "yinyue-hall-night",
+            "yang-shao-default",
+            "yang-companions-default",
+            "yang-silver-fan-default",
+            "tingxuelou-token-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "扇骨及脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "yinyue-hall-night",
+              "usage": "visual",
+              "label": "银月轩客堂",
+              "quote": "场景：渭城·银月轩客堂，同日入夜至打烊，内",
+              "offset": 12,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yang-shao-default",
+              "usage": "visual",
+              "label": "杨邵",
+              "quote": "杨邵站在桌边，合起的折扇还指着方闲_白袍造型",
+              "offset": 55,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yang-companions-default",
+              "usage": "visual",
+              "label": "杨邵随从",
+              "quote": "被身后的随从扶住",
+              "offset": 154,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yang-silver-fan-default",
+              "usage": "visual",
+              "label": "折扇",
+              "quote": "合起的折扇还指着方闲_白袍造型",
+              "offset": 62,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "夏叶抬起颈前的听雪楼令牌",
+              "offset": 84,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬起颈前的听雪楼令牌",
+              "offset": 84,
+              "sceneId": "11-01"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2,
+          "camera": "临窗桌侧中景，夏叶放牌与方闲续茶同时可见。",
+          "action": "夏叶看杨邵被扶着退向门口，把令牌放回胸前；方闲坐着给自己续茶，茶壶及壶嘴在画外。",
+          "dialogue": "无台词\n音效：茶水声、远去脚步",
+          "sceneId": "11-01",
+          "visualAssetIds": [
+            "yinyue-hall-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "tea-cup-default",
+            "tingxuelou-token-default",
+            "yang-shao-default",
+            "yang-companions-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "茶水声、远去脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "yinyue-hall-night",
+              "usage": "visual",
+              "label": "银月轩客堂",
+              "quote": "场景：渭城·银月轩客堂，同日入夜至打烊，内",
+              "offset": 12,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬起颈前的听雪楼令牌",
+              "offset": 84,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型仍坐在原位，给自己续上茶",
+              "offset": 185,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型望了一眼客堂门口，放下茶杯",
+              "offset": 229,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "夏叶抬起颈前的听雪楼令牌",
+              "offset": 84,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yang-shao-default",
+              "usage": "visual",
+              "label": "杨邵",
+              "quote": "杨邵站在桌边，合起的折扇还指着方闲_白袍造型",
+              "offset": 55,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yang-companions-default",
+              "usage": "visual",
+              "label": "杨邵随从",
+              "quote": "被身后的随从扶住",
+              "offset": 154,
+              "sceneId": "11-01"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3,
+          "camera": "客堂侧中景，先见散客，再移至放杯留钱的桌边；夏叶胸前令牌与两人同框。",
+          "action": "堂内食客陆续散去，小二开始收拾空桌；方闲望向门口，放下茶杯，将钱留在桌上，钱被杯碟遮住。",
+          "dialogue": "无台词\n音效：客人离席、杯碟轻响",
+          "sceneId": "11-01",
+          "visualAssetIds": [
+            "yinyue-hall-night",
+            "yinyue-patrons-default",
+            "yinyue-waiter-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tea-cup-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "客人离席、杯碟轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "yinyue-hall-night",
+              "usage": "visual",
+              "label": "银月轩客堂",
+              "quote": "场景：渭城·银月轩客堂，同日入夜至打烊，内",
+              "offset": 12,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yinyue-patrons-default",
+              "usage": "visual",
+              "label": "食客",
+              "quote": "堂内的食客陆续散去",
+              "offset": 209,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yinyue-waiter-default",
+              "usage": "visual",
+              "label": "店小二",
+              "quote": "店小二开始收拾空桌",
+              "offset": 219,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型仍坐在原位，给自己续上茶",
+              "offset": 185,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬起颈前的听雪楼令牌",
+              "offset": 84,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "方闲_白袍造型望了一眼客堂门口，放下茶杯",
+              "offset": 229,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "听雪楼令牌",
+              "quote": "夏叶抬起颈前的听雪楼令牌",
+              "offset": 84,
+              "sceneId": "11-01"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 6.3,
+          "camera": "从两人身后拍门口中景，夏叶背对镜头起身并随方闲离开，身体遮住其胸前；两人出门后固定小二卸牌关门。",
+          "action": "夏叶起身跟随方闲走出门；两人离开后，小二卸下门边招牌、合上店门。",
+          "dialogue": "无台词\n音效：脚步、招牌及门声",
+          "sceneId": "11-01",
+          "visualAssetIds": [
+            "yinyue-hall-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "yinyue-waiter-default",
+            "yinyue-sign-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、招牌及门声"
+          ],
+          "evidence": [
+            {
+              "assetId": "yinyue-hall-night",
+              "usage": "visual",
+              "label": "银月轩客堂",
+              "quote": "场景：渭城·银月轩客堂，同日入夜至打烊，内",
+              "offset": 12,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型仍坐在原位，给自己续上茶",
+              "offset": 185,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶抬起颈前的听雪楼令牌",
+              "offset": 84,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yinyue-waiter-default",
+              "usage": "visual",
+              "label": "店小二",
+              "quote": "店小二开始收拾空桌",
+              "offset": 219,
+              "sceneId": "11-01"
+            },
+            {
+              "assetId": "yinyue-sign-default",
+              "usage": "visual",
+              "label": "招牌",
+              "quote": "身后的小二卸下门边招牌",
+              "offset": 277,
+              "sceneId": "11-01"
+            }
+          ]
+        }
+      ],
+      "duration": 16,
+      "id": "part1",
+      "assetIds": [
+        "yinyue-hall-night",
+        "yang-shao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yang-silver-fan-default",
+        "tingxuelou-token-default",
+        "yang-companions-default",
+        "tea-cup-default",
+        "yinyue-patrons-default",
+        "yinyue-waiter-default",
+        "yinyue-sign-default"
+      ],
+      "openingAssetIds": [
+        "yinyue-hall-night",
+        "yang-shao-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "yang-silver-fan-default",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "11-01"
+      ],
+      "summary": "入夜银月轩客堂，杨邵持合扇指方闲，夏叶坐在窗边。 方闲与夏叶离店，小二卸下招牌并关上店门。",
+      "combat": false,
+      "scene": "11-01 @渭城银月轩客堂-夜 夜 内",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 0
+      },
+      "prompt": "←承上：同日入夜至打烊，入夜@渭城银月轩客堂-夜，@杨邵持合扇指@方闲_白袍造型，@夏叶_扎发造型坐在窗边。\n场景：11-01 @渭城银月轩客堂-夜 夜 内\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：16秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–2.2秒）\n景别／机位／运动：桌侧三人中景，扇尖、牌面与杨邵目光同框。\n画面与动作：@杨邵持合扇指向@方闲_白袍造型，嘴唇动了动；@夏叶_扎发造型抬起颈前@听雪楼令牌，将牌面朝向@杨邵。\n对白／音效：无台词\n音效：客堂轻声\n\n镜头 02（2.2–4.7秒）\n景别／机位／运动：杨邵中景，先捕捉落目与垂扇，再跟转身被扶。\n画面与动作：@杨邵看见牌面，扇立刻垂下；他收回前倾姿势，匆匆拱手，转身脚软由身后随从扶住。\n对白／音效：无台词\n音效：扇骨及脚步\n\n镜头 03（4.7–6.7秒）\n景别／机位／运动：临窗桌侧中景，夏叶放牌与方闲续茶同时可见。\n画面与动作：@夏叶_扎发造型看@杨邵被扶着退向门口，把@听雪楼令牌放回胸前；@方闲_白袍造型坐着给自己续茶，茶壶及壶嘴在画外。\n对白／音效：无台词\n音效：茶水声、远去脚步\n\n镜头 04（6.7–9.7秒）\n景别／机位／运动：客堂侧中景，先见散客，再移至放杯留钱的桌边；夏叶胸前令牌与两人同框。\n画面与动作：堂内@银月轩食客群像陆续散去，小二开始收拾空桌；@方闲_白袍造型望向门口，放下@茶杯，将钱留在桌上，钱被杯碟遮住。\n对白／音效：无台词\n音效：客人离席、杯碟轻响\n\n镜头 05（9.7–16秒）\n景别／机位／运动：从两人身后拍门口中景，夏叶背对镜头起身并随方闲离开，身体遮住其胸前；两人出门后固定小二卸牌关门。\n画面与动作：@夏叶_扎发造型起身跟随@方闲_白袍造型走出门；两人离开后，小二卸下门边@银月轩门边招牌、合上店门。\n对白／音效：无台词\n音效：脚步、招牌及门声\n\n→衔接：@方闲_白袍造型与@夏叶_扎发造型离店，小二卸下@银月轩门边招牌并关上店门。"
+    },
+    {
+      "title": "一句好看",
+      "opening": "夜间街巷，夏叶与方闲并肩行走。",
+      "ending": "方闲握着夏叶手腕走过醉酒书生，书生抬手又无力垂下。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.3,
+          "camera": "街巷侧向双人中近景，轻跟两人步伐。 夏叶颈前令牌在画内可见。",
+          "action": "夏叶抬手拨回耳边头发，转脸把另一侧朝向方闲。",
+          "dialogue": "无台词\n音效：脚步与夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步与夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "11-1胸前令牌延续至11-2，11-3收起前，跨场制作推定",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.9,
+          "camera": "双人近中景，夏叶转脸的动作与目光清楚。 夏叶颈前令牌在画内可见。",
+          "action": "夏叶边走边看方闲发问。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜自然表演｜对白（1/1）｜四川话】：「掌柜的……你说我好看么？」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶：掌柜的……你说我好看么？",
+              "offset": 384,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "11-1胸前令牌延续至11-2，11-3收起前，跨场制作推定",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "双人近中景，方闲侧脸与夏叶脸、颈前令牌同框，方闲目光转向前路。",
+          "action": "方闲迎上目光又移开，看前路，含糊回应。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜话声含糊｜中等音量｜自然表演｜对白（1/1）｜普通话】：「还行吧。」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（话声含糊）：还行吧。",
+              "offset": 432,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "11-1胸前令牌延续至11-2，11-3收起前，跨场制作推定",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 2,
+          "camera": "侧向双人中景，跟步差与回望，再摇向画外路边。 夏叶颈前令牌在画内可见。",
+          "action": "夏叶拨发的手停住并缓缓放下，垂眼脚步慢半拍；方闲走出一步侧头看她，再收回目光望向路边醉书生。",
+          "dialogue": "无台词\n音效：脚步放缓",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步放缓"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "11-1胸前令牌延续至11-2，11-3收起前，跨场制作推定",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.3,
+          "camera": "方闲侧面中近景，夏叶在后景。 夏叶颈前令牌在画内可见。",
+          "action": "方闲望向路边后轻声补充。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「蛮好看的。」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：蛮好看的。",
+              "offset": 542,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "11-1胸前令牌延续至11-2，11-3收起前，跨场制作推定",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1,
+          "camera": "夏叶近中景，画幅下界包含胸前令牌，镜头稍推她抬起的脸。",
+          "action": "夏叶抬起脸，惊讶应声。",
+          "dialogue": "夏叶【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜抬起脸｜中等音量｜自然表演｜对白（1/1）｜四川话】：「诶？」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "xia-human-tied-hair"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "speaker",
+              "label": "夏叶",
+              "quote": "夏叶（抬起脸）：诶？",
+              "offset": 557,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "11-1胸前令牌延续至11-2，11-3收起前，跨场制作推定",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3.3,
+          "camera": "双人中近景，固定两人目光。 夏叶颈前令牌在画内可见。",
+          "action": "方闲转向夏叶继续说。",
+          "dialogue": "方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「我说你还蛮好看的，行了吧。」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型：我说你还蛮好看的，行了吧。",
+              "offset": 569,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "11-1胸前令牌延续至11-2，11-3收起前，跨场制作推定",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2.5,
+          "camera": "侧跟两人手腕与脸，再摇至路边书生。 夏叶颈前令牌在画内可见。",
+          "action": "方闲握住夏叶手腕带她前行，她眨眼、嘴角上扬，低头看被握住的手再抬脸；两人从瘫坐的陶子真面前走过。",
+          "dialogue": "无台词\n音效：脚步、衣料",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tao-zizhen-default",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "11-1胸前令牌延续至11-2，11-3收起前，跨场制作推定",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot9",
+          "duration": 1.7,
+          "camera": "路边低机位中景，陶子真前景，两人背影渐远。 两人背向镜头走远，夏叶胸前由她身体遮挡。",
+          "action": "陶子真撑地眯眼看两人背影，刚抬手胳膊又软软垂下。",
+          "dialogue": "无台词\n音效：衣料摩擦、夜风",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "fang-white",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料摩擦、夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        }
+      ],
+      "duration": 17,
+      "id": "part2",
+      "assetIds": [
+        "weicheng-alley-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "tao-zizhen-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-alley-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "summary": "夜间街巷，夏叶与方闲并肩行走。 方闲握着夏叶手腕走过醉酒书生，书生抬手又无力垂下。",
+      "combat": false,
+      "scene": "11-02 @渭城街边小巷及巷口 夜 外",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 5
+      },
+      "prompt": "←承上：夜间街巷，@夏叶_扎发造型与@方闲_白袍造型并肩行走。\n场景：11-02 @渭城街边小巷及巷口 夜 外\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：17秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–1.3秒）\n景别／机位／运动：街巷侧向双人中近景，轻跟两人步伐。 夏叶颈前令牌在画内可见。\n画面与动作：@夏叶_扎发造型抬手拨回耳边头发，转脸把另一侧朝向@方闲_白袍造型。\n对白／音效：无台词\n音效：脚步与夜声\n\n镜头 02（1.3–4.2秒）\n景别／机位／运动：双人近中景，夏叶转脸的动作与目光清楚。 夏叶颈前令牌在画内可见。\n画面与动作：@夏叶_扎发造型边走边看@方闲_白袍造型发问。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜自然｜中等音量｜自然表演｜对白（1/1）｜四川话】：「掌柜的……你说我好看么？」\n音效：街巷夜声\n\n镜头 03（4.2–5.2秒）\n景别／机位／运动：双人近中景，方闲侧脸与夏叶脸、颈前令牌同框，方闲目光转向前路。\n画面与动作：@方闲_白袍造型迎上目光又移开，看前路，含糊回应。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜话声含糊｜中等音量｜自然表演｜对白（1/1）｜普通话】：「还行吧。」\n音效：街巷夜声\n\n镜头 04（5.2–7.2秒）\n景别／机位／运动：侧向双人中景，跟步差与回望，再摇向画外路边。 夏叶颈前令牌在画内可见。\n画面与动作：@夏叶_扎发造型拨发的手停住并缓缓放下，垂眼脚步慢半拍；@方闲_白袍造型走出一步侧头看她，再收回目光望向路边醉书生。\n对白／音效：无台词\n音效：脚步放缓\n\n镜头 05（7.2–8.5秒）\n景别／机位／运动：方闲侧面中近景，夏叶在后景。 夏叶颈前令牌在画内可见。\n画面与动作：@方闲_白袍造型望向路边后轻声补充。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「蛮好看的。」\n音效：街巷夜声\n\n镜头 06（8.5–9.5秒）\n景别／机位／运动：夏叶近中景，画幅下界包含胸前令牌，镜头稍推她抬起的脸。\n画面与动作：@夏叶_扎发造型抬起脸，惊讶应声。\n对白／音效：@夏叶_扎发造型【少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。｜抬起脸｜中等音量｜自然表演｜对白（1/1）｜四川话】：「诶？」\n音效：街巷夜声\n\n镜头 07（9.5–12.8秒）\n景别／机位／运动：双人中近景，固定两人目光。 夏叶颈前令牌在画内可见。\n画面与动作：@方闲_白袍造型转向@夏叶_扎发造型继续说。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「我说你还蛮好看的，行了吧。」\n音效：街巷夜声\n\n镜头 08（12.8–15.3秒）\n景别／机位／运动：侧跟两人手腕与脸，再摇至路边书生。 夏叶颈前令牌在画内可见。\n画面与动作：@方闲_白袍造型握住@夏叶_扎发造型手腕带她前行，她眨眼、嘴角上扬，低头看被握住的手再抬脸；两人从瘫坐的@陶子真面前走过。\n对白／音效：无台词\n音效：脚步、衣料\n\n镜头 09（15.3–17秒）\n景别／机位／运动：路边低机位中景，陶子真前景，两人背影渐远。 两人背向镜头走远，夏叶胸前由她身体遮挡。\n画面与动作：@陶子真撑地眯眼看两人背影，刚抬手胳膊又软软垂下。\n对白／音效：无台词\n音效：衣料摩擦、夜风\n\n→衔接：@方闲_白袍造型握着@夏叶_扎发造型手腕走过@陶子真，书生抬手又无力垂下。"
+    },
+    {
+      "title": "巷中相遇",
+      "opening": "陶子真瘫坐路边，首镜位于画外；方闲和夏叶走向巷口，青槐从另一侧走来。",
+      "ending": "陶子真挺胸整理衣领，青槐站在他前方。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "巷口中景，从方闲转脸摇向来人的青槐。 夏叶颈前令牌在画内可见。",
+          "action": "巷子另一头先传来抽泣；青槐袖口掩眼沿街走来，方闲到巷口停步转脸望去。",
+          "dialogue": "无台词\n音效：青槐抽泣、脚步",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "青槐抽泣、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "巷子另一头传来抽泣声。青槐穿着青衣",
+              "offset": 699,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "11-1胸前令牌延续至11-2，11-3收起前，跨场制作推定",
+              "quote": "夏叶走在方闲_白袍造型身旁",
+              "offset": 342,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2.3,
+          "camera": "青槐中近景，袖与红眼可见。",
+          "action": "青槐袖口掩在眼下，哽咽出声。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜哽咽｜中等音量｜自然表演｜对白（1/1）｜普通话】：「这是什么世道啊……」\n音效：青槐轻泣",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "青槐轻泣"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐（哽咽）：这是什么世道啊……",
+              "offset": 754,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "巷侧中景，跟扶墙起身至两人相对。",
+          "action": "陶子真甩头、扶墙站起，踉跄两步挡在青槐面前。",
+          "dialogue": "无台词\n音效：脚步、衣料",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 3.8,
+          "camera": "双人中近景，正反打保留间距。",
+          "action": "陶子真站在青槐面前询问。",
+          "dialogue": "陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「这位姑娘，可是遇到什么难处了？」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "tao-zizhen-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "speaker",
+              "label": "陶子真",
+              "quote": "陶子真：这位姑娘，可是遇到什么难处了？",
+              "offset": 802,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.2,
+          "camera": "青槐视角由面部轻摇到衣襟再回她脸。",
+          "action": "青槐停下，目光从他脸移到松开的衣襟，鼻翼轻动后退半步。",
+          "dialogue": "无台词\n音效：夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4.6,
+          "camera": "双人中近景，青槐在前景。",
+          "action": "青槐退开半步，看着陶子真问。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「我和公子非亲非故，公子为什么要帮我？」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：我和公子非亲非故，公子为什么要帮我？",
+              "offset": 858,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 1,
+          "camera": "双人中近景，衣领和他脸同框。",
+          "action": "陶子真挺胸抬手整理衣领。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 8.6,
+          "camera": "陶子真中近景，青槐侧肩作前景。",
+          "action": "陶子真面向青槐答话。",
+          "dialogue": "陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「人之相识，贵在相知。我帮人不需要理由，有什么麻烦尽管说便是。」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "tao-zizhen-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "speaker",
+              "label": "陶子真",
+              "quote": "陶子真：人之相识，贵在相知。我帮人不需要理由，有什么麻烦尽管说便是。",
+              "offset": 901,
+              "sceneId": "11-02"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part3",
+      "assetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "tao-zizhen-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "summary": "陶子真瘫坐路边，首镜位于画外；方闲和夏叶走向巷口，青槐从另一侧走来。 陶子真挺胸整理衣领，青槐站在他前方。",
+      "combat": false,
+      "scene": "11-02 @渭城街边小巷及巷口 夜 外",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 9
+      },
+      "prompt": "←承上：@陶子真瘫坐路边，首镜位于画外；@方闲_白袍造型和@夏叶_扎发造型走向@渭城街边小巷及巷口，@青槐从另一侧走来。\n场景：11-02 @渭城街边小巷及巷口 夜 外\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：27秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–2秒）\n景别／机位／运动：巷口中景，从方闲转脸摇向来人的青槐。 夏叶颈前令牌在画内可见。\n画面与动作：巷子另一头先传来抽泣；@青槐袖口掩眼沿街走来，@方闲_白袍造型到@渭城街边小巷及巷口停步转脸望去。\n对白／音效：无台词\n音效：@青槐抽泣、脚步\n\n镜头 02（2–4.3秒）\n景别／机位／运动：青槐中近景，袖与红眼可见。\n画面与动作：@青槐袖口掩在眼下，哽咽出声。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜哽咽｜中等音量｜自然表演｜对白（1/1）｜普通话】：「这是什么世道啊……」\n音效：@青槐轻泣\n\n镜头 03（4.3–6.8秒）\n景别／机位／运动：巷侧中景，跟扶墙起身至两人相对。\n画面与动作：@陶子真甩头、扶墙站起，踉跄两步挡在@青槐面前。\n对白／音效：无台词\n音效：脚步、衣料\n\n镜头 04（6.8–10.6秒）\n景别／机位／运动：双人中近景，正反打保留间距。\n画面与动作：@陶子真站在@青槐面前询问。\n对白／音效：@陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「这位姑娘，可是遇到什么难处了？」\n音效：街巷夜声\n\n镜头 05（10.6–12.8秒）\n景别／机位／运动：青槐视角由面部轻摇到衣襟再回她脸。\n画面与动作：@青槐停下，目光从他脸移到松开的衣襟，鼻翼轻动后退半步。\n对白／音效：无台词\n音效：夜声\n\n镜头 06（12.8–17.4秒）\n景别／机位／运动：双人中近景，青槐在前景。\n画面与动作：@青槐退开半步，看着@陶子真问。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「我和公子非亲非故，公子为什么要帮我？」\n音效：街巷夜声\n\n镜头 07（17.4–18.4秒）\n景别／机位／运动：双人中近景，衣领和他脸同框。\n画面与动作：@陶子真挺胸抬手整理衣领。\n对白／音效：无台词\n音效：衣料\n\n镜头 08（18.4–27秒）\n景别／机位／运动：陶子真中近景，青槐侧肩作前景。\n画面与动作：@陶子真面向@青槐答话。\n对白／音效：@陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「人之相识，贵在相知。我帮人不需要理由，有什么麻烦尽管说便是。」\n音效：街巷夜声\n\n→衔接：@陶子真挺胸整理衣领，@青槐站在他前方。"
+    },
+    {
+      "title": "青槐诉说",
+      "opening": "陶子真与青槐在街巷面对面。",
+      "ending": "青槐低声擦泪，陶子真皱眉凑近听。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1,
+          "camera": "青槐中近景，衣袖放下及眼眶清楚。",
+          "action": "青槐抬眼打量陶子真，拿下掩脸的衣袖，眼眶仍红。",
+          "dialogue": "无台词\n音效：衣袖轻响",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 8.3,
+          "camera": "双人中近景，青槐正面、陶子真侧肩前景。",
+          "action": "青槐叙说被父亲卖给财主的遭遇。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「公子有所不知，是我父亲用三千贯钱将我卖给此间财主，郑大官人郑屠。」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：公子有所不知，是我父亲用三千贯钱将我卖给此间财主，郑大官人郑屠。",
+              "offset": 963,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.6,
+          "camera": "陶子真近景，青槐侧肩在前景。",
+          "action": "陶子真看她问。",
+          "dialogue": "陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「姑娘不愿意？」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "tao-zizhen-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "speaker",
+              "label": "陶子真",
+              "quote": "陶子真：姑娘不愿意？",
+              "offset": 1000,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6.3,
+          "camera": "青槐近中景，固定。",
+          "action": "青槐回答，陶子真听。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「当然不愿意，那郑大官人已有妻室，强媒硬保，逼我做妾。」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：当然不愿意，那郑大官人已有妻室，强媒硬保，逼我做妾。",
+              "offset": 1012,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1,
+          "camera": "双人中近景，擦眼及凑近先后可见。",
+          "action": "青槐声音低下，捏袖擦眼角；陶子真皱眉往前凑。",
+          "dialogue": "无台词\n音效：衣袖声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 8.8,
+          "camera": "青槐近景，袖口靠近眼角。",
+          "action": "青槐低声继续叙述。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜低声｜自然表演｜对白（1/1）｜普通话】：「我母亲染病身故，父亲懦弱，和他争执不得，他又有钱有势，实在没办法了。」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：我母亲染病身故，父亲懦弱，和他争执不得，他又有钱有势，实在没办法了。",
+              "offset": 1076,
+              "sceneId": "11-02"
+            }
+          ]
+        }
+      ],
+      "duration": 27,
+      "id": "part4",
+      "assetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "tao-zizhen-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "summary": "陶子真与青槐在街巷面对面。 青槐低声擦泪，陶子真皱眉凑近听。",
+      "combat": false,
+      "scene": "11-02 @渭城街边小巷及巷口 夜 外",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 13
+      },
+      "prompt": "←承上：@陶子真与@青槐在街巷面对面。\n场景：11-02 @渭城街边小巷及巷口 夜 外\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：27秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–1秒）\n景别／机位／运动：青槐中近景，衣袖放下及眼眶清楚。\n画面与动作：@青槐抬眼打量@陶子真，拿下掩脸的衣袖，眼眶仍红。\n对白／音效：无台词\n音效：衣袖轻响\n\n镜头 02（1–9.3秒）\n景别／机位／运动：双人中近景，青槐正面、陶子真侧肩前景。\n画面与动作：@青槐叙说被父亲卖给财主的遭遇。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「公子有所不知，是我父亲用三千贯钱将我卖给此间财主，郑大官人郑屠。」\n音效：街巷夜声\n\n镜头 03（9.3–10.9秒）\n景别／机位／运动：陶子真近景，青槐侧肩在前景。\n画面与动作：@陶子真看她问。\n对白／音效：@陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「姑娘不愿意？」\n音效：街巷夜声\n\n镜头 04（10.9–17.2秒）\n景别／机位／运动：青槐近中景，固定。\n画面与动作：@青槐回答，@陶子真听。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「当然不愿意，那郑大官人已有妻室，强媒硬保，逼我做妾。」\n音效：街巷夜声\n\n镜头 05（17.2–18.2秒）\n景别／机位／运动：双人中近景，擦眼及凑近先后可见。\n画面与动作：@青槐声音低下，捏袖擦眼角；@陶子真皱眉往前凑。\n对白／音效：无台词\n音效：衣袖声\n\n镜头 06（18.2–27秒）\n景别／机位／运动：青槐近景，袖口靠近眼角。\n画面与动作：@青槐低声继续叙述。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜低声｜自然表演｜对白（1/1）｜普通话】：「我母亲染病身故，父亲懦弱，和他争执不得，他又有钱有势，实在没办法了。」\n音效：街巷夜声\n\n→衔接：@青槐低声擦泪，@陶子真皱眉凑近听。"
+    },
+    {
+      "title": "答应相助",
+      "opening": "青槐在巷中擦泪，陶子真站近听她说。",
+      "ending": "青槐转身引路，回头前压平稍纵即逝的笑意。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "双人中景，跟屈膝、伸手与扶住接触。",
+          "action": "青槐屈膝向下一沉，陶子真赶忙伸手扶住她的胳膊。",
+          "dialogue": "无台词\n音效：脚步、衣袖",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、衣袖"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7.1,
+          "camera": "双人中近景，扶臂的手和陶子真表情同框。",
+          "action": "陶子真扶着青槐，郑重承诺。",
+          "dialogue": "陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「姑娘放心吧！世间竟有如此不平之事，我自然要为你讨个说法！」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "tao-zizhen-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "speaker",
+              "label": "陶子真",
+              "quote": "陶子真：姑娘放心吧！世间竟有如此不平之事，我自然要为你讨个说法！",
+              "offset": 1141,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 4.5,
+          "camera": "双人中景，先见视线与后挪脚，再跟脚踏回和手握紧。",
+          "action": "青槐抬脸直望他的眼睛；陶子真手松一点，望向巷口，脚尖后挪。她仍含泪看他，他转回脸、退脚重新踏回，扶她的手握紧。",
+          "dialogue": "无台词\n音效：夜风、脚步",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 7.1,
+          "camera": "双人中近景，扶臂动作维持。",
+          "action": "陶子真重新站稳扶着青槐说话。",
+          "dialogue": "陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「姑娘，你要是信得过我，就领我回去，我跟你父亲好好商量商量！」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "tao-zizhen-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "speaker",
+              "label": "陶子真",
+              "quote": "陶子真：姑娘，你要是信得过我，就领我回去，我跟你父亲好好商量商量！",
+              "offset": 1267,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.4,
+          "camera": "青槐近中景，陶子真侧肩入画。",
+          "action": "青槐看陶子真答应。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「好。那就多谢公子了。」\n音效：街巷夜声",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：好。那就多谢公子了。",
+              "offset": 1302,
+              "sceneId": "11-02"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.4,
+          "camera": "从袖后近景跟她转身，捕捉隐约笑意与回头前收敛。",
+          "action": "青槐垂眼抬袖拭泪并转身引路；放袖时嘴角轻挑，在回头看陶子真前压平。",
+          "dialogue": "无台词\n音效：衣袖、脚步",
+          "sceneId": "11-02",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "渭城小巷",
+              "quote": "场景：渭城·街边小巷，夜，外",
+              "offset": 302,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐穿着青衣，袖口掩在眼下，沿街走来",
+              "offset": 710,
+              "sceneId": "11-02"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真撑着地面，眯起眼睛看他们的背影",
+              "offset": 661,
+              "sceneId": "11-02"
+            }
+          ]
+        }
+      ],
+      "duration": 25,
+      "id": "part5",
+      "assetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "tao-zizhen-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-alley-night",
+        "qing-huai-default",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-02"
+      ],
+      "summary": "青槐在巷中擦泪，陶子真站近听她说。 青槐转身引路，回头前压平稍纵即逝的笑意。",
+      "combat": false,
+      "scene": "11-02 @渭城街边小巷及巷口 夜 外",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 16
+      },
+      "prompt": "←承上：@青槐在巷中擦泪，@陶子真站近听她说。\n场景：11-02 @渭城街边小巷及巷口 夜 外\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：25秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：双人中景，跟屈膝、伸手与扶住接触。\n画面与动作：@青槐屈膝向下一沉，@陶子真赶忙伸手扶住她的胳膊。\n对白／音效：无台词\n音效：脚步、衣袖\n\n镜头 02（1.5–8.6秒）\n景别／机位／运动：双人中近景，扶臂的手和陶子真表情同框。\n画面与动作：@陶子真扶着@青槐，郑重承诺。\n对白／音效：@陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「姑娘放心吧！世间竟有如此不平之事，我自然要为你讨个说法！」\n音效：街巷夜声\n\n镜头 03（8.6–13.1秒）\n景别／机位／运动：双人中景，先见视线与后挪脚，再跟脚踏回和手握紧。\n画面与动作：@青槐抬脸直望他的眼睛；@陶子真手松一点，望向@渭城街边小巷及巷口，脚尖后挪。她仍含泪看他，他转回脸、退脚重新踏回，扶她的手握紧。\n对白／音效：无台词\n音效：夜风、脚步\n\n镜头 04（13.1–20.2秒）\n景别／机位／运动：双人中近景，扶臂动作维持。\n画面与动作：@陶子真重新站稳扶着@青槐说话。\n对白／音效：@陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「姑娘，你要是信得过我，就领我回去，我跟你父亲好好商量商量！」\n音效：街巷夜声\n\n镜头 05（20.2–22.6秒）\n景别／机位／运动：青槐近中景，陶子真侧肩入画。\n画面与动作：@青槐看@陶子真答应。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「好。那就多谢公子了。」\n音效：街巷夜声\n\n镜头 06（22.6–25秒）\n景别／机位／运动：从袖后近景跟她转身，捕捉隐约笑意与回头前收敛。\n画面与动作：@青槐垂眼抬袖拭泪并转身引路；放袖时嘴角轻挑，在回头看@陶子真前压平。\n对白／音效：无台词\n音效：衣袖、脚步\n\n→衔接：@青槐转身引路，回头前压平稍纵即逝的笑意。"
+    },
+    {
+      "title": "假称哥哥",
+      "opening": "巷口，巷口暗处，方闲与夏叶避在一侧，青槐和陶子真在另一方向画外。",
+      "ending": "陶子真看向夏叶，神情恍惚身形将要倾斜。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "巷口暗处双人中景，先见噤声、收牌，再跟方闲转身。",
+          "action": "方闲侧身向夏叶示意噤声；她点头，把胸前令牌收进衣襟；方闲松开她的手转身走出暗处。",
+          "dialogue": "无台词\n音效：衣袖、脚步",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-female-voice",
+            "xia-human-tied-hair",
+            "tingxuelou-token-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tingxuelou-token-default",
+              "usage": "visual",
+              "label": "令牌",
+              "quote": "夏叶点头，把胸前的令牌收进衣襟",
+              "offset": 1437,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 4.4,
+          "camera": "方闲正面中景，镜头轻跟出暗处。",
+          "action": "方闲走出巷口，急切地以女子声线呼唤；仍为同一个白袍方闲。",
+          "dialogue": "方闲_白袍造型【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线，急切｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「哥哥？你怎么在这？这么晚了还不回家？」\n音效：夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-female-voice"
+          ],
+          "speakerAssetIds": [
+            "fang-female-voice"
+          ],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（女子声线，急切）：哥哥？你怎么在这？这么晚了还不回家？",
+              "offset": 1474,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 2.5,
+          "camera": "巷道三层构图，先见陶子真回头，再见两人走来。 令牌已收进衣襟，不外露。",
+          "action": "陶子真正要跟青槐，听见呼唤伸颈回望，看清白袍方闲后睁大眼站直；夏叶跟在方闲身后拢手。",
+          "dialogue": "无台词\n音效：脚步",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "qing-huai-default",
+            "fang-female-voice",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "旁边的青槐挪开半步",
+              "offset": 1963,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1,
+          "camera": "三人中近景，拂领手与陶子真的脸同框。 令牌已收进衣襟，不外露。",
+          "action": "方闲来到陶子真面前蹙眉，抬手拂他松散的衣领。",
+          "dialogue": "无台词\n音效：衣料",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-female-voice",
+            "tao-zizhen-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 9.1,
+          "camera": "方闲侧面中景，陶子真正面与夏叶在同轴后景。 令牌已收进衣襟，不外露。",
+          "action": "方闲保持女子声线向陶子真说话，夏叶站在身后拢手。",
+          "dialogue": "方闲_白袍造型【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「哥哥，你晚上说出门去集市买菜，我和三妹在家等了两个时辰也没能等你回来。」\n音效：街巷夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-female-voice",
+            "tao-zizhen-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-female-voice"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（女子声线）：哥哥，你晚上说出门去集市买菜，我和三妹在家等了两个时辰也没能等你回来。",
+              "offset": 1619,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1,
+          "camera": "双人近中景，跟凑近与偏脸。",
+          "action": "方闲凑近陶子真，鼻翼轻动，随即偏开脸。",
+          "dialogue": "无台词\n音效：夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-female-voice",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3,
+          "camera": "方闲近景，陶子真侧脸作前景。",
+          "action": "方闲带嗔怪以女子声线发问。",
+          "dialogue": "方闲_白袍造型【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线，带着嗔怪｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「你是不是又去喝花酒了？」\n音效：街巷夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-female-voice",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-female-voice"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（女子声线，带着嗔怪）：你是不是又去喝花酒了？",
+              "offset": 1695,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot8",
+          "duration": 2,
+          "camera": "三人中景，依次跟手指与视线。 令牌已收进衣襟，不外露。",
+          "action": "陶子真张嘴指自己，再看方闲身后的夏叶；方闲迎着他的视线停住。",
+          "dialogue": "无台词\n音效：夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "fang-female-voice",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            }
+          ]
+        }
+      ],
+      "duration": 25,
+      "id": "part6",
+      "assetIds": [
+        "weicheng-alley-night",
+        "fang-female-voice",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default",
+        "tao-zizhen-default",
+        "qing-huai-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-alley-night",
+        "fang-female-voice",
+        "xia-human-tied-hair",
+        "tingxuelou-token-default"
+      ],
+      "sourceSceneIds": [
+        "11-03"
+      ],
+      "summary": "巷口暗处，方闲与夏叶避在一侧，青槐和陶子真在另一方向画外。 陶子真看向夏叶，神情恍惚身形将要倾斜。",
+      "combat": false,
+      "scene": "11-03 @渭城街边小巷及巷口 夜 外",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 19
+      },
+      "prompt": "←承上：@渭城街边小巷及巷口，@渭城街边小巷及巷口暗处，@方闲_白袍女子声线与@夏叶_扎发造型避在一侧，@青槐和@陶子真在另一方向画外。\n场景：11-03 @渭城街边小巷及巷口 夜 外\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：25秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–2秒）\n景别／机位／运动：巷口暗处双人中景，先见噤声、收牌，再跟方闲转身。\n画面与动作：@方闲_白袍女子声线侧身向@夏叶_扎发造型示意噤声；她点头，把胸前@听雪楼令牌收进衣襟；@方闲_白袍女子声线松开她的手转身走出暗处。\n对白／音效：无台词\n音效：衣袖、脚步\n\n镜头 02（2–6.4秒）\n景别／机位／运动：方闲正面中景，镜头轻跟出暗处。\n画面与动作：@方闲_白袍女子声线走出@渭城街边小巷及巷口，急切地以女子声线呼唤；仍为同一个白袍@方闲_白袍女子声线。\n对白／音效：@方闲_白袍女子声线【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线，急切｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「哥哥？你怎么在这？这么晚了还不回家？」\n音效：夜声\n\n镜头 03（6.4–8.9秒）\n景别／机位／运动：巷道三层构图，先见陶子真回头，再见两人走来。 令牌已收进衣襟，不外露。\n画面与动作：@陶子真正要跟@青槐，听见呼唤伸颈回望，看清白袍@方闲_白袍女子声线后睁大眼站直；@夏叶_扎发造型跟在@方闲_白袍女子声线身后拢手。\n对白／音效：无台词\n音效：脚步\n\n镜头 04（8.9–9.9秒）\n景别／机位／运动：三人中近景，拂领手与陶子真的脸同框。 令牌已收进衣襟，不外露。\n画面与动作：@方闲_白袍女子声线来到@陶子真面前蹙眉，抬手拂他松散的衣领。\n对白／音效：无台词\n音效：衣料\n\n镜头 05（9.9–19秒）\n景别／机位／运动：方闲侧面中景，陶子真正面与夏叶在同轴后景。 令牌已收进衣襟，不外露。\n画面与动作：@方闲_白袍女子声线保持女子声线向@陶子真说话，@夏叶_扎发造型站在身后拢手。\n对白／音效：@方闲_白袍女子声线【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「哥哥，你晚上说出门去集市买菜，我和三妹在家等了两个时辰也没能等你回来。」\n音效：街巷夜声\n\n镜头 06（19–20秒）\n景别／机位／运动：双人近中景，跟凑近与偏脸。\n画面与动作：@方闲_白袍女子声线凑近@陶子真，鼻翼轻动，随即偏开脸。\n对白／音效：无台词\n音效：夜声\n\n镜头 07（20–23秒）\n景别／机位／运动：方闲近景，陶子真侧脸作前景。\n画面与动作：@方闲_白袍女子声线带嗔怪以女子声线发问。\n对白／音效：@方闲_白袍女子声线【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线，带着嗔怪｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「你是不是又去喝花酒了？」\n音效：街巷夜声\n\n镜头 08（23–25秒）\n景别／机位／运动：三人中景，依次跟手指与视线。 令牌已收进衣襟，不外露。\n画面与动作：@陶子真张嘴指自己，再看@方闲_白袍女子声线身后的@夏叶_扎发造型；@方闲_白袍女子声线迎着他的视线停住。\n对白／音效：无台词\n音效：夜声\n\n→衔接：@陶子真看向@夏叶_扎发造型，神情恍惚身形将要倾斜。"
+    },
+    {
+      "title": "松手与主观心声",
+      "opening": "巷口，陶子真看向夏叶，方闲站在他面前。",
+      "ending": "青槐望着三人，偏向巷外的脚停住。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 1.5,
+          "camera": "两人中景，先见失衡再见扶住。",
+          "action": "陶子真眼神散开、垂下手指，身体向旁一歪；方闲抬臂扶住并稳稳托住。",
+          "dialogue": "无台词\n音效：衣料轻响",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "fang-female-voice"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣料轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 7.7,
+          "camera": "双人中近景，扶人手势与两人面部同框。",
+          "action": "方闲托住陶子真，用女子声线说话。",
+          "dialogue": "方闲_白袍造型【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「你看，喝多了吧？要不是我和三妹出来寻你，今晚怕是又要露宿街头。」\n音效：街巷夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-female-voice",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [
+            "fang-female-voice"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（女子声线）：你看，喝多了吧？要不是我和三妹出来寻你，今晚怕是又要露宿街头。",
+              "offset": 1828,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "双人中近景，跟揉额与站稳。",
+          "action": "陶子真揉太阳穴，再看方闲，肩松下来并顺着搀扶站稳。",
+          "dialogue": "无台词\n音效：夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "fang-female-voice"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 8,
+          "camera": "陶子真近景，背后方闲与夏叶清楚。 令牌已收进衣襟，不外露。",
+          "action": "陶子真看方闲与夏叶，心声时不动嘴；这只是他的主观认识。",
+          "dialogue": "陶子真（OS）【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜OS｜中等音量｜自然表演｜对白（1/1）｜普通话】：「是的，我有两个妹妹。一个叫方闲，一个叫夏叶，夏叶是个哑巴，不会说话。」\n音效：街巷夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "fang-female-voice",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "tao-zizhen-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "speaker",
+              "label": "陶子真",
+              "quote": "陶子真（OS）：是的，我有两个妹妹。一个叫方闲，一个叫夏叶，夏叶是个哑巴，不会说话。",
+              "offset": 1917,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 1.5,
+          "camera": "青槐过肩中景，目光、扶人手与止步方向依次可见。 令牌已收进衣襟，不外露。",
+          "action": "青槐挪开半步朝向巷外，却盯着三人；目光扫过方闲扶人的手再看夏叶，偏向巷外的脚停住。",
+          "dialogue": "无台词\n音效：夜风",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "fang-female-voice",
+            "tao-zizhen-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "旁边的青槐挪开半步",
+              "offset": 1963,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 4.3,
+          "camera": "青槐中近景，三人在视线方向。 令牌已收进衣襟，不外露。",
+          "action": "青槐盯着三人，心声时嘴不动。",
+          "dialogue": "青槐（OS）【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜OS｜中等音量｜自然表演｜对白（1/1）｜普通话】：「可偏偏没有感知到任何灵力波动。」\n音效：街巷夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "fang-female-voice",
+            "tao-zizhen-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "旁边的青槐挪开半步",
+              "offset": 1963,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐（OS）：可偏偏没有感知到任何灵力波动。",
+              "offset": 2026,
+              "sceneId": "11-03"
+            }
+          ]
+        }
+      ],
+      "duration": 24,
+      "id": "part7",
+      "assetIds": [
+        "weicheng-alley-night",
+        "tao-zizhen-default",
+        "fang-female-voice",
+        "xia-human-tied-hair",
+        "qing-huai-default"
+      ],
+      "openingAssetIds": [
+        "weicheng-alley-night",
+        "tao-zizhen-default",
+        "fang-female-voice"
+      ],
+      "sourceSceneIds": [
+        "11-03"
+      ],
+      "summary": "陶子真看向夏叶，方闲站在他面前。 青槐望着三人，偏向巷外的脚停住。",
+      "combat": false,
+      "scene": "11-03 @渭城街边小巷及巷口 夜 外",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 22
+      },
+      "prompt": "←承上：@渭城街边小巷及巷口，@陶子真看向@夏叶_扎发造型，@方闲_白袍女子声线站在他面前。\n场景：11-03 @渭城街边小巷及巷口 夜 外\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：24秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–1.5秒）\n景别／机位／运动：两人中景，先见失衡再见扶住。\n画面与动作：@陶子真眼神散开、垂下手指，身体向旁一歪；@方闲_白袍女子声线抬臂扶住并稳稳托住。\n对白／音效：无台词\n音效：衣料轻响\n\n镜头 02（1.5–9.2秒）\n景别／机位／运动：双人中近景，扶人手势与两人面部同框。\n画面与动作：@方闲_白袍女子声线托住@陶子真，用女子声线说话。\n对白／音效：@方闲_白袍女子声线【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「你看，喝多了吧？要不是我和三妹出来寻你，今晚怕是又要露宿街头。」\n音效：街巷夜声\n\n镜头 03（9.2–10.2秒）\n景别／机位／运动：双人中近景，跟揉额与站稳。\n画面与动作：@陶子真揉太阳穴，再看@方闲_白袍女子声线，肩松下来并顺着搀扶站稳。\n对白／音效：无台词\n音效：夜声\n\n镜头 04（10.2–18.2秒）\n景别／机位／运动：陶子真近景，背后方闲与夏叶清楚。 令牌已收进衣襟，不外露。\n画面与动作：@陶子真看@方闲_白袍女子声线与@夏叶_扎发造型，心声时不动嘴；这只是他的主观认识。\n对白／音效：@陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜OS｜中等音量｜自然表演｜对白（1/1）｜普通话】(OS) ：「是的，我有两个妹妹。一个叫方闲，一个叫夏叶，夏叶是个哑巴，不会说话。」\n音效：街巷夜声\n\n镜头 05（18.2–19.7秒）\n景别／机位／运动：青槐过肩中景，目光、扶人手与止步方向依次可见。 令牌已收进衣襟，不外露。\n画面与动作：@青槐挪开半步朝向巷外，却盯着三人；目光扫过@方闲_白袍女子声线扶人的手再看@夏叶_扎发造型，偏向巷外的脚停住。\n对白／音效：无台词\n音效：夜风\n\n镜头 06（19.7–24秒）\n景别／机位／运动：青槐中近景，三人在视线方向。 令牌已收进衣襟，不外露。\n画面与动作：@青槐盯着三人，心声时嘴不动。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜OS｜中等音量｜自然表演｜对白（1/1）｜普通话】(OS) ：「可偏偏没有感知到任何灵力波动。」\n音效：街巷夜声\n\n→衔接：@青槐望着三人，偏向巷外的脚停住。"
+    },
+    {
+      "title": "再次讲述与引路",
+      "opening": "巷口，青槐停在旁边，方闲扶着陶子真；夏叶在其身后，首镜位于画外。",
+      "ending": "青槐侧身引路，方闲扶陶子真跟上，夏叶紧随。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 9.4,
+          "camera": "三人中景，陶子真正面，方闲与青槐分居两侧。",
+          "action": "陶子真对方闲解释，青槐站在一旁。",
+          "dialogue": "陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「妹妹你误会了。这位姑娘遇到些麻烦，我答应要帮她处理家事，当然不能坐视不管。」\n音效：街巷夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "fang-female-voice",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [
+            "tao-zizhen-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "旁边的青槐挪开半步",
+              "offset": 1963,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "speaker",
+              "label": "陶子真",
+              "quote": "陶子真：妹妹你误会了。这位姑娘遇到些麻烦，我答应要帮她处理家事，当然不能坐视不管。",
+              "offset": 2050,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "陶子真手势与青槐掩眼同框。",
+          "action": "陶子真抬手指向青槐，青槐重新抬袖，眼角又湿起来。",
+          "dialogue": "无台词\n音效：衣袖声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "tao-zizhen-default",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "旁边的青槐挪开半步",
+              "offset": 1963,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 8.3,
+          "camera": "青槐中近景，方闲侧肩在前景。",
+          "action": "青槐向方闲复述卖身说辞；与此前第10句相同，须再次说完整。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「公子有所不知，是我父亲用三千贯钱将我卖给此间财主，郑大官人郑屠。」\n音效：街巷夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "tao-zizhen-default",
+            "fang-female-voice"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "旁边的青槐挪开半步",
+              "offset": 1963,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：公子有所不知，是我父亲用三千贯钱将我卖给此间财主，郑大官人郑屠。",
+              "offset": 2121,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 1.5,
+          "camera": "方闲与夏叶双人近中景，保留两人反应。 令牌已收进衣襟，不外露。",
+          "action": "方闲听着眉越蹙越紧，按住鼻侧，眼泛水光；夏叶望着他侧脸嘴唇动了动又抿紧，没有发声。",
+          "dialogue": "无台词\n音效：夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-female-voice",
+            "xia-human-tied-hair",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "旁边的青槐挪开半步",
+              "offset": 1963,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 7.7,
+          "camera": "四人中景，方闲与青槐对视，陶子真被扶，夏叶在后。 令牌已收进衣襟，不外露。",
+          "action": "方闲用女子声线安慰青槐、提出同行。",
+          "dialogue": "方闲_白袍造型【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「姐妹别哭，这事我们帮你摆平。你先带我们回去，和你父亲好好谈谈。」\n音效：街巷夜声",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "fang-female-voice",
+            "qing-huai-default",
+            "tao-zizhen-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [
+            "fang-female-voice"
+          ],
+          "soundNotes": [
+            "街巷夜声"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "旁边的青槐挪开半步",
+              "offset": 1963,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（女子声线）：姐妹别哭，这事我们帮你摆平。你先带我们回去，和你父亲好好谈谈。",
+              "offset": 2213,
+              "sceneId": "11-03"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 2.1,
+          "camera": "侧向中景，跟青槐让路和三人起步。 令牌已收进衣襟，不外露。",
+          "action": "青槐从袖后看方闲，停片刻后侧身让路；方闲扶陶子真跟上，夏叶紧随。",
+          "dialogue": "无台词\n音效：脚步、衣料",
+          "sceneId": "11-03",
+          "visualAssetIds": [
+            "weicheng-alley-night",
+            "qing-huai-default",
+            "fang-female-voice",
+            "tao-zizhen-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "weicheng-alley-night",
+              "usage": "visual",
+              "label": "巷口",
+              "quote": "场景：渭城·巷口，同夜，外",
+              "offset": 1369,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "旁边的青槐挪开半步",
+              "offset": 1963,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "fang-female-voice",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型侧过身，向夏叶比了个噤声的手势",
+              "offset": 1414,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真正要跟上青槐，听见呼唤",
+              "offset": 1513,
+              "sceneId": "11-03"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶跟在方闲_白袍造型身后，双手拢在身前",
+              "offset": 1564,
+              "sceneId": "11-03"
+            }
+          ]
+        }
+      ],
+      "duration": 30,
+      "id": "part8",
+      "assetIds": [
+        "weicheng-alley-night",
+        "tao-zizhen-default",
+        "fang-female-voice",
+        "qing-huai-default",
+        "xia-human-tied-hair"
+      ],
+      "openingAssetIds": [
+        "weicheng-alley-night",
+        "tao-zizhen-default",
+        "fang-female-voice",
+        "qing-huai-default"
+      ],
+      "sourceSceneIds": [
+        "11-03"
+      ],
+      "summary": "青槐停在旁边，方闲扶着陶子真；夏叶在其身后，首镜位于画外。 青槐侧身引路，方闲扶陶子真跟上，夏叶紧随。",
+      "combat": false,
+      "scene": "11-03 @渭城街边小巷及巷口 夜 外",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 25
+      },
+      "prompt": "←承上：@渭城街边小巷及巷口，@青槐停在旁边，@方闲_白袍女子声线扶着@陶子真；@夏叶_扎发造型在其身后，首镜位于画外。\n场景：11-03 @渭城街边小巷及巷口 夜 外\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：30秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–9.4秒）\n景别／机位／运动：三人中景，陶子真正面，方闲与青槐分居两侧。\n画面与动作：@陶子真对@方闲_白袍女子声线解释，@青槐站在一旁。\n对白／音效：@陶子真【青年成年男声，中音温和，斯文清楚，语句自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「妹妹你误会了。这位姑娘遇到些麻烦，我答应要帮她处理家事，当然不能坐视不管。」\n音效：街巷夜声\n\n镜头 02（9.4–10.4秒）\n景别／机位／运动：陶子真手势与青槐掩眼同框。\n画面与动作：@陶子真抬手指向@青槐，@青槐重新抬袖，眼角又湿起来。\n对白／音效：无台词\n音效：衣袖声\n\n镜头 03（10.4–18.7秒）\n景别／机位／运动：青槐中近景，方闲侧肩在前景。\n画面与动作：@青槐向@方闲_白袍女子声线复述卖身说辞；与此前第10句相同，须再次说完整。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「公子有所不知，是我父亲用三千贯钱将我卖给此间财主，郑大官人郑屠。」\n音效：街巷夜声\n\n镜头 04（18.7–20.2秒）\n景别／机位／运动：方闲与夏叶双人近中景，保留两人反应。 令牌已收进衣襟，不外露。\n画面与动作：@方闲_白袍女子声线听着眉越蹙越紧，按住鼻侧，眼泛水光；@夏叶_扎发造型望着他侧脸嘴唇动了动又抿紧，没有发声。\n对白／音效：无台词\n音效：夜声\n\n镜头 05（20.2–27.9秒）\n景别／机位／运动：四人中景，方闲与青槐对视，陶子真被扶，夏叶在后。 令牌已收进衣襟，不外露。\n画面与动作：@方闲_白袍女子声线用女子声线安慰@青槐、提出同行。\n对白／音效：@方闲_白袍女子声线【青年女性感声音，中高音清晰柔和，语句亲昵流畅，中等音量，中速，中文普通话；同一方闲主体的当场变声，保持白袍外形。｜女子声线｜中等音量｜本人有意变为女子声线，维持白袍外形｜对白（1/1）｜普通话】：「姐妹别哭，这事我们帮你摆平。你先带我们回去，和你父亲好好谈谈。」\n音效：街巷夜声\n\n镜头 06（27.9–30秒）\n景别／机位／运动：侧向中景，跟青槐让路和三人起步。 令牌已收进衣襟，不外露。\n画面与动作：@青槐从袖后看@方闲_白袍女子声线，停片刻后侧身让路；@方闲_白袍女子声线扶@陶子真跟上，@夏叶_扎发造型紧随。\n对白／音效：无台词\n音效：脚步、衣料\n\n→衔接：@青槐侧身引路，@方闲_白袍女子声线扶@陶子真跟上，@夏叶_扎发造型紧随。"
+    },
+    {
+      "title": "农家院与厢房",
+      "opening": "同夜农家院门外，青槐带三人来到门前。",
+      "ending": "青槐离开厢房门口；方闲饮茶嗅香后看向香炉。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 4.5,
+          "camera": "院门外至院内中景，跟青槐开门，再捕捉陶子真回望与跨门。 令牌已收进衣襟，不外露。",
+          "action": "青槐推开院门侧身引人进去；陶子真看院角杂草、慢步回望身后小路，方闲扶他前行，夏叶从另一边跟上青槐，陶子真收回目光迈进院。",
+          "dialogue": "无台词\n音效：院门、脚步",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-courtyard-night",
+            "qing-huai-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "院门、脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-courtyard-night",
+              "usage": "visual",
+              "label": "农家大院",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从他另一边经过，跟上青槐",
+              "offset": 2424,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1,
+          "camera": "院内中景，四人位置与院门可辨。 令牌已收进衣襟，不外露。",
+          "action": "青槐转向三人说到了。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「到了。」\n音效：夜风",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-courtyard-night",
+            "qing-huai-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-courtyard-night",
+              "usage": "visual",
+              "label": "农家大院",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从他另一边经过，跟上青槐",
+              "offset": 2424,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：到了。",
+              "offset": 2459,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 7.5,
+          "camera": "先近拍钥匙开门，再切厢房桌边中景，角落香炉入画。 令牌已收进衣襟，不外露。",
+          "action": "青槐取钥匙打开厢房门，请三人到桌边坐下；热茶与茶点摆上桌，角落香炉细烟飘起。",
+          "dialogue": "无台词\n音效：钥匙、椅脚和杯碟声",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "qing-huai-default",
+            "qing-huai-room-key-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tao-zizhen-default",
+            "tea-cup-default",
+            "farm-incense-burner-default",
+            "farm-incense-stick-011-default",
+            "farm-tea-pastry-default",
+            "farm-pastry-dish-011-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "钥匙、椅脚和杯碟声"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-room-key-default",
+              "usage": "visual",
+              "label": "钥匙",
+              "quote": "她取出钥匙，打开厢房门",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从他另一边经过，跟上青槐",
+              "offset": 2424,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-burner-default",
+              "usage": "visual",
+              "label": "香炉",
+              "quote": "角落香炉飘出细细的烟",
+              "offset": 2499,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-stick-011-default",
+              "usage": "visual",
+              "label": "农家厢房细香",
+              "quote": "炉中的细香烧短了一截",
+              "offset": 2909,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-tea-pastry-default",
+              "usage": "visual",
+              "label": "茶点",
+              "quote": "夏叶夹起一块茶点，咬了一口",
+              "offset": 2741,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-pastry-dish-011-default",
+              "usage": "visual",
+              "label": "农家厢房点心碟",
+              "quote": "夏叶将空了一半的点心碟拉到面前",
+              "offset": 2938,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.5,
+          "camera": "桌侧中景，四人及茶点、香炉的空间关系清楚。 令牌已收进衣襟，不外露。",
+          "action": "青槐站在桌边请三人饮茶，表示要叫父亲。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「几位先喝点茶吧？父亲还在休息，我去叫他起来。」\n音效：室内静声",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "qing-huai-default",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tao-zizhen-default",
+            "tea-cup-default",
+            "farm-tea-pastry-default",
+            "farm-pastry-dish-011-default",
+            "farm-incense-burner-default",
+            "farm-incense-stick-011-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从他另一边经过，跟上青槐",
+              "offset": 2424,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-tea-pastry-default",
+              "usage": "visual",
+              "label": "茶点",
+              "quote": "夏叶夹起一块茶点，咬了一口",
+              "offset": 2741,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-pastry-dish-011-default",
+              "usage": "visual",
+              "label": "农家厢房点心碟",
+              "quote": "夏叶将空了一半的点心碟拉到面前",
+              "offset": 2938,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-burner-default",
+              "usage": "visual",
+              "label": "香炉",
+              "quote": "角落香炉飘出细细的烟",
+              "offset": 2499,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-stick-011-default",
+              "usage": "visual",
+              "label": "农家厢房细香",
+              "quote": "炉中的细香烧短了一截",
+              "offset": 2909,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐：几位先喝点茶吧？父亲还在休息，我去叫他起来。",
+              "offset": 2512,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2,
+          "camera": "桌边向门口中景，先见颔首再跟青槐回瞥离开。 令牌已收进衣襟，不外露。",
+          "action": "方闲颔首，青槐走出房门，转身时回瞥桌边，放轻脚步离开门口。",
+          "dialogue": "无台词\n音效：轻脚步",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "qing-huai-default",
+            "fang-white",
+            "tao-zizhen-default",
+            "xia-human-tied-hair"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "轻脚步"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从他另一边经过，跟上青槐",
+              "offset": 2424,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 1.5,
+          "camera": "方闲侧面中近景，轻摇到香炉细烟。",
+          "action": "方闲举杯抿茶，鼻翼微动，目光移向角落香炉。",
+          "dialogue": "无台词\n音效：茶杯轻响",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "fang-white",
+            "tea-cup-default",
+            "farm-incense-burner-default",
+            "farm-incense-stick-011-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "茶杯轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-burner-default",
+              "usage": "visual",
+              "label": "香炉",
+              "quote": "角落香炉飘出细细的烟",
+              "offset": 2499,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-stick-011-default",
+              "usage": "visual",
+              "label": "农家厢房细香",
+              "quote": "炉中的细香烧短了一截",
+              "offset": 2909,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3,
+          "camera": "方闲与远处香炉同框的中近景。",
+          "action": "方闲看香炉，心声时不动嘴。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜自然表演｜对白（1/1）｜普通话】：「茶是普通茶水。香是迷香。」\n音效：室内静声",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "fang-white",
+            "tea-cup-default",
+            "farm-incense-burner-default",
+            "farm-incense-stick-011-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-burner-default",
+              "usage": "visual",
+              "label": "香炉",
+              "quote": "角落香炉飘出细细的烟",
+              "offset": 2499,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-stick-011-default",
+              "usage": "visual",
+              "label": "农家厢房细香",
+              "quote": "炉中的细香烧短了一截",
+              "offset": 2909,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：茶是普通茶水。香是迷香。",
+              "offset": 2619,
+              "sceneId": "11-04"
+            }
+          ]
+        }
+      ],
+      "duration": 25,
+      "id": "part9",
+      "assetIds": [
+        "farm-courtyard-night",
+        "qing-huai-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tao-zizhen-default",
+        "farm-side-room-night",
+        "qing-huai-room-key-default",
+        "tea-cup-default",
+        "farm-incense-burner-default",
+        "farm-incense-stick-011-default",
+        "farm-tea-pastry-default",
+        "farm-pastry-dish-011-default"
+      ],
+      "openingAssetIds": [
+        "farm-courtyard-night",
+        "qing-huai-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "tao-zizhen-default"
+      ],
+      "sourceSceneIds": [
+        "11-04"
+      ],
+      "summary": "同夜农家院门外，青槐带三人来到门前。 青槐离开厢房门口；方闲饮茶嗅香后看向香炉。",
+      "combat": false,
+      "scene": "场景：11-04 @渭城郊外农家大院 夜 外 | 镜头1-2\n场景：11-04 @农家大院厢房 夜 内 | 镜头3-7",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 28
+      },
+      "prompt": "←承上：同夜农家院门外，@青槐带三人来到门前。\n场景：场景：11-04 @渭城郊外农家大院 夜 外 | 镜头1-2\n场景：11-04 @农家大院厢房 夜 内 | 镜头3-7\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：25秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–4.5秒）\n景别／机位／运动：院门外至院内中景，跟青槐开门，再捕捉陶子真回望与跨门。 令牌已收进衣襟，不外露。\n画面与动作：@青槐推开院门侧身引人进去；@陶子真看院角杂草、慢步回望身后小路，@方闲_白袍造型扶他前行，@夏叶_扎发造型从另一边跟上@青槐，@陶子真收回目光迈进院。\n对白／音效：无台词\n音效：院门、脚步\n\n镜头 02（4.5–5.5秒）\n景别／机位／运动：院内中景，四人位置与院门可辨。 令牌已收进衣襟，不外露。\n画面与动作：@青槐转向三人说到了。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「到了。」\n音效：夜风\n\n镜头 03（5.5–13秒）\n景别／机位／运动：先近拍钥匙开门，再切厢房桌边中景，角落香炉入画。 令牌已收进衣襟，不外露。\n画面与动作：@青槐取@青槐厢房钥匙打开@农家大院厢房门，请三人到桌边坐下；热茶与@农家厢房茶点摆上桌，角落@农家厢房香炉细烟飘起。\n对白／音效：无台词\n音效：钥匙、椅脚和杯碟声\n\n镜头 04（13–18.5秒）\n景别／机位／运动：桌侧中景，四人及茶点、香炉的空间关系清楚。 令牌已收进衣襟，不外露。\n画面与动作：@青槐站在桌边请三人饮茶，表示要叫父亲。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「几位先喝点茶吧？父亲还在休息，我去叫他起来。」\n音效：室内静声\n\n镜头 05（18.5–20.5秒）\n景别／机位／运动：桌边向门口中景，先见颔首再跟青槐回瞥离开。 令牌已收进衣襟，不外露。\n画面与动作：@方闲_白袍造型颔首，@青槐走出房门，转身时回瞥桌边，放轻脚步离开门口。\n对白／音效：无台词\n音效：轻脚步\n\n镜头 06（20.5–22秒）\n景别／机位／运动：方闲侧面中近景，轻摇到香炉细烟。\n画面与动作：@方闲_白袍造型举杯抿茶，鼻翼微动，目光移向角落@农家厢房香炉。\n对白／音效：无台词\n音效：茶杯轻响\n\n镜头 07（22–25秒）\n景别／机位／运动：方闲与远处香炉同框的中近景。\n画面与动作：@方闲_白袍造型看@农家厢房香炉，心声时不动嘴。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜自然表演｜对白（1/1）｜普通话】(OS) ：「茶是普通茶水。香是迷香。」\n音效：室内静声\n\n→衔接：@青槐离开@农家大院厢房门口；@方闲_白袍造型饮茶嗅香后看向@农家厢房香炉。"
+    },
+    {
+      "title": "迷香与观察",
+      "opening": "厢房内方闲与陶子真在桌边，夏叶也在桌边但首镜位于画外，青槐在屋外。",
+      "ending": "青槐沿檐柱退开，快步去正堂；三人仍坐在桌边。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 2,
+          "camera": "桌侧中景，先跟杯落桌，再捕捉伏倒。",
+          "action": "陶子真端茶眼皮渐合，手松杯子落回桌面，身体随即伏下。",
+          "dialogue": "无台词\n音效：杯碰桌、衣料",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "tao-zizhen-default",
+            "tea-cup-default",
+            "fang-white"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "杯碰桌、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 2,
+          "camera": "桌侧中景，宽袖下指尖与陶子真坐正全过程同框。",
+          "action": "方闲宽袖垂桌边，指尖轻抬；陶子真上身缓缓坐正，手掌托脸，低头闭眼。",
+          "dialogue": "无台词\n音效：衣袖、椅脚轻响",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "fang-white",
+            "tao-zizhen-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "衣袖、椅脚轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1.5,
+          "camera": "桌侧双人中近景，点心入口、放杯和视线转移清楚；夹取工具画外。 令牌已收进衣襟，不外露。",
+          "action": "夏叶夹起一块茶点咬下抬眼看方闲；方闲放茶杯，目光由门移向院外，神情平稳。",
+          "dialogue": "无台词\n音效：杯碟轻响",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "xia-human-tied-hair",
+            "fang-white",
+            "farm-tea-pastry-default",
+            "farm-pastry-dish-011-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "杯碟轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从他另一边经过，跟上青槐",
+              "offset": 2424,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-tea-pastry-default",
+              "usage": "visual",
+              "label": "茶点",
+              "quote": "夏叶夹起一块茶点，咬了一口",
+              "offset": 2741,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-pastry-dish-011-default",
+              "usage": "visual",
+              "label": "农家厢房点心碟",
+              "quote": "夏叶将空了一半的点心碟拉到面前",
+              "offset": 2938,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 6.6,
+          "camera": "方闲中近景，另两人同桌，视线指向画外院落。 令牌已收进衣襟，不外露。",
+          "action": "方闲坐在桌边心声判断大院中魔修数量，嘴不动；不将未现身者生成为画面。",
+          "dialogue": "方闲_白袍造型（OS）【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜自然表演｜对白（1/1）｜普通话】：「正堂，东西厢房，大院角落，加起来大概有八位神窍境魔修。」\n音效：夜间室内静声",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tao-zizhen-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [
+            "fang-white"
+          ],
+          "soundNotes": [
+            "夜间室内静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从他另一边经过，跟上青槐",
+              "offset": 2424,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "speaker",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型（OS）：正堂，东西厢房，大院角落，加起来大概有八位神窍境魔修。",
+              "offset": 2796,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.5,
+          "camera": "院外中景，檐柱遮住青槐一部分，窗户处留出望向屋内的视线。",
+          "action": "窗外远处，青槐藏在檐柱旁盯窗内。",
+          "dialogue": "无台词\n音效：夜风",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-courtyard-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-courtyard-night",
+              "usage": "visual",
+              "label": "农家大院",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot6",
+          "duration": 3,
+          "camera": "先桌侧中景，用时间跳切转至烛泪与烧短细香的细节，返回半空碟。 令牌已收进衣襟，不外露。",
+          "action": "桌内方闲端杯，夏叶又夹一点心；陶子真闭眼托脸不动。时间过去，烛泪积下，细香烧短一截，夏叶将半空点心碟拉近，方闲低头饮茶。",
+          "dialogue": "无台词\n音效：杯碟轻响，夜风",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-side-room-night",
+            "fang-white",
+            "xia-human-tied-hair",
+            "tao-zizhen-default",
+            "tea-cup-default",
+            "farm-tea-pastry-default",
+            "farm-pastry-dish-011-default",
+            "farm-incense-burner-default",
+            "farm-incense-stick-011-default",
+            "farm-candle-011-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "杯碟轻响，夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-side-room-night",
+              "usage": "visual",
+              "label": "厢房",
+              "quote": "她取出钥匙，打开厢房门，请三人在桌边坐下",
+              "offset": 2469,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "fang-white",
+              "usage": "visual",
+              "label": "方闲_白袍造型",
+              "quote": "方闲_白袍造型扶着他继续往前",
+              "offset": 2409,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "xia-human-tied-hair",
+              "usage": "visual",
+              "label": "夏叶",
+              "quote": "夏叶从他另一边经过，跟上青槐",
+              "offset": 2424,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tao-zizhen-default",
+              "usage": "visual",
+              "label": "陶子真",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "陶子真端着茶杯，眼皮渐渐合拢",
+              "offset": 2647,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-tea-pastry-default",
+              "usage": "visual",
+              "label": "茶点",
+              "quote": "夏叶夹起一块茶点，咬了一口",
+              "offset": 2741,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-pastry-dish-011-default",
+              "usage": "visual",
+              "label": "农家厢房点心碟",
+              "quote": "夏叶将空了一半的点心碟拉到面前",
+              "offset": 2938,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-burner-default",
+              "usage": "visual",
+              "label": "香炉",
+              "quote": "角落香炉飘出细细的烟",
+              "offset": 2499,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-incense-stick-011-default",
+              "usage": "visual",
+              "label": "农家厢房细香",
+              "quote": "炉中的细香烧短了一截",
+              "offset": 2909,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "farm-candle-011-default",
+              "usage": "visual",
+              "label": "农家厢房蜡烛",
+              "quote": "烛泪沿烛身积下",
+              "offset": 2901,
+              "sceneId": "11-04"
+            }
+          ]
+        },
+        {
+          "id": "shot7",
+          "duration": 3.4,
+          "camera": "窗外青槐中近景，顺目光方向轻摇，再跟她退开转身。",
+          "action": "青槐探身继续盯桌边，嘴角绷紧，视线先落在画外室内桌面，再移向室内人脸；她沿檐柱退开，转身快步走远。",
+          "dialogue": "无台词\n音效：夜风、快步",
+          "sceneId": "11-04",
+          "visualAssetIds": [
+            "farm-courtyard-night",
+            "qing-huai-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风、快步"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-courtyard-night",
+              "usage": "visual",
+              "label": "农家大院",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐推开农家院门，侧身引三人进去",
+              "offset": 2359,
+              "sceneId": "11-04"
+            }
+          ]
+        }
+      ],
+      "duration": 21,
+      "id": "part10",
+      "assetIds": [
+        "farm-side-room-night",
+        "tao-zizhen-default",
+        "tea-cup-default",
+        "fang-white",
+        "xia-human-tied-hair",
+        "farm-tea-pastry-default",
+        "farm-pastry-dish-011-default",
+        "farm-courtyard-night",
+        "qing-huai-default",
+        "farm-incense-burner-default",
+        "farm-incense-stick-011-default",
+        "farm-candle-011-default"
+      ],
+      "openingAssetIds": [
+        "farm-side-room-night",
+        "tao-zizhen-default",
+        "tea-cup-default",
+        "fang-white"
+      ],
+      "sourceSceneIds": [
+        "11-04"
+      ],
+      "summary": "厢房内方闲与陶子真在桌边，夏叶也在桌边但首镜位于画外，青槐在屋外。 青槐沿檐柱退开，快步去正堂；三人仍坐在桌边。",
+      "combat": false,
+      "scene": "场景：11-04 @农家大院厢房 夜 内 | 镜头1-4\n场景：11-04 @渭城郊外农家大院 夜 外 | 镜头5\n场景：11-04 @农家大院厢房 夜 内 | 镜头6\n场景：11-04 @渭城郊外农家大院 夜 外 | 镜头7",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 29
+      },
+      "prompt": "←承上：@农家大院厢房内@方闲_白袍造型与@陶子真在桌边，@夏叶_扎发造型也在桌边但首镜位于画外，@青槐在屋外。\n场景：场景：11-04 @农家大院厢房 夜 内 | 镜头1-4\n场景：11-04 @渭城郊外农家大院 夜 外 | 镜头5\n场景：11-04 @农家大院厢房 夜 内 | 镜头6\n场景：11-04 @渭城郊外农家大院 夜 外 | 镜头7\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：21秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–2秒）\n景别／机位／运动：桌侧中景，先跟杯落桌，再捕捉伏倒。\n画面与动作：@陶子真端茶眼皮渐合，手松杯子落回桌面，身体随即伏下。\n对白／音效：无台词\n音效：杯碰桌、衣料\n\n镜头 02（2–4秒）\n景别／机位／运动：桌侧中景，宽袖下指尖与陶子真坐正全过程同框。\n画面与动作：@方闲_白袍造型宽袖垂桌边，指尖轻抬；@陶子真上身缓缓坐正，手掌托脸，低头闭眼。\n对白／音效：无台词\n音效：衣袖、椅脚轻响\n\n镜头 03（4–5.5秒）\n景别／机位／运动：桌侧双人中近景，点心入口、放杯和视线转移清楚；夹取工具画外。 令牌已收进衣襟，不外露。\n画面与动作：@夏叶_扎发造型夹起一块@农家厢房茶点咬下抬眼看@方闲_白袍造型；@方闲_白袍造型放@茶杯，目光由门移向院外，神情平稳。\n对白／音效：无台词\n音效：杯碟轻响\n\n镜头 04（5.5–12.1秒）\n景别／机位／运动：方闲中近景，另两人同桌，视线指向画外院落。 令牌已收进衣襟，不外露。\n画面与动作：@方闲_白袍造型坐在桌边心声判断大院中魔修数量，嘴不动；不将未现身者生成为画面。\n对白／音效：@方闲_白袍造型【青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。｜OS｜中等音量｜自然表演｜对白（1/1）｜普通话】(OS) ：「正堂，东西厢房，大院角落，加起来大概有八位神窍境魔修。」\n音效：夜间室内静声\n\n镜头 05（12.1–14.6秒）\n景别／机位／运动：院外中景，檐柱遮住青槐一部分，窗户处留出望向屋内的视线。\n画面与动作：窗外远处，@青槐藏在檐柱旁盯窗内。\n对白／音效：无台词\n音效：夜风\n\n镜头 06（14.6–17.6秒）\n景别／机位／运动：先桌侧中景，用时间跳切转至烛泪与烧短细香的细节，返回半空碟。 令牌已收进衣襟，不外露。\n画面与动作：桌内@方闲_白袍造型端杯，@夏叶_扎发造型又夹一@农家厢房茶点；@陶子真闭眼托脸不动。时间过去，烛泪积下，细香烧短一截，@夏叶_扎发造型将半空@农家厢房茶点碟拉近，@方闲_白袍造型低头饮茶。\n对白／音效：无台词\n音效：杯碟轻响，夜风\n\n镜头 07（17.6–21秒）\n景别／机位／运动：窗外青槐中近景，顺目光方向轻摇，再跟她退开转身。\n画面与动作：@青槐探身继续盯桌边，嘴角绷紧，视线先落在画外室内桌面，再移向室内人脸；她沿檐柱退开，转身快步走远。\n对白／音效：无台词\n音效：夜风、快步\n\n→衔接：@青槐沿檐柱退开，快步去正堂；三人仍坐在桌边。"
+    },
+    {
+      "title": "不对劲",
+      "opening": "正堂内高大男子坐在桌边端茶，青槐刚到门槛，随后快步走入。",
+      "ending": "青槐收回手望向亮着灯的厢房窗，高大男子仍坐桌边。",
+      "shots": [
+        {
+          "id": "shot1",
+          "duration": 3.5,
+          "camera": "正堂中景，先见端杯，再跟青槐进入及拍肩。",
+          "action": "高大男子坐在桌旁端茶；青槐从门槛快步进入，走到他身侧拍了拍他的肩。",
+          "dialogue": "无台词\n音效：脚步、衣料",
+          "sceneId": "11-05",
+          "visualAssetIds": [
+            "farm-main-hall-night",
+            "farm-tall-man-011-default",
+            "qing-huai-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "脚步、衣料"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-main-hall-night",
+              "usage": "visual",
+              "label": "农家大院正堂",
+              "quote": "场景：渭城郊外·农家大院正堂，同夜，内",
+              "offset": 3027,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "farm-tall-man-011-default",
+              "usage": "visual",
+              "label": "高大男子",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐快步进门，走到他身侧",
+              "offset": 3078,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            }
+          ]
+        },
+        {
+          "id": "shot2",
+          "duration": 1.3,
+          "camera": "双人中近景，青槐侧脸和拍肩手入画。",
+          "action": "青槐压低声音提醒，手仍放在他肩上。",
+          "dialogue": "青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜压低声音｜低声｜自然表演｜对白（1/1）｜普通话】：「好像不对。」\n音效：正堂静声",
+          "sceneId": "11-05",
+          "visualAssetIds": [
+            "farm-main-hall-night",
+            "qing-huai-default",
+            "farm-tall-man-011-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [
+            "qing-huai-default"
+          ],
+          "soundNotes": [
+            "正堂静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-main-hall-night",
+              "usage": "visual",
+              "label": "农家大院正堂",
+              "quote": "场景：渭城郊外·农家大院正堂，同夜，内",
+              "offset": 3027,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐快步进门，走到他身侧",
+              "offset": 3078,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "farm-tall-man-011-default",
+              "usage": "visual",
+              "label": "高大男子",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "speaker",
+              "label": "青槐",
+              "quote": "青槐（压低声音）：好像不对。",
+              "offset": 3103,
+              "sceneId": "11-05"
+            }
+          ]
+        },
+        {
+          "id": "shot3",
+          "duration": 1,
+          "camera": "男子近中景，视线由青槐摇向画外窗。",
+          "action": "男子停止喝茶抬眼看青槐，再顺她目光望向画外窗。",
+          "dialogue": "无台词\n音效：茶杯轻响",
+          "sceneId": "11-05",
+          "visualAssetIds": [
+            "farm-main-hall-night",
+            "farm-tall-man-011-default",
+            "qing-huai-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "茶杯轻响"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-main-hall-night",
+              "usage": "visual",
+              "label": "农家大院正堂",
+              "quote": "场景：渭城郊外·农家大院正堂，同夜，内",
+              "offset": 3027,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "farm-tall-man-011-default",
+              "usage": "visual",
+              "label": "高大男子",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐快步进门，走到他身侧",
+              "offset": 3078,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            }
+          ]
+        },
+        {
+          "id": "shot4",
+          "duration": 5.1,
+          "camera": "正堂双人中景，男子持杯、青槐站在侧旁。",
+          "action": "高大男子看向画外窗方向，指出不对。",
+          "dialogue": "高大男子【成年男声，中低音，干脆清楚，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「这三兄妹，好像不是普通人……青槐，你大意了。」\n音效：正堂静声",
+          "sceneId": "11-05",
+          "visualAssetIds": [
+            "farm-main-hall-night",
+            "farm-tall-man-011-default",
+            "qing-huai-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [
+            "farm-tall-man-011-default"
+          ],
+          "soundNotes": [
+            "正堂静声"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-main-hall-night",
+              "usage": "visual",
+              "label": "农家大院正堂",
+              "quote": "场景：渭城郊外·农家大院正堂，同夜，内",
+              "offset": 3027,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "farm-tall-man-011-default",
+              "usage": "visual",
+              "label": "高大男子",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐快步进门，走到他身侧",
+              "offset": 3078,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "farm-tall-man-011-default",
+              "usage": "speaker",
+              "label": "高大男子",
+              "quote": "高大男子：这三兄妹，好像不是普通人……青槐，你大意了。",
+              "offset": 3154,
+              "sceneId": "11-05"
+            }
+          ]
+        },
+        {
+          "id": "shot5",
+          "duration": 2.1,
+          "camera": "青槐中近景，跟手落下与目光转向。",
+          "action": "青槐的手从男子肩上落下，抿唇转脸望向画外亮着灯的窗。",
+          "dialogue": "无台词\n音效：夜风",
+          "sceneId": "11-05",
+          "visualAssetIds": [
+            "farm-main-hall-night",
+            "qing-huai-default",
+            "farm-tall-man-011-default",
+            "tea-cup-default"
+          ],
+          "speakerAssetIds": [],
+          "soundNotes": [
+            "夜风"
+          ],
+          "evidence": [
+            {
+              "assetId": "farm-main-hall-night",
+              "usage": "visual",
+              "label": "农家大院正堂",
+              "quote": "场景：渭城郊外·农家大院正堂，同夜，内",
+              "offset": 3027,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "qing-huai-default",
+              "usage": "visual",
+              "label": "青槐",
+              "quote": "青槐快步进门，走到他身侧",
+              "offset": 3078,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "farm-tall-man-011-default",
+              "usage": "visual",
+              "label": "高大男子",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            },
+            {
+              "assetId": "tea-cup-default",
+              "usage": "visual",
+              "label": "茶杯",
+              "quote": "高大男子坐在桌旁，手里端着茶杯",
+              "offset": 3062,
+              "sceneId": "11-05"
+            }
+          ]
+        }
+      ],
+      "duration": 13,
+      "id": "part11",
+      "assetIds": [
+        "farm-main-hall-night",
+        "farm-tall-man-011-default",
+        "qing-huai-default",
+        "tea-cup-default"
+      ],
+      "openingAssetIds": [
+        "farm-main-hall-night",
+        "farm-tall-man-011-default",
+        "qing-huai-default",
+        "tea-cup-default"
+      ],
+      "sourceSceneIds": [
+        "11-05"
+      ],
+      "summary": "正堂内高大男子坐在桌边端茶，青槐刚到门槛，随后快步走入。 青槐收回手望向亮着灯的厢房窗，高大男子仍坐桌边。",
+      "combat": false,
+      "scene": "11-05 @农家大院正堂 夜 内",
+      "characters": "仅逐镜所列人物入画；角色及声线详见各镜头。",
+      "independentGeneration": "先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。",
+      "dialogueThrough": {
+        "line": 31
+      },
+      "prompt": "←承上：@农家大院正堂内@农家大院高大男子坐在桌边端茶，@青槐刚到门槛，随后快步走入。\n场景：11-05 @农家大院正堂 夜 内\n人物：仅逐镜所列人物入画；角色及声线详见各镜头。\n总时长：13秒\n独立生成：先按开场站位和逐镜动作发生顺序拍摄，屋内外、目光及手部接触要连续。\n\n镜头 01（0–3.5秒）\n景别／机位／运动：正堂中景，先见端杯，再跟青槐进入及拍肩。\n画面与动作：@农家大院高大男子坐在桌旁端茶；@青槐从门槛快步进入，走到他身侧拍了拍他的肩。\n对白／音效：无台词\n音效：脚步、衣料\n\n镜头 02（3.5–4.8秒）\n景别／机位／运动：双人中近景，青槐侧脸和拍肩手入画。\n画面与动作：@青槐压低声音提醒，手仍放在他肩上。\n对白／音效：@青槐【青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。｜压低声音｜低声｜自然表演｜对白（1/1）｜普通话】：「好像不对。」\n音效：正堂静声\n\n镜头 03（4.8–5.8秒）\n景别／机位／运动：男子近中景，视线由青槐摇向画外窗。\n画面与动作：男子停止喝茶抬眼看@青槐，再顺她目光望向画外窗。\n对白／音效：无台词\n音效：茶杯轻响\n\n镜头 04（5.8–10.9秒）\n景别／机位／运动：正堂双人中景，男子持杯、青槐站在侧旁。\n画面与动作：@农家大院高大男子看向画外窗方向，指出不对。\n对白／音效：@农家大院高大男子【成年男声，中低音，干脆清楚，中等音量，中速，中文普通话；口音可编辑。｜自然｜中等音量｜自然表演｜对白（1/1）｜普通话】：「这三兄妹，好像不是普通人……青槐，你大意了。」\n音效：正堂静声\n\n镜头 05（10.9–13秒）\n景别／机位／运动：青槐中近景，跟手落下与目光转向。\n画面与动作：@青槐的手从男子肩上落下，抿唇转脸望向画外亮着灯的窗。\n对白／音效：无台词\n音效：夜风\n\n→衔接：@青槐收回手望向亮着灯的厢房窗，@农家大院高大男子仍坐桌边。"
+    }
+  ]
+}

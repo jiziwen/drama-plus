@@ -1,0 +1,945 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "zhong-bushen",
+      "name": "钟不慎",
+      "kind": "character"
+    },
+    {
+      "id": "tingxuelou-token",
+      "name": "听雪楼令牌",
+      "kind": "prop"
+    },
+    {
+      "id": "silver-payment",
+      "name": "银子",
+      "kind": "prop"
+    },
+    {
+      "id": "cao-jing",
+      "name": "曹敬",
+      "kind": "character"
+    },
+    {
+      "id": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "kind": "character"
+    },
+    {
+      "id": "wugu-elder",
+      "name": "无骨老人",
+      "kind": "character"
+    },
+    {
+      "id": "linan-yamen-hall",
+      "name": "临安县衙正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "shigu-hall",
+      "name": "北域蚀骨殿议事厅",
+      "kind": "scene"
+    },
+    {
+      "id": "tea-cup",
+      "name": "茶杯",
+      "kind": "prop"
+    },
+    {
+      "id": "forest-thin-horse",
+      "name": "路边瘦马",
+      "kind": "creature"
+    },
+    {
+      "id": "linan-forest-path",
+      "name": "临安城外林间小路及路旁草地",
+      "kind": "scene"
+    },
+    {
+      "id": "blood-robed-bladesman",
+      "name": "血衣刀客",
+      "kind": "character"
+    },
+    {
+      "id": "blue-robed-man-006",
+      "name": "第六集青衣男子",
+      "kind": "character"
+    },
+    {
+      "id": "suantian-mojun",
+      "name": "算天魔君",
+      "kind": "character"
+    },
+    {
+      "id": "tiger-elder",
+      "name": "虎长老",
+      "kind": "character"
+    },
+    {
+      "id": "forest-horse-reins",
+      "name": "瘦马缰绳",
+      "kind": "prop"
+    },
+    {
+      "id": "tang-elder",
+      "name": "唐长老",
+      "kind": "character"
+    },
+    {
+      "id": "shigu-elders-group",
+      "name": "蚀骨殿几名长老",
+      "kind": "character"
+    },
+    {
+      "id": "wang-magistrate",
+      "name": "王知县",
+      "kind": "character"
+    },
+    {
+      "id": "shigu-four-identity-tokens",
+      "name": "四名魔修身份令牌",
+      "kind": "prop"
+    },
+    {
+      "id": "shigu-four-life-tablets",
+      "name": "四块新碎命牌",
+      "kind": "prop"
+    },
+    {
+      "id": "shigu-chief-token",
+      "name": "蚀骨殿掌门令",
+      "kind": "prop"
+    },
+    {
+      "id": "forest-recovered-weapons",
+      "name": "分给洛晓晓的两件兵器",
+      "kind": "prop"
+    },
+    {
+      "id": "xia-hair-comb",
+      "name": "梳篦",
+      "kind": "prop"
+    },
+    {
+      "id": "yamen-orange",
+      "name": "县衙待客橘子",
+      "kind": "prop"
+    },
+    {
+      "id": "linan-yamen-reward",
+      "name": "临安县衙赏钱",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "xia-human",
+      "subjectId": "xia-ye",
+      "name": "夏叶_人形",
+      "versionLabel": "人形",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，长发铺肩，头顶一缕呆毛，穿黑裙，神情灵动。",
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      },
+      "aliases": [
+        "夏叶"
+      ]
+    },
+    {
+      "id": "zhong-default",
+      "subjectId": "zhong-bushen",
+      "name": "钟不慎",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，束发，古风长袍，神情活络、议事姿态从容。",
+      "voiceDescription": {
+        "text": "成年男声，中低音区，爽利清楚带轻微揶揄，中等音量，中速，中文普通话。"
+      }
+    },
+    {
+      "id": "tingxuelou-token-default",
+      "subjectId": "tingxuelou-token",
+      "name": "听雪楼令牌",
+      "versionLabel": "令牌",
+      "imagePrompt": "听雪楼令牌，纯白无缝背景，居中单视图，古风身份令牌本体完整，牌面结构和纹理清晰，形制与材质可编辑，古风修仙三维动画，画面只出现令牌。",
+      "aliases": [
+        "令牌"
+      ]
+    },
+    {
+      "id": "silver-payment-default",
+      "subjectId": "silver-payment",
+      "name": "银子",
+      "versionLabel": "银子",
+      "imagePrompt": "银子，纯白无缝背景，居中单视图，一份古风银两完整呈现，银色金属纹理清晰，具体形制可编辑，画面只出现银子。",
+      "aliases": [
+        "五两银子",
+        "银子"
+      ]
+    },
+    {
+      "id": "cao-jing-default",
+      "subjectId": "cao-jing",
+      "name": "曹敬",
+      "versionLabel": "公子装",
+      "imagePrompt": "架空古风修仙三维动画，青年男性，一身公子打扮，束发，神情灵动；服色与具体外貌可编辑。",
+      "aliases": [
+        "曹敬"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，清亮中音，说话轻快利落，中等音量，中速略快，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "luo-xiaoxiao-default",
+      "subjectId": "luo-xiaoxiao",
+      "name": "洛晓晓",
+      "versionLabel": "玄衣高马尾",
+      "imagePrompt": "架空古风修仙三维动画，少女，玄色衣装，高马尾，身姿利落，面容清秀，细节可编辑。",
+      "aliases": [
+        "洛晓晓",
+        "黑衣少女"
+      ],
+      "voiceDescription": {
+        "text": "少女或青年女声，中高音清亮，说话干脆爽利，中等音量，中速，中文普通话；口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "linan-yamen-hall-day",
+      "subjectId": "linan-yamen-hall",
+      "name": "临安县衙正堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，清晨自然光，无人无动物。[1.空间档案] 临安县衙正堂室内。[2.建筑骨架] 堂门通外，堂内留空地。[3.五方十字坐标陈设] 前为堂门，后为公案，左右为通道，中间是地面；陈设方位为建议。[4.光影与色彩] 清晨柔光从门口照入，木石色调自然。",
+      "aliases": [
+        "县衙正堂",
+        "正堂"
+      ]
+    },
+    {
+      "id": "tea-cup-default",
+      "subjectId": "tea-cup",
+      "name": "茶杯",
+      "versionLabel": "茶杯",
+      "imagePrompt": "茶杯，纯白无缝背景，居中单视图，一只古风茶杯完整入镜，材质与颜色可编辑，画面只出现茶杯。",
+      "aliases": [
+        "茶杯"
+      ]
+    },
+    {
+      "id": "forest-thin-horse-default",
+      "subjectId": "forest-thin-horse",
+      "name": "路边瘦马",
+      "versionLabel": "瘦马",
+      "imagePrompt": "路边瘦马，瘦马，纯白无缝背景，居中单视图，瘦马全身完整入镜，骨架清瘦，自然站立，古风修仙三维动画，毛色可编辑，画面只出现马本体。",
+      "aliases": [
+        "瘦马"
+      ]
+    },
+    {
+      "id": "linan-forest-path-night",
+      "subjectId": "linan-forest-path",
+      "name": "临安城外林间小路及路旁草地",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间暗蓝光，无人无动物。[1.空间档案] 临安城外林间小路，路旁可见草地与灌木。[2.建筑骨架] 林间小路贯通前后并延伸向城池方向，两侧树丛可遮掩。[3.五方十字坐标陈设] 前后为小路，左边树木，右边灌木与草地，中央路面；左右方位为可编辑建议。[4.光影与色彩] 夜色深蓝，树影较深，路面及草地保留辨识度。",
+      "aliases": [
+        "林间小路",
+        "小路及路旁灌木",
+        "路边草地"
+      ]
+    },
+    {
+      "id": "shigu-hall-night",
+      "subjectId": "shigu-hall",
+      "name": "北域蚀骨殿议事厅-夜",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，夜间低照度，无人无动物。[1.空间档案] 北域蚀骨殿议事厅，与日景相同的空间布局。[2.建筑骨架] 堂门通外，门至桌案为主轴。[3.五方十字坐标陈设] 前为入口，后为桌案和椅，左右为墙面与通道，中间留空；方位与陈设为建议。[4.光影与色彩] 夜色深冷，室内深木与灰色层次清楚。",
+      "aliases": [
+        "蚀骨殿议事厅",
+        "议事厅"
+      ]
+    },
+    {
+      "id": "blood-robed-bladesman-default",
+      "subjectId": "blood-robed-bladesman",
+      "name": "血衣刀客",
+      "versionLabel": "血衣",
+      "imagePrompt": "架空古风修仙三维动画，成年年龄感人物，血色古风衣袍，持刀者的利落身形，面容与衣饰细节可编辑；性别原文未明确。",
+      "aliases": [
+        "血衣刀客",
+        "刀哥"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中低音结实，表达直接有力，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "blue-robed-man-006-default",
+      "subjectId": "blue-robed-man-006",
+      "name": "第六集青衣男子",
+      "versionLabel": "青衣",
+      "imagePrompt": "架空古风修仙三维动画，成年男性，青色古风衣袍，身形灵巧，外貌与服饰细节可编辑。",
+      "aliases": [
+        "青衣男子"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音清晰，口齿利落，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "suantian-mojun-default",
+      "subjectId": "suantian-mojun",
+      "name": "算天魔君",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，青年男性，身形瘦削，气色稍弱，古风衣袍，外貌及服色可编辑。",
+      "aliases": [
+        "算天魔君"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，偏低音、略虚，平缓清晰，中等偏轻音量，中速偏慢，中文普通话；口音可编辑，咳嗽按镜头单独设计。"
+      }
+    },
+    {
+      "id": "tiger-elder-default",
+      "subjectId": "tiger-elder",
+      "name": "虎长老",
+      "versionLabel": "长老服",
+      "imagePrompt": "架空古风修仙三维动画，成年年龄感人物，古风长老服饰，神情严肃；性别、年龄细节及服色原文未明确，均可编辑。",
+      "aliases": [
+        "虎长老"
+      ],
+      "voiceDescription": {
+        "text": "成年年龄感声音，中低音厚实，表达果断，中等偏响，中速，中文普通话；性别与口音原文未明确，供试音调整。"
+      }
+    },
+    {
+      "id": "forest-horse-reins-default",
+      "subjectId": "forest-horse-reins",
+      "name": "瘦马缰绳",
+      "versionLabel": "缰绳",
+      "imagePrompt": "瘦马缰绳，纯白无缝背景，居中单视图，一套古风缰绳完整入镜，结构清晰，材质颜色可编辑，画面只出现缰绳。",
+      "aliases": [
+        "缰绳"
+      ]
+    },
+    {
+      "id": "xia-grass-default",
+      "subjectId": "xia-ye",
+      "name": "夏叶_草形本体_日常",
+      "versionLabel": "日常草形",
+      "imagePrompt": "夏叶草形本体，纯白无缝背景，居中单视图，一株细小杂草完整入镜，草叶自然舒展，古风修仙三维动画，草叶色彩可编辑，画面只出现小草。",
+      "aliases": [
+        "夏叶_草形本体",
+        "小草"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "tang-elder-default",
+      "subjectId": "tang-elder",
+      "name": "唐长老",
+      "versionLabel": "常服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性长老，古风长老衣袍，神情谨慎；服色及年龄细节可编辑。",
+      "aliases": [
+        "唐长老"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中低音，沉着清楚，中等音量，中速，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "shigu-elders-group-default",
+      "subjectId": "shigu-elders-group",
+      "name": "蚀骨殿几名长老",
+      "versionLabel": "群像",
+      "imagePrompt": "架空古风修仙三维动画，几名长老的群像，各穿古风长老服饰，人物可区分，年龄性别和服色可编辑。",
+      "aliases": [
+        "几名长老"
+      ]
+    },
+    {
+      "id": "wang-magistrate-default",
+      "subjectId": "wang-magistrate",
+      "name": "王知县",
+      "versionLabel": "县令服",
+      "imagePrompt": "架空古风修仙三维动画，成年男性县官，古风官服，神情热络；年龄细节、服色及官帽细节可编辑。",
+      "aliases": [
+        "王知县",
+        "王县令"
+      ],
+      "voiceDescription": {
+        "text": "成年男性声音，中音，客气、吐字清楚，中等音量，中速，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "shigu-four-identity-tokens-default",
+      "subjectId": "shigu-four-identity-tokens",
+      "name": "四名魔修身份令牌",
+      "versionLabel": "四块令牌",
+      "imagePrompt": "四名魔修身份令牌，纯白无缝背景，居中单视图，四块古风身份令牌并列完整入镜，各牌可辨，材质纹样可编辑，画面只出现四块令牌。",
+      "aliases": [
+        "四块身份令牌"
+      ]
+    },
+    {
+      "id": "shigu-four-life-tablets-fragments",
+      "subjectId": "shigu-four-life-tablets",
+      "name": "四块新碎命牌",
+      "versionLabel": "四块碎命牌",
+      "imagePrompt": "四块新碎命牌，纯白无缝背景，居中单视图，四块古风命牌各自碎裂，四组碎片可辨，材质纹样可编辑，画面只出现命牌碎片；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "四块新碎的命牌"
+      ]
+    },
+    {
+      "id": "shigu-chief-token-default",
+      "subjectId": "shigu-chief-token",
+      "name": "蚀骨殿掌门令",
+      "versionLabel": "掌门令",
+      "imagePrompt": "蚀骨殿掌门令，纯白无缝背景，居中单视图，一块古风令牌完整入镜，材质纹样可编辑，画面只出现掌门令。",
+      "aliases": [
+        "掌门令"
+      ]
+    },
+    {
+      "id": "forest-recovered-weapons-default",
+      "subjectId": "forest-recovered-weapons",
+      "name": "分给洛晓晓的两件兵器",
+      "versionLabel": "两件兵器",
+      "imagePrompt": "分给洛晓晓的两件兵器，纯白无缝背景，居中单视图，两件古风兵器各自完整入镜，具体形制原文未明确，待镜头选定，画面只出现两件兵器。",
+      "aliases": [
+        "两件兵器"
+      ]
+    },
+    {
+      "id": "xia-hair-comb-default",
+      "subjectId": "xia-hair-comb",
+      "name": "梳篦",
+      "versionLabel": "梳篦",
+      "imagePrompt": "梳篦，纯白无缝背景，居中单视图，一把梳篦完整入镜，梳齿清晰，材质颜色可编辑，画面只出现梳篦。",
+      "aliases": [
+        "梳篦"
+      ]
+    },
+    {
+      "id": "yamen-orange-default",
+      "subjectId": "yamen-orange",
+      "name": "县衙待客橘子",
+      "versionLabel": "橘子",
+      "imagePrompt": "县衙待客橘子，纯白无缝背景，居中单视图，一只橘子完整入镜，果皮纹理自然，画面只出现橘子。",
+      "aliases": [
+        "橘子"
+      ]
+    },
+    {
+      "id": "wugu-elder-black-robe",
+      "subjectId": "wugu-elder",
+      "name": "无骨老人_黑袍",
+      "versionLabel": "黑袍",
+      "imagePrompt": "架空古风修仙三维动画，年长男性，一身黑色古风衣袍，面部显苍老，其他外貌细节可编辑。",
+      "aliases": [
+        "无骨老人"
+      ],
+      "voiceDescription": {
+        "text": "老年男性声音，低音嘶哑，平缓谨慎，中等音量，中速偏慢，中文普通话；音色与口音为试音建议。"
+      }
+    },
+    {
+      "id": "linan-yamen-reward-default",
+      "subjectId": "linan-yamen-reward",
+      "name": "临安县衙赏钱",
+      "versionLabel": "赏钱形制待确认",
+      "imagePrompt": "临安县衙赏钱，临安县衙发放、可交接的赏钱，纯白无缝背景，居中展示；具体数量、形制与材质由制作确定，画面只展示该赏钱；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "赏钱"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e007",
+      "number": 7,
+      "title": "第七集",
+      "script": "第七集\r\n7-1\r\n场景：临安城外·林间小路，夜，外\r\n人物：方闲_白袍造型、夏叶_草形本体、洛晓晓、曹敬\r\n△ 曹敬望着蹲在尸身旁的方闲_白袍造型，目光从他的袖口移到衣领，肩头的小草正贴着白袍伏着。\r\n曹敬（OS）：用一柄碎剑……难道是听雪楼？\r\n△ 方闲_白袍造型从魔修衣襟中收回手，掌中握着四块身份令牌。他看了看地上散落的兵器，叹了口气。\r\n方闲_白袍造型：一帮穷鬼。\r\n△ 曹敬的目光停在他脸上，眉毛一点点抬起来。\r\n曹敬（低声念道）：方闲……\r\n曹敬（OS）：如果没记错的话，听雪楼下一辈的继承人，当代掌门钟不慎的头号弟子，就叫方闲。\r\n△ 方闲_白袍造型把令牌收入袖中，拾起两件兵器，递给洛晓晓。\r\n方闲_白袍造型：这是你们的。见者有份。\r\n△ 洛晓晓接过兵器，抬头看他。曹敬跟着拱了拱手，视线仍在方闲_白袍造型脸上。\r\n曹敬（低声）：陆地神仙啊……\r\n曹敬（OS）：更像是听雪楼里的某一位老前辈，用方闲的身份下山游历。\r\n△ 方闲_白袍造型袖口一拂，收起四具尸身。肩头的小草动了动，他侧过脸，放低了抬起的手臂。\r\n△ 洛晓晓将分到的兵器收好，曹敬牵起瘦马。两人跟在方闲_白袍造型身旁，继续向城门方向走去。\r\n7-2\r\n场景：北域·蚀骨殿议事厅，夜，内\r\n人物：无骨老人、唐长老\r\n△ 无骨老人坐在桌后，四块新碎的命牌散在脚边。唐长老站在堂中，身后几名长老垂手而立。\r\n无骨老人（声音平缓）：其实也没什么大不了的。\r\n△ 他抬手，将命牌碎片拢到一旁，手却抖着抓住胸前的掌门令。唐长老抬起头，无骨老人已经取下令牌，按在桌上。\r\n无骨老人（猛地抬头）：这是命令！放弃仇恨，暂时隐忍是个命令！\r\n△ 他手掌重重拍在桌上。唐长老的肩膀一僵。\r\n无骨老人（盯着堂中众人）：你们这是抗命！是在无视我这个掌门！\r\n△ 无骨老人站起身，绕过桌子，走到唐长老面前。\r\n无骨老人：所有人都在欺骗我，甚至算天魔君也是！废物！饭桶！叛徒！\r\n唐长老（皱眉）：掌门，这有些过分。\r\n△ 无骨老人转身抓起桌上的掌门令，掼在地上。\r\n无骨老人：算天魔君是蚀骨殿之耻！我曾经差点以为他有脑子！你以为我不知道？他去截杀洛晓晓就是贪那两口精血！\r\n△ 唐长老垂下眼睛，无骨老人又向前逼近一步。\r\n无骨老人：一次一次的，多少遍了？明知道正道天骄不好惹，还要赶着上去送，他有他妈的脑子！只会扯我后腿！\r\n无骨老人（咬着牙）：我就该狠心把所有叛徒都处死！就像无妄山那样！\r\n△ 唐长老退开半步。无骨老人转身一掌，将身后的桌子拍碎。\r\n无骨老人：你们能被委以重任，不过是我看你们有点本事，结果一个个为了所谓的面子就赶着上去送人头！\r\n△ 木屑落在唐长老脚边。他低下头，双手攥在袖中。\r\n无骨老人（胸口起伏，声音低下来）：我没有师门，但我白手起家建立了蚀骨殿。\r\n无骨老人：而你们呢？心安理得地享受着宗门的一切！我的要求很高么？服从命令，小心谨慎。结果我的苦心劝诫全被你们当成耳旁风。\r\n△ 他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光。\r\n无骨老人：自己想死没人拦你，但你们向正道天骄动手前，能不能想想蚀骨殿的同僚和弟子？！\r\n无骨老人（看着堂中众人）：这个掌门让我怎么当？\r\n△ 唐长老攥紧的手慢慢松开，低着头站在原地。\r\n无骨老人：结束了。\r\n△ 唐长老肩膀松下来，刚抬起手行礼，无骨老人便站起身。\r\n无骨老人（猛地一甩袖）：老子他妈不干了！\r\n△ 黑袍卷起，无骨老人化成一道阴风，穿过堂门远去。唐长老伸出的手停在半空，转头望向门外。\r\n△ 门扉被风撞开，地上的掌门令翻了一面。唐长老走到门边，扶住门框，望着空下来的长阶。\r\n7-3\r\n场景：临安县衙·正堂，次日上午，内\r\n人物：方闲_白袍造型、夏叶_草形本体、夏叶_草形本体、洛晓晓、曹敬、王知县\r\n△ 方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上。小草泛起微光，光影落到他身旁，夏叶恢复人形，抬手抹去额前的水珠。【形态切换：夏叶_草形本体→夏叶】\r\n△ 王知县坐在案后，捧着四块身份令牌，一块块看过去，随后抬头望向面前几人。\r\n王知县（话声发颤）：这这这……这真是你们做的？\r\n△ 方闲_白袍造型坐进椅子，从怀中取出自己的令牌，抛到案上。\r\n方闲_白袍造型：听雪楼。\r\n△ 王知县立刻起身。洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！\r\n王知县（拱手，笑容堆起）：洛女侠，曹公子。\r\n△ 他抬手请两人落座，绕出书案，双手握到一起。\r\n王知县：这可是四个道法境啊……还是魔道上成名已久的老人。\r\n△ 洛晓晓坐直了些，抬眼等着他继续。方闲_白袍造型靠在椅背上，夏叶站在他身侧。\r\n王知县（快步走近）：我给各位多加一半的赏钱！再给诸位最好的食宿待遇，每月分发俸禄，不知几位能否在临安县多待些时日？\r\n方闲_白袍造型（答得干脆）：我要去洛阳。\r\n夏叶（往他身旁靠了靠）：我也跟着掌柜的……\r\n△ 王知县脸上的笑停了片刻，随即转向洛晓晓。\r\n王知县（加重声音）：我可以加钱！\r\n洛晓晓（一拍桌子，站起来）：一言为定！\r\n△ 曹敬偏头看她。洛晓晓抿住嘴，笑了笑，重新坐回去。\r\n洛晓晓（放缓声音）：主要是为民除害……\r\n曹敬（看着她，轻笑）：她留，我也留。\r\n△ 王知县连连点头，转身走回案边，将赏钱交给几人。\r\n王知县：好！我这就去准备宴席，给各位接风洗尘！\r\n△ 方闲_白袍造型收回自己的令牌，在王知县转身时叫住他。\r\n方闲_白袍造型：对了，王县令，斩杀这四名魔道的事，对外公布时，不要写听雪楼的名字。\r\n△ 王知县停下脚步，回头看他。方闲_白袍造型端起茶杯，垂眼饮了一口。\r\n方闲_白袍造型（OS）：我怕师门知道自己的行踪，来捉我回去。\r\n王知县（连声应下）：好好好！\r\n王知县（OS）：既然听雪楼不愿要这虚名，那我正好借着这个机会，把功劳全都算在洛晓晓头上！\r\n△ 王知县笑着朝洛晓晓拱了拱手，快步走出正堂。夏叶在方闲_白袍造型旁边坐下。\r\n△ 方闲_白袍造型拿起待客的橘子剥开，分了半个给夏叶。曹敬看向他，身体往前倾了些。\r\n曹敬：方掌柜，虽说人各有志，可有个问题，在下不知当讲不当讲？\r\n方闲_白袍造型（抬眼看他）：但说无妨。\r\n曹敬：方掌柜为什么这么想去洛阳？\r\n方闲_白袍造型（掰着橘瓣）：我打算去洛阳开家客栈。\r\n△ 曹敬的嘴微微张开。夏叶吃着橘子，转过脸看方闲_白袍造型。\r\n方闲_白袍造型：顺便长长见识。年轻人都想去洛阳吧？听说那边八街九陌，气派得很，大街上到处都是裸露着小腿的漂亮姑娘。\r\n△ 夏叶低头看了眼自己的小腿，又侧过脸看他。曹敬垂眼想了片刻，重新抬头。\r\n曹敬：巧了，生意上的问题，我刚好还能说两句。洛阳繁华不假，可相应的，物价也高，如果方掌柜想去做生意，最好还是换个行当。\r\n△ 方闲_白袍造型抬起头，身子坐直。\r\n方闲_白袍造型：哦？何出此言？\r\n曹敬：洛阳的房价太贵了。方掌柜想开客栈，就得挑地段好，客流量大的店面，那种地方堪称寸土寸金，即便这样，也极为抢手，没有过硬的关系可拿不下来。\r\n△ 方闲_白袍造型捏着一瓣橘子，手停住了。\r\n曹敬：方掌柜光靠赏钱赚启动资金，少说也得连端几个魔教老窝才够。\r\n△ 方闲_白袍造型张了张嘴，低头看了看自己袖口，握着橘子的手慢慢垂到桌边。\r\n曹敬：这年头，做生意可比驱魔来钱快多了。当然，方掌柜也不必太过灰心，洛阳的姑娘们还是很好看的。\r\n△ 洛晓晓抬起手，曹敬立刻抱头缩下去。她的手停在半空，瞪了他一眼。\r\n方闲_白袍造型（低声）：做生意……\r\n△ 他靠回椅背，目光落在桌上的橘皮上。夏叶看了看他的脸，低头将手里的橘子剥干净，递到他面前。\r\n夏叶（轻轻唤他）：掌柜的……\r\n△ 方闲_白袍造型抬起头。夏叶捧着橘子，眼睛亮亮地看着他。\r\n方闲_白袍造型（接过橘子，笑了笑）：谢谢。\r\n△ 他抬起手，伸到夏叶头顶上方，又停住。夏叶伏到桌边，歪着脑袋看他，头顶一小撮发丝高高翘着。\r\n方闲_白袍造型（指尖压平那撮头发）：以后记得梳头发，既然化形了，就要有女儿家的样子……\r\n△ 他从袖中取出一把梳篦。夏叶看了看梳篦，转过脸，望住他。\r\n夏叶：可是我不会……\r\n方闲_白袍造型（轻叹）：算了，回头我教你。\r\n△ 夏叶弯起眼睛，朝他点头。方闲_白袍造型掰下一瓣橘子，送入口中，拿着梳篦的手落在桌边。",
+      "scriptDigest": "a2d389319a98b06954459dad8ef9287049fc83113b2a1c1e5815e47b6723e0b9",
+      "allowedAssetIds": [
+        "linan-forest-path-night",
+        "fang-white",
+        "xia-grass-default",
+        "cao-jing-default",
+        "luo-xiaoxiao-default",
+        "shigu-four-identity-tokens-default",
+        "forest-recovered-weapons-default",
+        "forest-thin-horse-default",
+        "blood-robed-bladesman-default",
+        "blue-robed-man-006-default",
+        "suantian-mojun-default",
+        "tiger-elder-default",
+        "shigu-hall-night",
+        "wugu-elder-black-robe",
+        "tang-elder-default",
+        "shigu-elders-group-default",
+        "shigu-four-life-tablets-fragments",
+        "shigu-chief-token-default",
+        "linan-yamen-hall-day",
+        "xia-human",
+        "wang-magistrate-default",
+        "tingxuelou-token-default",
+        "silver-payment-default",
+        "tea-cup-default",
+        "yamen-orange-default",
+        "xia-hair-comb-default",
+        "forest-horse-reins-default",
+        "linan-yamen-reward-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "linan-forest-path-night",
+          "usage": "visual",
+          "label": "林间小路",
+          "quote": "场景：临安城外·林间小路，夜，外",
+          "offset": 10,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+          "offset": 57,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：一帮穷鬼。",
+          "offset": 174,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "xia-grass-default",
+          "usage": "visual",
+          "label": "夏叶_草形本体",
+          "quote": "肩头的小草正贴着白袍伏着",
+          "offset": 87,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "visual",
+          "label": "曹敬",
+          "quote": "曹敬望着蹲在尸身旁的方闲_白袍造型",
+          "offset": 57,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "speaker",
+          "label": "曹敬",
+          "quote": "曹敬（OS）：用一柄碎剑……难道是听雪楼？",
+          "offset": 102,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "speaker",
+          "label": "曹敬",
+          "quote": "曹敬（低声念道）：方闲……",
+          "offset": 213,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "visual",
+          "label": "洛晓晓",
+          "quote": "洛晓晓接过兵器，抬头看他",
+          "offset": 329,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "shigu-four-identity-tokens-default",
+          "usage": "visual",
+          "label": "四块身份令牌",
+          "quote": "掌中握着四块身份令牌",
+          "offset": 144,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "forest-recovered-weapons-default",
+          "usage": "visual",
+          "label": "两件兵器",
+          "quote": "拾起两件兵器，递给洛晓晓",
+          "offset": 291,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "forest-thin-horse-default",
+          "usage": "visual",
+          "label": "瘦马",
+          "quote": "曹敬牵起瘦马",
+          "offset": 478,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "blood-robed-bladesman-default",
+          "usage": "visual",
+          "label": "四具尸身",
+          "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+          "offset": 420,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "blue-robed-man-006-default",
+          "usage": "visual",
+          "label": "四具尸身",
+          "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+          "offset": 420,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "visual",
+          "label": "四具尸身",
+          "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+          "offset": 420,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "tiger-elder-default",
+          "usage": "visual",
+          "label": "四具尸身",
+          "quote": "方闲_白袍造型袖口一拂，收起四具尸身",
+          "offset": 420,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "zhong-default",
+          "usage": "mention",
+          "label": "钟不慎",
+          "quote": "当代掌门钟不慎的头号弟子",
+          "offset": 254,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "shigu-hall-night",
+          "usage": "visual",
+          "label": "蚀骨殿议事厅",
+          "quote": "场景：北域·蚀骨殿议事厅，夜，内",
+          "offset": 516,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "wugu-elder-black-robe",
+          "usage": "visual",
+          "label": "无骨老人",
+          "quote": "黑袍卷起，无骨老人化成一道阴风",
+          "offset": 1415,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "wugu-elder-black-robe",
+          "usage": "speaker",
+          "label": "无骨老人",
+          "quote": "无骨老人（声音平缓）：其实也没什么大不了的。",
+          "offset": 591,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "tang-elder-default",
+          "usage": "visual",
+          "label": "唐长老",
+          "quote": "唐长老站在堂中",
+          "offset": 570,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "tang-elder-default",
+          "usage": "speaker",
+          "label": "唐长老",
+          "quote": "唐长老（皱眉）：掌门，这有些过分。",
+          "offset": 815,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "shigu-elders-group-default",
+          "usage": "visual",
+          "label": "几名长老",
+          "quote": "身后几名长老垂手而立",
+          "offset": 578,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "shigu-four-life-tablets-fragments",
+          "usage": "visual",
+          "label": "四块命牌",
+          "quote": "四块新碎的命牌散在脚边",
+          "offset": 558,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "shigu-chief-token-default",
+          "usage": "visual",
+          "label": "掌门令",
+          "quote": "抖着抓住胸前的掌门令",
+          "offset": 633,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "suantian-mojun-default",
+          "usage": "mention",
+          "label": "算天魔君",
+          "quote": "所有人都在欺骗我，甚至算天魔君也是！",
+          "offset": 786,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "mention",
+          "label": "洛晓晓",
+          "quote": "他去截杀洛晓晓就是贪那两口精血！",
+          "offset": 894,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "linan-yamen-hall-day",
+          "usage": "visual",
+          "label": "县衙正堂",
+          "quote": "场景：临安县衙·正堂，次日上午，内",
+          "offset": 1508,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型站在堂侧，将少许清水浇在掌中的草叶上",
+          "offset": 1568,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型：听雪楼。",
+          "offset": 1741,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲_白袍造型",
+          "quote": "方闲_白袍造型（OS）：我怕师门知道自己的行踪，来捉我回去。",
+          "offset": 2316,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "xia-grass-default",
+          "usage": "visual",
+          "label": "夏叶_草形本体",
+          "quote": "小草泛起微光，光影落到他身旁",
+          "offset": 1594,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "xia-human",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶恢复人形，抬手抹去额前的水珠",
+          "offset": 1609,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "xia-human",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶（往他身旁靠了靠）：我也跟着掌柜的……",
+          "offset": 2000,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "wang-magistrate-default",
+          "usage": "visual",
+          "label": "王知县",
+          "quote": "王知县坐在案后，捧着四块身份令牌",
+          "offset": 1647,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "wang-magistrate-default",
+          "usage": "speaker",
+          "label": "王知县",
+          "quote": "王知县（话声发颤）：这这这……这真是你们做的？",
+          "offset": 1684,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "wang-magistrate-default",
+          "usage": "speaker",
+          "label": "王知县",
+          "quote": "王知县（OS）：既然听雪楼不愿要这虚名，那我正好借着这个机会，把功劳全都算在洛晓晓头上！",
+          "offset": 2364,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "visual",
+          "label": "洛晓晓",
+          "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+          "offset": 1765,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "luo-xiaoxiao-default",
+          "usage": "speaker",
+          "label": "洛晓晓",
+          "quote": "洛晓晓：我叫洛晓晓！他是曹敬！",
+          "offset": 1783,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "visual",
+          "label": "曹敬",
+          "quote": "洛晓晓把曹敬拉到身旁，向前半步",
+          "offset": 1765,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "speaker",
+          "label": "曹敬",
+          "quote": "曹敬（看着她，轻笑）：她留，我也留。",
+          "offset": 2135,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "shigu-four-identity-tokens-default",
+          "usage": "visual",
+          "label": "四块身份令牌",
+          "quote": "王知县坐在案后，捧着四块身份令牌",
+          "offset": 1647,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "tingxuelou-token-default",
+          "usage": "visual",
+          "label": "听雪楼令牌",
+          "quote": "从怀中取出自己的令牌，抛到案上",
+          "offset": 1723,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "silver-payment-default",
+          "usage": "visual",
+          "label": "赏钱",
+          "quote": "将赏钱交给几人",
+          "offset": 2172,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "方闲_白袍造型端起茶杯，垂眼饮了一口",
+          "offset": 2295,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "yamen-orange-default",
+          "usage": "visual",
+          "label": "橘子",
+          "quote": "方闲_白袍造型拿起待客的橘子剥开",
+          "offset": 2452,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "xia-hair-comb-default",
+          "usage": "visual",
+          "label": "梳篦",
+          "quote": "他从袖中取出一把梳篦",
+          "offset": 3301,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "cao-jing-default",
+          "usage": "visual",
+          "label": "曹敬",
+          "quote": "洛晓晓把曹敬拉到身旁，向前半步。\r\n洛晓晓：我叫洛晓晓！他是曹敬！",
+          "offset": 1765,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "tang-elder-default",
+          "usage": "visual",
+          "label": "唐长老",
+          "quote": "木屑落在唐长老脚边。他低下头，双手攥在袖中",
+          "offset": 1103,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "wang-magistrate-default",
+          "usage": "visual",
+          "label": "王知县",
+          "quote": "洛女侠，曹公子。\r\n△ 他抬手请两人落座",
+          "offset": 1813,
+          "sceneId": "7-03"
+        },
+        {
+          "assetId": "wugu-elder-black-robe",
+          "usage": "visual",
+          "label": "无骨老人",
+          "quote": "他退回椅前坐下。唐长老抬起脸，又在他的注视下垂回目光",
+          "offset": 1229,
+          "sceneId": "7-02"
+        },
+        {
+          "assetId": "forest-horse-reins-default",
+          "usage": "visual",
+          "label": "牵马缰绳（承接第6集推定）",
+          "quote": "曹敬牵起瘦马",
+          "offset": 478,
+          "sceneId": "7-01"
+        },
+        {
+          "assetId": "linan-yamen-reward-default",
+          "usage": "visual",
+          "label": "赏钱（原文未指定形制）",
+          "quote": "将赏钱交给几人",
+          "offset": 2172,
+          "sceneId": "7-03"
+        }
+      ]
+    }
+  ]
+}

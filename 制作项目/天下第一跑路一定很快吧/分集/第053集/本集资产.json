@@ -1,0 +1,1163 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "qing-huai",
+      "name": "青槐",
+      "kind": "character"
+    },
+    {
+      "id": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "kind": "character"
+    },
+    {
+      "id": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "kind": "prop"
+    },
+    {
+      "id": "golden-winged-peng-048",
+      "name": "金翅大鹏",
+      "kind": "character"
+    },
+    {
+      "id": "green-maned-lion-king-048",
+      "name": "青毛狮王",
+      "kind": "character"
+    },
+    {
+      "id": "six-tusked-white-elephant-048",
+      "name": "六牙白象",
+      "kind": "character"
+    },
+    {
+      "id": "mu-wanjun-048",
+      "name": "暮晚君",
+      "kind": "character"
+    },
+    {
+      "id": "jiang-cunyou",
+      "name": "江存幽_中年村民化身",
+      "kind": "character"
+    },
+    {
+      "id": "nanjiang-banyan-wood-052",
+      "name": "老榕树答谢木料",
+      "kind": "prop"
+    },
+    {
+      "id": "nanjiang-ghost-market-053",
+      "name": "南疆地下鬼市",
+      "kind": "scene"
+    },
+    {
+      "id": "shaoguang-valley-board-053",
+      "name": "东土韶光谷棋处",
+      "kind": "scene"
+    },
+    {
+      "id": "nanjiang-market-mountain-053",
+      "name": "鬼市外山野",
+      "kind": "scene"
+    },
+    {
+      "id": "ghost-market-vendor-053",
+      "name": "鬼市黑袍卖家",
+      "kind": "character"
+    },
+    {
+      "id": "meirenyao-soft-sword-053",
+      "name": "美人腰软剑",
+      "kind": "prop"
+    },
+    {
+      "id": "ghost-market-jade-material-case-053",
+      "name": "鬼市材料玉匣",
+      "kind": "prop"
+    },
+    {
+      "id": "sky-crystal-pair-053",
+      "name": "天晶石两块",
+      "kind": "prop"
+    },
+    {
+      "id": "peng-halberd-053",
+      "name": "大鹏大戟",
+      "kind": "prop"
+    },
+    {
+      "id": "yin-yang-bottle-053",
+      "name": "阴阳二气瓶",
+      "kind": "prop"
+    },
+    {
+      "id": "ghost-market-light-flower-053",
+      "name": "鬼市发光花冠",
+      "kind": "prop"
+    },
+    {
+      "id": "ghost-market-rolling-eye-053",
+      "name": "鬼市转动眼球",
+      "kind": "prop"
+    },
+    {
+      "id": "ghost-market-black-mass-053",
+      "name": "鬼市扭曲黑团",
+      "kind": "prop"
+    },
+    {
+      "id": "ghost-market-coin-mask-053",
+      "name": "鬼市铜钱面具",
+      "kind": "prop"
+    },
+    {
+      "id": "shaoguang-chessboard-053",
+      "name": "韶光谷棋具",
+      "kind": "prop"
+    },
+    {
+      "id": "qing-cloth-bag-053",
+      "name": "青槐鬼市布袋",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "taiyin-demon-emperor-voice",
+      "subjectId": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "versionLabel": "残魂声音",
+      "imagePrompt": "架空古风修仙三维动画，仅有画外残魂声音，原文未提供可见容貌与身体，不据此指定入画形象。",
+      "aliases": [
+        "太阴魔帝_残魂声音"
+      ],
+      "voiceDescription": {
+        "text": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "taiyin-green-ring-default",
+      "subjectId": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "versionLabel": "常态",
+      "imagePrompt": "翠绿指环，纯白无缝背景，居中单视图，一枚翠绿指环，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "翠绿指环"
+      ]
+    },
+    {
+      "id": "mu-wanjun-048-default",
+      "subjectId": "mu-wanjun-048",
+      "name": "暮晚君_黑纱遮面",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，东土暮晚君，成年女性，同一主体以黑纱遮面，衣饰发式原文未明可编辑；黑纱遮挡真容，面容延续揭纱版本，世人认作男子属于剧情旧认知。",
+      "aliases": [
+        "暮晚君",
+        "暮晚君_黑纱遮面"
+      ],
+      "voiceDescription": {
+        "text": "成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。"
+      }
+    },
+    {
+      "id": "mu-wanjun-unveiled-049",
+      "subjectId": "mu-wanjun-048",
+      "name": "暮晚君_揭黑纱",
+      "versionLabel": "揭纱真容",
+      "imagePrompt": "架空古风修仙三维动画，同一暮晚君，黑纱揭起，镜中为美艳女子面容；衣饰发式未明可编辑。",
+      "aliases": [
+        "暮晚君"
+      ],
+      "voiceDescription": {
+        "text": "成年女声，中音清晰、平静克制，中等音量，中速，普通话；具体音色口音待试音。"
+      }
+    },
+    {
+      "id": "qing-huai-mask-no-hood-049",
+      "subjectId": "qing-huai",
+      "name": "青槐_面具易容摘兜帽",
+      "versionLabel": "摘兜帽",
+      "imagePrompt": "古风修仙三维动画，成年女性青槐保留易容面孔及灰衣，兜帽已摘下，发式面貌可编辑。",
+      "aliases": [
+        "青槐_面具易容"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "xia-red-jacket-049",
+      "subjectId": "xia-ye",
+      "name": "夏叶_绛红袄裙",
+      "versionLabel": "绛红袄裙",
+      "imagePrompt": "架空古风修仙三维动画，同一夏叶，少女苍白面容，绛红袄裙衬得多了光彩；发式沿本人造型，细节可编辑。",
+      "aliases": [
+        "夏叶_绛红袄裙"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "jiang-cunyou-real-052",
+      "subjectId": "jiang-cunyou",
+      "name": "江存幽_本体",
+      "versionLabel": "本体",
+      "imagePrompt": "架空古风修仙三维动画，江存幽真正本体，成年男性，长发、苍白面容，服饰未明可编辑；化身消失未使本体受伤。",
+      "aliases": [
+        "江存幽"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中音偏低，平静清楚，中等音量，中速，普通话；音色口音待试音"
+      }
+    },
+    {
+      "id": "golden-winged-peng-human-052",
+      "subjectId": "golden-winged-peng-048",
+      "name": "金翅大鹏_黑袍人形",
+      "versionLabel": "壮汉兜帽",
+      "imagePrompt": "古风修仙三维动画，金翅大鹏同一妖王，壮汉人形，黑袍兜帽，与两名同伴面貌可区分，细节待定。",
+      "aliases": [
+        "金翅大鹏",
+        "三妖王"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，中低音，冷静克制，中等音量，中速，普通话；性别及口音待试音"
+      }
+    },
+    {
+      "id": "green-maned-lion-human-052",
+      "subjectId": "green-maned-lion-king-048",
+      "name": "青毛狮王_黑袍人形",
+      "versionLabel": "壮汉兜帽",
+      "imagePrompt": "古风修仙三维动画，青毛狮王同一妖王，壮汉人形，黑袍兜帽，与同伴面貌可区分，细节待定。",
+      "aliases": [
+        "青毛狮王",
+        "三妖王"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，低音厚重，直率有力，偏响，中速，普通话；性别及口音待试音"
+      }
+    },
+    {
+      "id": "six-tusked-elephant-human-052",
+      "subjectId": "six-tusked-white-elephant-048",
+      "name": "六牙白象_黑袍人形",
+      "versionLabel": "壮汉兜帽",
+      "imagePrompt": "古风修仙三维动画，六牙白象同一妖王，壮汉人形，黑袍兜帽，与同伴面貌可区分，细节待定。",
+      "aliases": [
+        "六牙白象",
+        "三妖王"
+      ],
+      "voiceDescription": {
+        "text": "成年男性感声音，细弱中高音，清楚，中等偏轻，中速，普通话；细弱为原文，音色口音待试音"
+      }
+    },
+    {
+      "id": "nanjiang-banyan-wood-052-default",
+      "subjectId": "nanjiang-banyan-wood-052",
+      "name": "老榕树答谢木料",
+      "versionLabel": "常态",
+      "imagePrompt": "老榕树答谢木料，纯白无缝背景，居中单视图，一块沉重木料，与其他树木来源不同，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "老榕树答谢木料"
+      ]
+    },
+    {
+      "id": "golden-winged-peng-plain-052",
+      "subjectId": "golden-winged-peng-048",
+      "name": "金翅大鹏_壮汉未披黑袍",
+      "versionLabel": "壮汉未披黑袍",
+      "imagePrompt": "古风修仙三维动画，金翅大鹏同一妖王的壮汉人形，尚未披上黑袍兜帽，面貌与普通衣饰待定。",
+      "aliases": [
+        "金翅大鹏"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，中低音，冷静克制，中等音量，中速，普通话；性别及口音待试音"
+      }
+    },
+    {
+      "id": "nanjiang-ghost-market-053-day",
+      "subjectId": "nanjiang-ghost-market-053",
+      "name": "南疆地下鬼市",
+      "versionLabel": "日夜共用地下",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，地下时段变化，无人无动物。[1.空间档案] 地下鬼市冷白花径、交换摊与出口，和原入口路径相通，幽灯与薄雾。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 幽灯及冷白花光，外界日夜不强灌入。",
+      "aliases": [
+        "南疆地下鬼市"
+      ]
+    },
+    {
+      "id": "shaoguang-valley-board-053-day",
+      "subjectId": "shaoguang-valley-board-053",
+      "name": "东土韶光谷棋处",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 东土韶光谷老树下的棋桌，谷路连通树下，原文未明确是否与东土花园同地。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "东土韶光谷棋处"
+      ]
+    },
+    {
+      "id": "nanjiang-market-mountain-053-day",
+      "subjectId": "nanjiang-market-mountain-053",
+      "name": "鬼市外山野",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 鬼市出口外山野与山峰，破山与焰火为动态层。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "鬼市外山野"
+      ]
+    },
+    {
+      "id": "ghost-market-vendor-053-default",
+      "subjectId": "ghost-market-vendor-053",
+      "name": "鬼市黑袍卖家",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，黑袍鬼市卖家，脸部、年龄性别未明；两次美人腰交易为同一人候选；未明细节可编辑。",
+      "aliases": [
+        "鬼市黑袍卖家",
+        "卖家"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，中音平实清楚，中等音量，中速，普通话；性别与口音可编辑"
+      }
+    },
+    {
+      "id": "golden-winged-peng-trueform-053",
+      "subjectId": "golden-winged-peng-048",
+      "name": "金翅大鹏_法身",
+      "versionLabel": "大鹏法身",
+      "imagePrompt": "古风修仙三维动画，金翅大鹏本人法身，巨翼遮天，体量按镜头，羽色细节未明。",
+      "aliases": [
+        "大鹏法身"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，中低音，冷静克制，中等音量，中速，普通话；性别及口音待试音"
+      }
+    },
+    {
+      "id": "green-maned-lion-trueform-053",
+      "subjectId": "green-maned-lion-king-048",
+      "name": "青毛狮王_法身",
+      "versionLabel": "青狮法身",
+      "imagePrompt": "古风修仙三维动画，青毛狮王本人法身，青毛巨狮张开大口，体量按镜头，细节未明。",
+      "aliases": [
+        "青狮法身"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，低音厚重，直率有力，偏响，中速，普通话；性别及口音待试音"
+      }
+    },
+    {
+      "id": "six-tusked-elephant-trueform-053",
+      "subjectId": "six-tusked-white-elephant-048",
+      "name": "六牙白象_法身",
+      "versionLabel": "白象法身",
+      "imagePrompt": "古风修仙三维动画，六牙白象本人法身，巨象持牙冲撞、踏碎山峰；牙数依名称作可编辑候选。",
+      "aliases": [
+        "巨象法身"
+      ],
+      "voiceDescription": {
+        "text": "成年男性感声音，细弱中高音，清楚，中等偏轻，中速，普通话；细弱为原文，音色口音待试音"
+      }
+    },
+    {
+      "id": "meirenyao-soft-sword-053-default",
+      "subjectId": "meirenyao-soft-sword-053",
+      "name": "美人腰软剑",
+      "versionLabel": "常态",
+      "imagePrompt": "美人腰软剑，纯白无缝背景，居中单视图，一柄薄软剑身、光泽温润的完整软剑，依次由青槐交卖家、方闲换得，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "美人腰软剑"
+      ]
+    },
+    {
+      "id": "ghost-market-jade-material-case-053-default",
+      "subjectId": "ghost-market-jade-material-case-053",
+      "name": "鬼市材料玉匣",
+      "versionLabel": "常态",
+      "imagePrompt": "鬼市材料玉匣，纯白无缝背景，居中单视图，一只装重塑身体材料的玉匣，具体材料明细未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "鬼市材料玉匣"
+      ]
+    },
+    {
+      "id": "sky-crystal-pair-053-default",
+      "subjectId": "sky-crystal-pair-053",
+      "name": "天晶石两块",
+      "versionLabel": "常态",
+      "imagePrompt": "天晶石两块，纯白无缝背景，居中单视图，两块天晶石，形色未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "天晶石两块"
+      ]
+    },
+    {
+      "id": "peng-halberd-053-default",
+      "subjectId": "peng-halberd-053",
+      "name": "大鹏大戟",
+      "versionLabel": "常态",
+      "imagePrompt": "大鹏大戟，纯白无缝背景，居中单视图，一把完整大戟，后续折断按镜头状态，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "大鹏大戟"
+      ]
+    },
+    {
+      "id": "yin-yang-bottle-053-default",
+      "subjectId": "yin-yang-bottle-053",
+      "name": "阴阳二气瓶",
+      "versionLabel": "常态",
+      "imagePrompt": "阴阳二气瓶，纯白无缝背景，居中单视图，一只完整阴阳二气瓶，青光另作效果，材质造型未明，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "阴阳二气瓶"
+      ]
+    },
+    {
+      "id": "ghost-market-light-flower-053-default",
+      "subjectId": "ghost-market-light-flower-053",
+      "name": "鬼市发光花冠",
+      "versionLabel": "常态",
+      "imagePrompt": "鬼市发光花冠，纯白无缝背景，居中单视图，一朵冷白发光花冠，花瓣完整，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "鬼市发光花冠"
+      ]
+    },
+    {
+      "id": "ghost-market-rolling-eye-053-default",
+      "subjectId": "ghost-market-rolling-eye-053",
+      "name": "鬼市转动眼球",
+      "versionLabel": "常态",
+      "imagePrompt": "鬼市转动眼球，纯白无缝背景，居中单视图，一个转动眼球状邪物，样式未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "鬼市转动眼球"
+      ]
+    },
+    {
+      "id": "ghost-market-black-mass-053-default",
+      "subjectId": "ghost-market-black-mass-053",
+      "name": "鬼市扭曲黑团",
+      "versionLabel": "常态",
+      "imagePrompt": "鬼市扭曲黑团，纯白无缝背景，居中单视图，一团扭曲黑色邪物，样式未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "鬼市扭曲黑团"
+      ]
+    },
+    {
+      "id": "ghost-market-coin-mask-053-default",
+      "subjectId": "ghost-market-coin-mask-053",
+      "name": "鬼市铜钱面具",
+      "versionLabel": "常态",
+      "imagePrompt": "鬼市铜钱面具，纯白无缝背景，居中单视图，一件铜钱面具，具体纹饰未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "鬼市铜钱面具"
+      ]
+    },
+    {
+      "id": "shaoguang-chessboard-053-default",
+      "subjectId": "shaoguang-chessboard-053",
+      "name": "韶光谷棋具",
+      "versionLabel": "常态",
+      "imagePrompt": "韶光谷棋具，纯白无缝背景，居中单视图，一套棋盘与棋子，碎棋子为后续动态状态，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "韶光谷棋具"
+      ]
+    },
+    {
+      "id": "qing-cloth-bag-053-default",
+      "subjectId": "qing-cloth-bag-053",
+      "name": "青槐鬼市布袋",
+      "versionLabel": "常态",
+      "imagePrompt": "青槐鬼市布袋，纯白无缝背景，居中单视图，一只完整古风布袋及固有系带，布色材质纹样原文未明可编辑，画面只出现该资产。",
+      "aliases": [
+        "青槐鬼市布袋",
+        "布袋"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e053",
+      "number": 53,
+      "title": "第五十三集",
+      "script": "第53集　三妖王认错了人\r\n\r\n53-1\r\n场景：南疆地下鬼市，夜，内\r\n人物：青槐_面具易容、太阴魔帝_残魂声音（声音）、卖家、金翅大鹏、青毛狮王、六牙白象、江存幽（声音）\r\n\r\n△青槐_面具易容攥着布袋，在摊前逐项报出重塑身体所需的材料。卖家清点玉匣，眼睛却瞄向她手上玉戒。\r\n卖家：你用什么来换？\r\n青槐_面具易容（把指环收回袖内）：不换。软剑一柄，天晶石两块。\r\n△美人腰抽出，剑身薄软，光泽温润。卖家接过，仔细摸过刃口，满意点头。\r\n卖家：成交。剑名？\r\n青槐_面具易容（收好材料便走）：美人腰。\r\n△前路忽被三名大汉堵住。她换方向，对方也挪步，只得悄悄退后。\r\n青槐_面具易容（低声）：能跑么？\r\n太阴魔帝_残魂声音（声音）：能，但不是现在，鬼市内他们不敢动手的。不是人，是三个妖怪，有些实力，先忍一忍吧，等我彻底重生再帮你报仇。\r\n金翅大鹏（俯视她）：我刚刚听见，你这有天晶石？\r\n青槐_面具易容：没有了，全卖光了，天晶石都在他那边。\r\n△金翅大鹏示意两位兄弟堵卖家，自己摸出大戟，横在青槐_面具易容面前。\r\n金翅大鹏：我劝你识相，否则留你一只手。看在鬼市主人的面子上，我不想杀人，可毕竟耐心有限，你想清楚了。\r\n△青槐_面具易容正要服软，大戟忽然停住。只有金翅大鹏听得见的声音，冷冷响起。\r\n江存幽（声音）：鬼市内，禁止闹事。我定的规矩，你忘了？\r\n金翅大鹏（收戟）：心情好，放你一马。\r\n△他转身招呼兄弟。青槐_面具易容收起惶恐，马上往外走。\r\n青槐_面具易容：怎么说，还跑么？\r\n太阴魔帝_残魂声音（声音）：跑。东西凑齐了，离开南疆，回北域洞府，我来炼制躯体。人太多了，三位妖王，外加江存幽，跟朝歌那次类似。\r\n青槐_面具易容：行，都听你的。\r\n\r\n53-2\r\n场景：鬼市、东土韶光谷，夜至日，内外\r\n人物：江存幽、暮晚君、金翅大鹏、青毛狮王、六牙白象\r\n\r\n江存幽（声音）：你很需要天晶石？能，但我要你帮我杀一个人。\r\n金翅大鹏：你想杀谁？\r\n江存幽（声音）：我要杀明正卿。\r\n金翅大鹏（停顿）：不够。\r\n江存幽（声音）：那就再加上苍龙血。听雪楼的报复不必担心，你动手时隐蔽些，结束立刻远渡，离开大殷，回三王岭收拾东西，再来南疆找我。\r\n△金翅大鹏默算许久，握紧戟柄。\r\n金翅大鹏：行，人在哪？\r\n江存幽（声音）：快了，你暂时留在鬼市，我会把他们放进来的。注意，旁边那女孩是听雪楼新收的弟子，姜离，别杀她，我有用处。\r\n金翅大鹏：放进来？\r\n江存幽（声音）：明正卿身上有我要的东西。在南疆，没有人能逃开我的视线。\r\n△韶光谷老树下，江存幽的手离开棋盘。暮晚君隔黑纱望着他，对这场安排已听明白。\r\n江存幽：仙缘，我找到了。我已经让三王岭的人过去了。等着。\r\n暮晚君：坏的彻底。三王岭也是你的盟友，现在他们快死了。我信不过你。\r\n江存幽：相不相信的……有何所谓呢？哪怕你不信我，甚至恨我，如今世上也仅剩你我联手，何况咱们无冤无仇。\r\n暮晚君（重新坐下）：我就是厌恶你这点。直言无讳，偏偏反驳不得。\r\n△江存幽重新摆棋，脸上浮起笑意。另一边，三妖仍在等待他故意报错身份的猎物。\r\n\r\n53-3\r\n场景：鬼市入口及交易摊前，日，内外\r\n人物：方闲_白袍造型、夏叶、卖家、三妖王\r\n\r\n△方闲_白袍造型从朝廷打探到山脚位置，尚未强闯，空间已主动扭曲。他昂头看了一眼，带夏叶踏入，冷白花路在脚边展开。\r\n方闲_白袍造型：这算挑衅么？\r\n△女孩折下一朵发光花冠。方闲_白袍造型环顾鬼市，感到不止一道目光隔空窥视，却没有遮脸。\r\n卖家：小先生，第一次来吧？鬼市内，最好别露脸啊……\r\n△方闲_白袍造型顺手取出老榕树所赠木块。黑袍卖家呼吸立即急了，指向摊上的怪异邪物。\r\n方闲_白袍造型：你想要这个？\r\n卖家：以物易物。\r\n△转动眼球、扭曲黑团、铜钱面具摆在面前，方闲_白袍造型一个也没选。直到卖家再抽出软剑，他才抬手。\r\n方闲_白袍造型（丢出木块）：这个行。\r\n△美人腰转到他手中。夏叶仍拿着花冠，指尖托着那层冷白色的花瓣，两人往传送出口走，三名大汉已经悄悄跟上。\r\n金翅大鹏（迟疑）：我总感觉不对劲。\r\n青毛狮王：好歹是听雪楼的人，脑子还是有的，万一露怯，只会死得更快。说不定有宝物护身。\r\n金翅大鹏（贪念被勾起）：动手！这人我杀定了，陆学真也留不住他！\r\n\r\n53-4\r\n场景：鬼市外山野，日，外\r\n人物：方闲_白袍造型、夏叶、三妖王\r\n\r\n△刚出鬼市，阴阳二气瓶便被祭起。青光暴涨，罩向方闲_白袍造型，金翅大鹏握瓶冷笑，两名兄弟立即叫好。\r\n青毛狮王、六牙白象：大哥高！大哥硬！\r\n△笑声渐低。金翅大鹏往瓶里一探，竟然空空。方闲_白袍造型仍站在远处，身旁女孩也毫发无伤。\r\n方闲_白袍造型（对窥视者说）：我对你很失望。\r\n方闲_白袍造型（转看三妖）：是江存幽让你来的？\r\n金翅大鹏（退后）：咱们之间……可能产生了一点小小的误会，但是不打紧，以后都是兄弟！年纪大了，认错人了，我以为你是明正卿呢，没别的事，老哥我先走了啊！\r\n△求退未果，三妖齐现法身。大鹏双翼遮天，巨象踏碎山峰，青狮张开城门般的大口，逼到方闲_白袍造型面前。\r\n青毛狮王：呵？现在投降？晚了！\r\n△方闲_白袍造型抬手，美人腰划出细光。青狮顷刻消失，剑又飞回掌中。\r\n方闲_白袍造型：质量不错。还有什么话要说？\r\n△金翅大鹏立即化回人身，折断大戟，单膝跪下。\r\n金翅大鹏：仙师，你看我还有救么？我将效忠于您！\r\n六牙白象（怒吼）：大哥你！\r\n方闲_白袍造型：好！三王岭兄弟义气！\r\n△巨象不肯低头，象牙向前撞来。方闲_白袍造型挥剑，弧光斩断法身，庞然身躯轰然倒下。\r\n金翅大鹏：三弟！\r\n方闲_白袍造型：嗯？你不是宣誓效忠么？\r\n金翅大鹏：两位兄弟走了，我也不活了！\r\n△大鹏再现，黑焰燃遍羽翼，扑向方闲_白袍造型。剑光迎上，庞大身躯跌落，双翼摊开，再没能飞起。\r\n△方闲_白袍造型走到尸旁，替它合上眼皮。夏叶跟过来，抬头看他。\r\n方闲_白袍造型：收获还蛮大的。快了。\r\n夏叶：快了？\r\n方闲_白袍造型：快回家了。\r\n夏叶：家是雪山么？那回家之后呢？看雪么？\r\n△方闲_白袍造型笑，没有回答，收起美人腰。\r\n\r\n53-5\r\n场景：韶光谷老树下，日，外\r\n人物：江存幽、暮晚君\r\n\r\n△鬼市影像忽然空白。江存幽落子的手停住，暮晚君也看向那片空处，良久才摇头。\r\n暮晚君：赢不了的。天注定，这便是天注定。落花已逐回风去，我无缘了。\r\n江存幽：不一定，话别说太死。我还有牌。\r\n暮晚君：哦？说来听听？\r\n江存幽（落一子）：你听没听说过……太阴魔帝？\r\n△暮晚君猛地抬头，手中棋子啪地碎开。\r\n江存幽：这就是我的杀着。\r\n\r\n【第53集完】",
+      "scriptDigest": "7aed3a3da9d72ce29b5cc6b396d94f9da71d9ea4663f0a945242b8d9fc76e9a3",
+      "allowedAssetIds": [
+        "nanjiang-ghost-market-053-day",
+        "qing-huai-mask-no-hood-049",
+        "taiyin-green-ring-default",
+        "taiyin-demon-emperor-voice",
+        "ghost-market-vendor-053-default",
+        "ghost-market-jade-material-case-053-default",
+        "meirenyao-soft-sword-053-default",
+        "golden-winged-peng-human-052",
+        "green-maned-lion-human-052",
+        "six-tusked-elephant-human-052",
+        "peng-halberd-053-default",
+        "jiang-cunyou-real-052",
+        "shaoguang-valley-board-053-day",
+        "mu-wanjun-048-default",
+        "mu-wanjun-unveiled-049",
+        "shaoguang-chessboard-053-default",
+        "fang-white",
+        "xia-red-jacket-049",
+        "ghost-market-light-flower-053-default",
+        "nanjiang-banyan-wood-052-default",
+        "ghost-market-rolling-eye-053-default",
+        "ghost-market-black-mass-053-default",
+        "ghost-market-coin-mask-053-default",
+        "nanjiang-market-mountain-053-day",
+        "yin-yang-bottle-053-default",
+        "golden-winged-peng-plain-052",
+        "golden-winged-peng-trueform-053",
+        "green-maned-lion-trueform-053",
+        "six-tusked-elephant-trueform-053",
+        "qing-cloth-bag-053-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "nanjiang-ghost-market-053-day",
+          "usage": "visual",
+          "label": "地下鬼市",
+          "quote": "场景：南疆地下鬼市，夜，内",
+          "offset": 22,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "qing-huai-mask-no-hood-049",
+          "usage": "visual",
+          "label": "青槐易容",
+          "quote": "青槐_面具易容攥着布袋",
+          "offset": 92,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "qing-huai-mask-no-hood-049",
+          "usage": "speaker",
+          "label": "青槐",
+          "quote": "青槐_面具易容（把指环收回袖内）：不换",
+          "offset": 153,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "taiyin-green-ring-default",
+          "usage": "visual",
+          "label": "太阴玉戒",
+          "quote": "把指环收回袖内",
+          "offset": 161,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "taiyin-demon-emperor-voice",
+          "usage": "speaker",
+          "label": "太阴残魂",
+          "quote": "太阴魔帝_残魂声音（声音）：能",
+          "offset": 305,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "ghost-market-vendor-053-default",
+          "usage": "visual",
+          "label": "卖家",
+          "quote": "卖家清点玉匣",
+          "offset": 121,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "ghost-market-vendor-053-default",
+          "usage": "speaker",
+          "label": "卖家",
+          "quote": "卖家：你用什么来换？",
+          "offset": 141,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "ghost-market-jade-material-case-053-default",
+          "usage": "visual",
+          "label": "材料玉匣",
+          "quote": "卖家清点玉匣",
+          "offset": 121,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "sky-crystal-pair-053-default",
+          "usage": "mention",
+          "label": "天晶石两块为报价，未证画面",
+          "quote": "软剑一柄，天晶石两块",
+          "offset": 173,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "meirenyao-soft-sword-053-default",
+          "usage": "visual",
+          "label": "美人腰",
+          "quote": "美人腰抽出，剑身薄软，光泽温润",
+          "offset": 187,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "golden-winged-peng-human-052",
+          "usage": "visual",
+          "label": "金翅大鹏",
+          "quote": "金翅大鹏示意两位兄弟堵卖家",
+          "offset": 427,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "golden-winged-peng-human-052",
+          "usage": "speaker",
+          "label": "大鹏",
+          "quote": "金翅大鹏（俯视她）：我刚刚听见",
+          "offset": 373,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "green-maned-lion-human-052",
+          "usage": "visual",
+          "label": "青毛狮王",
+          "quote": "前路忽被三名大汉堵住",
+          "offset": 256,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "six-tusked-elephant-human-052",
+          "usage": "visual",
+          "label": "六牙白象",
+          "quote": "前路忽被三名大汉堵住",
+          "offset": 256,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "peng-halberd-053-default",
+          "usage": "visual",
+          "label": "大戟",
+          "quote": "自己摸出大戟",
+          "offset": 441,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "jiang-cunyou-real-052",
+          "usage": "speaker",
+          "label": "江存幽定向声音",
+          "quote": "只有金翅大鹏听得见的声音，冷冷响起",
+          "offset": 534,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "nanjiang-ghost-market-053-day",
+          "usage": "visual",
+          "label": "鬼市",
+          "quote": "场景：鬼市、东土韶光谷，夜至日，内外",
+          "offset": 741,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "shaoguang-valley-board-053-day",
+          "usage": "visual",
+          "label": "韶光谷棋处",
+          "quote": "韶光谷老树下，江存幽的手离开棋盘",
+          "offset": 1070,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "golden-winged-peng-human-052",
+          "usage": "visual",
+          "label": "鬼市大鹏",
+          "quote": "金翅大鹏默算许久",
+          "offset": 931,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "golden-winged-peng-human-052",
+          "usage": "speaker",
+          "label": "大鹏",
+          "quote": "金翅大鹏：你想杀谁？",
+          "offset": 821,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "jiang-cunyou-real-052",
+          "usage": "speaker",
+          "label": "江存幽远程声音",
+          "quote": "江存幽（声音）：你很需要天晶石？",
+          "offset": 790,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "jiang-cunyou-real-052",
+          "usage": "visual",
+          "label": "江存幽谷中本体",
+          "quote": "韶光谷老树下，江存幽的手离开棋盘",
+          "offset": 1070,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "mu-wanjun-048-default",
+          "usage": "visual",
+          "label": "隔黑纱暮晚君",
+          "quote": "暮晚君隔黑纱望着他",
+          "offset": 1087,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "mu-wanjun-unveiled-049",
+          "usage": "speaker",
+          "label": "暮晚君",
+          "quote": "暮晚君：坏的彻底",
+          "offset": 1139,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "shaoguang-chessboard-053-default",
+          "usage": "visual",
+          "label": "棋盘",
+          "quote": "江存幽的手离开棋盘",
+          "offset": 1077,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "green-maned-lion-human-052",
+          "usage": "visual",
+          "label": "青狮鬼市等待",
+          "quote": "三妖仍在等待",
+          "offset": 1279,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "six-tusked-elephant-human-052",
+          "usage": "visual",
+          "label": "白象鬼市等待",
+          "quote": "三妖仍在等待",
+          "offset": 1279,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "nanjiang-ghost-market-053-day",
+          "usage": "visual",
+          "label": "鬼市",
+          "quote": "场景：鬼市入口及交易摊前，日，内外",
+          "offset": 1306,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型从朝廷打探到山脚位置",
+          "offset": 1350,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：这算挑衅么？",
+          "offset": 1407,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "女孩折下一朵发光花冠",
+          "offset": 1424,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "ghost-market-light-flower-053-default",
+          "usage": "visual",
+          "label": "冷白发光花冠",
+          "quote": "女孩折下一朵发光花冠",
+          "offset": 1424,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "ghost-market-vendor-053-default",
+          "usage": "visual",
+          "label": "黑袍卖家",
+          "quote": "黑袍卖家呼吸立即急了",
+          "offset": 1515,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "ghost-market-vendor-053-default",
+          "usage": "speaker",
+          "label": "卖家",
+          "quote": "卖家：小先生，第一次来吧？",
+          "offset": 1468,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "nanjiang-banyan-wood-052-default",
+          "usage": "visual",
+          "label": "老榕树木块",
+          "quote": "顺手取出老榕树所赠木块",
+          "offset": 1503,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "ghost-market-rolling-eye-053-default",
+          "usage": "visual",
+          "label": "转动眼球",
+          "quote": "转动眼球、扭曲黑团、铜钱面具摆在面前",
+          "offset": 1565,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "ghost-market-black-mass-053-default",
+          "usage": "visual",
+          "label": "扭曲黑团",
+          "quote": "转动眼球、扭曲黑团、铜钱面具摆在面前",
+          "offset": 1565,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "ghost-market-coin-mask-053-default",
+          "usage": "visual",
+          "label": "铜钱面具",
+          "quote": "转动眼球、扭曲黑团、铜钱面具摆在面前",
+          "offset": 1565,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "meirenyao-soft-sword-053-default",
+          "usage": "visual",
+          "label": "美人腰",
+          "quote": "美人腰转到他手中",
+          "offset": 1635,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "golden-winged-peng-human-052",
+          "usage": "visual",
+          "label": "大鹏",
+          "quote": "三名大汉已经悄悄跟上",
+          "offset": 1674,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "golden-winged-peng-human-052",
+          "usage": "speaker",
+          "label": "大鹏",
+          "quote": "金翅大鹏（迟疑）：我总感觉不对劲。",
+          "offset": 1687,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "green-maned-lion-human-052",
+          "usage": "visual",
+          "label": "青狮",
+          "quote": "三名大汉已经悄悄跟上",
+          "offset": 1674,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "green-maned-lion-human-052",
+          "usage": "speaker",
+          "label": "青狮",
+          "quote": "青毛狮王：好歹是听雪楼的人",
+          "offset": 1706,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "six-tusked-elephant-human-052",
+          "usage": "visual",
+          "label": "白象",
+          "quote": "三名大汉已经悄悄跟上",
+          "offset": 1674,
+          "sceneId": "53-03"
+        },
+        {
+          "assetId": "nanjiang-market-mountain-053-day",
+          "usage": "visual",
+          "label": "鬼市外山野",
+          "quote": "场景：鬼市外山野，日，外",
+          "offset": 1791,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型仍站在远处",
+          "offset": 1918,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（对窥视者说）：我对你很失望。",
+          "offset": 1943,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "身旁女孩也毫发无伤",
+          "offset": 1931,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "xia-red-jacket-049",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：快了？",
+          "offset": 2474,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "yin-yang-bottle-053-default",
+          "usage": "visual",
+          "label": "阴阳二气瓶",
+          "quote": "阴阳二气瓶便被祭起",
+          "offset": 1832,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "meirenyao-soft-sword-053-default",
+          "usage": "visual",
+          "label": "美人腰",
+          "quote": "方闲_白袍造型抬手，美人腰划出细光",
+          "offset": 2138,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "peng-halberd-053-default",
+          "usage": "visual",
+          "label": "大戟",
+          "quote": "折断大戟",
+          "offset": 2207,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "golden-winged-peng-human-052",
+          "usage": "visual",
+          "label": "大鹏人形",
+          "quote": "金翅大鹏握瓶冷笑",
+          "offset": 1857,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "golden-winged-peng-plain-052",
+          "usage": "speaker",
+          "label": "大鹏回人身",
+          "quote": "金翅大鹏：仙师，你看我还有救么？",
+          "offset": 2219,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "golden-winged-peng-plain-052",
+          "usage": "visual",
+          "label": "大鹏回人身",
+          "quote": "金翅大鹏立即化回人身",
+          "offset": 2196,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "golden-winged-peng-trueform-053",
+          "usage": "visual",
+          "label": "大鹏法身",
+          "quote": "大鹏双翼遮天",
+          "offset": 2081,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "green-maned-lion-trueform-053",
+          "usage": "visual",
+          "label": "青狮法身",
+          "quote": "青狮张开城门般的大口",
+          "offset": 2095,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "green-maned-lion-trueform-053",
+          "usage": "speaker",
+          "label": "青狮",
+          "quote": "青毛狮王：呵？现在投降？晚了！",
+          "offset": 2120,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "green-maned-lion-human-052",
+          "usage": "speaker",
+          "label": "青狮齐声",
+          "quote": "青毛狮王、六牙白象：大哥高！大哥硬！",
+          "offset": 1877,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "six-tusked-elephant-human-052",
+          "usage": "speaker",
+          "label": "白象齐声",
+          "quote": "青毛狮王、六牙白象：大哥高！大哥硬！",
+          "offset": 1877,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "six-tusked-elephant-trueform-053",
+          "usage": "visual",
+          "label": "白象法身",
+          "quote": "巨象踏碎山峰",
+          "offset": 2088,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "six-tusked-elephant-trueform-053",
+          "usage": "speaker",
+          "label": "白象",
+          "quote": "六牙白象（怒吼）：大哥你！",
+          "offset": 2244,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "shaoguang-valley-board-053-day",
+          "usage": "visual",
+          "label": "韶光谷老树下",
+          "quote": "场景：韶光谷老树下，日，外",
+          "offset": 2550,
+          "sceneId": "53-05"
+        },
+        {
+          "assetId": "jiang-cunyou-real-052",
+          "usage": "visual",
+          "label": "江存幽",
+          "quote": "江存幽落子的手停住",
+          "offset": 2589,
+          "sceneId": "53-05"
+        },
+        {
+          "assetId": "jiang-cunyou-real-052",
+          "usage": "speaker",
+          "label": "江存幽",
+          "quote": "江存幽：不一定",
+          "offset": 2653,
+          "sceneId": "53-05"
+        },
+        {
+          "assetId": "mu-wanjun-048-default",
+          "usage": "visual",
+          "label": "暮晚君黑纱",
+          "quote": "暮晚君也看向那片空处",
+          "offset": 2599,
+          "sceneId": "53-05"
+        },
+        {
+          "assetId": "mu-wanjun-unveiled-049",
+          "usage": "speaker",
+          "label": "暮晚君声音",
+          "quote": "暮晚君：赢不了的",
+          "offset": 2618,
+          "sceneId": "53-05"
+        },
+        {
+          "assetId": "shaoguang-chessboard-053-default",
+          "usage": "visual",
+          "label": "棋盘",
+          "quote": "江存幽（落一子）",
+          "offset": 2687,
+          "sceneId": "53-05"
+        },
+        {
+          "assetId": "qing-cloth-bag-053-default",
+          "usage": "visual",
+          "label": "布袋",
+          "quote": "青槐_面具易容攥着布袋",
+          "offset": 92,
+          "sceneId": "53-01"
+        },
+        {
+          "assetId": "green-maned-lion-human-052",
+          "usage": "visual",
+          "label": "青毛狮王_黑袍人形",
+          "quote": "两名兄弟立即叫好",
+          "offset": 1866,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "six-tusked-elephant-human-052",
+          "usage": "visual",
+          "label": "六牙白象_黑袍人形",
+          "quote": "两名兄弟立即叫好",
+          "offset": 1866,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "peng-halberd-053-default",
+          "usage": "visual",
+          "label": "大鹏大戟",
+          "quote": "金翅大鹏默算许久，握紧戟柄",
+          "offset": 931,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "mu-wanjun-048-default",
+          "usage": "speaker",
+          "label": "暮晚君_黑纱遮面",
+          "quote": "暮晚君：坏的彻底",
+          "offset": 1139,
+          "sceneId": "53-02"
+        },
+        {
+          "assetId": "mu-wanjun-048-default",
+          "usage": "speaker",
+          "label": "暮晚君_黑纱遮面",
+          "quote": "暮晚君：赢不了的",
+          "offset": 2618,
+          "sceneId": "53-05"
+        },
+        {
+          "assetId": "golden-winged-peng-human-052",
+          "usage": "speaker",
+          "label": "金翅大鹏",
+          "quote": "金翅大鹏（退后）：咱们之间……可能产生了一点小小的误会，但是不打紧，以后都是兄弟！年纪大了，认错人了，我以为你是明正卿呢，没别的事，老哥我先走了啊！",
+          "offset": 1992,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "green-maned-lion-human-052",
+          "usage": "speaker",
+          "label": "青狮笑声，按紧前齐声推定",
+          "quote": "笑声渐低",
+          "offset": 1898,
+          "sceneId": "53-04"
+        },
+        {
+          "assetId": "six-tusked-elephant-human-052",
+          "usage": "speaker",
+          "label": "白象笑声，按紧前齐声推定",
+          "quote": "笑声渐低",
+          "offset": 1898,
+          "sceneId": "53-04"
+        }
+      ]
+    }
+  ]
+}

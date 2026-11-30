@@ -1,0 +1,1083 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "wine-cup",
+      "name": "酒杯",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-zhengqing",
+      "name": "明正卿",
+      "kind": "character"
+    },
+    {
+      "id": "ming-fang-message-pendant",
+      "name": "明正卿交给方闲的联络玉佩",
+      "kind": "prop"
+    },
+    {
+      "id": "ming-personal-message-pendant",
+      "name": "明正卿自持联络玉佩",
+      "kind": "prop"
+    },
+    {
+      "id": "yaohuo-restaurant",
+      "name": "曜火酒楼客堂",
+      "kind": "scene"
+    },
+    {
+      "id": "li-yaohuo",
+      "name": "离曜火",
+      "kind": "character"
+    },
+    {
+      "id": "yaohuo-waiter",
+      "name": "曜火酒楼店小二",
+      "kind": "character"
+    },
+    {
+      "id": "xia-illusion-hat",
+      "name": "夏叶幻化小帽",
+      "kind": "prop"
+    },
+    {
+      "id": "chaoge-night-market",
+      "name": "朝歌夜市",
+      "kind": "scene"
+    },
+    {
+      "id": "yaohuo-restaurant-exterior",
+      "name": "曜火酒楼门前",
+      "kind": "scene"
+    },
+    {
+      "id": "yaohuo-upstairs-room",
+      "name": "曜火酒楼二楼雅间",
+      "kind": "scene"
+    },
+    {
+      "id": "hao-memory-sect",
+      "name": "郝天枸回忆门派",
+      "kind": "scene"
+    },
+    {
+      "id": "hao-memory-tea-stall",
+      "name": "郝天枸回忆茶摊",
+      "kind": "scene"
+    },
+    {
+      "id": "zuichunxuan-performance",
+      "name": "醉春轩演出区",
+      "kind": "scene"
+    },
+    {
+      "id": "hao-tiangu",
+      "name": "郝天枸",
+      "kind": "character"
+    },
+    {
+      "id": "xiao-qingdai",
+      "name": "萧青黛",
+      "kind": "character"
+    },
+    {
+      "id": "hao-memory-tea-girl",
+      "name": "郝天枸回忆卖茶少女",
+      "kind": "character"
+    },
+    {
+      "id": "yaohuo-customers",
+      "name": "曜火酒楼客人群像",
+      "kind": "character"
+    },
+    {
+      "id": "yaohuo-hired-bidders",
+      "name": "曜火酒楼雇来竞价者",
+      "kind": "character"
+    },
+    {
+      "id": "yaohuo-maid",
+      "name": "曜火酒楼丫鬟",
+      "kind": "character"
+    },
+    {
+      "id": "hao-luminous-pearl",
+      "name": "郝天枸夜明珠",
+      "kind": "prop"
+    },
+    {
+      "id": "hao-ten-year-contract",
+      "name": "郝天枸十年契约",
+      "kind": "prop"
+    },
+    {
+      "id": "hao-memory-hairpin",
+      "name": "郝天枸回忆赠送发簪",
+      "kind": "prop"
+    },
+    {
+      "id": "hao-message-storage-bag",
+      "name": "明正卿传讯玉佩储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "yaohuo-stage-white-silk",
+      "name": "曜火酒楼舞台白绫",
+      "kind": "prop"
+    },
+    {
+      "id": "yaohuo-stage-string-instrument",
+      "name": "曜火酒楼弦乐器",
+      "kind": "prop"
+    },
+    {
+      "id": "yaohuo-ranking-list",
+      "name": "曜火酒楼打赏榜",
+      "kind": "prop"
+    },
+    {
+      "id": "yaohuo-hibiscus-petals-038",
+      "name": "朱槿花瓣",
+      "kind": "prop"
+    },
+    {
+      "id": "hao-savings-038",
+      "name": "郝天枸积蓄",
+      "kind": "prop"
+    },
+    {
+      "id": "hao-pawned-magic-treasure-038",
+      "name": "郝天枸典当法宝",
+      "kind": "prop"
+    },
+    {
+      "id": "yaohuo-room-screen",
+      "name": "曜火酒楼雅间屏风",
+      "kind": "prop"
+    },
+    {
+      "id": "hao-memory-pawn",
+      "name": "郝天枸回忆典当处",
+      "kind": "scene"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "wine-cup-default",
+      "subjectId": "wine-cup",
+      "name": "酒杯",
+      "versionLabel": "酒杯",
+      "imagePrompt": "酒杯，纯白无缝背景，居中单视图，一只古风酒杯完整呈现，杯口与杯身清晰，材质及颜色可编辑，画面只出现酒杯。",
+      "aliases": [
+        "酒杯"
+      ]
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "ming-fang-message-pendant-default",
+      "subjectId": "ming-fang-message-pendant",
+      "name": "明正卿交给方闲的联络玉佩",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿交给方闲的联络玉佩，纯白无缝背景，居中单视图，一枚古风玉佩本体完整入镜，具体颜色与纹饰待定，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "明正卿交给方闲的联络玉佩"
+      ]
+    },
+    {
+      "id": "ming-personal-message-pendant-default",
+      "subjectId": "ming-personal-message-pendant",
+      "name": "明正卿自持联络玉佩",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿自持联络玉佩，纯白无缝背景，居中单视图，一枚古风玉佩本体完整入镜，与方闲持有玉佩可采用同系列，具体纹饰待定，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "明正卿自持联络玉佩"
+      ]
+    },
+    {
+      "id": "ming-zhengqing-white-031",
+      "subjectId": "ming-zhengqing",
+      "name": "明正卿_白衣",
+      "versionLabel": "白衣",
+      "imagePrompt": "古风修仙三维动画，明正卿本人，白衣少年，面貌连续，衣饰细节可编辑。",
+      "aliases": [
+        "明正卿"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音明亮，健谈轻快、咬字灵活，中等音量，中速偏快，中文普通话；口音为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "yaohuo-restaurant-day",
+      "subjectId": "yaohuo-restaurant",
+      "name": "曜火酒楼客堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 酒楼大堂客席、楼梯、门与二楼。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "曜火酒楼客堂"
+      ]
+    },
+    {
+      "id": "yaohuo-restaurant-night",
+      "subjectId": "yaohuo-restaurant",
+      "name": "曜火酒楼客堂-夜",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，夜，无人无动物。[1.空间档案] 曜火酒楼客堂，沿用日版骨架。[2.建筑骨架] 店门通大堂、楼梯通二楼。[3.五方十字坐标陈设] 前门后台、左楼梯、右桌席、中通道，方位可编辑。[4.光影与色彩] 夜间灯光。",
+      "aliases": [
+        "曜火酒楼"
+      ]
+    },
+    {
+      "id": "li-yaohuo-default",
+      "subjectId": "li-yaohuo",
+      "name": "离曜火",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，年轻成年男性，古风酒楼掌柜衣袍，面貌与服色可编辑；未明细节可编辑。",
+      "aliases": [
+        "离曜火"
+      ],
+      "voiceDescription": {
+        "text": "青年成年男声，中音明亮，利落清楚，中等音量，中速略快，普通话；音色与口音待试音。"
+      }
+    },
+    {
+      "id": "yaohuo-waiter-default",
+      "subjectId": "yaohuo-waiter",
+      "name": "曜火酒楼店小二",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，古风店伙计，性别年龄衣色可编辑；未明细节可编辑。",
+      "aliases": [
+        "曜火酒楼店小二",
+        "店小二"
+      ],
+      "voiceDescription": {
+        "text": "成年感声音，低声简短禀报，原稿未提供具体话语，性别、音色和口音可编辑。"
+      }
+    },
+    {
+      "id": "xia-illusion-hat-default",
+      "subjectId": "xia-illusion-hat",
+      "name": "夏叶幻化小帽",
+      "versionLabel": "常态",
+      "imagePrompt": "夏叶幻化小帽，纯白无缝背景，居中单视图，一顶小帽，颜色形制未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "夏叶幻化小帽"
+      ]
+    },
+    {
+      "id": "chaoge-night-market-night",
+      "subjectId": "chaoge-night-market",
+      "name": "朝歌夜市",
+      "versionLabel": "夜",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 朝歌夜市街道与摊铺。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "朝歌夜市"
+      ]
+    },
+    {
+      "id": "yaohuo-restaurant-exterior-day",
+      "subjectId": "yaohuo-restaurant-exterior",
+      "name": "曜火酒楼门前",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 曜火酒楼门前街道及店门。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "曜火酒楼门前"
+      ]
+    },
+    {
+      "id": "yaohuo-upstairs-room-day",
+      "subjectId": "yaohuo-upstairs-room",
+      "name": "曜火酒楼二楼雅间",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 雅间屏风隔开内外座与通向楼道的门。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "曜火酒楼二楼雅间"
+      ]
+    },
+    {
+      "id": "hao-memory-sect-unknown",
+      "subjectId": "hao-memory-sect",
+      "name": "郝天枸回忆门派",
+      "versionLabel": "未定",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 郝天枸采药当值的门派，具体位置与时段未明。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "郝天枸回忆门派"
+      ]
+    },
+    {
+      "id": "hao-memory-tea-stall-unknown",
+      "subjectId": "hao-memory-tea-stall",
+      "name": "郝天枸回忆茶摊",
+      "versionLabel": "未定",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 卖茶少女所在茶摊，位置与时段未明。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "郝天枸回忆茶摊"
+      ]
+    },
+    {
+      "id": "zuichunxuan-performance-unknown",
+      "subjectId": "zuichunxuan-performance",
+      "name": "醉春轩演出区",
+      "versionLabel": "未定",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，无人无动物。[1.空间档案] 醉春轩台上和台下，回忆时段未明。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方向可编辑。[4.光影与色彩] 按原文时段照明。",
+      "aliases": [
+        "醉春轩演出区"
+      ]
+    },
+    {
+      "id": "fang-stage-fangxian",
+      "subjectId": "fang-xian",
+      "name": "方闲_方娴演出",
+      "versionLabel": "方娴演出",
+      "imagePrompt": "架空古风修仙三维动画，方闲本人白袍造型，以方娴为演出化名；衣袂舒展，演出妆容及发型未明可编辑，不假定更换真实身份。",
+      "aliases": [
+        "方闲_白袍造型",
+        "方娴"
+      ],
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "hao-tiangu-default",
+      "subjectId": "hao-tiangu",
+      "name": "郝天枸",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性修士常服，面貌与服色可编辑；未明细节可编辑。",
+      "aliases": [
+        "郝天枸"
+      ],
+      "voiceDescription": {
+        "text": "青年男声，中音清亮，表达直接、咬字清楚，中等音量，中速，普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "xiao-qingdai-default",
+      "subjectId": "xiao-qingdai",
+      "name": "萧青黛",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，成年女性演出人物，衣妆容貌细节未明可编辑；未明细节可编辑。",
+      "aliases": [
+        "萧青黛"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女性声音，中音柔和，克制清楚，中等偏轻，中速，普通话；具体音色待试音。"
+      }
+    },
+    {
+      "id": "hao-memory-tea-girl-default",
+      "subjectId": "hao-memory-tea-girl",
+      "name": "郝天枸回忆卖茶少女",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，少女市井古风服，容貌服色可编辑；未明细节可编辑。",
+      "aliases": [
+        "郝天枸回忆卖茶少女"
+      ]
+    },
+    {
+      "id": "yaohuo-customers-default",
+      "subjectId": "yaohuo-customers",
+      "name": "曜火酒楼客人群像",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，若干酒楼客人，各人物可区分；未明细节可编辑。",
+      "aliases": [
+        "曜火酒楼客人群像",
+        "百姓",
+        "众客人",
+        "围观百姓"
+      ],
+      "voiceDescription": {
+        "text": "多人混合现场人声，欢呼、加赏及喧哗；原稿未写具体金额及喊词，音色与性别可编辑。"
+      }
+    },
+    {
+      "id": "yaohuo-hired-bidders-default",
+      "subjectId": "yaohuo-hired-bidders",
+      "name": "曜火酒楼雇来竞价者",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，若干雇来竞价者，混在人群中，人物可区分；未明细节可编辑。",
+      "aliases": [
+        "曜火酒楼雇来竞价者"
+      ],
+      "voiceDescription": {
+        "text": "人群中的多人竞价声，原稿未给逐字出价及金额，声音细节可编辑。"
+      }
+    },
+    {
+      "id": "yaohuo-maid-default",
+      "subjectId": "yaohuo-maid",
+      "name": "曜火酒楼丫鬟",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，古风丫鬟，衣饰年龄可编辑；未明细节可编辑。",
+      "aliases": [
+        "曜火酒楼丫鬟"
+      ]
+    },
+    {
+      "id": "hao-luminous-pearl-default",
+      "subjectId": "hao-luminous-pearl",
+      "name": "郝天枸夜明珠",
+      "versionLabel": "常态",
+      "imagePrompt": "郝天枸夜明珠，纯白无缝背景，居中单视图，一颗圆润夜明珠，可见柔光，颜色未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "郝天枸夜明珠"
+      ]
+    },
+    {
+      "id": "hao-ten-year-contract-default",
+      "subjectId": "hao-ten-year-contract",
+      "name": "郝天枸十年契约",
+      "versionLabel": "常态",
+      "imagePrompt": "郝天枸十年契约，纯白无缝背景，居中单视图，一份古风契约，除十年期限外具体字样未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "郝天枸十年契约"
+      ]
+    },
+    {
+      "id": "hao-memory-hairpin-default",
+      "subjectId": "hao-memory-hairpin",
+      "name": "郝天枸回忆赠送发簪",
+      "versionLabel": "常态",
+      "imagePrompt": "郝天枸回忆赠送发簪，纯白无缝背景，居中单视图，一支古风发簪，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "郝天枸回忆赠送发簪"
+      ]
+    },
+    {
+      "id": "hao-message-storage-bag-default",
+      "subjectId": "hao-message-storage-bag",
+      "name": "明正卿传讯玉佩储物袋",
+      "versionLabel": "常态",
+      "imagePrompt": "明正卿传讯玉佩储物袋，纯白无缝背景，居中单视图，一只古风储物袋，与其他袋是否同一实物未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "明正卿传讯玉佩储物袋"
+      ]
+    },
+    {
+      "id": "yaohuo-stage-white-silk-default",
+      "subjectId": "yaohuo-stage-white-silk",
+      "name": "曜火酒楼舞台白绫",
+      "versionLabel": "常态",
+      "imagePrompt": "曜火酒楼舞台白绫，纯白无缝背景，居中单视图，一段完整白绫，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "曜火酒楼舞台白绫"
+      ]
+    },
+    {
+      "id": "yaohuo-stage-string-instrument-default",
+      "subjectId": "yaohuo-stage-string-instrument",
+      "name": "曜火酒楼弦乐器",
+      "versionLabel": "常态",
+      "imagePrompt": "曜火酒楼弦乐器，纯白无缝背景，居中单视图，一件可拨弦的古风弦乐器，具体是琴还是琵琶原文未明，不锁定种类，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "曜火酒楼弦乐器"
+      ]
+    },
+    {
+      "id": "yaohuo-ranking-list-default",
+      "subjectId": "yaohuo-ranking-list",
+      "name": "曜火酒楼打赏榜",
+      "versionLabel": "常态",
+      "imagePrompt": "曜火酒楼打赏榜，纯白无缝背景，居中单视图，一份榜单，可辨姓名郝天枸，其他未明文字不杜撰，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "曜火酒楼打赏榜"
+      ]
+    },
+    {
+      "id": "yaohuo-hibiscus-petals-038-default",
+      "subjectId": "yaohuo-hibiscus-petals-038",
+      "name": "朱槿花瓣",
+      "versionLabel": "常态",
+      "imagePrompt": "朱槿花瓣，纯白无缝背景，居中单视图，一组朱槿散落花瓣；漫天飘落为动态镜头效果，画面只出现该资产；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "朱槿花瓣"
+      ]
+    },
+    {
+      "id": "hao-savings-038-default",
+      "subjectId": "hao-savings-038",
+      "name": "郝天枸积蓄",
+      "versionLabel": "常态",
+      "imagePrompt": "郝天枸积蓄，纯白无缝背景，居中单视图，一份可被递交的积蓄，币种、数额及形态未明可编辑，画面只出现该资产；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "郝天枸积蓄"
+      ]
+    },
+    {
+      "id": "hao-pawned-magic-treasure-038-default",
+      "subjectId": "hao-pawned-magic-treasure-038",
+      "name": "郝天枸典当法宝",
+      "versionLabel": "常态",
+      "imagePrompt": "郝天枸典当法宝，纯白无缝背景，居中单视图，一件随身法宝，形制、颜色与功能未明，不指定为已知武器，画面只出现该资产；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "郝天枸典当法宝"
+      ]
+    },
+    {
+      "id": "yaohuo-room-screen-default",
+      "subjectId": "yaohuo-room-screen",
+      "name": "曜火酒楼雅间屏风",
+      "versionLabel": "常态",
+      "imagePrompt": "曜火酒楼雅间屏风，纯白无缝背景，居中单视图，一座完整的古风立式屏风，屏面可遮挡视线，画面只出现该资产；具体材质与图案未明确，可编辑。",
+      "aliases": [
+        "曜火酒楼雅间屏风"
+      ]
+    },
+    {
+      "id": "hao-memory-pawn-unknown",
+      "subjectId": "hao-memory-pawn",
+      "name": "郝天枸回忆典当处",
+      "versionLabel": "未定",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，回忆交易空间空景，无人无动物。[1.空间档案] 郝天枸回忆典当并签约之处，原稿未指具体地点、时段及内外，只取交易所需近处范围。[2.建筑骨架] 无可证建筑结构，背景不具象化门窗或外景，留出交易与签约动作空间。[3.五方十字坐标陈设] 前为交易近处，中为签约区域，后为低辨识度背景，左右为可编辑边界；构图方位不作为原稿事实。[4.光影与色彩] 不强设日夜，局部柔光保证纸笔及法宝可读，具体色调供回忆段镜头编辑。",
+      "aliases": [
+        "郝天枸回忆典当处"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e038",
+      "number": 38,
+      "title": "第三十八集",
+      "script": "第38集　方娴姑娘登台\r\n\r\n38-1\r\n场景：曜火酒楼客堂，夜，内\r\n人物：方闲_白袍造型、夏叶、离曜火\r\n\r\n△方闲_白袍造型握着玉佩，离曜火却先摇了头。\r\n离曜火：明正卿？赚姑娘的钱的确是个办法，可言行举止，仪表神态，琴棋书画，礼乐骑射，诗词歌赋……他会哪样？全靠卖脸吗？姑娘们找他手谈，难不成两个人对着下五子棋？\r\n方闲_白袍造型（向玉佩传讯）：男孩子嘛，总得让他学着接受，学着成长。在吗？\r\n离曜火：我觉得明正卿……成长上限有点低。他那张嘴，师兄你也清楚，万一忍不住嘴瓢，惹姑娘生气，我曜火酒楼的招牌就砸了。\r\n△玉佩没有回应。离曜火转身，直直看向方闲_白袍造型，笑容慢慢堆起来。\r\n离曜火：那……师兄你会唱曲吗？\r\n△方闲_白袍造型脸色沉了。离曜火不退，又往前凑一点。\r\n离曜火：师兄，你可能不知道，萧青黛很赚钱的，每弹完一曲，收来的缠头不计其数啊……\r\n方闲_白袍造型（艰难）：曲子……略知一二。\r\n离曜火：来一段？\r\n夏叶（求知地看过来）：掌柜的……\r\n方闲_白袍造型（攥拳）：行。\r\n△他清嗓，唱起一段凄切婉转的《留余庆》。夏叶认真听着，离曜火却抬手叫停。\r\n离曜火：停停停！师兄，山上现在还教这个呢？\r\n方闲_白袍造型：怎么？不好听？那我给你换一段。\r\n△他换成《枉凝眉》，仍是伤感曲调。离曜火又打断，语气斩钉截铁。\r\n离曜火：不对！好听归好听，没用！现在都不爱听这些了！\r\n方闲_白袍造型：那听什么？\r\n离曜火（拍桌，一字一顿）：惊雷！情债！刀山火海！\r\n△酒盅震了三震。方闲_白袍造型抓着头发，久久说不出话，夏叶在旁边看看桌面，又悄悄看他。\r\n方闲_白袍造型：你是说，萧青黛也唱这个？清倌人？文人雅士？这是否有些……\r\n离曜火：师兄，你就从了吧。今非昔比，目前各行各业竞争很激烈的，你不唱，有的是人愿意唱。\r\n方闲_白袍造型（推开他）：我不能接受。我偏唱普通曲子，那萧青黛还能比我好看？！\r\n离曜火（立即接话）：对对对！就等你这句话！师兄你终于想通了，单论相貌，谁能比你漂亮？乐器会吧？\r\n方闲_白袍造型：琴和琵琶都会一点。\r\n离曜火：围棋呢？\r\n方闲_白袍造型：我建议把手谈改成隔着屏风对话。\r\n离曜火：好！都依你！萧青黛走媚俗路线，咱主打一个出淤泥而不染！跟客人保持距离感。师兄你的难处，我感同身受，客人打赏的所有收入，我分文不取，全归你！\r\n离曜火：萧青黛身价贵得很，醉春轩已是强弩之末，风头被咱们压下去后，断了财路，撑不久的。萧青黛一走，剩下的全交给我，下次师兄你再来，保证送你波大礼！\r\n△方闲_白袍造型低头半晌，终于又吐出一个字。\r\n方闲_白袍造型：行。\r\n\r\n38-2\r\n场景：朝歌夜市、曜火酒楼门前，夜至日，外\r\n人物：明正卿、离曜火、郝天枸、百姓\r\n\r\n△朝歌灯火通明。明正卿走在夜市里，玉佩亮起，只有“在吗”二字。他迟疑着看了很久，最后把玉佩丢回储物袋，继续看街景。\r\n△翌日，曜火酒楼门前，离曜火向来客宣称请来了世上最美的女子。郝天枸本要去醉春轩，听见这话，停住脚。\r\n郝天枸（不服）：世上还有比萧姑娘更好的女子？真的吗？我不信。让我亲眼看看。\r\n△他摸摸怀中夜明珠，改道进门，特意朝厅里台上看了一眼，坐下来等。\r\n△短暂回溯。郝天枸在门派里采药、当值，将辛苦所得一份份存起；后来，把积蓄递给卖茶少女，次日再来，人已不见。\r\n△再后来，他在醉春轩台下仰望萧青黛，把簪子捐上去，名字仍没登榜。最后连随身法宝也当掉，签下十年做工的契约，才换得眼下这颗夜明珠。\r\n△回到厅中，郝天枸正襟危坐，等着挑出这场表演的不是。\r\n\r\n38-3\r\n场景：曜火酒楼客堂，日，内\r\n人物：方闲_白袍造型（化名方娴）、离曜火、郝天枸、店小二、众客人\r\n\r\n△白绫从高处垂下。衣袂舒展，方闲_白袍造型以“方娴姑娘”的身份从绫上缓缓落下，朱槿花瓣漫天飞舞。\r\n方娴（唱）：滴不尽相思血泪抛红豆，开不完春柳春花满画楼……睡不稳纱窗风雨黄昏后，忘不了新愁与旧愁……\r\n△郝天枸仰着脸，一片花瓣落在面上，也没伸手拂。原本挑剔的神情消失，眼里只剩台上的人。\r\n郝天枸（失神）：我的天呐……\r\n离曜火：诸位客官，我们曜火酒楼特意为方姑娘开设榜单，排名靠前的，有机会获得……\r\n郝天枸（猛地起身）：别说了！我捐！\r\n△他双手颤着捧出夜明珠，高举到胸前，生怕小二没注意到这份赏物，小二连忙接过。离曜火扬手喝彩，客人跟着一轮轮加赏。\r\n离曜火：好！少侠真英雄！\r\n△一曲唱罢，方娴仍低头拨弦，不接客人的喧哗。郝天枸盯着榜单，头随名次上上下下，直到名单停住，自己的名字仍在，才敢呼气。\r\n△离曜火雇来的人也在人群中出价，金额慢慢攀高，再由他安排的小二记下。台上弦声未断，台下的热闹已经远超前一日。\r\n离曜火（念名）：郝天枸。\r\n郝天枸（眼圈一红）：噫！好！我中了！我中了！\r\n△丫鬟示意他跟上。郝天枸起身时险些被椅脚绊住，赶紧理好衣裳，郑重往楼上走。\r\n\r\n38-4\r\n场景：曜火酒楼二楼雅间，日，内\r\n人物：方闲_白袍造型（化名方娴）、郝天枸\r\n\r\n△屏风将两人隔开。郝天枸双手交叉，坐在外侧，紧张得连呼吸也尽量放轻。方闲_白袍造型在里侧坐定，没有催他。\r\n郝天枸（结巴）：晚，晚上好啊……\r\n方娴：嗯。\r\n郝天枸：吃了吗？\r\n方娴：嗯。\r\n郝天枸：多喝热水。\r\n方娴：哦。\r\n△得到回应，郝天枸肩膀慢慢放松，身子向前倾，话也渐渐多了起来。\r\n郝天枸：方姑娘，我感觉我的世界只有你一个人了。只要你喜欢，我做什么都可以。我会一直支持你的！\r\n△屏风内再没有声音。郝天枸等了等，脸上喜色慢慢变成慌张，双手在膝上攥得更紧。\r\n郝天枸：怎么了？出什么问题了么？方姑娘，你是不是心情不好，怎么一直不说话？方姑娘，你要注意身体，生病了我会很心疼的！方姑娘，我是不是做错什么了？\r\n△屏风后的方闲_白袍造型沉默坐着。外头的人越来越急，几乎要把身子缩到椅子里。\r\n郝天枸：我以后会和你保持距离的，求求你不要不理我……\r\n\r\n【第38集完】",
+      "scriptDigest": "6a404366c767d3a94eb411df6381407c509c9aa58e1a7e6f19b2c87380eabedb",
+      "allowedAssetIds": [
+        "yaohuo-restaurant-night",
+        "fang-white",
+        "xia-human-tied-hair",
+        "li-yaohuo-default",
+        "ming-fang-message-pendant-default",
+        "wine-cup-default",
+        "chaoge-night-market-night",
+        "yaohuo-restaurant-exterior-day",
+        "yaohuo-restaurant-day",
+        "hao-memory-sect-unknown",
+        "hao-memory-tea-stall-unknown",
+        "zuichunxuan-performance-unknown",
+        "ming-zhengqing-white-031",
+        "hao-tiangu-default",
+        "hao-memory-tea-girl-default",
+        "xiao-qingdai-default",
+        "ming-personal-message-pendant-default",
+        "hao-message-storage-bag-default",
+        "hao-luminous-pearl-default",
+        "hao-memory-hairpin-default",
+        "hao-ten-year-contract-default",
+        "fang-stage-fangxian",
+        "yaohuo-waiter-default",
+        "yaohuo-customers-default",
+        "yaohuo-hired-bidders-default",
+        "yaohuo-maid-default",
+        "yaohuo-stage-white-silk-default",
+        "yaohuo-stage-string-instrument-default",
+        "yaohuo-ranking-list-default",
+        "yaohuo-upstairs-room-day",
+        "yaohuo-hibiscus-petals-038-default",
+        "hao-savings-038-default",
+        "hao-pawned-magic-treasure-038-default",
+        "yaohuo-room-screen-default",
+        "hao-memory-pawn-unknown",
+        "xia-illusion-hat-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "yaohuo-restaurant-night",
+          "usage": "visual",
+          "label": "曜火酒楼夜",
+          "quote": "场景：曜火酒楼客堂，夜，内",
+          "offset": 21,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型握着玉佩",
+          "offset": 58,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲演唱",
+          "quote": "他清嗓，唱起一段凄切婉转的《留余庆》",
+          "offset": 452,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶认真听着",
+          "offset": 471,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶（求知地看过来）：掌柜的……",
+          "offset": 417,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "li-yaohuo-default",
+          "usage": "visual",
+          "label": "离曜火",
+          "quote": "离曜火却先摇了头",
+          "offset": 70,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "li-yaohuo-default",
+          "usage": "speaker",
+          "label": "离曜火",
+          "quote": "离曜火：来一段？",
+          "offset": 407,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "ming-fang-message-pendant-default",
+          "usage": "visual",
+          "label": "方闲持传讯玉佩",
+          "quote": "方闲_白袍造型握着玉佩",
+          "offset": 58,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "wine-cup-default",
+          "usage": "visual",
+          "label": "酒盅",
+          "quote": "酒盅震了三震",
+          "offset": 640,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "xiao-qingdai-default",
+          "usage": "mention",
+          "label": "萧青黛",
+          "quote": "萧青黛很赚钱的",
+          "offset": 356,
+          "sceneId": "38-01"
+        },
+        {
+          "assetId": "chaoge-night-market-night",
+          "usage": "visual",
+          "label": "朝歌夜市",
+          "quote": "朝歌灯火通明。明正卿走在夜市里",
+          "offset": 1149,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "yaohuo-restaurant-exterior-day",
+          "usage": "visual",
+          "label": "酒楼门前",
+          "quote": "翌日，曜火酒楼门前",
+          "offset": 1208,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "yaohuo-restaurant-day",
+          "usage": "visual",
+          "label": "曜火客堂",
+          "quote": "回到厅中，郝天枸正襟危坐",
+          "offset": 1453,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-memory-sect-unknown",
+          "usage": "visual",
+          "label": "郝天枸回忆门派",
+          "quote": "郝天枸在门派里采药、当值",
+          "offset": 1337,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-memory-tea-stall-unknown",
+          "usage": "visual",
+          "label": "郝天枸回忆茶摊",
+          "quote": "把积蓄递给卖茶少女",
+          "offset": 1364,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "zuichunxuan-performance-unknown",
+          "usage": "visual",
+          "label": "醉春轩回忆",
+          "quote": "在醉春轩台下仰望萧青黛",
+          "offset": 1392,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "ming-zhengqing-white-031",
+          "usage": "visual",
+          "label": "明正卿",
+          "quote": "明正卿走在夜市里",
+          "offset": 1156,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "li-yaohuo-default",
+          "usage": "visual",
+          "label": "离曜火",
+          "quote": "离曜火向来客宣称请来了世上最美的女子",
+          "offset": 1218,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-tiangu-default",
+          "usage": "visual",
+          "label": "郝天枸",
+          "quote": "郝天枸本要去醉春轩",
+          "offset": 1237,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-tiangu-default",
+          "usage": "speaker",
+          "label": "郝天枸",
+          "quote": "郝天枸（不服）：世上还有比萧姑娘更好的女子？",
+          "offset": 1258,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-memory-tea-girl-default",
+          "usage": "visual",
+          "label": "卖茶少女",
+          "quote": "把积蓄递给卖茶少女",
+          "offset": 1364,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "xiao-qingdai-default",
+          "usage": "visual",
+          "label": "回忆萧青黛",
+          "quote": "在醉春轩台下仰望萧青黛",
+          "offset": 1392,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "ming-personal-message-pendant-default",
+          "usage": "visual",
+          "label": "明正卿玉佩",
+          "quote": "明正卿走在夜市里，玉佩亮起",
+          "offset": 1156,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-message-storage-bag-default",
+          "usage": "visual",
+          "label": "明正卿储物袋",
+          "quote": "把玉佩丢回储物袋",
+          "offset": 1190,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-luminous-pearl-default",
+          "usage": "visual",
+          "label": "夜明珠",
+          "quote": "他摸摸怀中夜明珠",
+          "offset": 1298,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-memory-hairpin-default",
+          "usage": "visual",
+          "label": "回忆发簪",
+          "quote": "把簪子捐上去",
+          "offset": 1404,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-ten-year-contract-default",
+          "usage": "visual",
+          "label": "契约",
+          "quote": "签下十年做工的契约",
+          "offset": 1429,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "yaohuo-restaurant-day",
+          "usage": "visual",
+          "label": "曜火酒楼客堂",
+          "quote": "场景：曜火酒楼客堂，日，内",
+          "offset": 1488,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "fang-stage-fangxian",
+          "usage": "visual",
+          "label": "方娴即方闲",
+          "quote": "方闲_白袍造型以“方娴姑娘”的身份从绫上缓缓落下",
+          "offset": 1553,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "fang-stage-fangxian",
+          "usage": "speaker",
+          "label": "方娴演唱",
+          "quote": "方娴（唱）：滴不尽相思血泪抛红豆",
+          "offset": 1589,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "li-yaohuo-default",
+          "usage": "visual",
+          "label": "离曜火",
+          "quote": "离曜火扬手喝彩",
+          "offset": 1799,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "li-yaohuo-default",
+          "usage": "speaker",
+          "label": "离曜火",
+          "quote": "离曜火：好！少侠真英雄！",
+          "offset": 1819,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "hao-tiangu-default",
+          "usage": "visual",
+          "label": "郝天枸",
+          "quote": "郝天枸仰着脸",
+          "offset": 1642,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "hao-tiangu-default",
+          "usage": "speaker",
+          "label": "郝天枸",
+          "quote": "郝天枸（失神）：我的天呐……",
+          "offset": 1685,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-waiter-default",
+          "usage": "visual",
+          "label": "小二",
+          "quote": "小二连忙接过",
+          "offset": 1792,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-customers-default",
+          "usage": "visual",
+          "label": "客人",
+          "quote": "客人跟着一轮轮加赏",
+          "offset": 1807,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-hired-bidders-default",
+          "usage": "visual",
+          "label": "雇来竞价者",
+          "quote": "离曜火雇来的人也在人群中出价",
+          "offset": 1895,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-maid-default",
+          "usage": "visual",
+          "label": "丫鬟",
+          "quote": "丫鬟示意他跟上",
+          "offset": 1989,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-stage-white-silk-default",
+          "usage": "visual",
+          "label": "舞台白绫",
+          "quote": "白绫从高处垂下",
+          "offset": 1540,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-stage-string-instrument-default",
+          "usage": "visual",
+          "label": "弦乐器",
+          "quote": "方娴仍低头拨弦",
+          "offset": 1839,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-ranking-list-default",
+          "usage": "visual",
+          "label": "榜单",
+          "quote": "郝天枸盯着榜单",
+          "offset": 1855,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "hao-luminous-pearl-default",
+          "usage": "visual",
+          "label": "夜明珠",
+          "quote": "他双手颤着捧出夜明珠",
+          "offset": 1762,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-upstairs-room-day",
+          "usage": "visual",
+          "label": "二楼雅间",
+          "quote": "场景：曜火酒楼二楼雅间，日，内",
+          "offset": 2035,
+          "sceneId": "38-04"
+        },
+        {
+          "assetId": "fang-stage-fangxian",
+          "usage": "visual",
+          "label": "方娴即方闲",
+          "quote": "方闲_白袍造型在里侧坐定",
+          "offset": 2110,
+          "sceneId": "38-04"
+        },
+        {
+          "assetId": "fang-stage-fangxian",
+          "usage": "speaker",
+          "label": "方娴",
+          "quote": "方娴：嗯。",
+          "offset": 2148,
+          "sceneId": "38-04"
+        },
+        {
+          "assetId": "hao-tiangu-default",
+          "usage": "visual",
+          "label": "郝天枸",
+          "quote": "郝天枸双手交叉，坐在外侧",
+          "offset": 2085,
+          "sceneId": "38-04"
+        },
+        {
+          "assetId": "hao-tiangu-default",
+          "usage": "speaker",
+          "label": "郝天枸",
+          "quote": "郝天枸（结巴）：晚，晚上好啊……",
+          "offset": 2130,
+          "sceneId": "38-04"
+        },
+        {
+          "assetId": "yaohuo-hibiscus-petals-038-default",
+          "usage": "visual",
+          "label": "朱槿花瓣",
+          "quote": "朱槿花瓣漫天飞舞",
+          "offset": 1578,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "hao-savings-038-default",
+          "usage": "visual",
+          "label": "郝天枸积蓄",
+          "quote": "把积蓄递给卖茶少女",
+          "offset": 1364,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "hao-pawned-magic-treasure-038-default",
+          "usage": "visual",
+          "label": "被当掉法宝",
+          "quote": "连随身法宝也当掉",
+          "offset": 1420,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "li-yaohuo-default",
+          "usage": "speaker",
+          "label": "离曜火面向来客宣称，原文未逐字记录",
+          "quote": "离曜火向来客宣称请来了世上最美的女子",
+          "offset": 1218,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "yaohuo-customers-default",
+          "usage": "visual",
+          "label": "酒楼来客",
+          "quote": "离曜火向来客宣称请来了世上最美的女子",
+          "offset": 1218,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "yaohuo-customers-default",
+          "usage": "speaker",
+          "label": "众客无逐字加赏及喧哗",
+          "quote": "客人跟着一轮轮加赏",
+          "offset": 1807,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-hired-bidders-default",
+          "usage": "speaker",
+          "label": "雇来者无逐字出价",
+          "quote": "离曜火雇来的人也在人群中出价",
+          "offset": 1895,
+          "sceneId": "38-03"
+        },
+        {
+          "assetId": "yaohuo-room-screen-default",
+          "usage": "visual",
+          "label": "曜火酒楼雅间屏风",
+          "quote": "屏风将两人隔开",
+          "offset": 2077,
+          "sceneId": "38-04"
+        },
+        {
+          "assetId": "hao-memory-pawn-unknown",
+          "usage": "visual",
+          "label": "郝天枸回忆典当处",
+          "quote": "连随身法宝也当掉，签下十年做工的契约",
+          "offset": 1420,
+          "sceneId": "38-02"
+        },
+        {
+          "assetId": "xia-illusion-hat-default",
+          "usage": "visual",
+          "label": "夏叶幻化小帽",
+          "quote": "夏叶认真听着",
+          "offset": 471,
+          "sceneId": "38-01"
+        }
+      ]
+    }
+  ]
+}

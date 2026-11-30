@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "chopsticks",
+      "name": "筷子",
+      "kind": "prop"
+    },
+    {
+      "id": "tea-cup",
+      "name": "茶杯",
+      "kind": "prop"
+    },
+    {
+      "id": "tea-pot",
+      "name": "茶壶",
+      "kind": "prop"
+    },
+    {
+      "id": "yamen-orange",
+      "name": "县衙待客橘子",
+      "kind": "prop"
+    },
+    {
+      "id": "qing-huai",
+      "name": "青槐",
+      "kind": "character"
+    },
+    {
+      "id": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "kind": "character"
+    },
+    {
+      "id": "lu-xuezhen",
+      "name": "陆学真",
+      "kind": "character"
+    },
+    {
+      "id": "ji-zhanmei",
+      "name": "姬展眉",
+      "kind": "character"
+    },
+    {
+      "id": "lushu-grotto-smile-manual",
+      "name": "洞府所得宝典",
+      "kind": "prop"
+    },
+    {
+      "id": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-yamen",
+      "name": "兰若县府衙正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "dream-tuanzi",
+      "name": "团子",
+      "kind": "character"
+    },
+    {
+      "id": "junzi-sword-029",
+      "name": "陆学真黑木长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "northern-border-market",
+      "name": "北域边缘城中闹市",
+      "kind": "scene"
+    },
+    {
+      "id": "northern-border-market-crowd",
+      "name": "北域边城行人",
+      "kind": "character"
+    },
+    {
+      "id": "kurong-jade-sheath",
+      "name": "枯荣玉饰剑鞘",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-sheath-storage-bag",
+      "name": "陆学真剑鞘储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "fang-small-bowl-030",
+      "name": "方闲敲击小碗",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-silver-ingots-030",
+      "name": "陆学真银锭",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-gold-ingot-030",
+      "name": "陆学真金锭",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-payment-storage-bag-030",
+      "name": "陆学真碗中储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-manual-payment-bags-030",
+      "name": "陆学真宝典交易储物袋组",
+      "kind": "prop"
+    },
+    {
+      "id": "xia-kurong-storage-bag",
+      "name": "夏叶枯荣储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "tianji-book-030-qing",
+      "name": "青槐所读天机册",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "chopsticks-default",
+      "subjectId": "chopsticks",
+      "name": "筷子",
+      "versionLabel": "筷子",
+      "imagePrompt": "筷子，纯白无缝背景，居中单视图，一双古风筷子平行摆放、完整呈现，木质纹理为可编辑建议，画面只出现筷子。",
+      "aliases": [
+        "筷子"
+      ]
+    },
+    {
+      "id": "tea-cup-default",
+      "subjectId": "tea-cup",
+      "name": "茶杯",
+      "versionLabel": "茶杯",
+      "imagePrompt": "茶杯，纯白无缝背景，居中单视图，一只古风茶杯完整入镜，材质与颜色可编辑，画面只出现茶杯。",
+      "aliases": [
+        "茶杯"
+      ]
+    },
+    {
+      "id": "tea-pot-default",
+      "subjectId": "tea-pot",
+      "name": "茶壶",
+      "versionLabel": "茶壶",
+      "imagePrompt": "茶壶，纯白无缝背景，居中单视图，一只古风茶壶完整入镜，壶身壶嘴和壶柄清晰，材质颜色可编辑，画面只出现茶壶。",
+      "aliases": [
+        "茶壶"
+      ]
+    },
+    {
+      "id": "yamen-orange-default",
+      "subjectId": "yamen-orange",
+      "name": "县衙待客橘子",
+      "versionLabel": "橘子",
+      "imagePrompt": "县衙待客橘子，纯白无缝背景，居中单视图，一只橘子完整入镜，果皮纹理自然，画面只出现橘子。",
+      "aliases": [
+        "橘子"
+      ]
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "taiyin-demon-emperor-voice",
+      "subjectId": "taiyin-demon-emperor",
+      "name": "太阴魔帝",
+      "versionLabel": "残魂声音",
+      "imagePrompt": "架空古风修仙三维动画，仅有画外残魂声音，原文未提供可见容貌与身体，不据此指定入画形象。",
+      "aliases": [
+        "太阴魔帝_残魂声音"
+      ],
+      "voiceDescription": {
+        "text": "成年女性感声音，中高音清亮，轻快自信、略带戏谑，中等音量，中速，中文普通话；女性声源有原文，其他为可编辑试音建议。"
+      }
+    },
+    {
+      "id": "lushu-grotto-smile-manual-default",
+      "subjectId": "lushu-grotto-smile-manual",
+      "name": "洞府所得宝典",
+      "versionLabel": "常态",
+      "imagePrompt": "洞府所得宝典，纯白无缝背景，居中单视图，一本古风册本，纸页可见一个微笑符号，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "洞府所得宝典"
+      ]
+    },
+    {
+      "id": "taiyin-green-ring-default",
+      "subjectId": "taiyin-green-ring",
+      "name": "翠绿指环",
+      "versionLabel": "常态",
+      "imagePrompt": "翠绿指环，纯白无缝背景，居中单视图，一枚翠绿指环，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "翠绿指环"
+      ]
+    },
+    {
+      "id": "lanruo-yamen-day",
+      "subjectId": "lanruo-yamen",
+      "name": "兰若县府衙正堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物。[1.空间档案] 府衙堂门、公案及座椅。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 随日夜变化。",
+      "aliases": [
+        "兰若县府衙正堂"
+      ]
+    },
+    {
+      "id": "ji-zhanmei-025",
+      "subjectId": "ji-zhanmei",
+      "name": "姬展眉_回城",
+      "versionLabel": "回城",
+      "imagePrompt": "架空古风修仙三维动画，姬展眉本人，成年女性，古风服饰，衣服颜色形制可编辑；枪和坐骑由具体镜头另行配置。",
+      "aliases": [
+        "姬展眉"
+      ],
+      "voiceDescription": {
+        "text": "青年女性感声音，中低音清晰，利落果断，中等音量，中速，中文普通话；原文未限定声线，供试音调整。"
+      }
+    },
+    {
+      "id": "dream-tuanzi-default",
+      "subjectId": "dream-tuanzi",
+      "name": "团子",
+      "versionLabel": "透明团子",
+      "imagePrompt": "团子，纯白无缝背景，居中完整单体，小团透明柔软影状实体，圆润可变形，边缘淡淡，具体轮廓色彩可编辑，仅单体。",
+      "aliases": [
+        "团子"
+      ],
+      "voiceDescription": {
+        "text": "偏稚嫩声音，细小清亮偏高，怯怯轻声，偏轻，略慢，中文普通话；音色口音待试音。"
+      }
+    },
+    {
+      "id": "lu-xuezhen-scholar-029",
+      "subjectId": "lu-xuezhen",
+      "name": "陆学真_中年文士",
+      "versionLabel": "中年文士",
+      "imagePrompt": "架空古风修仙三维动画，陆学真本人，中年男性，宽袍软巾，服色面貌细节可编辑。",
+      "aliases": [
+        "陆学真"
+      ],
+      "voiceDescription": {
+        "text": "中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。"
+      }
+    },
+    {
+      "id": "junzi-sword-029-default",
+      "subjectId": "junzi-sword-029",
+      "name": "陆学真黑木长剑",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真黑木长剑，纯白无缝背景，居中单视图，黑木般的古风长剑，未证具体剑锋形制，30集继续变化为枯荣，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "陆学真黑木长剑"
+      ]
+    },
+    {
+      "id": "junzi-sword-kurong",
+      "subjectId": "junzi-sword-029",
+      "name": "枯荣",
+      "versionLabel": "枯荣成形",
+      "imagePrompt": "枯荣，纯白无缝背景，居中单视图，同一黑木长剑变化后的剑身，锋刃显露、颜色改变；具体色泽未明，可编辑，仅呈剑体；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "枯荣"
+      ]
+    },
+    {
+      "id": "qing-huai-mask-hood-030",
+      "subjectId": "qing-huai",
+      "name": "青槐_面具易容",
+      "versionLabel": "面具易容",
+      "imagePrompt": "古风修仙三维动画，成年女性青槐，以面具换成新面孔，披灰衣、兜帽压低；面具接缝及脸型未明，可编辑。",
+      "aliases": [
+        "青槐_面具易容"
+      ],
+      "voiceDescription": {
+        "text": "青年成年女声，中音清亮，咬字清楚、叙述自然，中等音量，中速，中文普通话；口音可编辑。"
+      }
+    },
+    {
+      "id": "northern-border-market-day",
+      "subjectId": "northern-border-market",
+      "name": "北域边缘城中闹市",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，日，无人无动物。[1.空间档案] 北域边缘城街口与闹市。[2.建筑骨架] 街道连沿街铺面。[3.五方十字坐标陈设] 前街、后街口、左右铺面、中通路；方位可编辑。[4.光影与色彩] 日光。",
+      "aliases": [
+        "北域闹市"
+      ]
+    },
+    {
+      "id": "northern-border-market-crowd-default",
+      "subjectId": "northern-border-market-crowd",
+      "name": "北域边城行人",
+      "versionLabel": "群像",
+      "imagePrompt": "架空古风三维动画，街口人群，人物可区分，外貌衣色可编辑。",
+      "aliases": [
+        "人流"
+      ]
+    },
+    {
+      "id": "kurong-jade-sheath-default",
+      "subjectId": "kurong-jade-sheath",
+      "name": "枯荣玉饰剑鞘",
+      "versionLabel": "常态",
+      "imagePrompt": "枯荣玉饰剑鞘，纯白无缝背景，居中单视图，一柄古风剑鞘，配温润玉饰，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "枯荣玉饰剑鞘"
+      ]
+    },
+    {
+      "id": "lu-sheath-storage-bag-default",
+      "subjectId": "lu-sheath-storage-bag",
+      "name": "陆学真剑鞘储物袋",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真剑鞘储物袋，纯白无缝背景，居中单视图，一只古风储物袋，材质纹样可编辑，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "陆学真剑鞘储物袋"
+      ]
+    },
+    {
+      "id": "fang-small-bowl-030-default",
+      "subjectId": "fang-small-bowl-030",
+      "name": "方闲敲击小碗",
+      "versionLabel": "常态",
+      "imagePrompt": "方闲敲击小碗，纯白无缝背景，居中单视图，一只古风小碗，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "方闲敲击小碗"
+      ]
+    },
+    {
+      "id": "lu-silver-ingots-030-default",
+      "subjectId": "lu-silver-ingots-030",
+      "name": "陆学真银锭",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真银锭，纯白无缝背景，居中单视图，几块银锭，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "陆学真银锭"
+      ]
+    },
+    {
+      "id": "lu-gold-ingot-030-default",
+      "subjectId": "lu-gold-ingot-030",
+      "name": "陆学真金锭",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真金锭，纯白无缝背景，居中单视图，金锭完整呈现，数量可编辑，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "陆学真金锭"
+      ]
+    },
+    {
+      "id": "lu-payment-storage-bag-030-default",
+      "subjectId": "lu-payment-storage-bag-030",
+      "name": "陆学真碗中储物袋",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真碗中储物袋，纯白无缝背景，居中单视图，一只古风储物袋，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "陆学真碗中储物袋"
+      ]
+    },
+    {
+      "id": "lu-manual-payment-bags-030-default",
+      "subjectId": "lu-manual-payment-bags-030",
+      "name": "陆学真宝典交易储物袋组",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真宝典交易储物袋组，纯白无缝背景，居中单视图，数只古风储物袋，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "陆学真宝典交易储物袋组"
+      ]
+    },
+    {
+      "id": "xia-kurong-storage-bag-default",
+      "subjectId": "xia-kurong-storage-bag",
+      "name": "夏叶枯荣储物袋",
+      "versionLabel": "常态",
+      "imagePrompt": "夏叶枯荣储物袋，纯白无缝背景，居中单视图，一只古风储物袋，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "夏叶枯荣储物袋"
+      ]
+    },
+    {
+      "id": "tianji-book-030-qing-default",
+      "subjectId": "tianji-book-030-qing",
+      "name": "青槐所读天机册",
+      "versionLabel": "常态",
+      "imagePrompt": "青槐所读天机册，纯白无缝背景，居中单视图，一本古风天机册，具体期次未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "青槐所读天机册"
+      ]
+    },
+    {
+      "id": "tea-cup-broken-030",
+      "subjectId": "tea-cup",
+      "name": "陆学真碎裂茶盏",
+      "versionLabel": "碎裂状态",
+      "imagePrompt": "陆学真碎裂茶盏，古风茶盏碎裂状态，纯白无缝背景，居中单视图，一只茶盏裂开后的碎片完整呈现，材质颜色可编辑；仅表示第30集陆学真所持这只茶盏的状态，其他杯不受影响。",
+      "aliases": [
+        "碎裂茶盏"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e030",
+      "number": 30,
+      "title": "第三十集",
+      "script": "第30集　朝歌见\r\n\r\n30-1\r\n场景：兰若县衙，日，内\r\n人物：方闲_白袍造型、夏叶、陆学真\r\n\r\n△桌上黑木般的君子剑横在方闲_白袍造型手边。陆学真端着茶，打量这位刚让自己改了认知的晚辈。\r\n陆学真：过段时间，朝歌的同阶武比，你听说了吧？\r\n方闲_白袍造型（摊手）：朝廷费了那么大功夫宣扬，我能不知道？我还准备去凑凑热闹呢。\r\n陆学真（重复重音）：你？同阶武比，同阶懂不懂啊？\r\n△方闲_白袍造型扬了扬下巴，示意看夏叶。女孩无聊地嘟着嘴，把额前一缕刘海吹起来，落下去，再吹起来。\r\n陆学真（沉默后）：你认真的？\r\n方闲_白袍造型：她会赢的。\r\n陆学真：行，不和你争。\r\n方闲_白袍造型（屈指弹剑）：聊到武比，姬展眉，伯伯你新收的弟子，怎么样？\r\n陆学真（神色舒展）：展眉啊，展眉会赢的。一月锻体，两月练气，进境比年轻时的我还要快，未来成就说不定在我之上，她只需要一点点时间。\r\n方闲_白袍造型：那我拭目以待。\r\n△君子剑被灵力托到半空。黑木似的剑身渐渐发亮，剑锋一点点显露，沉暗外表如枯木逢春般换了颜色。夏叶不再吹头发，抬眼认真望着。\r\n方闲_白袍造型（看着成形的剑）：不错。以后就叫它枯荣。\r\n△陆学真看着陪过自己许多年月的旧剑，在几句话间彻底变了模样，茶杯端到嘴边，又放下。\r\n方闲_白袍造型（望着他袖口）：陆伯伯，这么好的剑，是不是还缺点什么？\r\n陆学真（立即起身）：哈哈，我想起我还有点事。国师的位置可不好坐，殚精竭虑，忙得很啊。\r\n△方闲_白袍造型眼睛一亮，抓住他胳膊，硬将人拉回座位，自己连椅子一起挪过去。\r\n\r\n30-2\r\n场景：兰若县衙，日，内\r\n人物：方闲_白袍造型、夏叶、陆学真、团子\r\n\r\n方闲_白袍造型（拍着他腿）：陆伯伯兢兢业业，政务繁忙，我这个做晚辈的，看在眼里，疼在心里，只恨自己不能替陆伯伯分忧解劳啊……您压力这么大，平时肯定睡不好吧？\r\n△他拔下一根乌黑头发，捏在手里吹口气，头发变成灰白。陆学真还未及阻拦，那根白发便举到了眼前。\r\n方闲_白袍造型：都长白头发了，这还了得！您可是天人境啊！压力大到能让陆地神仙生出白发，继续下去，以后难保不会出现谢顶，小肚子，内心空虚……而我！\r\n△他猛拍桌面。夏叶吓得一颤，手里剥到一半的橘子落地。陆学真也跟着一抖，立刻收稳茶杯。\r\n方闲_白袍造型（抖出团子）：恰好有一件能改善睡眠质量的珍物。陆伯伯您瞧瞧，天地之灵啊，能催眠，能入梦，手感也不错。有了它，您以后休息，梦里想要什么有什么……掉在地上的东西不许吃了！\r\n△他弹出灵力，打掉夏叶刚捡起的橘子。女孩抿住下唇，空着手缩回去。陆学真戳了戳团子，吸了口气。\r\n陆学真：那……这么好的东西，需要多少钱呢？\r\n方闲_白袍造型：听说伯伯您在朝歌那边有几套宅子……\r\n△茶水喷出，茶盏在陆学真手里裂开。他卷起碎片，揽住方闲_白袍造型肩膀，压下声音。\r\n陆学真：贤侄啊。伯伯我公正廉明，两袖清风，当上国师后，从未受过别人好处，领的都是朝廷俸禄，家底薄得很啊……一把年纪了，还没成家呢，朝歌的物价可不便宜……\r\n方闲_白袍造型（把枯荣往桌上一摆）：那伯伯您再看看，这把剑是不是还缺点什么？\r\n△陆学真甩下储物袋。里面是一柄剑鞘，配着温润玉饰。方闲_白袍造型摸过剑鞘，满意地收起，又将团子塞给他。\r\n方闲_白袍造型：这就对了嘛。多谢陆伯伯赠礼！祝您长命百岁，官运亨通！\r\n△陆学真才伸手，就被方闲_白袍造型轻轻拍下。小碗随即出现在方闲_白袍造型手上，筷子敲着碗沿，竟敲出一段《莲花落》。\r\n方闲_白袍造型：伯伯您见面礼都给全了，这团子的钱是不是……陆伯伯位高权重，总不能白拿晚辈的东西吧？何况未曾害人的幼小梦魇可是珍物……\r\n△陆学真放入几块银锭，银锭消失。他盯住碗底，再放银锭，又放金锭，全都没影。方闲_白袍造型始终微笑，筷子敲得稳稳当当。\r\n方闲_白袍造型：要不，您再试试别的？\r\n△一个储物袋落进碗中，终于安稳躺住。陆学真刚探身，方闲_白袍造型已将碗一收，藏回袖里。\r\n方闲_白袍造型：您发财。\r\n\r\n30-3\r\n场景：兰若县衙，日，内\r\n人物：方闲_白袍造型、夏叶、陆学真\r\n\r\n方闲_白袍造型（又抬袖）：差点忘了，还有这东西。\r\n陆学真（连忙挡住）：先别往外掏。别卖了别卖了，我身上钱不一定够。\r\n方闲_白袍造型：不行！这个你必须收！\r\n△太阴宝典飞到陆学真面前。陆学真看清书名，抬起的手停住，终于伸手接了。\r\n方闲_白袍造型：看在情面份上，这次再多给点吧，回头你记官账。\r\n陆学真（接连抛出储物袋）：你的你的，都是你的。\r\n△方闲_白袍造型一个个收好，脸上藏不住笑。他看着陆学真手中的册子，又认真补上一句。\r\n方闲_白袍造型：东西卖给你，怎么处理我说了不算，但我觉得，最好毁去。\r\n陆学真：什么意思？\r\n方闲_白袍造型：看完再说，懂的都懂。国师大人日理万机，我就不多耽误了。别跟钟不慎说你见过我。\r\n陆学真（整理衣裳）：行了行了。\r\n△他带着宝典与团子出门。方闲_白袍造型看着门合上，把枯荣收入鞘中，信手抛给夏叶。女孩没有躲，被剑鞘轻轻砸了一下，才抱稳。\r\n方闲_白袍造型：你的了。\r\n△夏叶学着他的模样，试图把剑往袖子里塞，试了两次都不成。她抬脸，眼巴巴看过去。\r\n夏叶：掌柜的……\r\n方闲_白袍造型（挑出一个空储物袋）：给，这个也是你的了。\r\n△剑消失在袋口。夏叶把储物袋塞进袖里，又试着取出枯荣，眼神越来越亮。方闲_白袍造型推了推桌上茶盏，女孩却举起自己的空杯，等着和他碰一下。\r\n△方闲_白袍造型怔了好一会儿，才揉着眉心接过茶壶。\r\n方闲_白袍造型：我的意思是，让你喝这杯。\r\n△茶斟满了，夏叶仍举着，认真等他。方闲_白袍造型终于抬杯与她轻碰，自己先喝干。\r\n方闲_白袍造型：算了，你就当是碰杯吧……\r\n△夏叶捧着新得的剑与茶杯，眉眼弯起来。\r\n\r\n30-4\r\n场景：北域边缘城中闹市，日，外\r\n人物：青槐_面具易容、太阴魔帝_残魂声音（声音）\r\n\r\n△人流穿过街口。青槐_面具易容披着灰衣，兜帽压低，贴在路边翻看天机册。她的手指缓缓摩挲翠绿指环。\r\n太阴魔帝_残魂声音（声音）：朝歌的武比，你可以去试试哦。\r\n△青槐_面具易容看向人群，马上又低下头。她已换了容貌，仍不习惯走到众人眼前。\r\n太阴魔帝_残魂声音（声音）：你脸上那副面具，陆地神仙来了也瞧不出真假，怕什么。见识见识同阶天骄，对你有好处，如今你使的是佛门神通，谁会怀疑你？取个假名，编个传承，江湖上人这么多，还能一一求证？你死了，我也跑不了。没事的……\r\n△青槐_面具易容闭了闭眼，堵耳朵也无济于事。她合起册子，将兜帽重新拉好，终于迈入街上的人流。\r\n青槐_面具易容：行，我去。\r\n\r\n【第30集完】",
+      "scriptDigest": "0347f7a8f236764259965771d9213032da6a4ad60f379fdf2ce73e67b0b87ab0",
+      "allowedAssetIds": [
+        "lanruo-yamen-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lu-xuezhen-scholar-029",
+        "junzi-sword-029-default",
+        "junzi-sword-kurong",
+        "tea-cup-default",
+        "dream-tuanzi-default",
+        "yamen-orange-default",
+        "kurong-jade-sheath-default",
+        "lu-sheath-storage-bag-default",
+        "fang-small-bowl-030-default",
+        "chopsticks-default",
+        "lu-silver-ingots-030-default",
+        "lu-gold-ingot-030-default",
+        "lu-payment-storage-bag-030-default",
+        "lushu-grotto-smile-manual-default",
+        "lu-manual-payment-bags-030-default",
+        "xia-kurong-storage-bag-default",
+        "tea-pot-default",
+        "northern-border-market-day",
+        "northern-border-market-crowd-default",
+        "qing-huai-mask-hood-030",
+        "taiyin-demon-emperor-voice",
+        "tianji-book-030-qing-default",
+        "taiyin-green-ring-default",
+        "tea-cup-broken-030"
+      ],
+      "evidence": [
+        {
+          "assetId": "lanruo-yamen-day",
+          "usage": "visual",
+          "label": "兰若县衙",
+          "quote": "场景：兰若县衙，日，内",
+          "offset": 18,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型扬了扬下巴",
+          "offset": 194,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：她会赢的。",
+          "offset": 260,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "女孩无聊地嘟着嘴",
+          "offset": 213,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真端着茶",
+          "offset": 74,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "speaker",
+          "label": "陆学真",
+          "quote": "陆学真：行，不和你争。",
+          "offset": 275,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "junzi-sword-029-default",
+          "usage": "visual",
+          "label": "黑木君子剑",
+          "quote": "桌上黑木般的君子剑横在方闲_白袍造型手边",
+          "offset": 53,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "junzi-sword-kurong",
+          "usage": "visual",
+          "label": "枯荣",
+          "quote": "剑锋一点点显露，沉暗外表如枯木逢春般换了颜色",
+          "offset": 432,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "陆学真端着茶",
+          "offset": 74,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "ji-zhanmei-025",
+          "usage": "mention",
+          "label": "姬展眉",
+          "quote": "聊到武比，姬展眉",
+          "offset": 302,
+          "sceneId": "30-01"
+        },
+        {
+          "assetId": "lanruo-yamen-day",
+          "usage": "visual",
+          "label": "兰若县衙",
+          "quote": "场景：兰若县衙，日，内",
+          "offset": 672,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "他拔下一根乌黑头发",
+          "offset": 790,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：您发财。",
+          "offset": 1646,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶吓得一颤",
+          "offset": 918,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真戳了戳团子",
+          "offset": 1079,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "speaker",
+          "label": "陆学真",
+          "quote": "陆学真：那……这么好的东西，需要多少钱呢？",
+          "offset": 1095,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "dream-tuanzi-default",
+          "usage": "visual",
+          "label": "团子",
+          "quote": "陆学真戳了戳团子",
+          "offset": 1079,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "yamen-orange-default",
+          "usage": "visual",
+          "label": "橘子",
+          "quote": "手里剥到一半的橘子落地",
+          "offset": 925,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "kurong-jade-sheath-default",
+          "usage": "visual",
+          "label": "玉饰剑鞘",
+          "quote": "里面是一柄剑鞘，配着温润玉饰",
+          "offset": 1315,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "lu-sheath-storage-bag-default",
+          "usage": "visual",
+          "label": "剑鞘储物袋",
+          "quote": "陆学真甩下储物袋。里面是一柄剑鞘",
+          "offset": 1306,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "junzi-sword-kurong",
+          "usage": "visual",
+          "label": "枯荣",
+          "quote": "方闲_白袍造型（把枯荣往桌上一摆）",
+          "offset": 1265,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "fang-small-bowl-030-default",
+          "usage": "visual",
+          "label": "小碗",
+          "quote": "小碗随即出现在方闲_白袍造型手上",
+          "offset": 1416,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "chopsticks-default",
+          "usage": "visual",
+          "label": "筷子",
+          "quote": "筷子敲着碗沿",
+          "offset": 1433,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "lu-silver-ingots-030-default",
+          "usage": "visual",
+          "label": "银锭",
+          "quote": "陆学真放入几块银锭",
+          "offset": 1522,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "lu-gold-ingot-030-default",
+          "usage": "visual",
+          "label": "金锭",
+          "quote": "又放金锭",
+          "offset": 1548,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "lu-payment-storage-bag-030-default",
+          "usage": "visual",
+          "label": "碗中储物袋",
+          "quote": "一个储物袋落进碗中",
+          "offset": 1602,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶盏",
+          "quote": "茶盏在陆学真手里裂开",
+          "offset": 1151,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "lanruo-yamen-day",
+          "usage": "visual",
+          "label": "兰若县衙",
+          "quote": "场景：兰若县衙，日，内",
+          "offset": 1668,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型一个个收好",
+          "offset": 1877,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：你的了。",
+          "offset": 2093,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "信手抛给夏叶。女孩没有躲",
+          "offset": 2064,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "speaker",
+          "label": "夏叶",
+          "quote": "夏叶：掌柜的……",
+          "offset": 2148,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真看清书名",
+          "offset": 1795,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "speaker",
+          "label": "陆学真",
+          "quote": "陆学真：什么意思？",
+          "offset": 1955,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "lushu-grotto-smile-manual-default",
+          "usage": "visual",
+          "label": "太阴宝典",
+          "quote": "太阴宝典飞到陆学真面前",
+          "offset": 1783,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "dream-tuanzi-default",
+          "usage": "visual",
+          "label": "团子",
+          "quote": "他带着宝典与团子出门",
+          "offset": 2032,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "lu-manual-payment-bags-030-default",
+          "usage": "visual",
+          "label": "交易储物袋",
+          "quote": "陆学真（接连抛出储物袋）",
+          "offset": 1851,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "junzi-sword-kurong",
+          "usage": "visual",
+          "label": "枯荣",
+          "quote": "把枯荣收入鞘中",
+          "offset": 2056,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "kurong-jade-sheath-default",
+          "usage": "visual",
+          "label": "枯荣剑鞘",
+          "quote": "把枯荣收入鞘中",
+          "offset": 2056,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "xia-kurong-storage-bag-default",
+          "usage": "visual",
+          "label": "夏叶储物袋",
+          "quote": "挑出一个空储物袋",
+          "offset": 2166,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "女孩却举起自己的空杯",
+          "offset": 2237,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "tea-pot-default",
+          "usage": "visual",
+          "label": "茶壶",
+          "quote": "接过茶壶",
+          "offset": 2278,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "northern-border-market-day",
+          "usage": "visual",
+          "label": "边城闹市",
+          "quote": "场景：北域边缘城中闹市，日，外",
+          "offset": 2399,
+          "sceneId": "30-04"
+        },
+        {
+          "assetId": "northern-border-market-crowd-default",
+          "usage": "visual",
+          "label": "人流",
+          "quote": "人流穿过街口",
+          "offset": 2445,
+          "sceneId": "30-04"
+        },
+        {
+          "assetId": "qing-huai-mask-hood-030",
+          "usage": "visual",
+          "label": "青槐易容",
+          "quote": "青槐_面具易容披着灰衣，兜帽压低",
+          "offset": 2452,
+          "sceneId": "30-04"
+        },
+        {
+          "assetId": "qing-huai-mask-hood-030",
+          "usage": "speaker",
+          "label": "青槐",
+          "quote": "青槐_面具易容：行，我去。",
+          "offset": 2725,
+          "sceneId": "30-04"
+        },
+        {
+          "assetId": "taiyin-demon-emperor-voice",
+          "usage": "speaker",
+          "label": "太阴魔帝声音",
+          "quote": "太阴魔帝_残魂声音（声音）：朝歌的武比",
+          "offset": 2494,
+          "sceneId": "30-04"
+        },
+        {
+          "assetId": "tianji-book-030-qing-default",
+          "usage": "visual",
+          "label": "天机册",
+          "quote": "贴在路边翻看天机册",
+          "offset": 2469,
+          "sceneId": "30-04"
+        },
+        {
+          "assetId": "taiyin-green-ring-default",
+          "usage": "visual",
+          "label": "翠绿指环",
+          "quote": "她的手指缓缓摩挲翠绿指环",
+          "offset": 2479,
+          "sceneId": "30-04"
+        },
+        {
+          "assetId": "tea-cup-broken-030",
+          "usage": "visual",
+          "label": "陆学真茶盏碎裂",
+          "quote": "茶盏在陆学真手里裂开。他卷起碎片",
+          "offset": 1151,
+          "sceneId": "30-02"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "方闲与夏叶各自的茶杯",
+          "quote": "方闲_白袍造型终于抬杯与她轻碰，自己先喝干",
+          "offset": 2324,
+          "sceneId": "30-03"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "speaker",
+          "label": "陆学真吸气",
+          "quote": "陆学真戳了戳团子，吸了口气。",
+          "offset": 1079,
+          "sceneId": "30-02"
+        }
+      ]
+    }
+  ]
+}

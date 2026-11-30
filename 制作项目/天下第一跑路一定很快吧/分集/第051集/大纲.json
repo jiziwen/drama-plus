@@ -1,0 +1,280 @@
+{
+  "episodeId": "e051",
+  "scriptDigest": "c1801742af23c709362b47401d038f5e4596531e57587adf9fb398e324158362",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "outline": [
+    {
+      "id": "part1",
+      "title": "无明寺",
+      "duration": 18,
+      "summary": "日间村西，苏容拽叶苦生走到金顶寺门前。 叶苦生念寺名后呕吐，风铃响，他顺从入寺。",
+      "assetIds": [
+        "wuming-temple-perceived-051-day",
+        "ye-kusheng-default",
+        "su-rong-default",
+        "jiang-cunyou-elder-monk"
+      ],
+      "sourceSceneIds": [
+        "51-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part2",
+      "title": "黑色佛经",
+      "duration": 24,
+      "summary": "认知中的寺门内，叶苦生面对迎出的老和尚。 叶点头看顶层黑经，和尚交代规则与回家时间。",
+      "assetIds": [
+        "wuming-temple-perceived-051-day",
+        "jiang-cunyou-elder-monk",
+        "ye-kusheng-default",
+        "wuming-black-scripture-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part3",
+      "title": "回家路",
+      "duration": 18,
+      "summary": "夕阳下叶苦生按规定留在寺中。 叶抱经与食盒回家，低语问那个名字是谁。",
+      "assetIds": [
+        "wuming-temple-perceived-051-day",
+        "ye-kusheng-default",
+        "wuming-lankavatara-perceived-051-default",
+        "wuming-buddha-mountebank-051-default",
+        "wuming-three-faced-buddha-051-default",
+        "nanjiang-village-road-night-052",
+        "nanjiang-perceived-dog-default",
+        "ye-porridge-food-box-051-default",
+        "ye-dog-stone-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-01"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part4",
+      "title": "村碑与传音",
+      "duration": 15,
+      "summary": "秋末南疆村口，方闲带夏叶走近村碑。 方闲检查水壶递夏叶，并定向叮嘱她别说话、别离视线。",
+      "assetIds": [
+        "nanjiang-village-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-water-kettle-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part5",
+      "title": "两种寺庙",
+      "duration": 20,
+      "summary": "两人继续沿村路走，夏叶点头遵照叮嘱。 方闲从寺中离开，夏叶所见仍是普通庙。",
+      "assetIds": [
+        "nanjiang-old-banyan-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "nanjiang-old-banyan-decayed",
+        "wuming-temple-perceived-051-day",
+        "wuming-temple-true-051-day",
+        "ye-kusheng-default",
+        "wuming-human-skin-scroll-051-default",
+        "wuming-incense-stick-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-02"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part6",
+      "title": "凌乱纸团",
+      "duration": 11,
+      "summary": "暮色中方闲和夏叶来到村民院附近。 方闲扶住喝过清水却仍渴的夏叶，不让她接近水缸。",
+      "assetIds": [
+        "nanjiang-village-road-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "ye-notes-051-default",
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-default",
+        "nanjiang-payment-coins-051-default",
+        "nanjiang-water-jar-051-default",
+        "fang-water-kettle-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part7",
+      "title": "井里的水",
+      "duration": 29,
+      "summary": "村民打开瓦缸，方闲扶住仍渴的夏叶。 村民听院外呜咽要去锁门，方闲说一起去。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-default",
+        "nanjiang-water-jar-051-default",
+        "fang-water-kettle-051-default",
+        "jiang-water-cup-051-default",
+        "nanjiang-coiled-dead-051-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "sourceSceneIds": [
+        "51-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part8",
+      "title": "无间地狱",
+      "duration": 9,
+      "summary": "村民带方闲向院门走，门外有无词呜咽。 方闲先开门，看到门外匍匐受害村民。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-default",
+        "fang-white",
+        "nanjiang-victim-villagers-default",
+        "xia-red-jacket-049"
+      ],
+      "sourceSceneIds": [
+        "51-03"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part9",
+      "title": "你到底是谁",
+      "duration": 12,
+      "summary": "夜间院门前，受害村民仍在门外，夏叶紧贴方闲身后。 村民露出老和尚再变成长发年轻和尚，表明江存幽身份。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-default",
+        "fang-fractured-sword-default",
+        "nanjiang-victim-villagers-default",
+        "jiang-cunyou-elder-monk",
+        "jiang-cunyou-young-monk"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part10",
+      "title": "和尚的形象",
+      "duration": 28,
+      "summary": "院门前江存幽现出年轻和尚长发形态。 方闲问血气无用为何改变凡人认知、令他们互食。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk",
+        "fang-fractured-sword-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part11",
+      "title": "谁还没吃过人",
+      "duration": 18,
+      "summary": "年轻和尚面对方闲与夏叶，手中有血盅。 他举盅说出对吃人的看法。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-fractured-sword-default",
+        "jiang-blood-cup-051-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part12",
+      "title": "因为我愿意",
+      "duration": 20,
+      "summary": "年轻和尚刚举血盅说明自己的看法。 他饮尽扔盅，宣称杀人的举措对修行无益但自己愿意。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-blood-cup-051-default",
+        "nanjiang-victim-villagers-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part13",
+      "title": "听雪楼的孤儿",
+      "duration": 21,
+      "summary": "年轻和尚说完自己愿意杀人，方闲沉默。 方闲收剑，完整说出听雪楼收养孤儿、做工领俸禄。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part14",
+      "title": "存好心行好事",
+      "duration": 17,
+      "summary": "方闲已收剑，面对年轻和尚。 方闲问听雪楼周济穷苦人也能叫吃人么。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "fang-white",
+        "xia-red-jacket-049",
+        "jiang-cunyou-young-monk"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    },
+    {
+      "id": "part15",
+      "title": "还会再见",
+      "duration": 26,
+      "summary": "方闲问善行也能叫吃人么，年轻和尚面对他。 年轻和尚分身化灵光前看向夏叶，方闲记住脸、握剑更紧。",
+      "assetIds": [
+        "nanjiang-village-courtyard-051-day",
+        "jiang-cunyou-young-monk",
+        "fang-white",
+        "xia-red-jacket-049",
+        "fang-fractured-sword-default"
+      ],
+      "sourceSceneIds": [
+        "51-04"
+      ],
+      "combat": false
+    }
+  ]
+}

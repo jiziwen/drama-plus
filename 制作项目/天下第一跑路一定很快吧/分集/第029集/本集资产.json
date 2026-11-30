@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 1,
+  "kind": "codex-assets",
+  "projectKey": "tianxia-diyi-paolu-yiding-hen-kuai-ba",
+  "title": "天下第一跑路一定很快吧",
+  "genre": "修仙",
+  "storyboardMode": "cultivation",
+  "rulesVersion": "v1-21694521d80c29f69d7ed58ff49ce442dbccf09c04670d15cbf63add8df50cab",
+  "subjects": [
+    {
+      "id": "fang-xian",
+      "name": "方闲",
+      "kind": "character"
+    },
+    {
+      "id": "xia-ye",
+      "name": "夏叶",
+      "kind": "character"
+    },
+    {
+      "id": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "kind": "prop"
+    },
+    {
+      "id": "tea-cup",
+      "name": "茶杯",
+      "kind": "prop"
+    },
+    {
+      "id": "yamen-orange",
+      "name": "县衙待客橘子",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-xuezhen",
+      "name": "陆学真",
+      "kind": "character"
+    },
+    {
+      "id": "lanruo-yamen",
+      "name": "兰若县府衙正堂",
+      "kind": "scene"
+    },
+    {
+      "id": "lanruo-captain-liu",
+      "name": "兰若县刘捕头",
+      "kind": "character"
+    },
+    {
+      "id": "lanruo-trading-hall",
+      "name": "兰若县交易行",
+      "kind": "scene"
+    },
+    {
+      "id": "lanruo-trading-manager",
+      "name": "兰若交易行年轻主事",
+      "kind": "character"
+    },
+    {
+      "id": "lanruo-willow-wood-029",
+      "name": "兰若交易柳妖木料",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-bone-segments-029",
+      "name": "兰若交易骨头",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-trading-materials",
+      "name": "交易匣中炼器材料",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-banknote-029",
+      "name": "兰若交易银票",
+      "kind": "prop"
+    },
+    {
+      "id": "lanruo-palm-fan-029",
+      "name": "兰若县衙蒲扇",
+      "kind": "prop"
+    },
+    {
+      "id": "lu-reward-storage-bag",
+      "name": "陆学真赏钱储物袋",
+      "kind": "prop"
+    },
+    {
+      "id": "trade-silver-needle-029",
+      "name": "方闲交易银针",
+      "kind": "prop"
+    },
+    {
+      "id": "junzi-sword-029",
+      "name": "陆学真黑木长剑",
+      "kind": "prop"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fang-white",
+      "subjectId": "fang-xian",
+      "name": "方闲_白袍造型",
+      "versionLabel": "白袍",
+      "aliases": [
+        "方闲"
+      ],
+      "imagePrompt": "架空古风修仙三维动画，青年成年男性，身形修长，面容清俊，长发整齐束起，穿素白宽袖长袍与浅色内衫，衣纹简洁，神情从容。",
+      "voiceDescription": {
+        "text": "青年成年男声，清亮偏中低音区，平静克制、吐字清晰，中等音量，中速，普通话。"
+      }
+    },
+    {
+      "id": "fang-fractured-sword-default",
+      "subjectId": "fang-fractured-sword",
+      "name": "方闲裂纹长剑",
+      "versionLabel": "雪白裂纹剑",
+      "imagePrompt": "方闲裂纹长剑，纯白无缝背景，居中单视图，剑身及剑柄完整入镜，雪白长剑剑身布满清晰裂痕，古风修仙三维动画，画面只出现长剑。",
+      "aliases": [
+        "雪白长剑",
+        "长剑"
+      ]
+    },
+    {
+      "id": "tea-cup-default",
+      "subjectId": "tea-cup",
+      "name": "茶杯",
+      "versionLabel": "茶杯",
+      "imagePrompt": "茶杯，纯白无缝背景，居中单视图，一只古风茶杯完整入镜，材质与颜色可编辑，画面只出现茶杯。",
+      "aliases": [
+        "茶杯"
+      ]
+    },
+    {
+      "id": "yamen-orange-default",
+      "subjectId": "yamen-orange",
+      "name": "县衙待客橘子",
+      "versionLabel": "橘子",
+      "imagePrompt": "县衙待客橘子，纯白无缝背景，居中单视图，一只橘子完整入镜，果皮纹理自然，画面只出现橘子。",
+      "aliases": [
+        "橘子"
+      ]
+    },
+    {
+      "id": "xia-human-tied-hair",
+      "subjectId": "xia-ye",
+      "name": "夏叶_扎发造型",
+      "versionLabel": "扎发",
+      "imagePrompt": "架空古风修仙三维动画，少女年龄感，穿黑裙，长发扎好，头顶可保留自然小缕发丝，神情灵动；扎发形制未明确，可编辑。",
+      "aliases": [
+        "夏叶"
+      ],
+      "voiceDescription": {
+        "text": "少女年龄感女声，清亮偏高音区，发声自然灵动、吐字清楚，中等音量，正常偏快语速，中文四川话。"
+      }
+    },
+    {
+      "id": "lanruo-yamen-day",
+      "subjectId": "lanruo-yamen",
+      "name": "兰若县府衙正堂",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风修仙三维动画，无人无动物。[1.空间档案] 府衙堂门、公案及座椅。[2.建筑骨架] 通路连接空间。[3.五方十字坐标陈设] 前入口、后纵深、左右边界、中通道；方位可编辑。[4.光影与色彩] 随日夜变化。",
+      "aliases": [
+        "兰若县府衙正堂"
+      ]
+    },
+    {
+      "id": "lanruo-captain-liu-default",
+      "subjectId": "lanruo-captain-liu",
+      "name": "兰若县刘捕头",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风三维动画，成年男性捕头，古风捕快服，外貌服色可编辑，未明确细节可编辑。",
+      "aliases": [
+        "兰若县刘捕头",
+        "刘捕头"
+      ],
+      "voiceDescription": {
+        "text": "成年男声，中低音，清楚爽利，中等音量，中速，普通话；具体音色待试音。"
+      }
+    },
+    {
+      "id": "lanruo-trading-hall-day",
+      "subjectId": "lanruo-trading-hall",
+      "name": "兰若县交易行",
+      "versionLabel": "日",
+      "imagePrompt": "[0.画风与光影] 古风三维动画，日，无人无动物。[1.空间档案] 兰若交易行客堂和柜台。[2.建筑骨架] 门入后临柜，柜后材料匣架。[3.五方十字坐标陈设] 前门后柜架、左右通道、中交易区，方位可编辑。[4.光影与色彩] 日光柔和木色。",
+      "aliases": [
+        "兰若交易行"
+      ]
+    },
+    {
+      "id": "lanruo-trading-manager-default",
+      "subjectId": "lanruo-trading-manager",
+      "name": "兰若交易行年轻主事",
+      "versionLabel": "常态",
+      "imagePrompt": "架空古风修仙三维动画，青年男性交易行主事，古风整洁衣袍，服色及外貌细节可编辑。",
+      "aliases": [
+        "兰若交易行年轻主事",
+        "年轻主事"
+      ],
+      "voiceDescription": {
+        "text": "青年成年男性声音，中音清楚，礼貌利落，中等音量，中速，普通话；具体音色与口音待试音。"
+      }
+    },
+    {
+      "id": "lu-xuezhen-scholar-029",
+      "subjectId": "lu-xuezhen",
+      "name": "陆学真_中年文士",
+      "versionLabel": "中年文士",
+      "imagePrompt": "架空古风修仙三维动画，陆学真本人，中年男性，宽袍软巾，服色面貌细节可编辑。",
+      "aliases": [
+        "陆学真"
+      ],
+      "voiceDescription": {
+        "text": "中年男声，中低音，平稳清楚，中等音量，中速，普通话；具体音色和口音待试音。"
+      }
+    },
+    {
+      "id": "lanruo-willow-wood-029-default",
+      "subjectId": "lanruo-willow-wood-029",
+      "name": "兰若交易柳妖木料",
+      "versionLabel": "常态",
+      "imagePrompt": "兰若交易柳妖木料，纯白无缝背景，居中单视图，半棵柳妖木料及分段木材，未指明是否为柳姥姥，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "兰若交易柳妖木料"
+      ]
+    },
+    {
+      "id": "lanruo-bone-segments-029-default",
+      "subjectId": "lanruo-bone-segments-029",
+      "name": "兰若交易骨头",
+      "versionLabel": "常态",
+      "imagePrompt": "兰若交易骨头，纯白无缝背景，居中单视图，几截骨头，来源身份未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "兰若交易骨头"
+      ]
+    },
+    {
+      "id": "lanruo-trading-materials-default",
+      "subjectId": "lanruo-trading-materials",
+      "name": "交易匣中炼器材料",
+      "versionLabel": "常态",
+      "imagePrompt": "交易匣中炼器材料，纯白无缝背景，居中单视图，匣中炼器材料，可见细节与材质未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "交易匣中炼器材料"
+      ]
+    },
+    {
+      "id": "lanruo-banknote-029-default",
+      "subjectId": "lanruo-banknote-029",
+      "name": "兰若交易银票",
+      "versionLabel": "常态",
+      "imagePrompt": "兰若交易银票，纯白无缝背景，居中单视图，一叠古风银票，具体字纹未明，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "兰若交易银票"
+      ]
+    },
+    {
+      "id": "lanruo-palm-fan-029-default",
+      "subjectId": "lanruo-palm-fan-029",
+      "name": "兰若县衙蒲扇",
+      "versionLabel": "常态",
+      "imagePrompt": "兰若县衙蒲扇，纯白无缝背景，居中单视图，一把完整蒲扇，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "兰若县衙蒲扇"
+      ]
+    },
+    {
+      "id": "lu-reward-storage-bag-default",
+      "subjectId": "lu-reward-storage-bag",
+      "name": "陆学真赏钱储物袋",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真赏钱储物袋，纯白无缝背景，居中单视图，一只古风储物袋，材质纹样可编辑，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "陆学真赏钱储物袋"
+      ]
+    },
+    {
+      "id": "trade-silver-needle-029-default",
+      "subjectId": "trade-silver-needle-029",
+      "name": "方闲交易银针",
+      "versionLabel": "常态",
+      "imagePrompt": "方闲交易银针，纯白无缝背景，居中单视图，一枚银针完整呈现，与先前其他银针是否同一物未明，画面只出现该资产，未明确细节可编辑。",
+      "aliases": [
+        "方闲交易银针"
+      ]
+    },
+    {
+      "id": "junzi-sword-029-default",
+      "subjectId": "junzi-sword-029",
+      "name": "陆学真黑木长剑",
+      "versionLabel": "常态",
+      "imagePrompt": "陆学真黑木长剑，纯白无缝背景，居中单视图，黑木般的古风长剑，未证具体剑锋形制，30集继续变化为枯荣，画面只出现该资产，未明确细节可编辑；本资产当前形态完整入镜，轮廓边缘保留空白。",
+      "aliases": [
+        "陆学真黑木长剑"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "e029",
+      "number": 29,
+      "title": "第二十九集",
+      "script": "第29集　国师也得等着剥橘子\r\n\r\n29-1\r\n场景：兰若县交易行，日，内\r\n人物：方闲_白袍造型、夏叶、年轻主事\r\n\r\n△半棵柳妖的木料与几截骨头摆上柜台。年轻主事俯下身，仔细抚过木纹，手掌迟迟舍不得挪开。\r\n方闲_白袍造型（敲桌）：藏玄柳妖的木头，还有这几截骨头，收不收。\r\n年轻主事：收，当然收！\r\n方闲_白袍造型：不要聚气丹，不要银子，要炼器材料。\r\n△主事立即转向柜后，介绍装在匣中的材料。方闲_白袍造型看过几眼，摇头。夏叶站在他身侧，跟着看了一圈，仍等掌柜拿主意。\r\n年轻主事：眩光晶？五行玉？虽然比不上这块柳木，不过胜在量多。\r\n方闲_白袍造型：我要天晶石那种等级的。\r\n△主事的手僵在匣子上。他又看一眼柳木，迟疑着没有答应。方闲_白袍造型稍想片刻，将剩余木料一并推过去。\r\n方闲_白袍造型：算了，卖了吧，全换成银两。\r\n年轻主事（赶紧应下）：真的？一言为定！\r\n△银票点清交到手里。方闲_白袍造型把银票拢好，收进怀中，牵起夏叶出门。主事抱着柳木，终于长出一口气。\r\n\r\n29-2\r\n场景：兰若县衙，日，内\r\n人物：方闲_白袍造型、夏叶、刘捕头、陆学真\r\n\r\n△方闲_白袍造型熟门熟路走到座位上。桌边茶果已经备好，夏叶坐下便拣起一只橘子。刘捕头站在旁边，笑得颇为小心。\r\n刘捕头：仙师，您最近……还挺有空哈。\r\n方闲_白袍造型（摇头晃脑）：偷得浮生半日闲。上边什么时候来人啊？\r\n刘捕头（压低声）：快了快了。听说这趟来的是……\r\n△门被推开。中年文士宽袍软巾，缓步进来，站定后清了清嗓子。刘捕头看着他，一时拿不准该怎么称呼。\r\n陆学真（轻咳）：咳咳。\r\n刘捕头：你是？\r\n△文士面上的笑停了一下。\r\n陆学真（小声）：陆学真。\r\n刘捕头（猛地作揖）：原来是国师大人！国师突然驾到，卑职有失远迎，失礼之处还请国师责罚！\r\n陆学真（摆手）：无妨。\r\n△方闲_白袍造型和夏叶正互相剥橘子，谁也没接话。陆学真立在堂中，刘捕头弯着的腰还没敢直起来。\r\n刘捕头：要不，卑职给您倒杯茶？\r\n陆学真：呵呵。不渴。\r\n刘捕头：那……我给您扇扇风？\r\n陆学真：呵呵。不热。\r\n△刘捕头手一抖，蒲扇险些脱手。陆学真看了眼周围，慢悠悠开口。\r\n陆学真：府衙的人，有点多啊……\r\n刘捕头（声音发颤）：国，国师大人。\r\n陆学真（眨眼）：你是不是还有点事？\r\n刘捕头（赶紧点头）：对对对，我想起来了，我还有点事！卑职先行告退！\r\n△他倒退着离开，出门后才敢把肩膀放下来。陆学真望了眼合上的门，抬手布下禁制，重新转向桌旁。\r\n陆学真：人走了，该谈正事了。你就是听雪楼的继承人吧？今日一见，果真是……平易近人啊！\r\n方闲_白袍造型（递去剥好的橘子）：国师大人，彼此彼此。\r\n△陆学真接住橘子，拿在手上，笑容又停了停。\r\n陆学真（转向夏叶）：那这位一定是近日声名赫赫的夏叶吧？\r\n△夏叶歪着头，目光只追着他手里的橘子。陆学真低头看看橘子，再看看女孩，终于赌气般把整只橘子吞下。\r\n△夏叶的目光跟过去，慢慢垂下眼睛，手里空着，显得有些失落。陆学真原本挺着的胸膛松了松，又觉得嘴里确实甜得不错。\r\n\r\n29-3\r\n场景：兰若县衙，日，内\r\n人物：方闲_白袍造型、夏叶、陆学真\r\n\r\n陆学真（放缓语气）：当年游历江湖，我和你师父称兄道弟，情同手足，叫你一声贤侄不过分吧？\r\n方闲_白袍造型：陆伯伯。钟……师傅和陆伯伯的交情我是知道的。当年师傅和陆伯伯，还有柳前辈……\r\n陆学真（重咳打断）：咳！当年的事，过去就过去了。\r\n△方闲_白袍造型看他一眼，顺势坐正，把手里橘皮放下。\r\n方闲_白袍造型：兰若县这么多年积累下的失踪案，加上冥府鬼国一事，这赏钱该怎么算？\r\n陆学真（扔来储物袋）：都在这呢。储物袋记得还我。\r\n△方闲_白袍造型刚把袋子往怀里收，动作便停住，只好重新掏出来。\r\n方闲_白袍造型（笑得乖巧）：陆伯伯见到侄儿，不送点见面礼？听说陆伯伯年轻时善使一把君子剑，既无尖头，又无剑锋，偏偏锋锐无匹，寒气逼人，晚辈闻名已久，不如今日开开眼界？\r\n陆学真（深吸气）：没带。\r\n方闲_白袍造型（脑袋往后仰）：我就看看……\r\n陆学真：呵呵。\r\n△方闲_白袍造型不再绕弯，抖出一枚银针，摆上桌面。\r\n方闲_白袍造型：那我用这个和你换。\r\n△陆学真凑近，将银针夹起细看。针里掺着天晶石和庚精，他指腹擦过针身，收了起来，从袖中取出一把黑木般的长剑。\r\n陆学真：太少了。给，差的算伯伯送你的。\r\n△“伯伯”两个字被他咬得格外清楚。方闲_白袍造型接住长剑，立刻眉开眼笑。\r\n方闲_白袍造型：多谢伯伯。\r\n\r\n29-4\r\n场景：兰若县衙，日，内\r\n人物：方闲_白袍造型、夏叶、陆学真\r\n\r\n△陆学真收敛笑容。方闲_白袍造型也将新得的剑放妥，回过身，夏叶停下剥橘子的手，坐在旁边听。\r\n陆学真：聊聊正事。关于冥府鬼国，我想听听你这位亲历者的看法。\r\n方闲_白袍造型：坏规矩了。几百年前，十殿阎君请宫廷画师进入鬼国，又放他出来，那时候他们的想法应该是一致的。可现在，阴阳两世略微打通后，有人对阳间起想法了。黑山老妖只是个探路的。朝廷和江湖修士没发现他们，表现得太软弱了。\r\n△陆学真仔细审视桌旁二人。夏叶身上的洞虚灵力清清楚楚；方闲_白袍造型却像普通人一样，他始终看不出气息深浅。\r\n陆学真：你很有信心？\r\n方闲_白袍造型（笑）：有信心。\r\n△堂前燕从袖中飞出，落在桌上。召剑时的灵力仅闪过一瞬，陆学真的目光却变了。他称赞着剑，眼睛一直落在方闲_白袍造型身上。\r\n陆学真：好剑。侄儿，你老实告诉伯伯，你是什么境界？\r\n方闲_白袍造型：不知道。可能比伯伯你稍微……\r\n陆学真（抬手）：停停停。留点面子。\r\n△方闲_白袍造型把未说完的话咽回去，给他添茶。陆学真看着桌上的茶水，良久才叹出一口气。\r\n陆学真：果然世上没有真仙啊……否则你早该白日飞升了。\r\n方闲_白袍造型：我也是这么想的。\r\n陆学真：不知传说中的十殿阎君，相较于你，孰强孰弱。\r\n方闲_白袍造型（抿茶）：谁强我不知道，但我敲门的时候，无人应答。\r\n△陆学真拿起茶杯，眉头终于舒展开。\r\n陆学真：好好好。冥府鬼国，不过尔尔。接下来我会悄悄通知各大仙门，留意鬼国踪迹。\r\n△方闲_白袍造型收起堂前燕。夏叶把剥好的橘子放到他手边。陆学真看看这两人，端着自己的茶，没有再去拿那只橘子。\r\n\r\n【第29集完】",
+      "scriptDigest": "cece7500dfc4e810a29897a90e5608de88cf70629c442a22e0e4810362cc847c",
+      "allowedAssetIds": [
+        "lanruo-trading-hall-day",
+        "fang-white",
+        "xia-human-tied-hair",
+        "lanruo-trading-manager-default",
+        "lanruo-willow-wood-029-default",
+        "lanruo-bone-segments-029-default",
+        "lanruo-trading-materials-default",
+        "lanruo-banknote-029-default",
+        "lanruo-yamen-day",
+        "lanruo-captain-liu-default",
+        "lu-xuezhen-scholar-029",
+        "yamen-orange-default",
+        "lanruo-palm-fan-029-default",
+        "lu-reward-storage-bag-default",
+        "trade-silver-needle-029-default",
+        "junzi-sword-029-default",
+        "fang-fractured-sword-default",
+        "tea-cup-default"
+      ],
+      "evidence": [
+        {
+          "assetId": "lanruo-trading-hall-day",
+          "usage": "visual",
+          "label": "兰若交易行",
+          "quote": "场景：兰若县交易行，日，内",
+          "offset": 24,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型把银票拢好",
+          "offset": 399,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（敲桌）：藏玄柳妖的木头",
+          "offset": 106,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶站在他身侧",
+          "offset": 215,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "lanruo-trading-manager-default",
+          "usage": "visual",
+          "label": "年轻主事",
+          "quote": "年轻主事俯下身，仔细抚过木纹",
+          "offset": 79,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "lanruo-trading-manager-default",
+          "usage": "speaker",
+          "label": "年轻主事",
+          "quote": "年轻主事：收，当然收！",
+          "offset": 140,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "lanruo-willow-wood-029-default",
+          "usage": "visual",
+          "label": "柳妖木料",
+          "quote": "半棵柳妖的木料与几截骨头摆上柜台",
+          "offset": 62,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "lanruo-bone-segments-029-default",
+          "usage": "visual",
+          "label": "几截骨头",
+          "quote": "半棵柳妖的木料与几截骨头摆上柜台",
+          "offset": 62,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "lanruo-trading-materials-default",
+          "usage": "visual",
+          "label": "匣中材料",
+          "quote": "介绍装在匣中的材料",
+          "offset": 190,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "lanruo-banknote-029-default",
+          "usage": "visual",
+          "label": "银票",
+          "quote": "银票点清交到手里",
+          "offset": 390,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "lanruo-yamen-day",
+          "usage": "visual",
+          "label": "兰若县衙",
+          "quote": "场景：兰若县衙，日，内",
+          "offset": 449,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+          "offset": 780,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（摇头晃脑）：偷得浮生半日闲",
+          "offset": 563,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶坐下便拣起一只橘子",
+          "offset": 514,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "lanruo-captain-liu-default",
+          "usage": "visual",
+          "label": "刘捕头",
+          "quote": "刘捕头站在旁边",
+          "offset": 526,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "lanruo-captain-liu-default",
+          "usage": "speaker",
+          "label": "刘捕头",
+          "quote": "刘捕头：仙师，您最近……还挺有空哈。",
+          "offset": 543,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "中年文士宽袍软巾，缓步进来",
+          "offset": 628,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "speaker",
+          "label": "陆学真",
+          "quote": "陆学真（小声）：陆学真。",
+          "offset": 707,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "yamen-orange-default",
+          "usage": "visual",
+          "label": "橘子",
+          "quote": "方闲_白袍造型和夏叶正互相剥橘子",
+          "offset": 780,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "lanruo-palm-fan-029-default",
+          "usage": "visual",
+          "label": "蒲扇",
+          "quote": "蒲扇险些脱手",
+          "offset": 892,
+          "sceneId": "29-02"
+        },
+        {
+          "assetId": "lanruo-yamen-day",
+          "usage": "visual",
+          "label": "兰若县衙",
+          "quote": "场景：兰若县衙，日，内",
+          "offset": 1293,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+          "offset": 1707,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型：那我用这个和你换。",
+          "offset": 1733,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "人物：方闲_白袍造型、夏叶、陆学真",
+          "offset": 1306,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真凑近，将银针夹起细看",
+          "offset": 1753,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "speaker",
+          "label": "陆学真",
+          "quote": "陆学真：太少了。给，差的算伯伯送你的。",
+          "offset": 1807,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "lu-reward-storage-bag-default",
+          "usage": "visual",
+          "label": "储物袋",
+          "quote": "陆学真（扔来储物袋）：都在这呢",
+          "offset": 1516,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "trade-silver-needle-029-default",
+          "usage": "visual",
+          "label": "银针",
+          "quote": "方闲_白袍造型不再绕弯，抖出一枚银针",
+          "offset": 1707,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "junzi-sword-029-default",
+          "usage": "visual",
+          "label": "黑木长剑",
+          "quote": "从袖中取出一把黑木般的长剑",
+          "offset": 1791,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "yamen-orange-default",
+          "usage": "visual",
+          "label": "橘子",
+          "quote": "把手里橘皮放下",
+          "offset": 1464,
+          "sceneId": "29-03"
+        },
+        {
+          "assetId": "lanruo-yamen-day",
+          "usage": "visual",
+          "label": "兰若县衙",
+          "quote": "场景：兰若县衙，日，内",
+          "offset": 1889,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "visual",
+          "label": "方闲",
+          "quote": "方闲_白袍造型也将新得的剑放妥",
+          "offset": 1932,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "fang-white",
+          "usage": "speaker",
+          "label": "方闲",
+          "quote": "方闲_白袍造型（笑）：有信心。",
+          "offset": 2180,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "xia-human-tied-hair",
+          "usage": "visual",
+          "label": "夏叶",
+          "quote": "夏叶停下剥橘子的手，坐在旁边听",
+          "offset": 1952,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "visual",
+          "label": "陆学真",
+          "quote": "陆学真收敛笑容",
+          "offset": 1924,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "speaker",
+          "label": "陆学真",
+          "quote": "陆学真：你很有信心？",
+          "offset": 2168,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "junzi-sword-029-default",
+          "usage": "visual",
+          "label": "黑木剑",
+          "quote": "方闲_白袍造型也将新得的剑放妥",
+          "offset": 1932,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "fang-fractured-sword-default",
+          "usage": "visual",
+          "label": "堂前燕",
+          "quote": "堂前燕从袖中飞出，落在桌上",
+          "offset": 2198,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "yamen-orange-default",
+          "usage": "visual",
+          "label": "橘子",
+          "quote": "夏叶把剥好的橘子放到他手边",
+          "offset": 2554,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "tea-cup-default",
+          "usage": "visual",
+          "label": "茶杯",
+          "quote": "陆学真拿起茶杯",
+          "offset": 2481,
+          "sceneId": "29-04"
+        },
+        {
+          "assetId": "lanruo-trading-manager-default",
+          "usage": "visual",
+          "label": "年轻主事男性代词",
+          "quote": "主事的手僵在匣子上。他又看一眼柳木",
+          "offset": 294,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "lanruo-trading-manager-default",
+          "usage": "speaker",
+          "label": "年轻主事长呼气",
+          "quote": "主事抱着柳木，终于长出一口气。",
+          "offset": 424,
+          "sceneId": "29-01"
+        },
+        {
+          "assetId": "lu-xuezhen-scholar-029",
+          "usage": "speaker",
+          "label": "陆学真叹气",
+          "quote": "陆学真看着桌上的茶水，良久才叹出一口气。",
+          "offset": 2351,
+          "sceneId": "29-04"
+        }
+      ]
+    }
+  ]
+}

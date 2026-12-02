@@ -177,6 +177,11 @@ export const promptModeAPI = {
   save: (mode: ScriptVideoPromptMode) => api.put<{ mode: ScriptVideoPromptMode }>('/settings/video-prompt-mode', { mode }),
 }
 
+export const blackVideoOver10sAPI = {
+  get: () => api.get<{ enabled: boolean }>('/settings/black-video-over-10s'),
+  save: (enabled: boolean) => api.put<{ enabled: boolean }>('/settings/black-video-over-10s', { enabled }),
+}
+
 export const libtvPhoneAPI = {
   send: (phone: string, accountId?: string) => req<{ challenge_id: string; expires_at: number }>(
     'POST', `/libtv/auth/phone/send${accountId ? `?accountId=${encodeURIComponent(accountId)}` : ''}`, { phone }, false,

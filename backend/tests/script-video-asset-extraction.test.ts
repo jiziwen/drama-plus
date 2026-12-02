@@ -8,6 +8,7 @@ import {
   type ScriptVideoAssetExtractionRunner,
 } from '../src/services/script-video-asset-extraction.js'
 import { buildScriptVideoAssetPackage } from '../src/services/script-video-asset-package.js'
+import { ScriptVideoInterruptedStreamError } from '../src/services/script-video-model-stream.js'
 import { scanScriptVideoSourceEvidence } from '../src/services/script-video-source-evidence.js'
 import { mergeScriptVideoVoiceDrafts, scriptVideoVoiceProfileDraftSchema } from '../src/services/script-video-voice-profile.js'
 
@@ -30,14 +31,14 @@ const scenePrompt = [
   '[4.光影与色彩] 顶部冷白灯，灰色墙面和深色木制柜台。纯空镜。',
 ].join('\n')
 
-test('资产分段提取记住前段，用别名和项目已存在资产去重，保留明确的不同造型', async () => {
+test('资产分段提取记住前段，用人工确认别名和项目已存在资产去重，保留明确的不同造型', async () => {
   const existing = { id: 'store', name: '老街铺子', kind: 'scene', aliases: ['小店'] }
   const progress: number[][] = []
   let calls = 0
   const extracted = await extractScriptVideoAssets({
     sources: [
       { title: '首集', episodeNumber: 1, script: '第1场 内 小店\n陆宁提着木盒进门检修。\n'.repeat(20) },
-      { title: '次集', episodeNumber: 2, script: '深夜，小陆带着同一只木盒回到小店，换上夜行衣。附近的黑猫跟了进来。' },
+      { title: '次集', episodeNumber: 2, script: '深夜，陆宁带着同一只木盒回到小店，换上夜行衣。附近的黑猫跟了进来。' },
     ],
     existingAssets: [existing],
     onProgress: (done, total) => progress.push([done, total]),
@@ -68,12 +69,15 @@ test('资产分段提取记住前段，用别名和项目已存在资产去重�
       ],
     })
     const normal = known.find((item: { name: string }) => item.name === '陆宁')
-    assert.ok(normal.aliases.includes('小陆'))
-    assert.ok(known.some((item: { id: string }) => item.id === 'existing-store'))
+    assert.equal(normal.aliases, undefined)
+    assert.equal(normal.hasImagePrompt, true)
+    const storeKnown = known.find((item: { id: string }) => item.id === 'existing-store')
+    assert.ok(storeKnown)
+    assert.deepEqual(storeKnown.aliases, ['小店'])
     return JSON.stringify({
       assets: [
-        asset('character', '小陆', { reuseId: normal.id, prompt: '陆宁，平常穿深蓝检修工作服。' }),
-        asset('character', '陆宁（夜行衣）', { identity: '陆宁｜夜行衣', aliases: ['小陆'], prompt: '陆宁，换穿黑色夜行衣与软底鞋。' }),
+        asset('character', '陆宁', { reuseId: normal.id, prompt: '陆宁，平常穿深蓝检修工作服。' }),
+        asset('character', '陆宁（夜行衣）', { identity: '陆宁｜夜行衣', prompt: '陆宁，换穿黑色夜行衣与软底鞋。' }),
         asset('scene', '老街铺子', { reuseId: 'existing-store', prompt: scenePrompt }),
         asset('prop', '木盒'),
         asset('creature', '黑猫'),
@@ -363,12 +367,15 @@ test('从同一轮提取保存逐字出现证据，按原文章节边界定位�
   ].join('\n')
   const sources = [{ title: '第4集', script, episodeNumber: 4 }, { title: '番外', script: '林宁开门。' }]
   let calls = 0
-  const extracted = await extractScriptVideoAssets({ sources, existingAssets: [] }, async ({ message, instructions }) => {
+  const extracted = await extractScriptVideoAssets({
+    sources,
+    existingAssets: [{ id: 'lin-night', kind: 'character', name: '林宁（夜行衣）', assetIdentity: '林宁｜夜行衣', aliases: ['小师姐', '阿宁'] }],
+  }, async ({ message, instructions }) => {
     calls++
     assert.match(instructions, /occurrences.*逐字/u)
     const { episode } = JSON.parse(message)
     return JSON.stringify({ assets: [
-      asset('character', '林宁（夜行衣）', { identity: '林宁｜夜行衣', aliases: ['小师姐', '阿宁'], occurrences: episode === 4 ? [
+      asset('character', '林宁（夜行衣）', { identity: '林宁｜夜行衣', occurrences: episode === 4 ? [
         { label: '阿宁', quote: '阿宁在片头起身。', sceneId: '9-99' },
         { label: '小师姐', quote: first, sceneId: '9-99', sceneTitle: '捏造地点' },
         { label: '小师姐', quote: first },
@@ -487,7 +494,10 @@ test('从持久化分段恢复，保留拆分顺序、资产记忆和此前声�
       { title: '开场', episodeNumber: 1, script: opening },
       { title: '续集', episodeNumber: 2, script: `${'众人在小店重新收好货品。'.repeat(22)}\n\n  ${later}${'店员放下货箱。'.repeat(25)}` },
     ],
-    existingAssets: [{ id: 'store', name: '老街铺子', kind: 'scene', aliases: ['小店'] }],
+    existingAssets: [
+      { id: 'store', name: '老街铺子', kind: 'scene', aliases: ['小店'] },
+      { id: 'lu', name: '陆宁', kind: 'character', aliases: ['小陆'] },
+    ],
     style: '写实风格',
   }
   const snapshots: ScriptVideoAssetExtractionCheckpoint[] = []
@@ -497,7 +507,7 @@ test('从持久化分段恢复，保留拆分顺序、资产记忆和此前声�
   const respond = ({ message }: { message: string }) => {
     const { script, known, episode } = JSON.parse(message)
     if (episode === 1) return JSON.stringify({ assets: [
-      asset('character', '陆宁', { aliases: ['小陆'], occurrences: [{ label: '陆宁', quote: opening }], voice: {
+      asset('character', '陆宁', { reuseId: 'existing-lu', occurrences: [{ label: '陆宁', quote: opening }], voice: {
         character: '陆宁', age: { stage: 'adult', quote: '三十岁的陆宁' },
         clues: [{ facet: 'pace', value: '语速分明', source: 'habit', quote: opening }],
       } }),
@@ -508,9 +518,12 @@ test('从持久化分段恢复，保留拆分顺序、资产记忆和此前声�
     const remembered = known.find((item: { name: string }) => item.name === '陆宁')
     assert.deepEqual(remembered.aliases, ['小陆'])
     assert.equal(remembered.voice.ageStage, 'adult')
-    return JSON.stringify({ assets: [asset('character', '小陆', { reuseId: remembered.id, occurrences: [{ label: '小陆', quote: later }], voice: {
-      character: '陆宁', clues: [{ facet: 'pace', value: '语速分明', source: 'habit', quote: later }],
-    } })] })
+    return JSON.stringify({
+      reused: [{ reuseId: remembered.id, occurrences: [{ label: '小陆', quote: later }], voice: {
+        character: '陆宁', clues: [{ facet: 'pace', value: '语速分明', source: 'habit', quote: later }],
+      } }],
+      assets: [],
+    })
   }
   const disconnected = Object.assign(new Error('other side closed'), { code: 'UND_ERR_SOCKET' })
   await assert.rejects(extractScriptVideoAssets({
@@ -785,23 +798,27 @@ test('一键提取使用所选模型的流式文本响应，整段完成后才�
     assert.deepEqual(assetSchema.properties.occurrences.items?.required, ['label', 'quote'])
   })
 
-  await t.test('可解析的清单遇到提前结束仍保留原检查点并等待显式续跑', async () => {
+  await t.test('可解析的清单遇到提前结束自动退避重试最多两次，耗尽后仍保留原检查点并等待显式续跑', async () => {
     const text = delta(candidate)
-    const brokenSocket = new ReadableStream<Uint8Array>({
+    const makeBrokenSocket = () => new ReadableStream<Uint8Array>({
       start(controller) { controller.enqueue(new TextEncoder().encode(text)) },
       pull(controller) { controller.error(Object.assign(new Error('other side closed'), { code: 'UND_ERR_SOCKET' })) },
     })
     const rateLimit = { error: { message: 'HTTP 429 too many requests', type: 'rate_limit_error', code: 'rate_limit_error' } }
     const lateRateLimit = delta('{"assets":[') + 'data: ' + JSON.stringify(rateLimit) + '\n\n' + done
-    for (const body of [text, brokenSocket, lateRateLimit]) {
+    for (const makeBody of [() => text, makeBrokenSocket, () => lateRateLimit]) {
       const start = requests.length
-      replies.push(new Response(body, { headers: sseHeaders }))
+      replies.push(
+        new Response(makeBody(), { headers: sseHeaders }),
+        new Response(makeBody(), { headers: sseHeaders }),
+        new Response(makeBody(), { headers: sseHeaders }),
+      )
       const snapshots: ScriptVideoAssetExtractionCheckpoint[] = []
       await assert.rejects(extractScriptVideoAssets({
-        ...input, onCheckpoint(state) { snapshots.push(state) },
+        ...input, streamRetryDelaysMs: [0, 0], onCheckpoint(state) { snapshots.push(state) },
       }), isScriptVideoAssetExtractionResultUnknown)
       assert.deepEqual(snapshots.map(s => [s.done, s.known.length, s.pending.length]), [[0, 0, 1]])
-      assert.equal(requests.length, start + 1)
+      assert.equal(requests.length, start + 3)
     }
   })
 
@@ -968,4 +985,161 @@ test('一键提取使用所选模型的流式文本响应，整段完成后才�
       }
     })
   })
+})
+
+test('长集多场剧本按场次边界自动拆片，不切碎单场且跨片复用已有记忆', async () => {
+  const scene1 = '第二集\n2-1\n场景：郊外·雷劫荒地，夜，外\n' + '方闲站在荒地中央观察乌云与落雷。\n'.repeat(80)
+  const scene2 = '2-2\n场景：大雪山·听雪楼执剑堂，夜，内\n' + '钟不慎在执剑堂内查看听雪楼令牌。\n'.repeat(80)
+  const script = `${scene1}\n${scene2}`
+  const sent: { script: string; previous: string; knownNames: string[] }[] = []
+  const progress: [number, number][] = []
+  const result = await extractScriptVideoAssets({
+    sources: [{ title: '第1集', episodeNumber: 1, script }],
+    existingAssets: [],
+    onProgress: (done, total) => progress.push([done, total]),
+  }, async ({ message }) => {
+    const payload = JSON.parse(message)
+    sent.push({
+      script: payload.script,
+      previous: payload.previous,
+      knownNames: (payload.known ?? []).map((item: { name: string }) => item.name),
+    })
+    if (payload.script.includes('雷劫荒地')) {
+      return JSON.stringify({ assets: [asset('character', '方闲')] })
+    }
+    return JSON.stringify({ assets: [asset('character', '钟不慎')] })
+  })
+  assert.equal(sent.length, 2)
+  assert.ok(sent[0].script.startsWith('第二集\n2-1'))
+  assert.ok(!sent[0].script.includes('2-2'))
+  assert.ok(sent[1].script.startsWith('2-2'))
+  assert.ok(sent[1].previous.length > 0 && sent[1].previous.length <= 240)
+  assert.ok(sent[1].knownNames.includes('方闲'))
+  assert.deepEqual(progress, [[0, 2], [1, 2], [2, 2]])
+  assert.deepEqual(result.map(item => item.name), ['方闲', '郊外·雷劫荒地-夜', '钟不慎', '大雪山·听雪楼执剑堂-夜'])
+})
+
+test('资产提取遇 MODEL_STREAM_INTERRUPTED 自动退避重试最多 2 次，慢流断流自动拆小后完成', async () => {
+  // 1) 普通短流断流：最多自动重试 2 次（第 3 次成功）
+  let attempts = 0
+  const retried = await extractScriptVideoAssets({
+    sources: [{ title: '第1集', episodeNumber: 1, script: '方闲推门进入客栈。' }],
+    existingAssets: [],
+    streamRetryDelaysMs: [0, 0],
+  }, async () => {
+    attempts++
+    if (attempts <= 2) throw new ScriptVideoInterruptedStreamError('文字模型连接在交付完成前中断。正文 120 字。')
+    return JSON.stringify({ assets: [asset('character', '方闲')] })
+  })
+  assert.equal(attempts, 3)
+  assert.deepEqual(retried.map(item => item.name), ['方闲'])
+
+  // 2) 连续 3 次断流（初始 + 2 次重试）后停止并抛出原错误
+  let failedAttempts = 0
+  const persistent = new ScriptVideoInterruptedStreamError('文字模型连接在交付完成前中断。正文 80 字。')
+  await assert.rejects(extractScriptVideoAssets({
+    sources: [{ title: '第1集', episodeNumber: 1, script: '方闲推门进入客栈。' }],
+    existingAssets: [],
+    streamRetryDelaysMs: [0, 0],
+  }, async () => {
+    failedAttempts++
+    throw persistent
+  }), error => error === persistent)
+  assert.equal(failedAttempts, 3)
+
+  // 3) 慢流已输出 >= 1500 字正文后断流：自动拆小分片后再退避重试并成功完成
+  const longSingleScene = '2-1\n场景：客栈大堂，夜，内\n' + '方闲与夏叶在桌边商议驱邪细节。\n'.repeat(60)
+  const requestedLengths: number[] = []
+  let slowCalls = 0
+  const splitResult = await extractScriptVideoAssets({
+    sources: [{ title: '第1集', episodeNumber: 1, script: longSingleScene }],
+    existingAssets: [],
+    streamRetryDelaysMs: [0, 0],
+  }, async ({ message }) => {
+    const payload = JSON.parse(message)
+    requestedLengths.push(payload.script.length)
+    slowCalls++
+    if (slowCalls === 1) {
+      throw new ScriptVideoInterruptedStreamError(
+        '文字模型连接在交付完成前中断。正文 6333 字，工具参数 0 字，推理过程 51 字。',
+        undefined,
+        [{ type: 'text', text: 'x'.repeat(2000) }],
+      )
+    }
+    return JSON.stringify({ assets: [asset('character', '方闲')] })
+  })
+  assert.equal(slowCalls, 3, '首请求断流后拆成 2 片并逐片成功')
+  assert.ok(requestedLengths[1] < requestedLengths[0] && requestedLengths[2] < requestedLengths[0])
+  assert.deepEqual(splitResult.map(item => item.name), ['方闲', '客栈大堂-夜'])
+})
+
+test('剧本带明确下划线版本名时，提取回正为剧本原名并保留证据，同时不破坏零误吞与防幻觉规则', async () => {
+  const quoteGrass = '夏叶_草形本体（OS，声音微弱，四川话）：又嚯我……'
+  const quoteChibi = '夏叶_二次元Q版（急忙摆双手，q版二次元形象，提高声音）：不是骂人！'
+  const quoteAnime = '方闲_二次元形象（咬了咬牙）：好了好了，这下坏了，这不是亏大了吗！'
+  const spokenOnly = '方闲_白袍造型：陆宁_夜行衣留在家中。'
+  const script = [
+    '2-1',
+    '场景：郊外·雷劫荒地，夜，外',
+    '人物：方闲_白袍造型、方闲_二次元形象、夏叶、夏叶_草形本体、夏叶_二次元Q版',
+    '△ 方闲_白袍造型落在荒地边缘。',
+    quoteGrass,
+    '△ 少女化形，嘴角留着血丝。夏叶：我没死吗？',
+    quoteChibi,
+    quoteAnime,
+    spokenOnly,
+  ].join('\n')
+
+  let seenInstructions = ''
+  const extracted = await extractScriptVideoAssets({
+    sources: [{ title: '第1集', episodeNumber: 1, script }],
+    existingAssets: [{ id: 'fang-white', kind: 'character', name: '方闲_白袍造型', assetIdentity: '方闲｜白袍', imagePrompt: '已有' }],
+  }, async ({ instructions }) => {
+    seenInstructions = instructions
+    return JSON.stringify({
+      reused: [{ reuseId: 'existing-fang-white', occurrences: [{ label: '方闲_白袍造型', quote: '△ 方闲_白袍造型落在荒地边缘。' }] }],
+      assets: [
+        asset('character', '方闲-二次元形象', {
+          identity: '方闲｜二次元形象',
+          occurrences: [{ label: '方闲_二次元形象', quote: quoteAnime }],
+        }),
+        asset('character', '夏叶-焦黑草形本体', {
+          identity: '夏叶｜草形本体·雷劫焦伤',
+          occurrences: [{ label: '夏叶_草形本体', quote: quoteGrass }],
+        }),
+        asset('character', '夏叶-二次元Q版', {
+          identity: '夏叶｜二次元Q版',
+          occurrences: [{ label: '夏叶_二次元Q版', quote: quoteChibi }],
+        }),
+        // 反向校验 1：版本完全不兼容（白裙 vs 草形本体）不能通过证据校验
+        asset('character', '夏叶-白裙', {
+          identity: '夏叶｜白裙',
+          occurrences: [{ label: '夏叶_草形本体', quote: quoteGrass }],
+        }),
+        // 反向校验 2：仅在他人台词中点名的版本名依然被过滤掉
+        asset('character', '陆宁-夜行衣', {
+          identity: '陆宁｜夜行衣',
+          occurrences: [{ label: '陆宁_夜行衣', quote: spokenOnly }],
+        }),
+      ],
+    })
+  })
+
+  assert.match(seenInstructions, /name 必须直接沿用该剧本原称呼/u)
+  const byIdentity = new Map(extracted.map(item => [item.assetIdentity, item]))
+  const fangAnime = byIdentity.get('方闲｜二次元形象')
+  const xiayeGrass = byIdentity.get('夏叶｜草形本体·雷劫焦伤')
+  const xiayeChibi = byIdentity.get('夏叶｜二次元Q版')
+  const xiayeWhite = byIdentity.get('夏叶｜白裙')
+  assert.equal(fangAnime?.name, '方闲_二次元形象')
+  assert.equal(xiayeGrass?.name, '夏叶_草形本体')
+  assert.equal(xiayeChibi?.name, '夏叶_二次元Q版')
+  assert.deepEqual(fangAnime?.occurrences?.map(item => [item.label, item.sceneId]), [['方闲_二次元形象', '2-01']])
+  assert.deepEqual(xiayeGrass?.occurrences?.map(item => [item.label, item.sceneId]), [['夏叶_草形本体', '2-01']])
+  assert.deepEqual(xiayeChibi?.occurrences?.map(item => [item.label, item.sceneId]), [['夏叶_二次元Q版', '2-01']])
+  assert.deepEqual(fangAnime?.aliases, [])
+  assert.deepEqual(xiayeGrass?.aliases, [])
+  assert.deepEqual(xiayeChibi?.aliases, [])
+  assert.equal(xiayeWhite?.occurrences, undefined, '不兼容版本不接受夏叶_草形本体证据')
+  assert.equal(byIdentity.get('陆宁｜夜行衣'), undefined, '仅在台词中点名的版本资产仍被过滤')
 })

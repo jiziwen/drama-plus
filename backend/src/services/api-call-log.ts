@@ -11,6 +11,14 @@ import { isClaudeModel } from './claude-messages.js'
 interface CallContext { provider?: string; category?: string; model?: string; taskId?: number; dramaId?: number }
 const context = new AsyncLocalStorage<CallContext>()
 const LIMIT = 1024 * 1024
+const IMAGE_PREVIEW_LIMIT = 32 * 1024
+const TRUNCATED_PREVIEW_CHARS = 8 * 1024
+
+function scrubRawBase64Preview(text: string): string {
+  return text
+    .replace(/"(b64_json|base64|audiohex)"\s*:\s*"[A-Za-z0-9+/=\r\n]{64,}(")?/gi, '"$1":"[二进制编码已省略]"')
+    .replace(/data:[^;,\s"']+;base64,[A-Za-z0-9+/=]{64,}/gi, '[二进制编码已省略]')
+}
 
 export function withApiCallContext<T>(values: CallContext, job: () => T): T {
   return context.run({ ...context.getStore(), ...values }, job)
@@ -28,8 +36,10 @@ export function sanitizeCallData(value: any, key = '', depth = 0): any {
   if (typeof value === 'string') {
     if (/^data:[^;]+;base64,/i.test(value) || /^(b64_json|base64|audiohex)$/i.test(key)) return `[二进制编码已省略，${value.length} 字符]`
     if (/^https?:\/\//i.test(value)) return redactUrl(value)
-    const safe = value.replace(/https?:\/\/[^\s"'<>]+/gi, redactUrl).replace(/\bBearer\s+[^\s"',}]+/gi, 'Bearer [已隐藏]').replace(/\bsk-[\w-]+/g, '[已隐藏]')
-    return safe.length > LIMIT ? `${safe.slice(0, LIMIT)}\n[内容超过 1MB，已截断]` : safe
+    const bounded = value.length > LIMIT ? value.slice(0, LIMIT) : value
+    const scrubbed = bounded.includes('base64') || bounded.includes('b64_json') ? scrubRawBase64Preview(bounded) : bounded
+    const safe = scrubbed.replace(/https?:\/\/[^\s"'<>]+/gi, redactUrl).replace(/\bBearer\s+[^\s"',}]+/gi, 'Bearer [已隐藏]').replace(/\bsk-[\w-]+/g, '[已隐藏]')
+    return value.length > LIMIT ? `${safe}\n[内容超过 1MB，已截断]` : safe
   }
   if (Array.isArray(value)) return value.map(v => sanitizeCallData(v, '', depth + 1))
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, sanitizeCallData(v, k, depth + 1)]))
@@ -191,7 +201,7 @@ function observeResponse(response: Response, body: ReadableStream<Uint8Array>, c
   return { response: observed, result }
 }
 
-async function responseSummary(response: Response) {
+async function responseSummary(response: Response, category?: string) {
   const contentType = response.headers.get('content-type') || ''
   if (!/json|text|xml|event-stream/i.test(contentType)) {
     void response.body?.cancel().catch(() => {})
@@ -199,6 +209,7 @@ async function responseSummary(response: Response) {
   }
   const reader = response.body?.getReader()
   if (!reader) return null
+  const readLimit = category === 'image' ? IMAGE_PREVIEW_LIMIT : LIMIT
   const decoder = new TextDecoder()
   let text = '', bytes = 0, truncated = false
   try {
@@ -206,12 +217,26 @@ async function responseSummary(response: Response) {
       const { value, done } = await reader.read()
       if (done) break
       bytes += value.length
-      if (bytes > LIMIT) { truncated = true; void reader.cancel().catch(() => {}); break }
+      if (bytes > readLimit) {
+        const remaining = Math.max(0, readLimit - (bytes - value.length))
+        if (remaining > 0) text += decoder.decode(value.subarray(0, remaining), { stream: true })
+        truncated = true
+        void reader.cancel().catch(() => {})
+        break
+      }
       text += decoder.decode(value, { stream: true })
     }
     text += decoder.decode()
   } finally { reader.releaseLock() }
-  if (truncated) return { truncated: true, contentType, text, message: '响应超过 1MB，已截断' }
+  if (truncated) {
+    const preview = scrubRawBase64Preview(text).slice(0, TRUNCATED_PREVIEW_CHARS)
+    return {
+      truncated: true,
+      contentType,
+      text: preview,
+      message: category === 'image' ? '图片响应已省略二进制数据' : '响应超过 1MB，已截断',
+    }
+  }
   try { return JSON.parse(text) } catch { return text }
 }
 
@@ -238,7 +263,7 @@ export const recordedFetch: typeof globalThis.fetch = async (input, init) => {
       provider, category, model, taskId: meta.taskId, dramaId: meta.dramaId, requestKey,
       method, url: redactUrl(rawUrl), status: 'pending', request: serialize({ ...requestParameters(method, redactUrl(rawUrl)), headers: Object.fromEntries(headers), body }), createdAt: new Date().toISOString(),
     }).run())
-    if (id! % 100 === 0) db.run(sql`DELETE FROM api_call_logs WHERE id NOT IN (SELECT id FROM api_call_logs ORDER BY id DESC LIMIT 5000)`)
+    if (id! % 100 === 0) db.run(sql`DELETE FROM api_call_logs WHERE id < (SELECT id FROM api_call_logs ORDER BY id DESC LIMIT 1 OFFSET 4999)`)
   })
   try {
     const response = await globalThis.fetch(input, init)
@@ -249,7 +274,7 @@ export const recordedFetch: typeof globalThis.fetch = async (input, init) => {
       const observed = response.body && (sse || category === 'text')
         ? observeResponse(response, response.body, contentType, sse, category === 'text' && dbPath !== ':memory:' ? id : undefined)
         : undefined
-      const result: Promise<ObservedResponse> = observed?.result ?? responseSummary(response.clone()).then(summary => ({ summary }))
+      const result: Promise<ObservedResponse> = observed?.result ?? responseSummary(response.clone(), category).then(summary => ({ summary }))
       void result.then(({ summary, raw, failure }) => safeWrite(() => {
         const emptyClaude = !failure && sse && isClaudeModel(model) && /\/v1\/messages\/?(?:\?|$)/i.test(rawUrl) && isEmptyClaudeStream(summary)
         db.update(schema.apiCallLogs).set({ status: response.ok && !failure && !emptyClaude ? 'success' : 'error', durationMs: Date.now() - started,

@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm'
 import { computed, effectScope, nextTick, reactive, ref, shallowRef, watch } from 'vue'
 import ts from 'typescript'
 import { formatJimengScriptPrompt } from '../../backend/src/services/jimeng-reference-labels.ts'
-import { scriptVideoModelDuration } from '../../backend/src/services/script-video-capabilities.ts'
+import { resolveScriptVideoCardDuration, scriptVideoModelDuration } from '../../backend/src/services/script-video-capabilities.ts'
 import { officialScriptVideoUrl } from '../../backend/src/services/script-video-versions.ts'
 import { buildScriptVideoDelivery, scriptVideoDeliveryTags } from '../../backend/src/services/script-video-delivery.ts'
 import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../../backend/src/services/script-video-resolution.ts'
@@ -97,6 +97,7 @@ function controller(initialTasks = [], {
     exportPreviewPackage: async (...args) => { await onExport?.(...args) },
     cards: computed(() => currentEpisode.value.cards), assets: computed(() => currentProject.value.assets),
     saveProjectNow: async id => { await onSave?.(id) }, pendingAudioEdits,
+    writeStatus: () => true, saveQueues: new Map(),
     refreshProject: async (projectId, episodeId) => { refreshes.push({ projectId, episodeId }); await onRefresh?.(projectId, episodeId) },
     selectedProjectId, selectedEpisodeId, selectedCardId, selectedCard,
     navigator: { onLine: true },
@@ -104,7 +105,7 @@ function controller(initialTasks = [], {
     validatePreviewCards: () => ({ ok: true }),
     getScriptVideoMissingVoices: missingVoices,
     buildScriptVideoDelivery: (card, assets, options) => options.preview ? buildScriptVideoDelivery(card, assets, options) : { voices: [] },
-    scriptVideoDeliveryTags, hasScriptVideoPromptBody, splitScriptVideoPromptStyle, scriptVideoModelDuration, formatJimengScriptPrompt,
+    scriptVideoDeliveryTags, hasScriptVideoPromptBody, splitScriptVideoPromptStyle, resolveScriptVideoCardDuration, scriptVideoModelDuration, formatJimengScriptPrompt,
     toast: { error: message => toasts.push(message), success: () => {}, info: message => toasts.push(message) },
     scriptVideoRequest: async (path, method = 'GET', body) => {
       calls.push({ path, method, body })
@@ -551,7 +552,7 @@ test('批量跳过缺图或缺音频的片段，其他片段照常生成', async
   assert.match(app.submissions[1].path, /\/cards\/a\/video$/u)
 })
 
-test('单段点击生成时可提交缺参考图或音频的片段，仍拦截不明确的素材绑定', async () => {
+test('单段点击生成时放开缺图、缺音频及多造型冲突拦截，由用户在「本段检查」自行处理', async () => {
   const app = controller([], { cardIds: ['a', 'b'], missingVoices: () => ['阿离'] })
   app.episode.cards[0].assetPlan = { issues: [{ code: 'ASSET_PLAN_MISSING', message: '小巷缺少参考图。' }] }
   app.episode.cards[1].assetPlan = { issues: [{ code: 'ASSET_PLAN_AMBIGUOUS', message: '小巷有多个版本。' }] }
@@ -563,8 +564,10 @@ test('单段点击生成时可提交缺参考图或音频的片段，仍拦截�
   assert.deepEqual(app.toasts, [])
 
   await app.requestVideoGeneration(['b'], { allowMissingReferences: true })
-  assert.equal(app.submissions.length, 1)
-  assert.equal(app.toasts.at(-1), '小巷有多个版本。')
+  assert.equal(app.submissions.length, 2)
+  assert.match(app.submissions[1].path, /\/cards\/b\/video$/u)
+  assert.equal(app.submissions[1].body.allowMissingReferences, true)
+  assert.deepEqual(app.toasts, [])
 })
 
 test('保存期间角色音频被移除时，提交前重新校验并拦截', async () => {
@@ -1088,6 +1091,7 @@ function finalPromptController(t) {
     ref, watch, computed, currentFinalPrompt, finalPromptRefresh, selectedCard,
     episodeKey: ref('project/episode'), episodeOpen: ref(true), stage: ref('production'), editorTab: ref('prompt'),
     editingVideoPrompt, videoPromptMode: ref(DEFAULT_VIDEO_PROMPT_MODE), videoSelectionPending: ref(false),
+    voiceSettingsRevision: ref(0),
     assets: ref([]), currentProject: ref({ id: 'project' }), currentEpisode: ref({ id: 'episode', aspectRatio: '16:9' }),
     frameEditor: { frames }, hasScriptVideoPromptBody, effectiveVideoResolution: () => '720p',
     alive: true, AbortController, AbortSignal, requestController: new AbortController(),
@@ -1105,8 +1109,8 @@ function finalPromptController(t) {
     }
     return requests.at(-1)
   }
-  async function finishRequest(request, prompt) {
-    request.resolve(finalDelivery({ prompt }))
+  async function finishRequest(request, promptOrDelivery) {
+    request.resolve(typeof promptOrDelivery === 'string' ? finalDelivery({ prompt: promptOrDelivery }) : promptOrDelivery)
     await nextTick()
   }
   return { selectedCard, currentFinalPrompt, finalPromptRefresh, editingVideoPrompt, frames, beginRequest, finishRequest,
@@ -1167,4 +1171,34 @@ test('开始编辑时忽略迟到的提示词响应，退出编辑后重新核�
   assert.notEqual(current, outdated)
   await app.finishRequest(current, '重新核对的最终提示词。')
   assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '重新核对的最终提示词。')
+})
+
+test('切回已加载的分段直接命中缓存不重发请求；尾帧已包含在当前交付结果时不重复请求', async t => {
+  const app = finalPromptController(t)
+  const firstReq = await app.beginRequest()
+  await app.finishRequest(firstReq, {
+    source: 'preview', prompt: '带尾帧的第一段。',
+    images: [{ index: 1, tag: '@图片1', category: 'continuation', name: '上一段成片尾帧', url: '/static/tail-1.jpg' }],
+    audios: [], missingVoices: [],
+  })
+  assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '带尾帧的第一段。')
+
+  // reference-frames 返回的尾帧已在当前 delivery 中，不触发重复请求
+  app.frames.value = { tail: { state: 'ready', imageUrl: '/static/tail-1.jpg' } }
+  await app.beginRequest()
+  assert.equal(app.requestCount, 1)
+
+  // 切到第二段再切回第一段，直接命中缓存，零新增请求
+  const firstCard = app.selectedCard.value
+  app.selectedCard.value = { id: 'second', version: 1, prompt: '原始分镜二。' }
+  app.frames.value = undefined
+  await app.finishRequest(await app.beginRequest(), '第二段提示词。')
+  assert.equal(app.requestCount, 2)
+
+  app.selectedCard.value = firstCard
+  app.frames.value = { tail: { state: 'ready', imageUrl: '/static/tail-1.jpg' } }
+  await nextTick()
+  assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '带尾帧的第一段。')
+  await app.beginRequest()
+  assert.equal(app.requestCount, 2)
 })

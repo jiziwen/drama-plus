@@ -47,9 +47,9 @@
               {{ currentTextRun.cancelRequested ? '正在取消…' : '取消生成' }}
             </button>
           </div>
-          <button v-if="!episodeOpen" type="button" class="btn btn-sm vp-quick-import"
-            :disabled="loadingProjects || episodeNavigationBusy || !!loadError" aria-haspopup="dialog" @click="openCodexImport">
-            <Package :size="14" />导入 Codex 制作包
+          <button v-if="!episodeOpen && !noProjects" type="button" class="btn btn-sm vp-quick-import"
+            :disabled="loadingProjects || episodeNavigationBusy || !!loadError" aria-haspopup="dialog" @click="openScriptImport">
+            <FileText :size="14" />导入剧本
           </button>
           <button v-if="episodeOpen" type="button" class="btn btn-sm vp-project-assets"
             aria-label="项目资产" title="项目资产" aria-haspopup="dialog" @click="dialog = 'assets'">
@@ -60,8 +60,8 @@
               <button ref="workspaceActionsTrigger" type="button" class="btn btn-sm" aria-haspopup="menu" :aria-expanded="open">更多 <ChevronDown :size="13" aria-hidden="true" /></button>
             </template>
             <AppMenuItem @click="workspaceActionsOpen = false; openProjectDialog()">新建项目</AppMenuItem>
-            <AppMenuItem :disabled="loadingProjects || episodeNavigationBusy || !!loadError"
-              @click="openCodexImport($event, workspaceActionsTrigger)">导入 Codex 制作包</AppMenuItem>
+            <AppMenuItem :disabled="noProjects || loadingProjects || episodeNavigationBusy || !!loadError"
+              @click="openScriptImport($event, workspaceActionsTrigger)">导入剧本</AppMenuItem>
             <AppMenuItem v-if="projects.length" @click="workspaceActionsOpen = false; openStyleDialog()">
               设置项目统一风格
               <template v-if="currentProject.settings?.stylePreset?.name" #trailing>{{ currentProject.settings.stylePreset.name }}</template>
@@ -100,9 +100,11 @@
 
     <div v-if="noProjects" class="vp-empty vp-panel">
       <h2>暂无项目</h2>
+      <p>创建一个剧本转视频项目，然后导入单集或多集剧本即可开始制作。</p>
+      <button type="button" class="btn btn-primary" @click="openProjectDialog()">新建项目</button>
     </div>
     <div v-else-if="!episodeOpen" class="vp-empty vp-panel" role="status">
-      <p>{{ loadingProjects ? '正在加载项目…' : loadError || (selectingEpisode ? '正在进入分集…' : episodeAccessNotice || (episodeOptions.length ? '请选择要制作的分集。' : '暂无分集。可新增分集或导入 Codex 制作包。')) }}</p>
+      <p>{{ loadingProjects ? '正在加载项目…' : loadError || (selectingEpisode ? '正在进入分集…' : episodeAccessNotice || (episodeOptions.length ? '请选择要制作的分集。' : '暂无分集。可新增分集或导入剧本。')) }}</p>
     </div>
     <div
       v-if="episodeOpen && stage === 'materials'"
@@ -114,6 +116,15 @@
           <div>
             <h2>第 {{ currentEpisode.number }} 集剧本</h2>
           </div>
+          <button
+            type="button"
+            class="btn btn-sm"
+            :disabled="busy || episodeNavigationBusy"
+            aria-haspopup="dialog"
+            @click="openScriptImport"
+          >
+            <FileText :size="13" aria-hidden="true" />导入剧本
+          </button>
         </div>
         <input
           v-model="currentEpisode.title"
@@ -124,17 +135,54 @@
           :disabled="busy"
           class="textarea vp-script-textarea"
           aria-label="剧本内容"
-          placeholder="粘贴本集剧本，或导入 Codex 制作包…"
+          placeholder="粘贴本集剧本，或点击「导入剧本」导入单集 / 多集剧本（支持 .txt / .md / .docx / 文件夹 / ZIP）…"
         />
         <div class="vp-editor-foot">
           <span>
             {{ script.length }} 字 ·
             {{ hasStoryboard && scriptDraftEdited
-              ? '剧本已修改，仍可使用已有分镜制作。改动的台词或动作请同步到对应分镜。'
-              : currentEpisode.confirmed || hasStoryboard ? '剧本已确认' : '待导入制作包' }}
+              ? '剧本已修改，仍可使用已有分镜制作；如需按新稿重排，可重新生成分镜。'
+              : !script.trim() ? '待导入剧本'
+              : currentEpisode.confirmed || hasStoryboard ? '剧本已确认'
+              : currentEpisode.assetExtractionReady ? '资产已提取，可生成分镜' : '请先提取本集资产，核对后再生成分镜' }}
             <template v-if="currentEpisode.sourceChapters?.length"> · 来源 {{ sourceChapterCount(currentEpisode.sourceChapters) }} 章</template>
           </span>
         </div>
+        <ScriptVideoEpisodeActions
+          :episode-id="currentEpisode.id"
+          :has-script="!!script.trim()"
+          :has-storyboard="hasStoryboard"
+          :asset-extraction-ready="!!currentEpisode.assetExtractionReady"
+          :disabled="busy || episodeNavigationBusy || !canEditSharedProject"
+          :text-options="textOptions"
+          :text-selection="projectTextSelection"
+          :storyboard-mode="projectStoryboardMode"
+          :combat-enabled="projectCombatEnabled"
+          :system-prompt="projectSystemPrompt"
+          :character-appearance-notes="episodeCharacterAppearanceNotes"
+          :extraction-job="currentEpisodeExtractionJob"
+          :running-extraction-count="runningExtractionJobs.length"
+          :extraction-canceling="assetExtractionCanceling"
+          :text-running="!!currentTextRun"
+          :text-cancel-requested="!!currentTextRun?.cancelRequested"
+          :text-status-text="currentTextStatus"
+          :storyboard-progress="aiProgress[episodeKey]"
+          :storyboard-progress-text="currentProgressText"
+          :ai-error="currentAIError"
+          :ai-error-summary="currentAIError ? summarizeAIError(currentAIError) : ''"
+          @update:text-selection="projectTextSelection = $event"
+          @update:storyboard-mode="projectStoryboardMode = $event"
+          @update:combat-enabled="projectCombatEnabled = $event"
+          @update:system-prompt="projectSystemPrompt = $event"
+          @update:character-appearance-notes="episodeCharacterAppearanceNotes = $event"
+          @extract-episode="extractEpisodeAssets"
+          @resume-extraction="resumeAssetExtraction"
+          @cancel-extraction="cancelAssetExtraction"
+          @generate-storyboard="generateEpisodeStoryboard"
+          @cancel-storyboard="cancelTextGeneration"
+          @open-production="navigateStage('production')"
+          @view-error="dialog = 'ai-error'"
+        />
       </section>
       <section class="vp-material-assets">
         <div class="vp-section-header">
@@ -143,6 +191,28 @@
             <p v-if="currentEpisode.assetPlan?.issues.length && (currentEpisode.confirmed || hasStoryboard) && !currentTextRun">
               {{ currentEpisode.assetPlan.issues.length }} 项资产关联待核对
             </p>
+          </div>
+          <div v-if="pendingExtractionEpisodeCount > 1 || runningExtractionJobs.length > 0" class="vp-material-head-actions">
+            <button
+              v-if="pendingExtractionEpisodeCount > 1"
+              type="button"
+              class="btn btn-sm"
+              :disabled="busy || !canEditSharedProject || !unstartedPendingExtractionCount"
+              @click="extractAllPendingAssets()"
+            >
+              <LoaderCircle v-if="runningExtractionJobs.length && !unstartedPendingExtractionCount" :size="13" class="animate-spin" aria-hidden="true" />
+              <Sparkles v-else :size="13" aria-hidden="true" />
+              {{ runningExtractionJobs.length && !unstartedPendingExtractionCount ? `并发提取中（${runningExtractionJobs.length} 集）` : `并发提取全剧（${pendingExtractionEpisodeCount} 集）` }}
+            </button>
+            <button
+              v-if="runningExtractionJobs.length > 1"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              :disabled="assetExtractionCanceling"
+              @click="cancelAllAssetExtractions()"
+            >
+              {{ assetExtractionCanceling ? '取消中…' : `停止全部（${runningExtractionJobs.length}）` }}
+            </button>
           </div>
         </div>
         <div class="vp-dropzone" @dragover.prevent @drop.prevent="dropAssets">
@@ -236,7 +306,7 @@
             </section>
           </div>
           <p v-else-if="episodeAssets.length" class="vp-field-hint">本集暂无此类资产。</p>
-          <p v-else class="vp-field-hint">本集暂无关联资产。可导入 Codex 制作包。</p>
+          <p v-else class="vp-field-hint">本集暂无关联资产。可点击左侧「提取本集资产」，或导入本地素材图。</p>
         </div>
         <button class="btn vp-wide" @click="dialog = 'assets'">
           <Images :size="14" />管理全部 {{ projectAssetPackages.length }} 个资产包
@@ -557,7 +627,7 @@
     <AssetImagePreview ref="assetImagePreview" />
     <Teleport to="body"
       ><div
-        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'codex-import')"
+        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import')"
         class="vp-modal-overlay"
         @click.self="closeWorkspaceDialog"
         @keydown.esc="closeWorkspaceDialog"
@@ -595,17 +665,23 @@
                 ref="modalClose"
                 class="btn btn-icon"
                 aria-label="关闭对话框"
-                :disabled="codexImportCommitting"
+                :disabled="scriptImportCommitting"
                 @click="closeWorkspaceDialog"
               >
                 <X :size="17" />
               </button>
             </div>
           </header>
-          <ScriptVideoCodexImport v-if="dialog === 'codex-import'"
-            :project-id="selectedProjectId" :project-title="currentProject.title"
-            :before-request="flushCodexImportEdits" :after-import="showCodexImport"
-            @committing="codexImportCommitting = $event" @close="closeWorkspaceDialog" />
+          <ScriptVideoScriptImport
+            v-if="dialog === 'script-import'"
+            ref="scriptImportComponent"
+            :project-id="currentProject.id"
+            :project-title="currentProject.title"
+            :existing-episodes="existingScriptEpisodes"
+            :current-episode-id="episodeOpen ? currentEpisode.id : undefined"
+            @commit="commitScriptImport"
+            @close="closeWorkspaceDialog"
+          />
           <template v-else-if="dialog === 'script'">
             <div class="vp-modal-body">
               <div class="vp-script-lock">
@@ -757,6 +833,16 @@
                   </p>
                   <div class="vp-import-actions">
                     <button
+                      type="button"
+                      class="btn btn-sm"
+                      :disabled="!canEditSharedProject || (runningExtractionJobs.length > 0 && !unstartedPendingExtractionCount)"
+                      @click="extractAllPendingAssets()"
+                    >
+                      <LoaderCircle v-if="runningExtractionJobs.length > 0 && !unstartedPendingExtractionCount" :size="13" class="animate-spin" />
+                      <Sparkles v-else :size="13" />
+                      {{ runningExtractionJobs.length > 0 && !unstartedPendingExtractionCount ? `并发提取中（${runningExtractionJobs.length} 集）…` : pendingExtractionEpisodeCount ? `并发提取未提取分集（${pendingExtractionEpisodeCount} 集）` : '从剧本提取资产' }}
+                    </button>
+                    <button
                       class="btn btn-sm"
                       :disabled="assetImporting || !canEditSharedProject"
                       @click="assetFolderInput?.click()"
@@ -777,6 +863,39 @@
                     >
                       <Upload :size="13" />选择图片
                     </button>
+                  </div>
+                </div>
+                <div v-if="runningExtractionJobs.length || failedResumableExtractionJobs.length" class="vp-asset-extract-bar" role="status">
+                  <span>
+                    <template v-if="runningExtractionJobs.length">
+                      {{ runningExtractionSummary }}
+                    </template>
+                    <template v-else-if="failedResumableExtractionJobs.length">
+                      {{ failedResumableExtractionJobs.length }} 集资产提取中断：{{ failedResumableExtractionJobs[0].error || '可从断点继续' }}
+                    </template>
+                  </span>
+                  <div class="vp-import-actions">
+                    <button
+                      v-if="failedResumableExtractionJobs.length"
+                      type="button"
+                      class="btn btn-sm"
+                      :disabled="!canEditSharedProject"
+                      @click="resumeAssetExtraction(failedResumableExtractionJobs[0].id)"
+                    >继续提取</button>
+                    <button
+                      v-if="runningExtractionJobs.length > 1"
+                      type="button"
+                      class="btn btn-ghost btn-sm"
+                      :disabled="assetExtractionCanceling"
+                      @click="cancelAllAssetExtractions()"
+                    >{{ assetExtractionCanceling ? '取消中…' : `停止全部（${runningExtractionJobs.length}）` }}</button>
+                    <button
+                      v-else-if="runningExtractionJobs.length === 1 || failedResumableExtractionJobs.length"
+                      type="button"
+                      class="btn btn-ghost btn-sm"
+                      :disabled="assetExtractionCanceling"
+                      @click="cancelAssetExtraction((runningExtractionJobs[0] ?? failedResumableExtractionJobs[0]).id)"
+                    >{{ assetExtractionCanceling ? '取消中…' : runningExtractionJobs.length ? '取消提取' : '清除断点' }}</button>
                   </div>
                 </div>
                 <div v-if="editingAssetImagePromptId || assets.some(asset => asset.imagePrompt)" class="vp-asset-generation-bar">
@@ -943,16 +1062,24 @@
         v-if="dialog === 'assets' && episodeOpen"
         ref="managedAssetEditor"
         class="vp-managed-asset-editor"
-        :aria-label="managedAssetChildDraft ? '添加子资产' : editingManagedAsset?.asset.name ? `编辑资产 ${editingManagedAsset.asset.name}` : '编辑资产'"
+        :aria-label="managedAssetChildDraft ? '添加子资产' : managedAssetMergeDraft ? '合并主体或归并形态' : editingManagedAsset?.asset.name ? `编辑资产 ${editingManagedAsset.asset.name}` : '编辑资产'"
         @cancel="onManagedAssetEditorCancel"
         @keydown.esc="onManagedAssetEditorCancel"
         @close="onManagedAssetEditorClose"
       >
         <header>
-          <h2>{{ managedAssetChildDraft ? '添加子资产' : editingManagedAsset?.asset.name }}</h2>
+          <h2>{{ managedAssetChildDraft ? '添加子资产' : managedAssetMergeDraft ? `合并「${editingManagedAsset?.asset.name}」` : editingManagedAsset?.asset.name }}</h2>
           <div class="vp-modal-header-actions">
             <button
-              v-if="editingManagedAsset?.primary && !managedAssetChildDraft"
+              v-if="editingManagedAsset && editingManagedAsset.asset.kind !== 'audio' && mergeCandidateAssets.length && !managedAssetChildDraft && !managedAssetMergeDraft"
+              type="button"
+              class="btn btn-sm"
+              :disabled="!canEditSharedProject || runningExtractionJobs.length > 0"
+              :title="runningExtractionJobs.length ? '资产提取进行中，请等待完成后合并' : '合并到同一主体或合并为同一资产'"
+              @click="beginManagedAssetMerge(editingManagedAsset.asset)"
+            ><Layers :size="14" />合并到…</button>
+            <button
+              v-if="editingManagedAsset?.primary && !managedAssetChildDraft && !managedAssetMergeDraft"
               ref="managedAssetAddButton"
               type="button"
               class="btn btn-sm"
@@ -965,6 +1092,16 @@
           </div>
         </header>
         <form v-if="managedAssetChildDraft" class="vp-managed-asset-child-form" @submit.prevent="createManagedAssetChild">
+          <div v-if="managedAssetChildPresets.length" class="vp-variant-presets">
+            <span class="vp-variant-presets-label">快捷形态：</span>
+            <button
+              v-for="preset in managedAssetChildPresets"
+              :key="preset"
+              type="button"
+              class="vp-preset-chip"
+              @click="applyManagedAssetChildPreset(preset)"
+            >+ {{ preset }}</button>
+          </div>
           <label>
             <span>完整资产名</span>
             <input ref="managedAssetChildName" v-model="managedAssetChildDraft.name" class="input" required maxlength="180" />
@@ -981,8 +1118,53 @@
             >创建子资产</button>
           </div>
         </form>
+        <form v-else-if="managedAssetMergeDraft && editingManagedAsset" class="vp-managed-asset-merge-form" @submit.prevent="commitManagedAssetMerge">
+          <p class="vp-modal-description">
+            当跨集出现不同称呼（如「神秘人 → 真名」「白衣少女 → 苏清雪」）或同主体拆分时，可无损归并，保留已有定妆图与分镜绑定。
+          </p>
+          <label>
+            <span>目标资产</span>
+            <select v-model="managedAssetMergeDraft.targetAssetId" class="input" required :disabled="assetMerging">
+              <option v-for="candidate in mergeCandidateAssets" :key="candidate.id" :value="candidate.id">
+                {{ candidate.name }}{{ candidate.versionLabel ? `（${candidate.versionLabel}）` : '' }}
+              </option>
+            </select>
+          </label>
+          <fieldset class="vp-merge-modes" :disabled="assetMerging">
+            <legend>归并方式</legend>
+            <label class="vp-merge-mode-option">
+              <input v-model="managedAssetMergeDraft.mode" type="radio" value="attach-variant" />
+              <span>
+                <strong>归入目标主体作为子形态（推荐 · 保留双方参考图）</strong>
+                <small>适合「蒙面神秘人 → 真人」「不同衣服/场景天气」：原资产保留为目标主体的独立形态，第 1 集分镜仍用原造型，配音主体自动关联。</small>
+              </span>
+            </label>
+            <label class="vp-merge-mode-option">
+              <input v-model="managedAssetMergeDraft.mode" type="radio" value="consolidate" />
+              <span>
+                <strong>合并为同一个资产（仅改名/重复建档）</strong>
+                <small>适合外观完全相同、只是前后称呼不同的资产：旧名自动记入目标别名，全项目分镜引用无损改绑到目标资产并清理冗余卡片。</small>
+              </span>
+            </label>
+          </fieldset>
+          <label v-if="managedAssetMergeDraft.mode === 'attach-variant'">
+            <span>归入后的形态标签</span>
+            <input v-model="managedAssetMergeDraft.versionLabel" class="input" maxlength="180" placeholder="例如：神秘人、蒙面黑衣、雪夜…" :disabled="assetMerging" />
+          </label>
+          <div class="vp-modal-header-actions">
+            <button type="button" class="btn btn-sm" :disabled="assetMerging" @click="cancelManagedAssetMerge">取消</button>
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              :disabled="!canEditSharedProject || assetMerging || !managedAssetMergeDraft.targetAssetId"
+            >
+              <LoaderCircle v-if="assetMerging" :size="13" class="animate-spin" />
+              {{ assetMerging ? '正在合并…' : managedAssetMergeDraft.mode === 'attach-variant' ? '确认归入主体' : '确认无损合并' }}
+            </button>
+          </div>
+        </form>
         <div
-          v-for="{ asset, label } in editingManagedAsset && !managedAssetChildDraft ? [editingManagedAsset] : []"
+          v-for="{ asset, label } in editingManagedAsset && !managedAssetChildDraft && !managedAssetMergeDraft ? [editingManagedAsset] : []"
           :key="asset.id"
           class="vp-asset-edit-row"
           :title="asset.sourcePath || asset.name"
@@ -1017,6 +1199,39 @@
                 @change="renameManagedAssetVersion(asset, $event)"
               />
             </label>
+            <div v-if="asset.kind !== 'audio'" class="vp-asset-aliases" title="仅人工添加或合并后写入，用于跨集自动复用；AI 提取阶段不会自动写入泛称别名">
+              <span class="vp-asset-aliases-label">确认别名</span>
+              <div class="vp-asset-aliases-list">
+                <span v-for="alias in asset.aliases ?? []" :key="alias" class="vp-alias-chip">
+                  <span>{{ alias }}</span>
+                  <button
+                    type="button"
+                    class="vp-alias-remove"
+                    :aria-label="`移除别名 ${alias}`"
+                    :disabled="!canEditSharedProject"
+                    @click="removeManagedAssetAlias(asset, alias)"
+                  ><X :size="11" /></button>
+                </span>
+                <form v-if="addingAliasForAssetId === asset.id" class="vp-alias-form" @submit.prevent="addManagedAssetAlias(asset)">
+                  <input
+                    v-model="aliasInputDraft"
+                    class="input vp-alias-input"
+                    placeholder="人工确认别名（如 神秘人）"
+                    maxlength="120"
+                    :disabled="!canEditSharedProject"
+                  />
+                  <button type="submit" class="btn btn-sm" :disabled="!canEditSharedProject || !aliasInputDraft.trim()">保存</button>
+                  <button type="button" class="btn btn-ghost btn-sm" @click="addingAliasForAssetId = ''; aliasInputDraft = ''">取消</button>
+                </form>
+                <button
+                  v-else
+                  type="button"
+                  class="vp-alias-add-btn"
+                  :disabled="!canEditSharedProject"
+                  @click="addingAliasForAssetId = asset.id; aliasInputDraft = ''"
+                ><Plus :size="11" />添加别名</button>
+              </div>
+            </div>
             <div class="vp-asset-edit-meta">
               <BaseSelect
                 v-if="asset.kind !== 'audio'"
@@ -1209,6 +1424,7 @@ import {
   ChevronRight,
   Clapperboard,
   Download,
+  FileText,
   FolderOpen,
   Images,
   Layers,
@@ -1245,11 +1461,14 @@ import {
   type ScriptVideoStylePreset,
 } from '../../../../backend/src/services/script-video-style'
 import { buildScriptVideoDelivery, getScriptVideoMissingVoices, scriptVideoDeliveryTags, type ScriptVideoContinuation, type ScriptVideoLightingRange } from '../../../../backend/src/services/script-video-delivery'
-import { scriptVideoModelDuration } from '../../../../backend/src/services/script-video-capabilities'
+import { extractScriptVideoPromptDuration, resolveScriptVideoCardDuration, scriptVideoModelDuration } from '../../../../backend/src/services/script-video-capabilities'
 import { buildScriptVideoEpisodeLightingPlan } from '../../../../backend/src/services/script-video-lighting-plan'
 import { previousScriptVideoCard } from '../../../../backend/src/services/script-video-predecessor'
 import { DEFAULT_VIDEO_PROMPT_MODE, type ScriptVideoPromptMode } from '../../../../backend/src/services/video-prompt-mode'
-import type { ScriptVideoStoryboardMode } from '../../../../backend/src/services/script-video-storyboard-mode'
+import {
+  DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE,
+  type ScriptVideoStoryboardMode,
+} from '../../../../backend/src/services/script-video-storyboard-mode'
 import { latestScriptVideoTaskUrls, officialScriptVideoUrl } from '../../../../backend/src/services/script-video-versions'
 import { AICOST_VIDEO_RATIOS, aicostVideoModelCapabilities } from '../../../../backend/src/services/aicost-video-models'
 import { seedanceModelLimits } from '../../../../backend/src/services/seedance-models'
@@ -1280,7 +1499,14 @@ import {
   type PreviewValidation,
 } from '~/utils/scriptVideoPreviewValidation'
 
-import { galleryAssetAPI, uploadAPI } from '~/composables/useApi'
+import { aiConfigAPI, galleryAssetAPI, uploadAPI } from '~/composables/useApi'
+import { resolveTextModelSelection } from '~/utils/text-model-selection'
+import type { ExistingScriptEpisode, PlannedScriptImportItem } from '~/utils/scriptVideoScriptImport'
+import type {
+  EpisodeExtractionJob,
+  GenerateStoryboardPayload,
+  TextModelChoice,
+} from '~/components/ScriptVideoEpisodeActions.vue'
 import type { ProjectModelOption } from '../../../../backend/src/services/project-model-options'
 import {
   scriptVideoRequest,
@@ -1348,11 +1574,16 @@ type PreviewEpisode = {
   number: number
   title: string
   script: string
-  sourceChapters?: { title: string; sourcePath?: string }[]
+  sourceChapters?: { title: string; script?: string; sourcePath?: string; sourceStart?: number; sourceEnd?: number }[]
+  sceneEstimates?: { sceneId: string; seconds: number }[]
+  expectedDuration?: number
   confirmedScript: string
   confirmed: boolean
   outlineConfirmed: boolean
   outlineDurationPolicy?: '30-except-tail-v1'
+  assetExtractionReady?: boolean
+  cardCount?: number
+  characterAppearanceNotes?: string
   stage: Stage | 'outline'
   cards: PreviewCard[]
   assetPlan?: Omit<ScriptVideoAssetPlan, 'cards'>
@@ -1371,6 +1602,8 @@ type PreviewEpisode = {
   modelMinDuration?: number
   modelMaxDuration: number
   modelWholeSeconds?: boolean
+  modelMaxReferences?: number | null
+  modelMaxTotalReferences?: number | null
   modelMaxAudioReferences?: number | null
   modelMaxAudioDuration?: number
   aspectRatio: string
@@ -1385,6 +1618,10 @@ type PreviewProject = {
     defaultVideoResolution?: string
     stylePreset?: ScriptVideoStylePreset
     customStylePresets?: Record<string, ScriptVideoStylePreset>
+    textSelection?: string
+    storyboardMode?: ScriptVideoStoryboardMode
+    combatEnabled?: boolean
+    systemPrompt?: string
   }
   title: string
   assets: PreviewAsset[]
@@ -1433,7 +1670,14 @@ type TextRun = {
 }
 const textRuns = ref<Record<string, TextRun>>({})
 const restoredRevisions = ref<Record<string, ScriptVideoRevisionCandidate>>({})
-type AIProgress = {status: ScriptVideoClientJob['status']; progress: ScriptVideoJobProgress; jobId: string; code?: string}
+type AIProgress = {
+  status: ScriptVideoClientJob['status']
+  progress: ScriptVideoJobProgress
+  jobId: string
+  code?: string
+  resumable?: boolean
+  storyboardMode?: ScriptVideoStoryboardMode
+}
 const aiProgress = ref<Record<string, AIProgress>>({})
 const placeholderEpisode = makeEpisode('未命名分集', 1)
 const placeholderProject: PreviewProject = {
@@ -1596,6 +1840,154 @@ const episodeProgressSelection = computed({
     else if (isScriptVideoEpisodeProgress(value)) currentEpisode.value.progressOverride = value
   },
 })
+const textOptions = ref<TextModelChoice[]>([])
+let textOptionsVersion = 0
+async function loadTextModelOptions() {
+  const version = ++textOptionsVersion
+  try {
+    const configs = await aiConfigAPI.list('text') as Array<{
+      id: number
+      name: string
+      provider: string
+      is_active?: boolean
+      model: string | string[]
+      global_default_model?: string | null
+    }>
+    if (!alive || version !== textOptionsVersion) return
+    const options: TextModelChoice[] = []
+    let defaultKey = ''
+    for (const config of Array.isArray(configs) ? configs : []) {
+      if (config.is_active === false) continue
+      const models = Array.isArray(config.model) ? config.model : config.model ? [config.model] : []
+      for (const model of models) {
+        const name = String(model || '').trim()
+        if (!name) continue
+        const key = `${config.id}:${name}`
+        options.push({ key, model: name, provider: config.provider || '', configId: config.id, configName: config.name || '' })
+        if (!defaultKey && config.global_default_model && config.global_default_model === name) defaultKey = key
+      }
+    }
+    if (defaultKey) {
+      const index = options.findIndex(option => option.key === defaultKey)
+      if (index > 0) options.unshift(...options.splice(index, 1))
+    }
+    textOptions.value = options
+  } catch { /* Keep previous options if config endpoint is temporarily unreachable. */ }
+}
+function textRequestOptions(project: Pick<PreviewProject, 'settings'> = currentProject.value) {
+  const { configId, model } = resolveTextModelSelection(textOptions.value, project.settings?.textSelection || '')
+  return {
+    ...(configId ? { configId } : {}),
+    ...(model ? { model } : {}),
+  }
+}
+const projectTextSelection = computed({
+  get: () => currentProject.value.settings?.textSelection || '',
+  set: (value: string) => {
+    if (!canEditSharedProject.value) return
+    const project = currentProject.value
+    if ((project.settings?.textSelection || '') !== value) {
+      project.settings = { ...project.settings, textSelection: value || undefined }
+    }
+  },
+})
+const projectStoryboardMode = computed<ScriptVideoStoryboardMode>({
+  get: () => currentProject.value.settings?.storyboardMode || currentEpisode.value.storyboardMode || DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE,
+  set: (value: ScriptVideoStoryboardMode) => {
+    if (!canEditSharedProject.value) return
+    const project = currentProject.value
+    if (project.settings?.storyboardMode !== value) {
+      project.settings = { ...project.settings, storyboardMode: value }
+    }
+  },
+})
+const projectCombatEnabled = computed({
+  get: () => currentProject.value.settings?.combatEnabled === true,
+  set: (value: boolean) => {
+    if (!canEditSharedProject.value) return
+    const project = currentProject.value
+    if (Boolean(project.settings?.combatEnabled) !== value) {
+      project.settings = { ...project.settings, combatEnabled: value }
+    }
+  },
+})
+const projectSystemPrompt = computed({
+  get: () => currentProject.value.settings?.systemPrompt || '',
+  set: (value: string) => {
+    if (!canEditSharedProject.value) return
+    const project = currentProject.value
+    if ((project.settings?.systemPrompt || '') !== value) {
+      project.settings = { ...project.settings, systemPrompt: value || undefined }
+    }
+  },
+})
+const episodeCharacterAppearanceNotes = computed({
+  get: () => currentEpisode.value.characterAppearanceNotes || '',
+  set: (value: string) => {
+    if (!episodeOpen.value) return
+    currentEpisode.value.characterAppearanceNotes = value || undefined
+  },
+})
+const DEFAULT_BATCH_EXTRACTION_CONCURRENCY = 5
+const assetExtractionJobs = reactive(new Map<string, EpisodeExtractionJob[]>())
+const assetExtractionCanceling = ref(false)
+const projectExtractionJobs = computed(() => assetExtractionJobs.get(currentProject.value.id) ?? [])
+const runningExtractionJobs = computed(() => projectExtractionJobs.value.filter(job => job.status === 'running'))
+const failedResumableExtractionJobs = computed(() =>
+  projectExtractionJobs.value.filter(job => job.status === 'failed' && !!job.resumable),
+)
+function jobTargetsEpisode(job: EpisodeExtractionJob, episodeId: string) {
+  if (!job.episodeIds?.length) return true
+  return job.episodeIds.includes(episodeId)
+}
+const currentEpisodeExtractionJob = computed(() => {
+  const episodeId = currentEpisode.value.id
+  const matching = projectExtractionJobs.value.filter(job => jobTargetsEpisode(job, episodeId))
+  return matching.find(job => job.status === 'running')
+    ?? matching.find(job => job.status === 'failed' && job.resumable)
+    ?? null
+})
+const currentExtractionJob = computed(() =>
+  currentEpisodeExtractionJob.value ?? runningExtractionJobs.value[0] ?? failedResumableExtractionJobs.value[0] ?? null,
+)
+const runningExtractionSummary = computed(() => {
+  const running = runningExtractionJobs.value
+  if (!running.length) return ''
+  const epNumbers = [...new Set(running.flatMap(job => {
+    if (job.stage?.episodeNumber) return [job.stage.episodeNumber]
+    if (job.episodeIds?.length === 1) {
+      const ep = currentProject.value.episodes.find(item => item.id === job.episodeIds![0])
+      return ep ? [ep.number] : []
+    }
+    return []
+  }))].sort((a, b) => a - b)
+  if (running.length === 1) {
+    const job = running[0]
+    const scope = epNumbers[0] ? `第 ${epNumbers[0]} 集` : job.stage?.title || '剧本'
+    const progress = job.total > 0 ? `（${job.completed}/${job.total} 段）` : ''
+    return `正在提取${scope}资产${progress}…`
+  }
+  const list = epNumbers.length ? `（第 ${epNumbers.slice(0, 6).join('、')}${epNumbers.length > 6 ? '…' : ''} 集）` : ''
+  return `正在并发提取 ${running.length} 集资产${list}…`
+})
+const pendingExtractionEpisodeCount = computed(() =>
+  currentProject.value.episodes.filter(episode => {
+    if (episode.assetExtractionReady) return false
+    if (episode._loaded === false) return Boolean(episode.confirmed || (episode.cardCount ?? 0) > 0 || (episode.progress && episode.progress !== '待制作'))
+    return Boolean(episode.script?.trim() || episode.confirmedScript?.trim())
+  }).length,
+)
+const unstartedPendingExtractionCount = computed(() => {
+  const running = runningExtractionJobs.value
+  const projectWideRunning = running.some(job => !job.episodeIds?.length)
+  if (projectWideRunning) return 0
+  const runningEpIds = new Set(running.flatMap(job => job.episodeIds ?? []))
+  return currentProject.value.episodes.filter(episode => {
+    if (episode.assetExtractionReady || runningEpIds.has(episode.id)) return false
+    if (episode._loaded === false) return Boolean(episode.confirmed || (episode.cardCount ?? 0) > 0 || (episode.progress && episode.progress !== '待制作'))
+    return Boolean(episode.script?.trim() || episode.confirmedScript?.trim())
+  }).length
+})
 const projectTitle = computed(() => currentProject.value.title)
 const stage = computed({
   get: (): Stage => restoredStage.value === 'production' && hasStoryboard.value ? 'production' : 'materials',
@@ -1610,8 +2002,12 @@ function scriptComparisonText(value: string) {
 const script = computed({
   get: () => currentEpisode.value.script,
   set: (value: string) => {
+    const previousDraft = scriptComparisonText(currentEpisode.value.script)
     currentEpisode.value.script = value
     const draft = scriptComparisonText(value)
+    if (draft !== previousDraft) {
+      currentEpisode.value.assetExtractionReady = false
+    }
     currentEpisode.value.confirmed = !!draft && draft === scriptComparisonText(currentEpisode.value.confirmedScript)
   },
 })
@@ -1726,7 +2122,7 @@ const managedAssetPackages = computed(() => {
     const primary = managedAssetPrimary(subject)
     const versions = !query || subject.name.toLowerCase().includes(query) ? subject.versions
       : subject.versions.filter(({ asset, label }) =>
-        `${asset.name}\n${asset.sourcePath || ''}\n${asset.versionLabel ?? label}`.toLowerCase().includes(query),
+        `${asset.name}\n${(asset.aliases ?? []).join('\n')}\n${asset.sourcePath || ''}\n${asset.versionLabel ?? label}`.toLowerCase().includes(query),
       )
     const children = versions.filter(version => version.assetId !== primary.assetId)
     return versions.length ? [{ ...subject, versions, primary, children }] : []
@@ -1739,6 +2135,31 @@ const managedAssetEditor = ref<HTMLDialogElement>()
 const managedAssetAddButton = ref<HTMLButtonElement>()
 const managedAssetChildName = ref<HTMLInputElement>()
 const managedAssetChildDraft = ref<{ projectId: string; parentId: string; name: string; versionLabel: string }>()
+const managedAssetMergeDraft = ref<{
+  projectId: string
+  sourceId: string
+  targetAssetId: string
+  mode: 'attach-variant' | 'consolidate'
+  versionLabel: string
+}>()
+const assetMerging = ref(false)
+const addingAliasForAssetId = ref('')
+const aliasInputDraft = ref('')
+const managedAssetVariantPresets: Record<string, readonly string[]> = {
+  character: ['男扮女装', '女扮男装', '战损受伤', '礼服盛装', '常服便装', '童年回忆'],
+  scene: ['夜景', '雪景', '雪夜', '雨夜', '暴雨日', '火海', '废墟', '黄昏'],
+  prop: ['破损状态', '激发状态'],
+  creature: ['战斗形态', '幼体形态'],
+}
+const managedAssetChildPresets = computed(() => {
+  const kind = editingManagedAsset.value?.asset.kind
+  return kind ? (managedAssetVariantPresets[kind] ?? []) : []
+})
+const mergeCandidateAssets = computed(() => {
+  const current = editingManagedAsset.value?.asset
+  if (!current || current.kind === 'audio') return []
+  return assets.value.filter(item => item.id !== current.id && item.kind === current.kind)
+})
 let managedAssetReturnFocus: HTMLElement | undefined
 const editingManagedAsset = computed(() => {
   if (!editingAssetId.value) return
@@ -1826,6 +2247,7 @@ function notifyVoiceGenerationFailure(name: string | undefined, detail: string) 
 }
 let wakeVoicePoll: (() => void) | undefined
 const { revision: voiceSettingsRevision } = useSettingsPanel()
+watch(voiceSettingsRevision, () => { void loadTextModelOptions() })
 let voiceOptionsVersion = 0
 let voiceOptionsProject = ''
 async function loadVoiceGenerationOptions() {
@@ -2034,7 +2456,7 @@ const statusLabel = (status: string) =>
   })[status] || '待生成'
 const dialog = ref<
     | 'script'
-    | 'codex-import'
+    | 'script-import'
     | 'assets'
     | 'project'
     | 'style'
@@ -2068,7 +2490,7 @@ const dialogTitle = computed(
   () =>
     ({
       script: '已确认剧本原文',
-      'codex-import': '导入 Codex 制作包',
+      'script-import': '导入剧本',
       project: '新建剧本转视频项目',
       style: '项目统一风格',
       'video-retry': '重新生成视频',
@@ -2081,52 +2503,114 @@ const dialogTitle = computed(
     })[dialog.value || ''] || '',
 )
 const modalClose = ref<HTMLButtonElement | null>(null)
-let codexImportTrigger: HTMLElement | null = null
-const codexImportCommitting = ref(false)
-function openCodexImport(event: MouseEvent, returnFocus?: HTMLElement | null) {
-  codexImportTrigger = returnFocus ?? (event.currentTarget as HTMLElement | null)
+const scriptImportComponent = ref<{ finishCommit: () => void } | null>(null)
+let scriptImportTrigger: HTMLElement | null = null
+const scriptImportCommitting = ref(false)
+const existingScriptEpisodes = computed<ExistingScriptEpisode[]>(() =>
+  currentProject.value.episodes.map(episode => ({
+    id: episode.id,
+    number: episode.number,
+    title: episode.title,
+    hasScript: episode._loaded === false
+      ? Boolean(episode.confirmed || episode.assetExtractionReady || (episode.cardCount ?? 0) > 0 || (episode.progress && episode.progress !== '待制作'))
+      : Boolean(episode.script?.trim() || episode.confirmedScript?.trim()),
+    hasStoryboard: episode._loaded === false
+      ? (episode.cardCount ?? 0) > 0
+      : hasScriptVideoStoryboard(episode),
+    hasVideo: Boolean(episode.cards?.some(card => Boolean(card.videoUrl))),
+  })),
+)
+function openScriptImport(event: MouseEvent, returnFocus?: HTMLElement | null) {
+  if (noProjects.value) {
+    openProjectDialog()
+    return
+  }
+  scriptImportTrigger = returnFocus ?? (event.currentTarget as HTMLElement | null)
   workspaceActionsOpen.value = false
-  dialog.value = 'codex-import'
+  dialog.value = 'script-import'
 }
 function closeWorkspaceDialog() {
-  if (!codexImportCommitting.value) dialog.value = null
+  if (!scriptImportCommitting.value) dialog.value = null
 }
-async function flushCodexImportEdits(targetProjectId?: string) {
-  if (targetProjectId) await saveProjectNow(targetProjectId)
-}
-async function showCodexImport(projectId: string, episodeIds: string[]) {
-  const current = projectId === selectedProjectId.value ? selectedEpisodeId.value : undefined
-  const episodeId = current && (!episodeIds.length || episodeIds.includes(current)) ? current : episodeIds[0]
-  await refreshProject(projectId, episodeId)
-  if (!alive) return
-  if (projectId !== selectedProjectId.value) {
-    await persistBeforeNavigation()
-    showProject(projectId, true)
-  }
-  if (episodeId) {
-    if (episodeId !== selectedEpisodeId.value) {
-      await selectEpisode(episodeId, undefined, true)
-      if (episodeId !== selectedEpisodeId.value)
-        throw new Error(episodeAccessNotice.value || '暂时无法进入该分集，请重新打开。')
+async function commitScriptImport(payload: { items: PlannedScriptImportItem[]; extractAfterImport: boolean }) {
+  const project = currentProject.value
+  if (!project || project.id === 'loading' || scriptImportCommitting.value) return
+  scriptImportCommitting.value = true
+  try {
+    // 若要更新尚未拉取正文的分集，先加载分集详情以确保增量 diff 正常生成。
+    const unloadedTargets = payload.items
+      .filter(item => item.action === 'update' && item.targetEpisodeId)
+      .map(item => item.targetEpisodeId!)
+      .filter(id => project.episodes.find(ep => ep.id === id)?._loaded === false)
+    for (const targetId of unloadedTargets) {
+      await refreshProject(project.id, targetId, undefined, false, 'snapshot')
     }
-    restoredStage.value = hasStoryboard.value ? 'production' : 'materials'
+    if (!alive || currentProject.value.id !== project.id) return
+
+    const affectedIds: string[] = []
+    for (const item of payload.items) {
+      const { episode: source } = item
+      if (item.action === 'update' && item.targetEpisodeId) {
+        const target = project.episodes.find(ep => ep.id === item.targetEpisodeId)
+        if (!target) continue
+        target.number = item.number
+        target.title = item.title
+        target.script = source.script
+        target.sourceChapters = source.sourceChapters
+        target.sceneEstimates = source.sceneEstimates
+        target.expectedDuration = source.expectedDuration
+        const draft = scriptComparisonText(source.script)
+        target.confirmed = !!draft && draft === scriptComparisonText(target.confirmedScript)
+        affectedIds.push(target.id)
+      } else {
+        const created = makeEpisode(item.title, item.number)
+        created._loaded = true
+        created.script = source.script
+        if (source.sourceChapters) created.sourceChapters = source.sourceChapters
+        if (source.sceneEstimates) created.sceneEstimates = source.sceneEstimates
+        if (source.expectedDuration !== undefined) created.expectedDuration = source.expectedDuration
+        project.episodes.push(created)
+        affectedIds.push(created.id)
+      }
+    }
+    project.episodes.sort((a, b) => a.number - b.number)
+    await saveProjectNow(project.id)
+    if (!alive) return
+
+    dialog.value = null
+    const firstId = affectedIds[0]
+    if (firstId) {
+      if (firstId !== selectedEpisodeId.value) {
+        await selectEpisode(firstId, { projectId: project.id, episodeId: firstId, stage: 'materials' }, true)
+      } else if (!hasStoryboard.value) {
+        restoredStage.value = 'materials'
+      }
+    }
+    toast.success(`已导入 ${affectedIds.length} 集剧本`)
+    if (payload.extractAfterImport && affectedIds.length) {
+      void extractAllPendingAssets({ episodeIds: affectedIds })
+    }
+  } catch (error: any) {
+    toast.error(error?.message || '剧本导入失败，请重试')
+  } finally {
+    scriptImportCommitting.value = false
+    scriptImportComponent.value?.finishCommit()
   }
-  dialog.value = null
 }
 function openProjectVideoExport() {
   workspaceActionsOpen.value = false
   dialog.value = 'project-video-export'
 }
-const focusTrappedDialogs = ['video-export', 'segment-delete', 'project-video-export', 'codex-import']
+const focusTrappedDialogs = ['video-export', 'segment-delete', 'project-video-export', 'script-import']
 watch(dialog, async (next, previous) => {
   if (next && focusTrappedDialogs.includes(next)) {
     await nextTick()
     modalClose.value?.focus()
   } else if (previous === 'project-video-export' && !next) {
     workspaceActionsTrigger.value?.focus()
-  } else if (previous === 'codex-import') {
-    if (!next) codexImportTrigger?.focus()
-    codexImportTrigger = null
+  } else if (previous === 'script-import') {
+    if (!next) scriptImportTrigger?.focus()
+    scriptImportTrigger = null
   }
 })
 function keepDialogFocus(event: KeyboardEvent) {
@@ -2237,14 +2721,16 @@ const videoDuration = computed<number | string>({
   },
 })
 const selectedVideoDurationIssue = computed(() => selectedCard.value && currentEpisode.value.modelMaxDuration > 0
-  ? videoDurationIssue(currentEpisode.value, typeof videoDuration.value === 'number' ? videoDuration.value : selectedCard.value.duration) : '')
+  ? videoDurationIssue(currentEpisode.value, typeof videoDuration.value === 'number' ? videoDuration.value : resolveScriptVideoCardDuration(selectedCard.value)) : '')
 const videoDurationOptions = computed(() => {
   const episode = currentEpisode.value
   const min = Math.max(1, Math.ceil(episode.modelMinDuration ?? 1))
   const max = Math.min(30, Math.floor(episode.modelMaxDuration))
-  const storyboardDuration = scriptVideoModelDuration(selectedCard.value?.duration ?? 0, episode.modelWholeSeconds)
+  const rawDuration = selectedCard.value ? resolveScriptVideoCardDuration(selectedCard.value) : 0
+  const promptDriven = selectedCard.value ? Math.abs(rawDuration - selectedCard.value.duration) > 1e-8 : false
+  const storyboardDuration = scriptVideoModelDuration(rawDuration, episode.modelWholeSeconds)
   const options: { value: number | string; label: string; disabled?: boolean }[] = [
-    { value: '', label: `跟随分镜（${storyboardDuration} 秒）` },
+    { value: '', label: `${promptDriven ? '跟随提示词' : '跟随分镜'}（${storyboardDuration} 秒）` },
   ]
   const selected = videoDuration.value
   if (typeof selected === 'number' && (selected < min || selected > max)) {
@@ -2259,8 +2745,19 @@ const videoDurationHint = computed(() => {
   const card = selectedCard.value
   if (!card) return ''
   if (selectedVideoDurationIssue.value) return selectedVideoDurationIssue.value
-  if (typeof videoDuration.value === 'number') return `分镜 ${card.duration} 秒 · ${card.shots.length} 个镜头`
-  const duration = scriptVideoModelDuration(card.duration, currentEpisode.value.modelWholeSeconds)
+  const rawDuration = resolveScriptVideoCardDuration(card)
+  const promptDriven = Math.abs(rawDuration - card.duration) > 1e-8
+  if (typeof videoDuration.value === 'number') {
+    return promptDriven
+      ? `提示词 ${rawDuration} 秒 · 分镜 ${card.duration} 秒 · ${card.shots.length} 个镜头`
+      : `分镜 ${card.duration} 秒 · ${card.shots.length} 个镜头`
+  }
+  const duration = scriptVideoModelDuration(rawDuration, currentEpisode.value.modelWholeSeconds)
+  if (promptDriven) {
+    return duration === rawDuration
+      ? `已按提示词时间同步为 ${duration} 秒（原分镜 ${card.duration} 秒）`
+      : `提示词 ${rawDuration} 秒，提交模型时按 ${duration} 秒生成。`
+  }
   return duration === card.duration ? '可单独设置当前片段的出片时长' : `分镜 ${card.duration} 秒，提交模型时按 ${duration} 秒生成。`
 })
 const assetInput = ref<HTMLInputElement>(),
@@ -2283,6 +2780,9 @@ const locallySaved = ref(new Set<string>())
 const pendingEdits = ref(new Set<string>())
 const workspaceStatus = computed(() =>
   loadError.value || currentSaveError.value || currentTextStatus.value ||
+  (currentExtractionJob.value?.status === 'running'
+    ? `正在提取资产${currentExtractionJob.value.total ? `（${currentExtractionJob.value.completed}/${currentExtractionJob.value.total}）` : ''}…`
+    : '') ||
   [currentAIError.value && summarizeAIError(currentAIError.value), currentProgressText.value].filter(Boolean).join(' ') ||
   (savingProjects.value.has(currentProject.value.id) ? '正在同步…'
     : pendingEdits.value.has(currentProject.value.id)
@@ -2305,11 +2805,11 @@ function isSelectedEpisode(projectId: string, episodeId: string) {
 }
 const episodeOpen = computed(() => !selectingEpisode.value && !!selectedEpisodeId.value &&
   currentEpisode.value._loaded !== false && currentEpisode.value !== placeholderEpisode)
-const episodeNavigationBusy = computed(() => selectingEpisode.value || codexImportCommitting.value ||
+const episodeNavigationBusy = computed(() => selectingEpisode.value || scriptImportCommitting.value ||
   assetImporting.value || savingStyle.value || voiceEdits.value.size > 0 || !!deletingProjectId.value ||
   !!deletingEpisodeId.value || !!currentTextRun.value?.cancelRequested)
 const canEditSharedProject = computed(() => episodeOpen.value)
-type EpisodeSummary = Pick<PreviewEpisode, 'id' | 'number' | 'title' | 'stage' | 'confirmed' | 'outlineConfirmed' | 'progressOverride'> &
+type EpisodeSummary = Pick<PreviewEpisode, 'id' | 'number' | 'title' | 'stage' | 'confirmed' | 'outlineConfirmed' | 'progressOverride' | 'assetExtractionReady' | 'cardCount'> &
   { progress?: PreviewEpisode['progress']; revision?: number }
 type ProjectSummary = Omit<PreviewProject, 'assets' | 'episodes'> & { assets?: PreviewAsset[]; episodes: EpisodeSummary[] }
 type SavedChanges = { project: ProjectSummary; episodes: PreviewEpisode[]; revision: number; sequence: number }
@@ -2317,6 +2817,7 @@ type Draft = ScriptVideoDraft<PreviewProject>
 type Writer = Pick<Draft, 'clientId' | 'sequence' | 'sending'>
 const writers = new Map<string, Writer>()
 const diskQueues = new Map<string, Promise<void>>()
+const draftTimers = new Map<string, ReturnType<typeof setTimeout>>()
 const timersForRetry = new Map<string, ReturnType<typeof setTimeout>>()
 const sharedLoaded = new Map<string, number>()
 let draftAccount = ''
@@ -2352,10 +2853,39 @@ function materialize(summary: ProjectSummary, bodies: PreviewEpisode[], old?: Pr
   })
   return { ...directory, revision: Math.max(summary.revision, old?.revision ?? -1), assets: directory.assets ?? old?.assets ?? [], episodes }
 }
+function sameProjectSnapshotQuick(previous: PreviewProject, remote: PreviewProject): boolean {
+  if (previous.revision !== remote.revision || previous.title !== remote.title || previous.episodeId !== remote.episodeId) return false
+  if (previous.assets.length !== remote.assets.length || previous.episodes.length !== remote.episodes.length) return false
+  for (let i = 0; i < previous.episodes.length; i++) {
+    const a = previous.episodes[i]!, b = remote.episodes[i]!
+    if (a.id !== b.id || a._loaded !== b._loaded || a._episodeRevision !== b._episodeRevision ||
+        a.title !== b.title || a.stage !== b.stage || a.cardCount !== b.cardCount ||
+        a.confirmed !== b.confirmed || a.outlineConfirmed !== b.outlineConfirmed ||
+        a.assetExtractionReady !== b.assetExtractionReady || a.progressOverride !== b.progressOverride ||
+        a.progress?.key !== b.progress?.key || a.progress?.label !== b.progress?.label) return false
+  }
+  for (let i = 0; i < previous.assets.length; i++) {
+    const a = previous.assets[i]!, b = remote.assets[i]!
+    if (a.id !== b.id || a.name !== b.name || a.kind !== b.kind || a.image !== b.image ||
+        a.voiceMode !== b.voiceMode || a.voiceAudio?.url !== b.voiceAudio?.url ||
+        a.assetIdentity !== b.assetIdentity || a.imageGenerationStatus !== b.imageGenerationStatus ||
+        (a.aliases?.length ?? 0) !== (b.aliases?.length ?? 0) ||
+        (a.sourceEpisodes?.length ?? 0) !== (b.sourceEpisodes?.length ?? 0)) return false
+  }
+  if (previous.settings?.defaultVideoResolution !== remote.settings?.defaultVideoResolution ||
+      previous.settings?.stylePreset?.id !== remote.settings?.stylePreset?.id ||
+      previous.settings?.stylePreset?.promptPrefix !== remote.settings?.stylePreset?.promptPrefix) return false
+  return true
+}
+
 function acceptProject(remote: PreviewProject, submitted?: PreviewProject) {
   const local = localProject(remote.id), base = submitted ?? serverSnapshots.get(remote.id)
-  if (!submitted && (serverSnapshots.get(remote.id)?.revision ?? -1) > remote.revision) return
-  const actual = (serverSnapshots.get(remote.id)?.revision ?? -1) > remote.revision ? serverSnapshots.get(remote.id)! : remote
+  const previousSnapshot = serverSnapshots.get(remote.id)
+  if (!submitted && previousSnapshot && previousSnapshot.revision > remote.revision) return
+  if (!submitted && local && previousSnapshot && sameProjectSnapshotQuick(previousSnapshot, remote)) {
+    return
+  }
+  const actual = (previousSnapshot?.revision ?? -1) > remote.revision ? previousSnapshot! : remote
   let mergeBase = base, mergeRemote = actual
   const pending = !submitted && writers.get(remote.id)?.sending
   if (base && pending) {
@@ -2371,7 +2901,21 @@ function acceptProject(remote: PreviewProject, submitted?: PreviewProject) {
   serverSnapshots.set(remote.id, copy(actual))
   if (local) {
     for (const key of Object.keys(local)) if (!(key in installed)) Reflect.deleteProperty(local, key)
-    Object.assign(local, installed)
+    for (const key of Object.keys(installed) as Array<keyof PreviewProject>) {
+      if (key === 'assets' && Array.isArray(local.assets) && Array.isArray(installed.assets) &&
+          local.assets.length === installed.assets.length &&
+          local.assets.every((item, idx) => item.id === installed.assets[idx]!.id)) {
+        for (let idx = 0; idx < installed.assets.length; idx++) {
+          if (JSON.stringify(local.assets[idx]) !== JSON.stringify(installed.assets[idx])) {
+            local.assets[idx] = installed.assets[idx]!
+          }
+        }
+        continue
+      }
+      if (JSON.stringify(local[key]) !== JSON.stringify(installed[key])) {
+        ;(local as Record<string, unknown>)[key] = installed[key]
+      }
+    }
   }
   else projects.value.push(installed)
 }
@@ -2472,6 +3016,8 @@ async function syncProject(projectId: string) {
 }
 async function saveProjectNow(projectId = currentProject.value.id): Promise<void> {
   if (loadingProjects.value || projectId === 'loading' || projectId === deletingProjectId.value) return
+  clearTimeout(draftTimers.get(projectId))
+  draftTimers.delete(projectId)
   clearTimeout(saveTimers.get(projectId))
   clearTimeout(timersForRetry.get(projectId))
   const running = saveQueues.get(projectId)
@@ -2488,22 +3034,47 @@ async function saveProjectNow(projectId = currentProject.value.id): Promise<void
   saveQueues.set(projectId, queued)
   await queued
 }
+function syncProjectDraftState(projectId: string, scheduleServerSave = true) {
+  if (loadingProjects.value || syncing.value || !alive || projectId === deletingProjectId.value) return
+  const wasDirty = pendingEdits.value.has(projectId)
+  if (!writeStatus(projectId)) {
+    if (wasDirty) void persistDraft(projectId, false).catch(() => {})
+    return
+  }
+  locallySaved.value.delete(projectId)
+  void persistDraft(projectId, true).catch(() => {
+    locallySaved.value.delete(projectId)
+    saveErrors.value[projectId] = '本机草稿未写入，请保持此页面打开'
+  })
+  if (scheduleServerSave) {
+    clearTimeout(saveTimers.get(projectId))
+    saveTimers.set(projectId, setTimeout(() => { void saveProjectNow(projectId).catch(() => {}) }, 500))
+  }
+}
+
+function flushPendingDraftTimers() {
+  for (const [projectId, timer] of draftTimers) {
+    clearTimeout(timer)
+    draftTimers.delete(projectId)
+    syncProjectDraftState(projectId, false)
+  }
+}
+
 watch(projects, () => {
   if (loadingProjects.value || syncing.value || !alive) return
-  for (const project of projects.value) {
-    if (project.id === deletingProjectId.value) continue
-    const wasDirty = pendingEdits.value.has(project.id)
-    if (!writeStatus(project.id)) {
-      if (wasDirty) void persistDraft(project.id, false).catch(() => {})
-      continue
-    }
-    locallySaved.value.delete(project.id)
-    void persistDraft(project.id, true).catch(() => {
-      locallySaved.value.delete(project.id)
-      saveErrors.value[project.id] = '本机草稿未写入，请保持此页面打开'
-    })
-    clearTimeout(saveTimers.get(project.id))
-    saveTimers.set(project.id, setTimeout(() => { void saveProjectNow(project.id).catch(() => {}) }, 500))
+  const activeId = selectedProjectId.value
+  const candidateIds = new Set<string>()
+  if (activeId && projects.value.some(project => project.id === activeId)) candidateIds.add(activeId)
+  for (const id of pendingEdits.value) candidateIds.add(id)
+  for (const [id, state] of writers) if (state.sending) candidateIds.add(id)
+  if (!candidateIds.size) for (const project of projects.value) candidateIds.add(project.id)
+  for (const projectId of candidateIds) {
+    if (projectId === deletingProjectId.value) continue
+    clearTimeout(draftTimers.get(projectId))
+    draftTimers.set(projectId, setTimeout(() => {
+      draftTimers.delete(projectId)
+      syncProjectDraftState(projectId, true)
+    }, 350))
   }
 }, { deep: true })
 async function reconnect() {
@@ -2557,7 +3128,10 @@ function keepViewPosition(withScroll = false) {
   lastViewPosition = position
   writeScriptVideoViewPosition(position)
 }
-function saveViewOnPageHide() { keepViewPosition(true) }
+function saveViewOnPageHide() {
+  flushPendingDraftTimers()
+  keepViewPosition(true)
+}
 watch([selectedProjectId, selectedEpisodeId, selectingEpisode, stage, () => selectedCard.value?.id, editorTab],
   () => keepViewPosition(), { flush: 'post' })
 onMounted(async () => {
@@ -2571,6 +3145,7 @@ onMounted(async () => {
   window.addEventListener('pagehide', saveViewOnPageHide, true)
   window.addEventListener('online', reconnect)
   void loadStylePresets()
+  void loadTextModelOptions()
   try {
     const [identity, session, directory] = await Promise.all([
       readSiteAccount(), scriptVideoSession(), scriptVideoRequest<Pick<PreviewProject, 'id' | 'title' | 'revision'>[]>('/projects?view=summary')
@@ -2667,13 +3242,34 @@ function updateCard(card: PreviewCard, targetEpisode?: PreviewEpisode) {
   const episode = targetEpisode ?? currentEpisode.value
   const index = episode.cards.findIndex((c) => c.id === card.id)
   if (index < 0) return
+  const previous = episode.cards[index]
   const { referenceFrameSettings: _snapshotSettings, ...content } = card
-  const settings = episode.cards[index].referenceFrameSettings
-  episode.cards[index] = {
+  const settings = previous.referenceFrameSettings
+  const nextCard: PreviewCard = {
     ...content,
     ...(settings && { referenceFrameSettings: settings }),
     status: 'draft',
-    version: episode.cards[index].version + 1,
+    version: previous.version + 1,
+  }
+  episode.cards[index] = nextCard
+  if (episode.videoDurations?.[card.id] !== undefined) {
+    const beforeDuration = extractScriptVideoPromptDuration(
+      previous.finalPromptEdit?.text ?? previous.prompt,
+      previous.duration,
+    )
+    const afterDuration = extractScriptVideoPromptDuration(
+      nextCard.finalPromptEdit?.text ?? nextCard.prompt,
+      nextCard.duration,
+    )
+    if (
+      afterDuration !== undefined &&
+      afterDuration !== beforeDuration &&
+      afterDuration !== episode.videoDurations[card.id]
+    ) {
+      const durations = { ...episode.videoDurations }
+      delete durations[card.id]
+      episode.videoDurations = durations
+    }
   }
 }
 function summarizeAIError(message: string) {
@@ -2791,6 +3387,11 @@ async function confirmEpisodeDeletion() {
       project.episodes = project.episodes.filter(item => item.id !== pending.id)
     }
     acceptProject(updated)
+    const remainingJobs = (assetExtractionJobs.get(project.id) ?? []).filter(job =>
+      !(job.episodeIds?.length === 1 && job.episodeIds[0] === pending.id),
+    )
+    if (remainingJobs.length) assetExtractionJobs.set(project.id, remainingJobs)
+    else assetExtractionJobs.delete(project.id)
     if (selectedEpisodeId.value === pending.id && !project.episodes.some(item => item.id === pending.id)) {
       showProject(project.id)
       nextEpisodeId = (project.episodes[index] || project.episodes.at(-1))?.id
@@ -2808,7 +3409,8 @@ async function deleteProject(projectId: string) {
   if (episodeNavigationBusy.value) return
   const project = projects.value.find((item) => item.id === projectId)
   if (!project) return
-  if (project.episodes.some(episode => episode.busy || textRuns.value[`${projectId}/${episode.id}`])) {
+  if (project.episodes.some(episode => episode.busy || textRuns.value[`${projectId}/${episode.id}`]) ||
+      assetExtractionJobs.get(projectId)?.some(job => job.status === 'running')) {
     toast.info('项目仍有任务正在运行，请完成后再删除')
     return
   }
@@ -2906,13 +3508,16 @@ async function leaveEpisode() {
 function navigateStage(next: Stage) {
   if (next === 'production' && !hasStoryboard.value) {
     stage.value = 'materials'
-    if (!currentTextRun.value) toast.info('请先导入本集的 Codex 分镜包')
+    if (!currentTextRun.value) toast.info('请先生成本集分镜')
     return
   }
   stage.value = next
 }
 function editAsset(id: string) {
   managedAssetChildDraft.value = undefined
+  managedAssetMergeDraft.value = undefined
+  addingAliasForAssetId.value = ''
+  aliasInputDraft.value = ''
   editingAssetId.value = id
   assetManageSearch.value = ''
   assetManageKind.value = assets.value.find(asset => asset.id === id)?.kind || 'all'
@@ -2920,21 +3525,34 @@ function editAsset(id: string) {
 }
 function selectManagedAsset(id: string, event: MouseEvent) {
   managedAssetChildDraft.value = undefined
+  managedAssetMergeDraft.value = undefined
+  addingAliasForAssetId.value = ''
+  aliasInputDraft.value = ''
   managedAssetReturnFocus = event.currentTarget as HTMLElement
   editingAssetId.value = id
 }
 function onManagedAssetEditorClose() {
   if (managedAssetEditor.value?.open) return
   managedAssetChildDraft.value = undefined
+  managedAssetMergeDraft.value = undefined
+  addingAliasForAssetId.value = ''
+  aliasInputDraft.value = ''
   editingAssetId.value = ''
   if (managedAssetReturnFocus?.isConnected) managedAssetReturnFocus.focus()
   managedAssetReturnFocus = undefined
 }
 function onManagedAssetEditorCancel(event: Event) {
-  if (!managedAssetChildDraft.value) return
-  event.preventDefault()
-  event.stopPropagation()
-  cancelManagedAssetChild()
+  if (managedAssetChildDraft.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    cancelManagedAssetChild()
+    return
+  }
+  if (managedAssetMergeDraft.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    cancelManagedAssetMerge()
+  }
 }
 function requireSharedProjectEdit() {
   if (canEditSharedProject.value) return true
@@ -3130,7 +3748,7 @@ async function createProject() {
     )
     acceptProject(materialize(project, project.episodes))
     await selectProject(project.id)
-    toast.success('项目已创建，可以导入分集剧本和资产包')
+    toast.success('项目已创建，可以导入单集或多集剧本开始制作')
   } catch (error: any) {
     toast.error(error.message)
   } finally {
@@ -3155,6 +3773,8 @@ function setVideoModel(selection: {
   minDuration: number
   maxDuration: number
   wholeSeconds: boolean
+  maxReferences: number | null
+  maxTotalReferences: number | null
   maxAudioReferences: number | null
   maxAudioDuration: number
   configId?: number
@@ -3162,23 +3782,27 @@ function setVideoModel(selection: {
   provider?: string
 }) {
   if (selection.key !== videoModel.value) return
-  const previousModel = currentEpisode.value.modelName
-  const previousConfig = currentEpisode.value.modelConfigId
+  const episode = currentEpisode.value
+  const previousModel = episode.modelName
+  const previousConfig = episode.modelConfigId
   const changedModel = !!previousModel && (previousModel !== selection.model ||
     (previousConfig != null && previousConfig !== selection.configId))
-  currentEpisode.value.modelConfigId = selection.configId
-  currentEpisode.value.modelProvider = selection.provider
-  currentEpisode.value.modelName = selection.model
-  currentEpisode.value.modelLabel = selection.label
-  currentEpisode.value.modelMinDuration = selection.minDuration
-  currentEpisode.value.modelMaxDuration = selection.maxDuration
-  currentEpisode.value.modelWholeSeconds = selection.wholeSeconds
-  currentEpisode.value.modelMaxAudioReferences = selection.maxAudioReferences
-  currentEpisode.value.modelMaxAudioDuration = selection.maxAudioDuration
-  const legacyResolution = normalizeScriptVideoResolution(currentEpisode.value.resolution)
+  if (episode.modelConfigId !== selection.configId) episode.modelConfigId = selection.configId
+  if (episode.modelProvider !== selection.provider) episode.modelProvider = selection.provider
+  if (episode.modelName !== selection.model) episode.modelName = selection.model
+  if (episode.modelLabel !== selection.label) episode.modelLabel = selection.label
+  if (episode.modelMinDuration !== selection.minDuration) episode.modelMinDuration = selection.minDuration
+  if (episode.modelMaxDuration !== selection.maxDuration) episode.modelMaxDuration = selection.maxDuration
+  if (episode.modelWholeSeconds !== selection.wholeSeconds) episode.modelWholeSeconds = selection.wholeSeconds
+  if (episode.modelMaxReferences !== selection.maxReferences) episode.modelMaxReferences = selection.maxReferences
+  if (episode.modelMaxTotalReferences !== selection.maxTotalReferences) episode.modelMaxTotalReferences = selection.maxTotalReferences
+  if (episode.modelMaxAudioReferences !== selection.maxAudioReferences) episode.modelMaxAudioReferences = selection.maxAudioReferences
+  if (episode.modelMaxAudioDuration !== selection.maxAudioDuration) episode.modelMaxAudioDuration = selection.maxAudioDuration
+  const legacyResolution = normalizeScriptVideoResolution(episode.resolution)
   if (selection.model && !normalizeScriptVideoResolution(currentProject.value.settings?.defaultVideoResolution) &&
       (changedModel || !legacyResolution || !modelResolutions.value.includes(legacyResolution))) {
-    currentEpisode.value.resolution = resolveScriptVideoResolution({ supported: modelResolutions.value })
+    const nextResolution = resolveScriptVideoResolution({ supported: modelResolutions.value })
+    if (episode.resolution !== nextResolution) episode.resolution = nextResolution
   }
   if (selection.model && !modelAspectRatios.value.includes(aspectRatio.value)) {
     aspectRatio.value = modelAspectRatios.value.includes('16:9') ? '16:9' : modelAspectRatios.value[0] || '16:9'
@@ -3250,7 +3874,10 @@ async function monitorTextRun(run: TextRun, job: ScriptVideoClientJob) {
 async function monitorAIJob(projectId: string, episodeId: string, job: ScriptVideoClientJob, signal = requestController.signal) {
   const key = `${projectId}/${episodeId}`
   const update = (progress: ScriptVideoJobProgress, status: ScriptVideoClientJob['status'], current: ScriptVideoClientJob) => {
-    aiProgress.value[key] = {status, progress, code: current.code, jobId: current.id}
+    aiProgress.value[key] = {
+      status, progress, code: current.code, jobId: current.id,
+      resumable: current.resumable, storyboardMode: current.storyboardMode,
+    }
   }
   if (job.progress) update(job.progress, job.status, job)
   try {
@@ -3283,7 +3910,16 @@ async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
   if (textRuns.value[key]) return
   if (last?.status === 'failed' && last.code !== 'ASSET_VARIANT_REQUIRED') {
     aiErrors.value[episodeId] = scriptVideoJobError(last)
-    if (last.progress) aiProgress.value[key] = { status: last.status, progress: last.progress, code: last.code, jobId: last.id }
+    if (last.progress || last.resumable) {
+      aiProgress.value[key] = {
+        status: last.status,
+        progress: last.progress ?? { phase: 'planning', completed: 0, total: 0 },
+        code: last.code,
+        jobId: last.id,
+        resumable: last.resumable,
+        storyboardMode: last.storyboardMode,
+      }
+    }
   }
   const active = jobs.findLast(job => job.action && job.action !== 'video' &&
     (job.status === 'queued' || job.status === 'running'))
@@ -3304,6 +3940,208 @@ async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
     }
   } finally {
     finishTextRun(run)
+  }
+}
+let wakeAssetExtractionPoll: (() => void) | undefined
+const notifiedExtractionJobs = new Set<string>()
+function upsertProjectExtractionJob(projectId: string, job: EpisodeExtractionJob) {
+  const list = [...(assetExtractionJobs.get(projectId) ?? [])]
+  const index = list.findIndex(item => item.id === job.id || (
+    job.episodeIds?.length === 1 && item.episodeIds?.length === 1 && item.episodeIds[0] === job.episodeIds[0]
+  ))
+  if (index >= 0) list.splice(index, 1, job)
+  else list.unshift(job)
+  assetExtractionJobs.set(projectId, list)
+}
+async function extractEpisodeAssets(options?: { restartJobId?: string }) {
+  if (!requireSharedProjectEdit()) return
+  const project = currentProject.value
+  const episode = currentEpisode.value
+  if (!episode.script.trim()) {
+    toast.info('请先输入或导入本集剧本')
+    return
+  }
+  try {
+    await saveProjectNow(project.id)
+    if (!alive) return
+    const result = await scriptVideoRequest<EpisodeExtractionJob | { status: 'up-to-date' }>(
+      `/projects/${encodeURIComponent(project.id)}/assets/extract`,
+      'POST',
+      {
+        sources: [{
+          episodeId: episode.id,
+          title: (episode.title || `第 ${episode.number} 集`).slice(0, 400),
+          script: episode.script.trim(),
+          episodeNumber: episode.number,
+        }],
+        ...textRequestOptions(project),
+        ...(options?.restartJobId ? { restartJobId: options.restartJobId } : {}),
+      },
+    )
+    if ('id' in result) {
+      upsertProjectExtractionJob(project.id, result)
+      notifiedExtractionJobs.delete(result.id)
+      wakeAssetExtractionPoll?.()
+      toast.info(`已开始提取第 ${episode.number} 集资产`)
+    }
+  } catch (error: any) {
+    if (error instanceof ScriptVideoRequestError && error.code === 'ASSET_EXTRACTION_RESUME_REQUIRED') {
+      wakeAssetExtractionPoll?.()
+    }
+    toast.error(error?.message || '资产提取启动失败，请重试')
+  }
+}
+async function extractAllPendingAssets(options?: { restartJobId?: string; episodeIds?: string[] }) {
+  const project = currentProject.value
+  if (!project || project.id === 'loading') return
+  try {
+    await saveProjectNow(project.id)
+    if (!alive) return
+    const result = await scriptVideoRequest<{ status: 'running' | 'up-to-date'; started: number; concurrency: number; jobs: EpisodeExtractionJob[] }>(
+      `/projects/${encodeURIComponent(project.id)}/assets/extract/batch`,
+      'POST',
+      {
+        ...(options?.episodeIds?.length ? { episodeIds: options.episodeIds } : {}),
+        concurrency: DEFAULT_BATCH_EXTRACTION_CONCURRENCY,
+        ...textRequestOptions(project),
+      },
+    )
+    if (Array.isArray(result.jobs)) {
+      assetExtractionJobs.set(project.id, result.jobs)
+      for (const job of result.jobs) {
+        if (job.status === 'running') notifiedExtractionJobs.delete(job.id)
+      }
+    }
+    if (result.status === 'running' && result.started > 0) {
+      wakeAssetExtractionPoll?.()
+      toast.info(`已启动 ${result.started} 集并发提取（最多 ${result.concurrency} 集同时运行）`)
+    } else if (result.status === 'up-to-date') {
+      toast.info('所有分集资产均已是最新')
+    } else {
+      wakeAssetExtractionPoll?.()
+      toast.info('所选分集已在后台并发提取中')
+    }
+  } catch (error: any) {
+    wakeAssetExtractionPoll?.()
+    toast.error(error?.message || '批量并发提取启动失败，请重试')
+  }
+}
+async function resumeAssetExtraction(jobId?: string) {
+  const project = currentProject.value
+  const target = (jobId ? projectExtractionJobs.value.find(item => item.id === jobId) : undefined)
+    ?? currentEpisodeExtractionJob.value
+    ?? failedResumableExtractionJobs.value[0]
+  if (!project || project.id === 'loading' || !target) return
+  try {
+    const resumed = await scriptVideoRequest<EpisodeExtractionJob>(
+      `/projects/${encodeURIComponent(project.id)}/assets/extract/${encodeURIComponent(target.id)}/resume`,
+      'POST',
+      textRequestOptions(project),
+    )
+    upsertProjectExtractionJob(project.id, resumed)
+    notifiedExtractionJobs.delete(resumed.id)
+    wakeAssetExtractionPoll?.()
+    toast.info('已从断点继续提取资产')
+  } catch (error: any) {
+    wakeAssetExtractionPoll?.()
+    toast.error(error?.message || '继续提取失败，请重试')
+  }
+}
+async function cancelAssetExtraction(jobId?: string) {
+  const project = currentProject.value
+  const target = (jobId ? projectExtractionJobs.value.find(item => item.id === jobId) : undefined)
+    ?? currentEpisodeExtractionJob.value
+    ?? runningExtractionJobs.value[0]
+    ?? failedResumableExtractionJobs.value[0]
+  if (!project || project.id === 'loading' || !target || assetExtractionCanceling.value) return
+  assetExtractionCanceling.value = true
+  try {
+    const canceled = await scriptVideoRequest<EpisodeExtractionJob>(
+      `/projects/${encodeURIComponent(project.id)}/assets/extract/${encodeURIComponent(target.id)}/cancel`,
+      'POST',
+    )
+    upsertProjectExtractionJob(project.id, canceled)
+    toast.info(target.status === 'running' ? '已取消该集资产提取' : '已清除中断的提取断点')
+  } catch (error: any) {
+    wakeAssetExtractionPoll?.()
+    toast.error(error?.message || '取消提取失败，请重试')
+  } finally {
+    assetExtractionCanceling.value = false
+  }
+}
+async function cancelAllAssetExtractions() {
+  const project = currentProject.value
+  if (!project || project.id === 'loading' || assetExtractionCanceling.value) return
+  assetExtractionCanceling.value = true
+  try {
+    const result = await scriptVideoRequest<{ canceledCount: number; jobs: EpisodeExtractionJob[] }>(
+      `/projects/${encodeURIComponent(project.id)}/assets/extract/cancel-all`,
+      'POST',
+    )
+    assetExtractionJobs.set(project.id, result.jobs ?? [])
+    toast.info(result.canceledCount ? `已停止 ${result.canceledCount} 个并发提取任务` : '当前没有运行中的提取任务')
+  } catch (error: any) {
+    wakeAssetExtractionPoll?.()
+    toast.error(error?.message || '停止并发提取失败，请重试')
+  } finally {
+    assetExtractionCanceling.value = false
+  }
+}
+async function generateEpisodeStoryboard(options?: GenerateStoryboardPayload) {
+  if (!requireSharedProjectEdit()) return
+  const project = currentProject.value
+  const episode = currentEpisode.value
+  const projectId = project.id
+  const episodeId = episode.id
+  const key = `${projectId}/${episodeId}`
+  if (currentEpisodeExtractionJob.value?.status === 'running') {
+    toast.info('本集正在提取资产，请等提取完成后再生成分镜')
+    return
+  }
+  if (!episode.script.trim()) {
+    toast.info('请先输入或导入本集剧本')
+    return
+  }
+  if (!episode.assetExtractionReady) {
+    toast.info('请先提取本集资产，核对后再生成分镜')
+    return
+  }
+  // 一步直出正式分镜：自动锁定当前剧本快照，满足后端确认校验并保留原文用于核对。
+  if (!episode.confirmed || scriptDraftEdited.value) {
+    episode.confirmedScript = episode.script
+    episode.confirmed = true
+  }
+  const run = beginTextRun(projectId, episodeId, 'storyboard')
+  if (!run) {
+    toast.info('本集已有编排任务正在执行，请稍候')
+    return
+  }
+  const body: Record<string, unknown> = {
+    storyboardMode: projectStoryboardMode.value,
+    ...textRequestOptions(project),
+    combatEnabled: projectCombatEnabled.value,
+    ...(projectSystemPrompt.value.trim() ? { systemPrompt: projectSystemPrompt.value.trim() } : {}),
+    ...(options?.resumeFromJobId ? { resumeFromJobId: options.resumeFromJobId } : {}),
+    ...(options?.retryCurrentSegment ? { retryCurrentSegment: true } : {}),
+    ...(options?.restartFromScript ? { restartFromScript: true } : {}),
+  }
+  try {
+    await submitTextRun(run, body)
+    if (alive && episodeKey.value === key && hasStoryboard.value) {
+      restoredStage.value = 'production'
+      toast.success(`第 ${episode.number} 集分镜已生成`)
+    }
+  } catch (error: any) {
+    if (alive && error?.name !== 'AbortError') {
+      const message = error instanceof Error ? error.message : '分镜生成未完成，请重试'
+      aiErrors.value[episodeId] = message
+      toast.error(summarizeAIError(message))
+    }
+  } finally {
+    finishTextRun(run)
+    if (alive && isSelectedEpisode(projectId, episodeId) && aiErrors.value[episodeId]) {
+      void restoreEpisodeAIJobs(projectId, episodeId)
+    }
   }
 }
 function removeCard(id: string) {
@@ -3711,13 +4549,14 @@ function videoVoiceWarningForCard(cardId: string) {
   return missingVideoVoiceMessage(missingVoicesForCard(cardId))
 }
 function videoMaterialWarning(card: PreviewCard, assets: PreviewAsset[], options: ReturnType<typeof deliveryOptions>, allowMissingReferences: boolean) {
+  if (allowMissingReferences) return ''
   const bindingIssue = card.assetPlan
-    ? card.assetPlan.issues.find(issue => !allowMissingReferences || issue.code !== 'ASSET_PLAN_MISSING')
+    ? card.assetPlan.issues[0]
     : card.assetBindingRequirements?.length
-      ? scriptVideoAssetBindingIssues(card, assets).find(issue => !allowMissingReferences || issue.type !== 'missing')
+      ? scriptVideoAssetBindingIssues(card, assets)[0]
       : undefined
   if (bindingIssue) return bindingIssue.message
-  return allowMissingReferences ? '' : missingVideoVoiceMessage(getScriptVideoMissingVoices(card, assets, options))
+  return missingVideoVoiceMessage(getScriptVideoMissingVoices(card, assets, options))
 }
 function readyVideoCardIds(request: VideoGenerationRequest) {
   const project = projects.value.find(item => item.id === request.projectId)
@@ -4073,24 +4912,36 @@ async function generateCard(
     reportVideoError(projectId, episodeId, '请先选择已配置的视频模型')
     return
   }
-  const durationIssue = videoDurationIssue(episode, duration ?? card.duration)
+  const durationIssue = videoDurationIssue(episode, duration ?? resolveScriptVideoCardDuration(card))
   if (durationIssue) {
     reportVideoError(projectId, episodeId, durationIssue)
     return
   }
   const { promptMode } = run
   const options = deliveryOptions(project, episode, promptMode)
+  let imageCount: number
   let voiceCount: number
   try {
-    voiceCount = buildScriptVideoDelivery(card, project.assets, { ...options, allowMissingReferences: run.allowMissingReferences }).voices.length
+    const delivered = buildScriptVideoDelivery(card, project.assets, { ...options, allowMissingReferences: run.allowMissingReferences })
+    imageCount = delivered.images?.length ?? 0
+    voiceCount = delivered.voices?.length ?? 0
   } catch (error: any) {
     reportVideoError(projectId, episodeId, error.message)
+    return
+  }
+  if (episode.modelMaxReferences !== null && episode.modelMaxReferences !== undefined && imageCount > episode.modelMaxReferences) {
+    reportVideoError(projectId, episodeId, `当前模型最多支持 ${episode.modelMaxReferences} 张参考图（本段已包含 ${imageCount} 张），请调整本段资产或模型`)
     return
   }
   if (episode.modelMaxAudioReferences !== null && voiceCount > (episode.modelMaxAudioReferences || 0)) {
     reportVideoError(projectId, episodeId, episode.modelMaxAudioReferences
       ? `当前模型最多支持 ${episode.modelMaxAudioReferences} 段角色声音参考，请调整片段或模型`
       : '当前模型不支持角色声音参考，请选择支持音频参考的视频模型')
+    return
+  }
+  if (episode.modelMaxTotalReferences !== null && episode.modelMaxTotalReferences !== undefined &&
+      imageCount + voiceCount > episode.modelMaxTotalReferences) {
+    reportVideoError(projectId, episodeId, `当前模型最多支持 ${episode.modelMaxTotalReferences} 项图片与音频参考素材，请调整本段资产或模型`)
     return
   }
   if (card.manuallyAdded) {
@@ -4115,7 +4966,7 @@ async function generateCard(
     const current = saved?.episodes.find(item => item.id === episodeId)
     const latest = current?.cards.find(item => item.id === card.id)
     if (!saved || !current || !latest) return
-    const savedDurationIssue = videoDurationIssue(current, duration ?? latest.duration)
+    const savedDurationIssue = videoDurationIssue(current, duration ?? resolveScriptVideoCardDuration(latest))
     if (savedDurationIssue) {
       reportVideoError(projectId, episodeId, savedDurationIssue)
       return
@@ -4164,11 +5015,25 @@ function episodeLightingPlan(project: PreviewProject, episode: PreviewEpisode): 
     : {}
 }
 function deliveryOptions(project: PreviewProject, episode: PreviewEpisode, promptMode?: ScriptVideoPromptMode) {
+  const plannedIds = episode.assetPlan?.assetIds ?? episode.allowedAssetIds
+  const hasSourceEpisodes = !plannedIds &&
+    project.assets.some(asset => Array.isArray(asset.sourceEpisodes) && asset.sourceEpisodes.length > 0)
+  const episodeAssetIds = plannedIds
+    ? [...plannedIds]
+    : hasSourceEpisodes
+      ? (() => {
+          const cardIds = new Set((episode.cards ?? []).flatMap(card => [...(card.assetIds ?? []), ...(card.manualAssetIds ?? [])]))
+          return project.assets
+            .filter(asset => cardIds.has(asset.id) || asset.sourceEpisodes?.includes(episode.number))
+            .map(asset => asset.id)
+        })()
+      : undefined
   return {
     model: episode.modelName, provider: episode.modelProvider,
     stylePreset: episode.production?.stylePreset || project.settings?.stylePreset,
     cast: episode.production?.characters,
     promptMode,
+    ...(episodeAssetIds && { episodeAssetIds }),
   }
 }
 async function deliveryContinuations(project: PreviewProject, episode: PreviewEpisode, cards: PreviewCard[], promptMode: ScriptVideoPromptMode) {
@@ -4231,10 +5096,12 @@ async function loadFinalPrompt(
   if (voiceReplacement) await voiceReplacement
   if (!active()) return
   let saveWarning: ScriptVideoRequestError | undefined
-  try { await saveProjectNow(projectId) }
-  catch (error) {
-    if (!(error instanceof ScriptVideoRequestError && error.status === 409 && error.code === 'ASSET_REMOVED')) throw error
-    saveWarning = error
+  if (writeStatus(projectId) || saveQueues.has(projectId)) {
+    try { await saveProjectNow(projectId) }
+    catch (error) {
+      if (!(error instanceof ScriptVideoRequestError && error.status === 409 && error.code === 'ASSET_REMOVED')) throw error
+      saveWarning = error
+    }
   }
   if (!active()) return
   const episode = currentEpisode.value, project = currentProject.value
@@ -4742,6 +5609,98 @@ function createManagedAssetChild() {
     toast.error(error instanceof Error ? error.message : '新增子资产保存失败')
   })
 }
+function applyManagedAssetChildPreset(preset: string) {
+  const draft = managedAssetChildDraft.value
+  const primary = editingManagedAsset.value?.asset
+  if (!draft || !primary) return
+  const subject = projectAssetPackages.value.find(group => managedAssetPrimary(group).assetId === primary.id)
+  const baseName = subject?.name || primary.name
+  draft.versionLabel = preset
+  draft.name = uniqueName(`${baseName}-${preset}`)
+}
+function addManagedAssetAlias(asset: PreviewAsset) {
+  if (!requireSharedProjectEdit()) return
+  const nextAlias = aliasInputDraft.value.trim()
+  if (!nextAlias || nextAlias.length > 120) return
+  const norm = (value: string) => value.normalize('NFKC').trim().toLowerCase()
+  const existing = asset.aliases ?? []
+  if (norm(nextAlias) === norm(asset.name) || existing.some(item => norm(item) === norm(nextAlias))) {
+    addingAliasForAssetId.value = ''
+    aliasInputDraft.value = ''
+    return
+  }
+  asset.aliases = [...existing, nextAlias]
+  addingAliasForAssetId.value = ''
+  aliasInputDraft.value = ''
+  void saveProjectNow(currentProject.value.id).catch(error => {
+    toast.error(error instanceof Error ? error.message : '别名保存失败')
+  })
+}
+function removeManagedAssetAlias(asset: PreviewAsset, alias: string) {
+  if (!requireSharedProjectEdit()) return
+  const next = (asset.aliases ?? []).filter(item => item !== alias)
+  if (next.length) asset.aliases = next
+  else delete asset.aliases
+  void saveProjectNow(currentProject.value.id).catch(error => {
+    toast.error(error instanceof Error ? error.message : '别名移除失败')
+  })
+}
+function beginManagedAssetMerge(source: PreviewAsset) {
+  if (!requireSharedProjectEdit()) return
+  const candidates = mergeCandidateAssets.value
+  if (!candidates.length) return
+  managedAssetChildDraft.value = undefined
+  addingAliasForAssetId.value = ''
+  managedAssetMergeDraft.value = {
+    projectId: currentProject.value.id,
+    sourceId: source.id,
+    targetAssetId: candidates[0].id,
+    mode: 'attach-variant',
+    versionLabel: source.versionLabel?.trim() || source.name,
+  }
+}
+function cancelManagedAssetMerge() {
+  managedAssetMergeDraft.value = undefined
+}
+async function commitManagedAssetMerge() {
+  const draft = managedAssetMergeDraft.value
+  const project = currentProject.value
+  if (!draft || draft.projectId !== project.id || assetMerging.value || !requireSharedProjectEdit()) return
+  assetMerging.value = true
+  try {
+    await saveProjectNow(project.id)
+    if (!alive) return
+    const result = await scriptVideoRequest<{
+      mode: 'attach-variant' | 'consolidate'
+      targetAssetId: string
+      targetName: string
+      versionLabel?: string
+      reboundCards: number
+    }>(
+      `/projects/${encodeURIComponent(project.id)}/assets/${encodeURIComponent(draft.sourceId)}/merge-into`,
+      'POST',
+      {
+        targetAssetId: draft.targetAssetId,
+        mode: draft.mode,
+        ...(draft.mode === 'attach-variant' && draft.versionLabel.trim() ? { versionLabel: draft.versionLabel.trim() } : {}),
+        keepSourceNameAsAlias: true,
+      },
+    )
+    managedAssetMergeDraft.value = undefined
+    await refreshProject(project.id, selectedEpisodeId.value || undefined).catch(() => {})
+    if (!alive) return
+    editingAssetId.value = result.targetAssetId
+    if (result.mode === 'attach-variant') {
+      toast.success(`已归入「${result.targetName}」作为子形态「${result.versionLabel || '变体'}」`)
+    } else {
+      toast.success(`已无损合并到「${result.targetName}」${result.reboundCards ? `，同步改绑 ${result.reboundCards} 张分镜` : ''}`)
+    }
+  } catch (error: any) {
+    toast.error(error?.message || '资产合并失败，请重试')
+  } finally {
+    assetMerging.value = false
+  }
+}
 const assetDeleteDialog = ref<HTMLDialogElement>()
 const assetDeleteTitleId = useId()
 const assetDeleteMessageId = useId()
@@ -4819,83 +5778,179 @@ const frameEditor = useScriptVideoReferenceFrames(
       queuedCardIds.value, queued,
     ])
   },
-  saveProjectNow, (path, body, signal) => scriptVideoRequest(path, 'POST', body, signal),
+  (projectId: string) => (writeStatus(projectId) || saveQueues.has(projectId)) ? saveProjectNow(projectId) : Promise.resolve(),
+  (path, body, signal) => scriptVideoRequest(path, 'POST', body, signal),
 )
 const pageVisible = ref(false)
+const FINAL_PROMPT_CACHE_LIMIT = 40
+const finalPromptCache = new Map<string, FinalPromptDelivery>()
+function rememberFinalPrompt(key: string, delivery: FinalPromptDelivery) {
+  if (finalPromptCache.has(key)) finalPromptCache.delete(key)
+  finalPromptCache.set(key, delivery)
+  if (finalPromptCache.size > FINAL_PROMPT_CACHE_LIMIT) {
+    const oldest = finalPromptCache.keys().next().value
+    if (oldest !== undefined) finalPromptCache.delete(oldest)
+  }
+}
+function deliveryMatchesActiveFrames(delivery: FinalPromptDelivery | undefined, activeFrames: readonly unknown[]) {
+  if (!delivery) return false
+  const readyUrls = activeFrames
+    .map(row => Array.isArray(row) && row[1] === 'ready' && typeof row[5] === 'string' ? row[5] : '')
+    .filter(Boolean)
+  const hasPending = activeFrames.some(row => Array.isArray(row) && row[1] === 'pending')
+  if (hasPending && !delivery.pending) return false
+  if (!readyUrls.length) {
+    return !delivery.firstFrame?.url &&
+      !(delivery.images ?? []).some(image => image.category === 'continuation' || image.category === 'style')
+  }
+  const deliveryFrameUrls = new Set([
+    ...(delivery.firstFrame?.url ? [delivery.firstFrame.url] : []),
+    ...(delivery.images ?? []).filter(image => image.category === 'continuation' || image.category === 'style').map(image => image.url),
+  ])
+  return readyUrls.every(url => deliveryFrameUrls.has(url))
+}
 watch([episodeKey, stage, () => selectedCard.value?.id, editorTab], () => {
   editingVideoPrompt.value = false
 }, { flush: 'sync' })
 watch([episodeKey, () => selectedCard.value?.id], () => {
   currentFinalPrompt.value = {}
 }, { flush: 'sync' })
-watch(videoPromptMode, () => { currentFinalPrompt.value = {}; loadedFinalPromptKey = '' }, { flush: 'sync' })
+watch(videoPromptMode, () => {
+  finalPromptCache.clear()
+  currentFinalPrompt.value = {}
+  loadedFinalPromptKey = ''
+  loadedFinalPromptCoreKey = ''
+}, { flush: 'sync' })
 
 const finalPromptAssets = computed(() => JSON.stringify(assets.value.map(asset => [
   asset.id, asset.name, asset.kind, asset.image, asset.voiceMode, asset.voiceAudio, asset.voiceProfile?.id, asset.assetIdentity,
-  asset.requiresPromptMention, asset.originalName, asset.sourcePath, asset.versionLabel,
+  asset.requiresPromptMention, asset.originalName, asset.sourcePath, asset.versionLabel, asset.aliases, asset.subjectId,
 ])))
-const finalPromptKey = computed(() => {
+const finalPromptState = computed(() => {
   const project = currentProject.value, episode = currentEpisode.value, card = selectedCard.value
   if (!import.meta.client || !episodeOpen.value || stage.value !== 'production' ||
-    videoSelectionPending.value || !card || card.promptNeedsSync) return ''
+    videoSelectionPending.value || !card || card.promptNeedsSync) {
+    return { key: '', coreKey: '', activeFrames: [] as unknown[] }
+  }
   const tab = editorTab.value
   // The editor temporarily renders the prompt when a remembered video tab is unavailable.
   const showingPrompt = tab === 'prompt' ||
     (tab === 'preview' && !scriptVideoCardPlayback(card, latestCompletedVideoUrls.value.get(card.id))) ||
     (tab === 'versions' && !selectedVideoVersions.value.length)
-  if (!showingPrompt) return ''
+  if (!showingPrompt) return { key: '', coreKey: '', activeFrames: [] as unknown[] }
   const style = episode.production?.stylePreset || project.settings?.stylePreset
-  if (!card.finalPromptEdit && !hasScriptVideoPromptBody(card.prompt, style)) return ''
+  if (!card.finalPromptEdit && !hasScriptVideoPromptBody(card.prompt, style)) {
+    return { key: '', coreKey: '', activeFrames: [] as unknown[] }
+  }
 
   const frames = frameEditor.frames.value
   const activeFrames = [frames?.tail, ...(frames?.lighting || [])]
     .filter(row => row && (row.state === 'ready' || row.state === 'pending'))
     .map(row => row && [row.kind, row.state, row.startShot, row.endShot, row.sceneName,
       row.imageUrl, row.videoUrl, row.seconds, row.sourceCardId, row.sourceEpisodeId])
-  return JSON.stringify([
+  const coreKey = JSON.stringify([
     project.id, episode.id, card.id, card.version, card.prompt, card.finalPromptEdit, card.referenceFrameSettings,
+    card.assetIds, card.manualAssetIds, card.excludedAssetIds, card.assetOverrides,
     style, episode.production?.characters, episode.modelConfigId, episode.modelName, episode.modelProvider,
     episode.aspectRatio, effectiveVideoResolution(episode, project, card.id), episode.videoDurations?.[card.id],
-    videoPromptMode.value, finalPromptAssets.value, activeFrames, finalPromptRefresh.value,
+    videoPromptMode.value, voiceSettingsRevision.value, finalPromptAssets.value, finalPromptRefresh.value,
   ])
+  return { key: JSON.stringify([coreKey, activeFrames]), coreKey, activeFrames }
 })
+const finalPromptKey = computed(() => finalPromptState.value.key)
 let loadedFinalPromptKey = ''
+let loadedFinalPromptCoreKey = ''
 let loadedFinalPromptBody = ''
+let inFlightFinalPrompt: { coreKey: string; key: string; controller: AbortController } | undefined
+let pendingFinalPromptTimer: ReturnType<typeof setTimeout> | undefined
 watch([finalPromptKey, editingVideoPrompt], ([key, editing], _previous, onCleanup) => {
   const card = selectedCard.value
+  const { coreKey, activeFrames } = finalPromptState.value
+  if (pendingFinalPromptTimer !== undefined) {
+    clearTimeout(pendingFinalPromptTimer)
+    pendingFinalPromptTimer = undefined
+  }
   if (!key || !card) {
+    inFlightFinalPrompt?.controller.abort()
+    inFlightFinalPrompt = undefined
     if (!card || card.promptNeedsSync || !(card.finalPromptEdit?.text ?? card.prompt).trim()) currentFinalPrompt.value = {}
     return
   }
-  if (editing || (key === loadedFinalPromptKey && currentFinalPrompt.value.delivery)) return
+  if (editing) {
+    inFlightFinalPrompt?.controller.abort()
+    inFlightFinalPrompt = undefined
+    return
+  }
+  const body = JSON.stringify([card.prompt, card.finalPromptEdit])
+  if (key === loadedFinalPromptKey && currentFinalPrompt.value.delivery) return
+  // 命中缓存立即展示（切回已浏览的分段 0ms 瞬开）
+  const cached = finalPromptCache.get(key)
+  if (cached) {
+    inFlightFinalPrompt?.controller.abort()
+    inFlightFinalPrompt = undefined
+    loadedFinalPromptKey = key
+    loadedFinalPromptCoreKey = coreKey
+    loadedFinalPromptBody = body
+    currentFinalPrompt.value = { delivery: cached }
+    return
+  }
+  // 同一片段内容未变、仅 reference-frames 返回且当前 delivery 已包含对应帧时，免发重复请求
+  if (coreKey === loadedFinalPromptCoreKey && currentFinalPrompt.value.delivery &&
+      deliveryMatchesActiveFrames(currentFinalPrompt.value.delivery, activeFrames)) {
+    loadedFinalPromptKey = key
+    rememberFinalPrompt(key, currentFinalPrompt.value.delivery)
+    return
+  }
+  // 同一 coreKey 的请求正在飞行中（仅因 reference-frames 同步更新了 activeFrames），不中断它，等待落地后核对
+  if (inFlightFinalPrompt && inFlightFinalPrompt.coreKey === coreKey) {
+    inFlightFinalPrompt.key = key
+    return
+  }
+  inFlightFinalPrompt?.controller.abort()
+  inFlightFinalPrompt = undefined
   // Keep the editor on the last prepared prompt while reference or model data changes.
   // A different authored body falls back to the current card text until verification.
-  const body = JSON.stringify([card.prompt, card.finalPromptEdit])
   if (loadedFinalPromptBody !== body) currentFinalPrompt.value = {}
   const projectId = currentProject.value.id, episodeId = currentEpisode.value.id, cardId = card.id
   const promptMode = videoPromptMode.value
   const controller = new AbortController()
   const signal = AbortSignal.any([controller.signal, requestController.signal])
-  const active = () => alive && !signal.aborted && !editingVideoPrompt.value && finalPromptKey.value === key
-  // Preparing final references can involve checking files or extracting a frame.
-  // Coalesce consecutive setting changes and wait until the author leaves edit mode.
-  const timer = setTimeout(async () => {
+  const request = { coreKey, key, controller }
+  inFlightFinalPrompt = request
+  const active = () => alive && !signal.aborted && !editingVideoPrompt.value && finalPromptState.value.coreKey === coreKey
+  // 首次进入/切换片段 0ms 立即发起，已有提示词在场时做轻量 120ms 合并防抖
+  const delay = currentFinalPrompt.value.delivery ? 120 : 0
+  pendingFinalPromptTimer = setTimeout(async () => {
+    pendingFinalPromptTimer = undefined
     if (!active()) return
     try {
       const delivery = await loadFinalPrompt(projectId, episodeId, cardId, promptMode, signal, active)
+      if (inFlightFinalPrompt === request) inFlightFinalPrompt = undefined
       if (active() && delivery) {
-        loadedFinalPromptKey = key
+        const latestState = finalPromptState.value
+        loadedFinalPromptCoreKey = coreKey
         loadedFinalPromptBody = body
+        rememberFinalPrompt(request.key, delivery)
+        if (deliveryMatchesActiveFrames(delivery, latestState.activeFrames) || latestState.key === request.key) {
+          loadedFinalPromptKey = latestState.key
+          rememberFinalPrompt(latestState.key, delivery)
+        }
         currentFinalPrompt.value = { delivery }
       }
     } catch (error) {
+      if (inFlightFinalPrompt === request) inFlightFinalPrompt = undefined
       if (active()) currentFinalPrompt.value = {
         ...currentFinalPrompt.value,
         error: error instanceof Error ? error.message : '提示词准备失败',
       }
     }
-  }, 250)
-  onCleanup(() => { clearTimeout(timer); controller.abort() })
+  }, delay)
+  onCleanup(() => {
+    if (pendingFinalPromptTimer !== undefined) {
+      clearTimeout(pendingFinalPromptTimer)
+      pendingFinalPromptTimer = undefined
+    }
+  })
 }, { immediate: true, flush: 'post' })
 function refreshVisibleStyles() {
   if (document.visibilityState === 'visible') void loadStylePresets()
@@ -4930,7 +5985,7 @@ watch(() => pageVisible.value && dialog.value === 'assets' ? selectedProjectId.v
         const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
         await refreshProject(projectId, undefined, signal)
       } catch { /* Leave the current image status visible until the next poll. */ }
-      if (!controller.signal.aborted) timer = setTimeout(() => { void poll() }, assetImageProgress.value?.running ? 2500 : 8000)
+      if (!controller.signal.aborted) timer = setTimeout(() => { void poll() }, assetImageProgress.value?.running ? 3500 : 10000)
     }
     onCleanup(() => { controller.abort(); clearTimeout(timer) })
     void poll()
@@ -5018,6 +6073,67 @@ onBeforeRouteLeave(async () => {
     return false
   }
 })
+watch(() => pageVisible.value && !loadingProjects.value && selectedProjectId.value ? selectedProjectId.value : '', (projectId, _, onCleanup) => {
+  if (!projectId || projectId === 'loading') return
+  const ctrl = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let polling = false
+  async function poll() {
+    if (polling || ctrl.signal.aborted) return
+    polling = true
+    clearTimeout(timer)
+    try {
+      const previousList = assetExtractionJobs.get(projectId) ?? []
+      const previousById = new Map(previousList.map(job => [job.id, job]))
+      const response = await scriptVideoRequest<{ jobs: EpisodeExtractionJob[]; concurrency: number }>(
+        `/projects/${encodeURIComponent(projectId)}/assets/extract/jobs`,
+        'GET',
+        undefined,
+        AbortSignal.any([ctrl.signal, AbortSignal.timeout(8000)]),
+      )
+      if (ctrl.signal.aborted || selectedProjectId.value !== projectId) return
+      const jobs = Array.isArray(response?.jobs) ? response.jobs : []
+      assetExtractionJobs.set(projectId, jobs)
+      const newlyCompleted: EpisodeExtractionJob[] = []
+      const newlyFailed: EpisodeExtractionJob[] = []
+      for (const job of jobs) {
+        const previous = previousById.get(job.id)
+        if (previous?.status === 'running' && job.status === 'completed' && !notifiedExtractionJobs.has(job.id)) {
+          notifiedExtractionJobs.add(job.id)
+          newlyCompleted.push(job)
+        } else if (previous?.status === 'running' && job.status === 'failed' && !notifiedExtractionJobs.has(job.id)) {
+          notifiedExtractionJobs.add(job.id)
+          newlyFailed.push(job)
+        }
+      }
+      if (newlyCompleted.length) {
+        await refreshProject(projectId, selectedEpisodeId.value || undefined, ctrl.signal).catch(() => {})
+        const totalAdded = newlyCompleted.reduce((sum, item) => sum + (item.added ?? 0), 0)
+        const totalReused = newlyCompleted.reduce((sum, item) => sum + (item.reused ?? 0), 0)
+        toast.success(
+          newlyCompleted.length === 1
+            ? `资产提取完成：新增 ${totalAdded} 项，复用 ${totalReused} 项`
+            : `${newlyCompleted.length} 集资产提取完成：新增 ${totalAdded} 项，复用 ${totalReused} 项`,
+        )
+      }
+      if (newlyFailed.length) {
+        toast.error(newlyFailed[0].error || '部分分集资产提取失败，可从断点继续')
+      }
+      if (!ctrl.signal.aborted && jobs.some(job => job.status === 'running')) {
+        timer = setTimeout(() => { void poll() }, 2000)
+      }
+    } catch {
+      if (!ctrl.signal.aborted && assetExtractionJobs.get(projectId)?.some(job => job.status === 'running')) {
+        timer = setTimeout(() => { void poll() }, 3000)
+      }
+    } finally {
+      polling = false
+    }
+  }
+  wakeAssetExtractionPoll = () => { void poll() }
+  void poll()
+  onCleanup(() => { ctrl.abort(); clearTimeout(timer); wakeAssetExtractionPoll = undefined })
+})
 onBeforeUnmount(() => {
   alive = false
   for (const run of activeVideoRequests.value.values()) run.controller.abort()
@@ -5029,6 +6145,7 @@ onBeforeUnmount(() => {
   projects.value.forEach((project) => project.assets.forEach(releaseAssetImage))
   requestController.abort()
   for (const timer of saveTimers.values()) clearTimeout(timer)
+  for (const timer of draftTimers.values()) clearTimeout(timer)
 })
 </script>
 
@@ -5193,6 +6310,25 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+.vp-material-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.vp-asset-extract-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--accent-bg);
+  font-size: 12px;
+  color: var(--text-0);
 }
 .vp-workflow {
   display: flex;
@@ -6313,8 +7449,30 @@ onBeforeUnmount(() => {
 .vp-managed-asset-child-form label { display: grid; gap: 5px; font-size: 12px; color: var(--text-2); }
 .vp-managed-asset-child-form .input { width: 100%; }
 .vp-managed-asset-child-form .vp-modal-header-actions { justify-content: flex-end; }
+.vp-variant-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: var(--text-3); }
+.vp-preset-chip { border: 1px solid var(--border); border-radius: 999px; background: var(--surface-input, var(--bg-input)); color: var(--text-2); padding: 2px 8px; font-size: 11px; cursor: pointer; }
+.vp-preset-chip:hover { border-color: var(--accent, #4e8df5); color: var(--text-0); }
+.vp-managed-asset-merge-form { display: grid; gap: 12px; padding: 14px 16px; }
+.vp-managed-asset-merge-form > label { display: grid; gap: 5px; font-size: 12px; color: var(--text-2); }
+.vp-managed-asset-merge-form .input { width: 100%; }
+.vp-merge-modes { display: grid; gap: 8px; border: 1px solid var(--border); border-radius: var(--vp-corner-radius, 7px); padding: 10px 12px; margin: 0; }
+.vp-merge-modes legend { font-size: 11px; color: var(--text-3); padding: 0 4px; }
+.vp-merge-mode-option { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-1); cursor: pointer; }
+.vp-merge-mode-option input { margin-top: 3px; flex: none; }
+.vp-merge-mode-option span { display: grid; gap: 2px; }
+.vp-merge-mode-option small { font-size: 11px; color: var(--text-3); line-height: 1.45; }
 .vp-asset-version-input { display: flex; align-items: center; gap: 8px; font-size: 12px; }
 .vp-asset-version-input > span { flex-shrink: 0; color: var(--text-3); }
+.vp-asset-aliases { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; }
+.vp-asset-aliases-label { flex-shrink: 0; color: var(--text-3); padding-top: 3px; }
+.vp-asset-aliases-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.vp-alias-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-input, var(--bg-input)); font-size: 11px; color: var(--text-1); }
+.vp-alias-remove { display: inline-flex; align-items: center; border: 0; background: transparent; color: var(--text-3); padding: 0; cursor: pointer; }
+.vp-alias-remove:hover { color: var(--danger, #e05252); }
+.vp-alias-add-btn { display: inline-flex; align-items: center; gap: 3px; border: 1px dashed var(--border); border-radius: 999px; background: transparent; color: var(--text-2); padding: 2px 8px; font-size: 11px; cursor: pointer; }
+.vp-alias-add-btn:hover { border-color: var(--accent, #4e8df5); color: var(--text-0); }
+.vp-alias-form { display: inline-flex; align-items: center; gap: 4px; }
+.vp-alias-input { width: 136px; padding: 2px 7px; font-size: 11px; height: 26px; }
 .vp-asset-version-label {
   color: var(--accent-text);
 }

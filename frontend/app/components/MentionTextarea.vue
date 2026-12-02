@@ -69,7 +69,8 @@
         @mouseleave="leavePreview"
       >
         <div v-if="!preview.option.audioUrl" class="mention-preview-image">
-          <img v-if="preview.option.image && !previewImageFailed" :src="thumbOf(preview.option.image)" :alt="preview.option.label || preview.option.value" loading="lazy" decoding="async" @error="previewImageFailed = true" />
+          <video v-if="preview.option.videoUrl" :src="preview.option.videoUrl" muted loop playsinline autoplay preload="metadata" class="mention-preview-video" />
+          <img v-else-if="preview.option.image && !previewImageFailed" :src="thumbOf(preview.option.image)" :alt="preview.option.label || preview.option.value" loading="lazy" decoding="async" @error="previewImageFailed = true" />
           <component v-else :is="groupIcon(preview.option.kind)" :size="28" :stroke-width="1.5" />
         </div>
         <strong>@{{ preview.option.label || preview.option.value }}</strong>
@@ -130,7 +131,7 @@
 
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
-import { User, MapPin, Package, Headphones } from 'lucide-vue-next'
+import { User, MapPin, Package, Headphones, Film } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 import { thumbOf } from '~/composables/useMedia'
 import { activateScriptVideoAudio, deactivateScriptVideoAudio, useScriptVideoAudioPreview } from '~/composables/useScriptVideoAudioPreview'
@@ -138,7 +139,7 @@ import { activateScriptVideoAudio, deactivateScriptVideoAudio, useScriptVideoAud
 const { t } = useI18n()
 
 // 无图资产在下拉中显示分组图标兜底（场景=定位、道具=包裹、角色=人物）——按 kind code 判断，不依赖显示文案
-const groupIcon = (kind) => (kind === 'scene' ? MapPin : kind === 'prop' ? Package : kind === 'audio' ? Headphones : User)
+const groupIcon = (kind) => (kind === 'scene' ? MapPin : kind === 'prop' ? Package : kind === 'audio' ? Headphones : kind === 'video' ? Film : User)
 const mentionTokenGroup = kind => kind === 'scene' || kind === 'prop' || kind === 'creature' ? kind : 'role'
 
 const props = defineProps({
@@ -790,10 +791,36 @@ function onMentionKeydown(e) {
   }
 }
 
+function replaceTargetBeforeMention(before, opt) {
+  if (!before || !opt || opt.kind === 'audio') return before
+  const candidates = []
+  const add = value => {
+    const clean = typeof value === 'string' ? value.trim() : ''
+    if (clean.length >= 2 && !candidates.includes(clean)) candidates.push(clean)
+  }
+  add(opt.label)
+  add(opt.value)
+  add(opt.replaceBase)
+  if (typeof opt.label === 'string') {
+    const parts = opt.label.split(/[·・\-_（(【\[]/u).map(part => part.trim()).filter(Boolean)
+    add(parts[0])
+    if (opt.kind === 'scene' && parts.length > 1) add(parts.at(-1))
+  }
+  candidates.sort((a, b) => b.length - a.length)
+  for (const candidate of candidates) {
+    if (!before.endsWith(candidate)) continue
+    const start = before.length - candidate.length
+    if (start > 0 && before[start - 1] === '@') continue
+    if (/(?:@图片|图|<Picture )\d+$/u.test(before.slice(0, start))) continue
+    return before.slice(0, start)
+  }
+  return before
+}
+
 function pick(opt) {
   const ta = taEl.value
   if (!ta) return
-  const before = ta.value.slice(0, mention.value.start)
+  const before = replaceTargetBeforeMention(ta.value.slice(0, mention.value.start), opt)
   const after = ta.value.slice(mention.value.end)
   const insert = `@${opt.value} `
   const next = before + insert + after
@@ -1014,11 +1041,15 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
   background: var(--bg-2);
   color: var(--text-3);
 }
-.mention-preview-image img {
+.mention-preview-image img,
+.mention-preview-video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+.mention-preview-video {
+  background: #000;
 }
 .mention-preview strong {
   display: block;

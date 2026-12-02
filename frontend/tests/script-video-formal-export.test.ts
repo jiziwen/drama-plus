@@ -54,7 +54,7 @@ test('修仙分镜导出逐镜配音和声音统计，统计留在制作文稿�
   const delivery = buildScriptVideoDelivery(card, [])
   assert.match(markdown, /人物声音统计（不计入视频时长）[\s\S]+\| 顾凌天 \| 低沉男声 \| 克制、轻声、正常语速 \| 0 \| 1 \|/u)
   assert.ok(markdown.includes(delivery.prompt))
-  assert.match(delivery.prompt, /【0s-6s】[\s\S]+【配音指令】：顾凌天｜男/u)
+  assert.match(delivery.prompt, /（0-6秒）[\s\S]+【配音指令】：顾凌天｜男/u)
   assert.ok(!delivery.prompt.includes('人物声音统计'))
 })
 

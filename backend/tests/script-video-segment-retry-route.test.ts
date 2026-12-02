@@ -92,9 +92,11 @@ test('batched retry endpoints retain accepted cards and reset only an explicitly
       const stale = await post('/storyboard', { ...common, model: 'changed', resumeFromJobId: firstId,
         ...(!interrupted && { retryCurrentSegment: true }) })
       assert.equal(stale.status, 409)
+      assert.match(((await stale.json()) as any).message, /文字模型已变化/)
       const otherMode = await post('/storyboard', { ...common, storyboardMode: storyboardMode ? 'cultivation' : 'original',
         resumeFromJobId: firstId, ...(!interrupted && { retryCurrentSegment: true }) })
       assert.equal(otherMode.status, 409)
+      assert.match(((await otherMode.json()) as any).message, /分镜模式已变化/)
       assert.equal(calls, 1)
       const continued = await post('/storyboard', { ...common, resumeFromJobId: firstId,
         ...(mode === 'retryCurrentSegment' && { retryCurrentSegment: true }),

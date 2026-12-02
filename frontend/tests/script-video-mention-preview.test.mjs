@@ -23,7 +23,7 @@ function controller(overrides = {}) {
     addEventListener: (type, callback) => listeners.set(type, callback),
     removeEventListener: (type, callback) => { if (listeners.get(type) === callback) listeners.delete(type) },
   }
-  const value = runInNewContext(script + '\n;({ text, mention, taEl, backdropEl, dropdownEl, searchEl, searchQuery, groupedFiltered, flatList, preview, previewStyle, previewImageFailed, highlightedHtml, onPreviewMove, enterPreview, leavePreview, onTouchPreview, closePreview, onScroll, onBeforeInput, onInput, onBlur, onDropdownFocusOut, onCompositionStart, onCompositionEnd, onKeydown, onMentionKeydown, syncDisplay, chooseReference, resolutionOptions, resolutionQuery })', {
+  const value = runInNewContext(script + '\n;({ text, mention, taEl, backdropEl, dropdownEl, searchEl, searchQuery, groupedFiltered, flatList, preview, previewStyle, previewImageFailed, highlightedHtml, onPreviewMove, enterPreview, leavePreview, onTouchPreview, closePreview, onScroll, onBeforeInput, onInput, onBlur, onDropdownFocusOut, onCompositionStart, onCompositionEnd, onKeydown, onMentionKeydown, pick, syncDisplay, chooseReference, resolutionOptions, resolutionQuery })', {
     ref, computed, watch, nextTick, window, document,
     setTimeout: callback => { const id = ++nextTimer; timers.set(id, callback); return id },
     clearTimeout: id => timers.delete(id),
@@ -419,5 +419,37 @@ test('格式化素材引用后恢复原滚动位置和选区，镜像同步滚�
   assert.equal(target.scrollLeft, 10)
   assert.equal(app.backdropEl.value.scrollTop, 170)
   assert.equal(app.backdropEl.value.scrollLeft, 10)
+  app.dispose()
+})
+
+test('紧邻同主体纯文本后敲 @ 选资产时智能替换旧名，避免重复拼接，不误删无关人名或音频说话人', () => {
+  const wounded = { value: '夏叶·渡劫伤妆', label: '夏叶·渡劫伤妆', replaceBase: '夏叶', kind: 'character', group: '角色', image: '/wounded.png' }
+  const voice = { value: '音色[夏叶]', label: '夏叶', kind: 'audio', group: '角色音色', audioUrl: '/xiaye.wav' }
+  const app = controller({ modelValue: '画面：夏叶@', options: [wounded, voice] })
+  Object.assign(app.taEl.value, { value: '画面：夏叶@', focus() {}, setSelectionRange() {} })
+  app.mention.value = { open: true, start: 5, end: 6, query: '', top: 0, left: 0 }
+  app.pick(wounded)
+  assert.equal(app.text.value, '画面：@夏叶·渡劫伤妆 ')
+
+  // 不相关名字后敲 @ 不误删
+  app.taEl.value.value = '画面：方闲@'
+  app.text.value = '画面：方闲@'
+  app.mention.value = { open: true, start: 5, end: 6, query: '', top: 0, left: 0 }
+  app.pick(wounded)
+  assert.equal(app.text.value, '画面：方闲@夏叶·渡劫伤妆 ')
+
+  // 已有 @ 前缀时不误删前一个引用
+  app.taEl.value.value = '画面：@夏叶@'
+  app.text.value = '画面：@夏叶@'
+  app.mention.value = { open: true, start: 6, end: 7, query: '', top: 0, left: 0 }
+  app.pick(wounded)
+  assert.equal(app.text.value, '画面：@夏叶@夏叶·渡劫伤妆 ')
+
+  // 音频音色不替换说话人名字
+  app.taEl.value.value = '对白：夏叶@'
+  app.text.value = '对白：夏叶@'
+  app.mention.value = { open: true, start: 5, end: 6, query: '', top: 0, left: 0 }
+  app.pick(voice)
+  assert.equal(app.text.value, '对白：夏叶@音色[夏叶] ')
   app.dispose()
 })

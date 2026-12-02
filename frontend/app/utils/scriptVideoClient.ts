@@ -8,6 +8,7 @@ export type FinalPromptDelivery = {
   prompt: string
   style?: { name: string; text: string; bodyStart: number }
   images: FinalPromptImage[]
+  videos?: FinalPromptReference[]
   audios: FinalPromptReference[]
   firstFrame?: FinalPromptMedia
   missingVoices: string[]

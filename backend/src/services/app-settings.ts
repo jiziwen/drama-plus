@@ -38,6 +38,27 @@ export function setVideoPromptMode(mode: ScriptVideoPromptMode): ScriptVideoProm
   return mode
 }
 
+const BLACK_VIDEO_OVER_10S_KEY = 'video_black_reference_over_10s'
+export const DEFAULT_BLACK_VIDEO_OVER_10S_ENABLED = true
+
+/** 剧本转视频使用支持参考视频的 Seedance 模型且时长大于 10 秒时，是否自动附带黑屏占位视频。 */
+export function getBlackVideoOver10sEnabled(): boolean {
+  const row = db.select({ value: schema.appSettings.value }).from(schema.appSettings)
+    .where(eq(schema.appSettings.key, BLACK_VIDEO_OVER_10S_KEY)).get()
+  if (row?.value === 'false') return false
+  if (row?.value === 'true') return true
+  return DEFAULT_BLACK_VIDEO_OVER_10S_ENABLED
+}
+
+export function setBlackVideoOver10sEnabled(enabled: boolean): boolean {
+  if (typeof enabled !== 'boolean') throw new Error('黑屏占位视频开关值无效')
+  const value = enabled ? 'true' : 'false'
+  db.insert(schema.appSettings)
+    .values({ key: BLACK_VIDEO_OVER_10S_KEY, value, updatedAt: now() })
+    .onConflictDoUpdate({ target: schema.appSettings.key, set: { value, updatedAt: now() } }).run()
+  return enabled
+}
+
 const TOURS_SEEN_KEY = 'tours_seen'
 const MAX_TOURS_SEEN = 64
 

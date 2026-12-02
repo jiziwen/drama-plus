@@ -82,10 +82,14 @@ function imageUpdate(task: ImageTask | undefined): ImagePatch {
   return { imageTaskId: task.id, imageStatus: 'failed', imageError: task.error ? safeTaskError(task.error) : '图片生成失败。' }
 }
 
-const defaults = { generateImage, recoverImageTask, readImageTask, selectTextImageModel, rewriteScriptVideoMidjourneyScene, pollIntervalMs: 1500, workers: 10 }
+const defaults = { generateImage, recoverImageTask, readImageTask, selectTextImageModel, rewriteScriptVideoMidjourneyScene, pollIntervalMs: 2000, workers: 3, flushDelayMs: 200 }
 
 export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summary' | 'mutateImageAssets'>, overrides: Partial<typeof defaults> = {}) {
-  const dependencies = { ...defaults, ...overrides }
+  const dependencies = {
+    ...defaults,
+    ...overrides,
+    flushDelayMs: overrides.flushDelayMs ?? (overrides.pollIntervalMs !== undefined && overrides.pollIntervalMs <= 50 ? 0 : defaults.flushDelayMs),
+  }
   const routes = new Hono()
   const queue: ImageRequest[] = []
   const owned = new Set<string>()
@@ -121,7 +125,12 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       let pending = publications.get(owner.projectId)
       if (!pending) {
         publications.set(owner.projectId, pending = [])
-        setImmediate(() => void flush(owner.projectId))
+        if (dependencies.flushDelayMs > 0) {
+          const timer = setTimeout(() => void flush(owner.projectId), dependencies.flushDelayMs)
+          timer.unref?.()
+        } else {
+          setImmediate(() => void flush(owner.projectId))
+        }
       }
       pending.push({ owner, patch, resolve, reject })
     })

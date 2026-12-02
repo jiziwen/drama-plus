@@ -182,8 +182,8 @@ test('cultivation uses the full supplied skill and renders its timeline and voic
     return { production, cards: [draft] }
   })
   const delivery = buildScriptVideoDelivery(result.cards[0], input.assets)
-  assert.match(delivery.prompt, /【0s-2\.2s】\n运镜：[^\n]+\n动作：[^\n]+\n【配音指令】：小禾｜女｜[^\n]+「我回来了。」\n声效：门轴轻响。\n情绪提示：神情谨慎。/u)
-  assert.match(delivery.prompt, /【2\.2s-4\.5s】[\s\S]+【配音指令】：小白｜男｜[^\n]+OS（1\/1）｜中文普通话｜「等等我！」/u)
+  assert.match(delivery.prompt, /（0-2\.2秒）\n运镜：[^\n]+\n动作：[^\n]+\n【配音指令】：小禾｜女｜[^\n]+「我回来了。」\n声效：门轴轻响。\n情绪提示：神情谨慎。/u)
+  assert.match(delivery.prompt, /（2\.2-4\.5秒）[\s\S]+【配音指令】：小白｜男｜[^\n]+OS（1\/1）｜中文普通话｜「等等我！」/u)
   assert.ok(!delivery.prompt.includes('人物声音统计'))
   assert.deepEqual(scriptVideoCultivationFinalShot(delivery.prompt), { number: 2, start: 2.2, end: 4.5 })
   assert.deepEqual(scriptVideoCultivationVoiceSummary(result.cards[0].shots)?.map(role => [role.name, role.dialogue, role.innerVoice]),
@@ -1113,8 +1113,8 @@ test('formal schema requires the full production document and every per-card fie
   assert.equal(draft.promptNeedsSync, false)
   for (const key of ['opening', 'scene', 'characters', 'independentGeneration', 'ending'] as const)
     assert.equal(draft[key], card[key])
-  assert.match(draft.prompt, /镜头 01（0–2.2秒）/)
-  assert.match(draft.prompt, /镜头 02（2.2–4.5秒）/)
+  assert.match(draft.prompt, /镜头 01（0-2.2秒）/)
+  assert.match(draft.prompt, /镜头 02（2.2-4.5秒）/)
   assert.match(draft.prompt, /←承上：没有前场末帧/)
   assert.ok(!draft.prompt.includes('模型另写的概要'))
   assert.ok(draft.prompt.includes('场景：2-01｜@旧院 门-清晨'))

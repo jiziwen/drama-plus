@@ -1,5 +1,6 @@
 import { scriptVideoFoleyCues, scriptVideoNamedAudioCue, scriptVideoNextTurnStart, scriptVideoPerformanceBracket, scriptVideoPerformanceDirections, scriptVideoSpeakerLabel, scriptVideoSpeakerSeparator, scriptVideoSpeechQuote, speechClosers, unquotedSpeaker } from './script-video-foley.js'
 import { isScriptVideoChibiAppearance, scriptVideoCharacterBase, scriptVideoCharacterName } from './script-video-asset-identity.js'
+import { isScriptVideoSceneQualifier } from './script-video-asset-package.js'
 import { hasScriptVideoInnerOs } from './script-video-inner-os.js'
 import { scriptVideoVocalSubjects } from './script-video-vocal-subjects.js'
 import { isScriptVideoCameraHeading, isScriptVideoNonvisualMention, plainScriptVideoCameraFields, plainScriptVideoCameraText, scriptVideoAssetScopeRanges, scriptVideoCameraRanges, scriptVideoShotHeadings } from './script-video-asset-scope.js'
@@ -44,9 +45,18 @@ export type AssetMention = {
 
 /** Named audio cues are saved with the prompt. Attachment numbers are assigned at delivery. */
 export function scriptVideoAudioReferences<A extends MentionAsset>(assets: readonly A[], prompt?: string) {
-  const names = new Map(assets.filter(asset => asset.kind === 'audio').map(asset => [asset.name, asset]))
+  const names = new Map<string, A>()
+  const used = new Set<string>()
+  for (const asset of assets) {
+    if (asset.kind !== 'audio') continue
+    const base = asset.name
+    let name = base
+    for (let suffix = 2; used.has(name); suffix++) name = `${base}-${suffix}`
+    used.add(name)
+    names.set(name, asset)
+  }
   if (prompt !== undefined && !prompt.includes('@音色[')) return names
-  const used = new Set(assets.map(asset => asset.name))
+  for (const asset of assets) used.add(asset.name)
   for (const asset of assets) {
     if (asset.kind !== 'character') continue
     const base = `音色[${asset.name}]`
@@ -82,10 +92,116 @@ type Options = {
   cast?: ReadonlyArray<{ name: string }>
   detectUnboundSpeakers?: boolean
   assetNameCache?: WeakMap<MentionAsset, string[]>
+  audioNames?: ReadonlyMap<string, MentionAsset>
   card?: CardReferences
 }
 
-const wordEnd = /[A-Za-z0-9_-]/u
+const wordEnd = /[A-Za-z0-9_\-－＿·・]/u
+const chineseTrailingNameSuffix = /^[郎哥姐弟妹嫂爷奶叔伯姨姑公婆氏某]/u
+const globalAssetNameCache = new WeakMap<MentionAsset, { sig: string; names: string[]; baseNames: string[] }>()
+const MATCHER_CACHE_LIMIT = 128
+const matcherCache = new Map<string, { regex: RegExp; inUse: boolean }>()
+
+function assetNameSignature(asset: MentionAsset) {
+  return `${asset.kind ?? ''}\0${asset.name}\0${asset.originalName ?? ''}\0${asset.sourcePath ?? ''}\0${asset.assetIdentity ?? ''}\0${asset.aliases?.join('\x1f') ?? ''}`
+}
+
+function getCachedAssetNames(asset: MentionAsset, externalCache?: WeakMap<MentionAsset, string[]>) {
+  const external = externalCache?.get(asset)
+  if (external) return external
+  const sig = assetNameSignature(asset)
+  const cached = globalAssetNameCache.get(asset)
+  if (cached && cached.sig === sig) {
+    externalCache?.set(asset, cached.names)
+    return cached.names
+  }
+  const baseNames = assetNamesWithoutSavedAliases(asset)
+  const names = withSavedAliases(asset, baseNames)
+  globalAssetNameCache.set(asset, { sig, names, baseNames })
+  externalCache?.set(asset, names)
+  return names
+}
+
+function getCachedBaseAssetNames(asset: MentionAsset) {
+  const sig = assetNameSignature(asset)
+  const cached = globalAssetNameCache.get(asset)
+  if (cached && cached.sig === sig) return cached.baseNames
+  const baseNames = assetNamesWithoutSavedAliases(asset)
+  const names = withSavedAliases(asset, baseNames)
+  globalAssetNameCache.set(asset, { sig, names, baseNames })
+  return baseNames
+}
+
+function acquireMatcher(names: readonly string[]): { regex: RegExp; release: () => void } {
+  if (!names.length) return { regex: /@/gu, release: () => {} }
+  const key = names.join('\0')
+  let entry = matcherCache.get(key)
+  if (entry) {
+    // Refresh LRU order
+    matcherCache.delete(key)
+    matcherCache.set(key, entry)
+    if (entry.inUse) {
+      return { regex: new RegExp(entry.regex.source, 'gu'), release: () => {} }
+    }
+    entry.inUse = true
+    entry.regex.lastIndex = 0
+    return {
+      regex: entry.regex,
+      release: () => {
+        entry!.regex.lastIndex = 0
+        entry!.inUse = false
+      },
+    }
+  }
+  const regex = new RegExp('@?(' + names.map(escaped).join('|') + ')|@', 'gu')
+  entry = { regex, inUse: true }
+  matcherCache.set(key, entry)
+  if (matcherCache.size > MATCHER_CACHE_LIMIT) {
+    const oldest = matcherCache.keys().next().value
+    if (oldest !== undefined) matcherCache.delete(oldest)
+  }
+  return {
+    regex,
+    release: () => {
+      entry!.regex.lastIndex = 0
+      entry!.inUse = false
+    },
+  }
+}
+
+function separatorSwappedVariant(name: string): string | undefined {
+  if (/[-_－＿]\d+$/u.test(name)) return undefined
+  const nfkc = name.normalize('NFKC')
+  if (nfkc.includes('-') && !nfkc.includes('_')) return nfkc.replace(/-/gu, '_')
+  if (nfkc.includes('_') && !nfkc.includes('-')) return nfkc.replace(/_/gu, '-')
+  return undefined
+}
+
+function nameVariants(name: string): string[] {
+  const variants = [name]
+  const nfkc = name.normalize('NFKC')
+  if (nfkc !== name) variants.push(nfkc)
+  const fullWidthParens = name.replace(/\(/gu, '（').replace(/\)/gu, '）')
+  if (fullWidthParens !== name && fullWidthParens !== nfkc) variants.push(fullWidthParens)
+  const swapped = separatorSwappedVariant(name)
+  if (swapped && !variants.includes(swapped)) variants.push(swapped)
+  return variants
+}
+
+function isSameNormalizedName(left: string, right: string) {
+  return left === right || left.normalize('NFKC') === right.normalize('NFKC')
+}
+
+function isSameNameOrSeparator(left: string, right: string) {
+  if (isSameNormalizedName(left, right)) return true
+  if (/[-_－＿]\d+$/u.test(left) || /[-_－＿]\d+$/u.test(right)) return false
+  return left.normalize('NFKC').replace(/_/gu, '-') === right.normalize('NFKC').replace(/_/gu, '-')
+}
+
+function exactNamedCandidates(candidates: readonly MentionAsset[], target: string) {
+  const exact = candidates.filter(asset => isSameNormalizedName(asset.name, target))
+  return exact.length ? exact : candidates.filter(asset => isSameNameOrSeparator(asset.name, target))
+}
 const unknownName = /^[^\s@，。、；：！？“”‘’「」()（）\[\]【】=,.!?;:]+/u
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const soundHeading = /^\s*(?:对白\s*[/／]\s*音效|对白|台词|画外音|旁白|心声)\s*[:：]\s*/u
@@ -336,7 +452,14 @@ export function isScriptVideoCharacterRoleName(asset: MentionAsset, label: strin
   )
 }
 
-function assetNames(asset: MentionAsset) {
+function usableAssetAlias(asset: MentionAsset, chibiSubject: string | undefined) {
+  const character = !asset.kind || asset.kind === 'character'
+  const roleName = character && !chibiSubject ? characterRoleBase(asset) : undefined
+  return (name: string) => Boolean(name && name !== '群体' && name.normalize('NFKC') !== chibiSubject &&
+    (!character || !isScriptVideoGenericCharacterRole(name) || roleName?.endsWith(name.normalize('NFKC'))))
+}
+
+function assetNamesWithoutSavedAliases(asset: MentionAsset) {
   if (asset.kind === 'audio') return [asset.name]
   const names = new Set([asset.name])
   let chibiSubject: string | undefined
@@ -361,23 +484,29 @@ function assetNames(asset: MentionAsset) {
     const filename = asset.originalName || asset.sourcePath?.split('/').at(-1)?.replace(/\.[^.]+$/u, '') || asset.name
     names.add(filename)
     if (asset.kind === 'scene') {
-      const location = filename.split(/[-_]/u).at(-1)
-      if (location && location.length >= 2) names.add(location)
+      const location = filename.split(/[-_－＿]/u).at(-1)
+      if (location && location.length >= 2 && !isScriptVideoSceneQualifier(location)) names.add(location)
     }
   }
-  // Generic character labels need evidence beyond a catalog alias. The
-  // underlying display name, a declared cast alias, or a confirmed selection
-  // can establish the role without trusting an unrelated extracted alias.
-  const character = !asset.kind || asset.kind === 'character'
-  const roleName = character && !chibiSubject ? characterRoleBase(asset) : undefined
-  const usableAlias = (name: string) => name && name !== '群体' && name.normalize('NFKC') !== chibiSubject &&
-    (!character || !isScriptVideoGenericCharacterRole(name) || roleName?.endsWith(name.normalize('NFKC')))
-  const resolvedNames = [...names].filter(name => name === asset.name || name.length > 1 && usableAlias(name))
-  for (const saved of asset.aliases ?? []) {
+  const usableAlias = usableAssetAlias(asset, chibiSubject)
+  return [...names].filter(name => name === asset.name || name.length > 1 && usableAlias(name))
+}
+
+function withSavedAliases(asset: MentionAsset, baseNames: string[]) {
+  if (asset.kind === 'audio' || !asset.aliases?.length) return baseNames
+  const stylized = (!asset.kind || asset.kind === 'character') && isScriptVideoChibiAppearance(asset)
+  const chibiSubject = stylized ? scriptVideoCharacterBase(asset).normalize('NFKC') : undefined
+  const usableAlias = usableAssetAlias(asset, chibiSubject)
+  const resolvedNames = [...baseNames]
+  for (const saved of asset.aliases) {
     const alias = saved.trim()
     if (usableAlias(alias)) resolvedNames.push(alias)
   }
   return resolvedNames
+}
+
+function assetNames(asset: MentionAsset) {
+  return withSavedAliases(asset, assetNamesWithoutSavedAliases(asset))
 }
 
 const aliasLabel = /^(?:(?:本段)?(?:报姓名|名为|本名|名叫|又名|别名|真名|化名)\s*[：:]?\s*)?([\p{Script=Han}·]{2,8})$/u
@@ -393,7 +522,9 @@ function addCastAliases(
   const bind = (full: string, alias: string) => {
     const name = aliasLabel.exec(alias.trim())?.[1]
     if (!name || notAnAlias.test(name)) return
-    for (const asset of byName.get(full.trim().replace(/^@/u, '')) || []) {
+    const key = full.trim().replace(/^@/u, '')
+    const targets = byName.get(key) ?? byName.get(key.normalize('NFKC')) ?? []
+    for (const asset of targets) {
       if (!asset.kind || asset.kind === 'character') register(name, asset)
     }
   }
@@ -418,10 +549,14 @@ export function annotateScriptVideoAssets(
   options: Options = {},
 ) {
   const byName = new Map<string, MentionAsset[]>()
-  const register = (name: string, asset: MentionAsset) => {
+  const byId = new Map<string, MentionAsset>()
+  const registerExact = (name: string, asset: MentionAsset) => {
     const matching = byName.get(name)
     if (!matching) byName.set(name, [asset])
     else if (!matching.some(item => item.id === asset.id)) matching.push(asset)
+  }
+  const register = (name: string, asset: MentionAsset) => {
+    for (const variant of nameVariants(name)) registerExact(variant, asset)
   }
   const declaredRoles = new Map<string, Set<string>>()
   const declareRole = (name: string, asset: MentionAsset) => {
@@ -432,12 +567,9 @@ export function annotateScriptVideoAssets(
   }
   const manual = new Set(options.card?.manualAssetIds)
   for (const asset of assets) {
+    byId.set(asset.id, asset)
     if (!asset.name) continue
-    let names = options.assetNameCache?.get(asset)
-    if (!names) {
-      names = assetNames(asset)
-      options.assetNameCache?.set(asset, names)
-    }
+    const names = getCachedAssetNames(asset, options.assetNameCache)
     for (const name of names) register(name, asset)
     if (manual.has(asset.id) && (!asset.kind || asset.kind === 'character') && !isScriptVideoChibiAppearance(asset))
       for (const alias of asset.aliases ?? []) if (isScriptVideoGenericCharacterRole(alias)) register(alias.trim(), asset)
@@ -496,16 +628,18 @@ export function annotateScriptVideoAssets(
   for (const binding of card?.assetBindingRequirements ?? []) {
     if (binding.kind !== 'character' || !binding.confirmed || !binding.assetId ||
       binding.sceneId && (card?.sourceSceneIds?.length !== 1 || card.sourceSceneIds[0] !== binding.sceneId)) continue
-    const asset = assets.find(item => item.id === binding.assetId && item.kind === 'character')
-    if (asset) declareRole(binding.label, asset)
+    const asset = byId.get(binding.assetId)
+    if (asset?.kind === 'character') declareRole(binding.label, asset)
   }
   // A shot may call its foreground lead “家丁” while the household servants
   // laugh together. The crowd shorthand belongs only to a sound attribution.
   const servants = boundCrowds.filter(asset => scriptVideoCharacterBase(asset).endsWith('家丁/群体'))
   const speakerNames = servants.length && !byName.has('家丁') ? new Map(byName).set('家丁', servants) : byName
   const quoted = quotedRanges(text)
-  const audioNames = scriptVideoAudioReferences(assets, text)
-  for (const [name, asset] of audioNames) if (asset.kind === 'character') register(name, asset)
+  const audioNames = options.audioNames
+    ? new Map([...options.audioNames].filter(([, asset]) => byId.has(asset.id)))
+    : scriptVideoAudioReferences(assets, text)
+  for (const [name, asset] of audioNames) if (asset.kind === 'character') registerExact(name, asset)
   const audioPattern = scriptVideoNamedAudioCue([...audioNames.keys()])
   const audioAt = new Map<number, MentionAsset>()
   const cameraRanges = options.dialogue ? [] : scriptVideoCameraRanges(text)
@@ -556,7 +690,8 @@ export function annotateScriptVideoAssets(
   const names = [...byName.keys(), ...speakerAliases.keys()].sort((a, b) => b.length - a.length)
   // Include bare @ in the same scan: an unknown explicit name cannot fall back
   // to a valid substring later in the token.
-  const matcher = new RegExp(names.length ? '@?(' + names.map(escaped).join('|') + ')|@' : '@', 'gu')
+  const { regex: matcher, release: releaseMatcher } = acquireMatcher(names)
+  try {
   const mentions: AssetMention[] = []
   const ambiguous = new Set<string>()
   const problemsByKey = new Map<string, ScriptVideoReferenceProblem>()
@@ -597,12 +732,12 @@ export function annotateScriptVideoAssets(
     const explicit = text[start] === '@'
     const namedCandidates = explicit || !promptUploads.size ? candidatesForName
       : candidatesForName?.filter(asset => !promptUploads.has(asset.id))
-    if (!explicit && name && isScriptVideoSingleHanName(name)) continue
+    if (!explicit && name && (isScriptVideoSingleHanName(name) || [...name].length === 1)) continue
     while ((cameraRanges[cameraIndex]?.end ?? Infinity) <= start) cameraIndex++
     const camera = cameraRanges[cameraIndex]
     if (camera && camera.start <= start) {
       if (namedCandidates?.length && !wordEnd.test(text[end] || '')) {
-        const exactUploads = namedCandidates.filter(asset => asset.name === name)
+        const exactUploads = namedCandidates.filter(asset => isSameNormalizedName(asset.name, name))
         if (explicit && exactUploads.length === 1 && promptUploads.has(exactUploads[0].id) &&
             !quoted.some(([from, to]) => from <= start && start < to)) {
           const { id, kind } = exactUploads[0]
@@ -665,6 +800,24 @@ export function annotateScriptVideoAssets(
     const visualCandidates = namedCandidates.filter(asset => asset.kind !== 'audio' && audioNames.get(name) !== asset)
     if (!visualCandidates.length) continue
     if (!explicit && /[A-Za-z0-9_-]/u.test(text[start - 1] || '') && /^[A-Za-z0-9_-]/u.test(name)) continue
+    // Prevent bare Chinese substring false positives (e.g. "王五" inside "王五郎",
+    // "小李" swallowing "李白" inside "小李白") while preserving natural Chinese
+    // action follow-ups on already-bound names (e.g. "陆宁静地看着").
+    if (!explicit && !attribution && !isScriptVideoGenericCharacterRole(name) && /\p{Script=Han}/u.test(name)) {
+      const words = segmentedText ??= chineseWords.segment(text)
+      const startWord = words.containing(start)
+      const finalWord = words.containing(end - 1)
+      const splitLeft = Boolean(startWord && startWord.index < start)
+      const splitRight = Boolean(finalWord && finalWord.index + finalWord.segment.length > end)
+      if (splitLeft || (splitRight && (
+        byName.has(finalWord!.segment) ||
+        chineseTrailingNameSuffix.test(text.slice(end)) ||
+        !visualCandidates.some(asset => bound.has(asset.id))
+      ))) {
+        matcher.lastIndex = start + 1
+        continue
+      }
+    }
     // An unbound Q figure must never fall back to the live character's name.
     if (!explicit && qQualifier.test(text.slice(Math.max(0, start - 16), start))) continue
     // The bare category may denote the single group in this card. Never
@@ -720,7 +873,7 @@ export function annotateScriptVideoAssets(
           families.has(scriptVideoCharacterBase(asset).normalize('NFKC')))
       }
     }
-    const explicitMatches = explicit ? candidates.filter(asset => asset.name === matchName) : []
+    const explicitMatches = explicit ? exactNamedCandidates(candidates, matchName) : []
     if (explicitMatches.length > 1) candidates = explicitMatches
     let scoped: MentionAsset[] | undefined
     const exactSelection = explicitMatches.length === 1
@@ -743,14 +896,14 @@ export function annotateScriptVideoAssets(
           // executable references belong to the individual shots. Explicit
           // aliases can also add a reference that was absent from the shot.
           if (visible.length && (!castHeader || visible.length === 1)) scoped = visible
-          else if (!explicit && !(shot && candidates.length === 1 && candidates[0].name === name &&
+          else if (!explicit && !(shot && candidates.length === 1 && isSameNameOrSeparator(candidates[0].name, name) &&
               /^[\t ]*画面与动作[\t ]*[：:]/u.test(line?.value ?? ''))) contextual = true
         }
       }
     }
     const usage = contextual || attribution && !speakers.length ? 'context' : speakers.length ? 'speaker' : 'visual'
     if (scoped) candidates = scoped
-    const exact = candidates.filter(a => a.name === matchName)
+    const exact = exactNamedCandidates(candidates, matchName)
     const selected = candidates.filter(a => bound.has(a.id))
     if (usage === 'context') for (const asset of selected) contextAssetIds.add(asset.id)
     if (!explicit && exact.some(a => excluded.has(a.id)) && !exact.some(a => bound.has(a.id))) continue
@@ -759,7 +912,7 @@ export function annotateScriptVideoAssets(
     // stand for the on-camera costume if it is already bound to this card.
     if (explicit && exact.length === 1) available = exact
     else if (!scoped && selected.length > 1) {
-      const named = selected.filter(a => a.name === name)
+      const named = exactNamedCandidates(selected, name)
       if (named.length === 1) available = named
     }
     const soundDirection = !quoted.some(([from, to]) => from <= start && start < to) &&
@@ -775,7 +928,7 @@ export function annotateScriptVideoAssets(
         if (!explicit && shots.length && !scoped && available.every(asset => {
           const identity = asset.assetIdentity?.split(/[｜|]/u, 1)[0]
           return !visibleIds.includes(asset.id) && !declaredRoles.get(name)?.has(asset.id) && identity !== name &&
-            !assetNames({ ...asset, aliases: [] }).includes(name)
+            !getCachedBaseAssetNames(asset).includes(name)
         })) {
           const families = new Set(available.map(asset => asset.assetIdentity?.split(/[｜|]/u, 1)[0] ||
             (asset.kind === 'character' ? scriptVideoCharacterBase(asset) : asset.originalName || asset.name)))
@@ -818,6 +971,9 @@ export function annotateScriptVideoAssets(
       !resolvedSpeakers.has(start) && !ambiguous.has(name) &&
       (!isScriptVideoSingleHanName(name) || text[start] === '@')).map(([, { name }]) => name))] : [],
     problems, ambiguous: [...ambiguous], unknown: [...unknown] }
+  } finally {
+    releaseMatcher()
+  }
 }
 
 /** Keep explicit library selections that have no textual evidence against their

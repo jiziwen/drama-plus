@@ -26,13 +26,15 @@ const { startScriptVideoGeneration, getScriptVideoGeneration, getScriptVideoSubm
 const { scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration } = await import('../src/services/script-video-capabilities.js')
 const { getScriptVideoStylePreset, scriptVideoPromptStylePrefix } = await import('../src/services/script-video-style.js')
 const { buildScriptVideoDelivery } = await import('../src/services/script-video-delivery.js')
+const { SCRIPT_VIDEO_BLACK_REFERENCE_URL } = await import('../src/services/script-video-black-reference.js')
+const { SCRIPT_VIDEO_BLACK_REFERENCE_BYTES } = await import('../src/services/script-video-black-reference-data.js')
 const { getVideoPromptMode, setVideoPromptMode } = await import('../src/services/app-settings.js')
 
 // Preserve the legacy layout expectations in this suite unless a test selects the guide.
 setVideoPromptMode('inline')
 
 const submissions: Array<{model: string; content: {text?: string; image_url?: {url: string}; audio_url?: {url: string}; role?: string}[]; ratio: string; duration: number; resolution: string; generate_audio?: boolean}> = []
-type AicostJsonSubmission = { model: string; prompt: string; seconds: number; aspect_ratio: string; resolution: string; images: string[]; audios: string[] }
+type AicostJsonSubmission = { model: string; prompt: string; seconds: number; aspect_ratio: string; resolution: string; images: string[]; videos?: string[]; audios: string[] }
 const aicostSubmissions: Array<FormData | AicostJsonSubmission> = []
 const mp4 = Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from('ftypisom'), Buffer.alloc(32)])
 let polls = 0
@@ -154,7 +156,8 @@ async function finish(id: number) {
   throw new Error('Timed out waiting for the loopback provider')
 }
 
-test('单段允许缺少参考素材时向模型提交已有图片和对白', async () => {
+test('单段允许缺少参考素材时向模型提交已有图片和对白', async (t) => {
+  t.after(() => { submissions.length = 0; polls = 0 })
   const assetIds = ['a', 'b']
   const catalog = [{ ...assets[0], kind: 'character' }, { ...assets[1], kind: 'prop', image: '' }]
   const dialogue = '@侍卫：“有人来了。”'
@@ -172,9 +175,10 @@ test('单段允许缺少参考素材时向模型提交已有图片和对白', as
   await assert.rejects(startScriptVideoGeneration(args), /缺少参考图/u)
   const ambiguous = { ...card, assetPlan: { ...card.assetPlan, issues: [
     { ...card.assetPlan.issues[0], code: 'ASSET_PLAN_AMBIGUOUS' as const, message: '请先指定具体造型' },
+    ...card.assetPlan.issues,
   ] } }
-  await assert.rejects(startScriptVideoGeneration({ ...args, card: ambiguous, allowMissingReferences: true }), /指定具体造型/u)
-  const edited = buildScriptVideoDelivery({ ...card, finalPromptEdit: {
+  await assert.rejects(startScriptVideoGeneration({ ...args, card: ambiguous }), /指定具体造型/u)
+  const edited = buildScriptVideoDelivery({ ...ambiguous, finalPromptEdit: {
     text: '参考素材：\n@长剑 的道具形态。\n\n@图片3侍卫 在 @未配布景 外转身。',
     references: [{ tag: '@图片3', key: 'image:a', name: '侍卫' }],
   } }, catalog, { promptMode: 'reference-guide', allowMissingReferences: true })
@@ -182,7 +186,7 @@ test('单段允许缺少参考素材时向模型提交已有图片和对白', as
   assert.doesNotMatch(edited.prompt, /@(?:长剑|未配布景)/u)
 
   const before = submissions.length
-  const submitted = await startScriptVideoGeneration({ ...args, allowMissingReferences: true })
+  const submitted = await startScriptVideoGeneration({ ...args, card: ambiguous, allowMissingReferences: true })
   assert.equal((await finish(submitted.taskId)).status, 'completed')
   const payload = submissions[before]
   assert.equal(payload.content.filter(item => item.image_url).length, 1)
@@ -346,13 +350,13 @@ test('整秒时长最多取到 30 秒，允许小数的模型保留原分镜时�
   assert.equal(scriptVideoModelDuration(29.5, false), 29.5)
 })
 
-test('提示词的文字时长与时码不阻断提交，实际请求使用结构中的时长', async () => {
+test('提示词中修改的有效时长同步到实际请求，越界时码不阻断提交', async () => {
   const submitted = await startScriptVideoGeneration({ ...input,
     card: { ...input.card, prompt: '全段 7 秒\n镜头 01（3–40秒）\n画面与动作：无人庭院里树影轻晃。', assetIds: [] },
   })
   await finish(submitted.taskId)
   const body = submissions.at(-1)!
-  assert.equal(body.duration, 5)
+  assert.equal(body.duration, 7)
   assert.match(body.content[0].text || '', /全段 7 秒/u)
 })
 
@@ -570,16 +574,17 @@ test('AICost 按 PUBLIC_BASE_URL 选择公网参考图与角色音频或本地�
   const payload = aicostSubmissions[0]
   assert.ok(!(payload instanceof FormData))
   assert.deepEqual([payload.model, payload.seconds, payload.aspect_ratio, payload.resolution], [aicostModel, 30, '9:16', '480p'])
-  const delivery = buildScriptVideoDelivery(card, applicableAssets, { model: aicostModel, provider: 'aicost' })
+  const delivery = buildScriptVideoDelivery(card, applicableAssets, { model: aicostModel, provider: 'aicost', blackVideoReference: true })
   assert.equal(payload.prompt, delivery.prompt)
   assert.equal(payload.prompt, preview.prompt)
-  assert.match(payload.prompt, /^镜头02（23–26秒）$/mu)
+  assert.match(payload.prompt, /^镜头02（23-26秒）$/mu)
   assert.match(payload.prompt, /@图片1侍卫 @音频1：\{我来守门。\}；@图片2戍卒 @音频2【克制】\(内心 OS\) ：“好。”/u)
   const persisted = getScriptVideoSubmissionPrompt(submitted.taskId, [], submitted.referenceNames)
   assert.deepEqual(persisted, { ...preview, source: 'submitted' })
   assert.match(delivery.prompt, /@图片1侍卫的角色音色参考@音频1/u)
   assert.match(delivery.prompt, /@图片2戍卒的角色音色参考@音频2/u)
   assert.deepEqual(payload.images, [png, png2].map(bytes => 'data:image/png;base64,' + bytes.toString('base64')))
+  assert.deepEqual(payload.videos, ['data:video/mp4;base64,' + SCRIPT_VIDEO_BLACK_REFERENCE_BYTES.toString('base64')])
   assert.deepEqual(payload.audios, [voice, otherVoice].map(bytes => 'data:audio/wav;base64,' + bytes.toString('base64')))
   assert.deepEqual([scriptVideoCapabilities('aicost', customModel)?.maxDuration, scriptVideoCapabilities('aicost', customModel)?.maxAudioReferences], [30, null])
   const custom = await startScriptVideoGeneration({ ...episode, model: customModel })
@@ -589,6 +594,7 @@ test('AICost 按 PUBLIC_BASE_URL 选择公网参考图与角色音频或本地�
   assert.ok(form instanceof FormData)
   assert.equal(form.get('model'), customModel)
   assert.equal(form.getAll('images').length, 2)
+  assert.equal(form.getAll('videos').length, 0)
   assert.equal(form.getAll('audios').length, 2)
 
   process.env.PUBLIC_BASE_URL = 'http://127.0.0.1:3000'
@@ -604,6 +610,7 @@ test('AICost 按 PUBLIC_BASE_URL 选择公网参考图与角色音频或本地�
   assert.deepEqual(hostedPayload, {
     ...payload,
     images: ['https://media.example.test/static/uploads/a.png', 'https://media.example.test/static/uploads/b.png'],
+    videos: [`https://media.example.test${SCRIPT_VIDEO_BLACK_REFERENCE_URL}`],
     audios: [voiceAudio, otherVoiceAudio].map(({url}) => `https://media.example.test${url}`),
   })
 

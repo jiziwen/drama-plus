@@ -65,8 +65,8 @@ test('相同的资产身份贯穿简称、OS、缩略图、实际音色和原话
   assert.doesNotMatch(result.prompt,/下一场才出门|顾凌天_常服|3\.5秒/)
   assert.equal(portableDeliveryCard(card, assets, options).prompt, result.prompt)
   assert.ok(exportMarkdown([card],assets,{delivery:options}).includes(result.prompt))
-  assert.match(result.prompt, /镜头01（0–4秒）/)
-  assert.match(result.prompt, /镜头02（4–5秒）/)
+  assert.match(result.prompt, /镜头01（0-4秒）/)
+  assert.match(result.prompt, /镜头02（4-5秒）/)
 })
 
 test('Seedance 2.5 整秒无法表示极短镜头时保留镜头顺序', () => {
@@ -460,7 +460,7 @@ test('Seedance 2.5 以实际镜头决定角色顺序，现场对白和纯心声�
     const result = buildScriptVideoDelivery(scene, assets, settings)
     assert.deepEqual(result.images.map(asset => asset.id), ['first', 'costume'])
     assert.deepEqual(result.imageBindings, [{assetId:'first',index:1}, {assetId:'costume',index:2}])
-    const [, move, first, inner, reaction, mixed] = result.prompt.split(/^镜头\d+(?:（\d+–\d+秒）)?\n/mu)
+    const [, move, first, inner, reaction, mixed] = result.prompt.split(/^镜头\d+(?:（\d+-\d+秒）)?\n/mu)
     assert.match(move, /@图片1王禄是该动作的主体.*由同一人接续下一镜/u)
     assert.match(first, /@图片1王禄保持对应参考图的造型，是本镜画内发声者/u)
     assert.match(first, /@图片1王禄 @音频1：\{臣遵旨！\}/u)

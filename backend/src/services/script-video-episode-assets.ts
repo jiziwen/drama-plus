@@ -61,20 +61,20 @@ export function selectScriptVideoEpisodeAssets(
   const boundRoles = new Set(
     input.assets
       .filter((a) => selected.has(a.id) && a.kind === 'character')
-      .map(scriptVideoCharacterBase),
+      .map((a) => scriptVideoCharacterBase(a).normalize('NFKC')),
   )
   const declared = [...new Set(sourceMap.scopes.flatMap(({ scan }) => scan.declaredRoles))]
   const byId = new Map(input.assets.map(asset => [asset.id, asset]))
   for (const requirement of sourceMap.requirements) for (const id of requirement.candidateIds) {
     const asset = byId.get(id)
     if (!asset) continue
-    if (asset.kind === 'character' && requirement.candidateIds.length > 1 && boundRoles.has(scriptVideoCharacterBase(asset))) continue
+    if (asset.kind === 'character' && requirement.candidateIds.length > 1 && boundRoles.has(scriptVideoCharacterBase(asset).normalize('NFKC'))) continue
     selected.add(id)
   }
   // A cast declaration is a model hint. Only the actual scene evidence creates
   // a binding requirement or verifies that a character was filmed.
   for (const asset of input.assets) {
-    if (asset.kind === 'character' && !boundRoles.has(scriptVideoCharacterBase(asset)) &&
+    if (asset.kind === 'character' && !boundRoles.has(scriptVideoCharacterBase(asset).normalize('NFKC')) &&
       declared.some(name => isScriptVideoCharacterRoleName(asset, name))) selected.add(asset.id)
   }
   return input.assets.filter(asset => asset.kind !== 'audio' && selected.has(asset.id))

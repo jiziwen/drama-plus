@@ -9,6 +9,7 @@ import {
   describeScriptVideoReferenceProblem,
   isScriptVideoPromptUpload,
   withoutCameraOnlyScriptVideoAssets,
+  type MentionAsset,
 } from "../../../backend/src/services/script-video-mentions";
 import { scriptVideoPromptStylePrefix } from "../../../backend/src/services/script-video-style";
 import { scriptVideoStoryboardBody } from "../../../backend/src/services/script-video-format";
@@ -24,7 +25,7 @@ export type PreviewValidation = ReturnType<typeof validateStoryboard> & {
   warnings: ScriptVideoIssue[];
 };
 
-export type PreviewAssetContext = Pick<ScriptVideoDeliveryOptions, "stylePreset" | "cast" | "promptMode"> & {
+export type PreviewAssetContext = Pick<ScriptVideoDeliveryOptions, "stylePreset" | "cast" | "promptMode" | "assetNameCache"> & {
   script?: string;
   episodeNumber?: number;
   production?: ScriptVideoProduction;
@@ -32,6 +33,49 @@ export type PreviewAssetContext = Pick<ScriptVideoDeliveryOptions, "stylePreset"
   scope?: "episode" | "card" | "prefix";
   episodeAssetIds?: readonly string[];
 };
+
+const cardInspectionCache = new WeakMap<PreviewCard, { sig: string; value: ReturnType<typeof computePreviewCardAssets> }>();
+
+function assetsFingerprint(assets: readonly PreviewAsset[]) {
+  let out = String(assets.length);
+  for (const asset of assets) {
+    out += `\0${asset.id}|${asset.name}|${asset.kind ?? ''}|${asset.image ? '1' : '0'}|${asset.voiceMode ?? ''}|${asset.voiceAudio?.url ? '1' : '0'}|${asset.assetIdentity ?? ''}|${asset.aliases?.join(',') ?? ''}`;
+  }
+  return out;
+}
+
+function cardInspectionSignature(card: PreviewCard, assets: readonly PreviewAsset[], context: PreviewAssetContext) {
+  const shotsSig = Array.isArray(card.shots)
+    ? card.shots.map(shot => `${shot.id}:${shot.duration}:${shot.visualAssetIds?.join(',') ?? ''}:${shot.speakerAssetIds?.join(',') ?? ''}:${shot.camera?.length ?? 0}:${shot.action?.length ?? 0}:${shot.dialogue?.length ?? 0}`).join(';')
+    : '';
+  const editSig = card.finalPromptEdit
+    ? `${card.finalPromptEdit.text}\x1e${card.finalPromptEdit.references.map(ref => `${ref.key}:${ref.tag}:${ref.name}:${ref.named ? 1 : 0}`).join(',')}`
+    : '';
+  const styleSig = context.stylePreset ? `${context.stylePreset.id ?? ''}:${context.stylePreset.name ?? ''}:${context.stylePreset.promptPrefix ?? ''}` : '';
+  const castSig = context.cast?.map(item => item.name).join(',') ?? '';
+  const planSig = card.assetPlan
+    ? `${card.assetPlan.assetIds.join(',')}|${card.assetPlan.imageAssetIds.join(',')}|${card.assetPlan.speakerAssetIds.join(',')}|${card.assetPlan.audioAssetIds.join(',')}|${card.assetPlan.issues.length}`
+    : '';
+  return [
+    card.prompt,
+    card.assetIds.join(','),
+    card.openingAssetIds?.join(',') ?? '',
+    card.manualAssetIds?.join(',') ?? '',
+    card.manualReferenceAssetIds?.join(',') ?? '',
+    card.excludedAssetIds?.join(',') ?? '',
+    card.characters ?? '',
+    card.promptNeedsSync ? '1' : '0',
+    card.manuallyAdded ? '1' : '0',
+    shotsSig,
+    editSig,
+    planSig,
+    styleSig,
+    castSig,
+    context.promptMode ?? '',
+    context.episodeAssetIds?.join(',') ?? '*',
+    assetsFingerprint(assets),
+  ].join('\x1f');
+}
 
 export function previewAssetsInEpisode(card: PreviewCard, assets: PreviewAsset[], context: PreviewAssetContext) {
   if (!context.episodeAssetIds) return assets;
@@ -50,18 +94,20 @@ export function inspectPreviewPromptEdit(
   const draft = { ...card, prompt, assetPlan: undefined, assetIds: getPreviewCardBoundAssetIds(card) };
   const available = previewAssetsInEpisode(card, assets, context);
   const availableIds = new Set(available.map(asset => asset.id));
+  const planBoundIds = card.assetPlan ? new Set(getPreviewCardBoundAssetIds(card)) : availableIds;
+  const assetNameCache = context.assetNameCache ?? new WeakMap<MentionAsset, string[]>();
   const explicitOutsideIds = (text: string) => !text.includes("@") ? [] : annotateScriptVideoAssets(text, assets, draft.assetIds, {
-    card: draft, characters: card.characters, cast: context.cast,
+    card: draft, characters: card.characters, cast: context.cast, assetNameCache,
     protectedPrefix: context.stylePreset && scriptVideoPromptStylePrefix(context.stylePreset),
-  }).mentions.filter(hit => hit.explicit && !hit.literal && hit.usage !== "context" && !availableIds.has(hit.id)).map(hit => hit.id);
-  const outside = available.length < assets.length ? explicitOutsideIds(prompt) : [];
+  }).mentions.filter(hit => hit.explicit && !hit.literal && hit.usage !== "context" && !planBoundIds.has(hit.id)).map(hit => hit.id);
+  const outside = (card.assetPlan || available.length < assets.length) ? explicitOutsideIds(prompt) : [];
   const previous = new Set(outside.length ? explicitOutsideIds(card.prompt) : []);
   const pending = new Set(pendingReferenceIds);
   const newIds = [...new Set(outside.filter(id => !previous.has(id) || pending.has(id)))];
   const newAssets = new Set(newIds);
   const referenceAssets = newIds.length ? assets.filter(asset => availableIds.has(asset.id) || newAssets.has(asset.id)) : available;
   draft.assetIds.push(...newIds);
-  return { ...inspectPreviewCardAssets(draft, referenceAssets, context), pendingReferenceIds: newIds, referenceAssets };
+  return { ...inspectPreviewCardAssets(draft, referenceAssets, { ...context, assetNameCache }), pendingReferenceIds: newIds, referenceAssets };
 }
 
 export function getPreviewMaterialUse(
@@ -78,9 +124,23 @@ export function inspectPreviewCardAssets(
   assets: PreviewAsset[],
   context: PreviewAssetContext = {},
 ) {
-  assets = previewAssetsInEpisode(card, assets, context);
+  const scoped = previewAssetsInEpisode(card, assets, context);
+  const sig = cardInspectionSignature(card, scoped, context);
+  const cached = cardInspectionCache.get(card);
+  if (cached && cached.sig === sig) return cached.value;
+  const value = computePreviewCardAssets(card, scoped, context);
+  cardInspectionCache.set(card, { sig, value });
+  return value;
+}
+
+function computePreviewCardAssets(
+  card: PreviewCard,
+  assets: PreviewAsset[],
+  context: PreviewAssetContext = {},
+) {
   const prompt = typeof card.prompt === "string" ? card.prompt : "";
   const protectedPrefix = context.stylePreset && scriptVideoPromptStylePrefix(context.stylePreset);
+  const assetNameCache = context.assetNameCache;
   if (card.assetPlan) {
     const plan = card.assetPlan;
     const ids = new Set(getPreviewCardBoundAssetIds(card));
@@ -93,7 +153,7 @@ export function inspectPreviewCardAssets(
     }));
     const references = annotateScriptVideoAssets(prompt, available, [...ids], {
       card: { ...card, shots }, characters: card.characters, cast: context.cast,
-      excludedIds: card.excludedAssetIds, protectedPrefix,
+      excludedIds: card.excludedAssetIds, protectedPrefix, assetNameCache,
     });
     const byId = new Map(assets.map(asset => [asset.id, asset]));
     const materialUse = getPreviewMaterialUse(card, assets, context);
@@ -110,6 +170,7 @@ export function inspectPreviewCardAssets(
     excludedIds: card.excludedAssetIds,
     autoBind: true,
     protectedPrefix,
+    assetNameCache,
   });
   const effectiveCard = withoutCameraOnlyScriptVideoAssets({ ...card, shots: Array.isArray(card.shots) ? card.shots : [] }, assets, references);
   const shots = effectiveCard.shots;
@@ -184,6 +245,9 @@ export function validatePreviewCards(
   assets: PreviewAsset[],
   context?: PreviewAssetContext,
 ): PreviewValidation {
+  const sharedContext = context
+    ? (context.assetNameCache ? context : { ...context, assetNameCache: new WeakMap<MentionAsset, string[]>() })
+    : { assetNameCache: new WeakMap<MentionAsset, string[]>() };
   const result: PreviewValidation = {
     ok: true, issues: [], segments: [], beatCount: 0, packageCount: 0, promptCount: 0,
     cardCount: cards.length, warnings: [],
@@ -250,7 +314,7 @@ export function validatePreviewCards(
       error("ASSET_BINDINGS_INVALID", `${prefix}素材绑定格式无效。`);
       continue;
     }
-    const materials = inspectPreviewCardAssets(card, assets, context);
+    const materials = inspectPreviewCardAssets(card, assets, sharedContext);
     for (const issue of materials.warnings) {
       const warning = { ...issue, cardId: card.id };
       if (card.assetPlan && issue.code.startsWith("ASSET_PLAN_")) displayedPlanWarnings.add(warningKey(warning));

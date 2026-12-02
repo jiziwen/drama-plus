@@ -927,7 +927,30 @@ function deferImageDelivery(id: number, error: unknown) {
   scheduleRetiredUploadCleanup()
 }
 
+const MAX_CONCURRENT_IMAGE_PREPARE = 2
+let activeImagePrepares = 0
+const imagePrepareWaiters: Array<() => void> = []
+// Limit libvips internal threadpool per sharp pipeline so batch image decoding never starves the HTTP server or local browser.
+sharp.concurrency(2)
+
+async function withImagePrepareSlot<T>(fn: () => Promise<T>): Promise<T> {
+  if (activeImagePrepares >= MAX_CONCURRENT_IMAGE_PREPARE) {
+    await new Promise<void>(resolve => imagePrepareWaiters.push(resolve))
+  }
+  activeImagePrepares++
+  try {
+    return await fn()
+  } finally {
+    activeImagePrepares--
+    imagePrepareWaiters.shift()?.()
+  }
+}
+
 async function prepareGeneratedImage(record: SysTaskRecord, buffer: Buffer) {
+  return withImagePrepareSlot(() => prepareGeneratedImageInner(record, buffer))
+}
+
+async function prepareGeneratedImageInner(record: SysTaskRecord, buffer: Buffer) {
   const params = parseTaskParams(record.params)
   const galleryAspect = isGalleryImageAspect(params.galleryAspect) ? params.galleryAspect : undefined
   const image = sharp(buffer)

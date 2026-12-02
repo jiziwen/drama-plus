@@ -1,2 +1,0 @@
-保留v2全部内容，补13集柳急促呼吸、方呼气、柳呼气、陶被封短声；17集樊急呼吸及方深吸气均为有原文依据的speaker。第22集夜市中年人补原文别名。
-lushu-middle-aged-patron-default 新摘要 e9a0ecb13a64977b6e23646edb64af0f8a8c8d97c389fa72b292e719b0f255a9

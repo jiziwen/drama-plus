@@ -2,7 +2,18 @@
  * 应用设置路由 — 全局配置的读写入口
  */
 import { Hono } from 'hono'
-import { getContentLanguage, setContentLanguage, getToursSeen, setToursSeen, getVideoPromptMode, setVideoPromptMode, CONTENT_LANGUAGES, type ContentLanguage } from '../services/app-settings.js'
+import {
+  getBlackVideoOver10sEnabled,
+  getContentLanguage,
+  getToursSeen,
+  getVideoPromptMode,
+  setBlackVideoOver10sEnabled,
+  setContentLanguage,
+  setToursSeen,
+  setVideoPromptMode,
+  CONTENT_LANGUAGES,
+  type ContentLanguage,
+} from '../services/app-settings.js'
 import { isVideoPromptMode } from '../services/video-prompt-mode.js'
 import { success, badRequest } from '../utils/response.js'
 import feedback from './feedback.js'
@@ -21,6 +32,17 @@ app.put('/video-prompt-mode', async c => {
   const body = await c.req.json().catch(() => null)
   if (!isVideoPromptMode(body?.mode)) return badRequest(c, '请选择有效的视频提示词排版模式')
   return success(c, { mode: setVideoPromptMode(body.mode) })
+})
+
+app.get('/black-video-over-10s', c => {
+  c.header('Cache-Control', 'no-store')
+  return success(c, { enabled: getBlackVideoOver10sEnabled() })
+})
+
+app.put('/black-video-over-10s', async c => {
+  const body = await c.req.json().catch(() => null)
+  if (typeof body?.enabled !== 'boolean') return badRequest(c, 'enabled 必须为布尔值')
+  return success(c, { enabled: setBlackVideoOver10sEnabled(body.enabled) })
 })
 
 // GET /content-language — 当前 AI 内容语言

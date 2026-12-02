@@ -250,6 +250,22 @@ test('network failures retain the timeout cause code while redacting sensitive t
   assert.equal(detail.cause.code, 'UND_ERR_HEADERS_TIMEOUT')
   assert.ok(!row.error!.includes('private-cause-token'))
 })
+test('oversized base64 image JSON responses stay compact and never store megabytes of raw base64', async t => {
+  const url = 'https://example.test/v1/images/generations'
+  const bigBase64 = 'A'.repeat(2 * 1024 * 1024)
+  const payload = JSON.stringify({ created: 1, data: [{ b64_json: bigBase64 }] })
+  t.mock.method(globalThis, 'fetch', async () => new Response(payload, { headers: { 'Content-Type': 'application/json' } }))
+  const resp = await withApiCallContext({ provider: 'openai', category: 'image', model: 'gpt-image-2.6-sunburst', taskId: 99 }, () =>
+    recordedFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: '测试生图' }) }),
+  )
+  const parsed = await resp.json() as { data: Array<{ b64_json: string }> }
+  assert.equal(parsed.data[0].b64_json.length, bigBase64.length)
+  const row = (await completed()).find(item => item.url === url)!
+  assert.equal(row.status, 'success')
+  assert.ok(row.response!.length < 4096, `expected compact image log, got ${row.response!.length} bytes`)
+  assert.ok(!row.response!.includes('A'.repeat(100)))
+})
+
 after(async () => {
   await new Promise<void>(resolve => server.close(() => resolve()))
   db.$client.close()

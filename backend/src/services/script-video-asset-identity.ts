@@ -1,9 +1,9 @@
 type CharacterAsset = { name: string; originalName?: string; sourcePath?: string; assetIdentity?: string }
 
 const category = /^(?:角色|人物|characters?)$/iu
-const costumeSeparator = /[-_（(【\[]/u
+const costumeSeparator = /[-_－＿（(【\[]/u
 const identitySeparator = /[｜|]/u
-const crowd = /^群体(?:$|[-_（(【\[])/u
+const crowd = /^群体(?:$|[-_－＿（(【\[])/u
 const imageExtension = /\.(?:avif|bmp|gif|heic|jpe?g|png|webp)$/iu
 const chibi = /Q版|小剧场/iu
 
@@ -50,7 +50,8 @@ function characterNameBase(fullName: string): string {
 }
 
 export function scriptVideoCharacterBase(asset: CharacterAsset): string {
-  return asset.assetIdentity?.split(identitySeparator, 1)[0].trim() || characterNameBase(scriptVideoCharacterName(asset))
+  const identity = asset.assetIdentity?.split(identitySeparator, 1)[0].trim()
+  return identity ? characterNameBase(identity) : characterNameBase(scriptVideoCharacterName(asset))
 }
 
 export function isScriptVideoChibiAppearance(asset: CharacterAsset): boolean {

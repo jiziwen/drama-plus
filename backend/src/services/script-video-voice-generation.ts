@@ -10,7 +10,6 @@ import { LIBTV_SEEDANCE_20_MINI_MODEL } from './libtv-video-models.js'
 import { scriptVideoVoiceMembers } from './script-video-project-voices.js'
 import { getDefaultScriptVideoStore, ScriptVideoStoreError, type ScriptVideoStore } from './script-video-store.js'
 import type { ScriptVideoVoiceDescription } from './script-video-types.js'
-import type { ScriptVideoVoiceAgeStage } from './script-video-voice-profile.js'
 
 export type ScriptVideoVoiceRequest = {
   projectId: string
@@ -71,18 +70,8 @@ export function generatedVoiceVideoUrl(localPath: string | null) {
     return `/${localPath}`
 }
 
-const voiceAgeLabels = { child: '儿童', teen: '青少年', adult: '成年', older_adult: '老年' }
-
-export function scriptVideoVoicePrompt(description: string, dialogue: string, ageStage?: ScriptVideoVoiceAgeStage) {
-  const ageLabel = ageStage && ageStage !== 'unknown' ? voiceAgeLabels[ageStage] : undefined
-  return [
-    '固定镜头，全程只拍浅灰色的吸音墙和桌上的一支无标识麦克风。画面中无人，无字幕。',
-    '只录一位说话者的画外人声。',
-    ...(ageLabel ? [`说话者年龄阶段：${ageLabel}。`] : []),
-    `声音特征：${description}`,
-    `开场即自然读出这句台词，只读一遍：「${dialogue}」`,
-    '人声清晰，音量稳定，无音乐、环境声和混响。',
-  ].join('\n')
+export function scriptVideoVoicePrompt(description: string, dialogue: string) {
+  return [description.trim(), dialogue.trim()].filter(Boolean).join('\n')
 }
 
 export async function saveGeneratedCharacterVoice(

@@ -37,7 +37,7 @@ test('一键提取把场景四宫格写入项目资产，保留已有角色的�
     const gate = Promise.withResolvers<void>()
     let calls = 0
     await store.mutateAssets(project.id, () => ({ assets: [{
-      id: 'role', kind: 'character', name: '林医生', image: '/static/uploads/role.png', imagePrompt: '初版',
+      id: 'role', kind: 'character', name: '林医生', aliases: ['林青'], image: '/static/uploads/role.png', imagePrompt: '初版',
       occurrences: [{ label: '林医生', quote: '林医生入场。', sourceTitle: '第1集', episodeNumber: 1, offset: 0 }],
     }], result: undefined }))
     registerScriptVideoAssetExtractionRoutes(app, store,
@@ -92,7 +92,7 @@ test('一键提取把场景四宫格写入项目资产，保留已有角色的�
       { label: '林医生', quote: '林医生入场。', sourceTitle: '第1集', episodeNumber: 1, offset: 0 },
       { label: '林青', quote: '林青走进医院诊室。', sourceTitle: '第2集', episodeNumber: 2, offset: secondScript.indexOf('林青'), sceneId: '2-01', sceneTitle: '医院诊室' },
     ])
-    assert.ok(role.aliases.includes('林青'))
+    assert.deepEqual(role.aliases, ['林青'])
     assert.equal(scene.image, '')
     assert.equal(scene.imageStatus, 'pending')
     assert.match(scene.imagePrompt, /广角空场/u)
@@ -576,6 +576,51 @@ test('取消提取立即中止当前请求，迟到的响应不会写回且可�
     assert.deepEqual((await store.get(project.id)).assets.map(asset => asset.name), ['新木盒'])
   } finally {
     release.resolve()
+    await store.close()
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+
+test('按 episodeId 单集提取只标记对应分集就绪并在任务中返回作用域', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'script-video-extract-episode-id-'))
+  const store = new ScriptVideoStore(directory)
+  try {
+    const project = await store.create('单集提取')
+    const [first] = project.episodes
+    first.script = '同一段测试剧本。'
+    project.episodes.push({ ...first, id: 'episode-duplicate', number: 1, title: '另一集', script: '同一段测试剧本。' })
+    await store.update(project.id, project, project.revision)
+
+    const app = new Hono()
+    registerScriptVideoAssetExtractionRoutes(app, store,
+      (c, error) => c.json({ message: String(error) }, error instanceof ScriptVideoStoreError ? error.status : 500),
+      async () => [{
+        kind: 'character', name: '沈青', assetIdentity: '沈青', aliases: [],
+        imagePrompt: '沈青的标准造型。', sourceTitles: ['另一集'], sourceEpisodes: [1],
+      }],
+    )
+    const route = `/projects/${project.id}/assets/extract`
+    const started = await app.request(route, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        sources: [{ episodeId: 'episode-duplicate', title: '另一集', episodeNumber: 1, script: '同一段测试剧本。' }],
+      }),
+    })
+    assert.equal(started.status, 201)
+    let job = (await started.json()).data
+    assert.deepEqual(job.episodeIds, ['episode-duplicate'])
+    for (let i = 0; job.status === 'running' && i < 60; i++) {
+      await pause(10)
+      job = (await (await app.request(route)).json()).data
+    }
+    assert.equal(job.status, 'completed')
+    assert.deepEqual(job.episodeIds, ['episode-duplicate'])
+    const saved = await store.get(project.id)
+    assert.deepEqual(saved.episodes.map(episode => [episode.id, episode.assetExtractionReady]), [
+      [first.id, undefined],
+      ['episode-duplicate', true],
+    ])
+  } finally {
     await store.close()
     await rm(directory, { recursive: true, force: true })
   }

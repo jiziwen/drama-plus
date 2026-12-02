@@ -16,9 +16,17 @@ import { extractVideoTailFrame } from '../utils/video-poster.js'
 import { extractVideoReferenceFrame } from '../utils/video-reference-frame.js'
 import type { TailShotRange } from '../utils/video-tail-frame.js'
 import { resolveMediaConfig } from './media-selection.js'
-import { getVideoPromptMode } from './app-settings.js'
+import { getBlackVideoOver10sEnabled, getVideoPromptMode } from './app-settings.js'
+import {
+  SCRIPT_VIDEO_BLACK_REFERENCE_KEY,
+  SCRIPT_VIDEO_BLACK_REFERENCE_MISSING_PUBLIC_BASE_WARNING,
+  SCRIPT_VIDEO_BLACK_REFERENCE_NAME,
+  SCRIPT_VIDEO_BLACK_REFERENCE_URL,
+  shouldAttachScriptVideoBlackReference,
+} from './script-video-black-reference.js'
+import { ensureScriptVideoBlackReferenceFile } from './script-video-black-reference-file.js'
 import type { ScriptVideoPromptMode } from './video-prompt-mode.js'
-import { scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration, type ScriptVideoCapabilities } from './script-video-capabilities.js'
+import { resolveScriptVideoCardDuration, scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration, type ScriptVideoCapabilities } from './script-video-capabilities.js'
 import { buildScriptVideoDelivery, scriptVideoDeliveryTags, type ScriptVideoContinuation, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard, type ScriptVideoDeliveryOptions, type ScriptVideoLightingRange } from './script-video-delivery.js'
 import { scriptVideoCultivationFinalShot } from './script-video-cultivation.js'
 import { safeTaskError } from './video-download.js'
@@ -50,6 +58,7 @@ export interface ScriptVideoGenerationInput {
   card: ScriptVideoDeliveryCard & { id: string }
   cast?: { name: string }[]
   assets: Asset[]
+  episodeAssetIds?: readonly string[]
   configId: number
   model: string
   aspectRatio: string
@@ -238,7 +247,7 @@ async function prepareCardDelivery(
   // that can send the selected image alongside the opening frame.
   const manualLights = manualScriptVideoLightingRanges(options.lightingRanges, card.referenceFrameSettings)
   const continuation = source && await prepareOpeningFrame(source, options.provider || '', options.model || '',
-    !!(baseline.images.length || baseline.voices.length || manualLights.length)).catch(error => {
+    !!(baseline.images.length || baseline.videos.length || baseline.voices.length || manualLights.length)).catch(error => {
     if (!options.preview) throw error
     baseline.warnings = [...(baseline.warnings ?? []), safeTaskError(error)]
     return undefined
@@ -262,8 +271,10 @@ type PromptReference = { name: string; url: string; category?: PromptReferenceCa
 export type ScriptVideoReferenceNames = {
   images: string[]
   audios: string[]
+  videos?: string[]
   imageCategories?: (PromptReferenceCategory | null)[]
   imageKeys?: (string | null)[]
+  videoKeys?: (string | null)[]
   audioKeys?: (string | null)[]
 }
 
@@ -298,6 +309,7 @@ function deliveryReferences(delivery: CardDelivery) {
       ...delivery.images.map(asset => promptReference(asset.image, asset.name, undefined, `image:${asset.id}`)),
       ...supplementaryImageReferences(delivery).map(({ url, name, category, key }) => promptReference(url, name, category, key)),
     ],
+    videos: delivery.videos.map(video => promptReference(video.url, video.name, undefined, video.key)),
     audios: delivery.voices.map(({ asset, roles }) =>
       promptReference(asset.voiceAudio!.url, roles.map(role => role.name).join('、'), undefined, `audio:${asset.id}`)),
   }
@@ -307,10 +319,11 @@ function formatScriptVideoPrompt(
   prompt: string, options: Pick<ScriptVideoDeliveryOptions, 'provider' | 'model'>,
   images: PromptReference[], audios: PromptReference[], firstFrameUrl?: string,
   stylePreset?: ScriptVideoStylePreset, lightingRanges: readonly ScriptVideoLightingRange[] = [],
+  videos: PromptReference[] = [],
 ) {
-  const { imageTag, audioTag } = scriptVideoDeliveryTags(options)
+  const { imageTag, videoTag, audioTag } = scriptVideoDeliveryTags(options)
   const jimeng = options.provider === 'jimeng'
-  const text = jimeng ? formatJimengScriptPrompt(prompt, images.length, audios.length)
+  const text = jimeng ? formatJimengScriptPrompt(prompt, images.length, audios.length, videos.length)
     : options.provider === 'aliyun' ? aliyunWanVideoPrompt(prompt) : prompt
   const { style, prefix } = splitScriptVideoPromptStyle(text, stylePreset, value => {
     const graded = sceneGradedStyle(value, lightingRanges)
@@ -320,8 +333,14 @@ function formatScriptVideoPrompt(
     prompt: text,
     ...(style && { style: { ...style, bodyStart: prefix.length } }),
     images: images.map((image, i) => ({ ...image, index: i + 1, tag: imageTag(i + 1) })),
+    ...(videos.length && {
+      videos: videos.map((video, i) => {
+        const index = (jimeng ? images.length : 0) + i + 1
+        return { ...video, index, tag: videoTag(index) }
+      }),
+    }),
     audios: audios.map((audio, i) => {
-      const index = (jimeng ? images.length : 0) + i + 1
+      const index = (jimeng ? images.length + videos.length : 0) + i + 1
       return { ...audio, index, tag: audioTag(index) }
     }),
     ...(firstFrameUrl && { firstFrame: promptReference(firstFrameUrl, tailFrameName) }),
@@ -333,7 +352,8 @@ type PromptPreviewInput = Omit<ScriptVideoGenerationInput, 'configId' | 'model' 
 }
 
 function resolveGenerationDuration(input: Pick<ScriptVideoGenerationInput, 'card' | 'duration'>, limits?: ScriptVideoCapabilities) {
-  const duration = input.duration === undefined ? scriptVideoModelDuration(input.card.duration, limits?.wholeSeconds) : scriptVideoDurationOverride(input.duration)
+  const baseDuration = resolveScriptVideoCardDuration(input.card)
+  const duration = input.duration === undefined ? scriptVideoModelDuration(baseDuration, limits?.wholeSeconds) : scriptVideoDurationOverride(input.duration)
   if (duration === undefined) throw new Error('生成时长须为 1–30 的整数秒')
   if (!limits) return duration
   if (duration > limits.maxDuration) {
@@ -346,14 +366,16 @@ function resolveGenerationDuration(input: Pick<ScriptVideoGenerationInput, 'card
   return duration
 }
 
-function referenceLimitWarnings(limits: ScriptVideoCapabilities, images: number, audios: number, tail: boolean) {
+function referenceLimitWarnings(limits: ScriptVideoCapabilities, images: number, audios: number, tail: boolean, videos = 0) {
   const messages: string[] = []
   if (limits.maxReferences !== null && images > limits.maxReferences) {
     messages.push(`所选模型最多支持 ${limits.maxReferences} 张参考图${tail ? '（含上一段尾帧）' : ''}，请调整本段资产`)
   }
   if (audios && limits.maxAudioReferences === 0) messages.push('当前视频模型或工作流不支持声音参考，请选择支持声音参考的模型')
   else if (limits.maxAudioReferences !== null && audios > limits.maxAudioReferences) messages.push(`所选模型最多支持 ${limits.maxAudioReferences} 段参考音频`)
-  if (limits.maxTotalReferences !== null && images + audios > limits.maxTotalReferences) messages.push(`所选模型最多支持 ${limits.maxTotalReferences} 项图片与音频参考素材`)
+  if (limits.maxTotalReferences !== null && images + videos + audios > limits.maxTotalReferences) {
+    messages.push(`所选模型最多支持 ${limits.maxTotalReferences} 项${videos ? '参考素材' : '图片与音频参考素材'}`)
+  }
   return messages
 }
 
@@ -362,15 +384,26 @@ export async function previewScriptVideoPrompt(input: PromptPreviewInput) {
   const config = selection && await resolveMediaConfig('video', selection)
   const limits = config && scriptVideoCapabilities(config.provider, config.model, config.comfyui)
   const duration = input.duration === undefined
-    ? scriptVideoModelDuration(card.duration, limits?.wholeSeconds) || undefined
+    ? scriptVideoModelDuration(resolveScriptVideoCardDuration(card), limits?.wholeSeconds) || undefined
     : resolveGenerationDuration(input, limits ?? undefined)
+  let hasPublicMedia = false
+  try { hasPublicMedia = Boolean(publicMediaBaseUrl()) } catch { hasPublicMedia = false }
+  const blackVideoDecision = shouldAttachScriptVideoBlackReference({
+    enabled: getBlackVideoOver10sEnabled(),
+    provider: config?.provider,
+    model: config?.model,
+    duration,
+    hasPublicMedia,
+  })
   const options: ScriptVideoDeliveryOptions = { preview: true, provider: config?.provider, model: config?.model, cast, stylePreset, lightingRanges,
+    episodeAssetIds: input.episodeAssetIds,
     promptMode: input.promptMode ?? getVideoPromptMode(),
-    referenceLimits: limits ?? undefined, duration }
+    referenceLimits: limits ?? undefined, duration, blackVideoReference: blackVideoDecision.attach }
 
   let assets = input.assets
   let baseline = buildScriptVideoDelivery(card, assets, options)
   const warnings = new Set<string>()
+  if (blackVideoDecision.reason === 'missing-public-media') warnings.add(SCRIPT_VIDEO_BLACK_REFERENCE_MISSING_PUBLIC_BASE_WARNING)
   const invalidImages = new Set<string>(), invalidAudios = new Set<string>()
   // Check only files used by this card. Image conversion, audio decoding and
   // provider request validation are submission work and cannot gate reading.
@@ -399,10 +432,11 @@ export async function previewScriptVideoPrompt(input: PromptPreviewInput) {
   }
   const { delivery } = await prepareCardDelivery(card, assets, options, continuationSource, baseline)
   for (const warning of delivery.warnings ?? []) warnings.add(warning)
-  const { images, audios } = deliveryReferences(delivery)
+  const { images, videos, audios } = deliveryReferences(delivery)
+  if (videos.length) await ensureScriptVideoBlackReferenceFile()
   const firstFrame = delivery.openingFrame?.mode === 'first-frame' ? delivery.openingFrame.imageUrl : undefined
-  if (limits) for (const message of referenceLimitWarnings(limits, images.length, audios.length, !!delivery.openingFrame?.imageIndex)) warnings.add(message)
-  return { ...formatScriptVideoPrompt(delivery.prompt, options, images, audios, firstFrame, stylePreset, delivery.lightingRanges),
+  if (limits) for (const message of referenceLimitWarnings(limits, images.length, audios.length, !!delivery.openingFrame?.imageIndex, videos.length)) warnings.add(message)
+  return { ...formatScriptVideoPrompt(delivery.prompt, options, images, audios, firstFrame, stylePreset, delivery.lightingRanges, videos),
     missingVoices: delivery.missingVoices, source: 'preview' as const, ...(warnings.size && { warnings: [...warnings] }) }
 }
 
@@ -417,7 +451,7 @@ export function getScriptVideoSubmissionPrompt(
     .from(schema.sysTask).where(and(eq(schema.sysTask.id, taskId), eq(schema.sysTask.type, 'video'),
       isNull(schema.sysTask.dramaId), isNull(schema.sysTask.storyboardId))).get()
   if (!task?.prompt || !task.params) return undefined
-  let params: { referenceImageUrls?: unknown; referenceAudioUrls?: unknown; firstFrameUrl?: unknown }
+  let params: { referenceImageUrls?: unknown; referenceVideoUrls?: unknown; referenceAudioUrls?: unknown; firstFrameUrl?: unknown }
   try {
     params = JSON.parse(task.params)
     if (!params || typeof params !== 'object') return undefined
@@ -438,21 +472,31 @@ export function getScriptVideoSubmissionPrompt(
     return promptReference(url, savedName || (matchesContinuation ? tailFrameName : undefined) ||
       lightingName || assetName || `参考图 ${index + 1}`, category, names?.imageKeys?.[index] ?? undefined)
   })
+  const videos = stringUrls(params.referenceVideoUrls).map((url, index) => {
+    const isBlack = url === SCRIPT_VIDEO_BLACK_REFERENCE_URL || names?.videoKeys?.[index] === SCRIPT_VIDEO_BLACK_REFERENCE_KEY
+    return promptReference(
+      url,
+      names?.videos?.[index] || (isBlack ? SCRIPT_VIDEO_BLACK_REFERENCE_NAME : `参考视频 ${index + 1}`),
+      undefined,
+      names?.videoKeys?.[index] ?? (isBlack ? SCRIPT_VIDEO_BLACK_REFERENCE_KEY : undefined),
+    )
+  })
   const audios = stringUrls(params.referenceAudioUrls).map((url, index) => promptReference(url, names?.audios[index] ||
     assets.filter(asset => asset.voiceAudio?.url === url).map(asset => asset.name).join('、') || `参考音频 ${index + 1}`,
     undefined, names?.audioKeys?.[index] ?? undefined))
   const firstFrame = typeof params.firstFrameUrl === 'string' ? params.firstFrameUrl : undefined
   return { ...formatScriptVideoPrompt(task.prompt, { provider: task.provider ?? undefined, model: task.model ?? undefined },
-    images, audios, firstFrame, stylePreset, lightingRanges), missingVoices: [], source: 'submitted' as const }
+    images, audios, firstFrame, stylePreset, lightingRanges, videos), missingVoices: [], source: 'submitted' as const }
 }
 
 async function prepareSubmission(input: ScriptVideoGenerationInput) {
   const { card, assets, configId, model, aspectRatio, resolution } = input
   if (!input.projectId || !input.episodeId || !card?.id || !Array.isArray(assets)) throw new Error('项目、分集或分镜无效')
   if (card.finalPromptEdit && !card.finalPromptEdit.text.trim()) throw new Error('请先输入本段视频提示词')
-  const assetIssues = scriptVideoAssetBindingIssues(card, assets)
-    .filter(issue => !input.allowMissingReferences || issue.type !== 'missing')
-  if (assetIssues.length) throw new Error(assetIssues.map(issue => issue.message).join('\n'))
+  if (!input.allowMissingReferences) {
+    const assetIssues = scriptVideoAssetBindingIssues(card, assets)
+    if (assetIssues.length) throw new Error(assetIssues.map(issue => issue.message).join('\n'))
+  }
   if (!Number.isSafeInteger(configId) || configId <= 0 || typeof model !== 'string' || !model.trim()) throw new Error('请先选择已启用的视频服务与模型')
   if (card.manuallyAdded) {
     if (!hasScriptVideoPromptBody(card.finalPromptEdit?.text ?? card.prompt, input.stylePreset)) throw new Error('请先输入本段视频提示词')
@@ -484,14 +528,24 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   const resolutions = scriptVideoModelResolutions(config.provider, config.model).map(resolution => resolution.toLowerCase())
   if (!resolutions.includes(size)) throw new Error(`所选模型支持 ${resolutions.join('、')}，请调整分辨率`)
   if (!Array.isArray(card.assetIds) || new Set(card.assetIds).size !== card.assetIds.length) throw new Error('分镜资产绑定无效')
+  const blackVideoDecision = shouldAttachScriptVideoBlackReference({
+    enabled: getBlackVideoOver10sEnabled(),
+    provider: config.provider,
+    model: config.model,
+    duration,
+    hasPublicMedia: Boolean(process.env.PUBLIC_BASE_URL?.trim()),
+  })
   const options = { model: config.model, provider: config.provider, stylePreset: input.stylePreset, cast: input.cast,
+    episodeAssetIds: input.episodeAssetIds,
     lightingRanges: input.lightingRanges, referenceLimits: capabilities, promptMode: input.promptMode ?? getVideoPromptMode(), duration,
-    allowMissingReferences: input.allowMissingReferences, requireVoices: !input.allowMissingReferences }
+    allowMissingReferences: input.allowMissingReferences, requireVoices: !input.allowMissingReferences,
+    blackVideoReference: blackVideoDecision.attach }
   const { delivery, continuation } = await prepareCardDelivery(card, assets, options, input.continuationSource)
   const firstFrameUrl = continuation?.mode === 'first-frame' ? continuation.imageUrl : undefined
   const supplements = supplementaryImageReferences(delivery)
   const imageCount = delivery.images.length + supplements.length
-  const limitIssue = referenceLimitWarnings(capabilities, imageCount, delivery.voices.length, !!delivery.openingFrame?.imageIndex)[0]
+  const videoUrls = delivery.videos.length ? [await ensureScriptVideoBlackReferenceFile()] : []
+  const limitIssue = referenceLimitWarnings(capabilities, imageCount, delivery.voices.length, !!delivery.openingFrame?.imageIndex, videoUrls.length)[0]
   if (limitIssue) throw new Error(limitIssue)
   const urls = await Promise.all(delivery.images.map(asset => checkedReference(asset, config.provider, config.model, size)))
   const sourceUploadUrls = delivery.images.flatMap((asset, i) => asset.image !== urls[i] ? [asset.image] : [])
@@ -504,9 +558,9 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
     if (references.some(item => item.duration < minAudioDuration || item.duration > capabilities.maxAudioDuration)) throw new Error(`所选模型要求每段参考音频为 ${minAudioDuration}–${capabilities.maxAudioDuration} 秒`)
     if (references.reduce((sum, item) => sum + item.duration, 0) > capabilities.maxAudioDuration + 1e-6) throw new Error(`所选模型要求参考音频总时长不超过 ${capabilities.maxAudioDuration} 秒`)
   }
-  if (references.length && !urls.length && (seedance?.version === '2.0' || config.provider === 'minimax' || usesAicost && isAicostMiniMaxH3Model(model))) throw new Error('参考音频需要至少一张参考图片或视频')
+  if (references.length && !urls.length && !videoUrls.length && (seedance?.version === '2.0' || config.provider === 'minimax' || usesAicost && isAicostMiniMaxH3Model(model))) throw new Error('参考音频需要至少一张参考图片或视频')
   const needsPublicMedia = config.provider !== 'comfyui' && !usesJimeng && !libtv
-  const publicBase = needsPublicMedia && (urls.length || references.length) ? publicMediaBaseUrl() : null
+  const publicBase = needsPublicMedia && (urls.length || videoUrls.length || references.length) ? publicMediaBaseUrl() : null
   if (references.length && !publicBase && !usesAicost && !usesJimeng && !libtv && !is25) {
     throw new Error('参考音频为本地文件，需要配置外网可访问的 PUBLIC_BASE_URL 后重试')
   }
@@ -517,6 +571,7 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   const params = {
     configId, model: config.model, prompt, duration, aspectRatio, resolution: size,
     referenceMode: firstFrameUrl ? 'first_frame' : 'reference', firstFrameUrl, referenceImageUrls: urls, referenceAudioUrls,
+    ...(videoUrls.length && { referenceVideoUrls: videoUrls }),
     ...(sourceUploadUrls.length && { sourceUploadUrls }),
     ...(usesJimeng && { allowJimeng: input.allowJimeng }),
     ...(libtv && { allowLibTV: input.allowLibTV }),
@@ -550,6 +605,10 @@ export async function startScriptVideoGeneration(input: ScriptVideoGenerationInp
     referenceNames: {
       images: prepared.references.images.map(item => item.name),
       audios: prepared.references.audios.map(item => item.name),
+      ...(prepared.references.videos.length && {
+        videos: prepared.references.videos.map(item => item.name),
+        videoKeys: prepared.references.videos.map(item => item.key ?? null),
+      }),
       imageCategories: prepared.references.images.map(item => item.category ?? null),
       imageKeys: prepared.references.images.map(item => item.key ?? null),
       audioKeys: prepared.references.audios.map(item => item.key ?? null),

@@ -48,6 +48,37 @@
               </div>
             </div>
           </section>
+          <!-- 视频生成省费 -->
+          <section class="card svc-group">
+            <div class="svc-group-head">
+              <div class="svc-group-heading">
+                <span class="svc-group-title">{{ t('settings.general.blackVideoTitle') }}</span>
+                <div class="svc-group-sub">{{ t('settings.general.blackVideoSub') }}</div>
+              </div>
+            </div>
+            <div class="config-row">
+              <div class="provider-badge" style="background:var(--accent-bg);color:var(--accent)"><Film :size="15" /></div>
+              <div class="config-main">
+                <div class="config-line"><span class="config-name">{{ t('settings.general.blackVideoLabel') }}</span></div>
+                <div class="config-sub">{{ t('settings.general.blackVideoNote') }}</div>
+              </div>
+              <label class="config-switch">
+                <input
+                  type="checkbox"
+                  class="sr-only"
+                  :aria-label="t('settings.general.blackVideoLabel')"
+                  :checked="blackVideoOver10s"
+                  :disabled="blackVideoLoading || blackVideoSaving || !blackVideoLoaded"
+                  @change="toggleBlackVideoOver10s($event.target.checked)"
+                >
+                <span class="switch" :class="{ on: blackVideoOver10s }"></span>
+              </label>
+            </div>
+            <div v-if="blackVideoError" class="config-row" role="alert">
+              <span class="field-hint">{{ blackVideoError }}</span>
+              <button v-if="!blackVideoLoaded" type="button" class="btn btn-ghost btn-sm ml-auto" :disabled="blackVideoLoading" @click="loadBlackVideoOver10s">{{ t('settings.promptMode.retry') }}</button>
+            </div>
+          </section>
         </div>
 
         <!-- ===== AI 服务配置 ===== -->
@@ -715,13 +746,13 @@
 </template>
 
 <script setup>
-import { Plus, Pencil, Trash2, FileText, ChevronDown, Check, Loader2, Bot, Cpu, Palette, Star, HardDrive, Database, Languages, SunMoon, X, MessageSquare, Bell } from 'lucide-vue-next'
+import { Plus, Pencil, Trash2, FileText, ChevronDown, Check, Loader2, Bot, Cpu, Palette, Star, HardDrive, Database, Languages, SunMoon, Film, X, MessageSquare, Bell } from 'lucide-vue-next'
 import BaseSelect from '~/components/BaseSelect.vue'
 import FeedbackPanel from '~/components/FeedbackPanel.vue'
 import { toast } from 'vue-sonner'
 import { toastError } from '~/composables/useToast'
 import { useI18n } from 'vue-i18n'
-import { aiConfigAPI, api, promptAPI, promptModeAPI, releaseNotesAPI, skillsAPI, storageAPI, stylePresetAPI } from '~/composables/useApi'
+import { aiConfigAPI, api, blackVideoOver10sAPI, promptAPI, promptModeAPI, releaseNotesAPI, skillsAPI, storageAPI, stylePresetAPI } from '~/composables/useApi'
 import { useDesktopBridge } from '~/composables/useDesktopBridge'
 import { useMigrateState } from '~/composables/useMigrateState'
 import { useVideoCliAccount } from '~/composables/useVideoCliAccount'
@@ -810,6 +841,48 @@ async function savePromptMode() {
 watch(globalPromptMode, () => { promptModeSaved.value = false }, { flush: 'sync' })
 watch(tab, active => { if (active === 'prompt-mode') void loadPromptMode() }, { immediate: true })
 onBeforeUnmount(() => { promptModeReadRequest++ })
+
+// ===== 大于 10 秒黑屏占位视频开关 =====
+const blackVideoOver10s = ref(true)
+const blackVideoLoading = ref(false), blackVideoSaving = ref(false), blackVideoLoaded = ref(false)
+const blackVideoError = ref('')
+let blackVideoReadRequest = 0
+async function loadBlackVideoOver10s() {
+  if (blackVideoSaving.value) return
+  const request = ++blackVideoReadRequest
+  blackVideoLoading.value = true
+  blackVideoLoaded.value = false
+  blackVideoError.value = ''
+  try {
+    const saved = await blackVideoOver10sAPI.get()
+    if (request !== blackVideoReadRequest) return
+    blackVideoOver10s.value = saved?.enabled !== false
+    blackVideoLoaded.value = true
+  } catch (error) {
+    if (request === blackVideoReadRequest) blackVideoError.value = error?.message || t('settings.general.blackVideoLoadFailed')
+  } finally {
+    if (request === blackVideoReadRequest) blackVideoLoading.value = false
+  }
+}
+async function toggleBlackVideoOver10s(next) {
+  if (blackVideoLoading.value || blackVideoSaving.value || !blackVideoLoaded.value) return
+  const previous = blackVideoOver10s.value
+  blackVideoOver10s.value = !!next
+  blackVideoSaving.value = true
+  blackVideoError.value = ''
+  try {
+    const saved = await blackVideoOver10sAPI.save(!!next)
+    blackVideoOver10s.value = saved.enabled !== false
+    toast.success(t('common.saved'))
+  } catch (error) {
+    blackVideoOver10s.value = previous
+    blackVideoError.value = error?.message || t('settings.general.blackVideoSaveFailed')
+  } finally {
+    blackVideoSaving.value = false
+  }
+}
+watch(tab, active => { if (active === 'general') void loadBlackVideoOver10s() }, { immediate: true })
+onBeforeUnmount(() => { blackVideoReadRequest++ })
 
 // ===== AI Service Configs =====
 const cfgs = ref([])

@@ -5,10 +5,13 @@ export function formatJimengReferenceLabel(kind: keyof typeof mediaLabels, slot:
   return mediaLabels[kind] + slot
 }
 
-/** Script-video submits images, then audio. Its stored prompt uses type-local indices. */
-export function formatJimengScriptPrompt(prompt: string, imageCount: number, audioCount: number) {
-  return prompt.replace(/@(?:音频|声音)[\t ]*(\d+)/gu, (tag, rawIndex) => {
+/** Script-video submits images, videos, then audio. Its stored prompt uses type-local indices. */
+export function formatJimengScriptPrompt(prompt: string, imageCount: number, audioCount: number, videoCount = 0) {
+  return prompt.replace(/@(视频|音频|声音)[\t ]*(\d+)/gu, (tag, kindLabel: string, rawIndex: string) => {
     const index = Number(rawIndex)
-    return index > 0 && index <= audioCount ? '@' + formatJimengReferenceLabel('audio', imageCount + index) : tag
+    if (kindLabel === '视频') {
+      return index > 0 && index <= videoCount ? '@' + formatJimengReferenceLabel('video', imageCount + index) : tag
+    }
+    return index > 0 && index <= audioCount ? '@' + formatJimengReferenceLabel('audio', imageCount + videoCount + index) : tag
   })
 }

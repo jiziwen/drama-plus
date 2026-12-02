@@ -124,7 +124,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
         ? asset.voiceDescription : { text: description, sourceLabel: '手动编辑' }
       if (!profile) await store.saveCharacterVoiceDescription(projectId, assetId, { text: description, sourceLabel: '手动编辑' })
       const id = await generateVideo({
-        configId, model, prompt: scriptVideoVoicePrompt(description, dialogue, profile?.ageStage), referenceMode: 'text',
+        configId, model, prompt: scriptVideoVoicePrompt(description, dialogue), referenceMode: 'text',
         duration: voiceDuration, aspectRatio: '16:9', resolution: option.resolution, generateAudio: true,
         videoCliAccountId: option.accountId, allowJimeng: config.provider === 'jimeng', allowLibTV: config.provider === 'libtv',
         scriptVideoVoice: {

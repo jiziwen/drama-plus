@@ -902,12 +902,13 @@ test('本段检查把同一缺图合为一项并标注两镜，保留逐镜候�
   const candidates = flatten(byShot).find(n => n.props?.role === 'group')
   assert.deepEqual(flatten(candidates).filter(n => n.type === 'button').map(renderedText), ['侍卫', '侍卫_夜行'])
   const primary = nodes.find(n => n.type === 'button' && n.props?.class === 'sv-button sv-primary')
-  assert.equal(primary.props.disabled, true)
+  assert.equal(primary.props.disabled, false)
+  assert.ok(!nodes.some(n => n.type === 'button' && n.children === '查看本段问题'))
   const navigation: string[] = []
   const panel = { open: false, querySelector: () => ({ focus: () => navigation.push('focus'), scrollIntoView: () => navigation.push('scroll') }) }
   checks.ref.r.value = panel
-  const footerJump = nodes.find(n => n.type === 'button' && n.children === '查看本段问题')
-  await footerJump.props.onClick()
+  const conflictJump = nodes.find(n => n.type === 'button' && n.children === '去确认')
+  await conflictJump.props.onClick()
   assert.equal(panel.open, true)
   assert.deepEqual(navigation, ['focus', 'scroll'])
   panel.open = false
@@ -1554,3 +1555,62 @@ for (const promptMode of ['reference-guide', 'inline'] as const) {
     assert.match(built.prompt, /来客\s*走进门。/u)
   })
 }
+
+test('方案 A：reference-guide 切回分段时编辑框保留手写 @资产名高亮，同时同步顶部参考素材', () => {
+  const wounded = makeAsset('wounded', '夏叶·渡劫伤妆')
+  const night = assets[1]!
+  const delivery: FinalPromptDelivery = {
+    source: 'preview',
+    prompt: '参考素材：\n@图片1 是 侍卫_夜行 的人物造型参考图。\n@图片2 是 夏叶·渡劫伤妆 的人物造型参考图。\n\n画面：夏叶·渡劫伤妆 推门。',
+    images: [
+      { index: 1, tag: '@图片1', key: 'image:night', name: night.name, url: night.image },
+      { index: 2, tag: '@图片2', key: 'image:wounded', name: wounded.name, url: wounded.image },
+    ],
+    audios: [], missingVoices: [],
+  }
+  const editor = setup(['night'], { assetList: [night, wounded], promptMode: 'reference-guide', finalPrompt: { delivery } })
+  editor.props.card.finalPromptEdit = {
+    text: '参考素材：\n@图片1 是 侍卫_夜行 的人物造型参考图。\n\n画面：@夏叶·渡劫伤妆 推门。',
+    references: [
+      { tag: '@图片1', key: 'image:night', name: night.name },
+      { tag: '@夏叶·渡劫伤妆', key: 'image:wounded', name: wounded.name, named: true },
+    ],
+  }
+  const field = () => editor.nodes().find(node => node.type === menu)
+  const displayed = field().props['model-value'] as string
+  assert.match(displayed, /^参考素材：\n@图片1 是 侍卫_夜行 的人物造型参考图。\n@图片2 是 夏叶·渡劫伤妆 的人物造型参考图。\n\n/u)
+  assert.match(displayed, /画面：@夏叶·渡劫伤妆 推门。$/u)
+  const ranges = field().props['resolve-preview-ranges'](displayed) as { id: string; start: number; end: number }[]
+  assert.ok(ranges.some(hit => displayed.slice(hit.start, hit.end) === '@夏叶·渡劫伤妆'))
+})
+
+test('右栏「+ 添加素材」可直接手动添加项目资产到本段并支持撤销', async () => {
+  const extra = makeAsset('extra-prop', '新青铜灯')
+  const editor = setup(['guard'], { assetList: [assets[0]!, extra] })
+  assert.deepEqual(editor.names(), ['移除参考素材 侍卫'])
+  const toggle = editor.nodes().find(n => n.type === 'button' && n.props?.class?.includes('sv-reference-add-toggle'))
+  assert.ok(toggle)
+  await toggle.props.onClick()
+  const option = editor.nodes().find(n => n.type === 'button' && n.props?.class === 'sv-reference-picker-option')
+  assert.ok(option)
+  option.props.onClick()
+  assert.ok(editor.props.card.assetIds.includes(extra.id))
+  assert.ok(editor.props.card.manualAssetIds?.includes(extra.id))
+  assert.ok(editor.names().includes('移除参考素材 新青铜灯'))
+
+  const undo = editor.nodes().find(n => n.type === 'button' && n.children === '撤销')
+  undo.props.onClick()
+  assert.ok(!editor.props.card.assetIds.includes(extra.id))
+})
+
+test('打字过程从前缀 @侍卫 继续输入为 @侍卫_夜行 后，不会在 assetIds 残留基础形象绑定', async () => {
+  const editor = setup([])
+  editor.props.card.prompt = ''
+  const textarea = () => editor.nodes().find(n => n.type === menu)
+  await editPrompt(textarea(), '@侍卫')
+  assert.deepEqual(Array.from(editor.props.card.assetIds), ['guard'])
+  await editPrompt(textarea(), '@侍卫_夜行 推门。')
+  assert.deepEqual(Array.from(editor.props.card.assetIds), ['night'])
+  textarea().props.onCommit('@侍卫_夜行 推门。', true)
+  assert.deepEqual(Array.from(editor.props.card.assetIds), ['night'])
+})

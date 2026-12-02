@@ -139,7 +139,7 @@ export function scriptVideoStoryboardBody(
     const end = Number((elapsed + shot.duration).toPrecision(15))
     out.push(
       '',
-      '镜头 ' + String(i + 1).padStart(2, '0') + '（' + elapsed + '–' + end + '秒）',
+      '镜头 ' + String(i + 1).padStart(2, '0') + '（' + elapsed + '-' + end + '秒）',
       '景别／机位／运动：' + shot.camera,
       '画面与动作：' + shot.action,
       '对白／音效：' + shot.dialogue,

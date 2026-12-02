@@ -4,6 +4,7 @@ import { scriptVideoAssetBelongsToEpisode } from './script-video-episode-assets.
 import { scriptVideoShotHeadings } from './script-video-asset-scope.js'
 import { normalizeScriptVideoSceneNumbers } from './script-video-asset-scenes.js'
 import { annotateScriptVideoAssets, isScriptVideoCharacterRoleName, type AssetMention } from './script-video-mentions.js'
+import { scriptVideoFinalPromptAssetIds } from './script-video-final-prompt-edit.js'
 import type { ScriptVideoAsset, ScriptVideoCard, ScriptVideoShot } from './script-video-types.js'
 
 type Asset = ScriptVideoAsset
@@ -35,6 +36,12 @@ export type ScriptVideoAssetPlan = {
 }
 
 const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, '')
+const sameAssetName = (left: string, right: string) => {
+  const a = normalize(left), b = normalize(right)
+  if (a === b) return true
+  if (/[-_]\d+$/u.test(a) || /[-_]\d+$/u.test(b)) return false
+  return a.replace(/_/gu, '-') === b.replace(/_/gu, '-')
+}
 const nameOf = (value: string) => value.trim().replace(/^@/u, '')
 const unique = <T>(values: readonly T[]) => [...new Set(values)]
 
@@ -46,6 +53,7 @@ const speechHeading = /^[ \t]*(?:对白(?:[ \t]*[/／][ \t]*音效)?|台词|配�
 const endingHeading = /^[ \t]*(?:→衔接(?:至[^：:\r\n]*)?|末镜停在)[ \t]*[：:]/mu
 const emotionLine = /^[ \t]*情绪提示[ \t]*[：:][^\r\n]*/gmu
 const switchesVersion = /(?:换(?:上|成|作|为)|(?:变|化|切换|转)(?:成|作|为)|恢复成)/u
+const shotFormTransition = /(?:换(?:上|成|作|为)|(?:变|化|切换|转|凝|聚|塑|蜕|幻)(?:成|作|为)|化形|成形|凝聚|变身|幻化|蜕变|显化|现出原形|显出原形|形态切换|恢复(?:成|原状|原形))/u
 
 function promptBlocks(card: ScriptVideoCard) {
   const blocks = new Map<number, PromptBlock>()
@@ -183,8 +191,30 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
   const permitted = allowedAssetIds && new Set(allowedAssetIds)
   const eligible = all.filter(asset => permitted ? permitted.has(asset.id) : scriptVideoAssetBelongsToEpisode(asset, episodeNumber))
   const eligibleIds = new Set(eligible.map(asset => asset.id))
+  const cardExplicitIds = new Set<string>()
+  for (const card of cards) {
+    const excluded = new Set(card.excludedAssetIds)
+    const markExplicit = (id: string) => {
+      if (eligibleIds.has(id) && !excluded.has(id)) cardExplicitIds.add(id)
+    }
+    for (const id of card.manualAssetIds ?? []) markExplicit(id)
+    for (const id of card.manualReferenceAssetIds ?? []) markExplicit(id)
+    for (const item of card.assetOverrides ?? []) if (item?.assetId) markExplicit(item.assetId)
+    for (const req of card.assetBindingRequirements ?? []) if (req?.confirmed && req.assetId) markExplicit(req.assetId)
+    if (card.finalPromptEdit) {
+      for (const id of scriptVideoFinalPromptAssetIds(card.finalPromptEdit, eligible)) markExplicit(id)
+    }
+    const texts = [card.prompt, card.opening, ...card.shots.flatMap(shot => [shot.action, shot.dialogue])]
+      .filter((text): text is string => typeof text === 'string' && text.includes('@'))
+    for (const text of texts) {
+      for (const hit of annotateScriptVideoAssets(text, eligible, [], { autoBind: true }).mentions) {
+        if (hit.explicit && !hit.literal && hit.usage !== 'context') markExplicit(hit.id)
+      }
+    }
+  }
   const sourceLines = script.split(/[\r\n。！？；]+/u).map(normalize)
   const episodeAssets = !episodeNumber || permitted ? eligible : eligible.filter(asset => {
+    if (cardExplicitIds.has(asset.id)) return true
     const subject = byAsset.get(asset.id)!
     if (asset.kind === 'scene' || !subject.versions.some(version => version.assetId !== asset.id && eligibleIds.has(version.assetId))) return true
     if (asset.sourceEpisodes?.includes(episodeNumber) || asset.occurrences?.some(occurrence => occurrence.episodeNumber === episodeNumber)) return true
@@ -223,7 +253,7 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
   function roleAssets(role: string, speaks = false) {
     const name = normalize(role)
     const candidates = episodeAssets.filter(asset => asset.kind === 'character' || !speaks && asset.kind === 'creature')
-    const canonical = candidates.filter(asset => normalize(asset.name) === name ||
+    const canonical = candidates.filter(asset => sameAssetName(asset.name, role) ||
       normalize(asset.assetIdentity?.split(/[｜|]/u, 1)[0] ?? '') === name || isScriptVideoCharacterRoleName(asset, role))
     if (canonical.length) return canonical
     const aliases = candidates.filter(asset => asset.aliases?.some(alias => normalize(alias) === name))
@@ -345,8 +375,11 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
     const declaredManual = unique([...directChoices,
       ...(card.assetBindingRequirements ?? []).flatMap(item => item.confirmed && item.assetId ? [item.assetId] : [])])
     const manualReferences = card.manualReferenceAssetIds ?? []
+    const editedFinalIds = card.finalPromptEdit
+      ? scriptVideoFinalPromptAssetIds(card.finalPromptEdit, all).filter(id => byId.has(id) && !excluded.has(id))
+      : []
     const choices = declaredManual.filter(id => byId.has(id) && !excluded.has(id))
-    const explicitReferences = manualReferences.filter(id => byId.has(id) && !excluded.has(id))
+    const explicitReferences = unique([...manualReferences, ...editedFinalIds]).filter(id => byId.has(id) && !excluded.has(id))
     const explicitVisual = explicitReferences.length ? annotateScriptVideoAssets(card.prompt ?? '', all, explicitReferences, { autoBind: true }).mentions
       .filter(hit => hit.explicit && !hit.literal && hit.usage === 'visual' && explicitReferences.includes(hit.id)).map(hit => hit.id) : []
     for (const id of declaredManual) if (!excluded.has(id) && !choices.includes(id)) {
@@ -371,14 +404,21 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
       const known = unique(named.flatMap(id => {
         const subject = byAsset.get(id)!
         const asset = byId.get(id)!
-        const specific = use.explicitVersion || normalize(use.name) === normalize(asset.name) &&
-          normalize(asset.name) !== normalize(subject.name)
+        const specific = use.explicitVersion || sameAssetName(use.name, asset.name) &&
+          !sameAssetName(asset.name, subject.name)
         return subject.kind === 'character' && !specific && usage !== 'audio'
           ? subject.versions.map(version => version.assetId) : [id]
       }).concat(confirmations.flatMap(item => item.assetId && byId.has(item.assetId) ? [item.assetId] : [])))
       const candidates = override ? [override.id] : known.filter(id => !excluded.has(id))
       if (known.length && !candidates.length) return
-      const usable = candidates.filter(id => override || (use.evidence.text.startsWith('@') && manualReferences.includes(id)) || episodeAllowed.has(id) || declaredManual.includes(id))
+      const usable = candidates.filter(id => {
+        if (override || (use.evidence.text.startsWith('@') && explicitReferences.includes(id)) ||
+            episodeAllowed.has(id) || declaredManual.includes(id) || editedFinalIds.includes(id)) return true
+        // 手动新增的全局资产（无特定分集归属）在正文显式 @ 时自动放行，避免被白名单误拦
+        const asset = byId.get(id)
+        return !permitted && use.evidence.text.startsWith('@') && eligibleIds.has(id) &&
+          !asset?.sourceEpisodes?.length && !asset?.occurrences?.length
+      })
       if (!usable.length) {
         if (candidates.length && !use.evidence.text.startsWith('@')) return
         cardIssues.push(makeIssue(candidates.length ? 'ASSET_PLAN_OUTSIDE_EPISODE' : 'ASSET_PLAN_MISSING', use.name, candidates, evidence, scope))
@@ -395,7 +435,7 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
       }) : []
       const singleSubject = subjectIds.length === 1 ? byAsset.get(usable[0]) : undefined
       const namedVersion = singleSubject?.versions.some(version => usable.includes(version.assetId) &&
-        normalize(version.name) === normalize(use.name) && normalize(version.name) !== normalize(singleSubject.name))
+        sameAssetName(version.name, use.name) && !sameAssetName(version.name, singleSubject.name))
       if (usage === 'visual' && singleSubject?.kind === 'character' && !override && !confirmedIds.length && !manual.length &&
           !namedVersion && !stated.length && (prior === null || declaresNewAppearance(use))) {
         state.set(singleSubject.id, null)
@@ -493,8 +533,8 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
       for (const use of candidates) {
         const specificity = use.explicitVersion || use.ids.some(id => {
           const candidate = byId.get(id)
-          return candidate && normalize(use.name) === normalize(candidate.name) &&
-            normalize(candidate.name) !== normalize(byAsset.get(id)!.name)
+          return candidate && sameAssetName(use.name, candidate.name) &&
+            !sameAssetName(candidate.name, byAsset.get(id)!.name)
         })
         const keys = unique(use.ids.flatMap(id => {
           const subjectId = byAsset.get(id)?.id
@@ -550,7 +590,7 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
           const [first, next] = marks.sort((a, b) => a.start! - b.start!)
           const offset = written?.start ?? 0
           const direction = (written?.text ?? shot.action).slice(first.end! - offset, next.start! - offset)
-          if (switchesVersion.test(direction)) continue
+          if (shotFormTransition.test(direction)) continue
         }
         cardIssues.push(makeIssue('ASSET_PLAN_AMBIGUOUS', byAsset.get(versions[0].assetId)!.name,
           versions.map(binding => binding.assetId), versions.flatMap(binding => binding.evidence), {
@@ -568,6 +608,7 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
     const visual = unique([...openingAssetIds, ...shots.flatMap(shot => shot.visualAssetIds)])
     const imageAssetIds = unique([...visual, ...choices.filter(id => directChoices.includes(id) &&
       byId.get(id)?.kind !== 'audio' && !!byId.get(id)?.image),
+      ...editedFinalIds.filter(id => byId.get(id)?.kind !== 'audio' && !!byId.get(id)?.image),
       ...explicitVisual])
     const speakerAssetIds = unique(shots.flatMap(shot => shot.speakerAssetIds))
     const audioAssetIds = unique([...shots.flatMap(shot => shot.audioAssetIds), ...[...choices, ...explicitReferences].filter(id => byId.get(id)?.kind === 'audio')])

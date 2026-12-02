@@ -198,11 +198,53 @@
         <div class="sv-reference-head">
           <h3>本段参考素材</h3>
           <span class="sv-caption">{{ selectedAssets.length }} 项</span>
+          <button
+            v-if="addableReferenceAssets.length"
+            type="button"
+            class="sv-button sv-quiet sv-reference-add-toggle"
+            :aria-expanded="referencePickerOpen"
+            :disabled="isGenerating"
+            @click="toggleReferencePicker"
+          >
+            {{ referencePickerOpen ? '收起' : '+ 添加素材' }}
+          </button>
+        </div>
+        <div v-if="referencePickerOpen && addableReferenceAssets.length" class="sv-reference-picker">
+          <input
+            ref="referencePickerInput"
+            v-model="referencePickerQuery"
+            type="search"
+            class="sv-reference-picker-search"
+            placeholder="搜索项目素材添加到本段…"
+            aria-label="搜索项目素材添加到本段"
+            autocomplete="off"
+            @keydown.escape.stop="referencePickerOpen = false"
+          />
+          <div v-if="filteredAddableReferenceAssets.length" class="sv-reference-picker-list" role="listbox" aria-label="可添加的项目素材">
+            <button
+              v-for="asset in filteredAddableReferenceAssets"
+              :key="asset.id"
+              type="button"
+              class="sv-reference-picker-option"
+              @click="addReference(asset.id)"
+            >
+              <span class="sv-thumb" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" kind-icon-fallback /></span>
+              <span class="sv-reference-picker-copy">
+                <strong>{{ asset.name }}</strong>
+                <small>{{ kindLabel(asset.kind) }}<template v-if="asset.kind !== 'audio' && !asset.image"> · 缺少参考图</template><template v-else-if="asset.kind === 'audio' && !asset.voiceAudio?.url"> · 缺少音频</template></small>
+              </span>
+            </button>
+          </div>
+          <p v-else class="sv-empty">没有匹配的项目素材</p>
+        </div>
+        <div v-if="hasManualConflictPrompt" class="sv-reference-conflict-tip" role="status">
+          <span>本段存在多造型或素材冲突，可在「本段检查」确认对应版本。</span>
+          <button type="button" class="sv-button sv-quiet" @click="locateUnresolvedReference">去确认</button>
         </div>
         <Teleport :to="segmentChecksTarget || 'body'" :disabled="!segmentChecksTarget">
           <details v-if="hasSegmentChecks" :id="segmentChecksId" ref="segmentChecksPanel" class="sv-segment-checks"
             :data-has-issues="hasSegmentCheckIssues || undefined" @keydown="onPromptHistoryKeydown">
-            <summary>本段检查</summary>
+            <summary>本段检查<span v-if="segmentCheckIssueCount" class="sv-check-badge">{{ segmentCheckIssueCount }}</span></summary>
             <ul v-if="segmentCheckMessages.length" class="sv-check-messages">
               <li v-for="item in segmentCheckMessages" :key="item.key" :class="{ 'sv-check-blocking': item.blocking }">
                 {{ item.message }}<template v-if="item.shotNumbers.length">（本段第 {{ item.shotNumbers.join('、') }} 镜）</template>
@@ -349,6 +391,28 @@
             <Headphones :size="13" aria-hidden="true" />{{ uploadingPromptMedia === 'audio' ? '上传中…' : '上传音频' }}
           </button>
         </div>
+        <div v-if="directFinalDelivery?.videos?.length" class="sv-assets sv-system-references" aria-label="自动附带的参考视频">
+          <div
+            v-for="video in directFinalDelivery.videos"
+            :key="video.key || video.tag || video.index"
+            class="sv-asset selected sv-asset-system"
+            :title="`${video.tag || `@视频${video.index}`} ${video.name}`"
+          >
+            <button
+              type="button"
+              class="sv-reference-view"
+              :aria-label="`查看${video.name}`"
+              :disabled="!video.url"
+              @click="video.url && openMediaPreview('video', `${video.tag || `@视频${video.index}`} ${video.name}`, video.url)"
+            >
+              <span class="sv-thumb sv-thumb-black-video" aria-hidden="true"><Film :size="15" /></span>
+              <span class="sv-asset-copy">
+                <strong>{{ video.name }}</strong>
+                <small>{{ video.tag || `@视频${video.index}` }} · &gt;10s 自动附加，不参与制作</small>
+              </span>
+            </button>
+          </div>
+        </div>
         <ScriptVideoReferenceFrames
           v-if="frameEditor" compact :frames="frameEditor.frames.value" :loading="frameEditor.loading.value" :changing="frameEditor.changing.value"
           :error="frameEditor.error.value" :load-sources="frameEditor.loadSources" :choose="frameEditor.choose" @retry="frameEditor.refresh"
@@ -488,14 +552,15 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowReactive, shallowRef, useId, watch, type CSSProperties } from 'vue'
-import { Headphones, Upload, X } from 'lucide-vue-next'
+import { Film, Headphones, Upload, X } from 'lucide-vue-next'
 import MentionTextarea from './MentionTextarea.vue'
 import { mergeScriptVideoCheckMessages } from '~/utils/scriptVideoCheckMessages'
 import type { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
 import { getPreviewMaterialUse, inspectPreviewCardAssets, inspectPreviewPromptEdit, previewAssetsInEpisode, validatePreviewCards } from '~/utils/scriptVideoPreviewValidation'
 import { editScriptVideoPromptVoiceView, scriptVideoPromptVoiceView } from '~/utils/scriptVideoPromptVoiceView'
 import { getScriptVideoPromptVoices, sortScriptVideoReferenceAssets, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
-import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds, stripUnboundScriptVideoVoiceGuideRows, type ScriptVideoFinalPromptBinding } from '../../../backend/src/services/script-video-final-prompt-edit'
+import { SCRIPT_VIDEO_BLACK_REFERENCE_KEY, SCRIPT_VIDEO_BLACK_REFERENCE_URL } from '../../../backend/src/services/script-video-black-reference'
+import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds, stripUnboundScriptVideoVoiceGuideRows, syncScriptVideoFinalPromptEditDisplay, type ScriptVideoFinalPromptBinding } from '../../../backend/src/services/script-video-final-prompt-edit'
 import { resolveScriptVideoAssetBinding, scriptVideoAssetBindingIssues, scriptVideoSceneReferenceProblems } from '../../../backend/src/services/script-video-asset-bindings'
 import { isScriptVideoPromptUpload, scriptVideoAudioReferences, type ScriptVideoReferenceProblem } from '../../../backend/src/services/script-video-mentions'
 import { splitScriptVideoPromptStyle } from '../../../backend/src/services/script-video-style'
@@ -680,6 +745,9 @@ const referencePanel = ref<HTMLElement>()
 const referenceAssetsId = useId()
 const collapsedReferenceAssets = 8
 const referenceAssetsExpanded = ref(false)
+const referencePickerOpen = ref(false)
+const referencePickerQuery = ref('')
+const referencePickerInput = ref<HTMLInputElement>()
 const projectAssetsById = computed(() => new Map(props.assets.map(asset => [asset.id, asset])))
 type ShotMaterialIssue = NonNullable<PreviewCard['assetPlan']>['issues'][number]
 type ShotMaterialScope = NonNullable<PreviewCard['assetOverrides']>[number]['scope']
@@ -692,6 +760,8 @@ watch(() => props.card.id, () => {
   closeBindingCandidatePreview()
   shotMaterialScopes.value = {}
   referenceAssetsExpanded.value = false
+  referencePickerOpen.value = false
+  referencePickerQuery.value = ''
   if (assetBindingPanel.value) assetBindingPanel.value.open = false
   if (shotMaterialPanel.value) shotMaterialPanel.value.open = false
   if (segmentChecksPanel.value) segmentChecksPanel.value.open = false
@@ -831,10 +901,12 @@ function confirmAssetBinding(requirementKey: string, assetId: string) {
   closeBindingCandidatePreview()
   emit('update', next)
 }
+const editorAssetNameCache = new WeakMap<PreviewAsset, string[]>()
 const assetContext = computed(() => ({
   stylePreset: props.production?.stylePreset || props.stylePreset,
   cast: props.production?.characters,
   episodeAssetIds: props.episodeAssetIds,
+  assetNameCache: editorAssetNameCache,
 }))
 const editedAssetIds = computed(() => props.card.finalPromptEdit ? scriptVideoFinalPromptAssetIds(props.card.finalPromptEdit, props.assets) : [])
 const boundAssetIds = computed(() => {
@@ -875,6 +947,47 @@ const visibleReferenceAssets = computed(() => {
   const visibleIds = referenceAssetsExpanded.value ? sortedIds : sortedIds.slice(0, collapsedReferenceAssets)
   return visibleIds.map(id => projectAssetsById.value.get(id)!)
 })
+const addableReferenceAssets = computed(() => {
+  const selectedIds = new Set(selectedAssets.value.map(asset => asset.id))
+  return props.assets.filter(asset => !selectedIds.has(asset.id))
+})
+const filteredAddableReferenceAssets = computed(() => {
+  const query = referencePickerQuery.value.trim().toLowerCase()
+  const list = query
+    ? addableReferenceAssets.value.filter(asset =>
+        asset.name.toLowerCase().includes(query) ||
+        kindLabel(asset.kind).includes(query) ||
+        (asset.aliases ?? []).some(alias => alias.toLowerCase().includes(query)))
+    : addableReferenceAssets.value
+  return list.slice(0, 30)
+})
+async function toggleReferencePicker() {
+  referencePickerOpen.value = !referencePickerOpen.value
+  if (referencePickerOpen.value) {
+    referencePickerQuery.value = ''
+    await nextTick()
+    referencePickerInput.value?.focus()
+  }
+}
+function addReference(id: PreviewAsset['id']) {
+  const asset = projectAssetsById.value.get(id)
+  if (!asset || isGenerating.value) return
+  const card = props.card
+  const excluded = (card.excludedAssetIds ?? []).filter(item => item !== id)
+  const assetIds = [...new Set([...card.assetIds, id])]
+  const manualAssetIds = [...new Set([...(card.manualAssetIds ?? []), id])]
+  const next: PreviewCard = {
+    ...card,
+    assetIds,
+    manualAssetIds,
+    ...(excluded.length ? { excludedAssetIds: excluded } : {}),
+  }
+  if (!excluded.length) delete next.excludedAssetIds
+  recordPromptEdit({ kind: 'reference', snapshot: referenceSnapshot(card), expected: referenceSnapshot(next), assetId: id })
+  referencePickerOpen.value = false
+  referencePickerQuery.value = ''
+  emit('update', next)
+}
 const inlineVideo = ref<HTMLVideoElement>()
 const modalVideo = ref<HTMLVideoElement>()
 const modalAudio = ref<HTMLAudioElement>()
@@ -914,6 +1027,7 @@ const mentionOptions = computed(() => {
       assetId: asset.id,
       label: asset.name,
       value: asset.name,
+      replaceBase: asset.assetIdentity?.split(/[｜|]/u, 1)[0]?.trim() || undefined,
       kind: asset.kind,
       group: kindLabel(asset.kind),
       menuGroup: selectedIds.has(asset.id) && asset.image ? segmentReferenceGroup
@@ -1031,7 +1145,7 @@ type DirectPromptSnapshot = {
 const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
   const edit = props.card.finalPromptEdit
   if (!edit) return
-  const images: FinalPromptReference[] = [], audios: FinalPromptReference[] = []
+  const images: FinalPromptReference[] = [], videos: FinalPromptReference[] = [], audios: FinalPromptReference[] = []
   const frames = props.frameEditor?.frames.value
   for (const reference of edit.references) {
     if (reference.named) continue
@@ -1040,6 +1154,8 @@ const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
     const asset = id ? projectAssetsById.value.get(id) : undefined
     if (kind === 'audio') {
       if (asset?.voiceAudio?.url) audios.push({ ...reference, index, url: asset.voiceAudio.url })
+    } else if (kind === 'video') {
+      videos.push({ ...reference, index, url: reference.key === SCRIPT_VIDEO_BLACK_REFERENCE_KEY ? SCRIPT_VIDEO_BLACK_REFERENCE_URL : '' })
     } else {
       const url = kind === 'continuation' ? frames?.tail?.imageUrl
         : kind === 'lighting' ? frames?.lighting.find(range => range.startShot === Number(id))?.imageUrl : asset?.image
@@ -1047,7 +1163,7 @@ const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
     }
   }
   const prompt = stripUnboundScriptVideoVoiceGuideRows(textareaText(edit.text), new Set(audios.flatMap(audio => audio.tag ?? [])))
-  return { source: 'draft', prompt, images, audios, missingVoices: [] }
+  return { source: 'draft', prompt, images, ...(videos.length && { videos }), audios, missingVoices: [] }
 })
 const finalDraft = shallowRef<DirectPromptDraft>()
 const focusedFinalCardId = ref<string>()
@@ -1058,8 +1174,14 @@ const directFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
   const draft = finalDraft.value
   if (draft?.cardId === cardId && (focusedFinalCardId.value === cardId || !delivery || draft.delivery === delivery)) return draft
   const current = blankFinalPrompt.value ? storedFinalDelivery.value : delivery ?? storedFinalDelivery.value
-  if (current) return { cardId, delivery: current, text: textareaText(current.prompt),
-    mentions: props.card.finalPromptEdit?.references.filter(reference => reference.named) ?? [] }
+  if (current) {
+    const edit = props.card.finalPromptEdit
+    const text = edit && current.source !== 'draft'
+      ? syncScriptVideoFinalPromptEditDisplay(edit, current, props.assets, props.promptMode)
+      : textareaText(current.prompt)
+    return { cardId, delivery: current, text,
+      mentions: edit?.references.filter(reference => reference.named) ?? [] }
+  }
 })
 const promptDisplayText = computed(() => directFinalPrompt.value?.text ?? promptVoiceView.value.text)
 const directFinalDelivery = computed(() => directFinalPrompt.value?.delivery)
@@ -1072,6 +1194,9 @@ const finalReferenceOptions = computed(() => {
   return [...delivery.images.flatMap((reference, i) => reference.tag ? [{
     id: `final-image-${i}`, value: reference.tag, label: reference.name,
     kind: finalPromptImageKind(reference, props.assets) ?? 'prop', image: reference.url, previewOnly: true,
+  }] : []), ...(delivery.videos ?? []).flatMap((reference, i) => reference.tag ? [{
+    id: `final-video-${i}`, value: reference.tag, label: reference.name,
+    kind: 'video', group: '占位视频（不参与制作）', videoUrl: reference.url, previewOnly: true,
   }] : []), ...delivery.audios.flatMap((reference, i) => reference.tag ? [{
     id: `final-audio-${i}`, value: reference.tag, label: reference.name, kind: 'audio', audioUrl: reference.url, previewOnly: true,
   }] : [])]
@@ -1115,7 +1240,7 @@ const finalReferenceMatcher = computed(() => {
 function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: DirectPromptDraft['mentions']) {
   promptCopyStatus.value = ''
   const keys = new Set<string>(), tags = new Set<string>()
-  const references = [...draft.delivery.images, ...draft.delivery.audios].flatMap(({ key, tag, name }) => {
+  const references = [...draft.delivery.images, ...(draft.delivery.videos ?? []), ...draft.delivery.audios].flatMap(({ key, tag, name }) => {
     if (!key || !tag || keys.has(key) || tags.has(tag)) return []
     keys.add(key)
     tags.add(tag)
@@ -1165,6 +1290,17 @@ watch(promptVoiceView, (view, previous) => {
     previous.cues.some(cue => cue.start === offset))
   promptInput.value?.remapDisplay(previous.text, view.text, remap)
 })
+let lastPreviewRangesCache: { key: string; value: ReturnType<typeof computePreviewRanges> } | undefined
+function computePreviewRanges(text: string) {
+  const view = promptVoiceView.value
+  const { prefix } = promptProjection.value
+  const full = joinPrompt(prefix, text)
+  const { mentions, problems, referenceAssets } = analyzePrompt(full)
+  const offset = full.length - text.length
+  const scenes = scriptVideoSceneReferenceProblems({ ...props.card, prompt: full }, referenceAssets)
+  return [...offsetMentions(mentions, offset), ...referenceRanges(problems, scenes, offset)]
+    .sort((a, b) => a.start - b.start)
+}
 function previewRanges(text: string) {
   if (directFinalDelivery.value) {
     const { byToken, matcher } = finalReferenceMatcher.value
@@ -1175,12 +1311,11 @@ function previewRanges(text: string) {
   const view = promptVoiceView.value
   const { prefix, mentions } = promptProjection.value
   if (text !== view.text) {
-    const full = joinPrompt(prefix, text)
-    const { mentions, problems, referenceAssets } = analyzePrompt(full)
-    const offset = full.length - text.length
-    const scenes = scriptVideoSceneReferenceProblems({ ...props.card, prompt: full }, referenceAssets)
-    return [...offsetMentions(mentions, offset), ...referenceRanges(problems, scenes, offset)]
-      .sort((a, b) => a.start - b.start)
+    const key = `${props.card.id}\0${prefix.length}\0${props.assets.length}\0${pendingPromptReferenceIds.value.join(',')}\0${text}`
+    if (lastPreviewRangesCache?.key === key) return lastPreviewRangesCache.value
+    const value = computePreviewRanges(text)
+    lastPreviewRangesCache = { key, value }
+    return value
   }
   const numberedAudioStarts = new Set(view.cues.filter(cue => cue.sourceStart < cue.sourceEnd).map(cue => cue.sourceStart))
   return [
@@ -1379,8 +1514,13 @@ watch([() => props.card.id, tab], ([cardId], [previousCardId]) => {
     finalDraft.value = undefined
   }
 })
+const sessionPromptAssetIds = new Set<string>()
 watch([() => props.promptMode, () => props.videoModel, () => props.videoProvider], resetPromptHistory)
-watch(() => props.card.id, () => { pendingPromptReferenceIds.value = [] })
+watch(() => props.card.id, () => {
+  pendingPromptReferenceIds.value = []
+  sessionPromptAssetIds.clear()
+  lastPreviewRangesCache = undefined
+})
 
 function editPrompt(display: string, input: HTMLTextAreaElement, previousSelection?: PromptSelection, option?: { binding?: ScriptVideoFinalPromptBinding }) {
   const direct = directFinalPrompt.value
@@ -1412,10 +1552,6 @@ const actionWarningId = useId()
 const actionWarnings = computed(() => {
   const warnings: string[] = []
   if (props.card.finalPromptEdit && !props.card.finalPromptEdit.text.trim()) warnings.push('请输入最终视频提示词。')
-  if (props.card.assetPlan?.issues.some(issue => issue.code !== 'ASSET_PLAN_MISSING') && !props.recoveringVideoDelivery)
-    warnings.push('请先处理本片段的素材问题。')
-  if (assetBindingRows.value.some(issue => issue.type === 'ambiguous') && !props.recoveringVideoDelivery)
-    warnings.push('请先确认本片段需要的参考素材。')
   if (props.card.manuallyAdded) return hasPromptBody.value ? warnings : [...warnings, '请输入视频提示词。']
   if (!props.card.shots.length) warnings.push('请先添加镜头。')
   else if (overLimit.value) warnings.push(`镜头合计 ${totalDuration.value} 秒，超过单段 30 秒上限。`)
@@ -1462,17 +1598,53 @@ const showLocateSegmentReference = computed(() => hasUnresolvedReferences.value 
   assetBindingRows.value.length > 0 || shotMaterialRows.value.some(row => row.issues.length)))
 const hasSegmentCheckIssues = computed(() => !!(segmentCheckMessages.value.length || assetBindingRows.value.length ||
   shotMaterialRows.value.some(row => row.issues.length) || cardMaterialIssues.value.length || showLocateSegmentReference.value))
+const segmentCheckIssueCount = computed(() => {
+  const shotIssueCount = shotMaterialRows.value.reduce((sum, row) => sum + row.issues.length, 0)
+  return segmentCheckMessages.value.length + assetBindingRows.value.length + shotIssueCount + cardMaterialIssues.value.length
+})
+const hasManualConflictPrompt = computed(() =>
+  hasBindingConflicts.value ||
+  shotMaterialRows.value.some(row => row.issues.some(item => item.issue.code === 'ASSET_PLAN_AMBIGUOUS')),
+)
 const hasSegmentChecks = computed(() => hasSegmentCheckIssues.value || shotMaterialRows.value.length > 0)
+function promptMentionBoundIds(mentions: readonly { id: string; literal: boolean; explicit: boolean; usage: string }[], characters: ReadonlySet<string>) {
+  return new Set(mentions
+    .filter(hit => !hit.literal && characters.has(hit.id) || hit.explicit && hit.usage !== 'context')
+    .map(hit => hit.id))
+}
+
+function reconcilePromptAssetIds(
+  previousCard: PreviewCard,
+  nextCard: PreviewCard,
+  nextBoundIds: ReadonlySet<string>,
+) {
+  const preservedIds = new Set<string>([
+    ...(nextCard.manualAssetIds ?? []),
+    ...(nextCard.manualReferenceAssetIds ?? []),
+    ...(nextCard.openingAssetIds ?? []),
+    ...nextCard.shots.flatMap(shot => [...(shot.visualAssetIds ?? []), ...(shot.speakerAssetIds ?? [])]),
+    ...(nextCard.assetBindingRequirements ?? []).flatMap(item => item.confirmed && item.assetId ? [item.assetId] : []),
+  ])
+  const kept = previousCard.assetIds.filter(id => nextBoundIds.has(id) || preservedIds.has(id) || !sessionPromptAssetIds.has(id))
+  const merged = [...new Set([...kept, ...nextBoundIds])]
+  for (const id of nextBoundIds) {
+    if (!previousCard.assetIds.includes(id)) sessionPromptAssetIds.add(id)
+  }
+  for (const id of [...sessionPromptAssetIds]) {
+    if (!nextBoundIds.has(id)) sessionPromptAssetIds.delete(id)
+  }
+  return merged
+}
+
 function updatePrompt(prompt: string): PreviewCard {
   const { mentions, pendingReferenceIds } = analyzePrompt(prompt)
   pendingPromptReferenceIds.value = pendingReferenceIds
   const characters = new Set(props.assets.filter(asset => asset.kind === 'character').map(asset => asset.id))
-  const assetIds = new Set(mentions
-    .filter(hit => !hit.literal && characters.has(hit.id) || hit.explicit && hit.usage !== 'context')
-    .map(hit => hit.id))
-  const next = {
-    ...replacePreviewPrompt(props.card, prompt, { before: savedPrompt.value.authoredMentions, after: mentions }),
-    assetIds: [...new Set([...props.card.assetIds, ...assetIds])],
+  const assetIds = promptMentionBoundIds(mentions, characters)
+  const replaced = replacePreviewPrompt(props.card, prompt, { before: savedPrompt.value.authoredMentions, after: mentions })
+  const next: PreviewCard = {
+    ...replaced,
+    assetIds: reconcilePromptAssetIds(props.card, replaced, assetIds),
   }
   if (next.excludedAssetIds) {
     next.excludedAssetIds = next.excludedAssetIds.filter(id => !assetIds.has(id))
@@ -1503,7 +1675,6 @@ function finishPromptEdit(text: string, blurred = false) {
   const authoredPrompt = joinPrompt(prefix, source)
   const result = analyzePrompt(authoredPrompt)
   pendingPromptReferenceIds.value = result.pendingReferenceIds
-  const ids = [...new Set([...props.card.assetIds, ...result.assetIds])]
   const saved = savedPrompt.value
   const savedText = textareaText(saved.normalizedText)
   const savedIncludesEdit = savedText === result.text || saved.view.source === view.source ||
@@ -1513,10 +1684,15 @@ function finishPromptEdit(text: string, blurred = false) {
   const nextText = props.card.assetPlan ? authoredPrompt : result.text
   const prompt = blurred && nextText === joinPrompt(prefix, view.source) && (!edited || savedIncludesEdit) ? saved.normalizedText
     : nextText === currentText ? props.card.prompt : nextText
-  if (prompt === props.card.prompt && ids.length === props.card.assetIds.length) return
   const after = prompt === authoredPrompt ? result.mentions : analyzePrompt(textareaText(prompt)).mentions
+  const characters = new Set(props.assets.filter(asset => asset.kind === 'character').map(asset => asset.id))
+  const nextBoundIds = new Set([...promptMentionBoundIds(after, characters), ...result.assetIds])
+  const replaced = replacePreviewPrompt(props.card, prompt, { before: savedPrompt.value.authoredMentions, after })
+  const ids = reconcilePromptAssetIds(props.card, replaced, nextBoundIds)
+  const sameIds = ids.length === props.card.assetIds.length && ids.every((id, index) => id === props.card.assetIds[index])
+  if (prompt === props.card.prompt && sameIds) return
   emit('update', checkedPromptUpdate({
-    ...replacePreviewPrompt(props.card, prompt, { before: savedPrompt.value.authoredMentions, after }),
+    ...replaced,
     assetIds: ids,
   }))
 }
@@ -1805,6 +1981,97 @@ p {
   overflow-wrap: anywhere;
 }
 .sv-segment-checks > summary { padding: 5px 0; color: var(--text-0); font-weight: 650; cursor: pointer; }
+.sv-check-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--action-danger, var(--error, #f88787)) 16%, transparent);
+  color: var(--action-danger, var(--error, #f88787));
+  font-size: 10px;
+  font-weight: 650;
+  vertical-align: middle;
+}
+.sv-reference-add-toggle {
+  min-height: 22px;
+  padding: 1px 7px;
+  font-size: 11px;
+}
+.sv-reference-picker {
+  display: grid;
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-input, var(--bg-2));
+}
+.sv-reference-picker-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-1, var(--surface-raised));
+  color: var(--text-0);
+  font-size: 12px;
+}
+.sv-reference-picker-list {
+  display: grid;
+  gap: 3px;
+  max-height: 196px;
+  overflow-y: auto;
+}
+.sv-reference-picker-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-0);
+  text-align: left;
+  cursor: pointer;
+}
+.sv-reference-picker-option:hover,
+.sv-reference-picker-option:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.sv-reference-picker-copy {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+.sv-reference-picker-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 550;
+}
+.sv-reference-picker-copy small {
+  color: var(--text-2);
+  font-size: 11px;
+}
+.sv-reference-conflict-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--warning, #d97706) 45%, transparent);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: color-mix(in srgb, var(--warning, #d97706) 10%, transparent);
+  color: var(--text-0);
+  font-size: 11px;
+  line-height: 1.5;
+}
 .sv-segment-checks[data-has-issues] {
   border-color: color-mix(in srgb, var(--action-danger, var(--error, #f88787)) 55%, transparent);
 }
@@ -2011,6 +2278,10 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.sv-thumb-black-video {
+  background: #0d0e11;
+  color: rgba(255, 255, 255, 0.8);
 }
 .sv-asset-copy {
   flex: 1;

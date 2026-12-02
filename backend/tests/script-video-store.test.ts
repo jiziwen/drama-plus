@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
 import { randomUUID } from 'node:crypto'
 import { mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -12,6 +12,16 @@ import { diffScriptVideoChanges } from '../src/services/script-video-sync'
 import { buildScriptVideoDelivery } from '../src/services/script-video-delivery'
 import type { ScriptVideoGenerationStatus } from '../src/services/script-video-generation'
 import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../src/services/script-video-resolution'
+
+const isolatedDbDir = mkdtempSync(join(tmpdir(), 'script-video-store-db-'))
+process.env.SQLITE_PATH = join(isolatedDbDir, 'test.sqlite3')
+process.env.HUOBAO_DATA_DIR = isolatedDbDir
+process.env.MYSQL_AUTO_IMPORT = 'false'
+after(async () => {
+  const { db } = await import('../src/db/index')
+  db.$client.close()
+  rmSync(isolatedDbDir, { recursive: true, force: true })
+})
 
 const STYLE = { id: 'custom' as const, name: '夜色写实', prefix: '  冷色原文\r\n\r\n声音规则  \r\n' }
 const STYLE_TWO = { id: 'custom' as const, name: '暖色质感', prefix: '暖色原文\n\n灯光规则\n' }
@@ -590,20 +600,13 @@ test('已保存的资产提示词只补齐一次，后续编辑会原样保存',
   const project = await store.create('旧资产')
   const rawCloth = '素色柔软布巾，适合甩搭肩部。'
   const rawWolf = '手改的银灰长毛。'
-  const source = '旧制作包'
-  await store.codexImport(project.id, source, project.title, false, ({ project, ledger }) => {
-    project.assets = [
+  await store.mutateAssets(project.id, () => ({
+    assets: [
       { id: 'cloth', kind: 'prop', name: '擦桌布', image: '/static/images/cloth.png', imagePrompt: rawCloth },
       { id: 'wolf', kind: 'creature', name: '灰狼', image: '', imagePrompt: rawWolf },
-    ]
-    ledger.assets = {
-      'asset:cloth': { id: 'cloth', sourceHash: 'cloth-source', base: { source: { imagePrompt: rawCloth } } },
-      'asset:wolf': { id: 'wolf', sourceHash: 'wolf-source', base: {
-        source: { imagePrompt: '银灰长毛。' }, local: { imagePrompt: '银灰长毛。' },
-      } },
-    }
-    return { result: undefined, commit: true }
-  })
+    ],
+    result: undefined,
+  }))
   const db = new Database(join(directory, 'workspace.sqlite3'))
   try { db.pragma('user_version = 0') } finally { db.close() }
 
@@ -615,12 +618,6 @@ test('已保存的资产提示词只补齐一次，后续编辑会原样保存',
     assert.equal(cloth.image, '/static/images/cloth.png')
     assert.match(wolf.imagePrompt, /纯白无缝背景/u)
     assert.ok(wolf.imagePrompt.includes(rawWolf))
-    const baselines = await migrated.codexImport(project.id, source, project.title, false,
-      ({ ledger }) => ({ result: ledger.assets }))
-    assert.equal(baselines['asset:cloth'].base?.local?.imagePrompt, cloth.imagePrompt)
-    assert.equal(baselines['asset:cloth'].base?.source.imagePrompt, rawCloth)
-    assert.equal(baselines['asset:cloth'].sourceHash, 'cloth-source')
-    assert.equal(baselines['asset:wolf'].base?.local?.imagePrompt, '银灰长毛。')
     await migrated.applyChanges(project.id, {
       clientId: randomUUID(), sequence: 1,
       changes: [{ target: 'asset', id: 'cloth', fields: { imagePrompt: '手动指定灰色背景。' } }],
@@ -1028,6 +1025,7 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
       const createdJob = ((await response.json()) as any).data
       assert.equal(createdJob.checkpoint, undefined)
       assert.equal(createdJob.resumeKey, undefined)
+      assert.equal(createdJob.resumeParts, undefined)
       let state = await store.getJob(partial.id, createdJob.id)
       for (let i = 0; i < 100 && !['completed','failed'].includes(state.status); i++) { await new Promise(resolve => setTimeout(resolve, 10)); state = await store.getJob(partial.id, createdJob.id) }
       return state
@@ -1040,23 +1038,52 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
     const publicList = ((await (await partialApp.request(`http://localhost/projects/${partial.id}/jobs`)).json()) as any).data
     assert.equal(publicOne.checkpoint, undefined)
     assert.equal(publicOne.resumeKey, undefined)
+    assert.equal(publicOne.resumeParts, undefined)
     assert.equal(publicOne.progress.completed, 1)
-    assert.ok(publicList.every((item:any) => item.checkpoint === undefined && item.resumeKey === undefined))
+    assert.ok(publicList.every((item:any) => item.checkpoint === undefined && item.resumeKey === undefined && item.resumeParts === undefined))
     assert.equal((await store.get(partial.id)).revision, partial.revision)
     assert.equal((await store.get(partial.id)).episodes[0].cards[0].prompt, '')
     const staleResume = await partialApp.request(`http://localhost${partialRoot}/storyboard`, {method:'POST',headers,body:JSON.stringify({model:'changed-model',resumeFromJobId:firstPartial.id})})
     assert.equal(staleResume.status, 409)
-    assert.equal(((await staleResume.json()) as any).errorCode, 'RESUME_MISMATCH')
+    const staleResumePayload = (await staleResume.json()) as any
+    assert.equal(staleResumePayload.errorCode, 'RESUME_MISMATCH')
+    assert.match(staleResumePayload.message, /文字模型已变化/)
     assert.equal(attempts.length, 1)
     let appearanceChanged = await store.get(partial.id)
     appearanceChanged.episodes[0].characterAppearanceNotes = '甲改穿外套。'
     appearanceChanged = await store.update(partial.id, appearanceChanged, appearanceChanged.revision, session)
     const changedAppearanceResume = await partialApp.request(`http://localhost${partialRoot}/storyboard`, {method:'POST',headers,body:JSON.stringify({configId:1,model:'model-a',resumeFromJobId:firstPartial.id})})
     assert.equal(changedAppearanceResume.status, 409)
-    assert.equal(((await changedAppearanceResume.json()) as any).errorCode, 'RESUME_MISMATCH')
+    const changedAppearancePayload = (await changedAppearanceResume.json()) as any
+    assert.equal(changedAppearancePayload.errorCode, 'RESUME_MISMATCH')
+    assert.match(changedAppearancePayload.message, /人物造型设置已变化/)
     assert.equal(attempts.length, 1)
     appearanceChanged.episodes[0].characterAppearanceNotes = ''
+    const prevResolution = appearanceChanged.episodes[0].resolution
+    appearanceChanged.episodes[0].resolution = prevResolution === '720P' ? '1080P' : '720P'
+    appearanceChanged = await store.update(partial.id, appearanceChanged, appearanceChanged.revision, session)
+    const changedVideoSpecsResume = await partialApp.request(`http://localhost${partialRoot}/storyboard`, {method:'POST',headers,body:JSON.stringify({configId:1,model:'model-a',resumeFromJobId:firstPartial.id})})
+    assert.equal(changedVideoSpecsResume.status, 409)
+    const changedVideoSpecsPayload = (await changedVideoSpecsResume.json()) as any
+    assert.equal(changedVideoSpecsPayload.errorCode, 'RESUME_MISMATCH')
+    assert.match(changedVideoSpecsPayload.message, /视频模型或画幅规格已变化/)
+    appearanceChanged.episodes[0].resolution = prevResolution
     await store.update(partial.id, appearanceChanged, appearanceChanged.revision, session)
+    // Legacy checkpoint without resumeParts should clearly explain why exact diff is unavailable.
+    await store.mutate(partial.id, record => {
+      record.jobs.push({
+        id: 'legacy-failed-job', projectId: partial.id, episodeId: partial.episodeId,
+        action: 'storyboard', storyboardMode: 'cultivation', status: 'failed',
+        createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+        resumeKey: 'legacy-digest', checkpoint: { cards: [], production: checkpointProduction, attempts: 1 },
+      })
+      return { result: null }
+    })
+    const legacyResume = await partialApp.request(`http://localhost${partialRoot}/storyboard`, {method:'POST',headers,body:JSON.stringify({configId:1,model:'model-a',resumeFromJobId:'legacy-failed-job'})})
+    assert.equal(legacyResume.status, 409)
+    const legacyResumePayload = (await legacyResume.json()) as any
+    assert.equal(legacyResumePayload.errorCode, 'RESUME_MISMATCH')
+    assert.match(legacyResumePayload.message, /旧断点未记录细项指纹/)
     const invalidList = await partialApp.request(`http://localhost${partialRoot}/storyboard`, {method:'POST',headers,body:JSON.stringify({autoSelectCharacterBases:['  ']})})
     assert.equal(invalidList.status, 400)
     const changedWhitelist = await runPartial('model-a', ['张三'])

@@ -137,7 +137,7 @@ test('script-to-video authorizes Jimeng once and restores an overnight task usin
   const preview = await request(`${episodeUrl}/final-prompt`, 'POST', { ...body, cardId: card.id, cardVersion: card.version })
   assert.equal(preview.status, 200, preview.payload.message)
   assert.match(preview.payload.data.prompt, /总时长：12秒/u)
-  assert.match(preview.payload.data.prompt, /镜头\s*01（0–12秒）/u)
+  assert.match(preview.payload.data.prompt, /镜头\s*01（0-12秒）/u)
 
   const unauthorized = await routes.request(videoUrl, { method: 'POST', headers, body: JSON.stringify(body) })
   assert.equal(unauthorized.status, 403)

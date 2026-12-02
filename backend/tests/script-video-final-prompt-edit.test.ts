@@ -3,7 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { normalizeScriptVideoFinalPromptEdit, resolveScriptVideoFinalPromptEdit } from '../src/services/script-video-final-prompt-edit'
+import { normalizeScriptVideoFinalPromptEdit, resolveScriptVideoFinalPromptEdit, syncScriptVideoFinalPromptEditDisplay } from '../src/services/script-video-final-prompt-edit'
 import { ScriptVideoStore, scriptVideoReferencedAssetIds } from '../src/services/script-video-store'
 import { diffScriptVideoChanges } from '../src/services/script-video-sync'
 
@@ -128,4 +128,72 @@ test('最终提示词和引用快照整体持久化，原始提示词更换时�
     await store.close()
     await rm(directory, { recursive: true, force: true })
   }
+})
+
+test('方案 A 同步编辑区展示时保留手写 @资产名，同时更新顶部参考素材与编号', () => {
+  const assets = [
+    { id: 'hall', name: '客栈大堂', kind: 'scene' },
+    { id: 'xiaye', name: '夏叶', kind: 'character' },
+    { id: 'wounded', name: '夏叶·渡劫伤妆', kind: 'character' },
+    { id: 'noimg', name: '未生图道具', kind: 'prop' },
+  ]
+  const edit = {
+    text: '参考素材：\n@图片1 是 客栈大堂 的场景布局参考图。\n\n镜头 01\n画面与动作：@夏叶·渡劫伤妆 拿起 @未生图道具。',
+    references: [
+      { tag: '@图片1', key: 'image:hall', name: '客栈大堂' },
+      { tag: '@夏叶·渡劫伤妆', key: 'image:wounded', name: '夏叶·渡劫伤妆', named: true as const },
+      { tag: '@未生图道具', key: 'image:noimg', name: '未生图道具', named: true as const },
+    ],
+  }
+  const delivery = {
+    prompt: '参考素材：\n@图片1 是 客栈大堂 的场景布局参考图。\n@图片2 是 夏叶·渡劫伤妆 的人物造型参考图。\n\n镜头 01\n画面与动作：夏叶·渡劫伤妆 拿起 未生图道具。',
+    images: [
+      { key: 'image:hall', tag: '@图片1' },
+      { key: 'image:wounded', tag: '@图片2' },
+    ],
+    audios: [],
+  }
+  const displayed = syncScriptVideoFinalPromptEditDisplay(edit, delivery, assets, 'reference-guide')
+  assert.match(displayed, /^参考素材：\n@图片1 是 客栈大堂 的场景布局参考图。\n@图片2 是 夏叶·渡劫伤妆 的人物造型参考图。\n\n/u)
+  assert.match(displayed, /画面与动作：@夏叶·渡劫伤妆 拿起 @未生图道具。$/u)
+
+  // 无命名 @ 引用时，直接返回服务端交付文本（兼容风格切换等）
+  const plainEdit = { text: '画面与动作：夏叶回头。', references: [] }
+  assert.equal(
+    syncScriptVideoFinalPromptEditDisplay(plainEdit, { prompt: '风格前缀\n\n画面与动作：夏叶回头。' }, assets, 'reference-guide'),
+    '风格前缀\n\n画面与动作：夏叶回头。',
+  )
+})
+
+test('参考素材区手写无序号的 @资产名 行，切段重载同步展示时不重复追加', () => {
+  const assets = [
+    { id: 'fang', name: '方闲_白袍造型', kind: 'character' },
+    { id: 'zhong', name: '钟不慎', kind: 'character' },
+  ]
+  const text = [
+    '参考素材：',
+    '@图片1 是 方闲_白袍造型 的人物造型参考图。',
+    '@视频1 为纯黑占位视频，不参与本段视频制作。',
+    '@钟不慎 是 2',
+    '',
+    '镜头 01',
+    '画面与动作：方闲落地。',
+  ].join('\n')
+  const edit = {
+    text,
+    references: [
+      { tag: '@图片1', key: 'image:fang', name: '方闲_白袍造型' },
+      { tag: '@视频1', key: 'video:black-placeholder', name: '纯黑占位视频' },
+      { tag: '@钟不慎', key: 'image:zhong', name: '钟不慎', named: true as const },
+    ],
+  }
+  const delivery = {
+    prompt: text,
+    images: [{ key: 'image:fang', tag: '@图片1' }],
+    videos: [{ key: 'video:black-placeholder', tag: '@视频1' }],
+    audios: [],
+  }
+  const displayed = syncScriptVideoFinalPromptEditDisplay(edit, delivery, assets, 'reference-guide')
+  assert.equal(displayed.match(/@钟不慎 是 2/gu)?.length, 1)
+  assert.equal(displayed, text)
 })

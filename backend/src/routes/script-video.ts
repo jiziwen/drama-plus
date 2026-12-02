@@ -1,9 +1,12 @@
 import { registerScriptVideoQueueRoutes } from './script-video-queue.js'
-import { registerCodexImportRoutes } from './script-video-codex-import.js'
 import { registerScriptVideoProjectExportRoutes } from './script-video-project-export.js'
-import { mergeProjectAssets, registerScriptVideoAssetExtractionRoutes } from './script-video-asset-extraction.js'
+import {
+  buildScriptVideoExtractionExistingAssets,
+  mergeProjectAssets,
+  registerScriptVideoAssetExtractionRoutes,
+} from './script-video-asset-extraction.js'
 import { extractScriptVideoAssets } from '../services/script-video-asset-extraction.js'
-import { episodeAssetSourceDigest } from '../services/script-video-episode-assets.js'
+import { episodeAssetSourceDigest, scriptVideoAssetBelongsToEpisode } from '../services/script-video-episode-assets.js'
 import { createScriptVideoAssetImages } from './script-video-asset-images.js'
 import { registerScriptVideoVoiceGenerationRoutes } from './script-video-voice-generation.js'
 import { Hono } from 'hono'
@@ -48,7 +51,7 @@ import {
   type ScriptVideoGenerationStatus,
 } from '../services/script-video-generation.js'
 import { getScriptVideoMissingVoices, getScriptVideoVoiceInputs } from '../services/script-video-delivery.js'
-import { scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration } from '../services/script-video-capabilities.js'
+import { resolveScriptVideoCardDuration, scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration } from '../services/script-video-capabilities.js'
 import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../services/script-video-resolution.js'
 import { isSeedance25Model } from '../services/seedance-models.js'
 import { assertScriptVideoFormal, getScriptVideoContentWarnings, ScriptVideoAIError, type ScriptVideoCard, type ScriptVideoInput } from '../services/script-video-types.js'
@@ -107,6 +110,17 @@ function episodeOf(project: ScriptVideoProject, episodeId: string) {
   if (!episode) throw new ScriptVideoStoreError('分集不存在', 404, 'NOT_FOUND')
   return episode
 }
+function deliveryEpisodeAssetIds(project: ScriptVideoProject, episode: ScriptVideoProject['episodes'][number]): string[] | undefined {
+  const planned = episode.assetPlan?.assetIds ?? episode.allowedAssetIds
+  if (planned) return [...planned]
+  const hasEpisodeTags = project.assets.some(asset => Array.isArray(asset.sourceEpisodes) && asset.sourceEpisodes.length > 0)
+  if (!hasEpisodeTags) return undefined
+  const cardIds = new Set((episode.cards ?? []).flatMap((card: any) => [...(card.assetIds ?? []), ...(card.manualAssetIds ?? []), ...(card.manualReferenceAssetIds ?? [])]))
+  return project.assets
+    .filter(asset => cardIds.has(asset.id) || asset.sourceEpisodes?.includes(episode.number))
+    .map(asset => asset.id)
+}
+
 function episodeVideoResolution(project: ScriptVideoProject, episode: {
   modelProvider?: string | null; modelName?: string | null; resolution?: string; videoResolutions?: Record<string, string>
 }, options: { cardId?: string; model?: string; provider?: string } = {}) {
@@ -212,21 +226,18 @@ function digest(
   }
   const textInput = action !== 'video' && !video && !legacyText
   if (textInput) {
-    assets = assets.map(asset => ({ id: asset.id, name: asset.name, kind: asset.kind,
-      ...(asset.assetIdentity && { assetIdentity: asset.assetIdentity }),
-      ...(asset.aliases?.length && { aliases: asset.aliases }),
-      ...(asset.occurrences?.length && { occurrences: asset.occurrences }),
-      ...(asset.kind === 'character' && { nameInScript: scriptVideoCharacterName(asset), base: scriptVideoCharacterBase(asset),
-        hasVoiceReference: !!asset.voiceAudio?.url }) }))
-  }
-  const textCard = (card: any) => {
-    if (!card) return card
-    const { status, version, videoUrl, videoVersions, referenceFrameSettings, ...input } = card
-    return input
+    assets = action === 'storyboard'
+      ? storyboardTextDigestAssets(project, ep)
+      : assets.map(asset => ({ id: asset.id, name: asset.name, kind: asset.kind,
+          ...(asset.assetIdentity && { assetIdentity: asset.assetIdentity }),
+          ...(asset.aliases?.length && { aliases: asset.aliases }),
+          ...(asset.occurrences?.length && { occurrences: asset.occurrences }),
+          ...(asset.kind === 'character' && { nameInScript: scriptVideoCharacterName(asset), base: scriptVideoCharacterBase(asset),
+            hasVoiceReference: !!asset.voiceAudio?.url }) }))
   }
   const selectedCards = perCard ? [previousCard, card] : ep.cards
   const digestCards = action === 'video' ? [videoInput(previousCard, true), videoInput(card)]
-    : textInput ? selectedCards.map(textCard) : selectedCards.map((card: any) => {
+    : textInput ? selectedCards.map(textDigestCard) : selectedCards.map((card: any) => {
       if (!card) return card
       const { videoVersions, referenceFrameSettings, ...fields } = card
       // Version-zero video jobs used the revisions-shaped snapshot. Ordinary
@@ -257,10 +268,50 @@ function digest(
   }
   return createHash('sha256').update(JSON.stringify(input)).digest('hex')
 }
+function storyboardTextDigestAssets(project: ScriptVideoProject, ep: ScriptVideoProject['episodes'][number]) {
+  const allowed = ep.allowedAssetIds?.length ? new Set<string>(ep.allowedAssetIds) : undefined
+  const scopedAssets = project.assets.filter(asset => allowed?.has(asset.id) || scriptVideoAssetBelongsToEpisode(asset, ep.number))
+  return scopedAssets.map(asset => {
+    const occurrences = asset.occurrences?.length
+      ? asset.occurrences.filter((item: { episodeNumber?: number }) => item.episodeNumber === undefined || item.episodeNumber === ep.number)
+      : asset.occurrences
+    return { id: asset.id, name: asset.name, kind: asset.kind,
+      ...(asset.assetIdentity && { assetIdentity: asset.assetIdentity }),
+      ...(asset.aliases?.length && { aliases: asset.aliases }),
+      ...(occurrences?.length && { occurrences }),
+      ...(asset.kind === 'character' && { nameInScript: scriptVideoCharacterName(asset), base: scriptVideoCharacterBase(asset),
+        hasVoiceReference: !!asset.voiceAudio?.url }) }
+  })
+}
+function textDigestCard(card: any) {
+  if (!card) return card
+  const { status, version, videoUrl, videoVersions, referenceFrameSettings, ...input } = card
+  return input
+}
+const STORYBOARD_RESUME_PART_LABELS = [
+  ['script', '本集剧本'],
+  ['assets', '本集素材'],
+  ['storyboardMode', '分镜模式'],
+  ['textModel', '文字模型'],
+  ['style', '画面风格'],
+  ['combat', '高燃打斗设置'],
+  ['systemPrompt', '附加说明'],
+  ['appearance', '人物造型设置'],
+  ['outline', '分镜草稿或大纲'],
+  ['videoSpecs', '视频模型或画幅规格'],
+  ['textConfigs', '文字模型服务配置'],
+  ['projectSettings', '项目设置'],
+] as const
+function shortHash(value: unknown): string {
+  return createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16)
+}
 /** Bind a checkpoint to the exact project snapshot and effective text options.
  * A change to any active text configuration invalidates reuse conservatively.
  * API keys only contribute through the final digest and are never stored. */
-function storyboardResumeKey(project: ScriptVideoProject, episodeId: string, body: any, mode: ScriptVideoStoryboardMode): string {
+function storyboardResumeSnapshot(project: ScriptVideoProject, episodeId: string, body: any, mode: ScriptVideoStoryboardMode): {
+  key: string
+  parts: Record<string, string>
+} {
   const ep = episodeOf(project, episodeId)
   const configs = db.select().from(schema.aiServiceConfigs)
     .where(eq(schema.aiServiceConfigs.serviceType, 'text')).all()
@@ -274,11 +325,92 @@ function storyboardResumeKey(project: ScriptVideoProject, episodeId: string, bod
     storyboardMode: mode,
     configs,
   }
-  return createHash('sha256').update(JSON.stringify({
+  const key = createHash('sha256').update(JSON.stringify({
     schema: 'script-video-direct-storyboard-v1',
     projectDigest: digest(project, episodeId, 'storyboard'),
     textOptions,
   })).digest('hex')
+  const { stylePreset, combatEnabled, systemPrompt, autoSelectCharacterBases, ...otherSettings } = project.settings ?? {}
+  const parts: Record<string, string> = {
+    script: shortHash({ script: ep.script, confirmedScript: ep.confirmedScript, confirmed: ep.confirmed }),
+    assets: shortHash({
+      assets: storyboardTextDigestAssets(project, ep),
+      allowedAssetIds: ep.allowedAssetIds,
+      assetSourceDigest: ep.assetSourceDigest,
+    }),
+    storyboardMode: shortHash({ storyboardMode: mode }),
+    textModel: shortHash({
+      configId: textOptions.configId,
+      model: textOptions.model,
+      epTextConfigId: ep.textConfigId,
+      epTextModel: ep.textModel,
+    }),
+    style: shortHash({ stylePreset }),
+    combat: shortHash({ effective: textOptions.combatEnabled, settings: combatEnabled }),
+    systemPrompt: shortHash({ effective: textOptions.systemPrompt, settings: systemPrompt }),
+    appearance: shortHash({
+      characterAppearanceNotes: ep.characterAppearanceNotes,
+      effective: textOptions.autoSelectCharacterBases,
+      settings: autoSelectCharacterBases,
+    }),
+    outline: shortHash({
+      outlineConfirmed: ep.outlineConfirmed,
+      outlineDurationPolicy: ep.outlineDurationPolicy,
+      production: ep.production,
+      cards: (ep.cards ?? []).map(textDigestCard),
+    }),
+    videoSpecs: shortHash({
+      modelKey: ep.modelKey,
+      modelConfigId: ep.modelConfigId,
+      modelName: ep.modelName,
+      aspectRatio: ep.aspectRatio,
+      resolution: ep.resolution,
+    }),
+    textConfigs: shortHash({ configs }),
+    projectSettings: shortHash({
+      title: project.title,
+      hasSettings: project.settings !== undefined,
+      otherSettings,
+    }),
+  }
+  return { key, parts }
+}
+function formatResumeChangedLabels(previousParts: Record<string, string> | undefined, currentParts: Record<string, string>): string | undefined {
+  if (!previousParts) return undefined
+  const changed = STORYBOARD_RESUME_PART_LABELS
+    .filter(([key]) => previousParts[key] !== currentParts[key])
+    .map(([, label]) => label)
+  if (!changed.length) return undefined
+  return changed.length > 3 ? `${changed.slice(0, 3).join('、')}等` : changed.join('、')
+}
+function describeStoryboardResumeMismatch(options: {
+  requested: ScriptVideoJob | undefined
+  previous: ScriptVideoJob | undefined
+  lastResume: ScriptVideoJob | undefined
+  current: { key: string; parts: Record<string, string> }
+  retryCurrentSegment: boolean
+}): string {
+  const { requested, previous, lastResume, current, retryCurrentSegment } = options
+  if (!requested || requested.status !== 'failed' || (!requested.checkpoint && !requested.assetExtractionCheckpoint)) {
+    return '该断点任务已不存在或状态已更新，请刷新状态或重新生成整集。'
+  }
+  if (requested.code === 'STORYBOARD_SKILL_CHANGED') {
+    return '分镜规则已更新，旧断点无法继续，请重新生成整集。'
+  }
+  if (requested.resumeKey === current.key) {
+    if (previous?.id === requested.id && previous.code === 'STORYBOARD_REPAIRS_EXHAUSTED' && !retryCurrentSegment) {
+      return '当前失败片段修复次数已用尽，请选择继续修复该段或重新生成整集。'
+    }
+    if (lastResume?.status === 'canceled' || (previous && previous.id !== requested.id)) {
+      return '该断点之后已有更新的任务或取消记录，请刷新状态或重新生成整集。'
+    }
+  }
+  if (!requested.resumeParts) {
+    return '旧断点未记录细项指纹（可能因代码升级或设置变化失效），请重新生成整集。'
+  }
+  const changed = formatResumeChangedLabels(requested.resumeParts, current.parts)
+  if (changed) return `${changed}已变化，无法从断点继续，请重新生成整集。`
+  return '断点校验版本或运行环境已变化，无法从断点继续，请重新生成整集。'
 }
 async function storyboardBatchSize(configId: number | undefined, job: ScriptVideoJob) {
   const { checkpoint, progress } = job
@@ -399,7 +531,6 @@ export function createScriptVideoRoutes(
   const app = new Hono()
   const queue = store.queue
   registerScriptVideoQueueRoutes(app, store, queue)
-  registerCodexImportRoutes(app, store, respondError)
   registerScriptVideoProjectExportRoutes(app, store, respondError)
   registerScriptVideoAssetExtractionRoutes(app, store, respondError, dependencies.extractScriptVideoAssets)
   registerScriptVideoVoiceGenerationRoutes(app, store, respondError)
@@ -1000,7 +1131,7 @@ export function createScriptVideoRoutes(
           : source === 'missing' ? '先生成上一段视频，系统会自动补入成片尾帧。'
             : lightingPlan.some(range => range.pendingCardId) ? '同场上一段正在制作，出片后将自动补入光线参考图。' : undefined
         for (const warning of lighting.warnings) warnings.add(warning)
-        const result = await previewScriptVideoPrompt({ card, assets: project.assets, cast, stylePreset, projectId: id, episodeId,
+        const result = await previewScriptVideoPrompt({ card, assets: project.assets, episodeAssetIds: deliveryEpisodeAssetIds(project, episode), cast, stylePreset, projectId: id, episodeId,
           selection: hasSelection ? {
             configId: body.configId, model: body.model, aspectRatio: body.aspectRatio,
             resolution: body.resolution ?? episodeVideoResolution(project, episode, { cardId: card.id, model: body.model }),
@@ -1188,7 +1319,8 @@ export function createScriptVideoRoutes(
               'AI_ACTIVE',
             )
           const base = digest(record.project, episodeId, action, body.cardId)
-          const resumeKey = action === 'storyboard' && storyboardMode ? storyboardResumeKey(record.project, episodeId, body, storyboardMode) : undefined
+          const resumeSnapshot = action === 'storyboard' && storyboardMode ? storyboardResumeSnapshot(record.project, episodeId, body, storyboardMode) : undefined
+          const resumeKey = resumeSnapshot?.key
           const resumable = resumeKey ? record.jobs.slice().reverse().filter(item =>
             item.action === 'storyboard' && item.episodeId === episodeId && item.resumeKey &&
             (item.status === 'canceled' || (item.status === 'failed' && (item.checkpoint || item.assetExtractionCheckpoint)))) : []
@@ -1200,7 +1332,11 @@ export function createScriptVideoRoutes(
           if (action === 'storyboard' && body.resumeFromJobId !== undefined &&
               (!previous || previous.id !== body.resumeFromJobId ||
                 (previous.code === 'STORYBOARD_REPAIRS_EXHAUSTED' && !retryCurrentSegment))) {
-            throw new ScriptVideoStoreError('当前剧本、素材或设置已变化，请重新生成整集。', 409, 'RESUME_MISMATCH')
+            const requested = record.jobs.find(item => item.id === body.resumeFromJobId && item.action === 'storyboard' && item.episodeId === episodeId)
+            const reason = resumeSnapshot
+              ? describeStoryboardResumeMismatch({ requested, previous, lastResume, current: resumeSnapshot, retryCurrentSegment })
+              : '当前剧本、素材或设置已变化，请重新生成整集。'
+            throw new ScriptVideoStoreError(reason, 409, 'RESUME_MISMATCH')
           }
           if (body.retryCurrentSegment === true && !retryCurrentSegment)
             throw new ScriptVideoStoreError('当前没有可继续修复的失败片段，请刷新任务状态。', 409, 'RESUME_MISMATCH')
@@ -1225,8 +1361,9 @@ export function createScriptVideoRoutes(
             createdAt: now,
             updatedAt: now,
             ...(storyboardMode && { storyboardMode }),
-            ...(resumeKey ? {
-              resumeKey,
+            ...(resumeSnapshot ? {
+              resumeKey: resumeSnapshot.key,
+              resumeParts: resumeSnapshot.parts,
               ...(checkpoint ? { checkpoint } : {}),
               ...(previous?.assetExtractionCheckpoint && !freshAfterFailure && { assetExtractionCheckpoint: structuredClone(previous.assetExtractionCheckpoint) }),
               progress: checkpoint && previous?.progress
@@ -1277,8 +1414,9 @@ export function createScriptVideoRoutes(
         const sourceDigest = episodeAssetSourceDigest(ep.confirmedScript)
         if (ep.assetSourceDigest !== sourceDigest) {
           const extracted = await extract({
-            sources: [{ title: (ep.title || `第${ep.number}集`).slice(0, 400), script: ep.confirmedScript, episodeNumber: ep.number }],
-            existingAssets: project.assets,
+            sources: [{ episodeId: ep.id, title: (ep.title || `第${ep.number}集`).slice(0, 400), script: ep.confirmedScript, episodeNumber: ep.number }],
+            existingAssets: buildScriptVideoExtractionExistingAssets(project.assets),
+            style: project.settings?.stylePreset?.prefix,
             configId: body.configId ?? ep.textConfigId,
             model: body.model ?? ep.textModel,
             signal,
@@ -1300,23 +1438,28 @@ export function createScriptVideoRoutes(
             const current = record.jobs.find(item => item.id === job.id)
             if (current?.status !== 'running' || signal.aborted)
               throw new ScriptVideoStoreError('文字任务已停止', 409, 'CANCELED')
-            if (digest(record.project, job.episodeId, 'storyboard') !== base || !job.storyboardMode ||
-                storyboardResumeKey(record.project, job.episodeId, body, job.storyboardMode) !== current.resumeKey)
-              throw new ScriptVideoStoreError('提取期间剧本、资产或模型设置已更新，请重新生成。', 409, 'STALE')
+            const beforeExtract = job.storyboardMode ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode) : undefined
+            if (digest(record.project, job.episodeId, 'storyboard') !== base || !beforeExtract || beforeExtract.key !== current.resumeKey) {
+              const changed = beforeExtract ? formatResumeChangedLabels(current.resumeParts, beforeExtract.parts) : undefined
+              throw new ScriptVideoStoreError(`提取期间${changed ?? '剧本、资产或模型设置'}已更新，请重新生成。`, 409, 'STALE')
+            }
             const target = episodeOf(record.project, job.episodeId)
             record.project.assets = mergeProjectAssets(record.project.assets, extracted).assets
             target.assetSourceDigest = sourceDigest
             delete current.assetExtractionCheckpoint
             if (target.storyboardMode) refreshScriptVideoAssetPlan(target, record.project.assets)
             current.progress = { phase: 'planning', completed: 0, total: 0 }
-            current.resumeKey = storyboardResumeKey(record.project, job.episodeId, body, job.storyboardMode)
+            const nextResume = storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode!)
+            current.resumeKey = nextResume.key
+            current.resumeParts = nextResume.parts
             current.updatedAt = new Date().toISOString()
-            return { result: { assets: record.project.assets, resumeKey: current.resumeKey,
+            return { result: { assets: record.project.assets, resumeKey: current.resumeKey, resumeParts: current.resumeParts,
               base: digest(record.project, job.episodeId, 'storyboard') }, documentChanged: true }
           })
           project.assets = updated.assets
           ep.assetSourceDigest = sourceDigest
           job.resumeKey = updated.resumeKey
+          job.resumeParts = updated.resumeParts
           base = updated.base
         }
       }
@@ -1413,15 +1556,21 @@ export function createScriptVideoRoutes(
           // A browser-owned batch reservation still needs the card to exist.
           removesPendingCard = queue.list(job.projectId, job.episodeId).some(item => !proposed.has(item.cardId))
         }
+        const currentResume = job.action === 'storyboard'
+          ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE)
+          : undefined
         if (
           removedTarget || removesPendingCard || digest(record.project, job.episodeId, job.action, body.cardId) !== base
-          || (job.action === 'storyboard' && job.resumeKey !== storyboardResumeKey(record.project, job.episodeId, body, job.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE))
+          || (currentResume && job.resumeKey !== currentResume.key)
         ) {
+          const changed = currentResume ? formatResumeChangedLabels(job.resumeParts, currentResume.parts) : undefined
           current.status = 'failed'
           current.code = 'STALE'
           current.staleResult = true
           current.result = result
-          current.error = removesPendingCard ? '编排结果会移除等待生成的分镜，本次结果已保留' : '输入已更新，本次结果已保留，可在任务中查看'
+          current.error = removesPendingCard
+            ? '编排结果会移除等待生成的分镜，本次结果已保留'
+            : `${changed ?? '输入'}已更新，本次结果已保留，可在任务中查看`
           current.updatedAt = new Date().toISOString()
           return { result: null }
         }
@@ -1577,7 +1726,7 @@ export function createScriptVideoRoutes(
               job, state: await dependencies.getScriptVideoGeneration(job.taskId!).catch(() => null),
             }))),
         ])
-        const prepared = await store.mutateEpisode<Pick<ScriptVideoGenerationInput, 'card' | 'assets' | 'cast' | 'stylePreset' | 'continuationSource' | 'resolution'> & {
+        const prepared = await store.mutateEpisode<Pick<ScriptVideoGenerationInput, 'card' | 'assets' | 'episodeAssetIds' | 'cast' | 'stylePreset' | 'continuationSource' | 'resolution'> & {
           job: ScriptVideoJob
           lightingPlan: ReturnType<typeof planScriptVideoLighting>[string]
         }>(id, episodeId, (record) => {
@@ -1614,11 +1763,13 @@ export function createScriptVideoRoutes(
           }
           const cast = episode.production?.characters
           const stylePreset = episode.production?.stylePreset || record.project.settings?.stylePreset
-          const assetBindingIssues = card.assetPlan
-            ? card.assetPlan.issues.filter((issue: { code: string }) => !allowMissingReferences || issue.code !== 'ASSET_PLAN_MISSING')
-            : scriptVideoAssetBindingIssues(card, record.project.assets).filter(issue => !allowMissingReferences || issue.type !== 'missing')
-          if (assetBindingIssues.length)
-            throw new ScriptVideoStoreError(assetBindingIssues.map((issue: { message: string }) => issue.message).join('\n'), 422, 'ASSET_BINDING_REQUIRED')
+          if (!allowMissingReferences) {
+            const assetBindingIssues = card.assetPlan
+              ? card.assetPlan.issues
+              : scriptVideoAssetBindingIssues(card, record.project.assets)
+            if (assetBindingIssues.length)
+              throw new ScriptVideoStoreError(assetBindingIssues.map((issue: { message: string }) => issue.message).join('\n'), 422, 'ASSET_BINDING_REQUIRED')
+          }
           if (card.finalPromptEdit && !card.finalPromptEdit.text.trim())
             throw new ScriptVideoStoreError('请先输入本段视频提示词', 422, 'PROMPT_REQUIRED')
           if (card.manuallyAdded) {
@@ -1627,7 +1778,7 @@ export function createScriptVideoRoutes(
           } else {
             requireSynchronized([card])
             if (!allowMissingReferences) {
-              const missingVoices = getScriptVideoMissingVoices(card, record.project.assets, { cast, stylePreset, promptMode })
+              const missingVoices = getScriptVideoMissingVoices(card, record.project.assets, { cast, stylePreset, promptMode, episodeAssetIds: deliveryEpisodeAssetIds(record.project, episode) })
               if (missingVoices.length)
                 throw new ScriptVideoStoreError(scriptVideoMissingVoicesMessage(missingVoices), 422, 'VOICE_REFERENCE_REQUIRED')
             }
@@ -1674,7 +1825,9 @@ export function createScriptVideoRoutes(
             throw new ScriptVideoStoreError('同场上一段正在制作，出片后将自动提取光线参考图', 409, 'LIGHTING_PENDING')
           }
           const generation = {
-            card: structuredClone(card), assets: structuredClone(record.project.assets), cast: structuredClone(cast),
+            card: structuredClone(card), assets: structuredClone(record.project.assets),
+            episodeAssetIds: deliveryEpisodeAssetIds(record.project, episode),
+            cast: structuredClone(cast),
             stylePreset: structuredClone(stylePreset), continuationSource: source, lightingPlan,
             resolution: body.resolution ?? episodeVideoResolution(record.project, episode, {
               cardId, model: body.model.trim(), provider: config?.provider ?? undefined,
@@ -1708,7 +1861,7 @@ export function createScriptVideoRoutes(
             videoModel: body.model.trim(),
             videoProvider: episode.modelName === body.model.trim() ? episode.modelProvider : undefined,
             videoPromptMode: promptMode,
-            videoDuration: scriptVideoModelDuration(duration ?? card.duration, wholeSeconds),
+            videoDuration: scriptVideoModelDuration(duration ?? resolveScriptVideoCardDuration(card), wholeSeconds),
             action: 'video',
             status: 'queued',
             createdAt: time,
@@ -1744,6 +1897,7 @@ export function createScriptVideoRoutes(
           episodeId,
           card: prepared.card,
           assets: prepared.assets,
+          episodeAssetIds: prepared.episodeAssetIds,
           stylePreset: prepared.stylePreset,
           cast: prepared.cast,
           configId: body.configId,
@@ -1773,7 +1927,7 @@ export function createScriptVideoRoutes(
           current.status = 'running'
           current.taskId = submitted.taskId
           if (lighting.checks.length) {
-            const durationScale = (current.videoDuration ?? prepared.card.duration) / prepared.card.duration
+            const durationScale = (current.videoDuration ?? resolveScriptVideoCardDuration(prepared.card)) / prepared.card.duration
             current.lightingChecks = lighting.checks.map(check => ({ ...check, start: check.start * durationScale, end: check.end * durationScale }))
           }
           if (submitted.referenceNames) current.videoReferenceNames = submitted.referenceNames

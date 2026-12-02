@@ -153,10 +153,28 @@ export type ScriptVideoStoryboardCheckpoint = {
 export type ScriptVideoStoryboardOptions = {
   checkpoint?: ScriptVideoStoryboardCheckpoint
   batchSize?: number
+  streamRetryDelaysMs?: readonly number[]
   onProgress?: (
     progress: ScriptVideoStoryboardProgress,
     checkpoint: ScriptVideoStoryboardCheckpoint,
   ) => void | Promise<void>
+}
+const DEFAULT_STREAM_RETRY_DELAYS_MS = [2_000, 5_000] as const
+
+function waitWithAbort(ms: number, signal?: AbortSignal) {
+  signal?.throwIfAborted()
+  if (ms <= 0) return Promise.resolve()
+  return new Promise<void>((resolve, reject) => {
+    const onAbort = () => {
+      clearTimeout(timer)
+      reject(signal?.reason ?? new DOMException('The operation was aborted.', 'AbortError'))
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort)
+      resolve()
+    }, ms)
+    signal?.addEventListener('abort', onAbort, { once: true })
+  })
 }
 const revisionOutput = z.object({
   card: formalFields.extend(formalContext.partial().shape),
@@ -1376,7 +1394,10 @@ export async function generateScriptVideoCards(
     partialRaw = undefined
     feedback = [{ code, message }]
   }
-  async function writeRemaining() {
+  const streamRetryDelays = options.streamRetryDelaysMs ?? DEFAULT_STREAM_RETRY_DELAYS_MS
+  let streamInterruptedRetries = 0
+  let streamRetry = false
+  async function writeRemaining(isStreamRetry = false) {
     const prefix = [...(partialRaw?.cards ?? cards)]
     const received: EpisodeCandidate = { cards: [...prefix], production: partialRaw?.production ?? production }
     if (!batchSize) partialRaw = received
@@ -1429,7 +1450,7 @@ export async function generateScriptVideoCards(
         }
       : undefined
     const correction = rewriteCorrection()
-    if (correction) {
+    if (correction && !isStreamRetry) {
       if (usedRepairs() >= 3)
         throw new ScriptVideoAIError('STORYBOARD_REPAIRS_EXHAUSTED',
           repairScope() + (correction.code === 'AUTO_APPEARANCE' ? '已用完 3 次自动修复，模型仍未提交选好造型的分镜。' : '已用完 3 次自动修复，仍未完成对白编排。'), feedback)
@@ -1520,9 +1541,20 @@ export async function generateScriptVideoCards(
     input.signal?.throwIfAborted()
     if (!candidate && receivedCount() < outline.length) {
       try {
-        await writeRemaining()
+        await writeRemaining(streamRetry)
+        streamRetry = false
+        streamInterruptedRetries = 0
       } catch (error) {
         if (!(error instanceof ScriptVideoAIError)) throw error
+        if (error.code === 'MODEL_STREAM_INTERRUPTED' && !candidate && streamInterruptedRetries < streamRetryDelays.length) {
+          const delayMs = streamRetryDelays[streamInterruptedRetries]!
+          streamInterruptedRetries++
+          streamRetry = true
+          await waitWithAbort(delayMs, input.signal)
+          continue
+        }
+        streamRetry = false
+        streamInterruptedRetries = 0
         const timingQuestion = error.code === 'USER_INPUT_REQUIRED' && isScriptVideoTimingQuestion(error.message)
         const appearanceQuestion = error.code === 'USER_INPUT_REQUIRED' && isCharacterAppearanceQuestion(error.message)
         if (!timingQuestion && !appearanceQuestion && error.code !== 'TIMING_PLAN_INVALID') {
@@ -1597,55 +1629,63 @@ export async function generateScriptVideoCards(
     // Reserve this paid attempt before the external call, including on explicit resume.
     await report('repairing', issues.find((i) => i.cardId)?.cardId)
     let raw: unknown
-    try {
-      raw = await runner({
-        stage: 'storyboard',
-        mode: 'repair',
-        repairProduction,
-        instructions: [skill.instructions, skillApplicationOrder(input.storyboardMode === 'cultivation'),
-          repairInstructions(input.storyboardMode === 'cultivation')].join('\n\n'),
-        message,
-        signal: input.signal,
-        stylePrefix: input.stylePreset
-          ? scriptVideoPromptStylePrefix(input.stylePreset)
-          : undefined,
-        model: input.model,
-        configId: input.configId,
-        attempted: usedRepairs(),
-        issues: visible,
-        readSkill: skill.readSkill,
-      })
-      input.signal?.throwIfAborted()
-    } catch (err) {
-      input.signal?.throwIfAborted()
-      const cause = modelRequestError('修复请求', err)
-      if (cause.code === 'USER_INPUT_REQUIRED' && isCharacterAppearanceQuestion(cause.message)) {
-        feedback = [{ code: 'AUTO_APPEARANCE', message: appearanceFeedback }]
-        if (usedRepairs() < 3) continue
+    for (let repairStreamRetry = 0; ; repairStreamRetry++) {
+      try {
+        raw = await runner({
+          stage: 'storyboard',
+          mode: 'repair',
+          repairProduction,
+          instructions: [skill.instructions, skillApplicationOrder(input.storyboardMode === 'cultivation'),
+            repairInstructions(input.storyboardMode === 'cultivation')].join('\n\n'),
+          message,
+          signal: input.signal,
+          stylePrefix: input.stylePreset
+            ? scriptVideoPromptStylePrefix(input.stylePreset)
+            : undefined,
+          model: input.model,
+          configId: input.configId,
+          attempted: usedRepairs(),
+          issues: visible,
+          readSkill: skill.readSkill,
+        })
+        input.signal?.throwIfAborted()
+        break
+      } catch (err) {
+        input.signal?.throwIfAborted()
+        const cause = modelRequestError('修复请求', err)
+        if (cause.code === 'MODEL_STREAM_INTERRUPTED' && repairStreamRetry < streamRetryDelays.length) {
+          await waitWithAbort(streamRetryDelays[repairStreamRetry]!, input.signal)
+          continue
+        }
+        if (cause.code === 'USER_INPUT_REQUIRED' && isCharacterAppearanceQuestion(cause.message)) {
+          feedback = [{ code: 'AUTO_APPEARANCE', message: appearanceFeedback }]
+          if (usedRepairs() < 3) break
+          await report('validating')
+          throw new ScriptVideoAIError('STORYBOARD_REPAIRS_EXHAUSTED',
+            repairScope() + '已用完 3 次自动修复，模型仍未提交选好造型的分镜。', [...visible, ...feedback])
+        }
+        if (cause.code === 'USER_INPUT_REQUIRED' && isScriptVideoTimingQuestion(cause.message)) {
+          const index = Math.max(0, outline.findIndex(card => issues.some(issue => issue.cardId === card.id)))
+          retryWriting('请自动重排剩余对白和动作，必要时用 timingPlan 延长。', index)
+          break
+        }
+        feedback = [{ code: cause.code, message: cause.message }]
         await report('validating')
-        throw new ScriptVideoAIError('STORYBOARD_REPAIRS_EXHAUSTED',
-          repairScope() + '已用完 3 次自动修复，模型仍未提交选好造型的分镜。', [...visible, ...feedback])
-      }
-      if (cause.code === 'USER_INPUT_REQUIRED' && isScriptVideoTimingQuestion(cause.message)) {
-        const index = Math.max(0, outline.findIndex(card => issues.some(issue => issue.cardId === card.id)))
-        retryWriting('请自动重排剩余对白和动作，必要时用 timingPlan 延长。', index)
-        continue
-      }
-      feedback = [{ code: cause.code, message: cause.message }]
-      await report('validating')
-      if (usedRepairs() === 3)
+        if (usedRepairs() === 3)
+          throw new ScriptVideoAIError(
+            'STORYBOARD_REPAIRS_EXHAUSTED',
+            repairScope() + '已用完 3 次自动修复。' + cause.message + ' 仍待处理：' + visible[0].message,
+            [...visible, ...feedback],
+          )
         throw new ScriptVideoAIError(
-          'STORYBOARD_REPAIRS_EXHAUSTED',
-          repairScope() + '已用完 3 次自动修复。' + cause.message + ' 仍待处理：' + visible[0].message,
+          cause.code,
+          repairScope() + '第' + usedRepairs() + '次自动修复未完成。' + cause.message + ' 草稿和已用次数已保存。',
           [...visible, ...feedback],
+          cause.status,
         )
-      throw new ScriptVideoAIError(
-        cause.code,
-        repairScope() + '第' + usedRepairs() + '次自动修复未完成。' + cause.message + ' 草稿和已用次数已保存。',
-        [...visible, ...feedback],
-        cause.status,
-      )
+      }
     }
+    if (raw === undefined) continue
     try {
       const data = objectData(raw)
       const { production: _production, ...cardPatch } = data

@@ -1,3 +1,4 @@
+import { extractScriptVideoPromptDuration, extractScriptVideoPromptShotTimings } from '../../../backend/src/services/script-video-capabilities'
 import { buildScriptVideoDelivery, type ScriptVideoContinuation, type ScriptVideoDeliveryOptions } from '../../../backend/src/services/script-video-delivery'
 import { formatJimengScriptPrompt } from '../../../backend/src/services/jimeng-reference-labels'
 import { annotateScriptVideoAssets, type AssetMention } from '../../../backend/src/services/script-video-mentions'
@@ -21,6 +22,8 @@ export type PreviewAsset = ScriptVideoAssetImageFields & ScriptVideoAssetExtract
   id: string
   name: string
   kind: 'character' | 'scene' | 'prop' | 'creature' | 'audio'
+  subjectId?: string
+  versionLabel?: string
   image: string
   sourcePath?: string
   originalName?: string
@@ -253,6 +256,18 @@ export function replacePreviewPrompt(card: PreviewCard, prompt: string, referenc
     return next
   })
   const next = { ...card, prompt, shots }
+  const timings = extractScriptVideoPromptShotTimings(prompt)
+  const contiguous = timings.length > 0 &&
+    timings[0]!.start === 0 &&
+    timings[timings.length - 1]!.end <= 30 &&
+    timings.every((timing, index) => index === 0 || Math.abs(timing.start - timings[index - 1]!.end) <= 1e-8)
+  if (contiguous && timings.length === shots.length) {
+    next.shots = shots.map((shot, index) => ({ ...shot, duration: timings[index]!.duration }))
+    next.duration = timings[timings.length - 1]!.end
+  } else if (card.manuallyAdded && !shots.length) {
+    const parsedDuration = extractScriptVideoPromptDuration(prompt, card.duration)
+    if (parsedDuration !== undefined) next.duration = parsedDuration
+  }
   delete next.finalPromptEdit
   if (!keepsPromptMaterialSection(before.opening, after.opening, card.openingAssetIds)) delete next.openingAssetIds
   if (!/^前镜回顾[：:]/mu.test(prompt)) delete next.openingRecap

@@ -71,7 +71,7 @@ export function renderScriptVideoCultivationTimeline(body: string) {
     const instructions = voices.length
       ? voices.map(voice => '【配音指令】：' + [voice.speaker, ...voice.fields, `「${voice.speech}」`].join('｜'))
       : ['【配音指令】：无台词']
-    return [`【${start}s-${end}s】`, '运镜：' + camera.replace(/\r?\n[ \t]*/gu, ' '), '动作：' + action.replace(/\r?\n[ \t]*/gu, ' '),
+    return [`（${start}-${end}秒）`, '运镜：' + camera.replace(/\r?\n[ \t]*/gu, ' '), '动作：' + action.replace(/\r?\n[ \t]*/gu, ' '),
       ...instructions, '声效：' + sound, '情绪提示：' + mood].join('\n') + shot.slice(match[0].length)
   })
   if (rendered.some(shot => shot === undefined)) return
@@ -79,9 +79,9 @@ export function renderScriptVideoCultivationTimeline(body: string) {
 }
 
 export function scriptVideoCultivationFinalShot(prompt: string) {
-  const shots = [...prompt.matchAll(/^【(\d+(?:\.\d+)?)s-(\d+(?:\.\d+)?)s】\r?\n运镜[：:]/gmu)]
+  const shots = [...prompt.matchAll(/^(?:[（(][ \t]*(\d+(?:\.\d+)?)[ \t]*[–—-][ \t]*(\d+(?:\.\d+)?)[ \t]*秒[）)]|【(\d+(?:\.\d+)?)s-(\d+(?:\.\d+)?)s】)[ \t]*\r?\n运镜[：:]/gmu)]
   const last = shots.at(-1)
-  if (last) return { number: shots.length, start: Number(last[1]), end: Number(last[2]) }
+  if (last) return { number: shots.length, start: Number(last[1] ?? last[3]), end: Number(last[2] ?? last[4]) }
 }
 
 export function scriptVideoCultivationVoiceSummary(shots: readonly Shot[]) {

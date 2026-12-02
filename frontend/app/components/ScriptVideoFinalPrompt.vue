@@ -32,6 +32,7 @@
               decoding="async"
               @error="brokenImages.add(reference.url)"
             />
+            <Film v-else-if="reference.kind === 'video'" :size="19" aria-hidden="true" />
             <Headphones v-else-if="reference.kind === 'audio'" :size="19" aria-hidden="true" />
             <ImageIcon v-else :size="19" aria-hidden="true" />
             <span class="sv-reference-number">{{ reference.displayTag }}</span>
@@ -81,7 +82,8 @@
         @mouseenter="keepPreviewOpen"
         @mouseleave="leavePreview"
       >
-        <img v-if="preview.reference.kind === 'image'" :src="thumbOf(preview.reference.url)" alt="" loading="lazy" decoding="async" @error="previewImageFailed" />
+        <video v-if="preview.reference.kind === 'video'" :src="preview.reference.url" muted loop playsinline autoplay preload="metadata" class="sv-reference-preview-video" />
+        <img v-else-if="preview.reference.kind === 'image'" :src="thumbOf(preview.reference.url)" alt="" loading="lazy" decoding="async" @error="previewImageFailed" />
         <span>{{ preview.reference.displayTag }} · {{ preview.reference.name }}</span>
         <audio
           v-if="preview.reference.kind === 'audio'"
@@ -102,7 +104,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { Headphones, Image as ImageIcon } from 'lucide-vue-next'
+import { Film, Headphones, Image as ImageIcon } from 'lucide-vue-next'
 import { thumbOf } from '~/composables/useMedia'
 import { activateScriptVideoAudio, deactivateScriptVideoAudio, useScriptVideoAudioPreview } from '~/composables/useScriptVideoAudioPreview'
 import type { PreviewAsset } from '~/utils/scriptVideoPreview'
@@ -110,7 +112,7 @@ import { finalPromptImageKind, type FinalPromptImage } from '~/utils/scriptVideo
 
 type Media = { name: string; url: string }
 type NumberedMedia = Media & { index: number; tag?: string }
-type Reference = Media & { id: string; tag: string; displayTag: string; kind: 'image' | 'audio'; assetKind?: PreviewAsset['kind'] }
+type Reference = Media & { id: string; tag: string; displayTag: string; kind: 'image' | 'video' | 'audio'; assetKind?: PreviewAsset['kind'] }
 
 const props = defineProps<{
   prompt: string
@@ -118,6 +120,7 @@ const props = defineProps<{
   notices?: readonly string[]
   styleSection?: { name: string; text: string; bodyStart: number }
   images: readonly FinalPromptImage[]
+  videos?: readonly NumberedMedia[]
   audios: readonly NumberedMedia[]
   assets?: readonly PreviewAsset[]
   firstFrame?: Media
@@ -136,6 +139,10 @@ const numberedReferences = computed<Reference[]>(() => [
     const tag = asset.tag || `@图片${asset.index}`
     return { ...asset, id: `image-${asset.index}`, tag, displayTag: tag, kind: 'image' as const,
       assetKind: finalPromptImageKind(asset, props.assets ?? []) }
+  }),
+  ...(props.videos ?? []).map(asset => {
+    const tag = asset.tag || `@视频${asset.index}`
+    return { ...asset, id: `video-${asset.index}`, tag, displayTag: tag, kind: 'video' as const }
   }),
   ...props.audios.map(asset => {
     const displayTag = `@音频${asset.index}`
@@ -228,7 +235,7 @@ function closePreview() {
 }
 
 function closeImagePreview() {
-  if (preview.value?.reference.kind === 'image') closePreview()
+  if (preview.value?.reference.kind !== 'audio') closePreview()
 }
 
 function previewImageFailed() {
@@ -376,7 +383,8 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-lg);
   pointer-events: none;
 }
-.sv-reference-preview img {
+.sv-reference-preview img,
+.sv-reference-preview-video {
   display: block;
   width: 100%;
   height: 136px;
@@ -384,6 +392,7 @@ onBeforeUnmount(() => {
   background: var(--bg-2);
   object-fit: contain;
 }
+.sv-reference-preview-video { background: #000; }
 .sv-reference-preview-audio { pointer-events: auto; }
 .sv-reference-preview-audio audio { display: block; width: 100%; height: 32px; }
 .sv-reference-preview span {

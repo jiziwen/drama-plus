@@ -276,3 +276,52 @@ test('a patch targeting an unrelated segment is rejected atomically', async () =
   assert.equal(result.attempts, 3)
   assert.equal(result.cards[2].shots[0].action, drafts[2].shots[0].action)
 })
+
+test('mid-stream interruptions retry up to twice per segment with backoff and stop on the third failure', async () => {
+  const generated = outline.map((segment, index) => ({
+    ...drafts[index], shots: [{ ...drafts[index].shots[0], duration: segment.duration }],
+  }))
+  const callsByCard = new Map<string, number>()
+  const result = await generateScriptVideoCards(input, async request => {
+    assert.equal(request.mode, 'episode')
+    const [id] = JSON.parse(request.message).targetCardIds
+    const count = (callsByCard.get(id) ?? 0) + 1
+    callsByCard.set(id, count)
+    if (count <= 2) throw new ScriptVideoAIError('MODEL_STREAM_INTERRUPTED', '上游流中途断开。')
+    return { ...(id === outline[0].id ? { production } : {}), cards: [generated.find(card => card.id === id)] }
+  }, { batchSize: 1, streamRetryDelaysMs: [1, 2] })
+  assert.deepEqual(result.cards.map(card => card.id), outline.map(card => card.id))
+  for (const segment of outline) assert.equal(callsByCard.get(segment.id), 3)
+
+  let failingCalls = 0
+  await assert.rejects(
+    generateScriptVideoCards(input, async () => {
+      failingCalls++
+      throw new ScriptVideoAIError('MODEL_STREAM_INTERRUPTED', '连续三次断流。')
+    }, { batchSize: 1, streamRetryDelaysMs: [1, 2] }),
+    { code: 'MODEL_STREAM_INTERRUPTED' },
+  )
+  assert.equal(failingCalls, 3)
+
+  const controller = new AbortController()
+  const aborted = generateScriptVideoCards({ ...input, signal: controller.signal }, async () => {
+    setTimeout(() => controller.abort(new DOMException('canceled', 'AbortError')), 10)
+    throw new ScriptVideoAIError('MODEL_STREAM_INTERRUPTED', '等待退避时取消。')
+  }, { batchSize: 1, streamRetryDelaysMs: [5_000, 10_000] })
+  const startedAt = Date.now()
+  await assert.rejects(aborted, { name: 'AbortError' })
+  assert.ok(Date.now() - startedAt < 1_000)
+})
+
+test('repair stream interruptions retry up to twice without consuming extra repair budget', async () => {
+  let repairCalls = 0
+  const result = await generateScriptVideoCards(input, async request => {
+    if (request.mode === 'episode') return { production, cards: drafts }
+    repairCalls++
+    if (repairCalls <= 2) throw new ScriptVideoAIError('MODEL_STREAM_INTERRUPTED', '修复流中断。')
+    assert.equal(request.attempted, 1)
+    return correction
+  }, { streamRetryDelaysMs: [1, 2] })
+  assert.equal(repairCalls, 3)
+  assert.equal(result.cards.length, outline.length)
+})

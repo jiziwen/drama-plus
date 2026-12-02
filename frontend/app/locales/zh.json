@@ -428,7 +428,13 @@
       "appearanceNote": "跟随系统时，随操作系统外观自动切换",
       "appearanceLight": "浅色",
       "appearanceDark": "深色",
-      "appearanceSystem": "跟随系统"
+      "appearanceSystem": "跟随系统",
+      "blackVideoTitle": "视频生成省费",
+      "blackVideoSub": "仅对「剧本转视频」生效，即时保存",
+      "blackVideoLabel": "大于 10 秒自动附加黑屏占位视频",
+      "blackVideoNote": "使用支持参考视频的 Seedance 模型且生成时长大于 10 秒时，自动附带 2 秒纯黑占位视频并在最终提示词中声明不参与制作，以触发更低计费档位。",
+      "blackVideoLoadFailed": "黑屏占位视频开关读取失败，请重试。",
+      "blackVideoSaveFailed": "黑屏占位视频开关保存失败，请重试。"
     },
     "ai": {
       "manualTitle": "手动模板",

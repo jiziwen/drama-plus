@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { buildScriptVideoAssetPackage } from '../src/services/script-video-asset-package.js'
 import { planScriptVideoEpisodeAssets } from '../src/services/script-video-asset-plan.js'
+import { buildScriptVideoDelivery } from '../src/services/script-video-delivery.js'
 import type { ScriptVideoAsset, ScriptVideoCard, ScriptVideoShot } from '../src/services/script-video-types.js'
 
 const assets: ScriptVideoAsset[] = [
@@ -181,6 +182,21 @@ test('同镜明确变身可使用两张版本图，没有变化证据时提示�
   const concurrent = build('白色儒衫的@白画扇 站在门口。@白画扇（尸身） 却躺在桌边。')
   assert.equal(concurrent.issues[0]?.code, 'ASSET_PLAN_AMBIGUOUS')
   assert.deepEqual(concurrent.imageAssetIds, [])
+
+  const grassAssets = [
+    { id: 'grass', name: '夏叶_草形本体', kind: 'character' as const, assetIdentity: '夏叶｜草形本体·雷劫焦伤', image: '/static/grass.png' },
+    { id: 'human', name: '夏叶-化形后轻伤', kind: 'character' as const, assetIdentity: '夏叶｜化形后轻伤', image: '/static/human.png' },
+  ]
+  const morph = planScriptVideoEpisodeAssets({
+    script: '2-1\n人物：夏叶_草形本体、夏叶\n夏叶_草形本体被白光笼住，粒子凝聚成形，夏叶化形。',
+    assets: grassAssets,
+    cards: [card('morph', [
+      shot('shot-9', '夏叶_草形本体仍贴在右侧原处，白光先沿叶片围拢，再向上包住逐渐成形的轮廓。细粒从草叶所在高度升起并凝聚，白光退去时，@夏叶-化形后轻伤 已经蜷在同一处。'),
+    ])],
+  }).cards[0]
+  assert.deepEqual(morph.issues, [])
+  assert.deepEqual(morph.imageAssetIds, ['grass', 'human'])
+  assert.deepEqual(morph.shots[0]?.visualAssetIds, ['grass', 'human'])
 })
 
 test('已确定的版本缺图仍保留绑定，后续镜头延续同一版本', () => {
@@ -327,4 +343,37 @@ test('同人物其他集造型和道具默认不自动绑定，手动引用只�
       ['current-fang', 'other-seal'], ['current-fang'],
     ])
   }
+})
+
+test('手动新增的全局子造型与道具在正文 @ 或 finalPromptEdit 引用时自动匹配进入计划与交付', () => {
+  const customVariant: ScriptVideoAsset = {
+    id: 'fang-wounded', name: '方闲·战损', kind: 'character', assetIdentity: '方闲｜战损', image: '/static/uploads/fang-wounded.png',
+  }
+  const customProp: ScriptVideoAsset = {
+    id: 'torch', name: '手建火把', kind: 'prop', image: '/static/uploads/torch.png',
+  }
+  const library = [...assets, customVariant, customProp]
+  const entry = card('manual-case', [shot('s1', '@方闲·战损 举起 @手建火把。')], {
+    finalPromptEdit: {
+      text: '镜头 01\n画面与动作：@方闲·战损 举起 @手建火把。',
+      references: [
+        { tag: '@方闲·战损', key: 'image:fang-wounded', name: '方闲·战损', named: true },
+        { tag: '@手建火把', key: 'image:torch', name: '手建火把', named: true },
+      ],
+    },
+  })
+  const plan = planScriptVideoEpisodeAssets({
+    script: '人物：方闲\n方闲在夜路前行。', episodeNumber: 4, assets: library, cards: [entry],
+  })
+  assert.deepEqual(plan.cards[0].issues, [])
+  assert.deepEqual([...plan.cards[0].imageAssetIds].sort(), ['fang-wounded', 'torch'])
+
+  // 即使 card.assetPlan 仍是旧计划，手动加入 card.manualAssetIds 的新资产也立即可进入交付图片列表
+  const stalePlan = { ...plan.cards[0], assetIds: ['fang'], imageAssetIds: ['fang'] }
+  const delivered = buildScriptVideoDelivery(
+    { ...card('manual-delivery', [shot('s2', '@方闲 行走。')], { assetIds: ['fang', 'torch'], manualAssetIds: ['torch'] }), assetPlan: stalePlan },
+    library,
+    { promptMode: 'reference-guide' },
+  )
+  assert.deepEqual(delivered.images.map(asset => asset.id), ['fang', 'torch'])
 })

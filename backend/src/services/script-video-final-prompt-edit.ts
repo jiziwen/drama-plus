@@ -6,7 +6,7 @@ export const SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT = 50_000
 
 type ResolvedPart = { text: string; binding?: Pick<ScriptVideoFinalPromptBinding, 'key' | 'name'>; named?: boolean }
 
-const referenceKey = /^(?:(?:image|audio):[A-Za-z0-9_-]{1,100}|continuation|lighting:[1-9]\d{0,3})$/u
+const referenceKey = /^(?:(?:image|video|audio):[A-Za-z0-9_-]{1,100}|continuation|lighting:[1-9]\d{0,3})$/u
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value)
@@ -107,4 +107,84 @@ export function stripUnboundScriptVideoVoiceGuideRows(prompt: string, boundTags:
   if (kept === rows) return prompt
   const body = prompt.slice(heading.length + rows.length)
   return kept ? heading + kept + body : body.replace(/^(?:[ \t]*\r?\n)+/u, '')
+}
+
+type DeliveryReferenceLike = { key?: string; tag?: string }
+
+/** 编辑区展示同步（方案 A）：当用户手写了命名 @资产名 时，保留正文中的 @资产名 高亮，
+ *  仅同步最新序号引用与顶部「参考素材：」清单；复制/提交视频模型时仍使用交付编译稿。 */
+export function syncScriptVideoFinalPromptEditDisplay(
+  edit: ScriptVideoFinalPromptEdit,
+  delivery: {
+    prompt: string
+    images?: ReadonlyArray<DeliveryReferenceLike>
+    audios?: ReadonlyArray<DeliveryReferenceLike>
+    videos?: ReadonlyArray<DeliveryReferenceLike>
+  },
+  assets: readonly MentionAsset[],
+  promptMode: 'reference-guide' | 'inline' = 'reference-guide',
+): string {
+  const editText = edit.text.replace(/\r\n?/gu, '\n')
+  const deliveredText = delivery.prompt.replace(/\r\n?/gu, '\n')
+  if (!editText.trim()) return editText
+  const resolved = resolveScriptVideoFinalPromptEdit({ ...edit, text: editText }, assets)
+  if (!resolved.parts.some(part => part.named)) return deliveredText
+
+  const currentTags = new Map<string, string>()
+  for (const item of [...(delivery.images ?? []), ...(delivery.audios ?? []), ...(delivery.videos ?? [])]) {
+    if (item.key && item.tag) currentTags.set(item.key, item.tag)
+  }
+
+  let text = resolved.parts.map(({ text: chunk, binding, named }, index) => {
+    if (!binding || named) return chunk
+    const latestTag = currentTags.get(binding.key)
+    if (latestTag) return latestTag
+    return resolved.parts[index + 1]?.text.startsWith(binding.name) ? '' : binding.name
+  }).join('')
+
+  if (promptMode === 'reference-guide') {
+    const extractGuide = (source: string) => {
+      const heading = /^参考素材[：:][ \t]*\n/u.exec(source)
+      if (!heading) return undefined
+      const after = source.slice(heading[0].length)
+      const end = /\n[ \t]*\n/u.exec(after)?.index ?? after.length
+      const rows = after.slice(0, end).split('\n').filter(line => line.trim())
+      return { heading: heading[0], rows, rest: after.slice(end) }
+    }
+    const deliveredGuide = extractGuide(deliveredText)
+    if (deliveredGuide?.rows.length) {
+      const tagOf = (line: string) =>
+        /^(@图片\d+|图\d+|<Picture \d+>|@?音频\d+|<Audio \d+>|@?视频\d+)/u.exec(line.trimStart())?.[1]
+      const editGuide = extractGuide(text)
+      if (!editGuide) {
+        text = `参考素材：\n${deliveredGuide.rows.join('\n')}\n\n${text}`
+      } else {
+        const activeTags = new Set(deliveredGuide.rows.map(tagOf).filter((tag): tag is string => !!tag))
+        const keptRows = editGuide.rows.filter(row => {
+          const tag = tagOf(row)
+          return !tag || activeTags.has(tag)
+        })
+        const presentTags = new Set(keptRows.map(tagOf).filter((tag): tag is string => !!tag))
+        const presentLines = new Set(keptRows.map(row => row.trim()))
+        const ranks = new Map(deliveredGuide.rows.map((row, idx) => [tagOf(row) ?? row.trim(), idx]))
+        for (const row of deliveredGuide.rows) {
+          const tag = tagOf(row)
+          const normalizedRow = row.trim()
+          if (tag && presentTags.has(tag)) continue
+          if (!tag && presentLines.has(normalizedRow)) continue
+          const rank = ranks.get(tag ?? normalizedRow) ?? Infinity
+          const position = keptRows.findIndex(existing => {
+            const existingTag = tagOf(existing)
+            return existingTag && (ranks.get(existingTag) ?? Infinity) > rank
+          })
+          if (position < 0) keptRows.push(row)
+          else keptRows.splice(position, 0, row)
+          if (tag) presentTags.add(tag)
+          presentLines.add(normalizedRow)
+        }
+        text = editGuide.heading + keptRows.join('\n') + editGuide.rest
+      }
+    }
+  }
+  return text
 }

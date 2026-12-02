@@ -45,6 +45,7 @@ function episodeSummary(episode: ScriptVideoProject['episodes'][number]) {
 
 export class ScriptVideoDatabase {
   readonly db: Database.Database
+  private assetPackageCache = new Map<string, { assetsJson: string; value: ReturnType<typeof buildScriptVideoAssetPackage> }>()
   constructor(directory: string) {
     this.db = new Database(path.join(directory, 'workspace.sqlite3'))
     this.db.pragma('journal_mode = WAL')
@@ -74,11 +75,6 @@ export class ScriptVideoDatabase {
         PRIMARY KEY(project_id,client_id)
       );
       CREATE TABLE IF NOT EXISTS imported_files (id TEXT PRIMARY KEY);
-      CREATE TABLE IF NOT EXISTS codex_import_sources (
-        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
-        source_project TEXT NOT NULL, document TEXT NOT NULL,
-        PRIMARY KEY(project_id,source_project)
-      );
     `)
   }
 
@@ -90,9 +86,26 @@ export class ScriptVideoDatabase {
     return this.db.prepare<[], Pick<ProjectRow, 'id' | 'title' | 'revision'>>('SELECT id,title,revision FROM projects ORDER BY id').all()
   }
 
+  private cachedAssetPackage(row: ProjectRow, assets: ScriptVideoProject['assets']) {
+    const key = `${row.id}:${row.version}`
+    const cached = this.assetPackageCache.get(key)
+    if (cached && cached.assetsJson === row.assets) {
+      this.assetPackageCache.delete(key)
+      this.assetPackageCache.set(key, cached)
+      return cached.value
+    }
+    const built = buildScriptVideoAssetPackage(assets)
+    this.assetPackageCache.set(key, { assetsJson: row.assets, value: built })
+    if (this.assetPackageCache.size > 64) {
+      const oldest = this.assetPackageCache.keys().next().value
+      if (oldest !== undefined) this.assetPackageCache.delete(oldest)
+    }
+    return built
+  }
+
   shared(row: ProjectRow): ScriptVideoProject {
     const assets = JSON.parse(row.assets)
-    return { ...JSON.parse(row.shared), assets, assetPackage: buildScriptVideoAssetPackage(assets), revision: row.revision, episodes: [] }
+    return { ...JSON.parse(row.shared), assets, assetPackage: this.cachedAssetPackage(row, assets), revision: row.revision, episodes: [] }
   }
 
   summary(row: ProjectRow) {
@@ -106,10 +119,14 @@ export class ScriptVideoDatabase {
   }
 
   episode(id: string, episodeId: string) {
-    const row = this.db.prepare<[string, string], { document: string; revision: number; episodeRevision: number }>(`
+    const row = this.episodeRaw(id, episodeId)
+    return row && { episode: JSON.parse(row.document), episodeRevision: row.episodeRevision, revision: row.revision }
+  }
+
+  episodeRaw(id: string, episodeId: string) {
+    return this.db.prepare<[string, string], { document: string; revision: number; episodeRevision: number }>(`
       SELECT e.document,e.revision AS episodeRevision,p.revision FROM episodes e JOIN projects p ON p.id=e.project_id
       WHERE e.project_id=? AND e.id=?`).get(id, episodeId)
-    return row && { episode: JSON.parse(row.document), episodeRevision: row.episodeRevision, revision: row.revision }
   }
 
   allEpisodes(row: ProjectRow) {
@@ -148,7 +165,7 @@ export class ScriptVideoDatabase {
     `).get(id, episodeId)
     if (!episode) return
     const jobs = this.db.prepare<[string, string], { document: string }>(`
-      SELECT json_remove(document,'$.checkpoint','$.assetExtractionCheckpoint','$.resumeKey','$.lightingChecks','$.videoReferenceNames','$.result','$.ownerSession','$.requestId') AS document
+      SELECT json_remove(document,'$.checkpoint','$.assetExtractionCheckpoint','$.resumeKey','$.resumeParts','$.lightingChecks','$.videoReferenceNames','$.result','$.ownerSession','$.requestId') AS document
       FROM jobs WHERE project_id=? AND episode_id=? AND status IN ('queued','running') ORDER BY rowid
     `).all(id, episodeId).map(row => JSON.parse(row.document) as ScriptVideoJob)
     const activeCardIds = jobs.flatMap(job => job.action === 'video' && job.cardId ? [job.cardId] : [])

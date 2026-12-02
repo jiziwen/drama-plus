@@ -198,24 +198,54 @@ test('首次进入后远程阶段更新不改变本地阶段，重开分集时�
   assert.equal(state.restoredStage.value, 'materials')
 })
 
-test('导入分镜后当前用户进入视频制作，不修改共享阶段', async () => {
-  const start = page.indexOf('async function showCodexImport(')
+test('导入多集剧本后保存项目并跳转到首集剧本与资产阶段', async () => {
+  const start = page.indexOf('async function commitScriptImport(')
   const end = page.indexOf('function openProjectVideoExport(', start)
   const source = ts.transpileModule(page.slice(start, end), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText
-  const episode = { stage: 'materials' }
+  const existing = { id: 'ep1', number: 1, title: '未命名分集', script: '', confirmed: false, confirmedScript: '', _loaded: true }
+  const project = { id: 'seven', episodes: [existing] }
+  const selectedCalls: Array<[string, ScriptVideoViewPosition | undefined, boolean | undefined]> = []
+  const extracted: string[][] = []
+  let nextCreated = 1
   const context = {
-    selectedProjectId: { value: 'seven' }, selectedEpisodeId: { value: 'ep54' },
-    restoredStage: { value: 'materials' }, hasStoryboard: { value: false }, dialog: { value: 'codex-import' },
-    alive: true, refreshProject: async () => { context.hasStoryboard.value = true },
-    currentEpisode: { value: episode }, persistBeforeNavigation: async () => {},
-    showProject: () => {}, selectEpisode: async () => {},
-    episodeAccessNotice: { value: '' },
+    alive: true,
+    currentProject: { value: project },
+    scriptImportCommitting: { value: false },
+    scriptImportComponent: { value: { finishCommit() {} } },
+    selectedEpisodeId: { value: '' },
+    restoredStage: { value: 'production' },
+    hasStoryboard: { value: false },
+    dialog: { value: 'script-import' },
+    refreshProject: async () => {},
+    scriptComparisonText: (value: string) => value.trim(),
+    makeEpisode: (title: string, number: number) => ({
+      id: `ep-new-${++nextCreated}`, number, title, script: '', confirmed: false, confirmedScript: '',
+    }),
+    saveProjectNow: async () => {},
+    selectEpisode: async (id: string, position?: ScriptVideoViewPosition, alreadyFetched?: boolean) => {
+      selectedCalls.push([id, position, alreadyFetched])
+    },
+    extractAllPendingAssets: async ({ episodeIds }: { episodeIds: string[] }) => {
+      extracted.push(episodeIds)
+    },
+    toast: { success: () => {}, error: () => {} },
   }
-  const showCodexImport = runInNewContext(`${source}\nshowCodexImport`, context)
-  await showCodexImport('seven', ['ep54'])
-  assert.equal(context.restoredStage.value, 'production')
-  assert.equal(episode.stage, 'materials')
+  const commitScriptImport = runInNewContext(`${source}\ncommitScriptImport`, context)
+  await commitScriptImport({
+    items: [
+      { action: 'update', targetEpisodeId: 'ep1', number: 1, title: '第1集 开篇', episode: { title: '第1集 开篇', number: 1, script: '第一集正文' } },
+      { action: 'create', number: 2, title: '第2集 续篇', episode: { title: '第2集 续篇', number: 2, script: '第二集正文' } },
+    ],
+    extractAfterImport: true,
+  })
+  assert.equal(project.episodes.length, 2)
+  assert.equal(existing.script, '第一集正文')
+  assert.equal(project.episodes[1]!.script, '第二集正文')
   assert.equal(context.dialog.value, null)
+  assert.equal(selectedCalls.length, 1)
+  assert.equal(selectedCalls[0]![0], 'ep1')
+  assert.equal(selectedCalls[0]![1]?.stage, 'materials')
+  assert.deepEqual(JSON.parse(JSON.stringify(extracted)), [['ep1', 'ep-new-2']])
 })

@@ -370,6 +370,10 @@ test('角色声音安全持久化，声音变更使分镜版本失效，非法�
   changed.assets[0].voiceAudio.url = '/static/uploads/new.wav'
   const newer = await store.update(project.id, changed, saved.revision)
   assert.ok(newer.episodes[0].cards[0].version > saved.episodes[0].cards[0].version)
+  const delivery = buildScriptVideoDelivery(newer.episodes[0].cards[0], newer.assets, {
+    model: 'doubao-seedance-2-0-260128', provider: 'volcengine',
+  })
+  assert.deepEqual(delivery.voices.map(voice => voice.asset.voiceAudio?.url), ['/static/uploads/new.wav'])
   for (const patch of [
     {kind:'scene'}, {voiceAudio:{url:'/static/uploads/../bad.wav',name:'坏文件'}},
     {voiceAudio:{url:'https://example.test/a.wav',name:'坏文件'}},

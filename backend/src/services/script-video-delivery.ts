@@ -2,7 +2,7 @@ import { omitScriptVideoRecapQuotes, replaceScriptVideoPromptStyle } from './scr
 import type { ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 import { annotateScriptVideoInnerOs, hasExplicitScriptVideoInnerOs, hasScriptVideoInnerOs, SCRIPT_VIDEO_INNER_OS_DIRECTION } from './script-video-inner-os.js'
 import { mapScriptVideoSoundLine, scriptVideoSpeakerSeparator, speechClosers, unquotedSpeaker, withoutScriptVideoVoiceCues } from './script-video-foley.js'
-import { describeScriptVideoReferenceProblem, isScriptVideoPromptUpload, scriptVideoAudioReferences, type AssetMention, type MentionAsset, type ScriptVideoReferenceProblem } from './script-video-mentions.js'
+import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem, isScriptVideoPromptUpload, scriptVideoAudioReferences, type AssetMention, type MentionAsset, type ScriptVideoReferenceProblem } from './script-video-mentions.js'
 import { type ScriptVideoAssetBindingRequirement } from './script-video-asset-scenes.js'
 import { scriptVideoShotHeadings, splitScriptVideoHandoff } from './script-video-asset-scope.js'
 import { declaredScriptVideoSceneName } from './script-video-scene-continuity.js'
@@ -22,7 +22,7 @@ import { libtvVideoModel, LIBTV_SEEDANCE_20_MINI_MODEL } from './libtv-video-mod
 import { aicostVideoModelCapabilities, isAicostMiniMaxH3Model, isAicostSeedance25Model } from './aicost-video-models.js'
 import { resolveScriptVideoMentions, type ScriptVideoVoiceMode } from './script-video-types.js'
 import type { ScriptVideoPromptMode } from './video-prompt-mode.js'
-import { renderScriptVideoCultivationTimeline } from './script-video-cultivation.js'
+import { hasScriptVideoCultivationShots, renderScriptVideoCultivationTimeline } from './script-video-cultivation.js'
 import type { ScriptVideoAssetPlan } from './script-video-asset-plan.js'
 import { resolveScriptVideoFinalPromptEdit, splitScriptVideoDeliveryPrefix, type ScriptVideoFinalPromptEdit } from './script-video-final-prompt-edit.js'
 
@@ -784,8 +784,16 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const emptyManualCardIds = !isEditedBody && card.manuallyAdded && !body.trim()
     ? (card.assetIds ?? []).filter(id => !excluded.has(id) && !promptUploadIds.has(id) && byId.has(id))
     : []
+  // Old scene headers can have a background already resolved into a shot
+  // without an @ marker in the saved prompt.
+  const savedSceneIds = !isEditedBody && /^场景[：:]/mu.test(body) &&
+    !/^【配音指令】[：:]/mu.test(body) && !hasScriptVideoCultivationShots(card.shots)
+    ? card.shots.flatMap(shot => (shot.visualAssetIds ?? []).filter(id =>
+      preferredIds.has(id) && !excluded.has(id) && byId.get(id)?.kind === 'scene'))
+    : []
   const imageIds = [...new Set([
     ...explicitImageIds,
+    ...savedSceneIds,
     ...manualAdditions.filter(id => byId.get(id)?.kind !== 'audio'),
     ...emptyManualCardIds.filter(id => byId.get(id)?.kind !== 'audio'),
   ])]
@@ -894,25 +902,45 @@ export function getScriptVideoMaterialUse(
       appearanceOrder: inspected.appearanceOrder,
     }
   }
-  const { imageIds, talking, audioIds, scan, missingVoices, appearanceOrder } = inspectScriptVideoDeliveryWithEdit(card, assets, options)
+  const { body, imageIds, talking, audioIds, scan, missingVoices, appearanceOrder } = inspectScriptVideoDeliveryWithEdit(card, assets, options)
   const speakers = [...talking]
   const mentionedIds = new Set([...scan.contextAssetIds, ...scan.mentions.map(hit => hit.id)])
   const contextIds = [...mentionedIds].filter(id => !imageIds.includes(id) && !talking.has(id) && !audioIds.has(id))
-  return { imageIds, speakerIds: speakers, audioIds: [...audioIds], contextIds, missingVoices, appearanceOrder }
+  return { imageIds, speakerIds: speakers, audioIds: [...audioIds], contextIds,
+    missingVoices: missingScriptVideoVoices(card, assets, options, body, missingVoices), appearanceOrder }
 }
 
 export function getScriptVideoMissingVoices(
   card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
 ) {
   if (card.preservePromptFormat) return []
-  return inspectScriptVideoDelivery(card, assets, options).missingVoices
+  const { body, missingVoices } = inspectScriptVideoDelivery(card, assets, options)
+  return missingScriptVideoVoices(card, assets, options, body, missingVoices)
+}
+
+function missingScriptVideoVoices(
+  card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[],
+  options: ScriptVideoDeliveryOptions, body: string, known: readonly string[],
+) {
+  // Validate older attributed dialogue without implicitly adding an attachment.
+  if (card.manuallyAdded || card.finalPromptEdit || !/^对白[／/]音效[：:]/mu.test(body)) return [...known]
+  const { unboundSpeakers } = annotateScriptVideoAssets(body, assets, card.assetIds, {
+    card, cast: options.cast, excludedIds: card.excludedAssetIds, detectUnboundSpeakers: true,
+    assetNameCache: options.assetNameCache,
+  })
+  return [...new Set([...known, ...unboundSpeakers])]
 }
 
 function voiceAssetIds(
-  _card: ScriptVideoDeliveryCard, _body: string, automatic: ReadonlySet<string>, _talking: ReadonlySet<string>,
-  _visual: readonly string[], _seedance25: boolean, _referenceOnlyImages: ReadonlySet<string>,
+  card: ScriptVideoDeliveryCard, body: string, automatic: ReadonlySet<string>, talking: ReadonlySet<string>,
+  visual: readonly string[], speakingOnly: boolean, referenceOnlyImages: ReadonlySet<string>,
 ) {
-  return [...automatic]
+  const legacyVisualVoices = !speakingOnly && !card.finalPromptEdit && !card.manuallyAdded &&
+    !card.shots.some(shot => typeof shot.dialogue === 'string') &&
+    !/^[ \t]*(?:对白[／/]音效|【配音指令】)[：:]/mu.test(body)
+  return legacyVisualVoices
+    ? [...new Set([...visual.filter(id => !talking.has(id) && !referenceOnlyImages.has(id)), ...automatic])]
+    : [...automatic]
 }
 
 /** Compare provider voice inputs. Legacy render digests omit speakers added in the final prompt. */
@@ -942,7 +970,9 @@ export function getScriptVideoVoiceInputs(
     inspectScriptVideoDeliveryWithEdit(source, assets, options, includeEditedSpeakers)
   const inputByAsset = new Map<string, string>()
   const automatic = automaticSpeakers(talking, scan.mentions, audioIds, byId)
-  for (const id of [...voiceAssetIds(source, body, automatic, talking, imageIds, true, referenceOnlyImages), ...audioIds]) {
+  const { seedance25 } = scriptVideoDeliveryTags(options)
+  for (const id of [...voiceAssetIds(source, body, automatic, talking, imageIds,
+    seedance25 || options.promptMode === 'reference-guide', referenceOnlyImages), ...audioIds]) {
     const asset = byId.get(id)
     const input = talking.has(id) ? scriptVideoVoiceSource(asset) : voiceReferenceUrl(asset)
     if (input) inputByAsset.set(id, input)
@@ -1003,7 +1033,8 @@ export function getScriptVideoPromptVoices<A extends ScriptVideoDeliveryAsset>(
   const visual = scan.mentions.filter(mention => mention.usage === 'visual' && activeImages.has(mention.id))
   const ordered = orderedVisualIds(card, body, visual, activeImages, seedance25)
   const automatic = automaticSpeakers(talking, scan.mentions, audioIds, byId)
-  return groupReferenceVoices(card, body, automatic, talking, ordered, byId, true, audioIds, referenceOnlyImages)
+  return groupReferenceVoices(card, body, automatic, talking, ordered, byId,
+    seedance25 || options.promptMode === 'reference-guide', audioIds, referenceOnlyImages)
 }
 
 export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
@@ -1070,9 +1101,8 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const rawCardAssetIds = card.assetIds || []
   const { aicostSeedance20, seedance25, minimax, imageTag, videoTag, audioTag } = scriptVideoDeliveryTags(options)
   const { card: effectiveCard, byId, body, style, scan, talking, imageIds, referenceOnlyImages, audioIds,
-    missingVoices, appearanceOrder, isEditedBody, isEmptyEdit } =
+    missingVoices: knownMissingVoices, appearanceOrder, isEditedBody, isEmptyEdit } =
     inspectScriptVideoDelivery(card, assets, options)
-  card = effectiveCard
   if (isEmptyEdit) {
     return {
       prompt: '',
@@ -1089,6 +1119,8 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     }
   }
   const warnings = new Set<string>()
+  const missingVoices = missingScriptVideoVoices(card, assets, options, body, knownMissingVoices)
+  card = effectiveCard
   const unavailable = new Set<string>()
   const activeImages = new Set(imageIds)
   function referenceIssue(message: string, _missing = false) {
@@ -1117,7 +1149,8 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const voiceOrder = orderedVisualIds(card, body, visual, activeImages, seedance25)
   const voiceMentions = scan.mentions
   const automatic = automaticSpeakers(talking, voiceMentions, audioIds, byId)
-  const voices = groupReferenceVoices(card, body, automatic, talking, voiceOrder, byId, true, audioIds, referenceOnlyImages)
+  const voices = groupReferenceVoices(card, body, automatic, talking, voiceOrder, byId,
+    seedance25 || referenceGuide, audioIds, referenceOnlyImages)
   const orderedIds = sortScriptVideoReferenceAssets([...activeImages], assets, appearanceOrder)
   const audioByAssetId = new Map(voices.flatMap(({ roles }, i) => roles.map(asset => [asset.id, audioTag(i + 1)] as const)))
   const voiceGroups = voices.map(({ roles }) => ({ roles, speakers: voiceSpeakers(roles) }))

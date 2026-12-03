@@ -548,11 +548,6 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
       }))
       const byUse = new Map(applicable.map(item => [overrideKey(item), item]))
       const used = new Set<ActiveOverride>()
-      if (!location.id && !location.text && sceneIds.length > 1) {
-        const relatedScenes = sceneIds.flatMap(id => sceneUses(undefined, byScene.get(id), episodeAssets, sourceOffset))
-        cardIssues.push(makeIssue('ASSET_PLAN_AMBIGUOUS', '镜头场景', unique(relatedScenes.flatMap(use => use.ids)),
-          relatedScenes.map(use => use.evidence), { cardId: card.id, shotId: shot.id, usage: 'visual' }))
-      }
       const candidates = [
         ...placeUses,
         ...shotUses(shot, all, written).filter(use => !use.ids.length ||
@@ -566,6 +561,23 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
         const previous = bindings.get(key)
         if (previous) previous.evidence.push(...binding.evidence)
         else bindings.set(key, binding)
+      }
+      if (!location.id && !location.text && sceneIds.length > 1) {
+        const relatedScenes = sceneIds.flatMap(id => sceneUses(undefined, byScene.get(id), episodeAssets, sourceOffset))
+        const relatedIds = unique(relatedScenes.flatMap(use => use.ids))
+        const localSceneOverride = applicable.find(item => item.usage === 'visual' && relatedIds.includes(item.assetId))
+        const carriedSceneOverride = !localSceneOverride
+          ? [...carried.values()].find(item => item.usage === 'visual' && relatedIds.includes(item.assetId))
+          : undefined
+        const sceneOverride = localSceneOverride ?? carriedSceneOverride
+        if (sceneOverride) {
+          if (localSceneOverride) used.add(localSceneOverride)
+          const name = byId.get(sceneOverride.assetId)?.name ?? sceneOverride.assetId
+          apply({ name, ids: [sceneOverride.assetId], usage: 'visual', evidence: { source: 'manual', text: name }, override: sceneOverride })
+        } else {
+          cardIssues.push(makeIssue('ASSET_PLAN_AMBIGUOUS', '镜头场景', relatedIds,
+            relatedScenes.map(use => use.evidence), { cardId: card.id, shotId: shot.id, usage: 'visual' }))
+        }
       }
       for (const use of candidates) {
         const specificity = use.explicitVersion || use.ids.some(id => {

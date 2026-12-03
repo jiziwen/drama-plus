@@ -912,10 +912,10 @@ function* sanitizeProjectSteps(
       ...(videoDurations.length ? { videoDurations: Object.fromEntries(videoDurations) } : {}),
       ...(videoResolutions.length ? { videoResolutions: Object.fromEntries(videoResolutions) } : {}),
       cards, tasks: remainingTasks, generationsHistory: old?.generationsHistory || [], busy: false }
-    if (normalized.storyboardMode) {
-      const oldCards = new Map<string, any>(old.cards.map((card: any) => [card.id, card]))
-      const cardPlansChanged = cards.length !== old.cards.length || cards.some((card: any, index: number) => {
-        const prior = old.cards[index]
+    if (normalized.storyboardMode || old?.assetPlan || cards.some((card: any) => card.assetPlan)) {
+      const oldCards = new Map<string, any>((old?.cards ?? []).map((card: any) => [card.id, card]))
+      const cardPlansChanged = cards.length !== (old?.cards?.length ?? 0) || cards.some((card: any, index: number) => {
+        const prior = old?.cards?.[index]
         if (card.id !== prior?.id || !prior.assetPlan) return true
         return !sameJson(withoutCardMetadata(prior), withoutCardMetadata({ ...card, assetPlan: prior.assetPlan }))
       })

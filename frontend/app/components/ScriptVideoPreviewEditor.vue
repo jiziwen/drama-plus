@@ -1127,8 +1127,11 @@ function canUseShotMaterial(issue: ShotMaterialIssue, asset: PreviewAsset) {
 function confirmShotMaterial(issue: ShotMaterialIssue, assetId: string, selectedScope?: ShotMaterialScope) {
   const asset = projectAssetsById.value.get(assetId)
   const { shotId, candidateIds } = issue
+  const hasIssue = Boolean(props.card.assetPlan?.issues.some(item =>
+    item === issue || (item.shotId === shotId && item.code === issue.code && item.name === issue.name),
+  ))
   if (!shotId || !asset || !candidateIds.includes(assetId) || !canUseShotMaterial(issue, asset) || isGenerating.value ||
-    props.card.promptNeedsSync || !props.card.assetPlan?.issues.includes(issue) || !props.card.shots.some(shot => shot.id === shotId)) return
+    props.card.promptNeedsSync || !hasIssue || !props.card.shots.some(shot => shot.id === shotId)) return
   const usage = shotMaterialUsage(issue, asset)
   const scope = usage === 'visual' && issue.code === 'ASSET_PLAN_AMBIGUOUS' && selectedScope === 'until-change' ? selectedScope : 'shot'
   const entries = props.card.assetOverrides ?? []
@@ -2559,6 +2562,11 @@ p {
   max-width: 100%;
   text-align: left;
   white-space: normal;
+}
+.sv-asset-binding-options button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--text-0);
 }
 .sv-asset-binding-options small {
   margin-inline-start: 4px;

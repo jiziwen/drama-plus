@@ -1080,6 +1080,9 @@ test('资产生成中时在顶栏、本集资产卡与项目资产列表外部�
   assert.match(source, /class="vp-material-assets-heading"[\s\S]*?生成中 \{\{ episodeGeneratingAssetsCount \}\}/u)
   assert.match(source, /class="vp-managed-asset-trailing"[\s\S]*?managedPackageGeneratingLabel\(subject\)/u)
   assert.match(source, /class="vp-managed-asset-child-status"[\s\S]*?生成中/u)
+  const mergeForm = section('class="vp-managed-asset-merge-form"', '</form>')
+  assert.doesNotMatch(mergeForm, /<select\b/u)
+  assert.match(mergeForm, /<BaseSelect[\s\S]*?v-model="managedAssetMergeDraft\.targetAssetId"[\s\S]*?:options="mergeCandidateOptions"[\s\S]*?:searchable="true"[\s\S]*?:teleport-to="managedAssetMenuHost \|\| managedAssetEditor \|\| 'body'"/u)
 })
 
 test('资产导入流程全程更新进度条并自动去重且仅取最后文件名', async () => {

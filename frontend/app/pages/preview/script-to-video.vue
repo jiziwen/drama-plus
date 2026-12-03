@@ -1364,14 +1364,20 @@
           <p class="vp-modal-description">
             当跨集出现不同称呼（如「神秘人 → 真名」「白衣少女 → 苏清雪」）或同主体拆分时，可无损归并，保留已有定妆图与分镜绑定。
           </p>
-          <label>
-            <span>目标资产</span>
-            <select v-model="managedAssetMergeDraft.targetAssetId" class="input" required :disabled="assetMerging">
-              <option v-for="candidate in mergeCandidateAssets" :key="candidate.id" :value="candidate.id">
-                {{ candidate.name }}{{ candidate.versionLabel ? `（${candidate.versionLabel}）` : '' }}
-              </option>
-            </select>
-          </label>
+          <div class="vp-merge-target-field">
+            <label for="vp-merge-target-select">目标资产</label>
+            <BaseSelect
+              v-model="managedAssetMergeDraft.targetAssetId"
+              input-id="vp-merge-target-select"
+              :options="mergeCandidateOptions"
+              :searchable="true"
+              :disabled="assetMerging"
+              :teleport-to="managedAssetMenuHost || managedAssetEditor || 'body'"
+              placeholder="搜索并选择目标资产"
+              aria-label="目标资产"
+              menu-class="vp-workspace-menu"
+            />
+          </div>
           <fieldset class="vp-merge-modes" :disabled="assetMerging">
             <legend>归并方式</legend>
             <label class="vp-merge-mode-option">
@@ -2492,6 +2498,10 @@ const mergeCandidateAssets = computed(() => {
   if (!current || current.kind === 'audio') return []
   return assets.value.filter(item => item.id !== current.id && item.kind === current.kind)
 })
+const mergeCandidateOptions = computed(() => mergeCandidateAssets.value.map(candidate => ({
+  value: candidate.id,
+  label: `${candidate.name}${candidate.versionLabel ? `（${candidate.versionLabel}）` : ''}`,
+})))
 let managedAssetReturnFocus: HTMLElement | undefined
 const editingManagedAsset = computed(() => {
   if (!editingAssetId.value) return
@@ -3739,6 +3749,13 @@ function updateCard(card: PreviewCard, targetEpisode?: PreviewEpisode) {
     version: previous.version + 1,
   }
   episode.cards[index] = nextCard
+  const overridesChanged = JSON.stringify(previous.assetOverrides ?? null) !== JSON.stringify(nextCard.assetOverrides ?? null)
+  const bindingsChanged = JSON.stringify(previous.assetBindingRequirements ?? null) !== JSON.stringify(nextCard.assetBindingRequirements ?? null)
+  if ((overridesChanged || bindingsChanged) && !targetEpisode) {
+    void saveProjectNow(currentProject.value.id).catch(error => {
+      if (error instanceof Error && error.message) toast.error(error.message)
+    })
+  }
   if (episode.videoDurations?.[card.id] !== undefined) {
     const beforeDuration = extractScriptVideoPromptDuration(
       previous.finalPromptEdit?.text ?? previous.prompt,
@@ -8481,7 +8498,8 @@ onBeforeUnmount(() => {
 .vp-preset-chip { border: 1px solid var(--border); border-radius: 999px; background: var(--surface-input, var(--bg-input)); color: var(--text-2); padding: 2px 8px; font-size: 11px; cursor: pointer; }
 .vp-preset-chip:hover { border-color: var(--accent, #4e8df5); color: var(--text-0); }
 .vp-managed-asset-merge-form { display: grid; gap: 12px; padding: 14px 16px; }
-.vp-managed-asset-merge-form > label { display: grid; gap: 5px; font-size: 12px; color: var(--text-2); }
+.vp-managed-asset-merge-form > label,
+.vp-merge-target-field { display: grid; gap: 5px; font-size: 12px; color: var(--text-2); }
 .vp-managed-asset-merge-form .input { width: 100%; }
 .vp-merge-modes { display: grid; gap: 8px; border: 1px solid var(--border); border-radius: var(--vp-corner-radius, 7px); padding: 10px 12px; margin: 0; }
 .vp-merge-modes legend { font-size: 11px; color: var(--text-3); padding: 0 4px; }

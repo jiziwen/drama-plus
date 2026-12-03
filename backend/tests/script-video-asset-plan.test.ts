@@ -377,3 +377,37 @@ test('手动新增的全局子造型与道具在正文 @ 或 finalPromptEdit 引
   )
   assert.deepEqual(delivered.images.map(asset => asset.id), ['fang', 'torch'])
 })
+
+test('assetOverrides resolves multi-scene 镜头场景 ambiguity for both shot and until-change scopes', () => {
+  const script = [
+    '场次 25-01 秘藏（日间）',
+    '方闲站在石室中。',
+    '场次 25-02 官道（日间）',
+    '方闲策马前行。',
+  ].join('\n')
+  const multiSceneAssets: ScriptVideoAsset[] = [
+    { id: 'hero', name: '方闲', kind: 'character', image: '/static/uploads/hero.png', sourceEpisodes: [25] },
+    { id: 'scene-crypt', name: '秘藏-日', kind: 'scene', image: '/static/uploads/crypt.png', sourceEpisodes: [25] },
+    { id: 'scene-road', name: '官道-日', kind: 'scene', image: '/static/uploads/road.png', sourceEpisodes: [25] },
+  ]
+  const baseCard = card('multi-scene-card', [shot('s1', '方闲抬头。'), shot('s2', '方闲挥手。')], {
+    scene: '',
+    sourceSceneIds: ['25-01', '25-02'],
+  })
+  const before = planScriptVideoEpisodeAssets({ script, episodeNumber: 25, assets: multiSceneAssets, cards: [baseCard] })
+  assert.equal(before.cards[0].issues.filter(i => i.name === '镜头场景').length, 2)
+
+  // Selecting scene-road on s1 with until-change resolves both s1 and s2
+  const resolved = planScriptVideoEpisodeAssets({
+    script,
+    episodeNumber: 25,
+    assets: multiSceneAssets,
+    cards: [{
+      ...baseCard,
+      assetOverrides: [{ shotId: 's1', assetId: 'scene-road', usage: 'visual', scope: 'until-change' }],
+    }],
+  })
+  assert.deepEqual(resolved.cards[0].issues.filter(i => i.name === '镜头场景'), [])
+  assert.ok(resolved.cards[0].shots[0].visualAssetIds.includes('scene-road'))
+  assert.ok(resolved.cards[0].shots[1].visualAssetIds.includes('scene-road'))
+})

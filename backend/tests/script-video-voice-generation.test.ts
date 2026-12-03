@@ -92,7 +92,7 @@ after(async () => {
 const request = (asset: string, description = '沉稳声音', override: Record<string, unknown> = {}) => fetch(
   `${origin}/projects/${project.id}/assets/${asset}/voice-generation`, {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ configId, model, description, dialogue: '你好，欢迎来到这里。', ...override }),
+    body: JSON.stringify({ configId, model, description, ...override }),
   },
 )
 async function jobs() {
@@ -201,7 +201,7 @@ test('generates a character voice using the exact mini model and prevents duplic
   assert.ok(created[0].args.includes('--resolution=720P'))
   assert.ok(created[0].args.includes('--duration=5'))
   const prompt = created[0].args.find(value => value.startsWith('--prompt='))?.slice('--prompt='.length)
-  assert.equal(prompt, '沉稳声音\n你好，欢迎来到这里。', '必须只把输入框中的声音描述和试音台词发送给即梦')
+  assert.equal(prompt, '沉稳声音', '必须只把输入框中的声音描述发送给即梦')
   const asset = (await store.summary(project.id)).assets.find(item => item.id === 'success')!
   assert.deepEqual(asset.voiceAudio, job.voiceAudio)
   const mp3 = path.join(root, asset.voiceAudio!.url.replace(/^\//, ''))
@@ -311,8 +311,8 @@ test('one generated voice serves every outfit of an age and a child may have a s
   assert.equal(recorded.filter(call => call.cmd === 'node run').length, before + 2)
   const [adultPrompt, childPrompt] = recorded.filter(call => call.cmd === 'node create').slice(-2)
     .map(call => call.args.find(argument => argument.startsWith('--prompt='))?.slice('--prompt='.length))
-  assert.equal(adultPrompt, '低沉清晰\n你好，欢迎来到这里。')
-  assert.equal(childPrompt, '稚嫩轻快\n你好，欢迎来到这里。')
+  assert.equal(adultPrompt, '低沉清晰')
+  assert.equal(childPrompt, '稚嫩轻快')
 })
 
 test('canceling an in-flight voice generation stops waiting without reporting a failure', async t => {

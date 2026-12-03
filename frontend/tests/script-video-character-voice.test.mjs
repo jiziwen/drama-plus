@@ -20,7 +20,7 @@ runInNewContext(outputText, {exports: exported, require: name => {
 }})
 
 const character = {id: 'hero', name: '守卫', kind: 'character', image: '/static/uploads/hero.png'}
-const voiceExample = '青年年龄感｜清朗青年男声，中低音区、略带松弛感｜清冷克制，措辞端正，句尾收稳｜中等音量｜正常语速｜中文普通话'
+const voiceExample = '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n持绳赐酒侍卫：【尖细油滑男声（25岁左右青年男声）】：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
 function render(props = {asset: character}) {
   const events = []
   const emit = (...args) => events.push(args)
@@ -95,17 +95,20 @@ test('角色声音显示缺少 Mini 配置，启用后默认选择并提交该�
   await vue.nextTick()
   current = nodes()
   assert.equal(current.find(n => n.type === 'select').props.disabled, false)
-  assert.equal(current.find(n => n.type === 'button' && n.children === '开始生成').props.disabled, true)
+  const startButton = current.find(n => n.type === 'button' && n.children === '开始生成')
+  assert.equal(startButton.props.disabled, true)
+  assert.ok(String(startButton.props.class || '').includes('btn-primary'), '开始生成按钮应复用站点主按钮样式')
   const fields = current.filter(n => n.type === 'textarea')
+  assert.equal(fields.length, 1, '应去掉试音台词输入框，只保留声音描述输入框')
+  assert.equal(current.some(n => n.type === 'label' && Array.isArray(n.children) && n.children.some(child => child === '试音台词')), false)
   assert.equal(fields[0].props.placeholder, voiceExample)
   fields[0].props['onUpdate:modelValue']('温暖的青年女声')
-  fields[1].props['onUpdate:modelValue']('你好，我来了。')
   current = nodes()
   assert.equal(current.find(n => n.type === 'button' && n.children === '开始生成').props.disabled, false)
   assert.ok(current.some(n => n.type === 'option' && n.children === '即梦积分 · 720p'))
   assert.ok(current.some(n => n.type === 'small' && typeof n.children === 'string' && n.children.includes('5 秒、720p')))
   current.find(n => n.type === 'button' && n.children === '开始生成').props.onClick()
-  assert.deepEqual(JSON.parse(JSON.stringify(events)), [['generate', {configId: 7, model: option.model, description: '温暖的青年女声', dialogue: '你好，我来了。'}]])
+  assert.deepEqual(JSON.parse(JSON.stringify(events)), [['generate', {configId: 7, model: option.model, description: '温暖的青年女声'}]])
   props.generationOptions = [low, option]
   await vue.nextTick()
   current = nodes()
@@ -115,7 +118,7 @@ test('角色声音显示缺少 Mini 配置，启用后默认选择并提交该�
   assert.ok(current.some(n => n.type === 'option' && n.children === 'LibTV · 480p'))
   assert.ok(current.some(n => n.type === 'small' && typeof n.children === 'string' && n.children.includes('5 秒、480p')))
   const busy = render({asset: character, generating: true})
-  assert.ok(busy.nodes.filter(n => n.type === 'button').every(n => n.props.disabled))
+  assert.ok(busy.nodes.filter(n => n.type === 'button' && n.children !== '取消生成声音').every(n => n.props.disabled))
 })
 
 test('打开试音直接预填已有剧本提取描述，点击生成前不提交任务', () => {
@@ -130,7 +133,7 @@ test('打开试音直接预填已有剧本提取描述，点击生成前不提�
   assert.ok(form.some(n => n.type === 'small' && n.children === '描述来源：剧本提取'))
   redraw().find(n => n.type === 'button' && n.children === '开始生成').props.onClick()
   assert.deepEqual(JSON.parse(JSON.stringify(events)), [['generate', {
-    configId: 7, model: 'jimeng', description: voiceExample, dialogue: '这也不会那也不会，你到底是怎么修炼到现在的。',
+    configId: 7, model: 'jimeng', description: voiceExample,
   }]])
 })
 
@@ -239,9 +242,8 @@ test('失败时显示原因，保留试音输入并允许重新生成', async ()
   const props = vue.reactive({asset: character, generating: false, generationError: '', generationOptions: [option]})
   const {nodes, redraw, events} = render(props)
   nodes.find(node => node.type === 'button' && node.children === '生成角色声音').props.onClick()
-  const [description, dialogue] = redraw().filter(node => node.type === 'textarea')
+  const [description] = redraw().filter(node => node.type === 'textarea')
   description.props['onUpdate:modelValue']('沉稳的中年男声')
-  dialogue.props['onUpdate:modelValue']('来者何人？')
 
   props.generating = true
   props.generationError = '即梦：生成视频版权校验未通过（20115）'
@@ -257,7 +259,7 @@ test('失败时显示原因，保留试音输入并允许重新生成', async ()
   assert.equal(retry.props.disabled, false)
   retry.props.onClick()
   assert.deepEqual(JSON.parse(JSON.stringify(events.at(-1))), ['generate', {
-    configId: 7, model: option.model, description: '沉稳的中年男声', dialogue: '来者何人？',
+    configId: 7, model: option.model, description: '沉稳的中年男声',
   }])
 })
 

@@ -3,6 +3,30 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isSeedance25Model } from './seedance-models.js'
 import type { ScriptVideoStoryboardMode } from './script-video-storyboard-mode.js'
+import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
+
+export const COMBAT_CONDITIONAL_GUIDANCE = [
+  '【打斗提示词按需启用判定规则（适用于所有分镜模式）】',
+  '即使当前已勾选启用打斗提示词，也不得强行套用到文戏、日常对话、静景铺垫、纯过渡或无实际交手冲突的段落。',
+  '请先结合本集剧本与当前段落剧情自行判断：',
+  '1. 仅当当前段落确实包含打斗、交手、攻防对抗、招式/法术/武器碰撞、追逐搏斗或高燃动作对抗戏时，才启用下方打斗提示词来编排动作、攻防节奏、招式表现与运镜，并将该段 combat 标记为 true。',
+  '2. 若当前段落属于文戏、对话、情绪铺垫、日常过渡或无真实打斗冲突，请完全忽略下方打斗提示词，严格只按主分镜模板创作，并将该段 combat 标记为 false。',
+  '3. 若同一段中只有部分镜头涉及打斗，仅对打斗镜头应用下方打斗规则，文戏镜头保持正常叙事节奏，不要强行加戏或套用打斗格式。',
+  '4. 启用打斗提示词时，只吸收其打斗编排、动作节奏、镜头张力与视觉表现规范，仍须遵守主分镜模板规定的输出结构、时长限制、台词保留和 @资产名 引用规则。',
+].join('\n')
+
+export function formatCustomCombatGuidance(
+  template: Pick<ScriptVideoCombatTemplate, 'name' | 'content'>,
+): string {
+  return [
+    COMBAT_CONDITIONAL_GUIDANCE,
+    '',
+    `【自定义打斗提示词：${template.name}】`,
+    template.content.trim(),
+  ].join('\n')
+}
+
+const FIGHT_SCENE_RE = /打斗|战斗|搏斗|激战|交手|攻防|缠斗|决斗|对决|斗法|厮杀|混战|围攻|偷袭|突袭|反杀|挥拳|出拳|踢向|反击|拔刀|挥刀|劈砍|劈向|劈开|刺向|扭打|躲闪|挥剑|出剑|拔剑|剑气|剑光|刀光|格挡|对砍|擒拿|交锋|射击|开枪|扣动扳机|斩向|击中|袭来|术法|法术|大招|绝招|必杀|轰击|炸飞|击飞|震飞|冲撞|撞飞|追杀|扑杀|扑向/u
 
 export type ScriptVideoStage = 'outline' | 'storyboard' | 'revision'
 const assetExtraction = '资产提取.md'
@@ -70,6 +94,61 @@ const templateDirectory = fileURLToPath(
   new URL('../../workspace/skills/script-to-video/', import.meta.url),
 )
 
+function collectBuiltinCombatFiles(
+  stage: ScriptVideoStage,
+  text: string,
+  complete?: boolean,
+): string[] {
+  const names: string[] = [files.fight, chapterPath('07-01-combat-exchanges')]
+  if (stage !== 'outline') names.push(chapterPath('11-camera'), chapterPath('17-20-output'))
+  if (/兵器|持刀|剑|拔刀|枪|长矛|棍|斩/u.test(text))
+    names.push(chapterPath('07-08-weapons-and-draw'))
+  if (/大招|终结技|绝招|必杀/u.test(text))
+    names.push(chapterPath('12-01-finisher-structure'))
+  if (stage === 'storyboard' || stage === 'revision' && complete) {
+    if (/特写/u.test(text)) names.push(chapterPath('13-close-ups'))
+    if (/边打边说|交手时喊|边打边喊/u.test(text)) names.push(chapterPath('14-dialogue'))
+    if (/多段打斗|连续打斗|追逐战/u.test(text)) names.push(chapterPath('15-16-sequences'))
+    const effects: [RegExp, string][] = [
+      [/水墨|墨系/u, '12-02-ink'], [/金系|金之力/u, '12-03-metal'],
+      [/风系|风刃/u, '12-04-wind'], [/雷系|雷法/u, '12-05-lightning'],
+      [/火系|火法/u, '12-06-fire'], [/冰系|冰法/u, '12-07-ice'],
+      [/毒系|毒法/u, '12-08-poison'], [/星辰之力|宇宙系/u, '12-09-cosmos'],
+      [/晶体系|晶化/u, '12-10-crystal'], [/重力场|空间系/u, '12-11-gravity-space'],
+      [/混沌系|元素融合/u, '12-12-chaos-fusion'], [/弓术|箭阵/u, '12-13-archery'],
+    ]
+    for (const [match, chapter] of effects)
+      if (match.test(text)) names.push(chapterPath(chapter))
+  }
+  return [...new Set(names)]
+}
+
+/** Load conditional combat guidance for custom storyboard templates (or standalone use). */
+export async function loadScriptVideoCombatGuidance(context: {
+  stage: ScriptVideoStage
+  scene: string
+  combatEnabled?: boolean
+  hasCombat?: boolean
+  customCombatTemplate?: Pick<ScriptVideoCombatTemplate, 'id' | 'name' | 'content'>
+  complete?: boolean
+}): Promise<{ instructions: string; reads: string[] } | undefined> {
+  if (context.combatEnabled === false) return undefined
+  if (context.customCombatTemplate?.content?.trim()) {
+    return {
+      instructions: formatCustomCombatGuidance(context.customCombatTemplate),
+      reads: [`combat-custom:${context.customCombatTemplate.id}`],
+    }
+  }
+  const isFight = !!context.hasCombat || FIGHT_SCENE_RE.test(context.scene)
+  if (!isFight) return undefined
+  const combatFiles = collectBuiltinCombatFiles(context.stage, context.scene, context.complete ?? true)
+  const loaded = await readScriptVideoSkillDocuments(combatFiles, new Set(combatFiles), true)
+  return {
+    instructions: [COMBAT_CONDITIONAL_GUIDANCE, '', loaded.instructions].join('\n'),
+    reads: loaded.reads(),
+  }
+}
+
 /** Only curated rule documents are callable. Legacy scripts, arbitrary paths and links escaping the skill are never opened. */
 export async function loadScriptVideoSkill(
   stage: ScriptVideoStage,
@@ -77,6 +156,7 @@ export async function loadScriptVideoSkill(
     scene: string
     combatEnabled?: boolean
     hasCombat?: boolean
+    customCombatTemplate?: Pick<ScriptVideoCombatTemplate, 'id' | 'name' | 'content'>
     crossSegment?: boolean
     instruction?: string
     videoModel?: string
@@ -86,6 +166,11 @@ export async function loadScriptVideoSkill(
     complete?: boolean
   },
 ) {
+  const text = context.scene
+  const isFight = !!context.hasCombat || FIGHT_SCENE_RE.test(text)
+  const customCombat = context.combatEnabled !== false && context.customCombatTemplate?.content?.trim()
+    ? context.customCombatTemplate
+    : undefined
   if (stage === 'outline' && context.sharedOutline) {
     const requested = [files.outline, files.setting]
     if (/心声|内心独白|旁白|系统|手机|屏幕|弹窗|界面|\bOS\b/iu.test(context.scene)) requested.push(files.screen)
@@ -93,13 +178,27 @@ export async function loadScriptVideoSkill(
   }
   if (stage !== 'outline' && context.storyboardMode === 'cultivation' && (context.complete || !context.reviewing)) {
     const requested = [files.cultivation, files.cultivationAdapter, files.validation]
-    return readScriptVideoSkillDocuments(requested, new Set(requested), context.complete)
+    const attachBuiltinCombat = context.combatEnabled !== false && !customCombat && isFight
+    if (attachBuiltinCombat) {
+      requested.push(...collectBuiltinCombatFiles(stage, text, context.complete))
+    }
+    const loaded = await readScriptVideoSkillDocuments(requested, new Set(requested), context.complete)
+    if (customCombat) {
+      return {
+        ...loaded,
+        instructions: [loaded.instructions, formatCustomCombatGuidance(customCombat)].join('\n\n'),
+        reads: () => [...loaded.reads(), `combat-custom:${customCombat.id}`],
+      }
+    }
+    if (attachBuiltinCombat) {
+      return {
+        ...loaded,
+        instructions: [loaded.instructions, COMBAT_CONDITIONAL_GUIDANCE].join('\n\n'),
+      }
+    }
+    return loaded
   }
-  const text = context.scene
   const forSeedance = !context.videoModel || isSeedance25Model(context.videoModel)
-  const isFight =
-    !!context.hasCombat ||
-    /打斗|战斗|搏斗|激战|交手|攻防|缠斗|决斗|挥拳|出拳|踢向|反击|拔刀|挥刀|劈砍|刺向|扭打|躲闪|挥剑|格挡|对砍|擒拿|交锋|厮杀|射击|开枪|扣动扳机|斩向|击中|袭来/u.test(text)
   const requested = new Set<string>([files.main, files.adapter, files.rules])
   const add = (...names: string[]) =>
     names.forEach((name) => requested.add(name))
@@ -144,42 +243,36 @@ export async function loadScriptVideoSkill(
   const directorRequested = /DIR-PR-001/iu.test(request)
   if (directorRequested)
     add(files.fiveGuide, files.fiveMain, files.fiveCore, files.director)
-  if (isFight && context.combatEnabled !== false) {
-    add(files.fight, chapterPath('07-01-combat-exchanges'))
-    if (stage !== 'outline')
-      add(chapterPath('11-camera'), chapterPath('17-20-output'))
-    if (/兵器|持刀|剑|拔刀|枪|长矛|棍|斩/u.test(text))
-      add(chapterPath('07-08-weapons-and-draw'))
-    if (/大招|终结技|绝招|必杀/u.test(text))
-      add(chapterPath('12-01-finisher-structure'))
-    // The episode writer makes a single request. Resolve the relevant chapter
-    // here so it needn't call a tool and send the script a second time.
-    if (stage === 'storyboard' || stage === 'revision' && context.complete) {
-      if (/特写/u.test(text)) add(chapterPath('13-close-ups'))
-      if (/边打边说|交手时喊|边打边喊/u.test(text)) add(chapterPath('14-dialogue'))
-      if (/多段打斗|连续打斗|追逐战/u.test(text)) add(chapterPath('15-16-sequences'))
-      const effects: [RegExp, string][] = [
-        [/水墨|墨系/u, '12-02-ink'], [/金系|金之力/u, '12-03-metal'],
-        [/风系|风刃/u, '12-04-wind'], [/雷系|雷法/u, '12-05-lightning'],
-        [/火系|火法/u, '12-06-fire'], [/冰系|冰法/u, '12-07-ice'],
-        [/毒系|毒法/u, '12-08-poison'], [/星辰之力|宇宙系/u, '12-09-cosmos'],
-        [/晶体系|晶化/u, '12-10-crystal'], [/重力场|空间系/u, '12-11-gravity-space'],
-        [/混沌系|元素融合/u, '12-12-chaos-fusion'], [/弓术|箭阵/u, '12-13-archery'],
-      ]
-      for (const [match, chapter] of effects)
-        if (match.test(text)) add(chapterPath(chapter))
-    }
+  const attachBuiltinCombat = isFight && context.combatEnabled !== false && !customCombat
+  if (attachBuiltinCombat) {
+    add(...collectBuiltinCombatFiles(stage, text, context.complete))
   }
-  if (context.complete) return readScriptVideoSkillDocuments(requested, requested, true)
+  const finalize = (loaded: Awaited<ReturnType<typeof readScriptVideoSkillDocuments>>) => {
+    if (customCombat && stage !== 'outline') {
+      return {
+        ...loaded,
+        instructions: [loaded.instructions, formatCustomCombatGuidance(customCombat)].join('\n\n'),
+        reads: () => [...loaded.reads(), `combat-custom:${customCombat.id}`],
+      }
+    }
+    if (attachBuiltinCombat && stage !== 'outline') {
+      return {
+        ...loaded,
+        instructions: [loaded.instructions, COMBAT_CONDITIONAL_GUIDANCE].join('\n\n'),
+      }
+    }
+    return loaded
+  }
+  if (context.complete) return finalize(await readScriptVideoSkillDocuments(requested, requested, true))
   const allowed = new Set<string>(Object.values(files).filter(name =>
     name !== files.outline && name !== files.cultivation && name !== files.cultivationAdapter))
   for (const doc of [files.prompt25, files.text25, files.reference25, files.troubleshoot25])
     if (!seedanceDocs.includes(doc)) allowed.delete(doc)
   if (!directorRequested) allowed.delete(files.director)
-  if (context.combatEnabled === false) allowed.delete(files.fight)
+  if (context.combatEnabled === false || customCombat) allowed.delete(files.fight)
   else for (const chapter of chapters) allowed.add(chapterPath(chapter))
 
-  return readScriptVideoSkillDocuments(requested, allowed)
+  return finalize(await readScriptVideoSkillDocuments(requested, allowed))
 }
 
 export async function loadScriptVideoAssetSkill() {

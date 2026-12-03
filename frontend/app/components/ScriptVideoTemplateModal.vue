@@ -95,7 +95,7 @@
 
         <template v-else>
           <div class="sv-tpl-notice" role="note">
-            自定义模板会自动跳过前置大纲，按模板规则逐段滚动生成（每段自然定长、支持断点续传），并在工作台与视频提交中原样保留正文和 <code>@资产名</code>。
+            自定义模板会自动跳过前置大纲，按模板规则逐段滚动生成（每段自然定长、支持断点续传）；编辑区原样保留排版与 <code>@资产名</code>，最终提示词与视频提交会按当前入参模式自动转为 <code>@图片N</code> / <code>@音频N</code>。
           </div>
 
           <div class="sv-tpl-fields">

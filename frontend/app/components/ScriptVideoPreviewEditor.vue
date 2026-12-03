@@ -39,7 +39,7 @@
             v-if="finalPrompt && hasPromptBody"
             class="sv-button sv-quiet"
             type="button"
-            :disabled="waitingForFinalPrompt || card.promptNeedsSync || blankFinalPrompt || (!card.preservePromptFormat && (finalPromptDelivery?.source === 'draft' || (!resolveFinalPrompt && !verifiedFinalPrompt)))"
+            :disabled="waitingForFinalPrompt || card.promptNeedsSync || blankFinalPrompt || finalPromptDelivery?.source === 'draft' || (!resolveFinalPrompt && !verifiedFinalPrompt)"
             @click="copyFinalPrompt"
           >
             复制提示词
@@ -366,7 +366,10 @@
               <span class="sv-thumb" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" kind-icon-fallback /></span>
               <span class="sv-asset-copy">
                 <strong>{{ asset.name }}</strong>
-                <small>{{ kindLabel(asset.kind) }} · {{ materialStatus(asset) }}</small>
+                <small :class="{ 'is-generating': asset.imageStatus === 'generating' }">
+                  <LoaderCircle v-if="asset.imageStatus === 'generating'" :size="10" class="animate-spin" aria-hidden="true" />
+                  {{ kindLabel(asset.kind) }} · {{ materialStatus(asset) }}
+                </small>
               </span>
             </button>
             <button
@@ -532,7 +535,6 @@
       ref="mediaDialog"
       class="sv-reference-dialog"
       :aria-labelledby="mediaTitleId"
-      @click.self="mediaDialog?.close()"
       @close="clearMediaPreview"
     >
       <div v-if="previewedMedia" class="sv-reference-dialog-content">
@@ -580,7 +582,6 @@
       ref="finalPromptDialog"
       class="sv-final-prompt-dialog"
       :aria-labelledby="finalPromptTitleId"
-      @click.self="closeFinalPromptDialogOnBackdrop"
       @close="handleFinalPromptDialogClose"
     >
       <div class="sv-final-prompt-dialog-content">
@@ -818,7 +819,6 @@ const finalPromptDialogCopyStatus = ref('')
 const finalPromptDialogDelivery = shallowRef<FinalPromptDelivery>()
 const finalPromptModalDelivery = computed(() => finalPromptDialogDelivery.value ?? verifiedFinalPrompt.value ?? finalPromptDelivery.value)
 const finalPromptModalHint = computed(() => {
-  if (props.card.preservePromptFormat) return '以下为实际发送给视频模型的完整提示词（按自定义模板原样提交）：'
   return props.promptMode === 'inline'
     ? '以下为实际发送给视频模型的完整提示词（逐处素材引用，已将 @ 替换为素材编号）：'
     : '以下为实际发送给视频模型的完整提示词（素材说明置前，顶部列出素材编号，正文使用素材名称）：'
@@ -1017,15 +1017,6 @@ async function openFinalPromptDialog() {
   void refreshFinalPromptDialog()
 }
 
-function closeFinalPromptDialogOnBackdrop(event: MouseEvent) {
-  const viewer = finalPromptDialog.value
-  if (!viewer?.open) return
-  const rect = viewer.getBoundingClientRect()
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
-    viewer.close()
-  }
-}
-
 async function copyFinalPromptFromDialog() {
   const text = finalPromptModalDelivery.value?.prompt
   if (!text) return
@@ -1039,15 +1030,6 @@ async function copyFinalPromptFromDialog() {
 
 async function copyFinalPrompt() {
   const cardId = props.card.id
-  if (props.card.preservePromptFormat && promptDisplayText.value.trim()) {
-    try {
-      await navigator.clipboard.writeText(promptDisplayText.value)
-      if (props.card.id === cardId) promptCopyStatus.value = '已复制到剪贴板'
-    } catch {
-      if (props.card.id === cardId) promptCopyStatus.value = '暂未复制，请重试'
-    }
-    return
-  }
   promptCopyStatus.value = '正在准备提示词…'
   let status: string
   try {
@@ -1296,7 +1278,8 @@ const selectedAssets = computed(() => {
 function materialStatus(asset: PreviewAsset) {
   const { imageIds, speakerIds, audioIds, contextIds, missingVoices } = materialUse.value
   const labels = []
-  if (imageIds.includes(asset.id)) labels.push('配图')
+  if (asset.imageStatus === 'generating') labels.push('生成中')
+  else if (imageIds.includes(asset.id)) labels.push('配图')
   else if (asset.kind !== 'audio' && !asset.image && editedAssetIds.value.includes(asset.id)) labels.push('缺少参考图')
   if (audioIds.includes(asset.id)) labels.push('已引用')
   if (speakerIds.includes(asset.id)) {
@@ -1541,7 +1524,6 @@ const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
   return { source: 'draft', prompt, images, ...(videos.length && { videos }), audios, missingVoices: [] }
 })
 function splitDirectPromptPrefix(text: string, delivery: FinalPromptDelivery, knownPrefix?: string) {
-  if (props.card.preservePromptFormat) return { prefix: '', body: text }
   if (!text.trim()) return { prefix: knownPrefix ?? '', body: text }
   if (knownPrefix && text.startsWith(knownPrefix)) {
     return { prefix: knownPrefix, body: text.slice(knownPrefix.length) }
@@ -1577,17 +1559,15 @@ const directFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
   if (current) {
     const edit = props.card.finalPromptEdit
     const hasNumberedCapturedRef = Boolean(edit?.references.some(reference => !reference.named && edit.text.includes(reference.tag)))
-    const useOwnBodyOnly = Boolean(!props.card.preservePromptFormat && edit && current.source !== 'draft' && edit.bodyOnly && !hasNumberedCapturedRef)
-    const useEditableBody = Boolean(!props.card.preservePromptFormat && !useOwnBodyOnly && current.editableBody !== undefined)
-    const text = props.card.preservePromptFormat
-      ? textareaText(edit && current.source !== 'draft' ? edit.text : current.prompt)
-      : useOwnBodyOnly
-        ? textareaText(edit!.text)
-        : useEditableBody
-          ? textareaText(current.editableBody!)
-          : edit && current.source !== 'draft'
-            ? syncScriptVideoFinalPromptEditDisplay(edit, current, props.assets, props.promptMode)
-            : textareaText(current.prompt)
+    const useOwnBodyOnly = Boolean(edit && current.source !== 'draft' && edit.bodyOnly && !hasNumberedCapturedRef)
+    const useEditableBody = Boolean(!useOwnBodyOnly && current.editableBody !== undefined)
+    const text = useOwnBodyOnly
+      ? textareaText(edit!.text)
+      : useEditableBody
+        ? textareaText(current.editableBody!)
+        : edit && current.source !== 'draft'
+          ? syncScriptVideoFinalPromptEditDisplay(edit, current, props.assets, props.promptMode)
+          : textareaText(current.prompt)
     const prefixKey = `${cardId}\0${props.promptMode ?? ''}`
     let { prefix } = (useOwnBodyOnly || useEditableBody)
       ? { prefix: '' }
@@ -1616,7 +1596,6 @@ const waitingForFinalPrompt = computed(() => !!props.finalPrompt && !props.final
   !finalPromptDelivery.value && !props.card.promptNeedsSync && hasPromptBody.value &&
   !directFinalPrompt.value && promptDraft.value?.id !== props.card.id)
 const finalReferenceOptions = computed(() => {
-  if (props.card.preservePromptFormat) return []
   const delivery = directFinalDelivery.value
   if (!delivery) return []
   return [...delivery.images.flatMap((reference, i) => reference.tag ? [{
@@ -1668,11 +1647,10 @@ const finalReferenceMatcher = computed(() => {
 })
 function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: DirectPromptDraft['mentions']) {
   promptCopyStatus.value = ''
-  const preserveFormat = props.card.preservePromptFormat === true
   const keys = new Set<string>(), tags = new Set<string>()
   const references = [...draft.delivery.images, ...(draft.delivery.videos ?? []), ...draft.delivery.audios].flatMap(({ key, tag, name }) => {
     if (!key || !tag || keys.has(key) || tags.has(tag)) return []
-    if (!preserveFormat && !text.includes(tag)) return []
+    if (!text.includes(tag)) return []
     keys.add(key)
     tags.add(tag)
     return [{ key, tag, name }]
@@ -1684,7 +1662,7 @@ function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: Dire
   const finalPromptEdit = {
     text,
     references: [...references, ...activeMentions],
-    ...(!preserveFormat && { bodyOnly: true as const }),
+    bodyOnly: true as const,
   }
   const next = { ...props.card, finalPromptEdit }
   if (next.excludedAssetIds?.length) {
@@ -1698,16 +1676,14 @@ function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: Dire
   return directPromptStateKey(next)
 }
 function editDirectPrompt(draft: DirectPromptDraft, bodyText: string, previousSelection?: PromptSelection, selection?: ScriptVideoFinalPromptBinding) {
-  const preserveFormat = props.card.preservePromptFormat === true
   const cleared = !bodyText.trim()
-  const prefix = preserveFormat ? (directPromptSplit.value?.prefix ?? draft.prefix) : ''
-  if (cleared || !preserveFormat) lastKnownDirectPrefix.delete(`${draft.cardId}\0${props.promptMode ?? ''}`)
-  const text = cleared ? '' : (prefix ? prefix + bodyText : bodyText)
+  lastKnownDirectPrefix.delete(`${draft.cardId}\0${props.promptMode ?? ''}`)
+  const text = cleared ? '' : bodyText
   const mentions = selection && !draft.mentions.some(reference => reference.tag === selection.tag)
     ? [...draft.mentions, selection] : draft.mentions
   if (text === draft.text && mentions === draft.mentions) return
   recordPromptEdit({ kind: 'direct', snapshot: directPromptSnapshot(draft, previousSelection),
-    expected: saveDirectPrompt({ ...draft, prefix }, text, mentions) })
+    expected: saveDirectPrompt({ ...draft, prefix: '' }, text, mentions) })
 }
 function startPromptComposition() {
   if (!directFinalPrompt.value) compositionProjection.value = promptProjection.value
@@ -2754,6 +2730,12 @@ p {
   font-weight: 500;
   line-height: 1.25;
   margin-top: 2px;
+}
+.sv-asset-copy small.is-generating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-text, var(--accent));
 }
 .sv-reference-dialog {
   width: min(900px, calc(100vw - 32px));

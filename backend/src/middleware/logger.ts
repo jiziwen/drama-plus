@@ -32,11 +32,18 @@ export const requestLogger: MiddlewareHandler = async (c, next) => {
   // 打印请求
   const time = formatTime()
   let bodyInfo = ''
-  const privateBody = path.startsWith('/api/v1/settings/feedback') || path.startsWith('/api/v1/libtv/auth/phone/') ||
+  const contentType = (c.req.header('content-type') || '').toLowerCase()
+  const contentLength = Number(c.req.header('content-length') || 0)
+  const skipBodyLog = path.startsWith('/api/v1/settings/feedback') || path.startsWith('/api/v1/libtv/auth/phone/') ||
     path.startsWith('/api/v1/site-session/') || path === '/api/v1/libtv/auth/callback' ||
     path.startsWith('/api/v1/downmarket-drama') || path.startsWith('/api/v1/novel-storyboard') ||
-    path.startsWith('/api/v1/ai-chat/') || path === '/api/v1/ai-configs' || path.startsWith('/api/v1/ai-configs/')
-  if (['POST', 'PUT', 'PATCH'].includes(method) && !privateBody) {
+    path.startsWith('/api/v1/ai-chat/') || path === '/api/v1/ai-configs' || path.startsWith('/api/v1/ai-configs/') ||
+    path.startsWith('/api/v1/upload/') ||
+    contentType.includes('multipart/form-data') || contentType.startsWith('image/') ||
+    contentType.startsWith('video/') || contentType.startsWith('audio/') ||
+    contentType.startsWith('application/octet-stream') ||
+    (Number.isFinite(contentLength) && contentLength > 65_536)
+  if (['POST', 'PUT', 'PATCH'].includes(method) && !skipBodyLog) {
     try {
       const clone = c.req.raw.clone()
       const text = await clone.text()

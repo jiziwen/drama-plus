@@ -278,9 +278,14 @@ test('跨集提取合并声音字段，重提取继续复用已保存的音色',
     assert.deepEqual(daily.voiceDescription, formal.voiceDescription)
     assert.equal(daily.observedVoiceAge, undefined)
     assert.equal(daily.voiceDescription.sourceLabel, '剧本提取')
-    assert.match(daily.voiceDescription.text, /声音低沉/u)
-    assert.match(daily.voiceDescription.text, /咬字利落/u)
-    assert.equal(child.voiceDescription.text, '儿童年龄感｜嗓音清亮｜自然说话，咬字清楚｜中等音量｜正常语速｜中文普通话')
+    assert.equal(
+      daily.voiceDescription.text,
+      '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n阿宁：【声音低沉，咬字利落（成年声音）】：“把场地清出来，四周派人把守，闲人一概不准靠近。”',
+    )
+    assert.equal(
+      child.voiceDescription.text,
+      '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n阿宁：【嗓音清亮（儿童声音）】：“把场地清出来，四周派人把守，闲人一概不准靠近。”',
+    )
 
     const audio = { url: '/static/uploads/ning.mp3', name: '确认的声音' }
     const description = { text: '确认的成年音色', sourceLabel: '手动编辑' }
@@ -299,7 +304,7 @@ test('跨集提取合并声音字段，重提取继续复用已保存的音色',
   }
 })
 
-test('一键提取为方闲补齐六段描述，分别保存男女易装的声线并保留已有媒体', async () => {
+test('一键提取按固定试音模板填充角色音色描述，分别保存男女易装的声线并保留已有媒体', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'script-video-extract-voice-design-'))
   const store = new ScriptVideoStore(directory)
   try {
@@ -317,28 +322,30 @@ test('一键提取为方闲补齐六段描述，分别保存男女易装的声�
       ],
       result: undefined,
     }))
-    const design = { ageFeel: '青年年龄感', timbre: '清朗青年男声，中低音区、略带松弛感',
-      delivery: '清冷克制，措辞端正，句尾收稳', volume: '中等音量', pace: '正常语速', accent: '中文普通话' }
+    const legacyDesign = { ageFeel: '青年年龄感', timbre: '清亮女声',
+      delivery: '清冷克制', volume: '中等音量', pace: '正常语速', accent: '中文普通话' }
     registerScriptVideoAssetExtractionRoutes(app, store,
       (c, error) => c.json({ message: String(error) }, error instanceof ScriptVideoStoreError ? error.status : 500),
       input => extractScriptVideoAssets(input, async () => JSON.stringify({ assets: [
         { kind: 'character', name: '方闲', assetIdentity: '方闲', imagePrompt: '青年剑修', reuseId: 'existing-fang-xian',
-          voice: { character: '方闲', design } },
+          voice: { character: '方闲', design: { tag: '清朗青年男声（22岁左右青年男声）' } } },
         { kind: 'character', name: '方闲（礼服）', assetIdentity: '方闲｜礼服', imagePrompt: '青年剑修的礼服' },
+        { kind: 'character', name: '持绳赐酒侍卫', assetIdentity: '持绳赐酒侍卫', imagePrompt: '宫廷侍卫',
+          voice: { character: '持绳赐酒侍卫', design: { tag: '【尖细油滑男声（25岁左右青年男声）】' } } },
         { kind: 'character', name: '陆掌柜', assetIdentity: '陆掌柜', imagePrompt: '镇上掌柜' },
         { kind: 'character', name: '方闲（男扮女装）', assetIdentity: '方闲｜男扮女装', imagePrompt: '女客装束',
-          voice: { character: '方闲', design: { ...design, timbre: '清亮女声，尾音轻柔' } } },
+          voice: { character: '方闲', design: { tag: '清亮女声，尾音轻柔（20岁左右女声伪装）' } } },
         { kind: 'character', name: '云娘', assetIdentity: '云娘', imagePrompt: '青年女客',
-          voice: { character: '云娘', design: { ...design, timbre: '清亮女声' } } },
+          voice: { character: '云娘', design: legacyDesign } },
         { kind: 'character', name: '云娘', assetIdentity: '云娘', imagePrompt: '扮作少年',
-          voice: { character: '云娘', disguise: 'female_as_male', design: { ...design, timbre: '清润少年男声' } } },
+          voice: { character: '云娘', disguise: 'female_as_male', design: { tag: '清润少年男声（18岁左右少年男声）' } } },
         { kind: 'prop', name: '账簿', assetIdentity: '账簿', imagePrompt: '蓝布封面账簿' },
       ] })),
     )
     const path = `/projects/${project.id}/assets/extract`
     const response = await app.request(path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ sources: [{ title: '第1集',
-        script: '方闲走进客店，把账簿交给陆掌柜。方闲换上礼服。方闲男扮女装赴宴，云娘女扮男装作陪。', episodeNumber: 1 }] }) })
+        script: '方闲走进客店，把账簿交给陆掌柜。持绳赐酒侍卫守在门外。方闲换上礼服。方闲男扮女装赴宴，云娘女扮男装作陪。', episodeNumber: 1 }] }) })
     assert.equal(response.status, 201)
     let job = (await (await app.request(path)).json()).data
     for (let attempt = 0; job.status === 'running' && attempt < 100; attempt++) {
@@ -347,27 +354,31 @@ test('一键提取为方闲补齐六段描述，分别保存男女易装的声�
     }
     assert.equal(job.status, 'completed', job.error)
     const assets = (await store.summary(project.id)).assets
+    const prefix = '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n'
+    const line = '：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
     const lead = assets.find(asset => asset.id === 'fang-xian')!
     const costume = assets.find(asset => asset.name === '方闲（礼服）')!
+    const guard = assets.find(asset => asset.name === '持绳赐酒侍卫')!
     assert.deepEqual(lead.voiceAudio, audio)
     assert.equal(lead.image, '/static/uploads/fang-xian.png')
     assert.equal(lead.voiceProfile?.ageStage, 'unknown')
     assert.deepEqual(lead.voiceProfile?.clues, [])
-    assert.equal(lead.voiceDescription?.text, '青年年龄感｜清朗青年男声，中低音区、略带松弛感｜清冷克制，措辞端正，句尾收稳｜中等音量｜正常语速｜中文普通话')
+    assert.equal(lead.voiceDescription?.text, `${prefix}方闲：【清朗青年男声（22岁左右青年男声）】${line}`)
     assert.deepEqual(costume.voiceDescription, lead.voiceDescription)
     assert.equal(costume.voiceProfile?.id, lead.voiceProfile?.id)
+    assert.equal(guard.voiceDescription?.text, `${prefix}持绳赐酒侍卫：【尖细油滑男声（25岁左右青年男声）】${line}`)
     const disguisedLead = assets.find(asset => asset.id === 'fang-xian-disguise')!
     const disguisedYun = assets.find(asset => asset.name === '云娘（女扮男装）')!
     const yun = assets.find(asset => asset.name === '云娘')!
     assert.equal(disguisedLead.voiceProfile?.disguise, 'male_as_female')
     assert.notEqual(disguisedLead.voiceProfile?.id, lead.voiceProfile?.id)
-    assert.equal(disguisedLead.voiceDescription?.text.split('｜')[1], '清亮女声，尾音轻柔')
+    assert.equal(disguisedLead.voiceDescription?.text, `${prefix}方闲：【清亮女声，尾音轻柔（20岁左右女声伪装）】${line}`)
     assert.deepEqual(disguisedLead.voiceAudio, audio)
     assert.equal(disguisedYun.voiceProfile?.disguise, 'female_as_male')
     assert.notEqual(disguisedYun.voiceProfile?.id, yun.voiceProfile?.id)
-    assert.equal(disguisedYun.voiceDescription?.text.split('｜')[1], '清润少年男声')
-    assert.equal(yun.voiceDescription?.text.split('｜')[1], '清亮女声')
-    assert.equal(assets.find(asset => asset.name === '陆掌柜')?.voiceDescription?.text.split('｜').length, 6)
+    assert.equal(disguisedYun.voiceDescription?.text, `${prefix}云娘：【清润少年男声（18岁左右少年男声）】${line}`)
+    assert.equal(yun.voiceDescription?.text, `${prefix}云娘：【清亮女声，清冷克制（青年年龄感）】${line}`)
+    assert.equal(assets.find(asset => asset.name === '陆掌柜')?.voiceDescription?.text, `${prefix}陆掌柜：【自然声线，音色清晰】${line}`)
     assert.equal(assets.find(asset => asset.name === '账簿')?.voiceDescription, undefined)
   } finally {
     await store.close()

@@ -38,6 +38,7 @@ import { normalizeScriptVideoResolution } from './script-video-resolution.js'
 import { listScriptVideoVersions, type ScriptVideoVersion } from './script-video-versions.js'
 import { scriptVideoReferenceSettings, type ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 import type { ScriptVideoStoryboardMode, ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
+import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
 import { previousScriptVideoRender } from './script-video-predecessor.js'
 import { isScriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { scriptVideoAssetImagePrompt } from './script-video-asset-image-prompt.js'
@@ -2043,6 +2044,78 @@ export class ScriptVideoStore {
     assertId(templateId)
     if (!this.catalog.deleteStoryboardTemplate(templateId)) {
       throw new ScriptVideoStoreError('分镜模板不存在', 404, 'NOT_FOUND')
+    }
+  }
+
+  async listCombatTemplates(): Promise<ScriptVideoCombatTemplate[]> {
+    await this.init
+    return this.catalog.listCombatTemplates()
+  }
+
+  async getCombatTemplate(templateId: string): Promise<ScriptVideoCombatTemplate | undefined> {
+    await this.init
+    assertId(templateId)
+    return this.catalog.getCombatTemplate(templateId)
+  }
+
+  async createCombatTemplate(input: { name?: unknown; description?: unknown; content?: unknown }): Promise<ScriptVideoCombatTemplate> {
+    await this.init
+    const name = typeof input.name === 'string' ? input.name.trim() : ''
+    const description = typeof input.description === 'string' ? input.description.trim() : ''
+    const content = typeof input.content === 'string' ? input.content.replace(/\r\n?/gu, '\n').trim() : ''
+    if (!name || name.length > 80) throw new ScriptVideoStoreError('打斗模板名称必填且不能超过 80 字')
+    if (description.length > 300) throw new ScriptVideoStoreError('打斗模板简介不能超过 300 字')
+    if (!content || content.length > 120_000) throw new ScriptVideoStoreError('打斗提示词正文必填且不能超过 120000 字')
+    if (this.catalog.countCombatTemplates() >= 50) throw new ScriptVideoStoreError('最多保存 50 套自定义打斗模板')
+    const now = new Date().toISOString()
+    const template: ScriptVideoCombatTemplate = {
+      id: `cbt-${randomUUID().replace(/-/g, '').slice(0, 12)}`,
+      name,
+      description,
+      content,
+      createdAt: now,
+      updatedAt: now,
+    }
+    this.catalog.putCombatTemplate(template)
+    return template
+  }
+
+  async updateCombatTemplate(
+    templateId: string,
+    patch: { name?: unknown; description?: unknown; content?: unknown },
+  ): Promise<ScriptVideoCombatTemplate> {
+    await this.init
+    assertId(templateId)
+    const existing = this.catalog.getCombatTemplate(templateId)
+    if (!existing) throw new ScriptVideoStoreError('打斗模板不存在', 404, 'NOT_FOUND')
+    const name = patch.name !== undefined
+      ? (typeof patch.name === 'string' ? patch.name.trim() : '')
+      : existing.name
+    const description = patch.description !== undefined
+      ? (typeof patch.description === 'string' ? patch.description.trim() : '')
+      : existing.description
+    const content = patch.content !== undefined
+      ? (typeof patch.content === 'string' ? patch.content.replace(/\r\n?/gu, '\n').trim() : '')
+      : existing.content
+    if (!name || name.length > 80) throw new ScriptVideoStoreError('打斗模板名称必填且不能超过 80 字')
+    if (description.length > 300) throw new ScriptVideoStoreError('打斗模板简介不能超过 300 字')
+    if (!content || content.length > 120_000) throw new ScriptVideoStoreError('打斗提示词正文必填且不能超过 120000 字')
+    const updated: ScriptVideoCombatTemplate = {
+      ...existing,
+      name,
+      description,
+      content,
+      updatedAt: new Date().toISOString(),
+    }
+    this.catalog.putCombatTemplate(updated)
+    return updated
+  }
+
+  async deleteCombatTemplate(templateId: string): Promise<void> {
+    await this.init
+    assertId(templateId)
+    if (!this.catalog.deleteCombatTemplate(templateId)) {
+      throw new ScriptVideoStoreError('打斗模板不存在', 404, 'NOT_FOUND')
     }
   }
 }

@@ -68,6 +68,13 @@ import {
   type ScriptVideoStoryboardMode,
   type ScriptVideoStoryboardTemplate,
 } from '../services/script-video-storyboard-mode.js'
+import {
+  customCombatTemplateId,
+  DEFAULT_SCRIPT_VIDEO_COMBAT_MODE,
+  isScriptVideoCombatMode,
+  type ScriptVideoCombatMode,
+  type ScriptVideoCombatTemplate,
+} from '../services/script-video-combat-mode.js'
 import { legacyScriptVideoInnerOs } from '../services/script-video-inner-os.js'
 import {
   generateScriptVideoOutline,
@@ -302,7 +309,8 @@ function storyboardDigestSettings(settings: Record<string, any> | undefined) {
     storyboardMode: _storyboardMode,
     defaultVideoResolution: _defaultVideoResolution,
     customStylePresets: _customStylePresets,
-    combatEnabled,
+    combatEnabled: _combatEnabled,
+    combatMode: _combatMode,
     systemPrompt,
     ...rest
   } = settings
@@ -310,9 +318,8 @@ function storyboardDigestSettings(settings: Record<string, any> | undefined) {
   for (const [key, value] of Object.entries(rest)) {
     if (value !== undefined) normalized[key] = value
   }
-  if (combatEnabled === true) normalized.combatEnabled = true
   if (typeof systemPrompt === 'string' && systemPrompt.trim()) normalized.systemPrompt = systemPrompt.trim()
-  return normalized
+  return Object.keys(normalized).length ? normalized : undefined
 }
 const STORYBOARD_RESUME_PART_LABELS = [
   ['script', '本集剧本'],
@@ -341,6 +348,7 @@ function storyboardResumeSnapshot(
   body: any,
   mode: ScriptVideoStoryboardMode,
   customTemplate?: Pick<ScriptVideoStoryboardTemplate, 'id' | 'content'>,
+  customCombatTemplate?: Pick<ScriptVideoCombatTemplate, 'id' | 'content'>,
 ): {
   key: string
   parts: Record<string, string>
@@ -356,12 +364,18 @@ function storyboardResumeSnapshot(
     : null
   const rawSystemPrompt = body.systemPrompt ?? project.settings?.systemPrompt
   const effectiveSystemPrompt = typeof rawSystemPrompt === 'string' && rawSystemPrompt.trim() ? rawSystemPrompt.trim() : undefined
-  const effectiveCombat = (body.combatEnabled ?? project.settings?.combatEnabled) === true ? true : undefined
+  const effectiveCombat = (body.combatEnabled ?? project.settings?.combatEnabled) !== false
+  const rawCombatMode = body.combatMode ?? project.settings?.combatMode
+  const effectiveCombatMode: ScriptVideoCombatMode = isScriptVideoCombatMode(rawCombatMode)
+    ? rawCombatMode
+    : DEFAULT_SCRIPT_VIDEO_COMBAT_MODE
   const textOptions = {
     configId: requestedConfigId ?? defaultText?.configId,
     model: requestedModel ?? defaultText?.model,
     systemPrompt: effectiveSystemPrompt,
     combatEnabled: effectiveCombat,
+    ...(effectiveCombat && effectiveCombatMode !== DEFAULT_SCRIPT_VIDEO_COMBAT_MODE ? { combatMode: effectiveCombatMode } : {}),
+    ...(effectiveCombat && customCombatTemplate ? { customCombatTemplateContent: customCombatTemplate.content } : {}),
     autoSelectCharacterBases: body.autoSelectCharacterBases ?? project.settings?.autoSelectCharacterBases,
     storyboardMode: mode,
     ...(customTemplate ? { customTemplateContent: customTemplate.content } : {}),
@@ -373,7 +387,7 @@ function storyboardResumeSnapshot(
     textOptions,
   })).digest('hex')
   const normalizedSettings = storyboardDigestSettings(project.settings)
-  const { stylePreset, combatEnabled, systemPrompt, autoSelectCharacterBases, ...otherSettings } = normalizedSettings ?? {}
+  const { stylePreset, systemPrompt, autoSelectCharacterBases, ...otherSettings } = normalizedSettings ?? {}
   const parts: Record<string, string> = {
     script: shortHash({ script: ep.script, confirmedScript: ep.confirmedScript, confirmed: ep.confirmed }),
     assets: shortHash({
@@ -390,7 +404,11 @@ function storyboardResumeSnapshot(
       epTextModel: ep.textModel,
     }),
     style: shortHash({ stylePreset }),
-    combat: shortHash({ effective: effectiveCombat, settings: combatEnabled }),
+    combat: shortHash({
+      effective: effectiveCombat,
+      mode: effectiveCombat ? effectiveCombatMode : undefined,
+      ...(effectiveCombat && customCombatTemplate ? { template: { id: customCombatTemplate.id, content: customCombatTemplate.content } } : {}),
+    }),
     systemPrompt: shortHash({ effective: effectiveSystemPrompt, settings: systemPrompt }),
     appearance: shortHash({
       characterAppearanceNotes: ep.characterAppearanceNotes,
@@ -1328,6 +1346,12 @@ export function createScriptVideoRoutes(
           : undefined
         if (requestedTemplateId && !requestedCustomTemplate)
           throw new ScriptVideoStoreError('所选自定义分镜模板不存在，请重新选择或先创建模板', 404, 'TEMPLATE_NOT_FOUND')
+        if (body.combatMode !== undefined && !isScriptVideoCombatMode(body.combatMode))
+          throw new ScriptVideoStoreError('打斗提示词模式无效，请选择内置打斗或有效的自定义打斗模板')
+        const combatTemplatesById = new Map((await store.listCombatTemplates()).map(item => [item.id, item]))
+        const requestedCombatTemplateId = customCombatTemplateId(body.combatMode)
+        if (body.combatEnabled !== false && requestedCombatTemplateId && !combatTemplatesById.has(requestedCombatTemplateId))
+          throw new ScriptVideoStoreError('所选自定义打斗模板不存在，请重新选择或先创建模板', 404, 'COMBAT_TEMPLATE_NOT_FOUND')
         if (
           action === 'revisions' &&
           (typeof body.cardId !== 'string' ||
@@ -1371,8 +1395,17 @@ export function createScriptVideoRoutes(
               'AI_ACTIVE',
             )
           const base = digest(record.project, episodeId, action, body.cardId)
+          const effectiveCombat = (body.combatEnabled ?? record.project.settings?.combatEnabled) !== false
+          const effectiveCombatMode = isScriptVideoCombatMode(body.combatMode ?? record.project.settings?.combatMode)
+            ? (body.combatMode ?? record.project.settings?.combatMode) as ScriptVideoCombatMode
+            : DEFAULT_SCRIPT_VIDEO_COMBAT_MODE
+          const effectiveCombatTemplateId = effectiveCombat ? customCombatTemplateId(effectiveCombatMode) : undefined
+          const effectiveCustomCombatTemplate = effectiveCombatTemplateId ? combatTemplatesById.get(effectiveCombatTemplateId) : undefined
+          if (action === 'storyboard' && effectiveCombatTemplateId && !effectiveCustomCombatTemplate) {
+            throw new ScriptVideoStoreError('所选自定义打斗模板不存在，请重新选择或先创建模板', 404, 'COMBAT_TEMPLATE_NOT_FOUND')
+          }
           const resumeSnapshot = action === 'storyboard' && storyboardMode
-            ? storyboardResumeSnapshot(record.project, episodeId, body, storyboardMode, requestedCustomTemplate)
+            ? storyboardResumeSnapshot(record.project, episodeId, body, storyboardMode, requestedCustomTemplate, effectiveCustomCombatTemplate)
             : undefined
           const resumeKey = resumeSnapshot?.key
           const resumable = resumeKey ? record.jobs.slice().reverse().filter(item =>
@@ -1493,11 +1526,19 @@ export function createScriptVideoRoutes(
           signal.throwIfAborted()
           const extractTemplateId = customStoryboardTemplateId(job.storyboardMode)
           const extractTemplate = extractTemplateId ? await store.getStoryboardTemplate(extractTemplateId) : undefined
+          const extractCombatTemplates = new Map((await store.listCombatTemplates()).map(item => [item.id, item]))
+          const resolveCombatTemplate = (proj: ScriptVideoProject) => {
+            const enabled = (body.combatEnabled ?? proj.settings?.combatEnabled) !== false
+            const mode = body.combatMode ?? proj.settings?.combatMode
+            const cid = enabled ? customCombatTemplateId(mode) : undefined
+            return cid ? extractCombatTemplates.get(cid) : undefined
+          }
           const updated = await store.mutateEpisode(job.projectId, job.episodeId, record => {
             const current = record.jobs.find(item => item.id === job.id)
             if (current?.status !== 'running' || signal.aborted)
               throw new ScriptVideoStoreError('文字任务已停止', 409, 'CANCELED')
-            const beforeExtract = job.storyboardMode ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode, extractTemplate) : undefined
+            const beforeCombatTemplate = resolveCombatTemplate(record.project)
+            const beforeExtract = job.storyboardMode ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode, extractTemplate, beforeCombatTemplate) : undefined
             if (digest(record.project, job.episodeId, 'storyboard') !== base || !beforeExtract || beforeExtract.key !== current.resumeKey) {
               const changed = beforeExtract ? formatResumeChangedLabels(current.resumeParts, beforeExtract.parts) : undefined
               throw new ScriptVideoStoreError(`提取期间${changed ?? '剧本、资产或模型设置'}已更新，请重新生成。`, 409, 'STALE')
@@ -1512,7 +1553,7 @@ export function createScriptVideoRoutes(
               completed: 0,
               total: 0,
             }
-            const nextResume = storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode!, extractTemplate)
+            const nextResume = storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode!, extractTemplate, beforeCombatTemplate)
             current.resumeKey = nextResume.key
             current.resumeParts = nextResume.parts
             current.updatedAt = new Date().toISOString()
@@ -1555,6 +1596,16 @@ export function createScriptVideoRoutes(
       if (job.action === 'storyboard' && activeTemplateId && !activeCustomTemplate) {
         throw new ScriptVideoStoreError('所选自定义分镜模板已被删除，请重新选择模板后再试', 404, 'TEMPLATE_NOT_FOUND')
       }
+      const effectiveCombatEnabled = (body.combatEnabled ?? project.settings?.combatEnabled) !== false
+      const rawEffectiveCombatMode = body.combatMode ?? project.settings?.combatMode
+      const effectiveCombatMode: ScriptVideoCombatMode = isScriptVideoCombatMode(rawEffectiveCombatMode)
+        ? rawEffectiveCombatMode
+        : DEFAULT_SCRIPT_VIDEO_COMBAT_MODE
+      const activeCombatTemplateId = effectiveCombatEnabled ? customCombatTemplateId(effectiveCombatMode) : undefined
+      const activeCustomCombatTemplate = activeCombatTemplateId ? await store.getCombatTemplate(activeCombatTemplateId) : undefined
+      if (job.action === 'storyboard' && activeCombatTemplateId && !activeCustomCombatTemplate) {
+        throw new ScriptVideoStoreError('所选自定义打斗模板已被删除，请重新选择打斗模板后再试', 404, 'COMBAT_TEMPLATE_NOT_FOUND')
+      }
       const input: ScriptVideoInput = {
         projectTitle: project.title,
         episodeNumber: ep.number,
@@ -1573,7 +1624,9 @@ export function createScriptVideoRoutes(
         systemPrompt: body.systemPrompt ?? project.settings?.systemPrompt,
         storyboardMode: job.storyboardMode,
         ...(activeCustomTemplate && { customTemplate: activeCustomTemplate }),
-        combatEnabled: body.combatEnabled ?? project.settings?.combatEnabled,
+        combatEnabled: effectiveCombatEnabled,
+        combatMode: effectiveCombatMode,
+        ...(activeCustomCombatTemplate && { customCombatTemplate: activeCustomCombatTemplate }),
         autoSelectCharacterBases: body.autoSelectCharacterBases ?? project.settings?.autoSelectCharacterBases,
         characterAppearanceNotes: ep.characterAppearanceNotes,
       }
@@ -1616,6 +1669,7 @@ export function createScriptVideoRoutes(
               })
       const finalTemplateId = customStoryboardTemplateId(job.storyboardMode)
       const finalCustomTemplate = finalTemplateId ? await store.getStoryboardTemplate(finalTemplateId) : undefined
+      const finalCombatTemplates = new Map((await store.listCombatTemplates()).map(item => [item.id, item]))
       await store.mutateEpisode(job.projectId, job.episodeId, (record) => {
         const current = record.jobs.find((item) => item.id === job.id)
         if (current?.status !== 'running' || signal.aborted) return { result: null, recordChanged: false }
@@ -1628,8 +1682,12 @@ export function createScriptVideoRoutes(
           // A browser-owned batch reservation still needs the card to exist.
           removesPendingCard = queue.list(job.projectId, job.episodeId).some(item => !proposed.has(item.cardId))
         }
+        const finalCombatEnabled = (body.combatEnabled ?? record.project.settings?.combatEnabled) !== false
+        const finalCombatMode = body.combatMode ?? record.project.settings?.combatMode
+        const finalCombatTemplateId = finalCombatEnabled ? customCombatTemplateId(finalCombatMode) : undefined
+        const finalCustomCombatTemplate = finalCombatTemplateId ? finalCombatTemplates.get(finalCombatTemplateId) : undefined
         const currentResume = job.action === 'storyboard'
-          ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE, finalCustomTemplate)
+          ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE, finalCustomTemplate, finalCustomCombatTemplate)
           : undefined
         if (
           removedTarget || removesPendingCard || digest(record.project, job.episodeId, job.action, body.cardId) !== base
@@ -2360,6 +2418,44 @@ export function createScriptVideoRoutes(
   app.delete('/storyboard-templates/:templateId', async (c) => {
     try {
       await store.deleteStoryboardTemplate(c.req.param('templateId'))
+      return success(c, { deleted: true })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.get('/combat-templates', async (c) => {
+    try {
+      c.header('Cache-Control', 'no-store')
+      return success(c, { templates: await store.listCombatTemplates() })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.post('/combat-templates', async (c) => {
+    try {
+      const body = await c.req.json()
+      const template = await store.createCombatTemplate(body ?? {})
+      return created(c, { template })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.put('/combat-templates/:templateId', async (c) => {
+    try {
+      const body = await c.req.json()
+      const template = await store.updateCombatTemplate(c.req.param('templateId'), body ?? {})
+      return success(c, { template })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.delete('/combat-templates/:templateId', async (c) => {
+    try {
+      await store.deleteCombatTemplate(c.req.param('templateId'))
       return success(c, { deleted: true })
     } catch (e) {
       return respondError(c, e)

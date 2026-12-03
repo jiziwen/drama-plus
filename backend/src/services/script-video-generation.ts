@@ -321,30 +321,24 @@ function formatScriptVideoPrompt(
   images: PromptReference[], audios: PromptReference[], firstFrameUrl?: string,
   stylePreset?: ScriptVideoStylePreset, lightingRanges: readonly ScriptVideoLightingRange[] = [],
   videos: PromptReference[] = [],
-  preservePromptFormat = false,
+  _preservePromptFormat = false,
   editableBody?: string,
 ) {
   const { imageTag, videoTag, audioTag } = scriptVideoDeliveryTags(options)
   const jimeng = options.provider === 'jimeng'
-  const text = preservePromptFormat
-    ? prompt
-    : jimeng ? formatJimengScriptPrompt(prompt, images.length, audios.length, videos.length)
-      : options.provider === 'aliyun' ? aliyunWanVideoPrompt(prompt) : prompt
-  const { style, prefix } = preservePromptFormat
-    ? { style: undefined, prefix: '' }
-    : splitScriptVideoPromptStyle(text, stylePreset, value => {
-        const graded = sceneGradedStyle(value, lightingRanges)
-        return options.provider === 'aliyun' ? aliyunWanVideoPrompt(graded) : graded
-      })
-  const deliveryPrefix = preservePromptFormat
-    ? { bodyStart: 0 }
-    : splitScriptVideoDeliveryPrefix(text, {
-        stylePreset,
-        transformStyle: value => {
-          const graded = sceneGradedStyle(value, lightingRanges)
-          return options.provider === 'aliyun' ? aliyunWanVideoPrompt(graded) : graded
-        },
-      })
+  const text = jimeng ? formatJimengScriptPrompt(prompt, images.length, audios.length, videos.length)
+    : options.provider === 'aliyun' ? aliyunWanVideoPrompt(prompt) : prompt
+  const { style, prefix } = splitScriptVideoPromptStyle(text, stylePreset, value => {
+    const graded = sceneGradedStyle(value, lightingRanges)
+    return options.provider === 'aliyun' ? aliyunWanVideoPrompt(graded) : graded
+  })
+  const deliveryPrefix = splitScriptVideoDeliveryPrefix(text, {
+    stylePreset,
+    transformStyle: value => {
+      const graded = sceneGradedStyle(value, lightingRanges)
+      return options.provider === 'aliyun' ? aliyunWanVideoPrompt(graded) : graded
+    },
+  })
   return {
     prompt: text,
     ...(editableBody !== undefined && { editableBody }),

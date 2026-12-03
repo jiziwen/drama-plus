@@ -263,7 +263,7 @@ test('reviseScriptVideoCard keeps preservePromptFormat and verbatim custom layou
   assert.match(revised.summary, /冷淡克制/)
 })
 
-test('preservePromptFormat delivery and asset plan keep verbatim prompt & @asset names without tag rewriting', () => {
+test('preservePromptFormat delivery preserves custom layout in editor while converting @mentions to @图片N/@音频N in final prompt', () => {
   const card: ScriptVideoCard = {
     id: 'card-1',
     title: '第1集·分镜1',
@@ -293,22 +293,40 @@ test('preservePromptFormat delivery and asset plan keep verbatim prompt & @asset
   assert.ok(plan.cards[0]!.imageAssetIds.includes('asset-sword'))
 
   const stylePreset = getScriptVideoStylePreset('cool')
-  for (const promptMode of ['inline', 'reference-guide'] as const) {
-    const delivery = buildScriptVideoDelivery(card, SAMPLE_ASSETS, {
-      provider: 'volcengine',
-      model: 'doubao-seedance-2-5',
-      promptMode,
-      stylePreset,
-      preview: true,
-    })
-    assert.equal(delivery.prompt, SAMPLE_SEGMENT_1)
-    assert.equal(delivery.bodyStart, 0)
-    assert.ok(!delivery.prompt.includes('@图片1'))
-    assert.ok(!delivery.prompt.includes('参考素材：'))
-    assert.ok(!delivery.prompt.includes('声音设定：'))
-    assert.equal(delivery.images.length, 4)
-    assert.equal(delivery.voices.length, 2)
-  }
+
+  // Inline mode: editableBody keeps verbatim custom layout & @names; final prompt converts @names to @图片N/@音频N without rewriting custom headings
+  const inlineDelivery = buildScriptVideoDelivery(card, SAMPLE_ASSETS, {
+    provider: 'volcengine',
+    model: 'doubao-seedance-2-5',
+    promptMode: 'inline',
+    stylePreset,
+    preview: true,
+  })
+  assert.equal(inlineDelivery.editableBody, SAMPLE_SEGMENT_1)
+  assert.equal(inlineDelivery.images.length, 4)
+  assert.equal(inlineDelivery.voices.length, 2)
+  assert.match(inlineDelivery.prompt, /@图片1/u)
+  assert.match(inlineDelivery.prompt, /@音频1/u)
+  assert.ok(inlineDelivery.prompt.includes('（0s—4.5s）'), '保留自定义模板原始镜头标题与排版')
+  assert.ok(!inlineDelivery.prompt.includes('参考素材：'))
+
+  // Reference-guide mode: top 参考素材 lists @图片N/@音频N; body strips @ and preserves custom layout
+  const guideDelivery = buildScriptVideoDelivery(card, SAMPLE_ASSETS, {
+    provider: 'volcengine',
+    model: 'doubao-seedance-2-5',
+    promptMode: 'reference-guide',
+    stylePreset,
+    preview: true,
+  })
+  assert.equal(guideDelivery.editableBody, SAMPLE_SEGMENT_1)
+  assert.equal(guideDelivery.images.length, 4)
+  assert.equal(guideDelivery.voices.length, 2)
+  assert.ok(guideDelivery.prompt.startsWith('参考素材：\n'))
+  assert.match(guideDelivery.prompt, /@图片1 是 /u)
+  assert.match(guideDelivery.prompt, /@音频1 是 /u)
+  const guideBody = guideDelivery.prompt.slice(guideDelivery.bodyStart)
+  assert.ok(guideBody.includes('（0s—4.5s）'))
+  assert.ok(!guideBody.includes('@方闲_白袍造型'), '置前模式正文不把 @资产名 发给视频模型')
 })
 
 test('storyboard template CRUD routes and customTemplate RESUME_MISMATCH diagnostics', async () => {

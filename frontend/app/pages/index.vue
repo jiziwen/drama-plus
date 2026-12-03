@@ -157,7 +157,7 @@
     </div>
 
     </template>
-    <div v-if="showCreate" class="overlay" @click.self="showCreate = false">
+    <div v-if="showCreate" class="overlay">
       <div class="dialog create-dialog">
         <div class="dialog-head">
           <div class="modal-icon">

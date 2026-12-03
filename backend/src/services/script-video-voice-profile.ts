@@ -19,7 +19,9 @@ const clueFields = {
 }
 const clue = z.object({ ...clueFields, evidence: z.array(evidence).min(1).max(8) })
 const voiceDesignPart = z.string().trim().min(1).max(40).regex(/^[^｜|\r\n]+$/u).optional().catch(undefined)
+const voiceDesignTag = z.string().trim().min(1).max(80).regex(/^[^\r\n]+$/u).optional().catch(undefined)
 const voiceDesign = z.object({
+  tag: voiceDesignTag,
   ageFeel: voiceDesignPart,
   timbre: voiceDesignPart,
   delivery: voiceDesignPart,
@@ -73,8 +75,12 @@ const modelVoice = z.object({
   disguise: voiceDisguise.optional().catch(undefined),
 })
 const modelClue = z.object({ ...clueFields, quote: evidence.shape.quote.trim().min(1) })
+const responseVoiceDesign = z.object({
+  tag: z.string().trim().min(1).max(80),
+})
 export const scriptVideoVoiceObservationResponseSchema = modelVoice.extend({
   clues: z.array(modelClue).optional(),
+  design: responseVoiceDesign.optional(),
 })
 const explicitHabit = /一向|向来|总是|始终|惯常|说话习惯|平时|常年|素来|习惯于/u
 const transientDelivery = /情急之下|一时激动|气急败坏|压住怒火|咬牙切齿|泣不成声|哽咽着|哭喊|怒吼|惊呼|吓得|压低声音|提高嗓门|捏着嗓子/u
@@ -90,24 +96,49 @@ export function scriptVideoVoiceDisguiseFromLabel(label?: string) {
   return voiceDisguise.options.find(disguise => label?.includes(scriptVideoVoiceDisguiseLabels[disguise]))
 }
 
-const ageFeelByStage: Record<ScriptVideoVoiceAgeStage, string> = {
-  child: '儿童年龄感', teen: '青少年年龄感', adult: '成年年龄感', older_adult: '老年年龄感', unknown: '年龄感贴合角色',
+export const SCRIPT_VIDEO_VOICE_PROMPT_PREFIX =
+  '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：'
+export const SCRIPT_VIDEO_VOICE_DEFAULT_DIALOGUE =
+  '把场地清出来，四周派人把守，闲人一概不准靠近。'
+
+const ageTagByStage: Record<ScriptVideoVoiceAgeStage, string> = {
+  child: '儿童声音',
+  teen: '青少年声音',
+  adult: '成年声音',
+  older_adult: '老年声音',
+  unknown: '',
+}
+
+function cleanVoiceTag(value: string) {
+  return value.trim().replace(/[\r\n]+/gu, ' ').replace(/^[【\[]+|[】\]]+$/gu, '').trim()
+}
+
+export function formatScriptVideoVoiceTemplate(
+  character: string,
+  voiceTag: string,
+  dialogue = SCRIPT_VIDEO_VOICE_DEFAULT_DIALOGUE,
+) {
+  const speaker = character.trim().replace(/[\r\n]+/gu, ' ') || '角色'
+  const tag = cleanVoiceTag(voiceTag) || '自然声线'
+  return `${SCRIPT_VIDEO_VOICE_PROMPT_PREFIX}\n${speaker}：【${tag}】：“${dialogue}”`
 }
 
 export function formatScriptVideoVoiceDescription(draft: ScriptVideoVoiceProfileDraft) {
-  const { design, clues, ageStage, ageConflict, disguise } = draft
+  const { character, design, clues, ageStage, ageConflict, disguise } = draft
+  if (ageConflict?.length) return formatScriptVideoVoiceTemplate(character, '年龄感待确认')
+  const explicitTag = design?.tag ? cleanVoiceTag(design.tag) : ''
+  if (explicitTag) return formatScriptVideoVoiceTemplate(character, explicitTag)
   const supported = (...facets: Clue['facet'][]) =>
     [...new Set(facets.flatMap(facet => clues.filter(item => item.facet === facet).map(item => item.value)))].join('，')
   const disguiseVoice = disguise === 'male_as_female' ? '女声伪装，音色自然'
     : disguise === 'female_as_male' ? '男声伪装，音色自然' : '自然声线，音色清晰'
-  return [
-    ageConflict?.length ? '年龄感待确认' : design?.ageFeel || ageFeelByStage[ageStage],
-    supported('timbre', 'register') || design?.timbre || disguiseVoice,
-    supported('delivery', 'articulation') || design?.delivery || '自然说话，咬字清楚',
-    supported('volume') || design?.volume || '中等音量',
-    supported('pace') || design?.pace || '正常语速',
-    supported('accent') || design?.accent || '中文普通话',
-  ].map(part => part.replace(/[｜|\r\n]+/gu, '，')).join('｜')
+  const primary = supported('timbre', 'register') || design?.timbre || disguiseVoice
+  const delivery = supported('delivery', 'articulation') || design?.delivery || ''
+  const extra = supported('volume', 'pace', 'accent')
+  const core = [primary, delivery, extra].filter(Boolean).join('，')
+  const ageNote = design?.ageFeel || ageTagByStage[ageStage]
+  const tag = ageNote && !core.includes(ageNote) ? `${core}（${ageNote}）` : core
+  return formatScriptVideoVoiceTemplate(character, tag)
 }
 
 export function readScriptVideoVoiceObservation(
@@ -207,12 +238,15 @@ export function mergeScriptVideoVoiceDrafts(drafts: readonly ScriptVideoVoicePro
 
 function bestVoiceDesign(items: readonly { design?: z.infer<typeof voiceDesign> }[]) {
   let best: z.infer<typeof voiceDesign> | undefined
-  let bestLength = 0
+  let bestScore = 0
   for (const { design } of items) {
-    const length = design ? Object.values(design).filter(Boolean).length : 0
-    if (length <= bestLength) continue
+    if (!design) continue
+    const fieldCount = Object.values(design).filter(Boolean).length
+    if (!fieldCount) continue
+    const score = (design.tag ? 1000 + design.tag.length : 0) + fieldCount
+    if (score <= bestScore) continue
     best = design
-    bestLength = length
+    bestScore = score
   }
   return best
 }

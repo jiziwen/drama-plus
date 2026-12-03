@@ -102,10 +102,10 @@
       <label>声音描述
         <textarea
           v-model="voiceDescription"
-          rows="3"
+          rows="4"
           maxlength="500"
           :disabled="disabled || generating"
-          placeholder="青年年龄感｜清朗青年男声，中低音区、略带松弛感｜清冷克制，措辞端正，句尾收稳｜中等音量｜正常语速｜中文普通话"
+          :placeholder="voiceDescriptionPlaceholder"
         />
       </label>
       <small v-if="asset.voiceDescription?.sourceLabel && voiceDescription.trim() === savedDescription">描述来源：{{ asset.voiceDescription.sourceLabel }}</small>
@@ -113,17 +113,14 @@
         <input v-model="conflictConfirmed" type="checkbox" :disabled="disabled || generating" />
         我已核对有出入的线索，并确认使用以上声音描述
       </label>
-      <label>试音台词
-        <textarea v-model="sampleText" rows="2" maxlength="80" :disabled="disabled || generating" placeholder="输入角色要说的一句话，最多 80 字" />
-      </label>
       <div class="sv-voice-generate-actions">
-        <button type="button" :disabled="!canSubmitVoiceGeneration" @click="generateVoice">
+        <button type="button" class="btn btn-primary btn-sm" :disabled="!canSubmitVoiceGeneration" @click="generateVoice">
           {{ generating ? '正在生成…' : generationError ? '重新生成' : '开始生成' }}
         </button>
-        <button v-if="generating" type="button" :disabled="canceling" @click="$emit('cancel-generate')">
+        <button v-if="generating" type="button" class="btn btn-sm" :disabled="canceling" @click="$emit('cancel-generate')">
           {{ canceling ? '正在取消…' : '取消生成' }}
         </button>
-        <button v-else type="button" @click="showGenerate = false">取消</button>
+        <button v-else type="button" class="btn btn-sm" @click="showGenerate = false">取消</button>
       </div>
       <small v-if="submitBlockedReason" class="sv-voice-blocked-hint">{{ submitBlockedReason }}</small>
     </div>
@@ -211,17 +208,18 @@ const canOfferVoiceGeneration = computed(() => !voiceProfile.value || (
   !ageChoices.value.length && !voiceProfile.value.audioConflict && !props.asset.voiceAudio?.url && !props.sharedVoicePresent && !props.alreadyGenerated
 ))
 watch(canOfferVoiceGeneration, allowed => { if (!allowed) showGenerate.value = false })
-const sampleText = ref('这也不会那也不会，你到底是怎么修炼到现在的。')
+const voiceDescriptionPlaceholder =
+  '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n持绳赐酒侍卫：【尖细油滑男声（25岁左右青年男声）】：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
 const selectedModel = ref('')
 const selectedOption = computed(() => props.generationOptions?.find(item => item.key === selectedModel.value))
 watch(() => props.generationOptions, options => {
   if (!options?.some(option => option.key === selectedModel.value)) selectedModel.value = options?.[0]?.key || ''
 }, { immediate: true })
 const canSubmitVoiceGeneration = computed(() => {
-  const description = voiceDescription.value.trim(), dialogue = sampleText.value.trim()
+  const description = voiceDescription.value.trim()
   return canOfferVoiceGeneration.value && !props.disabled && !props.uploading && !props.generating &&
     (!props.generationLoading || !!selectedOption.value) &&
-    !!selectedOption.value && !!description && description.length <= 500 && !!dialogue && dialogue.length <= 80 &&
+    !!selectedOption.value && !!description && description.length <= 500 &&
     (!needsConflictConfirmation.value || conflictConfirmed.value)
 })
 const submitBlockedReason = computed(() => {
@@ -233,9 +231,6 @@ const submitBlockedReason = computed(() => {
   if (!description) return '请先填写声音描述。'
   if (description.length > 500) return `声音描述最多 500 字（当前 ${description.length} 字）。`
   if (needsConflictConfirmation.value && !conflictConfirmed.value) return '请先勾选确认上方有出入的声音线索。'
-  const dialogue = sampleText.value.trim()
-  if (!dialogue) return '请先填写试音台词。'
-  if (dialogue.length > 80) return `试音台词最多 80 字（当前 ${dialogue.length} 字）。`
   return ''
 })
 function generateVoice() {
@@ -245,7 +240,6 @@ function generateVoice() {
     configId: option.configId,
     model: option.model,
     description: voiceDescription.value.trim(),
-    dialogue: sampleText.value.trim(),
     ...(needsConflictConfirmation.value ? { confirmVoiceConflict: true } : {}),
   })
 }
@@ -303,7 +297,7 @@ function selectFile(event: Event) {
 .sv-voice-model { display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
 .sv-voice-model input { margin: 0; accent-color: var(--accent); }
 .sv-voice-controls .sv-voice-remove { padding-inline: 0; border-color: transparent; background: transparent; color: var(--text-2); }
-.sv-voice-generate { display: grid; gap: 7px; max-width: 360px; }
+.sv-voice-generate { display: grid; gap: 7px; max-width: 520px; }
 .sv-voice-generate label { display: grid; gap: 4px; font-size: 12px; }
 .sv-voice-generate .sv-voice-confirm { grid-template-columns: auto 1fr; align-items: start; }
 .sv-voice-confirm input { accent-color: var(--accent); }
@@ -313,12 +307,10 @@ function selectFile(event: Event) {
 .sv-voice-age { display: grid; gap: 5px; }
 .sv-voice-age-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; font-size: 12px; }
 .sv-voice-age-actions label { display: grid; gap: 4px; }
-.sv-voice-summary { max-width: 540px; overflow-wrap: anywhere; }
+.sv-voice-summary { max-width: 540px; white-space: pre-line; overflow-wrap: anywhere; }
 .sv-voice-generate textarea, .sv-voice-generate select, .sv-voice-age-actions select { width: 100%; resize: vertical; border: 1px solid var(--border); border-radius: 5px; padding: 6px; background: var(--surface-input, var(--bg-2)); color: var(--text-1); font: inherit; }
-.sv-voice-generate-actions { display: flex; gap: 8px; }
-.sv-voice-generate-actions button { padding: 4px 8px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface-input, var(--bg-2)); color: var(--text-1); font: inherit; cursor: pointer; }
-.sv-voice-generate-actions button:disabled { opacity: .55; cursor: default; }
-.sv-voice-generation-error, .sv-voice-generation-note { max-width: 360px; }
+.sv-voice-generate-actions { display: flex; align-items: center; gap: 8px; }
+.sv-voice-generation-error, .sv-voice-generation-note { max-width: 520px; }
 .sv-voice-generation-error {
   display: grid;
   gap: 3px;

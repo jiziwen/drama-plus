@@ -171,11 +171,11 @@ const instructions = [
   '只返回有效 JSON，格式为 {"reused":[{"reuseId":"known 中的 id","occurrences":[{"label":"原文称呼","quote":"简短原文"}]}],"assets":[{"kind":"character|scene|prop|creature 中的一个","name":"资产名","assetIdentity":"主体或主体｜版本","imagePrompt":"完整中文生图词","reuseId":"仅补齐已有资产时填，否则省略"}],"incomplete":false}。没有复用项时 reused 为空数组，没有新增或新形态资产时 assets 为空数组。',
   'reused 和 assets 各条目均可加 occurrences 数组，每项形如 {"label":"剧本中的实际称呼","quote":"包含这个称呼的简短原文"}。label 必须是 script 中逐字使用的名字、主体名或 known 中已确认的别名。quote 从 script 逐字连续复制，最多 160 字，范围限于能确认该造型、拍摄空间、道具或生物实际出现，或角色实际发声的当前场次。仅被谈及、计划、想象或画外提到的对象不要记为出现。每个场次每种称呼选一处不同的完整短句，重句时多取相邻原文让引文能唯一定位；不加集号、场号或编造证据，previous 不能当引文。无法确认时省略。',
   '同一称呼对应多套造型、不同年龄或地点的不同时段时，引文取能区分具体版本的原文，例如换装、伤妆、内外景、日夜或形态变化。只出现通用称呼、没有版本线索时，保留资产条目并省略这条版本出现证据。',
-  'assets 中每项 character 都要填 voice，包括主角、只有对白或没有明确嗓音设定的角色；reused 中已有声音设计的角色如本段无新声线设定或年龄线索则省略 voice。非人物资产省略 voice。例 {"character":"全剧稳定的人物主体名","design":{"ageFeel":"青年年龄感","timbre":"清朗青年男声，中低音区、略带松弛感","delivery":"清冷克制，措辞端正，句尾收稳","volume":"中等音量","pace":"正常语速","accent":"中文普通话"}}。',
-  'voice.design 六项都要填写，依次写听感年龄、音色与音区、稳定的表达与收句方式、音量、语速、语言与口音。每项最多 40 字，不加项名、换行或竖线。上面的示例只说明格式。优先用剧本明确设定，缺少设定时根据人物身份、性格、常态对白写可直接试音的建议。无可靠依据的音量、语速和口音可用中等音量、正常语速、中文普通话。不要只写人物性格或照抄示例。同一人物同一年龄的换装、别名和后续出场沿用已知的声音设计，除非剧本有新的明确设定。',
+  'assets 中每项 character 都要填 voice，包括主角、只有对白或没有明确嗓音设定的角色；reused 中已有声音设计（hasDesign 为 true）的角色如本段无新声线设定或年龄线索则省略 voice。非人物资产省略 voice。例 {"character":"全剧稳定的人物主体名","design":{"tag":"尖细油滑男声（25岁左右青年男声）"}}。',
+  'voice.design.tag 必填，写填入「角色名：【...】」中括号里的简明音色标签（最多 80 字，不加【】中括号、不加换行或竖线），概括该角色的声音特质、性别声线与听感年龄段，例如「尖细油滑男声（25岁左右青年男声）」「清朗沉稳男声（22岁左右青年男声）」「清脆灵动女声（16岁左右少女声）」「苍老沙哑男声（65岁左右老年男声）」。优先用剧本明确设定，缺少设定时根据人物身份、性格、常态对白适配贴合该人物的音色标签，不要照抄示例。程序会自动把 voice.design.tag 套入固定试音视频模板，无需在此写镜头、台词或禁令。同一人物同一年龄的换装、别名和后续出场沿用已知的 voice.design.tag，除非剧本有新的明确设定。',
   'voice.character 默认与 assetIdentity 的「主体」一致，同一人物的绰号和换装使用同一个主体，优先沿用 known.voice.character。确有明确不同年龄的出场版本，例如童年回忆，应给不同的视觉版本并使用同一个声音主体。age.stage 只能填 child、teen、adult、older_adult，青年和普通成年归为 adult。根据本段原文中明确的年龄、人生阶段或年龄版称呼填写 age，外貌推测、变装和年龄未知时省略。',
   '同名的不同人物要使用可区分的主体名。年龄阶段以角色此时实际呈现的年龄为准。修仙角色寿元增加但仍呈现同一年龄时，沿用现有声线。',
-  '男扮女装和女扮男装使用独立视觉版本，assetIdentity 的版本中写明「男扮女装」或「女扮男装」。voice.character 保持本人姓名，voice.disguise 分别填 male_as_female 或 female_as_male。六项描述针对易装时实际使用的说话方式，优先采用该造型的声音设定，原文未明确时提供贴合伪装身份的试音建议。常态造型省略 disguise，普通换装继续共用常态声音。',
+  '男扮女装和女扮男装使用独立视觉版本，assetIdentity 的版本中写明「男扮女装」或「女扮男装」。voice.character 保持本人姓名，voice.disguise 分别填 male_as_female 或 female_as_male。voice.design.tag 针对易装时实际使用的说话声线，优先采用该造型的声音设定，原文未明确时提供贴合伪装身份的音色标签。常态造型省略 disguise，普通换装继续共用常态声音。',
   'voice.age 形如 {"stage":"adult","quote":"本段支持年龄阶段的原文"}。voice.clues 每项包含 facet、value、source、quote。facet 取 register（音区）、timbre（音色）、pace（语速）、articulation（咬字）、accent（口音）、delivery（稳定说话方式）、volume（音量）。人物明确设定用 explicit，可望跨场景复现的说话习惯用 habit。每条线索只写一个短语并保留 script 中逐字一致的简短引文。同一含义沿用 known.voice.clues 的措辞，缺少原文时只写 design。表演情绪、单场哭喊或压低嗓音、临时模仿和外貌不能作为稳定声线。previous 和 known 用于关联人物，不从中复制引文。',
 ].join('\n')
 
@@ -405,7 +405,7 @@ function memoryForChunk(chunk: Chunk, known: KnownAsset[]) {
       ...(asset.kind === 'character' && (profile || lastVoice) && { voice: {
         character: profile?.character ?? asset.voice.find(observation => observation.character)?.character,
         ageStage: profile?.ageStage ?? lastVoice?.age?.stage,
-        hasDesign: Boolean(profile?.design || lastVoice?.design || asset.existing?.voiceLocked),
+        hasDesign: Boolean(profile?.design?.tag || lastVoice?.design?.tag || asset.existing?.voiceLocked),
         clues: (profile?.clues.length ? profile.clues : lastVoice?.clues)?.slice(0, 6).map(({ facet, value }) => ({ facet, value })),
         design: profile?.design ?? lastVoice?.design,
         disguise: profile?.disguise ?? lastVoice?.disguise,

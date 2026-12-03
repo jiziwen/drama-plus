@@ -29,7 +29,7 @@
       </table>
     </div>
     <div class="call-pagination"><span class="dim">{{ grouped ? `共 ${total} 组 · ${totalCalls} 次调用` : `共 ${total} 次调用` }} · 第 {{ page }} / {{ pages }} 页</span><button class="btn btn-sm" :disabled="page <= 1 || loading" @click="changePage(-1)">上一页</button><button class="btn btn-sm" :disabled="page >= pages || loading" @click="changePage(1)">下一页</button></div>
-    <dialog ref="dialog" class="call-dialog" aria-labelledby="call-detail-title" @click="closeOnBackdrop" @close="detail = null">
+    <dialog ref="dialog" class="call-dialog" aria-labelledby="call-detail-title" @close="detail = null">
       <div class="call-dialog-head"><div><h3 id="call-detail-title">调用详情 #{{ detail?.id }}<span v-if="detail?.group?.callCount > 1" class="tag call-count">相同请求 {{ detail.group.callCount }} 次</span></h3><p class="dim">{{ detail?.provider }} · {{ detail?.method }} · {{ detail?.operation || '' }} · {{ detail?.statusCode || statusLabel(detail?.status) }}</p></div><button class="btn btn-icon" aria-label="关闭调用详情" @click="dialog.close()"><X :size="18" /></button></div>
       <div class="call-detail-body">
         <p class="call-detail-url">{{ detail?.url }}</p>
@@ -103,11 +103,6 @@ async function openDetail(row, merge = false) {
   try { const result = await apiCallLogAPI.detail(row.id, merge); if (current === detailVersion) detail.value = result }
   catch (e) { if (current === detailVersion) detailError.value = e.message }
   finally { if (current === detailVersion) detailLoading.value = false }
-}
-function closeOnBackdrop(event) {
-  if (event.target !== dialog.value) return
-  const rect = dialog.value.getBoundingClientRect()
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.value.close()
 }
 onMounted(load)
 </script>

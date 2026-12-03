@@ -760,17 +760,21 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     namedSpans = normalized.namedSpans
   } else {
     const prompt = typeof card.prompt === 'string' ? card.prompt : ''
-    body = options.stylePreset ? replaceScriptVideoPromptStyle(prompt, options.stylePreset) : prompt
-    if (style) body = body.slice(style.length).replace(/^(?:\r?\n)+/u, '')
-    const legend = (card.assetIds || []).map((id, i) => `图${i + 1} = @${byId.get(id)?.name ?? ''}`).join('，')
-    if (legend && body.split(/\r?\n/u, 1)[0] === legend) body = body.slice(legend.length).replace(/^\r?\n/u, '')
-    const allAudioNames = scriptVideoAudioReferences(allAssets, body)
-    body = annotateScriptVideoInnerOs(omitScriptVideoRecapQuotes(body, card.shots || []), {
-      preserveExplicitInnerOs: true,
-      referenceAudioNames: [...allAudioNames.keys()],
-      speakers: [...allAssets.filter(asset => asset.kind === 'character').map(asset => asset.name),
-        ...(options.cast?.map(role => role.name) ?? [])],
-    })
+    if (card.preservePromptFormat) {
+      body = prompt
+    } else {
+      body = options.stylePreset ? replaceScriptVideoPromptStyle(prompt, options.stylePreset) : prompt
+      if (style) body = body.slice(style.length).replace(/^(?:\r?\n)+/u, '')
+      const legend = (card.assetIds || []).map((id, i) => `图${i + 1} = @${byId.get(id)?.name ?? ''}`).join('，')
+      if (legend && body.split(/\r?\n/u, 1)[0] === legend) body = body.slice(legend.length).replace(/^\r?\n/u, '')
+      const allAudioNames = scriptVideoAudioReferences(allAssets, body)
+      body = annotateScriptVideoInnerOs(omitScriptVideoRecapQuotes(body, card.shots || []), {
+        preserveExplicitInnerOs: true,
+        referenceAudioNames: [...allAudioNames.keys()],
+        speakers: [...allAssets.filter(asset => asset.kind === 'character').map(asset => asset.name),
+          ...(options.cast?.map(role => role.name) ?? [])],
+      })
+    }
   }
 
   const scan = scanExplicitAtMentions(body, allAssets, preferredIds, excluded, namedSpans)
@@ -786,7 +790,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     : []
   // Old scene headers can have a background already resolved into a shot
   // without an @ marker in the saved prompt.
-  const savedSceneIds = !isEditedBody && /^场景[：:]/mu.test(body) &&
+  const savedSceneIds = !isEditedBody && !card.preservePromptFormat && /^场景[：:]/mu.test(body) &&
     !/^【配音指令】[：:]/mu.test(body) && !hasScriptVideoCultivationShots(card.shots)
     ? card.shots.flatMap(shot => (shot.visualAssetIds ?? []).filter(id =>
       preferredIds.has(id) && !excluded.has(id) && byId.get(id)?.kind === 'scene'))
@@ -830,78 +834,9 @@ function inspectScriptVideoDeliveryWithEdit<A extends ScriptVideoDeliveryAsset>(
   return inspectScriptVideoDelivery(card, assets, options)
 }
 
-function inspectPreserveFormatDelivery<A extends ScriptVideoDeliveryAsset>(
-  card: ScriptVideoDeliveryCard,
-  assets: readonly A[],
-) {
-  const byId = new Map(assets.map(asset => [asset.id, asset]))
-  const excluded = new Set(card.excludedAssetIds)
-  const prompt = (card.finalPromptEdit?.text ?? card.prompt ?? '').trim()
-  const mentions = resolveScriptVideoMentions(prompt, assets).mentions
-  const appearanceOrder = new Map<string, number>()
-  const orderedCandidateIds: string[] = []
-  const pushId = (id: string, position?: number) => {
-    if (!id || excluded.has(id) || !byId.has(id)) return
-    if (position !== undefined && !appearanceOrder.has(id)) appearanceOrder.set(id, position)
-    if (!orderedCandidateIds.includes(id)) orderedCandidateIds.push(id)
-  }
-  for (const hit of mentions) pushId(hit.id, hit.start)
-  for (const id of card.manualAssetIds ?? []) pushId(id)
-  for (const id of card.manualReferenceAssetIds ?? []) pushId(id)
-  for (const id of card.assetIds ?? []) pushId(id)
-
-  const imageIds: string[] = []
-  const speakerIds: string[] = []
-  const audioIds: string[] = []
-  const voiceGroups = new Map<string, { asset: A; roles: A[] }>()
-  for (const id of orderedCandidateIds) {
-    const asset = byId.get(id)!
-    if (asset.kind === 'audio') {
-      if (voiceReferenceUrl(asset)) {
-        audioIds.push(id)
-        const url = asset.voiceAudio!.url
-        const group = voiceGroups.get(url)
-        if (group) group.roles.push(asset)
-        else voiceGroups.set(url, { asset, roles: [asset] })
-      }
-      continue
-    }
-    imageIds.push(id)
-    if (asset.kind === 'character') {
-      speakerIds.push(id)
-      const url = asset.voiceMode !== 'model' ? voiceReferenceUrl(asset) : undefined
-      if (url) {
-        const group = voiceGroups.get(url)
-        if (group) group.roles.push(asset)
-        else voiceGroups.set(url, { asset, roles: [asset] })
-      }
-    }
-  }
-  return {
-    byId,
-    prompt,
-    imageIds,
-    speakerIds,
-    audioIds,
-    voices: [...voiceGroups.values()],
-    appearanceOrder,
-  }
-}
-
 export function getScriptVideoMaterialUse(
   card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
 ) {
-  if (card.preservePromptFormat) {
-    const inspected = inspectPreserveFormatDelivery(card, assets)
-    return {
-      imageIds: inspected.imageIds,
-      speakerIds: inspected.speakerIds,
-      audioIds: inspected.audioIds,
-      contextIds: [] as string[],
-      missingVoices: [] as string[],
-      appearanceOrder: inspected.appearanceOrder,
-    }
-  }
   const { body, imageIds, talking, audioIds, scan, missingVoices, appearanceOrder } = inspectScriptVideoDeliveryWithEdit(card, assets, options)
   const speakers = [...talking]
   const mentionedIds = new Set([...scan.contextAssetIds, ...scan.mentions.map(hit => hit.id)])
@@ -913,7 +848,6 @@ export function getScriptVideoMaterialUse(
 export function getScriptVideoMissingVoices(
   card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
 ) {
-  if (card.preservePromptFormat) return []
   const { body, missingVoices } = inspectScriptVideoDelivery(card, assets, options)
   return missingScriptVideoVoices(card, assets, options, body, missingVoices)
 }
@@ -948,16 +882,6 @@ export function getScriptVideoVoiceInputs(
   card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions,
   includeEditedSpeakers = true,
 ) {
-  if (card.preservePromptFormat) {
-    const inspected = inspectPreserveFormatDelivery(card, assets)
-    const inputByAsset = new Map<string, string>()
-    for (const id of [...inspected.speakerIds, ...inspected.audioIds]) {
-      const asset = inspected.byId.get(id)
-      const value = asset?.kind === 'character' ? scriptVideoVoiceSource(asset) : voiceReferenceUrl(asset)
-      if (value) inputByAsset.set(id, value)
-    }
-    return inputByAsset
-  }
   // Old outline cards can be missing shots and bindings.
   const source = {
     ...card,
@@ -1023,9 +947,6 @@ function groupReferenceVoices<A extends ScriptVideoDeliveryAsset>(
 export function getScriptVideoPromptVoices<A extends ScriptVideoDeliveryAsset>(
   card: ScriptVideoDeliveryCard, assets: readonly A[], options: ScriptVideoDeliveryOptions = {},
 ) {
-  if (card.preservePromptFormat) {
-    return inspectPreserveFormatDelivery(card, assets).voices
-  }
   const { byId, body, scan, talking, imageIds, referenceOnlyImages, audioIds } =
     inspectScriptVideoDeliveryWithEdit(card, assets, options)
   const { seedance25 } = scriptVideoDeliveryTags(options)
@@ -1054,48 +975,7 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   lightingRanges: ScriptVideoLightingRange[]
 } {
   const model = options.model || ''
-  if (card.preservePromptFormat) {
-    const inspected = inspectPreserveFormatDelivery(card, assets)
-    const warnings = new Set<string>()
-    const ordered: A[] = []
-    for (const id of inspected.imageIds) {
-      const asset = inspected.byId.get(id)
-      if (asset?.image) {
-        ordered.push(asset)
-      } else {
-        const message = '找不到分镜绑定的资产或图片：' + (asset?.name || id)
-        if (!options.preview && !options.allowMissingReferences) throw new Error(message)
-        warnings.add(message)
-      }
-    }
-    const images: A[] = []
-    const indexByImage = new Map<string, number>()
-    for (const asset of ordered) {
-      if (indexByImage.has(asset.image)) continue
-      images.push(asset)
-      indexByImage.set(asset.image, images.length)
-    }
-    const imageBindings = ordered.map(asset => ({ assetId: asset.id, index: indexByImage.get(asset.image)! }))
-    const continuation = options.continuation
-    const openingFrame = continuation && {
-      ...continuation,
-      imageIndex: continuation.mode === 'reference' ? images.length + 1 : undefined,
-    }
-    return {
-      prompt: inspected.prompt,
-      editableBody: inspected.prompt,
-      bodyStart: 0,
-      images,
-      videos: [],
-      voices: inspected.voices,
-      missingVoices: [],
-      imageBindings,
-      openingFrame,
-      ...(warnings.size && { warnings: [...warnings] }),
-      lightingImages: [],
-      lightingRanges: [],
-    }
-  }
+  const preserveFormat = card.preservePromptFormat === true
   const referenceGuide = options.promptMode === 'reference-guide'
   const originalShotCount = card.shots.length
   const rawCardAssetIds = card.assetIds || []
@@ -1283,17 +1163,17 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     output = retimeShotText(output, card, duration)
     canonicalBody = retimeShotText(canonicalBody, card, duration)
   }
-  const canonicalCultivation = isEditedBody ? undefined : renderScriptVideoCultivationTimeline(canonicalBody)
+  const canonicalCultivation = isEditedBody || preserveFormat ? undefined : renderScriptVideoCultivationTimeline(canonicalBody)
   const editableBody = (canonicalCultivation ?? canonicalBody).trim()
-  const cultivationTimeline = isEditedBody ? undefined : renderScriptVideoCultivationTimeline(output)
+  const cultivationTimeline = isEditedBody || preserveFormat ? undefined : renderScriptVideoCultivationTimeline(output)
   if (cultivationTimeline) output = cultivationTimeline
-  else if (!isEditedBody && seedance25) {
+  else if (!isEditedBody && !preserveFormat && seedance25) {
     const rendered = seedanceShotText(output, duration, {
       audioOnlySpeakers: [...audioOnlySpeakers], visualSpeakerNames: [...visualSpeakerNames], hasMultipleCharacters, vocalizationShots: new Set(),
     })
     output = rendered.text
     hasInnerVoice ||= rendered.hasInnerVoice
-  } else if (!isEditedBody && (aicostSeedance20 || seedanceModelLimits(model)?.version === '2.0')) output = output.replace(shotHeading, '镜头$1')
+  } else if (!isEditedBody && !preserveFormat && (aicostSeedance20 || seedanceModelLimits(model)?.version === '2.0')) output = output.replace(shotHeading, '镜头$1')
   const castContinuity = (referenceGuide && images.some(asset => asset.kind === 'character') || seedance25 && hasMultipleCharacters)
     ? '各角色沿用各自参考图的脸、发型和服装。各镜的走位、动作与画内对白由该镜指定的人物完成。'
     : ''

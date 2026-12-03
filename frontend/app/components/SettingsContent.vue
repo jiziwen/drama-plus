@@ -404,7 +404,7 @@
     </div>
 
     <!-- AI Config Dialog -->
-    <div v-if="cfgDialog" class="overlay" @click.self="closeCfgDialog">
+    <div v-if="cfgDialog" class="overlay">
       <form class="dialog config-dialog" @submit.prevent="saveCfg">
         <div class="dialog-head">
           <div>
@@ -612,7 +612,7 @@
     </div>
 
     <!-- Add Skill Dialog -->
-    <div v-if="addSkillDialog" class="overlay" @click.self="addSkillDialog = false">
+    <div v-if="addSkillDialog" class="overlay">
       <form class="dialog skill-dialog" @submit.prevent="confirmAddSkill">
         <div class="dialog-head">
           <div class="dialog-title">{{ t('settings.skills.addTitle', { agent: selectedAgentLabel }) }}</div>
@@ -639,7 +639,7 @@
     </div>
 
     <!-- Style Preset Dialog -->
-    <div v-if="styleDialog" class="overlay" @click.self="styleDialog = false">
+    <div v-if="styleDialog" class="overlay">
       <form class="dialog config-dialog" @submit.prevent="saveStyle">
         <div class="dialog-head">
           <div>
@@ -678,7 +678,7 @@
       </form>
     </div>
     <!-- 迁移确认（自建 dialog：ConfirmDialog 的删除语义/Enter 快捷键不合此处） -->
-    <div v-if="migrateDialog" class="overlay" @click.self="!migrating && (migrateDialog = false)">
+    <div v-if="migrateDialog" class="overlay">
       <form class="dialog" @submit.prevent="startMigrate">
         <div class="dialog-head"><span class="dialog-title">{{ t('settings.migrate.title') }}</span></div>
         <div class="dialog-body">

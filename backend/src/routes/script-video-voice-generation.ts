@@ -23,7 +23,7 @@ const voiceGenerationSchema = z.object({
   configId: z.number().int().positive(),
   model: z.enum([JIMENG_SEEDANCE_20_MINI_MODEL, LIBTV_SEEDANCE_20_MINI_MODEL]),
   description: z.string().trim().min(1).max(500),
-  dialogue: z.string().trim().min(1).max(80),
+  dialogue: z.string().trim().max(80).optional(),
   confirmVoiceConflict: z.boolean().optional(),
 })
 const voiceAgeSchema = z.object({ ageStage: scriptVideoVoiceAgeStageSchema.exclude(['unknown']) })
@@ -105,7 +105,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
       requireVoiceGenerationAccess(c)
       const parsed = voiceGenerationSchema.safeParse(await c.req.json().catch(() => null))
       if (!parsed.success)
-        throw new ScriptVideoStoreError('请选择 Seedance 2.0 Mini，并填写声音描述（最多 500 字）和试音台词（最多 80 字）')
+        throw new ScriptVideoStoreError('请选择 Seedance 2.0 Mini，并填写声音描述（最多 500 字）')
       const projectId = c.req.param('id')
       const assetId = c.req.param('assetId')
       const { configId, model, description, dialogue, confirmVoiceConflict } = parsed.data

@@ -794,7 +794,7 @@ test('一键提取使用所选模型的流式文本响应，整段完成后才�
     assert.deepEqual(output.required, ['assets'])
     const assetSchema = output.properties.assets.items!
     assert.deepEqual(assetSchema.required, ['kind', 'name', 'assetIdentity', 'imagePrompt'])
-    assert.equal(assetSchema.properties.voice.properties.design.properties.timbre.type, 'string')
+    assert.equal(assetSchema.properties.voice.properties.design.properties.tag.type, 'string')
     assert.deepEqual(assetSchema.properties.occurrences.items?.required, ['label', 'quote'])
   })
 

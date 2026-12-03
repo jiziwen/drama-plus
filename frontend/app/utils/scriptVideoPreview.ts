@@ -35,7 +35,7 @@ export type PreviewAsset = ScriptVideoAssetImageFields & ScriptVideoAssetExtract
 }
 
 export type PreviewVoiceAgeStage = Exclude<ScriptVideoVoiceProfile['ageStage'], 'unknown'>
-export type PreviewVoiceGenerationRequest = { configId: number; model: string; description: string; dialogue: string; confirmVoiceConflict?: boolean }
+export type PreviewVoiceGenerationRequest = { configId: number; model: string; description: string; dialogue?: string; confirmVoiceConflict?: boolean }
 
 export type PreviewShot = {
   id: string

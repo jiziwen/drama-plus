@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { runScriptVideoWholeModel } from './script-video-whole-model.js'
 import { scriptVideoCharacterBase, scriptVideoCharacterName } from './script-video-asset-identity.js'
 import { scriptVideoSpokenText } from './script-video-spoken-text.js'
+import { loadScriptVideoCombatGuidance } from './script-video-skill.js'
 import {
   getScriptVideoContentWarnings,
   resolveScriptVideoMentions,
@@ -37,6 +38,7 @@ export const customRollingSegmentOutput = z.object({
   prompt: nonEmptyText,
   summary: nonEmptyText,
   assetIds: z.array(z.string().trim().min(1)).optional(),
+  combat: z.boolean().optional(),
   dialogueThrough: dialogueBoundarySchema.optional(),
   coveredUpTo: z.string().trim().max(300).optional(),
   episodeCompleted: z.boolean(),
@@ -48,6 +50,7 @@ export const customRevisionOutput = z.object({
   prompt: nonEmptyText,
   summary: nonEmptyText,
   assetIds: z.array(z.string().trim().min(1)).optional(),
+  combat: z.boolean().optional(),
   changeSummary: nonEmptyText.optional(),
 })
 
@@ -73,6 +76,11 @@ function normalizeCustomDraft(value: unknown): unknown {
     const lower = data.episodeCompleted.trim().toLowerCase()
     if (lower === 'true') out.episodeCompleted = true
     else if (lower === 'false') out.episodeCompleted = false
+  }
+  if (typeof data.combat === 'string') {
+    const lower = data.combat.trim().toLowerCase()
+    if (lower === 'true') out.combat = true
+    else if (lower === 'false') out.combat = false
   }
   return out
 }
@@ -258,16 +266,26 @@ function buildCustomTemplateProduction(
   }
 }
 
-function customTemplateFingerprint(mode: string, templateId: string, content: string): string {
+function customTemplateFingerprint(
+  mode: string,
+  templateId: string,
+  content: string,
+  combatKey?: string,
+): string {
   return createHash('sha256').update(JSON.stringify({
     schema: 'custom-rolling-v1',
     mode,
     templateId,
     content,
+    ...(combatKey ? { combatKey } : {}),
   })).digest('hex')
 }
 
-function buildRollingInstructions(template: { name: string; content: string }, segmentNumber: number): string {
+function buildRollingInstructions(
+  template: { name: string; content: string },
+  segmentNumber: number,
+  combatInstructions?: string,
+): string {
   return [
     `【自定义分镜模板：${template.name}】`,
     template.content,
@@ -282,15 +300,20 @@ function buildRollingInstructions(template: { name: string; content: string }, s
     '   - prompt：完全按照上方自定义模板格式写出的本段完整分镜正文（原样保留模板规定的标题、人物/场景/道具栏、时间区间、运镜/动作/台词/声效/情绪提示、全行 @资产名、标点、换行与固定尾句；不要包含代码围栏、创作分析或等待确认的废话）。',
     '   - summary：1–3 句简明状态摘要，记录本段核心事件与段尾真实状态（地点、在场全部人数与站位、姿态、伤势、道具归属），供下一段严格承接。',
     '   - assetIds：本段实际用到的项目资产 ID 数组（从输入 assets 的 id 中选取）。',
+    '   - combat：布尔值。仅当你判断本段确实包含打斗/交手对抗戏且启用了打斗提示词时填 true；文戏、对话、铺垫或无打斗冲突的段落填 false。',
     '   - dialogueThrough：若输入含 sourceSpokenLines，填写本段结束时已演完的最后一句原文台词行号 { line, endCue? }（未开口写 { line: 0 }；整句说完省略 endCue，句中切段时 endCue 复制该句内唯一短语）。',
     '   - coveredUpTo：从原剧本逐字摘取 10–30 字，标明本段剧情正好演到原文哪一句结束。',
     '   - episodeCompleted：布尔值。只有当本集 confirmedScript 的全部核心剧情和全部原文台词都已由第 1 段至本段完整演完时才填 true；只要后面还有未演的剧本或台词，必须填 false。',
     '4. 资产对齐：当输入 assets 中存在对应资产时，正文中使用 @ 加资产的精确原名（name），不要擅自增删后缀，也不要给不在 assets 清单里的普通环境物件乱加 @。',
     '5. 若输入提供了 additionalInstructions（项目补充指令）或 characterAppearanceNotes（本集造型备注），作为本集用户要求优先遵守。',
+    ...(combatInstructions ? ['', '---', combatInstructions] : []),
   ].join('\n')
 }
 
-function buildRevisionInstructions(template?: { name: string; content: string }): string {
+function buildRevisionInstructions(
+  template?: { name: string; content: string },
+  combatInstructions?: string,
+): string {
   return [
     ...(template ? [`【自定义分镜模板：${template.name}】`, template.content, '', '---'] : []),
     '【工作台单段修订桥接约定】',
@@ -302,7 +325,9 @@ function buildRevisionInstructions(template?: { name: string; content: string })
     '   - prompt：修订后的完整分镜正文（原样排版，不加代码围栏）。',
     '   - summary：更新后的段尾状态摘要。',
     '   - assetIds：修订后本段实际使用的资产 ID 数组。',
+    '   - combat：可选布尔值，仅当修订后本段包含打斗/交手对抗戏时填 true，否则填 false。',
     '   - changeSummary：一句话说明本次修改了什么。',
+    ...(combatInstructions ? ['', '---', combatInstructions] : []),
   ].join('\n')
 }
 
@@ -420,10 +445,22 @@ export async function generateCustomTemplateCards(
     throw new ScriptVideoAIError('TEMPLATE_NOT_FOUND', '所选自定义分镜模板不存在或正文为空，请先在模板管理中配置。', [], 404)
   }
   const modeKey = input.storyboardMode ?? `custom:${template.id}`
-  const fingerprint = customTemplateFingerprint(modeKey, template.id, template.content)
+  const combatGuidance = await loadScriptVideoCombatGuidance({
+    stage: 'storyboard',
+    scene: input.script + '\n' + (input.systemPrompt ?? ''),
+    combatEnabled: input.combatEnabled,
+    customCombatTemplate: input.customCombatTemplate,
+    complete: true,
+  })
+  const combatKey = input.combatEnabled === false
+    ? 'off'
+    : combatGuidance?.instructions
+      ? createHash('sha256').update(combatGuidance.instructions).digest('hex')
+      : undefined
+  const fingerprint = customTemplateFingerprint(modeKey, template.id, template.content, combatKey)
   const saved = options.checkpoint
   if (saved?.cards?.length && saved.skillFingerprint && saved.skillFingerprint !== fingerprint) {
-    throw new ScriptVideoAIError('STORYBOARD_SKILL_CHANGED', '自定义分镜模板内容与已保存进度的版本不一致，请重新生成本集分镜。', [], 409)
+    throw new ScriptVideoAIError('STORYBOARD_SKILL_CHANGED', '自定义分镜或打斗模板内容与已保存进度的版本不一致，请重新生成本集分镜。', [], 409)
   }
 
   const spokenLines = sourceDialogue(input.script, true)
@@ -435,6 +472,7 @@ export async function generateCustomTemplateCards(
   let feedback: ScriptVideoIssue[] = saved?.repairFeedback ?? []
   let forcedContinuations = 0
   const streamRetryDelays = options.streamRetryDelaysMs ?? DEFAULT_STREAM_RETRY_DELAYS_MS
+  const skillReads = [...new Set([`custom:${template.id}`, ...(combatGuidance?.reads ?? [])])]
 
   const buildCheckpoint = (): ScriptVideoStoryboardCheckpoint => ({
     cards: [...cards],
@@ -443,7 +481,7 @@ export async function generateCustomTemplateCards(
     repairAttempts,
     segmentRepairAttempts,
     repairFeedback: feedback,
-    skillReads: [`custom:${template.id}`],
+    skillReads,
   })
 
   const report = async (phase: ScriptVideoStoryboardProgress['phase'], total = 0) => {
@@ -523,7 +561,7 @@ export async function generateCustomTemplateCards(
         const raw = await callCustomModel(runner, {
           mode: 'custom_segment',
           stage: 'storyboard',
-          instructions: buildRollingInstructions(template, segmentNumber),
+          instructions: buildRollingInstructions(template, segmentNumber, combatGuidance?.instructions),
           message: JSON.stringify(payload),
           schema: customRollingSegmentOutput,
           signal: input.signal,
@@ -580,7 +618,7 @@ export async function generateCustomTemplateCards(
       duration,
       summary: accepted.summary,
       assetIds,
-      combat: false,
+      combat: Boolean(input.combatEnabled !== false && accepted.combat),
       shots,
       prompt: accepted.prompt,
       preservePromptFormat: true,
@@ -618,7 +656,7 @@ export async function generateCustomTemplateCards(
     cards,
     production,
     attempts,
-    skillReads: [`custom:${template.id}`],
+    skillReads,
     warnings,
   }
 }
@@ -638,6 +676,14 @@ export async function reviseCustomTemplateCard(
   warnings: ScriptVideoIssue[]
 }> {
   const template = input.customTemplate
+  const combatGuidance = await loadScriptVideoCombatGuidance({
+    stage: 'revision',
+    scene: [input.card.title, input.card.summary, input.card.prompt, input.instruction, input.systemPrompt].filter(Boolean).join('\n'),
+    combatEnabled: input.combatEnabled,
+    hasCombat: input.card.combat,
+    customCombatTemplate: input.customCombatTemplate,
+    complete: true,
+  })
   const scopedAssets = buildScopedAssetList(input.assets)
   let attempts = 0
   let feedback: ScriptVideoIssue[] = []
@@ -674,7 +720,7 @@ export async function reviseCustomTemplateCard(
       const raw = await callCustomModel(runner, {
         mode: 'custom_revision',
         stage: 'revision',
-        instructions: buildRevisionInstructions(template),
+        instructions: buildRevisionInstructions(template, combatGuidance?.instructions),
         message: JSON.stringify(payload),
         schema: customRevisionOutput,
         signal: input.signal,
@@ -702,6 +748,7 @@ export async function reviseCustomTemplateCard(
         prompt: trimmedPrompt,
         shots,
         assetIds,
+        combat: input.combatEnabled === false ? false : (parsed.combat ?? input.card.combat),
         preservePromptFormat: true,
         ...(template?.id ? { storyboardTemplateId: template.id } : input.card.storyboardTemplateId ? { storyboardTemplateId: input.card.storyboardTemplateId } : {}),
         ...(manualAssetIds.length ? { manualAssetIds } : {}),
@@ -713,7 +760,7 @@ export async function reviseCustomTemplateCard(
         card,
         summary: parsed.changeSummary || '已按要求修订本段分镜。',
         attempts,
-        skillReads: template ? [`custom:${template.id}`] : [],
+        skillReads: [...new Set([...(template ? [`custom:${template.id}`] : []), ...(combatGuidance?.reads ?? [])])],
         warnings: getScriptVideoContentWarnings({ ...input, cards: [card], scope: 'card' }),
       }
     } catch (error) {

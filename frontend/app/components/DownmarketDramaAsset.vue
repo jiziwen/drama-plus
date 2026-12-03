@@ -36,7 +36,7 @@
       <a v-if="asset.image" class="btn btn-ghost" :href="asset.image" :download="downloadName">下载图片</a>
     </div>
     <Teleport to="body">
-      <dialog ref="previewDialog" class="drama-image-dialog" :aria-label="`${asset.name}大图`" @click="closeOnBackdrop" @close="previewOpen = false">
+      <dialog ref="previewDialog" class="drama-image-dialog" :aria-label="`${asset.name}大图`" @close="previewOpen = false">
         <div class="drama-image-head">
           <h2>{{ asset.name }}</h2>
           <button type="button" class="btn btn-icon" aria-label="关闭大图" @click="previewDialog?.close()"><X :size="18" /></button>
@@ -71,13 +71,6 @@ function openPreview() {
   if (!props.asset.image || !dialog || dialog.open) return
   dialog.showModal()
   previewOpen.value = true
-}
-
-function closeOnBackdrop(event: MouseEvent) {
-  const dialog = previewDialog.value
-  if (!dialog || event.target !== dialog) return
-  const rect = dialog.getBoundingClientRect()
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close()
 }
 
 async function attach(event: Event) {

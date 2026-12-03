@@ -10,73 +10,16 @@
         :disabled="disabled || textRunning || extractionRunning"
         @update:model-value="emit('update:textSelection', String($event))"
       />
-      <div class="ep-inline-field">
-        <label :for="modeId">分镜模式</label>
-        <BaseSelect
-          :model-value="storyboardMode"
-          :input-id="modeId"
-          :options="storyboardModeOptions"
-          :searchable="false"
-          variant="inspector"
-          menu-class="vp-workspace-menu"
-          aria-label="分镜模式"
-          :disabled="disabled || textRunning"
-          @update:model-value="onSelectStoryboardMode"
-        />
-        <button
-          type="button"
-          class="btn btn-ghost btn-sm ep-template-manage"
-          :disabled="disabled || textRunning"
-          @click="emit('manage-templates')"
-        >
-          <SlidersHorizontal :size="12" aria-hidden="true" />
-          管理模板
-        </button>
-      </div>
-      <label v-if="!isCustomMode" class="ep-toggle">
-        <input
-          type="checkbox"
-          :checked="combatEnabled"
-          :disabled="disabled || textRunning"
-          @change="emit('update:combatEnabled', ($event.target as HTMLInputElement).checked)"
-        />
-        <span>高燃打斗</span>
-      </label>
       <button
         type="button"
-        class="btn btn-ghost btn-sm ep-advanced-toggle"
-        :aria-expanded="showAdvanced"
-        @click="showAdvanced = !showAdvanced"
+        class="btn btn-ghost btn-sm ep-settings-summary"
+        :disabled="disabled"
+        title="点击打开项目设置调整分镜模板、打斗提示与附加说明"
+        @click="emit('open-settings')"
       >
-        {{ showAdvanced ? '收起附加说明' : '附加说明' }}
+        <SlidersHorizontal :size="12" aria-hidden="true" />
+        <span>{{ settingsSummary }}</span>
       </button>
-    </div>
-
-    <div v-if="showAdvanced" class="ep-advanced">
-      <label class="ep-advanced-field">
-        <span>项目分镜补充指令（可选，全项目通用）</span>
-        <textarea
-          :value="systemPrompt"
-          class="textarea"
-          rows="2"
-          maxlength="4000"
-          placeholder="例如：镜头节奏偏紧凑、重点突出人物微表情与眼神特写…"
-          :disabled="disabled || textRunning"
-          @input="emit('update:systemPrompt', ($event.target as HTMLTextAreaElement).value)"
-        />
-      </label>
-      <label class="ep-advanced-field">
-        <span>本集角色造型备注（可选，仅本集生效）</span>
-        <textarea
-          :value="characterAppearanceNotes"
-          class="textarea"
-          rows="2"
-          maxlength="1500"
-          placeholder="例如：本集主角穿雨夜黑衣造型，反派戴青铜面具…"
-          :disabled="disabled || textRunning"
-          @input="emit('update:characterAppearanceNotes', ($event.target as HTMLTextAreaElement).value)"
-        />
-      </label>
     </div>
 
     <div v-if="extractionBanner" class="ep-status-bar" :class="{ 'is-error': extractionJob?.status === 'failed' }" role="status">
@@ -247,15 +190,19 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useId } from 'vue'
+import { computed } from 'vue'
 import { AlertCircle, Check, Clapperboard, LoaderCircle, MonitorPlay, SlidersHorizontal, Sparkles } from 'lucide-vue-next'
 import {
-  isCustomScriptVideoStoryboardMode,
-  isScriptVideoStoryboardMode,
-  toCustomStoryboardMode,
+  customStoryboardTemplateId,
   type ScriptVideoStoryboardMode,
   type ScriptVideoStoryboardTemplate,
 } from '../../../backend/src/services/script-video-storyboard-mode'
+import {
+  customCombatTemplateId,
+  DEFAULT_SCRIPT_VIDEO_COMBAT_MODE,
+  type ScriptVideoCombatMode,
+  type ScriptVideoCombatTemplate,
+} from '../../../backend/src/services/script-video-combat-mode'
 import type { ScriptVideoClientJob, ScriptVideoJobProgress } from '~/utils/scriptVideoClient'
 
 export type TextModelChoice = {
@@ -305,8 +252,8 @@ const props = defineProps<{
   storyboardMode: ScriptVideoStoryboardMode
   customTemplates?: readonly ScriptVideoStoryboardTemplate[]
   combatEnabled: boolean
-  systemPrompt: string
-  characterAppearanceNotes: string
+  combatMode?: ScriptVideoCombatMode
+  customCombatTemplates?: readonly ScriptVideoCombatTemplate[]
   extractionJob?: EpisodeExtractionJob | null
   runningExtractionCount?: number
   extractionCanceling?: boolean
@@ -321,10 +268,6 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'update:textSelection': [value: string]
-  'update:storyboardMode': [value: ScriptVideoStoryboardMode]
-  'update:combatEnabled': [value: boolean]
-  'update:systemPrompt': [value: string]
-  'update:characterAppearanceNotes': [value: string]
   'extract-episode': [options?: { restartJobId?: string }]
   'resume-extraction': [jobId?: string]
   'cancel-extraction': [jobId?: string]
@@ -332,23 +275,32 @@ const emit = defineEmits<{
   'cancel-storyboard': []
   'open-production': []
   'view-error': []
-  'manage-templates': []
+  'open-settings': []
 }>()
 
-const modeId = useId()
-const showAdvanced = ref(false)
-const isCustomMode = computed(() => isCustomScriptVideoStoryboardMode(props.storyboardMode))
-const storyboardModeOptions = computed(() => [
-  { value: 'cultivation', label: '修仙分镜' },
-  { value: 'original', label: '原有分镜' },
-  ...(props.customTemplates ?? []).map(template => ({
-    value: toCustomStoryboardMode(template.id),
-    label: `自定义 · ${template.name}`,
-  })),
-])
-function onSelectStoryboardMode(value: string | number | null | undefined) {
-  emit('update:storyboardMode', isScriptVideoStoryboardMode(value) ? value : 'cultivation')
-}
+const settingsSummary = computed(() => {
+  const mode = props.storyboardMode
+  let storyboardLabel = '修仙分镜'
+  if (mode === 'original') {
+    storyboardLabel = '原有分镜'
+  } else if (mode && mode !== 'cultivation') {
+    const id = customStoryboardTemplateId(mode)
+    const found = id ? props.customTemplates?.find(item => item.id === id) : undefined
+    storyboardLabel = found ? found.name : '自定义分镜'
+  }
+  const combatMode = props.combatMode ?? DEFAULT_SCRIPT_VIDEO_COMBAT_MODE
+  let combatLabel = '打斗关'
+  if (props.combatEnabled) {
+    if (combatMode === 'builtin') {
+      combatLabel = '内置打斗'
+    } else {
+      const id = customCombatTemplateId(combatMode)
+      const found = id ? props.customCombatTemplates?.find(item => item.id === id) : undefined
+      combatLabel = found ? `打斗·${found.name}` : '自定义打斗'
+    }
+  }
+  return `${storyboardLabel} · ${combatLabel}`
+})
 
 const defaultTextLabel = computed(() => {
   const first = props.textOptions[0]
@@ -429,39 +381,22 @@ function onClickExtractEpisode() {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  gap: 8px 12px;
 }
-.ep-inline-field {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--text-2);
-}
-.ep-inline-field label { white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--text-3); }
-.ep-inline-field :deep(.base-select) { min-width: 108px; }
-.ep-template-manage { font-size: 11px; padding: 4px 8px; gap: 4px; }
-.ep-toggle {
+.ep-settings-summary {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
-  color: var(--text-1);
-  cursor: pointer;
+  font-size: 11.5px;
+  color: var(--text-2);
+  max-width: 100%;
 }
-.ep-advanced-toggle { margin-left: auto; font-size: 11px; }
-
-.ep-advanced {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--vp-corner-radius, 7px);
-  background: var(--surface-input, var(--bg-input));
+.ep-settings-summary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.ep-advanced-field { display: grid; gap: 4px; font-size: 11px; color: var(--text-2); }
-.ep-advanced-field textarea { font-size: 12px; resize: vertical; min-height: 54px; }
 
 .ep-status-bar {
   display: flex;

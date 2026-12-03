@@ -25,12 +25,11 @@ test('剧本与资产页移除 Codex 制作包入口，提供剧本导入、多�
   assert.match(template.content, /:request-revision="revisionRequester"/)
 })
 
-test('分镜模式显示当前集保存的模式', () => {
-  const context = template.content.match(/class="vp-menu-context">([\s\S]*?)<\/div>/)?.[1]
-  assert.match(context, /currentEpisode\.storyboardMode/)
-  assert.match(context, /修仙分镜/)
-  assert.match(context, /原有分镜/)
-  assert.doesNotMatch(context, /v-model|<BaseSelect/)
+test('顶部入口统一收敛为项目设置弹框，左下角仅保留模型选择与资产/分镜生成', () => {
+  assert.match(template.content, /@click="openProjectSettingsDialog\('general'\)"[^>]*>[\s\S]*?项目设置/)
+  assert.match(template.content, /<ScriptVideoProjectSettingsModal\b/)
+  assert.match(template.content, /:episode-storyboard-mode="currentEpisode\.storyboardMode"/)
+  assert.doesNotMatch(template.content, /class="vp-menu-context"/)
 })
 
 test('空分镜进入制作页时提示生成分镜，有分镜的分集直接进入制作', () => {
@@ -76,6 +75,7 @@ test('生成本集分镜校验先提取资产门禁，资产就绪后自动确�
     episodeKey: { value: 'proj1/ep1' },
     projectStoryboardMode: { value: 'cultivation' },
     projectCombatEnabled: { value: true },
+    projectCombatMode: { value: 'builtin' },
     projectSystemPrompt: { value: '紧凑镜头' },
     textRequestOptions: () => ({ configId: 7, model: 'gemini-test' }),
     beginTextRun: (projectId, episodeId, action) => ({ projectId, episodeId, action }),
@@ -108,6 +108,7 @@ test('生成本集分镜校验先提取资产门禁，资产就绪后自动确�
     configId: 7,
     model: 'gemini-test',
     combatEnabled: true,
+    combatMode: 'builtin',
     systemPrompt: '紧凑镜头',
   }])
   assert.equal(restoredStage.value, 'production')

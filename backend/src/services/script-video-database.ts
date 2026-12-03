@@ -5,6 +5,7 @@ import { scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
 import type { ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
+import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
 
 type StoryboardTemplateRow = {
   id: string
@@ -86,6 +87,14 @@ export class ScriptVideoDatabase {
       );
       CREATE TABLE IF NOT EXISTS imported_files (id TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS storyboard_templates (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        description TEXT NOT NULL,
+        content TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS combat_templates (
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
         description TEXT NOT NULL,
@@ -281,6 +290,36 @@ export class ScriptVideoDatabase {
 
   deleteStoryboardTemplate(id: string): boolean {
     const result = this.db.prepare('DELETE FROM storyboard_templates WHERE id=?').run(id)
+    return result.changes > 0
+  }
+
+  listCombatTemplates(): ScriptVideoCombatTemplate[] {
+    const rows = this.db.prepare<[], StoryboardTemplateRow>(
+      'SELECT id,name,description,content,created_at,updated_at FROM combat_templates ORDER BY created_at ASC, id ASC',
+    ).all()
+    return rows.map(row => this.mapStoryboardTemplate(row))
+  }
+
+  getCombatTemplate(id: string): ScriptVideoCombatTemplate | undefined {
+    const row = this.db.prepare<[string], StoryboardTemplateRow>(
+      'SELECT id,name,description,content,created_at,updated_at FROM combat_templates WHERE id=?',
+    ).get(id)
+    return row ? this.mapStoryboardTemplate(row) : undefined
+  }
+
+  countCombatTemplates(): number {
+    const row = this.db.prepare<[], { total: number }>('SELECT COUNT(*) AS total FROM combat_templates').get()
+    return row?.total ?? 0
+  }
+
+  putCombatTemplate(template: ScriptVideoCombatTemplate) {
+    this.db.prepare(`INSERT INTO combat_templates(id,name,description,content,created_at,updated_at) VALUES(?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET name=excluded.name,description=excluded.description,content=excluded.content,updated_at=excluded.updated_at`)
+      .run(template.id, template.name, template.description, template.content, template.createdAt, template.updatedAt)
+  }
+
+  deleteCombatTemplate(id: string): boolean {
+    const result = this.db.prepare('DELETE FROM combat_templates WHERE id=?').run(id)
     return result.changes > 0
   }
 }

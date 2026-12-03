@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <dialog ref="dialog" class="asset-image-dialog" :aria-labelledby="titleId" @click.self="closeOnBackdrop" @close="onClose">
+    <dialog ref="dialog" class="asset-image-dialog" :aria-labelledby="titleId" @close="onClose">
       <header class="asset-image-head">
         <h2 :id="titleId">{{ asset?.name }}</h2>
         <button type="button" class="btn btn-icon" aria-label="关闭大图" autofocus @click="dialog?.close()"><X :size="18" /></button>
@@ -30,13 +30,6 @@ async function open(image: string, name: string, source: EventTarget | null) {
   trigger = source instanceof HTMLElement ? source : undefined
   await nextTick()
   if (viewer.isConnected && !viewer.open) viewer.showModal()
-}
-
-function closeOnBackdrop(event: MouseEvent) {
-  const viewer = dialog.value
-  if (!viewer) return
-  const rect = viewer.getBoundingClientRect()
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close()
 }
 
 function onClose() {

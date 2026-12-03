@@ -70,7 +70,7 @@ export function generatedVoiceVideoUrl(localPath: string | null) {
     return `/${localPath}`
 }
 
-export function scriptVideoVoicePrompt(description: string, dialogue: string) {
+export function scriptVideoVoicePrompt(description: string, dialogue = '') {
   return [description.trim(), dialogue.trim()].filter(Boolean).join('\n')
 }
 

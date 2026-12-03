@@ -320,7 +320,7 @@
       </div>
 
       <!-- 素材详情 / 编辑对话框（与工作台资产卡片同款布局） -->
-      <div v-if="editDialog && editTarget" class="overlay mat-detail-overlay" @click.self="closeEdit">
+      <div v-if="editDialog && editTarget" class="overlay mat-detail-overlay">
         <section ref="editDialogElement" class="dialog mat-detail-dialog" role="dialog" aria-modal="true" tabindex="-1" :aria-label="t('detail.mat.dialogAria')" @keydown.esc.stop="closeEdit" @keydown.tab="trapEditFocus">
           <header class="dialog-head mat-detail-head">
             <div class="mat-detail-title-block">
@@ -519,7 +519,7 @@
       </div>
 
       <!-- 图片查看器 -->
-      <div v-if="assetViewer.open" class="overlay viewer-overlay" @click.self="closeAssetViewer">
+      <div v-if="assetViewer.open" class="overlay viewer-overlay">
         <div class="dialog viewer-dialog">
           <div class="viewer-head">
             <span class="viewer-title">{{ assetViewer.title }}</span>
@@ -532,7 +532,7 @@
       </div>
     </div>
 
-    <div v-if="addDialog" class="overlay" @click.self="addDialog = false">
+    <div v-if="addDialog" class="overlay">
       <div class="dialog ep-dialog">
         <div class="dialog-head">
           <div class="dialog-title">{{ t('detail.epCreate.title') }}</div>

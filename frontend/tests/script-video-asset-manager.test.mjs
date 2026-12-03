@@ -835,6 +835,7 @@ for (const [kind, file, name, url] of [
     ref, alive: true, currentEpisode, selectedCard, currentProject: ref(project), projects: ref([project]),
     stage: ref('production'), requireSharedProjectEdit: () => true,
     uploadAPI: { [kind]: () => pending }, previewId: () => 'new-asset',
+    prepareImageUpload: async file => file,
     saveProjectNow: async id => saved.push(id),
     toast: { success() {}, error: assert.fail },
   })
@@ -938,6 +939,7 @@ test('替换资产图片时立刻进入替换中状态、展示本地预览并�
     localProject: () => project,
     requireSharedProjectEdit: () => true,
     uploadAPI: { image: () => nextPromise() },
+    prepareImageUpload: async file => file,
     saveProjectNow: async id => saved.push(id),
     URL: { createObjectURL: () => 'blob:preview-1', revokeObjectURL: url => revoked.push(url) },
     toast: { success: msg => successes.push(msg), error: msg => errors.push(msg) },
@@ -948,6 +950,7 @@ test('替换资产图片时立刻进入替换中状态、展示本地预览并�
   assert.equal(ctx.replacingImages.value.has('hero'), true)
   assert.equal(ctx.replacingImagePreviews.value.hero, 'blob:preview-1')
 
+  await new Promise(resolve => setTimeout(resolve, 0))
   resolveUpload({ url: '/static/uploads/yanqing.png' })
   await task
   assert.equal(ctx.replacingImages.value.has('hero'), false)
@@ -961,6 +964,7 @@ test('替换资产图片时立刻进入替换中状态、展示本地预览并�
   const failInput = { files: [{ name: 'bad.png' }], value: 'bad.png' }
   const failedTask = ctx.replaceAssetImage('hero', { target: failInput })
   assert.equal(ctx.replacingImages.value.has('hero'), true)
+  await new Promise(resolve => setTimeout(resolve, 0))
   rejectUpload(new Error('文件过大'))
   await failedTask
   assert.equal(ctx.replacingImages.value.has('hero'), false)
@@ -1038,4 +1042,126 @@ test('已有角色声音模型缓存时后台刷新不置灰开始生成，且�
   editorRef.value.open = false
   onManagedAssetEditorClose({ target: editorRef.value })
   assert.equal(editingAssetId.value, '')
+})
+
+test('资产生成中时在顶栏、本集资产卡与项目资产列表外部区域展示生成中状态', () => {
+  const workSource = ts.transpileModule(
+    section('function assetActiveWorkLabel(', 'const projectGeneratingAssetsCount ='),
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } },
+  ).outputText
+  const replacingImages = ref(new Set())
+  const voiceRunningIds = new Set(['hero-1', 'hero-2'])
+  const ctx = runInNewContext(
+    workSource + '\n;({ assetActiveWorkLabel, subjectActiveWorkLabel, managedPackageGeneratingLabel, countGeneratingAssets })',
+    {
+      currentProject: ref({ id: 'p1' }),
+      replacingImages,
+      assetImageRunning: asset => asset.imageStatus === 'generating',
+      voiceIsGenerating: asset => voiceRunningIds.has(asset.id),
+      voiceStartKey: (pid, asset) => asset.voiceProfile ? `${pid}/voice/${asset.voiceProfile.id}` : `${pid}/asset/${asset.id}`,
+    },
+  )
+
+  const imgBusy = { id: 'a1', imageStatus: 'generating' }
+  const voiceShared1 = { id: 'hero-1', voiceProfile: { id: 'vp-hero' } }
+  const voiceShared2 = { id: 'hero-2', voiceProfile: { id: 'vp-hero' } }
+  const idle = { id: 'a2' }
+
+  assert.equal(ctx.assetActiveWorkLabel(imgBusy), '生成中')
+  assert.equal(ctx.assetActiveWorkLabel(voiceShared1), '声音生成中')
+  assert.equal(ctx.assetActiveWorkLabel(idle), '')
+  assert.equal(ctx.subjectActiveWorkLabel([{ asset: imgBusy }, { asset: idle }]), '生成中')
+  assert.equal(ctx.managedPackageGeneratingLabel({ primary: { asset: idle }, children: [{ asset: imgBusy }] }), '生成中')
+  assert.equal(ctx.managedPackageGeneratingLabel({ primary: { asset: imgBusy }, children: [{ asset: voiceShared1 }] }), '生成中（2）')
+  // 同一个共享声线在多个造型上只计 1 项，不重复翻倍
+  assert.equal(ctx.countGeneratingAssets([imgBusy, voiceShared1, voiceShared2, idle]), 2)
+
+  assert.match(source, /class="btn btn-sm vp-project-assets"[\s\S]*?生成中 \{\{ projectGeneratingAssetsCount \}\}/u)
+  assert.match(source, /class="vp-material-assets-heading"[\s\S]*?生成中 \{\{ episodeGeneratingAssetsCount \}\}/u)
+  assert.match(source, /class="vp-managed-asset-trailing"[\s\S]*?managedPackageGeneratingLabel\(subject\)/u)
+  assert.match(source, /class="vp-managed-asset-child-status"[\s\S]*?生成中/u)
+})
+
+test('资产导入流程全程更新进度条并自动去重且仅取最后文件名', async () => {
+  assert.match(source, /v-if="assetImportProgress" class="vp-asset-import-progress"/u)
+  assert.match(source, /aria-label="资产导入进度"/u)
+  assert.match(source, /去重跳过 \{\{ assetImportProgress\.duplicated \}\}/u)
+
+  const importSource = ts.transpileModule(
+    section('async function importAssetFiles(', 'async function importAssets('),
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } },
+  ).outputText
+  const { planPreviewAssetImport } = await import('../app/utils/scriptVideoPreviewAssets.ts')
+  const existingWithImage = { id: 'e1', name: '夏叶_探亲易容', kind: 'character', image: '/static/uploads/old.png' }
+  const existingNoImage = { id: 'e2', name: '方闲', kind: 'character', image: '', imageStatus: 'failed', imageError: 'err' }
+  const project = { id: 'p1', title: '测试剧', assets: [existingWithImage, existingNoImage] }
+  const snapshots = []
+  const uploadedNames = []
+  const released = []
+  const saved = []
+  const toasts = []
+  const assetImportProgress = ref(null)
+  const assetReports = ref({})
+
+  const { importAssetFiles } = runInNewContext(importSource + '\n;({ importAssetFiles })', {
+    alive: true,
+    assetImporting: ref(false),
+    assetImportProgress: new Proxy(assetImportProgress, {
+      set(target, prop, value) {
+        if (prop === 'value' && value) snapshots.push({ ...value })
+        target[prop] = value
+        return true
+      },
+    }),
+    assetReports,
+    currentProject: ref(project),
+    projects: ref([project]),
+    requireSharedProjectEdit: () => true,
+    planPreviewAssetImport,
+    importPreviewAssets: async (_files, opts) => {
+      opts?.onProgress?.({ phase: 'reading', processed: 1, total: 3, foundImages: 1, currentName: '夏叶_探亲易容' })
+      opts?.onProgress?.({ phase: 'reading', processed: 3, total: 3, foundImages: 3, currentName: '红尘客栈' })
+      return {
+        assets: [
+          { name: '夏叶_探亲易容', originalName: '夏叶_探亲易容', kind: 'character', image: 'blob:dup', sourcePath: '天下第一要跑路-资产/角色/夏叶_探亲易容.png' },
+          { name: '方闲', originalName: '方闲', kind: 'character', image: 'blob:fill', sourcePath: '天下第一要跑路-资产/角色/方闲.png' },
+          { name: '红尘客栈', originalName: '红尘客栈', kind: 'scene', image: 'blob:new', sourcePath: '天下第一要跑路-资产/场景/红尘客栈.png' },
+        ],
+        skipped: [],
+        errors: [],
+      }
+    },
+    fetch: async () => ({ blob: async () => new Blob(['img'], { type: 'image/png' }) }),
+    File,
+    prepareImageUpload: async f => f,
+    uploadAPI: {
+      image: async f => {
+        uploadedNames.push(f.name)
+        return { url: `/static/uploads/${f.name}` }
+      },
+    },
+    previewId: () => 'new-asset-1',
+    releaseAssetImage: asset => released.push(asset.image),
+    saveProjectNow: async id => saved.push(id),
+    kindLabel: kind => ({ character: '角色', scene: '场景', prop: '道具', creature: '生物' }[kind] || kind),
+    toast: { success: m => toasts.push(m), info: m => toasts.push(m), error: m => toasts.push(m) },
+  })
+
+  await importAssetFiles([{ name: 'a.png' }, { name: 'b.png' }, { name: 'c.png' }], project)
+
+  // 只上传了补图和新增的 2 张，已有图的同名资产直接跳过不上传
+  assert.deepEqual(uploadedNames.sort(), ['方闲.png', '红尘客栈.png'])
+  assert.deepEqual(released.sort(), ['blob:dup', 'blob:fill', 'blob:new'])
+  assert.equal(existingNoImage.image, '/static/uploads/方闲.png')
+  assert.equal(existingNoImage.imageStatus, undefined)
+  assert.equal(existingNoImage.imageError, undefined)
+  assert.equal(project.assets.length, 3)
+  assert.equal(project.assets[2].name, '红尘客栈')
+  assert.deepEqual(saved, ['p1'])
+  // 进度历经 reading -> uploading -> saving 三阶段
+  const phases = [...new Set(snapshots.map(s => s.phase))]
+  assert.deepEqual(phases, ['reading', 'uploading', 'saving'])
+  assert.equal(assetImportProgress.value, null)
+  assert.match(assetReports.value.p1.summary, /新增 1 张.*同名补图 1 张.*去重跳过 1 张/u)
+  assert.match(toasts[0], /导入 2 张资产图.*补图 1 张.*去重跳过 1 张/u)
 })

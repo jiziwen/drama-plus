@@ -783,6 +783,7 @@ async function execute<T>(
     complete: task.stage !== 'outline',
     storyboardMode: input.storyboardMode,
     combatEnabled: input.combatEnabled,
+    customCombatTemplate: input.customCombatTemplate,
     hasCombat: task.stage === 'revision' ? task.card.combat : task.stage === 'storyboard' && task.outline.some(card => card.combat),
     crossSegment: task.stage === 'storyboard' && task.outline.length > 1,
   }))
@@ -1300,6 +1301,7 @@ export async function generateScriptVideoCards(
     storyboardMode: input.storyboardMode,
     videoModel: input.deliverySpecs?.videoModel,
     combatEnabled: input.combatEnabled,
+    customCombatTemplate: input.customCombatTemplate,
     hasCombat: originalOutline.some(card => card.combat),
     crossSegment: originalOutline.length > 1,
     complete: true,

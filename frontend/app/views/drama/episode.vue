@@ -558,7 +558,7 @@
                 </div>
               </section>
 
-              <div v-if="selectedSb && shotEditorOpen" class="shot-editor-scrim" @click.self="closeShotEditor"><section ref="shotEditorElement" class="shot-editor-sheet" role="dialog" aria-modal="true" aria-label="镜头工作间" tabindex="-1" @keydown.esc.stop="closeShotEditor" @keydown.tab="trapShotFocus"><header class="shot-sheet-header"><div><strong>镜头工作间</strong><span>{{sbs.indexOf(selectedSb)+1}} / {{sbs.length}}</span></div><div><button class="btn btn-sm" :disabled="sbs.indexOf(selectedSb)<=0" @click="selectAdjacentShot(-1)">上一镜</button><button class="btn btn-sm" :disabled="sbs.indexOf(selectedSb)>=sbs.length-1" @click="selectAdjacentShot(1)">下一镜</button><button class="btn btn-icon" aria-label="关闭镜头工作间" @click="closeShotEditor"><X :size="18"/></button></div></header><div class="video-task-side">
+              <div v-if="selectedSb && shotEditorOpen" class="shot-editor-scrim"><section ref="shotEditorElement" class="shot-editor-sheet" role="dialog" aria-modal="true" aria-label="镜头工作间" tabindex="-1" @keydown.esc.stop="closeShotEditor" @keydown.tab="trapShotFocus"><header class="shot-sheet-header"><div><strong>镜头工作间</strong><span>{{sbs.indexOf(selectedSb)+1}} / {{sbs.length}}</span></div><div><button class="btn btn-sm" :disabled="sbs.indexOf(selectedSb)<=0" @click="selectAdjacentShot(-1)">上一镜</button><button class="btn btn-sm" :disabled="sbs.indexOf(selectedSb)>=sbs.length-1" @click="selectAdjacentShot(1)">下一镜</button><button class="btn btn-icon" aria-label="关闭镜头工作间" @click="closeShotEditor"><X :size="18"/></button></div></header><div class="video-task-side">
               <div class="video-main-col" :data-editor-tab="orbitEditorTab">
               <nav class="orbit-editor-tabs" :aria-label="t('workspaceView.editorSections')">
                 <button v-for="tab in orbitEditorTabs" :key="tab.id" :aria-pressed="orbitEditorTab === tab.id" @click="orbitEditorTab = tab.id"><span>{{ tab.number }}</span>{{ t(tab.labelKey) }}</button>
@@ -948,7 +948,7 @@
       </div>
 
       <!-- ===== TASK DRAWER ===== -->
-      <div v-if="taskDrawer" class="task-drawer-overlay" @click.self="closeTaskDrawer">
+      <div v-if="taskDrawer" class="task-drawer-overlay">
         <aside class="task-drawer" role="dialog" aria-modal="true" :aria-label="t('episode.tasks.title')">
           <header class="task-drawer-head">
             <div>
@@ -1039,7 +1039,7 @@
         </aside>
       </div>
 
-      <div v-if="assetDetail.open && assetDetail.item" class="overlay asset-detail-overlay" @click.self="closeAssetDetail">
+      <div v-if="assetDetail.open && assetDetail.item" class="overlay asset-detail-overlay">
         <section
           ref="assetDialogElement"
           class="dialog asset-detail-dialog"
@@ -1271,7 +1271,7 @@
         </section>
       </div>
 
-      <div v-if="imageViewer.open && imageViewer.src" class="overlay image-viewer-overlay" @click.self="closeImageViewer">
+      <div v-if="imageViewer.open && imageViewer.src" class="overlay image-viewer-overlay">
         <div class="dialog image-viewer-dialog">
           <div class="image-viewer-head">
             <div class="image-viewer-title">{{ imageViewer.title || t('episode.viewer.imagePreview') }}</div>
@@ -1285,7 +1285,7 @@
         </div>
       </div>
 
-      <div v-if="previewShot" class="overlay image-viewer-overlay" @click.self="previewShot = null">
+      <div v-if="previewShot" class="overlay image-viewer-overlay">
         <div class="dialog image-viewer-dialog merge-viewer-dialog">
           <div class="image-viewer-head">
             <div class="image-viewer-title">{{ t('episode.export.shotPreview', { n: shotNumberOf(previewShot) }) }}</div>
@@ -1311,7 +1311,7 @@
         </div>
       </div>
 
-      <div v-if="activeMerge" class="overlay image-viewer-overlay" @click.self="activeMerge = null">
+      <div v-if="activeMerge" class="overlay image-viewer-overlay">
         <div class="dialog image-viewer-dialog merge-viewer-dialog">
           <div class="image-viewer-head">
             <div class="image-viewer-title">{{ t('episode.viewer.filmPreview') }}</div>
@@ -1337,7 +1337,7 @@
         </div>
       </div>
 
-      <div v-if="storyboardTrashOpen" class="overlay" @click.self="closeStoryboardTrash" @keydown.esc.stop="closeStoryboardTrash">
+      <div v-if="storyboardTrashOpen" class="overlay" @keydown.esc.stop="closeStoryboardTrash">
         <div class="dialog storyboard-trash-dialog" role="dialog" aria-modal="true" aria-labelledby="storyboard-trash-title">
           <header class="dialog-head">
             <h2 id="storyboard-trash-title" class="dialog-title">{{ t('episode.vid.trash') }}</h2>
@@ -1362,7 +1362,7 @@
         </div>
       </div>
 
-      <div v-if="storyboardCreateOpen" class="overlay" @click.self="closeStoryboardCreate" @keydown.esc.stop="closeStoryboardCreate">
+      <div v-if="storyboardCreateOpen" class="overlay" @keydown.esc.stop="closeStoryboardCreate">
         <form class="dialog storyboard-create-dialog" role="dialog" aria-modal="true" aria-labelledby="storyboard-create-title" @submit.prevent="createStoryboard">
           <header class="dialog-head">
             <h2 id="storyboard-create-title" class="dialog-title">{{ t('episode.vid.addShot') }}</h2>
@@ -1383,7 +1383,7 @@
         </form>
       </div>
 
-      <div v-if="assetCreate.open" class="overlay" @click.self="assetCreate.open = false">
+      <div v-if="assetCreate.open" class="overlay">
         <div class="dialog asset-create-dialog">
           <header class="dialog-head">
             <h2 class="dialog-title">{{ t('episode.create.title', { type: assetCreateTypeLabel }) }}</h2>
@@ -1420,7 +1420,7 @@
         </div>
       </div>
 
-      <div v-if="batchVideoConfirm.open" class="overlay" @click.self="batchVideoConfirm.open = false">
+      <div v-if="batchVideoConfirm.open" class="overlay">
         <div class="dialog batch-video-dialog">
           <header class="dialog-head">
             <h2 class="dialog-title">{{ t('episode.vid.confirmTitle') }}</h2>

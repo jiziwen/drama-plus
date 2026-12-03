@@ -3,7 +3,6 @@
     ref="dialog"
     class="sample-dialog"
     :aria-labelledby="titleId"
-    @click.self="dialog?.close()"
     @close="onDialogClosed"
   >
     <div class="sample-layout">

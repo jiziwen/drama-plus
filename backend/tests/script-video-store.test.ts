@@ -1872,7 +1872,7 @@ test('旧分镜保存和重开都保留机位行明确引用的上传图片与�
   } finally { await reopened.close() }
 }))
 
-test('正式分镜仅保存本卡新写的画面 @ 集外资产，删掉 @ 后清除引用', async () => fixture(async (store, directory) => {
+test('正式分镜的画面 @ 可引用集外资产，手动引用按分镜保存', async () => fixture(async (store, directory) => {
   const project = await store.create('分镜集外手动引用')
   const episodeId = project.episodeId
   const script = '场次：4-01\n方闲走进房内。\n场次：4-02\n方闲走到门外后回头。'
@@ -1915,7 +1915,9 @@ test('正式分镜仅保存本卡新写的画面 @ 集外资产，删掉 @ 后�
     return { result: null, documentChanged: true }
   })
   const initial = (await store.episode(project.id, episodeId)).episode
-  assert.deepEqual(initial.cards.map((card: any) => card.assetPlan.imageAssetIds), [['lead'], ['lead']])
+  assert.deepEqual(initial.cards.map((card: any) => card.assetPlan.imageAssetIds), [
+    ['lead', 'old-ai'], ['lead', 'foreign', 'ordinary'],
+  ])
   assert.deepEqual(initial.cards.map((card: any) => card.manualReferenceAssetIds), [undefined, undefined])
 
   const clientId = randomUUID()
@@ -1931,9 +1933,9 @@ test('正式分镜仅保存本卡新写的画面 @ 集外资产，删掉 @ 后�
     assert.deepEqual(restored.assetPlan.assetIds, ['lead'])
     assert.deepEqual(restored.cards[0].manualReferenceAssetIds, ['foreign'])
     assert.deepEqual(restored.cards[0].manualAssetIds, ['ordinary'])
-    assert.deepEqual([...restored.cards[0].assetPlan.imageAssetIds].sort(), ['foreign', 'lead', 'ordinary'])
-    assert.deepEqual([...restored.cards[0].assetPlan.shots[0].visualAssetIds].sort(), ['foreign', 'lead'])
-    assert.deepEqual(restored.cards[1].assetPlan.imageAssetIds, ['lead'])
+    assert.deepEqual([...restored.cards[0].assetPlan.imageAssetIds].sort(), ['foreign', 'lead', 'old-ai', 'ordinary'])
+    assert.deepEqual([...restored.cards[0].assetPlan.shots[0].visualAssetIds].sort(), ['foreign', 'lead', 'old-ai'])
+    assert.deepEqual(restored.cards[1].assetPlan.imageAssetIds, ['lead', 'foreign', 'ordinary'])
     assert.equal(restored.cards[1].manualReferenceAssetIds, undefined)
     assert.equal(restored.cards[1].manualAssetIds, undefined)
 
@@ -1942,9 +1944,9 @@ test('正式分镜仅保存本卡新写的画面 @ 集外资产，删掉 @ 后�
     ] })
     const removed = (await store.episode(project.id, episodeId)).episode
     assert.equal(removed.cards[0].manualReferenceAssetIds, undefined)
-    assert.deepEqual(removed.cards[0].assetPlan.shots[0].visualAssetIds, ['lead'])
-    assert.deepEqual([...removed.cards[0].assetPlan.imageAssetIds].sort(), ['lead', 'ordinary'])
-    assert.deepEqual(removed.cards[1].assetPlan.imageAssetIds, ['lead'])
+    assert.deepEqual(removed.cards[0].assetPlan.shots[0].visualAssetIds, ['lead', 'old-ai'])
+    assert.deepEqual([...removed.cards[0].assetPlan.imageAssetIds].sort(), ['lead', 'old-ai', 'ordinary'])
+    assert.deepEqual(removed.cards[1].assetPlan.imageAssetIds, ['lead', 'foreign', 'ordinary'])
     assert.deepEqual(removed.assetPlan.assetIds, ['lead'])
   } finally { await reopened.close() }
 }))

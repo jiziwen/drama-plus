@@ -453,3 +453,20 @@ test('紧邻同主体纯文本后敲 @ 选资产时智能替换旧名，避免�
   assert.equal(app.text.value, '对白：夏叶@音色[夏叶] ')
   app.dispose()
 })
+
+test('长文本出现滚动条时同步镜像层 right/bottom 边距，防止高亮文字与真实光标横向错位', () => {
+  const app = controller({ modelValue: '红裙@洞门上空踏空回眸', options: [role('洞门')] })
+  app.window.getComputedStyle = () => ({
+    borderLeftWidth: '1px',
+    borderRightWidth: '1px',
+    borderTopWidth: '1px',
+    borderBottomWidth: '1px',
+  })
+  app.backdropEl.value.style = {}
+  Object.assign(app.taEl.value, { offsetWidth: 800, clientWidth: 783, offsetHeight: 400, clientHeight: 398, scrollTop: 42, scrollLeft: 0 })
+  app.onScroll()
+  assert.equal(app.backdropEl.value.style.right, '15px')
+  assert.equal(app.backdropEl.value.style.bottom, '0px')
+  assert.equal(app.backdropEl.value.scrollTop, 42)
+  app.dispose()
+})

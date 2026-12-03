@@ -87,6 +87,9 @@ test('生成本集分镜校验先提取资产门禁，资产就绪后自动确�
     restoredStage,
     hasStoryboard,
     aiErrors: { value: {} },
+    aiProgress: { value: {} },
+    pendingStoryboardRestart: { value: null },
+    dialog: { value: null },
     isSelectedEpisode: () => true,
     restoreEpisodeAIJobs: async () => {},
     summarizeAIError: message => message,
@@ -113,4 +116,100 @@ test('生成本集分镜校验先提取资产门禁，资产就绪后自动确�
   }])
   assert.equal(restoredStage.value, 'production')
   assert.deepEqual(toasts, ['第 1 集分镜已生成'])
+})
+
+test('存在已保存分段断点时，主按钮默认续传，重头生成必须弹出二次确认避免误清进度', async () => {
+  const actionsSource = readFileSync(new URL('../app/components/ScriptVideoEpisodeActions.vue', import.meta.url), 'utf8')
+  const { template: actionsTemplate } = parse(actionsSource).descriptor
+  assert.match(actionsTemplate.content, /hasResumableStoryboard[\s\S]*?resumePrimaryLabel/)
+  assert.match(actionsTemplate.content, /canApplyStaleStoryboard[\s\S]*?采用已生成的/)
+  assert.match(actionsTemplate.content, /从第 1 段重新生成/)
+  assert.match(template.content, /dialog === 'storyboard-restart'/)
+  assert.match(template.content, /@apply-stale="applyStaleStoryboard"/)
+  assert.doesNotMatch(template.content, /@click\.self/)
+
+  const tree = ts.createSourceFile('page.ts', scriptSetup.content, ts.ScriptTarget.Latest)
+  const handler = tree.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'generateEpisodeStoryboard')
+  assert.ok(handler)
+  const { outputText } = ts.transpileModule(handler.getText(tree), { compilerOptions: { target: ts.ScriptTarget.ES2022 } })
+  const episode = { id: 'ep27', number: 27, script: '第27集剧本', confirmed: true, confirmedScript: '第27集剧本', assetExtractionReady: true }
+  const project = { id: 'proj1', settings: { storyboardMode: 'custom:tpl-1', combatEnabled: true } }
+  const submitted = []
+  const dialog = { value: null }
+  const pendingStoryboardRestart = { value: null }
+  const aiProgress = {
+    value: {
+      'proj1/ep27': {
+        status: 'failed',
+        progress: { phase: 'generating', completed: 7, total: 0, batchSize: 1 },
+        jobId: 'job-ep27',
+        resumable: true,
+      },
+    },
+  }
+  const run = runInNewContext(outputText + '\ngenerateEpisodeStoryboard', {
+    alive: true,
+    requireSharedProjectEdit: () => true,
+    currentProject: { value: project },
+    currentEpisode: { value: episode },
+    currentEpisodeExtractionJob: { value: null },
+    scriptDraftEdited: { value: false },
+    episodeKey: { value: 'proj1/ep27' },
+    projectStoryboardMode: { value: 'custom:tpl-1' },
+    projectCombatEnabled: { value: true },
+    projectCombatMode: { value: 'builtin' },
+    projectSystemPrompt: { value: '' },
+    textRequestOptions: () => ({ configId: 7, model: 'gpt-6.2' }),
+    beginTextRun: (projectId, episodeId, action) => ({ projectId, episodeId, action }),
+    submitTextRun: async (_run, body) => { submitted.push(body) },
+    finishTextRun: () => {},
+    restoredStage: { value: 'materials' },
+    hasStoryboard: { value: false },
+    aiErrors: { value: {} },
+    aiProgress,
+    pendingStoryboardRestart,
+    dialog,
+    isSelectedEpisode: () => true,
+    restoreEpisodeAIJobs: async () => {},
+    summarizeAIError: message => message,
+    toast: { info: () => {}, success: () => {}, error: () => {} },
+  })
+
+  // Unconfirmed restartFromScript with 7 saved segments MUST open confirmation modal instead of wiping checkpoint
+  await run({ restartFromScript: true })
+  assert.equal(submitted.length, 0)
+  assert.equal(dialog.value, 'storyboard-restart')
+  assert.deepEqual(JSON.parse(JSON.stringify(pendingStoryboardRestart.value)), { episodeId: 'ep27', episodeNumber: 27, savedSegments: 7 })
+
+  // Resuming from checkpoint submits resumeFromJobId directly without restartFromScript
+  await run({ resumeFromJobId: 'job-ep27' })
+  assert.equal(submitted.length, 1)
+  assert.equal(submitted[0].resumeFromJobId, 'job-ep27')
+  assert.equal(submitted[0].restartFromScript, undefined)
+
+  // Confirmed restart explicitly submits restartFromScript: true
+  await run({ restartFromScript: true, confirmedRestart: true })
+  assert.equal(submitted.length, 2)
+  assert.equal(submitted[1].restartFromScript, true)
+
+  // Unconfirmed restart when STALE preserved cards exist also requires confirmation
+  dialog.value = null
+  pendingStoryboardRestart.value = null
+  aiProgress.value['proj1/ep27'] = {
+    status: 'failed',
+    progress: { phase: 'generating', completed: 0, total: 0 },
+    jobId: 'job-stale',
+    code: 'STALE',
+    staleResult: true,
+    staleCardCount: 8,
+  }
+  await run({ restartFromScript: true })
+  assert.equal(submitted.length, 2)
+  assert.equal(dialog.value, 'storyboard-restart')
+  assert.deepEqual(JSON.parse(JSON.stringify(pendingStoryboardRestart.value)), {
+    episodeId: 'ep27',
+    episodeNumber: 27,
+    savedSegments: 8,
+    isStaleResult: true,
+  })
 })

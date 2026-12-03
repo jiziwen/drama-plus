@@ -349,6 +349,7 @@
             v-for="asset in visibleReferenceAssets"
             :key="asset.id"
             class="sv-asset selected"
+            :class="{ 'is-missing-media': asset.imageStatus !== 'generating' && !hasAssetMedia(asset) }"
           >
             <div
               class="sv-reference-main"
@@ -383,7 +384,10 @@
               >
                 <span class="sv-asset-copy">
                   <strong>{{ asset.name }}</strong>
-                  <small :class="{ 'is-generating': asset.imageStatus === 'generating' }">
+                  <small :class="{
+                    'is-generating': asset.imageStatus === 'generating',
+                    'is-missing-media': asset.imageStatus !== 'generating' && !hasAssetMedia(asset),
+                  }">
                     <LoaderCircle v-if="asset.imageStatus === 'generating'" :size="10" class="animate-spin" aria-hidden="true" />
                     {{ assetKindLabel(asset) }} · {{ materialStatus(asset) }}
                   </small>
@@ -391,7 +395,7 @@
               </button>
             </div>
             <button
-              v-if="boundAssetIds.has(asset.id) || pendingPromptReferenceIds.includes(asset.id)"
+              v-if="canRemoveReference(asset.id)"
               type="button"
               class="sv-reference-remove"
               :aria-label="`移除参考素材 ${asset.name}`"
@@ -1300,13 +1304,35 @@ const pendingPromptReferenceIds = shallowRef<string[]>([])
 watch(() => props.card.manualReferenceAssetIds, ids => {
   if (ids?.length) pendingPromptReferenceIds.value = pendingPromptReferenceIds.value.filter(id => !ids.includes(id))
 })
+const missingPlanImageIds = computed(() =>
+  props.card.promptNeedsSync
+    ? []
+    : [...new Set((props.card.assetPlan?.issues ?? []).flatMap(issue => {
+        const id = missingShotImageId(issue)
+        return id ? [id] : []
+      }))],
+)
 const selectedAssets = computed(() => {
   const { imageIds, speakerIds, audioIds } = materialUse.value
   const selectedIds = [...(props.card.manualAssetIds ?? []), ...pendingPromptReferenceIds.value]
-  const ids = new Set([...selectedIds, ...imageIds, ...speakerIds, ...audioIds, ...editedAssetIds.value])
+  const ids = new Set([
+    ...selectedIds,
+    ...imageIds,
+    ...speakerIds,
+    ...audioIds,
+    ...editedAssetIds.value,
+    ...missingPlanImageIds.value,
+  ])
   const excluded = new Set(props.card.excludedAssetIds)
   return [...ids].filter(id => !excluded.has(id)).map(id => projectAssetsById.value.get(id)).filter((asset): asset is PreviewAsset => !!asset)
 })
+function canRemoveReference(id: PreviewAsset['id']) {
+  return boundAssetIds.value.has(id) ||
+    pendingPromptReferenceIds.value.includes(id) ||
+    materialUse.value.imageIds.includes(id) ||
+    materialUse.value.audioIds.includes(id) ||
+    missingPlanImageIds.value.includes(id)
+}
 function assetKindLabel(asset: PreviewAsset) {
   return asset.kind !== 'audio' && isScriptVideoPromptUpload(asset) ? '参考图' : kindLabel(asset.kind)
 }
@@ -1314,9 +1340,10 @@ function materialStatus(asset: PreviewAsset) {
   const { imageIds, speakerIds, audioIds, contextIds, missingVoices } = materialUse.value
   const labels = []
   if (asset.imageStatus === 'generating') labels.push('生成中')
+  else if (asset.kind !== 'audio' && !asset.image) labels.push('缺少参考图')
   else if (imageIds.includes(asset.id)) labels.push('配图')
-  else if (asset.kind !== 'audio' && !asset.image && editedAssetIds.value.includes(asset.id)) labels.push('缺少参考图')
-  if (audioIds.includes(asset.id)) labels.push('已引用')
+  if (asset.kind === 'audio' && !asset.voiceAudio?.url) labels.push('缺少音频')
+  else if (audioIds.includes(asset.id)) labels.push('已引用')
   if (speakerIds.includes(asset.id)) {
     if (missingVoices.includes(asset.name)) labels.push('缺少参考音频')
     else if (asset.voiceAudio?.url) labels.push('参考音频')
@@ -1484,32 +1511,20 @@ function projectPrompt(card: PreviewCard) {
     assetIds: [...getPreviewCardBoundAssetIds(card), ...pendingPromptReferenceIds.value] } : card
   const available = previewAssetsInEpisode(preview, props.assets, context)
   const references = inspectPreviewCardAssets({ ...preview, prompt: authored }, available, context)
-  const source = references.text
+  // 严格保留用户编辑的原文，禁止把已删除的 @ 重新补回，避免退格删 @ 时光标跳到 @ 左侧误删前文
+  const source = authored
   const { body, prefix, style } = editablePrompt(source)
   const editable = { ...preview, prompt: source }
-  // Normalize real references before building the display and its hover bounds.
-  // Spoken names remain literal, and need no display-only @ marker.
-  const analyzed = source === authored ? references : inspectPreviewCardAssets(editable, available, context)
+  const analyzed = references
   const voices = getScriptVideoPromptVoices(editable, available, {
     ...context, provider: props.videoProvider, model: props.videoModel, promptMode: props.promptMode,
   })
   const sceneProblems = card.assetPlan ? [] : scriptVideoSceneReferenceProblems(editable, available)
   const indices = new Map(voices.flatMap(({ roles }, i) => roles.map(role => [role.id, i + 1] as const)))
-  const mentions = offsetMentions(analyzed.mentions, prefix.length)
-  const authoredPrefix = editablePrompt(authored).prefix.length
+  const mentions = offsetMentions(analyzed.mentions.filter(hit => hit.explicit && !hit.literal), prefix.length)
+  const authoredPrefix = prefix.length
   function normalizedOffset(position: number) {
-    const absolute = authoredPrefix + position
-    let delta = 0
-    for (const hit of references.mentions) {
-      if (hit.literal || hit.usage === 'audio') continue
-      if (absolute <= hit.start) break
-      const length = hit.name.length + 1
-      if (absolute < hit.end) {
-        return hit.start + delta + Math.min(length, absolute - hit.start + (hit.explicit ? 0 : 1)) - prefix.length
-      }
-      delta += length - (hit.end - hit.start)
-    }
-    return absolute + delta - prefix.length
+    return position
   }
   return {
     view: scriptVideoPromptVoiceView(body, mentions, indices), prefix, style, mentions, analyzed, voices, sceneProblems,
@@ -2182,7 +2197,7 @@ function applyRevision(card: PreviewCard) {
 function removeReference(id: PreviewAsset['id']) {
   if (bindingCandidatePreview.value?.asset.id === id) closeBindingCandidatePreview()
   const card = props.card
-  const assetIdsBefore = new Set([...boundAssetIds.value, ...pendingPromptReferenceIds.value])
+  const assetIdsBefore = new Set([...boundAssetIds.value, ...pendingPromptReferenceIds.value, id])
   let editedPrompt = card.finalPromptEdit
   if (editedPrompt) {
     const { parts, keys } = resolveScriptVideoFinalPromptEdit(editedPrompt, props.assets)
@@ -2706,6 +2721,10 @@ p {
 .sv-asset.selected {
   border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
 }
+.sv-asset.selected.is-missing-media {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--warning) 55%, var(--border));
+}
 .sv-reference-main {
   display: flex;
   align-items: center;
@@ -2824,6 +2843,9 @@ p {
   align-items: center;
   gap: 4px;
   color: var(--accent-text, var(--accent));
+}
+.sv-asset-copy small.is-missing-media {
+  color: var(--warning);
 }
 .sv-reference-dialog {
   width: min(900px, calc(100vw - 32px));

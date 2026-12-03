@@ -49,3 +49,18 @@ test('已经写好白底单体构图的道具和生物提示词直接保存', ()
   assert.equal(scriptVideoAssetImagePrompt('prop', cloth, '擦桌布'), cloth)
   assert.equal(scriptVideoAssetImagePrompt('creature', wolf, '灰狼'), wolf)
 })
+
+test('人物三栏版式、场景四宫格与道具白底模板包含文件 1 的品质与无人物/无标志禁令', () => {
+  const character = scriptVideoAssetImagePrompt('character', '红衣女子，冷峻眉眼，朱红暗纹长袍。')
+  assert.match(character, /双手放松空置，不持道具/u)
+  assert.match(character, /肤色干净自然，不参考明星或真实网红面容/u)
+  assert.match(character, /官方徽章标志/u)
+
+  const scene = scriptVideoAssetImagePrompt('scene', '[0.画风与光影] 写实古风。\n[1.空间档案] 山林洞府。', '山林洞府-夜')
+  assert.match(scene, /\[5\.四宫格多机位排版\]/u)
+  assert.match(scene, /无人物、人体、剪影、镜面人影、人像照片、人形雕像、动物、可辨文字、标志和水印/u)
+
+  const prop = scriptVideoAssetImagePrompt('prop', '青铜古令牌，表面刻有磨损云纹。', '令牌')
+  assert.match(prop, /不分屏、不拼贴/u)
+  assert.match(prop, /无额外人物、手部、其他生物、陪衬道具、剧情布景、可辨文字、标志和水印/u)
+})

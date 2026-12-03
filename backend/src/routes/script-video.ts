@@ -22,6 +22,7 @@ import {
   ScriptVideoStoreError,
   OUTLINE_DURATION_POLICY,
   assertOutlineDurationPolicy,
+  hasResumableStoryboardCheckpoint,
   publicScriptVideoJob,
   scriptVideoSession,
   scriptVideoReferencedAssetIds,
@@ -33,7 +34,7 @@ import {
 import { cancelDispatchedVideoTask, cancelUnsubmittedVideoTask, recoverVideoTask } from '../services/generation.js'
 import { getActiveConfig, getConfigById, getGlobalDefaultModel, getTextProviderBaseUrl } from '../services/ai.js'
 import { getVideoPromptMode } from '../services/app-settings.js'
-import { isVideoPromptMode } from '../services/video-prompt-mode.js'
+import { isVideoPromptMode, type ScriptVideoPromptMode } from '../services/video-prompt-mode.js'
 import { requireJimengPrivateAccess } from './jimeng.js'
 import { hasLoopbackAccess, hasPrivateGatewayAccess, trustedSiteUser } from '../utils/private-access.js'
 import {
@@ -148,6 +149,9 @@ function episodeVideoResolution(project: ScriptVideoProject, episode: {
 function readVideoPromptMode(value: unknown) {
   if (value === undefined || isVideoPromptMode(value)) return value
   throw new ScriptVideoStoreError('请选择有效的视频提示词入参模式')
+}
+function projectVideoPromptMode(project: ScriptVideoProject, requested?: ScriptVideoPromptMode) {
+  return requested ?? (isVideoPromptMode(project.settings?.videoPromptMode) ? project.settings.videoPromptMode : undefined)
 }
 function digest(
   project: ScriptVideoProject,
@@ -308,6 +312,7 @@ function storyboardDigestSettings(settings: Record<string, any> | undefined) {
     textSelection: _textSelection,
     storyboardMode: _storyboardMode,
     defaultVideoResolution: _defaultVideoResolution,
+    videoPromptMode: _videoPromptMode,
     customStylePresets: _customStylePresets,
     combatEnabled: _combatEnabled,
     combatMode: _combatMode,
@@ -453,17 +458,17 @@ function describeStoryboardResumeMismatch(options: {
   retryCurrentSegment: boolean
 }): string {
   const { requested, previous, lastResume, current, retryCurrentSegment } = options
-  if (!requested || requested.status !== 'failed' || (!requested.checkpoint && !requested.assetExtractionCheckpoint)) {
-    return '该断点任务已不存在或状态已更新，请刷新状态或重新生成整集。'
-  }
-  if (requested.code === 'STORYBOARD_SKILL_CHANGED') {
+  if (requested?.code === 'STORYBOARD_SKILL_CHANGED') {
     return '分镜规则已更新，旧断点无法继续，请重新生成整集。'
+  }
+  if (!requested || !hasResumableStoryboardCheckpoint(requested)) {
+    return '该断点任务已不存在或状态已更新，请刷新状态或重新生成整集。'
   }
   if (requested.resumeKey === current.key) {
     if (previous?.id === requested.id && previous.code === 'STORYBOARD_REPAIRS_EXHAUSTED' && !retryCurrentSegment) {
       return '当前失败片段修复次数已用尽，请选择继续修复该段或重新生成整集。'
     }
-    if (lastResume?.status === 'canceled' || (previous && previous.id !== requested.id)) {
+    if ((lastResume?.status === 'canceled' && !hasResumableStoryboardCheckpoint(lastResume)) || (previous && previous.id !== requested.id)) {
       return '该断点之后已有更新的任务或取消记录，请刷新状态或重新生成整集。'
     }
   }
@@ -952,6 +957,47 @@ export function createScriptVideoRoutes(
       return respondError(c, e)
     }
   })
+  app.post('/projects/:id/jobs/:jobId/apply-stale', async (c) => {
+    try {
+      const id = c.req.param('id'), jobId = c.req.param('jobId')
+      const existing = await store.getJob(id, jobId)
+      if (!existing.episodeId) throw new ScriptVideoStoreError('该任务缺少分集信息', 409, 'STALE_RESULT_UNAVAILABLE')
+      const applied = await store.mutateEpisode(id, existing.episodeId, (record) => {
+        const current = record.jobs.find(item => item.id === jobId)
+        if (!current) throw new ScriptVideoStoreError('任务不存在', 404, 'NOT_FOUND')
+        if ((current.action !== 'storyboard' && current.action !== 'outline') ||
+            current.status !== 'failed' || current.code !== 'STALE' || !current.staleResult ||
+            !Array.isArray((current.result as { cards?: unknown[] } | undefined)?.cards) ||
+            !(current.result as { cards: unknown[] }).cards.length) {
+          throw new ScriptVideoStoreError('该任务没有可采用的保留分镜结果', 409, 'STALE_RESULT_UNAVAILABLE')
+        }
+        if (record.jobs.some(item =>
+          item.episodeId === current.episodeId && item.action !== 'video' &&
+          (item.status === 'queued' || item.status === 'running'))) {
+          throw new ScriptVideoStoreError('该分集已有文字生成任务正在执行，请等待完成后再采用', 409, 'AI_ACTIVE')
+        }
+        const target = episodeOf(record.project, current.episodeId)
+        const savedResult = current.result as { cards: any[]; production?: any; skillReads?: string[]; attempts?: number; warnings?: any[] }
+        const proposed = new Set(savedResult.cards.map(card => card.id))
+        if (queue.list(id, current.episodeId).some(item => !proposed.has(item.cardId))) {
+          throw new ScriptVideoStoreError('采用该结果会移除等待生成的视频分镜，请先取消或等待视频任务完成', 409, 'VIDEO_ACTIVE')
+        }
+        commitStoryboardOrOutlineResult(record, target, current, savedResult)
+        delete current.code
+        delete current.error
+        delete current.issues
+        delete current.staleResult
+        delete current.staleCardCount
+        return {
+          result: { job: publicScriptVideoJob(current), cardCount: target.cards.length, episodeId: current.episodeId },
+          documentChanged: true,
+        }
+      })
+      return success(c, applied)
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
 
   app.post('/projects/:id/episodes/:episodeId/cards/:cardId/reference-frames', async c => {
     try {
@@ -1201,7 +1247,7 @@ export function createScriptVideoRoutes(
             resolution: body.resolution ?? episodeVideoResolution(project, episode, { cardId: card.id, model: body.model }),
           } : undefined,
           duration,
-          promptMode,
+          promptMode: projectVideoPromptMode(project, promptMode),
           continuationSource: continuationSourceForPreview,
           lightingRanges: lighting.ranges.map(({ source, sceneKey, ...range }) => range),
         })
@@ -1235,7 +1281,7 @@ export function createScriptVideoRoutes(
           const source = await continuationSource(project, jobs, episodeId, card.id, queued)
           return { card, source: source && typeof source !== 'string' ? source : undefined }
         }))
-      const options = { configId, model, promptMode, cast: episode.production?.characters,
+      const options = { configId, model, promptMode: projectVideoPromptMode(project, promptMode), cast: episode.production?.characters,
         stylePreset: episode.production?.stylePreset || project.settings?.stylePreset }
       try {
         const lightingRanges = Object.create(null)
@@ -1313,7 +1359,7 @@ export function createScriptVideoRoutes(
         const model = episode.modelName || 'doubao-seedance-2-5-260628'
         try {
           const referenceImages = await prepareScriptVideoArchiveImages(cards, project.assets, {
-            model: episode.modelName, provider: episode.modelProvider, promptMode, cast: episode.production?.characters,
+            model: episode.modelName, provider: episode.modelProvider, promptMode: projectVideoPromptMode(project, promptMode), cast: episode.production?.characters,
             stylePreset: episode.production?.stylePreset || project.settings?.stylePreset,
           }, card => episodeVideoResolution(project, episode, { cardId: card.id, model, provider: 'volcengine' }))
           return success(c, { ok: true, warnings, referenceImages })
@@ -1410,9 +1456,9 @@ export function createScriptVideoRoutes(
           const resumeKey = resumeSnapshot?.key
           const resumable = resumeKey ? record.jobs.slice().reverse().filter(item =>
             item.action === 'storyboard' && item.episodeId === episodeId && item.resumeKey &&
-            (item.status === 'canceled' || (item.status === 'failed' && (item.checkpoint || item.assetExtractionCheckpoint)))) : []
+            (item.status === 'canceled' || hasResumableStoryboardCheckpoint(item))) : []
           const lastResume = resumable.find(item => item.resumeKey === resumeKey)
-          const previous = lastResume?.status === 'failed' ? lastResume : undefined
+          const previous = lastResume && hasResumableStoryboardCheckpoint(lastResume) ? lastResume : undefined
           const retryCurrentSegment = previous?.code === 'STORYBOARD_REPAIRS_EXHAUSTED' &&
             previous.progress?.batchSize === 1 &&
             (body.retryCurrentSegment === true || body.restartAfterRepairs === true)
@@ -1482,6 +1528,77 @@ export function createScriptVideoRoutes(
       }
     },
   )
+  function commitStoryboardOrOutlineResult(
+    record: { project: ScriptVideoProject },
+    target: ScriptVideoProject['episodes'][number],
+    current: ScriptVideoJob,
+    result: { cards: any[]; production?: any; skillReads?: string[]; attempts?: number; warnings?: any[] },
+  ) {
+    const cards = result.cards
+    const retimed = current.action === 'storyboard' && (
+      cards.length !== target.cards.length ||
+      cards.some((card, i) => card.id !== target.cards[i]?.id || card.duration !== target.cards[i]?.duration)
+    )
+    if (current.action === 'outline' || retimed) assertOutlineDurationPolicy(cards)
+    // Keep the complete previously produced storyboard (including prompt
+    // history and video references) before replacing it with AI output.
+    if (current.action === 'storyboard' && !result.production) throw new ScriptVideoStoreError('正式分镜缺少制作规格和人物声音', 422, 'PRODUCTION_MISSING')
+    if (current.action === 'storyboard') dependencies.assertScriptVideoFormal({ script: target.confirmedScript, assets: record.project.assets, cards, production: result.production })
+    if (target.production || target.cards.some((card: any) => Array.isArray(card.shots) && card.shots.length && typeof card.prompt === 'string' && card.prompt.trim())) {
+      target.generationsHistory ||= []
+      target.generationsHistory.push({ id: `generation-${randomUUID()}`, createdAt: new Date().toISOString(), sourceRevision: record.project.revision, sourceScript: target.confirmedScript, production: structuredClone(target.production), cards: structuredClone(target.cards) })
+    }
+    target.cards = cards.map((card) => {
+      const previous = target.cards.find(
+        (item: any) => item.id === card.id,
+      )
+      const { manuallyAdded: _manualOrigin, referenceFrameSettings: _snapshotFrames, ...generated } = card
+      const videoVersions = previous ? listScriptVideoVersions(previous) : []
+      return {
+        ...generated,
+        ...(previous?.referenceFrameSettings && { referenceFrameSettings: previous.referenceFrameSettings }),
+        promptNeedsSync: false,
+        videoUrl: retimed && (previous?.duration !== card.duration || previous?.prompt !== card.prompt)
+          ? undefined : previous?.videoUrl,
+        ...(videoVersions.length && { videoVersions }),
+        status: 'draft',
+        version: previous ? (Number(previous.version) || 0) + 1 : 1,
+      }
+    })
+    if (target.videoResolutions) {
+      const cardIds = new Set(cards.map(card => card.id))
+      for (const id of Object.keys(target.videoResolutions)) if (!cardIds.has(id)) delete target.videoResolutions[id]
+      if (!Object.keys(target.videoResolutions).length) delete target.videoResolutions
+    }
+    target.selectedCardId = target.cards[0]?.id || ''
+    if (current.action === 'outline') {
+      target.outlineDurationPolicy = OUTLINE_DURATION_POLICY
+      target.outlineConfirmed = false
+      target.stage = 'outline'
+      delete target.production
+    } else {
+      target.production = structuredClone(result.production)
+      target.storyboardMode = current.storyboardMode
+      target.outlineConfirmed = true
+      target.stage = 'production'
+      refreshScriptVideoAssetPlan(target, record.project.assets)
+      if (retimed) target.outlineDurationPolicy = OUTLINE_DURATION_POLICY
+      current.progress = { phase: 'validating', completed: cards.length, total: cards.length, repairAttempts: current.progress?.repairAttempts || 0 }
+    }
+    current.result = {
+      skillReads: result.skillReads,
+      attempts: result.attempts,
+      warnings: result.warnings ?? [],
+      ...(retimed ? { timing: {
+        segments: cards.length,
+        seconds: Number(cards.reduce((sum, card) => sum + card.duration, 0).toFixed(3)),
+      } } : {}),
+    }
+    current.status = 'completed'
+    delete current.checkpoint
+    current.updatedAt = new Date().toISOString()
+  }
+
   async function runAIJob(
     job: ScriptVideoJob & { action: Action },
     project: ScriptVideoProject,
@@ -1689,18 +1806,23 @@ export function createScriptVideoRoutes(
         const currentResume = job.action === 'storyboard'
           ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE, finalCustomTemplate, finalCustomCombatTemplate)
           : undefined
-        if (
-          removedTarget || removesPendingCard || digest(record.project, job.episodeId, job.action, body.cardId) !== base
-          || (currentResume && job.resumeKey !== currentResume.key)
-        ) {
+        const storyboardCommitStale = job.action === 'storyboard' && currentResume && job.resumeParts
+          ? job.resumeParts.script !== currentResume.parts.script || job.resumeParts.outline !== currentResume.parts.outline
+          : digest(record.project, job.episodeId, job.action, body.cardId) !== base ||
+            (currentResume !== undefined && job.resumeKey !== currentResume.key)
+        if (removedTarget || removesPendingCard || storyboardCommitStale) {
           const changed = currentResume ? formatResumeChangedLabels(job.resumeParts, currentResume.parts) : undefined
+          const savedCards = Array.isArray((result as { cards?: unknown[] } | undefined)?.cards)
+            ? (result as { cards: unknown[] }).cards.length
+            : undefined
           current.status = 'failed'
           current.code = 'STALE'
           current.staleResult = true
+          if (savedCards !== undefined) current.staleCardCount = savedCards
           current.result = result
           current.error = removesPendingCard
             ? '编排结果会移除等待生成的分镜，本次结果已保留'
-            : `${changed ?? '输入'}已更新，本次结果已保留，可在任务中查看`
+            : `${changed ?? '输入'}已更新，本次结果已保留，可直接采用或重新生成`
           current.updatedAt = new Date().toISOString()
           return { result: null }
         }
@@ -1712,71 +1834,12 @@ export function createScriptVideoRoutes(
               (item: any) => item.id === body.cardId,
             )?.version,
           }
+          current.status = 'completed'
+          delete current.checkpoint
+          current.updatedAt = new Date().toISOString()
         } else {
-          const cards = (result as { cards: any[] }).cards
-          const retimed = job.action === 'storyboard' && (
-            cards.length !== target.cards.length ||
-            cards.some((card, i) => card.id !== target.cards[i]?.id || card.duration !== target.cards[i]?.duration)
-          )
-          if (job.action === 'outline' || retimed) assertOutlineDurationPolicy(cards)
-          // Keep the complete previously produced storyboard (including prompt
-          // history and video references) before replacing it with AI output.
-          if (job.action === 'storyboard' && !(result as any).production) throw new ScriptVideoStoreError('正式分镜缺少制作规格和人物声音', 422, 'PRODUCTION_MISSING')
-          if (job.action === 'storyboard') dependencies.assertScriptVideoFormal({ script: target.confirmedScript, assets: record.project.assets, cards, production: (result as any).production })
-          if (target.production || target.cards.some((card: any) => Array.isArray(card.shots) && card.shots.length && typeof card.prompt === 'string' && card.prompt.trim())) {
-            target.generationsHistory ||= []
-            target.generationsHistory.push({ id: `generation-${randomUUID()}`, createdAt: new Date().toISOString(), sourceRevision: record.project.revision, sourceScript: target.confirmedScript, production: structuredClone(target.production), cards: structuredClone(target.cards) })
-          }
-          target.cards = cards.map((card) => {
-            const previous = target.cards.find(
-              (item: any) => item.id === card.id,
-            )
-            const { manuallyAdded: _manualOrigin, referenceFrameSettings: _snapshotFrames, ...generated } = card
-            const videoVersions = previous ? listScriptVideoVersions(previous) : []
-            return {
-              ...generated,
-              ...(previous?.referenceFrameSettings && { referenceFrameSettings: previous.referenceFrameSettings }),
-              promptNeedsSync: false,
-              videoUrl: retimed && (previous?.duration !== card.duration || previous?.prompt !== card.prompt)
-                ? undefined : previous?.videoUrl,
-              ...(videoVersions.length && { videoVersions }),
-              status: 'draft',
-              version: previous ? (Number(previous.version) || 0) + 1 : 1,
-            }
-          })
-          if (target.videoResolutions) {
-            const cardIds = new Set(cards.map(card => card.id))
-            for (const id of Object.keys(target.videoResolutions)) if (!cardIds.has(id)) delete target.videoResolutions[id]
-            if (!Object.keys(target.videoResolutions).length) delete target.videoResolutions
-          }
-          target.selectedCardId = target.cards[0]?.id || ''
-          if (job.action === 'outline') {
-            target.outlineDurationPolicy = OUTLINE_DURATION_POLICY
-            target.outlineConfirmed = false
-            target.stage = 'outline'
-            delete target.production
-          } else {
-            target.production = structuredClone((result as any).production)
-            target.storyboardMode = job.storyboardMode
-            target.outlineConfirmed = true
-            target.stage = 'production'
-            refreshScriptVideoAssetPlan(target, record.project.assets)
-            if (retimed) target.outlineDurationPolicy = OUTLINE_DURATION_POLICY
-            current.progress = { phase: 'validating', completed: cards.length, total: cards.length, repairAttempts: current.progress?.repairAttempts || 0 }
-          }
-          current.result = {
-            skillReads: (result as any).skillReads,
-            attempts: (result as any).attempts,
-            warnings: (result as any).warnings ?? [],
-            ...(retimed ? { timing: {
-              segments: cards.length,
-              seconds: Number(cards.reduce((sum, card) => sum + card.duration, 0).toFixed(3)),
-            } } : {}),
-          }
+          commitStoryboardOrOutlineResult(record, target, current, result as any)
         }
-        current.status = 'completed'
-        delete current.checkpoint
-        current.updatedAt = new Date().toISOString()
         return { result: null, documentChanged: job.action === 'outline' || job.action === 'storyboard' }
       })
     } catch (error) {
@@ -1823,7 +1886,7 @@ export function createScriptVideoRoutes(
         if (body.duration !== undefined && duration === undefined) {
           throw new ScriptVideoStoreError('生成时长须为 1–30 的整数秒')
         }
-        const promptMode = readVideoPromptMode(body.promptMode) ?? getVideoPromptMode()
+        const requestedPromptMode = readVideoPromptMode(body.promptMode)
         const allowMissingReferences = body.allowMissingReferences === true
         const configs = schema.aiServiceConfigs
         const config = db.select({ provider: configs.provider, videoCliAccountId: configs.videoCliAccountId })
@@ -1856,7 +1919,7 @@ export function createScriptVideoRoutes(
               job, state: await dependencies.getScriptVideoGeneration(job.taskId!).catch(() => null),
             }))),
         ])
-        const prepared = await store.mutateEpisode<Pick<ScriptVideoGenerationInput, 'card' | 'assets' | 'episodeAssetIds' | 'cast' | 'stylePreset' | 'continuationSource' | 'resolution'> & {
+        const prepared = await store.mutateEpisode<Pick<ScriptVideoGenerationInput, 'card' | 'assets' | 'episodeAssetIds' | 'cast' | 'stylePreset' | 'continuationSource' | 'resolution' | 'promptMode'> & {
           job: ScriptVideoJob
           lightingPlan: ReturnType<typeof planScriptVideoLighting>[string]
         }>(id, episodeId, (record) => {
@@ -1893,6 +1956,7 @@ export function createScriptVideoRoutes(
           }
           const cast = episode.production?.characters
           const stylePreset = episode.production?.stylePreset || record.project.settings?.stylePreset
+          const promptMode = projectVideoPromptMode(record.project, requestedPromptMode) ?? getVideoPromptMode()
           if (!allowMissingReferences) {
             const assetBindingIssues = card.assetPlan
               ? card.assetPlan.issues
@@ -1962,6 +2026,7 @@ export function createScriptVideoRoutes(
             resolution: body.resolution ?? episodeVideoResolution(record.project, episode, {
               cardId, model: body.model.trim(), provider: config?.provider ?? undefined,
             }),
+            promptMode,
           }
           if (body.confirmRetryAfterUnknown === true)
             for (const item of previous)
@@ -2035,7 +2100,7 @@ export function createScriptVideoRoutes(
           aspectRatio: body.aspectRatio,
           resolution: prepared.resolution,
           duration,
-          promptMode,
+          promptMode: prepared.promptMode,
           allowMissingReferences,
           allowJimeng: config?.provider === 'jimeng',
           allowLibTV: hasLoopbackAccess(c) || hasPrivateGatewayAccess(c),

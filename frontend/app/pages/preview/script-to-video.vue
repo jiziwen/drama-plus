@@ -155,6 +155,7 @@
           :extraction-canceling="assetExtractionCanceling"
           :text-running="!!currentTextRun"
           :text-cancel-requested="!!currentTextRun?.cancelRequested"
+          :applying-stale="!!applyingStaleJobId"
           :text-status-text="currentTextStatus"
           :storyboard-progress="aiProgress[episodeKey]"
           :storyboard-progress-text="currentProgressText"
@@ -165,6 +166,7 @@
           @resume-extraction="resumeAssetExtraction"
           @cancel-extraction="cancelAssetExtraction"
           @generate-storyboard="generateEpisodeStoryboard"
+          @apply-stale="applyStaleStoryboard"
           @cancel-storyboard="cancelTextGeneration"
           @open-production="navigateStage('production')"
           @view-error="dialog = 'ai-error'"
@@ -544,24 +546,6 @@
                   {{ videoDurationHint }}
                 </p>
               </div>
-              <div class="vp-field">
-                <label for="vp-video-prompt-mode">{{ t('settings.promptMode.title') }}</label>
-                <BaseSelect
-                  v-model="videoPromptMode"
-                  input-id="vp-video-prompt-mode"
-                  menu-class="vp-workspace-menu"
-                  :aria-label="t('settings.promptMode.title')"
-                  variant="inspector"
-                  :options="[
-                    { value: DEFAULT_VIDEO_PROMPT_MODE, label: t('settings.promptMode.referenceGuideName') },
-                    { value: 'inline', label: t('settings.promptMode.inline') },
-                  ]"
-                  :searchable="false"
-                />
-                <p class="vp-field-hint">
-                  {{ t(videoPromptMode === 'inline' ? 'settings.promptMode.inlineDesc' : 'settings.promptMode.referenceGuideDesc') }}
-                </p>
-              </div>
             </div>
           </details>
           <div class="vp-inspector-actions">
@@ -783,6 +767,7 @@
             :style-prefix="currentProject.settings?.stylePreset?.prefix"
             :project-resolution="projectResolution"
             :project-resolution-options="projectResolutionOptions"
+            :video-prompt-mode="videoPromptMode"
             :storyboard-mode="projectStoryboardMode"
             :storyboard-templates="storyboardTemplates"
             :combat-enabled="projectCombatEnabled"
@@ -797,6 +782,7 @@
             :update-combat-template="updateCombatTemplate"
             :delete-combat-template="deleteCombatTemplate"
             @update:project-resolution="projectResolution = $event"
+            @update:video-prompt-mode="videoPromptMode = $event"
             @update:storyboard-mode="projectStoryboardMode = $event"
             @update:combat-enabled="projectCombatEnabled = $event"
             @update:combat-mode="projectCombatMode = $event"
@@ -951,6 +937,22 @@
               <button class="btn" type="button" @click="dialog = null">取消</button>
               <button class="btn vp-confirm-delete" type="button" @click="confirmSegmentDeletion">
                 <Trash2 :size="14" />确认删除
+              </button>
+            </footer>
+          </template>
+          <template v-else-if="dialog === 'storyboard-restart' && pendingStoryboardRestart">
+            <div class="vp-modal-body">
+              <p class="vp-modal-description">
+                第 {{ pendingStoryboardRestart.episodeNumber }} 集{{ pendingStoryboardRestart.isStaleResult
+                  ? `已生成并保留 ${pendingStoryboardRestart.savedSegments} 段分镜结果`
+                  : `已保存 ${pendingStoryboardRestart.savedSegments} 段分镜断点` }}。
+                从第 1 段重新生成会放弃已保留进度，确定重新开始吗？
+              </p>
+            </div>
+            <footer>
+              <button class="btn" type="button" @click="cancelStoryboardRestart">取消</button>
+              <button class="btn vp-confirm-delete" type="button" @click="confirmStoryboardRestart">
+                确认从第 1 段重来
               </button>
             </footer>
           </template>
@@ -1715,7 +1717,6 @@ import {
   X,
 } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
-import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave } from 'vue-router'
 import AssetImagePreview from '~/components/AssetImagePreview.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
@@ -1737,7 +1738,7 @@ import { buildScriptVideoDelivery, getScriptVideoMissingVoices, scriptVideoDeliv
 import { extractScriptVideoPromptDuration, resolveScriptVideoCardDuration, scriptVideoModelDuration } from '../../../../backend/src/services/script-video-capabilities'
 import { buildScriptVideoEpisodeLightingPlan } from '../../../../backend/src/services/script-video-lighting-plan'
 import { previousScriptVideoCard } from '../../../../backend/src/services/script-video-predecessor'
-import { DEFAULT_VIDEO_PROMPT_MODE, type ScriptVideoPromptMode } from '../../../../backend/src/services/video-prompt-mode'
+import { DEFAULT_VIDEO_PROMPT_MODE, isVideoPromptMode, type ScriptVideoPromptMode } from '../../../../backend/src/services/video-prompt-mode'
 import {
   customStoryboardTemplateId,
   DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE,
@@ -1821,7 +1822,6 @@ import {
   type ScriptVideoViewPosition,
 } from '~/utils/scriptVideoViewPosition'
 
-const { t } = useI18n()
 const stages: Array<{ id: Stage; label: string }> = [
   { id: 'materials', label: '剧本与资产' },
   { id: 'production', label: '视频制作' },
@@ -1900,6 +1900,7 @@ type PreviewProject = {
   revision: number
   settings?: {
     defaultVideoResolution?: string
+    videoPromptMode?: ScriptVideoPromptMode
     stylePreset?: ScriptVideoStylePreset
     customStylePresets?: Record<string, ScriptVideoStylePreset>
     textSelection?: string
@@ -1961,6 +1962,8 @@ type AIProgress = {
   jobId: string
   code?: string
   resumable?: boolean
+  staleResult?: boolean
+  staleCardCount?: number
   storyboardMode?: ScriptVideoStoryboardMode
 }
 const aiProgress = ref<Record<string, AIProgress>>({})
@@ -2340,10 +2343,17 @@ const currentAIError = computed(
   () => aiErrors.value[currentEpisode.value.id] || '',
 )
 const episodeKey = computed(() => `${currentProject.value.id}/${currentEpisode.value.id}`)
-const videoPromptModes = reactive(new Map<string, ScriptVideoPromptMode>())
 const videoPromptMode = computed<ScriptVideoPromptMode>({
-  get: () => videoPromptModes.get(episodeKey.value) ?? DEFAULT_VIDEO_PROMPT_MODE,
-  set: mode => { videoPromptModes.set(episodeKey.value, mode) },
+  get: () => isVideoPromptMode(currentProject.value.settings?.videoPromptMode)
+    ? currentProject.value.settings.videoPromptMode
+    : DEFAULT_VIDEO_PROMPT_MODE,
+  set: mode => {
+    if (!canEditSharedProject.value || !isVideoPromptMode(mode)) return
+    const project = currentProject.value
+    if (project.settings?.videoPromptMode !== mode) {
+      project.settings = { ...project.settings, videoPromptMode: mode }
+    }
+  },
 })
 const currentProgressText = computed(() => storyboardProgressText(aiProgress.value[episodeKey.value]))
 const currentTextRun = computed(() => textRuns.value[episodeKey.value])
@@ -2937,6 +2947,7 @@ const dialog = ref<
     | 'video-export'
     | 'project-video-export'
     | 'segment-delete'
+    | 'storyboard-restart'
     | 'validation'
     | 'ai-error'
     | null
@@ -2980,6 +2991,7 @@ const dialogTitle = computed(
       'video-export': '一键导出',
       'project-video-export': '导出全部视频',
       'segment-delete': '删除片段',
+      'storyboard-restart': '从第 1 段重新生成',
       assets: '管理本次资产',
       validation: '分镜需要调整',
       'ai-error': 'AI 编排错误详情',
@@ -3084,7 +3096,7 @@ function openProjectVideoExport() {
   workspaceActionsOpen.value = false
   dialog.value = 'project-video-export'
 }
-const focusTrappedDialogs = ['video-export', 'segment-delete', 'project-video-export', 'script-import']
+const focusTrappedDialogs = ['video-export', 'segment-delete', 'storyboard-restart', 'project-video-export', 'script-import']
 watch(dialog, async (next, previous) => {
   if (next && focusTrappedDialogs.includes(next)) {
     await nextTick()
@@ -3360,6 +3372,7 @@ function sameProjectSnapshotQuick(previous: PreviewProject, remote: PreviewProje
         (a.sourceEpisodes?.length ?? 0) !== (b.sourceEpisodes?.length ?? 0)) return false
   }
   if (previous.settings?.defaultVideoResolution !== remote.settings?.defaultVideoResolution ||
+      previous.settings?.videoPromptMode !== remote.settings?.videoPromptMode ||
       previous.settings?.stylePreset?.id !== remote.settings?.stylePreset?.id ||
       previous.settings?.stylePreset?.promptPrefix !== remote.settings?.stylePreset?.promptPrefix) return false
   return true
@@ -3798,7 +3811,11 @@ function summarizeAIError(message: string) {
 function storyboardProgressText(state?: AIProgress) {
   if (!state) return ''
   const { phase, completed, total, batchSize } = state.progress
-  if (state.status === 'completed' || state.status === 'canceled' || state.code === 'STALE' || state.code === 'STORYBOARD_SKILL_CHANGED') return ''
+  if (state.status === 'completed' || state.code === 'STALE' || state.code === 'STORYBOARD_SKILL_CHANGED') return ''
+  if (state.status === 'canceled') {
+    if (!state.resumable || !completed) return ''
+    return total ? `已取消，已保存 ${completed}/${total} 段断点，可继续生成。` : `已取消，已保存 ${completed} 段断点，可继续生成。`
+  }
   if (phase === 'extracting') return state.status === 'failed' ? '' : '正在提取本集资产…'
   if (phase === 'planning') return state.status === 'failed' ? '' : '正在规划本集分镜与素材…'
   const repairAttempts = batchSize
@@ -4426,8 +4443,25 @@ async function cancelReservedTextRun(run: TextRun) {
       'POST',
     )
     if (job.status === 'canceled') {
+      const key = `${run.projectId}/${run.episodeId}`
+      if (job.resumable && (job.progress?.completed ?? 0) > 0) {
+        aiProgress.value[key] = {
+          status: 'canceled',
+          progress: job.progress ?? { phase: 'generating', completed: 0, total: 0 },
+          code: job.code,
+          jobId: job.id,
+          resumable: true,
+          storyboardMode: job.storyboardMode,
+        }
+      }
       run.controller.abort()
-      if (alive) toast.info('生成已取消，现有内容已保留')
+      if (alive) {
+        toast.info(
+          job.resumable && (job.progress?.completed ?? 0) > 0
+            ? `生成已暂停，已保存 ${job.progress!.completed} 段断点（可继续生成）`
+            : '生成已取消，现有内容已保留',
+        )
+      }
     } else {
       run.cancelRequested = false
     }
@@ -4466,7 +4500,8 @@ async function monitorAIJob(projectId: string, episodeId: string, job: ScriptVid
   const update = (progress: ScriptVideoJobProgress, status: ScriptVideoClientJob['status'], current: ScriptVideoClientJob) => {
     aiProgress.value[key] = {
       status, progress, code: current.code, jobId: current.id,
-      resumable: current.resumable, storyboardMode: current.storyboardMode,
+      resumable: current.resumable, staleResult: current.staleResult,
+      staleCardCount: current.staleCardCount, storyboardMode: current.storyboardMode,
     }
   }
   if (job.progress) update(job.progress, job.status, job)
@@ -4477,12 +4512,14 @@ async function monitorAIJob(projectId: string, episodeId: string, job: ScriptVid
     }
     return completed
   } finally {
-    if (aiProgress.value[key]?.jobId === job.id && aiProgress.value[key]?.status !== 'failed') {
+    const current = aiProgress.value[key]
+    const keepState = current?.status === 'failed' || (current?.status === 'canceled' && !!current.resumable)
+    if (current?.jobId === job.id && !keepState) {
       delete aiProgress.value[key]
     }
   }
 }
-async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
+async function restoreEpisodeAIJobs(projectId: string, episodeId: string, attachActive = true) {
   let jobs: ScriptVideoClientJob[]
   try {
     jobs = await scriptVideoRequest<ScriptVideoClientJob[]>(
@@ -4500,24 +4537,39 @@ async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
   if (textRuns.value[key]) return
   if (last?.status === 'failed' && last.code !== 'ASSET_VARIANT_REQUIRED') {
     aiErrors.value[episodeId] = scriptVideoJobError(last)
-    if (last.progress || last.resumable) {
+    if (last.progress || last.resumable || last.staleResult) {
       aiProgress.value[key] = {
         status: last.status,
         progress: last.progress ?? { phase: 'planning', completed: 0, total: 0 },
         code: last.code,
         jobId: last.id,
         resumable: last.resumable,
+        staleResult: last.staleResult,
+        staleCardCount: last.staleCardCount,
         storyboardMode: last.storyboardMode,
       }
     }
+  } else if (last?.status === 'canceled' && last.resumable) {
+    delete aiErrors.value[episodeId]
+    aiProgress.value[key] = {
+      status: 'canceled',
+      progress: last.progress ?? { phase: 'generating', completed: 0, total: 0 },
+      code: last.code,
+      jobId: last.id,
+      resumable: true,
+      storyboardMode: last.storyboardMode,
+    }
   }
+  if (!attachActive) return
   const active = jobs.findLast(job => job.action && job.action !== 'video' &&
     (job.status === 'queued' || job.status === 'running'))
   if (episode.busy || !active?.action || active.action === 'video') return
   const run = beginTextRun(projectId, episodeId, active.action, active.cardId, active.id)
   if (!run) return
+  let completedOk = false
   try {
     const completed = await monitorTextRun(run, active)
+    completedOk = true
     if (run.action === 'storyboard' && episodeKey.value === key && hasStoryboard.value) restoredStage.value = 'production'
     if (run.action === 'revisions') {
       const result = completed.result as ScriptVideoRevisionCandidate | undefined
@@ -4530,6 +4582,9 @@ async function restoreEpisodeAIJobs(projectId: string, episodeId: string) {
     }
   } finally {
     finishTextRun(run)
+    if (!completedOk && alive && isSelectedEpisode(projectId, episodeId)) {
+      void restoreEpisodeAIJobs(projectId, episodeId, false)
+    }
   }
 }
 let wakeAssetExtractionPoll: (() => void) | undefined
@@ -4680,6 +4735,41 @@ async function cancelAllAssetExtractions() {
     assetExtractionCanceling.value = false
   }
 }
+const applyingStaleJobId = ref('')
+async function applyStaleStoryboard(jobId: string) {
+  if (!requireSharedProjectEdit() || applyingStaleJobId.value) return
+  const projectId = currentProject.value.id
+  const episodeId = currentEpisode.value.id
+  const key = `${projectId}/${episodeId}`
+  applyingStaleJobId.value = jobId
+  try {
+    const applied = await scriptVideoRequest<{ cardCount: number }>(
+      `/projects/${projectId}/jobs/${jobId}/apply-stale`,
+      'POST',
+    )
+    delete aiErrors.value[episodeId]
+    if (aiProgress.value[key]?.jobId === jobId) delete aiProgress.value[key]
+    await refreshProject(projectId, episodeId)
+    if (alive && episodeKey.value === key && hasStoryboard.value) {
+      restoredStage.value = 'production'
+    }
+    toast.success(`已采用 ${applied.cardCount} 段分镜到视频制作列表`)
+  } catch (error: any) {
+    toast.error(error instanceof Error ? error.message : '采用分镜结果失败，请重试')
+  } finally {
+    if (applyingStaleJobId.value === jobId) applyingStaleJobId.value = ''
+  }
+}
+const pendingStoryboardRestart = ref<{ episodeId: string; episodeNumber: number; savedSegments: number; isStaleResult?: boolean } | null>(null)
+function cancelStoryboardRestart() {
+  pendingStoryboardRestart.value = null
+  if (dialog.value === 'storyboard-restart') dialog.value = null
+}
+function confirmStoryboardRestart() {
+  pendingStoryboardRestart.value = null
+  if (dialog.value === 'storyboard-restart') dialog.value = null
+  void generateEpisodeStoryboard({ restartFromScript: true, confirmedRestart: true })
+}
 async function generateEpisodeStoryboard(options?: GenerateStoryboardPayload) {
   if (!requireSharedProjectEdit()) return
   const project = currentProject.value
@@ -4698,6 +4788,21 @@ async function generateEpisodeStoryboard(options?: GenerateStoryboardPayload) {
   if (!episode.assetExtractionReady) {
     toast.info('请先提取本集资产，核对后再生成分镜')
     return
+  }
+  if (options?.restartFromScript && !options.confirmedRestart) {
+    const existingProgress = aiProgress.value[key]
+    const staleCount = existingProgress?.code === 'STALE' && existingProgress.staleResult ? (existingProgress.staleCardCount ?? 0) : 0
+    const savedCount = staleCount || (existingProgress?.resumable ? (existingProgress.progress?.completed ?? 0) : 0)
+    if (savedCount > 0) {
+      pendingStoryboardRestart.value = {
+        episodeId,
+        episodeNumber: episode.number,
+        savedSegments: savedCount,
+        ...(staleCount > 0 ? { isStaleResult: true } : {}),
+      }
+      dialog.value = 'storyboard-restart'
+      return
+    }
   }
   // 一步直出正式分镜：自动锁定当前剧本快照，满足后端确认校验并保留原文用于核对。
   if (!episode.confirmed || scriptDraftEdited.value) {
@@ -4720,8 +4825,10 @@ async function generateEpisodeStoryboard(options?: GenerateStoryboardPayload) {
     ...(options?.retryCurrentSegment ? { retryCurrentSegment: true } : {}),
     ...(options?.restartFromScript ? { restartFromScript: true } : {}),
   }
+  let completedOk = false
   try {
     await submitTextRun(run, body)
+    completedOk = true
     if (alive && episodeKey.value === key && hasStoryboard.value) {
       restoredStage.value = 'production'
       toast.success(`第 ${episode.number} 集分镜已生成`)
@@ -4734,8 +4841,8 @@ async function generateEpisodeStoryboard(options?: GenerateStoryboardPayload) {
     }
   } finally {
     finishTextRun(run)
-    if (alive && isSelectedEpisode(projectId, episodeId) && aiErrors.value[episodeId]) {
-      void restoreEpisodeAIJobs(projectId, episodeId)
+    if (!completedOk && alive && isSelectedEpisode(projectId, episodeId)) {
+      void restoreEpisodeAIJobs(projectId, episodeId, false)
     }
   }
 }

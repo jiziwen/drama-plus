@@ -406,14 +406,23 @@ function closePreviewOnEscape(event) {
 onMounted(() => {
   window.addEventListener('scroll', closeOnOuterScroll, true)
   window.addEventListener('resize', closeOnOuterScroll)
+  window.addEventListener('resize', syncBackdropMetrics)
   window.addEventListener('keydown', closePreviewOnEscape)
   window.addEventListener('blur', closePreview)
+  syncBackdropMetrics()
+  if (typeof ResizeObserver === 'function' && taEl.value) {
+    backdropResizeObserver = new ResizeObserver(syncBackdropMetrics)
+    backdropResizeObserver.observe(taEl.value)
+  }
 })
 onBeforeUnmount(() => {
   cancelPreviewDismissal()
   stopAudioPreview()
+  backdropResizeObserver?.disconnect()
+  backdropResizeObserver = undefined
   window.removeEventListener('scroll', closeOnOuterScroll, true)
   window.removeEventListener('resize', closeOnOuterScroll)
+  window.removeEventListener('resize', syncBackdropMetrics)
   window.removeEventListener('keydown', closePreviewOnEscape)
   window.removeEventListener('blur', closePreview)
 })
@@ -426,7 +435,11 @@ watch(() => props.modelValue, (v) => {
     closeMention()
     const listening = preview.value.option?.audioUrl && (pointerInPreview || previewEl.value?.contains(document.activeElement))
     if (!listening) closePreview()
+    nextTick(syncBackdropMetrics)
   }
+})
+watch(text, () => {
+  nextTick(syncBackdropMetrics)
 })
 watch(() => [props.options, props.previewOnHover], () => {
   const shown = preview.value.option
@@ -693,6 +706,7 @@ function onBeforeInput(event) {
 function onInput(e) {
   closePreview()
   text.value = e.target.value
+  syncBackdropMetrics()
   if (e.isComposing) hasComposingInput = true
   if (hasComposingInput) return
   if (text.value !== lastEmittedText) {
@@ -723,6 +737,7 @@ function onCompositionEnd(event) {
   }
 }
 
+let backdropResizeObserver
 function syncBackdropScroll() {
   if (backdropEl.value && taEl.value) {
     backdropEl.value.scrollTop = taEl.value.scrollTop
@@ -730,8 +745,29 @@ function syncBackdropScroll() {
   }
 }
 
-function onScroll() {
+function syncBackdropMetrics() {
+  const ta = taEl.value
+  const backdrop = backdropEl.value
+  if (!ta || !backdrop) return
+  const readStyle = (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function' ? window.getComputedStyle
+    : typeof getComputedStyle === 'function' ? getComputedStyle : null)
+  if (backdrop.style && readStyle &&
+      Number.isFinite(ta.offsetWidth) && Number.isFinite(ta.clientWidth)) {
+    const style = readStyle(ta)
+    const borderLeft = parseFloat(style.borderLeftWidth) || 0
+    const borderRight = parseFloat(style.borderRightWidth) || 0
+    const borderTop = parseFloat(style.borderTopWidth) || 0
+    const borderBottom = parseFloat(style.borderBottomWidth) || 0
+    const scrollbarRight = Math.max(0, ta.offsetWidth - ta.clientWidth - borderLeft - borderRight)
+    const scrollbarBottom = Math.max(0, ta.offsetHeight - ta.clientHeight - borderTop - borderBottom)
+    backdrop.style.right = `${scrollbarRight}px`
+    backdrop.style.bottom = `${scrollbarBottom}px`
+  }
   syncBackdropScroll()
+}
+
+function onScroll() {
+  syncBackdropMetrics()
   if (mention.value.open) updateMentionState(false)
   closePreview()
 }
@@ -864,7 +900,7 @@ function replaceTextareaText(ta, value, start, end, direction) {
   if (start != null && end != null) ta.setSelectionRange(start, end, direction)
   ta.scrollTop = scrollTop
   ta.scrollLeft = scrollLeft
-  syncBackdropScroll()
+  syncBackdropMetrics()
 }
 function remapDisplay(previous, value, mapOffset) {
   const ta = taEl.value
@@ -924,6 +960,7 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
   box-shadow: none;
   overflow: hidden;
   pointer-events: none;
+  font-variant-ligatures: none;
 }
 .mention-backdrop-content {
   white-space: pre-wrap;
@@ -941,23 +978,23 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
   background: transparent;
   color: transparent;
   caret-color: var(--text-0);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
 }
 .mention-input::placeholder {
   color: var(--text-3);
 }
-/* @引用 着色：不改字距/内边距，保证与透明文本逐字对齐 */
+/* @引用 着色：不改字距/字重/内边距，保证与透明文本逐字对齐 */
 .mention-backdrop :deep(.mention-token) {
   border-radius: 4px;
-  font-weight: 600;
+  font-weight: inherit;
   color: var(--mention-color, var(--accent-text));
   background: var(--mention-background, var(--accent-bg));
 }
-.mention-hover-preview .mention-backdrop,
 .mention-hover-preview .mention-input {
   scrollbar-gutter: stable;
-}
-.mention-hover-preview .mention-backdrop :deep(.mention-token) {
-  font-weight: inherit;
 }
 .mention-backdrop :deep(.mention-token-unresolved) {
   color: var(--warning);

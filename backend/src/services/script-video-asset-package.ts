@@ -82,13 +82,17 @@ export function scriptVideoSceneLocationKey(name: string) {
   return name.normalize('NFKC').toLowerCase().replace(/[\s·・|｜]+/gu, '')
 }
 
-export function parseScriptVideoSceneLocation(value: string): ScriptVideoSceneLocation | undefined {
-  let name = value.trim().replace(/^#{1,6}\s+|\*{1,2}/gu, '').trim()
+function stripScriptVideoSceneHeadingPrefix(value: string): string {
+  return value.trim().replace(/^#{1,6}\s+|\*{1,2}/gu, '').trim()
     .replace(/^[【[]\s*([\s\S]*?)\s*[】\]]$/u, '$1')
     .replace(/^@|^(?:场次|场号|场景|地点|场所)\s*[：:]\s*/u, '')
     .replace(/^(?:[1-9]\d*\s*[-‐‑‒–—―]\s*\d{1,3}(?:\s*\/\s*\d+)?(?!\d)|第\s*[零〇一二三四五六七八九十百两\d]+\s*场)[\s:：.,，、|｜\-‐‑‒–—―]*/u, '')
     .replace(/^(?:场景|地点|场所)\s*[：:]\s*/u, '')
     .trim()
+}
+
+function stripOuterSceneQualifiers(raw: string): { name: string; terms: string[] } {
+  let name = raw
   const terms: string[] = []
   for (;;) {
     const bracket = /[（(]([^）()]*)[）)]$/u.exec(name)
@@ -109,6 +113,35 @@ export function parseScriptVideoSceneLocation(value: string): ScriptVideoSceneLo
     terms.push(leading[1])
     name = name.slice(leading[0].length).trim()
   }
+  return { name, terms }
+}
+
+function splitCompoundSceneSegments(text: string): string[] {
+  const parts: string[] = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    if (ch === '（' || ch === '(' || ch === '【' || ch === '[') {
+      depth++
+      continue
+    }
+    if (ch === '）' || ch === ')' || ch === '】' || ch === ']') {
+      depth = Math.max(0, depth - 1)
+      continue
+    }
+    if (depth > 0) continue
+    if (ch === '/' || ch === '／' || ch === '、' || ch === '与' || ch === '及') {
+      parts.push(text.slice(start, i).trim())
+      start = i + 1
+    }
+  }
+  parts.push(text.slice(start).trim())
+  return parts.filter(Boolean)
+}
+
+export function parseScriptVideoSceneLocation(value: string): ScriptVideoSceneLocation | undefined {
+  const { name, terms } = stripOuterSceneQualifiers(stripScriptVideoSceneHeadingPrefix(value))
   if (!name || placement.test(name) || sceneTimeWord(name)) return
   const joined = terms.join(' ')
   const time = scriptVideoSceneTime(joined)
@@ -118,6 +151,43 @@ export function parseScriptVideoSceneLocation(value: string): ScriptVideoSceneLo
     ...(time && { time, sourceTime: terms.find(term => sceneTimeWord(term) === time) }),
     ...(detectedState && { state: detectedState.state, sourceState: detectedState.sourceState }),
   }
+}
+
+/** Split compound scene headings joined by "/", "、", "与", or "及" into distinct physical locations. */
+export function parseScriptVideoSceneLocations(value: string): ScriptVideoSceneLocation[] {
+  const stripped = stripScriptVideoSceneHeadingPrefix(value)
+  const { name: base, terms: outerTerms } = stripOuterSceneQualifiers(stripped)
+  const outerJoined = outerTerms.join(' ')
+  const outerTime = scriptVideoSceneTime(outerJoined)
+  const outerSourceTime = outerTime ? outerTerms.find(term => sceneTimeWord(term) === outerTime) : undefined
+  const outerState = scriptVideoSceneState(outerJoined)
+  const segments = splitCompoundSceneSegments(base)
+  if (segments.length > 1) {
+    const parsed = segments.map(segment => parseScriptVideoSceneLocation(segment))
+    if (parsed.every((item): item is ScriptVideoSceneLocation => Boolean(item && item.name.length >= 2))) {
+      const seen = new Set<string>()
+      const results: ScriptVideoSceneLocation[] = []
+      for (const item of parsed) {
+        const time = item.time ?? outerTime
+        const sourceTime = item.sourceTime ?? (time === outerTime ? outerSourceTime : undefined)
+        const state = item.state ?? outerState?.state
+        const sourceState = item.sourceState ?? (state === outerState?.state ? outerState?.sourceState : undefined)
+        const merged: ScriptVideoSceneLocation = {
+          name: item.name,
+          ...(time && { time, ...(sourceTime && { sourceTime }) }),
+          ...(state && { state, ...(sourceState && { sourceState }) }),
+        }
+        const dedupeKey = `${scriptVideoSceneLocationKey(merged.name)}|${merged.time ?? ''}|${merged.state ?? ''}`
+        if (!seen.has(dedupeKey)) {
+          seen.add(dedupeKey)
+          results.push(merged)
+        }
+      }
+      if (results.length) return results
+    }
+  }
+  const single = parseScriptVideoSceneLocation(value)
+  return single ? [single] : []
 }
 
 export function scriptVideoSceneAssetLocation(asset: AssetName): ScriptVideoSceneLocation | undefined {

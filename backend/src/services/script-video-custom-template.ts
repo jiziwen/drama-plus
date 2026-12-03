@@ -24,7 +24,7 @@ import type {
 } from './script-video-ai.js'
 
 export const MAX_CUSTOM_ROLLING_SEGMENTS = 30
-const DEFAULT_STREAM_RETRY_DELAYS_MS = [2_000, 5_000] as const
+const DEFAULT_STREAM_RETRY_DELAYS_MS = [2_000, 5_000, 10_000] as const
 
 const nonEmptyText = z.string().trim().min(1)
 const dialogueBoundarySchema = z.object({

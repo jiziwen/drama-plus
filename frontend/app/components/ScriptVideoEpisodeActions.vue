@@ -91,7 +91,16 @@
         </button>
         <template v-else>
           <button
-            v-if="canRetryCurrentSegment && storyboardProgress"
+            v-if="canApplyStaleStoryboard && storyboardProgress"
+            type="button"
+            class="btn btn-primary btn-sm"
+            :disabled="disabled || extractionRunning || applyingStale"
+            @click="emit('apply-stale', storyboardProgress.jobId)"
+          >
+            {{ applyingStale ? '正在采用…' : `采用已生成的 ${staleCardCount} 段分镜` }}
+          </button>
+          <button
+            v-else-if="canRetryCurrentSegment && storyboardProgress"
             type="button"
             class="btn btn-primary btn-sm"
             :disabled="disabled || extractionRunning || !hasScript || !assetExtractionReady"
@@ -163,13 +172,56 @@
         >
           <MonitorPlay :size="14" aria-hidden="true" />进入分镜制作
         </button>
+        <template v-if="!textRunning && canApplyStaleStoryboard && storyboardProgress">
+          <button
+            type="button"
+            class="btn btn-primary"
+            :disabled="disabled || extractionRunning || applyingStale"
+            @click="emit('apply-stale', storyboardProgress.jobId)"
+          >
+            <LoaderCircle v-if="applyingStale" :size="14" class="animate-spin" aria-hidden="true" />
+            <Clapperboard v-else :size="14" aria-hidden="true" />
+            {{ applyingStale ? '正在采用分镜…' : `采用已生成的 ${staleCardCount} 段分镜` }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            :disabled="disabled || !hasScript || !assetExtractionReady || extractionRunning || applyingStale"
+            @click="emit('generate-storyboard', { restartFromScript: true })"
+          >
+            从第 1 段重新生成
+          </button>
+        </template>
+        <template v-else-if="!textRunning && hasResumableStoryboard && storyboardProgress">
+          <button
+            type="button"
+            class="btn btn-primary"
+            :disabled="disabled || !hasScript || !assetExtractionReady || extractionRunning"
+            :title="!assetExtractionReady ? '请先提取本集资产，核对后再生成分镜' : ''"
+            @click="emit('generate-storyboard', canRetryCurrentSegment
+              ? { resumeFromJobId: storyboardProgress.jobId, retryCurrentSegment: true }
+              : { resumeFromJobId: storyboardProgress.jobId })"
+          >
+            <Clapperboard :size="14" aria-hidden="true" />
+            {{ resumePrimaryLabel }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            :disabled="disabled || !hasScript || !assetExtractionReady || extractionRunning"
+            @click="emit('generate-storyboard', { restartFromScript: true })"
+          >
+            从第 1 段重新生成
+          </button>
+        </template>
         <button
+          v-else
           type="button"
           class="btn"
           :class="{ 'btn-primary': assetExtractionReady }"
           :disabled="disabled || !hasScript || !assetExtractionReady || textRunning || extractionRunning"
           :title="!assetExtractionReady ? '请先提取本集资产，核对后再生成分镜' : ''"
-          @click="emit('generate-storyboard', { restartFromScript: hasFailedStoryboard })"
+          @click="emit('generate-storyboard', { restartFromScript: hasStoppedStoryboard })"
         >
           <LoaderCircle v-if="textRunning" :size="14" class="animate-spin" aria-hidden="true" />
           <Clapperboard v-else :size="14" aria-hidden="true" />
@@ -232,6 +284,8 @@ export type EpisodeStoryboardProgress = {
   jobId: string
   code?: string
   resumable?: boolean
+  staleResult?: boolean
+  staleCardCount?: number
   storyboardMode?: ScriptVideoStoryboardMode
 }
 
@@ -239,6 +293,7 @@ export type GenerateStoryboardPayload = {
   resumeFromJobId?: string
   retryCurrentSegment?: boolean
   restartFromScript?: boolean
+  confirmedRestart?: boolean
 }
 
 const props = defineProps<{
@@ -259,6 +314,7 @@ const props = defineProps<{
   extractionCanceling?: boolean
   textRunning: boolean
   textCancelRequested?: boolean
+  applyingStale?: boolean
   textStatusText?: string
   storyboardProgress?: EpisodeStoryboardProgress
   storyboardProgressText?: string
@@ -272,6 +328,7 @@ const emit = defineEmits<{
   'resume-extraction': [jobId?: string]
   'cancel-extraction': [jobId?: string]
   'generate-storyboard': [options?: GenerateStoryboardPayload]
+  'apply-stale': [jobId: string]
   'cancel-storyboard': []
   'open-production': []
   'view-error': []
@@ -331,8 +388,19 @@ const extractionBanner = computed(() => {
   return ''
 })
 
-const hasFailedStoryboard = computed(() =>
-  props.storyboardProgress?.status === 'failed' || !!props.aiError,
+const savedSegments = computed(() => props.storyboardProgress?.progress?.completed ?? 0)
+const staleCardCount = computed(() => props.storyboardProgress?.staleCardCount ?? 0)
+const canApplyStaleStoryboard = computed(() =>
+  !props.textRunning &&
+  props.storyboardProgress?.status === 'failed' &&
+  props.storyboardProgress.code === 'STALE' &&
+  !!props.storyboardProgress.staleResult &&
+  staleCardCount.value > 0,
+)
+const hasStoppedStoryboard = computed(() =>
+  props.storyboardProgress?.status === 'failed' ||
+  props.storyboardProgress?.status === 'canceled' ||
+  !!props.aiError,
 )
 const canRetryCurrentSegment = computed(() =>
   !props.textRunning &&
@@ -343,15 +411,31 @@ const canRetryCurrentSegment = computed(() =>
 )
 const canResumeStoryboard = computed(() =>
   !props.textRunning &&
-  props.storyboardProgress?.status === 'failed' &&
+  (props.storyboardProgress?.status === 'failed' || props.storyboardProgress?.status === 'canceled') &&
   !!props.storyboardProgress.resumable &&
   props.storyboardProgress.code !== 'STORYBOARD_REPAIRS_EXHAUSTED' &&
   props.storyboardProgress.code !== 'STALE' &&
   props.storyboardProgress.code !== 'STORYBOARD_SKILL_CHANGED',
 )
+const hasResumableStoryboard = computed(() => canRetryCurrentSegment.value || canResumeStoryboard.value)
+const resumePrimaryLabel = computed(() => {
+  const saved = savedSegments.value
+  if (canRetryCurrentSegment.value) {
+    return saved > 0 ? `继续修复第 ${saved + 1} 段（已存 ${saved} 段）` : '继续修复当前段'
+  }
+  return saved > 0 ? `从第 ${saved + 1} 段继续生成（已存 ${saved} 段）` : '从断点继续生成'
+})
 
 const storyboardBanner = computed(() => {
   if (props.textRunning) return props.textStatusText || '正在生成本集分镜…'
+  if (canApplyStaleStoryboard.value) {
+    return `生成期间本集素材有更新，已生成的 ${staleCardCount.value} 段分镜已保留，可直接采用到视频制作列表。`
+  }
+  if (props.storyboardProgress?.status === 'canceled' && props.storyboardProgress.resumable) {
+    return props.storyboardProgressText || (savedSegments.value > 0
+      ? `已取消，已保存 ${savedSegments.value} 段断点，可从第 ${savedSegments.value + 1} 段继续。`
+      : '上次分镜生成已暂停，可从断点继续。')
+  }
   if (props.storyboardProgress?.status === 'failed') {
     const detail = props.storyboardProgressText || props.aiErrorSummary || '分镜生成未完成'
     return detail

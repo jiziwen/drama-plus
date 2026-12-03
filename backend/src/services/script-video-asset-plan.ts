@@ -449,12 +449,9 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
       const candidates = override ? [override.id] : known.filter(id => !excluded.has(id))
       if (known.length && !candidates.length) return
       const usable = candidates.filter(id => {
-        if (override || (use.evidence.text.startsWith('@') && explicitReferences.includes(id)) ||
+        if (override || use.evidence.text.startsWith('@') ||
             episodeAllowed.has(id) || declaredManual.includes(id) || editedFinalIds.includes(id)) return true
-        // 手动新增的全局资产（无特定分集归属）在正文显式 @ 时自动放行，避免被白名单误拦
-        const asset = byId.get(id)
-        return !permitted && use.evidence.text.startsWith('@') && eligibleIds.has(id) &&
-          !asset?.sourceEpisodes?.length && !asset?.occurrences?.length
+        return false
       })
       if (!usable.length) {
         if (candidates.length && !use.evidence.text.startsWith('@')) return
@@ -479,13 +476,15 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
         cardIssues.push(makeIssue('ASSET_PLAN_MISSING', `${singleSubject.name}的新版本`, [], evidence, scope))
         return
       }
+      const inEpisode = usable.filter(id => episodeAllowed.has(id))
       const inSource = usable.filter(id => inScene.get(sceneId)?.has(id))
       const choice = confirmedIds.length === 1 ? confirmedIds[0]
         : manual.length === 1 ? manual[0]
           : usable.length === 1 ? usable[0]
             : stated.length === 1 ? stated[0]
               : !change && prior && usable.includes(prior) ? prior
-                : !change && inSource.length === 1 ? inSource[0] : undefined
+                : !change && inSource.length === 1 ? inSource[0]
+                  : !change && inEpisode.length === 1 ? inEpisode[0] : undefined
       if (!choice) {
         if (change) for (const subject of subjectIds) state.delete(subject)
         cardIssues.push(makeIssue('ASSET_PLAN_AMBIGUOUS', use.name, usable, evidence, scope))

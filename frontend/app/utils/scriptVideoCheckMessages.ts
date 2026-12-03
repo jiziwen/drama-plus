@@ -17,7 +17,7 @@ type MergedCheckMessage = {
 
 function missingImageName(message: string) {
   return /^找不到分镜绑定的资产或图片[：:]\s*(.+)$/u.exec(message)?.[1]
-    ?? /^缺少「(.+)」的配图，请补齐素材[。.]?$/u.exec(message)?.[1]
+    ?? /^缺少「(.+)」的配图，请(?:补齐|重新选择)素材[。.]?$/u.exec(message)?.[1]
 }
 
 export function mergeScriptVideoCheckMessages(messages: readonly CheckMessage[], assets: readonly CheckAsset[] = []) {

@@ -175,8 +175,12 @@ export class ScriptVideoDatabase {
       WITH recent AS (
         SELECT rowid AS sequence,action,status FROM jobs WHERE project_id=? AND episode_id=? AND action<>'video'
       )
-      SELECT CASE WHEN action='review' AND status='completed' THEN document
-        ELSE json_remove(document,'$.result') END AS document
+      SELECT CASE
+        WHEN action='review' AND status='completed' THEN document
+        WHEN json_extract(document,'$.staleResult')=1 AND json_type(document,'$.result.cards')='array'
+          THEN json_set(json_remove(document,'$.result'), '$.staleCardCount', json_array_length(document,'$.result.cards'))
+        ELSE json_remove(document,'$.result')
+      END AS document
       FROM jobs WHERE rowid IN (
       SELECT MAX(sequence) FROM recent UNION
         SELECT MAX(sequence) FROM recent WHERE action='review' AND status='completed' UNION

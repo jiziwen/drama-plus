@@ -1143,3 +1143,145 @@ test('剧本带明确下划线版本名时，提取回正为剧本原名并保�
   assert.equal(xiayeWhite?.occurrences, undefined, '不兼容版本不接受夏叶_草形本体证据')
   assert.equal(byIdentity.get('陆宁｜夜行衣'), undefined, '仅在台词中点名的版本资产仍被过滤')
 })
+
+test('预解析人物标签并自动将缩略泛称（如女子→红袍女子/红衣女子）回正为剧本带修饰原名', async () => {
+  const quoteRedRobe = '△ 龙虚影与凤虚影先掠过云层，红袍女子虚影在洞门上空盘旋回眸，片刻后消散。'
+  const quoteCastShort = '△ 岳庆抬头，女子挥袖而去，侍卫端着毒酒上前。'
+  const quoteSpokenOnly = '岳庆：“听说白衣女子早已离开山谷。”'
+  const scriptEp1 = [
+    '21-02',
+    '场景：商水附近-山林洞府，夜，内',
+    '人物：岳庆、红袍女子、持绳赐酒侍卫',
+    quoteRedRobe,
+    quoteCastShort,
+    quoteSpokenOnly,
+  ].join('\n')
+
+  let seenMessage: { castHeadings?: string[] } = {}
+  let seenInstructions = ''
+  const extracted = await extractScriptVideoAssets({
+    sources: [{ title: '第21集', episodeNumber: 21, script: scriptEp1 }],
+    existingAssets: [],
+  }, async ({ instructions, message }) => {
+    seenInstructions = instructions
+    seenMessage = JSON.parse(message)
+    return JSON.stringify({
+      assets: [
+        // 模型偷懒把「红袍女子」缩成「女子」
+        {
+          ...asset('character', '女子', {
+            identity: '女子',
+            occurrences: [{ label: '女子', quote: quoteRedRobe }],
+          }),
+          voice: { character: '女子', design: { tag: '清冷空灵女声（24岁左右青年女声）' } },
+        },
+        // 人物表写全名「持绳赐酒侍卫」，正文简称「侍卫」，模型偷懒输出「侍卫」
+        {
+          ...asset('character', '侍卫', {
+            identity: '侍卫',
+            occurrences: [{ label: '侍卫', quote: quoteCastShort }],
+          }),
+          voice: { character: '侍卫', design: { tag: '尖细油滑男声（25岁左右青年男声）' } },
+        },
+        // 仅在对白中提及的「白衣女子」即使被缩成或保留仍必须过滤
+        asset('character', '白衣女子', {
+          identity: '白衣女子',
+          occurrences: [{ label: '白衣女子', quote: quoteSpokenOnly }],
+        }),
+      ],
+    })
+  })
+
+  assert.deepEqual(seenMessage.castHeadings, ['岳庆', '红袍女子', '持绳赐酒侍卫'])
+  assert.match(seenInstructions, /严格逐字原名铁律/u)
+  assert.doesNotMatch(seenInstructions, /六项试音描述/u)
+
+  const redRobe = extracted.find(item => item.name === '红袍女子')
+  const guard = extracted.find(item => item.name === '持绳赐酒侍卫')
+  assert.ok(redRobe, '应将「女子」自动回正为「红袍女子」')
+  assert.equal(redRobe.assetIdentity, '红袍女子')
+  assert.deepEqual(redRobe.aliases, [], '回正后不自动写入泛称别名，保持零误吞')
+  assert.deepEqual(redRobe.occurrences?.map(item => item.label), ['红袍女子'])
+  assert.equal(redRobe.voiceProfile?.character, '红袍女子')
+  assert.equal(redRobe.voiceProfile?.design?.tag, '清冷空灵女声（24岁左右青年女声）')
+
+  assert.ok(guard, '人物表全称+正文简称应回正并保留「持绳赐酒侍卫」')
+  assert.equal(guard.assetIdentity, '持绳赐酒侍卫')
+  assert.deepEqual(guard.aliases, [])
+  assert.equal(guard.occurrences?.length, 1)
+  assert.equal(guard.voiceProfile?.character, '持绳赐酒侍卫')
+
+  assert.equal(extracted.find(item => item.name === '女子'), undefined)
+  assert.equal(extracted.find(item => item.name === '白衣女子'), undefined, '仅对白提及的人物仍被过滤')
+
+  // 跨集复用：已有「红衣女子」时，下集模型误输出「女子」应自动复用已有资产而非新建冗余泛称
+  const quoteReuse = '△ 红衣女子推开院门走了进来。'
+  const reusedResult = await extractScriptVideoAssets({
+    sources: [{ title: '第22集', episodeNumber: 22, script: `22-01\n场景：小院，日，外\n${quoteReuse}` }],
+    existingAssets: [{ id: 'red-lady', kind: 'character', name: '红衣女子', assetIdentity: '红衣女子', imagePrompt: '已有红衣女子描述。' }],
+  }, async () => JSON.stringify({
+    assets: [
+      asset('character', '女子', {
+        identity: '女子',
+        occurrences: [{ label: '女子', quote: quoteReuse }],
+      }),
+    ],
+  }))
+  const reusedRed = reusedResult.find(item => item.kind === 'character')
+  assert.equal(reusedRed?.name, '红衣女子')
+  assert.equal(reusedRed?.existingAssetId, 'red-lady')
+})
+
+test('复合场景标签（/、与、及）自动拆分为独立物理地点，并保护非复合地名不被误拆', async () => {
+  const script = [
+    '1-1',
+    '场景：病房/走廊，夜，内',
+    '△ 林晚从病房走出走廊。',
+    '1-2',
+    '场景：宴会厅与露台，日，外',
+    '△ 众人穿过宴会厅来到露台。',
+    '1-3',
+    '场景：海与天咖啡厅，日，内',
+    '△ 林晚坐在海与天咖啡厅窗边。',
+    '1-4',
+    '场景：商水县-金丝酒楼外-日',
+    '△ 方闲站在商水县-金丝酒楼外。',
+  ].join('\n')
+
+  let seenHeadings: Array<{ name: string; time: string }> = []
+  const extracted = await extractScriptVideoAssets({
+    sources: [{ title: '第1集', episodeNumber: 1, script }],
+    existingAssets: [],
+  }, async ({ message }) => {
+    const payload = JSON.parse(message)
+    seenHeadings = payload.sceneHeadings.map((item: { name: string; time: string }) => ({ name: item.name, time: item.time }))
+    return JSON.stringify({
+      assets: [
+        // 即使模型错误合并输出「病房/走廊-夜」，也应被拆分为独立地点且不留合并重复项
+        asset('scene', '病房/走廊-夜', { identity: '病房/走廊｜夜间', prompt: scenePrompt }),
+        asset('scene', '宴会厅-日', { identity: '宴会厅｜日间', prompt: scenePrompt }),
+        asset('scene', '露台-日', { identity: '露台｜日间', prompt: scenePrompt }),
+        asset('scene', '海与天咖啡厅-日', { identity: '海与天咖啡厅｜日间', prompt: scenePrompt }),
+        asset('scene', '商水县-金丝酒楼外-日', { identity: '商水县-金丝酒楼外｜日间', prompt: scenePrompt }),
+      ],
+    })
+  })
+
+  assert.deepEqual(seenHeadings, [
+    { name: '病房', time: '夜间' },
+    { name: '走廊', time: '夜间' },
+    { name: '宴会厅', time: '日间' },
+    { name: '露台', time: '日间' },
+    { name: '海与天咖啡厅', time: '日间' },
+    { name: '商水县-金丝酒楼外', time: '日间' },
+  ])
+  const sceneNames = extracted.filter(item => item.kind === 'scene').map(item => item.name)
+  assert.deepEqual(sceneNames, [
+    '病房-夜',
+    '走廊-夜',
+    '宴会厅-日',
+    '露台-日',
+    '海与天咖啡厅-日',
+    '商水县-金丝酒楼外-日',
+  ])
+})

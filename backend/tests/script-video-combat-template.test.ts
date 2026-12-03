@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { ScriptVideoStore } from '../src/services/script-video-store.js'
 import { createScriptVideoRoutes } from '../src/routes/script-video.js'
-import { loadScriptVideoSkill, COMBAT_CONDITIONAL_GUIDANCE } from '../src/services/script-video-skill.js'
+import { loadScriptVideoSkill, loadScriptVideoCombatGuidance, COMBAT_CONDITIONAL_GUIDANCE } from '../src/services/script-video-skill.js'
 import { generateCustomTemplateCards, reviseCustomTemplateCard } from '../src/services/script-video-custom-template.js'
 import { toCustomCombatMode } from '../src/services/script-video-combat-mode.js'
 import { toCustomStoryboardMode } from '../src/services/script-video-storyboard-mode.js'
@@ -83,6 +83,20 @@ test('loadScriptVideoSkill applies custom combat template with conditional guida
   assert.ok(origCustom.instructions.includes(COMBAT_CONDITIONAL_GUIDANCE))
   assert.ok(origCustom.instructions.includes(CUSTOM_COMBAT_TEMPLATE.content))
   assert.ok(!origCustom.reads().some(p => p.includes('fight-choreography')))
+
+  // 5. custom storyboard builtin combat guidance keeps core fight choreography while omitting conflicting 17-20-output.md & bulky element chapters
+  const customBuiltinFight = await loadScriptVideoCombatGuidance({
+    stage: 'storyboard',
+    scene: MIXED_SCRIPT + ' 雷法 火法 特写 追逐战',
+    combatEnabled: true,
+    complete: true,
+  })
+  assert.ok(customBuiltinFight)
+  assert.ok(customBuiltinFight.reads.some(p => p.includes('fight-choreography/SKILL.md')))
+  assert.ok(customBuiltinFight.reads.some(p => p.includes('07-01-combat-exchanges.md')))
+  assert.ok(customBuiltinFight.reads.some(p => p.includes('11-camera.md')))
+  assert.ok(!customBuiltinFight.reads.some(p => p.includes('17-20-output.md')))
+  assert.ok(!customBuiltinFight.reads.some(p => p.includes('12-05-lightning.md')))
 })
 
 test('custom storyboard template receives conditional combat guidance and respects model per-segment combat judgement & off toggle', async () => {

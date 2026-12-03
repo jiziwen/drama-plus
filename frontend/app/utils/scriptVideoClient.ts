@@ -227,6 +227,8 @@ export type ScriptVideoClientJob = {
   status: 'queued' | 'running' | 'completed' | 'failed' | 'canceled'
   progress?: ScriptVideoJobProgress
   resumable?: boolean
+  staleResult?: boolean
+  staleCardCount?: number
   result?: any
   error?: string
   code?: string
@@ -245,15 +247,39 @@ export async function waitScriptVideoJob(
   signal?: AbortSignal,
   onProgress?: (progress: ScriptVideoJobProgress, status: ScriptVideoClientJob['status'], job: ScriptVideoClientJob) => void,
 ): Promise<ScriptVideoClientJob> {
+  let consecutivePollErrors = 0
   while (!signal?.aborted) {
-    const job = await scriptVideoRequest<ScriptVideoClientJob>(
-      `/projects/${projectId}/jobs/${jobId}`,
-      'GET',
-      undefined,
-      signal,
-    )
+    let job: ScriptVideoClientJob
+    try {
+      job = await scriptVideoRequest<ScriptVideoClientJob>(
+        `/projects/${projectId}/jobs/${jobId}`,
+        'GET',
+        undefined,
+        signal,
+      )
+      consecutivePollErrors = 0
+    } catch (error) {
+      if (signal?.aborted) throw error
+      const transient = !(error instanceof ScriptVideoRequestError) || error.status >= 500 || error.status === 429
+      if (!transient || ++consecutivePollErrors > 5) throw error
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(() => {
+          signal?.removeEventListener('abort', abort)
+          resolve()
+        }, 1500)
+        function abort() {
+          clearTimeout(timer)
+          reject(new DOMException('Aborted', 'AbortError'))
+        }
+        signal?.addEventListener('abort', abort, { once: true })
+      })
+      continue
+    }
     signal?.throwIfAborted()
     if (job.progress) onProgress?.(job.progress, job.status, job)
+    else if ((job.status === 'failed' || job.status === 'canceled') && (job.resumable || job.staleResult)) {
+      onProgress?.({ phase: 'generating', completed: 0, total: 0 }, job.status, job)
+    }
     if (job.status === 'canceled') throw new DOMException(job.error || '生成已取消', 'AbortError')
     if (job.status === 'failed') throw new Error(scriptVideoJobError(job))
     if (job.status === 'completed') return job

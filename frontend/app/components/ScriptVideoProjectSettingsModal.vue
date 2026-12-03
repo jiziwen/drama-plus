@@ -71,6 +71,28 @@
 
         <div class="sv-ps-row">
           <div class="sv-ps-row-label">
+            <strong>提示词入参模式</strong>
+            <small>{{ videoPromptMode === 'inline' ? '在分镜各处插入图片及音频素材引用。' : '在最终提示词开头列出图片和音频的编号及对应素材。分镜正文用素材名称引用，保留原有对白。' }}</small>
+          </div>
+          <div class="sv-ps-pills" role="radiogroup" aria-label="提示词入参模式">
+            <button
+              v-for="option in videoPromptModeOptions"
+              :key="option.value"
+              type="button"
+              role="radio"
+              class="sv-ps-pill"
+              :class="{ active: option.value === videoPromptMode }"
+              :aria-checked="option.value === videoPromptMode"
+              :disabled="!canEditSharedProject"
+              @click="emit('update:videoPromptMode', option.value)"
+            >
+              {{ option.label }}
+            </button>
+          </div>
+        </div>
+
+        <div class="sv-ps-row">
+          <div class="sv-ps-row-label">
             <strong>项目统一风格</strong>
             <small>{{ styleName || '未设置统一风格' }}</small>
           </div>
@@ -340,6 +362,7 @@ import {
   type ScriptVideoCombatMode,
   type ScriptVideoCombatTemplate,
 } from '../../../backend/src/services/script-video-combat-mode'
+import { DEFAULT_VIDEO_PROMPT_MODE, type ScriptVideoPromptMode } from '../../../backend/src/services/video-prompt-mode'
 
 export type ProjectSettingsTab = 'general' | 'storyboard' | 'combat'
 
@@ -365,6 +388,7 @@ const props = defineProps<{
   stylePrefix?: string
   projectResolution: string
   projectResolutionOptions: ReadonlyArray<{ value: string; label: string }>
+  videoPromptMode: ScriptVideoPromptMode
   storyboardMode: ScriptVideoStoryboardMode
   storyboardTemplates: readonly ScriptVideoStoryboardTemplate[]
   combatEnabled: boolean
@@ -382,6 +406,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'update:projectResolution': [value: string]
+  'update:videoPromptMode': [value: ScriptVideoPromptMode]
   'update:storyboardMode': [value: ScriptVideoStoryboardMode]
   'update:combatEnabled': [value: boolean]
   'update:combatMode': [value: ScriptVideoCombatMode]
@@ -402,6 +427,11 @@ const emit = defineEmits<{
 const storyboardSelectId = useId()
 const combatSelectId = useId()
 const activeTab = ref<ProjectSettingsTab>(props.initialTab ?? 'general')
+
+const videoPromptModeOptions: ReadonlyArray<{ value: ScriptVideoPromptMode; label: string }> = [
+  { value: DEFAULT_VIDEO_PROMPT_MODE, label: '素材说明置前' },
+  { value: 'inline', label: '逐处素材引用' },
+]
 
 watch(() => props.initialTab, (next) => {
   if (next) activeTab.value = next
@@ -562,6 +592,8 @@ function onSelectCombatModeFromTemplate(mode: ScriptVideoCombatMode) {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1 1 260px;
+  min-width: 0;
 }
 .sv-ps-row-label strong {
   font-size: 12.5px;
@@ -575,6 +607,7 @@ function onSelectCombatModeFromTemplate(mode: ScriptVideoCombatMode) {
 .sv-ps-pills {
   display: inline-flex;
   flex-wrap: wrap;
+  flex-shrink: 0;
   gap: 6px;
 }
 .sv-ps-pill {

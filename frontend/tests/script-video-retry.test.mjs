@@ -12,12 +12,12 @@ import { splitScriptVideoDeliveryPrefix } from '../../backend/src/services/scrip
 import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../../backend/src/services/script-video-resolution.ts'
 import { hasScriptVideoPromptBody, splitScriptVideoPromptStyle } from '../../backend/src/services/script-video-style.ts'
 import { previousScriptVideoCard } from '../../backend/src/services/script-video-predecessor.ts'
-import { DEFAULT_VIDEO_PROMPT_MODE } from '../../backend/src/services/video-prompt-mode.ts'
+import { DEFAULT_VIDEO_PROMPT_MODE, isVideoPromptMode } from '../../backend/src/services/video-prompt-mode.ts'
 
 const source = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
 const scriptDraftStart = source.indexOf('function scriptComparisonText(')
 const scriptDraftEnd = source.indexOf('const currentAIError =', scriptDraftStart)
-const promptModeStart = source.indexOf('const videoPromptModes =')
+const promptModeStart = source.indexOf('const videoPromptMode = computed<ScriptVideoPromptMode>({')
 const promptModeEnd = source.indexOf('\n})', promptModeStart) + 3
 const resolutionStart = source.indexOf('function effectiveVideoResolution(')
 const resolutionEnd = source.indexOf('\n}', resolutionStart) + 2
@@ -94,7 +94,7 @@ function controller(initialTasks = [], {
     buildScriptVideoEpisodeLightingPlan: () => Object.fromEntries(Object.entries(lightingScenes).map(([id, scenes]) =>
       [id, (Array.isArray(scenes) ? scenes : [scenes]).map((sceneKey, i) => ({ sceneKey, firstShot: i + 1 }))])),
     currentProject, currentEpisode, projects, tasks: computed(() => currentEpisode.value.tasks),
-    DEFAULT_VIDEO_PROMPT_MODE, exporting: ref(false),
+    DEFAULT_VIDEO_PROMPT_MODE, isVideoPromptMode, canEditSharedProject: ref(true), exporting: ref(false),
     exportPreviewPackage: async (...args) => { await onExport?.(...args) },
     cards: computed(() => currentEpisode.value.cards), assets: computed(() => currentProject.value.assets),
     saveProjectNow: async id => { await onSave?.(id) }, pendingAudioEdits,
@@ -310,7 +310,7 @@ for (const otherProject of [false, true]) test(otherProject ? '批量提交中�
   const generation = app.requestVideoGeneration(['a', 'b'])
   await started
   const other = app.navigate(otherProject)
-  assert.equal(app.videoPromptMode.value, 'reference-guide')
+  assert.equal(app.videoPromptMode.value, otherProject ? 'reference-guide' : 'inline')
   assert.equal(app.activeVideoRun.value, undefined)
   assert.ok(app.activeVideoRequests.value.has('project/episode'))
   finishFirst({ taskId: 21 })

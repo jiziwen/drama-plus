@@ -57,6 +57,7 @@ function flatten(node: any): any[] {
 function textOf(node: any): string {
   if (typeof node === 'string') return node
   if (Array.isArray(node)) return node.map(textOf).join('')
+  if (node?.type === vue.Comment) return ''
   return node?.children ? textOf(node.children) : ''
 }
 
@@ -239,4 +240,115 @@ test('本段参考素材支持移入浮层预览、点击缩略图看大图/试�
   assert.ok(missingThumb)
   missingThumb.props.onClick({})
   assert.deepEqual(detailCalls, ['fang', 'fang', 'stone'])
+})
+
+test('正文显式 @引用了未生图资产（即使不在本集白名单中），右侧参考素材显示缺图占位且本段检查报缺少参考图，可进详情或移除', () => {
+  const street: preview.PreviewAsset = { id: 'street', kind: 'scene', name: '皇城·城门长街-日', image: '/static/street.png' }
+  const liu: preview.PreviewAsset = { id: 'liu', kind: 'character', name: '柳清灵', image: '/static/liu.png' }
+  const passerby: preview.PreviewAsset = { id: 'passerby', kind: 'character', name: '行人', image: '' }
+  const card: preview.PreviewCard = {
+    id: 'c4',
+    title: '片段4',
+    summary: '',
+    duration: 8,
+    assetIds: ['street', 'liu'],
+    shots: [{ id: 's1', duration: 8, camera: '中景', action: '柳清灵走过城门长街，看着行人经过。', dialogue: '', visualAssetIds: ['street', 'liu'] }],
+    prompt: '场景：@皇城·城门长街-日。\n动作：@柳清灵 先看着街心走过的 @行人。',
+    status: 'draft',
+    version: 1,
+    combat: false,
+    assetPlan: {
+      assetIds: ['street', 'liu'],
+      imageAssetIds: ['street', 'liu'],
+      speakerAssetIds: [],
+      audioAssetIds: [],
+      openingAssetIds: [],
+      shots: [{ shotId: 's1', visualAssetIds: ['street', 'liu'], speakerAssetIds: [], audioAssetIds: [] }],
+      issues: [
+        { code: 'ASSET_PLAN_MISSING', name: '行人', candidateIds: ['passerby'], message: '请补齐「行人」对应的素材。', usage: 'visual', evidence: [] },
+      ],
+    },
+  }
+  const detailCalls: string[] = []
+  const props = vue.reactive({
+    card,
+    assets: [street, liu, passerby],
+    episodeAssetIds: ['street', 'liu'],
+    tab: 'prompt' as const,
+    promptMode: 'reference-guide' as const,
+  })
+  const draw = component.default.setup(props, {
+    expose() {},
+    emit(event: string, payload: any) {
+      if (event === 'open-asset-detail') detailCalls.push(String(payload))
+      if (event === 'update' && payload && typeof payload === 'object' && 'id' in payload) props.card = payload
+    },
+  })
+  const nodes = () => flatten(draw({}, []))
+
+  // 1. 右侧本段参考素材出现「行人」缺图占位，显示「角色 · 缺少参考图」而非「配图」
+  const cards = nodes().filter(n => n.type === 'div' && String(n.props?.class ?? '').includes('sv-asset selected'))
+  assert.equal(cards.length, 3)
+  const passerbyCard = cards.find(n => textOf(n).includes('行人'))
+  assert.ok(passerbyCard)
+  assert.match(textOf(passerbyCard), /角色 · 缺少参考图/u)
+  assert.ok(!textOf(passerbyCard).includes('配图'))
+
+  // 2. 本段检查里合并去重显示「行人」缺少参考图
+  const checks = nodes().find(n => n.props?.class === 'sv-segment-checks')
+  assert.ok(checks)
+  const checkItems = flatten(checks).filter(n => n.type === 'li').map(n => textOf(n).trim())
+  assert.deepEqual(checkItems.filter(text => text.includes('行人')), ['「行人」缺少参考图。'])
+
+  // 3. 点击缺图占位卡片可直接进入资产详情
+  const detailBtn = nodes().find(n => n.type === 'button' && n.props?.['aria-label'] === '进入资产详情 行人' && n.props?.class === 'sv-reference-view')
+  assert.ok(detailBtn)
+  detailBtn.props.onClick({})
+  assert.deepEqual(detailCalls, ['passerby'])
+
+  // 4. 点击移除按钮可将无图 @行人 移出本段参考，同时清理正文 @ 并消除缺图占位
+  const removeBtn = nodes().find(n => n.type === 'button' && n.props?.['aria-label'] === '移除参考素材 行人')
+  assert.ok(removeBtn)
+  removeBtn.props.onClick()
+  assert.ok(props.card.excludedAssetIds?.includes('passerby'))
+  assert.ok(!props.card.prompt.includes('@行人'))
+  const cardsAfter = nodes().filter(n => n.type === 'div' && String(n.props?.class ?? '').includes('sv-asset selected'))
+  assert.equal(cardsAfter.length, 2)
+})
+
+test('编辑区删除资产名前的 @ 后不会自动补回 @ 或强制跳光标，且同步移出右侧参考素材', () => {
+  const gate: preview.PreviewAsset = { id: 'gate', kind: 'scene', name: '洞门', image: '/static/gate.png' }
+  const card: preview.PreviewCard = {
+    id: 'c5',
+    title: '片段5',
+    summary: '',
+    duration: 6,
+    assetIds: ['gate'],
+    shots: [{ id: 's1', duration: 6, camera: '中景', action: '红裙女子在洞门上空踏空回眸。', dialogue: '', visualAssetIds: ['gate'] }],
+    prompt: '动作：红裙女子在@洞门上空踏空回眸。',
+    status: 'draft',
+    version: 1,
+    combat: false,
+  }
+  const props = vue.reactive({ card, assets: [gate], tab: 'prompt' as const, promptMode: 'reference-guide' as const })
+  const draw = component.default.setup(props, {
+    expose() {},
+    emit(event: string, payload: any) {
+      if (event === 'update' && payload && typeof payload === 'object' && 'id' in payload) props.card = payload
+    },
+  })
+  const nodes = () => flatten(draw({}, []))
+  const field = () => nodes().find(n => n.type === menu)
+  const syncCalls: unknown[] = []
+  field().ref.r.value = { syncDisplay: (...args: unknown[]) => syncCalls.push(args) }
+
+  // 模拟用户把光标放在 @ 后按 Backspace 删掉 @，文本变为「动作：红裙女子在洞门上空踏空回眸。」
+  field().props['onUpdate:modelValue'](
+    '动作：红裙女子在洞门上空踏空回眸。',
+    { selectionStart: 8, selectionEnd: 8, selectionDirection: 'none' },
+  )
+  assert.equal(field().props['model-value'], '动作：红裙女子在洞门上空踏空回眸。')
+  assert.equal(syncCalls.length, 0)
+  const cards = nodes().filter(n => n.type === 'div' && String(n.props?.class ?? '').includes('sv-asset selected'))
+  assert.equal(cards.length, 0)
 })

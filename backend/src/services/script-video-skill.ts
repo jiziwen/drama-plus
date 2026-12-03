@@ -98,14 +98,18 @@ function collectBuiltinCombatFiles(
   stage: ScriptVideoStage,
   text: string,
   complete?: boolean,
+  includeOutputFormat = true,
 ): string[] {
   const names: string[] = [files.fight, chapterPath('07-01-combat-exchanges')]
-  if (stage !== 'outline') names.push(chapterPath('11-camera'), chapterPath('17-20-output'))
+  if (stage !== 'outline') {
+    names.push(chapterPath('11-camera'))
+    if (includeOutputFormat) names.push(chapterPath('17-20-output'))
+  }
   if (/兵器|持刀|剑|拔刀|枪|长矛|棍|斩/u.test(text))
     names.push(chapterPath('07-08-weapons-and-draw'))
   if (/大招|终结技|绝招|必杀/u.test(text))
     names.push(chapterPath('12-01-finisher-structure'))
-  if (stage === 'storyboard' || stage === 'revision' && complete) {
+  if (includeOutputFormat && (stage === 'storyboard' || stage === 'revision' && complete)) {
     if (/特写/u.test(text)) names.push(chapterPath('13-close-ups'))
     if (/边打边说|交手时喊|边打边喊/u.test(text)) names.push(chapterPath('14-dialogue'))
     if (/多段打斗|连续打斗|追逐战/u.test(text)) names.push(chapterPath('15-16-sequences'))
@@ -141,7 +145,9 @@ export async function loadScriptVideoCombatGuidance(context: {
   }
   const isFight = !!context.hasCombat || FIGHT_SCENE_RE.test(context.scene)
   if (!isFight) return undefined
-  const combatFiles = collectBuiltinCombatFiles(context.stage, context.scene, context.complete ?? true)
+  // Custom templates already define their own output schema and style; inject only core fight choreography
+  // without conflicting built-in output rules (17-20-output.md) or bulky auxiliary chapters.
+  const combatFiles = collectBuiltinCombatFiles(context.stage, context.scene, context.complete ?? true, false)
   const loaded = await readScriptVideoSkillDocuments(combatFiles, new Set(combatFiles), true)
   return {
     instructions: [COMBAT_CONDITIONAL_GUIDANCE, '', loaded.instructions].join('\n'),

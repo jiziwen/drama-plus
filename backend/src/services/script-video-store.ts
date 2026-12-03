@@ -32,7 +32,7 @@ import { buildScriptVideoEpisodeLightingPlan } from './script-video-lighting-pla
 import type { ScriptVideoStoryboardCheckpoint, ScriptVideoStoryboardProgress } from './script-video-ai.js'
 import type { LightingCheck } from './script-video-lighting.js'
 import type { ScriptVideoReferenceNames } from './script-video-generation.js'
-import type { ScriptVideoPromptMode } from './video-prompt-mode.js'
+import { isVideoPromptMode, type ScriptVideoPromptMode } from './video-prompt-mode.js'
 import { isScriptVideoGenerationDuration } from './script-video-capabilities.js'
 import { normalizeScriptVideoResolution } from './script-video-resolution.js'
 import { listScriptVideoVersions, type ScriptVideoVersion } from './script-video-versions.js'
@@ -74,6 +74,7 @@ export type ScriptVideoJob = {
   videoPromptMode?: ScriptVideoPromptMode
   videoDuration?: number
   staleResult?: boolean
+  staleCardCount?: number
   lightingChecks?: LightingCheck[]
   videoReferenceNames?: ScriptVideoReferenceNames
   progress?: ScriptVideoStoryboardProgress
@@ -83,10 +84,31 @@ export type ScriptVideoJob = {
   resumeKey?: string
   resumeParts?: Record<string, string>
 }
+export function hasResumableStoryboardCheckpoint(
+  job: Pick<ScriptVideoJob, 'action' | 'status' | 'code' | 'checkpoint' | 'assetExtractionCheckpoint'>,
+) {
+  if (job.action !== 'storyboard' || job.code === 'STORYBOARD_SKILL_CHANGED') return false
+  if (job.status === 'failed') return Boolean(job.checkpoint || job.assetExtractionCheckpoint)
+  if (job.status === 'canceled') return Boolean(job.checkpoint?.cards?.length || job.assetExtractionCheckpoint)
+  return false
+}
 export function publicScriptVideoJob(job: ScriptVideoJob): ScriptVideoJob {
   const { ownerSession: _ownerSession, requestId: _requestId, checkpoint: _checkpoint, assetExtractionCheckpoint: _assetCheckpoint, resumeKey: _resumeKey, resumeParts: _resumeParts, lightingChecks: _lightingChecks, videoReferenceNames: _videoReferenceNames, ...visible } = job
-  return { ...visible, ...(job.action === 'storyboard' && job.status === 'failed' &&
-    { resumable: !!(_checkpoint || _assetCheckpoint) && job.code !== 'STORYBOARD_SKILL_CHANGED' }) }
+  const resumable = job.action === 'storyboard' && (job.status === 'failed' || job.status === 'canceled')
+    ? hasResumableStoryboardCheckpoint(job)
+    : undefined
+  const staleCardCount = job.staleResult
+    ? (typeof job.staleCardCount === 'number'
+      ? job.staleCardCount
+      : Array.isArray((job.result as { cards?: unknown[] } | undefined)?.cards)
+        ? (job.result as { cards: unknown[] }).cards.length
+        : undefined)
+    : undefined
+  return {
+    ...visible,
+    ...(resumable !== undefined && { resumable }),
+    ...(staleCardCount !== undefined && { staleCardCount }),
+  }
 }
 export type ScriptVideoProject = {
   id: string
@@ -95,7 +117,7 @@ export type ScriptVideoProject = {
   assets: any[]
   episodes: any[]
   episodeId: string
-  settings?: { defaultVideoResolution?: string; [key: string]: any }
+  settings?: { defaultVideoResolution?: string; videoPromptMode?: ScriptVideoPromptMode; [key: string]: any }
   [key: string]: any
 }
 
@@ -702,6 +724,9 @@ function* sanitizeProjectSteps(
     const resolution = normalizeScriptVideoResolution(settings.defaultVideoResolution)
     if (!resolution) throw new ScriptVideoStoreError('项目默认视频分辨率无效')
     settings = { ...settings, defaultVideoResolution: resolution }
+  }
+  if (settings.videoPromptMode !== undefined && !isVideoPromptMode(settings.videoPromptMode)) {
+    throw new ScriptVideoStoreError('请选择有效的视频提示词入参模式')
   }
   input = syncBuiltinStyleSnapshots({ ...input, settings })
   settings = input.settings
@@ -1968,9 +1993,25 @@ export class ScriptVideoStore {
       }
       job.status = 'canceled'
       job.code = 'CANCELED'
-      job.error = '生成已取消，现有内容已保留'
       job.updatedAt = new Date().toISOString()
-      delete job.checkpoint
+      const savedCards = job.action === 'storyboard' ? (job.checkpoint?.cards?.length ?? 0) : 0
+      if (savedCards > 0) {
+        job.error = `生成已取消，已保存 ${savedCards} 段断点（可继续生成）`
+        if (!job.progress || job.progress.completed < savedCards) {
+          job.progress = {
+            phase: job.progress?.phase ?? 'generating',
+            completed: savedCards,
+            total: job.progress?.total ?? 0,
+            ...(job.progress?.batchSize !== undefined ? { batchSize: job.progress.batchSize } : {}),
+          }
+        }
+      } else if (job.action === 'storyboard' && job.assetExtractionCheckpoint) {
+        delete job.checkpoint
+        job.error = '生成已取消，已保存断点（可继续生成）'
+      } else {
+        job.error = '生成已取消，现有内容已保留'
+        delete job.checkpoint
+      }
       return { result: publicScriptVideoJob(job) }
     })
   }

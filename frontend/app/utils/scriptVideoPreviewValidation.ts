@@ -78,11 +78,37 @@ function cardInspectionSignature(card: PreviewCard, assets: readonly PreviewAsse
   ].join('\x1f');
 }
 
+function assetExplicitlyMentionedInPrompt(asset: Pick<PreviewAsset, "name" | "aliases" | "kind">, promptText: string) {
+  if (!promptText.includes("@")) return false;
+  if (asset.name && promptText.includes("@" + asset.name)) return true;
+  if (asset.kind === "character" && asset.name && promptText.includes(`@音色[${asset.name}]`)) return true;
+  return (asset.aliases ?? []).some(alias => {
+    const trimmed = alias.trim();
+    return !!trimmed && promptText.includes("@" + trimmed);
+  });
+}
+
 export function previewAssetsInEpisode(card: PreviewCard, assets: PreviewAsset[], context: PreviewAssetContext) {
   if (!context.episodeAssetIds) return assets;
   if (card.finalPromptEdit?.bodyOnly) return assets;
+  const excluded = new Set(card.excludedAssetIds);
   const editedIds = card.finalPromptEdit ? scriptVideoFinalPromptAssetIds(card.finalPromptEdit, assets) : [];
-  const ids = new Set([...context.episodeAssetIds, ...getPreviewCardBoundAssetIds(card), ...editedIds]);
+  const missingPlanIds = (card.assetPlan?.issues ?? []).flatMap(issue =>
+    issue.code === "ASSET_PLAN_MISSING" && issue.usage === "visual" && issue.candidateIds.length === 1 && !excluded.has(issue.candidateIds[0]!)
+      ? [issue.candidateIds[0]!]
+      : [],
+  );
+  const promptText = card.finalPromptEdit?.text ?? card.prompt ?? "";
+  const explicitlyMentionedIds = promptText.includes("@")
+    ? assets.filter(asset => !excluded.has(asset.id) && assetExplicitlyMentionedInPrompt(asset, promptText)).map(asset => asset.id)
+    : [];
+  const ids = new Set([
+    ...context.episodeAssetIds,
+    ...getPreviewCardBoundAssetIds(card),
+    ...editedIds,
+    ...missingPlanIds,
+    ...explicitlyMentionedIds,
+  ]);
   return assets.filter(asset => ids.has(asset.id));
 }
 
@@ -118,7 +144,7 @@ export function getPreviewMaterialUse(
   context: PreviewAssetContext,
 ) {
   const current = card.promptNeedsSync ? { ...card, prompt: scriptVideoStoryboardBody(card) } : card;
-  return getScriptVideoMaterialUse(current, previewAssetsInEpisode(card, assets, context), context);
+  return getScriptVideoMaterialUse(current, previewAssetsInEpisode(current, assets, context), context);
 }
 
 export function inspectPreviewCardAssets(
@@ -147,7 +173,7 @@ function computePreviewCardAssets(
     const plan = card.assetPlan;
     const ids = new Set(getPreviewCardBoundAssetIds(card));
     const available = assets.filter(asset => ids.has(asset.id) ||
-      isScriptVideoPromptUpload(asset) && prompt.includes('@' + asset.name));
+      assetExplicitlyMentionedInPrompt(asset, prompt));
     const plannedShots = new Map(plan.shots.map(shot => [shot.shotId, shot]));
     const shots = card.shots.map(shot => ({ ...shot,
       visualAssetIds: plannedShots.get(shot.id)?.visualAssetIds ?? [],

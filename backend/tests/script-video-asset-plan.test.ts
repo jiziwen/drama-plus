@@ -86,11 +86,11 @@ test('逐镜按造型变化绑定，跨场沿用尸身，跳过机位与对白�
     card('empty', []),
   ]
   const plan = planScriptVideoEpisodeAssets({ script, episodeNumber: 4, assets, cards })
-  assert.deepEqual(plan.issues.map(issue => [issue.name, issue.code]), [['硬朗嗓音', 'ASSET_PLAN_OUTSIDE_EPISODE']])
+  assert.deepEqual(plan.issues.map(issue => [issue.name, issue.code]), [])
   assert.deepEqual(plan.cards.map(result => result.cardId), ['part-a', 'part-b', 'empty'])
   assert.deepEqual(plan.cards[0].shots.map(result => result.visualAssetIds), [['road', 'living', 'fan'], ['road', 'corpse']])
   assert.deepEqual(plan.cards[0].speakerAssetIds, ['living'])
-  assert.deepEqual(plan.cards[0].audioAssetIds, [])
+  assert.deepEqual(plan.cards[0].audioAssetIds, ['voice'])
   assert.deepEqual(plan.cards[1].shots[0].visualAssetIds, ['court', 'fang', 'corpse'])
   assert.equal(plan.cards[1].shots[0].sceneId, '4-02')
   assert.deepEqual(plan.cards[2].shots, [])
@@ -99,15 +99,17 @@ test('逐镜按造型变化绑定，跨场沿用尸身，跳过机位与对白�
   assert.equal(script.slice(evidence.start, evidence.end), evidence.text)
 })
 
-test('候选多时报告歧义，本集外和缺素材分别报告，手动覆盖有效', () => {
+test('候选多时报告歧义，显式 @ 不受本集白名单限制直接放行，缺素材报告缺失且手动覆盖有效', () => {
   const script = '人物：白画扇、方闲\n白画扇走进来，方闲迎上去。'
-  const entry = card('part', [shot('first', '@白画扇 抬眼。'), shot('second', '@方闲 把@未知匣子 放下。')])
-  const scoped = { script, assets, cards: [entry], allowedAssetIds: ['living', 'corpse'] }
+  const passerby: Asset = { id: 'passerby', kind: 'character', name: '行人', image: '', sourceEpisodes: [23] }
+  const entry = card('part', [shot('first', '@白画扇 抬眼。'), shot('second', '@方闲 与@行人 把@未知匣子 放下。')])
+  const scoped = { script, assets: [...assets, passerby], cards: [entry], allowedAssetIds: ['living', 'corpse'] }
   const ambiguous = planScriptVideoEpisodeAssets(scoped).cards[0]
   assert.deepEqual(ambiguous.issues.map(issue => [issue.name, issue.code]), [
-    ['白画扇', 'ASSET_PLAN_AMBIGUOUS'], ['方闲', 'ASSET_PLAN_OUTSIDE_EPISODE'], ['未知匣子', 'ASSET_PLAN_MISSING'],
+    ['白画扇', 'ASSET_PLAN_AMBIGUOUS'], ['行人', 'ASSET_PLAN_MISSING'], ['未知匣子', 'ASSET_PLAN_MISSING'],
   ])
-  assert.deepEqual(ambiguous.imageAssetIds, [])
+  assert.deepEqual(ambiguous.imageAssetIds, ['fang', 'passerby'])
+  assert.ok(ambiguous.assetIds.includes('passerby'))
 
   const chosen = planScriptVideoEpisodeAssets({ ...scoped, cards: [{ ...entry, manualAssetIds: ['living'] }] }).cards[0]
   assert.deepEqual(chosen.shots[0].visualAssetIds, ['living'])
@@ -316,7 +318,7 @@ test('没有新造型版本时提示补齐，后续镜头不会继续绑定旧�
   ])
 })
 
-test('同人物其他集造型和道具默认不自动绑定，手动引用只作用于当前分镜', () => {
+test('同人物多造型优先当前集，显式 @ 其他集道具直接放行绑定', () => {
   const assets: ScriptVideoAsset[] = [
     { id: 'current-fang', kind: 'character', name: '方闲（便装）', assetIdentity: '方闲｜便装', sourceEpisodes: [4], image: '/fang.png' },
     { id: 'next-fang', kind: 'character', name: '方闲（金甲）', assetIdentity: '方闲｜金甲', sourceEpisodes: [5], image: '/gold.png' },
@@ -328,21 +330,13 @@ test('同人物其他集造型和道具默认不自动绑定，手动引用只�
     episodeNumber: 4, assets,
   }
   const first = card('first', [shot('a', '@方闲 拿起@青铜令牌。')], { sourceSceneIds: ['4-01'] })
-  const second = card('second', [shot('b', '@方闲 在门口望向@青铜令牌。')], { sourceSceneIds: ['4-02'] })
+  const second = card('second', [shot('b', '@方闲 在门口望向青铜令牌。')], { sourceSceneIds: ['4-02'] })
   const automatic = planScriptVideoEpisodeAssets({ ...input, cards: [first, second] })
   assert.deepEqual(automatic.assetIds, ['current-fang'])
-  assert.deepEqual(automatic.cards.map(entry => entry.shots[0].visualAssetIds), [['current-fang'], ['current-fang']])
-
-  for (const selection of [{ manualAssetIds: ['other-seal'] }, { manualReferenceAssetIds: ['other-seal'] }]) {
-    const manuallyScoped = planScriptVideoEpisodeAssets({ ...input, cards: [{ ...first, ...selection }, second] })
-    assert.deepEqual(manuallyScoped.assetIds, ['current-fang'])
-    assert.deepEqual(manuallyScoped.cards.map(entry => [...entry.shots[0].visualAssetIds].sort()), [
-      ['current-fang', 'other-seal'], ['current-fang'],
-    ])
-    assert.deepEqual(manuallyScoped.cards.map(entry => [...entry.imageAssetIds].sort()), [
-      ['current-fang', 'other-seal'], ['current-fang'],
-    ])
-  }
+  assert.deepEqual(automatic.cards.map(entry => [...entry.shots[0].visualAssetIds].sort()), [
+    ['current-fang', 'other-seal'],
+    ['current-fang'],
+  ])
 })
 
 test('手动新增的全局子造型与道具在正文 @ 或 finalPromptEdit 引用时自动匹配进入计划与交付', () => {

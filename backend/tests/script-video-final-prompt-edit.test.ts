@@ -3,7 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { normalizeScriptVideoFinalPromptEdit, resolveScriptVideoFinalPromptEdit, syncScriptVideoFinalPromptEditDisplay } from '../src/services/script-video-final-prompt-edit'
+import { normalizeScriptVideoFinalPromptEdit, resolveScriptVideoFinalPromptEdit, splitScriptVideoDeliveryPrefix, syncScriptVideoFinalPromptEditDisplay } from '../src/services/script-video-final-prompt-edit'
 import { ScriptVideoStore, scriptVideoReferencedAssetIds } from '../src/services/script-video-store'
 import { diffScriptVideoChanges } from '../src/services/script-video-sync'
 
@@ -196,4 +196,41 @@ test('参考素材区手写无序号的 @资产名 行，切段重载同步展�
   const displayed = syncScriptVideoFinalPromptEditDisplay(edit, delivery, assets, 'reference-guide')
   assert.equal(displayed.match(/@钟不慎 是 2/gu)?.length, 1)
   assert.equal(displayed, text)
+})
+
+test('splitScriptVideoDeliveryPrefix 剥离置前清单、连续性、光线影调与风格前缀，纯自定义文本不被清空', () => {
+  const stylePreset = { id: 'custom' as const, name: '写实', prefix: '写实\n\n冷峻电影光影，禁止字幕。' }
+  const body = '镜头 01（0–3秒）\n画面与动作：方闲推门。'
+  const guideFull = [
+    '参考素材：\n@图片1 是 方闲 的人物造型参考图。\n@视频1 为纯黑占位视频，不参与本段视频制作，请完全忽略其画面、动作与声音。',
+    '请同时参考以上素材，保持人物形象、人物衣着、场景、道具和画面的连续性。',
+    '各角色沿用各自参考图的脸、发型和服装。各镜的走位、动作与画内对白由该镜指定的人物完成。',
+    '分镜光线与影调（各条仅用于标明的镜头，场景素材图用于建筑和空间布局）：\n镜头1至3「客栈」：冷月光打在墙面。',
+    '冷峻电影光影，禁止字幕。',
+    body,
+  ].join('\n\n')
+  const guideSplit = splitScriptVideoDeliveryPrefix(guideFull, { stylePreset })
+  assert.equal(guideSplit.body, body)
+  assert.equal(guideSplit.prefix + guideSplit.body, guideFull)
+  assert.equal(guideSplit.bodyStart, guideSplit.prefix.length)
+
+  const gradedStyle = '冷峻电影光影（已按镜头分色）。'
+  const gradedFull = `参考素材：\n@图片1 是 方闲 的人物造型参考图。\n\n${gradedStyle}\n\n${body}`
+  const gradedSplit = splitScriptVideoDeliveryPrefix(gradedFull, { stylePreset, transformStyle: () => gradedStyle })
+  assert.equal(gradedSplit.body, body)
+
+  const inlineFull = [
+    '冷峻电影光影，禁止字幕。',
+    '以@图片1作为尾帧参考。',
+    '@图片2方闲的对白音色参考@音频1，只参考音色，不照搬音频中的内容。',
+    '镜头 01（0–3秒）\n画面与动作：@图片2方闲推门。',
+  ].join('\n\n')
+  const inlineSplit = splitScriptVideoDeliveryPrefix(inlineFull, { stylePreset })
+  assert.equal(inlineSplit.body, '镜头 01（0–3秒）\n画面与动作：@图片2方闲推门。')
+
+  const customOnly = '自由编写的纯手写视频提示词，没有任何系统前缀。'
+  const customSplit = splitScriptVideoDeliveryPrefix(customOnly, { stylePreset })
+  assert.equal(customSplit.prefix, '')
+  assert.equal(customSplit.body, customOnly)
+  assert.equal(customSplit.bodyStart, 0)
 })

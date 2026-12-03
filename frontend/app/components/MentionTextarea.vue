@@ -140,7 +140,7 @@ const { t } = useI18n()
 
 // 无图资产在下拉中显示分组图标兜底（场景=定位、道具=包裹、角色=人物）——按 kind code 判断，不依赖显示文案
 const groupIcon = (kind) => (kind === 'scene' ? MapPin : kind === 'prop' ? Package : kind === 'audio' ? Headphones : kind === 'video' ? Film : User)
-const mentionTokenGroup = kind => kind === 'scene' || kind === 'prop' || kind === 'creature' ? kind : 'role'
+const mentionTokenGroup = kind => kind === 'scene' || kind === 'prop' || kind === 'creature' || kind === 'audio' || kind === 'video' ? kind : 'role'
 
 const props = defineProps({
   modelValue: { type: String, default: '' },

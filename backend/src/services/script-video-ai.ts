@@ -28,7 +28,8 @@ import {
   styleVisualSpecs,
 } from './script-video-style.js'
 import { loadScriptVideoSkill, type ScriptVideoStage } from './script-video-skill.js'
-import { DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE } from './script-video-storyboard-mode.js'
+import { DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE, isCustomScriptVideoStoryboardMode } from './script-video-storyboard-mode.js'
+import { generateCustomTemplateCards, reviseCustomTemplateCard } from './script-video-custom-template.js'
 import { isTextModelInputLimit } from './text-model-input-limit.js'
 import { hasScriptVideoCultivationShots, normalizeScriptVideoCultivationDialogue } from './script-video-cultivation.js'
 import {
@@ -1273,6 +1274,9 @@ export async function generateScriptVideoCards(
   input = scopeStoryboardAssets(input)
   input.signal?.throwIfAborted()
   requireValidInput(input)
+  if (isCustomScriptVideoStoryboardMode(input.storyboardMode)) {
+    return generateCustomTemplateCards(input, runner === runModel ? undefined : runner, options)
+  }
   const sourceAssets = scriptVideoSourceAssetMap(input)
   const saved = options.checkpoint
   const direct = input.outline === undefined
@@ -1739,6 +1743,11 @@ export async function reviseScriptVideoCard(
   runner: ScriptVideoModelRunner = runModel,
 ) {
   input = scopeStoryboardAssets(input)
+  if (input.card?.preservePromptFormat || isCustomScriptVideoStoryboardMode(input.storyboardMode)) {
+    if (!input.card?.prompt?.trim() || !input.instruction?.trim())
+      throw new ScriptVideoAIError('REVISION_REQUIRED', '请选择正式分镜并填写调整意见。')
+    return reviseCustomTemplateCard(input, runner === runModel ? undefined : runner)
+  }
   if (!input.card?.shots?.length || !input.instruction?.trim())
     throw new ScriptVideoAIError('REVISION_REQUIRED', '请选择正式分镜并填写调整意见。')
   if (!input.storyboardMode && hasScriptVideoCultivationShots(input.card.shots)) input = { ...input, storyboardMode: 'cultivation' }

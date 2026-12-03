@@ -49,7 +49,7 @@ function manager(extraAssets = []) {
   const saved = []
   let nextAssetId = 0
   const state = runInNewContext(controller + episodeController + `\n;({
-    assetManageSearch, assetManageKind, managedAssets, assetManageTabs, onAssetManageTabKeydown, editAsset,
+    assetManageSearch, assetManageKind, managedAssets, assetManageTabs, onAssetManageTabKeydown, editAsset, openAssetDetail,
     episodeAssetKind, episodeAssetTabs, visibleEpisodeAssetPackages, expandedEpisodeAssetPackages, toggleEpisodeAssetPackage,
     managedAssetPackages, editingManagedAsset, selectManagedAsset, managedAssetChildDraft,
     beginManagedAssetChild, cancelManagedAssetChild, createManagedAssetChild, onManagedAssetEditorCancel, renameManagedAssetVersion, changeAssetKind,
@@ -430,7 +430,7 @@ test('旧资产点击生图先打开并聚焦提示词，不改动资产；已�
 })
 
 test('只有场景卡片有 MJ 出图，保存提示词后直接提交 MJ 请求', async () => {
-  const actions = section('<div class="vp-asset-edit-actions">', '<label v-if="asset.kind === \'audio\'" class="btn btn-sm vp-asset-replace">')
+  const actions = section('<div class="vp-asset-edit-actions">', '<label v-if="asset.kind === \'audio\'" class="btn btn-sm vp-asset-replace"')
   assert.match(actions, /requestAssetImageGeneration\(asset, \$event\)"[\s\S]*?<\/button>\s*<button\s+v-if="asset\.kind === 'scene'"[\s\S]*?@click="requestAssetImageGeneration\(asset, \$event, 'midjourney'\)"[\s\S]*?MJ 出图/u)
   const generationController = ts.transpileModule(
     section('function assetImageRunning(', 'function openProjectDialog('),
@@ -852,4 +852,190 @@ for (const [kind, file, name, url] of [
   assert.equal(episode.cards[0].prompt, first.prompt)
   assert.deepEqual(episode.cards[1].assetIds, [])
   assert.deepEqual(saved, [project.id])
+})
+
+test('生成分镜或提取资产时不锁定整页，提供取消入口、点击图片看大图与一键导出资产', () => {
+  // 1. 页面容器不因 busy 进入 inert 整页锁定
+  const materialsDiv = section('v-if="episodeOpen && stage === \'materials\'"', '<section class="vp-script-editor">')
+  assert.doesNotMatch(materialsDiv, /:inert="[^"]*\bbusy\b/u)
+  const workbenchDiv = section('ref="workbench"', '<div ref="editingWarningEditor"')
+  assert.doesNotMatch(workbenchDiv, /:inert="[^"]*\bbusy\b/u)
+
+  // 2. 剧本与资产页和资产弹框：点击图片看大图，点击其他区域直接进资产详情（不弹大弹框）
+  const materialsGrid = section('<div v-if="visibleEpisodeAssetPackages.length" class="vp-material-grid">', '<p v-else-if="episodeAssets.length"')
+  assert.match(materialsGrid, /class="vp-asset-package-cover vp-asset-preview-trigger"[\s\S]*?assetImagePreview\?\.open\(/u)
+  assert.match(materialsGrid, /openAssetDetail\(subject\.versions\[0\]!\.asset\.id, \$event\)/u)
+  assert.match(materialsGrid, /@click="openAssetDetail\(asset\.id, \$event\)"/u)
+
+  // 资产详情 dialog 不再受 dialog === 'assets' 限制，且按单个 assetId 独立挂载，避免旧角色卡片残留叠加；watch(episodeOpen) 位于 episodeOpen 声明之后（避免 SSR TDZ 500）
+  assert.match(source, /<dialog\s+v-if="episodeOpen && !!editingManagedAsset"\s+:key="editingManagedAsset\.assetId"\s+ref="managedAssetEditor"/u)
+  assert.match(source, /<div ref="managedAssetMenuHost" class="vp-managed-asset-menu-host" \/>/u)
+  assert.match(source, /:teleport-to="managedAssetMenuHost \|\| managedAssetEditor \|\| 'body'"/u)
+  const appMenuSource = readFileSync(new URL('../app/components/AppMenu.vue', import.meta.url), 'utf8')
+  assert.match(appMenuSource, /<Teleport :to="resolvedTeleportTo">/u)
+  assert.match(appMenuSource, /return props\.teleportTo \|\| 'body'/u)
+  assert.match(source, /<dialog\s+v-if="episodeOpen"\s+ref="assetDeleteDialog"/u)
+  const episodeOpenDecl = source.indexOf('const episodeOpen = computed(')
+  const episodeOpenWatch = source.indexOf('watch([episodeOpen,')
+  assert.ok(episodeOpenDecl >= 0 && episodeOpenWatch > episodeOpenDecl)
+
+  const modalGrid = section('<div class="vp-asset-edit-grid">', '<div v-if="!managedAssets.length"')
+  assert.match(modalGrid, /class="vp-managed-asset-main"[\s\S]*?@click="selectManagedAsset\(subject\.primary\.assetId, \$event\)"/u)
+  assert.match(modalGrid, /class="vp-managed-asset-cover vp-asset-preview-trigger"[\s\S]*?assetImagePreview\?\.open\(/u)
+  assert.match(modalGrid, /class="vp-managed-asset-edit"[\s\S]*?@click\.stop="selectManagedAsset\(subject\.primary\.assetId, \$event\)"/u)
+  assert.match(modalGrid, /class="vp-managed-asset-child-preview vp-asset-preview-trigger"[\s\S]*?assetImagePreview\?\.open\(/u)
+
+  // AssetImagePreview 不因残留 asset.value 锁死后续点击
+  const previewSource = readFileSync(new URL('../app/components/AssetImagePreview.vue', import.meta.url), 'utf8')
+  assert.doesNotMatch(previewSource, /if \(!image \|\| !viewer \|\| viewer\.open \|\| asset\.value\)/u)
+
+  // 3. 资产提取、生图与配音取消入口，以及一键导出资产入口
+  assert.match(source, /@click="cancelAssetExtraction\(currentExtractionJob\.id\)"/u)
+  assert.match(source, /@click="cancelAssetImages\(\)"/u)
+  assert.match(source, /@click="cancelAssetImages\(\[asset\.id\]\)"/u)
+  assert.match(source, /@cancel-generate="cancelCharacterVoiceGeneration\(asset\.id\)"/u)
+  assert.match(source, /@click="exportProjectAssets"/u)
+  assert.match(source, /一键导出资产/u)
+})
+
+test('本集资产点击非图片区域通过 openAssetDetail 直接打开详情，不弹出项目资产大弹框', () => {
+  const app = manager()
+  assert.equal(app.dialog.value, null)
+  app.openAssetDetail('hero')
+  assert.equal(app.dialog.value, null)
+  assert.equal(app.editingAssetId.value, 'hero')
+  assert.equal(app.editingManagedAsset.value?.assetId, 'hero')
+
+  app.editAsset('gate')
+  assert.equal(app.dialog.value, 'assets')
+  assert.equal(app.editingAssetId.value, 'gate')
+})
+
+test('替换资产图片时立刻进入替换中状态、展示本地预览并在完成后释放，失败时记录弹框内错误', async () => {
+  const replaceLabel = section('<label v-else class="btn btn-sm vp-asset-replace"', '</label>')
+  assert.match(replaceLabel, /:class="\{ 'is-replacing': replacingImages\.has\(asset\.id\) \}"/u)
+  assert.match(replaceLabel, /:aria-busy="replacingImages\.has\(asset\.id\)"/u)
+  assert.match(replaceLabel, /<LoaderCircle v-if="replacingImages\.has\(asset\.id\)"/u)
+  assert.match(replaceLabel, /replacingImages\.has\(asset\.id\) \? '替换中…' : '替换图片'/u)
+  assert.match(source, /if \(replacingImages\.value\.has\(asset\.id\)\) return '替换中…'/u)
+  assert.match(source, /<span v-if="replacingImagePreviews\[asset\.id\]" class="vp-asset-edit-image is-replacing"/u)
+  assert.match(source, /<p v-if="replacingImageErrors\[asset\.id\]" class="vp-asset-error vp-asset-replace-error" role="alert">/u)
+
+  const replaceController = ts.transpileModule(
+    section('const replacingImages =', 'function releaseAssetImage('),
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } },
+  ).outputText
+  const asset = { id: 'hero', kind: 'character', name: '燕庆', image: '' }
+  const project = { id: 'project', assets: [asset] }
+  let resolveUpload
+  let rejectUpload
+  let nextPromise = () => new Promise((resolve, reject) => { resolveUpload = resolve; rejectUpload = reject })
+  const saved = [], errors = [], successes = [], revoked = []
+  const ctx = runInNewContext(replaceController + '\n;({ replacingImages, replacingImagePreviews, replacingImageErrors, replaceAssetImage })', {
+    Error,
+    ref,
+    currentProject: ref(project),
+    localProject: () => project,
+    requireSharedProjectEdit: () => true,
+    uploadAPI: { image: () => nextPromise() },
+    saveProjectNow: async id => saved.push(id),
+    URL: { createObjectURL: () => 'blob:preview-1', revokeObjectURL: url => revoked.push(url) },
+    toast: { success: msg => successes.push(msg), error: msg => errors.push(msg) },
+  })
+
+  const input = { files: [{ name: 'yanqing.png' }], value: 'C:\\fakepath\\yanqing.png' }
+  const task = ctx.replaceAssetImage('hero', { target: input })
+  assert.equal(ctx.replacingImages.value.has('hero'), true)
+  assert.equal(ctx.replacingImagePreviews.value.hero, 'blob:preview-1')
+
+  resolveUpload({ url: '/static/uploads/yanqing.png' })
+  await task
+  assert.equal(ctx.replacingImages.value.has('hero'), false)
+  assert.equal(ctx.replacingImagePreviews.value.hero, undefined)
+  assert.equal(asset.image, '/static/uploads/yanqing.png')
+  assert.deepEqual(saved, ['project'])
+  assert.deepEqual(revoked, ['blob:preview-1'])
+  assert.deepEqual(successes, ['素材图片已替换'])
+  assert.equal(input.value, '')
+
+  const failInput = { files: [{ name: 'bad.png' }], value: 'bad.png' }
+  const failedTask = ctx.replaceAssetImage('hero', { target: failInput })
+  assert.equal(ctx.replacingImages.value.has('hero'), true)
+  rejectUpload(new Error('文件过大'))
+  await failedTask
+  assert.equal(ctx.replacingImages.value.has('hero'), false)
+  assert.equal(ctx.replacingImageErrors.value.hero, '文件过大')
+  assert.deepEqual(errors, ['文件过大'])
+})
+
+test('已有角色声音模型缓存时后台刷新不置灰开始生成，且旧资产弹框 close 事件不误关新弹框', async () => {
+  const voiceLoaderSource = ts.transpileModule(
+    section('let voiceOptionsVersion = 0', 'watch([selectedProjectId, loadingProjects, voiceSettingsRevision]'),
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } },
+  ).outputText
+  const selectedProjectId = ref('project-1')
+  const loadingProjects = ref(false)
+  const voiceGenerationOptions = ref([])
+  const voiceGenerationMessage = ref('')
+  const voiceOptionsLoading = ref(false)
+  let resolveReq
+  let rejectReq
+  const calls = []
+  const { loadVoiceGenerationOptions } = runInNewContext(voiceLoaderSource + '\n;({ loadVoiceGenerationOptions })', {
+    Error,
+    AbortSignal: undefined,
+    alive: true,
+    requestController: { signal: {} },
+    selectedProjectId,
+    loadingProjects,
+    voiceGenerationOptions,
+    voiceGenerationMessage,
+    voiceOptionsLoading,
+    scriptVideoRequest: (url) => {
+      calls.push(url)
+      return new Promise((resolve, reject) => { resolveReq = resolve; rejectReq = reject })
+    },
+  })
+
+  // 首次加载进入 loading
+  const first = loadVoiceGenerationOptions()
+  assert.equal(voiceOptionsLoading.value, true)
+  resolveReq({ options: [{ configId: 7, model: 'jimeng-seedance-2.0-mini', label: '即梦积分', resolution: '720p' }] })
+  await first
+  assert.equal(voiceOptionsLoading.value, false)
+  assert.equal(voiceGenerationOptions.value.length, 1)
+
+  // 同项目再次打开资产弹框时静默刷新：不置 loading=true，且失败时不清空已有可用服务
+  const second = loadVoiceGenerationOptions()
+  assert.equal(voiceOptionsLoading.value, false)
+  assert.equal(voiceGenerationOptions.value.length, 1)
+  rejectReq(new Error('网络波动'))
+  await second
+  assert.equal(voiceOptionsLoading.value, false)
+  assert.equal(voiceGenerationOptions.value.length, 1)
+  assert.equal(voiceGenerationMessage.value, '网络波动')
+
+  // 旧 dialog 的延迟 close 事件不应误清空当前新打开资产的 editingAssetId
+  const closeSource = ts.transpileModule(
+    section('function onManagedAssetEditorClose(', 'function onManagedAssetEditorCancel('),
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } },
+  ).outputText
+  const currentDialog = { open: true }
+  const oldDialog = { open: false }
+  const editorRef = ref(currentDialog)
+  const editingAssetId = ref('yanqing-child')
+  const { onManagedAssetEditorClose } = runInNewContext(closeSource + '\n;({ onManagedAssetEditorClose })', {
+    managedAssetEditor: editorRef,
+    managedAssetChildDraft: ref(undefined),
+    managedAssetMergeDraft: ref(undefined),
+    addingAliasForAssetId: ref(''),
+    aliasInputDraft: ref(''),
+    editingAssetId,
+    managedAssetReturnFocus: undefined,
+  })
+  onManagedAssetEditorClose({ target: oldDialog })
+  assert.equal(editingAssetId.value, 'yanqing-child')
+  editorRef.value.open = false
+  onManagedAssetEditorClose({ target: editorRef.value })
+  assert.equal(editingAssetId.value, '')
 })

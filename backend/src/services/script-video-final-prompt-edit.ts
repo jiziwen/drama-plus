@@ -1,7 +1,13 @@
 import { scriptVideoAudioReferences, type MentionAsset } from './script-video-mentions.js'
+import { splitScriptVideoPromptStyle, type ScriptVideoStylePreset } from './script-video-style.js'
 
 export type ScriptVideoFinalPromptBinding = { tag: string; key: string; name: string; named?: true }
-export type ScriptVideoFinalPromptEdit = { text: string; references: ScriptVideoFinalPromptBinding[] }
+export type ScriptVideoFinalPromptEdit = {
+  text: string
+  references: ScriptVideoFinalPromptBinding[]
+  promptMode?: 'reference-guide' | 'inline'
+  bodyOnly?: true
+}
 export const SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT = 50_000
 
 type ResolvedPart = { text: string; binding?: Pick<ScriptVideoFinalPromptBinding, 'key' | 'name'>; named?: boolean }
@@ -34,7 +40,10 @@ export function normalizeScriptVideoFinalPromptEdit(input: unknown): ScriptVideo
     if (!reference.named) keys.add(reference.key)
     return { tag: reference.tag, key: reference.key, name: reference.name, ...(reference.named === true && { named: true as const }) }
   })
-  return { text: input.text, references }
+  const promptMode = input.promptMode === 'reference-guide' || input.promptMode === 'inline'
+    ? input.promptMode : undefined
+  const bodyOnly = input.bodyOnly === true ? true as const : undefined
+  return { text: input.text, references, ...(promptMode && { promptMode }), ...(bodyOnly && { bodyOnly }) }
 }
 
 function escapeRegExp(value: string) {
@@ -127,6 +136,19 @@ export function syncScriptVideoFinalPromptEditDisplay(
   const editText = edit.text.replace(/\r\n?/gu, '\n')
   const deliveredText = delivery.prompt.replace(/\r\n?/gu, '\n')
   if (!editText.trim()) return editText
+  if (edit.bodyOnly) {
+    const resolved = resolveScriptVideoFinalPromptEdit({ ...edit, text: editText }, assets)
+    const currentTags = new Map<string, string>()
+    for (const item of [...(delivery.images ?? []), ...(delivery.audios ?? []), ...(delivery.videos ?? [])]) {
+      if (item.key && item.tag) currentTags.set(item.key, item.tag)
+    }
+    return resolved.parts.map(({ text: chunk, binding, named }, index) => {
+      if (!binding || named) return chunk
+      const latestTag = currentTags.get(binding.key)
+      if (latestTag) return latestTag
+      return resolved.parts[index + 1]?.text.startsWith(binding.name) ? '' : binding.name
+    }).join('')
+  }
   const resolved = resolveScriptVideoFinalPromptEdit({ ...edit, text: editText }, assets)
   if (!resolved.parts.some(part => part.named)) return deliveredText
 
@@ -187,4 +209,88 @@ export function syncScriptVideoFinalPromptEditDisplay(
     }
   }
   return text
+}
+
+const REFERENCE_GUIDE_HEADING = /^参考素材[：:][ \t]*\n/u
+const CONTINUITY_BOILERPLATE = /^请同时参考以上素材，保持人物形象、(?:人物音色|人物衣着)、场景、道具和画面的连续性。[ \t]*(?:\n|$)/u
+const CAST_CONTINUITY_BOILERPLATE = /^各角色沿用各自参考图的脸、发型和服装。各镜的走位、动作与画内对白由该镜指定的人物完成。[ \t]*(?:\n|$)/u
+const BLACK_VIDEO_BOILERPLATE = /^(?:@?视频\d+|@?图\d+|<Video \d+>) 为纯黑占位视频，不参与本段视频制作，请完全忽略其画面、(?:运镜|动作)与声音。[ \t]*(?:\n|$)/u
+const OPENING_FRAME_BOILERPLATE = /^(?:以(?:@?图片\d+|@?图\d+|图\d+|<Picture \d+>)作为(?:本段首帧，这是从上一段成片[^\n]+开场保持该帧的构图、机位、角色站位和道具状态，接着完成当前动作，再按本段分镜继续。|尾帧参考。)|本次提交的首帧是从上一段成片[^\n]+开场保持该帧的构图、机位、角色站位和道具状态，接着完成当前动作，再按本段分镜继续。)[ \t]*(?:\n|$)/u
+const SPACE_CONTINUITY_BOILERPLATE = /^本段全程在[^\n]+，机位和景别随分镜变化，拍摄空间保持一致。[ \t]*(?:\n|$)/u
+const LIGHTING_PLAN_HEADING = /^分镜光线与影调（[^）\n]+）[：:][ \t]*\n/u
+const INLINE_IMAGE_HEADER_PARAGRAPH = /^(?:(?:@?图片\d+|@?图\d+|图\d+|<Picture \d+>)(?:\s+[^\n（）]+（[^（）\n]+）|\s+是\s+[^\n。]+参考图(?:（[^（）\n]+）)?。))(?:，(?:@?图片\d+|@?图\d+|图\d+|<Picture \d+>)(?:\s+[^\n（）]+（[^（）\n]+）|\s+是\s+[^\n。]+参考图(?:（[^（）\n]+）)?。))*$/u
+const INLINE_VOICE_LINE = /^[^\n]+的(?:角色|对白|配音)音色参考(?:@?音频\d+|@?图\d+|<Audio \d+>)，只参考音色，不照搬音频中的内容。[ \t]*$/u
+
+function consumeParagraph(text: string): { paragraph: string; nextIndex: number } {
+  const blank = /\n[ \t]*\n/u.exec(text)
+  if (!blank) return { paragraph: text, nextIndex: text.length }
+  let nextIndex = blank.index + blank[0].length
+  while (text[nextIndex] === '\n' || text[nextIndex] === ' ' || text[nextIndex] === '\t') nextIndex++
+  return { paragraph: text.slice(0, blank.index), nextIndex }
+}
+
+/** 将视频交付提示词拆分为「系统自动前置前缀」与「可编辑分镜正文」，
+ *  确保编辑区不堆叠参考素材清单、连续性说明、光线说明与风格前缀，只在「最终提示词」中完整呈现。 */
+export function splitScriptVideoDeliveryPrefix(
+  prompt: string,
+  options?: {
+    stylePreset?: ScriptVideoStylePreset
+    transformStyle?: (prefix: string) => string
+  },
+): { prefix: string; body: string; bodyStart: number } {
+  const normalized = prompt.replace(/\r\n?/gu, '\n')
+  let cursor = 0
+  const advanceWhitespace = () => {
+    while (cursor < normalized.length && (normalized[cursor] === '\n' || normalized[cursor] === ' ' || normalized[cursor] === '\t')) {
+      cursor++
+    }
+  }
+  for (let guard = 0; guard < 16 && cursor < normalized.length; guard++) {
+    const remaining = normalized.slice(cursor)
+    if (REFERENCE_GUIDE_HEADING.test(remaining) || LIGHTING_PLAN_HEADING.test(remaining)) {
+      cursor += consumeParagraph(remaining).nextIndex
+      continue
+    }
+    const fixedMatch = CONTINUITY_BOILERPLATE.exec(remaining)
+      ?? CAST_CONTINUITY_BOILERPLATE.exec(remaining)
+      ?? BLACK_VIDEO_BOILERPLATE.exec(remaining)
+      ?? OPENING_FRAME_BOILERPLATE.exec(remaining)
+      ?? SPACE_CONTINUITY_BOILERPLATE.exec(remaining)
+    if (fixedMatch) {
+      cursor += fixedMatch[0].length
+      advanceWhitespace()
+      continue
+    }
+    const { paragraph, nextIndex } = consumeParagraph(remaining)
+    const trimmedParagraph = paragraph.trim()
+    if (trimmedParagraph) {
+      if (INLINE_IMAGE_HEADER_PARAGRAPH.test(trimmedParagraph)) {
+        cursor += nextIndex
+        continue
+      }
+      const lines = trimmedParagraph.split('\n').map(line => line.trim()).filter(Boolean)
+      if (lines.length > 0 && lines.every(line => INLINE_VOICE_LINE.test(line))) {
+        cursor += nextIndex
+        continue
+      }
+    }
+    if (options?.stylePreset) {
+      const styleSplit = splitScriptVideoPromptStyle(remaining, options.stylePreset, options.transformStyle)
+      if (styleSplit.prefix.length > 0) {
+        cursor += styleSplit.prefix.length
+        advanceWhitespace()
+        continue
+      }
+    }
+    break
+  }
+  if (cursor >= normalized.length) {
+    // 绝不把仅含前缀或纯自定义文本的提示词裁成空正文导致无法编辑
+    return { prefix: '', body: normalized, bodyStart: 0 }
+  }
+  return {
+    prefix: normalized.slice(0, cursor),
+    body: normalized.slice(cursor),
+    bodyStart: cursor,
+  }
 }

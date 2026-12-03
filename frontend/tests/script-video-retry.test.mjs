@@ -8,6 +8,7 @@ import { formatJimengScriptPrompt } from '../../backend/src/services/jimeng-refe
 import { resolveScriptVideoCardDuration, scriptVideoModelDuration } from '../../backend/src/services/script-video-capabilities.ts'
 import { officialScriptVideoUrl } from '../../backend/src/services/script-video-versions.ts'
 import { buildScriptVideoDelivery, scriptVideoDeliveryTags } from '../../backend/src/services/script-video-delivery.ts'
+import { splitScriptVideoDeliveryPrefix } from '../../backend/src/services/script-video-final-prompt-edit.ts'
 import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../../backend/src/services/script-video-resolution.ts'
 import { hasScriptVideoPromptBody, splitScriptVideoPromptStyle } from '../../backend/src/services/script-video-style.ts'
 import { previousScriptVideoCard } from '../../backend/src/services/script-video-predecessor.ts'
@@ -105,7 +106,7 @@ function controller(initialTasks = [], {
     validatePreviewCards: () => ({ ok: true }),
     getScriptVideoMissingVoices: missingVoices,
     buildScriptVideoDelivery: (card, assets, options) => options.preview ? buildScriptVideoDelivery(card, assets, options) : { voices: [] },
-    scriptVideoDeliveryTags, hasScriptVideoPromptBody, splitScriptVideoPromptStyle, resolveScriptVideoCardDuration, scriptVideoModelDuration, formatJimengScriptPrompt,
+    scriptVideoDeliveryTags, hasScriptVideoPromptBody, splitScriptVideoPromptStyle, splitScriptVideoDeliveryPrefix, resolveScriptVideoCardDuration, scriptVideoModelDuration, formatJimengScriptPrompt,
     toast: { error: message => toasts.push(message), success: () => {}, info: message => toasts.push(message) },
     scriptVideoRequest: async (path, method = 'GET', body) => {
       calls.push({ path, method, body })

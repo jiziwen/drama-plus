@@ -88,12 +88,16 @@ test('允许模型配音时清除手改稿失效的音色说明，同编号的�
   const clip: ScriptVideoDeliveryCard = { duration: 4, assetIds: [actor.id], prompt: '镜头 01（0–4秒）\n画面与动作：@方闲走进大堂。',
     shots: [{ duration: 4, dialogue: '方闲：「你好。」', visualAssetIds: [actor.id], speakerAssetIds: [actor.id] }],
     finalPromptEdit: edit }
-  for (const promptMode of ['reference-guide', 'inline'] as const) {
-    const delivery = buildScriptVideoDelivery(clip, [actor], { ...options, promptMode })
-    assert.equal(delivery.prompt, `参考素材：\n${imageRow}\n\n${body}`)
-    assert.deepEqual(delivery.voices, [])
-    assert.deepEqual(delivery.missingVoices, [])
-  }
+  const guideDelivery = buildScriptVideoDelivery(clip, [actor], { ...options, promptMode: 'reference-guide' })
+  assert.equal(guideDelivery.prompt, `参考素材：\n${imageRow}\n\n${body}`)
+  assert.deepEqual(guideDelivery.voices, [])
+  assert.deepEqual(guideDelivery.missingVoices, [])
+  const inlineDelivery = buildScriptVideoDelivery(clip, [actor], { ...options, promptMode: 'inline' })
+  assert.doesNotMatch(inlineDelivery.prompt, /^参考素材：/u)
+  assert.match(inlineDelivery.prompt, /画面与动作：@图片1方闲走进大堂。/u)
+  assert.match(inlineDelivery.prompt, /「@音频1 是台词原文。」/u)
+  assert.deepEqual(inlineDelivery.voices, [])
+  assert.deepEqual(inlineDelivery.missingVoices, [])
   const other = assets[2]
   const staleCapture = { tag: '@音频3', key: `audio:${actor.id}`, name: actor.name }
   const both = buildScriptVideoDelivery({ ...clip, assetIds: [actor.id, other.id], shots: [{ ...clip.shots[0],
@@ -386,15 +390,17 @@ test('手改最终提示词按素材身份重新编号，并去掉手改稿未�
   }
   for (const promptMode of ['inline', 'reference-guide'] as const) {
     const delivery = buildScriptVideoDelivery(edited, catalog, { ...options, ...frames, promptMode })
-    assert.deepEqual(delivery.images.map(asset => asset.id), assets.map(asset => asset.id))
+    assert.deepEqual(delivery.images.map(asset => asset.id), ['sword'])
     assert.deepEqual(delivery.voices.map(voice => voice.asset.id), ['gu', 'xiao'])
     const detailIndex = delivery.imageBindings.find(binding => binding.assetId === detail.id)?.index
+    assert.equal(detailIndex, 1)
     assert.equal(detailIndex, delivery.imageBindings.find(binding => binding.assetId === 'sword')?.index)
     if (promptMode === 'inline') {
-      assert.equal(delivery.prompt, `从@图片5接戏，光线跟随@图片6。看@图片${detailIndex}绣春刀局部，演员声音参考@音频1。保留旧纸伞和无用道具的文字说明。`)
+      assert.equal(delivery.prompt, `暖色电影光线，禁止字幕。\n\n从@图片2接戏，光线跟随@图片3。看@图片${detailIndex}绣春刀局部，演员声音参考@音频1。保留旧纸伞和无用道具的文字说明。`)
+      assert.equal(delivery.prompt.slice(delivery.bodyStart ?? 0), `从@图片2接戏，光线跟随@图片3。看@图片${detailIndex}绣春刀局部，演员声音参考@音频1。保留旧纸伞和无用道具的文字说明。`)
     } else {
       assert.match(delivery.prompt, new RegExp(`^参考素材：\\n@图片${detailIndex} 是 绣春刀`))
-      assert.ok(delivery.prompt.endsWith('从@图片5接戏，光线跟随@图片6。看绣春刀局部，演员声音参考@音频1。保留旧纸伞和无用道具的文字说明。'))
+      assert.ok(delivery.prompt.endsWith('从@图片2接戏，光线跟随@图片3。看绣春刀局部，演员声音参考@音频1。保留旧纸伞和无用道具的文字说明。'))
     }
     assert.deepEqual(delivery.warnings, ['最终提示词中的参考素材「旧纸伞」当前不可用。', '最终提示词中的参考素材「无用道具」当前不可用。'])
   }
@@ -714,4 +720,147 @@ test('缺图的已绑定图片在预览中给出警告，提交时拒绝静默�
   const preview = buildScriptVideoDelivery(selected, catalog, { ...options, preview: true })
   assert.ok(preview.warnings?.some(message => message.includes('绣春刀')))
   assert.deepEqual(preview.images.map(asset => asset.id), ['gu'])
+})
+
+test('已有手改最终提示词时，在素材说明置前与逐处引用间切换按目标模式重建并保留正文修改', () => {
+  const guideInitial = buildScriptVideoDelivery(card, assets, { ...options, stylePreset })
+  assert.ok(typeof guideInitial.bodyStart === 'number' && guideInitial.bodyStart > 0)
+  const guideBody = guideInitial.prompt.slice(guideInitial.bodyStart)
+  assert.doesNotMatch(guideBody, /参考素材：|暖色电影光线|@/u)
+  assert.match(guideBody, /望向萧天策_将军盔甲。/u)
+  const editedGuideText = guideInitial.prompt.replace('望向萧天策_将军盔甲。', '冷冷望向萧天策_将军盔甲。')
+  const cardWithGuideEdit: ScriptVideoDeliveryCard = {
+    ...card,
+    finalPromptEdit: {
+      text: editedGuideText,
+      promptMode: 'reference-guide',
+      references: guideInitial.imageBindings.map(item => ({
+        tag: `@图片${item.index}`, key: `image:${item.assetId}`, name: assets.find(a => a.id === item.assetId)!.name,
+      })),
+    },
+  }
+  const switchedToInline = buildScriptVideoDelivery(cardWithGuideEdit, assets, { ...options, stylePreset, promptMode: 'inline' })
+  assert.doesNotMatch(switchedToInline.prompt, /^参考素材：/u)
+  assert.match(switchedToInline.prompt, /冷冷望向@图片3萧天策_将军盔甲。/u)
+  assert.ok(typeof switchedToInline.bodyStart === 'number' && switchedToInline.bodyStart > 0)
+
+  const editedInlineText = switchedToInline.prompt.replace('抬眼。', '缓缓抬眼。')
+  const cardWithInlineEdit: ScriptVideoDeliveryCard = {
+    ...card,
+    finalPromptEdit: {
+      text: editedInlineText,
+      promptMode: 'inline',
+      references: switchedToInline.imageBindings.map(item => ({
+        tag: `@图片${item.index}`, key: `image:${item.assetId}`, name: assets.find(a => a.id === item.assetId)!.name,
+      })),
+    },
+  }
+  const switchedToGuide = buildScriptVideoDelivery(cardWithInlineEdit, assets, { ...options, stylePreset, promptMode: 'reference-guide' })
+  assert.match(switchedToGuide.prompt, /^参考素材：\n@图片1 是 北城门/u)
+  assert.match(switchedToGuide.prompt, /缓缓抬眼。/u)
+  assert.doesNotMatch(switchedToGuide.prompt.slice(switchedToGuide.bodyStart ?? 0), /@图片\d+|@萧天策_将军盔甲|参考素材：/u)
+  assert.match(switchedToGuide.editableBody, /@萧天策_将军盔甲/u)
+})
+
+test('全删后重新手写短句自动补回项目风格前缀，引用角色音色不输出重复的音色[...]包裹', () => {
+  const rewritten: ScriptVideoDeliveryCard = {
+    ...card,
+    finalPromptEdit: {
+      text: '33 是的弟弟',
+      promptMode: 'reference-guide',
+      references: [],
+    },
+  }
+  const withStyle = buildScriptVideoDelivery(rewritten, assets, { ...options, stylePreset })
+  assert.match(withStyle.prompt, /暖色电影光线，禁止字幕。/u)
+  assert.equal(withStyle.prompt.slice(withStyle.bodyStart ?? 0), '33 是的弟弟')
+
+  const inlineRewritten = buildScriptVideoDelivery(rewritten, assets, { ...options, stylePreset, promptMode: 'inline' })
+  assert.ok(inlineRewritten.prompt.startsWith('暖色电影光线，禁止字幕。'))
+  assert.equal(inlineRewritten.prompt.slice(inlineRewritten.bodyStart ?? 0), '33 是的弟弟')
+
+  const withRoleVoice: ScriptVideoDeliveryCard = {
+    ...card,
+    finalPromptEdit: {
+      text: '@音色[顾凌天_黑色锦袍]',
+      promptMode: 'reference-guide',
+      references: [{ tag: '@音色[顾凌天_黑色锦袍]', key: 'audio:gu', name: '音色[顾凌天_黑色锦袍]', named: true }],
+    },
+  }
+  const voiceDelivered = buildScriptVideoDelivery(withRoleVoice, assets, { ...options, stylePreset })
+  assert.match(voiceDelivered.prompt, /暖色电影光线，禁止字幕。/u)
+  assert.match(voiceDelivered.prompt, /@音频1 是 顾凌天_黑色锦袍 的配音音色参考/u)
+  assert.doesNotMatch(voiceDelivered.prompt, /音色\[顾凌天_黑色锦袍\]/u)
+  assert.equal(voiceDelivered.prompt.slice(voiceDelivered.bodyStart ?? 0), '顾凌天_黑色锦袍的音色')
+
+  // 原有 4 张绑定图全删后只重写 @萧天策_将军盔甲，仅保留 1 张图且编号从 @图片1 起算，占位视频排在最后
+  const singleMention: ScriptVideoDeliveryCard = {
+    ...card,
+    duration: 12,
+    finalPromptEdit: {
+      text: '@萧天策_将军盔甲',
+      promptMode: 'reference-guide',
+      references: [
+        ...assets.map((asset, i) => ({ tag: `@图片${i + 1}`, key: `image:${asset.id}`, name: asset.name })),
+        { tag: '@萧天策_将军盔甲', key: 'image:xiao', name: '萧天策_将军盔甲', named: true },
+      ],
+    },
+  }
+  const singleDelivered = buildScriptVideoDelivery(singleMention, assets, {
+    ...options, stylePreset, duration: 12, blackVideoReference: true,
+  })
+  assert.deepEqual(singleDelivered.images.map(asset => asset.id), ['xiao'])
+  assert.match(singleDelivered.prompt, /^参考素材：\n@图片1 是 萧天策_将军盔甲 的人物造型参考图。/u)
+  assert.doesNotMatch(singleDelivered.prompt, /@图片[234]/u)
+  assert.ok(singleDelivered.prompt.indexOf('@音频1') < singleDelivered.prompt.indexOf('@视频1'))
+})
+
+test('方案 B（bodyOnly）：一旦改动即严格以编辑正文为准，清空归零、单人无对白不带音频、有对白或配音指令才带音色', () => {
+  const emptyEdit: ScriptVideoDeliveryCard = {
+    ...card,
+    duration: 12,
+    finalPromptEdit: { text: '', promptMode: 'reference-guide', bodyOnly: true, references: [] },
+  }
+  const emptyDelivered = buildScriptVideoDelivery(emptyEdit, assets, { ...options, stylePreset, duration: 12, blackVideoReference: true })
+  assert.equal(emptyDelivered.prompt, '')
+  assert.deepEqual(emptyDelivered.images, [])
+  assert.deepEqual(emptyDelivered.voices, [])
+  assert.deepEqual(getScriptVideoMaterialUse(emptyEdit, assets, options).imageIds, [])
+  assert.deepEqual(getScriptVideoMaterialUse(emptyEdit, assets, options).speakerIds, [])
+
+  // 只写 @萧天策_将军盔甲（无对白）：只有 1 张图 @图片1、无音频、@视频1 在最后、带项目风格
+  const silentSingle: ScriptVideoDeliveryCard = {
+    ...card,
+    duration: 12,
+    finalPromptEdit: {
+      text: '@萧天策_将军盔甲',
+      promptMode: 'reference-guide',
+      bodyOnly: true,
+      references: [{ tag: '@萧天策_将军盔甲', key: 'image:xiao', name: '萧天策_将军盔甲', named: true }],
+    },
+  }
+  const silentDelivered = buildScriptVideoDelivery(silentSingle, assets, { ...options, stylePreset, duration: 12, blackVideoReference: true })
+  assert.deepEqual(silentDelivered.images.map(asset => asset.id), ['xiao'])
+  assert.deepEqual(silentDelivered.voices, [])
+  assert.match(silentDelivered.prompt, /^参考素材：\n@图片1 是 萧天策_将军盔甲 的人物造型参考图。\n@视频1 为纯黑占位视频/u)
+  assert.match(silentDelivered.prompt, /暖色电影光线，禁止字幕。/u)
+  assert.equal(silentDelivered.prompt.slice(silentDelivered.bodyStart), '萧天策_将军盔甲')
+  assert.equal(silentDelivered.editableBody, '@萧天策_将军盔甲')
+
+  // 加上对白或仙侠【配音指令】后，仅该说话人自动带音频且 @视频1 排在最后
+  const spokenSingle: ScriptVideoDeliveryCard = {
+    ...card,
+    duration: 12,
+    finalPromptEdit: {
+      text: '【配音指令】：@萧天策_将军盔甲｜男｜沉稳｜「原地待命。」',
+      promptMode: 'reference-guide',
+      bodyOnly: true,
+      references: [{ tag: '@萧天策_将军盔甲', key: 'image:xiao', name: '萧天策_将军盔甲', named: true }],
+    },
+  }
+  const spokenDelivered = buildScriptVideoDelivery(spokenSingle, assets, { ...options, stylePreset, duration: 12, blackVideoReference: true })
+  assert.deepEqual(spokenDelivered.images.map(asset => asset.id), ['xiao'])
+  assert.deepEqual(spokenDelivered.voices.map(group => group.asset.id), ['xiao'])
+  assert.ok(spokenDelivered.prompt.indexOf('@图片1') < spokenDelivered.prompt.indexOf('@音频1'))
+  assert.ok(spokenDelivered.prompt.indexOf('@音频1') < spokenDelivered.prompt.indexOf('@视频1'))
 })

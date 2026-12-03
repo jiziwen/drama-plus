@@ -1,0 +1,225 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import {
+  buildScriptVideoDelivery,
+  getScriptVideoMaterialUse,
+  getScriptVideoVoiceInputs,
+  type ScriptVideoDeliveryAsset,
+  type ScriptVideoDeliveryCard,
+} from '../src/services/script-video-delivery.js'
+
+const assets: ScriptVideoDeliveryAsset[] = [
+  { id: 'scene-night', name: '郊外·雷劫荒地-夜', kind: 'scene', image: '/static/uploads/night.jpg' },
+  {
+    id: 'fang',
+    name: '方闲_白袍造型',
+    kind: 'character',
+    image: '/static/uploads/fang.jpg',
+    voiceAudio: { url: '/static/uploads/fang.mp3', name: '方闲.mp3' },
+  },
+  {
+    id: 'xia-grass',
+    name: '夏叶_草形本体',
+    kind: 'character',
+    image: '/static/uploads/xia-grass.jpg',
+    voiceAudio: { url: '/static/uploads/xia.mp3', name: '夏叶.mp3' },
+  },
+  {
+    id: 'xia-human',
+    name: '夏叶-化形后轻伤',
+    kind: 'character',
+    image: '/static/uploads/xia-human.jpg',
+    voiceAudio: { url: '/static/uploads/xia.mp3', name: '夏叶.mp3' },
+  },
+  { id: 'stone', name: '巨石', kind: 'prop', image: '/static/uploads/stone.jpg' },
+  { id: 'hilt', name: '半截剑柄', kind: 'prop', image: '/static/uploads/hilt.jpg' },
+  { id: 'white-sword', name: '长剑-雪白裂纹重组', kind: 'prop', image: '/static/uploads/white-sword.jpg' },
+  { id: 'unrelated-sword', name: '长剑', kind: 'prop', image: '/static/uploads/other-sword.jpg' },
+]
+
+const options = { provider: 'jimeng', model: 'jimeng-seedance-2.5' }
+const stylePreset = { id: 'custom' as const, name: '暗调', prefix: '暗调\n\n蓝灰电影质感，禁止字幕。' }
+
+test('两种模式统一只认显式 @，裸名绝不瞎匹配，音频只在【配音指令】里匹配', () => {
+  const card: ScriptVideoDeliveryCard = {
+    duration: 10,
+    assetIds: ['scene-night', 'fang', 'stone', 'unrelated-sword'],
+    shots: [],
+    prompt: [
+      '←承上：@方闲_白袍造型落在@郊外·雷劫荒地-夜边缘。',
+      '（0-2秒）',
+      '运镜：中全景，跟拍。',
+      '动作：巨石滚落，他拔出长剑，@方闲_白袍造型迎上前去。',
+      '【配音指令】：无台词',
+      '（2-5秒）',
+      '运镜：近景。',
+      '动作：@夏叶_草形本体微微颤动。',
+      '【配音指令】：@夏叶_草形本体｜女｜少女年龄感｜清亮少女声｜虚弱｜轻声｜慢｜OS（1/1）｜四川话｜「又嚯我，@巨石 快走……」',
+    ].join('\n'),
+  }
+
+  const guide = buildScriptVideoDelivery(card, assets, { ...options, stylePreset, promptMode: 'reference-guide' })
+  const inline = buildScriptVideoDelivery(card, assets, { ...options, stylePreset, promptMode: 'inline' })
+
+  // 1. 两种模式的编辑区正文完全一致，且都带 @
+  assert.equal(guide.editableBody, inline.editableBody)
+  assert.match(guide.editableBody, /@方闲_白袍造型/u)
+  assert.match(guide.editableBody, /@郊外·雷劫荒地-夜/u)
+  assert.match(guide.editableBody, /@夏叶_草形本体/u)
+  assert.doesNotMatch(guide.editableBody, /@图片\d+|@音频\d+|参考素材：|蓝灰电影质感/u)
+
+  // 2. 只有带 @ 的才匹配：裸名「巨石」「长剑」和引号内「@巨石」都不会匹配
+  assert.deepEqual(guide.images.map(a => a.id), ['scene-night', 'fang', 'xia-grass'])
+  assert.deepEqual(inline.images.map(a => a.id), ['scene-night', 'fang', 'xia-grass'])
+
+  // 3. 音频只在【配音指令】中匹配：方闲只在动作里出现、未发声，不带音频；夏叶在【配音指令】里带 @，带音频
+  assert.deepEqual(guide.voices.map(v => v.asset.id), ['xia-grass'])
+  assert.deepEqual(inline.voices.map(v => v.asset.id), ['xia-grass'])
+  assert.deepEqual([...getScriptVideoVoiceInputs(card, assets, { ...options, promptMode: 'reference-guide' }).keys()], ['xia-grass'])
+
+  // 4. 最终提示词：置前模式顶部有编号清单且正文去掉 @（只保留素材名，不把 @人名 发给模型）；逐处模式正文全替换成 @图片N + 音色参考@音频N
+  assert.match(guide.prompt, /^参考素材：\n@图片1 是 郊外·雷劫荒地-夜/u)
+  assert.match(guide.prompt, /@音频1 是 夏叶_草形本体 的配音音色参考/u)
+  assert.match(guide.prompt.slice(guide.bodyStart), /动作：巨石滚落，他拔出长剑，方闲_白袍造型迎上前去。/u)
+  assert.doesNotMatch(guide.prompt.slice(guide.bodyStart), /@(?:方闲_白袍造型|郊外·雷劫荒地-夜|夏叶_草形本体)/u)
+  assert.match(guide.prompt.slice(guide.bodyStart), /「又嚯我，@巨石 快走……」/u)
+
+  assert.doesNotMatch(inline.prompt, /^参考素材：/u)
+  assert.match(inline.prompt, /动作：巨石滚落，他拔出长剑，@图片2方闲_白袍造型迎上前去。/u)
+  assert.match(inline.prompt, /【配音指令】：@图片3夏叶_草形本体｜女｜少女年龄感｜清亮少女声，音色参考@音频1｜/u)
+  assert.match(inline.prompt, /「又嚯我，@巨石 快走……」/u)
+
+  // 5. 把【配音指令】里的 @ 去掉，音频立刻不匹配
+  const noAtSpeaker: ScriptVideoDeliveryCard = {
+    ...card,
+    finalPromptEdit: {
+      text: guide.editableBody.replace('【配音指令】：@夏叶_草形本体', '【配音指令】：夏叶_草形本体'),
+      references: [],
+      bodyOnly: true,
+    },
+  }
+  const silentDelivery = buildScriptVideoDelivery(noAtSpeaker, assets, { ...options, promptMode: 'inline' })
+  assert.deepEqual(silentDelivery.voices, [])
+  assert.deepEqual(getScriptVideoMaterialUse(noAtSpeaker, assets, options).speakerIds, [])
+})
+
+test('旧版全量「素材说明置前」编辑稿切到逐处引用时，只恢复旧稿清单内素材的 @，动作行和配音指令全部匹配上且不误匹配无关长剑', () => {
+  const legacyGuideText = [
+    '参考素材：',
+    '@图片1 是 郊外·雷劫荒地-夜 的场景布局参考图。',
+    '@图片2 是 方闲_白袍造型 的人物造型参考图。',
+    '@图片3 是 夏叶_草形本体 的人物造型参考图。',
+    '@图片4 是 夏叶-化形后轻伤 的人物造型参考图。',
+    '@图片5 是 巨石 的道具形态参考图。',
+    '@图片6 是 半截剑柄 的道具形态参考图。',
+    '@图片7 是 长剑-雪白裂纹重组 的道具形态参考图。',
+    '',
+    '请同时参考以上素材，保持人物形象、人物音色、场景、道具和画面的连续性。',
+    '',
+    '蓝灰电影质感，禁止字幕。',
+    '',
+    '←承上：方闲_白袍造型落向郊外·雷劫荒地-夜外缘。',
+    '人物：方闲_白袍造型面对夏叶-化形后轻伤，夏叶_草形本体伏在焦土上。',
+    '独立生成：右手接住半截剑柄，汇成长剑-雪白裂纹重组，不涉及别的普通长剑。',
+    '',
+    '（0-2秒）',
+    '运镜：中全景。',
+    '动作：方闲_白袍造型落在郊外·雷劫荒地-夜左侧边缘。',
+    '【配音指令】：无台词',
+    '',
+    '（2-4秒）',
+    '运镜：侧面中景。',
+    '动作：巨石从右前方横入，方闲_白袍造型迎面击碎巨石。',
+    '【配音指令】：无台词',
+    '',
+    '（4-7秒）',
+    '运镜：贴地近景。',
+    '动作：焦土上的夏叶_草形本体进入清晰焦面。',
+    '【配音指令】：夏叶_草形本体｜女｜少女年龄感｜清亮少女声，中高音区｜虚弱委屈｜轻声音量｜缓慢语速｜OS（1/1）｜四川话｜「又嚯我……」',
+  ].join('\n')
+
+  const legacyCard: ScriptVideoDeliveryCard = {
+    duration: 30,
+    assetIds: ['scene-night', 'fang', 'xia-grass', 'xia-human', 'stone', 'hilt', 'white-sword'],
+    shots: [],
+    prompt: '',
+    finalPromptEdit: {
+      text: legacyGuideText,
+      references: [
+        { tag: '@图片1', key: 'image:scene-night', name: '郊外·雷劫荒地-夜' },
+        { tag: '@图片2', key: 'image:fang', name: '方闲_白袍造型' },
+        { tag: '@图片3', key: 'image:xia-grass', name: '夏叶_草形本体' },
+        { tag: '@图片4', key: 'image:xia-human', name: '夏叶-化形后轻伤' },
+        { tag: '@图片5', key: 'image:stone', name: '巨石' },
+        { tag: '@图片6', key: 'image:hilt', name: '半截剑柄' },
+        { tag: '@图片7', key: 'image:white-sword', name: '长剑-雪白裂纹重组' },
+      ],
+    },
+  }
+
+  const guide = buildScriptVideoDelivery(legacyCard, assets, { ...options, stylePreset, promptMode: 'reference-guide', preview: true })
+  const inline = buildScriptVideoDelivery(legacyCard, assets, { ...options, stylePreset, promptMode: 'inline', preview: true })
+
+  // 编辑区在两种模式下完全一致，且 7 个素材全恢复了 @，不包含无关的「长剑」
+  assert.equal(guide.editableBody, inline.editableBody)
+  assert.equal(inline.images.length, 7)
+  assert.ok(!inline.images.some(a => a.id === 'unrelated-sword'))
+  assert.match(guide.editableBody, /动作：@巨石从右前方横入，@方闲_白袍造型迎面击碎@巨石。/u)
+  assert.match(guide.editableBody, /【配音指令】：@夏叶_草形本体｜/u)
+  assert.match(guide.editableBody, /汇成@长剑-雪白裂纹重组，不涉及别的普通长剑。/u)
+
+  // 逐处模式下，动作行和人物行全部插上 @图片N，配音指令注入音色参考@音频1
+  assert.match(inline.prompt, /动作：@图片2方闲_白袍造型落在@图片1郊外·雷劫荒地-夜左侧边缘。/u)
+  assert.match(inline.prompt, /动作：@图片\d+巨石从右前方横入，@图片2方闲_白袍造型迎面击碎@图片\d+巨石。/u)
+  assert.match(inline.prompt, /人物：@图片2方闲_白袍造型面对@图片\d+夏叶-化形后轻伤，@图片\d+夏叶_草形本体伏在焦土上。/u)
+  assert.match(inline.prompt, /【配音指令】：@图片\d+夏叶_草形本体｜女｜少女年龄感｜清亮少女声，中高音区，音色参考@音频1｜/u)
+  assert.deepEqual(inline.voices.map(v => v.asset.id), ['xia-grass'])
+})
+
+test('单段设置 excludeBlackVideoReference 后，本段不附带黑屏占位视频且提示词不出现 @视频1', () => {
+  const card: ScriptVideoDeliveryCard = {
+    duration: 15,
+    assetIds: ['fang'],
+    shots: [],
+    prompt: '动作：@方闲_白袍造型落地。',
+  }
+  const withBlack = buildScriptVideoDelivery(card, assets, { ...options, promptMode: 'reference-guide', blackVideoReference: true })
+  assert.equal(withBlack.videos.length, 1)
+  assert.match(withBlack.prompt, /@视频1/u)
+
+  const withoutBlack = buildScriptVideoDelivery(
+    { ...card, excludeBlackVideoReference: true },
+    assets,
+    { ...options, promptMode: 'reference-guide', blackVideoReference: true },
+  )
+  assert.deepEqual(withoutBlack.videos, [])
+  assert.doesNotMatch(withoutBlack.prompt, /@视频1|黑屏占位视频/u)
+})
+
+test('生成时长与分镜总时长不同时，等比缩放镜头时码最多保留一位小数', () => {
+  const card: ScriptVideoDeliveryCard = {
+    duration: 30,
+    assetIds: ['fang'],
+    shots: [
+      { duration: 21.5 },
+      { duration: 4.5 },
+      { duration: 4 },
+    ],
+    prompt: [
+      '总时长：30秒',
+      '镜头 01（0-21.5秒）',
+      '画面与动作：@方闲_白袍造型落地。',
+      '镜头 02（21.5-26秒）',
+      '画面与动作：@方闲_白袍造型抬眼。',
+      '镜头 03（26-30秒）',
+      '画面与动作：@方闲_白袍造型收剑。',
+    ].join('\n'),
+  }
+  const retimed = buildScriptVideoDelivery(card, assets, { ...options, duration: 4, promptMode: 'reference-guide' })
+  assert.match(retimed.editableBody, /总时长：4秒/u)
+  assert.match(retimed.editableBody, /镜头 01（0-2\.9秒）/u)
+  assert.match(retimed.editableBody, /镜头 02（2\.9-3\.5秒）/u)
+  assert.match(retimed.editableBody, /镜头 03（3\.5-4秒）/u)
+  assert.doesNotMatch(retimed.editableBody, /\d+\.\d{2,}/u)
+  assert.doesNotMatch(retimed.prompt, /\d+\.\d{2,}/u)
+})

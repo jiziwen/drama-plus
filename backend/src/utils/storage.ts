@@ -125,6 +125,31 @@ export function imageThumbnail(source: string | Buffer) {
 
 const thumbnailJobs = new Map<string, Promise<Buffer>>()
 
+/** 后台预热已落盘图片的列表缩略图，与 readStoredImageThumbnail 共享任务去重，不阻塞上传响应。 */
+export function scheduleImageThumb(relativePath: string, sourceBuffer?: Buffer): void {
+  const destination = path.resolve(getAbsolutePath(thumbPathFor(relativePath)))
+  if (thumbnailJobs.has(destination)) return
+  const work = (async () => {
+    const source = sourceBuffer ?? getAbsolutePath(relativePath)
+    const thumbnail = await imageThumbnail(source).toBuffer()
+    const temp = `${destination}.${uuid()}.tmp`
+    try {
+      await fs.promises.writeFile(temp, thumbnail, { flag: 'wx' })
+      await fs.promises.rename(temp, destination)
+    } catch {
+      await fs.promises.rm(temp, { force: true }).catch(() => {})
+    }
+    return thumbnail
+  })()
+  const tracked = work.finally(() => {
+    if (thumbnailJobs.get(destination) === tracked) thumbnailJobs.delete(destination)
+  })
+  thumbnailJobs.set(destination, tracked)
+  tracked.catch(err => {
+    console.warn(`[storage] 后台缩略图生成失败 ${relativePath}:`, (err as Error).message)
+  })
+}
+
 /** Resolve a stored image and fill in missing derivatives without returning the original. */
 export async function readStoredImageThumbnail(urlPath: string): Promise<Buffer | null> {
   const relative = urlPath.match(/^\/?static\/(.+)$/u)?.[1]

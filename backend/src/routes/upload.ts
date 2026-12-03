@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { success, badRequest } from '../utils/response.js'
-import { saveUploadedFile, generateImageThumb } from '../utils/storage.js'
+import { saveUploadedFile, scheduleImageThumb } from '../utils/storage.js'
 import { extractVideoPoster } from '../utils/video-poster.js'
 
 const app = new Hono()
@@ -14,10 +14,10 @@ app.post('/image', async (c) => {
     return badRequest(c, '文件必填')
   }
 
-  const buffer = await file.arrayBuffer()
+  const buffer = Buffer.from(await file.arrayBuffer())
   const path = await saveUploadedFile(buffer, 'uploads', file.name)
-  // 同步生成列表页缩略图，上传图与生图走同一套展示链路（失败不影响上传结果）
-  await generateImageThumb(path)
+  // 后台异步预热缩略图（与按需缩略图接口共享去重队列），避免大 PNG 阻塞上传响应
+  scheduleImageThumb(path, buffer)
   return success(c, { url: `/${path}`, path })
 })
 

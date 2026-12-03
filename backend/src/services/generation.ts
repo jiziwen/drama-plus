@@ -616,6 +616,7 @@ async function processTask(id: number, config: AIConfig) {
     await pollTask(record, config, taskId!)
   } catch (err: any) {
     const [current] = await db.select().from(schema.sysTask).where(eq(schema.sysTask.id, id))
+    if (current?.status === 'canceled' || current?.status === 'completed') return
     const uncertain = submittedVideoRequest && current?.type === 'video' && !current.resultUrl
       && (err instanceof TypeError || err instanceof SyntaxError || /timeout|abort|No task_id|API error 5/i.test(err.message))
     await failTask(id, safeTaskError(err), err instanceof JimengAgentResponseError ? 'submission_rejected' : uncertain ? 'submission_unknown'
@@ -641,6 +642,26 @@ async function failTask(id: number, message: string, code?: string) {
 }
 
 type SysTaskRecord = typeof schema.sysTask.$inferSelect
+
+export function cancelImageTask(id: number) {
+  const canceled = db.update(schema.sysTask)
+    .set({ status: 'canceled', stage: 'canceled', errorCode: null, errorMsg: null, updatedAt: now() })
+    .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.type, 'image'),
+      ne(schema.sysTask.status, 'completed'), ne(schema.sysTask.status, 'canceled'))).run().changes > 0
+  if (canceled) scheduleRetiredUploadCleanup()
+  return canceled
+}
+
+export async function cancelVoiceGenerationTask(id: number) {
+  if (cancelUnsubmittedVideoTask(id)) return true
+  if (await cancelDispatchedVideoTask(id)) return true
+  const canceled = db.update(schema.sysTask)
+    .set({ status: 'canceled', stage: 'canceled', errorCode: null, errorMsg: null, updatedAt: now() })
+    .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.type, 'video'),
+      eq(schema.sysTask.status, 'processing'))).run().changes > 0
+  if (canceled) scheduleRetiredUploadCleanup()
+  return canceled
+}
 
 export function cancelUnsubmittedVideoTask(id: number) {
   const canceled = db.update(schema.sysTask).set({ status: 'canceled', stage: 'canceled', updatedAt: now() })
@@ -878,8 +899,10 @@ async function saveImageResult(record: SysTaskRecord, source: {
   let localPath = record.localPath && fs.existsSync(getAbsolutePath(record.localPath)) ? record.localPath : null
   let thumbnail: Buffer | undefined
   // 上游已出图，先保存交付地址，下载或保存中断时可取回同一张图。
-  db.update(task).set({ status: 'processing', stage: base64 || localPath ? 'saving' : 'downloading',
-    resultUrl: imageUrl, localPath, errorMsg: null, errorCode: null, updatedAt: now() }).where(eq(task.id, record.id)).run()
+  const saving = db.update(task).set({ status: 'processing', stage: base64 || localPath ? 'saving' : 'downloading',
+    resultUrl: imageUrl, localPath, errorMsg: null, errorCode: null, updatedAt: now() })
+    .where(and(eq(task.id, record.id), ne(task.status, 'canceled'))).run().changes > 0
+  if (!saving) return
   try {
     if (!localPath) {
       let image: Awaited<ReturnType<typeof prepareGeneratedImage>> | undefined
@@ -891,22 +914,29 @@ async function saveImageResult(record: SysTaskRecord, source: {
         }
       }
       if (!image && imageUrl) {
-        if (base64) db.update(task).set({ stage: 'downloading', updatedAt: now() }).where(eq(task.id, record.id)).run()
+        if (base64) db.update(task).set({ stage: 'downloading', updatedAt: now() }).where(and(eq(task.id, record.id), ne(task.status, 'canceled'))).run()
         image = await prepareGeneratedImage(record, await downloadImage(imageUrl, { headers, midjourneyResult: isMidjourneyImageTask(record) }))
       }
       if (!image) throw new InvalidGeneratedImage('图片服务返回的文件无法读取，请重试或切换图片模型。')
+      if (db.select({ status: task.status }).from(task).where(eq(task.id, record.id)).get()?.status === 'canceled') return
       localPath = await saveUploadedFile(image.buffer, 'images', 'result' + image.extension)
       thumbnail = image.thumbnail
-      db.update(task).set({ localPath, stage: 'saving', updatedAt: now() }).where(eq(task.id, record.id)).run()
+      const persisted = db.update(task).set({ localPath, stage: 'saving', updatedAt: now() })
+        .where(and(eq(task.id, record.id), ne(task.status, 'canceled'))).run().changes > 0
+      if (!persisted) return
     }
 
     await generateImageThumb(localPath, thumbnail)
     const completedPath = localPath
-    db.transaction(tx => {
+    const completed = db.transaction(tx => {
+      const current = tx.select({ status: task.status }).from(task).where(eq(task.id, record.id)).get()
+      if (!current || current.status === 'canceled') return false
       writeBackImageAssets(tx, record, completedPath)
       tx.update(task).set({ status: 'completed', stage: 'completed', completedAt: now(), updatedAt: now() })
         .where(eq(task.id, record.id)).run()
+      return true
     })
+    if (!completed) return
     logTaskSuccess('ImageTask', 'saved', { id: record.id, provider: record.provider, localPath })
     scheduleRetiredUploadCleanup()
   } catch (error) {
@@ -1012,9 +1042,10 @@ function writeBackImageAssets(tx: Parameters<Parameters<typeof db.transaction>[0
 async function handleVideoComplete(record: SysTaskRecord, videoUrl: string, duration: number | null | undefined, headers?: Record<string, string>) {
   // 先落库地址与实际时长；后续下载失败仍可恢复，且不重新提交生成。
   const params = { ...parseTaskParams(record.params), resultDuration: duration }
-  await db.update(schema.sysTask).set({ resultUrl: videoUrl, params: JSON.stringify(params),
+  const downloading = db.update(schema.sysTask).set({ resultUrl: videoUrl, params: JSON.stringify(params),
     stage: 'downloading', status: 'processing', errorCode: null, errorMsg: null, updatedAt: now() })
-    .where(eq(schema.sysTask.id, record.id))
+    .where(and(eq(schema.sysTask.id, record.id), ne(schema.sysTask.status, 'canceled'))).run().changes > 0
+  if (!downloading) return
   try {
     const localPath = record.localPath && fs.existsSync(getAbsolutePath(record.localPath))
       ? record.localPath : await downloadVideo(videoUrl, record.id, { headers })
@@ -1025,7 +1056,9 @@ async function handleVideoComplete(record: SysTaskRecord, videoUrl: string, dura
 }
 
 async function saveCompletedVideo(record: SysTaskRecord, localPath: string, duration: number | null | undefined) {
-  await db.update(schema.sysTask).set({ localPath, stage: 'saving', updatedAt: now() }).where(eq(schema.sysTask.id, record.id))
+  const saving = db.update(schema.sysTask).set({ localPath, stage: 'saving', updatedAt: now() })
+    .where(and(eq(schema.sysTask.id, record.id), ne(schema.sysTask.status, 'canceled'))).run().changes > 0
+  if (!saving) return
   const voice = scriptVideoVoiceRequest(record.params)
   if (voice) {
     try {
@@ -1036,7 +1069,9 @@ async function saveCompletedVideo(record: SysTaskRecord, localPath: string, dura
     }
   } else await extractVideoPoster(localPath)
   // 恢复旧任务不能覆盖用户后来生成的视频。
-  db.transaction(tx => {
+  const completed = db.transaction(tx => {
+    const current = tx.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, record.id)).get()
+    if (!current || current.status === 'canceled') return false
     const newer = record.storyboardId ? tx.select({ id: schema.sysTask.id }).from(schema.sysTask)
       .where(and(eq(schema.sysTask.storyboardId, record.storyboardId), eq(schema.sysTask.type, 'video'), gt(schema.sysTask.id, record.id))).get() : null
     if (record.storyboardId && !newer) tx.update(schema.storyboards)
@@ -1044,7 +1079,9 @@ async function saveCompletedVideo(record: SysTaskRecord, localPath: string, dura
       .where(eq(schema.storyboards.id, record.storyboardId)).run()
     tx.update(schema.sysTask).set({ localPath, status: 'completed', stage: 'completed', errorCode: null,
       errorMsg: null, completedAt: now(), updatedAt: now() }).where(eq(schema.sysTask.id, record.id)).run()
+    return true
   })
+  if (!completed) return
   scheduleRetiredUploadCleanup()
 }
 

@@ -279,3 +279,56 @@ test('an already generated project image can be downloaded again and attached to
   assert.equal(unrelated.image, oldImage)
   assert.equal(await refresh(id), false)
 }))
+
+test('canceling asset image generation resets queued and active items cleanly and invokes cancelImageTask', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: [
+    { id: 'active-with-image', kind: 'character', name: '林墨', image: '/static/images/old.png', imagePrompt: '正面定妆照', imageStatus: 'completed' },
+    { id: 'queued-empty', kind: 'prop', name: '玉佩', image: '', imagePrompt: '古玉佩', imageStatus: 'pending' },
+  ], result: undefined }))
+  const dispatched: string[] = []
+  const canceledTaskIds: number[] = []
+  let nextTaskId = 100
+  const { routes } = createScriptVideoAssetImages(store, {
+    selectTextImageModel: () => imageModel,
+    async generateImage(params) {
+      dispatched.push(params.scriptVideoAsset!.assetId)
+      return ++nextTaskId
+    },
+    readImageTask: (_owner, taskId) => ({ id: taskId!, status: 'processing', localPath: null, error: null }),
+    cancelImageTask: taskId => { canceledTaskIds.push(taskId); return true },
+    pollIntervalMs: 50,
+    workers: 1,
+  })
+  const startRes = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...imageModel, assetIds: ['active-with-image', 'queued-empty'] }),
+  })
+  assert.equal(startRes.status, 200)
+  for (let i = 0; i < 40; i++) {
+    const a = (await store.summary(id)).assets[0]
+    if (a.imageTaskId === 101) break
+    await delay(5)
+  }
+  assert.deepEqual(dispatched, ['active-with-image'])
+
+  // Cancel all generating assets (both active and still-queued)
+  const cancelRes = await routes.request(`/projects/${id}/assets/generate/cancel`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({}),
+  })
+  assert.equal(cancelRes.status, 200)
+  const cancelBody = (await cancelRes.json()) as { data: { canceled: string[] } }
+  assert.deepEqual(cancelBody.data.canceled.sort(), ['active-with-image', 'queued-empty'])
+  assert.deepEqual(canceledTaskIds, [101])
+  await delay(20)
+  // Queued item must never be dispatched after cancel
+  assert.deepEqual(dispatched, ['active-with-image'])
+  const after = (await store.summary(id)).assets
+  assert.equal(after[0].imageStatus, 'completed')
+  assert.equal(after[0].image, '/static/images/old.png')
+  assert.equal(after[0].imageTaskId, undefined)
+  assert.equal(after[1].imageStatus, 'pending')
+  assert.equal(after[1].imageTaskId, undefined)
+}))

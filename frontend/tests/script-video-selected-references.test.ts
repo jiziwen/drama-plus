@@ -27,7 +27,7 @@ let nextId = 0
 const modules: Record<string, unknown> = {
   vue: { ...vue, useId: () => `editor-${++nextId}`, resolveComponent: (name: string) => name, withDirectives: (node: unknown) => node,
     onMounted() {}, onBeforeUnmount() {} },
-  'lucide-vue-next': { Headphones: 'Headphones', Upload: 'Upload', X: 'X' },
+  'lucide-vue-next': { Film: 'Film', Headphones: 'Headphones', LoaderCircle: 'LoaderCircle', Upload: 'Upload', X: 'X' },
   './MentionTextarea.vue': { default: menu },
   '~/utils/scriptVideoClient': { finalPromptImageKind },
   '~/utils/scriptVideoCheckMessages': checkMessages,
@@ -110,22 +110,21 @@ test('最终稿手动引用的本集外道具会出现在右栏，移除时保�
   assert.deepEqual(editor.names(), [])
 })
 
-test('校对最终提示词时原始提示词可继续编辑，确认后可复制最终稿', () => {
+test('切换分段等待最终提示词时显示加载状态不闪回逐处引用，就绪后渲染编辑框并可复制', () => {
   const editor = setup(['night'], { finalPrompt: {} })
   const field = () => editor.nodes().find(node => node.type === menu)
   const copy = () => editor.nodes().find(node => node.type === 'button' && typeof node.children === 'string' && node.children.trim() === '复制提示词')
-  const checking = () => editor.nodes().some(node => node.props?.role === 'status' && node.children === '正在核对提示词与参考素材…')
-  assert.equal(field().props.inert, undefined)
-  assert.equal(field().props['model-value'], editor.props.card.prompt)
+  const loading = () => editor.nodes().some(node => node.props?.class === 'sv-prompt-loading')
+  assert.equal(field(), undefined)
+  assert.ok(loading())
   assert.equal(copy().props.disabled, true)
-  assert.ok(checking())
 
   const delivery: FinalPromptDelivery = { source: 'preview', prompt: '侍卫转身。', images: [], audios: [], missingVoices: [] }
   editor.props.finalPrompt = { delivery }
   assert.equal(field().props.inert, undefined)
   assert.equal(field().props['model-value'], delivery.prompt)
   assert.equal(copy().props.disabled, false)
-  assert.ok(!checking())
+  assert.ok(!loading())
 })
 
 test('提示词请求失败或需要手动编辑时仍可使用输入框', () => {
@@ -1116,7 +1115,7 @@ test('本片段参考素材优先，手动选角色音色可补正文漏标并�
   const field = () => editor.nodes().find(n => n.type === menu)
   const selectable = Array.from(field().props.options).filter((option: any) => !option.previewOnly) as any[]
   assert.deepEqual(selectable.filter(option => option.menuGroup === '本片段参考素材').map(option => option.value),
-    ['雨声', '音色[侍卫]', '院落', '侍卫'])
+    ['院落', '侍卫', '雨声', '音色[侍卫]'])
   assert.equal(selectable.at(-1)?.value, '侍卫_夜行')
   assert.doesNotMatch(field().props['model-value'], /@音频\d+/u)
 
@@ -1165,10 +1164,11 @@ test('本段实际使用的音频按编号在首屏，项目其余角色音色�
   const options = Array.from(field().props.options as {
     id: string; label: string; value: string; kind: string; audioNumber?: number; menuGroup?: string; previewOnly?: boolean
   }[]).filter(option => !option.previewOnly)
-  assert.deepEqual(options.slice(0, 2).map(option => [option.label, option.audioNumber]), [['赵峰', 1], ['吴磊', 2]])
   const local = options.filter(option => option.menuGroup === '本片段参考素材')
   assert.equal(local.length, 2 * (candidates.length + 2))
   assert.ok(options.slice(0, local.length).every(option => option.menuGroup === '本片段参考素材'))
+  assert.deepEqual(local.filter(option => option.kind === 'audio').slice(0, 2).map(option => [option.label, option.audioNumber]), [['赵峰', 1], ['吴磊', 2]])
+  assert.equal(local[0]?.kind, 'character')
   const project = options.filter(option => option.menuGroup === '全项目音频')
   assert.deepEqual(project.map(option => option.label), ['雨声', '其他分集角色'])
   assert.equal(options.filter(option => option.id === 'audio-choice-second').length, 1)
@@ -1489,12 +1489,17 @@ test('分镜没有成片链接时仍能预览已完成的任务，新成片就�
 })
 
 for (const promptMode of ['reference-guide', 'inline'] as const) {
-  test(`${promptMode} 模式在同一个编辑区显示并编辑最终提示词`, () => {
+  test(`${promptMode} 模式编辑区隐藏默认前缀仅展示正文，保存保留完整前缀且底部可查看最终提示词`, () => {
+    const prefix = promptMode === 'reference-guide'
+      ? '参考素材：\n@图片1 是 侍卫_夜行 的人物造型参考图。\n\n'
+      : ''
+    const body = promptMode === 'reference-guide'
+      ? '画面：侍卫_夜行入场。'
+      : '画面：@图片1侍卫_夜行入场。'
     const delivery: FinalPromptDelivery = {
       source: 'preview',
-      prompt: promptMode === 'reference-guide'
-        ? '参考素材：\n@图片1 是 侍卫_夜行 的人物造型参考图。\n\n画面：侍卫_夜行入场。'
-        : '画面：@图片1侍卫_夜行入场。',
+      prompt: prefix + body,
+      ...(prefix && { bodyStart: prefix.length }),
       images: [{ index: 1, tag: '@图片1', key: 'image:night', name: '侍卫_夜行', url: '/static/night.png' }],
       audios: [], missingVoices: [],
     }
@@ -1503,17 +1508,34 @@ for (const promptMode of ['reference-guide', 'inline'] as const) {
     const fields = editor.nodes().filter(node => node.type === menu)
     assert.equal(fields.length, 1)
     const [field] = fields
-    assert.equal(field.props['model-value'], delivery.prompt)
+    assert.equal(field.props['model-value'], body)
+    assert.doesNotMatch(field.props['model-value'], /^参考素材：/u)
     assert.equal(field.props['resolve-preview-ranges'](delivery.prompt).length, 1)
     const buttons = editor.nodes().filter(node => node.type === 'button').map(node => String(node.children).trim())
     assert.ok(buttons.includes('复制提示词'))
+    assert.ok(buttons.includes('最终提示词'))
     assert.ok(!buttons.some(label => ['送出预览', '编辑原稿', '编辑最终稿'].includes(label)))
+    const modalPre = editor.nodes().find(node => node.props?.class === 'sv-final-prompt-dialog-text')
+    const modalText = (node: any): string => typeof node === 'string' ? node
+      : Array.isArray(node) ? node.map(modalText).join('') : node?.children ? modalText(node.children) : ''
+    assert.equal(modalText(modalPre), delivery.prompt)
 
     field.props.onFocus()
-    const edited = `${delivery.prompt}\n侍卫转身。`
-    editPrompt(field, edited)
-    assert.equal(editor.props.card.finalPromptEdit?.text, edited)
+    const editedBody = `${body}\n侍卫转身。`
+    editPrompt(field, editedBody)
+    assert.equal(editor.props.card.finalPromptEdit?.text, editedBody)
+    assert.equal(editor.props.card.finalPromptEdit?.bodyOnly, true)
     assert.equal(editor.props.card.prompt, original)
+
+    // 清空正文时不把隐藏前缀回弹进编辑框，右栏本段参考素材同步归零且禁用「生成视频」按钮
+    editPrompt(field, '')
+    assert.equal(editor.nodes().find(node => node.type === menu).props['model-value'], '')
+    assert.equal(editor.props.card.finalPromptEdit?.text, '')
+    assert.deepEqual(editor.names(), [])
+    assert.equal(editor.nodes().find(node => node.type === 'button' && node.props?.class === 'sv-button sv-primary')?.props.disabled, true)
+    editPrompt(field, '画面：@侍卫_夜行 重新入场。')
+    assert.equal(editor.props.card.finalPromptEdit?.text, '画面：@侍卫_夜行 重新入场。')
+    assert.deepEqual(editor.names(), ['移除参考素材 侍卫_夜行'])
   })
 
   test(`${promptMode} 编辑导入分镜可直接选中本集外的同名角色，其他引用和镜头照旧`, () => {
@@ -1556,7 +1578,7 @@ for (const promptMode of ['reference-guide', 'inline'] as const) {
   })
 }
 
-test('方案 A：reference-guide 切回分段时编辑框保留手写 @资产名高亮，同时同步顶部参考素材', () => {
+test('方案 A：reference-guide 切回分段时编辑框仅显示正文并保留手写 @资产名高亮，同时最终提示词同步顶部参考素材', () => {
   const wounded = makeAsset('wounded', '夏叶·渡劫伤妆')
   const night = assets[1]!
   const delivery: FinalPromptDelivery = {
@@ -1571,6 +1593,7 @@ test('方案 A：reference-guide 切回分段时编辑框保留手写 @资产名
   const editor = setup(['night'], { assetList: [night, wounded], promptMode: 'reference-guide', finalPrompt: { delivery } })
   editor.props.card.finalPromptEdit = {
     text: '参考素材：\n@图片1 是 侍卫_夜行 的人物造型参考图。\n\n画面：@夏叶·渡劫伤妆 推门。',
+    promptMode: 'reference-guide',
     references: [
       { tag: '@图片1', key: 'image:night', name: night.name },
       { tag: '@夏叶·渡劫伤妆', key: 'image:wounded', name: wounded.name, named: true },
@@ -1578,10 +1601,15 @@ test('方案 A：reference-guide 切回分段时编辑框保留手写 @资产名
   }
   const field = () => editor.nodes().find(node => node.type === menu)
   const displayed = field().props['model-value'] as string
-  assert.match(displayed, /^参考素材：\n@图片1 是 侍卫_夜行 的人物造型参考图。\n@图片2 是 夏叶·渡劫伤妆 的人物造型参考图。\n\n/u)
-  assert.match(displayed, /画面：@夏叶·渡劫伤妆 推门。$/u)
+  assert.equal(displayed, '画面：@夏叶·渡劫伤妆 推门。')
   const ranges = field().props['resolve-preview-ranges'](displayed) as { id: string; start: number; end: number }[]
   assert.ok(ranges.some(hit => displayed.slice(hit.start, hit.end) === '@夏叶·渡劫伤妆'))
+
+  // 切换到逐处引用且服务端尚未返回新交付时，不回退展示旧的素材说明置前草稿，改为加载态
+  editor.props.promptMode = 'inline'
+  editor.props.finalPrompt = {}
+  assert.equal(field(), undefined)
+  assert.ok(editor.nodes().some(node => node.props?.class === 'sv-prompt-loading'))
 })
 
 test('右栏「+ 添加素材」可直接手动添加项目资产到本段并支持撤销', async () => {

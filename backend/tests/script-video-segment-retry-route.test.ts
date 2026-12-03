@@ -107,6 +107,66 @@ test('batched retry endpoints retain accepted cards and reset only an explicitly
       assert.equal(calls, 2)
       assert.equal((await store.get(project.id)).episodes[0].cards[0].prompt, drafts[0].prompt)
     }
+
+    // UI-only project settings (textSelection / storyboardMode / defaultVideoResolution / customStylePresets)
+    // and implicit vs explicit global default text model must NOT falsely reject breakpoint resume.
+    {
+      let project = await store.create('resume-ui-settings')
+      const episode = project.episodes[0]
+      episode.script = episode.confirmedScript = '阿明推门进入院中。'
+      episode.confirmed = episode.outlineConfirmed = true
+      episode.cards = ['one', 'two'].map(id => ({ id, title: id, summary: id,
+        duration: 30, shots: [], assetIds: [], prompt: '', version: 1, status: 'draft' }))
+      project = await store.update(project.id, project, project.revision)
+      const drafts = episode.cards.map((card: any) => ({ ...card, shots: [{ duration: 30 }], prompt: '已生成 ' + card.id }))
+      let calls = 0
+      const app = createScriptVideoRoutes(store, {
+        assertScriptVideoFormal: () => 0,
+        generateScriptVideoCards: async (_input, _runner, options) => {
+          calls++
+          if (calls === 1) {
+            await options!.onProgress!({ phase: 'generating', batchSize: 1, completed: 1, total: 2, currentCardId: 'two' }, {
+              cards: drafts.slice(0, 1), production,
+            })
+            throw new ScriptVideoAIError('MODEL_TIMEOUT', '第2段超时')
+          }
+          assert.equal(options!.checkpoint?.cards.length, 1)
+          return { cards: drafts, production, attempts: 1, skillReads: [] }
+        },
+      })
+      const root = `http://localhost/projects/${project.id}/episodes/${episode.id}`
+      const post = (suffix: string, body: unknown) => app.request(root + suffix, { method: 'POST', headers, body: JSON.stringify(body) })
+      assert.equal((await post('/lock', {})).status, 200)
+      // Initial run explicitly sends the default configId/model
+      const first = await post('/storyboard', { configId: config.id, model: 'fixture-model', combatEnabled: false })
+      assert.equal(first.status, 201)
+      const firstId = ((await first.json()) as any).data.id
+      for (let i = 0; i < 100; i++) {
+        if ((await store.getJob(project.id, firstId)).status === 'failed') break
+        await new Promise(resolve => setTimeout(resolve, 5))
+      }
+      // Mutate UI-only project settings (textSelection, storyboardMode, defaultVideoResolution, customStylePresets)
+      let updated = await store.get(project.id)
+      updated.settings = {
+        ...updated.settings,
+        textSelection: `${config.id}:fixture-model`,
+        storyboardMode: 'cultivation',
+        defaultVideoResolution: '720P',
+        combatEnabled: false,
+        systemPrompt: '',
+      }
+      await store.update(project.id, updated, updated.revision, session)
+      // Resume omits configId/model (e.g. before frontend options loaded) -> resolves to same global default & succeeds
+      const resumed = await post('/storyboard', { resumeFromJobId: firstId })
+      assert.equal(resumed.status, 201, await resumed.clone().text())
+      const resumedId = ((await resumed.json()) as any).data.id
+      for (let i = 0; i < 100; i++) {
+        if ((await store.getJob(project.id, resumedId)).status === 'completed') break
+        await new Promise(resolve => setTimeout(resolve, 5))
+      }
+      assert.equal((await store.getJob(project.id, resumedId)).status, 'completed')
+      assert.equal(calls, 2)
+    }
   } finally {
     await store.close()
     await closeDefaultStore?.()

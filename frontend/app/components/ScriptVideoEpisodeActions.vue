@@ -21,10 +21,19 @@
           menu-class="vp-workspace-menu"
           aria-label="分镜模式"
           :disabled="disabled || textRunning"
-          @update:model-value="emit('update:storyboardMode', $event === 'original' ? 'original' : 'cultivation')"
+          @update:model-value="onSelectStoryboardMode"
         />
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm ep-template-manage"
+          :disabled="disabled || textRunning"
+          @click="emit('manage-templates')"
+        >
+          <SlidersHorizontal :size="12" aria-hidden="true" />
+          管理模板
+        </button>
       </div>
-      <label class="ep-toggle">
+      <label v-if="!isCustomMode" class="ep-toggle">
         <input
           type="checkbox"
           :checked="combatEnabled"
@@ -181,6 +190,15 @@
           <Sparkles v-else :size="14" aria-hidden="true" />
           {{ extractionRunning ? '正在提取本集资产…' : assetExtractionReady ? '重新提取本集资产' : '1. 提取本集资产' }}
         </button>
+        <button
+          v-if="extractionRunning && extractionJob"
+          type="button"
+          class="btn btn-ghost btn-sm"
+          :disabled="extractionCanceling"
+          @click="emit('cancel-extraction', extractionJob.id)"
+        >
+          {{ extractionCanceling ? '正在取消…' : '取消提取' }}
+        </button>
         <span v-if="assetExtractionReady && !extractionRunning" class="ep-ready-pill">
           <Check :size="12" aria-hidden="true" />本集资产已提取
         </span>
@@ -214,6 +232,15 @@
           <Clapperboard v-else :size="14" aria-hidden="true" />
           {{ textRunning ? '正在生成分镜…' : hasStoryboard ? '重新生成本集分镜' : '2. 生成本集分镜' }}
         </button>
+        <button
+          v-if="textRunning"
+          type="button"
+          class="btn btn-ghost btn-sm"
+          :disabled="textCancelRequested"
+          @click="emit('cancel-storyboard')"
+        >
+          {{ textCancelRequested ? '正在取消…' : '取消生成' }}
+        </button>
       </div>
     </div>
   </section>
@@ -221,8 +248,14 @@
 
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
-import { AlertCircle, Check, Clapperboard, LoaderCircle, MonitorPlay, Sparkles } from 'lucide-vue-next'
-import type { ScriptVideoStoryboardMode } from '../../../backend/src/services/script-video-storyboard-mode'
+import { AlertCircle, Check, Clapperboard, LoaderCircle, MonitorPlay, SlidersHorizontal, Sparkles } from 'lucide-vue-next'
+import {
+  isCustomScriptVideoStoryboardMode,
+  isScriptVideoStoryboardMode,
+  toCustomStoryboardMode,
+  type ScriptVideoStoryboardMode,
+  type ScriptVideoStoryboardTemplate,
+} from '../../../backend/src/services/script-video-storyboard-mode'
 import type { ScriptVideoClientJob, ScriptVideoJobProgress } from '~/utils/scriptVideoClient'
 
 export type TextModelChoice = {
@@ -270,6 +303,7 @@ const props = defineProps<{
   textOptions: readonly TextModelChoice[]
   textSelection: string
   storyboardMode: ScriptVideoStoryboardMode
+  customTemplates?: readonly ScriptVideoStoryboardTemplate[]
   combatEnabled: boolean
   systemPrompt: string
   characterAppearanceNotes: string
@@ -298,14 +332,23 @@ const emit = defineEmits<{
   'cancel-storyboard': []
   'open-production': []
   'view-error': []
+  'manage-templates': []
 }>()
 
 const modeId = useId()
 const showAdvanced = ref(false)
-const storyboardModeOptions = [
+const isCustomMode = computed(() => isCustomScriptVideoStoryboardMode(props.storyboardMode))
+const storyboardModeOptions = computed(() => [
   { value: 'cultivation', label: '修仙分镜' },
   { value: 'original', label: '原有分镜' },
-]
+  ...(props.customTemplates ?? []).map(template => ({
+    value: toCustomStoryboardMode(template.id),
+    label: `自定义 · ${template.name}`,
+  })),
+])
+function onSelectStoryboardMode(value: string | number | null | undefined) {
+  emit('update:storyboardMode', isScriptVideoStoryboardMode(value) ? value : 'cultivation')
+}
 
 const defaultTextLabel = computed(() => {
   const first = props.textOptions[0]
@@ -397,6 +440,7 @@ function onClickExtractEpisode() {
 }
 .ep-inline-field label { white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--text-3); }
 .ep-inline-field :deep(.base-select) { min-width: 108px; }
+.ep-template-manage { font-size: 11px; padding: 4px 8px; gap: 4px; }
 .ep-toggle {
   display: inline-flex;
   align-items: center;

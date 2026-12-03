@@ -6,6 +6,8 @@ export type FinalPromptReference = FinalPromptMedia & { index: number; tag?: str
 export type FinalPromptImage = FinalPromptReference & { category?: 'continuation' | 'style' }
 export type FinalPromptDelivery = {
   prompt: string
+  editableBody?: string
+  bodyStart?: number
   style?: { name: string; text: string; bodyStart: number }
   images: FinalPromptImage[]
   videos?: FinalPromptReference[]

@@ -4,6 +4,16 @@ import type { ScriptVideoJob, ScriptVideoProject } from './script-video-store.js
 import { scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
+import type { ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
+
+type StoryboardTemplateRow = {
+  id: string
+  name: string
+  description: string
+  content: string
+  created_at: string
+  updated_at: string
+}
 
 export const SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY = 'script-video/storyboards'
 
@@ -75,6 +85,14 @@ export class ScriptVideoDatabase {
         PRIMARY KEY(project_id,client_id)
       );
       CREATE TABLE IF NOT EXISTS imported_files (id TEXT PRIMARY KEY);
+      CREATE TABLE IF NOT EXISTS storyboard_templates (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        description TEXT NOT NULL,
+        content TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
     `)
   }
 
@@ -223,5 +241,46 @@ export class ScriptVideoDatabase {
       ON CONFLICT(project_id,id) DO UPDATE SET episode_id=excluded.episode_id,action=excluded.action,status=excluded.status,
       task_id=excluded.task_id,document=excluded.document WHERE jobs.document<>excluded.document`)
     for (const job of jobs) insert.run(projectId, job.id, job.episodeId, job.action, job.status, job.taskId ?? null, JSON.stringify(job))
+  }
+
+  private mapStoryboardTemplate(row: StoryboardTemplateRow): ScriptVideoStoryboardTemplate {
+    return {
+      id: row.id,
+      name: row.name,
+      description: row.description,
+      content: row.content,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    }
+  }
+
+  listStoryboardTemplates(): ScriptVideoStoryboardTemplate[] {
+    const rows = this.db.prepare<[], StoryboardTemplateRow>(
+      'SELECT id,name,description,content,created_at,updated_at FROM storyboard_templates ORDER BY created_at ASC, id ASC',
+    ).all()
+    return rows.map(row => this.mapStoryboardTemplate(row))
+  }
+
+  getStoryboardTemplate(id: string): ScriptVideoStoryboardTemplate | undefined {
+    const row = this.db.prepare<[string], StoryboardTemplateRow>(
+      'SELECT id,name,description,content,created_at,updated_at FROM storyboard_templates WHERE id=?',
+    ).get(id)
+    return row ? this.mapStoryboardTemplate(row) : undefined
+  }
+
+  countStoryboardTemplates(): number {
+    const row = this.db.prepare<[], { total: number }>('SELECT COUNT(*) AS total FROM storyboard_templates').get()
+    return row?.total ?? 0
+  }
+
+  putStoryboardTemplate(template: ScriptVideoStoryboardTemplate) {
+    this.db.prepare(`INSERT INTO storyboard_templates(id,name,description,content,created_at,updated_at) VALUES(?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET name=excluded.name,description=excluded.description,content=excluded.content,updated_at=excluded.updated_at`)
+      .run(template.id, template.name, template.description, template.content, template.createdAt, template.updatedAt)
+  }
+
+  deleteStoryboardTemplate(id: string): boolean {
+    const result = this.db.prepare('DELETE FROM storyboard_templates WHERE id=?').run(id)
+    return result.changes > 0
   }
 }

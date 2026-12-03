@@ -2,31 +2,29 @@ import { omitScriptVideoRecapQuotes, replaceScriptVideoPromptStyle } from './scr
 import type { ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 import { annotateScriptVideoInnerOs, hasExplicitScriptVideoInnerOs, hasScriptVideoInnerOs, SCRIPT_VIDEO_INNER_OS_DIRECTION } from './script-video-inner-os.js'
 import { mapScriptVideoSoundLine, scriptVideoSpeakerSeparator, speechClosers, unquotedSpeaker, withoutScriptVideoVoiceCues } from './script-video-foley.js'
-import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem, isScriptVideoPromptUpload, scriptVideoAudioReferences, scriptVideoMaterialEvidenceText, scriptVideoMaterialIds, scriptVideoMaterialScopes, withoutCameraOnlyScriptVideoAssets, type AssetMention, type MentionAsset } from './script-video-mentions.js'
-import { normalizeScriptVideoSceneNumbers, type ScriptVideoAssetBindingRequirement } from './script-video-asset-scenes.js'
-import { plainScriptVideoCameraFields, scriptVideoShotHeadings, splitScriptVideoHandoff } from './script-video-asset-scope.js'
+import { describeScriptVideoReferenceProblem, isScriptVideoPromptUpload, scriptVideoAudioReferences, type AssetMention, type MentionAsset, type ScriptVideoReferenceProblem } from './script-video-mentions.js'
+import { type ScriptVideoAssetBindingRequirement } from './script-video-asset-scenes.js'
+import { scriptVideoShotHeadings, splitScriptVideoHandoff } from './script-video-asset-scope.js'
 import { declaredScriptVideoSceneName } from './script-video-scene-continuity.js'
-import { declaredSceneRange } from './script-video-asset-bindings.js'
 import { bindScriptVideoLighting, manualScriptVideoLightingRanges, sceneGradedStyle, type ScriptVideoLightingRange, type ScriptVideoReferenceLimits } from './script-video-lighting-delivery.js'
 import { extractScriptVideoPromptDuration, resolveScriptVideoCardDuration, scriptVideoCapabilities } from './script-video-capabilities.js'
-import { replaceScriptVideoFinalPromptStyle, scriptVideoPromptStylePrefix, splitScriptVideoPromptStyle, type ScriptVideoStylePreset } from './script-video-style.js'
+import { scriptVideoPromptStylePrefix, type ScriptVideoStylePreset } from './script-video-style.js'
 import {
   SCRIPT_VIDEO_BLACK_REFERENCE_KEY,
   SCRIPT_VIDEO_BLACK_REFERENCE_NAME,
   SCRIPT_VIDEO_BLACK_REFERENCE_QUOTA_WARNING,
   SCRIPT_VIDEO_BLACK_REFERENCE_URL,
   scriptVideoBlackReferenceNote,
-  stripScriptVideoBlackReferenceLines,
 } from './script-video-black-reference.js'
 import { isSeedance25Model, seedanceModelLimits } from './seedance-models.js'
 import { jimengVideoModel } from './jimeng-video-models.js'
 import { libtvVideoModel, LIBTV_SEEDANCE_20_MINI_MODEL } from './libtv-video-models.js'
 import { aicostVideoModelCapabilities, isAicostMiniMaxH3Model, isAicostSeedance25Model } from './aicost-video-models.js'
-import type { ScriptVideoVoiceMode } from './script-video-types.js'
+import { resolveScriptVideoMentions, type ScriptVideoVoiceMode } from './script-video-types.js'
 import type { ScriptVideoPromptMode } from './video-prompt-mode.js'
 import { renderScriptVideoCultivationTimeline } from './script-video-cultivation.js'
 import type { ScriptVideoAssetPlan } from './script-video-asset-plan.js'
-import { resolveScriptVideoFinalPromptEdit, stripUnboundScriptVideoVoiceGuideRows, type ScriptVideoFinalPromptEdit } from './script-video-final-prompt-edit.js'
+import { resolveScriptVideoFinalPromptEdit, splitScriptVideoDeliveryPrefix, type ScriptVideoFinalPromptEdit } from './script-video-final-prompt-edit.js'
 
 export type { ScriptVideoLightingRange, ScriptVideoReferenceLimits } from './script-video-lighting-delivery.js'
 export type { ScriptVideoPromptMode } from './video-prompt-mode.js'
@@ -61,7 +59,9 @@ export interface ScriptVideoDeliveryCard {
   openingRecap?: string
   characters?: string
   excludedAssetIds?: string[]
+  excludeBlackVideoReference?: true
   manuallyAdded?: true
+  preservePromptFormat?: true
   referenceFrameSettings?: ScriptVideoReferenceSettings
 }
 
@@ -109,24 +109,23 @@ function removeLegacyReferenceNotes(prompt: string) {
     .replace(/^[^\r\n]+由模型生成音色，遵循本段的角色和表演设定，各镜保持同一音色。[ \t]*(?:\r?\n|$)/gmu, '')
 }
 
-function addRowsToReferenceGuide(prompt: string, added: readonly ReferenceGuideRow[], all: readonly ReferenceGuideRow[]) {
-  const heading = /^参考素材[：:][ \t]*(\r?\n)/u.exec(prompt)
-  if (!heading) return ['参考素材：', ...added.map(row => row.text), '', prompt].join('\n')
-
-  const newline = heading[1]
-  const afterHeading = prompt.slice(heading[0].length)
-  const end = /\r?\n[ \t]*\r?\n/u.exec(afterHeading)?.index ?? afterHeading.length
-  const lines = afterHeading.slice(0, end).split(/\r?\n/u)
-  const ranks = new Map(all.map((row, index) => [row.tag, index]))
-  for (const row of added) {
-    const position = lines.findIndex(line => {
-      const tag = /^(@图片\d+|图\d+|<Picture \d+>|@?视频\d+|@?音频\d+|<Audio \d+>)/u.exec(line.trimStart())?.[0]
-      return tag && (ranks.get(tag) ?? Infinity) > ranks.get(row.tag)!
-    })
-    if (position < 0) lines.push(row.text)
-    else lines.splice(position, 0, row.text)
+function injectInlineDubbingVoice(line: string, voiceTags: readonly string[]): string {
+  const match = /^([ \t]*【配音指令】[：:][ \t]*)(.+)$/u.exec(line)
+  if (!match) return line
+  const missing = voiceTags.filter(tag => tag && !line.includes(tag))
+  if (!missing.length) return line
+  const parts = match[2]!.split('｜')
+  const suffix = missing.map(tag => `音色参考${tag}`).join('，')
+  if (parts.length >= 5) {
+    parts[3] = parts[3]!.trimEnd() + '，' + suffix
+    return match[1]! + parts.join('｜')
   }
-  return heading[0] + lines.join(newline) + afterHeading.slice(end)
+  if (parts.length === 4) {
+    parts[2] = parts[2]!.trimEnd() + '，' + suffix
+    return match[1]! + parts.join('｜')
+  }
+  parts[0] = parts[0]!.trimEnd() + ' ' + missing.join(' ')
+  return match[1]! + parts.join('｜')
 }
 
 const referenceKindOrder = ['scene', 'character', 'creature', 'prop']
@@ -153,12 +152,13 @@ const leadingMovement = /^[ \t]*(?:迈步|走向|走到|走上|走近|起身|起
 
 function retimeShotText(body: string, card: ScriptVideoDeliveryCard, duration: number) {
   let elapsed = 0
+  const total = Number(duration.toFixed(1))
   const boundaries = [0, ...card.shots.map((shot, index) => {
     elapsed += shot.duration
-    return index === card.shots.length - 1 ? duration : Number((elapsed * duration / card.duration).toFixed(6))
+    return index === card.shots.length - 1 ? total : Number((elapsed * duration / card.duration).toFixed(1))
   })]
   return body.replace(/^([ \t]*(?:总时长[ \t]*[：:]|全段)[ \t]*)\d+(?:\.\d+)?([ \t]*秒)/gmu,
-    (_, label, unit) => `${label}${duration}${unit}`)
+    (_, label, unit) => `${label}${total}${unit}`)
     .replace(/^[ \t]*镜头[ \t]*(\d+)[ \t]*[（(][ \t]*\d+(?:\.\d+)?[ \t]*(?:秒|s)?[ \t]*[–—-][ \t]*\d+(?:\.\d+)?[ \t]*(?:秒|s)[ \t]*[）)][ \t]*$/gmu,
       (heading, number: string) => {
         const index = Number(number)
@@ -362,260 +362,538 @@ function automaticSpeakers(
   return new Set([...talking].filter(id => !picked.has(id) || automatic.has(id)))
 }
 
-function referenceAppearanceOrder(
-  card: ScriptVideoDeliveryCard, body: string, mentions: readonly AssetMention[], assets: ReadonlyMap<string, ScriptVideoDeliveryAsset>,
-) {
-  if (card.assetPlan) return [...new Set([
-    ...card.assetPlan.openingAssetIds, ...card.assetPlan.shots.flatMap(shot => shot.visualAssetIds),
-  ])]
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+}
 
-  const headings = scriptVideoShotHeadings(body)
-  const opening: string[] = []
-  const byShot = new Map<number, string[]>()
-  for (const { hit, index, section } of scriptVideoMaterialScopes(body, headings, mentions)) {
-    if (hit.usage !== 'visual' || hit.literal) continue
-    let shotIndex = index
-    if (shotIndex === undefined) {
-      if (section?.[1]) {
-        opening.push(hit.id)
+function quotedDialogueSpans(text: string): Array<[number, number]> {
+  const spans: Array<[number, number]> = []
+  for (const match of text.matchAll(/“[^”\r\n]*”|「[^」\r\n]*」|『[^』\r\n]*』|"[^"\r\n]*"/gu)) {
+    spans.push([match.index!, match.index! + match[0].length])
+  }
+  return spans
+}
+
+function isInsideSpans(offset: number, spans: readonly [number, number][]) {
+  for (const [start, end] of spans) {
+    if (offset < start) return false
+    if (offset < end) return true
+  }
+  return false
+}
+
+function isBodyOnlyFinalPromptEdit(edit?: ScriptVideoFinalPromptEdit): boolean {
+  return Boolean(edit && (edit.bodyOnly === true || !edit.text.trim()))
+}
+
+/** 仅用于旧版全量「素材说明置前」编辑稿（当时正文去掉了 @）：
+ *  只为旧稿 references 中明确记录过的素材名恢复 @，绝不扫描全项目任意裸名。 */
+function restoreLegacyReferenceGuideAtMarkers<A extends ScriptVideoDeliveryAsset>(
+  body: string,
+  savedEdit: ScriptVideoFinalPromptEdit,
+  byId: ReadonlyMap<string, A>,
+): string {
+  const names = [...new Set(
+    savedEdit.references
+      .filter(ref => !ref.named && ref.key.startsWith('image:'))
+      .flatMap(ref => {
+        const asset = byId.get(ref.key.slice(6))
+        return [asset?.name, ref.name].filter((value): value is string => Boolean(value && value.trim()))
+      }),
+  )].sort((a, b) => b.length - a.length)
+  if (!names.length) return body
+  const quoted = quotedDialogueSpans(body)
+  const matcher = new RegExp(names.map(escapeRegExp).join('|'), 'gu')
+  let result = ''
+  let cursor = 0
+  for (const match of body.matchAll(matcher)) {
+    const start = match.index!
+    const end = start + match[0].length
+    const name = match[0]
+    if (isInsideSpans(start, quoted)) continue
+    const prev = body[start - 1] || ''
+    const next = body[end] || ''
+    if (prev === '@') continue
+    if (/[A-Za-z0-9_-]/u.test(prev) && /^[A-Za-z0-9_-]/u.test(name)) continue
+    if (/[A-Za-z0-9_-]$/u.test(name) && /[A-Za-z0-9_-]/u.test(next)) continue
+    result += body.slice(cursor, start) + '@' + name
+    cursor = end
+  }
+  return result + body.slice(cursor)
+}
+
+type ExplicitMention = AssetMention & { inDubbingInstruction?: true }
+type NamedSpan = { start: number; end: number; id: string; kind: 'image' | 'audio' }
+
+function normalizeBodyFromFinalPromptEdit<A extends ScriptVideoDeliveryAsset>(
+  savedEdit: ScriptVideoFinalPromptEdit,
+  assets: readonly A[],
+  options: ScriptVideoDeliveryOptions,
+): { body: string; namedSpans: NamedSpan[]; isEmpty: boolean } {
+  const byId = new Map(assets.map(asset => [asset.id, asset]))
+  const rawText = removeLegacyReferenceNotes(savedEdit.text)
+  if (!rawText.trim()) return { body: '', namedSpans: [], isEmpty: true }
+
+  const bodyOnly = isBodyOnlyFinalPromptEdit(savedEdit)
+  let workingText = rawText
+  if (!bodyOnly) {
+    const stripped = splitScriptVideoDeliveryPrefix(rawText, {
+      stylePreset: options.stylePreset,
+      transformStyle: prefix => sceneGradedStyle(prefix, options.lightingRanges ?? []),
+    }).body
+      .replace(/^[ \t]*[^\n]+的(?:角色|对白|配音)音色参考(?:@?音频\d+|@?图\d+|<Audio \d+>)，只参考音色，不照搬音频中的内容。[ \t]*(?:\n|$)/gmu, '')
+      .replace(/\n{3,}/gu, '\n\n')
+      .trimStart()
+    const isLegacyReferenceGuide = savedEdit.promptMode === 'reference-guide' || /^参考素材[：:][ \t]*\r?\n/u.test(savedEdit.text)
+    workingText = isLegacyReferenceGuide ? restoreLegacyReferenceGuideAtMarkers(stripped, savedEdit, byId) : stripped
+  }
+
+  const resolved = resolveScriptVideoFinalPromptEdit({ ...savedEdit, text: workingText }, assets)
+  const allAudioNames = scriptVideoAudioReferences(assets)
+  const namesByAudio = new Map([...allAudioNames].map(([name, asset]) => [asset.id, name]))
+  const namedSpans: NamedSpan[] = []
+  let bodyBuilder = ''
+  for (let index = 0; index < resolved.parts.length; index++) {
+    const { text, binding, named } = resolved.parts[index]!
+    if (!binding) {
+      bodyBuilder += text
+      continue
+    }
+    const sep = binding.key.indexOf(':')
+    const kind = sep >= 0 ? binding.key.slice(0, sep) : ''
+    const id = sep >= 0 ? binding.key.slice(sep + 1) : ''
+    if (kind === 'video') continue
+    if (named) {
+      if (kind === 'image' && id) {
+        const cleanTag = `@${byId.get(id)?.name ?? binding.name}`
+        const start = bodyBuilder.length
+        bodyBuilder += cleanTag
+        namedSpans.push({ start, end: bodyBuilder.length, id, kind: 'image' })
+      } else if (kind === 'audio' && id) {
+        const start = bodyBuilder.length
+        bodyBuilder += text
+        namedSpans.push({ start, end: bodyBuilder.length, id, kind: 'audio' })
+      } else {
+        bodyBuilder += text
+      }
+      continue
+    }
+    if (kind === 'image' && id) {
+      const name = byId.get(id)?.name ?? binding.name
+      const nextText = resolved.parts[index + 1]?.text ?? ''
+      const start = bodyBuilder.length
+      if (nextText.startsWith(name)) {
+        bodyBuilder += '@'
+        namedSpans.push({ start, end: start + 1 + name.length, id, kind: 'image' })
+      } else {
+        bodyBuilder += `@${name}`
+        namedSpans.push({ start, end: bodyBuilder.length, id, kind: 'image' })
+      }
+      continue
+    }
+    if (kind === 'audio' && id) {
+      const asset = byId.get(id)
+      const followsVoiceHint = /(?:[，,][ \t]*)?音色参考[ \t]*$/u.test(bodyBuilder)
+      if (followsVoiceHint) {
+        bodyBuilder = bodyBuilder.replace(/(?:[，,][ \t]*)?音色参考[ \t]*$/u, '')
         continue
       }
-      // Older prompts may declare a background and its shot range in a scene heading.
-      if (section?.[2] && assets.get(hit.id)?.kind === 'scene') {
-        const scene = body.slice(section.index).split(/\r?\n/u, 1)[0]
-        const fields = scene.slice(section[0].length).split(/[|｜]/u)
-        const firstIsNumber = /^(?:(?:场次|场号)\s*:?\s*)?\d+-\d+(?:\/\d+)?$/u.test(normalizeScriptVideoSceneNumbers(fields[0].trim()))
-        const locationEnd = section.index + section[0].length + fields[0].length +
-          (firstIsNumber && fields[1] !== undefined ? fields[1].length + 1 : 0)
-        if (hit.end > locationEnd) continue
-        shotIndex = Number(declaredSceneRange(scene)?.[1] ?? 1) - 1
-      } else if (!headings.length && !section) shotIndex = 0
-      else continue
-    }
-    const ids = byShot.get(shotIndex)
-    if (ids) ids.push(hit.id)
-    else byShot.set(shotIndex, [hit.id])
-  }
-  for (const [index, shot] of card.shots.entries()) {
-    if (shot.visualAssetIds?.length) byShot.set(index, [...(byShot.get(index) ?? []), ...shot.visualAssetIds])
-  }
-  const shots = [...byShot.keys()].sort((a, b) => a - b)
-  return [...new Set([...opening, ...(card.openingAssetIds ?? []), ...shots.flatMap(index => byShot.get(index)!)])]
-}
-
-function isExplicitPromptUploadUse(hit: AssetMention) {
-  return hit.explicit && !hit.literal && !hit.spoken && (hit.usage === 'visual' || hit.usage === 'audio')
-}
-
-function scopeDeliveryAssets<A extends ScriptVideoDeliveryAsset>(
-  card: ScriptVideoDeliveryCard, assets: readonly A[], episodeAssetIds?: readonly string[],
-): readonly A[] {
-  if (!episodeAssetIds) return assets
-  const allowed = new Set<string>([
-    ...episodeAssetIds,
-    ...(card.assetIds || []),
-    ...(card.openingAssetIds || []),
-    ...(card.manualAssetIds || []),
-    ...(card.manualReferenceAssetIds || []),
-    ...(card.assetPlan?.assetIds || []),
-    ...(card.assetPlan?.speakerAssetIds || []),
-    ...(card.assetPlan?.audioAssetIds || []),
-    ...(card.shots || []).flatMap(shot => [...(shot.visualAssetIds || []), ...(shot.speakerAssetIds || [])]),
-  ])
-  if (card.finalPromptEdit) {
-    for (const key of resolveScriptVideoFinalPromptEdit(card.finalPromptEdit, assets).keys) {
-      const sep = key.indexOf(':')
-      if (sep >= 0) allowed.add(key.slice(sep + 1))
+      if (asset?.kind === 'audio') {
+        const audioName = namesByAudio.get(id) ?? asset.name
+        const start = bodyBuilder.length
+        bodyBuilder += `@${audioName}`
+        namedSpans.push({ start, end: bodyBuilder.length, id, kind: 'audio' })
+      } else {
+        bodyBuilder = bodyBuilder.replace(/[ \t]+$/u, '')
+      }
     }
   }
-  return assets.filter(asset => allowed.has(asset.id))
+  const body = bodyBuilder
+    .replace(/[，,][ \t]*音色参考[ \t]*(?=[｜|\r\n]|$)/gu, '')
+    .replace(/[ \t]+(?:@音频\d+|<Audio \d+>)(?=(?:\s*(?:\([^)\n]*\)|（[^）\n]*）|【[^】\n]*】))*\s*[：:])/gu, '')
+    .replace(/[ \t]+(?=[：:])/gu, '')
+  return { body, namedSpans, isEmpty: !body.trim() }
+}
+
+const NON_DIALOGUE_LINE = /^[ \t]*(?:←承上|→衔接|末镜停在|开场画面|场景(?:[一二三四五六七八九十\d]+)?|人物|角色设定|总时长|独立生成|本段事件|声音设定|运镜|景别|机位|镜头运动|动作|画面与动作|画面|情绪提示|音效|声效|镜头[ \t]*\d|[（(]\d+(?:\.\d+)?[ \t]*[–—-][ \t]*\d+(?:\.\d+)?[ \t]*秒[）)])/u
+const DIALOGUE_SPEAKER_FOLLOW = /^(?:[ \t]*(?:【[^】\r\n]*】|（[^）\r\n]*）|\([^)\r\n]*\)|\[[^\]\r\n]*\]|内心独白|内心|心声|画外音|旁白|说|问|道|答))*[ \t]*[：:][ \t]*[「“"『\{]/u
+const DUBBING_INSTRUCTION_LINE = /^[ \t]*【配音指令】[：:][ \t]*(.+)$/u
+const SILENT_DUBBING = /^(?:无台词|无对白|无对话|无声|沉默|静默|无)[。！？.!?]?$/u
+const UNKNOWN_AT_TOKEN = /^[^\s@，,。.!！？?；;：:（）()【】\[\]「」『』“”"'|｜]+/u
+
+/** 唯一匹配规则：只认正文中的显式 @ 引用（跳过引号内台词原文）；
+ *  角色音频只在【配音指令】和对白说话人处匹配。 */
+function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
+  body: string,
+  allAssets: readonly A[],
+  preferredIds: ReadonlySet<string>,
+  excluded: ReadonlySet<string>,
+  namedSpans: readonly NamedSpan[] = [],
+) {
+  const byId = new Map(allAssets.map(asset => [asset.id, asset]))
+  const audioNames = scriptVideoAudioReferences(allAssets, body)
+  const visualByName = new Map<string, A[]>()
+  const registerVisual = (name: string, asset: A) => {
+    const trimmed = name.trim()
+    if (!trimmed) return
+    const list = visualByName.get(trimmed)
+    if (!list) visualByName.set(trimmed, [asset])
+    else if (!list.some(item => item.id === asset.id)) list.push(asset)
+  }
+  for (const asset of allAssets) {
+    if (asset.kind === 'audio') continue
+    if (asset.name) registerVisual(asset.name, asset)
+    for (const alias of asset.aliases ?? []) registerVisual(alias, asset)
+  }
+
+  const allNames = [...new Set([...audioNames.keys(), ...visualByName.keys()])]
+    .sort((a, b) => b.length - a.length)
+  const quoted = quotedDialogueSpans(body)
+  const spanByStart = new Map(namedSpans.map(span => [span.start, span]))
+  const mentions: ExplicitMention[] = []
+  const problems: ScriptVideoReferenceProblem[] = []
+  const problemsByKey = new Map<string, ScriptVideoReferenceProblem>()
+  const addProblem = (key: string, problem: ScriptVideoReferenceProblem) => {
+    const prior = problemsByKey.get(key)
+    if (prior) {
+      const occurrences = prior.occurrences ??= [{ start: prior.start, end: prior.end }]
+      occurrences.push({ start: problem.start, end: problem.end })
+    } else {
+      problemsByKey.set(key, problem)
+      problems.push(problem)
+    }
+  }
+
+  const nameAlternation = allNames.length ? allNames.map(escapeRegExp).join('|') + '|' : ''
+  const matcher = new RegExp(`(?<![A-Za-z0-9_.-])@(${nameAlternation}${UNKNOWN_AT_TOKEN.source.slice(1)})`, 'gu')
+  for (let match: RegExpExecArray | null; (match = matcher.exec(body));) {
+    const start = match.index
+    const end = matcher.lastIndex
+    const rawName = match[1]!
+    if (isInsideSpans(start, quoted)) continue
+
+    const pinned = spanByStart.get(start)
+    if (pinned && pinned.end <= body.length) {
+      const asset = byId.get(pinned.id)
+      if (asset && !excluded.has(asset.id)) {
+        const pinnedEnd = Math.max(end, pinned.end)
+        mentions.push({
+          id: asset.id,
+          name: asset.name,
+          start,
+          end: pinnedEnd,
+          explicit: true,
+          spoken: false,
+          literal: false,
+          usage: pinned.kind === 'audio' ? 'audio' : 'visual',
+        })
+        matcher.lastIndex = pinnedEnd
+        continue
+      }
+    }
+
+    const nextChar = body[end] || ''
+    const invalidEnd = (/[A-Za-z0-9_-]$/u.test(rawName) && /[A-Za-z0-9_-]/u.test(nextChar))
+      || (rawName.startsWith('音色[') && nextChar === '-' && /[0-9]/u.test(body[end + 1] || ''))
+
+    if (!invalidEnd) {
+      const audioAsset = audioNames.get(rawName)
+      if (audioAsset) {
+        if (!excluded.has(audioAsset.id)) {
+          mentions.push({
+            id: audioAsset.id,
+            name: audioAsset.name,
+            start,
+            end,
+            explicit: true,
+            spoken: false,
+            literal: false,
+            usage: 'audio',
+          })
+        }
+        continue
+      }
+      const candidates = visualByName.get(rawName)
+      if (candidates?.length) {
+        const active = candidates.filter(asset => !excluded.has(asset.id))
+        if (!active.length) continue
+        const exact = active.filter(asset => asset.name === rawName)
+        let pool = exact.length ? exact : active
+        if (pool.length > 1) {
+          const preferred = pool.filter(asset => preferredIds.has(asset.id))
+          if (preferred.length === 1) pool = preferred
+        }
+        if (pool.length === 1) {
+          const asset = pool[0]!
+          mentions.push({
+            id: asset.id,
+            name: asset.name,
+            start,
+            end,
+            explicit: true,
+            spoken: false,
+            literal: false,
+            usage: 'visual',
+          })
+          continue
+        }
+        const candidateIds = pool.map(asset => asset.id)
+        const key = JSON.stringify([true, rawName, [...candidateIds].sort()])
+        addProblem(key, {
+          type: 'ambiguous',
+          name: rawName,
+          start,
+          end,
+          candidateIds,
+          candidates: [...new Set(pool.map(asset => asset.name))],
+        })
+        continue
+      }
+    }
+
+    const fullToken = UNKNOWN_AT_TOKEN.exec(body.slice(start + 1))?.[0] || rawName
+    const tokenEnd = start + 1 + fullToken.length
+    if (!/^(?:图片|音频|视频)\d+$/u.test(fullToken)) {
+      addProblem('@' + fullToken, { type: 'unknown', name: '@' + fullToken, start, end: tokenEnd })
+    }
+    matcher.lastIndex = Math.max(end, tokenEnd)
+  }
+
+  // 音频匹配：仅在【配音指令】行与对白说话人位置将角色标记为 speaker
+  for (const lineMatch of body.matchAll(/[^\r\n]+/gu)) {
+    const line = lineMatch[0]
+    const lineStart = lineMatch.index!
+    const lineEnd = lineStart + line.length
+    const lineMentions = mentions.filter(hit => hit.start >= lineStart && hit.end <= lineEnd)
+    if (!lineMentions.length) continue
+
+    const dubbingMatch = DUBBING_INSTRUCTION_LINE.exec(line)
+    if (dubbingMatch) {
+      const content = dubbingMatch[1]!
+      if (SILENT_DUBBING.test(content.trim())) continue
+      const contentStart = lineStart + line.length - content.length
+      const sepIndex = content.search(/[｜|]/u)
+      const speakerEnd = sepIndex >= 0 ? contentStart + sepIndex : lineEnd
+      let lastSpeaker: ExplicitMention | undefined
+      for (const hit of lineMentions) {
+        if (hit.end <= speakerEnd) {
+          if (hit.usage === 'visual' && byId.get(hit.id)?.kind === 'character') {
+            hit.usage = 'speaker'
+            hit.inDubbingInstruction = true
+            lastSpeaker = hit
+          } else if (hit.usage === 'audio' && lastSpeaker) {
+            lastSpeaker.manualAudioId = hit.id
+          }
+        } else if (hit.usage === 'audio' && lastSpeaker) {
+          const beforeHit = body.slice(speakerEnd, hit.start)
+          if (/音色参考[ \t]*$/u.test(beforeHit)) {
+            lastSpeaker.manualAudioId = hit.id
+          }
+        }
+      }
+      continue
+    }
+
+    if (NON_DIALOGUE_LINE.test(line)) continue
+    for (let i = 0; i < lineMentions.length; i++) {
+      const hit = lineMentions[i]!
+      if (hit.usage !== 'visual' || byId.get(hit.id)?.kind !== 'character') continue
+      const nextHit = lineMentions[i + 1]
+      const adjacentAudio = nextHit?.usage === 'audio' && /^[ \t]*$/u.test(body.slice(hit.end, nextHit.start)) ? nextHit : undefined
+      const afterPos = adjacentAudio ? adjacentAudio.end : hit.end
+      const tail = body.slice(afterPos, lineEnd)
+      const follow = DIALOGUE_SPEAKER_FOLLOW.exec(tail)
+      if (!follow) continue
+      const cuePart = follow[0]
+      const innerOs = hasScriptVideoInnerOs(cuePart)
+      if (!innerOs && /未出声|不出声|无声|静默|沉默/u.test(cuePart)) continue
+      hit.usage = 'speaker'
+      if (adjacentAudio) hit.manualAudioId = adjacentAudio.id
+    }
+  }
+
+  return {
+    text: body,
+    mentions,
+    cameraMentions: [] as { id: string; start: number }[],
+    cameraUploadOffsets: new Set<number>(),
+    assetIds: [...new Set(mentions.map(hit => hit.id))],
+    contextAssetIds: [] as string[],
+    problems,
+    unknown: problems.filter(problem => problem.type === 'unknown').map(problem => problem.name),
+    ambiguous: problems.filter(problem => problem.type === 'ambiguous').map(problem => problem.name),
+    unboundSpeakers: [] as string[],
+  }
 }
 
 function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   card: ScriptVideoDeliveryCard, allAssets: readonly A[], options: ScriptVideoDeliveryOptions,
 ) {
-  const assets = scopeDeliveryAssets(card, allAssets, options.episodeAssetIds)
   const byId = new Map(allAssets.map(asset => [asset.id, asset]))
   const excluded = new Set(card.excludedAssetIds)
-  const promptUploadIds = new Set(assets.filter(isScriptVideoPromptUpload).map(asset => asset.id))
-  const usedPromptUploads = (mentions: readonly AssetMention[]) => new Set(promptUploadIds.size ? mentions.filter(hit =>
-    promptUploadIds.has(hit.id) && !excluded.has(hit.id) && isExplicitPromptUploadUse(hit)).map(hit => hit.id) : [])
-  let assetIds = card.assetIds || []
-  const style = options.stylePreset && scriptVideoPromptStylePrefix(options.stylePreset)
-  const prompt = typeof card.prompt === 'string' ? card.prompt : ''
-  let body = options.stylePreset ? replaceScriptVideoPromptStyle(prompt, options.stylePreset) : prompt
-  if (style) body = body.slice(style.length).replace(/^(?:\r?\n)+/u, '')
-  const legend = assetIds.map((id, i) => `图${i + 1} = @${byId.get(id)?.name ?? ''}`).join('，')
-  if (legend && body.split(/\r?\n/u, 1)[0] === legend) body = body.slice(legend.length).replace(/^\r?\n/u, '')
-  const allAudioNames = scriptVideoAudioReferences(allAssets, body)
-  body = annotateScriptVideoInnerOs(omitScriptVideoRecapQuotes(body, card.shots || []), {
-    preserveExplicitInnerOs: true,
-    referenceAudioNames: [...allAudioNames.keys()],
-    speakers: [...assets.filter(asset => asset.kind === 'character').map(asset => asset.name),
-      ...(options.cast?.map(role => role.name) ?? [])],
-  })
-  const scanOptions = {
-    card, autoBind: true, characters: card.characters, cast: options.cast, excludedIds: card.excludedAssetIds,
-    detectUnboundSpeakers: true, assetNameCache: options.assetNameCache, audioNames: allAudioNames,
-  }
-  if (card.assetPlan) {
-    const plan = card.assetPlan
-    const manualAdditions = [...new Set([...(card.manualAssetIds ?? []), ...(card.manualReferenceAssetIds ?? [])])]
-      .filter(id => !excluded.has(id) && !promptUploadIds.has(id) && byId.has(id))
-    const allowed = new Set([...plan.assetIds, ...plan.speakerAssetIds, ...plan.audioAssetIds, ...manualAdditions])
-    // A newly typed upload reference can be ahead of the saved card plan.
-    // Only editor uploads can resolve outside that plan, and only by explicit @.
-    const scopedAssets = assets.filter(asset => allowed.has(asset.id) ||
-      promptUploadIds.has(asset.id) && body.includes('@' + asset.name))
-    const shots = card.shots.map((shot, index) => ({
-      ...shot, visualAssetIds: plan.shots[index]?.visualAssetIds ?? [], speakerAssetIds: plan.shots[index]?.speakerAssetIds ?? [],
-    }))
-    const scopedCard = { ...card, assetIds: [...allowed], shots }
-    const scan = annotateScriptVideoAssets(body, scopedAssets, scopedCard.assetIds, { ...scanOptions, card: scopedCard })
-    if (options.promptMode === 'reference-guide' && scan.problems.some(problem => problem.type === 'unknown')) {
-      const extra = annotateScriptVideoAssets(body, assets, scopedCard.assetIds, { ...scanOptions, card: scopedCard }).mentions
-      const mappedStarts = new Set(scan.mentions.map(hit => hit.start))
-      scan.mentions = [...scan.mentions, ...extra.filter(hit => hit.explicit && !hit.literal && !hit.spoken &&
-        !allowed.has(hit.id) && !mappedStarts.has(hit.start)).map(hit => ({ ...hit, usage: 'context' as const }))]
-        .sort((a, b) => a.start - b.start)
+  const promptUploadIds = new Set(allAssets.filter(isScriptVideoPromptUpload).map(asset => asset.id))
+  const style = options.stylePreset ? scriptVideoPromptStylePrefix(options.stylePreset) : ''
+  const preferredIds = new Set<string>([
+    ...(card.manualAssetIds ?? []),
+    ...(card.manualReferenceAssetIds ?? []),
+    ...(card.assetIds ?? []),
+    ...(options.episodeAssetIds ?? []),
+  ])
+
+  let body = ''
+  let namedSpans: NamedSpan[] = []
+  let isEditedBody = false
+  if (card.finalPromptEdit) {
+    isEditedBody = true
+    const normalized = normalizeBodyFromFinalPromptEdit(card.finalPromptEdit, allAssets, options)
+    if (normalized.isEmpty) {
+      const emptyScan = scanExplicitAtMentions('', allAssets, preferredIds, excluded)
+      return {
+        card: { ...card, assetPlan: undefined, shots: [], openingAssetIds: undefined, assetIds: [] },
+        byId, body: '', style, scan: emptyScan,
+        talking: new Set<string>(), imageIds: [] as string[], referenceOnlyImages: new Set<string>(),
+        audioIds: new Set<string>(), missingVoices: [] as string[], appearanceOrder: [] as string[],
+        promptUploadIds, isEditedBody: true, isEmptyEdit: true,
+      }
     }
-    const uploads = usedPromptUploads(scan.mentions)
-    for (const id of uploads) {
-      if (!allowed.has(id)) scopedCard.assetIds.push(id)
-    }
-    const imageIds = [...new Set([
-      ...plan.imageAssetIds.filter(id => !promptUploadIds.has(id) || uploads.has(id)),
-      ...manualAdditions.filter(id => byId.get(id)?.kind !== 'audio' && !!byId.get(id)?.image),
-      ...[...uploads].filter(id => byId.get(id)?.kind !== 'audio'),
-    ])]
-    const talking = new Set(plan.speakerAssetIds)
-    const audioIds = new Set([
-      ...plan.audioAssetIds.filter(id => !promptUploadIds.has(id) || uploads.has(id)),
-      ...manualAdditions.filter(id => byId.get(id)?.kind === 'audio' && !!voiceReferenceUrl(byId.get(id))),
-      ...[...uploads].filter(id => byId.get(id)?.kind === 'audio'),
-    ])
-    const missingVoices = [...automaticSpeakers(talking, scan.mentions, audioIds, byId)].flatMap(id => {
-      const asset = byId.get(id)
-      const source = scriptVideoVoiceSource(asset)
-      return asset && (!source || source === 'reference') ? [asset.name] : []
+    body = normalized.body
+    namedSpans = normalized.namedSpans
+  } else {
+    const prompt = typeof card.prompt === 'string' ? card.prompt : ''
+    body = options.stylePreset ? replaceScriptVideoPromptStyle(prompt, options.stylePreset) : prompt
+    if (style) body = body.slice(style.length).replace(/^(?:\r?\n)+/u, '')
+    const legend = (card.assetIds || []).map((id, i) => `图${i + 1} = @${byId.get(id)?.name ?? ''}`).join('，')
+    if (legend && body.split(/\r?\n/u, 1)[0] === legend) body = body.slice(legend.length).replace(/^\r?\n/u, '')
+    const allAudioNames = scriptVideoAudioReferences(allAssets, body)
+    body = annotateScriptVideoInnerOs(omitScriptVideoRecapQuotes(body, card.shots || []), {
+      preserveExplicitInnerOs: true,
+      referenceAudioNames: [...allAudioNames.keys()],
+      speakers: [...allAssets.filter(asset => asset.kind === 'character').map(asset => asset.name),
+        ...(options.cast?.map(role => role.name) ?? [])],
     })
-    const appearanceOrder = referenceAppearanceOrder(scopedCard, body, scan.mentions, byId)
-    return { card: scopedCard, byId, body, style, scan, imageIds, talking, audioIds, missingVoices, appearanceOrder,
-      promptUploadIds, referenceOnlyImages: new Set<string>() }
   }
-  const scan = annotateScriptVideoAssets(body, assets, assetIds, scanOptions)
-  const uploads = usedPromptUploads(scan.mentions)
-  const materialText = scriptVideoMaterialEvidenceText(body, card.shots)
-  const evidence = materialText === body ? scan : annotateScriptVideoAssets(materialText, assets, assetIds, scanOptions)
-  card = withoutCameraOnlyScriptVideoAssets(card, assets, scan, materialText, evidence)
-  const materials = scriptVideoMaterialIds(card, materialText, evidence)
-  card = materials.card
-  assetIds = card.assetIds || []
-  const appearanceOrder = referenceAppearanceOrder(card, materialText, evidence.mentions, byId)
-  // A character named outside verbatim speech needs an actual reference image
-  // even in a recap or an offscreen attribution. Keep its narrative usage so
-  // attaching the image does not turn a contextual name into an on-camera role.
-  const referenceGuide = options.promptMode === 'reference-guide'
-  const characterReferences = evidence.mentions.filter(hit => !hit.literal && hit.usage !== 'audio' &&
-    byId.get(hit.id)?.kind === 'character' && !excluded.has(hit.id))
-  const selectedImages = referenceGuide ? assetIds.filter(id => !excluded.has(id) && byId.get(id)?.kind !== 'audio') : []
-  const imageIds = [...new Set([...selectedImages, ...materials.imageIds, ...characterReferences.map(hit => hit.id), ...uploads])]
-    .filter(id => byId.get(id)?.kind !== 'audio' && (!promptUploadIds.has(id) || uploads.has(id)))
-  const referenceOnlyImages = new Set(imageIds.filter(id => !materials.imageIds.includes(id) && !uploads.has(id)))
-  const speakerIds = materials.speakerIds.filter(id => byId.get(id)?.kind !== 'audio')
-  const audioIds = new Set(scan.mentions.filter(hit => hit.usage === 'audio').map(hit => hit.id))
-  if (referenceGuide) {
-    for (const id of excluded) audioIds.delete(id)
-    for (const id of assetIds) {
-      const asset = byId.get(id)
-      if (!excluded.has(id) && asset?.kind === 'audio' && voiceReferenceUrl(asset)) audioIds.add(id)
-    }
-  }
-  for (const id of audioIds) if (promptUploadIds.has(id) && !uploads.has(id)) audioIds.delete(id)
-  if (card.manuallyAdded) {
-    const bound = new Set(assetIds)
-    return {
-      card, byId, body, style, scan, referenceOnlyImages, appearanceOrder, promptUploadIds,
-      imageIds: imageIds.filter(id => bound.has(id) && (referenceGuide || byId.get(id)?.image)),
-      talking: new Set(speakerIds.filter(id => bound.has(id))),
-      audioIds: new Set([...audioIds].filter(id => bound.has(id))),
-      missingVoices: [],
-    }
-  }
-  const talking = new Set(speakerIds)
-  const missingVoices = new Set(scan.unboundSpeakers)
-  for (const id of automaticSpeakers(talking, scan.mentions, audioIds, byId)) {
+
+  const scan = scanExplicitAtMentions(body, allAssets, preferredIds, excluded, namedSpans)
+  const explicitImageIds = [...new Set(
+    scan.mentions
+      .filter(hit => hit.usage !== 'audio' && byId.get(hit.id)?.kind !== 'audio' && !excluded.has(hit.id))
+      .map(hit => hit.id),
+  )]
+  const manualAdditions = [...new Set(card.manualAssetIds ?? [])]
+    .filter(id => !excluded.has(id) && !promptUploadIds.has(id) && byId.has(id))
+  const emptyManualCardIds = !isEditedBody && card.manuallyAdded && !body.trim()
+    ? (card.assetIds ?? []).filter(id => !excluded.has(id) && !promptUploadIds.has(id) && byId.has(id))
+    : []
+  const imageIds = [...new Set([
+    ...explicitImageIds,
+    ...manualAdditions.filter(id => byId.get(id)?.kind !== 'audio'),
+    ...emptyManualCardIds.filter(id => byId.get(id)?.kind !== 'audio'),
+  ])]
+  const talking = new Set(
+    scan.mentions
+      .filter(hit => hit.usage === 'speaker' && !excluded.has(hit.id) && byId.get(hit.id)?.kind === 'character')
+      .map(hit => hit.id),
+  )
+  const explicitAudioIds = scan.mentions
+    .filter(hit => hit.usage === 'audio' && !excluded.has(hit.id))
+    .map(hit => hit.id)
+  const audioIds = new Set([
+    ...explicitAudioIds,
+    ...manualAdditions.filter(id => byId.get(id)?.kind === 'audio' && Boolean(voiceReferenceUrl(byId.get(id)))),
+    ...emptyManualCardIds.filter(id => byId.get(id)?.kind === 'audio' && Boolean(voiceReferenceUrl(byId.get(id)))),
+  ])
+  const missingVoices = card.manuallyAdded ? [] : [...automaticSpeakers(talking, scan.mentions, audioIds, byId)].flatMap(id => {
     const asset = byId.get(id)
     const source = scriptVideoVoiceSource(asset)
-    if (asset && (!source || source === 'reference')) missingVoices.add(asset.name)
+    return asset && (!source || source === 'reference') ? [asset.name] : []
+  })
+  const appearanceOrder = explicitImageIds
+  return {
+    card: { ...card, assetIds: [...new Set([...imageIds, ...talking, ...audioIds])] },
+    byId, body, style, scan, talking, imageIds, referenceOnlyImages: new Set<string>(),
+    audioIds, missingVoices, appearanceOrder, promptUploadIds, isEditedBody, isEmptyEdit: false,
   }
-  return { card, byId, body, style, scan, talking, imageIds, referenceOnlyImages, audioIds, appearanceOrder, promptUploadIds, missingVoices: [...missingVoices] }
 }
 
 function inspectScriptVideoDeliveryWithEdit<A extends ScriptVideoDeliveryAsset>(
   card: ScriptVideoDeliveryCard, assets: readonly A[], options: ScriptVideoDeliveryOptions,
-  includeEditedSpeakers = true,
+  _includeEditedSpeakers = true,
 ) {
-  const source = inspectScriptVideoDelivery(card, assets, options)
-  const savedEdit = card.finalPromptEdit
-  const edit = savedEdit && resolveScriptVideoFinalPromptEdit({ ...savedEdit, text: removeLegacyReferenceNotes(savedEdit.text) }, assets)
-  if (!edit) return { ...source, edit, explicitImageIds: undefined, explicitAudioIds: undefined, editedSpeakerMentions: [] }
+  return inspectScriptVideoDelivery(card, assets, options)
+}
 
+function inspectPreserveFormatDelivery<A extends ScriptVideoDeliveryAsset>(
+  card: ScriptVideoDeliveryCard,
+  assets: readonly A[],
+) {
+  const byId = new Map(assets.map(asset => [asset.id, asset]))
   const excluded = new Set(card.excludedAssetIds)
-  const explicitImageIds = new Set<string>(), explicitAudioIds = new Set<string>()
-  for (const key of edit.keys) {
-    const separator = key.indexOf(':')
-    if (separator < 0) continue
-    const type = key.slice(0, separator), id = key.slice(separator + 1)
-    const asset = source.byId.get(id)
-    if (!asset || excluded.has(id)) continue
-    if (type === 'image' && asset.kind !== 'audio' && asset.image) explicitImageIds.add(id)
-    if (type === 'audio' && voiceReferenceUrl(asset)) explicitAudioIds.add(id)
+  const prompt = (card.finalPromptEdit?.text ?? card.prompt ?? '').trim()
+  const mentions = resolveScriptVideoMentions(prompt, assets).mentions
+  const appearanceOrder = new Map<string, number>()
+  const orderedCandidateIds: string[] = []
+  const pushId = (id: string, position?: number) => {
+    if (!id || excluded.has(id) || !byId.has(id)) return
+    if (position !== undefined && !appearanceOrder.has(id)) appearanceOrder.set(id, position)
+    if (!orderedCandidateIds.includes(id)) orderedCandidateIds.push(id)
   }
-  const imageIds = source.imageIds.filter(id => !excluded.has(id) &&
-    (!source.promptUploadIds.has(id) || explicitImageIds.has(id)))
-  const audioIds = new Set([...source.audioIds].filter(id => !excluded.has(id) &&
-    (!source.promptUploadIds.has(id) || explicitAudioIds.has(id))))
-  for (const id of explicitAudioIds) audioIds.add(id)
+  for (const hit of mentions) pushId(hit.id, hit.start)
+  for (const id of card.manualAssetIds ?? []) pushId(id)
+  for (const id of card.manualReferenceAssetIds ?? []) pushId(id)
+  for (const id of card.assetIds ?? []) pushId(id)
 
-  const roles = new Set([...explicitImageIds].filter(id => includeEditedSpeakers && !source.talking.has(id) &&
-    source.byId.get(id)?.kind === 'character' && !!voiceReferenceUrl(source.byId.get(id))))
-  const talking = new Set(source.talking)
-  const editedSpeakerMentions: AssetMention[] = []
-  if (roles.size) {
-    const allAudioNames = scriptVideoAudioReferences(assets)
-    const namesByAudio = new Map([...allAudioNames].map(([name, asset]) => [asset.id, name]))
-    // Match editable dialogue as named references even after a prior preview numbered its attachments.
-    const dialogueText = edit.parts.map(({ text, binding, named }, index) => {
-      if (!binding) return text
-      const id = binding.key.slice(6)
-      if (binding.key.startsWith('image:') && roles.has(id)) {
-        return named || !edit.parts[index + 1]?.text.startsWith(binding.name) ? '@' + binding.name : '@'
+  const imageIds: string[] = []
+  const speakerIds: string[] = []
+  const audioIds: string[] = []
+  const voiceGroups = new Map<string, { asset: A; roles: A[] }>()
+  for (const id of orderedCandidateIds) {
+    const asset = byId.get(id)!
+    if (asset.kind === 'audio') {
+      if (voiceReferenceUrl(asset)) {
+        audioIds.push(id)
+        const url = asset.voiceAudio!.url
+        const group = voiceGroups.get(url)
+        if (group) group.roles.push(asset)
+        else voiceGroups.set(url, { asset, roles: [asset] })
       }
-      const audioName = binding.key.startsWith('audio:') && audioIds.has(id) && namesByAudio.get(id)
-      return audioName ? '@' + audioName : text
-    }).join('').replace(/^[ \t]*【配音指令】[：:][ \t]*([^｜|\r\n]+)[｜|][^\r\n]*?[｜|][ \t]*(「[^\r\n]+」)[ \t]*$/gmu,
-      '对白／音效：$1：$2')
-    const available = assets.filter(asset => roles.has(asset.id) || source.talking.has(asset.id) || audioIds.has(asset.id))
-    const scan = annotateScriptVideoAssets(dialogueText, available, [...roles, ...source.talking], {
-      cast: options.cast, assetNameCache: options.assetNameCache, audioNames: allAudioNames,
-    })
-    for (const mention of scan.mentions) {
-      if (mention.usage !== 'speaker' || !roles.has(mention.id)) continue
-      talking.add(mention.id)
-      editedSpeakerMentions.push(mention)
+      continue
+    }
+    imageIds.push(id)
+    if (asset.kind === 'character') {
+      speakerIds.push(id)
+      const url = asset.voiceMode !== 'model' ? voiceReferenceUrl(asset) : undefined
+      if (url) {
+        const group = voiceGroups.get(url)
+        if (group) group.roles.push(asset)
+        else voiceGroups.set(url, { asset, roles: [asset] })
+      }
     }
   }
-  return { ...source, edit, explicitImageIds, explicitAudioIds,
-    imageIds: [...new Set([...imageIds, ...explicitImageIds])],
-    audioIds, talking, editedSpeakerMentions,
-    referenceOnlyImages: new Set([...source.referenceOnlyImages, ...[...explicitImageIds].filter(id => !imageIds.includes(id))]),
+  return {
+    byId,
+    prompt,
+    imageIds,
+    speakerIds,
+    audioIds,
+    voices: [...voiceGroups.values()],
+    appearanceOrder,
   }
 }
 
 export function getScriptVideoMaterialUse(
   card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
 ) {
+  if (card.preservePromptFormat) {
+    const inspected = inspectPreserveFormatDelivery(card, assets)
+    return {
+      imageIds: inspected.imageIds,
+      speakerIds: inspected.speakerIds,
+      audioIds: inspected.audioIds,
+      contextIds: [] as string[],
+      missingVoices: [] as string[],
+      appearanceOrder: inspected.appearanceOrder,
+    }
+  }
   const { imageIds, talking, audioIds, scan, missingVoices, appearanceOrder } = inspectScriptVideoDeliveryWithEdit(card, assets, options)
   const speakers = [...talking]
   const mentionedIds = new Set([...scan.contextAssetIds, ...scan.mentions.map(hit => hit.id)])
@@ -626,17 +904,15 @@ export function getScriptVideoMaterialUse(
 export function getScriptVideoMissingVoices(
   card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
 ) {
+  if (card.preservePromptFormat) return []
   return inspectScriptVideoDelivery(card, assets, options).missingVoices
 }
 
 function voiceAssetIds(
-  card: ScriptVideoDeliveryCard, body: string, automatic: ReadonlySet<string>, talking: ReadonlySet<string>,
-  visual: readonly string[], seedance25: boolean, referenceOnlyImages: ReadonlySet<string>,
+  _card: ScriptVideoDeliveryCard, _body: string, automatic: ReadonlySet<string>, _talking: ReadonlySet<string>,
+  _visual: readonly string[], _seedance25: boolean, _referenceOnlyImages: ReadonlySet<string>,
 ) {
-  const knownDialogue = card.shots.some(shot => typeof shot.dialogue === 'string') || /^对白[／/]音效[：:]/mu.test(body)
-  const includeVisualVoices = !seedance25 && !knownDialogue
-  return [...new Set([...visual, ...automatic])].filter(id => automatic.has(id) ||
-    includeVisualVoices && !talking.has(id) && !referenceOnlyImages.has(id))
+  return [...automatic]
 }
 
 /** Compare provider voice inputs. Legacy render digests omit speakers added in the final prompt. */
@@ -644,6 +920,16 @@ export function getScriptVideoVoiceInputs(
   card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions,
   includeEditedSpeakers = true,
 ) {
+  if (card.preservePromptFormat) {
+    const inspected = inspectPreserveFormatDelivery(card, assets)
+    const inputByAsset = new Map<string, string>()
+    for (const id of [...inspected.speakerIds, ...inspected.audioIds]) {
+      const asset = inspected.byId.get(id)
+      const value = asset?.kind === 'character' ? scriptVideoVoiceSource(asset) : voiceReferenceUrl(asset)
+      if (value) inputByAsset.set(id, value)
+    }
+    return inputByAsset
+  }
   // Old outline cards can be missing shots and bindings.
   const source = {
     ...card,
@@ -652,15 +938,11 @@ export function getScriptVideoVoiceInputs(
       ? card.shots.filter(shot => shot && (shot.dialogue == null || typeof shot.dialogue === 'string'))
       : [],
   }
-  const { byId, body, imageIds, referenceOnlyImages, talking, audioIds, scan, editedSpeakerMentions } =
+  const { byId, body, imageIds, referenceOnlyImages, talking, audioIds, scan } =
     inspectScriptVideoDeliveryWithEdit(source, assets, options, includeEditedSpeakers)
-  const model = options.model || ''
-  const seedance25 = options.provider ? scriptVideoDeliveryTags(options).seedance25
-    : isSeedance25Model(model) || isAicostSeedance25Model(model)
   const inputByAsset = new Map<string, string>()
-  const automatic = automaticSpeakers(talking, [...scan.mentions, ...editedSpeakerMentions], audioIds, byId)
-  for (const id of [...voiceAssetIds(source, body, automatic, talking, imageIds,
-    seedance25 || options.promptMode === 'reference-guide', referenceOnlyImages), ...audioIds]) {
+  const automatic = automaticSpeakers(talking, scan.mentions, audioIds, byId)
+  for (const id of [...voiceAssetIds(source, body, automatic, talking, imageIds, true, referenceOnlyImages), ...audioIds]) {
     const asset = byId.get(id)
     const input = talking.has(id) ? scriptVideoVoiceSource(asset) : voiceReferenceUrl(asset)
     if (input) inputByAsset.set(id, input)
@@ -711,27 +993,101 @@ function groupReferenceVoices<A extends ScriptVideoDeliveryAsset>(
 export function getScriptVideoPromptVoices<A extends ScriptVideoDeliveryAsset>(
   card: ScriptVideoDeliveryCard, assets: readonly A[], options: ScriptVideoDeliveryOptions = {},
 ) {
-  const { byId, body, scan, talking, imageIds, referenceOnlyImages, audioIds, editedSpeakerMentions } =
+  if (card.preservePromptFormat) {
+    return inspectPreserveFormatDelivery(card, assets).voices
+  }
+  const { byId, body, scan, talking, imageIds, referenceOnlyImages, audioIds } =
     inspectScriptVideoDeliveryWithEdit(card, assets, options)
   const { seedance25 } = scriptVideoDeliveryTags(options)
   const activeImages = new Set(imageIds)
   const visual = scan.mentions.filter(mention => mention.usage === 'visual' && activeImages.has(mention.id))
   const ordered = orderedVisualIds(card, body, visual, activeImages, seedance25)
-  const automatic = automaticSpeakers(talking, [...scan.mentions, ...editedSpeakerMentions], audioIds, byId)
-  return groupReferenceVoices(card, body, automatic, talking, ordered, byId,
-    seedance25 || options.promptMode === 'reference-guide', audioIds, referenceOnlyImages)
+  const automatic = automaticSpeakers(talking, scan.mentions, audioIds, byId)
+  return groupReferenceVoices(card, body, automatic, talking, ordered, byId, true, audioIds, referenceOnlyImages)
 }
 
 export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   card: ScriptVideoDeliveryCard, assets: readonly A[], options: ScriptVideoDeliveryOptions = {},
-) {
+): {
+  prompt: string
+  editableBody: string
+  bodyStart: number
+  images: A[]
+  videos: { key: string; name: string; url: string }[]
+  voices: { asset: A; roles: A[] }[]
+  missingVoices: string[]
+  imageBindings: { assetId: string; index: number }[]
+  openingFrame: (ScriptVideoContinuation & { imageIndex?: number }) | undefined
+  warnings?: string[]
+  lightingImages: string[]
+  lightingRanges: ScriptVideoLightingRange[]
+} {
   const model = options.model || ''
+  if (card.preservePromptFormat) {
+    const inspected = inspectPreserveFormatDelivery(card, assets)
+    const warnings = new Set<string>()
+    const ordered: A[] = []
+    for (const id of inspected.imageIds) {
+      const asset = inspected.byId.get(id)
+      if (asset?.image) {
+        ordered.push(asset)
+      } else {
+        const message = '找不到分镜绑定的资产或图片：' + (asset?.name || id)
+        if (!options.preview && !options.allowMissingReferences) throw new Error(message)
+        warnings.add(message)
+      }
+    }
+    const images: A[] = []
+    const indexByImage = new Map<string, number>()
+    for (const asset of ordered) {
+      if (indexByImage.has(asset.image)) continue
+      images.push(asset)
+      indexByImage.set(asset.image, images.length)
+    }
+    const imageBindings = ordered.map(asset => ({ assetId: asset.id, index: indexByImage.get(asset.image)! }))
+    const continuation = options.continuation
+    const openingFrame = continuation && {
+      ...continuation,
+      imageIndex: continuation.mode === 'reference' ? images.length + 1 : undefined,
+    }
+    return {
+      prompt: inspected.prompt,
+      editableBody: inspected.prompt,
+      bodyStart: 0,
+      images,
+      videos: [],
+      voices: inspected.voices,
+      missingVoices: [],
+      imageBindings,
+      openingFrame,
+      ...(warnings.size && { warnings: [...warnings] }),
+      lightingImages: [],
+      lightingRanges: [],
+    }
+  }
   const referenceGuide = options.promptMode === 'reference-guide'
+  const originalShotCount = card.shots.length
+  const rawCardAssetIds = card.assetIds || []
   const { aicostSeedance20, seedance25, minimax, imageTag, videoTag, audioTag } = scriptVideoDeliveryTags(options)
   const { card: effectiveCard, byId, body, style, scan, talking, imageIds, referenceOnlyImages, audioIds,
-    missingVoices, appearanceOrder, promptUploadIds, edit, explicitImageIds, explicitAudioIds, editedSpeakerMentions } =
-    inspectScriptVideoDeliveryWithEdit(card, assets, options)
+    missingVoices, appearanceOrder, isEditedBody, isEmptyEdit } =
+    inspectScriptVideoDelivery(card, assets, options)
   card = effectiveCard
+  if (isEmptyEdit) {
+    return {
+      prompt: '',
+      editableBody: '',
+      bodyStart: 0,
+      images: [],
+      videos: [],
+      voices: [],
+      missingVoices: [],
+      imageBindings: [],
+      openingFrame: undefined,
+      lightingImages: [],
+      lightingRanges: [],
+    }
+  }
   const warnings = new Set<string>()
   const unavailable = new Set<string>()
   const activeImages = new Set(imageIds)
@@ -739,31 +1095,12 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     if (!options.preview && !options.allowMissingReferences) throw new Error(message)
     warnings.add(message)
   }
-  if (options.preview) for (const id of card.assetIds || []) {
+  if (options.preview && !isEditedBody) for (const id of rawCardAssetIds) {
     if (!byId.has(id)) warnings.add('分镜绑定的资产已不存在：' + id)
   }
-  for (const issue of card.assetPlan?.issues ?? []) referenceIssue(issue.message, issue.code === 'ASSET_PLAN_MISSING')
-  if (!card.manuallyAdded) {
-    if (!card.assetPlan) for (const problem of scan.problems) {
+  if (!card.manuallyAdded && !isEditedBody) {
+    for (const problem of scan.problems) {
       referenceIssue(describeScriptVideoReferenceProblem(body, problem), problem.type === 'unknown')
-    }
-    const boundIds = new Set(card.assetIds)
-    if (referenceGuide) for (const id of activeImages) {
-      if (boundIds.has(id) || explicitImageIds?.has(id)) continue
-      referenceIssue('@' + (byId.get(id)?.name || id) + ' 尚未绑定该卡素材')
-      unavailable.add(id)
-      activeImages.delete(id)
-      talking.delete(id)
-    }
-    for (const m of scan.mentions) {
-      const editedReference = m.usage === 'audio' ? explicitAudioIds?.has(m.id) : explicitImageIds?.has(m.id)
-      if (m.explicit && ((m.usage === 'visual' || m.usage === 'context' && !m.literal) && activeImages.has(m.id) || m.usage === 'speaker' && talking.has(m.id) || m.usage === 'audio' && audioIds.has(m.id)) && !boundIds.has(m.id) && !editedReference) {
-        referenceIssue('@' + m.name + ' 尚未绑定该卡素材')
-        unavailable.add(m.id)
-        activeImages.delete(m.id)
-        talking.delete(m.id)
-        audioIds.delete(m.id)
-      }
     }
   }
   for (const id of activeImages) {
@@ -776,15 +1113,12 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   for (const id of audioIds) {
     if (!voiceReferenceUrl(byId.get(id))) referenceIssue('找不到分镜绑定的音频：' + (byId.get(id)?.name || id), true)
   }
-  const visual = scan.mentions.filter(mention => mention.usage === 'visual' && activeImages.has(mention.id))
-  const voiceOrder = card.assetPlan ? [...activeImages] : orderedVisualIds(card, body, visual, activeImages, seedance25)
-  const voiceMentions = [...scan.mentions, ...editedSpeakerMentions]
+  const visual = scan.mentions.filter(mention => (mention.usage === 'visual' || mention.usage === 'speaker') && activeImages.has(mention.id))
+  const voiceOrder = orderedVisualIds(card, body, visual, activeImages, seedance25)
+  const voiceMentions = scan.mentions
   const automatic = automaticSpeakers(talking, voiceMentions, audioIds, byId)
-  const voices = groupReferenceVoices(card, body, automatic, talking, voiceOrder, byId,
-    seedance25 || referenceGuide, audioIds, referenceOnlyImages)
-  const selectedIds = card.assetPlan ? [...(card.manualAssetIds ?? []), ...(card.manualReferenceAssetIds ?? [])] : card.assetIds
-  const candidateIds = new Set([...selectedIds.filter(id => activeImages.has(id)), ...activeImages])
-  const orderedIds = sortScriptVideoReferenceAssets([...candidateIds], assets, appearanceOrder)
+  const voices = groupReferenceVoices(card, body, automatic, talking, voiceOrder, byId, true, audioIds, referenceOnlyImages)
+  const orderedIds = sortScriptVideoReferenceAssets([...activeImages], assets, appearanceOrder)
   const audioByAssetId = new Map(voices.flatMap(({ roles }, i) => roles.map(asset => [asset.id, audioTag(i + 1)] as const)))
   const voiceGroups = voices.map(({ roles }) => ({ roles, speakers: voiceSpeakers(roles) }))
   const speakerVoiceCount = new Map<string, number>()
@@ -793,9 +1127,7 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
       speakerVoiceCount.set(speaker.id, (speakerVoiceCount.get(speaker.id) ?? 0) + 1)
     }
   }
-  // Providers which require a visual reference alongside audio can anchor an
-  // audio-only clip to one speaker image without staging that speaker on camera.
-  if (!card.assetPlan && !orderedIds.length && voices.length && (minimax || options.provider === 'volcengine' && seedanceModelLimits(model)?.version === '2.0')) {
+  if (!orderedIds.length && voices.length && (minimax || options.provider === 'volcengine' && seedanceModelLimits(model)?.version === '2.0')) {
     const speaker = [...talking, ...voices.flatMap(voice => voice.roles.map(asset => asset.id))]
       .map(id => byId.get(id)).find(asset => asset?.kind === 'character' && asset.image)
     if (speaker) orderedIds.push(speaker.id)
@@ -825,95 +1157,87 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   function omitMissingMarkers(text: string, start: number, markers?: ReadonlySet<number>) {
     return markers?.size ? text.replace(/@/gu, (marker, offset) => markers.has(start + offset) ? '' : marker) : text
   }
-  let cursor = 0, output = ''
+
+  let cursor = 0
+  let output = ''
+  let canonicalBody = ''
   const missingMarkers = missingMarkerOffsets(scan.problems)
-  const inlineUploadTags = new Set<number>()
   const audioOnlySpeakers = new Set<string>()
   const visualSpeakerNames = new Set<string>()
-  const vocalizations = scan.mentions.filter(mention => mention.vocalization)
-  const vocalizingRoles = new Set(vocalizations.map(mention => mention.id))
-  const vocalizationShots = new Set<number>()
-  const planHeadings = card.assetPlan ? scriptVideoShotHeadings(body) : []
-  const shotSpeakers = card.assetPlan ? new Map<number, { audioOnly: Set<string>; visible: Set<string> }>() : undefined
-  let planHeading = -1
-  if (seedance25 && vocalizations.length) {
-    const headings = scriptVideoShotHeadings(body).reverse()
-    for (const mention of vocalizations) {
-      const shot = headings.find(heading => heading.start <= mention.start)
-      if (shot) vocalizationShots.add(shot.index + 1)
-    }
-  }
-  let previousMention: AssetMention | undefined
+  const dubbingVoicesByLineStart = new Map<number, string[]>()
+  let previousMention: ExplicitMention | undefined
   for (const mention of scan.mentions) {
-    const { start, end, id, spoken, usage, vocalization } = mention
+    const { start, end, id, usage, inDubbingInstruction } = mention
     const asset = byId.get(id)!
     const originalText = body.slice(start, end)
     const surface = originalText.replace(/^@/u, '')
     const precedingText = omitMissingMarkers(body.slice(cursor, start), cursor, missingMarkers)
-    while (planHeading + 1 < planHeadings.length && planHeadings[planHeading + 1].start <= start) planHeading++
-    const heading = planHeadings[planHeading]
-    const shotPlan = heading && card.assetPlan?.shots[heading.index]
-    const promptUpload = promptUploadIds.has(id)
-    const explicitUpload = promptUpload && isExplicitPromptUploadUse(mention)
-    const manualVisual = usage === 'visual' && mention.explicit && (explicitUpload || card.manualReferenceAssetIds?.includes(id))
-    const visibleHere = !card.assetPlan || manualVisual || (usage === 'visual' || usage === 'speaker') && (shotPlan
-      ? shotPlan.visualAssetIds.includes(id) : card.assetPlan.openingAssetIds.includes(id))
-    const imageIndex = includedImageIds.has(id) && visibleHere && (!promptUpload || explicitUpload) ? indexByImage.get(asset.image) : undefined
-    const names = shotSpeakers && shotPlan && heading ? (shotSpeakers.get(heading.index + 1) ?? { audioOnly: new Set<string>(), visible: new Set<string>() }) : undefined
-    if (names) shotSpeakers!.set(heading.index + 1, names)
-    if (usage === 'speaker' && !vocalization && (!imageIndex || referenceOnlyImages.has(id))) {
-      const audioOnly = names?.audioOnly ?? audioOnlySpeakers
-      audioOnly.add(surface)
-      if (imageIndex && !referenceGuide) audioOnly.add(imageTag(imageIndex) + surface)
+    const imageIndex = includedImageIds.has(id) ? indexByImage.get(asset.image) : undefined
+    if (usage === 'speaker' && !imageIndex) {
+      audioOnlySpeakers.add(surface)
+      audioOnlySpeakers.add('@' + surface)
     }
-    if (referenceGuide && imageIndex && asset.kind === 'character' && !mention.literal && !unavailable.has(id)) {
-      (names?.visible ?? visualSpeakerNames).add(surface)
+    if (referenceGuide && imageIndex && asset.kind === 'character' && !unavailable.has(id)) {
+      visualSpeakerNames.add('@' + surface)
+      visualSpeakerNames.add(surface)
     }
-    const usesVoiceHere = explicitUpload || !shotPlan || usage === 'speaker' && shotPlan.speakerAssetIds.includes(id) ||
-      usage === 'audio' && (shotPlan.audioAssetIds.includes(id) || card.manualAssetIds?.includes(id))
-    const voiceTag = usesVoiceHere && (!promptUpload || explicitUpload) ? audioByAssetId.get(id) : undefined
+    const voiceTag = audioByAssetId.get(id)
     const pickedSpeaker = usage === 'audio' && previousMention?.manualAudioId === id ? previousMention.id : undefined
+
+    // 规范编辑正文：始终保留显式 @ 资产名，不区分置前/逐处
+    canonicalBody += body.slice(cursor, start) + originalText
+
     if (referenceGuide) {
       const roleVoice = usage === 'audio' && asset.kind === 'character'
-      // Legacy free-form lines can place the dialogue field after the action on the same line.
       const speaker = pickedSpeaker ?? (roleVoice && previousMention?.id === id ? id : undefined)
       if (speaker && voiceTag && /^[ \t]*$/u.test(precedingText)) {
-        // A name distinguishes an explicitly selected take when this speaker uses more than one voice.
         if ((speakerVoiceCount.get(speaker) ?? 0) > 1 ||
             automatic.has(speaker) && scriptVideoVoiceSource(byId.get(speaker)) === 'model') {
           output += roleVoice ? `（使用${asset.name}的音色）` : `（使用${surface}音色）`
         }
+      } else if (roleVoice) {
+        output += precedingText + `${asset.name}的音色`
       } else {
-        output += precedingText + (mention.literal && spoken ? originalText : roleVoice ? `${asset.name}的音色` : surface)
+        output += precedingText + surface
       }
     } else {
-      const rendered = mention.literal && (spoken || usage !== 'context') || !options.allowMissingReferences && unavailable.has(id) ? originalText
+      const rendered = !options.allowMissingReferences && unavailable.has(id) ? originalText
         : usage === 'audio' ? voiceTag ?? (options.allowMissingReferences && !voiceReferenceUrl(asset) ? surface : originalText)
-        : (usage !== 'context' || !mention.literal) && imageIndex ? imageTag(imageIndex) + surface : surface
-      const inlineVoice = usage === 'speaker' && voiceTag && (!spoken || vocalization)
-        && !usesPickedAudio(mention, audioIds, byId) ? ' ' + voiceTag : ''
+        : imageIndex ? imageTag(imageIndex) + surface : originalText
+      const needsInlineVoice = usage === 'speaker' && voiceTag && !usesPickedAudio(mention, audioIds, byId)
+      if (needsInlineVoice && inDubbingInstruction) {
+        const lineStart = (output + precedingText).lastIndexOf('\n') + 1
+        const tags = dubbingVoicesByLineStart.get(lineStart) ?? []
+        if (!tags.includes(voiceTag)) tags.push(voiceTag)
+        dubbingVoicesByLineStart.set(lineStart, tags)
+      }
+      const inlineVoice = needsInlineVoice && !inDubbingInstruction ? ' ' + voiceTag : ''
       const separator = pickedSpeaker && !precedingText ? ' ' : ''
-      if (explicitUpload && (imageIndex || voiceTag) && !unavailable.has(id) && rendered.startsWith('@'))
-        inlineUploadTags.add(output.length + precedingText.length + separator.length)
       output += precedingText + separator + rendered + inlineVoice
     }
     cursor = end
     previousMention = mention
   }
-  output = splitScriptVideoHandoff(plainScriptVideoCameraFields(output + omitMissingMarkers(body.slice(cursor), cursor, missingMarkers), undefined, inlineUploadTags)).body
+  canonicalBody += body.slice(cursor)
+  output += omitMissingMarkers(body.slice(cursor), cursor, missingMarkers)
+  if (!referenceGuide && dubbingVoicesByLineStart.size) {
+    let lineOffset = 0
+    output = output.split('\n').map(line => {
+      const tags = dubbingVoicesByLineStart.get(lineOffset)
+      lineOffset += line.length + 1
+      return tags?.length ? injectInlineDubbingVoice(line, tags) : line
+    }).join('\n')
+  }
+  canonicalBody = splitScriptVideoHandoff(canonicalBody).body
+  output = splitScriptVideoHandoff(output).body
 
-  const namedImageIds = new Set(edit?.parts.flatMap(({ named, binding }) =>
-    named && binding?.key.startsWith('image:') ? [binding.key.slice(6)] : []) ?? [])
   const imageGuideRows = ordered.flatMap(asset => {
-    const referenceOnly = referenceOnlyImages.has(asset.id) && !namedImageIds.has(asset.id)
-    const voiceOnly = referenceOnly && talking.has(asset.id) || !activeImages.has(asset.id)
-    if (!card.assetPlan && !referenceGuide && !seedance25 && !voiceOnly && !referenceOnly) return []
-    const duty = voiceOnly ? '画外声音来源，不安排出镜' : referenceOnly
-      ? '人物外观参考，是否出镜以当前分镜为准' : pictureDuties[asset.kind || ''] || '外观'
     const index = indexByImage.get(asset.image)!
     const tag = imageTag(index)
+    const duty = pictureDuties[asset.kind || ''] || '外观'
+    if (!referenceGuide && !seedance25) return []
     const text = referenceGuide
-      ? `${tag} 是 ${asset.name} 的${pictureDuties[asset.kind || ''] || '外观'}参考图${voiceOnly ? '（画外声音来源，不安排出镜）' : referenceOnly ? '（是否出镜以当前分镜为准）' : ''}。`
+      ? `${tag} 是 ${asset.name} 的${duty}参考图。`
       : `${tag} ${asset.name}（${duty}）`
     return [{ assetId: asset.id, tag, text }]
   })
@@ -922,18 +1246,21 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const hasMultipleCharacters = images.filter(asset => asset.kind === 'character').length > 1
   const duration = options.duration ?? resolveScriptVideoCardDuration(card)
   const promptDuration = extractScriptVideoPromptDuration(card.prompt, card.duration)
-  if (!card.manuallyAdded && duration !== card.duration && (promptDuration === undefined || Math.abs(promptDuration - duration) > 1e-8)) {
+  if (!isEditedBody && !card.manuallyAdded && duration !== card.duration && (promptDuration === undefined || Math.abs(promptDuration - duration) > 1e-8)) {
     output = retimeShotText(output, card, duration)
+    canonicalBody = retimeShotText(canonicalBody, card, duration)
   }
-  const cultivationTimeline = renderScriptVideoCultivationTimeline(output)
+  const canonicalCultivation = isEditedBody ? undefined : renderScriptVideoCultivationTimeline(canonicalBody)
+  const editableBody = (canonicalCultivation ?? canonicalBody).trim()
+  const cultivationTimeline = isEditedBody ? undefined : renderScriptVideoCultivationTimeline(output)
   if (cultivationTimeline) output = cultivationTimeline
-  else if (seedance25) {
+  else if (!isEditedBody && seedance25) {
     const rendered = seedanceShotText(output, duration, {
-      audioOnlySpeakers: [...audioOnlySpeakers], visualSpeakerNames: [...visualSpeakerNames], hasMultipleCharacters, vocalizationShots, shotSpeakers,
+      audioOnlySpeakers: [...audioOnlySpeakers], visualSpeakerNames: [...visualSpeakerNames], hasMultipleCharacters, vocalizationShots: new Set(),
     })
     output = rendered.text
     hasInnerVoice ||= rendered.hasInnerVoice
-  } else if (aicostSeedance20 || seedanceModelLimits(model)?.version === '2.0') output = output.replace(shotHeading, '镜头$1')
+  } else if (!isEditedBody && (aicostSeedance20 || seedanceModelLimits(model)?.version === '2.0')) output = output.replace(shotHeading, '镜头$1')
   const castContinuity = (referenceGuide && images.some(asset => asset.kind === 'character') || seedance25 && hasMultipleCharacters)
     ? '各角色沿用各自参考图的脸、发型和服装。各镜的走位、动作与画内对白由该镜指定的人物完成。'
     : ''
@@ -963,15 +1290,15 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     return { tag, text }
   }) : []
   const referenceVoiceText = referenceGuide ? voiceGuideRows.map(row => row.text) : voiceGroups.flatMap(({ speakers }, i) => speakers.map(asset =>
-    `${voiceLabel(asset)}的${hasInnerVoice || vocalizingRoles.has(asset.id) ? '角色' : '对白'}音色参考${audioTag(i + 1)}，只参考音色，不照搬音频中的内容。`,
+    `${voiceLabel(asset)}的${hasInnerVoice ? '角色' : '对白'}音色参考${audioTag(i + 1)}，只参考音色，不照搬音频中的内容。`,
   ))
   const voiceText = referenceVoiceText.join('\n')
   if (voiceText && !referenceGuide) {
-    const firstShot = output.search(cultivationTimeline ? /^(?:[（(]\d+(?:\.\d+)?[–—-]\d+(?:\.\d+)?秒[）)]|【\d+(?:\.\d+)?s-)/mu : shotBoundary)
+    const firstShot = output.search(/^(?:[（(]\d+(?:\.\d+)?[–—-]\d+(?:\.\d+)?秒[）)]|【\d+(?:\.\d+)?s-|镜头[ \t]*\d+[^\r\n]*$)/mu)
     const insertion = firstShot < 0 ? Math.max(0, output.search(legacyShotBody)) : firstShot
-    const header = output.slice(0, insertion)
-    const separator = header && !/(?:\r?\n){2}$/u.test(header) ? '\n' : ''
-    output = header + separator + voiceText + '\n\n' + output.slice(insertion)
+    const headerSlice = output.slice(0, insertion)
+    const separator = headerSlice && !/(?:\r?\n){2}$/u.test(headerSlice) ? '\n' : ''
+    output = headerSlice + separator + voiceText + '\n\n' + output.slice(insertion)
   }
 
   const sceneHeading = /^场景[：:]([^\r\n]*)/mu.exec(body)
@@ -992,8 +1319,6 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const opening = openingFrame && (openingFrame.imageIndex
     ? `以${imageTag(openingFrame.imageIndex)}作为本段首帧，这是${selectedFrame}`
     : '本次提交的首帧是' + selectedFrame) + '开场保持该帧的构图、机位、角色站位和道具状态，接着完成当前动作，再按本段分镜继续。'
-  // Custom ComfyUI workflows can reuse a model label with a different count.
-  // Their server-filtered ranges are authoritative when previewing a snapshot.
   const limits = options.referenceLimits ?? (options.provider && options.provider !== 'comfyui'
     ? scriptVideoCapabilities(options.provider, model) ?? undefined : undefined)
   const usedUrls = new Set(images.map(asset => asset.image))
@@ -1005,12 +1330,12 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   ).size
   const usedBase = images.length + Number(!!openingFrame?.imageIndex) + voices.length
   const maxTotal = limits?.maxTotalReferences ?? Infinity
-  const includeBlackVideo = Boolean(options.blackVideoReference) && usedBase + manualLightingSlots + 1 <= maxTotal
-  if (options.blackVideoReference && !includeBlackVideo) warnings.add(SCRIPT_VIDEO_BLACK_REFERENCE_QUOTA_WARNING)
+  const includeBlackVideo = Boolean(options.blackVideoReference) && card.excludeBlackVideoReference !== true && usedBase + manualLightingSlots + 1 <= maxTotal
+  if (options.blackVideoReference && card.excludeBlackVideoReference !== true && !includeBlackVideo) warnings.add(SCRIPT_VIDEO_BLACK_REFERENCE_QUOTA_WARNING)
   const videos = includeBlackVideo
     ? [{ key: SCRIPT_VIDEO_BLACK_REFERENCE_KEY, name: SCRIPT_VIDEO_BLACK_REFERENCE_NAME, url: SCRIPT_VIDEO_BLACK_REFERENCE_URL }]
     : []
-  const lighting = bindScriptVideoLighting(options.lightingRanges ?? [], card.shots.length, images, voices.length + videos.length, openingFrame, limits, imageTag, card.referenceFrameSettings)
+  const lighting = bindScriptVideoLighting(options.lightingRanges ?? [], isEditedBody ? originalShotCount : card.shots.length, images, voices.length + videos.length, openingFrame, limits, imageTag, card.referenceFrameSettings)
   const frameGuideRows = referenceGuide ? [
     ...(openingFrame?.imageIndex ? [{ tag: imageTag(openingFrame.imageIndex), text: `${imageTag(openingFrame.imageIndex)} 是续接参考图。` }] : []),
     ...lighting.lightingImages.map((url, index) => {
@@ -1024,111 +1349,20 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const blackVideoGuideRows = includeBlackVideo ? [{ tag: blackVideoTag, text: blackVideoNote }] : []
   const styleInstructions = style && sceneGradedStyle(style, lighting.lightingRanges)
   const hasRealGuide = Boolean(header || frameGuideRows.length || voiceText)
-  const guide = [header, ...frameGuideRows.map(row => row.text), ...blackVideoGuideRows.map(row => row.text), voiceText].filter(Boolean).join('\n')
+  const guide = [header, ...frameGuideRows.map(row => row.text), voiceText, ...blackVideoGuideRows.map(row => row.text)].filter(Boolean).join('\n')
   const prefix = referenceGuide
     ? [guide && '参考素材：\n' + guide,
       hasRealGuide && '请同时参考以上素材，保持人物形象、人物音色、场景、道具和画面的连续性。',
       castContinuity, opening, space, lighting.prompt, styleInstructions]
     : [styleInstructions, header, includeBlackVideo ? blackVideoNote : '', opening, castContinuity, space, lighting.prompt]
-  let prompt = [...prefix,
-    seedance25 && screenTextNotes(body), output]
-    .filter(Boolean).join('\n\n').trim()
+  const prefixParts = prefix.filter(Boolean)
+  const bodyParts = [seedance25 && screenTextNotes(body), output].filter(Boolean)
+  const prefixText = prefixParts.join('\n\n')
+  const bodyText = bodyParts.join('\n\n')
+  const prompt = [prefixText, bodyText].filter(Boolean).join('\n\n').trim()
+  const bodyStart = prefixText && bodyText ? prefixText.length + 2 : 0
   const imageBindings = ordered.map(asset => ({ assetId: asset.id, index: indexByImage.get(asset.image)! }))
-  if (edit && card.finalPromptEdit) {
-    const currentTags = new Map<string, string>(imageBindings.map(({ assetId, index }) => [`image:${assetId}`, imageTag(index)]))
-    if (includeBlackVideo) currentTags.set(SCRIPT_VIDEO_BLACK_REFERENCE_KEY, blackVideoTag)
-    for (const [id, tag] of audioByAssetId) currentTags.set(`audio:${id}`, tag)
-    const openingIndex = openingFrame?.imageIndex
-    const lightingIndices = new Map(indexByImage)
-    if (openingFrame && openingIndex) {
-      currentTags.set('continuation', imageTag(openingIndex))
-      lightingIndices.set(openingFrame.imageUrl, openingIndex)
-    }
-    lighting.lightingImages.forEach((url, index) => lightingIndices.set(url, images.length + Number(!!openingIndex) + index + 1))
-    for (const { imageUrl, startShot } of lighting.lightingRanges) {
-      const index = imageUrl && lightingIndices.get(imageUrl)
-      if (index) currentTags.set(`lighting:${startShot}`, imageTag(index))
-    }
-    const editedBase = removeLegacyReferenceNotes(card.finalPromptEdit.text)
-    const editedText = includeBlackVideo ? editedBase : stripScriptVideoBlackReferenceLines(editedBase)
-    const capturedAudioTags = new Set(card.finalPromptEdit.references.filter(reference =>
-      reference.key.startsWith('audio:') && currentTags.has(reference.key)).map(reference => reference.tag))
-    const editText = stripUnboundScriptVideoVoiceGuideRows(editedText, capturedAudioTags)
-    const finalEdit = editText === editedBase ? edit : resolveScriptVideoFinalPromptEdit({ ...card.finalPromptEdit, text: editText }, assets)
-    const editScan = (referenceGuide || options.allowMissingReferences)
-      ? annotateScriptVideoAssets(editText, assets, card.assetIds, { autoBind: true }) : undefined
-    const literalStarts = new Set(editScan?.mentions.filter(hit => hit.literal && hit.spoken).map(hit => hit.start))
-    const missingEditMarkers = missingMarkerOffsets(editScan?.problems)
-    const guideMatch = /^参考素材[：:][ \t]*(?:\r?\n)(?:[^\r\n]+(?:\r?\n|$))*/u.exec(editText)
-    const guideEnd = guideMatch?.[0].length ?? 0
-    const convertedNamedTags = new Set<string>()
-    let editOffset = 0
-    prompt = finalEdit.parts.map(({ text, binding, named }, index) => {
-      const start = editOffset
-      editOffset += text.length
-      if (!binding) return omitMissingMarkers(text, start, missingEditMarkers)
-      const tag = currentTags.get(binding.key)
-      if (!tag && binding.key === SCRIPT_VIDEO_BLACK_REFERENCE_KEY) return ''
-      if (referenceGuide && named && (literalStarts.has(start) || start < guideEnd && (tag || !options.allowMissingReferences))) return text
-      if (referenceGuide && named && start >= guideEnd && !literalStarts.has(start)) {
-        if (tag) convertedNamedTags.add(tag)
-        else warnings.add(`最终提示词中的参考素材「${binding.name}」当前不可用。`)
-        return binding.key.startsWith('audio:') ? `${binding.name}的音色` : binding.name
-      }
-      if (tag) return named && binding.key.startsWith('image:') ? tag + binding.name : tag
-      warnings.add(`最终提示词中的参考素材「${binding.name}」当前不可用。`)
-      return finalEdit.parts[index + 1]?.text.startsWith(binding.name) ? '' : binding.name
-    }).join('')
-    if (options.stylePreset) {
-      prompt = replaceScriptVideoFinalPromptStyle(prompt, options.stylePreset, undefined,
-        prefix => sceneGradedStyle(prefix, lighting.lightingRanges))
-    }
-    const hasBlackVideoMention = includeBlackVideo && new RegExp(`(?:^|[^\\d])${blackVideoTag.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}(?![0-9])`, 'u').test(prompt)
-    const editedSpeakers = new Set(editedSpeakerMentions.map(mention => mention.id))
-    if (referenceGuide && prompt.trim()) {
-      // Captured references may have been deliberately omitted from the text.
-      const guideText = /^参考素材[：:][ \t]*(?:\r?\n)(?:[^\r\n]+(?:\r?\n|$))*/u.exec(prompt)?.[0] ?? ''
-      const presentTags = new Set([...currentTags.values()].filter(tag => {
-        const escaped = tag.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
-        return new RegExp(escaped + '(?![0-9])', 'u').test(guideText)
-      }))
-      const knownTags = new Set([...card.finalPromptEdit.references.map(reference => reference.key), ...finalEdit.keys]
-        .map(key => currentTags.get(key)))
-      for (const tag of presentTags) knownTags.add(tag)
-      const added = [
-        ...imageGuideRows.filter(row => !presentTags.has(row.tag) && (convertedNamedTags.has(row.tag) || !knownTags.has(row.tag) && !promptUploadIds.has(row.assetId))),
-        ...(includeBlackVideo && !presentTags.has(blackVideoTag) && !hasBlackVideoMention ? blackVideoGuideRows : []),
-        ...voiceGuideRows.filter((row, index) => !presentTags.has(row.tag) && (convertedNamedTags.has(row.tag) || !knownTags.has(row.tag) &&
-          voices[index].roles.some(asset => !promptUploadIds.has(asset.id)))),
-      ]
-      const existingRows = guideText.split(/\r?\n/u)
-      const sharedVoices = voiceGroups.flatMap(({ speakers }, index) => {
-        const tag = audioTag(index + 1)
-        if (!presentTags.has(tag)) return []
-        const addedSpeakers = speakers.filter(asset => editedSpeakers.has(asset.id) &&
-          !existingRows.some(row => row.includes(tag + ' ') && row.includes(asset.name)))
-        return addedSpeakers.length ? [{ tag, text: `${tag} 也用于 ${addedSpeakers.map(asset => asset.name).join('、')} 的配音音色。` }] : []
-      })
-      added.push(...sharedVoices)
-      if (added.length) prompt = addRowsToReferenceGuide(prompt, added, [...imageGuideRows, ...frameGuideRows, ...blackVideoGuideRows, ...voiceGuideRows])
-    } else if (prompt.trim()) {
-      if (editedSpeakers.size) {
-        const notes = voiceGroups.flatMap(({ speakers }, index) => speakers.filter(asset => editedSpeakers.has(asset.id) &&
-          automatic.has(asset.id) && !finalEdit.keys.has(`audio:${asset.id}`)).map(asset =>
-          `${asset.name}的配音音色参考${audioTag(index + 1)}，只参考音色，不照搬音频中的内容。`))
-          .filter(note => !prompt.includes(note))
-        if (notes.length) prompt = [...notes, '', prompt].join('\n')
-      }
-      if (includeBlackVideo && !hasBlackVideoMention) {
-        const split = splitScriptVideoPromptStyle(prompt, options.stylePreset,
-          value => sceneGradedStyle(value, lighting.lightingRanges))
-        prompt = split.prefix
-          ? `${split.prefix}${blackVideoNote}\n\n${split.body}`
-          : `${blackVideoNote}\n\n${prompt}`
-      }
-    }
-  }
-  return { prompt, images, videos, voices, missingVoices, imageBindings, openingFrame,
+  return { prompt, editableBody, bodyStart, images, videos, voices, missingVoices, imageBindings, openingFrame,
     ...(warnings.size && { warnings: [...warnings] }),
     lightingImages: lighting.lightingImages, lightingRanges: lighting.lightingRanges }
 }

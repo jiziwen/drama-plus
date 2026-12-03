@@ -39,7 +39,7 @@
             v-if="finalPrompt && hasPromptBody"
             class="sv-button sv-quiet"
             type="button"
-            :disabled="waitingForFinalPrompt || card.promptNeedsSync || blankFinalPrompt || finalPromptDelivery?.source === 'draft' || (!resolveFinalPrompt && !verifiedFinalPrompt)"
+            :disabled="waitingForFinalPrompt || card.promptNeedsSync || blankFinalPrompt || (!card.preservePromptFormat && (finalPromptDelivery?.source === 'draft' || (!resolveFinalPrompt && !verifiedFinalPrompt)))"
             @click="copyFinalPrompt"
           >
             复制提示词
@@ -54,7 +54,12 @@
       'sv-body-preview': tab === 'preview' && previewVideoUrl,
     }">
       <template v-if="tab === 'prompt'">
+        <div v-if="waitingForFinalPrompt" class="sv-prompt-loading" role="status" aria-live="polite">
+          <LoaderCircle :size="18" class="animate-spin" aria-hidden="true" />
+          <span>正在加载提示词…</span>
+        </div>
         <MentionTextarea
+          v-else
           ref="promptInput"
           :model-value="promptDisplayText"
           :options="promptDisplayOptions"
@@ -110,7 +115,7 @@
             <h4>界面提示词</h4><p>{{ production.interfacePrompt }}</p>
           </template>
         </details>
-        <p v-if="!card.manuallyAdded && (!production || missingMetadata.length)" class="sv-legacy-note" role="status">
+        <p v-if="!card.manuallyAdded && !card.preservePromptFormat && (!production || missingMetadata.length)" class="sv-legacy-note" role="status">
           {{ !production ? '本集缺少完整制作规格。' : '' }}{{ missingMetadata.length ? '本段缺少' + missingMetadata.join('、') + '。' : '' }}请在「剧本与资产」重新生成正式分镜。
         </p>
         <div v-if="card.openingRecap" class="sv-continuity-line"><strong>前镜回顾</strong><p>{{ card.openingRecap }}</p></div>
@@ -411,7 +416,21 @@
                 <small>{{ video.tag || `@视频${video.index}` }} · &gt;10s 自动附加，不参与制作</small>
               </span>
             </button>
+            <button
+              type="button"
+              class="sv-reference-remove"
+              :disabled="isGenerating"
+              :aria-label="`本段移除 ${video.name}`"
+              title="本段移除黑屏占位视频"
+              @click.stop="removeBlackVideoReference"
+            >
+              <X :size="12" aria-hidden="true" />
+            </button>
           </div>
+        </div>
+        <div v-else-if="card.excludeBlackVideoReference" class="sv-system-reference-excluded">
+          <span>本段已移除黑屏占位视频</span>
+          <button type="button" class="sv-system-reference-restore" :disabled="isGenerating" @click="restoreBlackVideoReference">恢复</button>
         </div>
         <ScriptVideoReferenceFrames
           v-if="frameEditor" compact :frames="frameEditor.frames.value" :loading="frameEditor.loading.value" :changing="frameEditor.changing.value"
@@ -450,6 +469,16 @@
         </div>
         <div class="sv-footer-secondary">
           <button
+            v-if="finalPrompt && hasPromptBody"
+            type="button"
+            class="sv-button sv-quiet"
+            :disabled="card.promptNeedsSync"
+            aria-haspopup="dialog"
+            @click="openFinalPromptDialog"
+          >
+            最终提示词
+          </button>
+          <button
             type="button"
             class="sv-button sv-quiet"
             :disabled="!previewVideoUrl"
@@ -469,7 +498,7 @@
             v-else
             type="button"
             class="sv-button sv-primary"
-            :disabled="isGenerating || !!actionWarnings.length"
+            :disabled="isGenerating || waitingForFinalPrompt || !!actionWarnings.length"
             :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
             @click="$emit('generate')"
           >
@@ -547,12 +576,114 @@
         />
       </div>
     </dialog>
+    <dialog
+      ref="finalPromptDialog"
+      class="sv-final-prompt-dialog"
+      :aria-labelledby="finalPromptTitleId"
+      @click.self="closeFinalPromptDialogOnBackdrop"
+      @close="handleFinalPromptDialogClose"
+    >
+      <div class="sv-final-prompt-dialog-content">
+        <header>
+          <div class="sv-final-prompt-dialog-heading">
+            <h3 :id="finalPromptTitleId">最终提示词</h3>
+            <span class="sv-final-prompt-mode-tag">{{ promptMode === 'inline' ? '逐处引用' : '素材说明置前' }}</span>
+          </div>
+          <div class="sv-final-prompt-dialog-actions">
+            <button
+              type="button"
+              class="sv-button sv-quiet"
+              :disabled="finalPromptDialogLoading || !finalPromptModalDelivery?.prompt"
+              @click="copyFinalPromptFromDialog"
+            >
+              {{ finalPromptDialogCopyStatus || '复制最终提示词' }}
+            </button>
+            <button
+              type="button"
+              class="sv-button sv-quiet"
+              aria-label="关闭最终提示词"
+              autofocus
+              @click="finalPromptDialog?.close()"
+            >
+              <X :size="16" aria-hidden="true" />
+            </button>
+          </div>
+        </header>
+        <div class="sv-final-prompt-dialog-body">
+          <div v-if="finalPromptDialogLoading" class="sv-prompt-loading" role="status">
+            <LoaderCircle :size="18" class="animate-spin" aria-hidden="true" />
+            <span>正在生成最终提示词…</span>
+          </div>
+          <div v-else-if="finalPromptDialogError" class="sv-final-prompt-dialog-error" role="alert">
+            <p>{{ finalPromptDialogError }}</p>
+            <button type="button" class="sv-button sv-quiet" @click="refreshFinalPromptDialog">重试</button>
+          </div>
+          <template v-else-if="finalPromptModalDelivery">
+            <p class="sv-final-prompt-dialog-hint">{{ finalPromptModalHint }}</p>
+            <pre class="sv-final-prompt-dialog-text"><template v-for="(part, idx) in finalPromptModalParts" :key="idx"><span
+              v-if="part.kind"
+              class="sv-final-prompt-token"
+              :class="{ 'sv-final-prompt-token--interactive': !!part.media?.url }"
+              :data-reference-asset-kind="part.kind"
+              :tabindex="part.media?.url ? 0 : undefined"
+              @mouseenter="part.media?.url && showFinalPromptTokenPreview(part.media, $event)"
+              @mouseleave="scheduleCloseFinalPromptTokenPreview"
+              @focus="part.media?.url && showFinalPromptTokenPreview(part.media, $event)"
+              @blur="scheduleCloseFinalPromptTokenPreview"
+              @click="part.media?.url && part.media.mediaKind !== 'audio' && openMediaPreview(part.media.mediaKind, part.media.label, part.media.url)"
+            >{{ part.text }}</span><template v-else>{{ part.text }}</template></template></pre>
+            <div v-if="finalPromptModalDelivery.warnings?.length || finalPromptModalDelivery.pending" class="sv-final-prompt-dialog-notes">
+              <p v-if="finalPromptModalDelivery.pending">{{ finalPromptModalDelivery.pending }}</p>
+              <p v-for="warning in finalPromptModalDelivery.warnings ?? []" :key="warning">{{ warning }}</p>
+            </div>
+          </template>
+          <p v-else class="sv-final-prompt-dialog-hint">暂无最终提示词。</p>
+        </div>
+      </div>
+      <div
+        v-if="finalPromptTokenPreview"
+        class="sv-final-prompt-hover-preview"
+        :class="{ 'sv-final-prompt-hover-preview--audio': finalPromptTokenPreview.media.mediaKind === 'audio' }"
+        :style="finalPromptTokenPreview.position"
+        :role="finalPromptTokenPreview.media.mediaKind === 'audio' ? 'group' : 'tooltip'"
+        @mouseenter="keepFinalPromptTokenPreviewOpen"
+        @mouseleave="scheduleCloseFinalPromptTokenPreview"
+      >
+        <video
+          v-if="finalPromptTokenPreview.media.mediaKind === 'video'"
+          :src="finalPromptTokenPreview.media.url"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+          class="sv-final-prompt-hover-video"
+        />
+        <img
+          v-else-if="finalPromptTokenPreview.media.mediaKind === 'image'"
+          :src="finalPromptTokenPreview.media.url"
+          :alt="finalPromptTokenPreview.media.label"
+          loading="lazy"
+          decoding="async"
+          class="sv-final-prompt-hover-image"
+        />
+        <span class="sv-final-prompt-hover-label">{{ finalPromptTokenPreview.media.label }}</span>
+        <audio
+          v-if="finalPromptTokenPreview.media.mediaKind === 'audio'"
+          :key="finalPromptTokenPreview.media.url"
+          :src="finalPromptTokenPreview.media.url"
+          :aria-label="`试听 ${finalPromptTokenPreview.media.label}`"
+          controls
+          preload="metadata"
+        />
+      </div>
+    </dialog>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowReactive, shallowRef, useId, watch, type CSSProperties } from 'vue'
-import { Film, Headphones, Upload, X } from 'lucide-vue-next'
+import { Film, Headphones, LoaderCircle, Upload, X } from 'lucide-vue-next'
 import MentionTextarea from './MentionTextarea.vue'
 import { mergeScriptVideoCheckMessages } from '~/utils/scriptVideoCheckMessages'
 import type { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
@@ -560,7 +691,7 @@ import { getPreviewMaterialUse, inspectPreviewCardAssets, inspectPreviewPromptEd
 import { editScriptVideoPromptVoiceView, scriptVideoPromptVoiceView } from '~/utils/scriptVideoPromptVoiceView'
 import { getScriptVideoPromptVoices, sortScriptVideoReferenceAssets, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
 import { SCRIPT_VIDEO_BLACK_REFERENCE_KEY, SCRIPT_VIDEO_BLACK_REFERENCE_URL } from '../../../backend/src/services/script-video-black-reference'
-import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds, stripUnboundScriptVideoVoiceGuideRows, syncScriptVideoFinalPromptEditDisplay, type ScriptVideoFinalPromptBinding } from '../../../backend/src/services/script-video-final-prompt-edit'
+import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds, splitScriptVideoDeliveryPrefix, stripUnboundScriptVideoVoiceGuideRows, syncScriptVideoFinalPromptEditDisplay, type ScriptVideoFinalPromptBinding } from '../../../backend/src/services/script-video-final-prompt-edit'
 import { resolveScriptVideoAssetBinding, scriptVideoAssetBindingIssues, scriptVideoSceneReferenceProblems } from '../../../backend/src/services/script-video-asset-bindings'
 import { isScriptVideoPromptUpload, scriptVideoAudioReferences, type ScriptVideoReferenceProblem } from '../../../backend/src/services/script-video-mentions'
 import { splitScriptVideoPromptStyle } from '../../../backend/src/services/script-video-style'
@@ -678,10 +809,245 @@ const finalPromptNotices = computed(() => {
   return [...new Set(notices.filter((notice): notice is string => !!notice))]
 })
 const promptCopyStatus = ref('')
-watch(() => props.card.id, () => { promptCopyStatus.value = '' })
+const finalPromptDialog = ref<HTMLDialogElement>()
+const finalPromptTitleId = useId()
+const finalPromptDialogOpen = ref(false)
+const finalPromptDialogLoading = ref(false)
+const finalPromptDialogError = ref('')
+const finalPromptDialogCopyStatus = ref('')
+const finalPromptDialogDelivery = shallowRef<FinalPromptDelivery>()
+const finalPromptModalDelivery = computed(() => finalPromptDialogDelivery.value ?? verifiedFinalPrompt.value ?? finalPromptDelivery.value)
+const finalPromptModalHint = computed(() => {
+  if (props.card.preservePromptFormat) return '以下为实际发送给视频模型的完整提示词（按自定义模板原样提交）：'
+  return props.promptMode === 'inline'
+    ? '以下为实际发送给视频模型的完整提示词（逐处素材引用，已将 @ 替换为素材编号）：'
+    : '以下为实际发送给视频模型的完整提示词（素材说明置前，顶部列出素材编号，正文使用素材名称）：'
+})
+function finalPromptQuoteSpans(text: string): Array<[number, number]> {
+  const spans: Array<[number, number]> = []
+  for (const match of text.matchAll(/“[^”\r\n]*”|「[^」\r\n]*」|『[^』\r\n]*』|"[^"\r\n]*"/gu)) {
+    spans.push([match.index!, match.index! + match[0].length])
+  }
+  return spans
+}
+function isOffsetInsideSpans(offset: number, spans: readonly [number, number][]) {
+  for (const [start, end] of spans) {
+    if (offset < start) return false
+    if (offset < end) return true
+  }
+  return false
+}
+type FinalPromptModalMedia = {
+  mediaKind: 'image' | 'audio' | 'video'
+  url: string
+  label: string
+  assetKind: string
+}
+const finalPromptTokenPreview = ref<{ media: FinalPromptModalMedia; position: { left: string; top: string; width: string } } | null>(null)
+let finalPromptPreviewTimer: ReturnType<typeof setTimeout> | undefined
+function clearFinalPromptTokenPreviewTimer() {
+  if (finalPromptPreviewTimer !== undefined) {
+    clearTimeout(finalPromptPreviewTimer)
+    finalPromptPreviewTimer = undefined
+  }
+}
+function closeFinalPromptTokenPreview() {
+  clearFinalPromptTokenPreviewTimer()
+  finalPromptTokenPreview.value = null
+}
+function keepFinalPromptTokenPreviewOpen() {
+  clearFinalPromptTokenPreviewTimer()
+}
+function scheduleCloseFinalPromptTokenPreview() {
+  clearFinalPromptTokenPreviewTimer()
+  finalPromptPreviewTimer = setTimeout(() => {
+    finalPromptPreviewTimer = undefined
+    finalPromptTokenPreview.value = null
+  }, 180)
+}
+function showFinalPromptTokenPreview(media: FinalPromptModalMedia, event: Event) {
+  if (!media.url) return
+  clearFinalPromptTokenPreviewTimer()
+  const target = event.currentTarget as HTMLElement | null
+  const rect = target?.getBoundingClientRect?.() ?? { left: 16, top: 16, bottom: 36 }
+  const margin = 10
+  const width = Math.min(media.mediaKind === 'audio' ? 280 : 228, (typeof window !== 'undefined' ? window.innerWidth : 800) - margin * 2)
+  const height = media.mediaKind === 'audio' ? 86 : 196
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 800
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 600
+  const left = Math.min(Math.max(rect.left, margin), Math.max(margin, vw - width - margin))
+  const top = rect.bottom + height + margin <= vh ? rect.bottom + 6 : Math.max(margin, rect.top - height - 6)
+  finalPromptTokenPreview.value = {
+    media,
+    position: { left: `${left}px`, top: `${top}px`, width: `${width}px` },
+  }
+}
+function handleFinalPromptDialogClose() {
+  finalPromptDialogOpen.value = false
+  closeFinalPromptTokenPreview()
+}
+function removeBlackVideoReference() {
+  if (isGenerating.value || props.card.excludeBlackVideoReference) return
+  emit('update', { ...props.card, excludeBlackVideoReference: true as const })
+}
+function restoreBlackVideoReference() {
+  if (isGenerating.value || !props.card.excludeBlackVideoReference) return
+  const { excludeBlackVideoReference: _ignored, ...rest } = props.card
+  emit('update', rest)
+}
+const finalPromptModalParts = computed<Array<{ text: string; kind?: string; media?: FinalPromptModalMedia }>>(() => {
+  const delivery = finalPromptModalDelivery.value
+  const text = delivery?.prompt ?? ''
+  if (!text) return []
+  const byToken = new Map<string, FinalPromptModalMedia>()
+  for (const image of delivery?.images ?? []) {
+    if (!image.tag) continue
+    const assetKind = finalPromptImageKind(image, props.assets) ?? 'prop'
+    byToken.set(image.tag, {
+      mediaKind: 'image',
+      url: image.url,
+      label: `${image.tag} · ${image.name}`,
+      assetKind,
+    })
+  }
+  for (const video of delivery?.videos ?? []) {
+    if (!video.tag) continue
+    byToken.set(video.tag, {
+      mediaKind: 'video',
+      url: video.url,
+      label: `${video.tag} · ${video.name}`,
+      assetKind: 'video',
+    })
+  }
+  for (const audio of delivery?.audios ?? []) {
+    if (!audio.tag) continue
+    byToken.set(audio.tag, {
+      mediaKind: 'audio',
+      url: audio.url,
+      label: `${audio.tag} · ${audio.name}`,
+      assetKind: 'audio',
+    })
+  }
+  for (const asset of props.assets) {
+    if (!asset.name) continue
+    const kind = asset.kind || 'prop'
+    const media: FinalPromptModalMedia = kind === 'audio'
+      ? { mediaKind: 'audio', url: asset.voiceAudio?.url ?? '', label: `@${asset.name}`, assetKind: 'audio' }
+      : { mediaKind: 'image', url: asset.image, label: `@${asset.name}`, assetKind: kind }
+    if (!byToken.has('@' + asset.name)) byToken.set('@' + asset.name, media)
+    for (const alias of asset.aliases ?? []) {
+      const trimmed = alias.trim()
+      if (trimmed && !byToken.has('@' + trimmed)) byToken.set('@' + trimmed, media)
+    }
+    if (asset.kind === 'character' && asset.voiceAudio?.url && !byToken.has(`@音色[${asset.name}]`)) {
+      byToken.set(`@音色[${asset.name}]`, {
+        mediaKind: 'audio',
+        url: asset.voiceAudio.url,
+        label: `${asset.name} 音色`,
+        assetKind: 'audio',
+      })
+    }
+  }
+  if (!byToken.size) return [{ text }]
+  const patterns = [...byToken.keys()].sort((a, b) => b.length - a.length).map(token => {
+    const prefix = token.startsWith('@') ? '(?<![A-Za-z0-9_.-])' : '(?<!@)'
+    const suffix = /\d$/u.test(token) ? '(?!\\d)'
+      : /[A-Za-z0-9_-]$/u.test(token) ? '(?![A-Za-z0-9_-])' : ''
+    return prefix + token.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&') + suffix
+  })
+  const matcher = new RegExp(patterns.join('|'), 'gu')
+  const quoted = finalPromptQuoteSpans(text)
+  const parts: Array<{ text: string; kind?: string; media?: FinalPromptModalMedia }> = []
+  let last = 0
+  for (const match of text.matchAll(matcher)) {
+    const start = match.index!
+    const token = match[0]
+    if (isOffsetInsideSpans(start, quoted)) continue
+    const media = byToken.get(token)
+    if (!media) continue
+    if (start > last) parts.push({ text: text.slice(last, start) })
+    parts.push({ text: token, kind: media.assetKind, media })
+    last = start + token.length
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) })
+  return parts
+})
+watch(() => props.card.id, () => {
+  promptCopyStatus.value = ''
+  finalPromptDialogDelivery.value = undefined
+  finalPromptDialogError.value = ''
+  finalPromptDialogCopyStatus.value = ''
+  closeFinalPromptTokenPreview()
+  if (finalPromptDialog.value?.open) finalPromptDialog.value.close()
+})
+watch(() => props.promptMode, () => {
+  finalPromptDialogDelivery.value = undefined
+  if (finalPromptDialogOpen.value) void refreshFinalPromptDialog()
+})
+
+async function refreshFinalPromptDialog() {
+  const cardId = props.card.id
+  finalPromptDialogError.value = ''
+  finalPromptDialogCopyStatus.value = ''
+  if (!props.resolveFinalPrompt) {
+    const localDraft = finalDraft.value?.cardId === cardId ? { ...finalDraft.value.delivery, prompt: finalDraft.value.text } : undefined
+    finalPromptDialogDelivery.value = localDraft ?? verifiedFinalPrompt.value ?? finalPromptDelivery.value
+    if (!finalPromptDialogDelivery.value) finalPromptDialogError.value = props.finalPrompt?.error || '最终提示词尚未就绪'
+    return
+  }
+  finalPromptDialogLoading.value = true
+  try {
+    const delivery = await props.resolveFinalPrompt()
+    if (props.card.id !== cardId) return
+    if (delivery?.prompt) finalPromptDialogDelivery.value = delivery
+    else finalPromptDialogError.value = props.finalPrompt?.error || '最终提示词尚未就绪'
+  } catch (error) {
+    if (props.card.id === cardId) finalPromptDialogError.value = error instanceof Error ? error.message : '读取最终提示词失败'
+  } finally {
+    if (props.card.id === cardId) finalPromptDialogLoading.value = false
+  }
+}
+
+async function openFinalPromptDialog() {
+  finalPromptDialogOpen.value = true
+  finalPromptDialogCopyStatus.value = ''
+  await nextTick()
+  const viewer = finalPromptDialog.value
+  if (viewer?.isConnected && !viewer.open) viewer.showModal()
+  void refreshFinalPromptDialog()
+}
+
+function closeFinalPromptDialogOnBackdrop(event: MouseEvent) {
+  const viewer = finalPromptDialog.value
+  if (!viewer?.open) return
+  const rect = viewer.getBoundingClientRect()
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+    viewer.close()
+  }
+}
+
+async function copyFinalPromptFromDialog() {
+  const text = finalPromptModalDelivery.value?.prompt
+  if (!text) return
+  try {
+    await navigator.clipboard.writeText(text)
+    finalPromptDialogCopyStatus.value = '已复制'
+  } catch {
+    finalPromptDialogCopyStatus.value = '复制失败'
+  }
+}
 
 async function copyFinalPrompt() {
   const cardId = props.card.id
+  if (props.card.preservePromptFormat && promptDisplayText.value.trim()) {
+    try {
+      await navigator.clipboard.writeText(promptDisplayText.value)
+      if (props.card.id === cardId) promptCopyStatus.value = '已复制到剪贴板'
+    } catch {
+      if (props.card.id === cardId) promptCopyStatus.value = '暂未复制，请重试'
+    }
+    return
+  }
   promptCopyStatus.value = '正在准备提示词…'
   let status: string
   try {
@@ -891,6 +1257,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', closeBindingCandidatePreview, true)
   window.removeEventListener('resize', closeBindingCandidatePreview)
   window.removeEventListener('keydown', closeBindingCandidateOnEscape)
+  clearFinalPromptTokenPreviewTimer()
 })
 
 function confirmAssetBinding(requirementKey: string, assetId: string) {
@@ -921,8 +1288,7 @@ watch(() => props.card.manualReferenceAssetIds, ids => {
 })
 const selectedAssets = computed(() => {
   const { imageIds, speakerIds, audioIds } = materialUse.value
-  const selectedIds = props.card.assetPlan ? [...(props.card.manualAssetIds ?? []), ...(props.card.manualReferenceAssetIds ?? []),
-    ...pendingPromptReferenceIds.value] : analyzedPrompt.value.selectedAssetIds
+  const selectedIds = [...(props.card.manualAssetIds ?? []), ...pendingPromptReferenceIds.value]
   const ids = new Set([...selectedIds, ...imageIds, ...speakerIds, ...audioIds, ...editedAssetIds.value])
   const excluded = new Set(props.card.excludedAssetIds)
   return [...ids].filter(id => !excluded.has(id)).map(id => projectAssetsById.value.get(id)).filter((asset): asset is PreviewAsset => !!asset)
@@ -976,10 +1342,18 @@ function addReference(id: PreviewAsset['id']) {
   const excluded = (card.excludedAssetIds ?? []).filter(item => item !== id)
   const assetIds = [...new Set([...card.assetIds, id])]
   const manualAssetIds = [...new Set([...(card.manualAssetIds ?? []), id])]
+  const nextFinalPromptEdit = card.finalPromptEdit
+    ? {
+        ...card.finalPromptEdit,
+        references: card.finalPromptEdit.references.filter(reference =>
+          reference.named || reference.key !== `image:${id}` && reference.key !== `audio:${id}`),
+      }
+    : undefined
   const next: PreviewCard = {
     ...card,
     assetIds,
     manualAssetIds,
+    ...(nextFinalPromptEdit ? { finalPromptEdit: nextFinalPromptEdit } : {}),
     ...(excluded.length ? { excludedAssetIds: excluded } : {}),
   }
   if (!excluded.length) delete next.excludedAssetIds
@@ -1004,7 +1378,7 @@ async function openMediaPreview(kind: MediaPreview['kind'], name: string, url?: 
   previewedMedia.value = { kind, name, url }
   mediaPreviewFailed.value = false
   await nextTick()
-  mediaDialog.value?.showModal()
+  if (mediaDialog.value?.isConnected && !mediaDialog.value.open) mediaDialog.value.showModal()
 }
 function openAssetPreview(asset: PreviewAsset) {
   if (asset.kind === 'audio') return openMediaPreview('audio', asset.name, asset.voiceAudio?.url)
@@ -1054,7 +1428,7 @@ const mentionOptions = computed(() => {
     id: `voice-${i + 1}`, label: `音频${i + 1}`, value: `音频${i + 1}`,
     kind: 'audio', group: roles.map(role => role.name).join('、'), previewOnly: true, audioUrl: asset.voiceAudio?.url,
   }))
-  return [...currentAudio, ...images.filter(option => option.menuGroup === segmentReferenceGroup),
+  return [...images.filter(option => option.menuGroup === segmentReferenceGroup), ...currentAudio,
     ...images.filter(option => !option.menuGroup), ...images.filter(option => option.menuGroup === outsideEpisodeGroup), ...libraryAudio, ...numberedPreviews]
 })
 const analyzePrompt = (prompt: string) =>
@@ -1117,7 +1491,6 @@ function offsetMentions<T extends { start: number; end: number }>(mentions: read
   return mentions.filter(hit => hit.start >= offset).map(hit => ({ ...hit, start: hit.start - offset, end: hit.end - offset }))
 }
 const savedPrompt = computed(() => projectPrompt(props.card))
-const hasPromptBody = computed(() => Boolean(props.card.finalPromptEdit?.text.trim() ?? savedPrompt.value.view.source.trim()))
 const promptDraft = shallowRef<PreviewCard>()
 const activePrompt = computed(() => promptDraft.value?.id === props.card.id
   ? projectPrompt(promptDraft.value) : savedPrompt.value)
@@ -1135,7 +1508,7 @@ const materialUse = computed(() => analyzedPrompt.value.materialUse)
 const promptVoices = computed(() => promptProjection.value.voices)
 const promptVoiceView = computed(() => promptProjection.value.view)
 const promptInput = ref<InstanceType<typeof MentionTextarea>>()
-type DirectPromptDraft = { cardId: string; delivery: FinalPromptDelivery; text: string; mentions: ScriptVideoFinalPromptBinding[] }
+type DirectPromptDraft = { cardId: string; delivery: FinalPromptDelivery; text: string; prefix: string; mentions: ScriptVideoFinalPromptBinding[] }
 type DirectPromptSnapshot = {
   draft: DirectPromptDraft
   selection?: PromptSelection
@@ -1145,6 +1518,8 @@ type DirectPromptSnapshot = {
 const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
   const edit = props.card.finalPromptEdit
   if (!edit) return
+  const savedMode = edit.promptMode ?? (/^参考素材[：:][ \t]*\r?\n/u.test(edit.text) ? 'reference-guide' : undefined)
+  if (savedMode && props.promptMode && savedMode !== props.promptMode) return
   const images: FinalPromptReference[] = [], videos: FinalPromptReference[] = [], audios: FinalPromptReference[] = []
   const frames = props.frameEditor?.frames.value
   for (const reference of edit.references) {
@@ -1165,8 +1540,33 @@ const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
   const prompt = stripUnboundScriptVideoVoiceGuideRows(textareaText(edit.text), new Set(audios.flatMap(audio => audio.tag ?? [])))
   return { source: 'draft', prompt, images, ...(videos.length && { videos }), audios, missingVoices: [] }
 })
+function splitDirectPromptPrefix(text: string, delivery: FinalPromptDelivery, knownPrefix?: string) {
+  if (props.card.preservePromptFormat) return { prefix: '', body: text }
+  if (!text.trim()) return { prefix: knownPrefix ?? '', body: text }
+  if (knownPrefix && text.startsWith(knownPrefix)) {
+    return { prefix: knownPrefix, body: text.slice(knownPrefix.length) }
+  }
+  const deliveryText = textareaText(delivery.prompt)
+  const deliveryPrefix = typeof delivery.bodyStart === 'number' &&
+    delivery.bodyStart > 0 && delivery.bodyStart < deliveryText.length
+    ? deliveryText.slice(0, delivery.bodyStart) : ''
+  if (deliveryPrefix && text.startsWith(deliveryPrefix)) {
+    return { prefix: deliveryPrefix, body: text.slice(deliveryPrefix.length) }
+  }
+  const stylePreset = assetContext.value.stylePreset
+  const split = splitScriptVideoDeliveryPrefix(text, { stylePreset })
+  if (deliveryPrefix) {
+    const gradedStyle = splitScriptVideoDeliveryPrefix(deliveryPrefix, { stylePreset }).body
+    if (gradedStyle && split.body.startsWith(gradedStyle)) {
+      const bodyStart = split.bodyStart + gradedStyle.length
+      return { prefix: text.slice(0, bodyStart), body: text.slice(bodyStart) }
+    }
+  }
+  return { prefix: split.prefix, body: split.body }
+}
 const finalDraft = shallowRef<DirectPromptDraft>()
 const focusedFinalCardId = ref<string>()
+const lastKnownDirectPrefix = new Map<string, string>()
 const directFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
   const cardId = props.card.id
   if (props.card.promptNeedsSync || promptDraft.value?.id === cardId) return
@@ -1176,19 +1576,47 @@ const directFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
   const current = blankFinalPrompt.value ? storedFinalDelivery.value : delivery ?? storedFinalDelivery.value
   if (current) {
     const edit = props.card.finalPromptEdit
-    const text = edit && current.source !== 'draft'
-      ? syncScriptVideoFinalPromptEditDisplay(edit, current, props.assets, props.promptMode)
-      : textareaText(current.prompt)
-    return { cardId, delivery: current, text,
+    const hasNumberedCapturedRef = Boolean(edit?.references.some(reference => !reference.named && edit.text.includes(reference.tag)))
+    const useOwnBodyOnly = Boolean(!props.card.preservePromptFormat && edit && current.source !== 'draft' && edit.bodyOnly && !hasNumberedCapturedRef)
+    const useEditableBody = Boolean(!props.card.preservePromptFormat && !useOwnBodyOnly && current.editableBody !== undefined)
+    const text = props.card.preservePromptFormat
+      ? textareaText(edit && current.source !== 'draft' ? edit.text : current.prompt)
+      : useOwnBodyOnly
+        ? textareaText(edit!.text)
+        : useEditableBody
+          ? textareaText(current.editableBody!)
+          : edit && current.source !== 'draft'
+            ? syncScriptVideoFinalPromptEditDisplay(edit, current, props.assets, props.promptMode)
+            : textareaText(current.prompt)
+    const prefixKey = `${cardId}\0${props.promptMode ?? ''}`
+    let { prefix } = (useOwnBodyOnly || useEditableBody)
+      ? { prefix: '' }
+      : splitDirectPromptPrefix(text, current, lastKnownDirectPrefix.get(prefixKey))
+    if (!useOwnBodyOnly && !useEditableBody && !prefix && !text.trim() && delivery) {
+      prefix = splitDirectPromptPrefix(textareaText(delivery.prompt), delivery).prefix
+    }
+    if (prefix) lastKnownDirectPrefix.set(prefixKey, prefix)
+    return { cardId, delivery: current, text, prefix,
       mentions: edit?.references.filter(reference => reference.named) ?? [] }
   }
 })
-const promptDisplayText = computed(() => directFinalPrompt.value?.text ?? promptVoiceView.value.text)
+const directPromptSplit = computed(() => {
+  const direct = directFinalPrompt.value
+  if (!direct) return
+  return splitDirectPromptPrefix(direct.text, direct.delivery, direct.prefix)
+})
+const hasPromptBody = computed(() => {
+  if (directPromptSplit.value) return Boolean(directPromptSplit.value.body.trim())
+  if (props.card.finalPromptEdit) return Boolean(props.card.finalPromptEdit.text.trim())
+  return Boolean(activePrompt.value.view.source.trim())
+})
+const promptDisplayText = computed(() => directPromptSplit.value?.body ?? promptVoiceView.value.text)
 const directFinalDelivery = computed(() => directFinalPrompt.value?.delivery)
 const waitingForFinalPrompt = computed(() => !!props.finalPrompt && !props.finalPrompt.error &&
   !finalPromptDelivery.value && !props.card.promptNeedsSync && hasPromptBody.value &&
   !directFinalPrompt.value && promptDraft.value?.id !== props.card.id)
 const finalReferenceOptions = computed(() => {
+  if (props.card.preservePromptFormat) return []
   const delivery = directFinalDelivery.value
   if (!delivery) return []
   return [...delivery.images.flatMap((reference, i) => reference.tag ? [{
@@ -1231,17 +1659,20 @@ const finalReferenceMatcher = computed(() => {
     byToken.set('@' + option.value, option.id)
   }
   const patterns = [...byToken.keys()].sort((a, b) => b.length - a.length).map(token => {
-    const prefix = token.startsWith('@') ? '' : '(?<!@)'
-    const suffix = /\d$/u.test(token) ? '(?!\\d)' : ''
+    const prefix = token.startsWith('@') ? '(?<![A-Za-z0-9_.-])' : '(?<!@)'
+    const suffix = /\d$/u.test(token) ? '(?!\\d)'
+      : /[A-Za-z0-9_-]$/u.test(token) ? '(?![A-Za-z0-9_-])' : ''
     return prefix + token.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&') + suffix
   })
   return { byToken, matcher: patterns.length ? new RegExp(patterns.join('|'), 'gu') : undefined }
 })
 function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: DirectPromptDraft['mentions']) {
   promptCopyStatus.value = ''
+  const preserveFormat = props.card.preservePromptFormat === true
   const keys = new Set<string>(), tags = new Set<string>()
   const references = [...draft.delivery.images, ...(draft.delivery.videos ?? []), ...draft.delivery.audios].flatMap(({ key, tag, name }) => {
     if (!key || !tag || keys.has(key) || tags.has(tag)) return []
+    if (!preserveFormat && !text.includes(tag)) return []
     keys.add(key)
     tags.add(tag)
     return [{ key, tag, name }]
@@ -1250,7 +1681,11 @@ function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: Dire
     .filter(part => part.named).map(part => part.text))
   const activeMentions = mentions.filter(reference => usedTags.has(reference.tag))
   finalDraft.value = { ...draft, text, mentions: activeMentions }
-  const finalPromptEdit = { text, references: [...references, ...activeMentions] }
+  const finalPromptEdit = {
+    text,
+    references: [...references, ...activeMentions],
+    ...(!preserveFormat && { bodyOnly: true as const }),
+  }
   const next = { ...props.card, finalPromptEdit }
   if (next.excludedAssetIds?.length) {
     const previous = resolveScriptVideoFinalPromptEdit({ text: draft.text, references: [...references, ...draft.mentions] }, props.assets).keys
@@ -1262,12 +1697,17 @@ function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: Dire
   emit('update', next)
   return directPromptStateKey(next)
 }
-function editDirectPrompt(draft: DirectPromptDraft, text: string, previousSelection?: PromptSelection, selection?: ScriptVideoFinalPromptBinding) {
+function editDirectPrompt(draft: DirectPromptDraft, bodyText: string, previousSelection?: PromptSelection, selection?: ScriptVideoFinalPromptBinding) {
+  const preserveFormat = props.card.preservePromptFormat === true
+  const cleared = !bodyText.trim()
+  const prefix = preserveFormat ? (directPromptSplit.value?.prefix ?? draft.prefix) : ''
+  if (cleared || !preserveFormat) lastKnownDirectPrefix.delete(`${draft.cardId}\0${props.promptMode ?? ''}`)
+  const text = cleared ? '' : (prefix ? prefix + bodyText : bodyText)
   const mentions = selection && !draft.mentions.some(reference => reference.tag === selection.tag)
     ? [...draft.mentions, selection] : draft.mentions
   if (text === draft.text && mentions === draft.mentions) return
   recordPromptEdit({ kind: 'direct', snapshot: directPromptSnapshot(draft, previousSelection),
-    expected: saveDirectPrompt(draft, text, mentions) })
+    expected: saveDirectPrompt({ ...draft, prefix }, text, mentions) })
 }
 function startPromptComposition() {
   if (!directFinalPrompt.value) compositionProjection.value = promptProjection.value
@@ -1304,9 +1744,13 @@ function computePreviewRanges(text: string) {
 function previewRanges(text: string) {
   if (directFinalDelivery.value) {
     const { byToken, matcher } = finalReferenceMatcher.value
-    return matcher ? [...text.matchAll(matcher)].map(match => ({
-      id: byToken.get(match[0]), start: match.index, end: match.index + match[0].length,
-    })) : []
+    if (!matcher) return []
+    const quoted = finalPromptQuoteSpans(text)
+    return [...text.matchAll(matcher)]
+      .filter(match => !isOffsetInsideSpans(match.index!, quoted))
+      .map(match => ({
+        id: byToken.get(match[0]), start: match.index, end: match.index + match[0].length,
+      }))
   }
   const view = promptVoiceView.value
   const { prefix, mentions } = promptProjection.value
@@ -1362,7 +1806,8 @@ const redoEdits = shallowReactive<PromptHistoryEntry[]>([])
 const canUndoPrompt = computed(() => canApplyPromptEdit(undoEdits.at(-1)))
 
 function finalPromptEditKey(edit: PreviewCard['finalPromptEdit']) {
-  return edit && JSON.stringify([textareaText(edit.text), edit.references.map(({ key, tag, name, named }) => [key, tag, name, !!named])])
+  return edit && JSON.stringify([textareaText(edit.text), edit.promptMode ?? '', !!edit.bodyOnly,
+    edit.references.map(({ key, tag, name, named }) => [key, tag, name, !!named])])
 }
 
 function directPromptStateKey(card: PreviewCard) {
@@ -1460,7 +1905,8 @@ function movePromptHistory(action: 'undo' | 'redo') {
     finalDraft.value = draft
     promptCopyStatus.value = ''
     emit('update', next)
-    promptInput.value?.syncDisplay(draft.text, selection?.selectionStart, selection?.selectionEnd, selection?.selectionDirection)
+    const displayBody = splitDirectPromptPrefix(draft.text, draft.delivery, draft.prefix).body
+    promptInput.value?.syncDisplay(displayBody, selection?.selectionStart, selection?.selectionEnd, selection?.selectionDirection)
     return true
   }
   if (entry.kind !== 'source') return false
@@ -1551,8 +1997,10 @@ function editPrompt(display: string, input: HTMLTextAreaElement, previousSelecti
 const actionWarningId = useId()
 const actionWarnings = computed(() => {
   const warnings: string[] = []
-  if (props.card.finalPromptEdit && !props.card.finalPromptEdit.text.trim()) warnings.push('请输入最终视频提示词。')
-  if (props.card.manuallyAdded) return hasPromptBody.value ? warnings : [...warnings, '请输入视频提示词。']
+  if (!hasPromptBody.value) {
+    warnings.push(props.card.finalPromptEdit ? '请输入最终视频提示词。' : '请输入视频提示词。')
+  }
+  if (props.card.manuallyAdded) return warnings
   if (!props.card.shots.length) warnings.push('请先添加镜头。')
   else if (overLimit.value) warnings.push(`镜头合计 ${totalDuration.value} 秒，超过单段 30 秒上限。`)
   else if (totalDuration.value <= 0) warnings.push('镜头总时长必须大于 0 秒。')
@@ -1718,6 +2166,7 @@ function removeReference(id: PreviewAsset['id']) {
     if ([...removed].some(key => keys.has(key))) {
       assetIdsBefore.add(id)
       editedPrompt = {
+        ...editedPrompt,
         text: parts.map(({ text, binding }, i) => binding && removed.has(binding.key)
           ? parts[i + 1]?.text.startsWith(binding.name) ? '' : binding.name
           : text).join(''),
@@ -2808,4 +3257,189 @@ p {
 @media (max-width: 360px) {
   .sv-footer-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.sv-prompt-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  height: 100%;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.sv-final-prompt-dialog {
+  width: min(860px, calc(100vw - 24px));
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--vp-corner-radius, 10px);
+  background: var(--surface-raised);
+  color: var(--text-0);
+}
+.sv-final-prompt-dialog::backdrop {
+  background: rgb(0 0 0 / 56%);
+}
+.sv-final-prompt-dialog-content {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 28px);
+}
+.sv-final-prompt-dialog-content > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.sv-final-prompt-dialog-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sv-final-prompt-dialog-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sv-final-prompt-mode-tag {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-size: 11px;
+}
+.sv-final-prompt-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.sv-final-prompt-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 20px;
+  overflow: auto;
+  min-height: 200px;
+}
+.sv-final-prompt-dialog-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.sv-final-prompt-dialog-text {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-input, var(--bg-input));
+  color: var(--text-0);
+  font: 12.5px/1.85 var(--font-body, inherit);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.sv-final-prompt-token {
+  border-radius: 4px;
+  font-weight: 600;
+  color: var(--mention-color, var(--accent-text));
+  background: var(--mention-background, var(--accent-bg));
+}
+.sv-final-prompt-token--interactive {
+  cursor: pointer;
+}
+.sv-final-prompt-token--interactive:is(:hover, :focus-visible) {
+  outline: 1px solid var(--mention-color, var(--accent));
+  outline-offset: 1px;
+}
+.sv-final-prompt-hover-preview {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 8px);
+  background: var(--surface-panel, var(--bg-1));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  color: var(--text-0);
+}
+.sv-final-prompt-hover-image,
+.sv-final-prompt-hover-video {
+  display: block;
+  width: 100%;
+  height: 148px;
+  border-radius: 5px;
+  background: #0d0e11;
+  object-fit: contain;
+}
+.sv-final-prompt-hover-label {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sv-final-prompt-hover-preview--audio audio {
+  width: 100%;
+  height: 32px;
+}
+.sv-system-reference-excluded {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.sv-system-reference-restore {
+  border: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent-text, var(--accent));
+  font: inherit;
+  cursor: pointer;
+}
+.sv-system-reference-restore:hover:not(:disabled) {
+  background: var(--accent-bg);
+}
+.sv-system-reference-restore:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sv-final-prompt-dialog-notes {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--warning, #d99b26) 40%, var(--border));
+  border-radius: var(--vp-corner-radius, 7px);
+  background: color-mix(in srgb, var(--warning, #d99b26) 10%, transparent);
+  color: var(--text-1);
+  font-size: 12px;
+}
+.sv-final-prompt-dialog-notes p { margin: 0; }
+.sv-final-prompt-dialog-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--danger, #e05252) 40%, var(--border));
+  border-radius: var(--vp-corner-radius, 7px);
+  color: var(--danger, #e05252);
+  font-size: 12px;
+}
+.sv-final-prompt-dialog-error p { margin: 0; }
 </style>

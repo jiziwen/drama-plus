@@ -289,15 +289,15 @@ test('参考素材说明与逐处模式、手改最终提示词往返切换、�
     prompt: '场景：@北城门\n镜头 01（0–12秒）\n画面与动作：@侍卫持刀立于@北城门。\n对白／音效：@侍卫：“列阵！”',
   }
 
-  // reference-guide: 黑视频行位于图片与音频之间
+  // reference-guide: 黑视频行位于参考素材清单最后（图片、音频之后）
   const guided = buildScriptVideoDelivery(card, assets, {
     provider: 'jimeng', model: 'jimeng-seedance-2.5', promptMode: 'reference-guide', duration: 12, blackVideoReference: true,
   })
   assert.equal(guided.videos.length, 1)
   assert.equal(guided.videos[0].key, SCRIPT_VIDEO_BLACK_REFERENCE_KEY)
   assert.ok(guided.prompt.includes(scriptVideoBlackReferenceNote('@视频1')))
-  assert.ok(guided.prompt.indexOf('@图片2') < guided.prompt.indexOf('@视频1'))
-  assert.ok(guided.prompt.indexOf('@视频1') < guided.prompt.indexOf('@音频1'))
+  assert.ok(guided.prompt.indexOf('@图片2') < guided.prompt.indexOf('@音频1'))
+  assert.ok(guided.prompt.indexOf('@音频1') < guided.prompt.indexOf('@视频1'))
 
   // Jimeng 全局槽位展示编号：2图 + 1视频 + 1音频 => 视频3、音频4
   const jimengShown = formatJimengScriptPrompt(guided.prompt, 2, 1, 1)
@@ -442,8 +442,9 @@ test('剧本转视频端到端预览与提交：AICost、火山方舟、即梦 C
   assert.ok(!(sentAicost instanceof FormData))
   assert.deepEqual(sentAicost.videos, [`data:video/mp4;base64,${SCRIPT_VIDEO_BLACK_REFERENCE_BYTES.toString('base64')}`])
   assert.equal(sentAicost.prompt, preview12.prompt)
+  const { editableBody: _editableBody, ...previewSnapshot } = preview12
   assert.deepEqual(getScriptVideoSubmissionPrompt(submitted12.taskId, assets, submitted12.referenceNames), {
-    ...preview12, source: 'submitted',
+    ...previewSnapshot, source: 'submitted',
   })
 
   // 关闭全局开关：12s 预览与提交都不附带黑视频
@@ -551,8 +552,9 @@ test('剧本转视频端到端预览与提交：AICost、火山方舟、即梦 C
     ])
     assert.ok(createdPrompt.includes(`{{res:${uploaded[2].id}}} 为纯黑占位视频`))
     assert.ok(createdPrompt.includes(`{{res:${uploaded[3].id}}} 是 侍卫 的配音音色参考`))
+    const { editableBody: _jimengEditableBody, ...jimengPreviewSnapshot } = jimengPreview
     assert.deepEqual(getScriptVideoSubmissionPrompt(jimengSubmitted.taskId, assets, jimengSubmitted.referenceNames), {
-      ...jimengPreview, source: 'submitted',
+      ...jimengPreviewSnapshot, source: 'submitted',
     })
   } finally {
     t.mock.restoreAll()

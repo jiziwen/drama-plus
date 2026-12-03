@@ -2729,3 +2729,58 @@ test('episode video polling batches active tasks without rewriting progress, and
   videoStates.set(104, { status: 'failed', stage: 'failed', code: 'VIDEO_FAILED' })
   assert.equal((await app.request(base, { method: 'DELETE' })).status, 200)
 }))
+
+test('replacing an asset image or adding a prompt-scoped upload skips decoding unrelated episodes', async () => fixture(async (store, directory) => {
+  const project = await store.create('换图快速路径')
+  const own = project.episodeId
+  const untouched = 'unrelated-episode'
+  project.assets = [
+    { id: 'hero', name: '林青', kind: 'character', image: '/static/uploads/old-hero.png' },
+    { id: 'sword', name: '古剑', kind: 'prop', image: '/static/uploads/sword.png' },
+  ]
+  project.episodes[0].cards = [{
+    id: 'card-1', duration: 4, version: 1, assetIds: ['hero'],
+    prompt: '镜头 01（0–4秒）\n画面与动作：@林青 拔刀。',
+    shots: [{ id: 's1', duration: 4, action: '林青拔刀', visualAssetIds: ['hero'] }],
+  }]
+  project.episodes.push({
+    ...project.episodes[0],
+    id: untouched,
+    number: 2,
+    cards: [{
+      id: 'card-2', duration: 4, version: 1, assetIds: ['sword'],
+      prompt: '镜头 01（0–4秒）\n画面与动作：@古剑 落桌。',
+      shots: [{ id: 's2', duration: 4, action: '古剑落桌', visualAssetIds: ['sword'] }],
+    }],
+  })
+  await store.update(project.id, project, project.revision)
+  const db = new Database(join(directory, 'workspace.sqlite3'))
+  try {
+    // 故意把未引用 hero 的第 2 集写成不可解析 JSON，验证换图快速路径不会全库解码未关联分集
+    db.prepare('UPDATE episodes SET document=? WHERE project_id=? AND id=?').run('undecodable-unrelated-episode', project.id, untouched)
+    const clientId = randomUUID()
+    const replaced = await store.applyChanges(project.id, {
+      clientId,
+      sequence: 1,
+      changes: [{ target: 'asset', id: 'hero', fields: { image: '/static/uploads/new-hero.png' } }],
+    })
+    assert.equal(replaced.project.assets.find(asset => asset.id === 'hero')?.image, '/static/uploads/new-hero.png')
+    const ownAfterReplace = (await store.episode(project.id, own)).episode
+    assert.equal(ownAfterReplace.cards[0].version, 2)
+    assert.equal(db.prepare('SELECT document FROM episodes WHERE project_id=? AND id=?').pluck().get(project.id, untouched), 'undecodable-unrelated-episode')
+
+    // 提示词区上传 requiresPromptMention: true 的临时参考图也不应触发全项目其他分集扫描
+    const uploaded = await store.applyChanges(project.id, {
+      clientId,
+      sequence: 2,
+      changes: [
+        { target: 'asset', id: 'prompt-ref', value: { id: 'prompt-ref', name: '构图参考', kind: 'prop', image: '/static/uploads/ref.png', requiresPromptMention: true } },
+        { target: 'card', id: 'card-1', episodeId: own, fields: { assetIds: ['hero', 'prompt-ref'] } },
+      ],
+    })
+    assert.ok(uploaded.project.assets.some(asset => asset.id === 'prompt-ref'))
+    assert.equal(db.prepare('SELECT document FROM episodes WHERE project_id=? AND id=?').pluck().get(project.id, untouched), 'undecodable-unrelated-episode')
+  } finally {
+    db.close()
+  }
+}))

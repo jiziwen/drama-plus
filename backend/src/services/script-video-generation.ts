@@ -33,6 +33,7 @@ import { safeTaskError } from './video-download.js'
 import { aicostVideoSubmissionRejection } from './adapters/aicost-video.js'
 import { aliyunWanVideoPrompt } from './adapters/aliyun-wan-video.js'
 import { hasScriptVideoPromptBody, splitScriptVideoPromptStyle, type ScriptVideoStylePreset } from './script-video-style.js'
+import { splitScriptVideoDeliveryPrefix } from './script-video-final-prompt-edit.js'
 import { manualScriptVideoLightingRanges, sceneGradedStyle } from './script-video-lighting-delivery.js'
 import { JimengCliError } from './jimeng-cli.js'
 import { LibTVCliError } from './libtv-cli.js'
@@ -320,17 +321,34 @@ function formatScriptVideoPrompt(
   images: PromptReference[], audios: PromptReference[], firstFrameUrl?: string,
   stylePreset?: ScriptVideoStylePreset, lightingRanges: readonly ScriptVideoLightingRange[] = [],
   videos: PromptReference[] = [],
+  preservePromptFormat = false,
+  editableBody?: string,
 ) {
   const { imageTag, videoTag, audioTag } = scriptVideoDeliveryTags(options)
   const jimeng = options.provider === 'jimeng'
-  const text = jimeng ? formatJimengScriptPrompt(prompt, images.length, audios.length, videos.length)
-    : options.provider === 'aliyun' ? aliyunWanVideoPrompt(prompt) : prompt
-  const { style, prefix } = splitScriptVideoPromptStyle(text, stylePreset, value => {
-    const graded = sceneGradedStyle(value, lightingRanges)
-    return options.provider === 'aliyun' ? aliyunWanVideoPrompt(graded) : graded
-  })
+  const text = preservePromptFormat
+    ? prompt
+    : jimeng ? formatJimengScriptPrompt(prompt, images.length, audios.length, videos.length)
+      : options.provider === 'aliyun' ? aliyunWanVideoPrompt(prompt) : prompt
+  const { style, prefix } = preservePromptFormat
+    ? { style: undefined, prefix: '' }
+    : splitScriptVideoPromptStyle(text, stylePreset, value => {
+        const graded = sceneGradedStyle(value, lightingRanges)
+        return options.provider === 'aliyun' ? aliyunWanVideoPrompt(graded) : graded
+      })
+  const deliveryPrefix = preservePromptFormat
+    ? { bodyStart: 0 }
+    : splitScriptVideoDeliveryPrefix(text, {
+        stylePreset,
+        transformStyle: value => {
+          const graded = sceneGradedStyle(value, lightingRanges)
+          return options.provider === 'aliyun' ? aliyunWanVideoPrompt(graded) : graded
+        },
+      })
   return {
     prompt: text,
+    ...(editableBody !== undefined && { editableBody }),
+    ...(deliveryPrefix.bodyStart > 0 && { bodyStart: deliveryPrefix.bodyStart }),
     ...(style && { style: { ...style, bodyStart: prefix.length } }),
     images: images.map((image, i) => ({ ...image, index: i + 1, tag: imageTag(i + 1) })),
     ...(videos.length && {
@@ -389,7 +407,7 @@ export async function previewScriptVideoPrompt(input: PromptPreviewInput) {
   let hasPublicMedia = false
   try { hasPublicMedia = Boolean(publicMediaBaseUrl()) } catch { hasPublicMedia = false }
   const blackVideoDecision = shouldAttachScriptVideoBlackReference({
-    enabled: getBlackVideoOver10sEnabled(),
+    enabled: getBlackVideoOver10sEnabled() && card.excludeBlackVideoReference !== true,
     provider: config?.provider,
     model: config?.model,
     duration,
@@ -436,7 +454,7 @@ export async function previewScriptVideoPrompt(input: PromptPreviewInput) {
   if (videos.length) await ensureScriptVideoBlackReferenceFile()
   const firstFrame = delivery.openingFrame?.mode === 'first-frame' ? delivery.openingFrame.imageUrl : undefined
   if (limits) for (const message of referenceLimitWarnings(limits, images.length, audios.length, !!delivery.openingFrame?.imageIndex, videos.length)) warnings.add(message)
-  return { ...formatScriptVideoPrompt(delivery.prompt, options, images, audios, firstFrame, stylePreset, delivery.lightingRanges, videos),
+  return { ...formatScriptVideoPrompt(delivery.prompt, options, images, audios, firstFrame, stylePreset, delivery.lightingRanges, videos, card.preservePromptFormat === true, delivery.editableBody),
     missingVoices: delivery.missingVoices, source: 'preview' as const, ...(warnings.size && { warnings: [...warnings] }) }
 }
 
@@ -445,6 +463,7 @@ export function getScriptVideoSubmissionPrompt(
   taskId: number, assets: Asset[], names?: ScriptVideoReferenceNames,
   continuation?: ScriptVideoContinuation, lightingRanges: readonly ScriptVideoLightingRange[] = [],
   stylePreset?: ScriptVideoStylePreset,
+  preservePromptFormat = false,
 ) {
   const task = db.select({ prompt: schema.sysTask.prompt, params: schema.sysTask.params,
     provider: schema.sysTask.provider, model: schema.sysTask.model })
@@ -486,7 +505,7 @@ export function getScriptVideoSubmissionPrompt(
     undefined, names?.audioKeys?.[index] ?? undefined))
   const firstFrame = typeof params.firstFrameUrl === 'string' ? params.firstFrameUrl : undefined
   return { ...formatScriptVideoPrompt(task.prompt, { provider: task.provider ?? undefined, model: task.model ?? undefined },
-    images, audios, firstFrame, stylePreset, lightingRanges, videos), missingVoices: [], source: 'submitted' as const }
+    images, audios, firstFrame, stylePreset, lightingRanges, videos, preservePromptFormat), missingVoices: [], source: 'submitted' as const }
 }
 
 async function prepareSubmission(input: ScriptVideoGenerationInput) {
@@ -498,8 +517,9 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
     if (assetIssues.length) throw new Error(assetIssues.map(issue => issue.message).join('\n'))
   }
   if (!Number.isSafeInteger(configId) || configId <= 0 || typeof model !== 'string' || !model.trim()) throw new Error('请先选择已启用的视频服务与模型')
-  if (card.manuallyAdded) {
-    if (!hasScriptVideoPromptBody(card.finalPromptEdit?.text ?? card.prompt, input.stylePreset)) throw new Error('请先输入本段视频提示词')
+  if (card.manuallyAdded || card.preservePromptFormat) {
+    const body = card.preservePromptFormat ? (card.finalPromptEdit?.text ?? card.prompt ?? '').trim() : ''
+    if (card.preservePromptFormat ? !body : !hasScriptVideoPromptBody(card.finalPromptEdit?.text ?? card.prompt, input.stylePreset)) throw new Error('请先输入本段视频提示词')
     if (!Array.isArray(card.shots) || card.shots.some(shot => !shot || typeof shot !== 'object')) throw new Error('分镜数据无效')
     if (!Number.isFinite(card.duration) || card.duration <= 0 || card.duration > 30) throw new Error('片段时长须大于 0 秒且不超过 30 秒')
   } else {
@@ -529,7 +549,7 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   if (!resolutions.includes(size)) throw new Error(`所选模型支持 ${resolutions.join('、')}，请调整分辨率`)
   if (!Array.isArray(card.assetIds) || new Set(card.assetIds).size !== card.assetIds.length) throw new Error('分镜资产绑定无效')
   const blackVideoDecision = shouldAttachScriptVideoBlackReference({
-    enabled: getBlackVideoOver10sEnabled(),
+    enabled: getBlackVideoOver10sEnabled() && card.excludeBlackVideoReference !== true,
     provider: config.provider,
     model: config.model,
     duration,
@@ -632,8 +652,15 @@ function readSubmittedFinalShotRange(prompt: string | null, finalShotNumber?: nu
   if (!prompt || finalShotNumber === undefined || finalShotNumber !== 'last' && (!Number.isSafeInteger(finalShotNumber) || finalShotNumber < 1)) return
   const lastHeading = prompt.match(/^镜头[ \t]*\d+[^\r\n]*$/gmu)?.at(-1)
   const heading = lastHeading?.match(/^镜头[ \t]*(\d+)[ \t]*[（(][ \t]*(\d+(?:\.\d+)?)[ \t]*[–—-][ \t]*(\d+(?:\.\d+)?)[ \t]*秒[ \t]*[）)][ \t]*$/u)
+  const customIntervals = !lastHeading
+    ? [...prompt.matchAll(/^[ \t]*[（(【\[][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:s|秒)?[ \t]*[–—-][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:s|秒)?[ \t]*[）)】\]][ \t]*$/gimu)]
+    : []
+  const lastCustom = customIntervals.at(-1)
   const shot = heading ? { number: Number(heading[1]), start: Number(heading[2]), end: Number(heading[3]) }
-    : !lastHeading ? scriptVideoCultivationFinalShot(prompt) : undefined
+    : !lastHeading
+      ? scriptVideoCultivationFinalShot(prompt)
+        ?? (lastCustom ? { number: customIntervals.length, start: Number(lastCustom[1]), end: Number(lastCustom[2]) } : undefined)
+      : undefined
   if (!shot || finalShotNumber !== 'last' && shot.number !== finalShotNumber) return
   const { start: shotStartSeconds, end: shotEndSeconds } = shot
   if (shotStartSeconds >= 0 && shotStartSeconds < shotEndSeconds && shotEndSeconds <= 30) {

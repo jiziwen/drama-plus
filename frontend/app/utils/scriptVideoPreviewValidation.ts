@@ -49,7 +49,7 @@ function cardInspectionSignature(card: PreviewCard, assets: readonly PreviewAsse
     ? card.shots.map(shot => `${shot.id}:${shot.duration}:${shot.visualAssetIds?.join(',') ?? ''}:${shot.speakerAssetIds?.join(',') ?? ''}:${shot.camera?.length ?? 0}:${shot.action?.length ?? 0}:${shot.dialogue?.length ?? 0}`).join(';')
     : '';
   const editSig = card.finalPromptEdit
-    ? `${card.finalPromptEdit.text}\x1e${card.finalPromptEdit.references.map(ref => `${ref.key}:${ref.tag}:${ref.name}:${ref.named ? 1 : 0}`).join(',')}`
+    ? `${card.finalPromptEdit.text}\x1e${card.finalPromptEdit.promptMode ?? ''}\x1e${card.finalPromptEdit.bodyOnly ? 1 : 0}\x1e${card.finalPromptEdit.references.map(ref => `${ref.key}:${ref.tag}:${ref.name}:${ref.named ? 1 : 0}`).join(',')}`
     : '';
   const styleSig = context.stylePreset ? `${context.stylePreset.id ?? ''}:${context.stylePreset.name ?? ''}:${context.stylePreset.promptPrefix ?? ''}` : '';
   const castSig = context.cast?.map(item => item.name).join(',') ?? '';
@@ -63,6 +63,7 @@ function cardInspectionSignature(card: PreviewCard, assets: readonly PreviewAsse
     card.manualAssetIds?.join(',') ?? '',
     card.manualReferenceAssetIds?.join(',') ?? '',
     card.excludedAssetIds?.join(',') ?? '',
+    card.excludeBlackVideoReference ? '1' : '0',
     card.characters ?? '',
     card.promptNeedsSync ? '1' : '0',
     card.manuallyAdded ? '1' : '0',
@@ -79,6 +80,7 @@ function cardInspectionSignature(card: PreviewCard, assets: readonly PreviewAsse
 
 export function previewAssetsInEpisode(card: PreviewCard, assets: PreviewAsset[], context: PreviewAssetContext) {
   if (!context.episodeAssetIds) return assets;
+  if (card.finalPromptEdit?.bodyOnly) return assets;
   const editedIds = card.finalPromptEdit ? scriptVideoFinalPromptAssetIds(card.finalPromptEdit, assets) : [];
   const ids = new Set([...context.episodeAssetIds, ...getPreviewCardBoundAssetIds(card), ...editedIds]);
   return assets.filter(asset => ids.has(asset.id));
@@ -270,7 +272,7 @@ export function validatePreviewCards(
       error("EMPTY_PROMPT", `${prefix}视频提示词为空。`);
       continue;
     }
-    if ([card.opening, card.scene, card.characters, card.independentGeneration, card.ending].some(value => typeof value !== "string" || !value.trim()))
+    if (!card.preservePromptFormat && [card.opening, card.scene, card.characters, card.independentGeneration, card.ending].some(value => typeof value !== "string" || !value.trim()))
       result.warnings.push({ code: "FORMAL_METADATA_MISSING", cardId: card.id, message: `${prefix}部分场景、人物或衔接说明未填写，请按需要核对。` });
     const declared = card.prompt.match(/(?:全段|本段总时长|总时长)\s*[:：]?\s*([0-9]+(?:\.[0-9]+)?)\s*秒/u);
     if (declared && Number(declared[1]) !== card.duration)
@@ -300,7 +302,7 @@ export function validatePreviewCards(
       error("SHOT_FORMAT", `${prefix}镜头字段格式无效。`);
       continue;
     }
-    if (context?.storyboardMode === "cultivation" && !card.manuallyAdded) {
+    if (context?.storyboardMode === "cultivation" && !card.manuallyAdded && !card.preservePromptFormat) {
       const incomplete = card.shots.flatMap((shot, index) => isCompleteScriptVideoCultivationShot(shot) ? [] : [index + 1]);
       if (incomplete.length) result.warnings.push({
         code: "CULTIVATION_SHOT_FORMAT", cardId: card.id,

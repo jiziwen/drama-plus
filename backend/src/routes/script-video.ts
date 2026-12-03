@@ -31,7 +31,7 @@ import {
   type ScriptVideoProject,
 } from '../services/script-video-store.js'
 import { cancelDispatchedVideoTask, cancelUnsubmittedVideoTask, recoverVideoTask } from '../services/generation.js'
-import { getActiveConfig, getConfigById, getTextProviderBaseUrl } from '../services/ai.js'
+import { getActiveConfig, getConfigById, getGlobalDefaultModel, getTextProviderBaseUrl } from '../services/ai.js'
 import { getVideoPromptMode } from '../services/app-settings.js'
 import { isVideoPromptMode } from '../services/video-prompt-mode.js'
 import { requireJimengPrivateAccess } from './jimeng.js'
@@ -60,7 +60,14 @@ import { planScriptVideoEpisodeAssets } from '../services/script-video-asset-pla
 import { annotateScriptVideoAssets } from '../services/script-video-mentions.js'
 import { hasScriptVideoPromptBody, scriptVideoPromptStylePrefix } from '../services/script-video-style.js'
 import { getCurrentScriptVideoStylePresets } from '../services/script-video-style-source.js'
-import { DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE, isScriptVideoStoryboardMode, type ScriptVideoStoryboardMode } from '../services/script-video-storyboard-mode.js'
+import {
+  customStoryboardTemplateId,
+  DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE,
+  isCustomScriptVideoStoryboardMode,
+  isScriptVideoStoryboardMode,
+  type ScriptVideoStoryboardMode,
+  type ScriptVideoStoryboardTemplate,
+} from '../services/script-video-storyboard-mode.js'
 import { legacyScriptVideoInnerOs } from '../services/script-video-inner-os.js'
 import {
   generateScriptVideoOutline,
@@ -257,7 +264,7 @@ function digest(
     characterAppearanceNotes: ep.characterAppearanceNotes,
     production: ep.production,
     cards: digestCards,
-    settings: project.settings,
+    settings: action === 'storyboard' ? storyboardDigestSettings(project.settings) : project.settings,
     textConfigId: ep.textConfigId,
     textModel: ep.textModel,
     modelKey: ep.modelKey,
@@ -288,10 +295,30 @@ function textDigestCard(card: any) {
   const { status, version, videoUrl, videoVersions, referenceFrameSettings, ...input } = card
   return input
 }
+function storyboardDigestSettings(settings: Record<string, any> | undefined) {
+  if (!settings) return undefined
+  const {
+    textSelection: _textSelection,
+    storyboardMode: _storyboardMode,
+    defaultVideoResolution: _defaultVideoResolution,
+    customStylePresets: _customStylePresets,
+    combatEnabled,
+    systemPrompt,
+    ...rest
+  } = settings
+  const normalized: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(rest)) {
+    if (value !== undefined) normalized[key] = value
+  }
+  if (combatEnabled === true) normalized.combatEnabled = true
+  if (typeof systemPrompt === 'string' && systemPrompt.trim()) normalized.systemPrompt = systemPrompt.trim()
+  return normalized
+}
 const STORYBOARD_RESUME_PART_LABELS = [
   ['script', '本集剧本'],
   ['assets', '本集素材'],
   ['storyboardMode', '分镜模式'],
+  ['customTemplate', '自定义分镜模板'],
   ['textModel', '文字模型'],
   ['style', '画面风格'],
   ['combat', '高燃打斗设置'],
@@ -308,7 +335,13 @@ function shortHash(value: unknown): string {
 /** Bind a checkpoint to the exact project snapshot and effective text options.
  * A change to any active text configuration invalidates reuse conservatively.
  * API keys only contribute through the final digest and are never stored. */
-function storyboardResumeSnapshot(project: ScriptVideoProject, episodeId: string, body: any, mode: ScriptVideoStoryboardMode): {
+function storyboardResumeSnapshot(
+  project: ScriptVideoProject,
+  episodeId: string,
+  body: any,
+  mode: ScriptVideoStoryboardMode,
+  customTemplate?: Pick<ScriptVideoStoryboardTemplate, 'id' | 'content'>,
+): {
   key: string
   parts: Record<string, string>
 } {
@@ -316,13 +349,22 @@ function storyboardResumeSnapshot(project: ScriptVideoProject, episodeId: string
   const configs = db.select().from(schema.aiServiceConfigs)
     .where(eq(schema.aiServiceConfigs.serviceType, 'text')).all()
     .sort((a, b) => a.id - b.id)
+  const requestedConfigId = body.configId ?? ep.textConfigId
+  const requestedModel = body.model ?? ep.textModel
+  const defaultText = requestedConfigId === undefined && requestedModel === undefined
+    ? getGlobalDefaultModel('text')
+    : null
+  const rawSystemPrompt = body.systemPrompt ?? project.settings?.systemPrompt
+  const effectiveSystemPrompt = typeof rawSystemPrompt === 'string' && rawSystemPrompt.trim() ? rawSystemPrompt.trim() : undefined
+  const effectiveCombat = (body.combatEnabled ?? project.settings?.combatEnabled) === true ? true : undefined
   const textOptions = {
-    configId: body.configId ?? ep.textConfigId,
-    model: body.model ?? ep.textModel,
-    systemPrompt: body.systemPrompt ?? project.settings?.systemPrompt,
-    combatEnabled: body.combatEnabled ?? project.settings?.combatEnabled,
+    configId: requestedConfigId ?? defaultText?.configId,
+    model: requestedModel ?? defaultText?.model,
+    systemPrompt: effectiveSystemPrompt,
+    combatEnabled: effectiveCombat,
     autoSelectCharacterBases: body.autoSelectCharacterBases ?? project.settings?.autoSelectCharacterBases,
     storyboardMode: mode,
+    ...(customTemplate ? { customTemplateContent: customTemplate.content } : {}),
     configs,
   }
   const key = createHash('sha256').update(JSON.stringify({
@@ -330,7 +372,8 @@ function storyboardResumeSnapshot(project: ScriptVideoProject, episodeId: string
     projectDigest: digest(project, episodeId, 'storyboard'),
     textOptions,
   })).digest('hex')
-  const { stylePreset, combatEnabled, systemPrompt, autoSelectCharacterBases, ...otherSettings } = project.settings ?? {}
+  const normalizedSettings = storyboardDigestSettings(project.settings)
+  const { stylePreset, combatEnabled, systemPrompt, autoSelectCharacterBases, ...otherSettings } = normalizedSettings ?? {}
   const parts: Record<string, string> = {
     script: shortHash({ script: ep.script, confirmedScript: ep.confirmedScript, confirmed: ep.confirmed }),
     assets: shortHash({
@@ -339,6 +382,7 @@ function storyboardResumeSnapshot(project: ScriptVideoProject, episodeId: string
       assetSourceDigest: ep.assetSourceDigest,
     }),
     storyboardMode: shortHash({ storyboardMode: mode }),
+    ...(customTemplate ? { customTemplate: shortHash({ id: customTemplate.id, content: customTemplate.content }) } : {}),
     textModel: shortHash({
       configId: textOptions.configId,
       model: textOptions.model,
@@ -346,8 +390,8 @@ function storyboardResumeSnapshot(project: ScriptVideoProject, episodeId: string
       epTextModel: ep.textModel,
     }),
     style: shortHash({ stylePreset }),
-    combat: shortHash({ effective: textOptions.combatEnabled, settings: combatEnabled }),
-    systemPrompt: shortHash({ effective: textOptions.systemPrompt, settings: systemPrompt }),
+    combat: shortHash({ effective: effectiveCombat, settings: combatEnabled }),
+    systemPrompt: shortHash({ effective: effectiveSystemPrompt, settings: systemPrompt }),
     appearance: shortHash({
       characterAppearanceNotes: ep.characterAppearanceNotes,
       effective: textOptions.autoSelectCharacterBases,
@@ -378,7 +422,7 @@ function storyboardResumeSnapshot(project: ScriptVideoProject, episodeId: string
 function formatResumeChangedLabels(previousParts: Record<string, string> | undefined, currentParts: Record<string, string>): string | undefined {
   if (!previousParts) return undefined
   const changed = STORYBOARD_RESUME_PART_LABELS
-    .filter(([key]) => previousParts[key] !== currentParts[key])
+    .filter(([key]) => (previousParts[key] !== undefined || currentParts[key] !== undefined) && previousParts[key] !== currentParts[key])
     .map(([, label]) => label)
   if (!changed.length) return undefined
   return changed.length > 3 ? `${changed.slice(0, 3).join('、')}等` : changed.join('、')
@@ -1071,10 +1115,12 @@ export function createScriptVideoRoutes(
         const job = jobs.find(item => item.id === body.jobId && item.projectId === id && item.episodeId === episodeId &&
           item.cardId === body.cardId && item.action === 'video')
         if (!job) throw new ScriptVideoStoreError('视频任务不属于本段', 404, 'NOT_FOUND')
+        const card = episode.cards?.find((item: any) => item.id === body.cardId)
         const task = episode.tasks?.find((item: any) => item.id === job.id && item.taskId === job.taskId)
         const result = job.taskId && getScriptVideoSubmissionPrompt(job.taskId, project.assets,
           job.videoReferenceNames, task?.continuation, task?.lightingRanges,
-          episode.production?.stylePreset || project.settings?.stylePreset)
+          episode.production?.stylePreset || project.settings?.stylePreset,
+          card?.preservePromptFormat === true)
         if (!result) throw new ScriptVideoStoreError('该任务暂无可查看的提交提示词', 404, 'VIDEO_PROMPT_UNAVAILABLE')
         return success(c, result)
       }
@@ -1275,7 +1321,13 @@ export function createScriptVideoRoutes(
           ? body.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE
           : undefined
         if (requestedMode !== undefined && !isScriptVideoStoryboardMode(requestedMode))
-          throw new ScriptVideoStoreError('分镜模式无效，请选择修仙分镜或原有分镜')
+          throw new ScriptVideoStoreError('分镜模式无效，请选择内置模式或有效的自定义分镜模板')
+        const requestedTemplateId = customStoryboardTemplateId(requestedMode)
+        const requestedCustomTemplate = requestedTemplateId
+          ? await store.getStoryboardTemplate(requestedTemplateId)
+          : undefined
+        if (requestedTemplateId && !requestedCustomTemplate)
+          throw new ScriptVideoStoreError('所选自定义分镜模板不存在，请重新选择或先创建模板', 404, 'TEMPLATE_NOT_FOUND')
         if (
           action === 'revisions' &&
           (typeof body.cardId !== 'string' ||
@@ -1319,7 +1371,9 @@ export function createScriptVideoRoutes(
               'AI_ACTIVE',
             )
           const base = digest(record.project, episodeId, action, body.cardId)
-          const resumeSnapshot = action === 'storyboard' && storyboardMode ? storyboardResumeSnapshot(record.project, episodeId, body, storyboardMode) : undefined
+          const resumeSnapshot = action === 'storyboard' && storyboardMode
+            ? storyboardResumeSnapshot(record.project, episodeId, body, storyboardMode, requestedCustomTemplate)
+            : undefined
           const resumeKey = resumeSnapshot?.key
           const resumable = resumeKey ? record.jobs.slice().reverse().filter(item =>
             item.action === 'storyboard' && item.episodeId === episodeId && item.resumeKey &&
@@ -1369,7 +1423,10 @@ export function createScriptVideoRoutes(
               progress: checkpoint && previous?.progress
                 ? { ...structuredClone(previous.progress), ...(retryCurrentSegment && { segmentRepairAttempts: 0 }) }
                 : { phase: dependencies.extractScriptVideoAssets && ep.assetSourceDigest !== episodeAssetSourceDigest(ep.confirmedScript)
-                    ? 'extracting' as const : 'planning' as const, completed: 0, total: 0 },
+                    ? 'extracting' as const
+                    : isCustomScriptVideoStoryboardMode(storyboardMode)
+                      ? 'generating' as const
+                      : 'planning' as const, completed: 0, total: 0 },
             } : {}),
           }
           record.jobs.push(job)
@@ -1434,11 +1491,13 @@ export function createScriptVideoRoutes(
             },
           })
           signal.throwIfAborted()
+          const extractTemplateId = customStoryboardTemplateId(job.storyboardMode)
+          const extractTemplate = extractTemplateId ? await store.getStoryboardTemplate(extractTemplateId) : undefined
           const updated = await store.mutateEpisode(job.projectId, job.episodeId, record => {
             const current = record.jobs.find(item => item.id === job.id)
             if (current?.status !== 'running' || signal.aborted)
               throw new ScriptVideoStoreError('文字任务已停止', 409, 'CANCELED')
-            const beforeExtract = job.storyboardMode ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode) : undefined
+            const beforeExtract = job.storyboardMode ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode, extractTemplate) : undefined
             if (digest(record.project, job.episodeId, 'storyboard') !== base || !beforeExtract || beforeExtract.key !== current.resumeKey) {
               const changed = beforeExtract ? formatResumeChangedLabels(current.resumeParts, beforeExtract.parts) : undefined
               throw new ScriptVideoStoreError(`提取期间${changed ?? '剧本、资产或模型设置'}已更新，请重新生成。`, 409, 'STALE')
@@ -1448,8 +1507,12 @@ export function createScriptVideoRoutes(
             target.assetSourceDigest = sourceDigest
             delete current.assetExtractionCheckpoint
             if (target.storyboardMode) refreshScriptVideoAssetPlan(target, record.project.assets)
-            current.progress = { phase: 'planning', completed: 0, total: 0 }
-            const nextResume = storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode!)
+            current.progress = {
+              phase: isCustomScriptVideoStoryboardMode(job.storyboardMode) ? 'generating' : 'planning',
+              completed: 0,
+              total: 0,
+            }
+            const nextResume = storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode!, extractTemplate)
             current.resumeKey = nextResume.key
             current.resumeParts = nextResume.parts
             current.updatedAt = new Date().toISOString()
@@ -1486,6 +1549,12 @@ export function createScriptVideoRoutes(
         ...(revisionCard.assetBindingRequirements ?? []).flatMap(item => item.confirmed && item.assetId ? [item.assetId] : []),
         ...(revisionCard.assetOverrides ?? []).map(item => item.assetId),
       ] : []
+      const activeTemplateId = customStoryboardTemplateId(job.storyboardMode)
+        ?? (job.action === 'revisions' ? revisionCard?.storyboardTemplateId : undefined)
+      const activeCustomTemplate = activeTemplateId ? await store.getStoryboardTemplate(activeTemplateId) : undefined
+      if (job.action === 'storyboard' && activeTemplateId && !activeCustomTemplate) {
+        throw new ScriptVideoStoreError('所选自定义分镜模板已被删除，请重新选择模板后再试', 404, 'TEMPLATE_NOT_FOUND')
+      }
       const input: ScriptVideoInput = {
         projectTitle: project.title,
         episodeNumber: ep.number,
@@ -1503,6 +1572,7 @@ export function createScriptVideoRoutes(
         },
         systemPrompt: body.systemPrompt ?? project.settings?.systemPrompt,
         storyboardMode: job.storyboardMode,
+        ...(activeCustomTemplate && { customTemplate: activeCustomTemplate }),
         combatEnabled: body.combatEnabled ?? project.settings?.combatEnabled,
         autoSelectCharacterBases: body.autoSelectCharacterBases ?? project.settings?.autoSelectCharacterBases,
         characterAppearanceNotes: ep.characterAppearanceNotes,
@@ -1544,6 +1614,8 @@ export function createScriptVideoRoutes(
                   ],
                 instruction: body.instruction.trim(),
               })
+      const finalTemplateId = customStoryboardTemplateId(job.storyboardMode)
+      const finalCustomTemplate = finalTemplateId ? await store.getStoryboardTemplate(finalTemplateId) : undefined
       await store.mutateEpisode(job.projectId, job.episodeId, (record) => {
         const current = record.jobs.find((item) => item.id === job.id)
         if (current?.status !== 'running' || signal.aborted) return { result: null, recordChanged: false }
@@ -1557,7 +1629,7 @@ export function createScriptVideoRoutes(
           removesPendingCard = queue.list(job.projectId, job.episodeId).some(item => !proposed.has(item.cardId))
         }
         const currentResume = job.action === 'storyboard'
-          ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE)
+          ? storyboardResumeSnapshot(record.project, job.episodeId, body, job.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE, finalCustomTemplate)
           : undefined
         if (
           removedTarget || removesPendingCard || digest(record.project, job.episodeId, job.action, body.cardId) !== base
@@ -2251,6 +2323,44 @@ export function createScriptVideoRoutes(
       c.header('Cache-Control', 'no-store')
       const tasks = await refreshEpisodeVideos(c.req.param('id'), c.req.param('episodeId'))
       return success(c, { tasks })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.get('/storyboard-templates', async (c) => {
+    try {
+      c.header('Cache-Control', 'no-store')
+      return success(c, { templates: await store.listStoryboardTemplates() })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.post('/storyboard-templates', async (c) => {
+    try {
+      const body = await c.req.json()
+      const template = await store.createStoryboardTemplate(body ?? {})
+      return created(c, { template })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.put('/storyboard-templates/:templateId', async (c) => {
+    try {
+      const body = await c.req.json()
+      const template = await store.updateStoryboardTemplate(c.req.param('templateId'), body ?? {})
+      return success(c, { template })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.delete('/storyboard-templates/:templateId', async (c) => {
+    try {
+      await store.deleteStoryboardTemplate(c.req.param('templateId'))
+      return success(c, { deleted: true })
     } catch (e) {
       return respondError(c, e)
     }

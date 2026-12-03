@@ -1,0 +1,187 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
+import { compileScript, parse } from '@vue/compiler-sfc'
+import ts from 'typescript'
+import * as vue from 'vue'
+import * as preview from '../app/utils/scriptVideoPreview'
+import * as validation from '../app/utils/scriptVideoPreviewValidation'
+import { finalPromptImageKind, type FinalPromptDelivery } from '../app/utils/scriptVideoClient'
+import * as deliveryModule from '../../backend/src/services/script-video-delivery'
+import * as finalPromptEditModule from '../../backend/src/services/script-video-final-prompt-edit'
+import * as mentionsModule from '../../backend/src/services/script-video-mentions'
+import * as styleModule from '../../backend/src/services/script-video-style'
+import * as voiceViewModule from '../app/utils/scriptVideoPromptVoiceView'
+import * as checkMessagesModule from '../app/utils/scriptVideoCheckMessages'
+import * as bindingsModule from '../../backend/src/services/script-video-asset-bindings'
+
+const filename = 'ScriptVideoPreviewEditor.vue'
+const source = readFileSync(new URL('../app/components/' + filename, import.meta.url), 'utf8')
+const script = compileScript(parse(source, { filename }).descriptor, { id: 'editor-at-test', inlineTemplate: true })
+const { outputText } = ts.transpileModule(script.content, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } })
+
+const menu = { name: 'MentionTextarea' }
+const component: any = {}
+const modules: Record<string, unknown> = {
+  vue,
+  'lucide-vue-next': { Film: 'Film', Headphones: 'Headphones', LoaderCircle: 'LoaderCircle', Upload: 'Upload', X: 'X' },
+  './MentionTextarea.vue': { default: menu },
+  '~/composables/useMedia': { thumbOf: (url: string) => url },
+  '~/composables/useScriptVideoAudioPreview': { activateScriptVideoAudio() {}, deactivateScriptVideoAudio() {} },
+  '~/utils/scriptVideoPreview': preview,
+  '~/utils/scriptVideoPreviewValidation': validation,
+  '~/utils/scriptVideoPromptVoiceView': voiceViewModule,
+  '~/utils/scriptVideoCheckMessages': checkMessagesModule,
+  '~/utils/scriptVideoClient': { finalPromptImageKind },
+  '../../../backend/src/services/script-video-delivery': deliveryModule,
+  '../../../backend/src/services/script-video-final-prompt-edit': finalPromptEditModule,
+  '../../../backend/src/services/script-video-mentions': mentionsModule,
+  '../../../backend/src/services/script-video-style': styleModule,
+  '../../../backend/src/services/script-video-asset-bindings': bindingsModule,
+}
+runInNewContext(outputText, { exports: component, setTimeout, clearTimeout, require: (id: string) => modules[id] })
+
+function flatten(node: any): any[] {
+  if (!node) return []
+  if (Array.isArray(node)) return node.flatMap(flatten)
+  return [node, ...(Array.isArray(node.children) ? node.children.flatMap(flatten) : [])]
+}
+
+function textOf(node: any): string {
+  if (typeof node === 'string') return node
+  if (Array.isArray(node)) return node.map(textOf).join('')
+  return node?.children ? textOf(node.children) : ''
+}
+
+test('编辑区在两种模式下都展示带 @ 的规范正文并着色，最终提示词弹窗区分置前/逐处并对 @ 着色', () => {
+  const scene: preview.PreviewAsset = { id: 'scene', kind: 'scene', name: '雷劫荒地', image: '/static/scene.png' }
+  const fang: preview.PreviewAsset = {
+    id: 'fang', kind: 'character', name: '方闲_白袍造型', image: '/static/fang.png',
+    voiceAudio: { name: '方闲.mp3', url: '/static/fang.mp3' },
+  }
+  const stone: preview.PreviewAsset = { id: 'stone', kind: 'prop', name: '巨石', image: '/static/stone.png' }
+  const assetList = [scene, fang, stone]
+  const editableBody = '动作：@方闲_白袍造型落在@雷劫荒地，击碎@巨石。\n【配音指令】：@方闲_白袍造型｜男｜青年｜清朗｜淡定｜中｜正常｜对白（1/1）｜普通话｜「开始。」'
+
+  for (const promptMode of ['reference-guide', 'inline'] as const) {
+    const guideBody = '动作：方闲_白袍造型落在雷劫荒地，击碎巨石。\n【配音指令】：方闲_白袍造型｜男｜青年｜清朗｜淡定｜中｜正常｜对白（1/1）｜普通话｜「开始。」'
+    const prompt = promptMode === 'reference-guide'
+      ? `参考素材：\n@图片1 是 雷劫荒地 的场景布局参考图。\n@图片2 是 方闲_白袍造型 的人物造型参考图。\n@图片3 是 巨石 的道具形态参考图。\n@音频1 是 方闲_白袍造型 的配音音色参考。\n\n${guideBody}`
+      : '动作：@图片2方闲_白袍造型落在@图片1雷劫荒地，击碎@图片3巨石。\n【配音指令】：@图片2方闲_白袍造型｜男｜青年｜清朗，音色参考@音频1｜淡定｜中｜正常｜对白（1/1）｜普通话｜「开始。」'
+
+    const delivery: FinalPromptDelivery = {
+      source: 'preview',
+      prompt,
+      editableBody,
+      images: [
+        { index: 1, tag: '@图片1', key: 'image:scene', name: '雷劫荒地', url: scene.image },
+        { index: 2, tag: '@图片2', key: 'image:fang', name: '方闲_白袍造型', url: fang.image },
+        { index: 3, tag: '@图片3', key: 'image:stone', name: '巨石', url: stone.image },
+      ],
+      audios: [{ index: 1, tag: '@音频1', key: 'audio:fang', name: '方闲_白袍造型', url: fang.voiceAudio!.url }],
+      missingVoices: [],
+    }
+    const card: preview.PreviewCard = {
+      id: 'c1', title: '片段1', summary: '', duration: 6, assetIds: ['scene', 'fang', 'stone'],
+      shots: [], prompt: editableBody, status: 'draft', version: 1, combat: false,
+    }
+    const props = vue.reactive({ card, assets: assetList, tab: 'prompt' as const, finalPrompt: { delivery }, promptMode })
+    const draw = component.default.setup(props, {
+      expose() {},
+      emit(event: string, next: any) {
+        if (event === 'update' && next && typeof next === 'object' && 'id' in next) props.card = next
+      },
+    })
+    const nodes = () => flatten(draw({}, []))
+    const tabButtons = flatten(nodes().find(n => n.type === 'nav')).filter(n => n.type === 'button')
+    tabButtons.find(n => n.children === '视频提示词')?.props?.onClick?.()
+    const field = nodes().find(n => n.type === menu)
+
+    // 1. 两种模式下编辑框显示完全一致的 @ 资产名正文，且所有 @ 都有着色范围
+    assert.equal(field.props['model-value'], editableBody)
+    const editorRanges = field.props['resolve-preview-ranges'](editableBody) as Array<{ start: number; end: number }>
+    assert.equal(editorRanges.length, 4)
+
+    // 2. 最终提示词弹窗完整保留目标模式文本，且 @ 全部渲染为带资产类型属性的着色 span
+    const modalPre = nodes().find(n => n.props?.class === 'sv-final-prompt-dialog-text')
+    assert.equal(textOf(modalPre), prompt)
+    const tokens = flatten(modalPre).filter(n => {
+      const cls = n.props?.class
+      return (typeof cls === 'string' && cls.split(/\s+/u).includes('sv-final-prompt-token'))
+        || (Array.isArray(cls) && cls.includes('sv-final-prompt-token'))
+    })
+    const tokenPairs = tokens.map(n => [textOf(n), n.props['data-reference-asset-kind']])
+    if (promptMode === 'reference-guide') {
+      assert.deepEqual(tokenPairs, [
+        ['@图片1', 'scene'],
+        ['@图片2', 'character'],
+        ['@图片3', 'prop'],
+        ['@音频1', 'audio'],
+      ])
+    } else {
+      assert.deepEqual(tokenPairs, [
+        ['@图片2', 'character'],
+        ['@图片1', 'scene'],
+        ['@图片3', 'prop'],
+        ['@图片2', 'character'],
+        ['@音频1', 'audio'],
+      ])
+    }
+  }
+})
+
+test('最终提示词弹窗移入 @图片/@音频/@视频 可预览图片、音频和视频，且右侧每段可移除与恢复黑屏占位视频', () => {
+  const fang: preview.PreviewAsset = {
+    id: 'fang', kind: 'character', name: '方闲_白袍造型', image: '/static/fang.png',
+    voiceAudio: { name: '方闲.mp3', url: '/static/fang.mp3' },
+  }
+  const delivery: FinalPromptDelivery = {
+    source: 'preview',
+    prompt: '参考素材：\n@图片1 是 方闲_白袍造型 的人物造型参考图。\n@音频1 是 方闲_白袍造型 的配音音色参考。\n@视频1 为纯黑占位视频。\n\n动作：方闲_白袍造型登场。',
+    editableBody: '动作：@方闲_白袍造型登场。',
+    images: [{ index: 1, tag: '@图片1', key: 'image:fang', name: '方闲_白袍造型', url: fang.image }],
+    videos: [{ index: 1, tag: '@视频1', key: 'video:black-placeholder', name: '黑屏占位视频', url: '/static/system/seedance-black-ref-2s.mp4' }],
+    audios: [{ index: 1, tag: '@音频1', key: 'audio:fang', name: '方闲_白袍造型', url: fang.voiceAudio!.url }],
+    missingVoices: [],
+  }
+  const card: preview.PreviewCard = {
+    id: 'c2', title: '片段2', summary: '', duration: 15, assetIds: ['fang'],
+    shots: [], prompt: '动作：@方闲_白袍造型登场。', status: 'draft', version: 1, combat: false,
+  }
+  const props = vue.reactive({ card, assets: [fang], tab: 'prompt' as const, finalPrompt: { delivery }, promptMode: 'reference-guide' as const })
+  const draw = component.default.setup(props, {
+    expose() {},
+    emit(event: string, next: any) {
+      if (event === 'update' && next && typeof next === 'object' && 'id' in next) props.card = next
+    },
+  })
+  const nodes = () => flatten(draw({}, []))
+  const fakeEvent = { currentTarget: { getBoundingClientRect: () => ({ left: 40, top: 80, bottom: 100 }) } }
+
+  // 1. 移入 @图片1 / @音频1 / @视频1 分别渲染 img / audio / video 预览
+  const findToken = (label: string) =>
+    nodes().find(n => n.props?.class?.includes?.('sv-final-prompt-token') && textOf(n) === label)
+
+  findToken('@图片1')!.props.onMouseenter(fakeEvent)
+  assert.ok(nodes().some(n => n.type === 'img' && n.props?.class === 'sv-final-prompt-hover-image' && n.props?.src === fang.image))
+
+  findToken('@音频1')!.props.onMouseenter(fakeEvent)
+  assert.ok(nodes().some(n => n.type === 'audio' && n.props?.src === fang.voiceAudio!.url))
+
+  findToken('@视频1')!.props.onMouseenter(fakeEvent)
+  assert.ok(nodes().some(n => n.type === 'video' && n.props?.class === 'sv-final-prompt-hover-video' && n.props?.src === '/static/system/seedance-black-ref-2s.mp4'))
+
+  // 2. 右侧每段可删除和恢复黑屏占位视频
+  const removeBtn = nodes().find(n => n.type === 'button' && n.props?.['aria-label'] === '本段移除 黑屏占位视频')
+  assert.ok(removeBtn)
+  removeBtn.props.onClick({ stopPropagation() {} })
+  assert.equal(props.card.excludeBlackVideoReference, true)
+
+  // 当 delivery.videos 清空后显示「恢复」入口，点击可恢复
+  props.finalPrompt = { delivery: { ...delivery, videos: [] } }
+  const restoreBtn = nodes().find(n => n.type === 'button' && n.props?.class === 'sv-system-reference-restore')
+  assert.ok(restoreBtn)
+  restoreBtn.props.onClick()
+  assert.equal(props.card.excludeBlackVideoReference, undefined)
+})

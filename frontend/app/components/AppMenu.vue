@@ -2,7 +2,7 @@
   <span ref="anchorEl" class="app-menu-anchor" :class="{ block }" @click="onTriggerClick">
     <slot name="trigger" :open="isOpen" />
   </span>
-  <Teleport :to="teleportTo">
+  <Teleport :to="resolvedTeleportTo">
     <Transition name="app-menu">
       <div
         v-if="isOpen"
@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { watch } from 'vue'
+import { computed, watch } from 'vue'
 import { usePopover } from '~/composables/usePopover'
 
 /**
@@ -36,7 +36,7 @@ const props = withDefaults(defineProps<{
   maxHeight?: number
   block?: boolean
   disabled?: boolean
-  teleportTo?: string | HTMLElement
+  teleportTo?: string | HTMLElement | null
   panelClass?: string
 }>(), {
   open: undefined,
@@ -49,6 +49,13 @@ const props = withDefaults(defineProps<{
   teleportTo: 'body',
 })
 const emit = defineEmits<{ 'update:open': [boolean] }>()
+
+const resolvedTeleportTo = computed(() => {
+  if (typeof HTMLElement !== 'undefined' && props.teleportTo instanceof HTMLElement) {
+    return props.teleportTo.isConnected ? props.teleportTo : 'body'
+  }
+  return props.teleportTo || 'body'
+})
 
 const { isOpen, anchorEl, panelEl, panelStyle, placement: actualPlacement, toggle } = usePopover({
   placement: props.placement,

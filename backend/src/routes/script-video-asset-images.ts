@@ -5,7 +5,7 @@ import { Hono } from 'hono'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import { z } from 'zod'
 import { db, schema } from '../db/index.js'
-import { generateImage, recoverImageTask } from '../services/generation.js'
+import { cancelImageTask, generateImage, recoverImageTask } from '../services/generation.js'
 import { projectModelOptions, projectModelSelection, type ProjectModelSelection } from '../services/project-model-options.js'
 import { scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt } from '../services/script-video-asset-image-prompt.js'
 import { rewriteScriptVideoMidjourneyScene } from '../services/script-video-midjourney-scene-rewrite.js'
@@ -18,6 +18,9 @@ import { logTaskError, logTaskWarn } from '../utils/task-logger.js'
 const imageAspect = { scene: '16:9', character: '16:9', prop: '1:1', creature: '16:9' } as const
 const midjourneyAspect = /(?:^|\s)--(?:ar|aspect)\s+[1-9]\d*\s*:\s*[1-9]\d*(?=\s|$)/iu
 const assetIds = z.array(z.string().regex(/^[A-Za-z0-9_-]{1,100}$/u)).min(1).max(1000)
+const cancelRequestSchema = z.strictObject({
+  assetIds: z.array(z.string().regex(/^[A-Za-z0-9_-]{1,100}$/u)).max(1000).optional(),
+}).optional()
 const requestSchema = z.union([
   projectModelSelection.partial().extend({ assetIds }).strict(),
   z.strictObject({ assetIds, mode: z.literal('midjourney') }),
@@ -82,7 +85,7 @@ function imageUpdate(task: ImageTask | undefined): ImagePatch {
   return { imageTaskId: task.id, imageStatus: 'failed', imageError: task.error ? safeTaskError(task.error) : '图片生成失败。' }
 }
 
-const defaults = { generateImage, recoverImageTask, readImageTask, selectTextImageModel, rewriteScriptVideoMidjourneyScene, pollIntervalMs: 2000, workers: 3, flushDelayMs: 200 }
+const defaults = { generateImage, recoverImageTask, cancelImageTask, readImageTask, selectTextImageModel, rewriteScriptVideoMidjourneyScene, pollIntervalMs: 2000, workers: 3, flushDelayMs: 200 }
 
 export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summary' | 'mutateImageAssets'>, overrides: Partial<typeof defaults> = {}) {
   const dependencies = {
@@ -93,6 +96,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
   const routes = new Hono()
   const queue: ImageRequest[] = []
   const owned = new Set<string>()
+  const controllers = new Map<string, AbortController>()
   let active = 0
 
   type Publication = { owner: ImageOwner; patch: ImagePatch; resolve: () => void; reject: (error: unknown) => void }
@@ -142,25 +146,43 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
   }
 
   async function run({ owner, prompt, selection, aspect }: ImageRequest) {
-    if (!await hasPendingRequest(owner)) return
-    let taskId: number
+    const controller = new AbortController()
+    controllers.set(owner.requestId, controller)
     try {
-      taskId = await dependencies.generateImage({ prompt, ...selection, galleryAspect: aspect, scriptVideoAsset: owner })
-    } catch (error) {
-      await publish(owner, { imageStatus: 'failed', imageError: safeTaskError(error) })
-      return
-    }
-
-    await publish(owner, { imageTaskId: taskId })
-    const deadline = Date.now() + 14 * 60_000
-    do {
-      const task = dependencies.readImageTask(owner, taskId)
-      if (task?.status !== 'processing') {
-        await publish(owner, imageUpdate(task))
+      if (controller.signal.aborted || !await hasPendingRequest(owner)) return
+      let taskId: number
+      try {
+        taskId = await dependencies.generateImage({ prompt, ...selection, galleryAspect: aspect, scriptVideoAsset: owner })
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          await publish(owner, { imageStatus: 'failed', imageError: safeTaskError(error) })
+        }
         return
       }
-      await delay(dependencies.pollIntervalMs, undefined, { ref: false })
-    } while (Date.now() < deadline)
+      if (controller.signal.aborted || !await hasPendingRequest(owner)) {
+        try { dependencies.cancelImageTask(taskId) } catch { /* best-effort cancel */ }
+        return
+      }
+
+      await publish(owner, { imageTaskId: taskId })
+      const deadline = Date.now() + 14 * 60_000
+      do {
+        if (controller.signal.aborted) return
+        const task = dependencies.readImageTask(owner, taskId)
+        if (task?.status === 'canceled') return
+        if (task?.status !== 'processing') {
+          if (!controller.signal.aborted) await publish(owner, imageUpdate(task))
+          return
+        }
+        try {
+          await delay(dependencies.pollIntervalMs, undefined, { ref: false, signal: controller.signal })
+        } catch {
+          return
+        }
+      } while (Date.now() < deadline)
+    } finally {
+      if (controllers.get(owner.requestId) === controller) controllers.delete(owner.requestId)
+    }
   }
 
   function drain() {
@@ -307,6 +329,62 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       if (error instanceof ScriptVideoStoreError) return c.json({ code: error.code, message: error.message }, error.status as ContentfulStatusCode)
       logTaskError('ScriptVideoAssetImage', 'queue-failed', { projectId, error: safeTaskError(error) })
       return c.json({ code: 'IMAGE_QUEUE_FAILED', message: '无法提交图片生成任务，请重试。' }, 500)
+    }
+  })
+
+  routes.post('/projects/:id/assets/generate/cancel', async c => {
+    const projectId = c.req.param('id')
+    const rawBody = await c.req.text()
+    let parsedBody: unknown = undefined
+    if (rawBody.trim()) {
+      try { parsedBody = JSON.parse(rawBody) } catch { return badRequest(c, '无效的取消参数。') }
+    }
+    const parsed = cancelRequestSchema.safeParse(parsedBody)
+    if (!parsed.success) return badRequest(c, '无效的取消参数。')
+    const filter = parsed.data?.assetIds?.length ? new Set(parsed.data.assetIds) : undefined
+    try {
+      const result = await store.mutateImageAssets(projectId, assets => {
+        const canceled: string[] = []
+        const requestIds: string[] = []
+        const taskIds: number[] = []
+        const next = assets.map((asset: ImageAsset) => {
+          if (asset.imageStatus !== 'generating') return asset
+          if (filter && !filter.has(asset.id)) return asset
+          canceled.push(asset.id)
+          if (asset.imageRequestId) requestIds.push(asset.imageRequestId)
+          if (asset.imageTaskId !== undefined) taskIds.push(asset.imageTaskId)
+          return {
+            ...asset,
+            imageStatus: (asset.image ? 'completed' : 'pending') as ImageAsset['imageStatus'],
+            imageError: undefined,
+            imageTaskId: undefined,
+            imageRequestId: undefined,
+            imageBatchId: undefined,
+          }
+        })
+        return { assets: next, result: { canceled, requestIds, taskIds } }
+      })
+      const canceledRequests = new Set(result.requestIds)
+      for (let i = queue.length - 1; i >= 0; i--) {
+        const item = queue[i]
+        if (item.owner.projectId === projectId && (!filter || filter.has(item.owner.assetId))) {
+          canceledRequests.add(item.owner.requestId)
+          owned.delete(item.owner.requestId)
+          queue.splice(i, 1)
+        }
+      }
+      for (const requestId of canceledRequests) {
+        owned.delete(requestId)
+        controllers.get(requestId)?.abort()
+      }
+      for (const taskId of result.taskIds) {
+        try { dependencies.cancelImageTask(taskId) } catch { /* best-effort cancel */ }
+      }
+      return success(c, { canceled: result.canceled })
+    } catch (error) {
+      if (error instanceof ScriptVideoStoreError) return c.json({ code: error.code, message: error.message }, error.status as ContentfulStatusCode)
+      logTaskError('ScriptVideoAssetImage', 'cancel-failed', { projectId, error: safeTaskError(error) })
+      return c.json({ code: 'IMAGE_CANCEL_FAILED', message: '取消生图失败，请重试。' }, 500)
     }
   })
 

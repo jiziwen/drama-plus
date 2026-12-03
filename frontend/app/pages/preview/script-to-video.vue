@@ -46,6 +46,10 @@
               type="button" :disabled="currentTextRun.cancelRequested" @click="cancelTextGeneration">
               {{ currentTextRun.cancelRequested ? '正在取消…' : '取消生成' }}
             </button>
+            <button v-else-if="currentExtractionJob?.status === 'running'"
+              type="button" :disabled="assetExtractionCanceling" @click="cancelAssetExtraction(currentExtractionJob.id)">
+              {{ assetExtractionCanceling ? '取消中…' : '取消提取' }}
+            </button>
           </div>
           <button v-if="!episodeOpen && !noProjects" type="button" class="btn btn-sm vp-quick-import"
             :disabled="loadingProjects || episodeNavigationBusy || !!loadError" aria-haspopup="dialog" @click="openScriptImport">
@@ -68,6 +72,9 @@
             </AppMenuItem>
             <AppMenuItem v-if="episodeOpen && stage === 'production'" @click="workspaceActionsOpen = false; dialog = 'script'">查看原文</AppMenuItem>
             <AppMenuItem v-if="!noProjects && !loadingProjects" aria-haspopup="dialog" @click="openProjectVideoExport">导出全部视频</AppMenuItem>
+            <AppMenuItem v-if="!noProjects && !loadingProjects" :disabled="!assets.length || exportingAssets" @click="workspaceActionsOpen = false; exportProjectAssets()">
+              {{ exportingAssets ? '资产打包中…' : '一键导出资产' }}
+            </AppMenuItem>
             <template v-if="episodeOpen">
               <AppMenuItem v-if="stage === 'materials'" @click="workspaceActionsOpen = false; navigateStage('production')">项目内生成</AppMenuItem>
               <AppMenuItem :disabled="exporting || !hasStoryboard" @click="workspaceActionsOpen = false; exportCards(cards)">
@@ -88,11 +95,18 @@
                   @click="projectResolution = option.value; workspaceActionsOpen = false; workspaceActionsTrigger?.focus()">{{ option.label }}</AppMenuItem>
               </div>
             </details>
-            <template v-if="episodeOpen">
-              <div v-if="currentEpisode.storyboardMode" class="vp-menu-context">
-                <span>分镜模式 · {{ currentEpisode.storyboardMode === 'cultivation' ? '修仙分镜' : '原有分镜' }}</span>
-              </div>
-            </template>
+            <div class="vp-menu-context">
+              <span>分镜模式 · {{ storyboardModeLabel(projectStoryboardMode) }}</span>
+            </div>
+            <div
+              v-if="episodeOpen && currentEpisode.storyboardMode && currentEpisode.storyboardMode !== projectStoryboardMode"
+              class="vp-menu-context"
+            >
+              <span>本集已生成 · {{ storyboardModeLabel(currentEpisode.storyboardMode) }}</span>
+            </div>
+            <AppMenuItem @click="openStoryboardTemplatesDialog(); workspaceActionsOpen = false">
+              自定义分镜模板
+            </AppMenuItem>
           </AppMenu>
         </div>
       </template>
@@ -109,7 +123,7 @@
     <div
       v-if="episodeOpen && stage === 'materials'"
       class="vp-materials vp-panel"
-      :inert="busy || loadingProjects || !!loadError"
+      :inert="loadingProjects || !!loadError || deletingProjectId === currentProject.id"
     >
       <section class="vp-script-editor">
         <div class="vp-section-header">
@@ -132,7 +146,7 @@
           aria-label="分集标题"
         /><textarea
           v-model="script"
-          :disabled="busy"
+          :readonly="busy"
           class="textarea vp-script-textarea"
           aria-label="剧本内容"
           placeholder="粘贴本集剧本，或点击「导入剧本」导入单集 / 多集剧本（支持 .txt / .md / .docx / 文件夹 / ZIP）…"
@@ -153,10 +167,11 @@
           :has-script="!!script.trim()"
           :has-storyboard="hasStoryboard"
           :asset-extraction-ready="!!currentEpisode.assetExtractionReady"
-          :disabled="busy || episodeNavigationBusy || !canEditSharedProject"
+          :disabled="deletingProjectId === currentProject.id || episodeNavigationBusy || !canEditSharedProject"
           :text-options="textOptions"
           :text-selection="projectTextSelection"
           :storyboard-mode="projectStoryboardMode"
+          :custom-templates="storyboardTemplates"
           :combat-enabled="projectCombatEnabled"
           :system-prompt="projectSystemPrompt"
           :character-appearance-notes="episodeCharacterAppearanceNotes"
@@ -182,6 +197,7 @@
           @cancel-storyboard="cancelTextGeneration"
           @open-production="navigateStage('production')"
           @view-error="dialog = 'ai-error'"
+          @manage-templates="openStoryboardTemplatesDialog"
         />
       </section>
       <section class="vp-material-assets">
@@ -197,7 +213,7 @@
               v-if="pendingExtractionEpisodeCount > 1"
               type="button"
               class="btn btn-sm"
-              :disabled="busy || !canEditSharedProject || !unstartedPendingExtractionCount"
+              :disabled="deletingProjectId === currentProject.id || !canEditSharedProject || !unstartedPendingExtractionCount"
               @click="extractAllPendingAssets()"
             >
               <LoaderCircle v-if="runningExtractionJobs.length && !unstartedPendingExtractionCount" :size="13" class="animate-spin" aria-hidden="true" />
@@ -212,6 +228,15 @@
               @click="cancelAllAssetExtractions()"
             >
               {{ assetExtractionCanceling ? '取消中…' : `停止全部（${runningExtractionJobs.length}）` }}
+            </button>
+            <button
+              v-else-if="runningExtractionJobs.length === 1"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              :disabled="assetExtractionCanceling"
+              @click="cancelAssetExtraction(runningExtractionJobs[0].id)"
+            >
+              {{ assetExtractionCanceling ? '取消中…' : '取消提取' }}
             </button>
           </div>
         </div>
@@ -271,18 +296,46 @@
         >
           <div v-if="visibleEpisodeAssetPackages.length" class="vp-material-grid">
             <section v-for="subject in visibleEpisodeAssetPackages" :key="subject.id" class="vp-episode-asset-package">
-              <button type="button" class="vp-asset-package-toggle vp-episode-asset-package-toggle"
-                :aria-expanded="expandedEpisodeAssetPackages.has(subject.id)" @click="toggleEpisodeAssetPackage(subject.id)">
-                <span class="vp-asset-package-cover" aria-hidden="true">
+              <div
+                class="vp-episode-asset-package-head"
+                @click="subject.versions.length === 1 ? openAssetDetail(subject.versions[0]!.asset.id, $event) : toggleEpisodeAssetPackage(subject.id)"
+              >
+                <button
+                  v-if="subject.versions[0]!.asset.image"
+                  type="button"
+                  class="vp-asset-package-cover vp-asset-preview-trigger"
+                  :aria-label="`查看${subject.versions[0]!.asset.name}大图`"
+                  aria-haspopup="dialog"
+                  title="点击查看大图"
+                  @click.stop="assetImagePreview?.open(subject.versions[0]!.asset.image, subject.versions[0]!.asset.name, $event.currentTarget)"
+                >
                   <ScriptVideoPreviewAssetImage :asset="subject.versions[0]!.asset" />
-                </span>
-                <span class="vp-asset-package-heading">
-                  <strong>{{ subject.name }}</strong>
-                  <small>{{ kindLabel(subject.kind) }} · {{ subject.versions.length }} 项</small>
-                </span>
-                <ChevronRight :size="14" class="vp-asset-package-chevron" aria-hidden="true" />
-              </button>
-              <div v-if="expandedEpisodeAssetPackages.has(subject.id)" class="vp-asset-package-items">
+                </button>
+                <button
+                  v-else
+                  type="button"
+                  class="vp-asset-package-cover vp-asset-package-cover-fallback"
+                  :aria-label="subject.versions.length === 1 ? `管理${subject.versions[0]!.asset.name}` : `展开${subject.name}`"
+                  @click.stop="subject.versions.length === 1 ? openAssetDetail(subject.versions[0]!.asset.id, $event) : toggleEpisodeAssetPackage(subject.id)"
+                >
+                  <ScriptVideoPreviewAssetImage :asset="subject.versions[0]!.asset" />
+                </button>
+                <button
+                  type="button"
+                  class="vp-asset-package-toggle vp-episode-asset-package-toggle"
+                  :aria-expanded="subject.versions.length > 1 ? expandedEpisodeAssetPackages.has(subject.id) : undefined"
+                  :aria-haspopup="subject.versions.length === 1 ? 'dialog' : undefined"
+                  :title="subject.versions.length === 1 ? '点击进入编辑' : '点击展开查看全部版本'"
+                  @click.stop="subject.versions.length === 1 ? openAssetDetail(subject.versions[0]!.asset.id, $event) : toggleEpisodeAssetPackage(subject.id)"
+                >
+                  <span class="vp-asset-package-heading">
+                    <strong>{{ subject.name }}</strong>
+                    <small>{{ kindLabel(subject.kind) }} · {{ subject.versions.length }} 项</small>
+                  </span>
+                  <ChevronRight :size="14" class="vp-asset-package-chevron" aria-hidden="true" />
+                </button>
+              </div>
+              <div v-if="subject.versions.length > 1 && expandedEpisodeAssetPackages.has(subject.id)" class="vp-asset-package-items">
                 <div v-for="{ asset, label } in subject.versions" :key="asset.id" class="vp-material-card">
                   <button
                     v-if="asset.image"
@@ -295,7 +348,7 @@
                   >
                     <ScriptVideoPreviewAssetImage :asset="asset" />
                   </button>
-                  <button type="button" class="vp-material-edit" :aria-label="`管理${asset.name}`" :title="asset.name" aria-haspopup="dialog" @click="editAsset(asset.id)">
+                  <button type="button" class="vp-material-edit" :aria-label="`管理${asset.name}`" :title="asset.name" aria-haspopup="dialog" @click="openAssetDetail(asset.id, $event)">
                     <span v-if="!asset.image" class="vp-material-thumb"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
                     <strong>{{ asset.name }}</strong>
                     <small v-if="label !== '默认' && label !== asset.name">{{ label }}</small>
@@ -308,9 +361,16 @@
           <p v-else-if="episodeAssets.length" class="vp-field-hint">本集暂无此类资产。</p>
           <p v-else class="vp-field-hint">本集暂无关联资产。可点击左侧「提取本集资产」，或导入本地素材图。</p>
         </div>
-        <button class="btn vp-wide" @click="dialog = 'assets'">
-          <Images :size="14" />管理全部 {{ projectAssetPackages.length }} 个资产包
-        </button>
+        <div class="vp-material-footer-actions">
+          <button type="button" class="btn vp-wide" @click="dialog = 'assets'">
+            <Images :size="14" />管理全部 {{ projectAssetPackages.length }} 个资产包
+          </button>
+          <button type="button" class="btn" :disabled="!assets.length || exportingAssets" @click="exportProjectAssets">
+            <LoaderCircle v-if="exportingAssets" :size="14" class="animate-spin" aria-hidden="true" />
+            <Download v-else :size="14" aria-hidden="true" />
+            {{ exportingAssets ? '打包中…' : '一键导出资产' }}
+          </button>
+        </div>
       </section>
     </div>
 
@@ -320,7 +380,7 @@
         class="vp-workbench"
         :class="{ 'vp-workbench--resizing': resizingWorkbench }"
         :style="inspectorWidth === undefined ? undefined : { '--vp-inspector-width': `${usedInspectorWidth}px` }"
-        :inert="busy"
+        :inert="deletingProjectId === currentProject.id"
       >
         <div ref="editingWarningEditor" class="vp-editor-panel vp-panel" tabindex="-1">
           <ScriptVideoPreviewEditor
@@ -414,7 +474,7 @@
                     <span v-else-if="row.advisoryAssets">参考素材待核对</span>
                     <span v-if="row.missingVoices.length">缺少角色音频（{{ row.missingVoices.join('、') }}）</span>
                   </div>
-                  <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" :aria-label="`查看第 ${row.number} 段检查`" @click="openSegmentCheck(row.cardId)">查看本段</button>
+                  <button type="button" class="btn btn-ghost btn-sm" :aria-label="`查看第 ${row.number} 段检查`" @click="openSegmentCheck(row.cardId)">查看本段</button>
                 </li>
               </ul>
               <div v-if="storyboardAdviceGroups.length" class="vp-storyboard-advice">
@@ -424,7 +484,7 @@
                   <ul>
                     <li v-for="issue in group.warnings" :key="JSON.stringify([issue.code, issue.message])">{{ issue.message }}</li>
                   </ul>
-                  <button v-if="group.cardId" type="button" class="btn btn-ghost btn-sm" :disabled="busy" :aria-label="`查看第 ${group.segmentNumber} 段分镜`" @click="openWarningCard(group.cardId)">查看分镜</button>
+                  <button v-if="group.cardId" type="button" class="btn btn-ghost btn-sm" :aria-label="`查看第 ${group.segmentNumber} 段分镜`" @click="openWarningCard(group.cardId)">查看分镜</button>
                 </details>
               </div>
             </details>
@@ -627,14 +687,14 @@
     <AssetImagePreview ref="assetImagePreview" />
     <Teleport to="body"
       ><div
-        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import')"
+        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'storyboard-templates')"
         class="vp-modal-overlay"
         @click.self="closeWorkspaceDialog"
         @keydown.esc="closeWorkspaceDialog"
       >
         <section
           class="vp-modal"
-          :class="{ 'vp-assets-modal': dialog === 'assets' }"
+          :class="{ 'vp-assets-modal': dialog === 'assets', 'vp-templates-modal': dialog === 'storyboard-templates' }"
           role="dialog"
           aria-modal="true"
           :aria-label="dialogTitle"
@@ -658,6 +718,14 @@
                   <span v-if="assetImageProgress.waitingForImage">待取回 {{ assetImageProgress.waitingForImage }}</span>
                 </div>
               </div>
+              <button v-if="dialog === 'assets' && assetImageProgress?.running" type="button" class="btn btn-ghost btn-sm" :disabled="cancelingAssetImages" @click="cancelAssetImages()">
+                {{ cancelingAssetImages ? '取消中…' : '取消生图' }}
+              </button>
+              <button v-if="dialog === 'assets'" type="button" class="btn" :disabled="!assets.length || exportingAssets" @click="exportProjectAssets">
+                <LoaderCircle v-if="exportingAssets" :size="14" class="animate-spin" aria-hidden="true" />
+                <Download v-else :size="14" aria-hidden="true" />
+                {{ exportingAssets ? '打包中…' : '一键导出资产' }}
+              </button>
               <button v-if="dialog === 'assets'" type="button" class="btn vp-confirm-delete" :disabled="!canEditSharedProject || !assets.length || deletingAssets" aria-haspopup="dialog" @click="requestAllAssetDeletion">
                 <Trash2 :size="14" />删除全部资产
               </button>
@@ -680,6 +748,16 @@
             :existing-episodes="existingScriptEpisodes"
             :current-episode-id="episodeOpen ? currentEpisode.id : undefined"
             @commit="commitScriptImport"
+            @close="closeWorkspaceDialog"
+          />
+          <ScriptVideoTemplateModal
+            v-else-if="dialog === 'storyboard-templates'"
+            :templates="storyboardTemplates"
+            :active-mode="projectStoryboardMode"
+            :create-template="createStoryboardTemplate"
+            :update-template="updateStoryboardTemplate"
+            :delete-template="deleteStoryboardTemplate"
+            @select-mode="projectStoryboardMode = $event"
             @close="closeWorkspaceDialog"
           />
           <template v-else-if="dialog === 'script'">
@@ -914,6 +992,15 @@
                     <Sparkles :size="13" />{{ selectedAssetImages.size ? '生成所选' : '批量生成待出图' }}
                     <template v-if="batchAssetImageTargets.length">（{{ batchAssetImageTargets.length }}）</template>
                   </button>
+                  <button
+                    v-if="assetImageProgress?.running"
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    :disabled="cancelingAssetImages"
+                    @click="cancelAssetImages()"
+                  >
+                    {{ cancelingAssetImages ? '取消中…' : `取消生图（${assetImageProgress.running}）` }}
+                  </button>
                   <button v-if="selectedAssetImages.size" type="button" class="btn btn-ghost btn-sm" @click="selectedAssetImages.clear()">清除选中</button>
                 </div>
                 <p v-if="assetImageModelsError" class="vp-asset-error" role="status">{{ assetImageModelsError }} <button type="button" class="btn btn-ghost btn-sm" @click="loadAssetImageModels">重试</button></p>
@@ -954,31 +1041,63 @@
                 />
                 <div class="vp-asset-edit-grid">
                   <section v-for="subject in managedAssetPackages" :key="subject.id" class="vp-managed-asset-package">
-                    <button
-                      type="button"
+                    <div
                       class="vp-managed-asset-main"
-                      aria-haspopup="dialog"
-                      :aria-label="`编辑主资产 ${subject.primary.asset.name}`"
                       @click="selectManagedAsset(subject.primary.assetId, $event)"
                     >
-                      <span class="vp-managed-asset-cover"><ScriptVideoPreviewAssetImage :asset="subject.primary.asset" /></span>
-                      <span class="vp-asset-package-heading">
-                        <strong :title="subject.name">{{ subject.name }}</strong>
-                        <small v-if="subject.primary.label !== '默认'">{{ subject.primary.label }}</small>
-                        <small v-else>{{ kindLabel(subject.kind) }}</small>
-                      </span>
-                      <ChevronRight :size="15" aria-hidden="true" />
-                    </button>
+                      <button
+                        v-if="subject.primary.asset.image"
+                        type="button"
+                        class="vp-managed-asset-cover vp-asset-preview-trigger"
+                        :aria-label="`查看${subject.primary.asset.name}大图`"
+                        aria-haspopup="dialog"
+                        title="点击查看大图"
+                        @click.stop="assetImagePreview?.open(subject.primary.asset.image, subject.primary.asset.name, $event.currentTarget)"
+                      >
+                        <ScriptVideoPreviewAssetImage :asset="subject.primary.asset" />
+                      </button>
+                      <button
+                        type="button"
+                        class="vp-managed-asset-edit"
+                        aria-haspopup="dialog"
+                        :aria-label="`编辑主资产 ${subject.primary.asset.name}`"
+                        title="点击进入编辑"
+                        @click.stop="selectManagedAsset(subject.primary.assetId, $event)"
+                      >
+                        <span v-if="!subject.primary.asset.image" class="vp-managed-asset-cover"><ScriptVideoPreviewAssetImage :asset="subject.primary.asset" /></span>
+                        <span class="vp-asset-package-heading">
+                          <strong :title="subject.name">{{ subject.name }}</strong>
+                          <small v-if="subject.primary.label !== '默认'">{{ subject.primary.label }}</small>
+                          <small v-else>{{ kindLabel(subject.kind) }}</small>
+                        </span>
+                        <ChevronRight :size="15" aria-hidden="true" />
+                      </button>
+                    </div>
                     <ul v-if="subject.children.length" class="vp-managed-asset-children" :aria-label="`${subject.name}的子资产`">
-                      <li v-for="{ asset } in subject.children" :key="asset.id">
+                      <li v-for="{ asset } in subject.children" :key="asset.id" class="vp-managed-asset-child">
+                        <button
+                          v-if="asset.image"
+                          type="button"
+                          class="vp-managed-asset-child-preview vp-asset-preview-trigger"
+                          aria-haspopup="dialog"
+                          :aria-label="`查看子资产 ${asset.name} 大图`"
+                          :data-asset-name="asset.name"
+                          title="点击查看大图"
+                          @click="assetImagePreview?.open(asset.image, asset.name, $event.currentTarget)"
+                        >
+                          <span class="vp-managed-asset-child-cover" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
+                        </button>
                         <button
                           type="button"
+                          class="vp-managed-asset-child-edit"
                           aria-haspopup="dialog"
                           :aria-label="`编辑子资产 ${asset.name}`"
                           :data-asset-name="asset.name"
+                          title="点击进入编辑"
                           @click="selectManagedAsset(asset.id, $event)"
                         >
-                          <span class="vp-managed-asset-child-cover" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
+                          <span v-if="!asset.image" class="vp-managed-asset-child-cover" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
+                          <Pencil v-else :size="12" aria-hidden="true" />
                         </button>
                       </li>
                     </ul>
@@ -1059,10 +1178,12 @@
         </section>
       </div>
       <dialog
-        v-if="dialog === 'assets' && episodeOpen"
+        v-if="episodeOpen && !!editingManagedAsset"
+        :key="editingManagedAsset.assetId"
         ref="managedAssetEditor"
         class="vp-managed-asset-editor"
         :aria-label="managedAssetChildDraft ? '添加子资产' : managedAssetMergeDraft ? '合并主体或归并形态' : editingManagedAsset?.asset.name ? `编辑资产 ${editingManagedAsset.asset.name}` : '编辑资产'"
+        @click.self="closeManagedAssetEditorOnBackdrop"
         @cancel="onManagedAssetEditorCancel"
         @keydown.esc="onManagedAssetEditorCancel"
         @close="onManagedAssetEditorClose"
@@ -1170,8 +1291,14 @@
           :title="asset.sourcePath || asset.name"
           tabindex="-1"
         >
+          <span v-if="replacingImagePreviews[asset.id]" class="vp-asset-edit-image is-replacing" role="status" aria-label="正在替换图片">
+            <img :src="replacingImagePreviews[asset.id]" :alt="asset.name" class="preview-uploaded" />
+            <span class="vp-asset-replacing-overlay" aria-hidden="true">
+              <LoaderCircle :size="16" class="animate-spin" />
+            </span>
+          </span>
           <button
-            v-if="asset.image"
+            v-else-if="asset.image"
             type="button"
             class="vp-asset-edit-image vp-asset-preview-trigger"
             :aria-label="`查看${asset.name}大图`"
@@ -1238,7 +1365,7 @@
                 :model-value="asset.kind"
                 :options="assetKindOptions"
                 :searchable="false"
-                :teleport-to="managedAssetEditor"
+                :teleport-to="managedAssetMenuHost || managedAssetEditor || 'body'"
                 class="vp-asset-kind-select"
                 :aria-label="`资产类型 ${asset.name}`"
                 :disabled="!canEditSharedProject"
@@ -1306,6 +1433,15 @@
               {{ assetImageRunning(asset) && !canRetryAssetImageDelivery(asset) ? '生成中…' : asset.image || asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending' ? '重新生成图片' : '生成图片' }}
             </button>
             <button
+              v-if="asset.kind !== 'audio' && assetImageRunning(asset) && !canRetryAssetImageDelivery(asset)"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              :disabled="cancelingAssetImages"
+              @click="cancelAssetImages([asset.id])"
+            >
+              {{ cancelingAssetImages ? '取消中…' : '取消生成' }}
+            </button>
+            <button
               v-if="asset.kind === 'scene'"
               type="button" class="btn btn-sm"
               :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id) || preparingMidjourneyPrompt(asset)"
@@ -1313,9 +1449,10 @@
             >
               MJ 出图
             </button>
-            <label v-if="asset.kind === 'audio'" class="btn btn-sm vp-asset-replace">
-              <Upload :size="13" aria-hidden="true" />
-              {{ voiceEdits.has(asset.id) ? '正在替换…' : '替换音频' }}
+            <label v-if="asset.kind === 'audio'" class="btn btn-sm vp-asset-replace" :class="{ 'is-replacing': voiceEdits.has(asset.id) }" :aria-busy="voiceEdits.has(asset.id)">
+              <LoaderCircle v-if="voiceEdits.has(asset.id)" :size="13" class="animate-spin" aria-hidden="true" />
+              <Upload v-else :size="13" aria-hidden="true" />
+              {{ voiceEdits.has(asset.id) ? '替换中…' : '替换音频' }}
               <input
                 type="file"
                 accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav"
@@ -1325,9 +1462,10 @@
                 @change="replacePromptAudio(asset.id, $event)"
               />
             </label>
-            <label v-else class="btn btn-sm vp-asset-replace">
-              <Upload :size="13" aria-hidden="true" />
-              {{ replacingImages.has(asset.id) ? '正在替换…' : '替换图片' }}
+            <label v-else class="btn btn-sm vp-asset-replace" :class="{ 'is-replacing': replacingImages.has(asset.id) }" :aria-busy="replacingImages.has(asset.id)">
+              <LoaderCircle v-if="replacingImages.has(asset.id)" :size="13" class="animate-spin" aria-hidden="true" />
+              <Upload v-else :size="13" aria-hidden="true" />
+              {{ replacingImages.has(asset.id) ? '替换中…' : '替换图片' }}
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
@@ -1343,12 +1481,13 @@
               :aria-label="`删除资产 ${asset.name}`"
               aria-haspopup="dialog"
               title="删除资产"
-              :disabled="!canEditSharedProject || deletingAssets || assetImageRunning(asset)"
+              :disabled="!canEditSharedProject || deletingAssets || assetImageRunning(asset) || replacingImages.has(asset.id)"
               @click="requestAssetDeletion(asset)"
             >
               <Trash2 :size="14" />
             </button>
           </div>
+          <p v-if="replacingImageErrors[asset.id]" class="vp-asset-error vp-asset-replace-error" role="alert">{{ replacingImageErrors[asset.id] }}</p>
           <ScriptVideoCharacterVoice
             v-if="asset.kind === 'character'"
             :key="`${currentProject.id}/${currentEpisode.id}/${asset.id}`"
@@ -1358,6 +1497,7 @@
             :uploading="voiceEditForAsset(asset)?.operation === 'upload'"
             :confirming-age="voiceEdits.get(asset.id)?.operation === 'age'"
             :generating="voiceIsGenerating(asset)"
+            :canceling="voiceCanceling.has(asset.id)"
             :shared-voice-present="sharedVoicePresent(asset)"
             :already-generated="voiceWasGenerated(asset)"
             :generation-error="voiceGenerationError(asset.id)"
@@ -1370,10 +1510,12 @@
             @model-voice="setCharacterModelVoice(asset.id, $event)"
             @confirm-age="confirmCharacterVoiceAge(asset.id, $event)"
             @generate="generateCharacterVoice(asset.id, $event)"
+            @cancel-generate="cancelCharacterVoiceGeneration(asset.id)"
           />
           <audio v-else-if="asset.kind === 'audio' && asset.voiceAudio?.url" class="vp-asset-voice"
             :key="asset.voiceAudio.url" :src="asset.voiceAudio.url" :aria-label="`试听音频 ${asset.name}`" controls preload="none" />
         </div>
+        <div ref="managedAssetMenuHost" class="vp-managed-asset-menu-host" />
       </dialog>
       <dialog
         ref="episodeDeleteDialog"
@@ -1394,7 +1536,7 @@
         </div>
       </dialog>
       <dialog
-        v-if="dialog === 'assets' && episodeOpen"
+        v-if="episodeOpen"
         ref="assetDeleteDialog"
         class="vp-delete-dialog"
         :aria-labelledby="assetDeleteTitleId"
@@ -1431,6 +1573,7 @@ import {
   LoaderCircle,
   MonitorPlay,
   Package,
+  Pencil,
   Play,
   Plus,
   RefreshCw,
@@ -1450,6 +1593,7 @@ import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vu
 import { useScriptVideoAssetImageProgress } from '~/composables/useScriptVideoAssetImageProgress'
 import { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
 import { usesJimengVideo } from '~/utils/jimengVideo'
+import { splitScriptVideoDeliveryPrefix } from '../../../../backend/src/services/script-video-final-prompt-edit'
 import { formatJimengScriptPrompt } from '../../../../backend/src/services/jimeng-reference-labels'
 import { LIBTV_VIDEO_RATIOS, libtvVideoModel } from '../../../../backend/src/services/libtv-video-models'
 import {
@@ -1466,8 +1610,11 @@ import { buildScriptVideoEpisodeLightingPlan } from '../../../../backend/src/ser
 import { previousScriptVideoCard } from '../../../../backend/src/services/script-video-predecessor'
 import { DEFAULT_VIDEO_PROMPT_MODE, type ScriptVideoPromptMode } from '../../../../backend/src/services/video-prompt-mode'
 import {
+  customStoryboardTemplateId,
   DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE,
+  isCustomScriptVideoStoryboardMode,
   type ScriptVideoStoryboardMode,
+  type ScriptVideoStoryboardTemplate,
 } from '../../../../backend/src/services/script-video-storyboard-mode'
 import { latestScriptVideoTaskUrls, officialScriptVideoUrl } from '../../../../backend/src/services/script-video-versions'
 import { AICOST_VIDEO_RATIOS, aicostVideoModelCapabilities } from '../../../../backend/src/services/aicost-video-models'
@@ -1842,37 +1989,47 @@ const episodeProgressSelection = computed({
 })
 const textOptions = ref<TextModelChoice[]>([])
 let textOptionsVersion = 0
+let textOptionsLoadPromise: Promise<void> | undefined
 async function loadTextModelOptions() {
   const version = ++textOptionsVersion
-  try {
-    const configs = await aiConfigAPI.list('text') as Array<{
-      id: number
-      name: string
-      provider: string
-      is_active?: boolean
-      model: string | string[]
-      global_default_model?: string | null
-    }>
-    if (!alive || version !== textOptionsVersion) return
-    const options: TextModelChoice[] = []
-    let defaultKey = ''
-    for (const config of Array.isArray(configs) ? configs : []) {
-      if (config.is_active === false) continue
-      const models = Array.isArray(config.model) ? config.model : config.model ? [config.model] : []
-      for (const model of models) {
-        const name = String(model || '').trim()
-        if (!name) continue
-        const key = `${config.id}:${name}`
-        options.push({ key, model: name, provider: config.provider || '', configId: config.id, configName: config.name || '' })
-        if (!defaultKey && config.global_default_model && config.global_default_model === name) defaultKey = key
+  const pending = (async () => {
+    try {
+      const configs = await aiConfigAPI.list('text') as Array<{
+        id: number
+        name: string
+        provider: string
+        is_active?: boolean
+        model: string | string[]
+        global_default_model?: string | null
+      }>
+      if (!alive || version !== textOptionsVersion) return
+      const options: TextModelChoice[] = []
+      let defaultKey = ''
+      for (const config of Array.isArray(configs) ? configs : []) {
+        if (config.is_active === false) continue
+        const models = Array.isArray(config.model) ? config.model : config.model ? [config.model] : []
+        for (const model of models) {
+          const name = String(model || '').trim()
+          if (!name) continue
+          const key = `${config.id}:${name}`
+          options.push({ key, model: name, provider: config.provider || '', configId: config.id, configName: config.name || '' })
+          if (!defaultKey && config.global_default_model && config.global_default_model === name) defaultKey = key
+        }
       }
-    }
-    if (defaultKey) {
-      const index = options.findIndex(option => option.key === defaultKey)
-      if (index > 0) options.unshift(...options.splice(index, 1))
-    }
-    textOptions.value = options
-  } catch { /* Keep previous options if config endpoint is temporarily unreachable. */ }
+      if (defaultKey) {
+        const index = options.findIndex(option => option.key === defaultKey)
+        if (index > 0) options.unshift(...options.splice(index, 1))
+      }
+      textOptions.value = options
+    } catch { /* Keep previous options if config endpoint is temporarily unreachable. */ }
+  })()
+  textOptionsLoadPromise = pending
+  await pending
+}
+async function ensureTextModelOptionsLoaded() {
+  if (textOptions.value.length) return
+  if (textOptionsLoadPromise) await textOptionsLoadPromise
+  else await loadTextModelOptions()
 }
 function textRequestOptions(project: Pick<PreviewProject, 'settings'> = currentProject.value) {
   const { configId, model } = resolveTextModelSelection(textOptions.value, project.settings?.textSelection || '')
@@ -1887,12 +2044,22 @@ const projectTextSelection = computed({
     if (!canEditSharedProject.value) return
     const project = currentProject.value
     if ((project.settings?.textSelection || '') !== value) {
-      project.settings = { ...project.settings, textSelection: value || undefined }
+      const next = { ...project.settings }
+      if (value) next.textSelection = value
+      else delete next.textSelection
+      project.settings = next
     }
   },
 })
 const projectStoryboardMode = computed<ScriptVideoStoryboardMode>({
-  get: () => currentProject.value.settings?.storyboardMode || currentEpisode.value.storyboardMode || DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE,
+  get: () => {
+    const mode = currentProject.value.settings?.storyboardMode || currentEpisode.value.storyboardMode || DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE
+    const templateId = customStoryboardTemplateId(mode)
+    if (templateId && storyboardTemplatesLoaded.value && !storyboardTemplates.value.some(item => item.id === templateId)) {
+      return DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE
+    }
+    return mode
+  },
   set: (value: ScriptVideoStoryboardMode) => {
     if (!canEditSharedProject.value) return
     const project = currentProject.value
@@ -2085,7 +2252,9 @@ const busy = computed({
     currentEpisode.value.busy = value
   },
 })
-const exporting = ref(false), assetImporting = ref(false)
+const exporting = ref(false), exportingAssets = ref(false), assetImporting = ref(false)
+const cancelingAssetImages = ref(false)
+const voiceCanceling = reactive(new Set<string>())
 type ImportReport = {
   title: string
   summary: string
@@ -2132,6 +2301,7 @@ const managedAssets = computed(() => managedAssetPackages.value.flatMap(({ prima
   [primary.asset, ...children.map(version => version.asset)],
 ))
 const managedAssetEditor = ref<HTMLDialogElement>()
+const managedAssetMenuHost = ref<HTMLDivElement>()
 const managedAssetAddButton = ref<HTMLButtonElement>()
 const managedAssetChildName = ref<HTMLInputElement>()
 const managedAssetChildDraft = ref<{ projectId: string; parentId: string; name: string; versionLabel: string }>()
@@ -2208,6 +2378,58 @@ function loadStylePresets(): Promise<void> {
   }).finally(() => { stylePresetRequest = undefined })
   return stylePresetRequest
 }
+const storyboardTemplates = ref<ScriptVideoStoryboardTemplate[]>([])
+const storyboardTemplatesLoaded = ref(false)
+let storyboardTemplatesRequest: Promise<void> | undefined
+function loadStoryboardTemplates(): Promise<void> {
+  if (storyboardTemplatesRequest) return storyboardTemplatesRequest
+  storyboardTemplatesRequest = (async () => {
+    const response = await scriptVideoRequest<{ templates: ScriptVideoStoryboardTemplate[] }>(
+      '/storyboard-templates',
+      'GET',
+      undefined,
+      AbortSignal.any([requestController.signal, AbortSignal.timeout(8000)]),
+    )
+    if (!alive || !Array.isArray(response?.templates)) return
+    storyboardTemplates.value = response.templates
+    storyboardTemplatesLoaded.value = true
+  })().catch(() => {
+    // Keep existing templates available if offline.
+  }).finally(() => { storyboardTemplatesRequest = undefined })
+  return storyboardTemplatesRequest
+}
+function storyboardModeLabel(mode?: ScriptVideoStoryboardMode): string {
+  if (!mode || mode === 'cultivation') return '修仙分镜'
+  if (mode === 'original') return '原有分镜'
+  const templateId = customStoryboardTemplateId(mode)
+  const found = templateId ? storyboardTemplates.value.find(item => item.id === templateId) : undefined
+  return found ? `自定义 · ${found.name}` : '自定义模板'
+}
+async function openStoryboardTemplatesDialog() {
+  void loadStoryboardTemplates()
+  dialog.value = 'storyboard-templates'
+}
+async function createStoryboardTemplate(input: { name: string; description: string; content: string }) {
+  const response = await scriptVideoRequest<{ template: ScriptVideoStoryboardTemplate }>('/storyboard-templates', 'POST', input)
+  storyboardTemplates.value = [...storyboardTemplates.value, response.template]
+  storyboardTemplatesLoaded.value = true
+  toast.success(`已保存分镜模板「${response.template.name}」`)
+  return response.template
+}
+async function updateStoryboardTemplate(id: string, input: { name: string; description: string; content: string }) {
+  const response = await scriptVideoRequest<{ template: ScriptVideoStoryboardTemplate }>(`/storyboard-templates/${id}`, 'PUT', input)
+  storyboardTemplates.value = storyboardTemplates.value.map(item => item.id === id ? response.template : item)
+  toast.success(`已更新分镜模板「${response.template.name}」`)
+  return response.template
+}
+async function deleteStoryboardTemplate(id: string) {
+  await scriptVideoRequest<{ deleted: boolean }>(`/storyboard-templates/${id}`, 'DELETE')
+  storyboardTemplates.value = storyboardTemplates.value.filter(item => item.id !== id)
+  if (customStoryboardTemplateId(currentProject.value.settings?.storyboardMode) === id) {
+    projectStoryboardMode.value = DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE
+  }
+  toast.success('已删除分镜模板')
+}
 const creatingProject = ref(false)
 const savingStyle = ref(false)
 const styleProjectId = ref('')
@@ -2253,17 +2475,30 @@ let voiceOptionsProject = ''
 async function loadVoiceGenerationOptions() {
   const version = ++voiceOptionsVersion
   const projectId = selectedProjectId.value
-  if (voiceOptionsProject !== projectId) { voiceOptionsProject = projectId; voiceGenerationOptions.value = [] }
+  const sameProject = voiceOptionsProject === projectId
+  if (!sameProject) { voiceOptionsProject = projectId; voiceGenerationOptions.value = [] }
+  const hasExistingOptions = sameProject && voiceGenerationOptions.value.length > 0
   voiceGenerationMessage.value = ''
   if (!projectId || loadingProjects.value) { voiceOptionsLoading.value = false; return }
-  voiceOptionsLoading.value = true
+  if (!hasExistingOptions) voiceOptionsLoading.value = true
   try {
-    const result = await scriptVideoRequest<{ options: Omit<VoiceGenerationOption, 'key'>[]; message?: string }>(`/projects/${encodeURIComponent(projectId)}/assets/voice-generation-models`)
+    const signal = typeof AbortSignal?.timeout === 'function'
+      ? AbortSignal.any([requestController.signal, AbortSignal.timeout(15_000)])
+      : requestController.signal
+    const result = await scriptVideoRequest<{ options: Omit<VoiceGenerationOption, 'key'>[]; message?: string }>(
+      `/projects/${encodeURIComponent(projectId)}/assets/voice-generation-models`,
+      'GET',
+      undefined,
+      signal,
+    )
     if (!alive || version !== voiceOptionsVersion || selectedProjectId.value !== projectId) return
     voiceGenerationOptions.value = (Array.isArray(result.options) ? result.options : []).map(option => ({ ...option, key: `${option.configId}/${option.model}` }))
     voiceGenerationMessage.value = result.message || ''
   } catch (error) {
-    if (alive && version === voiceOptionsVersion) { voiceGenerationOptions.value = []; voiceGenerationMessage.value = error instanceof Error ? error.message : '无法读取可用的视频服务' }
+    if (alive && version === voiceOptionsVersion) {
+      if (!hasExistingOptions) voiceGenerationOptions.value = []
+      voiceGenerationMessage.value = error instanceof Error ? error.message : '无法读取可用的视频服务'
+    }
   } finally { if (alive && version === voiceOptionsVersion) voiceOptionsLoading.value = false }
 }
 watch([selectedProjectId, loadingProjects, voiceSettingsRevision], () => { void loadVoiceGenerationOptions() }, { immediate: true })
@@ -2460,6 +2695,7 @@ const dialog = ref<
     | 'assets'
     | 'project'
     | 'style'
+    | 'storyboard-templates'
     | 'video-retry'
     | 'video-export'
     | 'project-video-export'
@@ -2469,22 +2705,37 @@ const dialog = ref<
     | null
   >(null),
   editingAssetId = ref('')
-watch([dialog, () => editingManagedAsset.value?.assetId], async ([open, id]) => {
-  if (open !== 'assets') return
+async function syncManagedAssetEditorDialog(expectedId?: string) {
   await nextTick()
   const editor = managedAssetEditor.value
-  if (dialog.value !== open || !editor?.isConnected || editingManagedAsset.value?.assetId !== id) return
-  if (!id) {
+  const currentId = editingManagedAsset.value?.assetId
+  if (!editor?.isConnected || (expectedId !== undefined && currentId !== expectedId)) return
+  if (!currentId) {
     if (editor.open) editor.close()
     return
   }
-  if (!editor.open) editor.showModal()
+  if (!editor.open) {
+    editor.scrollTop = 0
+    try { editor.showModal() } catch { /* ignore if already open */ }
+  }
   editor.querySelector<HTMLElement>('.vp-asset-edit-fields input')?.focus()
-})
+}
+function closeManagedAssetEditorOnBackdrop(event: MouseEvent) {
+  const editor = managedAssetEditor.value
+  if (!editor?.open) return
+  const rect = editor.getBoundingClientRect()
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+    editor.close()
+  }
+}
 watch(selectedProjectId, () => { editingAssetId.value = ''; managedAssetChildDraft.value = undefined; managedAssetReturnFocus = undefined })
-watch(dialog, value => {
+watch(dialog, (value, previous) => {
   if (value === 'assets') { wakeVoicePoll?.(); void loadVoiceGenerationOptions() }
-  else { editingAssetId.value = ''; managedAssetChildDraft.value = undefined; managedAssetReturnFocus = undefined }
+  else if (previous === 'assets' || value !== null) {
+    editingAssetId.value = ''
+    managedAssetChildDraft.value = undefined
+    managedAssetReturnFocus = undefined
+  }
 })
 const dialogTitle = computed(
   () =>
@@ -2493,6 +2744,7 @@ const dialogTitle = computed(
       'script-import': '导入剧本',
       project: '新建剧本转视频项目',
       style: '项目统一风格',
+      'storyboard-templates': '自定义分镜模板',
       'video-retry': '重新生成视频',
       'video-export': '一键导出',
       'project-video-export': '导出全部视频',
@@ -2805,6 +3057,10 @@ function isSelectedEpisode(projectId: string, episodeId: string) {
 }
 const episodeOpen = computed(() => !selectingEpisode.value && !!selectedEpisodeId.value &&
   currentEpisode.value._loaded !== false && currentEpisode.value !== placeholderEpisode)
+watch([episodeOpen, () => editingManagedAsset.value?.assetId], async ([open, id]) => {
+  if (!open) return
+  await syncManagedAssetEditorDialog(id)
+})
 const episodeNavigationBusy = computed(() => selectingEpisode.value || scriptImportCommitting.value ||
   assetImporting.value || savingStyle.value || voiceEdits.value.size > 0 || !!deletingProjectId.value ||
   !!deletingEpisodeId.value || !!currentTextRun.value?.cancelRequested)
@@ -2982,14 +3238,19 @@ async function syncProject(projectId: string) {
     if (!state.sending) state.sending = { sequence: ++state.sequence, changes, submitted: copy(project) }
     const batch = state.sending
     pendingEdits.value.add(projectId)
-    try { await persistDraft(projectId, true) }
-    catch { locallySaved.value.delete(projectId) }
-    if (!canSend || !navigator.onLine) throw new Error(locallySaved.value.has(projectId) ? '已保存到本机，等待网络或原账号恢复后同步' : '未能写入本机草稿，请保持此页面打开')
+    if (!canSend || !navigator.onLine) {
+      try { await persistDraft(projectId, true) }
+      catch { locallySaved.value.delete(projectId) }
+      throw new Error(locallySaved.value.has(projectId) ? '已保存到本机，等待网络或原账号恢复后同步' : '未能写入本机草稿，请保持此页面打开')
+    }
+    // 在线时与 PATCH 并发落盘本机草稿，避免大项目 JSON 深拷贝与 IndexedDB 写入阻塞图片替换/上传保存响应
+    const draftWrite = persistDraft(projectId, true).catch(() => { locallySaved.value.delete(projectId) })
     const saved = await scriptVideoRequest<SavedChanges>(`/projects/${projectId}/changes`, 'PATCH', {
       clientId: state.clientId, sequence: batch.sequence, changes: batch.changes,
       expectedUser: draftAccount,
       loadedEpisodeIds: selectedProjectId.value === projectId && selectedEpisodeId.value ? [selectedEpisodeId.value] : [],
-    }, AbortSignal.timeout(20_000)).catch(error => {
+    }, AbortSignal.timeout(20_000)).catch(async error => {
+      await draftWrite
       // A definite rejection has not consumed the write. Let a corrected edit replace
       // it. An ambiguous failure retains its exact sequence and payload for replay.
       if (error instanceof ScriptVideoRequestError && [400, 404, 409, 413, 422].includes(error.status)) {
@@ -3145,6 +3406,7 @@ onMounted(async () => {
   window.addEventListener('pagehide', saveViewOnPageHide, true)
   window.addEventListener('online', reconnect)
   void loadStylePresets()
+  void loadStoryboardTemplates()
   void loadTextModelOptions()
   try {
     const [identity, session, directory] = await Promise.all([
@@ -3298,14 +3560,24 @@ function storyboardProgressText(state?: AIProgress) {
     ? state.progress.segmentRepairAttempts ?? state.progress.repairAttempts ?? 0
     : state.progress.repairAttempts ?? 0
   if (state.status === 'failed') {
-    if (state.code === 'STORYBOARD_REPAIRS_EXHAUSTED') return batchSize === 1
-      ? `当前段自动修复已达 3 次，已保存 ${completed}/${total} 段。`
-      : '自动修复已达 3 次，任务已停止。请查看错误详情。'
+    if (state.code === 'STORYBOARD_REPAIRS_EXHAUSTED') {
+      if (!total) return completed ? `当前段自动修复已达 3 次，已保存 ${completed} 段。` : '当前段自动修复已达 3 次，任务已停止。请查看错误详情。'
+      return batchSize === 1
+        ? `当前段自动修复已达 3 次，已保存 ${completed}/${total} 段。`
+        : '自动修复已达 3 次，任务已停止。请查看错误详情。'
+    }
     if (phase === 'repairing') return `本轮修复已中断，已用 ${repairAttempts}/3 次。草稿已保存。`
     if (!completed) return ''
-    return `已保存 ${completed}/${total} 段草稿。`
+    return total ? `已保存 ${completed}/${total} 段草稿。` : `已保存 ${completed} 段草稿。`
   }
-  if (!total) return ''
+  if (!total) {
+    if (phase === 'repairing') return `正在修复第 ${completed + 1} 段（第 ${repairAttempts}/3 次）${completed ? `，已保存 ${completed} 段` : ''}`
+    if (phase === 'validating') return completed ? `正在校验整集（共 ${completed} 段）…` : '正在校验分镜…'
+    if (phase === 'generating' || isCustomScriptVideoStoryboardMode(state.storyboardMode)) {
+      return completed ? `正在逐段生成第 ${completed + 1} 段，已保存 ${completed} 段…` : '正在逐段生成第 1 段…'
+    }
+    return ''
+  }
   if (phase === 'repairing') return `正在${batchSize === 1 ? '修复当前段' : '自动修复'}（第 ${repairAttempts}/3 次），整集共 ${total} 段`
   if (phase === 'validating' && batchSize && completed + batchSize < total)
     return `正在校验当前批次，已保存 ${completed}/${total} 段`
@@ -3522,6 +3794,20 @@ function editAsset(id: string) {
   assetManageSearch.value = ''
   assetManageKind.value = assets.value.find(asset => asset.id === id)?.kind || 'all'
   dialog.value = 'assets'
+  if (typeof syncManagedAssetEditorDialog === 'function') void syncManagedAssetEditorDialog(id)
+}
+function openAssetDetail(id: string, event?: MouseEvent) {
+  managedAssetChildDraft.value = undefined
+  managedAssetMergeDraft.value = undefined
+  addingAliasForAssetId.value = ''
+  aliasInputDraft.value = ''
+  managedAssetReturnFocus = (event?.currentTarget as HTMLElement | null) ?? undefined
+  editingAssetId.value = id
+  if (assets.value.find(asset => asset.id === id)?.kind === 'character') {
+    if (typeof wakeVoicePoll === 'function') wakeVoicePoll()
+    if (typeof loadVoiceGenerationOptions === 'function') void loadVoiceGenerationOptions()
+  }
+  if (typeof syncManagedAssetEditorDialog === 'function') void syncManagedAssetEditorDialog(id)
 }
 function selectManagedAsset(id: string, event: MouseEvent) {
   managedAssetChildDraft.value = undefined
@@ -3530,8 +3816,10 @@ function selectManagedAsset(id: string, event: MouseEvent) {
   aliasInputDraft.value = ''
   managedAssetReturnFocus = event.currentTarget as HTMLElement
   editingAssetId.value = id
+  if (typeof syncManagedAssetEditorDialog === 'function') void syncManagedAssetEditorDialog(id)
 }
-function onManagedAssetEditorClose() {
+function onManagedAssetEditorClose(event?: Event) {
+  if (event?.target && managedAssetEditor.value && event.target !== managedAssetEditor.value) return
   if (managedAssetEditor.value?.open) return
   managedAssetChildDraft.value = undefined
   managedAssetMergeDraft.value = undefined
@@ -3587,6 +3875,7 @@ function canRetryAssetImageDelivery(asset: PreviewAsset) {
   return asset.kind !== 'audio' && asset.imageStatus === 'delivery_pending' && !!asset.imageTaskId
 }
 function assetImageStatusLabel(asset: PreviewAsset) {
+  if (replacingImages.value.has(asset.id)) return '替换中…'
   if (asset.imageStatus === 'delivery_pending') return assetImageRunning(asset) ? '正在取回' : '已生成，待取回'
   if (assetImageRunning(asset)) return '生成中'
   if (asset.imageStatus === 'failed') return '生成失败'
@@ -3753,6 +4042,62 @@ async function createProject() {
     toast.error(error.message)
   } finally {
     creatingProject.value = false
+  }
+}
+async function cancelAssetImages(assetIds?: string[]) {
+  if (cancelingAssetImages.value || !requireSharedProjectEdit()) return
+  const projectId = currentProject.value.id
+  if (!projectId || projectId === 'loading') return
+  cancelingAssetImages.value = true
+  try {
+    const result = await scriptVideoRequest<{ canceled: string[] }>(
+      `/projects/${encodeURIComponent(projectId)}/assets/generate/cancel`,
+      'POST',
+      assetIds?.length ? { assetIds } : {},
+    )
+    if (alive && currentProject.value.id === projectId) {
+      await refreshProject(projectId).catch(() => {})
+      requestActivityRefresh?.()
+      if (result.canceled.length) {
+        toast.info(assetIds?.length === 1 ? '已取消该资产出图' : `已取消 ${result.canceled.length} 项资产出图`)
+      } else {
+        toast.info('当前没有正在生成的资产图片')
+      }
+    }
+  } catch (error) {
+    if (alive) toast.error(error instanceof Error ? error.message : '取消生图失败，请重试')
+  } finally {
+    cancelingAssetImages.value = false
+  }
+}
+async function exportProjectAssets() {
+  const project = currentProject.value
+  if (!project || project.id === 'loading' || exportingAssets.value) return
+  if (!project.assets.length) {
+    toast.info('当前项目还没有资产可导出')
+    return
+  }
+  exportingAssets.value = true
+  try {
+    await saveProjectNow(project.id).catch(() => {})
+    const { token, count, skipped } = await scriptVideoRequest<{ token: string; count: number; skipped: number }>(
+      `/projects/${encodeURIComponent(project.id)}/assets/export`,
+      'POST',
+    )
+    if (!alive) return
+    const anchor = document.createElement('a')
+    anchor.href = `/api/v1/script-video/projects/${encodeURIComponent(project.id)}/assets/export/${encodeURIComponent(token)}`
+    anchor.download = ''
+    document.body.appendChild(anchor)
+    anchor.click()
+    anchor.remove()
+    toast.success(skipped > 0
+      ? `已开始导出 ${count} 个资产文件（${skipped} 项未出图已跳过）`
+      : `已开始导出 ${count} 个资产文件`)
+  } catch (error) {
+    if (alive) toast.error(error instanceof Error ? error.message : '资产导出失败，请重试')
+  } finally {
+    exportingAssets.value = false
   }
 }
 async function addEpisode() {
@@ -3962,6 +4307,7 @@ async function extractEpisodeAssets(options?: { restartJobId?: string }) {
     return
   }
   try {
+    await ensureTextModelOptionsLoaded()
     await saveProjectNow(project.id)
     if (!alive) return
     const result = await scriptVideoRequest<EpisodeExtractionJob | { status: 'up-to-date' }>(
@@ -3995,6 +4341,7 @@ async function extractAllPendingAssets(options?: { restartJobId?: string; episod
   const project = currentProject.value
   if (!project || project.id === 'loading') return
   try {
+    await ensureTextModelOptionsLoaded()
     await saveProjectNow(project.id)
     if (!alive) return
     const result = await scriptVideoRequest<{ status: 'running' | 'up-to-date'; started: number; concurrency: number; jobs: EpisodeExtractionJob[] }>(
@@ -4033,6 +4380,7 @@ async function resumeAssetExtraction(jobId?: string) {
     ?? failedResumableExtractionJobs.value[0]
   if (!project || project.id === 'loading' || !target) return
   try {
+    await ensureTextModelOptionsLoaded()
     const resumed = await scriptVideoRequest<EpisodeExtractionJob>(
       `/projects/${encodeURIComponent(project.id)}/assets/extract/${encodeURIComponent(target.id)}/resume`,
       'POST',
@@ -4116,6 +4464,7 @@ async function generateEpisodeStoryboard(options?: GenerateStoryboardPayload) {
     toast.info('本集已有编排任务正在执行，请稍候')
     return
   }
+  if (typeof ensureTextModelOptionsLoaded === 'function') await ensureTextModelOptionsLoaded()
   const body: Record<string, unknown> = {
     storyboardMode: projectStoryboardMode.value,
     ...textRequestOptions(project),
@@ -4945,7 +5294,7 @@ async function generateCard(
     return
   }
   if (card.manuallyAdded) {
-    if (!hasScriptVideoPromptBody(card.finalPromptEdit?.text ?? card.prompt, options.stylePreset)) {
+    if (card.finalPromptEdit ? !card.finalPromptEdit.text.trim() : !hasScriptVideoPromptBody(card.prompt, options.stylePreset)) {
       reportVideoError(projectId, episodeId, '请先输入本段视频提示词')
       return
     }
@@ -5069,12 +5418,14 @@ function draftFinalPrompt(project: PreviewProject, episode: PreviewEpisode, card
     ? formatJimengScriptPrompt(delivery.prompt, imageOffset, delivery.voices.length)
     : delivery.prompt
   const { prefix, style } = splitScriptVideoPromptStyle(prompt, options.stylePreset)
+  const { bodyStart } = splitScriptVideoDeliveryPrefix(prompt, { stylePreset: options.stylePreset })
   function reference(index: number, tag: string, name: string, url: string): FinalPromptReference {
     const local = /^\/?static\/[^?#%\\\0]+$/u.test(url) && !url.split('/').some(part => part === '.' || part === '..')
     return { index, tag, name, url: local ? '/' + url.replace(/^\//u, '') : '' }
   }
   return {
     source: 'draft', prompt,
+    ...(bodyStart > 0 && { bodyStart }),
     ...(style && { style: { ...style, bodyStart: prefix.length } }),
     images: delivery.images.map((asset, i) => ({ ...reference(i + 1, imageTag(i + 1), asset.name, asset.image), key: `image:${asset.id}` })),
     audios: delivery.voices.map(({ asset, roles }, i) => {
@@ -5385,22 +5736,50 @@ async function dropAssets(event: DragEvent) {
   }
 }
 const replacingImages = ref(new Set<string>())
+const replacingImagePreviews = ref<Record<string, string>>({})
+const replacingImageErrors = ref<Record<string, string>>({})
 async function replaceAssetImage(id: string, event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
-  input.value = ''
-  if (!file || replacingImages.value.has(id) || !requireSharedProjectEdit()) return
-  const project = currentProject.value
-  replacingImages.value.add(id)
+  if (!file || replacingImages.value.has(id) || !requireSharedProjectEdit()) {
+    input.value = ''
+    return
+  }
+  const projectId = currentProject.value.id
+  const nextActive = new Set(replacingImages.value)
+  nextActive.add(id)
+  replacingImages.value = nextActive
+  if (replacingImageErrors.value[id]) {
+    const { [id]: _removedError, ...restErrors } = replacingImageErrors.value
+    replacingImageErrors.value = restErrors
+  }
+  const previewUrl = typeof URL?.createObjectURL === 'function' ? URL.createObjectURL(file) : ''
+  if (previewUrl) replacingImagePreviews.value = { ...replacingImagePreviews.value, [id]: previewUrl }
   try {
     const uploaded = await uploadAPI.image(file)
-    const asset = project.assets.find(item => item.id === id)
+    const project = typeof localProject === 'function' ? localProject(projectId) : currentProject.value
+    const asset = project?.assets.find(item => item.id === id)
     if (!asset) throw new Error('素材已移除')
     asset.image = uploaded.url
-    await saveProjectNow(project.id)
+    await saveProjectNow(projectId)
     toast.success('素材图片已替换')
-  } catch (error) { toast.error(error instanceof Error ? error.message : '图片替换失败') }
-  finally { replacingImages.value.delete(id) }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : '图片替换失败'
+    replacingImageErrors.value = { ...replacingImageErrors.value, [id]: message }
+    toast.error(message)
+  } finally {
+    input.value = ''
+    const remaining = new Set(replacingImages.value)
+    remaining.delete(id)
+    replacingImages.value = remaining
+    if (previewUrl) {
+      if (replacingImagePreviews.value[id] === previewUrl) {
+        const { [id]: _removedPreview, ...restPreviews } = replacingImagePreviews.value
+        replacingImagePreviews.value = restPreviews
+      }
+      if (typeof URL?.revokeObjectURL === 'function') URL.revokeObjectURL(previewUrl)
+    }
+  }
 }
 function releaseAssetImage(asset: { image: string }) {
   if (asset.image.startsWith('blob:')) URL.revokeObjectURL(asset.image)
@@ -5533,6 +5912,30 @@ async function generateCharacterVoice(assetId: string, input: PreviewVoiceGenera
       notifyVoiceGenerationFailure(asset.name, detail)
     }
   } finally { voiceStarts.value.delete(startKey); if (alive && currentProject.value.id === project.id) wakeVoicePoll?.() }
+}
+async function cancelCharacterVoiceGeneration(assetId: string) {
+  const project = currentProject.value
+  const asset = project.assets.find(item => item.id === assetId && item.kind === 'character')
+  if (!asset || !episodeOpen.value || voiceCanceling.has(assetId)) return
+  voiceCanceling.add(assetId)
+  try {
+    const result = await scriptVideoRequest<{ canceled: boolean }>(
+      `/projects/${encodeURIComponent(project.id)}/assets/${encodeURIComponent(assetId)}/voice-generation/cancel`,
+      'POST',
+    )
+    if (!alive) return
+    if (currentProject.value.id === project.id) {
+      for (const member of voiceProfileAssets(asset)) {
+        if (voiceJobs.value.get(member.id)?.status === 'processing') voiceJobs.value.delete(member.id)
+      }
+      wakeVoicePoll?.()
+    }
+    toast.info(result.canceled ? '已取消角色声音生成' : '当前没有进行中的声音生成任务')
+  } catch (error) {
+    if (alive) toast.error(error instanceof Error ? error.message : '取消声音生成失败，请重试')
+  } finally {
+    voiceCanceling.delete(assetId)
+  }
 }
 function removeCharacterVoice(assetId: string) {
   return saveCharacterVoiceAudio(assetId, () => null)
@@ -5809,7 +6212,7 @@ function deliveryMatchesActiveFrames(delivery: FinalPromptDelivery | undefined, 
   ])
   return readyUrls.every(url => deliveryFrameUrls.has(url))
 }
-watch([episodeKey, stage, () => selectedCard.value?.id, editorTab], () => {
+watch([episodeKey, stage, () => selectedCard.value?.id, editorTab, videoPromptMode], () => {
   editingVideoPrompt.value = false
 }, { flush: 'sync' })
 watch([episodeKey, () => selectedCard.value?.id], () => {
@@ -5850,7 +6253,7 @@ const finalPromptState = computed(() => {
       row.imageUrl, row.videoUrl, row.seconds, row.sourceCardId, row.sourceEpisodeId])
   const coreKey = JSON.stringify([
     project.id, episode.id, card.id, card.version, card.prompt, card.finalPromptEdit, card.referenceFrameSettings,
-    card.assetIds, card.manualAssetIds, card.excludedAssetIds, card.assetOverrides,
+    card.assetIds, card.manualAssetIds, card.excludedAssetIds, card.excludeBlackVideoReference, card.assetOverrides,
     style, episode.production?.characters, episode.modelConfigId, episode.modelName, episode.modelProvider,
     episode.aspectRatio, effectiveVideoResolution(episode, project, card.id), episode.videoDurations?.[card.id],
     videoPromptMode.value, voiceSettingsRevision.value, finalPromptAssets.value, finalPromptRefresh.value,
@@ -6143,6 +6546,9 @@ onBeforeUnmount(() => {
   for (const timer of timersForRetry.values()) clearTimeout(timer)
   document.removeEventListener('visibilitychange', updatePageVisibility)
   projects.value.forEach((project) => project.assets.forEach(releaseAssetImage))
+  for (const url of Object.values(replacingImagePreviews.value)) {
+    if (typeof URL?.revokeObjectURL === 'function') URL.revokeObjectURL(url)
+  }
   requestController.abort()
   for (const timer of saveTimers.values()) clearTimeout(timer)
   for (const timer of draftTimers.values()) clearTimeout(timer)
@@ -7060,15 +7466,21 @@ onBeforeUnmount(() => {
   border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-input);
 }
+.vp-episode-asset-package-head {
+  display: grid;
+  gap: 7px;
+  padding: 8px;
+  cursor: pointer;
+}
 .vp-asset-package-toggle {
   display: grid;
   align-items: center;
   column-gap: 8px;
   width: 100%;
   min-width: 0;
-  padding: 8px;
+  padding: 0;
   border: 0;
-  border-radius: inherit;
+  border-radius: var(--vp-corner-radius, 7px);
   background: transparent;
   color: var(--text-1);
   font: inherit;
@@ -7081,20 +7493,34 @@ onBeforeUnmount(() => {
 }
 .vp-asset-package-toggle:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 .vp-asset-package-toggle[aria-expanded='true'] .vp-asset-package-chevron {
   transform: rotate(90deg);
 }
 .vp-episode-asset-package-toggle {
   grid-template-columns: minmax(0, 1fr) auto;
-  row-gap: 7px;
 }
 .vp-asset-package-cover {
-  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
   height: 64px;
+  padding: 0;
+  border: 1px solid var(--border);
   overflow: hidden;
   border-radius: var(--vp-corner-radius, 7px);
+  background: transparent;
+}
+.vp-asset-package-cover-fallback {
+  cursor: pointer;
+}
+.vp-material-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vp-material-footer-actions .vp-wide {
+  flex: 1;
 }
 .vp-asset-package-heading {
   min-width: 0;
@@ -7178,6 +7604,10 @@ onBeforeUnmount(() => {
 .vp-assets-modal {
   width: min(1080px, 100%);
   height: min(800px, 88dvh);
+}
+.vp-templates-modal {
+  width: min(980px, 100%);
+  height: min(760px, 86dvh);
 }
 .vp-assets-modal > header,
 .vp-assets-modal > footer {
@@ -7356,9 +7786,8 @@ onBeforeUnmount(() => {
   border-radius: var(--vp-corner-radius, 7px);
   background: var(--surface-input);
 }
-.vp-managed-asset-main,
-.vp-managed-asset-children button {
-  display: grid;
+.vp-managed-asset-main {
+  display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
@@ -7367,19 +7796,35 @@ onBeforeUnmount(() => {
   border-radius: var(--vp-corner-radius, 7px);
   background: transparent;
   color: var(--text-1);
+  cursor: pointer;
+}
+.vp-managed-asset-main:hover { border-color: var(--border-strong); }
+.vp-managed-asset-edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  align-self: stretch;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: var(--vp-corner-radius, 7px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
   text-align: left;
   cursor: pointer;
 }
-.vp-managed-asset-main {
+.vp-managed-asset-edit:has(> .vp-managed-asset-cover) {
   grid-template-columns: auto minmax(0, 1fr) auto;
 }
-.vp-managed-asset-main:hover,
-.vp-managed-asset-children button:hover { border-color: var(--border-strong); }
-.vp-managed-asset-main:focus-visible,
+.vp-managed-asset-edit:focus-visible,
 .vp-managed-asset-children button:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
 .vp-managed-asset-cover,
 .vp-managed-asset-child-cover {
   display: block;
+  flex-shrink: 0;
   width: 72px;
   height: 54px;
   overflow: hidden;
@@ -7396,7 +7841,33 @@ onBeforeUnmount(() => {
   border-top: 1px solid var(--border);
   list-style: none;
 }
-.vp-managed-asset-children button { display: block; width: auto; padding: 2px; }
+.vp-managed-asset-child {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid transparent;
+  border-radius: var(--vp-corner-radius, 7px);
+  background: transparent;
+}
+.vp-managed-asset-child:hover { border-color: var(--border-strong); }
+.vp-managed-asset-children button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--vp-corner-radius, 7px);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.vp-managed-asset-child-edit {
+  padding: 2px 5px;
+}
+.vp-managed-asset-child-edit:hover {
+  color: var(--accent-text);
+  background: var(--accent-bg);
+}
 .vp-managed-asset-child-cover { width: 52px; height: 40px; }
 .vp-managed-asset-children button:is(:hover, :focus-visible)::after {
   position: absolute;
@@ -7580,12 +8051,27 @@ onBeforeUnmount(() => {
   border-color: var(--border-strong);
 }
 .vp-asset-edit-image {
+  position: relative;
   display: block;
   width: 68px;
   height: 76px;
   overflow: hidden;
   border-radius: var(--vp-corner-radius, 7px);
   border: 1px solid var(--border);
+}
+.vp-asset-edit-image.is-replacing .preview-uploaded {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .72;
+}
+.vp-asset-replacing-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 35%);
+  color: #fff;
 }
 button.vp-asset-preview-trigger {
   padding: 0;
@@ -7700,6 +8186,17 @@ button.vp-asset-preview-trigger {
 .vp-asset-replace:has(input:disabled) {
   opacity: .45;
   cursor: not-allowed;
+}
+.vp-asset-replace.is-replacing {
+  opacity: .9;
+  cursor: wait;
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+}
+.vp-asset-replace-error {
+  grid-column: 1 / -1;
+  margin: 0;
 }
 .vp-replace-file {
   position: absolute;

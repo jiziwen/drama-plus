@@ -5,7 +5,7 @@ import { scriptVideoShotHeadings } from './script-video-asset-scope.js'
 import { normalizeScriptVideoSceneNumbers } from './script-video-asset-scenes.js'
 import { annotateScriptVideoAssets, isScriptVideoCharacterRoleName, type AssetMention } from './script-video-mentions.js'
 import { scriptVideoFinalPromptAssetIds } from './script-video-final-prompt-edit.js'
-import type { ScriptVideoAsset, ScriptVideoCard, ScriptVideoShot } from './script-video-types.js'
+import { resolveScriptVideoMentions, type ScriptVideoAsset, type ScriptVideoCard, type ScriptVideoShot } from './script-video-types.js'
 
 type Asset = ScriptVideoAsset
 type Usage = 'visual' | 'speaker' | 'audio'
@@ -368,6 +368,43 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
   const overrideKey = (item: ActiveOverride) => `${byAsset.get(item.assetId)?.id ?? item.assetId}/${item.usage}`
 
   const cardPlans = cards.map((card): CardPlan => {
+    if (card.preservePromptFormat) {
+      const cardIssues: Issue[] = []
+      const excluded = new Set(card.excludedAssetIds)
+      const rawPrompt = card.finalPromptEdit?.text ?? card.prompt ?? ''
+      const mentioned = resolveScriptVideoMentions(rawPrompt, all).mentions
+        .map(hit => hit.id)
+        .filter(id => byId.has(id) && !excluded.has(id))
+      const manual = [
+        ...(card.manualAssetIds ?? []),
+        ...(card.manualReferenceAssetIds ?? []),
+      ].filter(id => byId.has(id) && !excluded.has(id))
+      const bound = (card.assetIds ?? []).filter(id => byId.has(id) && !excluded.has(id))
+      const orderedIds = unique([...mentioned, ...manual, ...bound])
+      const imageAssetIds: string[] = []
+      const speakerAssetIds: string[] = []
+      const audioAssetIds: string[] = []
+      for (const id of orderedIds) {
+        const asset = byId.get(id)!
+        if (asset.kind === 'audio') {
+          if (asset.voiceAudio?.url) audioAssetIds.push(id)
+        } else {
+          if (asset.image) imageAssetIds.push(id)
+          else cardIssues.push(makeIssue('ASSET_PLAN_MISSING', asset.name, [id], [{ source: 'shot', text: '@' + asset.name, field: 'prompt' }], { cardId: card.id, usage: 'visual' }))
+          if (asset.kind === 'character') speakerAssetIds.push(id)
+        }
+      }
+      return {
+        cardId: card.id,
+        assetIds: orderedIds,
+        imageAssetIds,
+        speakerAssetIds,
+        audioAssetIds,
+        openingAssetIds: [],
+        shots: [],
+        issues: cardIssues,
+      }
+    }
     const cardIssues: Issue[] = []
     const sceneIds = scriptVideoCardSceneIds(card, source.scenes)
     const excluded = new Set(card.excludedAssetIds)

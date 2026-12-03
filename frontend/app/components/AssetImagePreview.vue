@@ -24,11 +24,12 @@ let trigger: HTMLElement | undefined
 
 async function open(image: string, name: string, source: EventTarget | null) {
   const viewer = dialog.value
-  if (!image || !viewer || viewer.open || asset.value) return
+  if (!image || !viewer || viewer.open) return
+  imageUnavailable.value = false
   asset.value = { image, name }
   trigger = source instanceof HTMLElement ? source : undefined
   await nextTick()
-  if (viewer.isConnected) viewer.showModal()
+  if (viewer.isConnected && !viewer.open) viewer.showModal()
 }
 
 function closeOnBackdrop(event: MouseEvent) {

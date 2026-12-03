@@ -66,6 +66,9 @@
       <button v-if="canOfferVoiceGeneration" type="button" :disabled="disabled || uploading || generating" @click="showGenerate = !showGenerate">
         {{ generating ? '正在生成声音…' : '生成角色声音' }}
       </button>
+      <button v-if="generating" type="button" :disabled="canceling" @click="$emit('cancel-generate')">
+        {{ canceling ? '正在取消…' : '取消生成声音' }}
+      </button>
       <button v-if="videoUrl" type="button" :aria-expanded="showVideo" :aria-controls="videoId" @click="showVideo = !showVideo">
         {{ showVideo ? '收起生成视频' : '查看生成视频' }}
       </button>
@@ -89,7 +92,7 @@
     <video v-if="showVideo && videoUrl" :id="videoId" class="sv-voice-video" :src="videoUrl" :aria-label="'查看' + asset.name + '的生成视频'" controls preload="metadata" />
     <div v-if="showGenerate && canOfferVoiceGeneration" class="sv-voice-generate">
       <label>Seedance 2.0 Mini 视频服务
-        <select v-model="selectedModel" :disabled="disabled || generating || generationLoading || !generationOptions?.length">
+        <select v-model="selectedModel" :disabled="disabled || generating || (!selectedOption && generationLoading) || !generationOptions?.length">
           <option value="" disabled>{{ generationLoading ? '正在检查可用服务…' : generationOptions?.length ? '选择视频服务' : '暂无可用的视频服务' }}</option>
           <option v-for="option in generationOptions || []" :key="option.key" :value="option.key">{{ option.label }} · {{ option.resolution }}</option>
         </select>
@@ -98,27 +101,31 @@
       <small v-else-if="!generationOptions?.length && !generationLoading">请在模型设置中检查即梦积分或 LibTV 账号与模型可用性。</small>
       <label>声音描述
         <textarea
-          v-model.trim="voiceDescription"
+          v-model="voiceDescription"
           rows="3"
           maxlength="500"
           :disabled="disabled || generating"
           placeholder="青年年龄感｜清朗青年男声，中低音区、略带松弛感｜清冷克制，措辞端正，句尾收稳｜中等音量｜正常语速｜中文普通话"
         />
       </label>
-      <small v-if="asset.voiceDescription?.sourceLabel && voiceDescription === savedDescription">描述来源：{{ asset.voiceDescription.sourceLabel }}</small>
+      <small v-if="asset.voiceDescription?.sourceLabel && voiceDescription.trim() === savedDescription">描述来源：{{ asset.voiceDescription.sourceLabel }}</small>
       <label v-if="needsConflictConfirmation" class="sv-voice-confirm">
         <input v-model="conflictConfirmed" type="checkbox" :disabled="disabled || generating" />
         我已核对有出入的线索，并确认使用以上声音描述
       </label>
       <label>试音台词
-        <textarea v-model.trim="sampleText" rows="2" maxlength="80" :disabled="disabled || generating" placeholder="输入角色要说的一句话，最多 80 字" />
+        <textarea v-model="sampleText" rows="2" maxlength="80" :disabled="disabled || generating" placeholder="输入角色要说的一句话，最多 80 字" />
       </label>
       <div class="sv-voice-generate-actions">
         <button type="button" :disabled="!canSubmitVoiceGeneration" @click="generateVoice">
           {{ generating ? '正在生成…' : generationError ? '重新生成' : '开始生成' }}
         </button>
-        <button type="button" :disabled="generating" @click="showGenerate = false">取消</button>
+        <button v-if="generating" type="button" :disabled="canceling" @click="$emit('cancel-generate')">
+          {{ canceling ? '正在取消…' : '取消生成' }}
+        </button>
+        <button v-else type="button" @click="showGenerate = false">取消</button>
       </div>
+      <small v-if="submitBlockedReason" class="sv-voice-blocked-hint">{{ submitBlockedReason }}</small>
     </div>
     <div v-if="generationError && !generating" class="sv-voice-generation-error" role="alert">
       <strong>角色声音生成失败</strong>
@@ -139,6 +146,7 @@ const props = defineProps<{
   disabled?: boolean
   uploading?: boolean
   generating?: boolean
+  canceling?: boolean
   videoUrl?: string
   generationError?: string
   generationMessage?: string
@@ -151,6 +159,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   upload: [file: File]; remove: []; 'model-voice': [enabled: boolean]
   'confirm-age': [ageStage: PreviewVoiceAgeStage]; generate: [request: PreviewVoiceGenerationRequest]
+  'cancel-generate': []
 }>()
 const fileInput = ref<HTMLInputElement>()
 const showGenerate = ref(false)
@@ -210,9 +219,24 @@ watch(() => props.generationOptions, options => {
 }, { immediate: true })
 const canSubmitVoiceGeneration = computed(() => {
   const description = voiceDescription.value.trim(), dialogue = sampleText.value.trim()
-  return canOfferVoiceGeneration.value && !props.disabled && !props.uploading && !props.generating && !props.generationLoading &&
+  return canOfferVoiceGeneration.value && !props.disabled && !props.uploading && !props.generating &&
+    (!props.generationLoading || !!selectedOption.value) &&
     !!selectedOption.value && !!description && description.length <= 500 && !!dialogue && dialogue.length <= 80 &&
     (!needsConflictConfirmation.value || conflictConfirmed.value)
+})
+const submitBlockedReason = computed(() => {
+  if (props.generating || canSubmitVoiceGeneration.value) return ''
+  if (props.disabled || props.uploading) return '角色声音正在处理中，请稍候。'
+  if (props.generationLoading && !selectedOption.value) return '正在检查可用的视频服务…'
+  if (!selectedOption.value) return '暂无可用的 Seedance 2.0 Mini 视频服务。'
+  const description = voiceDescription.value.trim()
+  if (!description) return '请先填写声音描述。'
+  if (description.length > 500) return `声音描述最多 500 字（当前 ${description.length} 字）。`
+  if (needsConflictConfirmation.value && !conflictConfirmed.value) return '请先勾选确认上方有出入的声音线索。'
+  const dialogue = sampleText.value.trim()
+  if (!dialogue) return '请先填写试音台词。'
+  if (dialogue.length > 80) return `试音台词最多 80 字（当前 ${dialogue.length} 字）。`
+  return ''
 })
 function generateVoice() {
   const option = selectedOption.value

@@ -163,17 +163,62 @@ p { line-height: 1.7; }
 .tag-info { background: var(--info-bg); color: var(--tag-info-text); }
 .tag-warning { background: var(--warning-bg); color: var(--tag-warning-text); }
 
+[data-reference-asset-kind='character'],
+[data-reference-asset-kind='role'] {
+  --mention-color: #2f6f68;
+  --mention-background: rgba(47, 111, 104, 0.10);
+}
 [data-reference-asset-kind='scene'] {
-  --mention-color: var(--success);
-  --mention-background: var(--success-bg);
+  --mention-color: #52783e;
+  --mention-background: rgba(82, 120, 62, 0.10);
 }
 [data-reference-asset-kind='prop'] {
-  --mention-color: var(--warning);
-  --mention-background: var(--warning-bg);
+  --mention-color: #8c702f;
+  --mention-background: rgba(140, 112, 47, 0.10);
 }
 [data-reference-asset-kind='creature'] {
-  --mention-color: var(--tag-info-text);
-  --mention-background: var(--info-bg);
+  --mention-color: #9a6345;
+  --mention-background: rgba(154, 99, 69, 0.10);
+}
+[data-reference-asset-kind='audio'] {
+  --mention-color: #6e5c82;
+  --mention-background: rgba(110, 92, 130, 0.10);
+}
+[data-reference-asset-kind='video'] {
+  --mention-color: #5b6973;
+  --mention-background: rgba(91, 105, 115, 0.10);
+}
+:root[data-theme="dark"] [data-reference-asset-kind='character'],
+:root[data-theme="dark"] [data-reference-asset-kind='role'],
+:root[data-studio-preview="cinematic"] [data-reference-asset-kind='character'],
+:root[data-studio-preview="cinematic"] [data-reference-asset-kind='role'] {
+  --mention-color: #a6e7df;
+  --mention-background: rgba(166, 231, 223, 0.11);
+}
+:root[data-theme="dark"] [data-reference-asset-kind='scene'],
+:root[data-studio-preview="cinematic"] [data-reference-asset-kind='scene'] {
+  --mention-color: #b4d98c;
+  --mention-background: rgba(180, 217, 140, 0.11);
+}
+:root[data-theme="dark"] [data-reference-asset-kind='prop'],
+:root[data-studio-preview="cinematic"] [data-reference-asset-kind='prop'] {
+  --mention-color: #e1c591;
+  --mention-background: rgba(225, 197, 145, 0.11);
+}
+:root[data-theme="dark"] [data-reference-asset-kind='creature'],
+:root[data-studio-preview="cinematic"] [data-reference-asset-kind='creature'] {
+  --mention-color: #dfb194;
+  --mention-background: rgba(223, 177, 148, 0.11);
+}
+:root[data-theme="dark"] [data-reference-asset-kind='audio'],
+:root[data-studio-preview="cinematic"] [data-reference-asset-kind='audio'] {
+  --mention-color: #c8b6d9;
+  --mention-background: rgba(200, 182, 217, 0.12);
+}
+:root[data-theme="dark"] [data-reference-asset-kind='video'],
+:root[data-studio-preview="cinematic"] [data-reference-asset-kind='video'] {
+  --mention-color: #b2c4d0;
+  --mention-background: rgba(178, 196, 208, 0.11);
 }
 
 .card {

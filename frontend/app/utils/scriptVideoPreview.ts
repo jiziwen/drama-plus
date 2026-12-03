@@ -110,9 +110,12 @@ export type PreviewCard = {
   independentGeneration?: string
   ending?: string
   manuallyAdded?: true
+  preservePromptFormat?: true
+  storyboardTemplateId?: string
   promptNeedsSync?: boolean
   referenceFrameSettings?: ScriptVideoReferenceSettings
   excludedAssetIds?: string[]
+  excludeBlackVideoReference?: true
 }
 
 export function scriptVideoClipFilename(episodeNumber = 1, segmentNumber = 1) {

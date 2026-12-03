@@ -314,3 +314,31 @@ test('one generated voice serves every outfit of an age and a child may have a s
   assert.equal(adultPrompt, '低沉清晰\n你好，欢迎来到这里。')
   assert.equal(childPrompt, '稚嫩轻快\n你好，欢迎来到这里。')
 })
+
+test('canceling an in-flight voice generation stops waiting without reporting a failure', async t => {
+  await store.mutateAssets(project.id, assets => ({ assets: [
+    ...assets,
+    { id: 'cancelable', name: '待取消角色', kind: 'character', image: '/static/uploads/character.png' },
+  ], result: undefined }))
+  await writeFile(path.join(root, 'hold'), '')
+  t.after(() => rm(path.join(root, 'hold'), { force: true }))
+  const response = await request('cancelable')
+  assert.equal(response.status, 201, await response.clone().text())
+  const { id } = (await response.json() as any).data
+  assert.ok((await jobs()).some(job => job.id === id && job.status === 'processing'))
+
+  const cancelRes = await fetch(`${origin}/projects/${project.id}/assets/cancelable/voice-generation/cancel`, { method: 'POST' })
+  assert.equal(cancelRes.status, 200, await cancelRes.clone().text())
+  const cancelBody = (await cancelRes.json()) as { data: { canceled: boolean; canceledIds: number[] } }
+  assert.equal(cancelBody.data.canceled, true)
+  assert.ok(cancelBody.data.canceledIds.includes(id))
+  const visible = await jobs()
+  assert.equal(visible.some(job => job.assetId === 'cancelable'), false)
+  // Release mock CLI hold and wait for background task cleanup before DB teardown.
+  await rm(path.join(root, 'hold'), { force: true })
+  const { isGenerationTaskActive } = await import('../src/services/generation.js')
+  for (let i = 0; i < 100 && isGenerationTaskActive(id); i++) {
+    await new Promise(resolve => setTimeout(resolve, 20))
+  }
+  assert.equal((await jobs()).some(job => job.assetId === 'cancelable'), false)
+})

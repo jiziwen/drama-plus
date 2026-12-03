@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { db, schema } from '../db/index.js'
 import { checkFfmpegSuite } from '../utils/ffmpeg.js'
 import { created, success } from '../utils/response.js'
-import { generateVideo } from '../services/generation.js'
+import { cancelVoiceGenerationTask, generateVideo } from '../services/generation.js'
 import { getJimengVideoModels, withJimengAccount } from '../services/jimeng-cli.js'
 import { JIMENG_SEEDANCE_20_MINI_MODEL } from '../services/jimeng-video-models.js'
 import { libtvHasSeedance20Mini, withLibTVAccount } from '../services/libtv-cli.js'
@@ -141,6 +141,34 @@ export function registerScriptVideoVoiceGenerationRoutes(
     } catch (error) { return respondError(c, error) }
   })
 
+  routes.post('/projects/:id/assets/:assetId/voice-generation/cancel', async c => {
+    try {
+      requireVoiceGenerationAccess(c)
+      const projectId = c.req.param('id')
+      const assetId = c.req.param('assetId')
+      const project = await store.summary(projectId)
+      const asset = project.assets.find(item => item.id === assetId && item.kind === 'character')
+      if (!asset) throw new ScriptVideoStoreError('角色资产不存在', 404, 'NOT_FOUND')
+      const profileId = asset.voiceProfile?.id
+      const task = schema.sysTask
+      const rows = db.select({ id: task.id, status: task.status, params: task.params })
+        .from(task)
+        .where(and(eq(task.type, 'video'), eq(task.status, 'processing'), eq(scriptVideoVoiceParam('projectId'), project.id)))
+        .orderBy(desc(task.id))
+        .all()
+      const matching = rows.filter(row => {
+        const owner = scriptVideoVoiceRequest(row.params)
+        if (!owner) return false
+        return owner.assetId === assetId || (profileId && owner.profileId === profileId)
+      })
+      const canceledIds: number[] = []
+      for (const row of matching) {
+        if (await cancelVoiceGenerationTask(row.id)) canceledIds.push(row.id)
+      }
+      return success(c, { canceled: canceledIds.length > 0, canceledIds })
+    } catch (error) { return respondError(c, error) }
+  })
+
   routes.get('/projects/:id/assets/voice-generations', async c => {
     try {
       c.header('Cache-Control', 'no-store')
@@ -170,6 +198,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
           if (seen.has(assetId)) return []
           seen.add(assetId)
           const job = { id: record.id, assetId, videoUrl: generatedVoiceVideoUrl(record.localPath) }
+          if (record.status === 'canceled') return []
           if (record.status === 'completed') return [{ ...job, status: 'completed', voiceAudio: generatedVoiceAudio(owner) }]
           if (record.status === 'processing') return [{ ...job, status: 'processing' }]
           return [{ ...job, status: 'failed', error: record.error || '角色声音生成失败' }]

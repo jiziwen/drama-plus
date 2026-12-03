@@ -13,7 +13,7 @@ import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem } from '
 import { scriptVideoAssetSourceScenes, type ScriptVideoAssetBindingRequirement, type ScriptVideoAssetOccurrence } from './script-video-asset-scenes.js'
 import type { ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 import type { ScriptVideoFinalPromptEdit } from './script-video-final-prompt-edit.js'
-import type { ScriptVideoStoryboardMode } from './script-video-storyboard-mode.js'
+import type { ScriptVideoStoryboardMode, ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
 import type { ScriptVideoAssetOverride, ScriptVideoAssetPlan } from './script-video-asset-plan.js'
 
 export type ScriptVideoVoiceAudio = {
@@ -70,6 +70,7 @@ export type ScriptVideoInput = {
   characterAppearanceNotes?: string
   systemPrompt?: string
   storyboardMode?: ScriptVideoStoryboardMode
+  customTemplate?: Pick<ScriptVideoStoryboardTemplate, 'id' | 'name' | 'content' | 'updatedAt'>
   production?: ScriptVideoProduction
   stylePreset?: ScriptVideoStylePreset
   deliverySpecs?: { aspectRatio?: string; resolution?: string; videoModel?: string }
@@ -133,12 +134,15 @@ export type ScriptVideoShot = z.infer<typeof shotFields> & { id: string }
 export type ScriptVideoCard = z.infer<typeof outlineFields> &
   Partial<z.infer<typeof formalContext>> & {
     excludedAssetIds?: string[]
+    excludeBlackVideoReference?: true
     manualAssetIds?: string[]
     manualReferenceAssetIds?: string[]
     assetBindingRequirements?: ScriptVideoAssetBindingRequirement[]
     assetOverrides?: ScriptVideoAssetOverride[]
     assetPlan?: ScriptVideoAssetPlan['cards'][number]
     manuallyAdded?: true
+    preservePromptFormat?: true
+    storyboardTemplateId?: string
     referenceFrameSettings?: ScriptVideoReferenceSettings
     promptNeedsSync?: boolean
     dialogueThrough?: ScriptVideoDialogueBoundary
@@ -183,7 +187,7 @@ export function getScriptVideoOutlineDurationIssues(
 
 export function resolveScriptVideoMentions(
   prompt: string,
-  assets: Array<{ id: string; name: string }>,
+  assets: ReadonlyArray<{ id: string; name: string }>,
 ) {
   const known = [...assets].filter((a) => a.name).sort((a, b) => b.name.length - a.name.length)
   const mentions: Array<{
@@ -927,6 +931,10 @@ function assetReferenceWarnings(input: Parameters<typeof assertScriptVideoCards>
   const assetById = new Map(assets.map(asset => [asset.id, asset]))
   for (const card of cards) {
     const forCard = ({ code, message }: ScriptVideoIssue) => ({ code, message, cardId: card.id })
+    if (card.preservePromptFormat) {
+      if (card.assetPlan) issues.push(...card.assetPlan.issues.map(forCard))
+      continue
+    }
     if (card.assetPlan) {
       issues.push(...card.assetPlan.issues.map(forCard))
       continue
@@ -968,12 +976,15 @@ function assetReferenceWarnings(input: Parameters<typeof assertScriptVideoCards>
 export function getScriptVideoContentWarnings(
   input: Parameters<typeof assertScriptVideoCards>[0] & { episodeNumber?: number },
 ): ScriptVideoIssue[] {
+  const preserveOnly = input.cards.length > 0 && input.cards.every(card => card.preservePromptFormat)
   const cards = input.cards.map(card => ({
     ...card,
-    prompt: omitScriptVideoRecapQuotes(
-      replaceScriptVideoPromptStyle(card.prompt, undefined, input.production?.stylePreset, input.production),
-      card.shots,
-    ),
+    prompt: card.preservePromptFormat
+      ? card.prompt
+      : omitScriptVideoRecapQuotes(
+          replaceScriptVideoPromptStyle(card.prompt, undefined, input.production?.stylePreset, input.production),
+          card.shots,
+        ),
   }))
   const timing: ScriptVideoIssue[] = []
   for (const card of cards) {
@@ -983,6 +994,12 @@ export function getScriptVideoContentWarnings(
     }
     if (hasInvalidScriptVideoTimeline(card.prompt, card.duration))
       timing.push({ code: 'PROMPT_TIMELINE', cardId: card.id, message: card.title + '的提示词时码可能存在空档、重叠或越界，可在分镜中核对。' })
+  }
+  if (preserveOnly) {
+    return [
+      ...assetReferenceWarnings(input),
+      ...timing,
+    ]
   }
   return [
     ...assetReferenceWarnings(input),
@@ -996,8 +1013,12 @@ export function getScriptVideoContentWarnings(
 /** Submitting a video or a formal delivery requires the complete document. Legacy
  * drafts stay editable, but cannot be delivered as though they already had this metadata. */
 export function assertScriptVideoFormal(input: Parameters<typeof assertScriptVideoCards>[0]) {
+  const preserveFormatCards = Array.isArray(input.cards) && input.cards.length > 0 &&
+    input.cards.every(card => card?.preservePromptFormat === true)
   const production = productionFields.safeParse(input.production)
-  const cards = z.array(formalFields).min(1).safeParse(input.cards)
+  const cards = preserveFormatCards
+    ? z.array(savedFields).min(1).safeParse(input.cards)
+    : z.array(formalFields).min(1).safeParse(input.cards)
   const issues: ScriptVideoIssue[] = []
   if (
     input.production?.stylePreset !== undefined &&
@@ -1005,7 +1026,7 @@ export function assertScriptVideoFormal(input: Parameters<typeof assertScriptVid
   ) {
     issues.push({ code: 'STYLE_PRESET_INVALID', message: '本集生成时的统一风格快照不完整' })
   }
-  if (!production.success)
+  if (!preserveFormatCards && !production.success)
     issues.push(
       ...production.error.issues.map((i) => ({
         code: 'PRODUCTION_MISSING',

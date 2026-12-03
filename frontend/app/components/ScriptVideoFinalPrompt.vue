@@ -67,7 +67,7 @@
           @focus="showPreview(part.reference, $event)"
           @blur="closeImagePreview"
           @click="jumpToReference(part.reference)"
-        >{{ workspace ? part.text : part.reference.displayTag }}</button>
+        >{{ workspace || part.text !== part.reference.tag ? part.text : part.reference.displayTag }}</button>
         <template v-else>{{ part.text }}</template>
       </template>
     </div>
@@ -162,12 +162,33 @@ const selectedAudio = computed(() => numberedReferences.value.find(reference => 
 const promptBody = computed(() => props.workspace ? props.prompt : props.prompt.slice(props.styleSection?.bodyStart ?? 0))
 const promptParts = computed(() => {
   const prompt = promptBody.value
-  const byTag = new Map(numberedReferences.value.map(reference => [reference.tag, reference]))
+  const byTag = new Map<string, Reference>(numberedReferences.value.map(reference => [reference.tag, reference]))
+  for (const reference of numberedReferences.value) {
+    if (reference.name && !byTag.has('@' + reference.name)) {
+      byTag.set('@' + reference.name, reference)
+    }
+  }
   if (!byTag.size) return [{ text: prompt, reference: undefined }]
-  const tags = [...byTag.keys()].sort((a, b) => b.length - a.length)
-    .map(tag => tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-  const tokens = new RegExp(`(${tags.join('|')})(?!\\d)`, 'g')
-  return prompt.split(tokens).filter(Boolean).map(text => ({ text, reference: byTag.get(text) }))
+  const patterns = [...byTag.keys()].sort((a, b) => b.length - a.length).map(tag => {
+    const prefix = tag.startsWith('@') ? '(?<![A-Za-z0-9_.-])' : '(?<!@)'
+    const suffix = /\d$/u.test(tag) ? '(?!\\d)'
+      : /[A-Za-z0-9_-]$/u.test(tag) ? '(?![A-Za-z0-9_-])' : ''
+    return prefix + tag.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&') + suffix
+  })
+  const tokens = new RegExp(patterns.join('|'), 'gu')
+  const parts: Array<{ text: string; reference?: Reference }> = []
+  let last = 0
+  for (const match of prompt.matchAll(tokens)) {
+    const start = match.index!
+    const text = match[0]
+    const reference = byTag.get(text)
+    if (!reference) continue
+    if (start > last) parts.push({ text: prompt.slice(last, start), reference: undefined })
+    parts.push({ text, reference })
+    last = start + text.length
+  }
+  if (last < prompt.length) parts.push({ text: prompt.slice(last), reference: undefined })
+  return parts
 })
 
 function showPreview(reference: Reference, event: Event, inline = false) {

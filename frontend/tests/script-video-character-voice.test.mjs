@@ -336,3 +336,36 @@ test('角色默认关闭模型配音，仅手动开启的角色勾选，参考�
   disabledCheckbox.props.onChange({currentTarget: {checked: false}})
   assert.deepEqual(disabled.events, [])
 })
+
+test('已有可用视频服务时后台刷新不禁用开始生成，粘贴多行提示词后可直接提交，缺项时提示原因', async () => {
+  const option = { key: '7/jimeng-seedance-2.0-mini', label: '即梦积分', configId: 7, model: 'jimeng-seedance-2.0-mini', resolution: '720p' }
+  const props = vue.reactive({
+    asset: character,
+    generationOptions: [option],
+    generationLoading: true,
+  })
+  const { nodes, redraw, events } = render(props)
+  nodes.find(n => n.type === 'button' && n.children === '生成角色声音').props.onClick()
+  let current = redraw()
+  // 声音描述为空时置灰并显示明确原因
+  assert.equal(current.find(n => n.type === 'select').props.disabled, false)
+  assert.equal(current.find(n => n.type === 'button' && n.children === '开始生成').props.disabled, true)
+  assert.ok(current.some(n => n.type === 'small' && n.children === '请先填写声音描述。'))
+
+  // 粘贴多行声音描述后，即使 generationLoading=true（后台刷新），开始生成立即可点
+  const pasted = '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n燕庆：短句咬字利落，重音明确，青年男声（35岁左右青年男声）：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
+  current.filter(n => n.type === 'textarea')[0].props['onUpdate:modelValue'](pasted)
+  current = redraw()
+  const submit = current.find(n => n.type === 'button' && n.children === '开始生成')
+  assert.equal(submit.props.disabled, false)
+  assert.equal(current.some(n => n.props?.class === 'sv-voice-blocked-hint'), false)
+  submit.props.onClick()
+  assert.equal(events[0][0], 'generate')
+  assert.equal(events[0][1].description, pasted)
+
+  // 声音描述超长时给出字数提示
+  current.filter(n => n.type === 'textarea')[0].props['onUpdate:modelValue']('声'.repeat(501))
+  current = redraw()
+  assert.equal(current.find(n => n.type === 'button' && n.children === '开始生成').props.disabled, true)
+  assert.ok(current.some(n => n.type === 'small' && typeof n.children === 'string' && n.children.includes('声音描述最多 500 字（当前 501 字）')))
+})

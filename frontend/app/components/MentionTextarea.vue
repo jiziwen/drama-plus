@@ -131,16 +131,16 @@
 
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
-import { User, MapPin, Package, Headphones, Film } from 'lucide-vue-next'
+import { User, MapPin, Package, Headphones, Film, Image as ImageIcon } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 import { thumbOf } from '~/composables/useMedia'
 import { activateScriptVideoAudio, deactivateScriptVideoAudio, useScriptVideoAudioPreview } from '~/composables/useScriptVideoAudioPreview'
 
 const { t } = useI18n()
 
-// 无图资产在下拉中显示分组图标兜底（场景=定位、道具=包裹、角色=人物）——按 kind code 判断，不依赖显示文案
-const groupIcon = (kind) => (kind === 'scene' ? MapPin : kind === 'prop' ? Package : kind === 'audio' ? Headphones : kind === 'video' ? Film : User)
-const mentionTokenGroup = kind => kind === 'scene' || kind === 'prop' || kind === 'creature' || kind === 'audio' || kind === 'video' ? kind : 'role'
+// 无图资产在下拉中显示分组图标兜底（场景=定位、道具=包裹、参考图=图片、角色=人物）——按 kind code 判断，不依赖显示文案
+const groupIcon = (kind) => (kind === 'scene' ? MapPin : kind === 'prop' ? Package : kind === 'reference' ? ImageIcon : kind === 'audio' ? Headphones : kind === 'video' ? Film : User)
+const mentionTokenGroup = kind => kind === 'scene' || kind === 'prop' || kind === 'creature' || kind === 'reference' || kind === 'audio' || kind === 'video' ? kind : 'role'
 
 const props = defineProps({
   modelValue: { type: String, default: '' },

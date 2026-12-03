@@ -27,7 +27,7 @@ let nextId = 0
 const modules: Record<string, unknown> = {
   vue: { ...vue, useId: () => `editor-${++nextId}`, resolveComponent: (name: string) => name, withDirectives: (node: unknown) => node,
     onMounted() {}, onBeforeUnmount() {} },
-  'lucide-vue-next': { Film: 'Film', Headphones: 'Headphones', LoaderCircle: 'LoaderCircle', Upload: 'Upload', X: 'X' },
+  'lucide-vue-next': { Film: 'Film', Headphones: 'Headphones', LoaderCircle: 'LoaderCircle', Upload: 'Upload', X: 'X', ZoomIn: 'ZoomIn' },
   './MentionTextarea.vue': { default: menu },
   '~/utils/scriptVideoClient': { finalPromptImageKind },
   '~/utils/scriptVideoCheckMessages': checkMessages,

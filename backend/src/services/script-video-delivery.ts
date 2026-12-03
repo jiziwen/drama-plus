@@ -100,6 +100,17 @@ const pictureDuties: Record<string, string> = {
   scene: '场景布局', prop: '道具形态', character: '人物造型', creature: '生物外形',
 }
 
+const STRUCTURED_STORYBOARD_LINE = /^(?:镜头\s*\d+|[（(]\s*\d+(?:\.\d+)?\s*[s秒]|画面|动作|运镜|机位|台词|对白|音效|配音|【配音指令】|人物[：:]|场景[：:]|道具[：:]|生物[：:]|承上|衔接|→|第\d+集)/u
+
+function formatCustomReferenceGuideLine(tag: string, beforeRaw: string, afterRaw: string): string | undefined {
+  const before = beforeRaw.trim().replace(/[：:]$/u, '').trim()
+  const after = afterRaw.trim()
+  if (!before && !after) return undefined
+  if (!before) return /^[：:，,。；;]/u.test(after) ? `${tag}${after}` : `${tag} ${after}`
+  if (!after) return `${tag} ${before}`
+  return /^[，,。；;：:]/u.test(after) ? `${tag} ${before}${after}` : `${tag} ${before}：${after}`
+}
+
 type ReferenceGuideRow = { tag: string; text: string }
 
 function removeLegacyReferenceNotes(prompt: string) {
@@ -1071,6 +1082,55 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     return markers?.size ? text.replace(/@/gu, (marker, offset) => markers.has(start + offset) ? '' : marker) : text
   }
 
+  const customGuideTextByAssetId = new Map<string, string>()
+  const liftedSpans: Array<{ start: number; end: number }> = []
+  const liftedMentions = new Set<ExplicitMention>()
+  if (referenceGuide && scan.mentions.length) {
+    for (const lineMatch of body.matchAll(/[^\r\n]+/gu)) {
+      const line = lineMatch[0]
+      const lineStart = lineMatch.index!
+      const lineEnd = lineStart + line.length
+      if (STRUCTURED_STORYBOARD_LINE.test(line.trim())) continue
+      const lineMentions = scan.mentions.filter(hit => hit.start >= lineStart && hit.end <= lineEnd)
+      if (lineMentions.length !== 1) continue
+      const hit = lineMentions[0]!
+      const asset = byId.get(hit.id)
+      if (!asset || hit.usage !== 'visual' || !isScriptVideoPromptUpload(asset) || !includedImageIds.has(asset.id)) continue
+      const index = indexByImage.get(asset.image)
+      if (!index) continue
+      const formatted = formatCustomReferenceGuideLine(
+        imageTag(index),
+        body.slice(lineStart, hit.start),
+        body.slice(hit.end, lineEnd),
+      )
+      if (!formatted) continue
+      const prior = customGuideTextByAssetId.get(asset.id)
+      if (!prior) {
+        customGuideTextByAssetId.set(asset.id, formatted)
+      } else {
+        const extra = formatted.slice(imageTag(index).length).trim().replace(/^[：:，,]/u, '').trim()
+        if (extra) customGuideTextByAssetId.set(asset.id, `${prior.replace(/[。；;]+$/u, '')}；${extra}`)
+      }
+      let spanEnd = lineEnd
+      if (body[spanEnd] === '\r' && body[spanEnd + 1] === '\n') spanEnd += 2
+      else if (body[spanEnd] === '\n' || body[spanEnd] === '\r') spanEnd += 1
+      liftedSpans.push({ start: lineStart, end: spanEnd })
+      liftedMentions.add(hit)
+    }
+  }
+  function appendWithoutLifted(text: string, from: number, to: number) {
+    if (!liftedSpans.length) return text + omitMissingMarkers(body.slice(from, to), from, missingMarkers)
+    let pos = from
+    for (const span of liftedSpans) {
+      if (span.end <= pos) continue
+      if (span.start >= to) break
+      if (span.start > pos) text += omitMissingMarkers(body.slice(pos, span.start), pos, missingMarkers)
+      pos = Math.max(pos, span.end)
+    }
+    if (pos < to) text += omitMissingMarkers(body.slice(pos, to), pos, missingMarkers)
+    return text
+  }
+
   let cursor = 0
   let output = ''
   let canonicalBody = ''
@@ -1100,7 +1160,9 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     // 规范编辑正文：始终保留显式 @ 资产名，不区分置前/逐处
     canonicalBody += body.slice(cursor, start) + originalText
 
-    if (referenceGuide) {
+    if (liftedMentions.has(mention)) {
+      output = appendWithoutLifted(output, cursor, start)
+    } else if (referenceGuide) {
       const roleVoice = usage === 'audio' && asset.kind === 'character'
       const speaker = pickedSpeaker ?? (roleVoice && previousMention?.id === id ? id : undefined)
       if (speaker && voiceTag && /^[ \t]*$/u.test(precedingText)) {
@@ -1109,9 +1171,9 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
           output += roleVoice ? `（使用${asset.name}的音色）` : `（使用${surface}音色）`
         }
       } else if (roleVoice) {
-        output += precedingText + `${asset.name}的音色`
+        output = appendWithoutLifted(output, cursor, start) + `${asset.name}的音色`
       } else {
-        output += precedingText + surface
+        output = appendWithoutLifted(output, cursor, start) + surface
       }
     } else {
       const rendered = !options.allowMissingReferences && unavailable.has(id) ? originalText
@@ -1132,7 +1194,10 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     previousMention = mention
   }
   canonicalBody += body.slice(cursor)
-  output += omitMissingMarkers(body.slice(cursor), cursor, missingMarkers)
+  output = appendWithoutLifted(output, cursor, body.length)
+  if (liftedSpans.length) {
+    output = output.replace(/\n{3,}/gu, '\n\n').replace(/^\n+|\n+$/gu, '')
+  }
   if (!referenceGuide && dubbingVoicesByLineStart.size) {
     let lineOffset = 0
     output = output.split('\n').map(line => {
@@ -1147,8 +1212,14 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const imageGuideRows = ordered.flatMap(asset => {
     const index = indexByImage.get(asset.image)!
     const tag = imageTag(index)
-    const duty = pictureDuties[asset.kind || ''] || '外观'
     if (!referenceGuide && !seedance25) return []
+    if (isScriptVideoPromptUpload(asset)) {
+      const text = referenceGuide
+        ? (customGuideTextByAssetId.get(asset.id) ?? `${tag} 是 ${asset.name} 参考图。`)
+        : `${tag} ${asset.name}（参考图）`
+      return [{ assetId: asset.id, tag, text }]
+    }
+    const duty = pictureDuties[asset.kind || ''] || '外观'
     const text = referenceGuide
       ? `${tag} 是 ${asset.name} 的${duty}参考图。`
       : `${tag} ${asset.name}（${duty}）`

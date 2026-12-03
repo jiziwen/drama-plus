@@ -445,6 +445,7 @@
             @promote-video-version="promoteVideoVersion(selectedCard!.id, $event)"
             @export="exportCards([selectedCard!])"
             @retry-final-prompt="finalPromptRefresh++"
+            @open-asset-detail="openAssetDetail"
           />
           <div v-else class="vp-empty">
             <Clapperboard :size="35" />
@@ -2508,6 +2509,8 @@ const editingManagedAsset = computed(() => {
   const subject = projectAssetPackages.value.find(group => group.versions.some(version => version.assetId === editingAssetId.value))
   const version = subject?.versions.find(item => item.assetId === editingAssetId.value)
   if (subject && version) return { ...version, primary: managedAssetPrimary(subject).assetId === version.assetId }
+  const asset = assets.value.find(item => item.id === editingAssetId.value)
+  if (asset) return { assetId: asset.id, label: asset.versionLabel || '默认', asset, primary: false }
 })
 const validation = ref<PreviewValidation>()
 const validationScope = ref('')

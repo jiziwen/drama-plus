@@ -188,6 +188,10 @@ p { line-height: 1.7; }
   --mention-color: #5b6973;
   --mention-background: rgba(91, 105, 115, 0.10);
 }
+[data-reference-asset-kind='reference'] {
+  --mention-color: #2b6cb0;
+  --mention-background: rgba(43, 108, 176, 0.11);
+}
 :root[data-theme="dark"] [data-reference-asset-kind='character'],
 :root[data-theme="dark"] [data-reference-asset-kind='role'],
 :root[data-studio-preview="cinematic"] [data-reference-asset-kind='character'],
@@ -219,6 +223,11 @@ p { line-height: 1.7; }
 :root[data-studio-preview="cinematic"] [data-reference-asset-kind='video'] {
   --mention-color: #b2c4d0;
   --mention-background: rgba(178, 196, 208, 0.11);
+}
+:root[data-theme="dark"] [data-reference-asset-kind='reference'],
+:root[data-studio-preview="cinematic"] [data-reference-asset-kind='reference'] {
+  --mention-color: #8cc8ff;
+  --mention-background: rgba(140, 200, 255, 0.13);
 }
 
 .card {

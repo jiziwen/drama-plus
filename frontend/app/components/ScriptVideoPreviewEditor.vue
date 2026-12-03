@@ -236,7 +236,7 @@
               <span class="sv-thumb" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" kind-icon-fallback /></span>
               <span class="sv-reference-picker-copy">
                 <strong>{{ asset.name }}</strong>
-                <small>{{ kindLabel(asset.kind) }}<template v-if="asset.kind !== 'audio' && !asset.image"> · 缺少参考图</template><template v-else-if="asset.kind === 'audio' && !asset.voiceAudio?.url"> · 缺少音频</template></small>
+                <small>{{ assetKindLabel(asset) }}<template v-if="asset.kind !== 'audio' && !asset.image"> · 缺少参考图</template><template v-else-if="asset.kind === 'audio' && !asset.voiceAudio?.url"> · 缺少音频</template></small>
               </span>
             </button>
           </div>
@@ -349,29 +349,47 @@
             v-for="asset in visibleReferenceAssets"
             :key="asset.id"
             class="sv-asset selected"
-            :title="asset.name"
           >
-            <button
-              type="button"
-              class="sv-reference-view"
-              :aria-label="asset.kind === 'audio' ? `试听音频 ${asset.name}` : `查看参考图 ${asset.name}`"
-              :aria-haspopup="asset.image || asset.kind === 'audio' && asset.voiceAudio?.url ? 'dialog' : undefined"
-              :disabled="asset.kind === 'audio' ? !asset.voiceAudio?.url : !asset.image"
+            <div
+              class="sv-reference-main"
               @pointerenter="showReferenceAssetPreview(asset, $event)"
               @pointerleave="closeBindingCandidatePreview"
-              @focus="showReferenceAssetPreview(asset, $event)"
-              @blur="closeBindingCandidatePreview"
-              @click="openAssetPreview(asset)"
             >
-              <span class="sv-thumb" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" kind-icon-fallback /></span>
-              <span class="sv-asset-copy">
-                <strong>{{ asset.name }}</strong>
-                <small :class="{ 'is-generating': asset.imageStatus === 'generating' }">
-                  <LoaderCircle v-if="asset.imageStatus === 'generating'" :size="10" class="animate-spin" aria-hidden="true" />
-                  {{ kindLabel(asset.kind) }} · {{ materialStatus(asset) }}
-                </small>
-              </span>
-            </button>
+              <button
+                type="button"
+                class="sv-reference-thumb"
+                :aria-label="hasAssetMedia(asset) ? (asset.kind === 'audio' ? `试听音频 ${asset.name}` : `查看参考图 ${asset.name}`) : `进入资产详情 ${asset.name}`"
+                :title="hasAssetMedia(asset) ? (asset.kind === 'audio' ? '点击试听音频' : '点击查看大图') : '暂无素材预览，点击进入详情补充'"
+                aria-haspopup="dialog"
+                @focus="showReferenceAssetPreview(asset, $event)"
+                @blur="closeBindingCandidatePreview"
+                @click="hasAssetMedia(asset) ? openAssetPreview(asset) : openAssetDetail(asset, $event)"
+              >
+                <span class="sv-thumb" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" kind-icon-fallback /></span>
+                <span v-if="hasAssetMedia(asset)" class="sv-thumb-preview-badge" aria-hidden="true">
+                  <Headphones v-if="asset.kind === 'audio'" :size="12" />
+                  <ZoomIn v-else :size="12" />
+                </span>
+              </button>
+              <button
+                type="button"
+                class="sv-reference-view"
+                :aria-label="`进入资产详情 ${asset.name}`"
+                :title="`${asset.name}（点击进入资产详情）`"
+                aria-haspopup="dialog"
+                @focus="showReferenceAssetPreview(asset, $event)"
+                @blur="closeBindingCandidatePreview"
+                @click="openAssetDetail(asset, $event)"
+              >
+                <span class="sv-asset-copy">
+                  <strong>{{ asset.name }}</strong>
+                  <small :class="{ 'is-generating': asset.imageStatus === 'generating' }">
+                    <LoaderCircle v-if="asset.imageStatus === 'generating'" :size="10" class="animate-spin" aria-hidden="true" />
+                    {{ assetKindLabel(asset) }} · {{ materialStatus(asset) }}
+                  </small>
+                </span>
+              </button>
+            </div>
             <button
               v-if="boundAssetIds.has(asset.id) || pendingPromptReferenceIds.includes(asset.id)"
               type="button"
@@ -540,15 +558,25 @@
       <div v-if="previewedMedia" class="sv-reference-dialog-content">
         <header>
           <h3 :id="mediaTitleId">{{ previewedMedia.name }}</h3>
-          <button
-            type="button"
-            class="sv-button sv-quiet"
-            :aria-label="`关闭${mediaLabel[previewedMedia.kind]}`"
-            autofocus
-            @click="mediaDialog?.close()"
-          >
-            <X :size="16" aria-hidden="true" />
-          </button>
+          <div class="sv-reference-dialog-actions">
+            <button
+              v-if="previewedMedia.assetId"
+              type="button"
+              class="sv-button sv-quiet"
+              @click="openPreviewedAssetDetail($event)"
+            >
+              查看详情
+            </button>
+            <button
+              type="button"
+              class="sv-button sv-quiet"
+              :aria-label="`关闭${mediaLabel[previewedMedia.kind]}`"
+              autofocus
+              @click="mediaDialog?.close()"
+            >
+              <X :size="16" aria-hidden="true" />
+            </button>
+          </div>
         </header>
         <p v-if="mediaPreviewFailed" class="sv-empty" role="status">
           {{ mediaLabel[previewedMedia.kind] }}加载失败
@@ -684,7 +712,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowReactive, shallowRef, useId, watch, type CSSProperties } from 'vue'
-import { Film, Headphones, LoaderCircle, Upload, X } from 'lucide-vue-next'
+import { Film, Headphones, LoaderCircle, Upload, X, ZoomIn } from 'lucide-vue-next'
 import MentionTextarea from './MentionTextarea.vue'
 import { mergeScriptVideoCheckMessages } from '~/utils/scriptVideoCheckMessages'
 import type { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
@@ -765,6 +793,7 @@ const emit = defineEmits<{
   export: []
   'promote-video-version': [url: string]
   'upload-prompt-media': [file: File, kind: 'image' | 'audio']
+  'open-asset-detail': [assetId: string, event?: MouseEvent]
 }>()
 function timecode(seconds: number) {
   const rest = Number((seconds % 60).toFixed(2))
@@ -930,7 +959,7 @@ const finalPromptModalParts = computed<Array<{ text: string; kind?: string; medi
   }
   for (const asset of props.assets) {
     if (!asset.name) continue
-    const kind = asset.kind || 'prop'
+    const kind = asset.kind !== 'audio' && isScriptVideoPromptUpload(asset) ? 'reference' : (asset.kind || 'prop')
     const media: FinalPromptModalMedia = kind === 'audio'
       ? { mediaKind: 'audio', url: asset.voiceAudio?.url ?? '', label: `@${asset.name}`, assetKind: 'audio' }
       : { mediaKind: 'image', url: asset.image, label: `@${asset.name}`, assetKind: kind }
@@ -1278,6 +1307,9 @@ const selectedAssets = computed(() => {
   const excluded = new Set(props.card.excludedAssetIds)
   return [...ids].filter(id => !excluded.has(id)).map(id => projectAssetsById.value.get(id)).filter((asset): asset is PreviewAsset => !!asset)
 })
+function assetKindLabel(asset: PreviewAsset) {
+  return asset.kind !== 'audio' && isScriptVideoPromptUpload(asset) ? '参考图' : kindLabel(asset.kind)
+}
 function materialStatus(asset: PreviewAsset) {
   const { imageIds, speakerIds, audioIds, contextIds, missingVoices } = materialUse.value
   const labels = []
@@ -1308,7 +1340,7 @@ const filteredAddableReferenceAssets = computed(() => {
   const list = query
     ? addableReferenceAssets.value.filter(asset =>
         asset.name.toLowerCase().includes(query) ||
-        kindLabel(asset.kind).includes(query) ||
+        assetKindLabel(asset).includes(query) ||
         (asset.aliases ?? []).some(alias => alias.toLowerCase().includes(query)))
     : addableReferenceAssets.value
   return list.slice(0, 30)
@@ -1354,21 +1386,34 @@ const modalAudio = ref<HTMLAudioElement>()
 const mediaDialog = ref<HTMLDialogElement>()
 const mediaTitleId = useId()
 const mediaLabel = { image: '参考图', video: '视频', audio: '音频' }
-type MediaPreview = { kind: keyof typeof mediaLabel; name: string; url: string }
+type MediaPreview = { kind: keyof typeof mediaLabel; name: string; url: string; assetId?: string }
 const previewedMedia = shallowRef<MediaPreview | null>(null)
 const mediaPreviewFailed = ref(false)
-async function openMediaPreview(kind: MediaPreview['kind'], name: string, url?: string) {
+function hasAssetMedia(asset: PreviewAsset) {
+  return asset.kind === 'audio' ? !!asset.voiceAudio?.url : !!asset.image
+}
+async function openMediaPreview(kind: MediaPreview['kind'], name: string, url?: string, assetId?: string) {
   if (!url) return
   closeBindingCandidatePreview()
   inlineVideo.value?.pause()
-  previewedMedia.value = { kind, name, url }
+  previewedMedia.value = { kind, name, url, assetId }
   mediaPreviewFailed.value = false
   await nextTick()
   if (mediaDialog.value?.isConnected && !mediaDialog.value.open) mediaDialog.value.showModal()
 }
 function openAssetPreview(asset: PreviewAsset) {
-  if (asset.kind === 'audio') return openMediaPreview('audio', asset.name, asset.voiceAudio?.url)
-  return openMediaPreview('image', asset.name, asset.image)
+  if (asset.kind === 'audio') return openMediaPreview('audio', asset.name, asset.voiceAudio?.url, asset.id)
+  return openMediaPreview('image', asset.name, asset.image, asset.id)
+}
+function openAssetDetail(asset: PreviewAsset, event?: MouseEvent) {
+  closeBindingCandidatePreview()
+  emit('open-asset-detail', asset.id, event)
+}
+function openPreviewedAssetDetail(event?: MouseEvent) {
+  const assetId = previewedMedia.value?.assetId
+  if (!assetId) return
+  mediaDialog.value?.close()
+  emit('open-asset-detail', assetId, event)
 }
 function clearMediaPreview() {
   modalVideo.value?.pause()
@@ -1388,8 +1433,8 @@ const mentionOptions = computed(() => {
       label: asset.name,
       value: asset.name,
       replaceBase: asset.assetIdentity?.split(/[｜|]/u, 1)[0]?.trim() || undefined,
-      kind: asset.kind,
-      group: kindLabel(asset.kind),
+      kind: isScriptVideoPromptUpload(asset) ? 'reference' : asset.kind,
+      group: assetKindLabel(asset),
       menuGroup: selectedIds.has(asset.id) && asset.image ? segmentReferenceGroup
         : episodeIds && !episodeIds.has(asset.id) ? outsideEpisodeGroup : undefined,
       image: asset.image.startsWith('/script-video-preview/') ? undefined : asset.image || undefined,
@@ -2661,6 +2706,14 @@ p {
 .sv-asset.selected {
   border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
 }
+.sv-reference-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.sv-reference-thumb,
 .sv-reference-view,
 .sv-reference-remove {
   display: flex;
@@ -2672,6 +2725,32 @@ p {
   text-align: left;
   cursor: pointer;
 }
+.sv-reference-thumb {
+  position: relative;
+  flex: none;
+  border-radius: var(--vp-corner-radius, 7px);
+}
+.sv-reference-thumb:focus-visible,
+.sv-reference-view:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--vp-corner-radius, 7px);
+}
+.sv-thumb-preview-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--vp-corner-radius, 7px);
+  background: rgba(8, 12, 18, 0.58);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  pointer-events: none;
+}
+.sv-reference-thumb:is(:hover, :focus-visible) .sv-thumb-preview-badge {
+  opacity: 1;
+}
 .sv-reference-view {
   flex: 1;
   gap: 6px;
@@ -2682,6 +2761,7 @@ p {
   cursor: default;
 }
 .sv-reference-view:not(:disabled):hover strong {
+  color: var(--accent-text, var(--text-0));
   text-decoration: underline;
 }
 .sv-reference-remove {
@@ -2773,6 +2853,12 @@ p {
 .sv-reference-dialog-content header h3 {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.sv-reference-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
 }
 .sv-reference-dialog-content :is(img, video) {
   display: block;

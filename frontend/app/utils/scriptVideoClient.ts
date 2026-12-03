@@ -1,5 +1,6 @@
 import type { PreviewAsset, PreviewCard } from './scriptVideoPreview'
 import type { ScriptVideoStoryboardMode } from '../../../backend/src/services/script-video-storyboard-mode'
+import { isScriptVideoPromptUpload } from '../../../backend/src/services/script-video-mentions'
 
 type FinalPromptMedia = { name: string; url: string }
 export type FinalPromptReference = FinalPromptMedia & { index: number; tag?: string; key?: string }
@@ -25,7 +26,7 @@ export function finalPromptImageKind(image: FinalPromptImage, assets: readonly P
   const source = image.url.replace(/^\//u, '')
   const asset = key ? assets.find(item => key === 'image:' + item.id)
     : source ? assets.find(item => item.name === image.name && item.image.replace(/^\//u, '') === source) : undefined
-  if (asset?.kind !== 'audio') return asset?.kind
+  if (asset?.kind !== 'audio') return asset && isScriptVideoPromptUpload(asset) ? 'reference' : asset?.kind
 }
 
 export class ScriptVideoRequestError extends Error {

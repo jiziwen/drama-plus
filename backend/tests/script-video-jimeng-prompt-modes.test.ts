@@ -864,3 +864,86 @@ test('方案 B（bodyOnly）：一旦改动即严格以编辑正文为准，清�
   assert.ok(spokenDelivered.prompt.indexOf('@图片1') < spokenDelivered.prompt.indexOf('@音频1'))
   assert.ok(spokenDelivered.prompt.indexOf('@音频1') < spokenDelivered.prompt.indexOf('@视频1'))
 })
+
+test('编辑器上传的自定义参考图直接提取同行的说明到参考素材区并去掉多余尾句，正式道具与行内引用保持正常', () => {
+  const layoutRef: ScriptVideoDeliveryAsset = {
+    id: 'layout-ref',
+    name: '截帧20-9',
+    kind: 'prop',
+    image: '/static/uploads/frame-20-9.png',
+    sourcePath: '截帧20-9.png',
+    requiresPromptMention: true,
+  }
+  const beachRef: ScriptVideoDeliveryAsset = {
+    id: 'beach-ref',
+    name: 'beach-4405371_1280',
+    kind: 'prop',
+    image: '/static/uploads/beach.png',
+    sourcePath: 'beach-4405371_1280.png',
+    requiresPromptMention: true,
+  }
+
+  // 1) 行首 "@上传图 说明" 与 "前缀：@上传图，说明" 均直接提取到参考素材，且正文不重复
+  const directiveCard: ScriptVideoDeliveryCard = {
+    ...card,
+    assetIds: ['gu', 'sword', 'layout-ref', 'beach-ref'],
+    manualAssetIds: ['layout-ref', 'beach-ref'],
+    finalPromptEdit: {
+      text: [
+        '第1集·分镜1（总时长：29.5秒）',
+        '',
+        '@beach-4405371_1280 232323',
+        '',
+        '镜头 01',
+        '画面与动作：@顾凌天_黑色锦袍手持@绣春刀。',
+        '',
+        '人物站位参考：@截帧20-9，但是不能将图片作为第一帧或者视频中的某一帧，只做站位参考',
+      ].join('\n'),
+      promptMode: 'reference-guide',
+      bodyOnly: true,
+      references: [
+        { tag: '@beach-4405371_1280', key: 'image:beach-ref', name: 'beach-4405371_1280', named: true },
+        { tag: '@顾凌天_黑色锦袍', key: 'image:gu', name: '顾凌天_黑色锦袍', named: true },
+        { tag: '@绣春刀', key: 'image:sword', name: '绣春刀', named: true },
+        { tag: '@截帧20-9', key: 'image:layout-ref', name: '截帧20-9', named: true },
+      ],
+    },
+  }
+  const guide = buildScriptVideoDelivery(directiveCard, [...assets, layoutRef, beachRef], options)
+  assert.match(guide.prompt, /@图片1 是 顾凌天_黑色锦袍 的人物造型参考图。\n/u)
+  assert.match(guide.prompt, /@图片2 232323\n/u)
+  assert.match(guide.prompt, /@图片3 是 绣春刀 的道具形态参考图。\n/u)
+  assert.match(guide.prompt, /@图片4 人物站位参考，但是不能将图片作为第一帧或者视频中的某一帧，只做站位参考/u)
+  assert.doesNotMatch(guide.prompt, /自定义参考图|具体参考方式以正文说明为准|截帧20-9 的道具形态/u)
+  // 正文不再重复独立参考说明行，而 editableBody 完整保留原文供编辑器展示
+  assert.doesNotMatch(guide.prompt.slice(guide.bodyStart), /232323|截帧20-9|beach-4405371_1280/u)
+  assert.match(guide.editableBody, /@beach-4405371_1280 232323/u)
+  assert.match(guide.editableBody, /人物站位参考：@截帧20-9/u)
+
+  // 2) 行内嵌在动作句中的自定义参考图不删正文，顶部用简短的「是 名称 参考图。」
+  const inlineMentionCard: ScriptVideoDeliveryCard = {
+    ...card,
+    assetIds: ['gu', 'layout-ref'],
+    manualAssetIds: ['layout-ref'],
+    finalPromptEdit: {
+      text: '镜头 01\n画面与动作：@顾凌天_黑色锦袍按@截帧20-9站位转身。',
+      promptMode: 'reference-guide',
+      bodyOnly: true,
+      references: [
+        { tag: '@顾凌天_黑色锦袍', key: 'image:gu', name: '顾凌天_黑色锦袍', named: true },
+        { tag: '@截帧20-9', key: 'image:layout-ref', name: '截帧20-9', named: true },
+      ],
+    },
+  }
+  const inlineMentionGuide = buildScriptVideoDelivery(inlineMentionCard, [...assets, layoutRef], options)
+  assert.match(inlineMentionGuide.prompt, /@图片2 是 截帧20-9 参考图。/u)
+  assert.match(inlineMentionGuide.prompt.slice(inlineMentionGuide.bodyStart), /顾凌天_黑色锦袍按截帧20-9站位转身。/u)
+
+  // 3) 逐处引用（Seedance 2.5）使用简短（参考图）
+  const inlineMode = buildScriptVideoDelivery(
+    { ...inlineMentionCard, finalPromptEdit: { ...inlineMentionCard.finalPromptEdit!, promptMode: 'inline' } },
+    [...assets, layoutRef],
+    { ...options, provider: 'aicost', model: 'seedance2.5-ae-480p', promptMode: 'inline' },
+  )
+  assert.match(inlineMode.prompt, /@图片2 截帧20-9（参考图）/u)
+})

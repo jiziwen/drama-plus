@@ -928,7 +928,7 @@ test('直接编辑最终提示词会同步更新预览、参考附件、视频�
     assert.equal(submissions.length, before)
 
     const preview = await previewScriptVideoPrompt({ ...request, selection: request })
-    assert.match(preview.prompt, /^参考素材：\n@图片2 是 新构图稿 的道具形态参考图。\n音频1 是 新增环境音 的声音参考/u)
+    assert.match(preview.prompt, /^参考素材：\n@图片2 是 新构图稿 参考图。\n音频1 是 新增环境音 的声音参考/u)
     assert.ok(preview.prompt.endsWith('保留@图片1，改用新构图稿和新增环境音的音色。旧参考已经遗失。'))
     assert.deepEqual(preview.images.map(item => [item.key, item.tag]), [['image:a', '@图片1'], ['image:new-photo', '@图片2']])
     assert.deepEqual(preview.audios.map(item => [item.key, item.tag]), [['audio:new-audio', '音频1']])

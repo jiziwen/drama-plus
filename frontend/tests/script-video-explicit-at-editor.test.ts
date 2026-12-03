@@ -25,7 +25,7 @@ const menu = { name: 'MentionTextarea' }
 const component: any = {}
 const modules: Record<string, unknown> = {
   vue,
-  'lucide-vue-next': { Film: 'Film', Headphones: 'Headphones', LoaderCircle: 'LoaderCircle', Upload: 'Upload', X: 'X' },
+  'lucide-vue-next': { Film: 'Film', Headphones: 'Headphones', LoaderCircle: 'LoaderCircle', Upload: 'Upload', X: 'X', ZoomIn: 'ZoomIn' },
   './MentionTextarea.vue': { default: menu },
   '~/composables/useMedia': { thumbOf: (url: string) => url },
   '~/composables/useScriptVideoAudioPreview': { activateScriptVideoAudio() {}, deactivateScriptVideoAudio() {} },
@@ -40,7 +40,13 @@ const modules: Record<string, unknown> = {
   '../../../backend/src/services/script-video-style': styleModule,
   '../../../backend/src/services/script-video-asset-bindings': bindingsModule,
 }
-runInNewContext(outputText, { exports: component, setTimeout, clearTimeout, require: (id: string) => modules[id] })
+runInNewContext(outputText, {
+  exports: component,
+  setTimeout,
+  clearTimeout,
+  window: { innerWidth: 1280, innerHeight: 800, addEventListener() {}, removeEventListener() {} },
+  require: (id: string) => modules[id],
+})
 
 function flatten(node: any): any[] {
   if (!node) return []
@@ -184,4 +190,53 @@ test('最终提示词弹窗移入 @图片/@音频/@视频 可预览图片、音�
   assert.ok(restoreBtn)
   restoreBtn.props.onClick()
   assert.equal(props.card.excludeBlackVideoReference, undefined)
+})
+
+test('本段参考素材支持移入浮层预览、点击缩略图看大图/试听以及点击名称或弹窗直达资产详情', async () => {
+  const fang: preview.PreviewAsset = { id: 'fang', kind: 'character', name: '方闲_白袍造型', image: '/static/fang.png' }
+  const missing: preview.PreviewAsset = { id: 'stone', kind: 'prop', name: '巨石', image: '' }
+  const card: preview.PreviewCard = {
+    id: 'c3', title: '片段3', summary: '', duration: 6, assetIds: ['fang', 'stone'],
+    shots: [], prompt: '动作：@方闲_白袍造型靠近@巨石。', status: 'draft', version: 1, combat: false,
+  }
+  const detailCalls: string[] = []
+  const props = vue.reactive({ card, assets: [fang, missing], tab: 'prompt' as const, promptMode: 'reference-guide' as const })
+  const draw = component.default.setup(props, {
+    expose() {},
+    emit(event: string, payload: any) {
+      if (event === 'open-asset-detail') detailCalls.push(String(payload))
+    },
+  })
+  const nodes = () => flatten(draw({}, []))
+  // 1. 移入素材主区域触发原图浮层预览，移出关闭
+  const mains = nodes().filter(n => n.type === 'div' && n.props?.class === 'sv-reference-main')
+  assert.equal(mains.length, 2)
+  mains[0].props.onPointerenter({
+    pointerType: 'mouse',
+    currentTarget: { getBoundingClientRect: () => ({ left: 900, top: 160, bottom: 196 }) },
+  })
+  assert.ok(nodes().some(n => n.type === 'figure' && n.props?.class === 'sv-binding-candidate-preview'))
+  mains[0].props.onPointerleave()
+  assert.ok(!nodes().some(n => n.type === 'figure' && n.props?.class === 'sv-binding-candidate-preview'))
+
+  // 2. 点击有图素材的缩略图打开大图弹窗，并可从弹窗点击「查看详情」进入详情
+  const fangThumb = nodes().find(n => n.type === 'button' && n.props?.['aria-label'] === '查看参考图 方闲_白袍造型')
+  assert.ok(fangThumb)
+  await fangThumb.props.onClick()
+  const detailInModal = nodes().find(n => n.type === 'button' && textOf(n).trim() === '查看详情')
+  assert.ok(detailInModal)
+  detailInModal.props.onClick({})
+  assert.deepEqual(detailCalls, ['fang'])
+
+  // 3. 点击名称区域直接进入资产详情
+  const fangNameBtn = nodes().find(n => n.type === 'button' && n.props?.['aria-label'] === '进入资产详情 方闲_白袍造型')
+  assert.ok(fangNameBtn)
+  fangNameBtn.props.onClick({})
+  assert.deepEqual(detailCalls, ['fang', 'fang'])
+
+  // 4. 无图资产点击缩略图也直接进入资产详情，不会无法点击
+  const missingThumb = nodes().find(n => n.type === 'button' && n.props?.['aria-label'] === '进入资产详情 巨石' && n.props?.class === 'sv-reference-thumb')
+  assert.ok(missingThumb)
+  missingThumb.props.onClick({})
+  assert.deepEqual(detailCalls, ['fang', 'fang', 'stone'])
 })

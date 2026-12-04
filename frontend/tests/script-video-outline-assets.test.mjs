@@ -76,6 +76,7 @@ test('生成本集分镜校验先提取资产门禁，资产就绪后自动确�
     projectStoryboardMode: { value: 'cultivation' },
     projectCombatEnabled: { value: true },
     projectCombatMode: { value: 'builtin' },
+    projectAssetExtractionMode: { value: 'builtin' },
     projectSystemPrompt: { value: '紧凑镜头' },
     textRequestOptions: () => ({ configId: 7, model: 'gemini-test' }),
     beginTextRun: (projectId, episodeId, action) => ({ projectId, episodeId, action }),
@@ -112,6 +113,7 @@ test('生成本集分镜校验先提取资产门禁，资产就绪后自动确�
     model: 'gemini-test',
     combatEnabled: true,
     combatMode: 'builtin',
+    assetExtractionMode: 'builtin',
     systemPrompt: '紧凑镜头',
   }])
   assert.equal(restoredStage.value, 'production')
@@ -158,6 +160,7 @@ test('存在已保存分段断点时，主按钮默认续传，重头生成必�
     projectStoryboardMode: { value: 'custom:tpl-1' },
     projectCombatEnabled: { value: true },
     projectCombatMode: { value: 'builtin' },
+    projectAssetExtractionMode: { value: 'builtin' },
     projectSystemPrompt: { value: '' },
     textRequestOptions: () => ({ configId: 7, model: 'gpt-6.2' }),
     beginTextRun: (projectId, episodeId, action) => ({ projectId, episodeId, action }),

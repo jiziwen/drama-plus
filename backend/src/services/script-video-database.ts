@@ -6,6 +6,7 @@ import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
 import type { ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
 import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
+import type { ScriptVideoAssetExtractionTemplate } from './script-video-asset-extraction-mode.js'
 
 type StoryboardTemplateRow = {
   id: string
@@ -95,6 +96,14 @@ export class ScriptVideoDatabase {
         updated_at TEXT NOT NULL
       );
       CREATE TABLE IF NOT EXISTS combat_templates (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        description TEXT NOT NULL,
+        content TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS asset_extraction_templates (
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
         description TEXT NOT NULL,
@@ -324,6 +333,36 @@ export class ScriptVideoDatabase {
 
   deleteCombatTemplate(id: string): boolean {
     const result = this.db.prepare('DELETE FROM combat_templates WHERE id=?').run(id)
+    return result.changes > 0
+  }
+
+  listAssetExtractionTemplates(): ScriptVideoAssetExtractionTemplate[] {
+    const rows = this.db.prepare<[], StoryboardTemplateRow>(
+      'SELECT id,name,description,content,created_at,updated_at FROM asset_extraction_templates ORDER BY created_at ASC, id ASC',
+    ).all()
+    return rows.map(row => this.mapStoryboardTemplate(row))
+  }
+
+  getAssetExtractionTemplate(id: string): ScriptVideoAssetExtractionTemplate | undefined {
+    const row = this.db.prepare<[string], StoryboardTemplateRow>(
+      'SELECT id,name,description,content,created_at,updated_at FROM asset_extraction_templates WHERE id=?',
+    ).get(id)
+    return row ? this.mapStoryboardTemplate(row) : undefined
+  }
+
+  countAssetExtractionTemplates(): number {
+    const row = this.db.prepare<[], { total: number }>('SELECT COUNT(*) AS total FROM asset_extraction_templates').get()
+    return row?.total ?? 0
+  }
+
+  putAssetExtractionTemplate(template: ScriptVideoAssetExtractionTemplate) {
+    this.db.prepare(`INSERT INTO asset_extraction_templates(id,name,description,content,created_at,updated_at) VALUES(?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET name=excluded.name,description=excluded.description,content=excluded.content,updated_at=excluded.updated_at`)
+      .run(template.id, template.name, template.description, template.content, template.createdAt, template.updatedAt)
+  }
+
+  deleteAssetExtractionTemplate(id: string): boolean {
+    const result = this.db.prepare('DELETE FROM asset_extraction_templates WHERE id=?').run(id)
     return result.changes > 0
   }
 }

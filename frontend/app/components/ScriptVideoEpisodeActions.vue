@@ -14,7 +14,7 @@
         type="button"
         class="btn btn-ghost btn-sm ep-settings-summary"
         :disabled="disabled"
-        title="点击打开项目设置调整分镜模板、打斗提示与附加说明"
+        title="点击打开项目设置调整资产提取模板、分镜模板、打斗提示与附加说明"
         @click="emit('open-settings')"
       >
         <SlidersHorizontal :size="12" aria-hidden="true" />
@@ -255,6 +255,12 @@ import {
   type ScriptVideoCombatMode,
   type ScriptVideoCombatTemplate,
 } from '../../../backend/src/services/script-video-combat-mode'
+import {
+  customAssetExtractionTemplateId,
+  DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE,
+  type ScriptVideoAssetExtractionMode,
+  type ScriptVideoAssetExtractionTemplate,
+} from '../../../backend/src/services/script-video-asset-extraction-mode'
 import type { ScriptVideoClientJob, ScriptVideoJobProgress } from '~/utils/scriptVideoClient'
 
 export type TextModelChoice = {
@@ -306,6 +312,8 @@ const props = defineProps<{
   textSelection: string
   storyboardMode: ScriptVideoStoryboardMode
   customTemplates?: readonly ScriptVideoStoryboardTemplate[]
+  assetExtractionMode?: ScriptVideoAssetExtractionMode
+  customAssetExtractionTemplates?: readonly ScriptVideoAssetExtractionTemplate[]
   combatEnabled: boolean
   combatMode?: ScriptVideoCombatMode
   customCombatTemplates?: readonly ScriptVideoCombatTemplate[]
@@ -345,6 +353,13 @@ const settingsSummary = computed(() => {
     const found = id ? props.customTemplates?.find(item => item.id === id) : undefined
     storyboardLabel = found ? found.name : '自定义分镜'
   }
+  const assetMode = props.assetExtractionMode ?? DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE
+  let assetLabel = ''
+  if (assetMode !== 'builtin') {
+    const id = customAssetExtractionTemplateId(assetMode)
+    const found = id ? props.customAssetExtractionTemplates?.find(item => item.id === id) : undefined
+    assetLabel = found ? `提取·${found.name}` : '自定义提取'
+  }
   const combatMode = props.combatMode ?? DEFAULT_SCRIPT_VIDEO_COMBAT_MODE
   let combatLabel = '打斗关'
   if (props.combatEnabled) {
@@ -356,7 +371,7 @@ const settingsSummary = computed(() => {
       combatLabel = found ? `打斗·${found.name}` : '自定义打斗'
     }
   }
-  return `${storyboardLabel} · ${combatLabel}`
+  return [assetLabel, storyboardLabel, combatLabel].filter(Boolean).join(' · ')
 })
 
 const defaultTextLabel = computed(() => {

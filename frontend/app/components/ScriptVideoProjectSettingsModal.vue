@@ -16,6 +16,18 @@
         type="button"
         role="tab"
         class="sv-ps-tab"
+        :class="{ active: activeTab === 'asset-extraction' }"
+        :aria-selected="activeTab === 'asset-extraction'"
+        @click="activeTab = 'asset-extraction'"
+      >
+        <Sparkles :size="14" aria-hidden="true" />
+        <span>资产提取</span>
+        <span class="sv-ps-tab-pill">{{ assetExtractionModeBadge }}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="sv-ps-tab"
         :class="{ active: activeTab === 'storyboard' }"
         :aria-selected="activeTab === 'storyboard'"
         @click="activeTab = 'storyboard'"
@@ -257,6 +269,37 @@
       </section>
     </div>
 
+    <div v-else-if="activeTab === 'asset-extraction'" class="sv-ps-embedded" role="tabpanel">
+      <div class="sv-ps-embedded-bar">
+        <div class="sv-ps-inline">
+          <label :for="assetExtractionSelectId">当前提取模板</label>
+          <BaseSelect
+            :model-value="assetExtractionMode"
+            :input-id="assetExtractionSelectId"
+            :options="assetExtractionModeOptions"
+            :searchable="false"
+            variant="inspector"
+            menu-class="vp-workspace-menu"
+            aria-label="当前资产提取模板"
+            :disabled="!canEditSharedProject"
+            @update:model-value="onSelectAssetExtractionMode"
+          />
+        </div>
+        <span class="sv-ps-diff-hint">
+          单集提取、批量并发提取及分镜前自动提取均按所选模板执行
+        </span>
+      </div>
+      <ScriptVideoAssetExtractionTemplateModal
+        :templates="assetExtractionTemplates"
+        :active-mode="assetExtractionMode"
+        :create-template="createAssetExtractionTemplate"
+        :update-template="updateAssetExtractionTemplate"
+        :delete-template="deleteAssetExtractionTemplate"
+        @select-mode="emit('update:assetExtractionMode', $event)"
+        @close="emit('close')"
+      />
+    </div>
+
     <div v-else-if="activeTab === 'storyboard'" class="sv-ps-embedded" role="tabpanel">
       <div class="sv-ps-embedded-bar">
         <div class="sv-ps-inline">
@@ -345,8 +388,17 @@ import {
   Package,
   Plus,
   SlidersHorizontal,
+  Sparkles,
   Swords,
 } from 'lucide-vue-next'
+import {
+  customAssetExtractionTemplateId,
+  DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE,
+  isScriptVideoAssetExtractionMode,
+  toCustomAssetExtractionMode,
+  type ScriptVideoAssetExtractionMode,
+  type ScriptVideoAssetExtractionTemplate,
+} from '../../../backend/src/services/script-video-asset-extraction-mode'
 import {
   customStoryboardTemplateId,
   isScriptVideoStoryboardMode,
@@ -364,7 +416,7 @@ import {
 } from '../../../backend/src/services/script-video-combat-mode'
 import { DEFAULT_VIDEO_PROMPT_MODE, type ScriptVideoPromptMode } from '../../../backend/src/services/video-prompt-mode'
 
-export type ProjectSettingsTab = 'general' | 'storyboard' | 'combat'
+export type ProjectSettingsTab = 'general' | 'asset-extraction' | 'storyboard' | 'combat'
 
 const props = defineProps<{
   initialTab?: ProjectSettingsTab
@@ -389,6 +441,8 @@ const props = defineProps<{
   projectResolution: string
   projectResolutionOptions: ReadonlyArray<{ value: string; label: string }>
   videoPromptMode: ScriptVideoPromptMode
+  assetExtractionMode: ScriptVideoAssetExtractionMode
+  assetExtractionTemplates: readonly ScriptVideoAssetExtractionTemplate[]
   storyboardMode: ScriptVideoStoryboardMode
   storyboardTemplates: readonly ScriptVideoStoryboardTemplate[]
   combatEnabled: boolean
@@ -396,6 +450,9 @@ const props = defineProps<{
   combatTemplates: readonly ScriptVideoCombatTemplate[]
   systemPrompt: string
   characterAppearanceNotes: string
+  createAssetExtractionTemplate: (input: { name: string; description: string; content: string }) => Promise<ScriptVideoAssetExtractionTemplate>
+  updateAssetExtractionTemplate: (id: string, input: { name: string; description: string; content: string }) => Promise<ScriptVideoAssetExtractionTemplate>
+  deleteAssetExtractionTemplate: (id: string) => Promise<void>
   createStoryboardTemplate: (input: { name: string; description: string; content: string }) => Promise<ScriptVideoStoryboardTemplate>
   updateStoryboardTemplate: (id: string, input: { name: string; description: string; content: string }) => Promise<ScriptVideoStoryboardTemplate>
   deleteStoryboardTemplate: (id: string) => Promise<void>
@@ -407,6 +464,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:projectResolution': [value: string]
   'update:videoPromptMode': [value: ScriptVideoPromptMode]
+  'update:assetExtractionMode': [value: ScriptVideoAssetExtractionMode]
   'update:storyboardMode': [value: ScriptVideoStoryboardMode]
   'update:combatEnabled': [value: boolean]
   'update:combatMode': [value: ScriptVideoCombatMode]
@@ -424,6 +482,7 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const assetExtractionSelectId = useId()
 const storyboardSelectId = useId()
 const combatSelectId = useId()
 const activeTab = ref<ProjectSettingsTab>(props.initialTab ?? 'general')
@@ -436,6 +495,14 @@ const videoPromptModeOptions: ReadonlyArray<{ value: ScriptVideoPromptMode; labe
 watch(() => props.initialTab, (next) => {
   if (next) activeTab.value = next
 })
+
+const assetExtractionModeOptions = computed(() => [
+  { value: 'builtin', label: '内置标准提取' },
+  ...props.assetExtractionTemplates.map(template => ({
+    value: toCustomAssetExtractionMode(template.id),
+    label: `自定义 · ${template.name}`,
+  })),
+])
 
 const storyboardModeOptions = computed(() => [
   { value: 'cultivation', label: '修仙分镜' },
@@ -465,12 +532,26 @@ function formatStoryboardLabel(mode?: ScriptVideoStoryboardMode): string {
 const storyboardModeBadge = computed(() => formatStoryboardLabel(props.storyboardMode))
 const episodeStoryboardModeLabel = computed(() => formatStoryboardLabel(props.episodeStoryboardMode))
 
+const assetExtractionModeBadge = computed(() => {
+  if (!props.assetExtractionMode || props.assetExtractionMode === 'builtin') return '内置'
+  const id = customAssetExtractionTemplateId(props.assetExtractionMode)
+  const found = id ? props.assetExtractionTemplates.find(item => item.id === id) : undefined
+  return found ? `自定义 · ${found.name}` : '自定义'
+})
+
 const combatModeBadge = computed(() => {
   if (!props.combatMode || props.combatMode === 'builtin') return '内置'
   const id = customCombatTemplateId(props.combatMode)
   const found = id ? props.combatTemplates.find(item => item.id === id) : undefined
   return found ? found.name : '自定义'
 })
+
+function onSelectAssetExtractionMode(value: string | number | null | undefined) {
+  emit(
+    'update:assetExtractionMode',
+    isScriptVideoAssetExtractionMode(value) ? value : DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE,
+  )
+}
 
 function onSelectStoryboardMode(value: string | number | null | undefined) {
   emit('update:storyboardMode', isScriptVideoStoryboardMode(value) ? value : 'cultivation')
@@ -496,6 +577,7 @@ function onSelectCombatModeFromTemplate(mode: ScriptVideoCombatMode) {
 }
 .sv-ps-tabs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   padding: 10px 20px;

@@ -3,7 +3,7 @@ import type Database from 'better-sqlite3'
 import type { extractScriptVideoAssets, ScriptVideoAssetExtractionCheckpoint } from './script-video-asset-extraction.js'
 
 export type AssetExtractionJobInput = Pick<Parameters<typeof extractScriptVideoAssets>[0],
-  'sources' | 'existingAssets' | 'style' | 'configId' | 'model'>
+  'sources' | 'existingAssets' | 'style' | 'configId' | 'model' | 'customTemplate'>
 
 type ExtractionStage = { title: string; episodeNumber?: number; episodeId?: string }
 export type AssetExtractionProgress = { completed: number; total: number; stage?: ExtractionStage }

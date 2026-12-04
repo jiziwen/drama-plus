@@ -39,6 +39,7 @@ import { listScriptVideoVersions, type ScriptVideoVersion } from './script-video
 import { scriptVideoReferenceSettings, type ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 import type { ScriptVideoStoryboardMode, ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
 import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
+import type { ScriptVideoAssetExtractionTemplate } from './script-video-asset-extraction-mode.js'
 import { previousScriptVideoRender } from './script-video-predecessor.js'
 import { isScriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { scriptVideoAssetImagePrompt } from './script-video-asset-image-prompt.js'
@@ -2407,6 +2408,80 @@ export class ScriptVideoStore {
     assertId(templateId)
     if (!this.catalog.deleteCombatTemplate(templateId)) {
       throw new ScriptVideoStoreError('打斗模板不存在', 404, 'NOT_FOUND')
+    }
+  }
+
+  async listAssetExtractionTemplates(): Promise<ScriptVideoAssetExtractionTemplate[]> {
+    await this.init
+    return this.catalog.listAssetExtractionTemplates()
+  }
+
+  async getAssetExtractionTemplate(templateId: string): Promise<ScriptVideoAssetExtractionTemplate | undefined> {
+    await this.init
+    assertId(templateId)
+    return this.catalog.getAssetExtractionTemplate(templateId)
+  }
+
+  async createAssetExtractionTemplate(
+    input: { name?: unknown; description?: unknown; content?: unknown },
+  ): Promise<ScriptVideoAssetExtractionTemplate> {
+    await this.init
+    const name = typeof input.name === 'string' ? input.name.trim() : ''
+    const description = typeof input.description === 'string' ? input.description.trim() : ''
+    const content = typeof input.content === 'string' ? input.content.replace(/\r\n?/gu, '\n').trim() : ''
+    if (!name || name.length > 80) throw new ScriptVideoStoreError('资产提取模板名称必填且不能超过 80 字')
+    if (description.length > 300) throw new ScriptVideoStoreError('资产提取模板简介不能超过 300 字')
+    if (!content || content.length > 120_000) throw new ScriptVideoStoreError('资产提取提示词正文必填且不能超过 120000 字')
+    if (this.catalog.countAssetExtractionTemplates() >= 50) throw new ScriptVideoStoreError('最多保存 50 套自定义资产提取模板')
+    const now = new Date().toISOString()
+    const template: ScriptVideoAssetExtractionTemplate = {
+      id: `aet-${randomUUID().replace(/-/g, '').slice(0, 12)}`,
+      name,
+      description,
+      content,
+      createdAt: now,
+      updatedAt: now,
+    }
+    this.catalog.putAssetExtractionTemplate(template)
+    return template
+  }
+
+  async updateAssetExtractionTemplate(
+    templateId: string,
+    patch: { name?: unknown; description?: unknown; content?: unknown },
+  ): Promise<ScriptVideoAssetExtractionTemplate> {
+    await this.init
+    assertId(templateId)
+    const existing = this.catalog.getAssetExtractionTemplate(templateId)
+    if (!existing) throw new ScriptVideoStoreError('资产提取模板不存在', 404, 'NOT_FOUND')
+    const name = patch.name !== undefined
+      ? (typeof patch.name === 'string' ? patch.name.trim() : '')
+      : existing.name
+    const description = patch.description !== undefined
+      ? (typeof patch.description === 'string' ? patch.description.trim() : '')
+      : existing.description
+    const content = patch.content !== undefined
+      ? (typeof patch.content === 'string' ? patch.content.replace(/\r\n?/gu, '\n').trim() : '')
+      : existing.content
+    if (!name || name.length > 80) throw new ScriptVideoStoreError('资产提取模板名称必填且不能超过 80 字')
+    if (description.length > 300) throw new ScriptVideoStoreError('资产提取模板简介不能超过 300 字')
+    if (!content || content.length > 120_000) throw new ScriptVideoStoreError('资产提取提示词正文必填且不能超过 120000 字')
+    const updated: ScriptVideoAssetExtractionTemplate = {
+      ...existing,
+      name,
+      description,
+      content,
+      updatedAt: new Date().toISOString(),
+    }
+    this.catalog.putAssetExtractionTemplate(updated)
+    return updated
+  }
+
+  async deleteAssetExtractionTemplate(templateId: string): Promise<void> {
+    await this.init
+    assertId(templateId)
+    if (!this.catalog.deleteAssetExtractionTemplate(templateId)) {
+      throw new ScriptVideoStoreError('资产提取模板不存在', 404, 'NOT_FOUND')
     }
   }
 }

@@ -23,6 +23,13 @@ import {
   mergeScriptVideoProjectAsset,
 } from '../services/script-video-asset-merge.js'
 import { mergeScriptVideoProjectVoices, type ScriptVideoVoiceAssignment } from '../services/script-video-project-voices.js'
+import {
+  customAssetExtractionTemplateId,
+  DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE,
+  isScriptVideoAssetExtractionMode,
+  type ScriptVideoAssetExtractionMode,
+  type ScriptVideoAssetExtractionTemplate,
+} from '../services/script-video-asset-extraction-mode.js'
 import { isSameScriptVideoSceneAssetVersion, scriptVideoSceneAssetVersionKey } from '../services/script-video-asset-package.js'
 import { ScriptVideoStoreError, type ScriptVideoProject, type ScriptVideoStore } from '../services/script-video-store.js'
 import { scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from '../services/script-video-episode-assets.js'
@@ -37,6 +44,7 @@ const modelOptions = z.object({
   model: z.string().trim().min(1).max(300).optional(),
 })
 const extractionInput = modelOptions.extend({
+  assetExtractionMode: z.string().trim().min(1).max(120).optional(),
   sources: z.array(z.object({
     episodeId: z.string().regex(/^[A-Za-z0-9_-]{1,100}$/u).optional(),
     title: z.string().trim().min(1).max(400),
@@ -46,6 +54,7 @@ const extractionInput = modelOptions.extend({
   restartJobId: z.uuid().optional(),
 })
 const batchExtractionInput = modelOptions.extend({
+  assetExtractionMode: z.string().trim().min(1).max(120).optional(),
   episodeIds: z.array(z.string().regex(/^[A-Za-z0-9_-]{1,100}$/u)).max(2000).optional(),
   concurrency: z.number().int().min(1).max(MAX_ASSET_EXTRACTION_CONCURRENCY).optional(),
   force: z.boolean().optional(),
@@ -240,6 +249,26 @@ export function registerScriptVideoAssetExtractionRoutes(
   const handleError = (c: Context, error: unknown) => respondError(c,
     error instanceof ScriptVideoAssetExtractionJobError ? new ScriptVideoStoreError(error.message, error.status, error.code) : error)
 
+  async function resolveExtractionCustomTemplate(
+    project: ScriptVideoProject,
+    requestedMode?: string,
+  ): Promise<Pick<ScriptVideoAssetExtractionTemplate, 'id' | 'name' | 'content'> | undefined> {
+    if (requestedMode !== undefined && !isScriptVideoAssetExtractionMode(requestedMode)) {
+      throw new ScriptVideoStoreError('资产提取模板模式无效，请选择内置模板或有效的自定义资产提取模板')
+    }
+    const rawMode = requestedMode ?? project.settings?.assetExtractionMode
+    const effectiveMode: ScriptVideoAssetExtractionMode = isScriptVideoAssetExtractionMode(rawMode)
+      ? rawMode
+      : DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE
+    const templateId = customAssetExtractionTemplateId(effectiveMode)
+    if (!templateId) return undefined
+    const template = await store.getAssetExtractionTemplate(templateId)
+    if (!template) {
+      throw new ScriptVideoStoreError('所选自定义资产提取模板不存在，请重新选择或先创建模板', 404, 'ASSET_EXTRACTION_TEMPLATE_NOT_FOUND')
+    }
+    return { id: template.id, name: template.name, content: template.content }
+  }
+
   function runExtraction(
     jobs: ScriptVideoAssetExtractionJobs,
     claim: AssetExtractionClaim,
@@ -346,12 +375,13 @@ export function registerScriptVideoAssetExtractionRoutes(
       if (!input.success) throw new ScriptVideoStoreError('请检查导入的剧本和文字模型设置。')
       const id = c.req.param('id')
       const jobs = await store.assetExtractionJobsFor(id)
-      const { model, configId, restartJobId } = input.data
+      const { model, configId, restartJobId, assetExtractionMode } = input.data
       let sources = input.data.sources
       const scopeKey = scriptVideoExtractionScopeKey(sources ?? [])
       const previous = jobs.get(id, scopeKey)
       if (previous?.status === 'running') return success(c, previous)
       const project = await store.get(id)
+      const customTemplate = await resolveExtractionCustomTemplate(project, assetExtractionMode)
       if (!sources?.length) {
         sources = project.episodes.flatMap(episode => {
           const script = scriptVideoEpisodeAssetScript(episode)
@@ -369,6 +399,7 @@ export function registerScriptVideoAssetExtractionRoutes(
         sources, model, configId,
         existingAssets: buildScriptVideoExtractionExistingAssets(project.assets),
         style: project.settings?.stylePreset?.prefix,
+        ...(customTemplate && { customTemplate }),
       }, restartJobId, { scopeKey })
       if (!run) return success(c, job)
       runExtraction(jobs, run)
@@ -385,7 +416,8 @@ export function registerScriptVideoAssetExtractionRoutes(
       const jobs = await store.assetExtractionJobsFor(id)
       const project = await store.get(id)
       const concurrency = parsed.data.concurrency ?? DEFAULT_ASSET_EXTRACTION_CONCURRENCY
-      const { model, configId, episodeIds, force, restartFailed } = parsed.data
+      const { model, configId, episodeIds, force, restartFailed, assetExtractionMode } = parsed.data
+      const customTemplate = await resolveExtractionCustomTemplate(project, assetExtractionMode)
       const filterSet = episodeIds?.length ? new Set(episodeIds) : undefined
       const targets = project.episodes
         .filter(episode => {
@@ -424,7 +456,7 @@ export function registerScriptVideoAssetExtractionRoutes(
         }
         const started = jobs.start(
           id,
-          { sources: [source], model, configId, existingAssets, style },
+          { sources: [source], model, configId, existingAssets, style, ...(customTemplate && { customTemplate }) },
           previous?.status === 'failed' && previous.resumable ? previous.id : undefined,
           { scopeKey },
         )

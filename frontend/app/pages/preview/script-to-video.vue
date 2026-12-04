@@ -147,6 +147,8 @@
           :text-selection="projectTextSelection"
           :storyboard-mode="projectStoryboardMode"
           :custom-templates="storyboardTemplates"
+          :asset-extraction-mode="projectAssetExtractionMode"
+          :custom-asset-extraction-templates="assetExtractionTemplates"
           :combat-enabled="projectCombatEnabled"
           :combat-mode="projectCombatMode"
           :custom-combat-templates="combatTemplates"
@@ -693,13 +695,13 @@
     />
     <Teleport to="body"
       ><div
-        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'project-settings' || dialog === 'style' || dialog === 'storyboard-templates' || dialog === 'combat-templates')"
+        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'project-settings' || dialog === 'style' || dialog === 'storyboard-templates' || dialog === 'combat-templates' || dialog === 'asset-extraction-templates')"
         class="vp-modal-overlay"
         @keydown.esc="closeWorkspaceDialog"
       >
         <section
           class="vp-modal"
-          :class="{ 'vp-assets-modal': dialog === 'assets', 'vp-templates-modal': dialog === 'project-settings' || dialog === 'storyboard-templates' || dialog === 'combat-templates' }"
+          :class="{ 'vp-assets-modal': dialog === 'assets', 'vp-templates-modal': dialog === 'project-settings' || dialog === 'storyboard-templates' || dialog === 'combat-templates' || dialog === 'asset-extraction-templates' }"
           role="dialog"
           aria-modal="true"
           :aria-label="dialogTitle"
@@ -779,6 +781,8 @@
             :project-resolution="projectResolution"
             :project-resolution-options="projectResolutionOptions"
             :video-prompt-mode="videoPromptMode"
+            :asset-extraction-mode="projectAssetExtractionMode"
+            :asset-extraction-templates="assetExtractionTemplates"
             :storyboard-mode="projectStoryboardMode"
             :storyboard-templates="storyboardTemplates"
             :combat-enabled="projectCombatEnabled"
@@ -786,6 +790,9 @@
             :combat-templates="combatTemplates"
             :system-prompt="projectSystemPrompt"
             :character-appearance-notes="episodeCharacterAppearanceNotes"
+            :create-asset-extraction-template="createAssetExtractionTemplate"
+            :update-asset-extraction-template="updateAssetExtractionTemplate"
+            :delete-asset-extraction-template="deleteAssetExtractionTemplate"
             :create-storyboard-template="createStoryboardTemplate"
             :update-storyboard-template="updateStoryboardTemplate"
             :delete-storyboard-template="deleteStoryboardTemplate"
@@ -794,6 +801,7 @@
             :delete-combat-template="deleteCombatTemplate"
             @update:project-resolution="projectResolution = $event"
             @update:video-prompt-mode="videoPromptMode = $event"
+            @update:asset-extraction-mode="projectAssetExtractionMode = $event"
             @update:storyboard-mode="projectStoryboardMode = $event"
             @update:combat-enabled="projectCombatEnabled = $event"
             @update:combat-mode="projectCombatMode = $event"
@@ -828,6 +836,16 @@
             :update-template="updateCombatTemplate"
             :delete-template="deleteCombatTemplate"
             @select-mode="selectCombatModeFromModal"
+            @close="closeWorkspaceDialog"
+          />
+          <ScriptVideoAssetExtractionTemplateModal
+            v-else-if="dialog === 'asset-extraction-templates'"
+            :templates="assetExtractionTemplates"
+            :active-mode="projectAssetExtractionMode"
+            :create-template="createAssetExtractionTemplate"
+            :update-template="updateAssetExtractionTemplate"
+            :delete-template="deleteAssetExtractionTemplate"
+            @select-mode="projectAssetExtractionMode = $event"
             @close="closeWorkspaceDialog"
           />
           <template v-else-if="dialog === 'script'">
@@ -1908,6 +1926,12 @@ import {
   type ScriptVideoCombatMode,
   type ScriptVideoCombatTemplate,
 } from '../../../../backend/src/services/script-video-combat-mode'
+import {
+  customAssetExtractionTemplateId,
+  DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE,
+  type ScriptVideoAssetExtractionMode,
+  type ScriptVideoAssetExtractionTemplate,
+} from '../../../../backend/src/services/script-video-asset-extraction-mode'
 import { latestScriptVideoTaskUrls, officialScriptVideoUrl } from '../../../../backend/src/services/script-video-versions'
 import { AICOST_VIDEO_RATIOS, aicostVideoModelCapabilities } from '../../../../backend/src/services/aicost-video-models'
 import { seedanceModelLimits } from '../../../../backend/src/services/seedance-models'
@@ -2061,6 +2085,7 @@ type PreviewProject = {
     customStylePresets?: Record<string, ScriptVideoStylePreset>
     textSelection?: string
     storyboardMode?: ScriptVideoStoryboardMode
+    assetExtractionMode?: ScriptVideoAssetExtractionMode
     combatEnabled?: boolean
     combatMode?: ScriptVideoCombatMode
     systemPrompt?: string
@@ -2390,6 +2415,23 @@ const projectCombatMode = computed<ScriptVideoCombatMode>({
     const project = currentProject.value
     if (project.settings?.combatMode !== value) {
       project.settings = { ...project.settings, combatMode: value }
+    }
+  },
+})
+const projectAssetExtractionMode = computed<ScriptVideoAssetExtractionMode>({
+  get: () => {
+    const mode = currentProject.value.settings?.assetExtractionMode || DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE
+    const templateId = customAssetExtractionTemplateId(mode)
+    if (templateId && assetExtractionTemplatesLoaded.value && !assetExtractionTemplates.value.some(item => item.id === templateId)) {
+      return DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE
+    }
+    return mode
+  },
+  set: (value: ScriptVideoAssetExtractionMode) => {
+    if (!canEditSharedProject.value) return
+    const project = currentProject.value
+    if (project.settings?.assetExtractionMode !== value) {
+      project.settings = { ...project.settings, assetExtractionMode: value }
     }
   },
 })
@@ -2755,6 +2797,7 @@ function storyboardModeLabel(mode?: ScriptVideoStoryboardMode): string {
 const projectSettingsTab = ref<ProjectSettingsTab>('general')
 async function openProjectSettingsDialog(tab: ProjectSettingsTab = 'general') {
   projectSettingsTab.value = tab
+  void loadAssetExtractionTemplates()
   void loadStoryboardTemplates()
   void loadCombatTemplates()
   dialog.value = 'project-settings'
@@ -2836,6 +2879,47 @@ async function deleteCombatTemplate(id: string) {
     projectCombatMode.value = DEFAULT_SCRIPT_VIDEO_COMBAT_MODE
   }
   toast.success('已删除打斗模板')
+}
+const assetExtractionTemplates = ref<ScriptVideoAssetExtractionTemplate[]>([])
+const assetExtractionTemplatesLoaded = ref(false)
+let assetExtractionTemplatesRequest: Promise<void> | undefined
+function loadAssetExtractionTemplates(): Promise<void> {
+  if (assetExtractionTemplatesRequest) return assetExtractionTemplatesRequest
+  assetExtractionTemplatesRequest = (async () => {
+    const response = await scriptVideoRequest<{ templates: ScriptVideoAssetExtractionTemplate[] }>(
+      '/asset-extraction-templates',
+      'GET',
+      undefined,
+      AbortSignal.any([requestController.signal, AbortSignal.timeout(8000)]),
+    )
+    if (!alive || !Array.isArray(response?.templates)) return
+    assetExtractionTemplates.value = response.templates
+    assetExtractionTemplatesLoaded.value = true
+  })().catch(() => {
+    // Keep existing templates available if offline.
+  }).finally(() => { assetExtractionTemplatesRequest = undefined })
+  return assetExtractionTemplatesRequest
+}
+async function createAssetExtractionTemplate(input: { name: string; description: string; content: string }) {
+  const response = await scriptVideoRequest<{ template: ScriptVideoAssetExtractionTemplate }>('/asset-extraction-templates', 'POST', input)
+  assetExtractionTemplates.value = [...assetExtractionTemplates.value, response.template]
+  assetExtractionTemplatesLoaded.value = true
+  toast.success(`已保存资产提取模板「${response.template.name}」`)
+  return response.template
+}
+async function updateAssetExtractionTemplate(id: string, input: { name: string; description: string; content: string }) {
+  const response = await scriptVideoRequest<{ template: ScriptVideoAssetExtractionTemplate }>(`/asset-extraction-templates/${id}`, 'PUT', input)
+  assetExtractionTemplates.value = assetExtractionTemplates.value.map(item => item.id === id ? response.template : item)
+  toast.success(`已更新资产提取模板「${response.template.name}」`)
+  return response.template
+}
+async function deleteAssetExtractionTemplate(id: string) {
+  await scriptVideoRequest<{ deleted: boolean }>(`/asset-extraction-templates/${id}`, 'DELETE')
+  assetExtractionTemplates.value = assetExtractionTemplates.value.filter(item => item.id !== id)
+  if (customAssetExtractionTemplateId(currentProject.value.settings?.assetExtractionMode) === id) {
+    projectAssetExtractionMode.value = DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE
+  }
+  toast.success('已删除资产提取模板')
 }
 const creatingProject = ref(false)
 const savingStyle = ref(false)
@@ -3110,6 +3194,7 @@ const dialog = ref<
     | 'style'
     | 'storyboard-templates'
     | 'combat-templates'
+    | 'asset-extraction-templates'
     | 'video-retry'
     | 'video-export'
     | 'project-video-export'
@@ -3154,6 +3239,7 @@ const dialogTitle = computed(
       style: '项目统一风格',
       'storyboard-templates': '自定义分镜模板',
       'combat-templates': '自定义打斗提示',
+      'asset-extraction-templates': '自定义资产提取模板',
       'video-retry': '重新生成视频',
       'video-export': '一键导出',
       'project-video-export': '导出全部视频',
@@ -3823,6 +3909,7 @@ onMounted(async () => {
   window.addEventListener('pagehide', saveViewOnPageHide, true)
   window.addEventListener('online', reconnect)
   void loadStylePresets()
+  void loadAssetExtractionTemplates()
   void loadStoryboardTemplates()
   void loadCombatTemplates()
   void loadTextModelOptions()
@@ -4929,6 +5016,7 @@ async function extractEpisodeAssets(options?: { restartJobId?: string }) {
           episodeNumber: episode.number,
         }],
         ...textRequestOptions(project),
+        assetExtractionMode: projectAssetExtractionMode.value,
         ...(options?.restartJobId ? { restartJobId: options.restartJobId } : {}),
       },
     )
@@ -4959,6 +5047,7 @@ async function extractAllPendingAssets(options?: { restartJobId?: string; episod
         ...(options?.episodeIds?.length ? { episodeIds: options.episodeIds } : {}),
         concurrency: DEFAULT_BATCH_EXTRACTION_CONCURRENCY,
         ...textRequestOptions(project),
+        assetExtractionMode: projectAssetExtractionMode.value,
       },
     )
     if (Array.isArray(result.jobs)) {
@@ -5128,6 +5217,7 @@ async function generateEpisodeStoryboard(options?: GenerateStoryboardPayload) {
     ...textRequestOptions(project),
     combatEnabled: projectCombatEnabled.value,
     combatMode: projectCombatMode.value,
+    assetExtractionMode: projectAssetExtractionMode.value,
     ...(projectSystemPrompt.value.trim() ? { systemPrompt: projectSystemPrompt.value.trim() } : {}),
     ...(options?.resumeFromJobId ? { resumeFromJobId: options.resumeFromJobId } : {}),
     ...(options?.retryCurrentSegment ? { retryCurrentSegment: true } : {}),

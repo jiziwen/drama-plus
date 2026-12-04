@@ -76,6 +76,12 @@ import {
   type ScriptVideoCombatMode,
   type ScriptVideoCombatTemplate,
 } from '../services/script-video-combat-mode.js'
+import {
+  customAssetExtractionTemplateId,
+  DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE,
+  isScriptVideoAssetExtractionMode,
+  type ScriptVideoAssetExtractionMode,
+} from '../services/script-video-asset-extraction-mode.js'
 import { legacyScriptVideoInnerOs } from '../services/script-video-inner-os.js'
 import {
   generateScriptVideoOutline,
@@ -318,6 +324,7 @@ function storyboardDigestSettings(settings: Record<string, any> | undefined) {
     customStylePresets: _customStylePresets,
     combatEnabled: _combatEnabled,
     combatMode: _combatMode,
+    assetExtractionMode: _assetExtractionMode,
     systemPrompt,
     ...rest
   } = settings
@@ -1400,6 +1407,11 @@ export function createScriptVideoRoutes(
         const requestedCombatTemplateId = customCombatTemplateId(body.combatMode)
         if (body.combatEnabled !== false && requestedCombatTemplateId && !combatTemplatesById.has(requestedCombatTemplateId))
           throw new ScriptVideoStoreError('所选自定义打斗模板不存在，请重新选择或先创建模板', 404, 'COMBAT_TEMPLATE_NOT_FOUND')
+        if (body.assetExtractionMode !== undefined && !isScriptVideoAssetExtractionMode(body.assetExtractionMode))
+          throw new ScriptVideoStoreError('资产提取模板模式无效，请选择内置模板或有效的自定义资产提取模板')
+        const requestedAssetExtractionTemplateId = customAssetExtractionTemplateId(body.assetExtractionMode)
+        if (requestedAssetExtractionTemplateId && !(await store.getAssetExtractionTemplate(requestedAssetExtractionTemplateId)))
+          throw new ScriptVideoStoreError('所选自定义资产提取模板不存在，请重新选择或先创建模板', 404, 'ASSET_EXTRACTION_TEMPLATE_NOT_FOUND')
         if (
           action === 'revisions' &&
           (typeof body.cardId !== 'string' ||
@@ -1622,12 +1634,22 @@ export function createScriptVideoRoutes(
       if (job.action === 'storyboard' && extract && !job.checkpoint) {
         const sourceDigest = episodeAssetSourceDigest(ep.confirmedScript)
         if (ep.assetSourceDigest !== sourceDigest) {
+          const rawAssetExtractionMode = body.assetExtractionMode ?? project.settings?.assetExtractionMode
+          const effectiveAssetExtractionMode: ScriptVideoAssetExtractionMode = isScriptVideoAssetExtractionMode(rawAssetExtractionMode)
+            ? rawAssetExtractionMode
+            : DEFAULT_SCRIPT_VIDEO_ASSET_EXTRACTION_MODE
+          const assetTemplateId = customAssetExtractionTemplateId(effectiveAssetExtractionMode)
+          const assetTemplate = assetTemplateId ? await store.getAssetExtractionTemplate(assetTemplateId) : undefined
+          if (assetTemplateId && !assetTemplate) {
+            throw new ScriptVideoStoreError('所选自定义资产提取模板不存在，请重新选择或先创建模板', 404, 'ASSET_EXTRACTION_TEMPLATE_NOT_FOUND')
+          }
           const extracted = await extract({
             sources: [{ episodeId: ep.id, title: (ep.title || `第${ep.number}集`).slice(0, 400), script: ep.confirmedScript, episodeNumber: ep.number }],
             existingAssets: buildScriptVideoExtractionExistingAssets(project.assets),
             style: project.settings?.stylePreset?.prefix,
             configId: body.configId ?? ep.textConfigId,
             model: body.model ?? ep.textModel,
+            ...(assetTemplate && { customTemplate: { id: assetTemplate.id, name: assetTemplate.name, content: assetTemplate.content } }),
             signal,
             checkpoint: job.assetExtractionCheckpoint,
             onCheckpoint: async checkpoint => {
@@ -2523,6 +2545,44 @@ export function createScriptVideoRoutes(
   app.delete('/combat-templates/:templateId', async (c) => {
     try {
       await store.deleteCombatTemplate(c.req.param('templateId'))
+      return success(c, { deleted: true })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.get('/asset-extraction-templates', async (c) => {
+    try {
+      c.header('Cache-Control', 'no-store')
+      return success(c, { templates: await store.listAssetExtractionTemplates() })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.post('/asset-extraction-templates', async (c) => {
+    try {
+      const body = await c.req.json()
+      const template = await store.createAssetExtractionTemplate(body ?? {})
+      return created(c, { template })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.put('/asset-extraction-templates/:templateId', async (c) => {
+    try {
+      const body = await c.req.json()
+      const template = await store.updateAssetExtractionTemplate(c.req.param('templateId'), body ?? {})
+      return success(c, { template })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+
+  app.delete('/asset-extraction-templates/:templateId', async (c) => {
+    try {
+      await store.deleteAssetExtractionTemplate(c.req.param('templateId'))
       return success(c, { deleted: true })
     } catch (e) {
       return respondError(c, e)

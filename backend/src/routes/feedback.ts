@@ -22,7 +22,7 @@ const screenshotLimit = bodyLimit({
   onError: c => c.json({ code: 413, message: '截图最多上传 3 张，每张不超过 5 MB' }, 413),
 })
 const submitSchema = z.object({
-  title: z.string().trim().min(1, '请填写问题标题').max(100, '标题最多 100 字'),
+  title: z.string().trim().max(100, '标题最多 100 字').optional().default(''),
   description: z.string().trim().min(1, '请填写问题描述').max(4000, '描述最多 4000 字'),
   contact: z.string().trim().max(160, '联系方式最多 160 字').default(''),
   pagePath: z.string().max(200).regex(/^\/(?!\/)[^\s?#]*$/).default('/'),

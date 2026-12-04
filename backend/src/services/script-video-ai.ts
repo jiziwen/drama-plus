@@ -290,7 +290,7 @@ function episodeSubmissionInstructions(includeProduction: boolean, cultivation: 
       ? '顶层必须包含 production（整集制作规格对象）和 cards（本次正式片段数组）。production 须填写 coreRhythm、visualSpecs、shotRhythm、dialogueRules、interfaceRules、costumeRules、sceneAndCamera、soundAndEditing、continuityReview（均为非空文本），以及 characters（数组，每项含 name、appearance、voice；确实没有角色时填 []）。有界面时补充 interfacePrompt。'
       : '顶层必须包含 cards（本次续写的正式片段数组），沿用输入中已有的 production。',
     '只有调整时间表或本批要求补齐对白落点时，另填 timingPlan。durations 是整集秒数数组，reason 是调整依据；需要对白落点时填写 dialogueThrough，每项包含 line，句中截断时再填 endCue。',
-    'cards 每项必填 id、title、duration、summary、assetIds、combat、opening、scene、characters、independentGeneration、ending、shots。id 沿用本次目标与时间表，duration 是段长秒数，assetIds 是清单中的实际素材 ID 数组，combat 是布尔值。characters 是本段独立的非空人物文本，写实际人物、站位和状态。前镜回顾另填 openingRecap，开场已知配图填 openingAssetIds。',
+    'cards 每项必填 id、title、duration、summary、assetIds、combat、opening、scene、characters、independentGeneration、ending、shots。id 沿用本次目标与时间表，title 写6–16字概括本段核心事件的剧情短标题（不要只写“第N集·分镜X”“分镜X”等纯编号），duration 是段长秒数，assetIds 是清单中的实际素材 ID 数组，combat 是布尔值。characters 是本段独立的非空人物文本，写实际人物、站位和状态。前镜回顾另填 openingRecap，开场已知配图填 openingAssetIds。',
     'shots 每项必填 duration、camera、action、dialogue。duration 是本镜秒数，三项正文是字符串。另填本镜实际入画的 visualAssetIds 和实际发声的 speakerAssetIds，无对应清单素材时填 []。逐镜时长合计等于本段时长。',
     ...(cultivation ? [
       '修仙分镜的每一镜都要在 action 最后一行填写“情绪提示：具体表演”。dialogue 每条原文台词各用一行完整配音记录，静默镜头先写“无台词”，然后将“音效：具体声音”单独放在最后一行。',
@@ -805,7 +805,7 @@ async function execute<T>(
       ? ['assetIds 逐项复制 assets 的短编号 id，如 A1。']
       : []),
     ...(task.stage === 'outline'
-      ? ['dialogueThrough.line 直接复制 sourceSpokenLines 的 line。优先在整句末尾切段，此时省略 endCue；确需在句中切段时，从同一行的 text 逐字复制一处唯一的短语，包括标点。']
+      ? ['dialogueThrough.line 直接复制 sourceSpokenLines 的 line。优先在整句末尾切段，此时省略 endCue；确需在句中切段时，从同一行的 text 逐字复制一处唯一的短语，包括标点。每段 title 写6–16字概括本段核心事件的剧情短标题，不要只写“第N集·分镜X”“分镜X”等纯编号。']
       : []),
     ...(task.stage === 'outline' && seedance25
       ? ['Seedance 2.5 的单次成片支持 4 到 30 整秒。尾段也须可独立提交，在本次编排中统筹分配末尾台词和动作。']

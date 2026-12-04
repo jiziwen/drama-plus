@@ -85,12 +85,14 @@ test('两种模式统一只认显式 @，裸名绝不瞎匹配，音频只在【
   assert.match(guide.prompt.slice(guide.bodyStart), /「又嚯我，@巨石 快走……」/u)
 
   assert.doesNotMatch(inline.prompt, /^参考素材：/u)
+  assert.doesNotMatch(inline.prompt, /对白音色参考|角色音色参考|只参考音色，不照搬音频中的内容/u)
   assert.match(inline.prompt, /动作：巨石滚落，他拔出长剑，@图片2方闲_白袍造型迎上前去。/u)
   assert.match(inline.prompt, /【配音指令】：@图片3夏叶_草形本体｜女｜少女年龄感｜清亮少女声，音色参考@音频1｜/u)
   assert.match(inline.prompt, /「又嚯我，@巨石 快走……」/u)
 
-  // 5. 把【配音指令】里的 @ 去掉，音频立刻不匹配
-  const noAtSpeaker: ScriptVideoDeliveryCard = {
+  // 5. 方案 1：本段已在动作行显式 @夏叶_草形本体 时，同段【配音指令】漏掉 @ 的精确全名自动补齐图和音；
+  //    但若本段完全没有显式 @夏叶_草形本体，裸名仍绝不匹配
+  const partialNoAtSpeaker: ScriptVideoDeliveryCard = {
     ...card,
     finalPromptEdit: {
       text: guide.editableBody.replace('【配音指令】：@夏叶_草形本体', '【配音指令】：夏叶_草形本体'),
@@ -98,9 +100,23 @@ test('两种模式统一只认显式 @，裸名绝不瞎匹配，音频只在【
       bodyOnly: true,
     },
   }
-  const silentDelivery = buildScriptVideoDelivery(noAtSpeaker, assets, { ...options, promptMode: 'inline' })
+  const backfilledDelivery = buildScriptVideoDelivery(partialNoAtSpeaker, assets, { ...options, promptMode: 'inline' })
+  assert.deepEqual(backfilledDelivery.voices.map(v => v.asset.id), ['xia-grass'])
+  assert.deepEqual(getScriptVideoMaterialUse(partialNoAtSpeaker, assets, options).speakerIds, ['xia-grass'])
+  assert.match(backfilledDelivery.prompt, /【配音指令】：@图片3夏叶_草形本体｜女｜少女年龄感｜清亮少女声，音色参考@音频1｜/u)
+  assert.doesNotMatch(backfilledDelivery.prompt, /对白音色参考|角色音色参考/u)
+
+  const fullyNoAt: ScriptVideoDeliveryCard = {
+    ...card,
+    finalPromptEdit: {
+      text: guide.editableBody.replaceAll('@夏叶_草形本体', '夏叶_草形本体'),
+      references: [],
+      bodyOnly: true,
+    },
+  }
+  const silentDelivery = buildScriptVideoDelivery(fullyNoAt, assets, { ...options, promptMode: 'inline' })
   assert.deepEqual(silentDelivery.voices, [])
-  assert.deepEqual(getScriptVideoMaterialUse(noAtSpeaker, assets, options).speakerIds, [])
+  assert.deepEqual(getScriptVideoMaterialUse(fullyNoAt, assets, options).speakerIds, [])
 })
 
 test('旧版全量「素材说明置前」编辑稿切到逐处引用时，只恢复旧稿清单内素材的 @，动作行和配音指令全部匹配上且不误匹配无关长剑', () => {
@@ -222,4 +238,138 @@ test('生成时长与分镜总时长不同时，等比缩放镜头时码最多�
   assert.match(retimed.editableBody, /镜头 03（3\.5-4秒）/u)
   assert.doesNotMatch(retimed.editableBody, /\d+\.\d{2,}/u)
   assert.doesNotMatch(retimed.prompt, /\d+\.\d{2,}/u)
+})
+
+test('26集第5段回归：本段已显式 @ 角色时，同段动作与【配音指令】漏 @ 的精确全名自动补齐图片与音频，且逐处引用顶部不再出现音频描述', () => {
+  const redDressAssets: ScriptVideoDeliveryAsset[] = [
+    { id: 'palace', name: '梦境·宫殿-夜', kind: 'scene', image: '/static/uploads/palace.jpg' },
+    {
+      id: 'fang-red',
+      name: '方闲_梦境凤冠红袍',
+      kind: 'character',
+      image: '/static/uploads/fang-red.jpg',
+      voiceAudio: { url: '/static/uploads/fang.mp3', name: '方闲.mp3' },
+    },
+    {
+      id: 'ming',
+      name: '梦魇_明正卿幻象',
+      kind: 'character',
+      image: '/static/uploads/ming.jpg',
+      voiceAudio: { url: '/static/uploads/ming.mp3', name: '明正卿.mp3' },
+    },
+    {
+      id: 'fang-other',
+      name: '方闲_白袍造型',
+      kind: 'character',
+      image: '/static/uploads/fang-white.jpg',
+      voiceAudio: { url: '/static/uploads/fang-white.mp3', name: '白袍.mp3' },
+    },
+    {
+      id: 'fang-base',
+      name: '方闲',
+      kind: 'character',
+      image: '/static/uploads/fang-base.jpg',
+      voiceAudio: { url: '/static/uploads/fang-base.mp3', name: '方闲本体.mp3' },
+    },
+  ]
+
+  // 1. 人物与运镜带 @方闲_梦境凤冠红袍，动作/配音指令/情绪提示漏了 @（未手写 @音色）
+  const partialCard: ScriptVideoDeliveryCard = {
+    duration: 27.8,
+    assetIds: ['palace', 'fang-red', 'ming'],
+    shots: [],
+    preservePromptFormat: true,
+    prompt: [
+      '人物：@方闲_梦境凤冠红袍、@梦魇_明正卿幻象。',
+      '场景：@梦境·宫殿-夜。',
+      '（0s—4.2s）',
+      '运镜：@方闲_梦境凤冠红袍 端坐在高处。',
+      '动作：方闲_梦境凤冠红袍 低头翻过一截衣袖，不涉及方闲_白袍造型。',
+      '【配音指令】：方闲_梦境凤冠红袍｜（由惊讶转为由衷向往）：“这要是真的该多好。”',
+      '情绪提示：方闲_梦境凤冠红袍 颇为满意。',
+      '（4.2s—7.6s）',
+      '【配音指令】：@梦魇_明正卿幻象｜（俯身低唤）：“陛下……”',
+    ].join('\n'),
+  }
+
+  const inline = buildScriptVideoDelivery(partialCard, redDressAssets, { ...options, stylePreset, promptMode: 'inline' })
+  // 逐处引用顶部不能出现「对白音色参考@音频N」描述
+  assert.doesNotMatch(inline.prompt, /对白音色参考|角色音色参考|只参考音色，不照搬音频中的内容/u)
+  // 动作、配音指令、情绪提示全部自动补上 @图片 与 @音频
+  assert.match(inline.prompt, /动作：@图片2方闲_梦境凤冠红袍 低头翻过一截衣袖，不涉及方闲_白袍造型。/u)
+  assert.match(inline.prompt, /【配音指令】：@图片2方闲_梦境凤冠红袍 @音频1｜（由惊讶转为由衷向往）：“这要是真的该多好。”/u)
+  assert.match(inline.prompt, /【配音指令】：@图片3梦魇_明正卿幻象 @音频2｜（俯身低唤）：“陛下……”/u)
+  assert.match(inline.prompt, /情绪提示：@图片2方闲_梦境凤冠红袍 颇为满意。/u)
+  assert.deepEqual(inline.voices.map(v => v.asset.id), ['fang-red', 'ming'])
+  assert.deepEqual(inline.images.map(a => a.id), ['palace', 'fang-red', 'ming'])
+  assert.ok(getScriptVideoMaterialUse(partialCard, redDressAssets, options).speakerIds.includes('fang-red'))
+
+  // 素材说明置前模式仍在顶部参考素材列出音频，且包含方闲_梦境凤冠红袍
+  const guide = buildScriptVideoDelivery(partialCard, redDressAssets, { ...options, stylePreset, promptMode: 'reference-guide' })
+  assert.match(guide.prompt, /@音频1 是 方闲_梦境凤冠红袍 的配音音色参考，只参考音色，不照搬音频中的内容。/u)
+  assert.match(guide.prompt, /@音频2 是 梦魇_明正卿幻象 的配音音色参考，只参考音色，不照搬音频中的内容。/u)
+
+  // 2. 当新换角色本身没有绑定 voiceAudio，但在上方手写了「@角色 的音色参考@音色[另一造型]」时，
+  //    下方所有该角色的对话行自动同步引用该音频
+  const noOwnVoiceAssets = redDressAssets.map(asset => asset.id === 'fang-red' ? { ...asset, voiceAudio: undefined } : asset)
+  const declaredVoiceCard: ScriptVideoDeliveryCard = {
+    ...partialCard,
+    finalPromptEdit: {
+      bodyOnly: true,
+      references: [
+        { key: 'image:fang-red', tag: '@方闲_梦境凤冠红袍', name: '方闲_梦境凤冠红袍', named: true },
+        { key: 'audio:fang-other', tag: '@音色[方闲_白袍造型]', name: '音色[方闲_白袍造型]', named: true },
+      ],
+      text: [
+        '人物：@方闲_梦境凤冠红袍、@梦魇_明正卿幻象。',
+        '@方闲_梦境凤冠红袍 的音色参考@音色[方闲_白袍造型] ',
+        '场景：@梦境·宫殿-夜。',
+        '（0s—4.2s）',
+        '【配音指令】：方闲_梦境凤冠红袍｜（由惊讶转为由衷向往）：“这要是真的该多好。”',
+        '（4.2s—7.6s）',
+        '【配音指令】：方闲_梦境凤冠红袍｜（笑问）：“这就不装了？”',
+      ].join('\n'),
+    },
+  }
+  const declaredInline = buildScriptVideoDelivery(declaredVoiceCard, noOwnVoiceAssets, { ...options, promptMode: 'inline' })
+  assert.doesNotMatch(declaredInline.prompt, /对白音色参考|角色音色参考/u)
+  assert.equal(declaredInline.voices.length, 1)
+  assert.equal(declaredInline.voices[0]!.asset.id, 'fang-other')
+  assert.match(declaredInline.prompt, /【配音指令】：@图片2方闲_梦境凤冠红袍 @音频1｜（由惊讶转为由衷向往）/u)
+  assert.match(declaredInline.prompt, /【配音指令】：@图片2方闲_梦境凤冠红袍 @音频1｜（笑问）/u)
+
+  // 3. 多行带尾部空格的 finalPromptEdit（MentionTextarea 插入 @ 时会附带尾空格）不会导致 namedSpans 偏移错位
+  const spacedEditCard: ScriptVideoDeliveryCard = {
+    duration: 10,
+    assetIds: ['fang-red'],
+    shots: [],
+    preservePromptFormat: true,
+    prompt: '',
+    finalPromptEdit: {
+      bodyOnly: true,
+      references: [{ key: 'image:fang-red', tag: '@方闲_梦境凤冠红袍', name: '方闲_梦境凤冠红袍', named: true }],
+      text: [
+        '台词 @方闲_梦境凤冠红袍 ：“第一句。”',
+        '台词 @方闲_梦境凤冠红袍 ：“第二句。”',
+      ].join('\n'),
+    },
+  }
+  const spacedInline = buildScriptVideoDelivery(spacedEditCard, redDressAssets, { ...options, promptMode: 'inline' })
+  assert.match(spacedInline.prompt, /台词 @图片1方闲_梦境凤冠红袍 @音频1：“第一句。”/u)
+  assert.match(spacedInline.prompt, /台词 @图片1方闲_梦境凤冠红袍 @音频1：“第二句。”/u)
+
+  // 4. 短名显式 @方闲 时，绝不截断后文未绑定的复合名「方闲_白袍造型」或「方闲_夜行服」
+  const prefixGuardCard: ScriptVideoDeliveryCard = {
+    duration: 8,
+    assetIds: ['fang-base'],
+    shots: [],
+    preservePromptFormat: true,
+    prompt: [
+      '人物：@方闲。',
+      '动作：方闲 抬头，未提及方闲_白袍造型或方闲_夜行服。',
+    ].join('\n'),
+  }
+  const guarded = buildScriptVideoDelivery(prefixGuardCard, redDressAssets, { ...options, promptMode: 'inline' })
+  assert.match(guarded.prompt, /动作：@图片1方闲 抬头，未提及方闲_白袍造型或方闲_夜行服。/u)
+  assert.deepEqual(guarded.images.map(a => a.id), ['fang-base'])
 })

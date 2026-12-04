@@ -200,7 +200,7 @@ export type FeedbackStatus = 'open' | 'in_progress' | 'resolved'
 
 export interface FeedbackEntry {
   id: number
-  title: string
+  title?: string
   description: string
   contact: string
   pagePath: string
@@ -214,7 +214,7 @@ export interface FeedbackEntry {
 
 export const feedbackAPI = {
   access: () => api.get<{ canManage: boolean }>('/settings/feedback/access'),
-  submit: (body: Pick<FeedbackEntry, 'title' | 'description' | 'contact' | 'pagePath'>, screenshots: readonly File[] = []) => {
+  submit: (body: Pick<FeedbackEntry, 'description' | 'contact' | 'pagePath'>, screenshots: readonly File[] = []) => {
     if (!screenshots.length) return req<{ id: number }>('POST', '/settings/feedback', body, false)
     const form = new FormData()
     for (const [name, value] of Object.entries(body)) form.set(name, value)

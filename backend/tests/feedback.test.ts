@@ -73,11 +73,11 @@ test('site administrators can review member feedback with or without a dedicated
   assert.equal((await call('GET', '/manage', undefined, reporter)).status, 403)
   assert.equal((await call('GET', '/manage')).status, 403, 'production loopback bypass is disabled')
   assert.equal((await call('GET', '/manage', undefined, { ...administrator, 'X-Drama-Jimeng-Private-Proxy': 'unverified' })).status, 403)
-  assert.equal((await call('POST', '', { title: 'Administrator submission', description: 'Denied' }, administrator)).status, 403)
+  assert.equal((await call('POST', '', { description: 'Denied' }, administrator)).status, 403)
 
-  assert.equal((await call('POST', '', { title: ' ', description: 'a problem' }, reporter)).status, 400)
-  assert.equal((await call('POST', '', { title: 'Preview', description: 'a'.repeat(50_000) }, reporter)).status, 413)
-  const submitted = await call('POST', '', { title: ' Preview ', description: 'Video never appears.', pagePath: '/script-to-video', contact: 'reply@example.test' }, reporter)
+  assert.equal((await call('POST', '', { description: ' ' }, reporter)).status, 400)
+  assert.equal((await call('POST', '', { description: 'a'.repeat(50_000) }, reporter)).status, 413)
+  const submitted = await call('POST', '', { description: 'Video never appears.', pagePath: '/script-to-video', contact: 'reply@example.test' }, reporter)
   assert.equal(submitted.status, 201)
   assert.deepEqual(Object.keys(submitted.data), ['id'])
 
@@ -85,7 +85,8 @@ test('site administrators can review member feedback with or without a dedicated
   assert.equal(queue.status, 200)
   assert.equal(queue.data.total, 1)
   assert.equal(queue.data.items[0].id, submitted.data.id)
-  assert.equal(queue.data.items[0].title, 'Preview')
+  assert.equal(queue.data.items[0].title, '')
+  assert.equal(queue.data.items[0].description, 'Video never appears.')
   assert.equal(queue.data.items[0].submittedBy, 'reporter')
   assert.equal(queue.data.items[0].contact, 'reply@example.test')
   assert.equal(queue.data.items[0].screenshotCount, 0)
@@ -103,7 +104,7 @@ test('site administrators can review member feedback with or without a dedicated
 
   setEnv('FEEDBACK_ADMIN_USER', 'owner')
   assert.equal((await call('GET', '/access', undefined, operator)).data.canManage, true)
-  assert.equal((await call('POST', '', { title: 'Operator submission', description: 'Denied' }, operator)).status, 403)
+  assert.equal((await call('POST', '', { description: 'Denied' }, operator)).status, 403)
   assert.equal((await call('GET', '/access', undefined, administrator)).data.canManage, true)
   assert.equal((await call('GET', '/manage', undefined, administrator)).status, 200)
   const finished = await call('GET', '/manage?status=resolved', undefined, operator)
@@ -112,7 +113,6 @@ test('site administrators can review member feedback with or without a dedicated
   const screenshot = await sharp({ create: { width: 800, height: 400, channels: 3, background: '#234567' } }).png().toBuffer()
   function formWithScreenshot() {
     const form = new FormData()
-    form.set('title', 'Screenshot feedback')
     form.set('description', 'An image documents the problem.')
     form.append('screenshots', new Blob([new Uint8Array(screenshot)], { type: 'image/png' }), 'screenshot.png')
     return form
@@ -146,6 +146,8 @@ test('site administrators can review member feedback with or without a dedicated
   assert.equal((await call('GET', screenshotPath)).status, 404)
   const picturedQueue = await call('GET', '/manage?status=open', undefined, administrator)
   assert.equal(picturedQueue.data.items[0].id, screenshotId)
+  assert.equal(picturedQueue.data.items[0].title, '')
+  assert.equal(picturedQueue.data.items[0].description, 'An image documents the problem.')
   assert.equal(picturedQueue.data.items[0].screenshotCount, 1)
   const picturedUpdate = await call('PUT', `/manage/${screenshotId}`, update, administrator)
   assert.equal(picturedUpdate.status, 200)

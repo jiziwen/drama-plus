@@ -2790,3 +2790,103 @@ test('replacing an asset image or adding a prompt-scoped upload skips decoding u
     db.close()
   }
 }))
+
+test('删除提取资产并将导入资产改名为同名时，运镜/动作/配音指令及 finalPromptEdit 全部一致同步并自动恢复 @ 与声音引用', async () => fixture(async store => {
+  const project = await store.create('删提改名同步')
+  const episodeId = project.episodeId
+  const extracted = {
+    id: 'extracted-red',
+    name: '方闲_梦境凤冠红袍',
+    kind: 'character' as const,
+    image: '/static/uploads/extracted.png',
+    voiceAudio: { url: '/static/uploads/old.mp3', name: '旧.mp3' },
+  }
+  const imported = {
+    id: 'imported-red',
+    name: '导入红袍造型',
+    kind: 'character' as const,
+    image: '/static/uploads/imported.png',
+    voiceAudio: { url: '/static/uploads/new.mp3', name: '方闲.mp3' },
+  }
+  const palace = { id: 'palace', name: '梦境·宫殿-夜', kind: 'scene' as const, image: '/static/uploads/palace.png' }
+  const promptText = [
+    '人物：@方闲_梦境凤冠红袍。',
+    '场景：@梦境·宫殿-夜。',
+    '（0s—4.2s）',
+    '运镜：高机位俯拍，@方闲_梦境凤冠红袍 坐在高处。',
+    '动作：@方闲_梦境凤冠红袍 低头翻袖。',
+    '【配音指令】：@方闲_梦境凤冠红袍｜（惊讶）：“方闲_梦境凤冠红袍怎会在此？”',
+    '情绪提示：@方闲_梦境凤冠红袍 满意。',
+  ].join('\n')
+  project.assets = [palace, extracted, imported]
+  await store.update(project.id, project, project.revision)
+  await store.mutate(project.id, ({ project: current }) => {
+    current.episodes[0].storyboardMode = 'custom:tpl-1'
+    current.episodes[0].cards = [{
+      id: 'card-5',
+      title: '第26集·分镜5',
+      duration: 5,
+      version: 1,
+      preservePromptFormat: true,
+      assetIds: ['palace', 'extracted-red'],
+      prompt: promptText,
+      finalPromptEdit: {
+        bodyOnly: true,
+        text: promptText,
+        references: [
+          { key: 'image:extracted-red', tag: '@方闲_梦境凤冠红袍', name: '方闲_梦境凤冠红袍', named: true },
+          { key: 'image:palace', tag: '@梦境·宫殿-夜', name: '梦境·宫殿-夜', named: true },
+        ],
+      },
+      shots: [{
+        id: 'shot-1',
+        duration: 5,
+        camera: '俯拍 @方闲_梦境凤冠红袍',
+        action: '@方闲_梦境凤冠红袍 低头翻袖',
+        dialogue: '【配音指令】：@方闲_梦境凤冠红袍｜（惊讶）：“方闲_梦境凤冠红袍怎会在此？”',
+        visualAssetIds: ['palace', 'extracted-red'],
+        speakerAssetIds: ['extracted-red'],
+      }],
+    }]
+    return { result: null, documentChanged: true }
+  })
+
+  const clientId = randomUUID()
+  // 1. 删除提取出来的资产：运镜、动作、配音指令、情绪提示及 finalPromptEdit 全部统一去掉 @（不再遗留半残 @）
+  await store.applyChanges(project.id, {
+    clientId,
+    sequence: 1,
+    changes: [{ target: 'asset', id: 'extracted-red', remove: true }],
+  })
+  const afterDelete = (await store.episode(project.id, episodeId)).episode.cards[0]
+  assert.doesNotMatch(afterDelete.prompt, /@方闲_梦境凤冠红袍/u)
+  assert.doesNotMatch(afterDelete.finalPromptEdit!.text, /@方闲_梦境凤冠红袍/u)
+  assert.ok(!afterDelete.finalPromptEdit!.references.some((ref: { key: string }) => ref.key === 'image:extracted-red'))
+  assert.match(afterDelete.prompt, /运镜：高机位俯拍，方闲_梦境凤冠红袍 坐在高处。/u)
+
+  // 2. 将导入资产改名为「方闲_梦境凤冠红袍」：全段正文（含运镜、动作、配音指令、情绪提示、finalPromptEdit）自动恢复 @，引号内原话不加 @
+  await store.applyChanges(project.id, {
+    clientId,
+    sequence: 2,
+    changes: [{ target: 'asset', id: 'imported-red', fields: { name: '方闲_梦境凤冠红袍' } }],
+  })
+  const savedProject = await store.get(project.id)
+  const afterRename = savedProject.episodes.find(ep => ep.id === episodeId)!.cards[0]
+  assert.match(afterRename.prompt, /人物：@方闲_梦境凤冠红袍。/u)
+  assert.match(afterRename.prompt, /运镜：高机位俯拍，@方闲_梦境凤冠红袍 坐在高处。/u)
+  assert.match(afterRename.prompt, /动作：@方闲_梦境凤冠红袍 低头翻袖。/u)
+  assert.match(afterRename.prompt, /【配音指令】：@方闲_梦境凤冠红袍｜（惊讶）：“方闲_梦境凤冠红袍怎会在此？”/u)
+  assert.match(afterRename.prompt, /情绪提示：@方闲_梦境凤冠红袍 满意。/u)
+  assert.match(afterRename.finalPromptEdit!.text, /【配音指令】：@方闲_梦境凤冠红袍｜（惊讶）：“方闲_梦境凤冠红袍怎会在此？”/u)
+  assert.ok(afterRename.assetIds.includes('imported-red'))
+
+  // 3. 编译逐处引用最终提示词：无顶部音频描述，对话直接带上新导入资产的图片和声音
+  const delivery = buildScriptVideoDelivery(afterRename, savedProject.assets, {
+    provider: 'jimeng',
+    model: 'jimeng-seedance-2.5',
+    promptMode: 'inline',
+  })
+  assert.doesNotMatch(delivery.prompt, /对白音色参考|角色音色参考|只参考音色，不照搬音频中的内容/u)
+  assert.deepEqual(delivery.voices.map(voice => voice.asset.voiceAudio?.url), ['/static/uploads/new.mp3'])
+  assert.match(delivery.prompt, /【配音指令】：@图片2方闲_梦境凤冠红袍 @音频1｜（惊讶）：“方闲_梦境凤冠红袍怎会在此？”/u)
+}))

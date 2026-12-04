@@ -6,7 +6,13 @@ import test from 'node:test'
 import { createScriptVideoRoutes } from '../src/routes/script-video.js'
 import { ScriptVideoStore } from '../src/services/script-video-store.js'
 import { generateScriptVideoCards, reviseScriptVideoCard } from '../src/services/script-video-ai.js'
-import { extractCustomTemplateShots } from '../src/services/script-video-custom-template.js'
+import {
+  extractCustomPromptSpokenText,
+  extractCustomTemplateShots,
+  hasUncoveredTrailingDialogue,
+  isGenericStoryboardTitle,
+  resolveCustomSegmentTitle,
+} from '../src/services/script-video-custom-template.js'
 import { buildScriptVideoDelivery } from '../src/services/script-video-delivery.js'
 import { planScriptVideoEpisodeAssets } from '../src/services/script-video-asset-plan.js'
 import { toCustomStoryboardMode } from '../src/services/script-video-storyboard-mode.js'
@@ -462,4 +468,569 @@ test('storyboard template CRUD routes and customTemplate RESUME_MISMATCH diagnos
   } finally {
     await fs.rm(dir, { recursive: true, force: true })
   }
+})
+
+test('custom rolling completion handles final dialogue split across shots with 【配音指令】 and inline quoted directions (Ep 29 regression)', async () => {
+  const ep29Script = [
+    '29-4',
+    '场景：兰若县衙，日，内',
+    '人物：方闲_白袍造型、夏叶、陆学真',
+    '方闲_白袍造型（抿茶）：谁强我不知道，但我敲门的时候，无人应答。',
+    '△陆学真拿起茶杯，眉头终于舒展开。',
+    '陆学真：好好好。冥府鬼国，不过尔尔。接下来我会悄悄通知各大仙门，留意鬼国踪迹。',
+    '△方闲_白袍造型收起堂前燕。夏叶把剥好的橘子放到他手边。陆学真看看这两人，端着自己的茶，没有再去拿那只橘子。',
+    '',
+    '【第29集完】',
+  ].join('\n')
+
+  const seg8Prompt = [
+    '第29集·分镜8（总时长：4.6秒）',
+    '（0s—4.6s）',
+    '运镜：三人中景。',
+    '动作：@方闲_白袍造型 说到“无人应答”时，把茶杯放稳在原处。',
+    '【配音指令】：@方闲_白袍造型｜（语气平淡，“无人应答”稍顿后落下）：“谁强我不知道，但我敲门的时候，无人应答。”',
+    '声效：杯底轻叩桌面。所有角色声音必须严格调用主体里上传的声音，不能随意更改。',
+    '情绪提示：@方闲_白袍造型 平静陈述。',
+  ].join('\n')
+
+  const seg9Prompt = [
+    '第29集·分镜9（总时长：15.2秒，节奏由端茶释然转入正事落定，以桌边递果收尾）',
+    '人物：@方闲_白袍造型、@夏叶、@陆学真。',
+    '（0s—2s）',
+    '运镜：斜侧固定中景。',
+    '动作：@陆学真 端起茶杯。',
+    '【配音指令】：无台词',
+    '声效：杯底轻擦声。',
+    '情绪提示：@陆学真 放松下来。',
+    '',
+    '（2s—5s）',
+    '运镜：过肩固定中近景。',
+    '动作：@陆学真 说到“不过尔尔”，他抬了一下眉。',
+    '【配音指令】：@陆学真｜（宽了心，连声应下）：“好好好。冥府鬼国，不过尔尔。”',
+    '声效：说话间一声很轻的松气。',
+    '情绪提示：@陆学真 由释然转为笃定。',
+    '',
+    '（5s—10.2s）',
+    '运镜：侧面三人中景。',
+    '动作：@陆学真 端杯不动，说到“悄悄”时压低声线。',
+    '【配音指令】：@陆学真｜（语气收定，“悄悄”压低声）：“接下来我会悄悄通知各大仙门，留意鬼国踪迹。”',
+    '声效：果皮轻撕声。',
+    '情绪提示：@陆学真 定下后续安排。',
+    '',
+    '（10.2s—15.2s）',
+    '运镜：高位斜俯固定三人中景。',
+    '动作：@方闲_白袍造型 收起 @堂前燕，@夏叶 放好橘子。',
+    '【配音指令】：无台词',
+    '声效：果肉轻触木面。',
+    '情绪提示：@陆学真 安稳端着自己的茶。',
+    '',
+    '第29集分镜已全部生成完毕，共9段。',
+  ].join('\n')
+
+  // Verify clean spoken extraction strips parenthesized “悄悄” and action-line “不过尔尔”/“悄悄”
+  assert.equal(
+    extractCustomPromptSpokenText(seg9Prompt).text,
+    '好好好冥府鬼国不过尔尔接下来我会悄悄通知各大仙门留意鬼国踪迹',
+  )
+
+  let callCount = 0
+  const result = await generateScriptVideoCards(
+    {
+      projectTitle: '天下第一要跑路-1202',
+      episodeNumber: 29,
+      script: ep29Script,
+      assets: SAMPLE_ASSETS,
+      storyboardMode: toCustomStoryboardMode('tpl-seedance25'),
+      customTemplate: {
+        id: 'tpl-seedance25',
+        name: 'Seedance 2.5 配音指令适配',
+        content: '规则正文',
+      },
+    },
+    async () => {
+      callCount++
+      if (callCount === 1) {
+        return {
+          title: '第29集·分镜8',
+          duration: 4.6,
+          prompt: seg8Prompt,
+          summary: '方闲答复鬼国无人应答。',
+          dialogueThrough: { line: 1 },
+          episodeCompleted: false,
+        }
+      }
+      if (callCount === 2) {
+        return {
+          title: '第29集·分镜9',
+          duration: 15.2,
+          prompt: seg9Prompt,
+          summary: '陆学真定策，方闲收剑，夏叶递果。',
+          dialogueThrough: { line: 2 },
+          episodeCompleted: true,
+        }
+      }
+      throw new Error(`Unexpected extra segment call #${callCount}`)
+    },
+  )
+
+  assert.equal(callCount, 2)
+  assert.equal(result.cards.length, 2)
+  assert.equal(result.cards[1]!.prompt, seg9Prompt)
+})
+
+test('custom rolling handles undercounted dialogueThrough, silent closing segment, minor dialect tweak, and anchored short trailing line', async () => {
+  const baseTemplate = { id: 'tpl-1', name: '模板', content: '规则' }
+
+  // 1) Under-counted dialogueThrough + minor Sichuanese dialect tweak on final line -> must NOT force duplicate
+  const dialectScript = [
+    '1-1 街巷，日，外',
+    '方闲：先离开这里。',
+    '夏叶：我们赶紧走吧，不然来不及了。',
+  ].join('\n')
+  let dialectCalls = 0
+  const dialectRes = await generateScriptVideoCards(
+    {
+      projectTitle: '测试',
+      episodeNumber: 1,
+      script: dialectScript,
+      assets: SAMPLE_ASSETS,
+      storyboardMode: toCustomStoryboardMode('tpl-1'),
+      customTemplate: baseTemplate,
+    },
+    async () => {
+      dialectCalls++
+      return {
+        title: '第1集·分镜1',
+        duration: 10,
+        prompt: [
+          '（0s—5s）',
+          '【配音指令】：@方闲_白袍造型｜（平静）：“先离开这里。”',
+          '（5s—10s）',
+          '【配音指令】：@夏叶_黑裙｜（自然口语化的中文四川口音）：“我们赶紧走嘛，不然来不及咯。”',
+        ].join('\n'),
+        summary: '两人离开。',
+        dialogueThrough: { line: 1 }, // Model under-counted by 1 even though line 2 was spoken!
+        episodeCompleted: true,
+      }
+    },
+  )
+  assert.equal(dialectCalls, 1)
+  assert.equal(dialectRes.cards.length, 1)
+
+  // 2) Silent closing segment reporting dialogueThrough: { line: 0 } after prior segment finished dialogue -> must NOT loop
+  let silentTailCalls = 0
+  const silentTailRes = await generateScriptVideoCards(
+    {
+      projectTitle: '测试',
+      episodeNumber: 1,
+      script: dialectScript,
+      assets: SAMPLE_ASSETS,
+      storyboardMode: toCustomStoryboardMode('tpl-1'),
+      customTemplate: baseTemplate,
+    },
+    async () => {
+      silentTailCalls++
+      if (silentTailCalls === 1) {
+        return {
+          title: '第1集·分镜1',
+          duration: 10,
+          prompt: [
+            '（0s—5s）',
+            '【配音指令】：@方闲_白袍造型｜（平静）：“先离开这里。”',
+            '（5s—10s）',
+            '【配音指令】：@夏叶_黑裙｜（急促）：“我们赶紧走吧，不然来不及了。”',
+          ].join('\n'),
+          summary: '两人说完对白。',
+          dialogueThrough: { line: 2 },
+          episodeCompleted: false,
+        }
+      }
+      return {
+        title: '第1集·分镜2',
+        duration: 6,
+        prompt: '（0s—6s）\n运镜：远景目送两人离开。\n动作：两人走入巷口。\n【配音指令】：无台词\n声效：脚步远去。',
+        summary: '无台词收尾。',
+        dialogueThrough: { line: 0 }, // Model wrote 0 because this closing segment has no new dialogue
+        episodeCompleted: true,
+      }
+    },
+  )
+  assert.equal(silentTailCalls, 2)
+  assert.equal(silentTailRes.cards.length, 2)
+  assert.equal(silentTailRes.cards[1]!.dialogueThrough?.line, 2)
+
+  // 3) Repeated short trailing line (“好。”) genuinely omitted at end -> anchored check MUST catch it
+  const shortTailScript = [
+    '1-1 堂内，日，内',
+    '方闲：好。',
+    '陆学真：今天正事就谈到这里吧。',
+    '方闲：好。',
+  ].join('\n')
+  let shortTailCalls = 0
+  const shortTailRes = await generateScriptVideoCards(
+    {
+      projectTitle: '测试',
+      episodeNumber: 1,
+      script: shortTailScript,
+      assets: SAMPLE_ASSETS,
+      storyboardMode: toCustomStoryboardMode('tpl-1'),
+      customTemplate: baseTemplate,
+    },
+    async () => {
+      shortTailCalls++
+      if (shortTailCalls === 1) {
+        return {
+          title: '第1集·分镜1',
+          duration: 8,
+          prompt: [
+            '（0s—3s）',
+            '【配音指令】：@方闲_白袍造型｜（点头）：“好。”',
+            '（3s—8s）',
+            '【配音指令】：@陆学真｜（收尾）：“今天正事就谈到这里吧。”',
+          ].join('\n'),
+          summary: '前两句完成。',
+          dialogueThrough: { line: 2 },
+          episodeCompleted: true, // Premature: missed final “好。”
+        }
+      }
+      return {
+        title: '第1集·分镜2',
+        duration: 4,
+        prompt: '（0s—4s）\n【配音指令】：@方闲_白袍造型｜（起身应下）：“好。”',
+        summary: '方闲应好结束。',
+        dialogueThrough: { line: 3 },
+        episodeCompleted: true,
+      }
+    },
+  )
+  assert.equal(shortTailCalls, 2)
+  assert.equal(shortTailRes.cards.length, 2)
+})
+
+test('custom rolling blocks paraphrased duplicate segments and halts cleanly if forced continuation repeats last segment', async () => {
+  const baseTemplate = { id: 'tpl-1', name: '模板', content: '规则' }
+  const script = [
+    '1-1 堂内，日，内',
+    '方闲：别一醒来就喊我名字，怪恶心的，你赶紧把东西收好。',
+    '夏叶：掌柜的都说没房了，你还愣着干啥子，快点走嘛。',
+  ].join('\n')
+
+  // Case A: Mid-episode paraphrased duplicate triggers DUPLICATE_SEGMENT repair, then accepts advancing segment
+  let midCalls = 0
+  const midRes = await generateScriptVideoCards(
+    {
+      projectTitle: '测试',
+      episodeNumber: 1,
+      script,
+      assets: SAMPLE_ASSETS,
+      storyboardMode: toCustomStoryboardMode('tpl-1'),
+      customTemplate: baseTemplate,
+    },
+    async () => {
+      midCalls++
+      if (midCalls === 1) {
+        return {
+          title: '第1集·分镜1',
+          duration: 8,
+          prompt: '第1集·分镜1\n（0s—8s）\n运镜：中景。\n【配音指令】：@方闲_白袍造型｜（淡声）：“别一醒来就喊我名字，怪恶心的，你赶紧把东西收好。”',
+          summary: '方闲催促收拾东西。',
+          dialogueThrough: { line: 1 },
+          episodeCompleted: false,
+        }
+      }
+      if (midCalls === 2) {
+        // Paraphrased camera prose, but identical spoken dialogue to segment 1!
+        return {
+          title: '第1集·分镜2',
+          duration: 7.5,
+          prompt: '第1集·分镜2\n（0s—7.5s）\n运镜：斜侧近景。\n【配音指令】：@方闲_白袍造型｜（不耐烦）：“别一醒来就喊我名字，怪恶心的，你赶紧把东西收好。”',
+          summary: '方闲再次催促收拾东西。',
+          dialogueThrough: { line: 1 },
+          episodeCompleted: false,
+        }
+      }
+      return {
+        title: '第1集·分镜2',
+        duration: 8,
+        prompt: '第1集·分镜2\n（0s—8s）\n运镜：反打中景。\n【配音指令】：@夏叶_黑裙｜（急切）：“掌柜的都说没房了，你还愣着干啥子，快点走嘛。”',
+        summary: '夏叶催促快走。',
+        dialogueThrough: { line: 2 },
+        episodeCompleted: true,
+      }
+    },
+  )
+  assert.equal(midCalls, 3)
+  assert.equal(midRes.cards.length, 2)
+  assert.match(midRes.cards[1]!.prompt, /掌柜的都说没房了/)
+
+  // Case B: Forced continuation repeatedly rewrites last segment -> discards duplicates and keeps clean segment 1
+  let forcedCalls = 0
+  const forcedRes = await generateScriptVideoCards(
+    {
+      projectTitle: '测试',
+      episodeNumber: 1,
+      script,
+      assets: SAMPLE_ASSETS,
+      storyboardMode: toCustomStoryboardMode('tpl-1'),
+      customTemplate: baseTemplate,
+    },
+    async () => {
+      forcedCalls++
+      return {
+        title: `第1集·分镜${forcedCalls}`,
+        duration: 8 + forcedCalls * 0.5,
+        prompt: `第1集·分镜${forcedCalls}\n（0s—8s）\n运镜：版本${forcedCalls}。\n【配音指令】：@方闲_白袍造型｜（淡声）：“别一醒来就喊我名字，怪恶心的，你赶紧把东西收好。”`,
+        summary: '方闲催促收拾东西。',
+        dialogueThrough: { line: 1 },
+        episodeCompleted: true,
+      }
+    },
+  )
+  assert.equal(forcedCalls, 3) // Initial + 1st forced duplicate + 1 repair retry -> halts cleanly without appending
+  assert.equal(forcedRes.cards.length, 1)
+  assert.equal(hasUncoveredTrailingDialogue([], [], {
+    title: 't',
+    duration: 5,
+    prompt: 'p',
+    summary: 's',
+    episodeCompleted: true,
+  }), undefined)
+})
+
+test('resolveCustomSegmentTitle upgrades generic numbered titles while preserving real titles and ready video state', async () => {
+  assert.equal(isGenericStoryboardTitle('第1集·分镜1'), true)
+  assert.equal(isGenericStoryboardTitle('第29集·分镜10'), true)
+  assert.equal(isGenericStoryboardTitle('分镜3'), true)
+  assert.equal(isGenericStoryboardTitle('第2段'), true)
+  assert.equal(isGenericStoryboardTitle('04｜追问忠心，两位皇帝都不敢信'), false)
+  assert.equal(isGenericStoryboardTitle('一剑破云月下化形'), false)
+  assert.equal(isGenericStoryboardTitle('新的片段'), false)
+
+  // Real titles stay untouched; redundant generic prefixes are stripped
+  assert.equal(resolveCustomSegmentTitle('一剑破云月下化形', SAMPLE_SEGMENT_1, '任意摘要'), '一剑破云月下化形')
+  assert.equal(resolveCustomSegmentTitle('04｜追问忠心，两位皇帝都不敢信', SAMPLE_SEGMENT_1, '任意摘要'), '04｜追问忠心，两位皇帝都不敢信')
+  assert.equal(resolveCustomSegmentTitle('第1集·分镜3：红尘客栈问闹鬼', SAMPLE_SEGMENT_1, '任意摘要'), '红尘客栈问闹鬼')
+
+  // Concrete rhythm descriptor from Seedance 2.5 prompt heading
+  assert.equal(
+    resolveCustomSegmentTitle(
+      '第1集·分镜1',
+      '第1集·分镜1（总时长：29.5秒，节奏由迎风落地到一剑破云、月下化形）\n（0s—5s）\n动作：出剑。',
+      '@郊外·雷劫荒地-夜 段尾共两人在场。@方闲_白袍造型 击碎巨石。',
+    ),
+    '迎风落地到一剑破云、月下化形',
+  )
+  assert.equal(
+    resolveCustomSegmentTitle(
+      '第1集·分镜2',
+      '第1集·分镜2（总时长：27.5秒，节奏由月下苏醒到错认仙人，再到一句话引起误会）',
+      '@郊外·雷劫荒地-夜 仍只有两人在场。@夏叶 苏醒后坐在右侧低洼处。',
+    ),
+    '月下苏醒到错认仙人',
+  )
+
+  // Pure abstract pacing ("由静转急", "利落收束") skips heading and derives from cleaned summary
+  assert.equal(
+    resolveCustomSegmentTitle('第1集·分镜1', SAMPLE_SEGMENT_1, '方闲与夏叶在卧房内对话，方闲放下堂前燕。'),
+    '方闲与夏叶在卧房内对话',
+  )
+  assert.equal(
+    resolveCustomSegmentTitle('第1集·分镜2', SAMPLE_SEGMENT_2, '两人收剑离开房间。'),
+    '两人收剑离开房间',
+  )
+  assert.equal(
+    resolveCustomSegmentTitle(
+      '第2集·分镜1',
+      '第2集·分镜1（总时长：28秒）\n（0s—5s）',
+      '在 @临安·红尘客栈大堂-日，@方闲_白袍造型 追问闹鬼缘由并亮明身份。',
+    ),
+    '方闲追问闹鬼缘由并亮明身份',
+  )
+
+  // Rolling generation instructions explicitly forbid generic numbered titles and auto-upgrade fallback output
+  let capturedInstructions = ''
+  const gen = await generateScriptVideoCards(
+    {
+      projectTitle: '测试项目',
+      episodeNumber: 2,
+      script: '2-1 客栈，日，内\n方闲：来两间房。',
+      assets: SAMPLE_ASSETS,
+      storyboardMode: toCustomStoryboardMode('tpl-title-check'),
+      customTemplate: { id: 'tpl-title-check', name: '模板', content: '规则正文' },
+    },
+    async (req) => {
+      capturedInstructions = req.instructions
+      return {
+        title: '第2集·分镜1',
+        duration: 12,
+        prompt: '第2集·分镜1（总时长：12秒，节奏由明快入店转为低声试探）\n（0s—12s）\n【配音指令】：@方闲_白袍造型｜“来两间房。”',
+        summary: '@方闲_白袍造型 入店要两间房。',
+        dialogueThrough: { line: 1 },
+        episodeCompleted: true,
+      }
+    },
+  )
+  assert.match(capturedInstructions, /严禁只写“第N集·分镜X”/)
+  assert.equal(gen.cards[0]!.title, '明快入店转为低声试探')
+
+  // Saved legacy custom card with generic title auto-resolves on read without resetting ready status or version on save
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'script-video-auto-title-'))
+  try {
+    const store = new ScriptVideoStore(dir)
+    const created = await store.create('旧分镜自动标题回填测试')
+    const episodeId = created.episodes[0].id
+    const legacyCard: ScriptVideoCard = {
+      id: 'card-legacy-1',
+      title: '第1集·分镜1',
+      duration: 18.5,
+      summary: '方闲与夏叶在卧房内对话，方闲放下堂前燕。',
+      assetIds: [],
+      combat: false,
+      shots: extractCustomTemplateShots(SAMPLE_SEGMENT_1, 18.5).shots,
+      prompt: SAMPLE_SEGMENT_1,
+      preservePromptFormat: true,
+      storyboardTemplateId: 'tpl-seedance25',
+      status: 'ready',
+      videoUrl: '/static/uploads/done.mp4',
+      version: 3,
+    }
+    await store.mutateEpisode(created.id, episodeId, (record) => {
+      const target = record.project.episodes[0]
+      target.cards = [legacyCard]
+      target.outlineConfirmed = true
+      target.stage = 'production'
+      return { result: null, documentChanged: true }
+    })
+
+    const readEp = await store.episode(created.id, episodeId)
+    assert.equal(readEp.episode.cards[0].title, '方闲与夏叶在卧房内对话')
+
+    const fullProject = await store.get(created.id)
+    assert.equal(fullProject.episodes[0].cards[0].title, '方闲与夏叶在卧房内对话')
+
+    // Re-saving the returned episode must NOT bump version or reset ready status
+    const saved = await store.update(created.id, fullProject, fullProject.revision)
+    assert.equal(saved.episodes[0].cards[0].title, '方闲与夏叶在卧房内对话')
+    assert.equal(saved.episodes[0].cards[0].status, 'ready')
+    assert.equal(saved.episodes[0].cards[0].version, 3)
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('custom rolling handles Ep 23 4-shot OS monologue with 1 dropped char and blocks tail-subset duplicate segments', async () => {
+  const ep23Script = [
+    '23-4',
+    '场景：兰若县府衙及城外书生住处，日暮至夜，内／外',
+    '人物：方闲_白袍造型、夏叶、书生、刘捕头、算命先生',
+    '算命先生：今天先算了。',
+    '算命先生（OS）：白天在府衙没机会动手，晚上有洞虚妖怪保护。多一事不如少一事，大不了再让那书生多活几日。胆大心细，这才叫能成大事的人，像无骨老人那种魔门之耻，只配在阴暗的角落里度过一段相对失败的人生。',
+    '',
+    '【第二十三集完】',
+  ].join('\n')
+
+  const seg7Prompt = [
+    '第23集·分镜7（总时长：24秒，节奏由暗中观望到收手自许）',
+    '人物：@算命先生。',
+    '（0s—3.6s）',
+    '【配音指令】：@算命先生｜（低声自语，句尾收住）：“今天先算了。”',
+    '（3.6s—8s）',
+    '【配音指令】：@算命先生｜（os）：“白天在府衙没机会动手，晚上有洞虚妖怪保护。”',
+    '（8s—14s）',
+    '【配音指令】：@算命先生｜（os）：“多一事不如少一事，大不了再让那书生活几日。”',
+    '（14s—19.5s）',
+    '动作：心声说到“能成大事的人”时，下巴微微抬起。说到“魔门之耻”时，鼻间轻轻出气。',
+    '【配音指令】：@算命先生｜（os）：“胆大心细，这才叫能成大事的人，像无骨老人那种魔门之耻，”',
+    '（19.5s—24s）',
+    '【配音指令】：@算命先生｜（os）：“只配在阴暗的角落里度过一段相对失败的人生。”',
+    '',
+    '第 23 集分镜已全部生成完毕，共 7 段。',
+  ].join('\n')
+
+  let ep23Calls = 0
+  const ep23Res = await generateScriptVideoCards(
+    {
+      projectTitle: '天下第一要跑路-1202',
+      episodeNumber: 23,
+      script: ep23Script,
+      assets: SAMPLE_ASSETS,
+      storyboardMode: toCustomStoryboardMode('tpl-seedance25'),
+      customTemplate: { id: 'tpl-seedance25', name: 'Seedance 2.5', content: '规则' },
+    },
+    async () => {
+      ep23Calls++
+      if (ep23Calls === 1) {
+        return {
+          title: '第23集·分镜7｜暗处收手',
+          duration: 24,
+          prompt: seg7Prompt,
+          summary: '算命先生收手静坐并内心独白。',
+          dialogueThrough: { line: 2 },
+          episodeCompleted: true,
+        }
+      }
+      throw new Error(`Unexpected extra Ep23 segment call #${ep23Calls}`)
+    },
+  )
+  assert.equal(ep23Calls, 1)
+  assert.equal(ep23Res.cards.length, 1)
+
+  // Tail-subset duplicate: segment 1 has long earlier speech + tail speech, segment 2 repeats ONLY the tail speech -> blocked
+  const subsetScript = [
+    '1-1 堂内，日，内',
+    '方闲：前面先交代清楚兰若县这些年的失踪案和黑山老妖的来历，再谈后面的安排。',
+    '陆学真：好好好。冥府鬼国，不过尔尔。接下来我会悄悄通知各大仙门。',
+    '夏叶：我们回客栈休息吧。',
+  ].join('\n')
+  let subsetCalls = 0
+  const subsetRes = await generateScriptVideoCards(
+    {
+      projectTitle: '测试',
+      episodeNumber: 1,
+      script: subsetScript,
+      assets: SAMPLE_ASSETS,
+      storyboardMode: toCustomStoryboardMode('tpl-seedance25'),
+      customTemplate: { id: 'tpl-seedance25', name: 'Seedance 2.5', content: '规则' },
+    },
+    async () => {
+      subsetCalls++
+      if (subsetCalls === 1) {
+        return {
+          title: '第1集·分镜1',
+          duration: 20,
+          prompt: [
+            '（0s—12s）',
+            '【配音指令】：@方闲_白袍造型｜：“前面先交代清楚兰若县这些年的失踪案和黑山老妖的来历，再谈后面的安排。”',
+            '（12s—20s）',
+            '【配音指令】：@陆学真｜：“好好好。冥府鬼国，不过尔尔。接下来我会悄悄通知各大仙门。”',
+          ].join('\n'),
+          summary: '交代完毕并定策。',
+          dialogueThrough: { line: 2 },
+          episodeCompleted: false,
+        }
+      }
+      if (subsetCalls === 2) {
+        // Repeats ONLY the tail speech from segment 1 (subset of lastSpoken!)
+        return {
+          title: '第1集·分镜2',
+          duration: 8,
+          prompt: '（0s—8s）\n【配音指令】：@陆学真｜：“好好好。冥府鬼国，不过尔尔。接下来我会悄悄通知各大仙门。”',
+          summary: '重复陆学真台词。',
+          dialogueThrough: { line: 2 },
+          episodeCompleted: false,
+        }
+      }
+      return {
+        title: '第1集·分镜2',
+        duration: 6,
+        prompt: '（0s—6s）\n【配音指令】：@夏叶_黑裙｜：“我们回客栈休息吧。”',
+        summary: '夏叶提议回客栈。',
+        dialogueThrough: { line: 3 },
+        episodeCompleted: true,
+      }
+    },
+  )
+  assert.equal(subsetCalls, 3)
+  assert.equal(subsetRes.cards.length, 2)
+  assert.match(subsetRes.cards[1]!.prompt, /我们回客栈休息吧/)
 })

@@ -13,11 +13,11 @@ import { isDeepStrictEqual } from 'node:util'
 import 'dotenv/config'
 import { SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT, isScriptVideoCustomStyleId, isScriptVideoStylePreset, replaceScriptVideoFinalPromptStyle, scriptVideoPromptStylePrefix, styleVisualSpecs, type ScriptVideoStylePreset } from './script-video-style.js'
 import { getCurrentScriptVideoStyleRevision, resolveBuiltinStyleSnapshot } from './script-video-style-source.js'
-import { annotateScriptVideoAssets, scriptVideoAudioReferences, scriptVideoMaterialIds, withoutCameraOnlyScriptVideoAssets, withoutContradictedScriptVideoAssets, type MentionAsset } from './script-video-mentions.js'
+import { annotateScriptVideoAssets, isScriptVideoGenericCharacterRole, scriptVideoAudioReferences, scriptVideoMaterialIds, withoutCameraOnlyScriptVideoAssets, withoutContradictedScriptVideoAssets, type MentionAsset } from './script-video-mentions.js'
 import { annotateScriptVideoInnerOs } from './script-video-inner-os.js'
-import { hasScriptVideoShotHeadings, plainScriptVideoCameraFields } from './script-video-asset-scope.js'
+import { hasScriptVideoShotHeadings, plainScriptVideoCameraFields, scriptVideoCameraRanges } from './script-video-asset-scope.js'
 import { replaceScriptVideoPromptStyle } from './script-video-format.js'
-import { normalizeScriptVideoFinalPromptEdit, SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT, scriptVideoFinalPromptAssetIds } from './script-video-final-prompt-edit.js'
+import { normalizeScriptVideoFinalPromptEdit, SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT, scriptVideoFinalPromptAssetIds, splitScriptVideoDeliveryPrefix } from './script-video-final-prompt-edit.js'
 import { getScriptVideoOutlineDurationIssues, scriptVideoAssetImageStatuses, scriptVideoVoiceDescriptionSchema, type ScriptVideoCard, type ScriptVideoProduction, type ScriptVideoVoiceAudio, type ScriptVideoVoiceDescription } from './script-video-types.js'
 import { confirmScriptVideoVoiceAge, scriptVideoVoiceProfileSchema, setScriptVideoProfileAudio } from './script-video-project-voices.js'
 import { scriptVideoVoiceAgeStageSchema, type ScriptVideoVoiceAgeStage } from './script-video-voice-profile.js'
@@ -42,6 +42,7 @@ import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
 import { previousScriptVideoRender } from './script-video-predecessor.js'
 import { isScriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { scriptVideoAssetImagePrompt } from './script-video-asset-image-prompt.js'
+import { resolveCustomSegmentTitle } from './script-video-custom-template.js'
 
 export const OUTLINE_DURATION_POLICY = '30-except-tail-v1' as const
 
@@ -533,6 +534,10 @@ function restoreSavedPromptReferences(project: ScriptVideoProject, episodes = pr
     const prefix = validStyle(style) ? scriptVideoPromptStylePrefix(style) : undefined
     const speakers = [...characters.values()].map(asset => asset.name).concat(episode.production?.characters?.map((role: { name: string }) => role.name) ?? [])
     for (const card of episode.cards || []) {
+      if (card.preservePromptFormat && !card.manuallyAdded && typeof card.title === 'string') {
+        const resolvedTitle = resolveCustomSegmentTitle(card.title, card.prompt, card.summary)
+        if (resolvedTitle !== card.title) card.title = resolvedTitle
+      }
       if (card.assetPlan || card.preservePromptFormat) continue
       const { prompt: savedPrompt } = card
       if (typeof savedPrompt !== 'string' || !savedPrompt.trim()) continue
@@ -844,8 +849,12 @@ function* sanitizeProjectSteps(
       }
       const manual = prior?.manuallyAdded === true || !prior && manuallyAdded === true &&
         old?.outlineConfirmed === true && (old.stage === 'production' || episode.stage === 'production' || !!old.production)
+      const resolvedTitle = preserveFormat && !manual && typeof cardContent.title === 'string'
+        ? resolveCustomSegmentTitle(cardContent.title, normalizedPrompt, cardContent.summary)
+        : cardContent.title
       const normalizedCard = {
         ...cardContent,
+        title: resolvedTitle,
         ...(manual && { manuallyAdded: true }),
         ...(preserveFormat && { preservePromptFormat: true as const }),
         ...(storyboardTemplateId && { storyboardTemplateId }),
@@ -889,10 +898,13 @@ function* sanitizeProjectSteps(
         const after = getScriptVideoVoiceInputs(annotated, assets, delivery)
         voiceChanged = changedVoices.some(id => before.get(id) !== after.get(id))
       }
+      const priorForCompare = prior && preserveFormat && !manual && typeof prior.title === 'string'
+        ? { ...prior, title: resolveCustomSegmentTitle(prior.title, prior.prompt, prior.summary) }
+        : prior
       const changed =
         !prior || promptNeedsSync !== !!prior.promptNeedsSync ||
         visualAssetChanged || voiceChanged ||
-        !sameJson(withoutCardMetadata(prior), withoutCardMetadata({ ...annotated, ...(prior?.assetPlan && { assetPlan: prior.assetPlan }) }))
+        !sameJson(withoutCardMetadata(priorForCompare), withoutCardMetadata({ ...annotated, ...(prior?.assetPlan && { assetPlan: prior.assetPlan }) }))
       const videoVersions = prior?.videoVersions ??
         (changed && prior?.status === 'ready' && prior.videoUrl ? listScriptVideoVersions(prior) : undefined)
       cards.push({
@@ -985,8 +997,141 @@ function* sanitizeProjectSteps(
     revision: previous?.revision || 0,
   }
 }
+function escapeRegExpForRewrite(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+}
+
+function quotedSpansForRewrite(text: string): Array<[number, number]> {
+  const spans: Array<[number, number]> = []
+  for (const match of text.matchAll(/“[^”\r\n]*”|「[^」\r\n]*」|『[^』\r\n]*』|"[^"\r\n]*"/gu)) {
+    spans.push([match.index!, match.index! + match[0].length])
+  }
+  return spans
+}
+
+function insideQuotedSpans(offset: number, spans: readonly [number, number][]) {
+  for (const [start, end] of spans) {
+    if (offset < start) return false
+    if (offset < end) return true
+  }
+  return false
+}
+
+function protectedPrefixLength(text: string, protectedPrefix?: string): number {
+  const prefix = protectedPrefix?.trim().replace(/\r\n?/gu, '\n')
+  if (!prefix) return 0
+  const match = new RegExp('^' + prefix.split('\n').map(escapeRegExpForRewrite).join('(?:\\r\\n|\\r|\\n)')).exec(text)
+  return match?.[0].length || 0
+}
+
+function collectCameraExplicitMentions(
+  value: string,
+  beforeAssets: readonly MentionAsset[],
+  beforeAudioNames: ReadonlyMap<string, MentionAsset>,
+  preferredIds: ReadonlySet<string>,
+  excludedIds: ReadonlySet<string>,
+  protectedEnd: number,
+  dialogue: boolean,
+): Array<{ id: string; name: string; start: number; end: number; usage: 'audio' | 'visual' }> {
+  if (dialogue || !value.includes('@')) return []
+  const cameraRanges = scriptVideoCameraRanges(value)
+  if (!cameraRanges.length) return []
+  const visualByName = new Map<string, MentionAsset[]>()
+  const addVisual = (raw: string | undefined, asset: MentionAsset) => {
+    const trimmed = raw?.trim()
+    if (!trimmed) return
+    const list = visualByName.get(trimmed)
+    if (!list) visualByName.set(trimmed, [asset])
+    else if (!list.some(item => item.id === asset.id)) list.push(asset)
+  }
+  for (const asset of beforeAssets) {
+    if (asset.kind === 'audio') continue
+    addVisual(asset.name, asset)
+    for (const alias of asset.aliases ?? []) addVisual(alias, asset)
+  }
+  const allNames = [...new Set([...beforeAudioNames.keys(), ...visualByName.keys()])]
+    .sort((a, b) => b.length - a.length)
+  if (!allNames.length) return []
+  const quoted = quotedSpansForRewrite(value)
+  const matcher = new RegExp(`(?<![A-Za-z0-9_.-])@(${allNames.map(escapeRegExpForRewrite).join('|')})`, 'gu')
+  const hits: Array<{ id: string; name: string; start: number; end: number; usage: 'audio' | 'visual' }> = []
+  for (const range of cameraRanges) {
+    const from = Math.max(range.start, protectedEnd)
+    if (from >= range.end) continue
+    matcher.lastIndex = from
+    for (let match: RegExpExecArray | null; (match = matcher.exec(value));) {
+      const start = match.index
+      const end = matcher.lastIndex
+      if (start >= range.end) break
+      if (end > range.end || insideQuotedSpans(start, quoted)) continue
+      const rawName = match[1]!
+      const nextChar = value[end] || ''
+      if ((/[A-Za-z0-9_-]$/u.test(rawName) && /[A-Za-z0-9_-]/u.test(nextChar)) ||
+          (rawName.startsWith('音色[') && nextChar === '-' && /[0-9]/u.test(value[end + 1] || ''))) {
+        continue
+      }
+      const audioAsset = beforeAudioNames.get(rawName)
+      if (audioAsset && !excludedIds.has(audioAsset.id)) {
+        hits.push({ id: audioAsset.id, name: audioAsset.name, start, end, usage: 'audio' })
+        continue
+      }
+      const candidates = visualByName.get(rawName)?.filter(asset => !excludedIds.has(asset.id))
+      if (!candidates?.length) continue
+      const exact = candidates.filter(asset => asset.name === rawName)
+      let pool = exact.length ? exact : candidates
+      if (pool.length > 1) {
+        const preferred = pool.filter(asset => preferredIds.has(asset.id))
+        if (preferred.length === 1) pool = preferred
+      }
+      if (pool.length === 1) {
+        hits.push({ id: pool[0]!.id, name: pool[0]!.name, start, end, usage: 'visual' })
+      }
+    }
+  }
+  return hits
+}
+
+function restoreRenamedBareAssetNames(
+  text: string,
+  restorables: ReadonlyMap<string, string>,
+  blockingNames: readonly string[],
+  startOffset = 0,
+): { text: string; restoredIds: Set<string> } {
+  const restoredIds = new Set<string>()
+  if (!restorables.size || startOffset >= text.length) return { text, restoredIds }
+  const patterns = [...new Set([...restorables.keys(), ...blockingNames])]
+    .sort((a, b) => b.length - a.length)
+  if (!patterns.length) return { text, restoredIds }
+  const quoted = quotedSpansForRewrite(text)
+  const matcher = new RegExp(patterns.map(escapeRegExpForRewrite).join('|'), 'gu')
+  matcher.lastIndex = startOffset
+  let result = text.slice(0, startOffset)
+  let cursor = startOffset
+  for (let match: RegExpExecArray | null; (match = matcher.exec(text));) {
+    const start = match.index
+    const end = matcher.lastIndex
+    const matched = match[0]!
+    const assetId = restorables.get(matched)
+    if (!assetId) continue
+    if (insideQuotedSpans(start, quoted)) continue
+    const prev = text[start - 1] || ''
+    const next = text[end] || ''
+    if (prev === '@') continue
+    if (/[_\-－＿]/u.test(prev) || (/[_\-－＿]/u.test(next) && /[\p{L}\p{N}]/u.test(text[end + 1] || ''))) continue
+    if (/[A-Za-z0-9_-]/u.test(prev) && /^[A-Za-z0-9_-]/u.test(matched)) continue
+    if (/[A-Za-z0-9_-]$/u.test(matched) && /[A-Za-z0-9_-]/u.test(next)) continue
+    if (/(?:@图片|图|<Picture )\d+$/u.test(text.slice(Math.max(0, start - 16), start))) continue
+    result += text.slice(cursor, start) + '@' + matched
+    cursor = end
+    restoredIds.add(assetId)
+  }
+  if (!restoredIds.size) return { text, restoredIds }
+  return { text: result + text.slice(cursor), restoredIds }
+}
+
 // Resolve mentions against the old asset index before replacing or deleting the name.
 async function propagateSharedEdits(before: ScriptVideoProject, after: ScriptVideoProject, reapplyStyle = false) {
+  const beforeAssetsById = new Map<string, MentionAsset>(before.assets.map(asset => [asset.id, asset]))
   const nextAssets = new Map<string, MentionAsset>(after.assets.map(asset => [asset.id, asset]))
   const renamed = new Map<string, string>()
   const removed = new Set<string>()
@@ -995,6 +1140,7 @@ async function propagateSharedEdits(before: ScriptVideoProject, after: ScriptVid
     if (!next) removed.add(asset.id)
     else if (next.name !== asset.name) renamed.set(asset.id, next.name)
   }
+  const beforeAudioNames = scriptVideoAudioReferences(before.assets)
   const voiceNames = (assets: MentionAsset[]) => new Map([...scriptVideoAudioReferences(assets)]
     .filter(([, asset]) => asset.kind === 'character').map(([name, asset]) => [asset.id, name]))
   const nextVoices = voiceNames(after.assets)
@@ -1002,6 +1148,28 @@ async function propagateSharedEdits(before: ScriptVideoProject, after: ScriptVid
     const next = nextVoices.get(id)
     return name === next ? [] : [[id, next ?? null] as const]
   }))
+  // 资产被改名为唯一精确全名时（如删掉提取资产后将导入资产改名为同名），恢复提示词里对应的裸名 @
+  const afterVisualNameCount = new Map<string, number>()
+  for (const asset of after.assets) {
+    if (asset.kind === 'audio') continue
+    const trimmed = asset.name.trim()
+    if (trimmed) afterVisualNameCount.set(trimmed, (afterVisualNameCount.get(trimmed) ?? 0) + 1)
+  }
+  const restorableRenamedByName = new Map<string, string>()
+  for (const [id, nextName] of renamed) {
+    const asset = nextAssets.get(id)
+    const trimmed = nextName.trim()
+    if (!asset || asset.kind === 'audio') continue
+    if ([...trimmed].length < 2 || isScriptVideoGenericCharacterRole(trimmed)) continue
+    if (afterVisualNameCount.get(trimmed) !== 1) continue
+    restorableRenamedByName.set(trimmed, id)
+  }
+  const restoreBlockingNames = restorableRenamedByName.size
+    ? [...new Set(after.assets.flatMap(asset => [asset.name, ...(asset.aliases ?? [])])
+        .map(name => name?.trim() ?? '')
+        .filter(name => name && !restorableRenamedByName.has(name) &&
+          [...restorableRenamedByName.keys()].some(target => name.length > target.length && name.includes(target))))]
+    : []
   const style = after.settings?.stylePreset
   const applyStyle = validStyle(style) && (reapplyStyle || !isDeepStrictEqual(style, before.settings?.stylePreset))
   const rewriteMentions = renamed.size || removed.size || changedVoices.size
@@ -1016,29 +1184,110 @@ async function propagateSharedEdits(before: ScriptVideoProject, after: ScriptVid
     const updateFinalPrompt = styleChanged ? finalPromptStyleUpdates(before, episode.id, style, oldStyle) : undefined
     for (const card of episode.cards) {
       const ids: string[] = card.assetIds || []
-      const rewrite = (value: unknown, dialogue = false) => {
-        if (typeof value !== 'string' || !value.includes('@') || !rewriteMentions) return value
-        const { mentions } = annotateScriptVideoAssets(value, before.assets, ids, {
-          dialogue, cast: episode.production?.characters, characters: card.characters, assetNameCache,
-          protectedPrefix: oldStyle && scriptVideoPromptStylePrefix(oldStyle), excludedIds: card.excludedAssetIds,
-        })
-        let result = '', last = 0
-        for (const mention of mentions) {
-          if (!mention.explicit || mention.spoken) continue
-          const voice = mention.usage === 'audio' ? changedVoices.get(mention.id) : undefined
-          const name = renamed.get(mention.id)
-          if (voice === undefined && !name && !removed.has(mention.id)) continue
-          const replacement = voice === null ? '' : voice !== undefined ? '@' + voice : name ? '@' + name : mention.name
-          result += value.slice(last, mention.start) + replacement
-          last = mention.end
+      const preferredIds = new Set<string>(ids)
+      const excludedIds = new Set<string>(card.excludedAssetIds || [])
+      const cardRestorables = new Map<string, string>()
+      for (const [name, id] of restorableRenamedByName) {
+        if (!excludedIds.has(id)) cardRestorables.set(name, id)
+      }
+      const restoredCardAssetIds = new Set<string>()
+      const rewrite = (value: unknown, dialogue = false, restoreBare = true, bareStartOffset?: number) => {
+        if (typeof value !== 'string' || !rewriteMentions) return value
+        const protectedPrefix = oldStyle ? scriptVideoPromptStylePrefix(oldStyle) : undefined
+        const protectedEnd = protectedPrefixLength(value, protectedPrefix)
+        let rewritten = value
+        if (value.includes('@')) {
+          const { mentions } = annotateScriptVideoAssets(value, before.assets, ids, {
+            dialogue, cast: episode.production?.characters, characters: card.characters, assetNameCache,
+            protectedPrefix, excludedIds: card.excludedAssetIds,
+          })
+          const primaryMentions = mentions
+            .filter(mention => mention.explicit && !mention.spoken)
+            .map(mention => ({
+              id: mention.id,
+              name: mention.name,
+              start: mention.start,
+              end: mention.end,
+              usage: mention.usage,
+            }))
+          const cameraMentions = collectCameraExplicitMentions(
+            value, before.assets, beforeAudioNames, preferredIds, excludedIds, protectedEnd, dialogue,
+          )
+          const merged = [...primaryMentions]
+          for (const hit of cameraMentions) {
+            if (!merged.some(existing => existing.start < hit.end && existing.end > hit.start)) merged.push(hit)
+          }
+          merged.sort((a, b) => a.start - b.start)
+          let result = '', last = 0
+          for (const mention of merged) {
+            const voice = mention.usage === 'audio' ? changedVoices.get(mention.id) : undefined
+            const name = renamed.get(mention.id)
+            if (voice === undefined && !name && !removed.has(mention.id)) continue
+            const replacement = voice === null ? '' : voice !== undefined ? '@' + voice : name ? '@' + name : mention.name
+            result += value.slice(last, mention.start) + replacement
+            last = mention.end
+          }
+          rewritten = result + value.slice(last)
         }
-        return result + value.slice(last)
+        if (restoreBare && cardRestorables.size) {
+          const offset = bareStartOffset ?? protectedPrefixLength(rewritten, protectedPrefix)
+          const restored = restoreRenamedBareAssetNames(rewritten, cardRestorables, restoreBlockingNames, offset)
+          rewritten = restored.text
+          for (const id of restored.restoredIds) restoredCardAssetIds.add(id)
+        }
+        return rewritten
       }
       for (const key of ['prompt', 'openingRecap', 'opening', 'scene', 'characters', 'independentGeneration', 'ending']) {
-        if (typeof card[key] === 'string') card[key] = rewrite(card[key])
+        if (typeof card[key] === 'string') card[key] = rewrite(card[key], false, key !== 'openingRecap')
+      }
+      if (card.finalPromptEdit && typeof card.finalPromptEdit.text === 'string' && rewriteMentions) {
+        const edit = card.finalPromptEdit
+        const bodyStart = edit.bodyOnly
+          ? 0
+          : splitScriptVideoDeliveryPrefix(edit.text, { stylePreset: oldStyle }).bodyStart
+        const nextText = rewrite(edit.text, false, true, bodyStart) as string
+        const usedTags = new Set<string>()
+        const nextReferences = edit.references.flatMap((reference: { tag: string; key: string; name: string; named?: true }) => {
+          const sep = reference.key.indexOf(':')
+          const kind = sep >= 0 ? reference.key.slice(0, sep) : ''
+          const id = sep >= 0 ? reference.key.slice(sep + 1) : ''
+          if ((kind === 'image' || kind === 'audio') && removed.has(id)) return []
+          let tag = reference.tag
+          let name = reference.name
+          if (kind === 'image' && renamed.has(id)) {
+            const oldName = beforeAssetsById.get(id)?.name
+            const newName = renamed.get(id)!
+            name = newName
+            if (reference.named && oldName && tag === '@' + oldName) tag = '@' + newName
+          } else if (kind === 'audio') {
+            if (changedVoices.has(id)) {
+              const nextVoice = changedVoices.get(id)
+              if (nextVoice === null) return []
+              if (reference.named) {
+                name = nextVoice!
+                tag = '@' + nextVoice!
+              }
+            } else if (renamed.has(id)) {
+              const oldName = beforeAssetsById.get(id)?.name
+              const newName = renamed.get(id)!
+              name = newName
+              if (reference.named && oldName && tag === '@' + oldName) tag = '@' + newName
+            }
+          }
+          if (usedTags.has(tag)) return []
+          usedTags.add(tag)
+          return [{ ...reference, tag, name }]
+        })
+        if (nextText.length <= SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT &&
+            (nextText !== edit.text || !isDeepStrictEqual(nextReferences, edit.references))) {
+          card.finalPromptEdit = { ...edit, text: nextText, references: nextReferences }
+        }
       }
       for (const key of ['assetIds', 'openingAssetIds', 'manualAssetIds', 'excludedAssetIds']) {
         if (removed.size && Array.isArray(card[key])) card[key] = card[key].filter((id: string) => !removed.has(id))
+      }
+      if (restoredCardAssetIds.size) {
+        card.assetIds = [...new Set([...(Array.isArray(card.assetIds) ? card.assetIds : []), ...restoredCardAssetIds])]
       }
       if (removed.size && Array.isArray(card.assetOverrides))
         card.assetOverrides = card.assetOverrides.filter((item: { assetId: string }) => !removed.has(item.assetId))

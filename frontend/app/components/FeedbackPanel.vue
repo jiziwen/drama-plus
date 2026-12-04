@@ -5,11 +5,7 @@
       <p v-if="accessReady && !canManage" :class="{ 'feedback-heading-only': hideHeading }">描述遇到的问题和操作步骤，方便我们复现和处理。</p>
     </header>
 
-    <form v-if="accessReady && !canManage" class="card feedback-form" @submit.prevent="submitFeedback">
-      <label class="field">
-        <span class="field-label">标题</span>
-        <input v-model="draft.title" class="input" required maxlength="100" placeholder="简要说明问题" :disabled="submitting" />
-      </label>
+    <form v-if="accessReady && !canManage" class="card feedback-form" @submit.prevent="submitFeedback" @paste="onFormPaste">
       <label class="field">
         <span class="field-label">问题描述</span>
         <textarea v-model="draft.description" class="textarea" rows="5" required maxlength="4000" placeholder="在哪个页面，执行了哪些操作，实际出现了什么？" :disabled="submitting" />
@@ -20,9 +16,45 @@
       </label>
       <div class="field">
         <label for="feedback-screenshots" class="field-label">上传截图（选填）</label>
-        <input id="feedback-screenshots" class="input" type="file" accept="image/png,image/jpeg,image/webp" multiple
-          aria-describedby="feedback-screenshot-limit" :disabled="submitting || screenshots.length >= maxScreenshots" @change="addScreenshots" />
-        <small id="feedback-screenshot-limit" class="feedback-muted">最多 3 张，每张不超过 5 MB，支持 PNG、JPEG、WebP。</small>
+        <div
+          class="feedback-dropzone"
+          :class="{ 'is-dragging': draggingScreenshots, 'is-disabled': screenshotUploadDisabled }"
+          role="button"
+          :tabindex="screenshotUploadDisabled ? -1 : 0"
+          :aria-disabled="screenshotUploadDisabled"
+          aria-describedby="feedback-screenshot-limit"
+          @click="openScreenshotPicker"
+          @keydown.enter.prevent="openScreenshotPicker"
+          @keydown.space.prevent="openScreenshotPicker"
+          @dragenter.prevent="onScreenshotDragEnter"
+          @dragover.prevent="onScreenshotDragOver"
+          @dragleave.prevent="onScreenshotDragLeave"
+          @drop.prevent="onScreenshotDrop"
+        >
+          <input
+            id="feedback-screenshots"
+            ref="screenshotInput"
+            class="feedback-file-input"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            multiple
+            aria-describedby="feedback-screenshot-limit"
+            :disabled="screenshotUploadDisabled"
+            @click.stop
+            @change="addScreenshots"
+          />
+          <Upload :size="18" class="feedback-dropzone-icon" aria-hidden="true" />
+          <strong class="feedback-dropzone-title">
+            {{
+              screenshots.length >= maxScreenshots
+                ? `已上传 ${maxScreenshots} 张截图`
+                : draggingScreenshots
+                  ? '松开鼠标即可添加截图'
+                  : '拖拽截图到此处，或点击选择图片'
+            }}
+          </strong>
+          <small id="feedback-screenshot-limit" class="feedback-muted">最多 3 张，每张不超过 5 MB，支持 PNG、JPEG、WebP（支持拖拽与粘贴）。</small>
+        </div>
         <div v-if="screenshots.length" class="feedback-screenshots">
           <div v-for="(screenshot, index) in screenshots" :key="screenshot.preview" class="feedback-screenshot">
             <a :href="screenshot.preview" :aria-label="`查看待提交的截图 ${index + 1}`" target="_blank" rel="noopener">
@@ -35,7 +67,7 @@
         <p v-if="screenshotError" class="feedback-error" role="alert">{{ screenshotError }}</p>
       </div>
       <div class="feedback-actions">
-        <button type="submit" class="btn btn-primary" :disabled="submitting || !draft.title.trim() || !draft.description.trim()">
+        <button type="submit" class="btn btn-primary" :disabled="submitting || !draft.description.trim()">
           <Send :size="14" />{{ submitting ? '提交中…' : '提交反馈' }}
         </button>
         <span v-if="receipt" class="feedback-success" role="status">已提交反馈 #{{ receipt.id }}</span>
@@ -69,7 +101,7 @@
       <article v-for="entry in entries" :key="entry.id" class="card feedback-entry">
         <button class="feedback-entry-head" type="button" :aria-expanded="editing?.id === entry.id" @click="toggleEntry(entry)">
           <span class="tag" :class="statusColors[entry.status]">{{ statusLabels[entry.status] }}</span>
-          <strong>{{ entry.title }}</strong>
+          <strong class="feedback-entry-summary" :title="entrySummary(entry)">{{ entrySummary(entry) }}</strong>
           <time :datetime="entry.createdAt">{{ formatTime(entry.createdAt) }}</time>
           <ChevronDown :size="14" aria-hidden="true" />
         </button>
@@ -117,7 +149,7 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronDown, RefreshCw, Send } from 'lucide-vue-next'
+import { ChevronDown, RefreshCw, Send, Upload } from 'lucide-vue-next'
 import { feedbackAPI, type FeedbackEntry, type FeedbackStatus } from '~/composables/useApi'
 
 defineProps<{ hideHeading?: boolean }>()
@@ -126,12 +158,17 @@ const route = useRoute()
 const maxScreenshots = 3
 const maxScreenshotBytes = 5 * 1024 * 1024
 const screenshotTypes = new Set(['image/png', 'image/jpeg', 'image/webp'])
-const draft = reactive({ title: '', description: '', contact: '' })
+const screenshotExtensionRe = /\.(?:png|jpe?g|webp)$/i
+const draft = reactive({ description: '', contact: '' })
 const screenshots = ref<{ file: File; preview: string; thumbnail?: string }[]>([])
+const screenshotInput = ref<HTMLInputElement | null>(null)
+const draggingScreenshots = ref(false)
+let screenshotDragDepth = 0
 const screenshotError = ref('')
 const receipt = ref<{ id: number; screenshotCount: number } | null>(null)
 const submitError = ref('')
 const submitting = ref(false)
+const screenshotUploadDisabled = computed(() => submitting.value || screenshots.value.length >= maxScreenshots)
 const canManage = ref(false)
 const accessReady = ref(false)
 const accessError = ref('')
@@ -159,17 +196,24 @@ function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : '操作失败，请重试。'
 }
 
-function addScreenshots(event: Event) {
-  const input = event.target as HTMLInputElement
-  const files = Array.from(input.files ?? [])
-  input.value = ''
+function entrySummary(entry: FeedbackEntry) {
+  const description = entry.description.replace(/\s+/g, ' ').trim()
+  if (description) return description
+  return entry.title?.trim() || `反馈 #${entry.id}`
+}
+
+function isSupportedScreenshot(file: File) {
+  return screenshotTypes.has(file.type) || (!file.type && screenshotExtensionRe.test(file.name))
+}
+
+function appendScreenshotFiles(files: File[]) {
   if (submitting.value || !files.length) return
   screenshotError.value = ''
   if (screenshots.value.length + files.length > maxScreenshots) {
     screenshotError.value = '截图最多上传 3 张。'
     return
   }
-  if (files.some(file => !screenshotTypes.has(file.type) || !file.size || file.size > maxScreenshotBytes)) {
+  if (files.some(file => !isSupportedScreenshot(file) || !file.size || file.size > maxScreenshotBytes)) {
     screenshotError.value = '请选择不超过 5 MB 的 PNG、JPEG 或 WebP 图片。'
     return
   }
@@ -178,6 +222,54 @@ function addScreenshots(event: Event) {
     screenshots.value.push({ file, preview })
     void createScreenshotThumbnail(file, preview).catch(() => {})
   }
+}
+
+function openScreenshotPicker() {
+  if (screenshotUploadDisabled.value) return
+  screenshotInput.value?.click()
+}
+
+function addScreenshots(event: Event) {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files ?? [])
+  input.value = ''
+  appendScreenshotFiles(files)
+}
+
+function onScreenshotDragEnter(event: DragEvent) {
+  if (submitting.value) return
+  if (event.dataTransfer && !Array.from(event.dataTransfer.types).includes('Files')) return
+  screenshotDragDepth += 1
+  if (!screenshotUploadDisabled.value) draggingScreenshots.value = true
+}
+
+function onScreenshotDragOver(event: DragEvent) {
+  if (event.dataTransfer) {
+    event.dataTransfer.dropEffect = screenshotUploadDisabled.value ? 'none' : 'copy'
+  }
+  if (!screenshotUploadDisabled.value) draggingScreenshots.value = true
+}
+
+function onScreenshotDragLeave() {
+  screenshotDragDepth = Math.max(0, screenshotDragDepth - 1)
+  if (screenshotDragDepth === 0) draggingScreenshots.value = false
+}
+
+function onScreenshotDrop(event: DragEvent) {
+  screenshotDragDepth = 0
+  draggingScreenshots.value = false
+  if (submitting.value) return
+  const files = Array.from(event.dataTransfer?.files ?? [])
+  appendScreenshotFiles(files)
+}
+
+function onFormPaste(event: ClipboardEvent) {
+  if (submitting.value) return
+  const files = Array.from(event.clipboardData?.files ?? []).filter(file => isSupportedScreenshot(file) || file.type.startsWith('image/'))
+  if (!files.length) return
+  const hasText = Boolean(event.clipboardData?.getData('text/plain'))
+  if (!hasText) event.preventDefault()
+  appendScreenshotFiles(files)
 }
 
 async function createScreenshotThumbnail(file: File, preview: string) {
@@ -224,7 +316,7 @@ async function submitFeedback() {
     const files = screenshots.value.map(screenshot => screenshot.file)
     const result = await feedbackAPI.submit({ ...draft, pagePath: route.path.slice(0, 200) }, files)
     receipt.value = { id: result.id, screenshotCount: files.length }
-    Object.assign(draft, { title: '', description: '', contact: '' })
+    Object.assign(draft, { description: '', contact: '' })
     clearScreenshots()
   } catch (error) {
     submitError.value = errorMessage(error)
@@ -325,12 +417,55 @@ onBeforeUnmount(clearScreenshots)
 .feedback-entry { overflow: hidden; margin-bottom: 8px; }
 .feedback-entry-head { display: flex; width: 100%; align-items: center; gap: 10px; padding: 12px; background: transparent; border: 0; text-align: left; color: inherit; cursor: pointer; }
 .feedback-entry-head:hover { background: var(--accent-bg); }
-.feedback-entry-head strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.feedback-entry-head strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .feedback-entry-head time, .feedback-meta dt { color: var(--text-3); font-size: 12px; }
 .feedback-entry-body { border-top: 1px solid var(--border); padding: 14px; }
 .feedback-description { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .feedback-meta { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 16px 0; }
 .feedback-meta dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.feedback-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 14px;
+  text-align: center;
+  border: 1px dashed var(--border-strong, var(--border));
+  border-radius: 10px;
+  background: var(--surface-input, var(--bg-2));
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.feedback-dropzone:hover:not(.is-disabled),
+.feedback-dropzone:focus-visible {
+  border-color: var(--accent, var(--border-strong, var(--border)));
+  background: var(--accent-bg, var(--bg-2));
+  outline: none;
+}
+.feedback-dropzone.is-dragging {
+  border-color: var(--accent, #6fb6ff);
+  background: var(--accent-bg, rgba(111, 182, 255, .12));
+}
+.feedback-dropzone.is-disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.feedback-dropzone-icon { color: var(--text-3); }
+.feedback-dropzone.is-dragging .feedback-dropzone-icon { color: var(--accent, #6fb6ff); }
+.feedback-dropzone-title { font-size: 13px; font-weight: 500; }
+.feedback-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .feedback-screenshots { display: flex; flex-wrap: wrap; gap: 10px; }
 .feedback-entry-screenshots { margin-bottom: 16px; }
 .feedback-screenshot { display: grid; gap: 4px; justify-items: start; }
@@ -340,5 +475,14 @@ onBeforeUnmount(clearScreenshots)
 .feedback-pagination { justify-content: flex-end; margin-top: 12px; }
 .feedback-error { color: var(--danger, #ef8e8e); margin: 8px 0; }
 .feedback-success { color: var(--success, #a3e2cc); font-size: 13px; }
-@media (max-width: 600px) { .feedback-entry-head { flex-wrap: wrap; } .feedback-entry-head time { margin-left: auto; } }
+@media (max-width: 600px) {
+  .feedback-entry-head { flex-wrap: wrap; }
+  .feedback-entry-head strong {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .feedback-entry-head time { margin-left: auto; }
+}
 </style>

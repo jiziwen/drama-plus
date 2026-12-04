@@ -116,6 +116,204 @@ function waitWithAbort(ms: number, signal?: AbortSignal) {
   })
 }
 
+const EPISODE_PREFIX_SOURCE = '(?:第[ \\t]*[\\d零一二三四五六七八九十百千]+[ \\t]*[集章回话幕][ \\t]*[·•・\\-—–_／/、\\s]*)?'
+const SEGMENT_TOKEN_SOURCE = '(?:(?:分镜|镜头|片段|分段|场段|视频编号|视频)[ \\t]*[\\d零一二三四五六七八九十百千]+|第[ \\t]*[\\d零一二三四五六七八九十百千]+[ \\t]*(?:段|场|镜|幕|片段|分镜)|段[ \\t]*[\\d零一二三四五六七八九十百千]+|分镜|片段)'
+const GENERIC_HEADING_PREFIX_RE = new RegExp(`^(${EPISODE_PREFIX_SOURCE}${SEGMENT_TOKEN_SOURCE})`, 'u')
+const GENERIC_ONLY_TITLE_RE = new RegExp(
+  `^(?:${EPISODE_PREFIX_SOURCE}${SEGMENT_TOKEN_SOURCE})(?:[ \\t]*[（(][^）)]*(?:总时长|时长|尾段|首段|\\d+(?:\\.\\d+)?\\s*(?:秒|s))[^）)]*[）)])*$`,
+  'iu',
+)
+const GENERIC_PREFIX_WITH_BODY_RE = new RegExp(
+  `^(?:${EPISODE_PREFIX_SOURCE}${SEGMENT_TOKEN_SOURCE})[ \\t]*[：:｜|—–\\-·•・]+[ \\t]*(.+)$`,
+  'u',
+)
+const GENERIC_PREFIX_WITH_PARENS_RE = new RegExp(
+  `^(?:${EPISODE_PREFIX_SOURCE}${SEGMENT_TOKEN_SOURCE})[ \\t]*[（(]([^）)]+)[）)][ \\t]*$`,
+  'u',
+)
+const NUMBER_ONLY_TITLE_RE = /^\d{1,3}$/u
+const DURATION_META_PARENS_RE = /[ \t]*[（(][^）)]*(?:总时长|时长|尾段|首段|\d+(?:\.\d+)?\s*(?:秒|s))[^）)]*[）)]/giu
+const ABSTRACT_PACING_RE = /^(?:由|从)?(?:静转急|急转静|缓转急|急转缓|慢转快|快转慢|松转紧|紧转松|稳转急|急转稳|柔转刚|刚转柔|轻转重|重转轻|快节奏|慢节奏|中速|利落收束|紧凑推进|平稳推进|平稳收尾|舒缓过渡|先抑后扬|先扬后抑|张弛有度|一气呵成|明快收束|克制收束|凝重铺垫|节奏紧凑|节奏舒缓|节奏明快|节奏沉稳|稳步推进|渐强|渐弱)$/u
+const PLACEHOLDER_SUMMARY_RE = /^(?:[\w-]+|第[零一二三四五六七八九十\d]+段(?:完成|结束|已完)?|原摘要|摘要|简介|暂无|无|略)$/u
+const STATE_RECAP_SENTENCE_RE = /(?:段尾|尾镜|当前场景|全员|仍只|依旧只|共[零一二三四五六七八九十\d]+人).*(?:在场|姿态稳固|位置不变|站位不变)|^[^，,]{0,16}(?:段尾|仍)?(?:共有?|只有)[零一二三四五六七八九十\d]+人在场$/u
+
+function stripHeadingDecorations(text: string): string {
+  return text
+    .replace(/\r?\n+/g, ' ')
+    .trim()
+    .replace(/^#{1,6}\s+/u, '')
+    .replace(/^\*{1,2}([^*]+)\*{1,2}$/u, '$1')
+    .replace(/^【([^】]+)】$/u, '$1')
+    .trim()
+}
+
+function cleanMentionsForTitle(text: string): string {
+  return text
+    .replace(/@([^\s，,。！？!?；;：:、（）()「」『』“”"']+)/gu, (_match, name: string) => name
+      .replace(/_(?:[^_\s]{0,12}(?:造型|形态|本体|形象|版本|常服|战损|Q版|皮肤|立绘|声音)|(?:黑裙|白袍|青衣|红衣|白衣|黑衣|幼年|老年|少年|成年))$/u, '')
+      .replace(/-(?:日|夜|昼|晚|晨|昏|黄昏|清晨|傍晚|午夜|阴|雨|雪|\d+)$/u, ''))
+    .replace(/\s+/g, ' ')
+    .replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/gu, '')
+    .replace(/(?<=[\u4e00-\u9fff])\s+(?=[，,。！？!?；;：:、])/gu, '')
+    .replace(/(?<=[，,。！？!?；;：:、])\s+(?=[\u4e00-\u9fff])/gu, '')
+    .trim()
+}
+
+function stripOuterTitlePunctuation(text: string): string {
+  return text
+    .replace(/^[，,、；;：:。.!！？?·•・\-—–|~～\s]+/u, '')
+    .replace(/[，,、；;：:。.!！？?·•・\-—–|~～\s]+$/u, '')
+    .trim()
+}
+
+function trimTitleToLength(text: string, maxLength = 18): string {
+  const cleaned = stripOuterTitlePunctuation(text)
+  if (!cleaned) return ''
+  if (cleaned.length <= maxLength) return cleaned
+
+  const clauses = cleaned.split(/[，,；;。！？!?]+/u).map(stripOuterTitlePunctuation).filter(Boolean)
+  if (clauses.length > 1) {
+    let combined = ''
+    for (const clause of clauses) {
+      const candidate = combined ? `${combined}，${clause}` : clause
+      if (candidate.length <= maxLength) combined = candidate
+      else break
+    }
+    if (combined.length >= 4) return combined
+  }
+
+  const head = clauses[0] || cleaned
+  if (head.length <= maxLength) return head
+
+  const subBreaks = [
+    ...head.matchAll(/[、：:]/gu),
+    ...head.matchAll(/(?:并|然后|随后|接着|同时|但|却)/gu),
+  ]
+    .map(match => match.index ?? -1)
+    .filter(index => index >= 6 && index <= maxLength)
+    .sort((a, b) => b - a)
+  if (subBreaks.length > 0) {
+    const cut = stripOuterTitlePunctuation(head.slice(0, subBreaks[0]))
+    if (cut.length >= 4) return cut
+  }
+
+  return stripOuterTitlePunctuation(head.slice(0, maxLength))
+    .replace(/[的地得与和及并将把向对在到转为着了]+$/u, '')
+    .trim()
+}
+
+function extractDescriptorFromParens(content: string): string {
+  const stripped = content
+    .replace(/(?:总时长|时长)[：:]?\s*\d+(?:\.\d+)?\s*(?:秒|s)\s*[，,、；;：:\s]*/giu, '')
+    .replace(/^(?:本段)?(?:节奏(?:变化)?|主线|剧情|内容|看点)[：:]?\s*/u, '')
+    .replace(/^(?:由|从|为|偏|呈)(?=[\u4e00-\u9fff])/u, '')
+    .trim()
+  const cleaned = stripOuterTitlePunctuation(cleanMentionsForTitle(stripped))
+  if (cleaned.length < 4 || ABSTRACT_PACING_RE.test(cleaned) || isGenericStoryboardTitle(cleaned)) {
+    return ''
+  }
+  return trimTitleToLength(cleaned, 18)
+}
+
+function extractTitleFromHeadingLine(line: string): string {
+  const cleanedLine = stripHeadingDecorations(line)
+  if (!cleanedLine || !GENERIC_HEADING_PREFIX_RE.test(cleanedLine)) return ''
+
+  const withBody = GENERIC_PREFIX_WITH_BODY_RE.exec(cleanedLine)
+  if (withBody?.[1]) {
+    const body = stripOuterTitlePunctuation(cleanMentionsForTitle(withBody[1].replace(DURATION_META_PARENS_RE, '')))
+    if (body.length >= 2 && !isGenericStoryboardTitle(body) && !ABSTRACT_PACING_RE.test(body)) {
+      return trimTitleToLength(body, 18)
+    }
+  }
+
+  const withParens = GENERIC_PREFIX_WITH_PARENS_RE.exec(cleanedLine)
+  if (withParens?.[1]) {
+    const fromParens = extractDescriptorFromParens(withParens[1])
+    if (fromParens) return fromParens
+  }
+  return ''
+}
+
+function extractTitleFromSummary(summary?: string): string {
+  if (typeof summary !== 'string' || !summary.trim()) return ''
+  const cleaned = cleanMentionsForTitle(summary)
+  const sentences = cleaned
+    .split(/[。！？!?\r\n]+/u)
+    .map(stripOuterTitlePunctuation)
+    .filter(Boolean)
+  for (const sentence of sentences) {
+    if (sentence.length < 4 || PLACEHOLDER_SUMMARY_RE.test(sentence) || STATE_RECAP_SENTENCE_RE.test(sentence)) {
+      continue
+    }
+    let candidate = sentence
+    const withoutLead = candidate
+      .replace(/^本段(?:主要|核心)?(?:讲述|描写|呈现|展示|交代|围绕)?/u, '')
+      .replace(/^(?:夜间|次日清晨|清晨|夜晚|此时|随后|接着)?\s*在[^，,]{1,16}(?:中|里|内)?[，,]?\s*/u, '')
+      .trim()
+    if (withoutLead.length >= 6) candidate = withoutLead
+    const trimmed = trimTitleToLength(candidate, 18)
+    if (trimmed.length >= 3 && !isGenericStoryboardTitle(trimmed) && !PLACEHOLDER_SUMMARY_RE.test(trimmed)) {
+      return trimmed
+    }
+  }
+  return ''
+}
+
+function extractTitleFromPromptAction(prompt?: string): string {
+  if (typeof prompt !== 'string' || !prompt.trim()) return ''
+  const match = /^[ \t]*(?:动作|画面与动作)[：:][ \t]*(.+)$/mu.exec(prompt)
+  if (!match?.[1]) return ''
+  const candidate = trimTitleToLength(cleanMentionsForTitle(match[1]), 18)
+  if (candidate.length < 3 || isGenericStoryboardTitle(candidate)) return ''
+  return candidate
+}
+
+/** Detect generic numbered placeholder titles like "第1集·分镜3", "分镜1", or "第2段". */
+export function isGenericStoryboardTitle(title: string): boolean {
+  const cleaned = stripHeadingDecorations(title)
+  if (!cleaned) return true
+  return NUMBER_ONLY_TITLE_RE.test(cleaned) || GENERIC_ONLY_TITLE_RE.test(cleaned)
+}
+
+/** Resolve a human-readable plot title when the model returns a generic numbered
+ * placeholder (e.g. "第1集·分镜3"), while preserving real titles intact. */
+export function resolveCustomSegmentTitle(
+  rawTitle: string,
+  prompt?: string,
+  summary?: string,
+): string {
+  const trimmed = rawTitle.replace(/\r?\n+/g, ' ').trim()
+  if (!trimmed) return rawTitle
+
+  const strippedHeading = stripHeadingDecorations(trimmed)
+  const prefixedBody = GENERIC_PREFIX_WITH_BODY_RE.exec(strippedHeading)
+  if (prefixedBody?.[1]) {
+    const body = stripOuterTitlePunctuation(cleanMentionsForTitle(prefixedBody[1].replace(DURATION_META_PARENS_RE, '')))
+    if (body.length >= 2 && !isGenericStoryboardTitle(body) && !ABSTRACT_PACING_RE.test(body)) {
+      return trimTitleToLength(body, 24)
+    }
+  }
+
+  const prefixedParens = GENERIC_PREFIX_WITH_PARENS_RE.exec(strippedHeading)
+  if (prefixedParens?.[1]) {
+    const fromOwnParens = extractDescriptorFromParens(prefixedParens[1])
+    if (fromOwnParens) return fromOwnParens
+  }
+
+  if (!isGenericStoryboardTitle(trimmed)) return trimmed
+
+  const firstPromptLine = typeof prompt === 'string'
+    ? prompt.split(/\r?\n/u).map(line => line.trim()).find(Boolean) ?? ''
+    : ''
+  return (
+    extractTitleFromHeadingLine(firstPromptLine)
+    || extractTitleFromSummary(summary)
+    || extractTitleFromPromptAction(prompt)
+    || trimmed
+  )
+}
+
 const TIMELINE_LINE_RE = /^[ \t]*(?:(?:镜头[ \t]*\d+[ \t]*)?[（(【\[]\s*(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*[-–—~至到]\s*(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*[）)】\]]|(?:镜头[ \t]*\d+[ \t]*)?(\d+(?:\.\d+)?)\s*(?:秒|s)\s*[-–—~至到]\s*(\d+(?:\.\d+)?)\s*(?:秒|s))[ \t]*(?:[^\r\n]*)$/gimu
 
 function parseShotBlock(block: string): Pick<ScriptVideoShot, 'camera' | 'action' | 'dialogue'> {
@@ -295,13 +493,13 @@ function buildRollingInstructions(
     `1. 当前正在工作台中自动逐段生成整集分镜，本次直接生成第 ${segmentNumber} 段，无需等待用户回复“继续”或询问确认。`,
     '2. 跳过僵硬的前置大纲：请通读 confirmedScript、已有前段记录 previousSegments 与上一段完整正文 previousSegmentFullPrompt，按上方自定义模板的自然分段、合并、时长上限（0 < T ≤ 30 秒）与动作完成落点，写出当前这 1 个完整片段。',
     '3. 请严格返回一个 JSON 对象：',
-    '   - title：本段标题（如“第N集·分镜X”或简短场段名）。',
+    '   - title：本段自动剧情短标题（6–16字，用简明事件或冲突概括本段核心内容，如“一剑破云月下化形”“红尘客栈问闹鬼”；严禁只写“第N集·分镜X”“分镜X”“第X段”“片段X”等纯编号；prompt 正文首行仍按上方自定义模板原样保留）。',
     '   - duration：本段精确总秒数 T（0 < T ≤ 30，支持小数，与 prompt 中的时间区间终点一致）。',
     '   - prompt：完全按照上方自定义模板格式写出的本段完整分镜正文（原样保留模板规定的标题、人物/场景/道具栏、时间区间、运镜/动作/台词/声效/情绪提示、全行 @资产名、标点、换行与固定尾句；不要包含代码围栏、创作分析或等待确认的废话）。',
     '   - summary：1–3 句简明状态摘要，记录本段核心事件与段尾真实状态（地点、在场全部人数与站位、姿态、伤势、道具归属），供下一段严格承接。',
     '   - assetIds：本段实际用到的项目资产 ID 数组（从输入 assets 的 id 中选取）。',
     '   - combat：布尔值。仅当你判断本段确实包含打斗/交手对抗戏且启用了打斗提示词时填 true；文戏、对话、铺垫或无打斗冲突的段落填 false。',
-    '   - dialogueThrough：若输入含 sourceSpokenLines，填写本段结束时已演完的最后一句原文台词行号 { line, endCue? }（未开口写 { line: 0 }；整句说完省略 endCue，句中切段时 endCue 复制该句内唯一短语）。',
+    '   - dialogueThrough：若输入含 sourceSpokenLines，填写本段结束时已演完的最后一句原文台词行号 { line, endCue? }（整集截至本段仍未开口写 { line: 0 }；本段无新增台词时沿用上一段行号；整句说完省略 endCue，句中切段时 endCue 复制该句内唯一短语）。',
     '   - coveredUpTo：从原剧本逐字摘取 10–30 字，标明本段剧情正好演到原文哪一句结束。',
     '   - episodeCompleted：布尔值。只有当本集 confirmedScript 的全部核心剧情和全部原文台词都已由第 1 段至本段完整演完时才填 true；只要后面还有未演的剧本或台词，必须填 false。',
     '4. 资产对齐：当输入 assets 中存在对应资产时，正文中使用 @ 加资产的精确原名（name），不要擅自增删后缀，也不要给不在 assets 清单里的普通环境物件乱加 @。',
@@ -320,7 +518,7 @@ function buildRevisionInstructions(
     '1. 根据用户的调整意见（instruction），修订当前分镜片段（currentCard），同时保持与上一段（previousCard）的人数、站位、动作与道具连续性。',
     '2. 必须严格保留原自定义模板的正文格式、时间区间写法、换行结构、台词格式、声效尾句以及 @资产名 写法，不改写成其他格式。',
     '3. 直接返回 JSON 对象：',
-    '   - title：修订后的本段标题（可沿用原标题）。',
+    '   - title：修订后的本段剧情短标题（6–16字，概括本段核心事件；若原标题仅是“第N集·分镜X”“分镜X”等纯编号，请顺带改为有内容的简短剧情标题）。',
     '   - duration：修订后的本段总秒数（0 < duration ≤ 30，与 prompt 时码一致）。',
     '   - prompt：修订后的完整分镜正文（原样排版，不加代码围栏）。',
     '   - summary：更新后的段尾状态摘要。',
@@ -348,33 +546,347 @@ function buildScopedAssetList(assets: ScriptVideoInput['assets']) {
   })
 }
 
-function hasUncoveredTrailingDialogue(
+const DIALOGUE_FIELD_HEADING_RE = /^(?:【配音指令】|配音指令|台词|对白(?:[／/]音效)?|画外音|旁白|心声|内心[ \t]*OS)(?:[：:]|[ \t]+|$)/iu
+const NON_DIALOGUE_FIELD_HEADING_RE = /^(?:(?:运镜|景别(?:[／/]机位(?:[／/]运动)?)?|动作|画面(?:与动作)?|声效|音效|环境音|环境声|拟音|配乐|音乐|BGM|SFX|情绪提示|人物|出场人物|角色(?:设定)?|场景|道具|生物|群众|画面规格|声音设定|参考素材|承上|衔接)[ \t]*[：:]|第[零一二三四五六七八九十百\d]+集)/iu
+const FALLBACK_SKIP_HEADING_RE = /^(?:(?:声效|音效|环境音|环境声|拟音|配乐|音乐|BGM|SFX|情绪提示|人物|出场人物|角色(?:设定)?|场景|道具|生物|群众|画面规格|声音设定|参考素材|承上|衔接)[ \t]*[：:]|第[零一二三四五六七八九十百\d]+集)/iu
+const SILENT_DIALOGUE_VALUE_RE = /^(?:无|无台词|无对白|无对话|无声|静默|沉默|[-—/]+)[。.]?$/u
+const DIRECTION_OR_QUOTE_RE = /（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]|“([^”\r\n]+)”|「([^」\r\n]+)」|『([^』\r\n]+)』|"([^"\r\n]+)"/gu
+const STAGE_DIRECTION_RE = /（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]/gu
+const SINGLE_LINE_TIMELINE_RE = /^[ \t]*(?:(?:镜头[ \t]*\d+[ \t]*)?[（(【\[]\s*\d+(?:\.\d+)?\s*(?:秒|s)?\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:秒|s)?\s*[）)】\]]|(?:镜头[ \t]*\d+[ \t]*)?\d+(?:\.\d+)?\s*(?:秒|s)\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:秒|s))/iu
+
+function extractSpokenFromDialogueLine(content: string): string {
+  const trimmed = content.trim()
+  if (!trimmed || SILENT_DIALOGUE_VALUE_RE.test(trimmed)) return ''
+  const quoted: string[] = []
+  for (const match of trimmed.matchAll(DIRECTION_OR_QUOTE_RE)) {
+    const piece = match[1] ?? match[2] ?? match[3] ?? match[4]
+    if (piece) quoted.push(piece)
+  }
+  if (quoted.length > 0) return quoted.join('')
+
+  const withoutDirections = trimmed.replace(STAGE_DIRECTION_RE, '').trim()
+  if (!withoutDirections || SILENT_DIALOGUE_VALUE_RE.test(withoutDirections)) return ''
+  const strippedSpeaker = withoutDirections.replace(/^@?[^：:，。！？!?]{1,40}[：:][ \t]*/u, '').trim()
+  if (strippedSpeaker !== withoutDirections) {
+    return SILENT_DIALOGUE_VALUE_RE.test(strippedSpeaker) ? '' : strippedSpeaker
+  }
+  if (/[｜|]/u.test(withoutDirections)) {
+    const tail = withoutDirections.split(/[｜|]/u).map(part => part.trim()).filter(Boolean).at(-1) ?? ''
+    return SILENT_DIALOGUE_VALUE_RE.test(tail) ? '' : tail
+  }
+  return withoutDirections
+}
+
+/** Extract clean spoken dialogue text from a custom-template prompt, ignoring
+ * camera/action/SFX prose and parenthesized stage directions (even when those
+ * directions quote emphasis words such as （“悄悄”压低声）). */
+export function extractCustomPromptSpokenText(prompt: string): {
+  text: string
+  hasExplicitDialogueFields: boolean
+} {
+  const explicitParts: string[] = []
+  let hasExplicitDialogueFields = false
+  let inDialogueBlock = false
+
+  for (const rawLine of prompt.split(/\r?\n/u)) {
+    const line = rawLine.trim()
+    if (!line || SINGLE_LINE_TIMELINE_RE.test(line)) {
+      inDialogueBlock = false
+      continue
+    }
+    const dialogueHeading = DIALOGUE_FIELD_HEADING_RE.exec(line)
+    if (dialogueHeading) {
+      hasExplicitDialogueFields = true
+      inDialogueBlock = true
+      const spoken = extractSpokenFromDialogueLine(line.slice(dialogueHeading[0].length))
+      if (spoken) explicitParts.push(spoken)
+      continue
+    }
+    if (NON_DIALOGUE_FIELD_HEADING_RE.test(line)) {
+      inDialogueBlock = false
+      continue
+    }
+    if (inDialogueBlock) {
+      const spoken = extractSpokenFromDialogueLine(line)
+      if (spoken) explicitParts.push(spoken)
+    }
+  }
+
+  if (hasExplicitDialogueFields) {
+    return {
+      text: scriptVideoSpokenText(explicitParts.join('')),
+      hasExplicitDialogueFields: true,
+    }
+  }
+
+  const fallbackQuotes: string[] = []
+  for (const rawLine of prompt.split(/\r?\n/u)) {
+    const line = rawLine.trim()
+    if (!line || SINGLE_LINE_TIMELINE_RE.test(line) || FALLBACK_SKIP_HEADING_RE.test(line)) continue
+    for (const match of line.matchAll(DIRECTION_OR_QUOTE_RE)) {
+      const piece = match[1] ?? match[2] ?? match[3] ?? match[4]
+      if (piece) fallbackQuotes.push(piece)
+    }
+  }
+  return {
+    text: scriptVideoSpokenText(fallbackQuotes.length > 0 ? fallbackQuotes.join('') : prompt),
+    hasExplicitDialogueFields: false,
+  }
+}
+
+function lcsLength(a: string, b: string): number {
+  const m = a.length
+  const n = b.length
+  if (!m || !n) return 0
+  let prev = new Uint16Array(n + 1)
+  let curr = new Uint16Array(n + 1)
+  for (let i = 1; i <= m; i++) {
+    const ca = a.charCodeAt(i - 1)
+    for (let j = 1; j <= n; j++) {
+      if (ca === b.charCodeAt(j - 1)) {
+        curr[j] = prev[j - 1]! + 1
+      } else {
+        curr[j] = prev[j]! >= curr[j - 1]! ? prev[j]! : curr[j - 1]!
+      }
+    }
+    const tmp = prev
+    prev = curr
+    curr = tmp
+    curr.fill(0)
+  }
+  return prev[n]!
+}
+
+function matchFuzzyWindowInStream(target: string, haystack: string, fromPos: number): number {
+  if (target.length < 8 || target.length > 400 || fromPos >= haystack.length) return -1
+  const anchorLen = 3
+  const step = Math.max(1, Math.floor((target.length - anchorLen) / 6))
+  const candidates: Array<{ hitIdx: number; anchorOffset: number }> = []
+  for (let offset = 0; offset <= target.length - anchorLen && candidates.length < 12; offset += step) {
+    const anchor = target.slice(offset, offset + anchorLen)
+    let hit = haystack.indexOf(anchor, fromPos)
+    let perAnchor = 0
+    while (hit >= 0 && perAnchor < 3 && candidates.length < 12) {
+      const estimatedStart = hit - offset
+      if (!candidates.some(item => Math.abs((item.hitIdx - item.anchorOffset) - estimatedStart) < Math.max(4, Math.floor(target.length / 2)))) {
+        candidates.push({ hitIdx: hit, anchorOffset: offset })
+      }
+      hit = haystack.indexOf(anchor, hit + 1)
+      perAnchor++
+    }
+  }
+  const margin = Math.ceil(target.length * 0.5) + 4
+  const windowMaxLen = Math.ceil(target.length * 2.2) + 16
+  for (const { hitIdx, anchorOffset } of candidates) {
+    const winStart = Math.max(fromPos, hitIdx - anchorOffset - margin)
+    const winEnd = Math.min(haystack.length, winStart + windowMaxLen)
+    const score = lcsLength(target, haystack.slice(winStart, winEnd))
+    if (score / target.length >= 0.8) {
+      return Math.min(winEnd, Math.max(hitIdx + anchorLen, hitIdx - anchorOffset + target.length))
+    }
+  }
+  return -1
+}
+
+function matchSpokenLineInStream(lineText: string, haystack: string, fromPos = 0): number {
+  const full = scriptVideoSpokenText(lineText)
+  if (!full) return fromPos
+  const exactIdx = haystack.indexOf(full, fromPos)
+  if (exactIdx >= 0) return exactIdx + full.length
+
+  const sentenceClauses = lineText
+    .split(/[。！？!?；;…\r\n]+/u)
+    .map(part => scriptVideoSpokenText(part))
+    .filter(Boolean)
+  const clauses = sentenceClauses.length >= 2
+    ? sentenceClauses
+    : full.length >= 10
+      ? lineText.split(/[，,、]+/u).map(part => scriptVideoSpokenText(part)).filter(Boolean)
+      : sentenceClauses
+
+  if (clauses.length >= 2) {
+    const maxSpan = Math.max(full.length * 4 + 120, 300)
+    let searchStart = fromPos
+    for (let attempt = 0; attempt < 24; attempt++) {
+      const firstEnd = clauses[0]!.length >= 8
+        ? (haystack.indexOf(clauses[0]!, searchStart) >= 0
+          ? haystack.indexOf(clauses[0]!, searchStart) + clauses[0]!.length
+          : matchFuzzyWindowInStream(clauses[0]!, haystack, searchStart))
+        : (haystack.indexOf(clauses[0]!, searchStart) >= 0
+          ? haystack.indexOf(clauses[0]!, searchStart) + clauses[0]!.length
+          : -1)
+      if (firstEnd < 0) break
+      const firstStart = Math.max(searchStart, firstEnd - clauses[0]!.length)
+      let pos = firstEnd
+      let allMatched = true
+      for (let i = 1; i < clauses.length; i++) {
+        const clause = clauses[i]!
+        const idx = haystack.indexOf(clause, pos)
+        const nextEnd = idx >= 0
+          ? idx + clause.length
+          : (clause.length >= 8 ? matchFuzzyWindowInStream(clause, haystack, pos) : -1)
+        if (nextEnd < 0 || nextEnd - firstStart > maxSpan) {
+          allMatched = false
+          break
+        }
+        pos = nextEnd
+      }
+      if (allMatched) return pos
+      searchStart = firstStart + 1
+    }
+  }
+
+  return matchFuzzyWindowInStream(full, haystack, fromPos)
+}
+
+function findPriorAnchorPos(
+  spokenLines: ReturnType<typeof sourceDialogue>,
+  beforeIndex: number,
+  combinedSpoken: string,
+): number {
+  for (let i = beforeIndex - 1; i >= Math.max(0, beforeIndex - 6); i--) {
+    const text = scriptVideoSpokenText(spokenLines[i]!.text)
+    if (text.length < 4) continue
+    const lastIdx = combinedSpoken.lastIndexOf(text)
+    if (lastIdx >= 0) return lastIdx + text.length
+  }
+  return 0
+}
+
+function bigramOverlapMetrics(a: string, b: string): { dice: number; containmentBInA: number } {
+  if (!a || !b) return { dice: 0, containmentBInA: 0 }
+  if (a === b) return { dice: 1, containmentBInA: 1 }
+  if (a.length < 2 || b.length < 2) return { dice: 0, containmentBInA: 0 }
+  const counts = new Map<string, number>()
+  for (let i = 0; i < a.length - 1; i++) {
+    const gram = a.slice(i, i + 2)
+    counts.set(gram, (counts.get(gram) ?? 0) + 1)
+  }
+  let overlap = 0
+  for (let i = 0; i < b.length - 1; i++) {
+    const gram = b.slice(i, i + 2)
+    const left = counts.get(gram) ?? 0
+    if (left > 0) {
+      overlap++
+      counts.set(gram, left - 1)
+    }
+  }
+  return {
+    dice: (2 * overlap) / (a.length - 1 + b.length - 1),
+    containmentBInA: overlap / (b.length - 1),
+  }
+}
+
+function stripLeadingSegmentHeading(prompt: string): string {
+  return prompt.replace(/^[ \t]*第[零一二三四五六七八九十百\d]+集[^\r\n]*\r?\n?/u, '').trim()
+}
+
+function isNearDuplicateSegment(
+  lastCard: ScriptVideoCard,
+  candidate: CustomRollingSegment,
+  spokenLines: ReturnType<typeof sourceDialogue>,
+): boolean {
+  const lastTrimmed = lastCard.prompt.trim()
+  const candTrimmed = candidate.prompt.trim()
+  if (candTrimmed === lastTrimmed) return true
+
+  const lastSpoken = extractCustomPromptSpokenText(lastTrimmed).text
+  const candSpoken = extractCustomPromptSpokenText(candTrimmed).text
+  if (lastSpoken.length >= 10 && candSpoken.length >= 10) {
+    const { dice, containmentBInA } = bigramOverlapMetrics(lastSpoken, candSpoken)
+    if (dice >= 0.85 || containmentBInA >= 0.88) {
+      const scriptAllSpoken = spokenLines.map(line => scriptVideoSpokenText(line.text)).join('')
+      const firstPos = scriptAllSpoken.indexOf(candSpoken)
+      const repeatsInScript = firstPos >= 0 && scriptAllSpoken.indexOf(candSpoken, firstPos + candSpoken.length) >= 0
+      if (!repeatsInScript) return true
+    }
+  }
+
+  if (lastSpoken.length < 10 && candSpoken.length < 10) {
+    const lastBody = scriptVideoSpokenText(stripLeadingSegmentHeading(lastTrimmed))
+    const candBody = scriptVideoSpokenText(stripLeadingSegmentHeading(candTrimmed))
+    if (lastBody.length >= 30 && candBody.length >= 30 && bigramOverlapMetrics(lastBody, candBody).dice >= 0.82) {
+      return true
+    }
+  }
+
+  return false
+}
+
+export function hasUncoveredTrailingDialogue(
   spokenLines: ReturnType<typeof sourceDialogue>,
   cards: readonly ScriptVideoCard[],
   current: CustomRollingSegment,
 ): { uncoveredCount: number; nextLine: number; preview: string[] } | undefined {
   if (!spokenLines.length) return undefined
-  const reportedLine = current.dialogueThrough?.line
+
+  const currentSpoken = extractCustomPromptSpokenText(current.prompt).text
+  const combinedSpoken = cards.map(card => extractCustomPromptSpokenText(card.prompt).text).join('') + currentSpoken
+
+  const maxPriorLine = cards.reduce((max, item) => Math.max(max, item.dialogueThrough?.line ?? 0), 0)
+  const rawReportedLine = current.dialogueThrough?.line
+  const reportedLine = typeof rawReportedLine === 'number'
+    ? Math.max(rawReportedLine, maxPriorLine)
+    : undefined
+
   if (typeof reportedLine === 'number' && reportedLine < spokenLines.length) {
-    const remaining = spokenLines.slice(reportedLine)
-    return {
-      uncoveredCount: remaining.length,
-      nextLine: reportedLine + 1,
-      preview: remaining.slice(0, 4).map((item, idx) => `#${reportedLine + idx + 1} ${item.speaker}：「${item.text}」`),
+    let cursor = findPriorAnchorPos(spokenLines, reportedLine, combinedSpoken)
+    let firstMissingIdx = -1
+    for (let i = reportedLine; i < spokenLines.length; i++) {
+      const lineText = spokenLines[i]!.text
+      const cleanLen = scriptVideoSpokenText(lineText).length
+      let matchedEnd = matchSpokenLineInStream(lineText, combinedSpoken, cursor)
+      if (matchedEnd < 0 && cleanLen >= 8 && cursor > 0) {
+        matchedEnd = matchSpokenLineInStream(lineText, currentSpoken, 0) >= 0
+          ? combinedSpoken.length
+          : matchSpokenLineInStream(lineText, combinedSpoken, 0)
+      }
+      if (matchedEnd < 0) {
+        firstMissingIdx = i
+        break
+      }
+      cursor = Math.max(cursor, matchedEnd)
     }
+    if (firstMissingIdx >= 0) {
+      const remaining = spokenLines.slice(firstMissingIdx)
+      return {
+        uncoveredCount: remaining.length,
+        nextLine: firstMissingIdx + 1,
+        preview: remaining.slice(0, 4).map((item, idx) => `#${firstMissingIdx + idx + 1} ${item.speaker}：「${item.text}」`),
+      }
+    }
+    return undefined
   }
-  const combinedWords = scriptVideoSpokenText([...cards.map(card => card.prompt), current.prompt].join('\n'))
+
   const lastMeaningfulIndex = [...spokenLines].reverse().findIndex(line => scriptVideoSpokenText(line.text).length >= 4)
   if (lastMeaningfulIndex < 0) return undefined
   const actualIndex = spokenLines.length - 1 - lastMeaningfulIndex
-  const tailText = scriptVideoSpokenText(spokenLines[actualIndex]!.text)
-  if (combinedWords.includes(tailText)) return undefined
-  // Check the last 2 meaningful lines so a tiny wording adaptation on the final line won't false-trigger.
+  const tailLine = spokenLines[actualIndex]!
+  const tailText = scriptVideoSpokenText(tailLine.text)
+
+  const anchorPos = findPriorAnchorPos(spokenLines, actualIndex, combinedSpoken)
+  const isCovered = (index: number, fromPos: number): boolean => {
+    const text = spokenLines[index]!.text
+    const cleanLen = scriptVideoSpokenText(text).length
+    if (matchSpokenLineInStream(text, combinedSpoken, fromPos) >= 0) return true
+    if (cleanLen >= 8) {
+      if (matchSpokenLineInStream(text, currentSpoken, 0) >= 0) return true
+      if (fromPos > 0 && matchSpokenLineInStream(text, combinedSpoken, 0) >= 0) return true
+    }
+    return false
+  }
+
+  if (isCovered(actualIndex, anchorPos)) return undefined
+
   let missingFrom = actualIndex
   while (missingFrom > 0) {
-    const candidate = scriptVideoSpokenText(spokenLines[missingFrom - 1]!.text)
-    if (candidate.length >= 4 && !combinedWords.includes(candidate)) missingFrom--
-    else break
+    const candidate = spokenLines[missingFrom - 1]!
+    const candidateClean = scriptVideoSpokenText(candidate.text)
+    if (candidateClean.length >= 4 && matchSpokenLineInStream(candidate.text, combinedSpoken, 0) < 0) {
+      missingFrom--
+    } else {
+      break
+    }
   }
   const remaining = spokenLines.slice(missingFrom)
   if (remaining.length < 2 && tailText.length < 8) return undefined
@@ -503,16 +1015,21 @@ export async function generateCustomTemplateCards(
   await report('generating', 0)
 
   let continuationReminder = ''
+  let forcedUncoveredLine: number | undefined
   while (cards.length < MAX_CUSTOM_ROLLING_SEGMENTS) {
     input.signal?.throwIfAborted()
     const segmentNumber = cards.length + 1
     let streamInterruptedRetries = 0
     let accepted: CustomRollingSegment | undefined
+    let stopWithoutAppending = false
 
     while (!accepted) {
       input.signal?.throwIfAborted()
       const lastCard = cards.at(-1)
-      const coveredLine = lastCard?.dialogueThrough?.line ?? 0
+      const maxCoveredLine = cards.reduce((max, item) => Math.max(max, item.dialogueThrough?.line ?? 0), 0)
+      const coveredLine = forcedUncoveredLine !== undefined
+        ? Math.min(maxCoveredLine, Math.max(0, forcedUncoveredLine - 1))
+        : maxCoveredLine
       const remainingSpoken = spokenLines.length > 0 && coveredLine < spokenLines.length
         ? {
             coveredLines: coveredLine,
@@ -574,12 +1091,24 @@ export async function generateCustomTemplateCards(
         streamInterruptedRetries = 0
         const parsed = parseCustomSchema(customRollingSegmentOutput, raw)
         const trimmedPrompt = parsed.prompt.trim()
-        if (lastCard && trimmedPrompt === lastCard.prompt.trim()) {
-          throw new ScriptVideoAIError('DUPLICATE_SEGMENT', `第 ${segmentNumber} 段正文与上一段完全重复，请承接上一段推进后续剧情。`)
+        if (lastCard && isNearDuplicateSegment(lastCard, { ...parsed, prompt: trimmedPrompt }, spokenLines)) {
+          if (forcedUncoveredLine !== undefined && segmentRepairAttempts >= 1) {
+            stopWithoutAppending = true
+            feedback = []
+            continuationReminder = ''
+            forcedUncoveredLine = undefined
+            segmentRepairAttempts = 0
+            break
+          }
+          throw new ScriptVideoAIError(
+            'DUPLICATE_SEGMENT',
+            `第 ${segmentNumber} 段与上一段剧情或对白高度重复，请直接承接上一段结尾推进后续未演剧情，切勿重写上一段。`,
+          )
         }
         accepted = { ...parsed, prompt: trimmedPrompt }
         feedback = []
         continuationReminder = ''
+        forcedUncoveredLine = undefined
         segmentRepairAttempts = 0
       } catch (error) {
         if (!(error instanceof ScriptVideoAIError)) throw error
@@ -594,6 +1123,14 @@ export async function generateCustomTemplateCards(
           || error.code === 'USER_INPUT_REQUIRED'
         if (!recoverable) throw error
         if (segmentRepairAttempts >= 3) {
+          if (forcedUncoveredLine !== undefined && error.code === 'DUPLICATE_SEGMENT') {
+            stopWithoutAppending = true
+            feedback = []
+            continuationReminder = ''
+            forcedUncoveredLine = undefined
+            segmentRepairAttempts = 0
+            break
+          }
           throw new ScriptVideoAIError(
             'STORYBOARD_REPAIRS_EXHAUSTED',
             `第${segmentNumber}段已用完 3 次自动修复。${error.message}`,
@@ -610,11 +1147,19 @@ export async function generateCustomTemplateCards(
       }
     }
 
+    if (stopWithoutAppending || !accepted) break
+
     const { duration, shots } = extractCustomTemplateShots(accepted.prompt, accepted.duration)
     const assetIds = collectCustomPromptAssetIds(accepted.prompt, accepted.assetIds, input.assets, input.episodeAssetIds)
+    const maxPriorLine = cards.reduce((max, item) => Math.max(max, item.dialogueThrough?.line ?? 0), 0)
+    const normalizedDialogueThrough = accepted.dialogueThrough
+      ? (accepted.dialogueThrough.line === 0 && maxPriorLine > 0 && !extractCustomPromptSpokenText(accepted.prompt).text
+        ? cards.at(-1)?.dialogueThrough ?? accepted.dialogueThrough
+        : accepted.dialogueThrough)
+      : undefined
     const card: ScriptVideoCard = {
       id: randomUUID(),
-      title: accepted.title,
+      title: resolveCustomSegmentTitle(accepted.title, accepted.prompt, accepted.summary),
       duration,
       summary: accepted.summary,
       assetIds,
@@ -623,7 +1168,7 @@ export async function generateCustomTemplateCards(
       prompt: accepted.prompt,
       preservePromptFormat: true,
       storyboardTemplateId: template.id,
-      ...(accepted.dialogueThrough ? { dialogueThrough: accepted.dialogueThrough } : {}),
+      ...(normalizedDialogueThrough ? { dialogueThrough: normalizedDialogueThrough } : {}),
       status: 'draft',
       version: 1,
     }
@@ -635,7 +1180,8 @@ export async function generateCustomTemplateCards(
       if (uncovered) {
         forcedContinuations++
         completed = false
-        continuationReminder = `上一段标记了完结，但原剧本仍有 ${uncovered.uncoveredCount} 句台词尚未演完（从第 ${uncovered.nextLine} 句起：${uncovered.preview.join(' / ')}）。请承接上一段继续生成后续片段，全部演完后再将 episodeCompleted 设为 true。`
+        forcedUncoveredLine = uncovered.nextLine
+        continuationReminder = `上一段标记了完结，但原剧本仍有 ${uncovered.uncoveredCount} 句台词尚未演完（从第 ${uncovered.nextLine} 句起：${uncovered.preview.join(' / ')}）。请直接承接上一段结尾继续生成后续片段，严禁重复上一段已经演过的台词与动作，全部演完后再将 episodeCompleted 设为 true。`
       }
     }
 
@@ -742,7 +1288,7 @@ export async function reviseCustomTemplateCard(
       ])].filter(id => !excluded.has(id))
       const card: ScriptVideoCard = {
         ...input.card,
-        title: parsed.title?.trim() || input.card.title,
+        title: resolveCustomSegmentTitle(parsed.title?.trim() || input.card.title, trimmedPrompt, parsed.summary),
         duration,
         summary: parsed.summary,
         prompt: trimmedPrompt,

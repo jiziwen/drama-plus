@@ -680,6 +680,17 @@
       @change="importAssets"
     />
     <AssetImagePreview ref="assetImagePreview" />
+    <ScriptVideoAssetReferenceDialog
+      ref="assetReferenceDialog"
+      :models="assetReferenceImageModels"
+      :models-loading="assetReferenceImageModelsLoading"
+      :models-error="assetReferenceImageModelsError"
+      :default-model-key="assetImageModelKey"
+      :submitting="assetReferenceSubmitting"
+      @reload-models="loadAssetReferenceImageModels"
+      @preview="({ image, name, trigger }) => assetImagePreview?.open(image, name, trigger)"
+      @submit="submitAssetReferenceImageGeneration"
+    />
     <Teleport to="body"
       ><div
         v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'project-settings' || dialog === 'style' || dialog === 'storyboard-templates' || dialog === 'combat-templates')"
@@ -1574,6 +1585,17 @@
               {{ assetImageRunning(asset) && !canRetryAssetImageDelivery(asset) ? '生成中…' : asset.image || asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending' ? '重新生成图片' : '生成图片' }}
             </button>
             <button
+              v-if="asset.kind !== 'audio'"
+              type="button"
+              class="btn btn-sm"
+              aria-haspopup="dialog"
+              :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id) || preparingMidjourneyPrompt(asset)"
+              @click="openAssetReferenceDialog(asset, $event)"
+            >
+              <ImagePlus :size="13" />
+              垫图生成
+            </button>
+            <button
               v-if="asset.kind !== 'audio' && assetImageRunning(asset) && !canRetryAssetImageDelivery(asset)"
               type="button"
               class="btn btn-ghost btn-sm"
@@ -1630,7 +1652,7 @@
           </div>
           <p v-if="replacingImageErrors[asset.id]" class="vp-asset-error vp-asset-replace-error" role="alert">{{ replacingImageErrors[asset.id] }}</p>
           <ScriptVideoCharacterVoice
-            v-if="asset.kind === 'character'"
+            v-if="isVoiceAssetKind(asset.kind)"
             :key="`${currentProject.id}/${currentEpisode.id}/${asset.id}`"
             class="vp-asset-voice"
             :asset="asset"
@@ -1646,12 +1668,15 @@
             :generation-options="voiceGenerationOptions"
             :generation-message="voiceGenerationMessage"
             :generation-loading="voiceOptionsLoading"
+            :description-loading="voiceDescriptionLoading.has(asset.id)"
+            :description-error="voiceDescriptionErrors.get(asset.id) || ''"
             @upload="uploadCharacterVoice(asset.id, $event)"
             @remove="removeCharacterVoice(asset.id)"
             @model-voice="setCharacterModelVoice(asset.id, $event)"
             @confirm-age="confirmCharacterVoiceAge(asset.id, $event)"
             @generate="generateCharacterVoice(asset.id, $event)"
             @cancel-generate="cancelCharacterVoiceGeneration(asset.id)"
+            @generate-description="generateAssetVoiceDescription(asset.id, $event)"
           />
           <audio v-else-if="asset.kind === 'audio' && asset.voiceAudio?.url" class="vp-asset-voice"
             :key="asset.voiceAudio.url" :src="asset.voiceAudio.url" :aria-label="`试听音频 ${asset.name}`" controls preload="none" />
@@ -1827,6 +1852,7 @@ import {
   Download,
   FileText,
   FolderOpen,
+  ImagePlus,
   Images,
   Layers,
   LoaderCircle,
@@ -1848,6 +1874,7 @@ import {
 import { toast } from 'vue-sonner'
 import { onBeforeRouteLeave } from 'vue-router'
 import AssetImagePreview from '~/components/AssetImagePreview.vue'
+import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
 import { useScriptVideoAssetImageProgress } from '~/composables/useScriptVideoAssetImageProgress'
 import { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
@@ -2577,8 +2604,13 @@ const assetImageModelKey = ref('')
 const assetImageModels = shallowRef<(ProjectModelOption & { key: string })[]>([])
 const assetImageModelsLoading = ref(false)
 const assetImageModelsError = ref('')
+const assetReferenceImageModels = shallowRef<(ProjectModelOption & { key: string })[]>([])
+const assetReferenceImageModelsLoading = ref(false)
+const assetReferenceImageModelsError = ref('')
+const assetReferenceSubmitting = ref(false)
 const editingAssetImagePromptId = ref('')
 const assetImagePreview = ref<InstanceType<typeof AssetImagePreview>>()
+const assetReferenceDialog = ref<InstanceType<typeof ScriptVideoAssetReferenceDialog>>()
 const selectedAssetImages = ref(new Set<string>())
 const assetImageSubmissions = reactive(new Set<string>())
 const midjourneyPromptRequests = reactive(new Set<string>())
@@ -2811,10 +2843,13 @@ const styleProjectId = ref('')
 const voiceEdits = ref(new Map<string, {
   projectId: string; operation: 'upload' | 'save' | 'age'; completion: Promise<void>
 }>())
+function isVoiceAssetKind(kind?: string): kind is 'character' | 'creature' {
+  return kind === 'character' || kind === 'creature'
+}
 const voiceProfileGroups = computed(() => {
   const groups = new Map<string, PreviewAsset[]>()
   for (const asset of currentProject.value.assets) {
-    if (asset.kind !== 'character' || !asset.voiceProfile || asset.voiceProfile.ageConflict?.length) continue
+    if (!isVoiceAssetKind(asset.kind) || !asset.voiceProfile || asset.voiceProfile.ageConflict?.length) continue
     const assets = groups.get(asset.voiceProfile.id)
     if (assets) assets.push(asset)
     else groups.set(asset.voiceProfile.id, [asset])
@@ -2829,6 +2864,8 @@ const voiceOptionsLoading = ref(false)
 const voiceJobs = ref(new Map<string, VoiceGenerationJob>())
 const voiceStarts = ref(new Set<string>())
 const voiceStartErrors = ref(new Map<string, { detail: string; previousJobId?: number }>())
+const voiceDescriptionLoading = reactive(new Set<string>())
+const voiceDescriptionErrors = reactive(new Map<string, string>())
 function voiceFailureDetail(message?: string) {
   const detail = message?.trim()
   return detail && detail !== '角色声音生成失败' ? detail : '服务未提供具体原因，请重试。'
@@ -4197,7 +4234,8 @@ function openAssetDetail(id: string, event?: MouseEvent) {
   aliasInputDraft.value = ''
   managedAssetReturnFocus = (event?.currentTarget as HTMLElement | null) ?? undefined
   editingAssetId.value = id
-  if (assets.value.find(asset => asset.id === id)?.kind === 'character') {
+  const openedKind = assets.value.find(asset => asset.id === id)?.kind
+  if (openedKind === 'character' || openedKind === 'creature') {
     if (typeof wakeVoicePoll === 'function') wakeVoicePoll()
     if (typeof loadVoiceGenerationOptions === 'function') void loadVoiceGenerationOptions()
   }
@@ -4211,6 +4249,11 @@ function selectManagedAsset(id: string, event: MouseEvent) {
   aliasInputDraft.value = ''
   managedAssetReturnFocus = event.currentTarget as HTMLElement
   editingAssetId.value = id
+  const selectedKind = assets.value.find(asset => asset.id === id)?.kind
+  if (selectedKind === 'character' || selectedKind === 'creature') {
+    if (typeof wakeVoicePoll === 'function') wakeVoicePoll()
+    if (typeof loadVoiceGenerationOptions === 'function') void loadVoiceGenerationOptions()
+  }
   if (typeof syncManagedAssetEditorDialog === 'function') void syncManagedAssetEditorDialog(id)
 }
 function onManagedAssetEditorClose(event?: Event) {
@@ -4255,6 +4298,137 @@ async function loadAssetImageModels() {
     assetImageModelsError.value = error instanceof Error ? error.message : '读取生图模型失败'
   } finally {
     assetImageModelsLoading.value = false
+  }
+}
+async function loadAssetReferenceImageModels() {
+  if (assetReferenceImageModelsLoading.value) return
+  assetReferenceImageModelsLoading.value = true
+  assetReferenceImageModelsError.value = ''
+  try {
+    const models = await scriptVideoRequest<ProjectModelOption[]>('/asset-image-models?mode=reference')
+    assetReferenceImageModels.value = models.filter(option => option.kind === 'image').map(option => ({ ...option, key: `${option.configId}:${option.model}` }))
+  } catch (error) {
+    assetReferenceImageModelsError.value = error instanceof Error ? error.message : '读取垫图模型失败'
+  } finally {
+    assetReferenceImageModelsLoading.value = false
+  }
+}
+function openAssetReferenceDialog(asset: PreviewAsset, event: MouseEvent) {
+  if (asset.kind === 'audio' || !requireSharedProjectEdit()) return
+  void loadAssetReferenceImageModels()
+  const subject = projectAssetPackages.value.find(group => group.versions.some(version => version.assetId === asset.id))
+  const subjectName = subject?.name || asset.name
+  const usedLabels = new Set(subject ? subject.versions.map(({ label, asset: item }) => item.versionLabel ?? label) : [])
+  let defaultVersionLabel = '垫图变体'
+  for (let suffix = 2; usedLabels.has(defaultVersionLabel); suffix++) defaultVersionLabel = `垫图变体 ${suffix}`
+  const defaultChildName = uniqueName(`${subjectName}-${defaultVersionLabel}`)
+  void assetReferenceDialog.value?.open(
+    {
+      id: asset.id,
+      name: asset.name,
+      kind: asset.kind,
+      image: asset.image,
+      imagePrompt: asset.imagePrompt,
+      subjectName,
+      defaultVersionLabel,
+      defaultChildName,
+      presets: managedAssetVariantPresets[asset.kind] ?? [],
+    },
+    event.currentTarget,
+  )
+}
+async function submitAssetReferenceImageGeneration(payload: ReferenceImageSubmitPayload) {
+  if (assetReferenceSubmitting.value || !requireSharedProjectEdit()) return
+  const project = currentProject.value
+  const projectId = project.id
+  const sourceAsset = project.assets.find(item => item.id === payload.sourceAssetId)
+  if (!sourceAsset || sourceAsset.kind === 'audio') {
+    toast.error('原资产不存在，无法创建子资产')
+    return
+  }
+  const versionLabel = payload.versionLabel.trim()
+  const rawName = payload.childName.trim()
+  if (!versionLabel || versionLabel.length > 180 || !rawName || rawName.length > 180) {
+    toast.error('请填写有效的子资产版本名称与完整名称')
+    return
+  }
+  const subject = projectAssetPackages.value.find(group => group.versions.some(version => version.assetId === sourceAsset.id))
+  const primary = subject ? managedAssetPrimary(subject).asset : sourceAsset
+  const subjectName = subject?.name || sourceAsset.name
+  const subjectId = subject
+    ? (subject.id.length <= 180 ? subject.id : previewId('asset-subject'))
+    : (sourceAsset.subjectId || previewId('asset-subject'))
+
+  const previousSubjectIds: Array<{ asset: PreviewAsset; subjectId: string | undefined }> = []
+  if (subject && subjectId !== subject.id) {
+    for (const version of subject.versions) {
+      previousSubjectIds.push({ asset: version.asset, subjectId: version.asset.subjectId })
+      version.asset.subjectId = subjectId
+    }
+  } else if (subject && !primary.subjectId && !primary.assetIdentity) {
+    previousSubjectIds.push({ asset: primary, subjectId: primary.subjectId })
+    primary.subjectId = subjectId
+  } else if (!subject && !sourceAsset.subjectId) {
+    previousSubjectIds.push({ asset: sourceAsset, subjectId: sourceAsset.subjectId })
+    sourceAsset.subjectId = subjectId
+  }
+
+  const childId = previewId('asset')
+  const childAsset: PreviewAsset = {
+    id: childId,
+    name: uniqueName(rawName),
+    kind: sourceAsset.kind,
+    subjectId,
+    versionLabel,
+    image: '',
+    assetIdentity: `${subjectName}｜${versionLabel}`,
+    imagePrompt: payload.prompt,
+  }
+  const key = `${projectId}/${childId}`
+  assetReferenceSubmitting.value = true
+  assetImageSubmissions.add(key)
+  project.assets.push(childAsset)
+  let persistedChild = false
+  let startedCount = 0
+  try {
+    await saveProjectNow(projectId)
+    persistedChild = true
+    const result = await scriptVideoRequest<{ started: string[] }>(
+      `/projects/${encodeURIComponent(projectId)}/assets/generate`,
+      'POST',
+      {
+        assetIds: [childId],
+        referenceImages: payload.referenceImages,
+        prompt: payload.prompt,
+        ...(payload.configId && payload.model ? { configId: payload.configId, model: payload.model } : {}),
+      },
+    )
+    startedCount = result.started.length
+    if (!startedCount) {
+      throw new Error('未能启动子资产垫图生成，请重试')
+    }
+    assetReferenceDialog.value?.close()
+    assetManageSearch.value = ''
+    editingAssetId.value = childId
+  } catch (error) {
+    const idx = project.assets.findIndex(item => item.id === childId)
+    if (idx !== -1) project.assets.splice(idx, 1)
+    for (const entry of previousSubjectIds) entry.asset.subjectId = entry.subjectId
+    if (persistedChild) {
+      await saveProjectNow(projectId).catch(() => {})
+    }
+    toast.error(error instanceof Error ? error.message : '提交垫图生成失败，请重试')
+  } finally {
+    assetReferenceSubmitting.value = false
+    if (alive && currentProject.value.id === projectId) {
+      if (startedCount) {
+        selectedAssetImages.value.delete(childId)
+        toast.success(`已新建子资产「${childAsset.name}」并提交垫图生成`)
+      }
+      await refreshProject(projectId).catch(() => {})
+      requestActivityRefresh?.()
+    }
+    assetImageSubmissions.delete(key)
   }
 }
 function assetImageRunning(asset: PreviewAsset) {
@@ -6456,7 +6630,7 @@ function changeAssetKind(asset: PreviewAsset, kind: string) {
   if (asset.kind === kind || !['character', 'scene', 'prop', 'creature'].includes(kind) || !requireSharedProjectEdit()) return
   asset.kind = kind as PreviewAsset['kind']
   delete asset.subjectId
-  if (asset.kind !== 'character') {
+  if (asset.kind !== 'character' && asset.kind !== 'creature') {
     delete asset.voiceAudio
     delete asset.voiceMode
   }
@@ -6467,14 +6641,14 @@ function saveCharacterVoiceAudio(
 ) {
   const project = currentProject.value
   const asset = project.assets.find(item => item.id === assetId)
-  if (!episodeOpen.value || !asset || asset.kind !== 'character' || voiceEditForAsset(asset) || voiceIsGenerating(asset)) return
+  if (!episodeOpen.value || !asset || !isVoiceAssetKind(asset.kind) || voiceEditForAsset(asset) || voiceIsGenerating(asset)) return
   const episodeId = currentEpisode.value.id
   const expected = asset.voiceAudio ?? null
   return saveAudioEdit(project.id, assetId, operation, async () => {
     const value = await next()
     if (!alive) return
     const current = project.assets.find(item => item.id === assetId)
-    if (current?.kind !== 'character') throw new Error('角色已移除')
+    if (!current || !isVoiceAssetKind(current.kind)) throw new Error('资产已移除')
     if (current.voiceProfile) {
       await saveProjectNow(project.id)
       const assetPath = `/projects/${encodeURIComponent(project.id)}/episodes/${encodeURIComponent(episodeId)}/assets/${encodeURIComponent(assetId)}`
@@ -6485,13 +6659,13 @@ function saveCharacterVoiceAudio(
       else current.voiceAudio = value
       await saveProjectNow(project.id)
     }
-    toast.success(value ? `${current.name}的声音参考已保存` : '已移除角色声音参考')
-  }, '角色声音保存失败')
+    toast.success(value ? `${current.name}的声音参考已保存` : '已移除声音参考')
+  }, '声音保存失败')
 }
 function setCharacterModelVoice(assetId: string, enabled: boolean) {
   if (!episodeOpen.value || voiceEdits.value.has(assetId)) return
   const asset = currentProject.value.assets.find(item => item.id === assetId)
-  if (asset?.kind === 'character') asset.voiceMode = enabled ? 'model' : 'reference'
+  if (isVoiceAssetKind(asset?.kind)) asset.voiceMode = enabled ? 'model' : 'reference'
 }
 function uploadCharacterVoice(assetId: string, file: File) {
   if (validReferenceAudio(file)) return saveCharacterVoiceAudio(assetId, () => uploadReferenceAudio(file), 'upload')
@@ -6565,21 +6739,43 @@ const projectGeneratingAssetsCount = computed(() => countGeneratingAssets(assets
 const episodeGeneratingAssetsCount = computed(() => countGeneratingAssets(episodeAssets.value))
 function confirmCharacterVoiceAge(assetId: string, ageStage: PreviewVoiceAgeStage) {
   const project = currentProject.value
-  const asset = project.assets.find(item => item.id === assetId && item.kind === 'character')
+  const asset = project.assets.find(item => item.id === assetId && isVoiceAssetKind(item.kind))
   if (!asset?.voiceProfile?.ageConflict?.includes(ageStage) || asset.voiceAudio?.url || !requireSharedProjectEdit() || voiceEditForAsset(asset) || voiceIsGenerating(asset)) return
   return saveAudioEdit(project.id, assetId, 'age', async () => {
     await saveProjectNow(project.id)
     await scriptVideoRequest(`/projects/${encodeURIComponent(project.id)}/assets/${encodeURIComponent(assetId)}/voice-age`, 'PATCH', { ageStage })
     await refreshProject(project.id)
-  }, '角色声音年龄确认失败')
+  }, '声音年龄确认失败')
+}
+async function generateAssetVoiceDescription(assetId: string, force = false) {
+  const project = currentProject.value
+  const asset = project.assets.find(item => item.id === assetId && isVoiceAssetKind(item.kind))
+  if (!asset || !episodeOpen.value || voiceDescriptionLoading.has(assetId)) return
+  voiceDescriptionLoading.add(assetId)
+  voiceDescriptionErrors.delete(assetId)
+  try {
+    await saveProjectNow(project.id)
+    const description = await scriptVideoRequest<NonNullable<PreviewAsset['voiceDescription']>>(
+      `/projects/${encodeURIComponent(project.id)}/assets/${encodeURIComponent(assetId)}/voice-description`,
+      'POST',
+      { episodeId: currentEpisode.value.id, ...(force ? { force: true } : {}) },
+    )
+    if (!alive) return
+    const current = currentProject.value.assets.find(item => item.id === assetId)
+    if (current) current.voiceDescription = description
+  } catch (error) {
+    if (alive) {
+      voiceDescriptionErrors.set(assetId, error instanceof Error ? error.message : '自动生成声音描述失败，可直接手动输入。')
+    }
+  } finally {
+    voiceDescriptionLoading.delete(assetId)
+  }
 }
 async function generateCharacterVoice(assetId: string, input: PreviewVoiceGenerationRequest) {
   const project = currentProject.value
-  const asset = project.assets.find(asset => asset.id === assetId && asset.kind === 'character')
+  const asset = project.assets.find(asset => asset.id === assetId && isVoiceAssetKind(asset.kind))
   if (!asset || !episodeOpen.value || !requireSharedProjectEdit() || voiceIsGenerating(asset) || voiceEditForAsset(asset) ||
       !voiceGenerationOptions.value.some(option => option.configId === input.configId && option.model === input.model)) return
-  if (asset.voiceProfile && (asset.voiceProfile.ageConflict?.length || asset.voiceProfile.audioConflict || asset.voiceAudio?.url ||
-      sharedVoicePresent(asset) || voiceWasGenerated(asset))) return
   const previousJob = voiceJobs.value.get(assetId)
   const startKey = voiceStartKey(project.id, asset)
   const errorKey = `${project.id}/${assetId}`
@@ -6601,7 +6797,7 @@ async function generateCharacterVoice(assetId: string, input: PreviewVoiceGenera
 }
 async function cancelCharacterVoiceGeneration(assetId: string) {
   const project = currentProject.value
-  const asset = project.assets.find(item => item.id === assetId && item.kind === 'character')
+  const asset = project.assets.find(item => item.id === assetId && isVoiceAssetKind(item.kind))
   if (!asset || !episodeOpen.value || voiceCanceling.has(assetId)) return
   voiceCanceling.add(assetId)
   try {

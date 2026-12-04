@@ -391,7 +391,7 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
         } else {
           if (asset.image) imageAssetIds.push(id)
           else cardIssues.push(makeIssue('ASSET_PLAN_MISSING', asset.name, [id], [{ source: 'shot', text: '@' + asset.name, field: 'prompt' }], { cardId: card.id, usage: 'visual' }))
-          if (asset.kind === 'character') speakerAssetIds.push(id)
+          if (asset.kind === 'character' || asset.kind === 'creature') speakerAssetIds.push(id)
         }
       }
       return {
@@ -435,7 +435,7 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
       }
       const named = unique(use.ids).filter(id => byAsset.has(id))
       const confirmations = (card.assetBindingRequirements ?? []).filter(item => usage !== 'audio' &&
-        (usage !== 'speaker' || item.kind === 'character') && item.confirmed && item.assetId &&
+        (usage !== 'speaker' || item.kind === 'character' || item.kind === 'creature') && item.confirmed && item.assetId &&
         (!item.sceneId || item.sceneId === sceneId) && (normalize(item.label) === normalize(use.name) ||
           item.candidateIds.some(id => named.includes(id))))
       const known = unique(named.flatMap(id => {

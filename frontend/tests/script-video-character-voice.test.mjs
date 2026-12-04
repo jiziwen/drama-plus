@@ -20,6 +20,7 @@ runInNewContext(outputText, {exports: exported, require: name => {
 }})
 
 const character = {id: 'hero', name: '守卫', kind: 'character', image: '/static/uploads/hero.png'}
+const creature = {id: 'monster', name: '黑山老妖', kind: 'creature', image: '/static/uploads/monster.png'}
 const voiceExample = '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n持绳赐酒侍卫：【尖细油滑男声（25岁左右青年男声）】：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
 function render(props = {asset: character}) {
   const events = []
@@ -101,14 +102,16 @@ test('角色声音显示缺少 Mini 配置，启用后默认选择并提交该�
   const fields = current.filter(n => n.type === 'textarea')
   assert.equal(fields.length, 1, '应去掉试音台词输入框，只保留声音描述输入框')
   assert.equal(current.some(n => n.type === 'label' && Array.isArray(n.children) && n.children.some(child => child === '试音台词')), false)
-  assert.equal(fields[0].props.placeholder, voiceExample)
+  // 打开无描述角色的试音区时自动触发模型生成默认描述
+  assert.deepEqual(JSON.parse(JSON.stringify(events)), [['generate-description', false]])
+  assert.ok(current.some(n => n.type === 'small' && n.children === '请先填写声音描述。'))
   fields[0].props['onUpdate:modelValue']('温暖的青年女声')
   current = nodes()
   assert.equal(current.find(n => n.type === 'button' && n.children === '开始生成').props.disabled, false)
   assert.ok(current.some(n => n.type === 'option' && n.children === '即梦积分 · 720p'))
   assert.ok(current.some(n => n.type === 'small' && typeof n.children === 'string' && n.children.includes('5 秒、720p')))
   current.find(n => n.type === 'button' && n.children === '开始生成').props.onClick()
-  assert.deepEqual(JSON.parse(JSON.stringify(events)), [['generate', {configId: 7, model: option.model, description: '温暖的青年女声'}]])
+  assert.deepEqual(JSON.parse(JSON.stringify(events.at(-1))), ['generate', {configId: 7, model: option.model, description: '温暖的青年女声'}])
   props.generationOptions = [low, option]
   await vue.nextTick()
   current = nodes()
@@ -137,7 +140,7 @@ test('打开试音直接预填已有剧本提取描述，点击生成前不提�
   }]])
 })
 
-test('冲突显示出处和原文，用户可明确确认继续使用现有描述', () => {
+test('冲突线索作为参考展示，不再限制点击开始生成', () => {
   const option = { key: '7/jimeng', label: '即梦', configId: 7, model: 'jimeng', resolution: '720p' }
   const clue = { facet: 'timbre', value: '清亮', source: 'explicit', evidence: [{title: '来客', episodeNumber: 3, quote: '声音清亮'}] }
   const discordant = {...clue, value: '嘶哑', evidence: [{title: '初见', episodeNumber: 1, quote: '声音嘶哑'}]}
@@ -149,15 +152,9 @@ test('冲突显示出处和原文，用户可明确确认继续使用现有描�
   assert.ok(nodes.some(n => n.type === 'li' && n.children === '第 1 集「声音嘶哑」'))
   nodes.find(n => n.type === 'button' && n.children === '生成角色声音').props.onClick()
   const generate = () => redraw().find(n => n.type === 'button' && n.children === '开始生成')
-  assert.equal(generate().props.disabled, true)
-  generate().props.onClick()
-  assert.deepEqual(events, [])
-  redraw().find(n => n.type === 'input' && n.props.type === 'checkbox' && n.props['onUpdate:modelValue'])
-    .props['onUpdate:modelValue'](true)
   assert.equal(generate().props.disabled, false)
   generate().props.onClick()
   assert.equal(events[0][1].description, '声音清亮')
-  assert.equal(events[0][1].confirmVoiceConflict, true)
 })
 
 test('异步保存的描述更新空表单并保留用户已经输入的描述', async () => {
@@ -173,14 +170,14 @@ test('异步保存的描述更新空表单并保留用户已经输入的描述',
   props.asset.voiceDescription = {text: '稍沙哑', sourceLabel: '剧本提取'}
   await vue.nextTick()
   redraw().find(n => n.type === 'button' && n.children === '开始生成').props.onClick()
-  assert.equal(events[0][1].description, '用户选择的声音')
+  assert.equal(events.find(item => item[0] === 'generate')[1].description, '用户选择的声音')
 })
 
-test('年龄待定时只能先确认造型的年龄，确认本身不发出生成事件', () => {
+test('年龄待定、已生成过或已有音频时仍保留生成声音入口，不限制重新生成', () => {
   const voiceProfile = {id: 'guard-unknown', character: '守卫', ageStage: 'unknown', ageConflict: ['child', 'adult'], clues: [], conflicts: [],
     ageEvidence: [{stage: 'child', title: '回忆', episodeNumber: 2, quote: '少年时的守卫'}]}
   const {nodes, redraw, events} = render({asset: {...character, voiceProfile}})
-  assert.equal(nodes.some(n => n.type === 'button' && n.children === '生成角色声音'), false)
+  assert.equal(nodes.some(n => n.type === 'button' && n.children === '生成角色声音'), true)
   assert.ok(nodes.some(n => n.type === 'li' && n.children === '儿童 · 第 2 集「少年时的守卫」'))
   const confirm = () => redraw().find(n => n.type === 'button' && n.children === '确认年龄阶段')
   assert.equal(confirm().props.disabled, true)
@@ -195,17 +192,38 @@ test('年龄待定时只能先确认造型的年龄，确认本身不发出生�
   assert.deepEqual(events, [['confirm-age', 'adult']])
 })
 
-test('同年龄共用生成声音可以试听，已生成的年龄组不会再次出现生成入口', () => {
+test('同年龄共用生成声音可以试听，且随时允许点击生成声音重新生成', () => {
   const voiceProfile = {id: 'guard-adult', character: '守卫', ageStage: 'adult', clues: [], conflicts: []}
   const voiceAudio = {url: '/static/uploads/voice.mp3', name: '守卫.mp3'}
   const hasGenerate = nodes => nodes.some(n => n.type === 'button' && n.children === '生成角色声音')
   const linked = render({asset: {...character, voiceProfile, voiceAudio}, sharedVoicePresent: true})
   assert.equal(linked.audio.props.src, voiceAudio.url)
   assert.ok(linked.nodes.some(n => n.type === 'small' && n.children === '同一年龄阶段的角色造型共用这段声音。'))
-  assert.equal(hasGenerate(linked.nodes), false)
-  assert.equal(hasGenerate(render({asset: {...character, voiceProfile}, alreadyGenerated: true}).nodes), false)
-  assert.equal(hasGenerate(render({asset: {...character, voiceProfile: {...voiceProfile, audioConflict: true}}}).nodes), false)
+  assert.equal(hasGenerate(linked.nodes), true)
+  assert.equal(hasGenerate(render({asset: {...character, voiceProfile}, alreadyGenerated: true}).nodes), true)
+  assert.equal(hasGenerate(render({asset: {...character, voiceProfile: {...voiceProfile, audioConflict: true}}}).nodes), true)
   assert.equal(hasGenerate(render({asset: {...character, voiceAudio}}).nodes), true)
+})
+
+test('生物资产具备与角色完全相同的声音上传、自动生成描述与试音生成能力', async () => {
+  const option = { key: '7/jimeng-seedance-2.0-mini', label: '即梦积分', configId: 7, model: 'jimeng-seedance-2.0-mini', resolution: '720p' }
+  const props = vue.reactive({ asset: { ...creature }, generationOptions: [option] })
+  const { nodes, redraw, events } = render(props)
+  assert.ok(nodes.some(n => n.type === 'button' && n.children === '上传生物声音'))
+  const genBtn = nodes.find(n => n.type === 'button' && n.children === '生成生物声音')
+  assert.ok(genBtn)
+  genBtn.props.onClick()
+  await vue.nextTick()
+  assert.deepEqual(JSON.parse(JSON.stringify(events)), [['generate-description', false]])
+  const modelDesc = '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n黑山老妖：【怪兽音，沙哑，浑厚（苍老魔音）】：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
+  props.asset.voiceDescription = { text: modelDesc, sourceLabel: 'AI生成' }
+  await vue.nextTick()
+  const current = redraw()
+  assert.equal(current.find(n => n.type === 'textarea').directives[0][1], modelDesc)
+  const submit = current.find(n => n.type === 'button' && n.children === '开始生成')
+  assert.equal(submit.props.disabled, false)
+  submit.props.onClick()
+  assert.deepEqual(JSON.parse(JSON.stringify(events.at(-1))), ['generate', { configId: 7, model: option.model, description: modelDesc }])
 })
 
 test('之前手动保存的声音描述可直接复用', () => {
@@ -349,21 +367,22 @@ test('已有可用视频服务时后台刷新不禁用开始生成，粘贴多�
   const { nodes, redraw, events } = render(props)
   nodes.find(n => n.type === 'button' && n.children === '生成角色声音').props.onClick()
   let current = redraw()
-  // 声音描述为空时置灰并显示明确原因
+  // 声音描述为空时提示等待/填写；填入或粘贴后即使 generationLoading=true 也立即可点
   assert.equal(current.find(n => n.type === 'select').props.disabled, false)
   assert.equal(current.find(n => n.type === 'button' && n.children === '开始生成').props.disabled, true)
   assert.ok(current.some(n => n.type === 'small' && n.children === '请先填写声音描述。'))
 
   // 粘贴多行声音描述后，即使 generationLoading=true（后台刷新），开始生成立即可点
-  const pasted = '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n燕庆：短句咬字利落，重音明确，青年男声（35岁左右青年男声）：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
+  const pasted = '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n黑山老妖：怪兽音，沙哑，浑厚（怪兽音）：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
   current.filter(n => n.type === 'textarea')[0].props['onUpdate:modelValue'](pasted)
   current = redraw()
   const submit = current.find(n => n.type === 'button' && n.children === '开始生成')
   assert.equal(submit.props.disabled, false)
   assert.equal(current.some(n => n.props?.class === 'sv-voice-blocked-hint'), false)
   submit.props.onClick()
-  assert.equal(events[0][0], 'generate')
-  assert.equal(events[0][1].description, pasted)
+  const generated = events.find(item => item[0] === 'generate')
+  assert.equal(generated[0], 'generate')
+  assert.equal(generated[1].description, pasted)
 
   // 声音描述超长时给出字数提示
   current.filter(n => n.type === 'textarea')[0].props['onUpdate:modelValue']('声'.repeat(501))

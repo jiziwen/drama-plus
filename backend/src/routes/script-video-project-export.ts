@@ -154,11 +154,11 @@ async function assetArchiveFiles(project: ScriptVideoProject) {
     } else {
       skipped++
     }
-    if (asset.kind === 'character' && asset.voiceAudio?.url && !exportedVoiceUrls.has(asset.voiceAudio.url)) {
+    if ((asset.kind === 'character' || asset.kind === 'creature') && asset.voiceAudio?.url && !exportedVoiceUrls.has(asset.voiceAudio.url)) {
       const voiceSource = await resolveStoredAssetMedia(asset.voiceAudio.url)
       if (voiceSource) {
         exportedVoiceUrls.add(asset.voiceAudio.url)
-        const baseName = scriptVideoCharacterBase(asset)?.trim() || asset.name
+        const baseName = (asset.kind === 'character' ? scriptVideoCharacterBase(asset)?.trim() : undefined) || asset.name
         addEntry('音频', baseName, voiceSource)
       }
     }

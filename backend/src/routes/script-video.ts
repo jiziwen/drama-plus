@@ -178,7 +178,7 @@ function digest(
   // Retain the original default for renders submitted before the new opt-in default.
   const legacyVoiceMode = digestVersion === 4 || digestVersion === 7 ? 'model' : 'reference'
   const voiceAssets = scopedVoices && digestVersion < 8 ? project.assets.map(asset =>
-    asset.kind === 'character' && asset.voiceMode === undefined ? { ...asset, voiceMode: legacyVoiceMode } : asset,
+    (asset.kind === 'character' || asset.kind === 'creature') && asset.voiceMode === undefined ? { ...asset, voiceMode: legacyVoiceMode } : asset,
   ) : project.assets
   const legacyVideoPrompt = (prompt: string) => {
     const style = ep.production?.stylePreset || project.settings?.stylePreset
@@ -186,7 +186,7 @@ function digest(
     // representation while display and submission retain the short marker.
     return legacyScriptVideoInnerOs(prompt, {
       protectedPrefix: style && scriptVideoPromptStylePrefix(style),
-      speakers: [...project.assets.filter(asset => asset.kind === 'character').map(asset => asset.name),
+      speakers: [...project.assets.filter(asset => asset.kind === 'character' || asset.kind === 'creature').map(asset => asset.name),
         ...(ep.production?.characters?.map((role: { name: string }) => role.name) ?? [])],
       referenceAudioNames: project.assets.filter(asset => asset.kind === 'audio').map(asset => asset.name),
     })
@@ -251,7 +251,8 @@ function digest(
           ...(asset.aliases?.length && { aliases: asset.aliases }),
           ...(asset.occurrences?.length && { occurrences: asset.occurrences }),
           ...(asset.kind === 'character' && { nameInScript: scriptVideoCharacterName(asset), base: scriptVideoCharacterBase(asset),
-            hasVoiceReference: !!asset.voiceAudio?.url }) }))
+            hasVoiceReference: !!asset.voiceAudio?.url }),
+          ...(asset.kind === 'creature' && { hasVoiceReference: !!asset.voiceAudio?.url }) }))
   }
   const selectedCards = perCard ? [previousCard, card] : ep.cards
   const digestCards = action === 'video' ? [videoInput(previousCard, true), videoInput(card)]
@@ -298,7 +299,8 @@ function storyboardTextDigestAssets(project: ScriptVideoProject, ep: ScriptVideo
       ...(asset.aliases?.length && { aliases: asset.aliases }),
       ...(occurrences?.length && { occurrences }),
       ...(asset.kind === 'character' && { nameInScript: scriptVideoCharacterName(asset), base: scriptVideoCharacterBase(asset),
-        hasVoiceReference: !!asset.voiceAudio?.url }) }
+        hasVoiceReference: !!asset.voiceAudio?.url }),
+      ...(asset.kind === 'creature' && { hasVoiceReference: !!asset.voiceAudio?.url }) }
   })
 }
 function textDigestCard(card: any) {

@@ -251,13 +251,8 @@ export async function generateVideo(params: GenerateVideoParams, control?: Video
 
 function assertVoiceGenerationAvailable(database: Pick<typeof db, 'select'>, voice: ScriptVideoVoiceRequest) {
   const task = schema.sysTask
-  const completedProfile = voice.profileId
-    ? and(eq(task.status, 'completed'), eq(scriptVideoVoiceParam('profileId'), voice.profileId))
-    : undefined
   const existing = database.select({ status: task.status }).from(task)
-    .where(and(or(eq(task.status, 'processing'), completedProfile), scriptVideoVoiceTaskScope(voice))).get()
-  if (existing?.status === 'completed')
-    throw new ScriptVideoStoreError('该角色当前年龄阶段已生成音色', 409, 'VOICE_ALREADY_GENERATED')
+    .where(and(eq(task.status, 'processing'), scriptVideoVoiceTaskScope(voice))).get()
   if (existing) throw voiceGenerationActive()
 }
 

@@ -332,3 +332,144 @@ test('canceling asset image generation resets queued and active items cleanly an
   assert.equal(after[1].imageStatus, 'pending')
   assert.equal(after[1].imageTaskId, undefined)
 }))
+
+test('垫图生成路由支持参考图列表、自定义提示词与模型列表查询，且不覆盖原资产提示词', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: [
+    { id: 'hero', kind: 'character', name: '黑山老妖', image: '/static/images/hero-old.png', imagePrompt: '原始角色完整提示词' },
+    { id: 'imported', kind: 'prop', name: '古剑', image: '/static/uploads/sword.png' },
+  ], result: undefined }))
+  const calls: Parameters<typeof generateImage>[0][] = []
+  let finished = false
+  let counter = 200
+  const refModel = { configId: 5, model: 'gpt-image-2.6-flare' }
+  const { routes } = createScriptVideoAssetImages(store, {
+    listImageModels: mode => mode === 'reference'
+      ? [{ kind: 'image', configId: 5, model: 'gpt-image-2.6-flare', configName: 'AICost' }]
+      : [{ kind: 'image', configId: 1, model: 'text-only', configName: 'Text' }],
+    selectReferenceImageModel: (selection, count) => {
+      if (selection.model === 'mj_blend') return { configId: 12, model: 'mj_blend' }
+      if (count >= 1) return refModel
+      return undefined
+    },
+    validateReferenceModel: async (selection, count) => {
+      if (selection.model === 'mj_blend') {
+        if (count !== 2) throw new Error('Midjourney 图片融合需要两张参考图，纯提示词绘图请选择 mj_imagine')
+        return { isBlend: true }
+      }
+      return { isBlend: false }
+    },
+    async generateImage(params) {
+      calls.push(params)
+      return ++counter
+    },
+    readImageTask: (_owner, taskId) => ({
+      id: taskId || 201,
+      status: finished ? 'completed' : 'processing',
+      localPath: finished ? 'static/images/hero-ref-new.png' : null,
+      error: null,
+    }),
+    pollIntervalMs: 5,
+    workers: 2,
+  })
+
+  // 1) GET /asset-image-models?mode=reference
+  const refModelsRes = await routes.request('/asset-image-models?mode=reference')
+  assert.equal(refModelsRes.status, 200)
+  const refModelsBody = (await refModelsRes.json()) as { data: Array<{ model: string }> }
+  assert.deepEqual(refModelsBody.data.map(item => item.model), ['gpt-image-2.6-flare'])
+
+  const badModeRes = await routes.request('/asset-image-models?mode=invalid')
+  assert.equal(badModeRes.status, 400)
+
+  // 2) Reject invalid reference path, empty prompt (non-blend), and mj_blend with 1 image
+  const badPathRes = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ assetIds: ['hero'], referenceImages: ['/static/../secret.png'], prompt: '改造型' }),
+  })
+  assert.equal(badPathRes.status, 400)
+
+  const emptyPromptRes = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ assetIds: ['imported'], referenceImages: ['/static/uploads/sword.png'], prompt: '   ' }),
+  })
+  assert.equal(emptyPromptRes.status, 400)
+
+  const badBlendRes = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ assetIds: ['hero'], referenceImages: ['/static/images/hero-old.png'], model: 'mj_blend', configId: 12 }),
+  })
+  assert.equal(badBlendRes.status, 400)
+
+  // 3) Valid reference generation on asset WITH existing image + custom edit prompt
+  const startRes = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      assetIds: ['hero'],
+      referenceImages: ['/static/images/hero-old.png', '/static/uploads/style-ref.png'],
+      prompt: '保持角色脸型不变，换为雪夜战甲',
+      ...refModel,
+    }),
+  })
+  assert.equal(startRes.status, 200)
+  assert.deepEqual(((await startRes.json()) as { data: { started: string[] } }).data.started, ['hero'])
+
+  // 4) Valid reference generation on imported asset WITHOUT stored imagePrompt (uses override prompt)
+  const importedRes = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      assetIds: ['imported'],
+      referenceImages: ['/static/uploads/sword.png'],
+      prompt: '古剑缠绕青色雷光，纯白底单品展示',
+    }),
+  })
+  assert.equal(importedRes.status, 200)
+  assert.deepEqual(((await importedRes.json()) as { data: { started: string[] } }).data.started, ['imported'])
+
+  for (let i = 0; i < 40 && calls.length < 2; i++) await delay(5)
+  assert.equal(calls.length, 2)
+  assert.deepEqual(calls[0]!.referenceImages, ['/static/images/hero-old.png', '/static/uploads/style-ref.png'])
+  assert.equal(calls[0]!.prompt, '保持角色脸型不变，换为雪夜战甲')
+  assert.equal(calls[0]!.galleryAspect, '16:9')
+  assert.deepEqual(calls[1]!.referenceImages, ['/static/uploads/sword.png'])
+  assert.equal(calls[1]!.prompt, '古剑缠绕青色雷光，纯白底单品展示')
+  assert.equal(calls[1]!.galleryAspect, '1:1')
+
+  // Complete tasks and verify image updated while original stored imagePrompt remains untouched
+  finished = true
+  for (let i = 0; i < 60; i++) {
+    const current = (await store.summary(id)).assets
+    if (current.every(asset => asset.imageStatus === 'completed')) break
+    await delay(5)
+  }
+  const doneAssets = (await store.summary(id)).assets
+  assert.equal(doneAssets[0]!.image, '/static/images/hero-ref-new.png')
+  assert.equal(doneAssets[0]!.imagePrompt, '原始角色完整提示词')
+  assert.equal(doneAssets[1]!.image, '/static/images/hero-ref-new.png')
+  assert.equal(doneAssets[1]!.imagePrompt, undefined)
+
+  // 5) mj_blend with 2 references allows empty prompt
+  finished = false
+  const blendRes = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      assetIds: ['hero'],
+      referenceImages: ['/static/images/hero-ref-new.png', '/static/uploads/sword.png'],
+      prompt: '',
+      model: 'mj_blend',
+      configId: 12,
+    }),
+  })
+  assert.equal(blendRes.status, 200)
+  for (let i = 0; i < 40 && calls.length < 3; i++) await delay(5)
+  assert.equal(calls[2]!.model, 'mj_blend')
+  assert.equal(calls[2]!.prompt, '')
+  assert.deepEqual(calls[2]!.referenceImages, ['/static/images/hero-ref-new.png', '/static/uploads/sword.png'])
+  finished = true
+  for (let i = 0; i < 60 && (await store.summary(id)).assets[0]!.imageStatus === 'generating'; i++) await delay(5)
+}))

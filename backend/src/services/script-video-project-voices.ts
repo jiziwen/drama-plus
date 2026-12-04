@@ -3,6 +3,7 @@ import { z } from 'zod'
 import type { ScriptVideoVoiceAudio, ScriptVideoVoiceDescription } from './script-video-types.js'
 import {
   formatScriptVideoVoiceDescription,
+  isScriptVideoVoiceAssetKind,
   mergeScriptVideoVoiceDrafts,
   scriptVideoVoiceProfileDraftSchema,
   scriptVideoVoiceProfileKey,
@@ -35,7 +36,7 @@ export type ScriptVideoVoiceAssignment = {
 export function scriptVideoVoiceMembers<T extends VoiceAsset>(assets: T[], asset: T): T[] {
   const profile = asset.voiceProfile
   return profile && !profile.ageConflict?.length
-    ? assets.filter(item => item.kind === 'character' && item.voiceProfile?.id === profile.id && !item.voiceProfile?.ageConflict?.length)
+    ? assets.filter(item => isScriptVideoVoiceAssetKind(item.kind) && item.voiceProfile?.id === profile.id && !item.voiceProfile?.ageConflict?.length)
     : [asset]
 }
 
@@ -133,7 +134,7 @@ export function mergeScriptVideoProjectVoices<T extends VoiceAsset>(assets: T[],
       if (asset.voiceDescription?.sourceLabel === SCRIPT_VOICE_DESCRIPTION_SOURCE) delete asset.voiceDescription
     }
     const previous = asset.voiceProfile
-    if (asset.kind !== 'character' || (!proposed && !previous)) continue
+    if (!isScriptVideoVoiceAssetKind(asset.kind) || (!proposed && !previous)) continue
     const proposedPromotion = proposed && !proposed.ageConflict?.length ? promoted.get(proposed.key) : undefined
     const candidate = proposed && proposedPromotion
       ? { ...proposed, key: proposedPromotion.key, ageStage: proposedPromotion.ageStage }

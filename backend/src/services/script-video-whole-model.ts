@@ -39,7 +39,7 @@ export type ScriptVideoWholeModelRequest = {
 
 const resolveWholeModel: ResolveModel = async (model, configId) => {
   const { resolveScriptVideoTextModel } = await import('../agents/index.js')
-  return resolveScriptVideoTextModel(model, configId, false)
+  return resolveScriptVideoTextModel(model, configId, true)
 }
 
 function parseJson(source: string): unknown {

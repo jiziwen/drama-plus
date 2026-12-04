@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { runScriptVideoWholeModel } from './script-video-whole-model.js'
+import { classifyScriptVideoModelError, isRetryableScriptVideoModelError } from './script-video-model-error.js'
 import { scriptVideoCharacterBase, scriptVideoCharacterName } from './script-video-asset-identity.js'
 import { scriptVideoSpokenText } from './script-video-spoken-text.js'
 import { loadScriptVideoCombatGuidance } from './script-video-skill.js'
@@ -900,6 +901,7 @@ export function hasUncoveredTrailingDialogue(
 async function callCustomModel(
   runner: ScriptVideoModelRunner | undefined,
   params: {
+    step: string
     mode: 'custom_segment' | 'custom_revision'
     stage: 'storyboard' | 'revision'
     instructions: string
@@ -913,32 +915,37 @@ async function callCustomModel(
     stream: boolean
   },
 ): Promise<unknown> {
-  if (runner) {
-    const req: ScriptVideoModelRequest = {
-      stage: params.stage,
-      mode: params.stage === 'storyboard' ? 'episode' : undefined,
+  try {
+    if (runner) {
+      const req: ScriptVideoModelRequest = {
+        stage: params.stage,
+        mode: params.stage === 'storyboard' ? 'episode' : undefined,
+        instructions: params.instructions,
+        message: params.message,
+        signal: params.signal,
+        configId: params.configId,
+        model: params.model,
+        readSkill: async () => '',
+        attempted: params.attempted,
+        issues: params.issues,
+        stream: params.stream,
+      }
+      return await runner(req)
+    }
+    return await runScriptVideoWholeModel({
       instructions: params.instructions,
       message: params.message,
       signal: params.signal,
-      configId: params.configId,
-      model: params.model,
-      readSkill: async () => '',
-      attempted: params.attempted,
-      issues: params.issues,
       stream: params.stream,
-    }
-    return runner(req)
+      schema: params.schema,
+      mode: params.mode,
+      model: params.model,
+      configId: params.configId,
+    })
+  } catch (error) {
+    params.signal?.throwIfAborted()
+    throw classifyScriptVideoModelError(params.step, error)
   }
-  return runScriptVideoWholeModel({
-    instructions: params.instructions,
-    message: params.message,
-    signal: params.signal,
-    stream: params.stream,
-    schema: params.schema,
-    mode: params.mode,
-    model: params.model,
-    configId: params.configId,
-  })
 }
 
 export async function generateCustomTemplateCards(
@@ -1076,6 +1083,7 @@ export async function generateCustomTemplateCards(
       try {
         attempts++
         const raw = await callCustomModel(runner, {
+          step: `第${segmentNumber}段分镜`,
           mode: 'custom_segment',
           stage: 'storyboard',
           instructions: buildRollingInstructions(template, segmentNumber, combatGuidance?.instructions),
@@ -1112,7 +1120,7 @@ export async function generateCustomTemplateCards(
         segmentRepairAttempts = 0
       } catch (error) {
         if (!(error instanceof ScriptVideoAIError)) throw error
-        if (error.code === 'MODEL_STREAM_INTERRUPTED' && streamInterruptedRetries < streamRetryDelays.length) {
+        if (isRetryableScriptVideoModelError(error) && streamInterruptedRetries < streamRetryDelays.length) {
           const delayMs = streamRetryDelays[streamInterruptedRetries]!
           streamInterruptedRetries++
           await waitWithAbort(delayMs, input.signal)
@@ -1214,6 +1222,7 @@ export async function reviseCustomTemplateCard(
     previousCard?: ScriptVideoCard
   },
   runner?: ScriptVideoModelRunner,
+  options: { streamRetryDelaysMs?: readonly number[] } = {},
 ): Promise<{
   card: ScriptVideoCard
   summary: string
@@ -1231,7 +1240,9 @@ export async function reviseCustomTemplateCard(
     complete: true,
   })
   const scopedAssets = buildScopedAssetList(input.assets)
+  const streamRetryDelays = options.streamRetryDelaysMs ?? DEFAULT_STREAM_RETRY_DELAYS_MS
   let attempts = 0
+  let transientRetries = 0
   let feedback: ScriptVideoIssue[] = []
 
   for (;;) {
@@ -1264,6 +1275,7 @@ export async function reviseCustomTemplateCard(
     try {
       attempts++
       const raw = await callCustomModel(runner, {
+        step: '修订分镜',
         mode: 'custom_revision',
         stage: 'revision',
         instructions: buildRevisionInstructions(template, combatGuidance?.instructions),
@@ -1276,6 +1288,7 @@ export async function reviseCustomTemplateCard(
         issues: feedback,
         stream: false,
       })
+      transientRetries = 0
       const parsed = parseCustomSchema(customRevisionOutput, raw)
       const trimmedPrompt = parsed.prompt.trim()
       const { duration, shots } = extractCustomTemplateShots(trimmedPrompt, parsed.duration, input.card.shots)
@@ -1310,6 +1323,13 @@ export async function reviseCustomTemplateCard(
         warnings: getScriptVideoContentWarnings({ ...input, cards: [card], scope: 'card' }),
       }
     } catch (error) {
+      if (isRetryableScriptVideoModelError(error) && transientRetries < streamRetryDelays.length) {
+        const delayMs = streamRetryDelays[transientRetries]!
+        transientRetries++
+        attempts--
+        await waitWithAbort(delayMs, input.signal)
+        continue
+      }
       if (!(error instanceof ScriptVideoAIError) || (error.code !== 'OUTPUT_FORMAT' && error.code !== 'USER_INPUT_REQUIRED') || attempts >= 3) {
         throw error
       }

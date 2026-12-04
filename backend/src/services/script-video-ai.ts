@@ -12,6 +12,7 @@ import { isSeedance25Model } from './seedance-models.js'
 import { selectScriptVideoEpisodeAssets } from './script-video-episode-assets.js'
 import { planScriptVideoCardBindings, scriptVideoSourceAssetMap } from './script-video-asset-bindings.js'
 import { runScriptVideoWholeModel } from './script-video-whole-model.js'
+import { classifyScriptVideoModelError as modelRequestError, isRetryableScriptVideoModelError } from './script-video-model-error.js'
 import {
   repairOutput,
   applyEpisodePatch,
@@ -30,7 +31,6 @@ import {
 import { loadScriptVideoSkill, type ScriptVideoStage } from './script-video-skill.js'
 import { DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE, isCustomScriptVideoStoryboardMode } from './script-video-storyboard-mode.js'
 import { generateCustomTemplateCards, reviseCustomTemplateCard } from './script-video-custom-template.js'
-import { isTextModelInputLimit } from './text-model-input-limit.js'
 import { hasScriptVideoCultivationShots, normalizeScriptVideoCultivationDialogue } from './script-video-cultivation.js'
 import {
   assertScriptVideoCards,
@@ -462,7 +462,16 @@ function buildTask(input: ScriptVideoInput, task: Task, sceneMap = scriptVideoSo
         !isScriptVideoGenericCharacterRole(alias) || declaredRoles.has(JSON.stringify([asset.id, alias.normalize('NFKC').trim()])))
       const aliases = groundedAliases.length ? { aliases: groundedAliases } : {}
       const identity = asset.assetIdentity ? { assetIdentity: asset.assetIdentity } : {}
-      if (kind !== 'character') return { id, name, kind, ...identity, ...aliases }
+      if (kind !== 'character') {
+        return {
+          id,
+          name,
+          kind,
+          ...identity,
+          ...aliases,
+          ...(kind === 'creature' ? { hasVoiceReference: Boolean(asset.voiceAudio?.url) } : {}),
+        }
+      }
       const entityName = scriptVideoCharacterName(asset)
       const characterBase = scriptVideoCharacterBase(asset)
       return {
@@ -699,42 +708,6 @@ function formalCards(
   })
 }
 
-function modelRequestError(step: string, reason: unknown): ScriptVideoAIError {
-  if (reason instanceof ScriptVideoAIError) return reason
-  if (isTextModelInputLimit(reason)) return new ScriptVideoAIError('INPUT_CONTEXT_LIMIT',
-    `${step}的完整输入超过所选文字模型的上下文上限。请选择支持更大上下文的文字模型后继续。`, [], 422)
-  const pending = [reason]
-  const seen = new Set<unknown>()
-  let timedOut = false
-  let closed = false
-  while (pending.length && seen.size < 16) {
-    const value = pending.pop()
-    if (!value || typeof value !== 'object' || seen.has(value)) continue
-    seen.add(value)
-    const error = value as Record<string, unknown>
-    const status = Number(error.statusCode ?? error.status)
-    if (status === 524)
-      return new ScriptVideoAIError('MODEL_TIMEOUT',
-        `${step}的文字模型服务返回 HTTP 524（网关等待上游响应超时）。本站没有收到本次生成内容。供应商端可能已生成或计费，再试会发起新请求。`, [], 504)
-    if (Number.isInteger(status) && status >= 400 && status <= 599) {
-      const timeout = [408, 504].includes(status)
-      const detail = status === 408 ? '（请求超时）' : timeout ? '（网关等待上游响应超时）' : ''
-      return new ScriptVideoAIError(timeout ? 'MODEL_TIMEOUT' : 'MODEL_FAILED',
-        `${step}的文字模型服务返回 HTTP ${status}${detail}。`, [], timeout ? 504 : 502)
-    }
-    const code = String(error.code)
-    timedOut ||= error.name === 'TimeoutError' ||
-      ['ETIMEDOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'].includes(code)
-    closed ||= ['UND_ERR_SOCKET', 'ECONNRESET', 'EPIPE', 'ConnectionClosed'].includes(code) ||
-      /^(?:cannot connect to api:\s*)?(?:other side closed|socket hang up|terminated)$/iu.test(String(error.message))
-    pending.push(error.cause, error.lastError)
-  }
-  if (timedOut) return new ScriptVideoAIError('MODEL_TIMEOUT', `${step}等待文字模型响应超时。`, [], 504)
-  if (closed) return new ScriptVideoAIError('MODEL_CONNECTION_CLOSED',
-    `${step}与文字模型服务之间的连接中断，未收到完整结果。`, [], 502)
-  return new ScriptVideoAIError('MODEL_FAILED', `${step}调用文字模型失败，请查看接口调用记录。`, [], 502)
-}
-
 async function requiredSkill(
   input: ScriptVideoInput,
   stage: ScriptVideoStage,
@@ -758,7 +731,7 @@ async function execute<T>(
   task: Task,
   runner: ScriptVideoModelRunner,
   validate: (raw: unknown) => T,
-  context: { getSkill?: () => Promise<Skill>; sourceAssets?: SourceAssetMap } = {},
+  context: { getSkill?: () => Promise<Skill>; sourceAssets?: SourceAssetMap; emptyRetryDelaysMs?: readonly number[] } = {},
 ) {
   input.signal?.throwIfAborted()
   requireValidInput(input)
@@ -849,6 +822,8 @@ async function execute<T>(
   let issues: ScriptVideoIssue[] = [],
     prior: unknown
   const limit = task.stage === 'storyboard' ? 1 : 3
+  const ownEmptyRetry = !(task.stage === 'storyboard' && task.mode === 'episode')
+  const emptyRetryDelays = context.emptyRetryDelaysMs ?? DEFAULT_STREAM_RETRY_DELAYS_MS
   for (let attempted = 1; attempted <= limit; attempted++) {
     const message =
       attempted === 1
@@ -857,49 +832,63 @@ async function execute<T>(
           '\n修正上一候选的以下错误并重新完整提交：\n' +
           JSON.stringify(issues) +
           (prior == null ? '' : '\n上一候选：\n' + JSON.stringify(prior))
-    try {
-      input.signal?.throwIfAborted()
-      prior = await runner({
-        stage: task.stage,
-        cultivation,
-        ...(task.stage === 'outline' && task.stream && { stream: true }),
-        firstSegment: task.stage === 'storyboard' && task.mode === 'episode' && !task.production,
-        ...(task.stage === 'storyboard' && task.mode === 'episode'
-          ? { onCard: task.onCard, onProduction: task.onProduction, onTimingPlan: task.onTimingPlan, batchSize: task.batchSize }
-          : {}),
-        mode: 'mode' in task ? task.mode : undefined,
-        stylePrefix: style ? scriptVideoPromptStylePrefix(style) || undefined : undefined,
-        instructions,
-        message,
-        signal: input.signal,
-        readSkill: skill.readSkill,
-        attempted,
-        issues,
-        model: input.model,
-        configId: input.configId,
-      })
-      input.signal?.throwIfAborted()
-    } catch (err) {
-      input.signal?.throwIfAborted()
-      if (task.stage !== 'storyboard' && err instanceof ScriptVideoAIError && err.code === 'USER_INPUT_REQUIRED') {
-        const appearance = isCharacterAppearanceQuestion(err.message)
-        const timing = task.stage === 'outline' && isScriptVideoTimingQuestion(err.message)
-        if (appearance || timing) {
-          issues = [appearance
-            ? { code: 'AUTO_APPEARANCE', message: appearanceFeedback }
-            : { code: 'AUTO_TIMING', message: '时长取舍已授权。请直接提交完整大纲：删并次要画面，跨段续接原词，仍说不完即顺延。' }]
-          prior = { question: err.message }
-          if (attempted < limit) continue
-          throw appearance
-            ? new ScriptVideoAIError('APPEARANCE_SELECTION_FAILED', '模型在自动选择人物造型后仍未能提交完整编排。', issues)
-            : new ScriptVideoAIError('OUTLINE_TIMING_FAILED', '模型经过自动重排仍未交付大纲。', issues)
+    let emptyRetries = 0
+    let autoContinueAttempt = false
+    for (;;) {
+      try {
+        input.signal?.throwIfAborted()
+        prior = await runner({
+          stage: task.stage,
+          cultivation,
+          ...(task.stage === 'outline' && task.stream && { stream: true }),
+          firstSegment: task.stage === 'storyboard' && task.mode === 'episode' && !task.production,
+          ...(task.stage === 'storyboard' && task.mode === 'episode'
+            ? { onCard: task.onCard, onProduction: task.onProduction, onTimingPlan: task.onTimingPlan, batchSize: task.batchSize }
+            : {}),
+          mode: 'mode' in task ? task.mode : undefined,
+          stylePrefix: style ? scriptVideoPromptStylePrefix(style) || undefined : undefined,
+          instructions,
+          message,
+          signal: input.signal,
+          readSkill: skill.readSkill,
+          attempted,
+          issues,
+          model: input.model,
+          configId: input.configId,
+        })
+        input.signal?.throwIfAborted()
+        break
+      } catch (err) {
+        input.signal?.throwIfAborted()
+        if (task.stage !== 'storyboard' && err instanceof ScriptVideoAIError && err.code === 'USER_INPUT_REQUIRED') {
+          const appearance = isCharacterAppearanceQuestion(err.message)
+          const timing = task.stage === 'outline' && isScriptVideoTimingQuestion(err.message)
+          if (appearance || timing) {
+            issues = [appearance
+              ? { code: 'AUTO_APPEARANCE', message: appearanceFeedback }
+              : { code: 'AUTO_TIMING', message: '时长取舍已授权。请直接提交完整大纲：删并次要画面，跨段续接原词，仍说不完即顺延。' }]
+            prior = { question: err.message }
+            if (attempted < limit) {
+              autoContinueAttempt = true
+              break
+            }
+            throw appearance
+              ? new ScriptVideoAIError('APPEARANCE_SELECTION_FAILED', '模型在自动选择人物造型后仍未能提交完整编排。', issues)
+              : new ScriptVideoAIError('OUTLINE_TIMING_FAILED', '模型经过自动重排仍未交付大纲。', issues)
+          }
         }
+        const step = task.stage !== 'storyboard' ? '本次请求'
+          : task.mode === 'continuity_review' ? '整集复核'
+          : task.batchSize === 1 ? `第${task.lockedCount + 1}段分镜` : '整集分镜'
+        const classified = modelRequestError(step, err)
+        if (ownEmptyRetry && classified.code === 'MODEL_EMPTY_RESPONSE' && emptyRetries < emptyRetryDelays.length) {
+          await waitWithAbort(emptyRetryDelays[emptyRetries++]!, input.signal)
+          continue
+        }
+        throw classified
       }
-      const step = task.stage !== 'storyboard' ? '本次请求'
-        : task.mode === 'continuity_review' ? '整集复核'
-        : task.batchSize === 1 ? `第${task.lockedCount + 1}段分镜` : '整集分镜'
-      throw modelRequestError(step, err)
     }
+    if (autoContinueAttempt) continue
     try {
       return {
         result: validate(prior),
@@ -1189,7 +1178,7 @@ function repairMessage(
       kind: asset.kind,
       ...(asset.aliases?.length && { aliases: asset.aliases }),
       ...(asset.assetIdentity && { assetIdentity: asset.assetIdentity }),
-      ...(asset.kind === 'character' ? { hasVoiceReference: !!asset.voiceAudio?.url } : {}),
+      ...(asset.kind === 'character' || asset.kind === 'creature' ? { hasVoiceReference: !!asset.voiceAudio?.url } : {}),
     })),
   })
 }
@@ -1552,10 +1541,10 @@ export async function generateScriptVideoCards(
         streamInterruptedRetries = 0
       } catch (error) {
         if (!(error instanceof ScriptVideoAIError)) throw error
-        if (error.code === 'MODEL_STREAM_INTERRUPTED' && !candidate && streamInterruptedRetries < streamRetryDelays.length) {
+        if (isRetryableScriptVideoModelError(error) && !candidate && streamInterruptedRetries < streamRetryDelays.length) {
           const delayMs = streamRetryDelays[streamInterruptedRetries]!
           streamInterruptedRetries++
-          streamRetry = true
+          streamRetry = error.code === 'MODEL_STREAM_INTERRUPTED'
           await waitWithAbort(delayMs, input.signal)
           continue
         }
@@ -1568,7 +1557,7 @@ export async function generateScriptVideoCards(
             ? new ScriptVideoAIError(error.code, error.message + `本集已接收 ${receivedCount()}/${outline.length} 个完整片段。`, error.issues, error.status)
             : error
           if (rewriteCorrection() && usedRepairs() === 3 &&
-              ['MODEL_TIMEOUT', 'MODEL_FAILED', 'MODEL_CONNECTION_CLOSED', 'MODEL_STREAM_INTERRUPTED', 'OUTPUT_TRUNCATED'].includes(failure.code))
+              ['MODEL_TIMEOUT', 'MODEL_FAILED', 'MODEL_CONNECTION_CLOSED', 'MODEL_STREAM_INTERRUPTED', 'MODEL_EMPTY_RESPONSE', 'OUTPUT_TRUNCATED'].includes(failure.code))
             throw new ScriptVideoAIError('STORYBOARD_REPAIRS_EXHAUSTED',
               repairScope() + '已用完 3 次自动修复。' + failure.message, [{ code: failure.code, message: failure.message }])
           throw failure
@@ -1659,7 +1648,7 @@ export async function generateScriptVideoCards(
       } catch (err) {
         input.signal?.throwIfAborted()
         const cause = modelRequestError('修复请求', err)
-        if (cause.code === 'MODEL_STREAM_INTERRUPTED' && repairStreamRetry < streamRetryDelays.length) {
+        if (isRetryableScriptVideoModelError(cause) && repairStreamRetry < streamRetryDelays.length) {
           await waitWithAbort(streamRetryDelays[repairStreamRetry]!, input.signal)
           continue
         }

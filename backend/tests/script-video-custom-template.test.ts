@@ -12,6 +12,7 @@ import {
   hasUncoveredTrailingDialogue,
   isGenericStoryboardTitle,
   resolveCustomSegmentTitle,
+  reviseCustomTemplateCard,
 } from '../src/services/script-video-custom-template.js'
 import { buildScriptVideoDelivery } from '../src/services/script-video-delivery.js'
 import { planScriptVideoEpisodeAssets } from '../src/services/script-video-asset-plan.js'
@@ -196,7 +197,12 @@ test('custom template rolling generation skips outline, preserves format, guards
         },
       },
     ),
-    /simulated network drop/,
+    (error: any) => {
+      assert.equal(error?.code, 'MODEL_FAILED')
+      assert.match(String(error?.message), /第2段分镜调用文字模型失败/)
+      assert.match(String(error?.cause?.message), /simulated network drop/)
+      return true
+    },
   )
   assert.equal(savedCheckpoint.cards.length, 1)
 
@@ -1033,4 +1039,128 @@ test('custom rolling handles Ep 23 4-shot OS monologue with 1 dropped char and b
   assert.equal(subsetCalls, 3)
   assert.equal(subsetRes.cards.length, 2)
   assert.match(subsetRes.cards[1]!.prompt, /我们回客栈休息吧/)
+})
+
+test('custom template rolling & revision auto-retry unbilled 502 empty_response and classify non-retryable upstream errors', async () => {
+  const aicost502 = () => Object.assign(new Error('Gemini 上游返回错误，本次不计费'), {
+    statusCode: 502,
+    responseBody: JSON.stringify({
+      error: {
+        message: 'Gemini 上游返回错误，本次不计费',
+        type: 'empty_response',
+        param: '',
+        code: 'empty_response',
+      },
+    }),
+  })
+  const baseInput: ScriptVideoInput = {
+    projectTitle: '测试',
+    episodeNumber: 1,
+    script: '1-1 堂内，日，内\n方闲：出发吧。',
+    assets: SAMPLE_ASSETS,
+    storyboardMode: toCustomStoryboardMode('tpl-seedance25'),
+    customTemplate: { id: 'tpl-seedance25', name: 'Seedance 2.5', content: '规则' },
+  }
+
+  // 1) Rolling retries unbilled 502 empty_response up to backoff schedule and succeeds.
+  let rollingCalls = 0
+  const recovered = await generateScriptVideoCards(
+    baseInput,
+    async () => {
+      rollingCalls++
+      if (rollingCalls <= 2) throw aicost502()
+      return {
+        title: '堂内启程',
+        duration: 8,
+        prompt: '（0s—8s）\n【配音指令】：@方闲_白袍造型｜：“出发吧。”',
+        summary: '方闲决定启程。',
+        dialogueThrough: { line: 1 },
+        episodeCompleted: true,
+      }
+    },
+    { streamRetryDelaysMs: [0, 0] },
+  )
+  assert.equal(rollingCalls, 3)
+  assert.equal(recovered.cards.length, 1)
+
+  // 2) Exhausted unbilled 502 throws classified MODEL_EMPTY_RESPONSE (not generic AI_FAILED).
+  let exhaustedCalls = 0
+  await assert.rejects(
+    () => generateScriptVideoCards(
+      baseInput,
+      async () => {
+        exhaustedCalls++
+        throw aicost502()
+      },
+      { streamRetryDelaysMs: [0, 0] },
+    ),
+    (error: any) => {
+      assert.equal(error?.code, 'MODEL_EMPTY_RESPONSE')
+      assert.match(String(error?.message), /第1段分镜.*HTTP 502.*本次不计费/)
+      return true
+    },
+  )
+  assert.equal(exhaustedCalls, 3)
+
+  // 3) Generic 502 without unbilled marker does NOT retry and surfaces HTTP 502 directly.
+  let generic502Calls = 0
+  await assert.rejects(
+    () => generateScriptVideoCards(
+      baseInput,
+      async () => {
+        generic502Calls++
+        throw Object.assign(new Error('upstream_error'), { statusCode: 502 })
+      },
+      { streamRetryDelaysMs: [0, 0] },
+    ),
+    (error: any) => {
+      assert.equal(error?.code, 'MODEL_FAILED')
+      assert.match(String(error?.message), /第1段分镜.*HTTP 502/)
+      return true
+    },
+  )
+  assert.equal(generic502Calls, 1)
+
+  // 4) Socket disconnect surfaces MODEL_CONNECTION_CLOSED directly.
+  await assert.rejects(
+    () => generateScriptVideoCards(
+      baseInput,
+      async () => {
+        throw new TypeError('fetch failed', {
+          cause: Object.assign(new Error('other side closed'), { code: 'UND_ERR_SOCKET' }),
+        })
+      },
+      { streamRetryDelaysMs: [0, 0] },
+    ),
+    (error: any) => {
+      assert.equal(error?.code, 'MODEL_CONNECTION_CLOSED')
+      assert.match(String(error?.message), /第1段分镜.*连接中断/)
+      return true
+    },
+  )
+
+  // 5) Custom card revision also retries unbilled 502 empty_response without burning format attempts.
+  let revisionCalls = 0
+  const revised = await reviseCustomTemplateCard(
+    {
+      ...baseInput,
+      card: recovered.cards[0]!,
+      instruction: '加强眼神特写',
+    },
+    async () => {
+      revisionCalls++
+      if (revisionCalls === 1) throw aicost502()
+      return {
+        title: '堂内凝目启程',
+        duration: 8,
+        prompt: '（0s—8s）\n动作：@方闲_白袍造型 眼神一凝。\n【配音指令】：@方闲_白袍造型｜：“出发吧。”',
+        summary: '加强眼神特写后启程。',
+        changeSummary: '补足了眼神特写。',
+      }
+    },
+    { streamRetryDelaysMs: [0, 0] },
+  )
+  assert.equal(revisionCalls, 2)
+  assert.equal(revised.attempts, 1)
+  assert.equal(revised.card.title, '堂内凝目启程')
 })

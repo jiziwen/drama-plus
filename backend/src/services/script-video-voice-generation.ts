@@ -10,6 +10,7 @@ import { LIBTV_SEEDANCE_20_MINI_MODEL } from './libtv-video-models.js'
 import { scriptVideoVoiceMembers } from './script-video-project-voices.js'
 import { getDefaultScriptVideoStore, ScriptVideoStoreError, type ScriptVideoStore } from './script-video-store.js'
 import type { ScriptVideoVoiceDescription } from './script-video-types.js'
+import { isScriptVideoVoiceAssetKind } from './script-video-voice-profile.js'
 
 export type ScriptVideoVoiceRequest = {
   projectId: string
@@ -20,6 +21,7 @@ export type ScriptVideoVoiceRequest = {
   outputId: string
   name: string
   expectedUrl: string | null
+  expectedOutputId?: string | null
 }
 
 export function isScriptVideoVoiceModel(provider: string, model: string) {
@@ -101,12 +103,12 @@ export async function saveGeneratedCharacterVoice(
       const matchesExpectedVoice = (asset: typeof assets[number]) => {
         const currentUrl = asset.voiceAudio?.url ?? null
         const priorOutputId = asset.voiceProfile?.generatedOutputId
-        return (!priorOutputId || priorOutputId === request.outputId)
+        return (!priorOutputId || priorOutputId === request.outputId || priorOutputId === request.expectedOutputId)
           && (currentUrl === audio.url || currentUrl === request.expectedUrl)
       }
-      const origin = assets.find(asset => asset.kind === 'character' && asset.id === request.assetId)
+      const origin = assets.find(asset => isScriptVideoVoiceAssetKind(asset.kind) && asset.id === request.assetId)
       let linked = request.profileId
-        ? assets.filter(asset => asset.kind === 'character' && asset.voiceProfile?.id === request.profileId)
+        ? assets.filter(asset => isScriptVideoVoiceAssetKind(asset.kind) && asset.voiceProfile?.id === request.profileId)
         : origin ? scriptVideoVoiceMembers(assets, origin) : []
       const linkedVoiceMatches = linked.every(matchesExpectedVoice)
       const originProfile = origin?.voiceProfile

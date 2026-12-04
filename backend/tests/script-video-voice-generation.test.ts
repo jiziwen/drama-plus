@@ -147,12 +147,13 @@ test('private endpoints reject cross-origin requests', async () => {
   })).status, 403)
 })
 
-test('removed automatic description endpoint does not start generation', async () => {
+test('automatic voice-description endpoint returns saved description without starting video generation', async () => {
   const before = (await calls()).length
   const response = await fetch(`${origin}/projects/${project.id}/assets/saved/voice-description`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
   })
-  assert.equal(response.status, 404)
+  assert.equal(response.status, 200)
+  assert.deepEqual((await response.json() as any).data, { text: '温暖自然的声线', sourceLabel: '第 1 集' })
   assert.equal((await calls()).length, before)
 })
 
@@ -187,7 +188,7 @@ test('generates a character voice using the exact mini model and prevents duplic
   assert.equal(response.status, 201, await response.clone().text())
   const { id } = (await response.json() as any).data
   assert.deepEqual((await store.summary(project.id)).assets.find(asset => asset.id === 'success')?.voiceDescription,
-    { text: '沉稳声音', sourceLabel: '手动编辑' })
+    { text: '沉稳声音', sourceLabel: '第 2 集' })
   assert.equal((await jobs()).find(job => job.id === id)?.status, 'processing')
   assert.equal((await request('success')).status, 409)
   await rm(path.join(root, 'hold'))
@@ -263,10 +264,12 @@ test('one generated voice serves every outfit of an age and a child may have a s
     })),
   ], result: undefined }))
 
-  assert.equal((await request('cloak')).status, 409)
-  const disputedResponse = await request('conflicting')
-  assert.equal(disputedResponse.status, 409)
-  assert.match(await disputedResponse.text(), /确认使用的声音描述/u)
+  // Unrestricted voice generation: conflicting/age-uncertain/already-generated/already-voiced assets can all generate freely
+  const conflictingSubmit = await request('conflicting', '沙哑浑厚')
+  assert.equal(conflictingSubmit.status, 201, await conflictingSubmit.clone().text())
+  const conflictingDone = await waitForJob((await conflictingSubmit.json() as any).data.id)
+  assert.equal(conflictingDone.status, 'completed', conflictingDone.error)
+
   await writeFile(path.join(root, 'hold'), '')
   t.after(() => rm(path.join(root, 'hold'), { force: true }))
   const submissions = await Promise.all([request('daily', '低沉清晰'), request('formal', '低沉清晰')])
@@ -282,37 +285,89 @@ test('one generated voice serves every outfit of an age and a child may have a s
     assert.deepEqual(target.voiceDescription, { text: '低沉清晰', sourceLabel: '剧本提取' })
     assert.equal(target.voiceProfile.generatedOutputId, completed.voiceAudio.url.split('/').at(-1).split('.')[0])
   }
-  assert.equal((await request('formal')).status, 409)
+  // Already-generated profile can be regenerated without 409 restriction
+  const regen = await request('formal', '低沉清晰重录')
+  assert.equal(regen.status, 201, await regen.clone().text())
+  const regenCompleted = await waitForJob((await regen.json() as any).data.id)
+  assert.equal(regenCompleted.status, 'completed', regenCompleted.error)
+  assert.notEqual(regenCompleted.voiceAudio.url, completed.voiceAudio.url)
 
   const ageUrl = `${origin}/projects/${project.id}/assets/cloak/voice-age`
   const confirmed = await fetch(ageUrl, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ageStage: 'adult' }) })
   assert.equal(confirmed.status, 200, await confirmed.clone().text())
   const resolved = (await store.summary(project.id)).assets.find(asset => asset.id === 'cloak')!
   assert.equal(resolved.voiceProfile.id, adult.id)
-  assert.deepEqual(resolved.voiceAudio, completed.voiceAudio)
+  assert.deepEqual(resolved.voiceAudio, regenCompleted.voiceAudio)
 
   const childRequest = await request('child', '稚嫩轻快')
   assert.equal(childRequest.status, 201, await childRequest.clone().text())
   const childResult = await waitForJob((await childRequest.json() as any).data.id)
   assert.equal(childResult.status, 'completed', childResult.error)
-  assert.notEqual(childResult.voiceAudio.url, completed.voiceAudio.url)
+  assert.notEqual(childResult.voiceAudio.url, regenCompleted.voiceAudio.url)
   const active = await store.get(project.id)
   const editUrl = `${origin}/projects/${project.id}/episodes/${active.episodes[0].id}/assets/daily/voice`
   const remove = (expected: unknown) => fetch(editUrl, { method: 'PATCH', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ field: 'voiceAudio', expected, value: null }),
   })
   assert.equal((await remove(null)).status, 409)
-  assert.equal((await remove(completed.voiceAudio)).status, 200)
+  assert.equal((await remove(regenCompleted.voiceAudio)).status, 200)
   assets = (await store.summary(project.id)).assets
   assert.equal(assets.find(asset => asset.id === 'formal')!.voiceAudio, undefined)
   assert.deepEqual(assets.find(asset => asset.id === 'child')!.voiceAudio, childResult.voiceAudio)
-  assert.equal((await request('formal')).status, 409)
+  // After removing audio, generating again for the profile is also allowed
+  const regenAfterRemove = await request('formal', '低沉清晰三录')
+  assert.equal(regenAfterRemove.status, 201, await regenAfterRemove.clone().text())
+  const regenAfterRemoveDone = await waitForJob((await regenAfterRemove.json() as any).data.id)
+  assert.equal(regenAfterRemoveDone.status, 'completed', regenAfterRemoveDone.error)
   const recorded = await calls()
-  assert.equal(recorded.filter(call => call.cmd === 'node run').length, before + 2)
-  const [adultPrompt, childPrompt] = recorded.filter(call => call.cmd === 'node create').slice(-2)
+  assert.equal(recorded.filter(call => call.cmd === 'node run').length, before + 5)
+  const prompts = recorded.filter(call => call.cmd === 'node create').slice(-5)
     .map(call => call.args.find(argument => argument.startsWith('--prompt='))?.slice('--prompt='.length))
-  assert.equal(adultPrompt, '低沉清晰')
-  assert.equal(childPrompt, '稚嫩轻快')
+  assert.deepEqual(prompts, ['沙哑浑厚', '低沉清晰', '低沉清晰重录', '稚嫩轻快', '低沉清晰三录'])
+})
+
+test('creature assets support voice description generation, voice generation, voice updates, and speaker audio delivery', async () => {
+  await store.mutateAssets(project.id, assets => ({ assets: [
+    ...assets,
+    { id: 'monster', name: '黑山老妖', kind: 'creature', image: '/static/uploads/monster.png' },
+  ], result: undefined }))
+  const { generateScriptVideoVoiceDescription } = await import('../src/services/script-video-voice-description.js')
+  const { buildScriptVideoDelivery } = await import('../src/services/script-video-delivery.js')
+  const fullProject = await store.get(project.id)
+  const monster = fullProject.assets.find(item => item.id === 'monster')!
+  const generatedDesc = await generateScriptVideoVoiceDescription(fullProject, monster, {
+    runner: async () => '{"tag":"怪兽音，沙哑，浑厚（苍老魔音）"}',
+  })
+  assert.match(generatedDesc.text, /黑山老妖：【怪兽音，沙哑，浑厚（苍老魔音）】：“把场地清出来/)
+  await store.saveCharacterVoiceDescription(project.id, 'monster', generatedDesc)
+
+  const submit = await request('monster', generatedDesc.text)
+  assert.equal(submit.status, 201, await submit.clone().text())
+  const done = await waitForJob((await submit.json() as any).data.id)
+  assert.equal(done.status, 'completed', done.error)
+  const latest = (await store.summary(project.id)).assets.find(item => item.id === 'monster')!
+  assert.ok(latest.voiceAudio?.url)
+
+  const delivery = buildScriptVideoDelivery(
+    {
+      id: 'card-creature',
+      title: '黑山老妖现身',
+      duration: 6,
+      summary: '黑山老妖发声',
+      assetIds: ['monster'],
+      combat: false,
+      shots: [{ id: 's1', duration: 6, camera: '中景', action: '@黑山老妖 现身。', dialogue: '【配音指令】：@黑山老妖｜“何人敢闯黑山？”' }],
+      prompt: '（0s—6s）\n动作：@黑山老妖 现身。\n【配音指令】：@黑山老妖｜“何人敢闯黑山？”',
+      preservePromptFormat: true,
+      status: 'draft',
+      version: 1,
+    },
+    [latest],
+    { provider: 'volcengine', model: 'doubao-seedance-2-5', promptMode: 'inline', preview: true },
+  )
+  assert.equal(delivery.voices.length, 1)
+  assert.equal(delivery.voices[0]!.asset.voiceAudio?.url, latest.voiceAudio!.url)
+  assert.match(delivery.prompt, /@音频1/u)
 })
 
 test('canceling an in-flight voice generation stops waiting without reporting a failure', async t => {

@@ -1,5 +1,5 @@
 <template>
-  <section v-if="asset.kind === 'character'" class="sv-character-voice" :aria-label="asset.name + '的角色声音'">
+  <section v-if="isVoiceAsset" class="sv-character-voice" :aria-label="asset.name + '的' + subjectLabel + '声音'">
     <template v-if="voiceProfile">
       <small>{{ voiceProfileLabel }}</small>
       <small v-if="episodeSources.length">剧本来源：{{ episodeSources.join('、') }}</small>
@@ -39,8 +39,8 @@
         </div>
       </div>
       <small v-if="voiceProfile.audioConflict" role="status">这些造型已有不同的声音。请移除不再使用的声音，保留要共用的声音。</small>
-      <small v-else-if="alreadyGenerated && !asset.voiceAudio?.url && !sharedVoicePresent">这个年龄阶段已生成过声音，可上传新的参考音频。</small>
     </template>
+    <small v-else-if="asset.voiceDescription?.text && !showGenerate" class="sv-voice-summary">声音描述：{{ asset.voiceDescription.text }}</small>
     <input
       ref="fileInput"
       type="file"
@@ -51,20 +51,20 @@
     />
     <template v-if="asset.voiceAudio?.url">
       <span class="sv-voice-name">{{ asset.voiceAudio.name }}</span>
-      <small v-if="sharedVoicePresent && !voiceProfile?.audioConflict">同一年龄阶段的角色造型共用这段声音。</small>
+      <small v-if="sharedVoicePresent && !voiceProfile?.audioConflict">同一年龄阶段的{{ subjectLabel }}造型共用这段声音。</small>
       <audio
         :src="asset.voiceAudio.url"
-        :aria-label="'试听' + asset.name + '的角色声音'"
+        :aria-label="'试听' + asset.name + '的' + subjectLabel + '声音'"
         controls
         preload="metadata"
       />
     </template>
     <div class="sv-voice-controls">
       <button type="button" :disabled="disabled || uploading || generating" @click="fileInput?.click()">
-        {{ uploading ? '正在上传…' : asset.voiceAudio?.url ? '替换角色声音' : '上传角色声音' }}
+        {{ uploading ? '正在上传…' : asset.voiceAudio?.url ? `替换${subjectLabel}声音` : `上传${subjectLabel}声音` }}
       </button>
-      <button v-if="canOfferVoiceGeneration" type="button" :disabled="disabled || uploading || generating" @click="showGenerate = !showGenerate">
-        {{ generating ? '正在生成声音…' : '生成角色声音' }}
+      <button type="button" :disabled="disabled || uploading || generating" @click="showGenerate = !showGenerate">
+        {{ generating ? '正在生成声音…' : `生成${subjectLabel}声音` }}
       </button>
       <button v-if="generating" type="button" :disabled="canceling" @click="$emit('cancel-generate')">
         {{ canceling ? '正在取消…' : '取消生成声音' }}
@@ -78,7 +78,7 @@
         class="sv-voice-remove"
         :disabled="disabled || uploading || generating"
         @click="$emit('remove')"
-      >移除角色声音</button>
+      >移除{{ subjectLabel }}声音</button>
       <label class="sv-voice-model">
         <input
           type="checkbox"
@@ -90,7 +90,7 @@
       </label>
     </div>
     <video v-if="showVideo && videoUrl" :id="videoId" class="sv-voice-video" :src="videoUrl" :aria-label="'查看' + asset.name + '的生成视频'" controls preload="metadata" />
-    <div v-if="showGenerate && canOfferVoiceGeneration" class="sv-voice-generate">
+    <div v-if="showGenerate" class="sv-voice-generate">
       <label>Seedance 2.0 Mini 视频服务
         <select v-model="selectedModel" :disabled="disabled || generating || (!selectedOption && generationLoading) || !generationOptions?.length">
           <option value="" disabled>{{ generationLoading ? '正在检查可用服务…' : generationOptions?.length ? '选择视频服务' : '暂无可用的视频服务' }}</option>
@@ -99,20 +99,30 @@
       </label>
       <small v-if="generationMessage" role="status">{{ generationMessage }}</small>
       <small v-else-if="!generationOptions?.length && !generationLoading">请在模型设置中检查即梦积分或 LibTV 账号与模型可用性。</small>
-      <label>声音描述
+      <div class="sv-voice-description-field">
+        <div class="sv-voice-description-head">
+          <label :for="descriptionId">声音描述</label>
+          <button
+            type="button"
+            class="sv-voice-ai-fill"
+            :disabled="disabled || generating || descriptionLoading"
+            @click="requestVoiceDescription(true)"
+          >
+            {{ descriptionLoading ? '正在生成描述…' : voiceDescription.trim() ? 'AI 重新生成描述' : 'AI 生成描述' }}
+          </button>
+        </div>
         <textarea
+          :id="descriptionId"
+          ref="descriptionInput"
           v-model="voiceDescription"
           rows="4"
           maxlength="500"
           :disabled="disabled || generating"
-          :placeholder="voiceDescriptionPlaceholder"
+          :placeholder="descriptionLoading ? `正在为「${asset.name}」生成声音描述，也可以直接手动输入…` : voiceDescriptionPlaceholder"
         />
-      </label>
-      <small v-if="asset.voiceDescription?.sourceLabel && voiceDescription.trim() === savedDescription">描述来源：{{ asset.voiceDescription.sourceLabel }}</small>
-      <label v-if="needsConflictConfirmation" class="sv-voice-confirm">
-        <input v-model="conflictConfirmed" type="checkbox" :disabled="disabled || generating" />
-        我已核对有出入的线索，并确认使用以上声音描述
-      </label>
+      </div>
+      <small v-if="descriptionError" class="sv-voice-blocked-hint" role="alert">{{ descriptionError }}</small>
+      <small v-else-if="asset.voiceDescription?.sourceLabel && voiceDescription.trim() === savedDescription">描述来源：{{ asset.voiceDescription.sourceLabel }}</small>
       <div class="sv-voice-generate-actions">
         <button type="button" class="btn btn-primary btn-sm" :disabled="!canSubmitVoiceGeneration" @click="generateVoice">
           {{ generating ? '正在生成…' : generationError ? '重新生成' : '开始生成' }}
@@ -125,11 +135,11 @@
       <small v-if="submitBlockedReason" class="sv-voice-blocked-hint">{{ submitBlockedReason }}</small>
     </div>
     <div v-if="generationError && !generating" class="sv-voice-generation-error" role="alert">
-      <strong>角色声音生成失败</strong>
+      <strong>{{ subjectLabel }}声音生成失败</strong>
       <span>{{ generationError }}</span>
     </div>
-    <small v-if="showGenerate && canOfferVoiceGeneration" class="sv-voice-generation-note">生成 5 秒{{ selectedOption ? `、${selectedOption.resolution}` : '' }}的有声视频，可能消耗视频额度。提取的音频会保存为角色声音。</small>
-    <span class="sv-voice-description">已设置的角色声音优先使用。关闭后，有对白或心声时需要参考音频。</span>
+    <small v-if="showGenerate" class="sv-voice-generation-note">生成 5 秒{{ selectedOption ? `、${selectedOption.resolution}` : '' }}的有声视频，可能消耗视频额度。提取的音频会保存为{{ subjectLabel }}声音。</small>
+    <span class="sv-voice-description">已设置的{{ subjectLabel }}声音优先使用。关闭后，有对白或心声时需要参考音频。</span>
     <small>MP3 / WAV，建议用 5–10 秒的清晰人声，最大 15 MB</small>
   </section>
 </template>
@@ -149,6 +159,8 @@ const props = defineProps<{
   generationMessage?: string
   generationLoading?: boolean
   generationOptions?: { key: string; label: string; configId: number; model: string; resolution: '480p' | '720p' }[]
+  descriptionLoading?: boolean
+  descriptionError?: string
   sharedVoicePresent?: boolean
   alreadyGenerated?: boolean
   confirmingAge?: boolean
@@ -156,12 +168,16 @@ const props = defineProps<{
 const emit = defineEmits<{
   upload: [file: File]; remove: []; 'model-voice': [enabled: boolean]
   'confirm-age': [ageStage: PreviewVoiceAgeStage]; generate: [request: PreviewVoiceGenerationRequest]
-  'cancel-generate': []
+  'cancel-generate': []; 'generate-description': [force?: boolean]
 }>()
+const isVoiceAsset = computed(() => props.asset.kind === 'character' || props.asset.kind === 'creature')
+const subjectLabel = computed(() => props.asset.kind === 'creature' ? '生物' : '角色')
 const fileInput = ref<HTMLInputElement>()
+const descriptionInput = ref<HTMLTextAreaElement>()
 const showGenerate = ref(false)
 const showVideo = ref(false)
 const videoId = `voice-video-${useId()}`
+const descriptionId = `voice-desc-${useId()}`
 watch(() => props.videoUrl, () => { showVideo.value = false })
 const voiceProfile = computed(() => props.asset.voiceProfile)
 const voiceAgeLabels = { child: '儿童', teen: '青少年', adult: '成年', older_adult: '老年', unknown: '年龄阶段待定' }
@@ -196,20 +212,29 @@ const canConfirmAge = computed(() => !props.disabled && !props.uploading && !pro
 function confirmAge() {
   if (canConfirmAge.value && selectedAge.value) emit('confirm-age', selectedAge.value)
 }
+const voiceDescriptionPlaceholder =
+  '点击上方“AI 生成描述”自动生成，或直接填写声音描述，例如：\n禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n角色名：【低沉沙哑男声】：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
+
 const savedDescription = computed(() => props.asset.voiceDescription?.text || '')
 const voiceDescription = ref(savedDescription.value)
+let overwriteOnNextDescription = false
 watch(savedDescription, (description, previous) => {
-  if (voiceDescription.value === previous) voiceDescription.value = description
+  if (overwriteOnNextDescription || voiceDescription.value === previous || !voiceDescription.value.trim()) {
+    voiceDescription.value = description
+    overwriteOnNextDescription = false
+  }
 })
-const conflictConfirmed = ref(false)
-const needsConflictConfirmation = computed(() => !!voiceProfile.value?.conflicts.length)
-watch(() => JSON.stringify(voiceProfile.value?.conflicts), () => { conflictConfirmed.value = false })
-const canOfferVoiceGeneration = computed(() => !voiceProfile.value || (
-  !ageChoices.value.length && !voiceProfile.value.audioConflict && !props.asset.voiceAudio?.url && !props.sharedVoicePresent && !props.alreadyGenerated
-))
-watch(canOfferVoiceGeneration, allowed => { if (!allowed) showGenerate.value = false })
-const voiceDescriptionPlaceholder =
-  '禁止出现背景音乐，禁止字幕：帮我制作一个视频，一个古风3d人物坐在桌子前，情感丰富地念出这段台词：\n持绳赐酒侍卫：【尖细油滑男声（25岁左右青年男声）】：“把场地清出来，四周派人把守，闲人一概不准靠近。”'
+function requestVoiceDescription(force = false) {
+  if (props.disabled || props.generating || props.descriptionLoading) return
+  if (force) overwriteOnNextDescription = true
+  emit('generate-description', force)
+}
+watch(showGenerate, open => {
+  if (!open) return
+  if (!savedDescription.value && !voiceDescription.value.trim() && !props.descriptionLoading) {
+    emit('generate-description', false)
+  }
+})
 const selectedModel = ref('')
 const selectedOption = computed(() => props.generationOptions?.find(item => item.key === selectedModel.value))
 watch(() => props.generationOptions, options => {
@@ -217,20 +242,18 @@ watch(() => props.generationOptions, options => {
 }, { immediate: true })
 const canSubmitVoiceGeneration = computed(() => {
   const description = voiceDescription.value.trim()
-  return canOfferVoiceGeneration.value && !props.disabled && !props.uploading && !props.generating &&
+  return isVoiceAsset.value && !props.disabled && !props.uploading && !props.generating &&
     (!props.generationLoading || !!selectedOption.value) &&
-    !!selectedOption.value && !!description && description.length <= 500 &&
-    (!needsConflictConfirmation.value || conflictConfirmed.value)
+    !!selectedOption.value && !!description && description.length <= 500
 })
 const submitBlockedReason = computed(() => {
   if (props.generating || canSubmitVoiceGeneration.value) return ''
-  if (props.disabled || props.uploading) return '角色声音正在处理中，请稍候。'
+  if (props.disabled || props.uploading) return `${subjectLabel.value}声音正在处理中，请稍候。`
   if (props.generationLoading && !selectedOption.value) return '正在检查可用的视频服务…'
   if (!selectedOption.value) return '暂无可用的 Seedance 2.0 Mini 视频服务。'
   const description = voiceDescription.value.trim()
-  if (!description) return '请先填写声音描述。'
+  if (!description) return props.descriptionLoading ? '正在用文字模型生成默认声音描述…' : '请先填写声音描述。'
   if (description.length > 500) return `声音描述最多 500 字（当前 ${description.length} 字）。`
-  if (needsConflictConfirmation.value && !conflictConfirmed.value) return '请先勾选确认上方有出入的声音线索。'
   return ''
 })
 function generateVoice() {
@@ -240,12 +263,11 @@ function generateVoice() {
     configId: option.configId,
     model: option.model,
     description: voiceDescription.value.trim(),
-    ...(needsConflictConfirmation.value ? { confirmVoiceConflict: true } : {}),
   })
 }
 function setModelVoice(event: Event) {
   const input = event.currentTarget as HTMLInputElement
-  if (!props.disabled && !props.uploading && !props.generating && props.asset.kind === 'character') {
+  if (!props.disabled && !props.uploading && !props.generating && isVoiceAsset.value) {
     emit('model-voice', input.checked)
   }
 }
@@ -253,7 +275,7 @@ function selectFile(event: Event) {
   const input = event.currentTarget as HTMLInputElement
   const file = input.files?.[0]
   input.value = ''
-  if (file && !props.disabled && !props.uploading && !props.generating && props.asset.kind === 'character') {
+  if (file && !props.disabled && !props.uploading && !props.generating && isVoiceAsset.value) {
     emit('upload', file)
   }
 }
@@ -299,6 +321,21 @@ function selectFile(event: Event) {
 .sv-voice-controls .sv-voice-remove { padding-inline: 0; border-color: transparent; background: transparent; color: var(--text-2); }
 .sv-voice-generate { display: grid; gap: 7px; max-width: 520px; }
 .sv-voice-generate label { display: grid; gap: 4px; font-size: 12px; }
+.sv-voice-description-field { display: grid; gap: 4px; }
+.sv-voice-description-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sv-voice-description-head label { display: block; font-size: 12px; }
+.sv-voice-ai-fill {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-input, var(--bg-2));
+  color: var(--text-1);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.sv-voice-ai-fill:hover:not(:disabled) { border-color: var(--accent); }
+.sv-voice-ai-fill:disabled { opacity: .55; cursor: default; }
 .sv-voice-generate .sv-voice-confirm { grid-template-columns: auto 1fr; align-items: start; }
 .sv-voice-confirm input { accent-color: var(--accent); }
 .sv-voice-conflicts { max-width: 540px; font-size: 12px; overflow-wrap: anywhere; }

@@ -344,14 +344,18 @@ function screenTextNotes(body: string): string {
   return carriers.size ? '只在' + [...carriers].join('、') + '上呈现本段指定文字，无额外对白字幕。' : ''
 }
 
+function isVoiceAssetKind(kind?: string): kind is 'character' | 'creature' {
+  return kind === 'character' || kind === 'creature'
+}
+
 function voiceReferenceUrl(asset: ScriptVideoDeliveryAsset | undefined) {
   const url = asset?.voiceAudio?.url
-  return (asset?.kind === 'character' || asset?.kind === 'audio') && typeof url === 'string' && url.trim() ? url : undefined
+  return (isVoiceAssetKind(asset?.kind) || asset?.kind === 'audio') && typeof url === 'string' && url.trim() ? url : undefined
 }
 
 export function scriptVideoVoiceSource(asset: ScriptVideoDeliveryAsset | undefined) {
   if (asset?.kind === 'audio') return voiceReferenceUrl(asset)
-  if (asset?.kind !== 'character') return undefined
+  if (!isVoiceAssetKind(asset?.kind)) return undefined
   return voiceReferenceUrl(asset) ?? (asset.voiceMode === 'model' ? 'model' : 'reference')
 }
 
@@ -732,7 +736,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
   for (const hit of mentions) {
     const asset = byId.get(hit.id)
     if (hit.usage !== 'audio') registerExplicitBound(asset)
-    else if (asset?.kind === 'character') registerExplicitBound(asset)
+    else if (isVoiceAssetKind(asset?.kind)) registerExplicitBound(asset)
   }
   const uniqueBoundByName = new Map<string, A>()
   for (const [name, entry] of explicitBoundByExactName) {
@@ -806,7 +810,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     for (let i = 0; i < lineMentions.length - 1; i++) {
       const hit = lineMentions[i]!
       const nextHit = lineMentions[i + 1]!
-      if (hit.usage !== 'visual' || byId.get(hit.id)?.kind !== 'character') continue
+      if (hit.usage !== 'visual' || !isVoiceAssetKind(byId.get(hit.id)?.kind)) continue
       if (nextHit.usage !== 'audio' || !voiceReferenceUrl(byId.get(nextHit.id))) continue
       const between = body.slice(hit.end, nextHit.start)
       if (/^[ \t]*(?:的?(?:角色|对白|配音)?(?:音色|声音)(?:参考|使用|采用|沿用|为)?|音色参考|声音参考)[ \t]*(?:[：:][ \t]*)?$/u.test(between)) {
@@ -834,7 +838,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
       let lastSpeaker: ExplicitMention | undefined
       for (const hit of lineMentions) {
         if (hit.end <= speakerEnd) {
-          if (hit.usage === 'visual' && byId.get(hit.id)?.kind === 'character') {
+          if (hit.usage === 'visual' && isVoiceAssetKind(byId.get(hit.id)?.kind)) {
             hit.usage = 'speaker'
             hit.inDubbingInstruction = true
             lastSpeaker = hit
@@ -860,7 +864,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     if (NON_DIALOGUE_LINE.test(line)) continue
     for (let i = 0; i < lineMentions.length; i++) {
       const hit = lineMentions[i]!
-      if (hit.usage !== 'visual' || byId.get(hit.id)?.kind !== 'character') continue
+      if (hit.usage !== 'visual' || !isVoiceAssetKind(byId.get(hit.id)?.kind)) continue
       const nextHit = lineMentions[i + 1]
       const betweenAudio = nextHit?.usage === 'audio' ? body.slice(hit.end, nextHit.start) : ''
       const adjacentAudio = nextHit?.usage === 'audio' &&
@@ -938,7 +942,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
       body = annotateScriptVideoInnerOs(omitScriptVideoRecapQuotes(body, card.shots || []), {
         preserveExplicitInnerOs: true,
         referenceAudioNames: [...allAudioNames.keys()],
-        speakers: [...allAssets.filter(asset => asset.kind === 'character').map(asset => asset.name),
+        speakers: [...allAssets.filter(asset => isVoiceAssetKind(asset.kind)).map(asset => asset.name),
           ...(options.cast?.map(role => role.name) ?? [])],
       })
     }
@@ -970,7 +974,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   ])]
   const talking = new Set(
     scan.mentions
-      .filter(hit => hit.usage === 'speaker' && !excluded.has(hit.id) && byId.get(hit.id)?.kind === 'character')
+      .filter(hit => hit.usage === 'speaker' && !excluded.has(hit.id) && isVoiceAssetKind(byId.get(hit.id)?.kind))
       .map(hit => hit.id),
   )
   const explicitAudioIds = scan.mentions
@@ -1306,7 +1310,7 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
       audioOnlySpeakers.add(surface)
       audioOnlySpeakers.add('@' + surface)
     }
-    if (referenceGuide && imageIndex && asset.kind === 'character' && !unavailable.has(id)) {
+    if (referenceGuide && imageIndex && isVoiceAssetKind(asset.kind) && !unavailable.has(id)) {
       visualSpeakerNames.add('@' + surface)
       visualSpeakerNames.add(surface)
     }
@@ -1320,7 +1324,7 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     if (liftedMentions.has(mention)) {
       output = appendWithoutLifted(output, cursor, start)
     } else if (referenceGuide) {
-      const roleVoice = usage === 'audio' && asset.kind === 'character'
+      const roleVoice = usage === 'audio' && isVoiceAssetKind(asset.kind)
       const speaker = pickedSpeaker ?? (roleVoice && previousMention?.id === id ? id : undefined)
       if (speaker && voiceTag && /^[ \t]*$/u.test(precedingText)) {
         if ((speakerVoiceCount.get(speaker) ?? 0) > 1 ||
@@ -1410,9 +1414,9 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
         mention.declaredAudioId && ids.has(mention.declaredAudioId)))
     const picked = picks.flatMap(mention => {
       const asset = byId.get(mention.id)
-      return asset?.kind === 'character' ? [asset] : []
+      return isVoiceAssetKind(asset?.kind) ? [asset] : []
     })
-    const owners = roles.filter(asset => asset.kind === 'character' &&
+    const owners = roles.filter(asset => isVoiceAssetKind(asset.kind) &&
       (automatic.has(asset.id) || !picks.some(mention => (mention.manualAudioId ?? mention.declaredAudioId) === asset.id)))
     return [...new Map([...owners, ...picked].map(asset => [asset.id, asset])).values()]
   }

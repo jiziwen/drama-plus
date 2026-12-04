@@ -20,7 +20,7 @@ import { replaceScriptVideoPromptStyle } from './script-video-format.js'
 import { normalizeScriptVideoFinalPromptEdit, SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT, scriptVideoFinalPromptAssetIds, splitScriptVideoDeliveryPrefix } from './script-video-final-prompt-edit.js'
 import { getScriptVideoOutlineDurationIssues, scriptVideoAssetImageStatuses, scriptVideoVoiceDescriptionSchema, type ScriptVideoCard, type ScriptVideoProduction, type ScriptVideoVoiceAudio, type ScriptVideoVoiceDescription } from './script-video-types.js'
 import { confirmScriptVideoVoiceAge, scriptVideoVoiceProfileSchema, setScriptVideoProfileAudio } from './script-video-project-voices.js'
-import { scriptVideoVoiceAgeStageSchema, type ScriptVideoVoiceAgeStage } from './script-video-voice-profile.js'
+import { isScriptVideoVoiceAssetKind, scriptVideoVoiceAgeStageSchema, type ScriptVideoVoiceAgeStage } from './script-video-voice-profile.js'
 import { scriptVideoAssetBindingRequirementSchema, scriptVideoAssetOccurrenceSchema } from './script-video-asset-scenes.js'
 import { completeScriptVideoSceneReferences } from './script-video-asset-bindings.js'
 import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
@@ -374,19 +374,19 @@ function validateAsset(asset: any) {
   if (asset.occurrences !== undefined && (!Array.isArray(asset.occurrences) ||
       asset.occurrences.some((item: unknown) => !scriptVideoAssetOccurrenceSchema.safeParse(item).success)))
     throw new ScriptVideoStoreError('资产场次来源无效')
-  if (asset.voiceMode !== undefined && (asset.kind !== 'character' || !['model', 'reference'].includes(asset.voiceMode))) {
-    throw new ScriptVideoStoreError('角色配音设置无效')
+  if (asset.voiceMode !== undefined && (!isScriptVideoVoiceAssetKind(asset.kind) || !['model', 'reference'].includes(asset.voiceMode))) {
+    throw new ScriptVideoStoreError('角色或生物配音设置无效')
   }
-  if (asset.voiceDescription !== undefined && (asset.kind !== 'character' || !scriptVideoVoiceDescriptionSchema.safeParse(asset.voiceDescription).success))
-    throw new ScriptVideoStoreError('角色声音描述无效')
-  if (asset.voiceProfile !== undefined && (asset.kind !== 'character' || !scriptVideoVoiceProfileSchema.safeParse(asset.voiceProfile).success))
-    throw new ScriptVideoStoreError('角色音色信息无效')
-  if (asset.confirmedVoiceAge !== undefined && (asset.kind !== 'character' || asset.confirmedVoiceAge === 'unknown' ||
+  if (asset.voiceDescription !== undefined && (!isScriptVideoVoiceAssetKind(asset.kind) || !scriptVideoVoiceDescriptionSchema.safeParse(asset.voiceDescription).success))
+    throw new ScriptVideoStoreError('角色或生物声音描述无效')
+  if (asset.voiceProfile !== undefined && (!isScriptVideoVoiceAssetKind(asset.kind) || !scriptVideoVoiceProfileSchema.safeParse(asset.voiceProfile).success))
+    throw new ScriptVideoStoreError('角色或生物音色信息无效')
+  if (asset.confirmedVoiceAge !== undefined && (!isScriptVideoVoiceAssetKind(asset.kind) || asset.confirmedVoiceAge === 'unknown' ||
       !scriptVideoVoiceAgeStageSchema.safeParse(asset.confirmedVoiceAge).success))
-    throw new ScriptVideoStoreError('角色音色年龄无效')
+    throw new ScriptVideoStoreError('角色或生物音色年龄无效')
   if (asset.voiceAudio !== undefined || asset.kind === 'audio') {
     const voice = asset.voiceAudio
-    if (!['character', 'audio'].includes(asset.kind) || !voice || typeof voice !== 'object' || Array.isArray(voice) || Object.keys(voice).some(key => !['url', 'name', 'mimeType', 'duration'].includes(key)) || typeof voice.url !== 'string' || !/^\/static\/uploads\/[a-z0-9_-]+\.(?:mp3|wav|m4a|aac)$/iu.test(voice.url) || typeof voice.name !== 'string' || !voice.name.trim() || voice.name.length > 255 || (voice.mimeType !== undefined && (typeof voice.mimeType !== 'string' || voice.mimeType.length > 100 || !/^audio\/[a-z0-9.+-]+$/iu.test(voice.mimeType))) || (voice.duration !== undefined && (typeof voice.duration !== 'number' || !Number.isFinite(voice.duration) || voice.duration <= 0 || voice.duration > 86400))) {
+    if (!['character', 'creature', 'audio'].includes(asset.kind) || !voice || typeof voice !== 'object' || Array.isArray(voice) || Object.keys(voice).some(key => !['url', 'name', 'mimeType', 'duration'].includes(key)) || typeof voice.url !== 'string' || !/^\/static\/uploads\/[a-z0-9_-]+\.(?:mp3|wav|m4a|aac)$/iu.test(voice.url) || typeof voice.name !== 'string' || !voice.name.trim() || voice.name.length > 255 || (voice.mimeType !== undefined && (typeof voice.mimeType !== 'string' || voice.mimeType.length > 100 || !/^audio\/[a-z0-9.+-]+$/iu.test(voice.mimeType))) || (voice.duration !== undefined && (typeof voice.duration !== 'number' || !Number.isFinite(voice.duration) || voice.duration <= 0 || voice.duration > 86400))) {
       throw new ScriptVideoStoreError('参考音频信息无效，请重新上传音频')
     }
   }
@@ -424,9 +424,9 @@ function preserveServerAssetFields(input: any, previous: ScriptVideoProject) {
     if (prior?.kind === asset.kind && prior.occurrences) next.occurrences = prior.occurrences
     for (const field of ['voiceDescription', 'voiceProfile', 'confirmedVoiceAge']) {
       delete next[field]
-      if (asset.kind === 'character' && prior?.[field] !== undefined) next[field] = prior[field]
+      if (isScriptVideoVoiceAssetKind(asset.kind) && prior?.[field] !== undefined) next[field] = prior[field]
     }
-    if (asset.kind === 'character' && prior?.voiceProfile) {
+    if (isScriptVideoVoiceAssetKind(asset.kind) && prior?.voiceProfile) {
       if (prior.voiceAudio) next.voiceAudio = prior.voiceAudio
       else delete next.voiceAudio
     }
@@ -532,7 +532,8 @@ function restoreSavedPromptReferences(project: ScriptVideoProject, episodes = pr
   for (const episode of episodes) {
     const style = episode.production?.stylePreset || project.settings?.stylePreset
     const prefix = validStyle(style) ? scriptVideoPromptStylePrefix(style) : undefined
-    const speakers = [...characters.values()].map(asset => asset.name).concat(episode.production?.characters?.map((role: { name: string }) => role.name) ?? [])
+    const speakers = project.assets.filter(asset => isScriptVideoVoiceAssetKind(asset.kind)).map(asset => asset.name)
+      .concat(episode.production?.characters?.map((role: { name: string }) => role.name) ?? [])
     for (const card of episode.cards || []) {
       if (card.preservePromptFormat && !card.manuallyAdded && typeof card.title === 'string') {
         const resolvedTitle = resolveCustomSegmentTitle(card.title, card.prompt, card.summary)
@@ -587,7 +588,7 @@ function cardReferences(card: any, assets: MentionAsset[], production: any, styl
     protectedPrefix,
     preserveExplicitInnerOs: true,
     referenceAudioNames: [...scriptVideoAudioReferences(assets, card.prompt).keys()],
-    speakers: [...assets.filter(asset => asset.kind === 'character').map(asset => asset.name),
+    speakers: [...assets.filter(asset => isScriptVideoVoiceAssetKind(asset.kind)).map(asset => asset.name),
       ...(production?.characters?.map((role: { name: string }) => role.name) ?? [])],
   })
   if (!assets.length) return { ...card, prompt }
@@ -1142,7 +1143,7 @@ async function propagateSharedEdits(before: ScriptVideoProject, after: ScriptVid
   }
   const beforeAudioNames = scriptVideoAudioReferences(before.assets)
   const voiceNames = (assets: MentionAsset[]) => new Map([...scriptVideoAudioReferences(assets)]
-    .filter(([, asset]) => asset.kind === 'character').map(([name, asset]) => [asset.id, name]))
+    .filter(([, asset]) => isScriptVideoVoiceAssetKind(asset.kind)).map(([name, asset]) => [asset.id, name]))
   const nextVoices = voiceNames(after.assets)
   const changedVoices = new Map([...voiceNames(before.assets)].flatMap(([id, name]) => {
     const next = nextVoices.get(id)
@@ -2017,8 +2018,8 @@ export class ScriptVideoStore {
       if (!project.episodes.some(episode => episode.id === episodeId)) throw new ScriptVideoStoreError('分集不存在', 404, 'NOT_FOUND')
       const index = project.assets.findIndex(asset => asset.id === assetId)
       const asset = project.assets[index]
-      if (!asset || asset.kind !== 'character')
-        throw new ScriptVideoStoreError('请选择项目里的角色资产')
+      if (!asset || !isScriptVideoVoiceAssetKind(asset.kind))
+        throw new ScriptVideoStoreError('请选择项目里的角色或生物资产')
       const current = asset[field] ?? null
       if (sameJson(current, value)) return { result: project, recordChanged: false }
       if (field === 'voiceAudio' && asset.voiceProfile && !sameJson(current, expected))
@@ -2036,8 +2037,8 @@ export class ScriptVideoStore {
   }
   confirmCharacterVoiceAge(projectId: string, assetId: string, ageStage: Exclude<ScriptVideoVoiceAgeStage, 'unknown'>) {
     return this.mutateAssets(projectId, assets => {
-      const asset = assets.find(item => item.id === assetId && item.kind === 'character')
-      if (!asset) throw new ScriptVideoStoreError('角色资产不存在', 404, 'NOT_FOUND')
+      const asset = assets.find(item => item.id === assetId && isScriptVideoVoiceAssetKind(item.kind))
+      if (!asset) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
       if (asset.confirmedVoiceAge === ageStage) return { result: { ageStage } }
       if (!asset.voiceProfile?.ageConflict?.includes(ageStage))
         throw new ScriptVideoStoreError('音色年龄选项已变化，请刷新后确认', 409, 'CONFLICT')
@@ -2049,9 +2050,9 @@ export class ScriptVideoStore {
     projectId: string, assetId: string, description: ScriptVideoVoiceDescription,
   ): Promise<ScriptVideoVoiceDescription> {
     return this.mutateAssets(projectId, assets => {
-      const index = assets.findIndex(asset => asset.id === assetId && asset.kind === 'character')
+      const index = assets.findIndex(asset => asset.id === assetId && isScriptVideoVoiceAssetKind(asset.kind))
       const asset = assets[index]
-      if (!asset) throw new ScriptVideoStoreError('角色资产不存在', 404, 'NOT_FOUND')
+      if (!asset) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
       const current: ScriptVideoVoiceDescription | undefined = asset.voiceDescription
       if (current && current.text === description.text && current.sourceLabel === description.sourceLabel) return { result: current }
       if (!description.text) return { result: description }

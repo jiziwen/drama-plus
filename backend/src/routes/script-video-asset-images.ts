@@ -5,7 +5,9 @@ import { Hono } from 'hono'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import { z } from 'zod'
 import { db, schema } from '../db/index.js'
+import { isMidjourneyBlend } from '../services/adapters/midjourney-image.js'
 import { cancelImageTask, generateImage, recoverImageTask } from '../services/generation.js'
+import { assertImageMode, resolveMediaConfig, validateReferenceImages } from '../services/media-selection.js'
 import { projectModelOptions, projectModelSelection, type ProjectModelSelection } from '../services/project-model-options.js'
 import { scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt } from '../services/script-video-asset-image-prompt.js'
 import { rewriteScriptVideoMidjourneyScene } from '../services/script-video-midjourney-scene-rewrite.js'
@@ -18,10 +20,17 @@ import { logTaskError, logTaskWarn } from '../utils/task-logger.js'
 const imageAspect = { scene: '16:9', character: '16:9', prop: '1:1', creature: '16:9' } as const
 const midjourneyAspect = /(?:^|\s)--(?:ar|aspect)\s+[1-9]\d*\s*:\s*[1-9]\d*(?=\s|$)/iu
 const assetIds = z.array(z.string().regex(/^[A-Za-z0-9_-]{1,100}$/u)).min(1).max(1000)
+const singleAssetId = z.array(z.string().regex(/^[A-Za-z0-9_-]{1,100}$/u)).length(1)
+const referenceImagesSchema = z.array(z.string().trim().min(1).max(2048)).min(1).max(4)
 const cancelRequestSchema = z.strictObject({
   assetIds: z.array(z.string().regex(/^[A-Za-z0-9_-]{1,100}$/u)).max(1000).optional(),
 }).optional()
 const requestSchema = z.union([
+  projectModelSelection.partial().extend({
+    assetIds: singleAssetId,
+    referenceImages: referenceImagesSchema,
+    prompt: z.string().max(16000).optional(),
+  }).strict(),
   projectModelSelection.partial().extend({ assetIds }).strict(),
   z.strictObject({ assetIds, mode: z.literal('midjourney') }),
 ])
@@ -41,13 +50,42 @@ type ImageRequest = {
   prompt: string
   selection: ProjectModelSelection
   aspect: typeof imageAspect[keyof typeof imageAspect]
+  referenceImages?: string[]
 }
 type ImagePatch = ScriptVideoAssetImageFields & { image?: string }
+
+function listImageModels(imageMode: 'text' | 'reference') {
+  return projectModelOptions({ imageMode }).filter(option => option.kind === 'image')
+}
 
 function selectTextImageModel(selection: ImageSelection, midjourneyImagineOnly = false): ProjectModelSelection | undefined {
   const selected = projectModelOptions({ configId: selection.configId, imageMode: 'text', midjourneyImagineOnly })
     .find(option => option.kind === 'image' && (!selection.model || option.model === selection.model))
   if (selected) return { configId: selected.configId, model: selected.model }
+}
+
+function selectReferenceImageModel(selection: ImageSelection, referenceCount: number): ProjectModelSelection | undefined {
+  const candidates = projectModelOptions({ configId: selection.configId, imageMode: 'reference' })
+    .filter(option => option.kind === 'image' && (!selection.model || option.model === selection.model))
+  if (!candidates.length) return undefined
+  if (selection.configId !== undefined || selection.model) {
+    return { configId: candidates[0].configId, model: candidates[0].model }
+  }
+  const compatible = candidates.find(option => option.model !== 'mj_blend' || referenceCount === 2)
+  const picked = compatible ?? candidates[0]
+  return { configId: picked.configId, model: picked.model }
+}
+
+async function validateReferenceModel(selection: ProjectModelSelection, referenceCount: number): Promise<{ isBlend: boolean }> {
+  const config = await resolveMediaConfig('image', selection)
+  assertImageMode(config, 'reference', referenceCount)
+  if (config.comfyui?.workflow && referenceCount > (config.comfyui.maxReferences ?? 4)) {
+    throw new Error('参考图数量超过该工作流限制')
+  }
+  if (config.provider.toLowerCase() === '302ai' && referenceCount > 1) {
+    throw new Error('302.AI GPT Image 编辑目前支持一张参考图')
+  }
+  return { isBlend: isMidjourneyBlend(config) }
 }
 
 function readImageTask(owner: ImageOwner, id?: number): ImageTask | undefined {
@@ -85,7 +123,20 @@ function imageUpdate(task: ImageTask | undefined): ImagePatch {
   return { imageTaskId: task.id, imageStatus: 'failed', imageError: task.error ? safeTaskError(task.error) : '图片生成失败。' }
 }
 
-const defaults = { generateImage, recoverImageTask, cancelImageTask, readImageTask, selectTextImageModel, rewriteScriptVideoMidjourneyScene, pollIntervalMs: 2000, workers: 3, flushDelayMs: 200 }
+const defaults = {
+  generateImage,
+  recoverImageTask,
+  cancelImageTask,
+  readImageTask,
+  listImageModels,
+  selectTextImageModel,
+  selectReferenceImageModel,
+  validateReferenceModel,
+  rewriteScriptVideoMidjourneyScene,
+  pollIntervalMs: 2000,
+  workers: 3,
+  flushDelayMs: 200,
+}
 
 export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summary' | 'mutateImageAssets'>, overrides: Partial<typeof defaults> = {}) {
   const dependencies = {
@@ -145,14 +196,20 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     return project.assets.some(asset => asset.id === owner.assetId && asset.imageStatus === 'generating' && asset.imageRequestId === owner.requestId)
   }
 
-  async function run({ owner, prompt, selection, aspect }: ImageRequest) {
+  async function run({ owner, prompt, selection, aspect, referenceImages }: ImageRequest) {
     const controller = new AbortController()
     controllers.set(owner.requestId, controller)
     try {
       if (controller.signal.aborted || !await hasPendingRequest(owner)) return
       let taskId: number
       try {
-        taskId = await dependencies.generateImage({ prompt, ...selection, galleryAspect: aspect, scriptVideoAsset: owner })
+        taskId = await dependencies.generateImage({
+          prompt,
+          ...selection,
+          galleryAspect: aspect,
+          ...(referenceImages?.length ? { referenceImages } : {}),
+          scriptVideoAsset: owner,
+        })
       } catch (error) {
         if (!controller.signal.aborted) {
           await publish(owner, { imageStatus: 'failed', imageError: safeTaskError(error) })
@@ -237,6 +294,14 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     })
   }
 
+  routes.get('/asset-image-models', c => {
+    const rawMode = c.req.query('mode')
+    if (rawMode !== undefined && rawMode !== 'text' && rawMode !== 'reference') {
+      return badRequest(c, '无效的生图模式参数。')
+    }
+    return success(c, dependencies.listImageModels(rawMode === 'reference' ? 'reference' : 'text'))
+  })
+
   routes.post('/projects/:id/assets/:assetId/recover-image', async c => {
     const projectId = c.req.param('id')
     try {
@@ -287,18 +352,58 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     if (!parsed.success) return badRequest(c, '请选择需要出图的项目资产和有效的图片模型。')
     const input = parsed.data
     const midjourney = 'mode' in input
-    const selection = midjourney ? dependencies.selectTextImageModel({}, true) : dependencies.selectTextImageModel(input)
+    const hasReferences = 'referenceImages' in input
+    let referenceImages: string[] | undefined
+    if (hasReferences) {
+      try {
+        referenceImages = validateReferenceImages(input.referenceImages, true)
+      } catch (error) {
+        return badRequest(c, error instanceof Error ? error.message : '参考图无效，请重新上传。')
+      }
+    }
+    const selection = midjourney
+      ? dependencies.selectTextImageModel({}, true)
+      : hasReferences
+        ? dependencies.selectReferenceImageModel(input, referenceImages!.length)
+        : dependencies.selectTextImageModel(input)
     if (!selection) return badRequest(c, midjourney
       ? '请在模型设置中启用「火灵灵 · Midjourney」的 mj_imagine 模型后重试。'
-      : '请在设置中启用支持文生图的模型，或重新选择图片模型。')
+      : hasReferences
+        ? '请在设置中启用支持参考图垫图的图片模型，或重新选择模型。'
+        : '请在设置中启用支持文生图的模型，或重新选择图片模型。')
+
+    let isBlendReference = false
+    if (hasReferences) {
+      try {
+        const meta = await dependencies.validateReferenceModel(selection, referenceImages!.length)
+        isBlendReference = meta.isBlend
+      } catch (error) {
+        return badRequest(c, safeTaskError(error))
+      }
+    }
+    const overridePrompt = hasReferences && input.prompt !== undefined ? input.prompt.trim() : undefined
+    if (hasReferences && !isBlendReference && overridePrompt !== undefined && !overridePrompt) {
+      return badRequest(c, '请填写垫图生成的提示词或修改要求。')
+    }
 
     const requests = new Map([...new Set(input.assetIds)].map(assetId => [assetId, randomUUID()]))
     for (const requestId of requests.values()) owned.add(requestId)
     try {
+      let missingPromptError = false
       const work = await store.mutateImageAssets(projectId, assets => {
         const items: ImageRequest[] = []
-        const eligible = assets.filter((asset: ImageAsset) => requests.has(asset.id) && asset.imageStatus !== 'generating' &&
-          (!midjourney || asset.kind === 'scene') && asset.imagePrompt?.trim() && Object.hasOwn(imageAspect, asset.kind))
+        const resolvePrompt = (asset: ImageAsset) => (overridePrompt !== undefined ? overridePrompt : (asset.imagePrompt ?? ''))
+        const eligible = assets.filter((asset: ImageAsset) => {
+          if (!requests.has(asset.id) || asset.imageStatus === 'generating') return false
+          if (midjourney && asset.kind !== 'scene') return false
+          if (!Object.hasOwn(imageAspect, asset.kind)) return false
+          const prompt = resolvePrompt(asset)
+          if (!prompt.trim() && !isBlendReference) {
+            if (hasReferences) missingPromptError = true
+            return false
+          }
+          return true
+        })
         if (!eligible.length) return { assets, result: items }
         const running = assets.filter((asset: ImageAsset) => asset.imageStatus === 'generating')
         const batchId = running.find((asset: ImageAsset) => asset.imageBatchId)?.imageBatchId || randomUUID()
@@ -307,12 +412,15 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
           if (asset.imageStatus === 'generating' && !asset.imageBatchId) asset = { ...asset, imageBatchId: batchId }
           const requestId = requests.get(asset.id)
           if (!requestId || asset.imageStatus === 'generating' || (midjourney && asset.kind !== 'scene')) return asset
-          const prompt = asset.imagePrompt
+          const prompt = resolvePrompt(asset)
           const aspect = Object.hasOwn(imageAspect, asset.kind) ? imageAspect[asset.kind as keyof typeof imageAspect] : undefined
-          if (!prompt?.trim() || !aspect) return asset
+          if ((!prompt.trim() && !isBlendReference) || !aspect) return asset
           items.push({
             owner: { projectId, assetId: asset.id, requestId },
-            prompt, selection, aspect,
+            prompt,
+            selection,
+            aspect,
+            ...(referenceImages?.length ? { referenceImages } : {}),
           })
           return { ...asset, imageTaskId: undefined, imageError: undefined, imageStatus: 'generating', imageRequestId: requestId, imageBatchId: batchId }
         })
@@ -321,6 +429,9 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       const started = work.map(item => item.owner.assetId)
       const startedIds = new Set(started)
       for (const [assetId, requestId] of requests) if (!startedIds.has(assetId)) owned.delete(requestId)
+      if (missingPromptError && !started.length) {
+        return badRequest(c, '请填写垫图生成的提示词或修改要求。')
+      }
       queue.push(...work)
       drain()
       return success(c, { started })

@@ -313,7 +313,7 @@ export function rebindCardAssets(
   let last = 0, prompt = ''
   for (const hit of previous.mentions) {
     if (!hit.explicit || hit.usage === 'context' && hit.literal || !excluded.has(hit.id)) continue
-    const roleVoice = hit.usage === 'audio' && assets.some(asset => asset.id === hit.id && asset.kind === 'character')
+    const roleVoice = hit.usage === 'audio' && assets.some(asset => asset.id === hit.id && (asset.kind === 'character' || asset.kind === 'creature'))
     prompt += body.slice(last, hit.start) + (roleVoice ? '' : body.slice(hit.start + 1, hit.end))
     last = hit.end
   }

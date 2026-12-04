@@ -3,6 +3,7 @@ import test from 'node:test'
 import {
   extractScriptVideoAssets,
   isScriptVideoAssetExtractionResultUnknown,
+  isTransientScriptVideoAssetExtractionError,
   scriptVideoSceneAssetsFromHeadings,
   type ScriptVideoAssetExtractionCheckpoint,
   type ScriptVideoAssetExtractionRunner,
@@ -1284,4 +1285,37 @@ test('复合场景标签（/、与、及）自动拆分为独立物理地点，�
     '海与天咖啡厅-日',
     '商水县-金丝酒楼外-日',
   ])
+})
+
+test('资产提取遇明确不计费的 502 empty_response 自动退避重试且不拆片', async () => {
+  const aicost502 = Object.assign(new Error('Gemini 上游返回错误，本次不计费'), {
+    statusCode: 502,
+    responseBody: JSON.stringify({
+      error: {
+        message: 'Gemini 上游返回错误，本次不计费',
+        type: 'empty_response',
+        param: '',
+        code: 'empty_response',
+      },
+    }),
+  })
+  assert.equal(isScriptVideoAssetExtractionResultUnknown(aicost502), false)
+  assert.equal(isTransientScriptVideoAssetExtractionError(aicost502), true)
+
+  const longSingleScene = '2-1\n场景：客栈大堂，夜，内\n' + '方闲与夏叶在桌边商议驱邪细节。\n'.repeat(40)
+  const lengths: number[] = []
+  let attempts = 0
+  const result = await extractScriptVideoAssets({
+    sources: [{ title: '第1集', episodeNumber: 1, script: longSingleScene }],
+    existingAssets: [],
+    streamRetryDelaysMs: [0, 0],
+  }, async ({ message }) => {
+    lengths.push(JSON.parse(message).script.length)
+    attempts++
+    if (attempts <= 2) throw aicost502
+    return JSON.stringify({ assets: [asset('character', '方闲')] })
+  })
+  assert.equal(attempts, 3)
+  assert.deepEqual(lengths, [lengths[0], lengths[0], lengths[0]], '502 empty_response 不应拆小原分片')
+  assert.deepEqual(result.map(item => item.name), ['方闲', '客栈大堂-夜'])
 })

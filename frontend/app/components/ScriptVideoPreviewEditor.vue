@@ -972,7 +972,7 @@ const finalPromptModalParts = computed<Array<{ text: string; kind?: string; medi
       const trimmed = alias.trim()
       if (trimmed && !byToken.has('@' + trimmed)) byToken.set('@' + trimmed, media)
     }
-    if (asset.kind === 'character' && asset.voiceAudio?.url && !byToken.has(`@音色[${asset.name}]`)) {
+    if ((asset.kind === 'character' || asset.kind === 'creature') && asset.voiceAudio?.url && !byToken.has(`@音色[${asset.name}]`)) {
       byToken.set(`@音色[${asset.name}]`, {
         mediaKind: 'audio',
         url: asset.voiceAudio.url,
@@ -1153,7 +1153,7 @@ function shotMaterialUsage(issue: ShotMaterialIssue, asset: PreviewAsset) {
 }
 function canUseShotMaterial(issue: ShotMaterialIssue, asset: PreviewAsset) {
   const usage = shotMaterialUsage(issue, asset)
-  return usage === 'speaker' ? asset.kind === 'character'
+  return usage === 'speaker' ? asset.kind === 'character' || asset.kind === 'creature'
     : usage === 'audio' ? asset.kind === 'audio' && !!asset.voiceAudio?.url
       : asset.kind !== 'audio' && !!asset.image
 }
@@ -1473,9 +1473,9 @@ const mentionOptions = computed(() => {
     if (!audioUrl) continue
     const audioNumber = audioNumbers.get(asset.id)
     const selected = audioNumber !== undefined || selectedIds.has(asset.id)
-    const roleVoice = asset.kind === 'character'
+    const roleVoice = asset.kind === 'character' || asset.kind === 'creature'
     const option = { id: roleVoice ? `audio-choice-${asset.id}` : asset.id, assetId: asset.id, label: asset.name, value: name, kind: 'audio',
-      group: roleVoice ? '角色音色' : '音频', audioUrl, audioNumber,
+      group: asset.kind === 'creature' ? '生物音色' : roleVoice ? '角色音色' : '音频', audioUrl, audioNumber,
       image: roleVoice && !asset.image.startsWith('/script-video-preview/') ? asset.image || undefined : undefined,
       menuGroup: selected ? segmentReferenceGroup : '全项目音频' }
     if (selected) currentAudio.push(option)
@@ -2126,7 +2126,7 @@ function reconcilePromptAssetIds(
 function updatePrompt(prompt: string): PreviewCard {
   const { mentions, pendingReferenceIds } = analyzePrompt(prompt)
   pendingPromptReferenceIds.value = pendingReferenceIds
-  const characters = new Set(props.assets.filter(asset => asset.kind === 'character').map(asset => asset.id))
+  const characters = new Set(props.assets.filter(asset => asset.kind === 'character' || asset.kind === 'creature').map(asset => asset.id))
   const assetIds = promptMentionBoundIds(mentions, characters)
   const replaced = replacePreviewPrompt(props.card, prompt, { before: savedPrompt.value.authoredMentions, after: mentions })
   const next: PreviewCard = {
@@ -2172,7 +2172,7 @@ function finishPromptEdit(text: string, blurred = false) {
   const prompt = blurred && nextText === joinPrompt(prefix, view.source) && (!edited || savedIncludesEdit) ? saved.normalizedText
     : nextText === currentText ? props.card.prompt : nextText
   const after = prompt === authoredPrompt ? result.mentions : analyzePrompt(textareaText(prompt)).mentions
-  const characters = new Set(props.assets.filter(asset => asset.kind === 'character').map(asset => asset.id))
+  const characters = new Set(props.assets.filter(asset => asset.kind === 'character' || asset.kind === 'creature').map(asset => asset.id))
   const nextBoundIds = new Set([...promptMentionBoundIds(after, characters), ...result.assetIds])
   const replaced = replacePreviewPrompt(props.card, prompt, { before: savedPrompt.value.authoredMentions, after })
   const ids = reconcilePromptAssetIds(props.card, replaced, nextBoundIds)

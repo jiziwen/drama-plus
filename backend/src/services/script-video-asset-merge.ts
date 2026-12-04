@@ -260,10 +260,12 @@ export function mergeScriptVideoProjectAsset(
       if (keepSourceNameAsAlias) {
         asset.aliases = mergeAliases(asset.name, [asset.aliases, [asset.originalName ?? '']])
       }
-      if (asset.kind === 'character' && !isVoiceLocked(asset)) {
-        const disguise = asset.voiceProfile?.disguise
-          ?? scriptVideoVoiceDisguiseFromLabel(asset.assetIdentity)
-          ?? scriptVideoVoiceDisguiseFromLabel(asset.name)
+      if ((asset.kind === 'character' || asset.kind === 'creature') && !isVoiceLocked(asset)) {
+        const disguise = asset.kind === 'character'
+          ? (asset.voiceProfile?.disguise
+            ?? scriptVideoVoiceDisguiseFromLabel(asset.assetIdentity)
+            ?? scriptVideoVoiceDisguiseFromLabel(asset.name))
+          : undefined
         if (!disguise && target.voiceProfile && !target.voiceProfile.disguise) {
           asset.voiceProfile = structuredClone(target.voiceProfile)
           if (target.voiceDescription && !asset.voiceDescription) asset.voiceDescription = structuredClone(target.voiceDescription)
@@ -305,7 +307,7 @@ export function mergeScriptVideoProjectAsset(
     if (source.imageStatus) target.imageStatus = source.imageStatus
   }
   if (!target.imagePrompt && source.imagePrompt) target.imagePrompt = source.imagePrompt
-  if (target.kind === 'character') {
+  if (target.kind === 'character' || target.kind === 'creature') {
     if (!target.voiceAudio && source.voiceAudio) target.voiceAudio = structuredClone(source.voiceAudio)
     if (!target.voiceDescription && source.voiceDescription) target.voiceDescription = structuredClone(source.voiceDescription)
     if (!target.voiceProfile && source.voiceProfile) target.voiceProfile = structuredClone(source.voiceProfile)

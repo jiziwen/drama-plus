@@ -1,6 +1,9 @@
 import { z } from 'zod'
 
 const knownAgeStages = ['child', 'teen', 'adult', 'older_adult'] as const
+export function isScriptVideoVoiceAssetKind(kind?: string): kind is 'character' | 'creature' {
+  return kind === 'character' || kind === 'creature'
+}
 const knownAgeStage = z.enum(knownAgeStages)
 export const scriptVideoVoiceAgeStageSchema = z.enum([...knownAgeStages, 'unknown'])
 export type ScriptVideoVoiceAgeStage = z.infer<typeof scriptVideoVoiceAgeStageSchema>

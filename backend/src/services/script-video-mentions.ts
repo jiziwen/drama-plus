@@ -58,7 +58,7 @@ export function scriptVideoAudioReferences<A extends MentionAsset>(assets: reado
   if (prompt !== undefined && !prompt.includes('@音色[')) return names
   for (const asset of assets) used.add(asset.name)
   for (const asset of assets) {
-    if (asset.kind !== 'character') continue
+    if (asset.kind !== 'character' && asset.kind !== 'creature') continue
     const base = `音色[${asset.name}]`
     let name = base
     for (let suffix = 2; used.has(name); suffix++) name = `${base}-${suffix}`
@@ -234,7 +234,7 @@ function isSoundContinuation(value: string, byName: ReadonlyMap<string, MentionA
   const label = attribution?.groups?.label?.trim()
   if (!attribution || !label) return false
   return label.includes('@') || genericSoundLabel.test(label) ||
-    byName.get(label)?.some(asset => !asset.kind || asset.kind === 'character') ||
+    byName.get(label)?.some(asset => !asset.kind || asset.kind === 'character' || asset.kind === 'creature') ||
     /^[：:][ \t]*[“「『"{]/u.test(value.slice(attribution[0].length))
 }
 
@@ -328,7 +328,7 @@ function speakerLabels(
         const inEffect = line.foleyCues.some(cue => cue.start <= actor.start && actor.start < cue.end)
         if (!inEffect && protectedText.some(([a, b]) => a <= from && from < b)) continue
         const candidates = byName.get(actor.name)
-        if (candidates && !candidates.some(asset => !asset.kind || asset.kind === 'character')) continue
+        if (candidates && !candidates.some(asset => !asset.kind || asset.kind === 'character' || asset.kind === 'creature')) continue
         labels.set(from, { name: actor.name, end: start + actor.end, vocalization: true })
         if (actor.nextTurn !== undefined) turnEnds.add(start + actor.nextTurn)
       }
@@ -525,7 +525,7 @@ function addCastAliases(
     const key = full.trim().replace(/^@/u, '')
     const targets = byName.get(key) ?? byName.get(key.normalize('NFKC')) ?? []
     for (const asset of targets) {
-      if (!asset.kind || asset.kind === 'character') register(name, asset)
+      if (!asset.kind || asset.kind === 'character' || asset.kind === 'creature') register(name, asset)
     }
   }
   for (const role of Array.isArray(options.cast) ? options.cast : []) {

@@ -862,8 +862,8 @@ function declaredReferenceIssues(
         issues.push({ code: 'ASSET_UNKNOWN', message: `${card.title} 的${label}使用了项目清单中不存在的资产 ID：${id}` })
       } else if (!bound.has(id)) {
         issues.push({ code: 'ASSET_UNBOUND', message: `${card.title} 的${label}尚未绑定 @${asset.name}` })
-      } else if (speaker && asset.kind !== 'character') {
-        issues.push({ code: 'ASSET_SPEAKER_KIND', message: `${card.title} 的${label}需要角色资产：@${asset.name}` })
+      } else if (speaker && asset.kind !== 'character' && asset.kind !== 'creature') {
+        issues.push({ code: 'ASSET_SPEAKER_KIND', message: `${card.title} 的${label}需要角色或生物资产：@${asset.name}` })
       }
     }
   }

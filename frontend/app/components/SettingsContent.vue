@@ -15,7 +15,6 @@
 
         <!-- ===== 通用 ===== -->
         <div v-if="tab === 'calls'" class="settings-scroll"><ApiCallLogPanel /></div>
-        <div v-else-if="tab === 'feedback'" class="settings-scroll"><FeedbackPanel /></div>
         <div v-else-if="tab === 'release-notes' && canPublishUpdates" class="settings-scroll"><ReleaseNotesSettings /></div>
         <div v-else-if="tab === 'general'" class="settings-scroll">
           <div class="settings-head">
@@ -746,9 +745,8 @@
 </template>
 
 <script setup>
-import { Plus, Pencil, Trash2, FileText, ChevronDown, Check, Loader2, Bot, Cpu, Palette, Star, HardDrive, Database, Languages, SunMoon, Film, X, MessageSquare, Bell } from 'lucide-vue-next'
+import { Plus, Pencil, Trash2, FileText, ChevronDown, Check, Loader2, Bot, Cpu, Palette, Star, HardDrive, Database, Languages, SunMoon, Film, X, Bell } from 'lucide-vue-next'
 import BaseSelect from '~/components/BaseSelect.vue'
-import FeedbackPanel from '~/components/FeedbackPanel.vue'
 import { toast } from 'vue-sonner'
 import { toastError } from '~/composables/useToast'
 import { useI18n } from 'vue-i18n'
@@ -767,7 +765,7 @@ const { t } = useI18n()
 const showBrandImage = ref(true)
 const props = defineProps({ initialTab: String, configId: Number, embedded: Boolean })
 const route = useRoute()
-const settingsTabs = ['ai', 'prompt-mode', 'calls', 'general', 'styles', 'agents', 'storage', 'feedback', 'release-notes']
+const settingsTabs = ['ai', 'prompt-mode', 'calls', 'general', 'styles', 'agents', 'storage', 'release-notes']
 const initialSettingsTab = props.initialTab || route.query.tab
 const tab = ref(settingsTabs.includes(initialSettingsTab) ? initialSettingsTab : 'ai')
 const { account: siteAccount } = useSiteSession()
@@ -792,7 +790,6 @@ const baseTabs = computed(() => [
   { id: 'agents', label: t('settings.tabs.agents'), icon: Bot },
   { id: 'storage', label: t('settings.tabs.storage'), icon: HardDrive },
   ...(canPublishUpdates.value ? [{ id: 'release-notes', label: t('settings.tabs.releaseNotes'), icon: Bell }] : []),
-  { id: 'feedback', label: t('settings.tabs.feedback'), icon: MessageSquare },
 ])
 
 // ===== 全局提示词入参模式 =====

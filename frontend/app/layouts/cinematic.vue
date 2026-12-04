@@ -18,7 +18,7 @@
       </nav>
       <div class="cine-header-actions">
         <ReleaseNotesBell />
-        <span class="cine-preview-badge" title="星光导演界面">导演模式<i /></span>
+        <button type="button" class="cine-feedback-trigger cine-original" title="问题反馈" aria-label="问题反馈" @click="openFeedback()"><MessageSquare :size="14" aria-hidden="true" /><span>问题反馈</span></button>
         <button class="global-settings-trigger cine-icon" aria-label="打开设置" @click="openSettings()"><SlidersHorizontal :size="17" /></button>
         <ThemeToggle />
         <NuxtLink :to="interfaceTarget('classic')" class="cine-original" title="切换为旧版">旧版<ArrowUpRight :size="13" /></NuxtLink>
@@ -30,12 +30,13 @@
   </div>
 </template>
 <script setup lang="ts">
-import { ArrowUpRight, Clapperboard, SlidersHorizontal, TriangleAlert } from 'lucide-vue-next'
+import { ArrowUpRight, Clapperboard, MessageSquare, SlidersHorizontal, TriangleAlert } from 'lucide-vue-next'
 import { aiConfigAPI } from '~/composables/useApi'
 
 const route = useRoute()
 const { interfaceLink, interfaceTarget } = useStudioInterface()
 const { open: openSettings, isOpen, revision } = useSettingsPanel()
+const { open: openFeedback, isOpen: feedbackOpen } = useFeedbackPanel()
 useHead({ link: [{ rel: 'stylesheet', href: '/studio/vendor/fonts.css' }] })
 const sky = ref<HTMLElement | null>(null)
 const missing = ref<string[]>([])
@@ -48,7 +49,7 @@ async function checkConfigs() {
     if (alive) missing.value = Object.entries({ text: '文本', image: '图片', video: '视频' }).filter(([type]) => !configs.some((c: any) => c.service_type === type && c.is_active)).map(([, label]) => label)
   } catch { /* Existing pages show API failures in their own context. */ }
 }
-function visibility() { field?.setPaused(document.hidden || isOpen.value || screeningOpen) }
+function visibility() { field?.setPaused(document.hidden || isOpen.value || feedbackOpen.value || screeningOpen) }
 function screeningChange(event: Event) { screeningOpen = Boolean((event as CustomEvent).detail?.open); visibility() }
 onMounted(async () => {
   void checkConfigs()
@@ -61,12 +62,13 @@ onMounted(async () => {
   field = createStarfield(sky.value, { intensity: .8, density: .9 })
   visibility()
 })
-watch(isOpen, visibility)
+watch([isOpen, feedbackOpen], visibility)
 watch(revision, checkConfigs)
 onBeforeUnmount(() => { alive = false; document.removeEventListener('visibilitychange', visibility); window.removeEventListener('cinematic-screening-change', screeningChange); field?.destroy() })
 </script>
 
 <style scoped>
+.cine-feedback-trigger { white-space: nowrap; }
 @media (max-width: 900px) {
   .cine-header {
     display: grid;
@@ -103,6 +105,7 @@ onBeforeUnmount(() => { alive = false; document.removeEventListener('visibilityc
   .cine-config-notice > button { flex: none; min-height: 36px; }
 }
 @media (max-width: 400px) {
+  .cine-feedback-trigger span { display: none; }
   .cine-header :deep(.site-account-menu summary) { width: 34px; justify-content: center; padding: 0; }
   .cine-header :deep(.site-account-menu summary span),
   .cine-header :deep(.site-account-menu summary svg:last-child) { display: none; }

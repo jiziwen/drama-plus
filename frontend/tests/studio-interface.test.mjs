@@ -36,7 +36,9 @@ function setupComponent(path, props = {}, options = {}) {
     onMounted: callback => mounted.push(callback), onBeforeUnmount: callback => unmounted.push(callback),
     useRoute: () => options.route || { query: {} }, useModelLabel: () => value => value,
     useStudioInterface: () => ({ interfaceLink: path => `${path}${path.includes('?') ? '&' : '?'}interface=cinematic` }),
-    useSettingsPanel: () => ({ isOpen: vue.ref(false) }), document: browserDocument,
+    useSettingsPanel: () => ({ isOpen: vue.ref(false) }),
+    useFeedbackPanel: () => ({ isOpen: vue.ref(false), open() {}, close() {} }),
+    document: browserDocument,
     MutationObserver: class { observe() {} disconnect() {} },
     setTimeout: () => 1, clearTimeout() {}, setInterval: () => 1, clearInterval() {},
     ...options.globals,
@@ -332,7 +334,7 @@ test('all settings query tabs work, storage loads on first open, mounting only c
     }
   } })
   const imports = {
-    '~/components/BaseSelect.vue': {}, '~/components/FeedbackPanel.vue': {}, 'vue-sonner': { toast: { success() {} } },
+    '~/components/BaseSelect.vue': {}, 'vue-sonner': { toast: { success() {} } },
     '../../../backend/src/services/libtv-video-models': { libtvVideoModels: [] },
     '~/composables/useVideoCliAccount': { useVideoCliAccount: () => ({
       account: vue.ref(null), busy: vue.ref(false), error: vue.ref(''), pending: vue.ref(false), verificationUrl: vue.ref(''),
@@ -345,7 +347,7 @@ test('all settings query tabs work, storage loads on first open, mounting only c
     '~/composables/useTheme': { useTheme: () => ({ themeMode: vue.ref('dark'), setThemeMode() {} }) },
     '~/composables/useProviderIcon': { providerIconUrl: () => '' }, '~/composables/useTour': { startTour() {}, autoTour() {} },
   }
-  for (const tab of ['ai', 'calls', 'general', 'styles', 'agents', 'storage', 'feedback', 'release-notes']) {
+  for (const tab of ['ai', 'calls', 'general', 'styles', 'agents', 'storage', 'release-notes']) {
     const component = setupComponent('components/SettingsContent.vue', { embedded: true }, { imports, route: { query: { tab } } })
     assert.equal(component.model.tab.value, tab)
     if (tab === 'storage') {
@@ -383,7 +385,7 @@ test('all settings query tabs work, storage loads on first open, mounting only c
   await member.mount()
   assert.equal(hasPublishTab(member), false)
   assert.equal(member.model.tab.value, 'ai')
-  assert.ok(member.model.baseTabs.value.some(item => item.id === 'feedback'))
+  assert.equal(member.model.baseTabs.value.some(item => item.id === 'feedback'), false)
   member.destroy()
 
   siteAccount.value = { username: 'owner', administrator: true }
@@ -397,9 +399,9 @@ test('all settings query tabs work, storage loads on first open, mounting only c
 
 test('cinematic SFCs and their shared home template compile', () => {
   for (const path of [
-    'app.vue', 'pages/index.vue', 'layouts/cinematic.vue', 'components/CinematicProjectGallery.vue',
-    'components/CinematicScreening.vue', 'components/SettingsContent.vue', 'components/ReleaseNotesSettings.vue',
-    'components/ReleaseNotesBell.vue',
+    'app.vue', 'pages/index.vue', 'layouts/cinematic.vue', 'layouts/default.vue', 'components/CinematicProjectGallery.vue',
+    'components/CinematicScreening.vue', 'components/SettingsContent.vue', 'components/FeedbackModal.vue',
+    'components/FeedbackPanel.vue', 'components/ReleaseNotesSettings.vue', 'components/ReleaseNotesBell.vue',
   ]) {
     const { descriptor, errors } = parse(read(path), { filename: path })
     assert.deepEqual(errors, [])

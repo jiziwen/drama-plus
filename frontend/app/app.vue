@@ -1,9 +1,10 @@
 <template>
-  <div :inert="settingsOpen || undefined"><NuxtLayout :name="route.meta.layout === false ? false : isCinematic ? 'cinematic' : 'default'">
+  <div :inert="(settingsOpen || feedbackOpen) || undefined"><NuxtLayout :name="route.meta.layout === false ? false : isCinematic ? 'cinematic' : 'default'">
     <WorkspacePageOutlet />
   </NuxtLayout></div>
   <Toaster position="top-right" :duration="3000" :theme="resolvedTheme" />
   <SettingsPanel />
+  <FeedbackModal />
   <MigrateOverlay />
 </template>
 
@@ -21,6 +22,7 @@ const { t } = useI18n()
 const route = useRoute()
 const { resolvedTheme } = useTheme()
 const { isOpen: settingsOpen } = useSettingsPanel()
+const { isOpen: feedbackOpen } = useFeedbackPanel()
 const { isCinematic } = useStudioInterface()
 useHead(() => ({ htmlAttrs: { 'data-studio-preview': isCinematic.value ? 'cinematic' : null } }))
 

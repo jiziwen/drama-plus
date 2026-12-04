@@ -1190,8 +1190,19 @@
                         v-for="{ asset } in subject.children"
                         :key="asset.id"
                         class="vp-managed-asset-child"
-                        :class="{ 'is-generating': !!assetActiveWorkLabel(asset) }"
+                        :class="{ 'is-generating': !!assetActiveWorkLabel(asset), 'has-image': !!asset.image }"
                       >
+                        <button
+                          type="button"
+                          class="vp-managed-asset-child-edit"
+                          aria-haspopup="dialog"
+                          :aria-label="`编辑子资产 ${asset.name}`"
+                          :data-asset-name="asset.name"
+                          title="点击编辑子资产"
+                          @click="selectManagedAsset(asset.id, $event)"
+                        >
+                          <span class="vp-managed-asset-child-cover" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
+                        </button>
                         <button
                           v-if="asset.image"
                           type="button"
@@ -1200,21 +1211,9 @@
                           :aria-label="`查看子资产 ${asset.name} 大图`"
                           :data-asset-name="asset.name"
                           title="点击查看大图"
-                          @click="assetImagePreview?.open(asset.image, asset.name, $event.currentTarget)"
+                          @click.stop="assetImagePreview?.open(asset.image, asset.name, $event.currentTarget)"
                         >
-                          <span class="vp-managed-asset-child-cover" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
-                        </button>
-                        <button
-                          type="button"
-                          class="vp-managed-asset-child-edit"
-                          aria-haspopup="dialog"
-                          :aria-label="`编辑子资产 ${asset.name}`"
-                          :data-asset-name="asset.name"
-                          title="点击进入编辑"
-                          @click="selectManagedAsset(asset.id, $event)"
-                        >
-                          <span v-if="!asset.image" class="vp-managed-asset-child-cover" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" /></span>
-                          <Pencil v-else :size="12" aria-hidden="true" />
+                          <ZoomIn :size="11" aria-hidden="true" />
                         </button>
                         <span
                           v-if="assetActiveWorkLabel(asset)"
@@ -1316,6 +1315,18 @@
           <h2>{{ managedAssetChildDraft ? '添加子资产' : managedAssetMergeDraft ? `合并「${editingManagedAsset?.asset.name}」` : editingManagedAsset?.asset.name }}</h2>
           <div class="vp-modal-header-actions">
             <button
+              v-if="editingManagedAsset && editingManagedAsset.asset.kind !== 'audio' && !managedAssetChildDraft && !managedAssetMergeDraft"
+              type="button"
+              class="btn btn-sm"
+              :disabled="!editingManagedAsset.asset.image || downloadingAssetImageId === editingManagedAsset.asset.id"
+              :title="editingManagedAsset.asset.image ? `下载 ${managedAssetImageFilename(editingManagedAsset.asset)}` : '暂无图片可下载'"
+              @click="downloadManagedAssetImage(editingManagedAsset.asset)"
+            >
+              <LoaderCircle v-if="downloadingAssetImageId === editingManagedAsset.asset.id" :size="14" class="animate-spin" />
+              <Download v-else :size="14" />
+              {{ downloadingAssetImageId === editingManagedAsset.asset.id ? '下载中…' : '下载图片' }}
+            </button>
+            <button
               v-if="editingManagedAsset && editingManagedAsset.asset.kind !== 'audio' && mergeCandidateAssets.length && !managedAssetChildDraft && !managedAssetMergeDraft"
               type="button"
               class="btn btn-sm"
@@ -1363,7 +1374,7 @@
             >创建子资产</button>
           </div>
         </form>
-        <form v-else-if="managedAssetMergeDraft && editingManagedAsset" class="vp-managed-asset-merge-form" @submit.prevent="commitManagedAssetMerge">
+        <form v-else-if="managedAssetMergeDraft && editingManagedAsset" class="vp-managed-asset-merge-form" @submit.prevent="requestManagedAssetMergeConfirmation">
           <p class="vp-modal-description">
             当跨集出现不同称呼（如「神秘人 → 真名」「白衣少女 → 苏清雪」）或同主体拆分时，可无损归并，保留已有定妆图与分镜绑定。
           </p>
@@ -1683,6 +1694,124 @@
           <button type="button" class="btn vp-confirm-delete" @click="confirmAssetDeletion">确认删除</button>
         </div>
       </dialog>
+      <dialog
+        v-if="episodeOpen"
+        ref="assetMergeConfirmDialog"
+        class="vp-delete-dialog vp-merge-confirm-dialog"
+        :aria-labelledby="assetMergeConfirmTitleId"
+        :aria-describedby="assetMergeConfirmMessageId"
+        @cancel="assetMerging && $event.preventDefault()"
+        @close="hideMergeHoverPreview(); pendingAssetMergeConfirmation = undefined"
+      >
+        <h2 :id="assetMergeConfirmTitleId">
+          {{ pendingAssetMergeConfirmation?.mode === 'attach-variant' ? '二次确认：归入目标主体' : '二次确认：合并为同一资产' }}
+        </h2>
+        <p :id="assetMergeConfirmMessageId">请核对以下即将合入的资产信息，确认无误后再执行：</p>
+        <dl v-if="pendingAssetMergeConfirmation" class="vp-merge-confirm-summary">
+          <div>
+            <dt>待合入资产</dt>
+            <dd>
+              <div class="vp-merge-confirm-asset">
+                <button
+                  v-if="pendingAssetMergeConfirmation.sourceAsset.image"
+                  type="button"
+                  class="vp-merge-confirm-thumb vp-asset-preview-trigger"
+                  :aria-label="`查看${pendingAssetMergeConfirmation.sourceName}大图`"
+                  aria-haspopup="dialog"
+                  title="移入预览，点击查看大图"
+                  @mouseenter="showMergeHoverPreview(pendingAssetMergeConfirmation.sourceAsset, $event)"
+                  @mouseleave="hideMergeHoverPreview"
+                  @focus="showMergeHoverPreview(pendingAssetMergeConfirmation.sourceAsset, $event)"
+                  @blur="hideMergeHoverPreview"
+                  @click="openMergeConfirmAssetImage(pendingAssetMergeConfirmation.sourceAsset, $event.currentTarget)"
+                >
+                  <ScriptVideoPreviewAssetImage :asset="pendingAssetMergeConfirmation.sourceAsset" />
+                </button>
+                <span v-else class="vp-merge-confirm-thumb is-empty" aria-hidden="true">
+                  <ScriptVideoPreviewAssetImage :asset="pendingAssetMergeConfirmation.sourceAsset" />
+                </span>
+                <div class="vp-merge-confirm-asset-info">
+                  <strong>{{ pendingAssetMergeConfirmation.sourceName }}</strong>
+                  <span class="vp-merge-confirm-meta">
+                    {{ pendingAssetMergeConfirmation.sourceKindLabel }} · {{ pendingAssetMergeConfirmation.sourceHasImage ? '已有参考图' : '暂无参考图' }}<template v-if="pendingAssetMergeConfirmation.sourceKindLabel === '角色'"> · {{ pendingAssetMergeConfirmation.sourceHasVoice ? '已有配音' : '暂无配音' }}</template><template v-if="pendingAssetMergeConfirmation.sourceEpisodes.length"> · 第 {{ pendingAssetMergeConfirmation.sourceEpisodes.join('、') }} 集</template>
+                  </span>
+                </div>
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>合入目标</dt>
+            <dd>
+              <div class="vp-merge-confirm-asset">
+                <button
+                  v-if="pendingAssetMergeConfirmation.targetAsset.image"
+                  type="button"
+                  class="vp-merge-confirm-thumb vp-asset-preview-trigger"
+                  :aria-label="`查看${pendingAssetMergeConfirmation.targetName}大图`"
+                  aria-haspopup="dialog"
+                  title="移入预览，点击查看大图"
+                  @mouseenter="showMergeHoverPreview(pendingAssetMergeConfirmation.targetAsset, $event)"
+                  @mouseleave="hideMergeHoverPreview"
+                  @focus="showMergeHoverPreview(pendingAssetMergeConfirmation.targetAsset, $event)"
+                  @blur="hideMergeHoverPreview"
+                  @click="openMergeConfirmAssetImage(pendingAssetMergeConfirmation.targetAsset, $event.currentTarget)"
+                >
+                  <ScriptVideoPreviewAssetImage :asset="pendingAssetMergeConfirmation.targetAsset" />
+                </button>
+                <span v-else class="vp-merge-confirm-thumb is-empty" aria-hidden="true">
+                  <ScriptVideoPreviewAssetImage :asset="pendingAssetMergeConfirmation.targetAsset" />
+                </span>
+                <div class="vp-merge-confirm-asset-info">
+                  <span class="vp-merge-confirm-asset-title">
+                    <strong>{{ pendingAssetMergeConfirmation.targetName }}</strong>
+                    <span v-if="pendingAssetMergeConfirmation.targetVersionLabel" class="vp-merge-confirm-tag">{{ pendingAssetMergeConfirmation.targetVersionLabel }}</span>
+                  </span>
+                  <span class="vp-merge-confirm-meta">{{ pendingAssetMergeConfirmation.targetHasImage ? '已有参考图' : '暂无参考图' }}</span>
+                </div>
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>归并方式</dt>
+            <dd>{{ pendingAssetMergeConfirmation.mode === 'attach-variant' ? '归入目标主体作为子形态（保留双方参考图）' : '合并为同一个资产（将移除原资产卡片）' }}</dd>
+          </div>
+          <div v-if="pendingAssetMergeConfirmation.mode === 'attach-variant'">
+            <dt>形态标签</dt>
+            <dd>{{ pendingAssetMergeConfirmation.versionLabel }}</dd>
+          </div>
+          <div v-else>
+            <dt>旧名处理</dt>
+            <dd>将「{{ pendingAssetMergeConfirmation.sourceName }}」保留为目标资产的确认别名</dd>
+          </div>
+          <div>
+            <dt>影响说明</dt>
+            <dd class="vp-merge-confirm-note">
+              {{ pendingAssetMergeConfirmation.mode === 'attach-variant'
+                ? '原资产将作为独立子形态挂在目标主体下，原有分镜继续使用原造型，角色配音主体自动关联。'
+                : '原资产卡片将被清理，全项目分镜中对它的引用将无损改绑到目标资产，执行后无法直接撤销。' }}
+            </dd>
+          </div>
+        </dl>
+        <div
+          v-if="mergeHoverPreview"
+          class="vp-merge-hover-preview"
+          :style="{ left: `${mergeHoverPreview.left}px`, top: `${mergeHoverPreview.top}px` }"
+          aria-hidden="true"
+        >
+          <img :src="mergeHoverPreview.image" :alt="mergeHoverPreview.name" />
+          <div class="vp-merge-hover-preview-caption">
+            <strong>{{ mergeHoverPreview.name }}</strong>
+            <span>点击查看大图</span>
+          </div>
+        </div>
+        <div class="vp-delete-actions">
+          <button type="button" class="btn" autofocus :disabled="assetMerging" @click="closeManagedAssetMergeConfirmation">返回修改</button>
+          <button type="button" class="btn btn-primary" :disabled="assetMerging" @click="confirmManagedAssetMerge">
+            <LoaderCircle v-if="assetMerging" :size="13" class="animate-spin" />
+            {{ assetMerging ? '正在合并…' : pendingAssetMergeConfirmation?.mode === 'attach-variant' ? '确认归入主体' : '确认无损合并' }}
+          </button>
+        </div>
+      </dialog>
     </Teleport>
   </div>
 </template>
@@ -1703,7 +1832,6 @@ import {
   LoaderCircle,
   MonitorPlay,
   Package,
-  Pencil,
   Play,
   Plus,
   RefreshCw,
@@ -1715,6 +1843,7 @@ import {
   Trash2,
   Upload,
   X,
+  ZoomIn,
 } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
 import { onBeforeRouteLeave } from 'vue-router'
@@ -1771,7 +1900,7 @@ import {
   type PreviewVoiceAgeStage,
   type PreviewVoiceGenerationRequest,
 } from '~/utils/scriptVideoPreview'
-import { exportPreviewPackage } from '~/utils/scriptVideoPreviewExport'
+import { downloadPreviewFile, exportPreviewPackage } from '~/utils/scriptVideoPreviewExport'
 import { scriptVideoAssetsForEpisode, scriptVideoVisibleAssetPackages } from '~/utils/scriptVideoEpisodeAssets'
 import {
   importPreviewAssets,
@@ -2492,6 +2621,7 @@ const managedAssetMergeDraft = ref<{
   versionLabel: string
 }>()
 const assetMerging = ref(false)
+const downloadingAssetImageId = ref('')
 const addingAliasForAssetId = ref('')
 const aliasInputDraft = ref('')
 const managedAssetVariantPresets: Record<string, readonly string[]> = {
@@ -4050,6 +4180,7 @@ function navigateStage(next: Stage) {
 function editAsset(id: string) {
   managedAssetChildDraft.value = undefined
   managedAssetMergeDraft.value = undefined
+  if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   addingAliasForAssetId.value = ''
   aliasInputDraft.value = ''
   editingAssetId.value = id
@@ -4061,6 +4192,7 @@ function editAsset(id: string) {
 function openAssetDetail(id: string, event?: MouseEvent) {
   managedAssetChildDraft.value = undefined
   managedAssetMergeDraft.value = undefined
+  if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   addingAliasForAssetId.value = ''
   aliasInputDraft.value = ''
   managedAssetReturnFocus = (event?.currentTarget as HTMLElement | null) ?? undefined
@@ -4074,6 +4206,7 @@ function openAssetDetail(id: string, event?: MouseEvent) {
 function selectManagedAsset(id: string, event: MouseEvent) {
   managedAssetChildDraft.value = undefined
   managedAssetMergeDraft.value = undefined
+  if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   addingAliasForAssetId.value = ''
   aliasInputDraft.value = ''
   managedAssetReturnFocus = event.currentTarget as HTMLElement
@@ -4085,6 +4218,7 @@ function onManagedAssetEditorClose(event?: Event) {
   if (managedAssetEditor.value?.open) return
   managedAssetChildDraft.value = undefined
   managedAssetMergeDraft.value = undefined
+  if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   addingAliasForAssetId.value = ''
   aliasInputDraft.value = ''
   editingAssetId.value = ''
@@ -6600,12 +6734,54 @@ function removeManagedAssetAlias(asset: PreviewAsset, alias: string) {
     toast.error(error instanceof Error ? error.message : '别名移除失败')
   })
 }
+function managedAssetImageFilename(asset: Pick<PreviewAsset, 'name' | 'image'>, mimeType?: string) {
+  const safeName = (asset.name || '资产图片').trim().replace(/[\\/:*?"<>|\u0000-\u001F]/gu, '_') || '资产图片'
+  const mimeExt: Record<string, string> = {
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp',
+    'image/gif': 'gif',
+    'image/avif': 'avif',
+  }
+  const fromMime = mimeType ? mimeExt[mimeType.toLowerCase()] : undefined
+  const fromUrl = /\.(jpe?g|png|webp|gif|avif)(?:[?#]|$)/iu.exec(asset.image || '')?.[1]?.toLowerCase().replace('jpeg', 'jpg')
+  const ext = fromMime || fromUrl || 'png'
+  const suffixPattern = ext === 'jpg' ? /\.jpe?g$/iu : new RegExp(`\\.${ext}$`, 'iu')
+  return suffixPattern.test(safeName) ? safeName : `${safeName}.${ext}`
+}
+async function downloadManagedAssetImage(asset: PreviewAsset) {
+  const url = asset.image?.trim()
+  if (!url || downloadingAssetImageId.value === asset.id) return
+  downloadingAssetImageId.value = asset.id
+  try {
+    if (url.startsWith('blob:') || url.startsWith('data:')) {
+      const anchor = document.createElement('a')
+      anchor.href = url
+      anchor.download = managedAssetImageFilename(asset, url.startsWith('data:') ? /^data:([^;,]+)/iu.exec(url)?.[1] : undefined)
+      anchor.click()
+      return
+    }
+    const response = await fetch(url)
+    if (!response.ok) throw new Error('图片下载失败')
+    const blob = await response.blob()
+    downloadPreviewFile(managedAssetImageFilename(asset, blob.type), blob)
+  } catch {
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = managedAssetImageFilename(asset)
+    anchor.rel = 'noopener'
+    anchor.click()
+  } finally {
+    if (downloadingAssetImageId.value === asset.id) downloadingAssetImageId.value = ''
+  }
+}
 function beginManagedAssetMerge(source: PreviewAsset) {
   if (!requireSharedProjectEdit()) return
   const candidates = mergeCandidateAssets.value
   if (!candidates.length) return
   managedAssetChildDraft.value = undefined
   addingAliasForAssetId.value = ''
+  if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   managedAssetMergeDraft.value = {
     projectId: currentProject.value.id,
     sourceId: source.id,
@@ -6615,6 +6791,7 @@ function beginManagedAssetMerge(source: PreviewAsset) {
   }
 }
 function cancelManagedAssetMerge() {
+  if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   managedAssetMergeDraft.value = undefined
 }
 async function commitManagedAssetMerge() {
@@ -6641,6 +6818,7 @@ async function commitManagedAssetMerge() {
         keepSourceNameAsAlias: true,
       },
     )
+    if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
     managedAssetMergeDraft.value = undefined
     await refreshProject(project.id, selectedEpisodeId.value || undefined).catch(() => {})
     if (!alive) return
@@ -6651,6 +6829,7 @@ async function commitManagedAssetMerge() {
       toast.success(`已无损合并到「${result.targetName}」${result.reboundCards ? `，同步改绑 ${result.reboundCards} 张分镜` : ''}`)
     }
   } catch (error: any) {
+    if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
     toast.error(error?.message || '资产合并失败，请重试')
   } finally {
     assetMerging.value = false
@@ -6659,6 +6838,100 @@ async function commitManagedAssetMerge() {
 const assetDeleteDialog = ref<HTMLDialogElement>()
 const assetDeleteTitleId = useId()
 const assetDeleteMessageId = useId()
+const assetMergeConfirmDialog = ref<HTMLDialogElement>()
+const assetMergeConfirmTitleId = useId()
+const assetMergeConfirmMessageId = useId()
+const mergeHoverPreview = ref<{ image: string; name: string; left: number; top: number }>()
+const pendingAssetMergeConfirmation = ref<{
+  projectId: string
+  sourceId: string
+  sourceName: string
+  sourceVersionLabel: string
+  sourceKindLabel: string
+  sourceHasImage: boolean
+  sourceHasVoice: boolean
+  sourceEpisodes: number[]
+  sourceAsset: PreviewAsset
+  targetAssetId: string
+  targetName: string
+  targetVersionLabel: string
+  targetHasImage: boolean
+  targetHasVoice: boolean
+  targetAsset: PreviewAsset
+  mode: 'attach-variant' | 'consolidate'
+  versionLabel: string
+}>()
+function showMergeHoverPreview(asset: Pick<PreviewAsset, 'image' | 'name'>, event: Event) {
+  const image = asset.image?.trim()
+  const target = event.currentTarget as HTMLElement | null
+  if (!image || !target || typeof window === 'undefined') return
+  const rect = target.getBoundingClientRect()
+  const previewW = Math.min(340, Math.max(220, window.innerWidth - 24))
+  const previewH = 260
+  const gap = 12
+  const dialogRect = assetMergeConfirmDialog.value?.getBoundingClientRect()
+  const anchorRight = dialogRect ? dialogRect.right : rect.right
+  const anchorLeft = dialogRect ? dialogRect.left : rect.left
+  let left = anchorRight + gap
+  if (left + previewW > window.innerWidth - 12) {
+    left = anchorLeft - previewW - gap
+  }
+  if (left < 12) {
+    left = Math.max(12, Math.min(window.innerWidth - previewW - 12, rect.right + gap))
+  }
+  const top = Math.max(12, Math.min(window.innerHeight - previewH - 12, rect.top - 24))
+  mergeHoverPreview.value = { image, name: asset.name, left, top }
+}
+function hideMergeHoverPreview() {
+  mergeHoverPreview.value = undefined
+}
+function openMergeConfirmAssetImage(asset: Pick<PreviewAsset, 'image' | 'name'>, trigger: EventTarget | null) {
+  hideMergeHoverPreview()
+  if (asset.image) void assetImagePreview.value?.open(asset.image, asset.name, trigger)
+}
+function closeManagedAssetMergeConfirmation() {
+  hideMergeHoverPreview()
+  if (assetMergeConfirmDialog.value?.open) assetMergeConfirmDialog.value.close()
+  pendingAssetMergeConfirmation.value = undefined
+}
+async function requestManagedAssetMergeConfirmation() {
+  const draft = managedAssetMergeDraft.value
+  const project = currentProject.value
+  const confirmation = assetMergeConfirmDialog.value
+  if (!draft || draft.projectId !== project.id || assetMerging.value || !requireSharedProjectEdit()) return
+  const source = assets.value.find(item => item.id === draft.sourceId)
+  const target = assets.value.find(item => item.id === draft.targetAssetId)
+  if (!source || !target) return
+  const kindLabel = assetKinds.find(kind => kind.value === source.kind)?.label ?? source.kind
+  hideMergeHoverPreview()
+  pendingAssetMergeConfirmation.value = {
+    projectId: project.id,
+    sourceId: source.id,
+    sourceName: source.name,
+    sourceVersionLabel: source.versionLabel?.trim() || '',
+    sourceKindLabel: kindLabel,
+    sourceHasImage: Boolean(source.image),
+    sourceHasVoice: Boolean(source.voiceAudio?.url),
+    sourceEpisodes: [...(source.sourceEpisodes ?? [])],
+    sourceAsset: { ...source },
+    targetAssetId: target.id,
+    targetName: target.name,
+    targetVersionLabel: target.versionLabel?.trim() || '',
+    targetHasImage: Boolean(target.image),
+    targetHasVoice: Boolean(target.voiceAudio?.url),
+    targetAsset: { ...target },
+    mode: draft.mode,
+    versionLabel: draft.versionLabel.trim() || source.name,
+  }
+  await nextTick()
+  if (confirmation?.isConnected && !confirmation.open) confirmation.showModal()
+}
+async function confirmManagedAssetMerge() {
+  const pending = pendingAssetMergeConfirmation.value
+  const draft = managedAssetMergeDraft.value
+  if (!pending || !draft || pending.projectId !== currentProject.value.id || assetMerging.value) return
+  await commitManagedAssetMerge()
+}
 const deletingAssets = ref(false)
 const pendingAssetDeletion = ref<
   { kind: 'single'; projectId: string; id: string; name: string } |
@@ -8505,18 +8778,21 @@ onBeforeUnmount(() => {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  padding: 5px 0 0;
+  gap: 8px;
+  padding: 6px 0 0;
   margin: 4px 0 0;
   border-top: 1px solid var(--border);
   list-style: none;
 }
 .vp-managed-asset-child {
+  position: relative;
   display: inline-flex;
-  align-items: stretch;
-  border: 1px solid transparent;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--border);
   border-radius: var(--vp-corner-radius, 7px);
-  background: transparent;
+  background: var(--surface-input, var(--bg-input));
+  transition: border-color .15s ease;
 }
 .vp-managed-asset-child:hover { border-color: var(--border-strong); }
 .vp-managed-asset-children button {
@@ -8524,21 +8800,40 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   width: auto;
-  padding: 2px;
+  padding: 0;
   border: 0;
-  border-radius: var(--vp-corner-radius, 7px);
+  border-radius: calc(var(--vp-corner-radius, 7px) - 2px);
   background: transparent;
   color: var(--text-2);
   cursor: pointer;
 }
 .vp-managed-asset-child-edit {
-  padding: 2px 5px;
+  display: inline-flex;
 }
-.vp-managed-asset-child-edit:hover {
-  color: var(--accent-text);
-  background: var(--accent-bg);
+.vp-managed-asset-child-preview {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgb(255 255 255 / 26%) !important;
+  border-radius: 5px !important;
+  background: rgb(9 18 28 / 76%) !important;
+  color: #f4f8fb !important;
+  opacity: .84;
+  transition: opacity .15s ease, border-color .15s ease, background-color .15s ease;
 }
-.vp-managed-asset-child-cover { width: 52px; height: 40px; }
+.vp-managed-asset-child:hover .vp-managed-asset-child-preview,
+.vp-managed-asset-child-preview:focus-visible {
+  opacity: 1;
+}
+.vp-managed-asset-child-preview:hover {
+  border-color: var(--accent, #8ed7cf) !important;
+  background: rgb(9 18 28 / 92%) !important;
+  color: var(--accent, #8ed7cf) !important;
+}
+.vp-managed-asset-child-cover { width: 60px; height: 44px; border: 0; border-radius: calc(var(--vp-corner-radius, 7px) - 2px); }
 .vp-managed-asset-children button:is(:hover, :focus-visible)::after {
   position: absolute;
   z-index: 2;
@@ -8937,6 +9232,139 @@ button.vp-asset-preview-trigger {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+.vp-merge-confirm-dialog {
+  width: min(520px, calc(100% - 32px));
+}
+.vp-merge-confirm-summary {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-input, var(--bg-input));
+}
+.vp-merge-confirm-summary > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.vp-merge-confirm-summary dt {
+  color: var(--text-3);
+  font-weight: 500;
+}
+.vp-merge-confirm-summary dd {
+  margin: 0;
+  color: var(--text-1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  overflow-wrap: anywhere;
+}
+.vp-merge-confirm-asset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.vp-merge-confirm-thumb {
+  display: block;
+  flex: none;
+  width: 60px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--surface-raised);
+  cursor: zoom-in;
+}
+.vp-merge-confirm-thumb:hover,
+.vp-merge-confirm-thumb:focus-visible {
+  border-color: var(--accent, #8ed7cf);
+  outline: 2px solid color-mix(in srgb, var(--accent, #8ed7cf) 35%, transparent);
+  outline-offset: 1px;
+}
+.vp-merge-confirm-thumb.is-empty {
+  border-color: var(--border);
+  cursor: default;
+}
+.vp-merge-confirm-asset-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.vp-merge-confirm-asset-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.vp-merge-confirm-summary strong {
+  color: var(--text-0);
+}
+.vp-merge-confirm-meta {
+  color: var(--text-3);
+  font-size: 11.5px;
+}
+.vp-merge-confirm-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--accent-text, var(--accent));
+}
+.vp-merge-confirm-note {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.vp-merge-hover-preview {
+  position: fixed;
+  z-index: 20;
+  width: min(340px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 55%);
+  pointer-events: none;
+}
+.vp-merge-hover-preview img {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: var(--surface-input, var(--bg-2));
+}
+.vp-merge-hover-preview-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11.5px;
+}
+.vp-merge-hover-preview-caption strong {
+  color: var(--text-0);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vp-merge-hover-preview-caption span {
+  flex: none;
+  color: var(--text-3);
+  font-size: 11px;
 }
 .vp-asset-edit-row .vp-asset-voice {
   grid-column: 1 / -1;

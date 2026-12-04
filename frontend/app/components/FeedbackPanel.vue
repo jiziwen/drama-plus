@@ -1,8 +1,8 @@
 <template>
-  <section class="feedback-panel" aria-labelledby="feedback-title">
-    <header class="feedback-heading">
-      <h2 id="feedback-title">问题反馈</h2>
-      <p v-if="accessReady && !canManage">描述遇到的问题和操作步骤，方便我们复现和处理。</p>
+  <section class="feedback-panel" :aria-labelledby="hideHeading ? undefined : 'feedback-title'">
+    <header v-if="!hideHeading || (accessReady && !canManage)" class="feedback-heading">
+      <h2 v-if="!hideHeading" id="feedback-title">问题反馈</h2>
+      <p v-if="accessReady && !canManage" :class="{ 'feedback-heading-only': hideHeading }">描述遇到的问题和操作步骤，方便我们复现和处理。</p>
     </header>
 
     <form v-if="accessReady && !canManage" class="card feedback-form" @submit.prevent="submitFeedback">
@@ -119,6 +119,8 @@
 <script setup lang="ts">
 import { ChevronDown, RefreshCw, Send } from 'lucide-vue-next'
 import { feedbackAPI, type FeedbackEntry, type FeedbackStatus } from '~/composables/useApi'
+
+defineProps<{ hideHeading?: boolean }>()
 
 const route = useRoute()
 const maxScreenshots = 3
@@ -310,6 +312,7 @@ onBeforeUnmount(clearScreenshots)
 .feedback-heading h2 { margin: 0; font-size: 22px; }
 .feedback-heading p, .feedback-muted { color: var(--text-3); font-size: 13px; }
 .feedback-heading p { margin: 6px 0 20px; }
+.feedback-heading p.feedback-heading-only { margin-top: 0; margin-bottom: 14px; }
 .feedback-form { padding: 18px; display: grid; gap: 14px; }
 .feedback-panel .field { display: grid; gap: 6px; margin: 0; }
 .feedback-panel .input, .feedback-panel .textarea { width: 100%; box-sizing: border-box; }

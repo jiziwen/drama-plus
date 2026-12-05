@@ -98,6 +98,12 @@ if (args[0] === 'account') {
     import('../src/routes/libtv.js'), import('../src/routes/aiConfigs.js'), import('../src/db/index.js'),
   ])
   closeDatabase = () => db.$client.close()
+  const time = new Date().toISOString()
+  const binding = { serviceType: 'video', provider: 'libtv', baseUrl: '', apiKey: '',
+    model: '[]', createdAt: time, updatedAt: time }
+  const siteConfig = db.insert(schema.aiServiceConfigs).values({ ...binding, name: '配置一',
+    videoCliAccountId: 'default', ownerUsername: 'site-member' })
+    .returning({ id: schema.aiServiceConfigs.id }).get()
   const app = new Hono().route('/ai-configs', configs).route('/', libtv)
   const server = serve({ fetch: app.fetch, hostname: '127.0.0.1', port: 0 })
   await once(server, 'listening')
@@ -170,7 +176,6 @@ if (args[0] === 'account') {
   assert.equal((await requests()).filter(args => args[0] === 'login').length, 1)
 
   const disconnect = '/auth/disconnect'
-  const time = new Date().toISOString()
   const [active] = db.insert(schema.sysTask).values({ type: 'video', provider: 'libtv', status: 'processing',
     createdAt: time, updatedAt: time }).returning({ id: schema.sysTask.id }).all()
   assert.equal((await send(disconnect, { Origin: 'https://untrusted.example.test' }, 'POST')).status, 403)
@@ -202,20 +207,18 @@ if (args[0] === 'account') {
   }
   assert.equal(switched.username, '新 LibTV 账号')
   assert.equal(switched.canvas_ready, true)
-  const rows = db.insert(schema.aiServiceConfigs).values(['配置一', '配置二'].map(name => ({
-    name, serviceType: 'video', provider: 'libtv', baseUrl: '', apiKey: '',
-    model: '[]', createdAt: time, updatedAt: time,
-  }))).returning({ id: schema.aiServiceConfigs.id }).all()
-  assert.equal((await send(`/ai-configs/${rows[0].id}`, local, 'DELETE')).status, 200)
+  const secondConfig = db.insert(schema.aiServiceConfigs).values({ ...binding, name: '配置二' })
+    .returning({ id: schema.aiServiceConfigs.id }).get()
+  assert.equal((await send(`/ai-configs/${siteConfig.id}`, local, 'DELETE')).status, 200)
   assert.equal((await account()).username, '新 LibTV 账号')
   await fs.writeFile(logoutFailure, 'yes')
-  const rejectedDelete = await send(`/ai-configs/${rows[1].id}`, local, 'DELETE')
+  const rejectedDelete = await send(`/ai-configs/${secondConfig.id}`, local, 'DELETE')
   assert.equal(rejectedDelete.status, 502)
   assert.doesNotMatch(rejectedDelete.body, /must-not-be-returned/)
-  assert.ok(db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, rows[1].id)).get())
+  assert.ok(db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, secondConfig.id)).get())
   await fs.unlink(logoutFailure)
-  assert.equal((await send(`/ai-configs/${rows[1].id}`, local, 'DELETE')).status, 200)
-  assert.equal(db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, rows[1].id)).get(), undefined)
+  assert.equal((await send(`/ai-configs/${secondConfig.id}`, local, 'DELETE')).status, 200)
+  assert.equal(db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, secondConfig.id)).get(), undefined)
   assert.equal((await account()).authenticated, false)
 
   const canceled = await account('/auth/start', local, 'POST')

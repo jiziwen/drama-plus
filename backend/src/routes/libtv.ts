@@ -14,7 +14,7 @@ import {
 import { hasLoopbackAccess } from '../utils/private-access.js'
 import { badRequest, success } from '../utils/response.js'
 import { trustedSiteLoginScope } from './site-session.js'
-import { resolveAccessContext, resolveCreateOwner } from '../services/user-access.js'
+import { resolveAccessContext, resolveCreateOwner, type AccessContext } from '../services/user-access.js'
 import {
   canAccessVideoCliAccount,
   filterAccessibleVideoCliAccounts,
@@ -84,12 +84,14 @@ app.use('*', async (c, next) => {
 
 const accountName = z.strictObject({ name: z.string().trim().min(1).max(80) })
 const newAccount = z.strictObject({ name: accountName.shape.name.optional() })
-app.get('/accounts', c => {
-  const ctx = resolveAccessContext(c)
+
+function accessibleAccounts(ctx: AccessContext) {
   const accounts = filterAccessibleVideoCliAccounts(ctx, 'libtv', listVideoCliAccounts('libtv'))
   const rawActive = getActiveVideoCliAccountId('libtv')
-  return success(c, { accounts, activeAccountId: accounts.some(a => a.id === rawActive) ? rawActive : (accounts[0]?.id ?? '') })
-})
+  return { accounts, activeAccountId: accounts.some(a => a.id === rawActive) ? rawActive : accounts[0]?.id ?? '' }
+}
+
+app.get('/accounts', c => success(c, accessibleAccounts(resolveAccessContext(c))))
 app.post('/accounts', bodyLimit({ maxSize: 1024 }), async c => {
   const ctx = resolveAccessContext(c)
   const owner = resolveCreateOwner(ctx)
@@ -132,14 +134,15 @@ app.delete('/accounts/:id', async c => {
     removeVideoCliAccount('libtv', id)
     forgetVideoCliAccountOwner('libtv', id)
   })
-  const accounts = filterAccessibleVideoCliAccounts(ctx, 'libtv', listVideoCliAccounts('libtv'))
-  const rawActive = getActiveVideoCliAccountId('libtv')
-  return success(c, { accounts, activeAccountId: accounts.some(a => a.id === rawActive) ? rawActive : (accounts[0]?.id ?? '') })
+  return success(c, accessibleAccounts(ctx))
 })
 
 app.use('*', async (c, next) => {
-  const id = resolveVideoCliAccountId('libtv', c.req.query('accountId') ?? c.req.query('account_id'))
-  if (!canAccessVideoCliAccount(resolveAccessContext(c), 'libtv', id)) {
+  const ctx = resolveAccessContext(c)
+  const requested = c.req.query('accountId') ?? c.req.query('account_id')
+  if (requested === undefined) return withLibTVAccount(accessibleAccounts(ctx).activeAccountId, next)
+  const id = resolveVideoCliAccountId('libtv', requested)
+  if (!canAccessVideoCliAccount(ctx, 'libtv', id)) {
     throw new VideoCliAccountError('所选视频账号不存在', 404)
   }
   return withLibTVAccount(id, next)

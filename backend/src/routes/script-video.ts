@@ -876,8 +876,10 @@ export function createScriptVideoRoutes(
       const ctx = resolveAccessContext(c)
       const view = c.req.query('view')
       if (view === 'summary') {
-        const summaries = await store.listSummaries()
-        return success(c, summaries.filter(item => canListResource(ctx, item)))
+        const summaries = (await store.listSummaries())
+          .filter(item => canListResource(ctx, item))
+          .map(({ id, title, revision }) => ({ id, title, revision }))
+        return success(c, summaries)
       }
       if (view === 'home') {
         const projects = (await store.listHomeProjects()).filter(item => canListResource(ctx, item))

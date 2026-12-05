@@ -16,6 +16,7 @@ test('LibTV hosted web login returns to the site and keeps concurrent accounts i
     HUOBAO_DATA_DIR: dir, SQLITE_PATH: path.join(dir, 'fixture.sqlite3'), VIDEO_CLI_ACCOUNTS_DIR: path.join(dir, 'profiles'),
     LIBTV_CLI_BIN: binary, LIBTV_CONFIG_DIR: path.join(dir, 'legacy'), LIBTV_PROJECT_ID: '',
     JIMENG_PRIVATE_ORIGIN: 'https://private.example.test', JIMENG_PRIVATE_PROXY_SECRET: 'fixture-private-secret-at-least-32-characters',
+    RELEASE_NOTES_ADMIN_USER: 'admin',
   })
   await writeFile(binary, `#!/usr/bin/env node
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http')
@@ -41,10 +42,14 @@ if (args[0] === 'account') {
   fs.rmSync(credential,{force:true});console.log(JSON.stringify({loggedOut:true}))
 } else { console.error('接口错误 [429]: 账号并发额度已满'); process.exitCode = 1 }
 `, { mode: 0o700 })
-  const [{ default: libtv, libtvCallbackRoutes }, profiles, service, { db }] = await Promise.all([
+  const [{ default: libtv, libtvCallbackRoutes }, profiles, service, { db, schema }] = await Promise.all([
     import('../src/routes/libtv.js'), import('../src/services/video-cli-accounts.js'),
     import('../src/services/libtv-cli.js'), import('../src/db/index.js'),
   ])
+  const groupId = 'libtv-test-group'
+  const createdAt = new Date().toISOString()
+  db.insert(schema.userGroups).values({ id: groupId, name: 'LibTV test group', createdAt, updatedAt: createdAt }).run()
+  db.insert(schema.userGroupMembers).values(['owner', 'member'].map(username => ({ groupId, username, createdAt }))).run()
   const app = new Hono().route('/api/v1/libtv', libtvCallbackRoutes).route('/api/v1/libtv', libtv)
   const server = serve({ fetch: app.fetch, hostname: '127.0.0.1', port: 0, overrideGlobalObjects: false })
   await once(server, 'listening')
@@ -78,7 +83,16 @@ if (args[0] === 'account') {
   assert.equal(secondReply.status, 200, 'an empty account-creation body is supported')
   const second = secondReply.payload.data
   assert.notEqual(first.id, second.id)
-  assert.equal((await call('/accounts')).payload.data.activeAccountId, 'default')
+  const listed = (await call('/accounts')).payload.data
+  assert.deepEqual(listed.accounts.map((account: { id: string }) => account.id), [first.id, second.id])
+  assert.equal(listed.activeAccountId, first.id, 'fall back to the first authorized account when the global default is hidden')
+  assert.equal((await call('/account')).status, 200, 'the implicit account matches the active account shown in the list')
+  assert.equal((await call('/account?accountId=default')).status, 404)
+  const outsideGroup = { ...gateway, 'X-Drama-Authenticated-User': 'outsider' }
+  assert.deepEqual((await call('/accounts', 'GET', undefined, outsideGroup)).payload.data, { accounts: [], activeAccountId: '' })
+  assert.equal((await call('/account', 'GET', undefined, outsideGroup)).status, 404)
+  assert.equal((await call('/auth/start', 'POST', {}, outsideGroup)).status, 404)
+  assert.equal((await call(`/auth/start?accountId=${first.id}`, 'POST', {}, outsideGroup)).status, 404)
   assert.equal((await call(`/accounts/${second.id}`, 'PUT', { name: '备用二号' })).payload.data.name, '备用二号')
   const [a, b] = await Promise.all([call(`/auth/start?accountId=${first.id}`, 'POST', {}), call(`/auth/start?accountId=${second.id}`, 'POST', {})])
   const callback = (data: any) => {

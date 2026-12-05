@@ -71,8 +71,11 @@ if (command === 'login' && mode === 'phone') {
   const [{ default: libtv }, { default: siteSession }] = await Promise.all([
     import('../src/routes/libtv.js'), import('../src/routes/site-session.js'),
   ])
-  const { db } = await import('../src/db/index.js')
+  const { db, schema } = await import('../src/db/index.js')
   closeDatabase = () => db.$client.close()
+  const createdAt = new Date().toISOString()
+  db.insert(schema.aiServiceConfigs).values({ serviceType: 'video', provider: 'libtv', name: 'LibTV fixture', baseUrl: '',
+    apiKey: '', videoCliAccountId: 'default', ownerUsername: 'reporter', createdAt, updatedAt: createdAt }).run()
   const app = new Hono()
   app.use('*', requestLogger)
   app.route('/api/v1/libtv', libtv)

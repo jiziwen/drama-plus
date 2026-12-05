@@ -173,8 +173,9 @@ defineExpose({
 </script>
 
 <style scoped>
-.ug-kind-sections { display: grid; gap: 10px; max-height: 480px; overflow-y: auto; padding-right: 2px; }
+.ug-kind-sections { display: flex; flex-direction: column; gap: 10px; }
 .ug-kind-section {
+  flex: none;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--bg-1); overflow: hidden;
 }

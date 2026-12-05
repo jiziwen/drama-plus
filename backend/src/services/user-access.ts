@@ -1,9 +1,11 @@
+import { AsyncLocalStorage } from 'node:async_hooks'
 import type { Context, MiddlewareHandler } from 'hono'
 import { asc, eq } from 'drizzle-orm'
 import { db, schema } from '../db/index.js'
 import {
   hasPrivateGatewayAccess,
   isReleaseNotesAdministrator,
+  isSiteAdministratorUsername,
   localSiteCredentials,
   trustedGatewayUser,
 } from '../utils/private-access.js'
@@ -50,6 +52,15 @@ export class AccessControlError extends Error {
 
 const SITE_USER_TOUCH_INTERVAL_MS = 5 * 60 * 1000
 const lastTouchedUsers = new Map<string, number>()
+const accessContextStorage = new AsyncLocalStorage<AccessContext>()
+
+export function runWithAccessContext<T>(ctx: AccessContext, fn: () => T): T {
+  return accessContextStorage.run(ctx, fn)
+}
+
+export function getCurrentAccessContext(): AccessContext | undefined {
+  return accessContextStorage.getStore()
+}
 
 export function touchSiteUser(username: string, force = false) {
   const clean = username.trim()
@@ -80,7 +91,7 @@ export function resetSiteUserTouchCache() {
 
 export function listUserGroups(username: string): AccessGroup[] {
   const clean = username.trim()
-  if (!clean) return []
+  if (!clean || isSiteAdministratorUsername(clean)) return []
   return db
     .select({ id: schema.userGroups.id, name: schema.userGroups.name })
     .from(schema.userGroupMembers)
@@ -106,6 +117,14 @@ export function groupExists(groupId: string): boolean {
     .get()
 }
 
+export function groupHasMembers(groupId: string): boolean {
+  return !!db
+    .select({ groupId: schema.userGroupMembers.groupId })
+    .from(schema.userGroupMembers)
+    .where(eq(schema.userGroupMembers.groupId, groupId))
+    .get()
+}
+
 function normalizeActiveGroupHeader(raw: string | undefined): string | undefined {
   const trimmed = raw?.trim()
   if (!trimmed || trimmed === 'all') return undefined
@@ -117,7 +136,7 @@ export function resolveAccessContext(c: Context): AccessContext {
   const localIdentity = c.get('localSiteIdentity')
   if (localIdentity) {
     touchSiteUser(localIdentity.username)
-    const groups = listUserGroups(localIdentity.username)
+    const groups = localIdentity.administrator ? [] : listUserGroups(localIdentity.username)
     return {
       enforce: true,
       username: localIdentity.username,
@@ -143,11 +162,12 @@ export function resolveAccessContext(c: Context): AccessContext {
   if (hasPrivateGatewayAccess(c)) {
     const username = trustedGatewayUser(c)
     if (username) touchSiteUser(username)
-    const groups = username ? listUserGroups(username) : []
+    const isAdmin = isReleaseNotesAdministrator(username)
+    const groups = !isAdmin && username ? listUserGroups(username) : []
     return {
       enforce: true,
       username,
-      isAdmin: isReleaseNotesAdministrator(username),
+      isAdmin,
       groups,
       groupIds: new Set(groups.map(g => g.id)),
       activeGroupHeader,
@@ -236,6 +256,12 @@ export function resolveCreateOwner(
     if (!ctx.isAdmin && ctx.enforce && !ctx.groupIds.has(requested)) {
       throw new AccessControlError('你不在所选分组中，无法在该分组创建内容', 403, 'GROUP_FORBIDDEN')
     }
+    if (ctx.isAdmin && !groupHasMembers(requested)) {
+      if (explicitGroupId !== undefined) {
+        throw new AccessControlError('所选分组当前暂无成员，请先添加成员后再创建内容', 400, 'GROUP_EMPTY')
+      }
+      return { ownerUsername, ownerGroupId: null }
+    }
     return { ownerUsername, ownerGroupId: requested }
   }
 
@@ -263,7 +289,7 @@ export function resolveRequestCallOwner(ctx: AccessContext): { ownerUsername: st
   if (!ctx.enforce) return { ownerUsername: null, ownerGroupId: null }
   const ownerUsername = ctx.username || null
   if (ctx.activeGroupHeader && ctx.activeGroupHeader !== UNGROUPED_FILTER) {
-    if (ctx.isAdmin || ctx.groupIds.has(ctx.activeGroupHeader)) {
+    if (ctx.isAdmin ? groupHasMembers(ctx.activeGroupHeader) : ctx.groupIds.has(ctx.activeGroupHeader)) {
       return { ownerUsername, ownerGroupId: ctx.activeGroupHeader }
     }
   }
@@ -276,7 +302,7 @@ export function resolveRequestCallOwner(ctx: AccessContext): { ownerUsername: st
 export const attachRequestOwnerContext: MiddlewareHandler = async (c, next) => {
   const ctx = resolveAccessContext(c)
   const owner = resolveRequestCallOwner(ctx)
-  return withApiCallContext(owner, () => next())
+  return runWithAccessContext(ctx, () => withApiCallContext(owner, () => next()))
 }
 
 export function respondAccessError(c: Context, error: unknown) {

@@ -478,7 +478,7 @@ export function initSqliteSchema(sqlite: Database.Database) {
     scenes: { image_model: 'TEXT', image_config_id: 'INTEGER', reference_model: 'TEXT', reference_config_id: 'INTEGER', reference_images: 'TEXT', edit_prompt: 'TEXT' },
     props: { image_model: 'TEXT', image_config_id: 'INTEGER', reference_model: 'TEXT', reference_config_id: 'INTEGER', reference_images: 'TEXT', edit_prompt: 'TEXT' },
     storyboards: { video_model: 'TEXT', video_config_id: 'INTEGER' },
-    ai_service_configs: { video_cli_account_id: 'TEXT' },
+    ai_service_configs: { video_cli_account_id: 'TEXT', owner_username: 'TEXT', owner_group_id: 'TEXT' },
     api_call_logs: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
     sys_task: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
     downmarket_dramas: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
@@ -500,6 +500,7 @@ export function initSqliteSchema(sqlite: Database.Database) {
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_downmarket_dramas_owner_group ON downmarket_dramas(owner_group_id)`)
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_novel_projects_owner_group ON novel_projects(owner_group_id)`)
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_ai_chats_owner_group ON ai_chats(owner_group_id)`)
+  sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_ai_service_configs_owner_group ON ai_service_configs(owner_group_id)`)
   sqlite.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_ai_config_video_cli_account
     ON ai_service_configs(provider, video_cli_account_id) WHERE video_cli_account_id IS NOT NULL`)
   const callColumns = new Set((sqlite.prepare('PRAGMA table_info(api_call_logs)').all() as { name: string }[]).map(c => c.name))

@@ -33,7 +33,7 @@ import {
   type ScriptVideoProject,
 } from '../services/script-video-store.js'
 import { cancelDispatchedVideoTask, cancelUnsubmittedVideoTask, recoverVideoTask } from '../services/generation.js'
-import { getActiveConfig, getConfigById, getGlobalDefaultModel, getTextProviderBaseUrl } from '../services/ai.js'
+import { canAccessAiConfigRow, getActiveConfig, getConfigById, getGlobalDefaultModel, getTextProviderBaseUrl } from '../services/ai.js'
 import { getVideoPromptMode } from '../services/app-settings.js'
 import { isVideoPromptMode, type ScriptVideoPromptMode } from '../services/video-prompt-mode.js'
 import { requireJimengPrivateAccess } from './jimeng.js'
@@ -382,6 +382,7 @@ function storyboardResumeSnapshot(
   const ep = episodeOf(project, episodeId)
   const configs = db.select().from(schema.aiServiceConfigs)
     .where(eq(schema.aiServiceConfigs.serviceType, 'text')).all()
+    .filter(row => canAccessAiConfigRow(row))
     .sort((a, b) => a.id - b.id)
   const requestedConfigId = body.configId ?? ep.textConfigId
   const requestedModel = body.model ?? ep.textModel
@@ -1986,8 +1987,16 @@ export function createScriptVideoRoutes(
         const requestedPromptMode = readVideoPromptMode(body.promptMode)
         const allowMissingReferences = body.allowMissingReferences === true
         const configs = schema.aiServiceConfigs
-        const config = db.select({ provider: configs.provider, videoCliAccountId: configs.videoCliAccountId })
+        const config = db.select({
+          provider: configs.provider,
+          videoCliAccountId: configs.videoCliAccountId,
+          ownerUsername: configs.ownerUsername,
+          ownerGroupId: configs.ownerGroupId,
+        })
           .from(configs).where(eq(configs.id, body.configId)).get()
+        if (config && !canAccessResource(resolveAccessContext(c), config)) {
+          throw new ScriptVideoStoreError('所选视频模型配置不存在或无权使用', 404, 'NOT_FOUND')
+        }
         const wholeSeconds = config?.provider ? scriptVideoCapabilities(config.provider, body.model.trim())?.wholeSeconds : undefined
         if (config?.provider === 'jimeng') {
           try { requireJimengPrivateAccess(c) }

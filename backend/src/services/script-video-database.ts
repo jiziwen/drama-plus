@@ -161,16 +161,42 @@ export class ScriptVideoDatabase {
     kind: 'storyboard_templates' | 'combat_templates' | 'asset_extraction_templates',
     id: string,
     ownerGroupId: string | null,
+    ownerUsername?: string | null,
   ) {
+    if (ownerUsername !== undefined) {
+      return this.db.prepare(`UPDATE ${kind} SET owner_group_id=?, owner_username=? WHERE id=?`).run(ownerGroupId, ownerUsername, id).changes > 0
+    }
     return this.db.prepare(`UPDATE ${kind} SET owner_group_id=? WHERE id=?`).run(ownerGroupId, id).changes > 0
   }
 
   clearDeletedGroup(groupId: string) {
+    let changes = 0
     this.db.transaction(() => {
       for (const table of ['projects', 'storyboard_templates', 'combat_templates', 'asset_extraction_templates']) {
-        this.db.prepare(`UPDATE ${table} SET owner_group_id=NULL WHERE owner_group_id=?`).run(groupId)
+        changes += this.db.prepare(`UPDATE ${table} SET owner_group_id=NULL, owner_username=NULL WHERE owner_group_id=?`).run(groupId).changes
       }
     })()
+    return changes
+  }
+
+  releaseGroupsNotIn(populatedGroupIds: string[]) {
+    let changes = 0
+    const tables = ['projects', 'storyboard_templates', 'combat_templates', 'asset_extraction_templates']
+    this.db.transaction(() => {
+      if (!populatedGroupIds.length) {
+        for (const table of tables) {
+          changes += this.db.prepare(`UPDATE ${table} SET owner_group_id=NULL, owner_username=NULL WHERE owner_group_id IS NOT NULL`).run().changes
+        }
+        return
+      }
+      const placeholders = populatedGroupIds.map(() => '?').join(',')
+      for (const table of tables) {
+        changes += this.db
+          .prepare(`UPDATE ${table} SET owner_group_id=NULL, owner_username=NULL WHERE owner_group_id IS NOT NULL AND owner_group_id NOT IN (${placeholders})`)
+          .run(...populatedGroupIds).changes
+      }
+    })()
+    return changes
   }
 
   directory() {

@@ -934,6 +934,7 @@ watch(settingsRevision, () => {
   void loadModels()
 })
 watch(groupRevision, () => {
+  void loadModels()
   if (!streaming.value) void loadSessions()
 })
 

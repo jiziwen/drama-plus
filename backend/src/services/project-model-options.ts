@@ -2,7 +2,7 @@ import { and, desc, eq, inArray } from 'drizzle-orm'
 import { z } from 'zod'
 import { db, schema } from '../db/index.js'
 import { isMidjourneyImagine } from './adapters/midjourney-image.js'
-import { getGlobalDefaultModel, isOfficialProvider } from './ai.js'
+import { canAccessAiConfigRow, canListAiConfigRow, getGlobalDefaultModel, isOfficialProvider } from './ai.js'
 import { parseComfySettings } from './comfyui.js'
 import { assertImageMode } from './media-selection.js'
 
@@ -19,9 +19,11 @@ export function projectModelOptions(filters: { configId?: number; imageMode?: 't
   const rows = db.select({
     id: configs.id, name: configs.name, serviceType: configs.serviceType,
     provider: configs.provider, baseUrl: configs.baseUrl, model: configs.model, settings: configs.settings,
+    ownerUsername: configs.ownerUsername, ownerGroupId: configs.ownerGroupId,
   }).from(configs).where(and(eq(configs.isActive, true), inArray(configs.serviceType, projectModelKind.options),
     filters.configId === undefined ? undefined : eq(configs.id, filters.configId)))
     .orderBy(desc(configs.priority), configs.id).all()
+    .filter(row => filters.configId !== undefined ? canAccessAiConfigRow(row) : canListAiConfigRow(row))
 
   const options = rows.flatMap(row => {
     const kind = row.serviceType as ProjectModelKind

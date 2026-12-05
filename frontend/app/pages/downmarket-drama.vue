@@ -796,7 +796,10 @@ const { revision: groupRevision } = useActiveGroup()
 onMounted(loadDirectory)
 onMounted(loadModels)
 watch(settingsRevision, loadModels)
-watch(groupRevision, loadDirectory)
+watch(groupRevision, () => {
+  void loadModels()
+  void loadDirectory()
+})
 onBeforeUnmount(() => { alive = false; if (pollTimer) clearTimeout(pollTimer) })
 </script>
 

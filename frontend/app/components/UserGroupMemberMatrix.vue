@@ -2,18 +2,18 @@
   <div class="ug-panel">
     <form class="card svc-group ug-card" @submit.prevent="registerNewUser">
       <div class="ug-section-head">
-        <h3>预登记用户</h3>
-        <span class="settings-desc">登录过的账号会自动出现在下方；也可以先输入新用户名并提前勾好它要加入的分组。</span>
+        <h3>预登记普通用户</h3>
+        <span class="settings-desc">登录过的普通账号会自动出现在下方（管理员拥有全站权限，不参与分组）；也可以提前登记新用户名并勾选分组。</span>
       </div>
       <div class="ug-register-row">
-        <input v-model.trim="newUsername" class="input" placeholder="输入站点登录用户名（需与 Caddy 账号一致）" maxlength="128" :disabled="Boolean(busyKey)" />
+        <input v-model.trim="newUsername" class="input" placeholder="输入普通站点登录用户名（需与 Caddy 账号一致）" maxlength="128" :disabled="Boolean(busyKey)" />
         <button type="submit" class="btn btn-sm" :disabled="Boolean(busyKey) || !newUsername">加入列表</button>
       </div>
     </form>
 
     <div class="card svc-group ug-card">
       <div v-if="!users.length" class="ug-empty">
-        <p class="settings-desc">暂无已知用户记录。</p>
+        <p class="settings-desc">暂无普通用户记录（管理员账号不参与分组）。可先在上方预登记普通用户账号。</p>
       </div>
       <div v-else class="ug-user-list">
         <div v-for="user in users" :key="user.username" class="ug-user-row">
@@ -52,7 +52,7 @@ const props = defineProps<{
   groups: AdminUserGroup[]
   users: AdminKnownUser[]
 }>()
-const emit = defineEmits<{ changed: [] }>()
+const emit = defineEmits<{ changed: [payload?: { releasedResourceCount?: number }] }>()
 
 const newUsername = ref('')
 const busyKey = ref('')
@@ -93,8 +93,11 @@ async function toggleUserGroup(user: AdminKnownUser, groupId: string) {
     : [...user.groupIds, groupId]
   busyKey.value = `user:${user.username}`
   try {
-    await userGroupAPI.setUserGroups(user.username, next)
-    emit('changed')
+    const res = await userGroupAPI.setUserGroups(user.username, next)
+    if (res.releasedResourceCount > 0) {
+      toast.info(`已更新 ${user.username} 的分组；原空分组的 ${res.releasedResourceCount} 项数据已自动放回存量数据池`)
+    }
+    emit('changed', { releasedResourceCount: res.releasedResourceCount })
   } catch (e) {
     toastError(e)
   } finally {
@@ -120,6 +123,6 @@ async function toggleUserGroup(user: AdminKnownUser, groupId: string) {
   padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
   background: transparent; color: var(--text-2); font-size: 12px; cursor: pointer;
 }
-.ug-toggle-chip.on { border-color: var(--accent); background: var(--accent-soft, var(--bg-2)); color: var(--text-0); font-weight: 600; }
+.ug-toggle-chip.on { border-color: var(--accent); background: var(--accent-soft, var(--accent-bg, var(--bg-2))); color: var(--text-0); font-weight: 600; }
 .ug-empty { text-align: center; padding: 14px 0; }
 </style>

@@ -1686,23 +1686,28 @@ export class ScriptVideoStore {
     assertId(id)
     return this.catalog.projectOwner(id)
   }
-  async setProjectOwner(id: string, ownerGroupId: string | null) {
+  async setProjectOwner(id: string, ownerGroupId: string | null, ownerUsername?: string | null) {
     await this.init
     assertId(id)
-    return this.catalog.setProjectOwner(id, ownerGroupId)
+    return this.catalog.setProjectOwner(id, ownerGroupId, ownerUsername)
   }
   async setTemplateOwner(
     kind: 'storyboard_templates' | 'combat_templates' | 'asset_extraction_templates',
     id: string,
     ownerGroupId: string | null,
+    ownerUsername?: string | null,
   ) {
     await this.init
     assertId(id)
-    return this.catalog.setTemplateOwner(kind, id, ownerGroupId)
+    return this.catalog.setTemplateOwner(kind, id, ownerGroupId, ownerUsername)
   }
   async clearDeletedGroup(groupId: string) {
     await this.init
-    this.catalog.clearDeletedGroup(groupId)
+    return this.catalog.clearDeletedGroup(groupId)
+  }
+  async releaseGroupsNotIn(populatedGroupIds: string[]) {
+    await this.init
+    return this.catalog.releaseGroupsNotIn(populatedGroupIds)
   }
   async summary(id: string) {
     await this.init

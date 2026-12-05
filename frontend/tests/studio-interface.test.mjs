@@ -341,6 +341,7 @@ test('all settings query tabs work, storage loads on first open, mounting only c
       phone: { open: vue.ref(false), challenge: vue.ref(undefined) },
     }) },
     '~/composables/useSiteSession': { useSiteSession: () => ({ account: siteAccount }) },
+    '~/composables/useActiveGroup': { useActiveGroup: () => ({ revision: vue.ref(0) }) },
     '~/composables/useToast': { toastError(error) { throw error } }, 'vue-i18n': { useI18n: () => ({ t: key => key }) },
     '~/composables/useApi': Object.fromEntries(['aiConfigAPI', 'promptAPI', 'releaseNotesAPI', 'skillsAPI', 'storageAPI', 'stylePresetAPI'].map(name => [name, apiGroup(name)])),
     '~/composables/useDesktopBridge': { useDesktopBridge: () => null }, '~/composables/useMigrateState': { useMigrateState: () => ({}) },

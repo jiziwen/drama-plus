@@ -14,6 +14,13 @@ import {
 import { hasLoopbackAccess } from '../utils/private-access.js'
 import { badRequest, success } from '../utils/response.js'
 import { trustedSiteLoginScope } from './site-session.js'
+import { resolveAccessContext, resolveCreateOwner } from '../services/user-access.js'
+import {
+  canAccessVideoCliAccount,
+  filterAccessibleVideoCliAccounts,
+  forgetVideoCliAccountOwner,
+  rememberCreatedVideoCliAccountOwner,
+} from '../services/video-cli-account-access.js'
 import { whileVideoCliAccountRemoving } from '../services/video-cli-tasks.js'
 
 const app = new Hono<{ Variables: { libtvLocal: boolean; libtvLoginScope: string | undefined } }>()
@@ -77,8 +84,15 @@ app.use('*', async (c, next) => {
 
 const accountName = z.strictObject({ name: z.string().trim().min(1).max(80) })
 const newAccount = z.strictObject({ name: accountName.shape.name.optional() })
-app.get('/accounts', c => success(c, { accounts: listVideoCliAccounts('libtv'), activeAccountId: getActiveVideoCliAccountId('libtv') }))
+app.get('/accounts', c => {
+  const ctx = resolveAccessContext(c)
+  const accounts = filterAccessibleVideoCliAccounts(ctx, 'libtv', listVideoCliAccounts('libtv'))
+  const rawActive = getActiveVideoCliAccountId('libtv')
+  return success(c, { accounts, activeAccountId: accounts.some(a => a.id === rawActive) ? rawActive : (accounts[0]?.id ?? '') })
+})
 app.post('/accounts', bodyLimit({ maxSize: 1024 }), async c => {
+  const ctx = resolveAccessContext(c)
+  const owner = resolveCreateOwner(ctx)
   const raw = await c.req.text()
   let input: unknown = {}
   if (raw.trim()) {
@@ -86,28 +100,48 @@ app.post('/accounts', bodyLimit({ maxSize: 1024 }), async c => {
   }
   const parsed = newAccount.safeParse(input)
   if (!parsed.success) return badRequest(c, '请输入 1–80 个字的账号名称。')
-  return success(c, createVideoCliAccount('libtv', parsed.data.name))
+  const createdAccount = createVideoCliAccount('libtv', parsed.data.name)
+  rememberCreatedVideoCliAccountOwner('libtv', createdAccount.id, owner)
+  return success(c, createdAccount)
 })
 app.put('/accounts/:id', bodyLimit({ maxSize: 1024 }), async c => {
+  const id = c.req.param('id')
+  if (!canAccessVideoCliAccount(resolveAccessContext(c), 'libtv', id)) {
+    throw new VideoCliAccountError('所选视频账号不存在', 404)
+  }
   const parsed = accountName.safeParse(await c.req.json().catch(() => null))
   if (!parsed.success) return badRequest(c, '请输入 1–80 个字的账号名称。')
-  return success(c, renameVideoCliAccount('libtv', c.req.param('id'), parsed.data.name))
+  return success(c, renameVideoCliAccount('libtv', id, parsed.data.name))
 })
 app.post('/accounts/:id/activate', c => {
-  setActiveVideoCliAccount('libtv', c.req.param('id'))
-  return success(c, { activeAccountId: c.req.param('id') })
+  const id = c.req.param('id')
+  if (!canAccessVideoCliAccount(resolveAccessContext(c), 'libtv', id)) {
+    throw new VideoCliAccountError('所选视频账号不存在', 404)
+  }
+  setActiveVideoCliAccount('libtv', id)
+  return success(c, { activeAccountId: id })
 })
 app.delete('/accounts/:id', async c => {
+  const ctx = resolveAccessContext(c)
   const id = resolveVideoCliAccountId('libtv', c.req.param('id'))
+  if (!canAccessVideoCliAccount(ctx, 'libtv', id)) {
+    throw new VideoCliAccountError('所选视频账号不存在', 404)
+  }
   await whileVideoCliAccountRemoving('libtv', id, async () => {
     await withLibTVAccount(id, () => disconnectLibTVAccount({ removeIfUnauthenticated: true }))
     removeVideoCliAccount('libtv', id)
+    forgetVideoCliAccountOwner('libtv', id)
   })
-  return success(c, { accounts: listVideoCliAccounts('libtv'), activeAccountId: getActiveVideoCliAccountId('libtv') })
+  const accounts = filterAccessibleVideoCliAccounts(ctx, 'libtv', listVideoCliAccounts('libtv'))
+  const rawActive = getActiveVideoCliAccountId('libtv')
+  return success(c, { accounts, activeAccountId: accounts.some(a => a.id === rawActive) ? rawActive : (accounts[0]?.id ?? '') })
 })
 
 app.use('*', async (c, next) => {
   const id = resolveVideoCliAccountId('libtv', c.req.query('accountId') ?? c.req.query('account_id'))
+  if (!canAccessVideoCliAccount(resolveAccessContext(c), 'libtv', id)) {
+    throw new VideoCliAccountError('所选视频账号不存在', 404)
+  }
   return withLibTVAccount(id, next)
 })
 

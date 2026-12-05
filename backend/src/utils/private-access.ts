@@ -148,6 +148,16 @@ export function isReleaseNotesAdministrator(username: string) {
   return !!username && username === process.env.RELEASE_NOTES_ADMIN_USER?.trim()
 }
 
+export function isSiteAdministratorUsername(username: string) {
+  const clean = username.trim()
+  if (!clean) return false
+  const local = localSiteCredentials()
+  if (local && local.mode !== 'invalid') {
+    return clean === local.administrator
+  }
+  return isReleaseNotesAdministrator(clean)
+}
+
 export function hasReleaseNotesAdminAccess(c: Context) {
   const localIdentity = c.get('localSiteIdentity')
   if (localIdentity) return localIdentity.administrator

@@ -22,12 +22,14 @@ import {useI18n} from 'vue-i18n'
 import {aiConfigAPI} from '~/composables/useApi'
 const {t}=useI18n(),route=useRoute()
 const {open:openSettings,revision:settingsRevision}=useSettingsPanel()
+const {revision:groupRevision}=useActiveGroup()
 const {open:openFeedback}=useFeedbackPanel()
 const {interfaceTarget}=useStudioInterface()
 const missingConfigLabels=ref([])
 async function checkAiConfigs(){try{const configs=await aiConfigAPI.list();missingConfigLabels.value=Object.entries({text:t('common.serviceType.text'),image:t('common.serviceType.image'),video:t('common.serviceType.video')}).filter(([type])=>!configs.some(c=>c.service_type===type&&c.is_active)).map(([,label])=>label)}catch{/* Keep navigation available if the server is temporarily offline. */}}
 onMounted(checkAiConfigs)
 watch(settingsRevision,checkAiConfigs)
+watch(groupRevision,checkAiConfigs)
 watch(()=>route.path,checkAiConfigs)
 </script>
 <style scoped>

@@ -264,6 +264,7 @@ export interface AdminKnownUser {
 
 export type AdminResourceKind =
   | 'script_project'
+  | 'ai_config'
   | 'legacy_drama'
   | 'novel_project'
   | 'downmarket_drama'
@@ -304,9 +305,9 @@ export const userGroupAPI = {
   addMembers: (groupId: string, usernames: string[]) =>
     api.post<{ groupId: string; members: string[] }>(`/user-groups/admin/groups/${encodeURIComponent(groupId)}/members`, { usernames }),
   removeMember: (groupId: string, username: string) =>
-    api.del<{ groupId: string; members: string[] }>(`/user-groups/admin/groups/${encodeURIComponent(groupId)}/members/${encodeURIComponent(username)}`),
+    api.del<{ groupId: string; members: string[]; releasedResourceCount: number }>(`/user-groups/admin/groups/${encodeURIComponent(groupId)}/members/${encodeURIComponent(username)}`),
   setUserGroups: (username: string, groupIds: string[]) =>
-    api.put<{ username: string; groupIds: string[] }>(`/user-groups/admin/users/${encodeURIComponent(username)}/groups`, { groupIds }),
+    api.put<{ username: string; groupIds: string[]; releasedResourceCount: number }>(`/user-groups/admin/users/${encodeURIComponent(username)}/groups`, { groupIds }),
   listResources: (params?: { group?: string; kind?: string }) => {
     const query = new URLSearchParams()
     if (params?.group) query.set('group', params.group)

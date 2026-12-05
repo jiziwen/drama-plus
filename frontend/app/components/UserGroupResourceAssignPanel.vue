@@ -18,14 +18,28 @@
             aria-label="按资源类型筛选"
           />
         </div>
-        <input v-model.trim="resourceKeyword" class="input ug-search" placeholder="搜索项目/会话/模板名称…" />
+        <input v-model.trim="resourceKeyword" class="input ug-search" placeholder="搜索项目/AI配置/会话/模板名称…" />
       </div>
 
+      <p v-if="!populatedGroups.length" class="ug-hint" role="note">
+        当前还没有包含成员的分组；请先在「分组与成员」中为分组添加普通用户，再将存量数据分配过去。
+      </p>
+
       <div class="ug-assign-bar">
-        <label class="ug-check-all">
-          <input type="checkbox" :checked="allVisibleSelected" :disabled="!filteredResources.length" @change="toggleSelectAll" />
-          全选当前 ({{ selectedKeys.size }}/{{ filteredResources.length }})
-        </label>
+        <div class="ug-assign-left">
+          <label class="ug-check-all">
+            <input type="checkbox" :checked="allVisibleSelected" :disabled="!filteredResources.length" @change="toggleSelectAll" />
+            全选当前 ({{ selectedKeys.size }}/{{ filteredResources.length }})
+          </label>
+          <button
+            v-if="sectionCount > 1"
+            type="button"
+            class="btn btn-sm ug-fold-btn"
+            @click="toggleExpandAll"
+          >
+            {{ allSectionsExpanded ? '全部收起' : '全部展开' }}
+          </button>
+        </div>
         <div class="ug-assign-controls">
           <span class="ug-assign-label">归属到：</span>
           <div class="ug-target-select">
@@ -36,23 +50,24 @@
               aria-label="选择目标归属分组"
             />
           </div>
-          <button type="button" class="btn btn-primary btn-sm" :disabled="assigning || !selectedKeys.size" @click="applyAssignment">
+          <button type="button" class="btn btn-primary btn-sm" :disabled="!canSubmitAssignment" @click="applyAssignment">
             {{ assigning ? '分配中…' : `确认分配 (${selectedKeys.size})` }}
           </button>
         </div>
       </div>
 
       <p v-if="loadingResources" class="settings-desc" role="status">正在加载数据列表…</p>
-      <p v-else-if="!filteredResources.length" class="settings-desc ug-empty">当前筛选条件下暂无数据。</p>
-      <div v-else class="ug-resource-list">
-        <label v-for="item in filteredResources" :key="resourceKey(item)" class="ug-resource-row">
-          <input type="checkbox" :checked="selectedKeys.has(resourceKey(item))" @change="toggleResourceSelection(item)" />
-          <span class="ug-kind-tag">{{ resourceKindLabels[item.kind] }}</span>
-          <span class="ug-resource-title">{{ item.title }}</span>
-          <span class="ug-resource-owner">{{ groupNameOf(item.ownerGroupId) }}</span>
-          <small v-if="item.ownerUsername" class="settings-desc">{{ item.ownerUsername }}</small>
-        </label>
-      </div>
+      <p v-else-if="!filteredResources.length" class="settings-desc ug-empty">当前筛选条件下暂无数据，可切换上方归属筛选查看全部数据。</p>
+      <UserGroupResourceGroupList
+        v-else
+        ref="groupListRef"
+        :items="filteredResources"
+        :selected-keys="selectedKeys"
+        :owner-label-of="ownerLabelOf"
+        :auto-expand-all="Boolean(resourceKeyword.trim()) || resourceKindFilter !== 'all'"
+        @toggle-item="toggleResourceSelection"
+        @toggle-section="toggleSectionSelection"
+      />
     </div>
   </div>
 </template>
@@ -60,6 +75,7 @@
 <script setup lang="ts">
 import { toast } from 'vue-sonner'
 import BaseSelect from '~/components/BaseSelect.vue'
+import UserGroupResourceGroupList from '~/components/UserGroupResourceGroupList.vue'
 import { toastError } from '~/composables/useToast'
 import {
   userGroupAPI,
@@ -72,37 +88,57 @@ const UNGROUPED_TARGET = '__ungrouped__'
 
 const resourceKindLabels: Record<AdminResourceKind, string> = {
   script_project: '剧本转视频',
-  legacy_drama: '历史画廊',
+  ai_config: 'AI 服务配置',
   novel_project: '小说转剧本',
   downmarket_drama: '一键下沉',
   ai_chat: 'AI 聊天',
   storyboard_template: '分镜模板',
   combat_template: '打斗模板',
   asset_extraction_template: '资产提取模板',
+  legacy_drama: '历史画廊',
 }
 
 const props = defineProps<{
   groups: AdminUserGroup[]
   ungroupedResourceCount: number
   totalResourceCount: number
+  presetGroupFilter?: string
 }>()
 const emit = defineEmits<{ assigned: [] }>()
 
-const resourceGroupFilter = ref('ungrouped')
+const populatedGroups = computed(() => props.groups.filter(g => g.members.length > 0))
+
+function pickSmartDefaultFilter() {
+  if (props.presetGroupFilter) return props.presetGroupFilter
+  if (props.ungroupedResourceCount > 0) return 'ungrouped'
+  return 'all'
+}
+
+function pickSmartTargetGroup(currentFilter: string) {
+  const alternative = populatedGroups.value.find(g => g.id !== currentFilter)
+  if (alternative) return alternative.id
+  return UNGROUPED_TARGET
+}
+
+const resourceGroupFilter = ref(pickSmartDefaultFilter())
 const resourceKindFilter = ref('all')
 const resourceKeyword = ref('')
 const resources = ref<AdminResourceItem[]>([])
 const loadingResources = ref(false)
 const selectedKeys = ref(new Set<string>())
-const assignTargetGroupId = ref(props.groups[0]?.id ?? UNGROUPED_TARGET)
+const assignTargetGroupId = ref(pickSmartTargetGroup(resourceGroupFilter.value))
 const assigning = ref(false)
+const groupListRef = ref<InstanceType<typeof UserGroupResourceGroupList> | null>(null)
 
 const resourceKey = (item: Pick<AdminResourceItem, 'kind' | 'id'>) => `${item.kind}:${item.id}`
 
 const groupFilterOptions = computed(() => [
-  { value: 'ungrouped', label: `仅看未分组 (${props.ungroupedResourceCount})` },
   { value: 'all', label: `全部数据 (${props.totalResourceCount})` },
-  ...props.groups.map(g => ({ value: g.id, label: `${g.name} (${g.resourceCount})` })),
+  { value: 'ungrouped', label: `存量未分组 (${props.ungroupedResourceCount})` },
+  ...populatedGroups.value.map(g => ({
+    value: g.id,
+    label: `${g.name} (${g.resourceCount})`,
+  })),
 ])
 
 const kindFilterOptions = computed(() => [
@@ -111,8 +147,12 @@ const kindFilterOptions = computed(() => [
 ])
 
 const targetGroupOptions = computed(() => [
-  ...props.groups.map(g => ({ value: g.id, label: g.name })),
-  { value: UNGROUPED_TARGET, label: '设为未分组（仅管理员/创建者可见）' },
+  ...props.groups.map(g => ({
+    value: g.id,
+    label: g.members.length === 0 ? `${g.name}（请先添加成员）` : g.name,
+    disabled: g.members.length === 0,
+  })),
+  { value: UNGROUPED_TARGET, label: '放回存量数据池（未分组）' },
 ])
 
 const filteredResources = computed(() => {
@@ -127,9 +167,24 @@ const allVisibleSelected = computed(() =>
   filteredResources.value.length > 0 && filteredResources.value.every(item => selectedKeys.value.has(resourceKey(item))),
 )
 
-function groupNameOf(groupId: string | null) {
+const sectionCount = computed(() => Number(groupListRef.value?.sectionCount ?? 0))
+const allSectionsExpanded = computed(() => Boolean(groupListRef.value?.allExpanded))
+
+const targetGroupIdValue = computed(() =>
+  assignTargetGroupId.value === UNGROUPED_TARGET ? null : assignTargetGroupId.value,
+)
+
+const canSubmitAssignment = computed(() => {
+  if (assigning.value || !selectedKeys.value.size) return false
+  const target = targetGroupIdValue.value
+  if (target !== null && !populatedGroups.value.some(g => g.id === target)) return false
+  return resources.value.some(item => selectedKeys.value.has(resourceKey(item)) && item.ownerGroupId !== target)
+})
+
+function ownerLabelOf(groupId: string | null) {
   if (!groupId) return '未分组'
-  return props.groups.find(g => g.id === groupId)?.name || '未分组'
+  const group = props.groups.find(g => g.id === groupId)
+  return group ? group.name : '未分组'
 }
 
 async function loadResources() {
@@ -155,23 +210,39 @@ function toggleResourceSelection(item: AdminResourceItem) {
   selectedKeys.value = next
 }
 
+function toggleSectionSelection(items: AdminResourceItem[]) {
+  const allSelected = items.length > 0 && items.every(item => selectedKeys.value.has(resourceKey(item)))
+  const next = new Set(selectedKeys.value)
+  for (const item of items) {
+    const key = resourceKey(item)
+    if (allSelected) next.delete(key)
+    else next.add(key)
+  }
+  selectedKeys.value = next
+}
+
 function toggleSelectAll() {
   selectedKeys.value = allVisibleSelected.value
     ? new Set()
     : new Set(filteredResources.value.map(resourceKey))
 }
 
+function toggleExpandAll() {
+  if (allSectionsExpanded.value) groupListRef.value?.collapseAll()
+  else groupListRef.value?.expandAll()
+}
+
 async function applyAssignment() {
-  if (assigning.value || !selectedKeys.value.size) return
+  if (!canSubmitAssignment.value) return
+  const targetGroupId = targetGroupIdValue.value
   const items = resources.value
-    .filter(item => selectedKeys.value.has(resourceKey(item)))
+    .filter(item => selectedKeys.value.has(resourceKey(item)) && item.ownerGroupId !== targetGroupId)
     .map(item => ({ kind: item.kind, id: item.id }))
   if (!items.length) return
   assigning.value = true
   try {
-    const targetGroupId = assignTargetGroupId.value === UNGROUPED_TARGET ? null : assignTargetGroupId.value
     const res = await userGroupAPI.assignResources(targetGroupId, items)
-    toast.success(`已将 ${res.updated} 项数据分配至「${groupNameOf(targetGroupId)}」`)
+    toast.success(`已将 ${res.updated} 项数据分配至「${ownerLabelOf(targetGroupId)}」`)
     emit('assigned')
     await loadResources()
   } catch (e) {
@@ -181,14 +252,24 @@ async function applyAssignment() {
   }
 }
 
-watch(() => props.groups, next => {
-  if (resourceGroupFilter.value !== 'all' && resourceGroupFilter.value !== 'ungrouped' && !next.some(g => g.id === resourceGroupFilter.value)) {
-    resourceGroupFilter.value = 'ungrouped'
+watch(() => props.presetGroupFilter, next => {
+  if (next) {
+    resourceGroupFilter.value = next
+    assignTargetGroupId.value = pickSmartTargetGroup(next)
   }
-  if (assignTargetGroupId.value !== UNGROUPED_TARGET && !next.some(g => g.id === assignTargetGroupId.value)) {
-    assignTargetGroupId.value = next[0]?.id ?? UNGROUPED_TARGET
-  } else if (assignTargetGroupId.value === UNGROUPED_TARGET && next.length === 1 && !resources.value.length) {
-    assignTargetGroupId.value = next[0]!.id
+})
+watch(() => props.groups, () => {
+  if (resourceGroupFilter.value !== 'all' && resourceGroupFilter.value !== 'ungrouped'
+    && !populatedGroups.value.some(g => g.id === resourceGroupFilter.value)) {
+    resourceGroupFilter.value = props.ungroupedResourceCount > 0 ? 'ungrouped' : 'all'
+  }
+  if (assignTargetGroupId.value !== UNGROUPED_TARGET && !populatedGroups.value.some(g => g.id === assignTargetGroupId.value)) {
+    assignTargetGroupId.value = pickSmartTargetGroup(resourceGroupFilter.value)
+  }
+})
+watch(resourceGroupFilter, next => {
+  if (assignTargetGroupId.value === next) {
+    assignTargetGroupId.value = pickSmartTargetGroup(next)
   }
 })
 watch([resourceGroupFilter, resourceKindFilter], loadResources)
@@ -200,27 +281,21 @@ defineExpose({ reload: loadResources })
 .ug-panel { display: grid; gap: 12px; }
 .ug-card { padding: 16px; display: grid; gap: 12px; }
 .ug-resource-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.ug-select-box { flex: 0 0 186px; min-width: 150px; }
+.ug-select-box { flex: 0 0 205px; min-width: 160px; }
 .ug-search { flex: 1 1 180px; }
+.ug-hint {
+  margin: 0; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 12.5px;
+  color: var(--text-2); background: var(--bg-2); border: 1px solid var(--border);
+}
 .ug-assign-bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
   padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-2);
 }
+.ug-assign-left { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ug-check-all { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-1); cursor: pointer; }
+.ug-fold-btn { padding: 3px 9px; font-size: 12px; }
 .ug-assign-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
 .ug-assign-label { color: var(--text-2); white-space: nowrap; }
-.ug-target-select { width: 220px; max-width: 100%; }
-.ug-resource-list { display: grid; gap: 6px; max-height: 360px; overflow-y: auto; }
-.ug-resource-row {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
-}
-.ug-resource-row:hover { background: var(--bg-hover); }
-.ug-kind-tag {
-  flex: none; padding: 2px 7px; border-radius: 4px; background: var(--bg-2);
-  color: var(--text-2); font-size: 11px;
-}
-.ug-resource-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--text-0); }
-.ug-resource-owner { flex: none; font-size: 12px; color: var(--text-2); }
+.ug-target-select { width: 230px; max-width: 100%; }
 .ug-empty { text-align: center; padding: 14px 0; }
 </style>

@@ -35,6 +35,7 @@ import { aiConfigAPI } from '~/composables/useApi'
 const route = useRoute()
 const { interfaceLink, interfaceTarget } = useStudioInterface()
 const { open: openSettings, isOpen, revision } = useSettingsPanel()
+const { revision: groupRevision } = useActiveGroup()
 const { open: openFeedback, isOpen: feedbackOpen } = useFeedbackPanel()
 useHead({ link: [{ rel: 'stylesheet', href: '/studio/vendor/fonts.css' }] })
 const sky = ref<HTMLElement | null>(null)
@@ -63,6 +64,7 @@ onMounted(async () => {
 })
 watch([isOpen, feedbackOpen], visibility)
 watch(revision, checkConfigs)
+watch(groupRevision, checkConfigs)
 onBeforeUnmount(() => { alive = false; document.removeEventListener('visibilitychange', visibility); window.removeEventListener('cinematic-screening-change', screeningChange); field?.destroy() })
 </script>
 

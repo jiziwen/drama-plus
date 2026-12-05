@@ -34,6 +34,7 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   const listPanel = read('components/UserGroupListPanel.vue')
   const matrixPanel = read('components/UserGroupMemberMatrix.vue')
   const assignPanel = read('components/UserGroupResourceAssignPanel.vue')
+  const groupList = read('components/UserGroupResourceGroupList.vue')
 
   assert.match(settings, /tab === 'groups' && canPublishUpdates/)
   assert.match(settings, /<UserGroupSettings \/>/)
@@ -50,17 +51,38 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   assert.match(panel, /<UserGroupMemberMatrix/)
   assert.match(panel, /<UserGroupResourceAssignPanel/)
   assert.match(listPanel, /userGroupAPI\.createGroup/)
+  assert.doesNotMatch(listPanel, /空组 · 仅管理员可见/)
+  assert.match(listPanel, /manageResources/)
   assert.match(matrixPanel, /userGroupAPI\.setUserGroups\(/)
+  assert.match(matrixPanel, /管理员.*不参与分组/)
   assert.match(assignPanel, /userGroupAPI\.assignResources\(/)
+  assert.match(assignPanel, /<UserGroupResourceGroupList/)
+  assert.match(assignPanel, /disabled: g\.members\.length === 0/)
+  assert.doesNotMatch(assignPanel, /empty_groups/)
+  assert.match(assignPanel, /ai_config: 'AI 服务配置'/)
   assert.match(assignPanel, /<BaseSelect/)
   assert.doesNotMatch(assignPanel, /<select\b/)
+  assert.doesNotMatch(groupList, /<select\b/)
+  assert.match(groupList, /toggleSection/)
+  assert.match(groupList, /toggleExpand/)
+
+  assert.match(read('composables/useSiteSession.ts'), /resetActiveGroup\(\)/)
+  assert.match(read('components/SettingsContent.vue'), /watch\(groupRevision/)
+  assert.match(read('layouts/cinematic.vue'), /watch\(groupRevision/)
+  assert.match(read('layouts/default.vue'), /watch\(groupRevision/)
 
   for (const [name, content] of [
     ['UserGroupSettings.vue', panel],
     ['UserGroupListPanel.vue', listPanel],
     ['UserGroupMemberMatrix.vue', matrixPanel],
     ['UserGroupResourceAssignPanel.vue', assignPanel],
+    ['UserGroupResourceGroupList.vue', groupList],
     ['SiteSessionMenu.vue', menu],
+    ['backend/src/routes/user-groups.ts', readFileSync(new URL('../../backend/src/routes/user-groups.ts', import.meta.url), 'utf8')],
+    ['backend/src/services/user-group-service.ts', readFileSync(new URL('../../backend/src/services/user-group-service.ts', import.meta.url), 'utf8')],
+    ['backend/src/services/user-group-resources.ts', readFileSync(new URL('../../backend/src/services/user-group-resources.ts', import.meta.url), 'utf8')],
+    ['backend/src/services/user-access.ts', readFileSync(new URL('../../backend/src/services/user-access.ts', import.meta.url), 'utf8')],
+    ['backend/src/services/video-cli-account-access.ts', readFileSync(new URL('../../backend/src/services/video-cli-account-access.ts', import.meta.url), 'utf8')],
   ]) {
     const lines = content.split('\n').length
     assert.ok(lines < 500, `${name} should stay under 500 lines (got ${lines})`)

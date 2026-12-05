@@ -4005,6 +4005,8 @@ watch(groupRevision, async () => {
   void loadAssetExtractionTemplates()
   void loadStoryboardTemplates()
   void loadCombatTemplates()
+  void loadTextModelOptions()
+  void loadVoiceGenerationOptions()
   try {
     const rows = await scriptVideoRequest<Pick<PreviewProject, 'id' | 'title' | 'revision'>[]>('/projects?view=summary')
     if (!alive) return
@@ -4014,6 +4016,8 @@ watch(groupRevision, async () => {
       if (!localProject(row.id)) acceptProject({ ...row, episodeId: '', assets: [], episodes: [] })
     }
     if (!nextIds.has(selectedProjectId.value)) {
+      editingAssetId.value = ''
+      dialog.value = null
       selectedProjectId.value = rows[0]?.id || ''
       selectedEpisodeId.value = ''
       episodeOpen.value = false

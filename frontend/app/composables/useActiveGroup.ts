@@ -61,6 +61,17 @@ export function useActiveGroup() {
     revision.value++
   }
 
+  function reset() {
+    enforce.value = false
+    username.value = ''
+    administrator.value = false
+    groups.value = []
+    allGroups.value = []
+    activeGroup.value = ALL_GROUPS_FILTER
+    setActiveGroupValue(ALL_GROUPS_FILTER)
+    loaded.value = false
+  }
+
   return {
     enforce,
     username,
@@ -74,5 +85,6 @@ export function useActiveGroup() {
     refresh,
     select,
     bumpRevision,
+    reset,
   }
 }

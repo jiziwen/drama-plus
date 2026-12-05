@@ -3,7 +3,7 @@
     <form class="card svc-group ug-card" @submit.prevent="createGroup">
       <div class="ug-section-head">
         <h3>新建分组</h3>
-        <span class="settings-desc">创建后即可添加成员，或将存量项目划归给该分组。</span>
+        <span class="settings-desc">创建后添加普通用户成员，即可将存量数据划归给该分组（管理员不参与分组）。</span>
       </div>
       <div class="ug-create-row">
         <input v-model.trim="createForm.name" class="input" placeholder="分组名称（如：制作一组、客户A组）" maxlength="80" required :disabled="creatingGroup" />
@@ -15,7 +15,7 @@
     </form>
 
     <div v-if="!groups.length" class="card svc-group ug-card ug-empty">
-      <p class="settings-desc">还没有创建任何分组。新建分组后，可将不同用户分配到对应分组实现数据隔离。</p>
+      <p class="settings-desc">还没有创建任何分组。新建分组并添加成员后，即可按组隔离项目与配置。</p>
     </div>
 
     <div v-else class="ug-group-list">
@@ -32,10 +32,20 @@
           <template v-else>
             <div class="ug-group-title-wrap">
               <h4>{{ group.name }}</h4>
-              <span class="ug-meta">{{ group.members.length }} 位成员 · {{ group.resourceCount }} 项数据</span>
+              <span class="ug-meta">
+                {{ group.members.length }} 位成员 ·
+                <template v-if="!group.members.length">暂无成员（添加成员后可分配数据）</template>
+                <button v-else-if="group.resourceCount > 0" type="button" class="ug-meta-link" @click="emit('manageResources', group.id)">
+                  {{ group.resourceCount }} 项数据
+                </button>
+                <template v-else>0 项数据</template>
+              </span>
               <p v-if="group.description" class="ug-desc">{{ group.description }}</p>
             </div>
             <div class="ug-group-actions">
+              <button v-if="group.members.length && group.resourceCount > 0" type="button" class="btn btn-sm" @click="emit('manageResources', group.id)">
+                管理数据
+              </button>
               <button type="button" class="btn btn-sm" @click="startGroupEdit(group)"><Pencil :size="13" /> 编辑</button>
               <button type="button" class="btn btn-sm btn-danger" @click="groupToDelete = group"><Trash2 :size="13" /> 删除</button>
             </div>
@@ -56,7 +66,7 @@
             <input
               v-model.trim="memberDrafts[group.id]"
               class="input"
-              placeholder="输入用户名添加到本组（多个可用逗号或空格分隔）"
+              placeholder="输入普通用户账号添加到本组（多个可用逗号或空格分隔，管理员不参与分组）"
               :disabled="busyKey === `add:${group.id}`"
             />
             <button type="submit" class="btn btn-sm" :disabled="busyKey === `add:${group.id}` || !memberDrafts[group.id]">
@@ -72,7 +82,7 @@
       title="删除分组"
       confirm-text="确认删除"
       :loading="deletingGroup"
-      :message="`确定删除分组「${groupToDelete?.name ?? ''}」？该分组下的历史项目和资产不会被删除，会自动回退为「未分组」（管理员仍可查看和重新分配）。`"
+      :message="`确定删除分组「${groupToDelete?.name ?? ''}」？该分组下的历史项目和配置不会被删除，会自动放回「存量未分组」数据池（仅管理员可见并重新分配）。`"
       @confirm="confirmDeleteGroup"
       @cancel="groupToDelete = null"
     />
@@ -85,8 +95,11 @@ import { toast } from 'vue-sonner'
 import { toastError } from '~/composables/useToast'
 import { userGroupAPI, type AdminUserGroup } from '~/composables/useApi'
 
-defineProps<{ groups: AdminUserGroup[] }>()
-const emit = defineEmits<{ changed: [payload?: { deletedGroupId?: string }] }>()
+const props = defineProps<{ groups: AdminUserGroup[] }>()
+const emit = defineEmits<{
+  changed: [payload?: { deletedGroupId?: string; releasedResourceCount?: number }]
+  manageResources: [groupId: string]
+}>()
 
 const createForm = reactive({ name: '', description: '' })
 const creatingGroup = ref(false)
@@ -171,10 +184,14 @@ async function addMembers(groupId: string) {
 
 async function removeMember(groupId: string, username: string) {
   if (busyKey.value) return
+  const group = props.groups.find(g => g.id === groupId)
   busyKey.value = `rm:${groupId}:${username}`
   try {
-    await userGroupAPI.removeMember(groupId, username)
-    emit('changed')
+    const res = await userGroupAPI.removeMember(groupId, username)
+    if (group && res.releasedResourceCount > 0) {
+      toast.info(`已移出 ${username}；分组「${group.name}」当前无成员，原组内 ${res.releasedResourceCount} 项数据已自动放回存量数据池`)
+    }
+    emit('changed', { releasedResourceCount: res.releasedResourceCount })
   } catch (e) {
     toastError(e)
   } finally {
@@ -192,7 +209,11 @@ async function removeMember(groupId: string, username: string) {
 .ug-group-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .ug-group-title-wrap { display: grid; gap: 4px; }
 .ug-group-title-wrap h4 { margin: 0; font-size: 15px; color: var(--text-0); }
-.ug-meta { font-size: 12px; color: var(--text-3); }
+.ug-meta { font-size: 12px; color: var(--text-3); display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.ug-meta-link {
+  border: 0; background: transparent; padding: 0; font: inherit; color: var(--accent-text, var(--accent));
+  cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
 .ug-desc { margin: 2px 0 0; font-size: 12.5px; color: var(--text-2); }
 .ug-group-actions { display: flex; gap: 6px; }
 .ug-edit-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto auto; gap: 8px; width: 100%; }

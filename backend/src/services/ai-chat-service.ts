@@ -3,7 +3,7 @@ import { and, desc, eq, inArray } from 'drizzle-orm'
 import { z } from 'zod'
 import { resolveScriptVideoTextModel } from '../agents/index.js'
 import { db, schema } from '../db/index.js'
-import { getActiveConfig, isOfficialProvider } from './ai.js'
+import { canListAiConfigRow, getActiveConfig, isOfficialProvider } from './ai.js'
 import type { ChatAttachmentInput } from './ai-chat-attachments.js'
 import type {
   ChatCompressionNotice,
@@ -125,10 +125,12 @@ export function listChatModels(): { models: ChatModelOption[]; defaultModel: Cha
     provider: schema.aiServiceConfigs.provider,
     isActive: schema.aiServiceConfigs.isActive,
     serviceType: schema.aiServiceConfigs.serviceType,
+    ownerUsername: schema.aiServiceConfigs.ownerUsername,
+    ownerGroupId: schema.aiServiceConfigs.ownerGroupId,
   }).from(schema.aiServiceConfigs).all()
   const providerByConfig = new Map(
     rows
-      .filter(row => row.isActive && row.serviceType === 'text' && isOfficialProvider('text', row.provider))
+      .filter(row => row.isActive && row.serviceType === 'text' && isOfficialProvider('text', row.provider) && canListAiConfigRow(row))
       .map(row => [row.id, row.provider || 'openai']),
   )
 

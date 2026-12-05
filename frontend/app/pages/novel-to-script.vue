@@ -677,6 +677,7 @@ watch(groupRevision, () => {
   } else {
     void openProject('')
   }
+  void loadModels()
 })
 onMounted(() => openProject(projectId.value))
 onBeforeUnmount(() => {

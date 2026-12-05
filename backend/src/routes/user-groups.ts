@@ -12,6 +12,7 @@ import {
   createUserGroupRecord,
   deleteUserGroupRecord,
   getUserGroupAdminOverview,
+  reconcileUserGroupInvariants,
   removeMemberFromGroup,
   setUserGroupMemberships,
   updateUserGroupRecord,
@@ -54,6 +55,7 @@ function handleServiceError(c: Context, error: unknown) {
 
 export function createUserGroupRoutes(store: ScriptVideoStore = getDefaultScriptVideoStore()) {
   const app = new Hono()
+  let initialReconciled = false
 
   app.use('*', async (c, next) => {
     c.header('Cache-Control', 'no-store')
@@ -61,13 +63,17 @@ export function createUserGroupRoutes(store: ScriptVideoStore = getDefaultScript
   })
 
   // Current user's group context (for global header switcher and create forms).
-  app.get('/mine', c => {
+  app.get('/mine', async c => {
     const ctx = resolveAccessContext(c)
+    if (ctx.isAdmin && !initialReconciled) {
+      initialReconciled = true
+      await reconcileUserGroupInvariants(store, ctx.username)
+    }
     return success(c, {
       enforce: ctx.enforce,
       username: ctx.username,
       administrator: ctx.isAdmin,
-      groups: ctx.groups,
+      groups: ctx.isAdmin ? [] : ctx.groups,
       allGroups: ctx.isAdmin ? listAllGroups() : ctx.groups,
     })
   })
@@ -84,7 +90,10 @@ export function createUserGroupRoutes(store: ScriptVideoStore = getDefaultScript
     }
   })
 
-  app.get('/admin/overview', async c => success(c, await getUserGroupAdminOverview(store)))
+  app.get('/admin/overview', async c => {
+    const adminCtx = resolveAccessContext(c)
+    return success(c, await getUserGroupAdminOverview(store, adminCtx.username))
+  })
 
   app.post('/admin/groups', async c => {
     const parsed = groupBodySchema.safeParse(await c.req.json().catch(() => null))
@@ -125,18 +134,20 @@ export function createUserGroupRoutes(store: ScriptVideoStore = getDefaultScript
       ...(parsed.data.usernames ?? []),
     ])]
     if (!list.length) return badRequest(c, '请至少提供一个用户名')
+    const adminCtx = resolveAccessContext(c)
     try {
-      return success(c, { groupId, members: addMembersToGroup(groupId, list) })
+      return success(c, { groupId, members: addMembersToGroup(groupId, list, adminCtx.username) })
     } catch (error) {
       return handleServiceError(c, error)
     }
   })
 
-  app.delete('/admin/groups/:id/members/:username', c => {
+  app.delete('/admin/groups/:id/members/:username', async c => {
     const groupId = c.req.param('id')
     const username = decodeURIComponent(c.req.param('username'))
     try {
-      return success(c, { groupId, members: removeMemberFromGroup(groupId, username) })
+      const result = await removeMemberFromGroup(store, groupId, username)
+      return success(c, { groupId, ...result })
     } catch (error) {
       return handleServiceError(c, error)
     }
@@ -147,8 +158,10 @@ export function createUserGroupRoutes(store: ScriptVideoStore = getDefaultScript
     if (!usernamePattern.test(username)) return badRequest(c, '用户名格式无效')
     const parsed = setUserGroupsSchema.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) return badRequest(c, '分组参数无效')
+    const adminCtx = resolveAccessContext(c)
     try {
-      return success(c, { username, groupIds: setUserGroupMemberships(username, parsed.data.groupIds) })
+      const result = await setUserGroupMemberships(store, username, parsed.data.groupIds, adminCtx.username)
+      return success(c, { username, ...result })
     } catch (error) {
       return handleServiceError(c, error)
     }
@@ -157,7 +170,8 @@ export function createUserGroupRoutes(store: ScriptVideoStore = getDefaultScript
   app.get('/admin/resources', async c => {
     const groupFilter = c.req.query('group')?.trim() || 'all'
     const kindFilter = c.req.query('kind')?.trim() || 'all'
-    const all = await collectAllAdminResources(store)
+    const adminCtx = resolveAccessContext(c)
+    const all = await collectAllAdminResources(store, { extraAdminUsername: adminCtx.username })
     const filtered = all.filter(item => {
       if (kindFilter !== 'all' && item.kind !== kindFilter) return false
       if (groupFilter === 'all') return true

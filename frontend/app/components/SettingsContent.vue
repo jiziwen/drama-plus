@@ -756,6 +756,7 @@ import { useDesktopBridge } from '~/composables/useDesktopBridge'
 import { useMigrateState } from '~/composables/useMigrateState'
 import { useVideoCliAccount } from '~/composables/useVideoCliAccount'
 import { useSiteSession } from '~/composables/useSiteSession'
+import { useActiveGroup } from '~/composables/useActiveGroup'
 import { useTheme } from '~/composables/useTheme'
 import { providerIconUrl } from '~/composables/useProviderIcon'
 import { startTour, autoTour } from '~/composables/useTour'
@@ -770,6 +771,7 @@ const settingsTabs = ['ai', 'prompt-mode', 'calls', 'general', 'styles', 'agents
 const initialSettingsTab = props.initialTab || route.query.tab
 const tab = ref(settingsTabs.includes(initialSettingsTab) ? initialSettingsTab : 'ai')
 const { account: siteAccount } = useSiteSession()
+const { revision: groupRevision } = useActiveGroup()
 const localPublishAccess = ref(null)
 const canPublishUpdates = computed(() => siteAccount.value?.administrator ?? (localPublishAccess.value === true))
 watch([tab, siteAccount, localPublishAccess], () => {
@@ -1575,6 +1577,7 @@ onMounted(() => {
   })
   loadAgents(); loadAllSkills(); loadAgentPrompt(selectedAgent.value); loadStylePresets()
 })
+watch(groupRevision, () => { void loadCfgs() })
 
 // ===== 应用内引导（设置页） =====
 const SETTINGS_TOUR = [

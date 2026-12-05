@@ -20,6 +20,14 @@ import { createVideoCliAccount, listVideoCliAccounts, removeVideoCliAccount, res
 import { assertVideoCliNotDisconnecting } from '../services/video-cli-tasks.js'
 import { hasLoopbackAccess, hasPrivateGatewayAccess } from '../utils/private-access.js'
 import { trustedSiteLoginScope } from './site-session.js'
+import {
+  AccessControlError,
+  canAccessResource,
+  canListResource,
+  resolveAccessContext,
+  resolveCreateOwner,
+  respondAccessError,
+} from '../services/user-access.js'
 
 const app = new Hono()
 const libtvPrivateAccess = (c: Parameters<typeof hasLoopbackAccess>[0]) => hasLoopbackAccess(c) || hasPrivateGatewayAccess(c)
@@ -261,11 +269,12 @@ function buildProbe(serviceType: string, provider: string, baseUrl: string, mode
 
 // GET /ai-configs?service_type=text
 app.get('/', async (c) => {
+  const ctx = resolveAccessContext(c)
   const serviceType = c.req.query('service_type')
-  let rows = await db.select().from(schema.aiServiceConfigs)
+  let rows = (await db.select().from(schema.aiServiceConfigs)).filter(row => canListResource(ctx, row))
   if (serviceType) rows = rows.filter(r => r.serviceType === serviceType)
 
-  const defaults = Object.fromEntries((['text', 'image', 'video'] as const).map(type => [type, getGlobalDefaultModel(type)]))
+  const defaults = Object.fromEntries((['text', 'image', 'video'] as const).map(type => [type, getGlobalDefaultModel(type, ctx)]))
   const parsed = rows.map(row => {
     const type = row.serviceType as ServiceType
     const selected = defaults[type]
@@ -278,6 +287,7 @@ app.get('/', async (c) => {
 
 // PUT /ai-configs/default/:serviceType — set the exact global model independently of service priority.
 app.put('/default/:serviceType', async c => {
+  const ctx = resolveAccessContext(c)
   const type = c.req.param('serviceType') as ServiceType
   if (!['text', 'image', 'video'].includes(type)) return badRequest(c, '模型服务类型无效')
   const body = await c.req.json().catch(() => null)
@@ -286,15 +296,25 @@ app.put('/default/:serviceType', async c => {
     return badRequest(c, '需要有效的配置 ID 和模型名称')
   }
   try {
-    return success(c, setGlobalDefaultModel(type, { configId: body.configId, model: body.model }))
+    return success(c, setGlobalDefaultModel(type, { configId: body.configId, model: body.model }, ctx))
   } catch (error) {
+    if (error instanceof AccessControlError) return respondAccessError(c, error)!
     return badRequest(c, error instanceof Error ? error.message : '无法设置全局默认模型')
   }
 })
 
 // POST /ai-configs
 app.post('/', async (c) => {
+  const ctx = resolveAccessContext(c)
   const body = await c.req.json()
+  let owner: { ownerUsername: string | null; ownerGroupId: string | null }
+  try {
+    owner = resolveCreateOwner(ctx, body?.ownerGroupId ?? body?.owner_group_id)
+  } catch (error) {
+    const handled = respondAccessError(c, error)
+    if (handled) return handled
+    throw error
+  }
   const ts = now()
 
   // 验证必填字段
@@ -341,6 +361,8 @@ app.post('/', async (c) => {
     serviceType: body.service_type,
     provider: jimeng ? 'jimeng' : jimengAgent ? 'jimeng-agent' : libtv ? 'libtv' : body.provider,
     name: body.name || `${body.provider}-${body.service_type}`,
+    ownerUsername: owner.ownerUsername,
+    ownerGroupId: owner.ownerGroupId,
     baseUrl: jimengAgent ? JIMENG_AGENT_BASE_URL : jimeng || libtv ? '' : body.base_url || '',
     apiKey: jimengAgent ? JSON.stringify(agentCredentials) : jimeng || libtv ? '' : body.api_key || '',
     model: JSON.stringify(body.model || []),
@@ -501,18 +523,20 @@ app.post('/test', async (c) => {
 
 // GET /ai-configs/:id
 app.get('/:id', async (c) => {
+  const ctx = resolveAccessContext(c)
   const id = Number(c.req.param('id'))
   const [row] = await db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, id))
-  if (!row) return notFound(c)
+  if (!row || !canAccessResource(ctx, row)) return notFound(c)
   return success(c, withParsedFields(row))
 })
 
 // PUT /ai-configs/:id
 app.put('/:id', async (c) => {
+  const ctx = resolveAccessContext(c)
   const id = Number(c.req.param('id'))
   const body = await c.req.json()
   const existing = db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, id)).get()
-  if (!existing) return notFound(c)
+  if (!existing || !canAccessResource(ctx, existing)) return notFound(c)
 
   const serviceType = 'service_type' in body ? body.service_type : existing.serviceType
   const provider = 'provider' in body ? body.provider : existing.provider
@@ -617,10 +641,18 @@ function isJimengModelList(models: unknown) {
 
 // DELETE /ai-configs/:id
 app.delete('/:id', async (c) => {
+  const ctx = resolveAccessContext(c)
   const id = Number(c.req.param('id'))
   const configs = schema.aiServiceConfigs
-  const existing = db.select({ provider: configs.provider, serviceType: configs.serviceType, accountId: configs.videoCliAccountId }).from(configs).where(eq(configs.id, id)).get()
+  const existing = db.select({
+    provider: configs.provider,
+    serviceType: configs.serviceType,
+    accountId: configs.videoCliAccountId,
+    ownerUsername: configs.ownerUsername,
+    ownerGroupId: configs.ownerGroupId,
+  }).from(configs).where(eq(configs.id, id)).get()
   if (!existing) return success(c)
+  if (!canAccessResource(ctx, existing)) return notFound(c)
   const { provider, serviceType } = existing
   if (provider === 'jimeng') {
     try { requireJimengPrivateAccess(c) } catch { return denyJimengPrivateAccess(c) }

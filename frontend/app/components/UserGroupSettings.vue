@@ -3,7 +3,7 @@
     <header class="settings-head">
       <h2 id="ug-settings-title" class="settings-title">用户分组与数据隔离</h2>
       <p class="settings-desc">
-        支持多组模式：一个用户可同时加入多个分组，组内成员共享并操作同组项目、资产画廊、小说改编、一键下沉、AI 聊天与自定义模板；管理员始终可见全站全部数据。
+        支持多组模式：普通用户可同时加入多个分组，组内共享并操作同组项目、资产画廊、AI 服务配置、小说改编、一键下沉、AI 聊天与自定义模板；管理员不参与分组，始终可见全站全部数据。
       </p>
     </header>
 
@@ -24,7 +24,7 @@
         <button type="button" role="tab" :aria-selected="subTab === 'users'" class="ug-tab" :class="{ active: subTab === 'users' }" @click="subTab = 'users'">
           按用户多组分配 ({{ users.length }})
         </button>
-        <button type="button" role="tab" :aria-selected="subTab === 'resources'" class="ug-tab" :class="{ active: subTab === 'resources' }" @click="subTab = 'resources'">
+        <button type="button" role="tab" :aria-selected="subTab === 'resources'" class="ug-tab" :class="{ active: subTab === 'resources' }" @click="openResourcesTab()">
           存量与数据归属
           <span v-if="ungroupedResourceCount > 0" class="ug-badge">{{ ungroupedResourceCount }} 未分组</span>
         </button>
@@ -34,6 +34,7 @@
         v-if="subTab === 'groups'"
         :groups="groups"
         @changed="onGroupsChanged"
+        @manage-resources="openResourcesTab"
       />
       <UserGroupMemberMatrix
         v-else-if="subTab === 'users'"
@@ -46,6 +47,7 @@
         :groups="groups"
         :ungrouped-resource-count="ungroupedResourceCount"
         :total-resource-count="totalResourceCount"
+        :preset-group-filter="presetResourceFilter"
         @assigned="onResourcesAssigned"
       />
     </template>
@@ -61,6 +63,7 @@ import { useActiveGroup } from '~/composables/useActiveGroup'
 
 const { refresh: refreshActiveGroup, bumpRevision } = useActiveGroup()
 const subTab = ref<'groups' | 'users' | 'resources'>('groups')
+const presetResourceFilter = ref<string | undefined>(undefined)
 const loading = ref(true)
 const loadError = ref('')
 const groups = ref<AdminUserGroup[]>([])
@@ -88,15 +91,21 @@ async function loadAll() {
   }
 }
 
-async function onGroupsChanged(payload?: { deletedGroupId?: string }) {
-  await loadOverview()
-  await refreshActiveGroup()
-  if (payload?.deletedGroupId) bumpRevision()
+function openResourcesTab(groupId?: string) {
+  presetResourceFilter.value = groupId || undefined
+  subTab.value = 'resources'
 }
 
-async function onMembersChanged() {
+async function onGroupsChanged(payload?: { deletedGroupId?: string; releasedResourceCount?: number }) {
   await loadOverview()
   await refreshActiveGroup()
+  if (payload?.deletedGroupId || (payload?.releasedResourceCount ?? 0) > 0) bumpRevision()
+}
+
+async function onMembersChanged(payload?: { releasedResourceCount?: number }) {
+  await loadOverview()
+  await refreshActiveGroup()
+  if ((payload?.releasedResourceCount ?? 0) > 0) bumpRevision()
 }
 
 async function onResourcesAssigned() {
@@ -116,7 +125,11 @@ onMounted(loadAll)
   padding: 7px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--bg-1); color: var(--text-2); font-size: 13px; cursor: pointer;
 }
-.ug-tab.active { background: var(--accent-soft, var(--bg-2)); color: var(--text-0); border-color: var(--accent); font-weight: 600; }
-.ug-badge { padding: 1px 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; }
+.ug-tab.active { background: var(--accent-soft, var(--accent-bg, var(--bg-2))); color: var(--text-0); border-color: var(--accent); font-weight: 600; }
+.ug-badge {
+  padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  background: var(--accent-bg, var(--bg-2)); color: var(--accent-text, var(--accent));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+}
 .ug-error { color: var(--error, var(--action-danger)); font-size: 13px; }
 </style>

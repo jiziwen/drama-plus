@@ -6,6 +6,14 @@ import { eq } from 'drizzle-orm'
 import { logTaskProgress, logTaskWarn } from '../utils/task-logger.js'
 import { joinProviderUrl } from './adapters/url.js'
 import { parseComfySettings, type ComfySettings } from './comfyui.js'
+import {
+  AccessControlError,
+  canAccessResource,
+  canListResource,
+  getCurrentAccessContext,
+  UNGROUPED_FILTER,
+  type AccessContext,
+} from './user-access.js'
 
 export type ServiceType = 'text' | 'image' | 'video'
 
@@ -62,34 +70,98 @@ export function isGlobalDefaultEligible(row: ConfigRow, type: ServiceType): bool
 
 const defaultKey = (type: ServiceType) => `global_default_model:${type}`
 
-/** Resolve a stored choice against current configuration, or fall back deterministically. */
-export function getGlobalDefaultModel(type: ServiceType): GlobalModelSelection | null {
+export function canAccessAiConfigRow(
+  row: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  ctx: AccessContext | undefined = getCurrentAccessContext(),
+): boolean {
+  if (!ctx || !ctx.enforce) return true
+  return canAccessResource(ctx, row)
+}
+
+export function canListAiConfigRow(
+  row: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  ctx: AccessContext | undefined = getCurrentAccessContext(),
+): boolean {
+  if (!ctx || !ctx.enforce) return true
+  return canListResource(ctx, row)
+}
+
+function defaultModelKeyForContext(
+  type: ServiceType,
+  ctx: AccessContext | undefined,
+  explicitRow?: { ownerGroupId?: string | null; ownerUsername?: string | null },
+): string {
+  if (!ctx || !ctx.enforce) return defaultKey(type)
+  if (explicitRow) {
+    if (explicitRow.ownerGroupId) return `group_default_model:${explicitRow.ownerGroupId}:${type}`
+    if (explicitRow.ownerUsername && !ctx.isAdmin) return `user_default_model:${explicitRow.ownerUsername}:${type}`
+    return defaultKey(type)
+  }
+  const active = ctx.activeGroupHeader
+  if (active && active !== UNGROUPED_FILTER && (ctx.isAdmin || ctx.groupIds.has(active))) {
+    return `group_default_model:${active}:${type}`
+  }
+  if (ctx.isAdmin) return defaultKey(type)
+  if (ctx.groups.length === 1) return `group_default_model:${ctx.groups[0]!.id}:${type}`
+  if (ctx.groups.length > 1) return `group_default_model:${ctx.groups[0]!.id}:${type}`
+  return ctx.username ? `user_default_model:${ctx.username}:${type}` : defaultKey(type)
+}
+
+/** Resolve a stored choice against current configuration (scoped by active group/user), or fall back deterministically. */
+export function getGlobalDefaultModel(
+  type: ServiceType,
+  ctx: AccessContext | undefined = getCurrentAccessContext(),
+): GlobalModelSelection | null {
   const rows = db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.serviceType, type)).all()
-    .filter(row => isGlobalDefaultEligible(row, type))
+    .filter(row => isGlobalDefaultEligible(row, type) && canListAiConfigRow(row, ctx))
     .sort((a, b) => (b.priority || 0) - (a.priority || 0) || a.id - b.id)
-  const stored = db.select({ value: schema.appSettings.value }).from(schema.appSettings)
-    .where(eq(schema.appSettings.key, defaultKey(type))).get()
-  try {
-    const value = JSON.parse(stored?.value || 'null') as Partial<GlobalModelSelection> | null
-    const row = rows.find(item => item.id === value?.configId)
-    if (row && typeof value?.model === 'string' && configModels(row.model).includes(value.model)) {
-      return { configId: row.id, model: value.model }
+  if (!rows.length) return null
+
+  const candidateKeys = [defaultModelKeyForContext(type, ctx)]
+  if (ctx?.enforce && !ctx.isAdmin && !ctx.activeGroupHeader) {
+    for (const group of ctx.groups) {
+      const key = `group_default_model:${group.id}:${type}`
+      if (!candidateKeys.includes(key)) candidateKeys.push(key)
     }
-  } catch { /* unreadable saved choice uses the legacy fallback */ }
+    if (ctx.username) {
+      const userKey = `user_default_model:${ctx.username}:${type}`
+      if (!candidateKeys.includes(userKey)) candidateKeys.push(userKey)
+    }
+  }
+  for (const key of candidateKeys) {
+    const stored = db.select({ value: schema.appSettings.value }).from(schema.appSettings)
+      .where(eq(schema.appSettings.key, key)).get()
+    if (!stored?.value) continue
+    try {
+      const value = JSON.parse(stored.value) as Partial<GlobalModelSelection> | null
+      const row = rows.find(item => item.id === value?.configId)
+      if (row && typeof value?.model === 'string' && configModels(row.model).includes(value.model)) {
+        return { configId: row.id, model: value.model }
+      }
+    } catch { /* unreadable saved choice falls through */ }
+  }
   const first = rows[0]
   return first ? { configId: first.id, model: configModels(first.model)[0] } : null
 }
 
 /** Set one exact configuration/model pair without changing service priority or model order. */
-export function setGlobalDefaultModel(type: ServiceType, selection: GlobalModelSelection): GlobalModelSelection {
+export function setGlobalDefaultModel(
+  type: ServiceType,
+  selection: GlobalModelSelection,
+  ctx: AccessContext | undefined = getCurrentAccessContext(),
+): GlobalModelSelection {
   return db.transaction(tx => {
     const row = tx.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, selection.configId)).get()
-    if (!row || !isGlobalDefaultEligible(row, type) || !configModels(row.model).includes(selection.model)) {
+    if (!row || !canAccessAiConfigRow(row, ctx)) {
+      throw new AccessControlError('所选模型配置不存在或无权使用', 404, 'NOT_FOUND')
+    }
+    if (!isGlobalDefaultEligible(row, type) || !configModels(row.model).includes(selection.model)) {
       throw new Error('所选模型配置不可用或不支持设为全局默认，请重新选择')
     }
+    const key = defaultModelKeyForContext(type, ctx, row)
     const value = JSON.stringify(selection)
     const updatedAt = new Date().toISOString()
-    tx.insert(schema.appSettings).values({ key: defaultKey(type), value, updatedAt })
+    tx.insert(schema.appSettings).values({ key, value, updatedAt })
       .onConflictDoUpdate({ target: schema.appSettings.key, set: { value, updatedAt } }).run()
     return selection
   }, { behavior: 'immediate' })
@@ -161,7 +233,7 @@ export async function getActiveConfigId(serviceType: ServiceType): Promise<numbe
 export async function getConfigById(id: number): Promise<AIConfig | null> {
   const [row] = await db.select().from(schema.aiServiceConfigs)
     .where(eq(schema.aiServiceConfigs.id, id))
-  if (!row || !row.isActive) {
+  if (!row || !row.isActive || !canAccessAiConfigRow(row)) {
     logTaskWarn('AIConfig', 'config-by-id-missing', { configId: id })
     return null
   }

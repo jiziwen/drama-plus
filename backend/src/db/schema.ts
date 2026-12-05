@@ -250,6 +250,8 @@ export const aiServiceConfigs = sqliteTable('ai_service_configs', {
   serviceType: text('service_type').notNull(),
   provider: text('provider'),
   name: text('name').notNull(),
+  ownerUsername: text('owner_username'),
+  ownerGroupId: text('owner_group_id'),
   baseUrl: text('base_url').notNull(),
   apiKey: text('api_key').notNull(),
   model: text('model'),

@@ -49,6 +49,7 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
     { createAiChatRoutes },
     { default: tasksRoutes },
     { default: apiCallLogsRoutes },
+    { default: aiConfigsRoutes },
     { attachRequestOwnerContext, resetSiteUserTouchCache },
   ] = await Promise.all([
     import('../src/db/index.js'),
@@ -61,6 +62,7 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
     import('../src/routes/ai-chat.js'),
     import('../src/routes/tasks.js'),
     import('../src/routes/apiCallLogs.js'),
+    import('../src/routes/aiConfigs.js'),
     import('../src/services/user-access.js'),
   ])
 
@@ -76,6 +78,7 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
   api.route('/ai-chat', createAiChatRoutes())
   api.route('/tasks', tasksRoutes)
   api.route('/api-call-logs', apiCallLogsRoutes)
+  api.route('/ai-configs', aiConfigsRoutes)
 
   const req = (user: string, path: string, init: RequestInit & { activeGroup?: string } = {}) => {
     const { activeGroup, ...rest } = init
@@ -139,6 +142,25 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
     method: 'POST', body: JSON.stringify({ usernames: ['carol', 'dave'] }),
   })
 
+  // 3.5 Administrators do not participate in groups (cannot be added, pre-registered, or listed in user matrix).
+  assert.equal((await req('admin', `/user-groups/admin/groups/${groupA.id}/members`, {
+    method: 'POST', body: JSON.stringify({ usernames: ['admin'] }),
+  })).status, 400)
+  assert.equal((await req('admin', '/user-groups/admin/users/admin/groups', {
+    method: 'PUT', body: JSON.stringify({ groupIds: [groupA.id] }),
+  })).status, 400)
+  // Stale admin row in DB is automatically purged and excluded from overview.users.
+  db.insert(schema.userGroupMembers).values({ groupId: groupC.id, username: 'admin', createdAt: ts }).onConflictDoNothing().run()
+  const initialOverview = await json(await req('admin', '/user-groups/admin/overview'))
+  assert.equal(initialOverview.users.some((u: any) => u.username === 'admin'), false)
+  assert.equal(initialOverview.groups.find((g: any) => g.id === groupC.id)?.members.length, 0)
+
+  // Empty (0-member) groups cannot be assigned resources.
+  assert.equal((await req('admin', '/user-groups/admin/assign', {
+    method: 'POST',
+    body: JSON.stringify({ targetGroupId: groupC.id, items: [{ kind: 'script_project', id: legacyScriptProject.id }] }),
+  })).status, 400)
+
   // Verify /mine reflects multi-group membership accurately.
   const daveMine = await json(await req('dave', '/user-groups/mine'))
   assert.deepEqual(daveMine.groups.map((g: any) => g.id).sort(), [groupA.id, groupB.id].sort())
@@ -146,6 +168,7 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
 
   const adminMine = await json(await req('admin', '/user-groups/mine'))
   assert.equal(adminMine.administrator, true)
+  assert.deepEqual(adminMine.groups, [])
   assert.equal(adminMine.allGroups.length, 3)
 
   // 4. Legacy ungrouped data is hidden from all non-admins and visible to admin.
@@ -163,10 +186,53 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
     assert.deepEqual((await json(await req(user, '/script-video/storyboard-templates'))).templates, [])
     assert.equal((await req(user, `/tasks/${legacyTask.id}`)).status, 404)
     assert.equal((await req(user, `/api-call-logs/${legacyLog.id}`)).status, 404)
+    // Legacy ungrouped AI service config is hidden & unusable for non-admins.
+    assert.deepEqual(await json(await req(user, '/ai-configs')), [])
+    assert.deepEqual(await json(await req(user, '/asset-gallery/models')), [])
+    assert.equal((await req(user, `/ai-configs/${imgConfig.id}`)).status, 404)
+    assert.equal((await req(user, '/ai-configs/default/image', {
+      method: 'PUT', body: JSON.stringify({ configId: imgConfig.id, model: 'gpt-image-1' }),
+    })).status, 404)
   }
   assert.equal((await json(await req('admin', '/script-video/projects?view=summary'))).length, 1)
+  assert.equal((await json(await req('admin', '/ai-configs'))).length, 1)
   assert.equal((await req('admin', `/tasks/${legacyTask.id}`)).status, 200)
   assert.equal((await req('admin', `/api-call-logs/${legacyLog.id}`)).status, 200)
+
+  // 4.5 AI service configs & per-group default models are strictly isolated across groups.
+  const textCfgA = await json(await req('alice', '/ai-configs', {
+    method: 'POST',
+    body: JSON.stringify({ service_type: 'text', provider: 'openai', name: '一组GPT', base_url: 'https://group-a.test', api_key: 'sk-a', model: ['gpt-a-1', 'gpt-a-2'] }),
+  }))
+  const textCfgB = await json(await req('carol', '/ai-configs', {
+    method: 'POST',
+    body: JSON.stringify({ service_type: 'text', provider: 'openai', name: '二组GPT', base_url: 'https://group-b.test', api_key: 'sk-b', model: ['gpt-b-1', 'gpt-b-2'] }),
+  }))
+  // Same group (bob) sees & updates Group A config and sets Group A default model.
+  assert.equal((await json(await req('bob', '/ai-configs'))).map((c: any) => c.id).includes(textCfgA.id), true)
+  assert.equal((await json(await req('bob', '/ai-configs'))).map((c: any) => c.id).includes(textCfgB.id), false)
+  assert.equal((await req('bob', '/ai-configs/default/text', {
+    method: 'PUT', body: JSON.stringify({ configId: textCfgA.id, model: 'gpt-a-2' }),
+  })).status, 200)
+  // Group B (carol) cannot read, mutate, delete, or select Group A config as default, and keeps its own default.
+  assert.equal((await req('carol', `/ai-configs/${textCfgA.id}`)).status, 404)
+  assert.equal((await req('carol', `/ai-configs/${textCfgA.id}`, { method: 'DELETE' })).status, 404)
+  assert.equal((await req('carol', '/ai-configs/default/text', {
+    method: 'PUT', body: JSON.stringify({ configId: textCfgA.id, model: 'gpt-a-1' }),
+  })).status, 404)
+  assert.equal((await req('carol', '/ai-configs/default/text', {
+    method: 'PUT', body: JSON.stringify({ configId: textCfgB.id, model: 'gpt-b-2' }),
+  })).status, 200)
+  assert.equal((await json(await req('alice', '/ai-chat/models'))).defaultModel?.model, 'gpt-a-2')
+  assert.equal((await json(await req('carol', '/ai-chat/models'))).defaultModel?.model, 'gpt-b-2')
+  // Admin sees every AI config and can assign legacy ungrouped AI config to Group A.
+  assert.equal((await json(await req('admin', '/ai-configs'))).length, 3)
+  assert.equal((await json(await req('admin', '/user-groups/admin/resources?kind=ai_config'))).length, 3)
+  await req('admin', '/user-groups/admin/assign', {
+    method: 'POST', body: JSON.stringify({ targetGroupId: groupA.id, items: [{ kind: 'ai_config', id: String(imgConfig.id) }] }),
+  })
+  assert.equal((await json(await req('alice', '/asset-gallery/models'))).length, 1)
+  assert.equal((await json(await req('carol', '/asset-gallery/models'))).length, 0)
 
   // 5. Same-group collaboration vs cross-group strict isolation across ALL modules.
   const projA = await json(await req('alice', '/script-video/projects', { method: 'POST', body: JSON.stringify({ title: '一组剧本' }) }))
@@ -286,12 +352,71 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
   assert.equal((await req('alice', '/novel-storyboard/legacy-novel-1')).status, 200)
   assert.equal((await req('carol', `/script-video/projects/${legacyScriptProject.id}`)).status, 404)
 
-  // 9. Deleting Group A moves its resources back to ungrouped without losing data.
+  // 9. Deleting Group A returns ALL its resources (including AI configs & group-created projects) cleanly to the ungrouped stock pool.
   assert.equal((await req('admin', `/user-groups/admin/groups/${groupA.id}`, { method: 'DELETE' })).status, 200)
-  // Admin still sees every project; bob loses access to alice's project now that it's ungrouped.
+  // Admin still sees every project; former group members (alice & bob) lose access now that group data is back in the stock pool.
   assert.equal((await json(await req('admin', '/script-video/projects?view=summary'))).length, 5)
   assert.equal((await req('bob', `/script-video/projects/${projA.id}`)).status, 404)
-  // Alice (creator of projA) still sees her own ungrouped project; legacyScriptProject (ownerUsername=null) returns to admin-only.
-  assert.equal((await req('alice', `/script-video/projects/${projA.id}`)).status, 200)
+  assert.equal((await req('bob', `/ai-configs/${imgConfig.id}`)).status, 404)
+  assert.equal((await req('alice', `/script-video/projects/${projA.id}`)).status, 404)
   assert.equal((await req('alice', `/script-video/projects/${legacyScriptProject.id}`)).status, 404)
+
+  // 10. Boundary: removing the sole member from a group automatically returns its resources to the ungrouped stock pool (not left attached to an empty group).
+  const singleGroup = await json(await req('admin', '/user-groups/admin/groups', {
+    method: 'POST', body: JSON.stringify({ name: '单人验证组' }),
+  }))
+  await req('admin', `/user-groups/admin/groups/${singleGroup.id}/members`, {
+    method: 'POST', body: JSON.stringify({ usernames: ['solo'] }),
+  })
+  await req('admin', '/user-groups/admin/assign', {
+    method: 'POST',
+    body: JSON.stringify({ targetGroupId: singleGroup.id, items: [{ kind: 'script_project', id: legacyScriptProject.id }] }),
+  })
+  assert.equal((await req('solo', `/script-video/projects/${legacyScriptProject.id}`)).status, 200)
+
+  // Remove the only member -> solo loses access immediately, singleGroup has 0 resources, and project returns to ungrouped pool.
+  const rmRes = await json(await req('admin', `/user-groups/admin/groups/${singleGroup.id}/members/solo`, { method: 'DELETE' }))
+  assert.equal(rmRes.members.length, 0)
+  assert.equal(rmRes.releasedResourceCount, 1)
+  assert.equal((await req('solo', `/script-video/projects/${legacyScriptProject.id}`)).status, 404)
+  const overviewAfterRemove = await json(await req('admin', '/user-groups/admin/overview'))
+  assert.equal(overviewAfterRemove.groups.find((g: any) => g.id === singleGroup.id)?.resourceCount, 0)
+  const ungroupedAfterRemove = await json(await req('admin', '/user-groups/admin/resources?group=ungrouped'))
+  assert.ok(ungroupedAfterRemove.some((item: any) => item.kind === 'script_project' && item.id === legacyScriptProject.id && item.ownerGroupId === null))
+
+  // Same invariant via user multi-group toggle (PUT /admin/users/:username/groups).
+  await req('admin', `/user-groups/admin/groups/${singleGroup.id}/members`, {
+    method: 'POST', body: JSON.stringify({ usernames: ['solo'] }),
+  })
+  await req('admin', '/user-groups/admin/assign', {
+    method: 'POST',
+    body: JSON.stringify({ targetGroupId: singleGroup.id, items: [{ kind: 'script_project', id: legacyScriptProject.id }] }),
+  })
+  const toggleRes = await json(await req('admin', '/user-groups/admin/users/solo/groups', {
+    method: 'PUT', body: JSON.stringify({ groupIds: [] }),
+  }))
+  assert.equal(toggleRes.releasedResourceCount, 1)
+  assert.equal((await req('solo', `/script-video/projects/${legacyScriptProject.id}`)).status, 404)
+
+  // Reassign from ungrouped stock pool to Group B succeeds cleanly.
+  await req('admin', '/user-groups/admin/assign', {
+    method: 'POST',
+    body: JSON.stringify({ targetGroupId: groupB.id, items: [{ kind: 'script_project', id: legacyScriptProject.id }] }),
+  })
+  assert.equal((await req('carol', `/script-video/projects/${legacyScriptProject.id}`)).status, 200)
+
+  // 11. Boundary: pre-existing resource attached to a 0-member group OR orphaned owner_group_id is auto-reconciled into the ungrouped pool.
+  db.insert(schema.aiChats).values({
+    id: 'orphan-chat-1', title: '孤儿分组会话', ownerGroupId: 'grp-nonexistent',
+    document: JSON.stringify({ model: null, compressedUntil: 0, messages: [] }),
+    createdAt: ts, updatedAt: ts,
+  }).run()
+  db.insert(schema.aiChats).values({
+    id: 'empty-grp-chat-1', title: '空组遗留会话', ownerGroupId: singleGroup.id,
+    document: JSON.stringify({ model: null, compressedUntil: 0, messages: [] }),
+    createdAt: ts, updatedAt: ts,
+  }).run()
+  const ungroupedItems = await json(await req('admin', '/user-groups/admin/resources?group=ungrouped'))
+  assert.ok(ungroupedItems.some((item: any) => item.kind === 'ai_chat' && item.id === 'orphan-chat-1' && item.ownerGroupId === null))
+  assert.ok(ungroupedItems.some((item: any) => item.kind === 'ai_chat' && item.id === 'empty-grp-chat-1' && item.ownerGroupId === null))
 })

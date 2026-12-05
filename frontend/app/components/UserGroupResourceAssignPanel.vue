@@ -1,6 +1,6 @@
 <template>
   <div class="ug-panel">
-    <div class="card svc-group ug-card">
+    <div class="card ug-card">
       <div class="ug-resource-toolbar">
         <div class="ug-select-box">
           <BaseSelect
@@ -278,18 +278,18 @@ defineExpose({ reload: loadResources })
 </script>
 
 <style scoped>
-.ug-panel { display: grid; gap: 12px; }
-.ug-card { padding: 16px; display: grid; gap: 12px; }
-.ug-resource-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ug-panel { display: grid; gap: 16px; }
+.ug-card { padding: 18px 20px; display: grid; gap: 16px; }
+.ug-resource-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .ug-select-box { flex: 0 0 205px; min-width: 160px; }
 .ug-search { flex: 1 1 180px; }
 .ug-hint {
-  margin: 0; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 12.5px;
+  margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 12.5px;
   color: var(--text-2); background: var(--bg-2); border: 1px solid var(--border);
 }
 .ug-assign-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-2);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg-2);
 }
 .ug-assign-left { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ug-check-all { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-1); cursor: pointer; }

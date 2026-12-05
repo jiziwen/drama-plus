@@ -32,9 +32,11 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   const menu = read('components/SiteSessionMenu.vue')
   const panel = read('components/UserGroupSettings.vue')
   const listPanel = read('components/UserGroupListPanel.vue')
+  const createUserCard = read('components/UserGroupCreateUserCard.vue')
   const matrixPanel = read('components/UserGroupMemberMatrix.vue')
   const assignPanel = read('components/UserGroupResourceAssignPanel.vue')
   const groupList = read('components/UserGroupResourceGroupList.vue')
+  const caddyfile = readFileSync(new URL('../../deploy/tencent-public/Caddyfile', import.meta.url), 'utf8')
 
   assert.match(settings, /tab === 'groups' && canPublishUpdates/)
   assert.match(settings, /<UserGroupSettings \/>/)
@@ -53,8 +55,14 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   assert.match(listPanel, /userGroupAPI\.createGroup/)
   assert.doesNotMatch(listPanel, /空组 · 仅管理员可见/)
   assert.match(listPanel, /manageResources/)
+  assert.match(createUserCard, /userGroupAPI\.createUser/)
+  assert.doesNotMatch(createUserCard, /<select\b/)
+  assert.match(matrixPanel, /<UserGroupCreateUserCard/)
   assert.match(matrixPanel, /userGroupAPI\.setUserGroups\(/)
-  assert.match(matrixPanel, /管理员.*不参与分组/)
+  assert.match(matrixPanel, /userGroupAPI\.resetUserPassword\(/)
+  assert.match(matrixPanel, /userGroupAPI\.setUserDisabled\(/)
+  assert.match(matrixPanel, /userGroupAPI\.deleteUser\(/)
+  assert.doesNotMatch(matrixPanel, /<select\b/)
   assert.match(assignPanel, /userGroupAPI\.assignResources\(/)
   assert.match(assignPanel, /<UserGroupResourceGroupList/)
   assert.match(assignPanel, /disabled: g\.members\.length === 0/)
@@ -65,6 +73,7 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   assert.doesNotMatch(groupList, /<select\b/)
   assert.match(groupList, /toggleSection/)
   assert.match(groupList, /toggleExpand/)
+  assert.match(caddyfile, /handle @sitePasswordLogin \{\s*reverse_proxy 127\.0\.0\.1:5679 \{\s*header_up -X-Drama-Authenticated-User/)
 
   assert.match(read('composables/useSiteSession.ts'), /resetActiveGroup\(\)/)
   assert.match(read('components/SettingsContent.vue'), /watch\(groupRevision/)
@@ -74,11 +83,14 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   for (const [name, content] of [
     ['UserGroupSettings.vue', panel],
     ['UserGroupListPanel.vue', listPanel],
+    ['UserGroupCreateUserCard.vue', createUserCard],
     ['UserGroupMemberMatrix.vue', matrixPanel],
     ['UserGroupResourceAssignPanel.vue', assignPanel],
     ['UserGroupResourceGroupList.vue', groupList],
     ['SiteSessionMenu.vue', menu],
     ['backend/src/routes/user-groups.ts', readFileSync(new URL('../../backend/src/routes/user-groups.ts', import.meta.url), 'utf8')],
+    ['backend/src/routes/site-session.ts', readFileSync(new URL('../../backend/src/routes/site-session.ts', import.meta.url), 'utf8')],
+    ['backend/src/services/site-user-auth.ts', readFileSync(new URL('../../backend/src/services/site-user-auth.ts', import.meta.url), 'utf8')],
     ['backend/src/services/user-group-service.ts', readFileSync(new URL('../../backend/src/services/user-group-service.ts', import.meta.url), 'utf8')],
     ['backend/src/services/user-group-resources.ts', readFileSync(new URL('../../backend/src/services/user-group-resources.ts', import.meta.url), 'utf8')],
     ['backend/src/services/user-access.ts', readFileSync(new URL('../../backend/src/services/user-access.ts', import.meta.url), 'utf8')],

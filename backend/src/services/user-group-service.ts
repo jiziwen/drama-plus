@@ -3,7 +3,13 @@ import { and, asc, desc, eq } from 'drizzle-orm'
 import { db, schema } from '../db/index.js'
 import { now } from '../utils/response.js'
 import type { ScriptVideoStore } from './script-video-store.js'
-import { groupExists, touchSiteUser } from './user-access.js'
+import { groupExists } from './user-access.js'
+import {
+  hashSitePassword,
+  isStaticCredentialUser,
+  listStaticCredentialUsernames,
+  revokeUserSessions,
+} from './site-user-auth.js'
 import {
   ASSIGNABLE_RESOURCE_KINDS,
   UserGroupServiceError,
@@ -13,6 +19,7 @@ import {
   listMembersOfGroup,
   reconcileUserGroupInvariants,
   releaseGroupResourcesToPool,
+  releasePersonalResourcesToPool,
   type AdminResourceItem,
   type AssignableResourceKind,
 } from './user-group-resources.js'
@@ -28,11 +35,29 @@ export {
   type AssignableResourceKind,
 }
 
+export interface AdminUserSummary {
+  username: string
+  lastSeenAt: string
+  groupIds: string[]
+  disabled: boolean
+  hasPassword: boolean
+  source: 'managed' | 'static'
+}
+
 function assertAssignableUsernames(usernames: string[], extraAdminUsername?: string) {
   const adminUser = usernames.find(u => isAdminAccount(u, extraAdminUsername))
   if (adminUser) {
     throw new UserGroupServiceError(`管理员账号「${adminUser}」默认拥有全站权限，不参与分组`, 400)
   }
+}
+
+function ensureSiteUserRecord(username: string) {
+  const clean = username.trim()
+  if (!clean) return
+  db.insert(schema.siteUsers)
+    .values({ username: clean, createdAt: now(), lastSeenAt: '', disabled: false })
+    .onConflictDoNothing()
+    .run()
 }
 
 export async function getUserGroupAdminOverview(store: ScriptVideoStore, extraAdminUsername?: string) {
@@ -64,22 +89,51 @@ export async function getUserGroupAdminOverview(store: ScriptVideoStore, extraAd
     }
   }
 
-  const userMap = new Map<string, { username: string; lastSeenAt: string; groupIds: string[] }>()
+  const staticUsers = new Set(listStaticCredentialUsernames())
+  const userMap = new Map<string, AdminUserSummary>()
   for (const u of knownUsers) {
     if (isAdminAccount(u.username, extraAdminUsername)) continue
-    userMap.set(u.username, { username: u.username, lastSeenAt: u.lastSeenAt, groupIds: groupsByUser.get(u.username) ?? [] })
+    userMap.set(u.username, {
+      username: u.username,
+      lastSeenAt: u.lastSeenAt,
+      groupIds: groupsByUser.get(u.username) ?? [],
+      disabled: Boolean(u.disabled),
+      hasPassword: Boolean(u.passwordHash),
+      source: staticUsers.has(u.username) ? 'static' : 'managed',
+    })
+  }
+  for (const username of staticUsers) {
+    if (isAdminAccount(username, extraAdminUsername) || userMap.has(username)) continue
+    userMap.set(username, {
+      username,
+      lastSeenAt: '',
+      groupIds: groupsByUser.get(username) ?? [],
+      disabled: false,
+      hasPassword: false,
+      source: 'static',
+    })
   }
   for (const s of db.select({ username: schema.siteSessions.username }).from(schema.siteSessions).all()) {
-    if (isAdminAccount(s.username, extraAdminUsername)) continue
-    if (!userMap.has(s.username)) {
-      userMap.set(s.username, { username: s.username, lastSeenAt: '', groupIds: groupsByUser.get(s.username) ?? [] })
-    }
+    if (isAdminAccount(s.username, extraAdminUsername) || userMap.has(s.username)) continue
+    userMap.set(s.username, {
+      username: s.username,
+      lastSeenAt: '',
+      groupIds: groupsByUser.get(s.username) ?? [],
+      disabled: false,
+      hasPassword: false,
+      source: staticUsers.has(s.username) ? 'static' : 'managed',
+    })
   }
   for (const [username, groupIds] of groupsByUser.entries()) {
-    if (isAdminAccount(username, extraAdminUsername)) continue
-    if (!userMap.has(username)) {
-      userMap.set(username, { username, lastSeenAt: '', groupIds })
-    }
+    if (isAdminAccount(username, extraAdminUsername) || userMap.has(username)) continue
+    userMap.set(username, {
+      username,
+      lastSeenAt: '',
+      groupIds,
+      disabled: false,
+      hasPassword: false,
+      source: staticUsers.has(username) ? 'static' : 'managed',
+    })
   }
 
   return {
@@ -144,7 +198,7 @@ export function addMembersToGroup(groupId: string, usernames: string[], extraAdm
       tx.insert(schema.userGroupMembers).values({ groupId, username, createdAt: ts }).onConflictDoNothing().run()
     }
   })
-  for (const username of usernames) touchSiteUser(username, true)
+  for (const username of usernames) ensureSiteUserRecord(username)
   return listMembersOfGroup(groupId)
 }
 
@@ -181,9 +235,99 @@ export async function setUserGroupMemberships(
       tx.insert(schema.userGroupMembers).values({ groupId, username, createdAt: ts }).onConflictDoNothing().run()
     }
   })
-  touchSiteUser(username, true)
+  ensureSiteUserRecord(username)
   const removedGroupIds = previousGroupIds.filter(gid => !uniqueGroupIds.includes(gid))
   const emptiedGroupIds = removedGroupIds.filter(gid => listMembersOfGroup(gid).length === 0)
   const releasedResourceCount = emptiedGroupIds.length ? await releaseGroupResourcesToPool(store, emptiedGroupIds) : 0
   return { groupIds: uniqueGroupIds, releasedResourceCount }
+}
+
+export async function createSiteUserAccount(
+  input: { username: string; password: string; groupIds: string[] },
+  extraAdminUsername?: string,
+): Promise<AdminUserSummary> {
+  const username = input.username.trim()
+  assertAssignableUsernames([username], extraAdminUsername)
+  const uniqueGroupIds = [...new Set(input.groupIds)]
+  for (const gid of uniqueGroupIds) {
+    if (!groupExists(gid)) throw new UserGroupServiceError(`分组不存在：${gid}`, 400)
+  }
+  const existing = db.select({ username: schema.siteUsers.username }).from(schema.siteUsers)
+    .where(eq(schema.siteUsers.username, username)).get()
+  if (existing || isStaticCredentialUser(username)) {
+    throw new UserGroupServiceError('该用户名已存在，如需修改密码请直接在下方用户列表点击「改密」', 409)
+  }
+  const passwordHash = await hashSitePassword(input.password)
+  const ts = now()
+  db.transaction(tx => {
+    tx.insert(schema.siteUsers).values({
+      username,
+      passwordHash,
+      disabled: false,
+      createdAt: ts,
+      lastSeenAt: '',
+    }).run()
+    for (const groupId of uniqueGroupIds) {
+      tx.insert(schema.userGroupMembers).values({ groupId, username, createdAt: ts }).onConflictDoNothing().run()
+    }
+  })
+  return { username, lastSeenAt: '', groupIds: uniqueGroupIds, disabled: false, hasPassword: true, source: 'managed' }
+}
+
+export async function resetSiteUserPassword(username: string, password: string, extraAdminUsername?: string) {
+  const clean = username.trim()
+  assertAssignableUsernames([clean], extraAdminUsername)
+  const passwordHash = await hashSitePassword(password)
+  const ts = now()
+  db.insert(schema.siteUsers)
+    .values({ username: clean, passwordHash, disabled: false, createdAt: ts, lastSeenAt: '' })
+    .onConflictDoUpdate({
+      target: schema.siteUsers.username,
+      set: { passwordHash },
+    })
+    .run()
+  revokeUserSessions(clean)
+  return { username: clean }
+}
+
+export function setSiteUserDisabled(username: string, disabled: boolean, extraAdminUsername?: string) {
+  const clean = username.trim()
+  assertAssignableUsernames([clean], extraAdminUsername)
+  const ts = now()
+  db.insert(schema.siteUsers)
+    .values({ username: clean, disabled, createdAt: ts, lastSeenAt: '' })
+    .onConflictDoUpdate({
+      target: schema.siteUsers.username,
+      set: { disabled },
+    })
+    .run()
+  if (disabled) revokeUserSessions(clean)
+  return { username: clean, disabled }
+}
+
+export async function deleteSiteUserAccount(store: ScriptVideoStore, username: string, extraAdminUsername?: string) {
+  const clean = username.trim()
+  assertAssignableUsernames([clean], extraAdminUsername)
+  if (isStaticCredentialUser(clean)) {
+    throw new UserGroupServiceError('该账号来自外部静态配置，无法直接删除；请使用「停用」阻止其登录', 400)
+  }
+  const existing = db.select({ username: schema.siteUsers.username }).from(schema.siteUsers)
+    .where(eq(schema.siteUsers.username, clean)).get()
+  const previousGroupIds = db.select({ groupId: schema.userGroupMembers.groupId })
+    .from(schema.userGroupMembers)
+    .where(eq(schema.userGroupMembers.username, clean))
+    .all()
+    .map(r => r.groupId)
+  if (!existing && !previousGroupIds.length) {
+    throw new UserGroupServiceError('用户不存在', 404)
+  }
+  db.transaction(tx => {
+    tx.delete(schema.userGroupMembers).where(eq(schema.userGroupMembers.username, clean)).run()
+    tx.delete(schema.siteSessions).where(eq(schema.siteSessions.username, clean)).run()
+    tx.delete(schema.siteUsers).where(eq(schema.siteUsers.username, clean)).run()
+  })
+  const emptiedGroupIds = previousGroupIds.filter(gid => listMembersOfGroup(gid).length === 0)
+  let releasedResourceCount = emptiedGroupIds.length ? await releaseGroupResourcesToPool(store, emptiedGroupIds) : 0
+  releasedResourceCount += await releasePersonalResourcesToPool(store, clean)
+  return { username: clean, releasedResourceCount }
 }

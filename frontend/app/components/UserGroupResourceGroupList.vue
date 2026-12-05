@@ -173,18 +173,18 @@ defineExpose({
 </script>
 
 <style scoped>
-.ug-kind-sections { display: grid; gap: 8px; max-height: 460px; overflow-y: auto; padding-right: 2px; }
+.ug-kind-sections { display: grid; gap: 10px; max-height: 480px; overflow-y: auto; padding-right: 2px; }
 .ug-kind-section {
   border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--bg-1); overflow: hidden;
 }
 .ug-kind-head {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 10px; background: var(--bg-2);
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; background: var(--bg-2);
 }
 .ug-kind-check { display: inline-flex; align-items: center; cursor: pointer; flex: none; }
 .ug-kind-toggle {
-  flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px;
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
   border: 0; background: transparent; padding: 0; color: var(--text-0);
   font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
 }
@@ -204,7 +204,7 @@ defineExpose({
 .ug-kind-items { display: grid; border-top: 1px solid var(--border); }
 .ug-resource-row {
   display: flex; align-items: center; gap: 10px;
-  padding: 8px 12px 8px 30px; cursor: pointer;
+  padding: 10px 14px 10px 36px; cursor: pointer;
   border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
 }
 .ug-resource-row:last-child { border-bottom: 0; }

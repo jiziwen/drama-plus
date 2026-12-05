@@ -1,5 +1,4 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import { compare } from 'bcryptjs'
 import { and, eq, gt, lte } from 'drizzle-orm'
 import { Hono, type Context, type MiddlewareHandler } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
@@ -7,9 +6,19 @@ import { db } from '../db/index.js'
 import { siteSessions } from '../db/schema.js'
 import {
   hasLocalSiteAccess, hasPrivateGatewayAccess, isReleaseNotesAdministrator, localSiteCredentials,
-  localSiteMember, siteSessionSigningKey, trustedGatewayUser, type LocalSiteCredentials,
+  siteSessionSigningKey, trustedGatewayUser, type LocalSiteCredentials,
 } from '../utils/private-access.js'
 import { touchSiteUser } from '../services/user-access.js'
+import {
+  clearLoginRateLimit,
+  isLoginRateLimited,
+  isSiteUserDisabled,
+  parseBasicAuthHeader,
+  recordLoginFailure,
+  verifyCaddyAccessCredentials,
+  verifyDbSiteUser,
+  verifyLocalStaticCredentials,
+} from '../services/site-user-auth.js'
 import { success } from '../utils/response.js'
 
 const app = new Hono()
@@ -41,8 +50,8 @@ function currentSession(c: Context, key: Buffer, name = cookieName) {
     .where(and(eq(siteSessions.sessionHash, idHash), gt(siteSessions.expiresAt, Date.now()))).get()
 }
 
-function account(username: string, local?: LocalSiteCredentials) {
-  touchSiteUser(username)
+function account(username: string, local?: LocalSiteCredentials, forceTouch = false) {
+  touchSiteUser(username, forceTouch)
   return {
     username,
     administrator: local ? username === local.administrator : isReleaseNotesAdministrator(username),
@@ -57,21 +66,54 @@ function localSigningKey(credentials: LocalSiteCredentials) {
     .update(JSON.stringify(accounts)).digest()
 }
 
-async function localLoginUser(c: Context, credentials: LocalSiteCredentials) {
-  const basic = /^Basic ([A-Za-z0-9+/]+={0,2})$/iu.exec(c.req.header('Authorization') ?? '')?.[1]
-  if (!basic || basic.length > 1024) return
-  const decoded = Buffer.from(basic, 'base64').toString('utf8')
-  const separator = decoded.indexOf(':')
-  if (separator < 0) return
-  const username = decoded.slice(0, separator)
-  const password = decoded.slice(separator + 1)
-  if (credentials.mode === 'snapshot') {
-    if (Object.hasOwn(credentials.hashes, username) && await compare(password, credentials.hashes[username])) return username
-    return
+function loginClientKey(c: Context) {
+  const forwarded = c.req.header('X-Forwarded-For')?.split(',')[0]?.trim()
+  return forwarded || c.req.header('X-Real-IP')?.trim() || 'local'
+}
+
+async function authenticateCredentials(
+  c: Context,
+  local?: LocalSiteCredentials,
+): Promise<{ status: 'ok'; username: string } | { status: 'unauthorized' } | { status: 'rate_limited' }> {
+  const basic = parseBasicAuthHeader(c.req.header('Authorization'))
+  if (local) {
+    if (!basic) return { status: 'unauthorized' }
+    const client = loginClientKey(c)
+    if (isLoginRateLimited(client, basic.username)) return { status: 'rate_limited' }
+    const dbCheck = await verifyDbSiteUser(basic.username, basic.password)
+    if (dbCheck === 'valid') {
+      clearLoginRateLimit(client, basic.username)
+      return { status: 'ok', username: basic.username }
+    }
+    if (dbCheck === 'not_managed' && await verifyLocalStaticCredentials(basic.username, basic.password, local)) {
+      clearLoginRateLimit(client, basic.username)
+      return { status: 'ok', username: basic.username }
+    }
+    recordLoginFailure(client, basic.username)
+    return { status: 'unauthorized' }
   }
-  const expected = username === credentials.administrator ? credentials.adminPassword
-    : username === localSiteMember ? credentials.memberPassword : undefined
-  if (expected && timingSafeEqual(createHash('sha256').update(password).digest(), createHash('sha256').update(expected).digest())) return username
+
+  // Production private gateway: prefer backend-verified Basic credentials (supports dynamic DB users + access.caddy fallback).
+  if (basic) {
+    const client = loginClientKey(c)
+    if (isLoginRateLimited(client, basic.username)) return { status: 'rate_limited' }
+    const dbCheck = await verifyDbSiteUser(basic.username, basic.password)
+    if (dbCheck === 'valid') {
+      clearLoginRateLimit(client, basic.username)
+      return { status: 'ok', username: basic.username }
+    }
+    if (dbCheck === 'not_managed' && await verifyCaddyAccessCredentials(basic.username, basic.password)) {
+      clearLoginRateLimit(client, basic.username)
+      return { status: 'ok', username: basic.username }
+    }
+    recordLoginFailure(client, basic.username)
+    return { status: 'unauthorized' }
+  }
+
+  // Backward compatibility: legacy Caddyfile still validates access.caddy and forwards X-Drama-Authenticated-User.
+  const gatewayUser = trustedGatewayUser(c)
+  if (!gatewayUser || isSiteUserDisabled(gatewayUser)) return { status: 'unauthorized' }
+  return { status: 'ok', username: gatewayUser }
 }
 
 export const requireLocalSiteSession: MiddlewareHandler = async (c, next) => {
@@ -80,7 +122,7 @@ export const requireLocalSiteSession: MiddlewareHandler = async (c, next) => {
   if (!hasLocalSiteAccess(c)) return unauthorized(c)
   if (credentials.mode === 'invalid') return invalidLocalConfiguration(c)
   const session = currentSession(c, localSigningKey(credentials), localCookieName)
-  if (!session) return unauthorized(c)
+  if (!session || isSiteUserDisabled(session.username)) return unauthorized(c)
   const identity = account(session.username, credentials)
   c.set('localSiteIdentity', {
     ...identity,
@@ -143,8 +185,10 @@ app.post('/login', async c => {
   if (local?.mode === 'invalid') return invalidLocalConfiguration(c)
   const key = local ? localSigningKey(local) : siteSessionSigningKey(c)
   if (!key) return forbidden(c)
-  const username = local ? await localLoginUser(c, local) : trustedGatewayUser(c)
-  if (!username) return unauthorized(c)
+  const auth = await authenticateCredentials(c, local)
+  if (auth.status === 'rate_limited') return c.json({ code: 429, message: '尝试次数过多，请稍后再试。' }, 429)
+  if (auth.status !== 'ok') return unauthorized(c)
+  const username = auth.username
 
   const name = local ? localCookieName : cookieName
   const previous = signedCookieHash(c, key, name)
@@ -158,14 +202,14 @@ app.post('/login', async c => {
     }).run()
   }, { behavior: 'immediate' })
   setCookie(c, name, id + '.' + signature(id, key), { ...cookieOptions, maxAge: lifetimeSeconds })
-  return success(c, account(username, local))
+  return success(c, account(username, local, true))
 })
 
 app.get('/check', c => {
   const key = siteSessionSigningKey(c)
   if (!key) return unauthorized(c)
   const active = currentSession(c, key)
-  if (active) {
+  if (active && !isSiteUserDisabled(active.username)) {
     c.header(identityHeader, active.username)
     return c.body(null, 204)
   }
@@ -180,14 +224,14 @@ app.get('/me', c => {
     if (!hasLocalSiteAccess(c)) return unauthorized(c)
     if (local.mode === 'invalid') return invalidLocalConfiguration(c)
     const active = currentSession(c, localSigningKey(local), localCookieName)
-    if (active) return success(c, account(active.username, local))
+    if (active && !isSiteUserDisabled(active.username)) return success(c, account(active.username, local))
     c.header('X-Drama-Local-Site-Login', 'required')
     return unauthorized(c)
   }
   const key = siteSessionSigningKey(c)
   if (!key || !hasPrivateGatewayAccess(c)) return unauthorized(c)
   const active = currentSession(c, key)
-  return active ? success(c, account(active.username)) : unauthorized(c)
+  return active && !isSiteUserDisabled(active.username) ? success(c, account(active.username)) : unauthorized(c)
 })
 
 app.post('/logout', c => {

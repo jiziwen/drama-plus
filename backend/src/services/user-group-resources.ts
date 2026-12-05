@@ -77,6 +77,33 @@ export async function releaseGroupResourcesToPool(store: ScriptVideoStore, group
   return released
 }
 
+export async function releasePersonalResourcesToPool(store: ScriptVideoStore, username: string): Promise<number> {
+  const clean = username.trim()
+  if (!clean) return 0
+  let released = 0
+  db.transaction(tx => {
+    released += tx.update(schema.aiServiceConfigs).set({ ownerUsername: null })
+      .where(and(isNull(schema.aiServiceConfigs.ownerGroupId), eq(schema.aiServiceConfigs.ownerUsername, clean))).run().changes
+    released += tx.update(schema.novelProjects).set({ ownerUsername: null })
+      .where(and(isNull(schema.novelProjects.ownerGroupId), eq(schema.novelProjects.ownerUsername, clean))).run().changes
+    released += tx.update(schema.downmarketDramas).set({ ownerUsername: null })
+      .where(and(isNull(schema.downmarketDramas.ownerGroupId), eq(schema.downmarketDramas.ownerUsername, clean))).run().changes
+    released += tx.update(schema.aiChats).set({ ownerUsername: null })
+      .where(and(isNull(schema.aiChats.ownerGroupId), eq(schema.aiChats.ownerUsername, clean))).run().changes
+    released += tx.update(schema.dramas).set({ ownerUsername: null })
+      .where(and(isNull(schema.dramas.ownerGroupId), eq(schema.dramas.ownerUsername, clean), isNull(schema.dramas.scriptProjectId), isNull(schema.dramas.deletedAt)))
+      .run().changes
+    tx.update(schema.dramas).set({ ownerUsername: null })
+      .where(and(isNull(schema.dramas.ownerGroupId), eq(schema.dramas.ownerUsername, clean))).run()
+    tx.update(schema.sysTask).set({ ownerUsername: null })
+      .where(and(isNull(schema.sysTask.ownerGroupId), eq(schema.sysTask.ownerUsername, clean))).run()
+    tx.update(schema.apiCallLogs).set({ ownerUsername: null })
+      .where(and(isNull(schema.apiCallLogs.ownerGroupId), eq(schema.apiCallLogs.ownerUsername, clean))).run()
+  })
+  released += await store.releasePersonalUngroupedResources(clean)
+  return released
+}
+
 /**
  * Enforces two invariants across existing DB rows:
  * 1. Site administrators never belong to any user group.

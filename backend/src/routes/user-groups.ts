@@ -9,11 +9,15 @@ import {
   addMembersToGroup,
   assignResourcesToGroup,
   collectAllAdminResources,
+  createSiteUserAccount,
   createUserGroupRecord,
+  deleteSiteUserAccount,
   deleteUserGroupRecord,
   getUserGroupAdminOverview,
   reconcileUserGroupInvariants,
   removeMemberFromGroup,
+  resetSiteUserPassword,
+  setSiteUserDisabled,
   setUserGroupMemberships,
   updateUserGroupRecord,
   type AdminResourceItem,
@@ -36,6 +40,22 @@ const addMembersSchema = z.object({
 
 const setUserGroupsSchema = z.object({
   groupIds: z.array(z.string().trim().min(1)).max(100),
+})
+
+const passwordSchema = z.string().min(6, '密码长度至少 6 位').max(128, '密码长度不能超过 128 位')
+
+const createUserSchema = z.object({
+  username: z.string().trim().regex(usernamePattern, '用户名仅支持字母、数字及 ._@-'),
+  password: passwordSchema,
+  groupIds: z.array(z.string().trim().min(1)).max(100).optional().default([]),
+})
+
+const resetPasswordSchema = z.object({
+  password: passwordSchema,
+})
+
+const userStatusSchema = z.object({
+  disabled: z.boolean(),
 })
 
 const assignSchema = z.object({
@@ -162,6 +182,54 @@ export function createUserGroupRoutes(store: ScriptVideoStore = getDefaultScript
     try {
       const result = await setUserGroupMemberships(store, username, parsed.data.groupIds, adminCtx.username)
       return success(c, { username, ...result })
+    } catch (error) {
+      return handleServiceError(c, error)
+    }
+  })
+
+  app.post('/admin/users', async c => {
+    const parsed = createUserSchema.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) return badRequest(c, parsed.error.issues[0]?.message || '请填写有效的用户名和密码')
+    const adminCtx = resolveAccessContext(c)
+    try {
+      return created(c, await createSiteUserAccount(parsed.data, adminCtx.username))
+    } catch (error) {
+      return handleServiceError(c, error)
+    }
+  })
+
+  app.put('/admin/users/:username/password', async c => {
+    const username = decodeURIComponent(c.req.param('username')).trim()
+    if (!usernamePattern.test(username)) return badRequest(c, '用户名格式无效')
+    const parsed = resetPasswordSchema.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) return badRequest(c, parsed.error.issues[0]?.message || '密码长度至少 6 位')
+    const adminCtx = resolveAccessContext(c)
+    try {
+      return success(c, await resetSiteUserPassword(username, parsed.data.password, adminCtx.username))
+    } catch (error) {
+      return handleServiceError(c, error)
+    }
+  })
+
+  app.patch('/admin/users/:username/status', async c => {
+    const username = decodeURIComponent(c.req.param('username')).trim()
+    if (!usernamePattern.test(username)) return badRequest(c, '用户名格式无效')
+    const parsed = userStatusSchema.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) return badRequest(c, '状态参数无效')
+    const adminCtx = resolveAccessContext(c)
+    try {
+      return success(c, setSiteUserDisabled(username, parsed.data.disabled, adminCtx.username))
+    } catch (error) {
+      return handleServiceError(c, error)
+    }
+  })
+
+  app.delete('/admin/users/:username', async c => {
+    const username = decodeURIComponent(c.req.param('username')).trim()
+    if (!usernamePattern.test(username)) return badRequest(c, '用户名格式无效')
+    const adminCtx = resolveAccessContext(c)
+    try {
+      return success(c, await deleteSiteUserAccount(store, username, adminCtx.username))
     } catch (error) {
       return handleServiceError(c, error)
     }

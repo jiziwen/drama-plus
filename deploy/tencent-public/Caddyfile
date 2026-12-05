@@ -50,11 +50,9 @@ https://162.14.83.236 {
         path /api/v1/site-session/login
     }
     handle @sitePasswordLogin {
-        import /etc/caddy/access.caddy
         reverse_proxy 127.0.0.1:5679 {
-            header_up -Authorization
+            header_up -X-Drama-Authenticated-User
             header_up X-Drama-Jimeng-Private-Proxy {env.JIMENG_PRIVATE_PROXY_SECRET}
-            header_up X-Drama-Authenticated-User {http.auth.user.id}
         }
     }
     @siteLoginPage {

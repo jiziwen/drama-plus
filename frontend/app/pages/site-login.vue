@@ -46,8 +46,12 @@ async function submit() {
     await loginToSite(username.value.trim(), password.value)
     if (!disposed) window.location.replace(safeSiteNext(route.query.next))
   } catch (caught) {
-    badCredentials.value = caught instanceof SiteLoginError && caught.status === 401
-    error.value = t(badCredentials.value ? 'siteSession.badCredentials' : 'siteSession.loginFailed')
+    if (caught instanceof SiteLoginError && caught.status === 429) {
+      error.value = '登录尝试次数过多，请稍后再试'
+    } else {
+      badCredentials.value = caught instanceof SiteLoginError && caught.status === 401
+      error.value = t(badCredentials.value ? 'siteSession.badCredentials' : 'siteSession.loginFailed')
+    }
   } finally {
     password.value = ''
     busy.value = false

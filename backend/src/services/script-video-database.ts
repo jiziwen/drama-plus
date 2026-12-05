@@ -199,6 +199,19 @@ export class ScriptVideoDatabase {
     return changes
   }
 
+  releasePersonalUngroupedResources(username: string) {
+    let changes = 0
+    const tables = ['projects', 'storyboard_templates', 'combat_templates', 'asset_extraction_templates']
+    this.db.transaction(() => {
+      for (const table of tables) {
+        changes += this.db
+          .prepare(`UPDATE ${table} SET owner_username=NULL WHERE owner_group_id IS NULL AND owner_username=?`)
+          .run(username).changes
+      }
+    })()
+    return changes
+  }
+
   directory() {
     return this.db.prepare<[], { id: string; title: string; revision: number; owner_username: string | null; owner_group_id: string | null }>(
       'SELECT id,title,revision,owner_username,owner_group_id FROM projects ORDER BY id',

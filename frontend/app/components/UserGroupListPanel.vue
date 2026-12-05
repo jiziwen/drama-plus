@@ -1,6 +1,6 @@
 <template>
   <div class="ug-panel">
-    <form class="card svc-group ug-card" @submit.prevent="createGroup">
+    <form class="card ug-card" @submit.prevent="createGroup">
       <div class="ug-section-head">
         <h3>新建分组</h3>
         <span class="settings-desc">创建后添加普通用户成员，即可将存量数据划归给该分组（管理员不参与分组）。</span>
@@ -14,12 +14,12 @@
       </div>
     </form>
 
-    <div v-if="!groups.length" class="card svc-group ug-card ug-empty">
+    <div v-if="!groups.length" class="card ug-card ug-empty">
       <p class="settings-desc">还没有创建任何分组。新建分组并添加成员后，即可按组隔离项目与配置。</p>
     </div>
 
     <div v-else class="ug-group-list">
-      <article v-for="group in groups" :key="group.id" class="card svc-group ug-card">
+      <article v-for="group in groups" :key="group.id" class="card ug-card">
         <div class="ug-group-head">
           <div v-if="editingGroupId === group.id" class="ug-edit-row">
             <input v-model.trim="editForm.name" class="input" maxlength="80" placeholder="分组名称" :disabled="savingGroupId === group.id" />
@@ -201,11 +201,11 @@ async function removeMember(groupId: string, username: string) {
 </script>
 
 <style scoped>
-.ug-panel, .ug-group-list { display: grid; gap: 12px; }
-.ug-card { padding: 16px; display: grid; gap: 12px; }
+.ug-panel, .ug-group-list { display: grid; gap: 16px; }
+.ug-card { padding: 18px 20px; display: grid; gap: 14px; }
 .ug-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
 .ug-section-head h3 { margin: 0; font-size: 14px; color: var(--text-0); }
-.ug-create-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 8px; align-items: center; }
+.ug-create-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 10px; align-items: center; }
 .ug-group-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .ug-group-title-wrap { display: grid; gap: 4px; }
 .ug-group-title-wrap h4 { margin: 0; font-size: 15px; color: var(--text-0); }

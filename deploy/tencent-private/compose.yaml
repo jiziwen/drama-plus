@@ -17,6 +17,7 @@ services:
       LIBTV_PROJECT_ID: ${LIBTV_PROJECT_ID:-}
       RELEASE_NOTES_ADMIN_USER: ${RELEASE_NOTES_ADMIN_USER:-}
       FEEDBACK_ADMIN_USER: ${FEEDBACK_ADMIN_USER:-}
+      SITE_ACCESS_CADDY_FILE: ${SITE_ACCESS_CADDY_FILE:-}
     volumes:
       - ./data:/app/data
       - jimeng-data:/var/lib/drama-plus/jimeng

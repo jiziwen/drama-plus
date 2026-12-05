@@ -260,6 +260,9 @@ export interface AdminKnownUser {
   username: string
   lastSeenAt: string
   groupIds: string[]
+  disabled: boolean
+  hasPassword: boolean
+  source: 'managed' | 'static'
 }
 
 export type AdminResourceKind =
@@ -308,6 +311,14 @@ export const userGroupAPI = {
     api.del<{ groupId: string; members: string[]; releasedResourceCount: number }>(`/user-groups/admin/groups/${encodeURIComponent(groupId)}/members/${encodeURIComponent(username)}`),
   setUserGroups: (username: string, groupIds: string[]) =>
     api.put<{ username: string; groupIds: string[]; releasedResourceCount: number }>(`/user-groups/admin/users/${encodeURIComponent(username)}/groups`, { groupIds }),
+  createUser: (body: { username: string; password: string; groupIds?: string[] }) =>
+    api.post<AdminKnownUser>('/user-groups/admin/users', body),
+  resetUserPassword: (username: string, password: string) =>
+    api.put<{ username: string }>(`/user-groups/admin/users/${encodeURIComponent(username)}/password`, { password }),
+  setUserDisabled: (username: string, disabled: boolean) =>
+    api.patch<{ username: string; disabled: boolean }>(`/user-groups/admin/users/${encodeURIComponent(username)}/status`, { disabled }),
+  deleteUser: (username: string) =>
+    api.del<{ username: string; releasedResourceCount: number }>(`/user-groups/admin/users/${encodeURIComponent(username)}`),
   listResources: (params?: { group?: string; kind?: string }) => {
     const query = new URLSearchParams()
     if (params?.group) query.set('group', params.group)

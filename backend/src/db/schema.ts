@@ -44,6 +44,8 @@ export const siteSessions = sqliteTable('site_sessions', {
 
 export const siteUsers = sqliteTable('site_users', {
   username: text('username').primaryKey().notNull(),
+  passwordHash: text('password_hash'),
+  disabled: integer('disabled', { mode: 'boolean' }).notNull().default(false),
   createdAt: text('created_at').notNull(),
   lastSeenAt: text('last_seen_at').notNull(),
 })

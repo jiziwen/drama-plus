@@ -7,11 +7,11 @@
       </p>
     </header>
 
-    <div v-if="loading && !groups.length" class="card svc-group ug-card">
+    <div v-if="loading && !groups.length" class="card ug-card">
       <p class="settings-desc" role="status">正在加载用户分组配置…</p>
     </div>
 
-    <div v-else-if="loadError" class="card svc-group ug-card">
+    <div v-else-if="loadError" class="card ug-card">
       <p class="ug-error" role="alert">{{ loadError }}</p>
       <button type="button" class="btn btn-sm" @click="loadAll">重试</button>
     </div>
@@ -22,7 +22,7 @@
           分组与成员 ({{ groups.length }})
         </button>
         <button type="button" role="tab" :aria-selected="subTab === 'users'" class="ug-tab" :class="{ active: subTab === 'users' }" @click="subTab = 'users'">
-          按用户多组分配 ({{ users.length }})
+          用户与多组分配 ({{ users.length }})
         </button>
         <button type="button" role="tab" :aria-selected="subTab === 'resources'" class="ug-tab" :class="{ active: subTab === 'resources' }" @click="openResourcesTab()">
           存量与数据归属
@@ -117,12 +117,12 @@ onMounted(loadAll)
 </script>
 
 <style scoped>
-.ug-settings { display: grid; gap: 14px; }
-.ug-card { padding: 16px; display: grid; gap: 12px; }
-.ug-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ug-settings { display: grid; gap: 18px; }
+.ug-card { padding: 18px 20px; display: grid; gap: 14px; }
+.ug-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 2px; }
 .ug-tab {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 15px; border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--bg-1); color: var(--text-2); font-size: 13px; cursor: pointer;
 }
 .ug-tab.active { background: var(--accent-soft, var(--accent-bg, var(--bg-2))); color: var(--text-0); border-color: var(--accent); font-weight: 600; }

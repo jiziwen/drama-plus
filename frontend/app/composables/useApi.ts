@@ -4,6 +4,7 @@ import type { NovelChapter, NovelCommand, NovelPace, NovelProject, NovelProjectS
 import type { ChatModelOption, ChatModelSelection, ChatSession, ChatSessionSummary } from '../../../backend/src/services/ai-chat-types'
 import type { ProjectModelOption } from '../../../backend/src/services/project-model-options'
 import type { GalleryAsset, GalleryAssetKind, GalleryImageRequest } from '../../../backend/src/services/gallery-asset-types'
+import { activeGroupHeaders } from '~/utils/activeGroup'
 
 const BASE = '/api/v1'
 
@@ -16,9 +17,10 @@ export function apiErrorMessage(payload: unknown, status: number): string {
 }
 
 async function req<T = any>(method: string, path: string, body?: any, logBody = true): Promise<T> {
+  const groupHeaders = activeGroupHeaders()
   const opts: RequestInit = typeof FormData !== 'undefined' && body instanceof FormData
-    ? { method, body }
-    : { method, headers: { 'Content-Type': 'application/json' }, ...(body && { body: JSON.stringify(body) }) }
+    ? { method, headers: groupHeaders, body }
+    : { method, headers: { 'Content-Type': 'application/json', ...groupHeaders }, ...(body && { body: JSON.stringify(body) }) }
 
   const start = performance.now()
   console.log(`%c[API] %c${method} %c${path}`, 'color:#888', 'color:#4fc3f7;font-weight:bold', 'color:#ccc', logBody ? body || '' : '')
@@ -107,7 +109,7 @@ export const aiChatAPI = {
     },
     files: File[] = [],
   ): Promise<void> {
-    const headers: Record<string, string> = { Accept: 'text/event-stream' }
+    const headers: Record<string, string> = { Accept: 'text/event-stream', ...activeGroupHeaders() }
     let body: string | FormData = JSON.stringify(payload)
     if (files.length) {
       body = new FormData()
@@ -241,92 +243,135 @@ export const releaseNotesAPI = {
     req<ReleaseNote>('POST', '/settings/release-notes', body, false),
 }
 
+export interface UserGroupSummary {
+  id: string
+  name: string
+}
+
+export interface AdminUserGroup extends UserGroupSummary {
+  description: string
+  createdAt: string
+  updatedAt: string
+  members: string[]
+  resourceCount: number
+}
+
+export interface AdminKnownUser {
+  username: string
+  lastSeenAt: string
+  groupIds: string[]
+}
+
+export type AdminResourceKind =
+  | 'script_project'
+  | 'legacy_drama'
+  | 'novel_project'
+  | 'downmarket_drama'
+  | 'ai_chat'
+  | 'storyboard_template'
+  | 'combat_template'
+  | 'asset_extraction_template'
+
+export interface AdminResourceItem {
+  kind: AdminResourceKind
+  id: string
+  title: string
+  ownerGroupId: string | null
+  ownerUsername: string | null
+  updatedAt: string
+}
+
+export const userGroupAPI = {
+  mine: () => api.get<{
+    enforce: boolean
+    username: string
+    administrator: boolean
+    groups: UserGroupSummary[]
+    allGroups: UserGroupSummary[]
+  }>('/user-groups/mine'),
+  overview: () => api.get<{
+    groups: AdminUserGroup[]
+    users: AdminKnownUser[]
+    ungroupedResourceCount: number
+    totalResourceCount: number
+  }>('/user-groups/admin/overview'),
+  createGroup: (body: { name: string; description?: string }) =>
+    api.post<AdminUserGroup>('/user-groups/admin/groups', body),
+  updateGroup: (id: string, body: { name: string; description?: string }) =>
+    api.put<AdminUserGroup>(`/user-groups/admin/groups/${encodeURIComponent(id)}`, body),
+  deleteGroup: (id: string) =>
+    api.del<{ id: string }>(`/user-groups/admin/groups/${encodeURIComponent(id)}`),
+  addMembers: (groupId: string, usernames: string[]) =>
+    api.post<{ groupId: string; members: string[] }>(`/user-groups/admin/groups/${encodeURIComponent(groupId)}/members`, { usernames }),
+  removeMember: (groupId: string, username: string) =>
+    api.del<{ groupId: string; members: string[] }>(`/user-groups/admin/groups/${encodeURIComponent(groupId)}/members/${encodeURIComponent(username)}`),
+  setUserGroups: (username: string, groupIds: string[]) =>
+    api.put<{ username: string; groupIds: string[] }>(`/user-groups/admin/users/${encodeURIComponent(username)}/groups`, { groupIds }),
+  listResources: (params?: { group?: string; kind?: string }) => {
+    const query = new URLSearchParams()
+    if (params?.group) query.set('group', params.group)
+    if (params?.kind) query.set('kind', params.kind)
+    return api.get<AdminResourceItem[]>(`/user-groups/admin/resources${query.size ? `?${query.toString()}` : ''}`)
+  },
+  assignResources: (targetGroupId: string | null, items: { kind: AdminResourceKind; id: string }[]) =>
+    api.post<{ updated: number; targetGroupId: string | null }>('/user-groups/admin/assign', { targetGroupId, items }),
+}
+
 export const localRuntimeAPI = {
   status: () => api.get('/local-runtime'),
   configure: (enabled: boolean) => api.put('/local-runtime', { enabled }),
   ensureComfyui: () => api.post('/local-runtime/ensure-comfyui', {}),
 }
 
-export const dramaAPI = {
-  list: (page = 1) => api.get<{ items: any[]; pagination?: { total_pages: number } }>(page === 1 ? '/dramas' : `/dramas?page=${page}`),
-  get: (id: number) => api.get(`/dramas/${id}`),
-  create: (data: any) => api.post('/dramas', data),
-  update: (id: number, data: any) => api.put(`/dramas/${id}`, data),
-  del: (id: number) => api.del(`/dramas/${id}`),
+export interface ScriptVideoHomeProject {
+  id: string
+  title: string
+  revision: number
+  style: string
+  stylePreset: { id: string; name: string; prompt: string; description?: string } | null
+  createdAt: string
+  updatedAt: string
+  episodes: { id: string; number: number; title: string }[]
+  characters: { id: string; name: string; imageUrl: string }[]
+  scenes: { id: string; location: string; name: string; imageUrl: string }[]
+  propsCount: number
+  ownerGroupId?: string | null
+  ownerUsername?: string | null
+}
+
+export interface GalleryProjectOption {
+  id: string
+  title: string
+  revision: number
+  updatedAt?: string
+  legacy?: boolean
+  ownerGroupId?: string | null
+  ownerUsername?: string | null
+}
+
+export const scriptVideoProjectAPI = {
+  listHome: () => api.get<ScriptVideoHomeProject[]>('/script-video/projects?view=home'),
+  listSummaries: () => api.get<{ id: string; title: string; revision: number }[]>('/script-video/projects?view=summary'),
+  stylePresets: () => api.get<{ id: string; name: string; prompt: string; description?: string }[]>('/script-video/style-presets'),
+  create: (title: string, stylePreset?: { id: string; name: string; prompt: string; description?: string }, ownerGroupId?: string | null) =>
+    api.post<{ id: string; title: string; revision: number }>('/script-video/projects', {
+      title,
+      ...(stylePreset ? { stylePreset } : {}),
+      ...(ownerGroupId !== undefined ? { ownerGroupId } : {}),
+    }),
+  del: (id: string) => api.del<{ id: string }>(`/script-video/projects/${encodeURIComponent(id)}`),
 }
 
 export const galleryAssetAPI = {
+  projects: () => api.get<GalleryProjectOption[]>('/asset-gallery/projects'),
   models: () => api.get<ProjectModelOption[]>('/asset-gallery/models'),
-  list: (projectId: number) => api.get<GalleryAsset[]>(`/asset-gallery/${projectId}`),
-  create: (projectId: number, data: GalleryImageRequest & { kind: GalleryAssetKind; name?: string }) =>
-    req<{ id: number; name: string; taskId: number | null; error?: string }>('POST', `/asset-gallery/${projectId}`, data, false),
-  generate: (projectId: number, kind: GalleryAssetKind, id: number, data: GalleryImageRequest) =>
-    req<{ id: number; taskId: number }>('POST', `/asset-gallery/${projectId}/${kind}/${id}/generate`, data, false),
-  delete: (projectId: number, kind: GalleryAssetKind, id: number) => api.del(`/asset-gallery/${projectId}/${kind}/${id}`),
-}
-
-/** Follow the existing paginated endpoint for workspaces that show every project. */
-export async function listAllDramas(): Promise<any[]> {
-  const first = await dramaAPI.list()
-  const items = [...first.items]
-  for (let page = 2; page <= (first.pagination?.total_pages || 1); page++) {
-    items.push(...(await dramaAPI.list(page)).items)
-  }
-  return items
-}
-
-export const episodeAPI = {
-  create: (data: any) => api.post('/episodes', data),
-  update: (id: number, data: any) => api.put(`/episodes/${id}`, data),
-  del: (id: number) => api.del(`/episodes/${id}`),
-  characters: (id: number) => api.get(`/episodes/${id}/characters`),
-  scenes: (id: number) => api.get(`/episodes/${id}/scenes`),
-  props: (id: number) => api.get(`/episodes/${id}/props`),
-  storyboards: (id: number) => api.get(`/episodes/${id}/storyboards`),
-  pipelineStatus: (id: number) => api.get(`/episodes/${id}/pipeline-status`),
-  extract: (id: number, target: string, model?: string, configId?: number) => api.post(`/episodes/${id}/extract`, { target, model: model || undefined, config_id: configId || undefined }),
-  extractStatus: (id: number) => api.get(`/episodes/${id}/extract-status`),
-  generateVideoPrompts: (id: number, model?: string, configId?: number, storyboardIds?: number[]) => api.post(`/episodes/${id}/generate-video-prompts`, { model: model || undefined, config_id: configId || undefined, storyboard_ids: storyboardIds?.length ? storyboardIds : undefined }),
-  videoPromptsStatus: (id: number) => api.get(`/episodes/${id}/video-prompts-status`),
-}
-
-export const storyboardAPI = {
-  create: (data: any) => api.post('/storyboards', data),
-  update: (id: number, data: any) => api.put(`/storyboards/${id}`, data),
-  del: (id: number) => api.del(`/storyboards/${id}`),
-  trash: (episodeId: number) => api.get(`/storyboards/trash?episode_id=${episodeId}`),
-  restore: (id: number) => api.post(`/storyboards/${id}/restore`),
-}
-
-export interface AssetImageOptions {
-  generation_mode?: 'text' | 'reference'
-  reference_images?: string[]
-  edit_prompt?: string
-}
-
-export const characterAPI = {
-  create: (data: any) => api.post('/characters', data),
-  update: (id: number, data: any) => api.put(`/characters/${id}`, data),
-  del: (id: number) => api.del(`/characters/${id}`),
-  generatePrompt: (id: number, episodeId: number, force = false, textModel?: string, textConfigId?: number) => api.post(`/characters/${id}/generate-prompt`, { episode_id: episodeId, force, text_model: textModel || undefined, text_config_id: textConfigId || undefined }),
-  generateImage: (id: number, episodeId: number, model?: string, configId?: number, textModel?: string, textConfigId?: number, options: AssetImageOptions = {}) => api.post(`/characters/${id}/generate-image`, { episode_id: episodeId, model: model || undefined, config_id: configId || undefined, text_model: textModel || undefined, text_config_id: textConfigId || undefined, ...options }),
-  batchImages: (ids: number[], episodeId: number, model?: string, configId?: number, textModel?: string, textConfigId?: number) => api.post('/characters/batch-generate-images', { character_ids: ids, episode_id: episodeId, model: model || undefined, config_id: configId || undefined, text_model: textModel || undefined, text_config_id: textConfigId || undefined }),
-}
-
-export const sceneAPI = {
-  create: (data: any) => api.post('/scenes', data),
-  update: (id: number, data: any) => api.put(`/scenes/${id}`, data),
-  del: (id: number) => api.del(`/scenes/${id}`),
-  generatePrompt: (id: number, episodeId: number, force = false, textModel?: string, textConfigId?: number) => api.post(`/scenes/${id}/generate-prompt`, { episode_id: episodeId, force, text_model: textModel || undefined, text_config_id: textConfigId || undefined }),
-  generateImage: (id: number, episodeId: number, model?: string, configId?: number, textModel?: string, textConfigId?: number, options: AssetImageOptions = {}) => api.post(`/scenes/${id}/generate-image`, { episode_id: episodeId, model: model || undefined, config_id: configId || undefined, text_model: textModel || undefined, text_config_id: textConfigId || undefined, ...options }),
-}
-
-export const propAPI = {
-  create: (data: any) => api.post('/props', data),
-  update: (id: number, data: any) => api.put(`/props/${id}`, data),
-  del: (id: number) => api.del(`/props/${id}`),
-  generatePrompt: (id: number, episodeId: number, force = false, textModel?: string, textConfigId?: number) => api.post(`/props/${id}/generate-prompt`, { episode_id: episodeId, force, text_model: textModel || undefined, text_config_id: textConfigId || undefined }),
-  generateImage: (id: number, episodeId: number, model?: string, configId?: number, textModel?: string, textConfigId?: number, options: AssetImageOptions = {}) => api.post(`/props/${id}/generate-image`, { episode_id: episodeId, model: model || undefined, config_id: configId || undefined, text_model: textModel || undefined, text_config_id: textConfigId || undefined, ...options }),
+  list: (projectId: string) => api.get<GalleryAsset[]>(`/asset-gallery/${encodeURIComponent(projectId)}`),
+  create: (projectId: string, data: GalleryImageRequest & { kind: GalleryAssetKind; name?: string }) =>
+    req<{ id: number; name: string; taskId: number | null; error?: string }>('POST', `/asset-gallery/${encodeURIComponent(projectId)}`, data, false),
+  generate: (projectId: string, kind: GalleryAssetKind, id: number, data: GalleryImageRequest) =>
+    req<{ id: number; taskId: number }>('POST', `/asset-gallery/${encodeURIComponent(projectId)}/${kind}/${id}/generate`, data, false),
+  delete: (projectId: string, kind: GalleryAssetKind, id: number) =>
+    api.del(`/asset-gallery/${encodeURIComponent(projectId)}/${kind}/${id}`),
 }
 
 // 统一生成任务（图片/视频）：POST 带 type 字段，列表按 type 过滤
@@ -344,15 +389,13 @@ export const taskAPI = {
     for (const key of ['character_id', 'scene_id', 'prop_id'] as const) if (params?.[key]) query.set(key, String(params[key]))
     return api.get(`/tasks${query.size ? `?${query.toString()}` : ''}`)
   },
-  // 按集聚合生成任务（sys_task + video_merges）
-  listByEpisode: (episodeId: number) => api.get<{ tasks: any[]; merges: any[] }>(`/episodes/${episodeId}/generation-tasks`),
 }
 
 async function uploadReq<T = any>(path: string, file: File): Promise<T> {
   const fd = new FormData()
   fd.append('file', file)
   console.log(`%c[API] %cPOST %c${path} %c${file.name}`, 'color:#888', 'color:#4fc3f7;font-weight:bold', 'color:#ccc', 'color:#888')
-  const resp = await fetch(`${BASE}${path}`, { method: 'POST', body: fd })
+  const resp = await fetch(`${BASE}${path}`, { method: 'POST', headers: activeGroupHeaders(), body: fd })
   const json = await resp.json()
   if (!resp.ok || (json.code && json.code >= 400)) {
     console.log(`%c[API] %cPOST ${path} %c${resp.status}`, 'color:#888', 'color:#ef5350', 'color:#ef5350;font-weight:bold')
@@ -365,11 +408,6 @@ export const uploadAPI = {
   image: (f: File) => uploadReq<{ url: string; path: string }>('/upload/image', f),
   video: (f: File) => uploadReq<{ url: string; path: string }>('/upload/video', f),
   audio: (f: File) => uploadReq<{ url: string; path: string }>('/upload/audio', f),
-}
-export const mergeAPI = {
-  merge: (epId: number, storyboardIds?: number[]) => api.post(`/merge/episodes/${epId}/merge`, storyboardIds?.length ? { storyboard_ids: storyboardIds } : {}),
-  status: (epId: number) => api.get(`/merge/episodes/${epId}/merge`),
-  list: (epId: number) => api.get<any[]>(`/merge/episodes/${epId}/merges`),
 }
 export const aiConfigAPI = {
   list: (t?: string) => api.get(`/ai-configs${t ? `?service_type=${t}` : ''}`),

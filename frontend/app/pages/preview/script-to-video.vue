@@ -1990,6 +1990,7 @@ import { applyScriptVideoChanges, diffScriptVideoChanges } from '../../../../bac
 import { normalizeScriptVideoResolution, resolveScriptVideoResolution, SCRIPT_VIDEO_DEFAULT_RESOLUTIONS, scriptVideoModelResolutions } from '../../../../backend/src/services/script-video-resolution'
 import { readScriptVideoDrafts, writeScriptVideoDraft, type ScriptVideoDraft } from '~/utils/scriptVideoDrafts'
 import { readSiteAccount } from '~/utils/siteSession'
+import { useActiveGroup } from '~/composables/useActiveGroup'
 import { mergeScriptVideoProject } from '~/utils/scriptVideoStateMerge'
 import {
   captureScriptVideoScroll,
@@ -3997,6 +3998,31 @@ onMounted(async () => {
     restoringView = false
     if (alive && episodeOpen.value) keepViewPosition()
   }
+})
+const { revision: groupRevision } = useActiveGroup()
+watch(groupRevision, async () => {
+  if (!alive || loadingProjects.value) return
+  void loadAssetExtractionTemplates()
+  void loadStoryboardTemplates()
+  void loadCombatTemplates()
+  try {
+    const rows = await scriptVideoRequest<Pick<PreviewProject, 'id' | 'title' | 'revision'>[]>('/projects?view=summary')
+    if (!alive) return
+    const nextIds = new Set(rows.map(row => row.id))
+    projects.value = projects.value.filter(project => nextIds.has(project.id))
+    for (const row of rows) {
+      if (!localProject(row.id)) acceptProject({ ...row, episodeId: '', assets: [], episodes: [] })
+    }
+    if (!nextIds.has(selectedProjectId.value)) {
+      selectedProjectId.value = rows[0]?.id || ''
+      selectedEpisodeId.value = ''
+      episodeOpen.value = false
+      if (selectedProjectId.value) {
+        await refreshProject(selectedProjectId.value, undefined, undefined, true, 'snapshot')
+        if (alive) await enterFirstEpisode()
+      }
+    }
+  } catch { /* Keep current view if directory reload fails transiently. */ }
 })
 function coverAsset(card: PreviewCard) {
   return (

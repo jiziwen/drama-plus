@@ -339,9 +339,20 @@ function toSummary(session: ChatSession): ChatSessionSummary {
   return rest
 }
 
-export function listChatSessions(): ChatSessionSummary[] {
+export function listChatSessions(
+  predicate?: (owner: { ownerUsername: string | null; ownerGroupId: string | null }) => boolean,
+): ChatSessionSummary[] {
   const rows = db.select().from(schema.aiChats).orderBy(desc(schema.aiChats.updatedAt)).all()
-  return rows.map(row => toSummary(toSession(row)))
+  const filtered = predicate
+    ? rows.filter(row => predicate({ ownerUsername: row.ownerUsername ?? null, ownerGroupId: row.ownerGroupId ?? null }))
+    : rows
+  return filtered.map(row => toSummary(toSession(row)))
+}
+
+export function getChatSessionOwner(id: string): { ownerUsername: string | null; ownerGroupId: string | null } | undefined {
+  const row = db.select({ ownerUsername: schema.aiChats.ownerUsername, ownerGroupId: schema.aiChats.ownerGroupId })
+    .from(schema.aiChats).where(eq(schema.aiChats.id, id)).get()
+  return row ? { ownerUsername: row.ownerUsername ?? null, ownerGroupId: row.ownerGroupId ?? null } : undefined
 }
 
 export function getChatSession(id: string): ChatSession | undefined {
@@ -349,7 +360,10 @@ export function getChatSession(id: string): ChatSession | undefined {
   return row ? toSession(row) : undefined
 }
 
-export function createChatSession(input: { title?: string; model?: ChatModelSelection | null } = {}): ChatSession {
+export function createChatSession(
+  input: { title?: string; model?: ChatModelSelection | null } = {},
+  owner?: { ownerUsername?: string | null; ownerGroupId?: string | null },
+): ChatSession {
   const timestamp = now()
   const id = randomUUID()
   const title = input.title?.trim() || '新对话'
@@ -361,6 +375,8 @@ export function createChatSession(input: { title?: string; model?: ChatModelSele
   db.insert(schema.aiChats).values({
     id,
     title,
+    ownerUsername: owner?.ownerUsername ?? null,
+    ownerGroupId: owner?.ownerGroupId ?? null,
     document: JSON.stringify(doc),
     createdAt: timestamp,
     updatedAt: timestamp,

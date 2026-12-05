@@ -15,6 +15,8 @@ export type ScriptVideoCombatTemplate = {
   content: string
   createdAt: string
   updatedAt: string
+  ownerUsername?: string | null
+  ownerGroupId?: string | null
 }
 
 export function isBuiltinScriptVideoCombatMode(value: unknown): value is BuiltinScriptVideoCombatMode {

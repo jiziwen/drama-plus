@@ -1,9 +1,9 @@
 <template>
-  <div class="page soft-home" :class="{ 'cine-home-page': isCinematic && route.query.view !== 'library' }">
-    <CinematicProjectGallery v-if="isCinematic && route.query.view !== 'library'" :projects="dramas" :loading="loading" @open="openDrama" @create="showCreate = true" />
-    <template v-if="!isCinematic || route.query.view === 'library'">
+  <div class="page soft-home" :class="{ 'cine-home-page': isCinematic }">
+    <CinematicProjectGallery v-if="isCinematic" :projects="dramas" :loading="loading" @open="openDrama" @create="showCreate = true" />
+    <template v-else>
 
-    <section v-if="route.query.view !== 'library'" class="workspace-welcome">
+    <section class="workspace-welcome">
       <div class="welcome-heading"><div><span class="soft-eyebrow">A LITTLE SPACE FOR BIG IDEAS</span><h1>给灵感，一个发生的地方。</h1><p>写一点，想远一点。今天，又会诞生怎样的世界？</p></div><button class="btn btn-primary" @click="showCreate=true"><Plus :size="16"/>新建故事</button></div>
       <div class="creative-bento">
         <section class="bento-start"><div class="bento-copy"><span class="soft-chip"><Sparkles :size="12"/>{{featuredProject?'继续你的创作':'你的创作空间'}}</span><h2>让想象生长，<br><em>让故事发生。</em></h2><p>从一段文字，到一部属于你的短剧。</p><button class="btn btn-primary" @click="featuredProject?openDrama(featuredProject):showCreate=true">{{featuredProject?'继续《'+featuredProject.title+'》':'创建第一个故事'}}<ArrowUpRight :size="15"/></button><small>{{featuredProject?latestEpisodeLabel(featuredProject):'每个好故事，都从第一行开始。'}}</small></div><div class="story-collage" aria-hidden="true"><div class="collage-window back"><div class="window-dots"><i/><i/><i/></div><img v-if="featuredCharacterImages.length" class="collage-character" :src="thumbOf(featuredCharacterImages[1] || featuredCharacterImages[0])" alt="" loading="lazy" decoding="async"/><div v-else class="collage-script"><span>STORY INTO MOTION</span><b>{{featuredProject?.title||'你的下一个故事'}}<br>让每个念头，拥有画面。</b><i/><i/><i/></div></div><div class="collage-window front"><div class="window-dots"><i/><i/><i/></div><img :class="{'collage-character':featuredCharacterImages.length}" :src="featuredCharacterImages.length ? thumbOf(featuredCharacterImages[0]) : '/art/studio-world-thumb.webp'" alt="" loading="lazy" decoding="async"/><span>一个世界，正在成形。<Play :size="14"/></span></div><span class="collage-label"><CheckCircle2 :size="15"/>灵感已就位</span></div></section>
@@ -21,7 +21,6 @@
       </div>
       <div class="hero-stats">
         <span class="tag">{{ t('index.hero.projectCount', { n: dramas.length }) }}</span>
-        <span class="tag tag-success">{{ t('index.hero.activeCount', { n: dramas.filter(d => currentStatus(d) === 'active').length }) }}</span>
         <span class="tag tag-accent">{{ t('index.hero.styleCount', { n: stylePresets.length }) }}</span>
       </div>
       <div class="head-actions">
@@ -44,18 +43,6 @@
         </svg>
         <input v-model.trim="searchKeyword" class="input" :placeholder="t('index.searchPlaceholder')" />
       </label>
-      <div class="chip-row">
-        <button
-          v-for="f in filters"
-          :key="f.value"
-          type="button"
-          class="filter-chip"
-          :class="{ on: statusFilter === f.value }"
-          @click="statusFilter = f.value"
-        >
-          {{ f.label }}
-        </button>
-      </div>
       <div class="sort-select-wrap">
         <BaseSelect v-model="sortMode" :options="sortOptions" :searchable="false" />
       </div>
@@ -88,28 +75,6 @@
       >
         <div class="project-cover">
           <img v-if="projectCover(d)" :src="thumbOf(projectCover(d))" :alt="d.title" class="project-cover-image" loading="lazy" decoding="async"/><span v-else class="cover-initial">{{ coverInitial(d) }}</span>
-          <span v-if="d.aspect_ratio && d.aspect_ratio !== 'adaptive'" class="cover-ratio">{{ d.aspect_ratio }}</span>
-          <div class="status-wrap" @click.stop>
-            <AppMenu
-              :open="statusMenuId === d.id"
-              placement="bottom-start"
-              :min-width="120"
-              @update:open="(v) => { statusMenuId = v ? d.id : null }"
-            >
-              <template #trigger>
-                <button type="button" class="cover-badge status-badge" :title="t('index.statusBadgeTitle')">
-                  <span class="status-dot" :class="statusDotClass(d)"></span>
-                  {{ projectStatus(d) }}
-                </button>
-              </template>
-              <AppMenuItem
-                v-for="s in statusOptions"
-                :key="s.value"
-                :selected="currentStatus(d) === s.value"
-                @click="setDramaStatus(d, s.value)"
-              >{{ s.label }}</AppMenuItem>
-            </AppMenu>
-          </div>
           <div class="more-wrap" @click.stop>
             <AppMenu
               :open="activeMenuId === d.id"
@@ -182,11 +147,6 @@
               <BaseSelect v-model="form.style" :options="styleSelectOptions" :placeholder="t('index.createDialog.stylePlaceholder')" searchable />
               <span v-if="selectedStyleDesc" class="field-hint">{{ selectedStyleDesc }}</span>
             </label>
-            <label class="field">
-              <span class="field-label">{{ t('index.createDialog.aspectRatio') }}</span>
-              <BaseSelect v-model="form.aspect_ratio" :options="aspectRatioOptions" :placeholder="t('index.createDialog.aspectRatioPlaceholder')" />
-              <span class="field-hint">{{ t('index.createDialog.aspectRatioHint') }}</span>
-            </label>
           </div>
           <div class="dialog-foot">
             <button type="button" class="btn" @click="showCreate = false">{{ t('common.cancel') }}</button>
@@ -216,16 +176,17 @@ import { toast } from 'vue-sonner'
 import { toastError } from '~/composables/useToast'
 import { useI18n } from 'vue-i18n'
 import { Clock, CircleHelp, Plus, Sparkles, ArrowUpRight, Play, CheckCircle2, Search } from 'lucide-vue-next'
-import { dramaAPI, stylePresetAPI, listAllDramas } from '~/composables/useApi'
+import { scriptVideoProjectAPI } from '~/composables/useApi'
+import { useActiveGroup } from '~/composables/useActiveGroup'
 import {projectCover,projectCounts} from '~/utils/projectPresentation'
 import {thumbOf} from '~/composables/useMedia'
 import BaseSelect from '~/components/BaseSelect.vue'
 import { startTour, autoTour } from '~/composables/useTour'
 
 const { t, locale } = useI18n()
-const route=useRoute()
 const { isCinematic, interfaceLink } = useStudioInterface()
-const featuredProject=computed(()=>[...dramas.value].sort((a,b)=>new Date(b.updated_at||0)-new Date(a.updated_at||0))[0])
+const { revision: groupRevision } = useActiveGroup()
+const featuredProject=computed(()=>[...dramas.value].sort((a,b)=>new Date(b.updatedAt||b.updated_at||0)-new Date(a.updatedAt||a.updated_at||0))[0])
 const counts=computed(()=>projectCounts(dramas.value))
 const featuredCharacterImages = computed(() => [...new Set((featuredProject.value?.characters || [])
   .map(character => projectCover({ characters: [character] })).filter(Boolean))].slice(0, 2))
@@ -234,7 +195,6 @@ const dramas = ref([])
 const loading = ref(false)
 const showCreate = ref(false)
 const searchKeyword = ref('')
-const statusFilter = ref('all')
 const sortMode = ref('updated')
 const sortOptions = computed(() => ([
   { label: t('index.sortUpdated'), value: 'updated' },
@@ -243,50 +203,13 @@ const sortOptions = computed(() => ([
 const activeMenuId = ref(null)
 const dramaToDelete = ref(null)
 const deletingDrama = ref(false)
-const form = ref({ title: '', style: '', aspect_ratio: '16:9' })
+const form = ref({ title: '', style: '' })
 const stylePresets = ref([])
-const styleSelectOptions = computed(() => stylePresets.value.map(p => ({ label: p.name, value: p.value })))
-const selectedStyleDesc = computed(() => stylePresets.value.find(p => p.value === form.value.style)?.description || '')
-// 常量数组 label 渲染时求值（语言切换即时生效），value 为逻辑值
-const aspectRatioOptions = computed(() => ([
-  { label: t('index.ratio.landscape'), value: '16:9' },
-  { label: t('index.ratio.portrait'), value: '9:16' },
-  { label: t('index.ratio.square'), value: '1:1' },
-  { label: t('index.ratio.adaptive'), value: 'adaptive' },
-]))
-const filters = computed(() => ([
-  { label: t('index.status.all'), value: 'all' },
-  { label: t('index.status.draft'), value: 'draft' },
-  { label: t('index.status.active'), value: 'active' },
-  { label: t('index.status.completed'), value: 'completed' },
-]))
-// 项目状态由用户手动标记（持久化到 dramas.status），不再按内容自动推算
-const statusOptions = computed(() => ([
-  { label: t('index.status.draft'), value: 'draft' },
-  { label: t('index.status.active'), value: 'active' },
-  { label: t('index.status.completed'), value: 'completed' },
-]))
-const statusMenuId = ref(null)
-
-function currentStatus(d) { return d.status || 'draft' }
-function projectStatus(d) { return statusOptions.value.find(s => s.value === currentStatus(d))?.label || t('index.status.draft') }
-function statusDotClass(d) { return currentStatus(d) === 'active' ? 'on' : currentStatus(d) === 'completed' ? 'done' : '' }
-
-async function setDramaStatus(d, status) {
-  statusMenuId.value = null
-  if (currentStatus(d) === status) return
-  const prev = d.status
-  d.status = status
-  try {
-    await dramaAPI.update(d.id, { status })
-  } catch (e) {
-    d.status = prev
-    toastError(e)
-  }
-}
+const styleSelectOptions = computed(() => stylePresets.value.map(p => ({ label: p.name, value: p.id })))
+const selectedStyleDesc = computed(() => stylePresets.value.find(p => p.id === form.value.style)?.description || '')
 
 function styleLabel(key) {
-  return stylePresets.value.find(p => p.value === key)?.name || key || ''
+  return stylePresets.value.find(p => p.id === key || p.name === key)?.name || key || ''
 }
 
 // 封面：单色灰阶 + 首字符（状态色只以小圆点出现，封面保持中性）
@@ -297,10 +220,8 @@ function coverInitial(d) {
 const filteredDramas = computed(() => {
   const keyword = searchKeyword.value.trim().toLowerCase()
   const items = dramas.value.filter((d) => {
-    const text = [d.title, d.style, styleLabel(d.style), projectStatus(d)].filter(Boolean).join(' ').toLowerCase()
-    const matchesSearch = !keyword || text.includes(keyword)
-    const matchesStatus = statusFilter.value === 'all' || currentStatus(d) === statusFilter.value
-    return matchesSearch && matchesStatus
+    const text = [d.title, d.style, styleLabel(d.style)].filter(Boolean).join(' ').toLowerCase()
+    return !keyword || text.includes(keyword)
   })
 
   return [...items].sort((a, b) => {
@@ -312,11 +233,11 @@ const filteredDramas = computed(() => {
 async function load() {
   loading.value = true
   try {
-    const [res, presets] = await Promise.all([listAllDramas(), stylePresetAPI.list()])
+    const [res, presets] = await Promise.all([scriptVideoProjectAPI.listHome(), scriptVideoProjectAPI.stylePresets()])
     dramas.value = res || []
     stylePresets.value = presets || []
     if (!form.value.style && stylePresets.value.length) {
-      form.value.style = stylePresets.value[0].value
+      form.value.style = stylePresets.value[0].id
     }
   } catch (e) {
     toastError(e)
@@ -326,11 +247,14 @@ async function load() {
 }
 
 async function create() {
-  if (!form.value.title?.trim()) return
+  const title = form.value.title?.trim()
+  if (!title) return
   try {
-    const d = await dramaAPI.create(form.value)
+    const preset = stylePresets.value.find(p => p.id === form.value.style)
+    const created = await scriptVideoProjectAPI.create(title, preset)
     showCreate.value = false
-    navigateTo(`/drama/${d.id}`)
+    form.value.title = ''
+    navigateTo(interfaceLink(`/script-to-video?project=${encodeURIComponent(created.id)}`))
   } catch (e) {
     toastError(e)
   }
@@ -341,7 +265,7 @@ async function confirmDelDrama() {
   if (!d) return
   try {
     deletingDrama.value = true
-    await dramaAPI.del(d.id)
+    await scriptVideoProjectAPI.del(d.id)
     toast.success(t('index.deleted'))
     dramaToDelete.value = null
     load()
@@ -352,22 +276,20 @@ async function confirmDelDrama() {
   }
 }
 
-async function focusProjectSearch(event){if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();if(isCinematic.value&&route.query.view!=='library'){await navigateTo(interfaceLink('/?view=library'));await nextTick()}document.querySelector('.soft-home input[aria-label="搜索项目"],.soft-home .search-box input')?.focus()}}
+async function focusProjectSearch(event){if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector('.soft-home input[aria-label="搜索项目"],.soft-home .search-box input')?.focus()}}
 onMounted(()=>document.addEventListener('keydown',focusProjectSearch))
 onBeforeUnmount(()=>document.removeEventListener('keydown',focusProjectSearch))
 
-function firstEpisodeNumber(drama) {
-  const numbers = (drama.episodes || [])
-    .map(episode => Number(episode.episode_number ?? episode.episodeNumber))
+function firstEpisodeNumber(project) {
+  const numbers = (project.episodes || [])
+    .map(episode => Number(episode.number ?? episode.episode_number ?? episode.episodeNumber))
     .filter(number => Number.isInteger(number) && number > 0)
   return numbers.length ? Math.min(...numbers) : null
 }
 
 function openDrama(d) {
   activeMenuId.value = null
-  const first = firstEpisodeNumber(d)
-  const projectPath = `/drama/${d.id}`
-  navigateTo(first === null ? projectPath : `${projectPath}/episode/${first}`)
+  navigateTo(interfaceLink(`/script-to-video?project=${encodeURIComponent(d.id)}`))
 }
 
 function latestEpisodeLabel(d) {
@@ -388,6 +310,7 @@ function fmtDate(s) {
 }
 
 onMounted(load)
+watch(groupRevision, load)
 
 // ===== 应用内引导（首页）：3 步 — 欢迎 / 新建项目 / AI 配置提醒 =====
 const INDEX_TOUR = [

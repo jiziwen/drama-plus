@@ -59,9 +59,10 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { RefreshCw, X } from 'lucide-vue-next'
 import { apiCallLogAPI } from '~/composables/useApi'
+import { useActiveGroup } from '~/composables/useActiveGroup'
 const providers = ['comfyui', 'openai', 'gemini', 'volcengine', 'minimax', 'aliyun', 'aicost', 'midjourney', '302ai']
 const providerLabels = { aicost: 'AICost', midjourney: '火灵灵 · Midjourney', '302ai': '302.AI' }
 const providerOptions = [{ value: '', label: '全部' }, ...providers.map(value => ({ value, label: providerLabels[value] || value }))]
@@ -104,7 +105,9 @@ async function openDetail(row, merge = false) {
   catch (e) { if (current === detailVersion) detailError.value = e.message }
   finally { if (current === detailVersion) detailLoading.value = false }
 }
+const { revision: groupRevision } = useActiveGroup()
 onMounted(load)
+watch(groupRevision, () => { page.value = 1; void load() })
 </script>
 
 <style scoped>

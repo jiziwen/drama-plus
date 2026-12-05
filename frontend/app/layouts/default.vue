@@ -3,8 +3,7 @@
   <header class="soft-header">
    <NuxtLink to="/" class="soft-brand"><span><Clapperboard :size="22"/></span><div>小李短剧<small>little things. big stories.</small></div></NuxtLink>
    <nav class="soft-navigation" aria-label="工作空间导航">
-    <NuxtLink to="/" :class="{selected:route.path==='/'&&route.query.view!=='library'}"><LayoutGrid :size="15"/>创作台</NuxtLink>
-    <NuxtLink to="/?view=library" :class="{selected:route.query.view==='library'||route.path.startsWith('/drama/')}"><FolderKanban :size="15"/>项目书架</NuxtLink>
+    <NuxtLink to="/" :class="{selected:route.path==='/'}"><LayoutGrid :size="15"/>创作台</NuxtLink>
     <NuxtLink to="/assets" :class="{selected:route.path==='/assets'}"><Images :size="15"/>资产画廊</NuxtLink>
     <NuxtLink to="/novel-to-script" :class="{ selected: route.path === '/novel-to-script' }"><BookOpen :size="15"/>小说转剧本</NuxtLink>
     <NuxtLink to="/script-to-video" :class="{ selected: route.path.includes('script-to-video') }" title="剧本转视频"><Film :size="15"/>剧本转视频</NuxtLink>
@@ -18,7 +17,7 @@
  </div>
 </template>
 <script setup>
-import {BookOpen,Clapperboard,LayoutGrid,FolderKanban,Images,Film,MessageSquare,PenLine,SlidersHorizontal,TriangleAlert,ArrowUpRight} from 'lucide-vue-next'
+import {BookOpen,Clapperboard,LayoutGrid,Images,Film,MessageSquare,PenLine,SlidersHorizontal,TriangleAlert,ArrowUpRight} from 'lucide-vue-next'
 import {useI18n} from 'vue-i18n'
 import {aiConfigAPI} from '~/composables/useApi'
 const {t}=useI18n(),route=useRoute()

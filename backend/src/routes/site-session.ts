@@ -9,6 +9,7 @@ import {
   hasLocalSiteAccess, hasPrivateGatewayAccess, isReleaseNotesAdministrator, localSiteCredentials,
   localSiteMember, siteSessionSigningKey, trustedGatewayUser, type LocalSiteCredentials,
 } from '../utils/private-access.js'
+import { touchSiteUser } from '../services/user-access.js'
 import { success } from '../utils/response.js'
 
 const app = new Hono()
@@ -41,7 +42,11 @@ function currentSession(c: Context, key: Buffer, name = cookieName) {
 }
 
 function account(username: string, local?: LocalSiteCredentials) {
-  return { username, administrator: local ? username === local.administrator : isReleaseNotesAdministrator(username) }
+  touchSiteUser(username)
+  return {
+    username,
+    administrator: local ? username === local.administrator : isReleaseNotesAdministrator(username),
+  }
 }
 
 function localSigningKey(credentials: LocalSiteCredentials) {

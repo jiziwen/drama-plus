@@ -608,7 +608,12 @@ async function loadDirectory() {
     directory.value = await downmarketDramaAPI.list()
     const requested = typeof route.query.draft === 'string' ? route.query.draft : ''
     const id = directory.value.find(project => project.id === requested)?.id || directory.value[0]?.id
-    if (id) await openProject(id)
+    if (id) {
+      await openProject(id)
+    } else {
+      draft.value = null
+      if (route.query.draft) await router.replace({ query: { ...route.query, draft: undefined } })
+    }
   } catch (cause) { error.value = (cause as Error).message }
   finally { loading.value = false; schedulePoll() }
 }
@@ -787,9 +792,11 @@ function downloadScript() {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
+const { revision: groupRevision } = useActiveGroup()
 onMounted(loadDirectory)
 onMounted(loadModels)
 watch(settingsRevision, loadModels)
+watch(groupRevision, loadDirectory)
 onBeforeUnmount(() => { alive = false; if (pollTimer) clearTimeout(pollTimer) })
 </script>
 

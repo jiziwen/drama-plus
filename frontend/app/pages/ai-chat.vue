@@ -589,7 +589,12 @@ async function loadSessions() {
     sessions.value = list
     const requestedId = typeof route.query.chat === 'string' ? route.query.chat : ''
     const target = list.find(item => item.id === requestedId) || list[0]
-    if (target) await openSession(target.id)
+    if (target) {
+      await openSession(target.id)
+    } else {
+      activeSession.value = null
+      if (route.query.chat) await router.replace({ query: { ...route.query, chat: undefined } })
+    }
   } catch (cause) {
     if (alive) error.value = (cause as Error).message || '加载对话列表失败'
   } finally {
@@ -924,8 +929,12 @@ onMounted(() => {
   void loadSessions()
 })
 
+const { revision: groupRevision } = useActiveGroup()
 watch(settingsRevision, () => {
   void loadModels()
+})
+watch(groupRevision, () => {
+  if (!streaming.value) void loadSessions()
 })
 
 onBeforeUnmount(() => {

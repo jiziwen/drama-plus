@@ -7,21 +7,13 @@ import { cors } from 'hono/cors'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-import dramas from './routes/dramas.js'
-import episodes from './routes/episodes.js'
-import storyboards from './routes/storyboards.js'
-import scenes from './routes/scenes.js'
-import characters from './routes/characters.js'
 import tasks from './routes/tasks.js'
 import upload from './routes/upload.js'
-import assetGallery from './routes/asset-gallery.js'
+import { createAssetGalleryRoutes } from './routes/asset-gallery.js'
 import aiConfigs, { aiProviders } from './routes/aiConfigs.js'
 import stylePresets from './routes/stylePresets.js'
 import prompts from './routes/prompts.js'
-import agent from './routes/agent.js'
-import merge from './routes/merge.js'
 import skills from './routes/skills.js'
-import props from './routes/props.js'
 import settings from './routes/settings.js'
 import storage from './routes/storage.js'
 import apiCallLogs from './routes/apiCallLogs.js'
@@ -33,6 +25,8 @@ import aiChat from './routes/ai-chat.js'
 import jimeng from './routes/jimeng.js'
 import libtv, { libtvCallbackRoutes } from './routes/libtv.js'
 import siteSession, { requireLocalSiteSession } from './routes/site-session.js'
+import { createUserGroupRoutes } from './routes/user-groups.js'
+import { attachRequestOwnerContext } from './services/user-access.js'
 import { requestLogger, errorHandler } from './middleware/logger.js'
 import { resumeInterruptedTasks } from './services/generation.js'
 import { SIGNED_REFERENCE_MEDIA_PATH, signedReferenceMediaRoutes } from './services/signed-reference-media.js'
@@ -70,22 +64,16 @@ api.route('/site-session', siteSession)
 api.route(SIGNED_REFERENCE_MEDIA_PATH, signedReferenceMediaRoutes)
 api.route('/libtv', libtvCallbackRoutes)
 api.use('*', requireLocalSiteSession)
-api.route('/dramas', dramas)
-api.route('/asset-gallery', assetGallery)
-api.route('/episodes', episodes)
-api.route('/storyboards', storyboards)
-api.route('/scenes', scenes)
-api.route('/characters', characters)
+api.use('*', attachRequestOwnerContext)
+api.route('/user-groups', createUserGroupRoutes(scriptVideoStore))
+api.route('/asset-gallery', createAssetGalleryRoutes(scriptVideoStore))
 api.route('/tasks', tasks)
 api.route('/upload', upload)
 api.route('/ai-configs', aiConfigs)
 api.route('/ai-providers', aiProviders)
 api.route('/style-presets', stylePresets)
 api.route('/prompts', prompts)
-api.route('/agent', agent)
-api.route('/merge', merge)
 api.route('/skills', skills)
-api.route('/props', props)
 api.route('/storage', storage)
 api.route('/settings', settings)
 api.route('/api-call-logs', apiCallLogs)

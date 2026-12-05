@@ -2,16 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {projectCover,projectCounts,projectGalleryImages} from '../app/utils/projectPresentation.ts'
-import {dramaAPI,listAllDramas} from '../app/composables/useApi.ts'
 const read=p=>readFileSync(new URL('../app/'+p,import.meta.url),'utf8')
-test('project collection follows every API page without dropping later projects',async()=>{
- const original=dramaAPI.list,calls=[]
- try {
-  dramaAPI.list=async(page=1)=>{calls.push(page);return {items:[{id:page}],pagination:{total_pages:3}}}
-  assert.deepEqual((await listAllDramas()).map(p=>p.id),[1,2,3])
-  assert.deepEqual(calls,[1,2,3])
- } finally { dramaAPI.list=original }
-})
 test('project cover resolves persisted assets and keeps empty projects empty',()=>{
  assert.equal(projectCover({}), '')
  assert.equal(projectCover({characters:[{image_url:'static/cat.webp'}]}),'/static/cat.webp')
@@ -28,15 +19,6 @@ test('approved pastel theme includes light, dark, keyboard and reduced motion st
  assert.ok(css.includes('data-theme="dark"'))
  assert.ok(css.includes(':focus-visible'))
  assert.ok(css.includes('prefers-reduced-motion:reduce'))
-})
-test('production navigation and shot editor retain keyboard and dialog semantics',()=>{
- const page=read('views/drama/episode.vue')
- assert.match(page,/aria-label="制作阶段"/)
- assert.match(page,/:aria-current="activeMainStage/)
- assert.match(page,/aria-label="镜头工作间"/)
- assert.match(page,/@keydown.esc.stop="closeShotEditor"/)
- assert.match(page,/@keydown.tab="trapShotFocus"/)
- assert.doesNotMatch(page,/class="sidebar|startColumnDrag|sidebarCollapsed/)
 })
 
 test('gallery prioritizes scenes, excludes props and deduplicates file URLs',()=>{

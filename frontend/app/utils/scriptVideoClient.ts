@@ -1,5 +1,6 @@
 import type { PreviewAsset, PreviewCard } from './scriptVideoPreview'
 import type { ScriptVideoStoryboardMode } from '../../../backend/src/services/script-video-storyboard-mode'
+import { activeGroupHeaders } from './activeGroup'
 import { isScriptVideoPromptUpload } from '../../../backend/src/services/script-video-mentions'
 
 type FinalPromptMedia = { name: string; url: string }
@@ -188,6 +189,7 @@ export async function scriptVideoRequest<T = any>(
     method,
     headers: {
       'Content-Type': 'application/json',
+      ...activeGroupHeaders(),
       ...(session ? { 'X-Script-Video-Session': session } : {}),
     },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),

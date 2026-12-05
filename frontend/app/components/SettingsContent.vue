@@ -15,6 +15,7 @@
 
         <!-- ===== 通用 ===== -->
         <div v-if="tab === 'calls'" class="settings-scroll"><ApiCallLogPanel /></div>
+        <div v-else-if="tab === 'groups' && canPublishUpdates" class="settings-scroll"><UserGroupSettings /></div>
         <div v-else-if="tab === 'release-notes' && canPublishUpdates" class="settings-scroll"><ReleaseNotesSettings /></div>
         <div v-else-if="tab === 'general'" class="settings-scroll">
           <div class="settings-head">
@@ -745,7 +746,7 @@
 </template>
 
 <script setup>
-import { Plus, Pencil, Trash2, FileText, ChevronDown, Check, Loader2, Bot, Cpu, Palette, Star, HardDrive, Database, Languages, SunMoon, Film, X, Bell } from 'lucide-vue-next'
+import { Plus, Pencil, Trash2, FileText, ChevronDown, Check, Loader2, Bot, Cpu, Palette, Star, HardDrive, Database, Languages, SunMoon, Film, X, Bell, Users } from 'lucide-vue-next'
 import BaseSelect from '~/components/BaseSelect.vue'
 import { toast } from 'vue-sonner'
 import { toastError } from '~/composables/useToast'
@@ -765,14 +766,14 @@ const { t } = useI18n()
 const showBrandImage = ref(true)
 const props = defineProps({ initialTab: String, configId: Number, embedded: Boolean })
 const route = useRoute()
-const settingsTabs = ['ai', 'prompt-mode', 'calls', 'general', 'styles', 'agents', 'storage', 'release-notes']
+const settingsTabs = ['ai', 'prompt-mode', 'calls', 'general', 'styles', 'agents', 'storage', 'groups', 'release-notes']
 const initialSettingsTab = props.initialTab || route.query.tab
 const tab = ref(settingsTabs.includes(initialSettingsTab) ? initialSettingsTab : 'ai')
 const { account: siteAccount } = useSiteSession()
 const localPublishAccess = ref(null)
 const canPublishUpdates = computed(() => siteAccount.value?.administrator ?? (localPublishAccess.value === true))
 watch([tab, siteAccount, localPublishAccess], () => {
-  if (tab.value === 'release-notes' && (siteAccount.value || localPublishAccess.value !== null) && !canPublishUpdates.value) {
+  if ((tab.value === 'release-notes' || tab.value === 'groups') && (siteAccount.value || localPublishAccess.value !== null) && !canPublishUpdates.value) {
     tab.value = 'ai'
   }
 }, { immediate: true })
@@ -789,6 +790,7 @@ const baseTabs = computed(() => [
   { id: 'styles', label: t('settings.tabs.styles'), icon: Palette },
   { id: 'agents', label: t('settings.tabs.agents'), icon: Bot },
   { id: 'storage', label: t('settings.tabs.storage'), icon: HardDrive },
+  ...(canPublishUpdates.value ? [{ id: 'groups', label: '用户分组', icon: Users }] : []),
   ...(canPublishUpdates.value ? [{ id: 'release-notes', label: t('settings.tabs.releaseNotes'), icon: Bell }] : []),
 ])
 

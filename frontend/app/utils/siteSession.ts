@@ -1,6 +1,7 @@
 export interface SiteAccount {
   username: string
   administrator: boolean
+  groups?: { id: string; name: string }[]
 }
 
 export const defaultSitePage = '/script-to-video?interface=cinematic'
@@ -38,7 +39,10 @@ async function siteSessionRequest(path: string, options: RequestInit = {}) {
 async function responseAccount(response: Response): Promise<SiteAccount | null> {
   const { data } = await response.json()
   if (!data || typeof data.username !== 'string' || !data.username || typeof data.administrator !== 'boolean') return null
-  return { username: data.username, administrator: data.administrator }
+  const groups = Array.isArray(data.groups)
+    ? data.groups.filter((g: any) => g && typeof g.id === 'string' && typeof g.name === 'string').map((g: any) => ({ id: g.id, name: g.name }))
+    : undefined
+  return { username: data.username, administrator: data.administrator, ...(groups ? { groups } : {}) }
 }
 
 export async function readSiteAccount(): Promise<SiteAccount | null> {

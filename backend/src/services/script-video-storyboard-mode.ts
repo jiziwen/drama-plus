@@ -16,6 +16,8 @@ export type ScriptVideoStoryboardTemplate = {
   content: string
   createdAt: string
   updatedAt: string
+  ownerUsername?: string | null
+  ownerGroupId?: string | null
 }
 
 export function isBuiltinScriptVideoStoryboardMode(value: unknown): value is BuiltinScriptVideoStoryboardMode {

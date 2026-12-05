@@ -1,0 +1,287 @@
+import type { Context, MiddlewareHandler } from 'hono'
+import { asc, eq } from 'drizzle-orm'
+import { db, schema } from '../db/index.js'
+import {
+  hasPrivateGatewayAccess,
+  isReleaseNotesAdministrator,
+  localSiteCredentials,
+  trustedGatewayUser,
+} from '../utils/private-access.js'
+import { withApiCallContext } from './api-call-log.js'
+
+export const ACTIVE_GROUP_HEADER = 'X-Drama-Active-Group'
+export const UNGROUPED_FILTER = 'ungrouped'
+
+export interface AccessGroup {
+  id: string
+  name: string
+}
+
+export interface ResourceOwner {
+  ownerUsername?: string | null
+  ownerGroupId?: string | null
+}
+
+export interface AccessContext {
+  /** Whether multi-user isolation is enforced (true under private gateway or local site login). */
+  enforce: boolean
+  username: string
+  isAdmin: boolean
+  groups: AccessGroup[]
+  groupIds: Set<string>
+  /**
+   * Optional view/create filter from X-Drama-Active-Group header:
+   * - undefined: all accessible resources
+   * - 'ungrouped': only ungrouped resources (ownerGroupId IS NULL)
+   * - '<groupId>': only resources belonging to that group
+   */
+  activeGroupHeader?: string
+}
+
+export class AccessControlError extends Error {
+  constructor(
+    message: string,
+    readonly status: 400 | 401 | 403 | 404 = 403,
+    readonly code = 'FORBIDDEN',
+  ) {
+    super(message)
+  }
+}
+
+const SITE_USER_TOUCH_INTERVAL_MS = 5 * 60 * 1000
+const lastTouchedUsers = new Map<string, number>()
+
+export function touchSiteUser(username: string, force = false) {
+  const clean = username.trim()
+  if (!clean) return
+  const nowMs = Date.now()
+  if (!force) {
+    const prev = lastTouchedUsers.get(clean)
+    if (prev !== undefined && nowMs - prev < SITE_USER_TOUCH_INTERVAL_MS) return
+  }
+  const iso = new Date(nowMs).toISOString()
+  try {
+    db.insert(schema.siteUsers)
+      .values({ username: clean, createdAt: iso, lastSeenAt: iso })
+      .onConflictDoUpdate({
+        target: schema.siteUsers.username,
+        set: { lastSeenAt: iso },
+      })
+      .run()
+    lastTouchedUsers.set(clean, nowMs)
+  } catch {
+    // Never fail a user request if touch-tracking hits transient contention.
+  }
+}
+
+export function resetSiteUserTouchCache() {
+  lastTouchedUsers.clear()
+}
+
+export function listUserGroups(username: string): AccessGroup[] {
+  const clean = username.trim()
+  if (!clean) return []
+  return db
+    .select({ id: schema.userGroups.id, name: schema.userGroups.name })
+    .from(schema.userGroupMembers)
+    .innerJoin(schema.userGroups, eq(schema.userGroups.id, schema.userGroupMembers.groupId))
+    .where(eq(schema.userGroupMembers.username, clean))
+    .orderBy(asc(schema.userGroups.name), asc(schema.userGroups.id))
+    .all()
+}
+
+export function listAllGroups(): AccessGroup[] {
+  return db
+    .select({ id: schema.userGroups.id, name: schema.userGroups.name })
+    .from(schema.userGroups)
+    .orderBy(asc(schema.userGroups.name), asc(schema.userGroups.id))
+    .all()
+}
+
+export function groupExists(groupId: string): boolean {
+  return !!db
+    .select({ id: schema.userGroups.id })
+    .from(schema.userGroups)
+    .where(eq(schema.userGroups.id, groupId))
+    .get()
+}
+
+function normalizeActiveGroupHeader(raw: string | undefined): string | undefined {
+  const trimmed = raw?.trim()
+  if (!trimmed || trimmed === 'all') return undefined
+  return trimmed
+}
+
+export function resolveAccessContext(c: Context): AccessContext {
+  const activeGroupHeader = normalizeActiveGroupHeader(c.req.header(ACTIVE_GROUP_HEADER))
+  const localIdentity = c.get('localSiteIdentity')
+  if (localIdentity) {
+    touchSiteUser(localIdentity.username)
+    const groups = listUserGroups(localIdentity.username)
+    return {
+      enforce: true,
+      username: localIdentity.username,
+      isAdmin: localIdentity.administrator,
+      groups,
+      groupIds: new Set(groups.map(g => g.id)),
+      activeGroupHeader,
+    }
+  }
+
+  const localCreds = localSiteCredentials()
+  if (localCreds) {
+    return {
+      enforce: true,
+      username: '',
+      isAdmin: false,
+      groups: [],
+      groupIds: new Set(),
+      activeGroupHeader,
+    }
+  }
+
+  if (hasPrivateGatewayAccess(c)) {
+    const username = trustedGatewayUser(c)
+    if (username) touchSiteUser(username)
+    const groups = username ? listUserGroups(username) : []
+    return {
+      enforce: true,
+      username,
+      isAdmin: isReleaseNotesAdministrator(username),
+      groups,
+      groupIds: new Set(groups.map(g => g.id)),
+      activeGroupHeader,
+    }
+  }
+
+  // Local development (without site login) or desktop standalone mode: single-user full access.
+  return {
+    enforce: false,
+    username: '',
+    isAdmin: true,
+    groups: [],
+    groupIds: new Set(),
+    activeGroupHeader,
+  }
+}
+
+export function assertSiteAdmin(c: Context): AccessContext {
+  const ctx = resolveAccessContext(c)
+  if (!ctx.isAdmin) {
+    throw new AccessControlError('仅站点管理员可管理用户分组', 403, 'ADMIN_REQUIRED')
+  }
+  return ctx
+}
+
+/**
+ * Core authorization predicate for reading or mutating a resource:
+ * - Unenforced local/desktop mode or administrator -> always allowed.
+ * - Grouped resource -> allowed for any member of that group.
+ * - Ungrouped resource (ownerGroupId == null) -> allowed only for its creator (legacy rows with null ownerUsername are admin-only).
+ */
+export function canAccessResource(ctx: AccessContext, owner: ResourceOwner): boolean {
+  if (!ctx.enforce || ctx.isAdmin) return true
+  if (!ctx.username) return false
+  if (owner.ownerGroupId) {
+    return ctx.groupIds.has(owner.ownerGroupId)
+  }
+  return Boolean(owner.ownerUsername && owner.ownerUsername === ctx.username)
+}
+
+/**
+ * Optional view filter for list endpoints based on X-Drama-Active-Group header.
+ * Never expands permissions beyond canAccessResource.
+ */
+export function matchesActiveGroupFilter(ctx: AccessContext, owner: ResourceOwner): boolean {
+  const filter = ctx.activeGroupHeader
+  if (!filter) return true
+  if (filter === UNGROUPED_FILTER) {
+    return !owner.ownerGroupId
+  }
+  if (!ctx.isAdmin && !ctx.groupIds.has(filter)) {
+    return false
+  }
+  return owner.ownerGroupId === filter
+}
+
+export function canListResource(ctx: AccessContext, owner: ResourceOwner): boolean {
+  return canAccessResource(ctx, owner) && matchesActiveGroupFilter(ctx, owner)
+}
+
+/**
+ * Determines ownerUsername and ownerGroupId for newly created resources.
+ * - explicitGroupId (from request body) takes precedence over X-Drama-Active-Group header.
+ * - In multi-group mode:
+ *   - Non-admin users may pick any group they belong to; if unspecified, defaults to their first group (or ungrouped if in no groups).
+ *   - Picking a group the user does not belong to throws 403.
+ *   - Admins may pick any existing group or null (ungrouped).
+ */
+export function resolveCreateOwner(
+  ctx: AccessContext,
+  explicitGroupId?: string | null,
+): { ownerUsername: string | null; ownerGroupId: string | null } {
+  const ownerUsername = ctx.username || null
+  let requested: string | null | undefined = explicitGroupId
+  if (requested === undefined && ctx.activeGroupHeader !== undefined) {
+    requested = ctx.activeGroupHeader === UNGROUPED_FILTER ? null : ctx.activeGroupHeader
+  }
+
+  if (requested !== undefined) {
+    if (requested === null || requested === '') {
+      return { ownerUsername, ownerGroupId: null }
+    }
+    if (!groupExists(requested)) {
+      throw new AccessControlError('所选分组不存在', 400, 'GROUP_NOT_FOUND')
+    }
+    if (!ctx.isAdmin && ctx.enforce && !ctx.groupIds.has(requested)) {
+      throw new AccessControlError('你不在所选分组中，无法在该分组创建内容', 403, 'GROUP_FORBIDDEN')
+    }
+    return { ownerUsername, ownerGroupId: requested }
+  }
+
+  if (!ctx.enforce) {
+    return { ownerUsername: null, ownerGroupId: null }
+  }
+  if (ctx.isAdmin) {
+    // Admin without an explicit/active group creates ungrouped items by default.
+    return { ownerUsername, ownerGroupId: null }
+  }
+  if (!ctx.username) {
+    throw new AccessControlError('请先登录后再创建内容', 401, 'UNAUTHORIZED')
+  }
+  return {
+    ownerUsername,
+    ownerGroupId: ctx.groups[0]?.id ?? null,
+  }
+}
+
+/**
+ * Resolves the effective owner metadata for outbound API call logs & background tasks
+ * created during this request.
+ */
+export function resolveRequestCallOwner(ctx: AccessContext): { ownerUsername: string | null; ownerGroupId: string | null } {
+  if (!ctx.enforce) return { ownerUsername: null, ownerGroupId: null }
+  const ownerUsername = ctx.username || null
+  if (ctx.activeGroupHeader && ctx.activeGroupHeader !== UNGROUPED_FILTER) {
+    if (ctx.isAdmin || ctx.groupIds.has(ctx.activeGroupHeader)) {
+      return { ownerUsername, ownerGroupId: ctx.activeGroupHeader }
+    }
+  }
+  return {
+    ownerUsername,
+    ownerGroupId: ctx.groups[0]?.id ?? null,
+  }
+}
+
+export const attachRequestOwnerContext: MiddlewareHandler = async (c, next) => {
+  const ctx = resolveAccessContext(c)
+  const owner = resolveRequestCallOwner(ctx)
+  return withApiCallContext(owner, () => next())
+}
+
+export function respondAccessError(c: Context, error: unknown) {
+  if (error instanceof AccessControlError) {
+    return c.json({ code: error.status, message: error.message, errorCode: error.code }, error.status)
+  }
+  return null
+}

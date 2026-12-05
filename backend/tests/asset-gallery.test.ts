@@ -11,14 +11,27 @@ test('画廊创建项目资产，按所选比例生成和重绘，并从项目�
   process.env.HUOBAO_DATA_DIR = root
   t.after(() => rm(root, { recursive: true, force: true }))
 
-  const [{ default: gallery }, { default: projects }, { default: tasks }, { db, schema }] = await Promise.all([
-    import('../src/routes/asset-gallery.js'), import('../src/routes/dramas.js'), import('../src/routes/tasks.js'), import('../src/db/index.js'),
+  const [
+    { createAssetGalleryRoutes },
+    { ScriptVideoStore },
+    { default: tasks },
+    { db, schema },
+  ] = await Promise.all([
+    import('../src/routes/asset-gallery.js'),
+    import('../src/services/script-video-store.js'),
+    import('../src/routes/tasks.js'),
+    import('../src/db/index.js'),
   ])
+  const store = new ScriptVideoStore(join(root, 'storyboards'))
+  const gallery = createAssetGalleryRoutes(store)
   const timestamp = new Date().toISOString()
   const dates = { createdAt: timestamp, updatedAt: timestamp }
-  const [project, otherProject] = db.insert(schema.dramas).values([
-    { ...dates, title: '画廊测试' }, { ...dates, title: '另一个项目' },
-  ]).returning().all()
+  const project = await store.create('画廊测试')
+  const otherProject = await store.create('另一个项目')
+  // Seed a legacy drama with the same title + one unlinked legacy drama with an asset to verify zero data loss.
+  const legacyAdopted = db.insert(schema.dramas).values({ ...dates, title: '画廊测试' }).returning().get()
+  const legacyArchive = db.insert(schema.dramas).values({ ...dates, title: '旧归档项目' }).returning().get()
+  db.insert(schema.props).values({ ...dates, dramaId: legacyArchive.id, name: '旧怀表', description: '历史道具' }).run()
   const model = 'gpt-image-2.6-sunburst'
   const config = db.insert(schema.aiServiceConfigs).values({
     ...dates, serviceType: 'image', provider: 'openai', name: '测试生图', baseUrl: 'https://example.test',
@@ -68,6 +81,14 @@ test('画廊创建项目资产，按所选比例生成和重绘，并从项目�
   }
   const completed = (taskId: number) => settled(taskId)
 
+  const galleryProjects = (await (await gallery.request('/projects')).json()).data
+  assert.ok(galleryProjects.some((item: any) => item.id === project.id && item.title === '画廊测试'))
+  assert.ok(galleryProjects.some((item: any) => item.id === otherProject.id && item.title === '另一个项目'))
+  assert.ok(galleryProjects.some((item: any) => item.id === `legacy:${legacyArchive.id}` && item.legacy === true))
+  const legacyItems = (await (await gallery.request(`/legacy:${legacyArchive.id}`)).json()).data
+  assert.equal(legacyItems.length, 1)
+  assert.equal(legacyItems[0].name, '旧怀表')
+
   const options = (await (await gallery.request('/models')).json()).data
   assert.deepEqual(options.map((option: any) => option.model), [model, 'gpt-image-1'])
   for (const [kind, aspect, size] of [
@@ -115,12 +136,15 @@ test('画廊创建项目资产，按所选比例生成和重绘，并从项目�
   assert.equal(regenerated.prompt, redraw.prompt)
   assert.equal(regenerated.model, redraw.model)
   assert.equal(upstream.length, 4)
-  const beforeDelete = (await (await projects.request(url)).json()).data
-  assert.equal(beforeDelete.characters[0].final_prompt, redraw.prompt)
+  const { eq: eqCol } = await import('drizzle-orm')
+  const adoptedDrama = db.select().from(schema.dramas).where(eqCol(schema.dramas.id, legacyAdopted.id)).get()
+  assert.equal(adoptedDrama?.scriptProjectId, project.id)
+  const savedChar = db.select().from(schema.characters).where(eqCol(schema.characters.id, original.id)).get()
+  assert.equal(savedChar?.finalPrompt, redraw.prompt)
   assert.equal((await gallery.request(assetPath, { method: 'DELETE' })).status, 200)
   assert.equal((await list()).length, 2)
-  const afterDelete = (await (await projects.request(url)).json()).data
-  assert.deepEqual(afterDelete.characters, [])
+  const deletedChar = db.select().from(schema.characters).where(eqCol(schema.characters.id, original.id)).get()
+  assert.ok(deletedChar?.deletedAt)
   assert.equal((await gallery.request(`${assetPath}/generate`, post(redraw))).status, 404)
 
   for (const [kind, name, prompt, expected] of [
@@ -218,11 +242,11 @@ test('画廊创建项目资产，按所选比例生成和重绘，并从项目�
     const asset = (await list()).find((row: any) => row.kind === 'props' && row.image)
     assert.ok(asset?.image)
     const older = db.insert(schema.sysTask).values({
-      ...dates, type: 'image', dramaId: project.id, propId: asset.id, provider: 'openai', model,
+      ...dates, type: 'image', dramaId: legacyAdopted.id, propId: asset.id, provider: 'openai', model,
       resultUrl: imageUrl, status: 'processing', stage: 'downloading',
     }).returning().get()
     const newer = db.insert(schema.sysTask).values({
-      ...dates, type: 'image', dramaId: project.id, propId: asset.id, provider: 'openai', model,
+      ...dates, type: 'image', dramaId: legacyAdopted.id, propId: asset.id, provider: 'openai', model,
       status: 'completed', localPath: asset.image,
     }).returning().get()
     const initialSubmissions = upstream.length

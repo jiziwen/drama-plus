@@ -670,6 +670,14 @@ function downloadChapter() {
 watch([() => project.value?.id, selectedNumber, () => selected.value?.version], loadChapter)
 watch(projectId, openProject)
 watch([projectId, settingsRevision], ([id]) => { if (id) void loadModels() }, { immediate: true })
+const { revision: groupRevision } = useActiveGroup()
+watch(groupRevision, () => {
+  if (projectId.value) {
+    void router.replace({ query: { ...route.query, project: undefined } })
+  } else {
+    void openProject('')
+  }
+})
 onMounted(() => openProject(projectId.value))
 onBeforeUnmount(() => {
   live = false

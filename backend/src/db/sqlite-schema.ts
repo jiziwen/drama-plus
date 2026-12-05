@@ -27,6 +27,19 @@ export const sqliteSchemaStatements = [
     session_hash TEXT PRIMARY KEY NOT NULL, username TEXT NOT NULL, expires_at INTEGER NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_site_sessions_expires ON site_sessions(expires_at)`,
+  `CREATE TABLE IF NOT EXISTS site_users (
+    username TEXT PRIMARY KEY NOT NULL, created_at TEXT NOT NULL, last_seen_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS user_groups (
+    id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL UNIQUE, description TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS user_group_members (
+    group_id TEXT NOT NULL REFERENCES user_groups(id) ON DELETE CASCADE,
+    username TEXT NOT NULL, created_at TEXT NOT NULL,
+    PRIMARY KEY (group_id, username)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_user_group_members_user ON user_group_members(username)`,
   `CREATE TABLE IF NOT EXISTS api_call_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, category TEXT NOT NULL,
     model TEXT, task_id INTEGER, drama_id INTEGER, method TEXT NOT NULL, url TEXT NOT NULL,
@@ -37,6 +50,7 @@ export const sqliteSchemaStatements = [
   `CREATE INDEX IF NOT EXISTS idx_api_call_logs_task ON api_call_logs(task_id, id)`,
   `CREATE TABLE IF NOT EXISTS dramas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    script_project_id TEXT,
     title TEXT NOT NULL,
     description TEXT,
     genre TEXT,
@@ -459,11 +473,17 @@ export function initSqliteSchema(sqlite: Database.Database) {
   }
   // Additive migration: existing descriptions, media and generation history are preserved.
   const mediaColumns: Record<string, Record<string, string>> = {
+    dramas: { script_project_id: 'TEXT', owner_username: 'TEXT', owner_group_id: 'TEXT' },
     characters: { image_model: 'TEXT', image_config_id: 'INTEGER', reference_model: 'TEXT', reference_config_id: 'INTEGER', reference_images: 'TEXT', edit_prompt: 'TEXT' },
     scenes: { image_model: 'TEXT', image_config_id: 'INTEGER', reference_model: 'TEXT', reference_config_id: 'INTEGER', reference_images: 'TEXT', edit_prompt: 'TEXT' },
     props: { image_model: 'TEXT', image_config_id: 'INTEGER', reference_model: 'TEXT', reference_config_id: 'INTEGER', reference_images: 'TEXT', edit_prompt: 'TEXT' },
     storyboards: { video_model: 'TEXT', video_config_id: 'INTEGER' },
     ai_service_configs: { video_cli_account_id: 'TEXT' },
+    api_call_logs: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
+    sys_task: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
+    downmarket_dramas: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
+    novel_projects: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
+    ai_chats: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
   }
   sqlite.transaction(() => {
     for (const [table, fields] of Object.entries(mediaColumns)) {
@@ -473,6 +493,13 @@ export function initSqliteSchema(sqlite: Database.Database) {
       }
     }
   })()
+  sqlite.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_dramas_script_project_id
+    ON dramas(script_project_id) WHERE script_project_id IS NOT NULL`)
+  sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_api_call_logs_owner_group ON api_call_logs(owner_group_id, id)`)
+  sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_sys_task_owner_group ON sys_task(owner_group_id, id)`)
+  sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_downmarket_dramas_owner_group ON downmarket_dramas(owner_group_id)`)
+  sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_novel_projects_owner_group ON novel_projects(owner_group_id)`)
+  sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_ai_chats_owner_group ON ai_chats(owner_group_id)`)
   sqlite.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_ai_config_video_cli_account
     ON ai_service_configs(provider, video_cli_account_id) WHERE video_cli_account_id IS NOT NULL`)
   const callColumns = new Set((sqlite.prepare('PRAGMA table_info(api_call_logs)').all() as { name: string }[]).map(c => c.name))

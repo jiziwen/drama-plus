@@ -8,11 +8,27 @@ import { redactUrl } from '../utils/task-logger.js'
 import { requestFingerprint, requestParameters } from '../utils/api-call-request.js'
 import { isClaudeModel } from './claude-messages.js'
 
-interface CallContext { provider?: string; category?: string; model?: string; taskId?: number; dramaId?: number }
+interface CallContext {
+  provider?: string
+  category?: string
+  model?: string
+  taskId?: number
+  dramaId?: number
+  ownerUsername?: string | null
+  ownerGroupId?: string | null
+}
 const context = new AsyncLocalStorage<CallContext>()
 const LIMIT = 1024 * 1024
 const IMAGE_PREVIEW_LIMIT = 32 * 1024
 const TRUNCATED_PREVIEW_CHARS = 8 * 1024
+
+export function getCurrentCallOwner(): { ownerUsername: string | null; ownerGroupId: string | null } {
+  const store = context.getStore()
+  return {
+    ownerUsername: store?.ownerUsername ?? null,
+    ownerGroupId: store?.ownerGroupId ?? null,
+  }
+}
 
 function scrubRawBase64Preview(text: string): string {
   return text
@@ -260,7 +276,9 @@ export const recordedFetch: typeof globalThis.fetch = async (input, init) => {
   let id: number | undefined
   safeWrite(() => {
     id = getInsertId(db.insert(schema.apiCallLogs).values({
-      provider, category, model, taskId: meta.taskId, dramaId: meta.dramaId, requestKey,
+      provider, category, model, taskId: meta.taskId, dramaId: meta.dramaId,
+      ownerUsername: meta.ownerUsername ?? null, ownerGroupId: meta.ownerGroupId ?? null,
+      requestKey,
       method, url: redactUrl(rawUrl), status: 'pending', request: serialize({ ...requestParameters(method, redactUrl(rawUrl)), headers: Object.fromEntries(headers), body }), createdAt: new Date().toISOString(),
     }).run())
     if (id! % 100 === 0) db.run(sql`DELETE FROM api_call_logs WHERE id < (SELECT id FROM api_call_logs ORDER BY id DESC LIMIT 1 OFFSET 4999)`)

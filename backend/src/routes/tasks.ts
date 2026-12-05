@@ -3,7 +3,9 @@ import { aicostVideoModelCapabilities } from '../services/aicost-video-models.js
 import { Hono } from 'hono'
 import { and, desc, eq } from 'drizzle-orm'
 import { db, schema } from '../db/index.js'
-import { success, created, badRequest } from '../utils/response.js'
+import { success, created, badRequest, notFound } from '../utils/response.js'
+import { withApiCallContext } from '../services/api-call-log.js'
+import { canAccessResource, canListResource, resolveAccessContext, resolveCreateOwner, respondAccessError } from '../services/user-access.js'
 import { generateImage, generateVideo, recoverImageTask, recoverVideoTask, resumeRecoverableVideoTask } from '../services/generation.js'
 import { safeTaskError } from '../services/video-download.js'
 import { resolveMediaConfig } from '../services/media-selection.js'
@@ -14,24 +16,50 @@ import { resumeLatestStoryboardVideoTasks } from './latest-storyboard-video-task
 
 const app = new Hono()
 
+function resolveTaskOwner(
+  task: { ownerUsername?: string | null; ownerGroupId?: string | null; dramaId?: number | null },
+): { ownerUsername: string | null; ownerGroupId: string | null } {
+  if (task.ownerGroupId || task.ownerUsername) {
+    return { ownerUsername: task.ownerUsername ?? null, ownerGroupId: task.ownerGroupId ?? null }
+  }
+  if (task.dramaId) {
+    const drama = db.select({ ownerUsername: schema.dramas.ownerUsername, ownerGroupId: schema.dramas.ownerGroupId })
+      .from(schema.dramas).where(eq(schema.dramas.id, task.dramaId)).get()
+    if (drama) {
+      return { ownerUsername: drama.ownerUsername ?? null, ownerGroupId: drama.ownerGroupId ?? null }
+    }
+  }
+  return { ownerUsername: null, ownerGroupId: null }
+}
+
 app.get('/:id/poster', async c => {
+  const ctx = resolveAccessContext(c)
   const [task] = await db.select().from(schema.sysTask).where(eq(schema.sysTask.id, Number(c.req.param('id'))))
-  return videoPosterResponse(c, task?.type === 'video' ? [task.localPath, task.resultUrl] : [])
+  if (!task || !canAccessResource(ctx, resolveTaskOwner(task))) return notFound(c, '任务不存在')
+  return videoPosterResponse(c, task.type === 'video' ? [task.localPath, task.resultUrl] : [])
 })
 
 app.post('/:id/recover', async c => {
   try {
+    const ctx = resolveAccessContext(c)
     const id = Number(c.req.param('id'))
-    const task = db.select({ type: schema.sysTask.type }).from(schema.sysTask).where(eq(schema.sysTask.id, id)).get()
-    if (task?.type === 'image') await recoverImageTask(id)
+    const task = db.select({
+      type: schema.sysTask.type,
+      dramaId: schema.sysTask.dramaId,
+      ownerUsername: schema.sysTask.ownerUsername,
+      ownerGroupId: schema.sysTask.ownerGroupId,
+    }).from(schema.sysTask).where(eq(schema.sysTask.id, id)).get()
+    if (!task || !canAccessResource(ctx, resolveTaskOwner(task))) return notFound(c, '任务不存在')
+    if (task.type === 'image') await recoverImageTask(id)
     else await recoverVideoTask(id)
     return success(c, { id })
   } catch (error) { return badRequest(c, safeTaskError(error)) }
 })
 
 app.get('/:id/diagnostics', async c => {
+  const ctx = resolveAccessContext(c)
   const [task] = await db.select().from(schema.sysTask).where(eq(schema.sysTask.id, Number(c.req.param('id'))))
-  if (!task) return badRequest(c, '任务不存在')
+  if (!task || !canAccessResource(ctx, resolveTaskOwner(task))) return notFound(c, '任务不存在')
   return success(c, { id: task.id, upstreamTaskId: task.taskId, provider: task.provider, model: task.model,
     status: task.status, stage: task.stage, errorCode: task.errorCode, error: safeTaskError(task.errorMsg),
     hasResult: !!task.resultUrl, hasLocalFile: !!task.localPath, createdAt: task.createdAt, updatedAt: task.updatedAt,
@@ -225,8 +253,15 @@ app.post('/', async (c) => {
       if (stylePrompt) videoPrompt = `${stylePrompt}，\n${videoPrompt}`
     }
 
-    const id = type === 'image'
-      ? await generateImage({
+    const ctx = resolveAccessContext(c)
+    if (body.drama_id) {
+      const drama = db.select({ ownerUsername: schema.dramas.ownerUsername, ownerGroupId: schema.dramas.ownerGroupId })
+        .from(schema.dramas).where(eq(schema.dramas.id, Number(body.drama_id))).get()
+      if (!drama || !canAccessResource(ctx, drama)) return notFound(c, '项目不存在')
+    }
+    const owner = resolveCreateOwner(ctx)
+    const id = await withApiCallContext(owner, () => (type === 'image'
+      ? generateImage({
         storyboardId: body.storyboard_id,
         dramaId: body.drama_id,
         sceneId: body.scene_id,
@@ -238,7 +273,7 @@ app.post('/', async (c) => {
         frameType: body.frame_type,
         configId,
       })
-      : await generateVideo({
+      : generateVideo({
         forceNew: body.force_new === true,
         storyboardId: body.storyboard_id,
         dramaId: body.drama_id,
@@ -261,13 +296,15 @@ app.post('/', async (c) => {
         promptExtend: videoBody!.prompt_extend,
         watermark: videoBody!.watermark,
         configId,
-      })
+      })))
 
     const [record] = await db.select().from(schema.sysTask)
       .where(eq(schema.sysTask.id, id))
     logTaskSuccess('TaskAPI', 'generate', { taskId: id, type, provider: record?.provider })
     return created(c, record)
   } catch (err: any) {
+    const handled = respondAccessError(c, err)
+    if (handled) return handled
     logTaskError('TaskAPI', 'generate', { type, error: err.message })
     return badRequest(c, err.message)
   }
@@ -275,14 +312,17 @@ app.post('/', async (c) => {
 
 // GET /tasks/:id — 轮询任务状态
 app.get('/:id', async (c) => {
+  const ctx = resolveAccessContext(c)
   const id = Number(c.req.param('id'))
   const [row] = await db.select().from(schema.sysTask)
     .where(eq(schema.sysTask.id, id))
-  return success(c, row?.type === 'video' ? await resumeRecoverableVideoTask(row) : row || null)
+  if (!row || !canAccessResource(ctx, resolveTaskOwner(row))) return notFound(c, '任务不存在')
+  return success(c, row.type === 'video' ? await resumeRecoverableVideoTask(row) : row)
 })
 
 // GET /tasks — history scoped to a project, shot or asset
 app.get('/', async (c) => {
+  const ctx = resolveAccessContext(c)
   const type = c.req.query('type')
   const storyboardId = c.req.query('storyboard_id')
   const dramaId = c.req.query('drama_id')
@@ -291,6 +331,7 @@ app.get('/', async (c) => {
   const propId = c.req.query('prop_id')
 
   let rows = await db.select().from(schema.sysTask)
+  rows = rows.filter(r => canListResource(ctx, resolveTaskOwner(r)))
 
   if (type) rows = rows.filter(r => r.type === type)
   if (storyboardId) rows = rows.filter(r => r.storyboardId === Number(storyboardId))
@@ -304,9 +345,11 @@ app.get('/', async (c) => {
 
 // DELETE /tasks/:id
 app.delete('/:id', async (c) => {
+  const ctx = resolveAccessContext(c)
   const id = Number(c.req.param('id'))
   const [task] = await db.select().from(schema.sysTask).where(eq(schema.sysTask.id, id))
-  if (task?.status === 'processing') return badRequest(c, '任务运行中，暂不能删除')
+  if (!task || !canAccessResource(ctx, resolveTaskOwner(task))) return notFound(c, '任务不存在')
+  if (task.status === 'processing') return badRequest(c, '任务运行中，暂不能删除')
   await db.delete(schema.sysTask).where(eq(schema.sysTask.id, id))
   return success(c)
 })

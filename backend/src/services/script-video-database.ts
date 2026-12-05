@@ -15,6 +15,8 @@ type StoryboardTemplateRow = {
   content: string
   created_at: string
   updated_at: string
+  owner_username?: string | null
+  owner_group_id?: string | null
 }
 
 export const SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY = 'script-video/storyboards'
@@ -35,6 +37,23 @@ export type ProjectRow = {
   shared: string
   assets: string
   episode_order: string
+  owner_username: string | null
+  owner_group_id: string | null
+}
+export type ScriptVideoHomeProject = {
+  id: string
+  title: string
+  revision: number
+  style: string
+  stylePreset: NonNullable<ScriptVideoProject['settings']>['stylePreset'] | null
+  createdAt: string
+  updatedAt: string
+  episodes: { id: string; number: number; title: string }[]
+  characters: { id: string; name: string; imageUrl: string }[]
+  scenes: { id: string; location: string; name: string; imageUrl: string }[]
+  propsCount: number
+  ownerUsername: string | null
+  ownerGroupId: string | null
 }
 type EpisodeRow = { id: string; document: string; revision: number }
 type JobRow = { document: string }
@@ -112,14 +131,126 @@ export class ScriptVideoDatabase {
         updated_at TEXT NOT NULL
       );
     `)
+    for (const table of ['projects', 'storyboard_templates', 'combat_templates', 'asset_extraction_templates']) {
+      const cols = new Set((this.db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map(c => c.name))
+      if (!cols.has('owner_username')) this.db.exec(`ALTER TABLE ${table} ADD COLUMN owner_username TEXT`)
+      if (!cols.has('owner_group_id')) this.db.exec(`ALTER TABLE ${table} ADD COLUMN owner_group_id TEXT`)
+    }
+    this.db.exec('CREATE INDEX IF NOT EXISTS idx_projects_owner_group ON projects(owner_group_id)')
   }
 
   project(id: string) {
     return this.db.prepare<[string], ProjectRow>('SELECT * FROM projects WHERE id=?').get(id)
   }
 
+  projectOwner(id: string) {
+    const row = this.db.prepare<[string], { id: string; title: string; owner_username: string | null; owner_group_id: string | null }>(
+      'SELECT id,title,owner_username,owner_group_id FROM projects WHERE id=?',
+    ).get(id)
+    return row ? { id: row.id, title: row.title, ownerUsername: row.owner_username ?? null, ownerGroupId: row.owner_group_id ?? null } : null
+  }
+
+  setProjectOwner(id: string, ownerGroupId: string | null, ownerUsername?: string | null) {
+    if (ownerUsername !== undefined) {
+      return this.db.prepare('UPDATE projects SET owner_group_id=?, owner_username=? WHERE id=?').run(ownerGroupId, ownerUsername, id).changes > 0
+    }
+    return this.db.prepare('UPDATE projects SET owner_group_id=? WHERE id=?').run(ownerGroupId, id).changes > 0
+  }
+
+  setTemplateOwner(
+    kind: 'storyboard_templates' | 'combat_templates' | 'asset_extraction_templates',
+    id: string,
+    ownerGroupId: string | null,
+  ) {
+    return this.db.prepare(`UPDATE ${kind} SET owner_group_id=? WHERE id=?`).run(ownerGroupId, id).changes > 0
+  }
+
+  clearDeletedGroup(groupId: string) {
+    this.db.transaction(() => {
+      for (const table of ['projects', 'storyboard_templates', 'combat_templates', 'asset_extraction_templates']) {
+        this.db.prepare(`UPDATE ${table} SET owner_group_id=NULL WHERE owner_group_id=?`).run(groupId)
+      }
+    })()
+  }
+
   directory() {
-    return this.db.prepare<[], Pick<ProjectRow, 'id' | 'title' | 'revision'>>('SELECT id,title,revision FROM projects ORDER BY id').all()
+    return this.db.prepare<[], { id: string; title: string; revision: number; owner_username: string | null; owner_group_id: string | null }>(
+      'SELECT id,title,revision,owner_username,owner_group_id FROM projects ORDER BY id',
+    ).all().map(row => ({
+      id: row.id,
+      title: row.title,
+      revision: row.revision,
+      ownerUsername: row.owner_username ?? null,
+      ownerGroupId: row.owner_group_id ?? null,
+    }))
+  }
+
+  homeProjects(): ScriptVideoHomeProject[] {
+    const projects = this.db.prepare<[], ProjectRow>('SELECT * FROM projects ORDER BY id').all()
+    if (!projects.length) return []
+    const epRows = this.db.prepare<[], { project_id: string; id: string; summary: string }>(
+      'SELECT project_id, id, summary FROM episodes',
+    ).all()
+    const epMap = new Map<string, Map<string, { id: string; number: number; title: string }>>()
+    for (const row of epRows) {
+      let byId = epMap.get(row.project_id)
+      if (!byId) {
+        byId = new Map()
+        epMap.set(row.project_id, byId)
+      }
+      try {
+        const parsed = JSON.parse(row.summary)
+        byId.set(row.id, {
+          id: row.id,
+          number: Number(parsed?.number) || 0,
+          title: typeof parsed?.title === 'string' ? parsed.title : '',
+        })
+      } catch {
+        byId.set(row.id, { id: row.id, number: 0, title: '' })
+      }
+    }
+    return projects.map(row => {
+      let shared: Record<string, any> = {}
+      let assets: ScriptVideoProject['assets'] = []
+      let order: string[] = []
+      try { shared = JSON.parse(row.shared) || {} } catch {}
+      try { assets = JSON.parse(row.assets) || [] } catch {}
+      try { order = JSON.parse(row.episode_order) || [] } catch {}
+      const byId = epMap.get(row.id)
+      const episodes = order
+        .map((id, index) => byId?.get(id) ?? { id, number: index + 1, title: '' })
+        .filter(Boolean)
+      const characters: ScriptVideoHomeProject['characters'] = []
+      const scenes: ScriptVideoHomeProject['scenes'] = []
+      let propsCount = 0
+      for (const asset of assets) {
+        if (!asset) continue
+        const imageUrl = asset.kind === 'image' && typeof asset.url === 'string' ? asset.url : ''
+        if (asset.category === 'scene') {
+          scenes.push({ id: asset.id, location: asset.name, name: asset.name, imageUrl })
+        } else if (asset.category === 'prop') {
+          propsCount++
+        } else if (asset.category === 'character' || asset.category === 'creature') {
+          characters.push({ id: asset.id, name: asset.name, imageUrl })
+        }
+      }
+      const stylePreset = shared.settings?.stylePreset ?? null
+      return {
+        id: row.id,
+        title: row.title,
+        revision: row.revision,
+        style: stylePreset?.name || stylePreset?.id || '',
+        stylePreset,
+        createdAt: typeof shared.createdAt === 'string' ? shared.createdAt : '',
+        updatedAt: typeof shared.updatedAt === 'string' ? shared.updatedAt : (typeof shared.createdAt === 'string' ? shared.createdAt : ''),
+        episodes,
+        characters,
+        scenes,
+        propsCount,
+        ownerUsername: row.owner_username ?? null,
+        ownerGroupId: row.owner_group_id ?? null,
+      }
+    }).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || '') || a.id.localeCompare(b.id))
   }
 
   private cachedAssetPackage(row: ProjectRow, assets: ScriptVideoProject['assets']) {
@@ -240,17 +371,26 @@ export class ScriptVideoDatabase {
     this.db.prepare('DELETE FROM deleted_episodes WHERE project_id=? AND id=?').run(projectId, episodeId)
   }
 
-  putProject(project: ScriptVideoProject, order: string[], prior?: ProjectRow) {
+  putProject(
+    project: ScriptVideoProject,
+    order: string[],
+    prior?: ProjectRow,
+    owner?: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  ) {
     const { episodes: _episodes, assetPackage: _assetPackage, revision, assets, ...shared } = project
     const sharedJson = JSON.stringify(shared), assetJson = JSON.stringify(assets), orderJson = JSON.stringify(order)
     if (prior && prior.shared === sharedJson && prior.assets === assetJson && prior.episode_order === orderJson) {
       this.db.prepare('UPDATE projects SET revision=?,version=version+1 WHERE id=?').run(revision, project.id)
       return
     }
-    this.db.prepare(`INSERT INTO projects(id,title,revision,version,shared,assets,episode_order) VALUES(?,?,?,1,?,?,?)
+    const ownerUsername = owner?.ownerUsername ?? prior?.owner_username ?? null
+    const ownerGroupId = owner !== undefined && owner.ownerGroupId !== undefined
+      ? owner.ownerGroupId
+      : (prior?.owner_group_id ?? null)
+    this.db.prepare(`INSERT INTO projects(id,title,revision,version,shared,assets,episode_order,owner_username,owner_group_id) VALUES(?,?,?,1,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET title=excluded.title, revision=excluded.revision, version=projects.version+1,
       shared=excluded.shared,assets=excluded.assets,episode_order=excluded.episode_order`)
-      .run(project.id, project.title, revision, sharedJson, assetJson, orderJson)
+      .run(project.id, project.title, revision, sharedJson, assetJson, orderJson, ownerUsername, ownerGroupId)
   }
 
   putJobs(projectId: string, jobs: ScriptVideoJob[], scope?: string) {
@@ -273,19 +413,21 @@ export class ScriptVideoDatabase {
       content: row.content,
       createdAt: row.created_at,
       updatedAt: row.updated_at,
+      ownerUsername: row.owner_username ?? null,
+      ownerGroupId: row.owner_group_id ?? null,
     }
   }
 
   listStoryboardTemplates(): ScriptVideoStoryboardTemplate[] {
     const rows = this.db.prepare<[], StoryboardTemplateRow>(
-      'SELECT id,name,description,content,created_at,updated_at FROM storyboard_templates ORDER BY created_at ASC, id ASC',
+      'SELECT id,name,description,content,created_at,updated_at,owner_username,owner_group_id FROM storyboard_templates ORDER BY created_at ASC, id ASC',
     ).all()
     return rows.map(row => this.mapStoryboardTemplate(row))
   }
 
   getStoryboardTemplate(id: string): ScriptVideoStoryboardTemplate | undefined {
     const row = this.db.prepare<[string], StoryboardTemplateRow>(
-      'SELECT id,name,description,content,created_at,updated_at FROM storyboard_templates WHERE id=?',
+      'SELECT id,name,description,content,created_at,updated_at,owner_username,owner_group_id FROM storyboard_templates WHERE id=?',
     ).get(id)
     return row ? this.mapStoryboardTemplate(row) : undefined
   }
@@ -296,9 +438,12 @@ export class ScriptVideoDatabase {
   }
 
   putStoryboardTemplate(template: ScriptVideoStoryboardTemplate) {
-    this.db.prepare(`INSERT INTO storyboard_templates(id,name,description,content,created_at,updated_at) VALUES(?,?,?,?,?,?)
+    this.db.prepare(`INSERT INTO storyboard_templates(id,name,description,content,created_at,updated_at,owner_username,owner_group_id) VALUES(?,?,?,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET name=excluded.name,description=excluded.description,content=excluded.content,updated_at=excluded.updated_at`)
-      .run(template.id, template.name, template.description, template.content, template.createdAt, template.updatedAt)
+      .run(
+        template.id, template.name, template.description, template.content, template.createdAt, template.updatedAt,
+        template.ownerUsername ?? null, template.ownerGroupId ?? null,
+      )
   }
 
   deleteStoryboardTemplate(id: string): boolean {
@@ -308,14 +453,14 @@ export class ScriptVideoDatabase {
 
   listCombatTemplates(): ScriptVideoCombatTemplate[] {
     const rows = this.db.prepare<[], StoryboardTemplateRow>(
-      'SELECT id,name,description,content,created_at,updated_at FROM combat_templates ORDER BY created_at ASC, id ASC',
+      'SELECT id,name,description,content,created_at,updated_at,owner_username,owner_group_id FROM combat_templates ORDER BY created_at ASC, id ASC',
     ).all()
     return rows.map(row => this.mapStoryboardTemplate(row))
   }
 
   getCombatTemplate(id: string): ScriptVideoCombatTemplate | undefined {
     const row = this.db.prepare<[string], StoryboardTemplateRow>(
-      'SELECT id,name,description,content,created_at,updated_at FROM combat_templates WHERE id=?',
+      'SELECT id,name,description,content,created_at,updated_at,owner_username,owner_group_id FROM combat_templates WHERE id=?',
     ).get(id)
     return row ? this.mapStoryboardTemplate(row) : undefined
   }
@@ -326,9 +471,12 @@ export class ScriptVideoDatabase {
   }
 
   putCombatTemplate(template: ScriptVideoCombatTemplate) {
-    this.db.prepare(`INSERT INTO combat_templates(id,name,description,content,created_at,updated_at) VALUES(?,?,?,?,?,?)
+    this.db.prepare(`INSERT INTO combat_templates(id,name,description,content,created_at,updated_at,owner_username,owner_group_id) VALUES(?,?,?,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET name=excluded.name,description=excluded.description,content=excluded.content,updated_at=excluded.updated_at`)
-      .run(template.id, template.name, template.description, template.content, template.createdAt, template.updatedAt)
+      .run(
+        template.id, template.name, template.description, template.content, template.createdAt, template.updatedAt,
+        template.ownerUsername ?? null, template.ownerGroupId ?? null,
+      )
   }
 
   deleteCombatTemplate(id: string): boolean {
@@ -338,14 +486,14 @@ export class ScriptVideoDatabase {
 
   listAssetExtractionTemplates(): ScriptVideoAssetExtractionTemplate[] {
     const rows = this.db.prepare<[], StoryboardTemplateRow>(
-      'SELECT id,name,description,content,created_at,updated_at FROM asset_extraction_templates ORDER BY created_at ASC, id ASC',
+      'SELECT id,name,description,content,created_at,updated_at,owner_username,owner_group_id FROM asset_extraction_templates ORDER BY created_at ASC, id ASC',
     ).all()
     return rows.map(row => this.mapStoryboardTemplate(row))
   }
 
   getAssetExtractionTemplate(id: string): ScriptVideoAssetExtractionTemplate | undefined {
     const row = this.db.prepare<[string], StoryboardTemplateRow>(
-      'SELECT id,name,description,content,created_at,updated_at FROM asset_extraction_templates WHERE id=?',
+      'SELECT id,name,description,content,created_at,updated_at,owner_username,owner_group_id FROM asset_extraction_templates WHERE id=?',
     ).get(id)
     return row ? this.mapStoryboardTemplate(row) : undefined
   }
@@ -356,9 +504,12 @@ export class ScriptVideoDatabase {
   }
 
   putAssetExtractionTemplate(template: ScriptVideoAssetExtractionTemplate) {
-    this.db.prepare(`INSERT INTO asset_extraction_templates(id,name,description,content,created_at,updated_at) VALUES(?,?,?,?,?,?)
+    this.db.prepare(`INSERT INTO asset_extraction_templates(id,name,description,content,created_at,updated_at,owner_username,owner_group_id) VALUES(?,?,?,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET name=excluded.name,description=excluded.description,content=excluded.content,updated_at=excluded.updated_at`)
-      .run(template.id, template.name, template.description, template.content, template.createdAt, template.updatedAt)
+      .run(
+        template.id, template.name, template.description, template.content, template.createdAt, template.updatedAt,
+        template.ownerUsername ?? null, template.ownerGroupId ?? null,
+      )
   }
 
   deleteAssetExtractionTemplate(id: string): boolean {

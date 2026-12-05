@@ -148,7 +148,7 @@ test('the workspace offers a retry when page rendering fails and remounts only o
 
 test('existing business routes preserve preview, query and hash; classic is a real exit', () => {
   const route = loadMiddleware()
-  for (const path of ['/', '/assets', '/settings', '/drama/42', '/drama/42/episode/3']) {
+  for (const path of ['/', '/assets', '/settings', '/novel-to-script', '/downmarket-drama', '/ai-chat']) {
     const result = route({ path, query: { tab: 'storage' }, hash: '#detail' }, { query: { interface: 'cinematic' } })
     assert.equal(result.target.path, path)
     assert.equal(result.target.query.interface, 'cinematic')
@@ -162,7 +162,7 @@ test('existing business routes preserve preview, query and hash; classic is a re
 })
 
 test('first visits and unmarked deep links default to the new interface', () => {
-  for (const path of ['/', '/assets', '/settings', '/drama/42', '/drama/42/episode/3']) {
+  for (const path of ['/', '/assets', '/settings', '/novel-to-script', '/downmarket-drama', '/ai-chat']) {
     const result = loadMiddleware()({path,query:{tab:'assets'},hash:'#current'}, {query:{}})
     assert.equal(result.target.query.interface, 'cinematic')
     assert.equal(result.target.path, path)
@@ -173,7 +173,7 @@ test('first visits and unmarked deep links default to the new interface', () => 
 
 test('either interface choice survives reloads and explicit links can switch it back', () => {
   const storage = new Map()
-  const to = {path:'/drama/42/episode/3',query:{interface:'classic'},hash:'#shot-2'}
+  const to = {path:'/assets',query:{interface:'classic'},hash:'#shot-2'}
   assert.equal(loadMiddleware(storage)(to,{query:{interface:'cinematic'}}),undefined)
   assert.equal(storage.get('xiaoli:interface-mode'),'classic')
   assert.equal(loadMiddleware(storage)({path:'/',query:{}},{query:{}}).target.query.interface,'classic')
@@ -194,7 +194,7 @@ test('invalid preferences and unavailable storage keep default and switching usa
 test('old preview bookmarks migrate to the formal interface URL without losing context', () => {
   const storage = new Map()
   const route = loadMiddleware(storage)
-  const result = route({path:'/drama/42/episode/3',query:{preview:'classic',tab:'assets'},hash:'#shot-2'},{query:{}})
+  const result = route({path:'/assets',query:{preview:'classic',tab:'assets'},hash:'#shot-2'},{query:{}})
   assert.equal(result.target.query.interface,'classic')
   assert.equal(result.target.query.preview,undefined)
   assert.equal(result.target.query.tab,'assets')

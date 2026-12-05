@@ -1573,7 +1573,11 @@ export class ScriptVideoStore {
     }
   }
 
-  private writeRecord(record: RecordFile, onCommit?: () => boolean | void) {
+  private writeRecord(
+    record: RecordFile,
+    onCommit?: () => boolean | void,
+    owner?: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  ) {
     const { project } = record
     // An adjacent episode can be loaded as read-only reference context.
     let jobs = record.scope ? record.jobs.filter(job => job.episodeId === record.scope) : record.jobs
@@ -1587,7 +1591,7 @@ export class ScriptVideoStore {
       const changedEpisodes = record.originalEpisodes ? writableEpisodes.filter(episode => record.originalEpisodes!.get(episode.id) !== JSON.stringify(episode)) : writableEpisodes
       this.normalizeRecord(record, changedEpisodes)
       const ids: string[] = record.scope && prior ? JSON.parse(prior.episode_order) : project.episodes.map(ep => ep.id)
-      this.catalog.putProject(project, ids, prior)
+      this.catalog.putProject(project, ids, prior, owner)
       if (!record.scope && prior) {
         const keep = new Set(ids)
         const removed = new Set((JSON.parse(prior.episode_order) as string[]).filter(id => !keep.has(id)))
@@ -1662,7 +1666,43 @@ export class ScriptVideoStore {
   }
   async listSummaries() {
     await this.init
-    return [...this.catalog.directory(), ...Array.from(this.corruptLegacy, id => ({ id, title: '存档待恢复 · ' + id, revision: 0 }))]
+    return [
+      ...this.catalog.directory(),
+      ...Array.from(this.corruptLegacy, id => ({ id, title: '存档待恢复 · ' + id, revision: 0, ownerUsername: null, ownerGroupId: null })),
+    ]
+  }
+  async listHomeProjects() {
+    await this.init
+    return this.catalog.homeProjects()
+  }
+  async projectMeta(id: string) {
+    await this.init
+    assertId(id)
+    const row = this.catalog.project(id)
+    return row ? { id: row.id, title: row.title, revision: row.revision, ownerUsername: row.owner_username ?? null, ownerGroupId: row.owner_group_id ?? null } : null
+  }
+  async projectOwner(id: string) {
+    await this.init
+    assertId(id)
+    return this.catalog.projectOwner(id)
+  }
+  async setProjectOwner(id: string, ownerGroupId: string | null) {
+    await this.init
+    assertId(id)
+    return this.catalog.setProjectOwner(id, ownerGroupId)
+  }
+  async setTemplateOwner(
+    kind: 'storyboard_templates' | 'combat_templates' | 'asset_extraction_templates',
+    id: string,
+    ownerGroupId: string | null,
+  ) {
+    await this.init
+    assertId(id)
+    return this.catalog.setTemplateOwner(kind, id, ownerGroupId)
+  }
+  async clearDeletedGroup(groupId: string) {
+    await this.init
+    this.catalog.clearDeletedGroup(groupId)
   }
   async summary(id: string) {
     await this.init
@@ -1710,7 +1750,11 @@ export class ScriptVideoStore {
       return result
     })()
   }
-  async create(title: string, stylePreset?: ScriptVideoStylePreset): Promise<ScriptVideoProject> {
+  async create(
+    title: string,
+    stylePreset?: ScriptVideoStylePreset,
+    owner?: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  ): Promise<ScriptVideoProject> {
     if (typeof title !== 'string' || !title.trim())
       throw new ScriptVideoStoreError('项目名称必填')
     const episode = makeScriptVideoEpisode(),
@@ -1725,16 +1769,20 @@ export class ScriptVideoStore {
       settings: initialProjectStyle(stylePreset),
     })
     project.revision = 1
-    await this.exclusive(id, async () => this.writeRecord({ project, jobs: [] }))
+    await this.exclusive(id, async () => this.writeRecord({ project, jobs: [] }, undefined, owner))
     return project
   }
   /** Import an immutable source snapshot in one transaction. Repeating the same import opens the existing project. */
-  async importScriptSnapshot(id: string, input: {
-    title: string
-    episodes: { title: string; script: string }[]
-    assets: Pick<ScriptVideoDeliveryAsset, 'id' | 'kind' | 'name' | 'image'>[]
-    stylePreset: ScriptVideoStylePreset
-  }): Promise<ScriptVideoProject> {
+  async importScriptSnapshot(
+    id: string,
+    input: {
+      title: string
+      episodes: { title: string; script: string }[]
+      assets: Pick<ScriptVideoDeliveryAsset, 'id' | 'kind' | 'name' | 'image'>[]
+      stylePreset: ScriptVideoStylePreset
+    },
+    owner?: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  ): Promise<ScriptVideoProject> {
     assertId(id)
     return this.exclusive(id, async () => this.catalog.db.transaction(() => {
       if (this.catalog.project(id)) return this.readProject(id)
@@ -1745,7 +1793,7 @@ export class ScriptVideoStore {
         id, title: input.title, revision: 1, assets: input.assets, episodes,
         episodeId: episodes[0]?.id || '', settings: initialProjectStyle(input.stylePreset),
       })
-      this.writeRecord({ project, jobs: [] })
+      this.writeRecord({ project, jobs: [] }, undefined, owner)
       return project
     }).immediate())
   }
@@ -2278,7 +2326,10 @@ export class ScriptVideoStore {
     return this.catalog.getStoryboardTemplate(templateId)
   }
 
-  async createStoryboardTemplate(input: { name?: unknown; description?: unknown; content?: unknown }): Promise<ScriptVideoStoryboardTemplate> {
+  async createStoryboardTemplate(
+    input: { name?: unknown; description?: unknown; content?: unknown },
+    owner?: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  ): Promise<ScriptVideoStoryboardTemplate> {
     await this.init
     const name = typeof input.name === 'string' ? input.name.trim() : ''
     const description = typeof input.description === 'string' ? input.description.trim() : ''
@@ -2295,6 +2346,8 @@ export class ScriptVideoStore {
       content,
       createdAt: now,
       updatedAt: now,
+      ownerUsername: owner?.ownerUsername ?? null,
+      ownerGroupId: owner?.ownerGroupId ?? null,
     }
     this.catalog.putStoryboardTemplate(template)
     return template
@@ -2350,7 +2403,10 @@ export class ScriptVideoStore {
     return this.catalog.getCombatTemplate(templateId)
   }
 
-  async createCombatTemplate(input: { name?: unknown; description?: unknown; content?: unknown }): Promise<ScriptVideoCombatTemplate> {
+  async createCombatTemplate(
+    input: { name?: unknown; description?: unknown; content?: unknown },
+    owner?: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  ): Promise<ScriptVideoCombatTemplate> {
     await this.init
     const name = typeof input.name === 'string' ? input.name.trim() : ''
     const description = typeof input.description === 'string' ? input.description.trim() : ''
@@ -2367,6 +2423,8 @@ export class ScriptVideoStore {
       content,
       createdAt: now,
       updatedAt: now,
+      ownerUsername: owner?.ownerUsername ?? null,
+      ownerGroupId: owner?.ownerGroupId ?? null,
     }
     this.catalog.putCombatTemplate(template)
     return template
@@ -2424,6 +2482,7 @@ export class ScriptVideoStore {
 
   async createAssetExtractionTemplate(
     input: { name?: unknown; description?: unknown; content?: unknown },
+    owner?: { ownerUsername?: string | null; ownerGroupId?: string | null },
   ): Promise<ScriptVideoAssetExtractionTemplate> {
     await this.init
     const name = typeof input.name === 'string' ? input.name.trim() : ''
@@ -2441,6 +2500,8 @@ export class ScriptVideoStore {
       content,
       createdAt: now,
       updatedAt: now,
+      ownerUsername: owner?.ownerUsername ?? null,
+      ownerGroupId: owner?.ownerGroupId ?? null,
     }
     this.catalog.putAssetExtractionTemplate(template)
     return template

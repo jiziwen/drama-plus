@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {runInNewContext} from 'node:vm'
 import {thumbOf} from '../app/composables/useMedia.ts'
 const read=p=>readFileSync(new URL('../app/'+p,import.meta.url),'utf8')
-const detail=read('views/drama/detail.vue'),gallery=read('pages/assets.vue')
+const gallery=read('pages/assets.vue'),home=read('pages/index.vue')
 
 test('stored image display resolves a thumbnail without rewriting the original path', () => {
   const path = 'static/uploads/一 张.PNG'
@@ -15,26 +15,21 @@ test('stored image display resolves a thumbnail without rewriting the original p
   assert.equal(thumbOf('/static/uploads/existing_thumb.webp'), '/static/uploads/existing_thumb.webp')
   assert.equal(thumbOf('https://external.example/static/uploads/example.png'), 'https://external.example/static/uploads/example.png')
 })
-test('episode deletion keeps explicit confirmation and the original API',()=>{
- assert.match(detail,/@click="episodeToDelete = ep"/)
- assert.match(detail,/<ConfirmDialog/)
- assert.match(detail,/await episodeAPI.del\(ep.id\)/)
- assert.match(detail,/t\('detail.epDelete.message'/)
+test('home page links directly to script-to-video projects without legacy story archive routes',()=>{
+ assert.match(home,/scriptVideoProjectAPI\.listHome\(\)/)
+ assert.match(home,/scriptVideoProjectAPI\.create\(/)
+ assert.match(home,/scriptVideoProjectAPI\.del\(/)
+ assert.match(home,/\/script-to-video\?project=/)
+ assert.doesNotMatch(home,/\/drama\//)
 })
-test('project status stays manual and rolls back failed saves',()=>{
- assert.match(detail,/function epStatus\(ep\) \{ return ep.status \|\| 'draft' \}/)
- assert.match(detail,/episodeAPI.update\(ep.id, \{ status \}\)/)
- assert.match(detail,/ep.status = prev/)
-})
-test('gallery uses persisted project detail and links to the full asset manager',()=>{
- assert.match(gallery,/listAllDramas\(\)/)
- assert.match(gallery,/await galleryAssetAPI.list\(id\)/)
+test('gallery binds to script-to-video projects and opens editor modal instead of legacy archive',()=>{
+ assert.match(gallery,/galleryAssetAPI\.projects\(\)/)
+ assert.match(gallery,/await galleryAssetAPI\.list\(id\)/)
  for(const type of ['characters','scenes','props'])assert.ok(gallery.includes("key: '"+type+"'"))
- assert.match(gallery,/\?tab=assets/)
- assert.match(gallery, /:src="thumbOf\(imageOf\(asset\)\)"[^>]*loading="lazy"/)
+ assert.match(gallery,/\/script-to-video\?project=/)
+ assert.doesNotMatch(gallery,/\/drama\//)
+ assert.match(gallery, /:src="thumbnailOf\(asset\)"[^>]*loading="lazy"/)
  assert.match(gallery, /imagePreview\?\.open\(imageOf\(asset\), asset\.name/)
- assert.match(detail,/route.query.tab === 'assets'/)
- assert.match(detail,/definePageMeta\(\{ key: route => route.params.id/)
 })
 
 test('novel and downmarket cards defer originals until the reader opens them', () => {

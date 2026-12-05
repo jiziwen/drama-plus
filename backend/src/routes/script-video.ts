@@ -9,6 +9,7 @@ import { extractScriptVideoAssets } from '../services/script-video-asset-extract
 import { episodeAssetSourceDigest, scriptVideoAssetBelongsToEpisode } from '../services/script-video-episode-assets.js'
 import { createScriptVideoAssetImages } from './script-video-asset-images.js'
 import { registerScriptVideoVoiceGenerationRoutes } from './script-video-voice-generation.js'
+import { listGalleryHomeMediaByScriptProject, resolveGalleryDramaForScriptProject, softDeleteGalleryForScriptProject } from './asset-gallery.js'
 import { Hono } from 'hono'
 import { randomUUID, createHash } from 'node:crypto'
 import { eq } from 'drizzle-orm'
@@ -37,6 +38,14 @@ import { getVideoPromptMode } from '../services/app-settings.js'
 import { isVideoPromptMode, type ScriptVideoPromptMode } from '../services/video-prompt-mode.js'
 import { requireJimengPrivateAccess } from './jimeng.js'
 import { hasLoopbackAccess, hasPrivateGatewayAccess, trustedSiteUser } from '../utils/private-access.js'
+import { withApiCallContext } from '../services/api-call-log.js'
+import {
+  AccessControlError,
+  canAccessResource,
+  canListResource,
+  resolveAccessContext,
+  resolveCreateOwner,
+} from '../services/user-access.js'
 import {
   startScriptVideoGeneration,
   getScriptVideoGeneration,
@@ -108,6 +117,9 @@ const safeError = (error: unknown) =>
     ? error
     : new ScriptVideoStoreError('任务执行失败，请检查配置并重试', 500, 'FAILED')
 function respondError(c: any, error: unknown) {
+  if (error instanceof AccessControlError) {
+    return c.json({ code: error.status, message: error.message, errorCode: error.code }, error.status)
+  }
   const e = safeError(error)
   if ((error as any)?.constructor?.name === 'ScriptVideoAIError') {
     const source = error as any
@@ -606,6 +618,31 @@ export function createScriptVideoRoutes(
 ) {
   const app = new Hono()
   const queue = store.queue
+
+  // Enforce group/user isolation across every /projects/:id and nested sub-route (queue, export, extraction, images, voice, video).
+  const requireProjectAccess = async (c: any, next: () => Promise<void>) => {
+    const id = c.req.param('id')
+    if (!id) return next()
+    try {
+      const ctx = resolveAccessContext(c)
+      const owner = await store.projectOwner(id)
+      if (!owner) {
+        return c.json({ code: 404, message: '项目不存在', errorCode: 'NOT_FOUND' }, 404)
+      }
+      if (!canAccessResource(ctx, owner)) {
+        return c.json({ code: 404, message: '项目不存在', errorCode: 'NOT_FOUND' }, 404)
+      }
+      return await withApiCallContext({
+        ownerUsername: owner.ownerUsername ?? (ctx.username || null),
+        ownerGroupId: owner.ownerGroupId ?? null,
+      }, () => next())
+    } catch (e) {
+      return respondError(c, e)
+    }
+  }
+  app.use('/projects/:id', requireProjectAccess)
+  app.use('/projects/:id/*', requireProjectAccess)
+
   registerScriptVideoQueueRoutes(app, store, queue)
   registerScriptVideoProjectExportRoutes(app, store, respondError)
   registerScriptVideoAssetExtractionRoutes(app, store, respondError, dependencies.extractScriptVideoAssets)
@@ -835,15 +872,46 @@ export function createScriptVideoRoutes(
   })
   app.get('/projects', async (c) => {
     try {
-      return success(c, c.req.query('view') === 'summary' ? await store.listSummaries() : await store.list())
+      const ctx = resolveAccessContext(c)
+      const view = c.req.query('view')
+      if (view === 'summary') {
+        const summaries = await store.listSummaries()
+        return success(c, summaries.filter(item => canListResource(ctx, item)))
+      }
+      if (view === 'home') {
+        const projects = (await store.listHomeProjects()).filter(item => canListResource(ctx, item))
+        for (const project of projects) {
+          resolveGalleryDramaForScriptProject(project, false)
+        }
+        const galleryMedia = listGalleryHomeMediaByScriptProject()
+        const enriched = projects.map(project => {
+          const extra = galleryMedia.get(project.id)
+          if (!extra) return project
+          return {
+            ...project,
+            characters: [...project.characters, ...extra.characters],
+            scenes: [...project.scenes, ...extra.scenes],
+          }
+        })
+        return success(c, enriched)
+      }
+      const allowedIds = new Set(
+        (await store.listSummaries())
+          .filter(item => canListResource(ctx, item))
+          .map(item => item.id),
+      )
+      const projects = await store.list()
+      return success(c, projects.filter(item => allowedIds.has(item.id)))
     } catch (e) {
       return respondError(c, e)
     }
   })
   app.post('/projects', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
       const body = await c.req.json()
-      return created(c, await store.create(body.title, body.stylePreset))
+      const owner = resolveCreateOwner(ctx, body?.ownerGroupId)
+      return created(c, await store.create(body.title, body.stylePreset, owner))
     } catch (e) {
       return respondError(c, e)
     }
@@ -929,6 +997,7 @@ export function createScriptVideoRoutes(
       const session = scriptVideoSession(c.req.header(SESSION_HEADER))
       await refreshPendingVideos(id)
       await store.delete(id, session)
+      softDeleteGalleryForScriptProject(id)
       return success(c, { id })
     } catch (e) {
       return respondError(c, e)
@@ -1395,11 +1464,12 @@ export function createScriptVideoRoutes(
           : undefined
         if (requestedMode !== undefined && !isScriptVideoStoryboardMode(requestedMode))
           throw new ScriptVideoStoreError('分镜模式无效，请选择内置模式或有效的自定义分镜模板')
+        const accessCtx = resolveAccessContext(c)
         const requestedTemplateId = customStoryboardTemplateId(requestedMode)
         const requestedCustomTemplate = requestedTemplateId
           ? await store.getStoryboardTemplate(requestedTemplateId)
           : undefined
-        if (requestedTemplateId && !requestedCustomTemplate)
+        if (requestedTemplateId && (!requestedCustomTemplate || !canAccessResource(accessCtx, requestedCustomTemplate)))
           throw new ScriptVideoStoreError('所选自定义分镜模板不存在，请重新选择或先创建模板', 404, 'TEMPLATE_NOT_FOUND')
         if (body.combatMode !== undefined && !isScriptVideoCombatMode(body.combatMode))
           throw new ScriptVideoStoreError('打斗提示词模式无效，请选择内置打斗或有效的自定义打斗模板')
@@ -1410,7 +1480,10 @@ export function createScriptVideoRoutes(
         if (body.assetExtractionMode !== undefined && !isScriptVideoAssetExtractionMode(body.assetExtractionMode))
           throw new ScriptVideoStoreError('资产提取模板模式无效，请选择内置模板或有效的自定义资产提取模板')
         const requestedAssetExtractionTemplateId = customAssetExtractionTemplateId(body.assetExtractionMode)
-        if (requestedAssetExtractionTemplateId && !(await store.getAssetExtractionTemplate(requestedAssetExtractionTemplateId)))
+        const requestedAssetExtractionTemplate = requestedAssetExtractionTemplateId
+          ? await store.getAssetExtractionTemplate(requestedAssetExtractionTemplateId)
+          : undefined
+        if (requestedAssetExtractionTemplateId && (!requestedAssetExtractionTemplate || !canAccessResource(accessCtx, requestedAssetExtractionTemplate)))
           throw new ScriptVideoStoreError('所选自定义资产提取模板不存在，请重新选择或先创建模板', 404, 'ASSET_EXTRACTION_TEMPLATE_NOT_FOUND')
         if (
           action === 'revisions' &&
@@ -2477,8 +2550,10 @@ export function createScriptVideoRoutes(
 
   app.get('/storyboard-templates', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
       c.header('Cache-Control', 'no-store')
-      return success(c, { templates: await store.listStoryboardTemplates() })
+      const templates = (await store.listStoryboardTemplates()).filter(tpl => canListResource(ctx, tpl))
+      return success(c, { templates })
     } catch (e) {
       return respondError(c, e)
     }
@@ -2486,8 +2561,10 @@ export function createScriptVideoRoutes(
 
   app.post('/storyboard-templates', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
       const body = await c.req.json()
-      const template = await store.createStoryboardTemplate(body ?? {})
+      const owner = resolveCreateOwner(ctx, body?.ownerGroupId)
+      const template = await store.createStoryboardTemplate(body ?? {}, owner)
       return created(c, { template })
     } catch (e) {
       return respondError(c, e)
@@ -2496,8 +2573,14 @@ export function createScriptVideoRoutes(
 
   app.put('/storyboard-templates/:templateId', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
+      const templateId = c.req.param('templateId')
+      const existing = await store.getStoryboardTemplate(templateId)
+      if (!existing || !canAccessResource(ctx, existing)) {
+        throw new ScriptVideoStoreError('分镜模板不存在', 404, 'NOT_FOUND')
+      }
       const body = await c.req.json()
-      const template = await store.updateStoryboardTemplate(c.req.param('templateId'), body ?? {})
+      const template = await store.updateStoryboardTemplate(templateId, body ?? {})
       return success(c, { template })
     } catch (e) {
       return respondError(c, e)
@@ -2506,7 +2589,13 @@ export function createScriptVideoRoutes(
 
   app.delete('/storyboard-templates/:templateId', async (c) => {
     try {
-      await store.deleteStoryboardTemplate(c.req.param('templateId'))
+      const ctx = resolveAccessContext(c)
+      const templateId = c.req.param('templateId')
+      const existing = await store.getStoryboardTemplate(templateId)
+      if (!existing || !canAccessResource(ctx, existing)) {
+        throw new ScriptVideoStoreError('分镜模板不存在', 404, 'NOT_FOUND')
+      }
+      await store.deleteStoryboardTemplate(templateId)
       return success(c, { deleted: true })
     } catch (e) {
       return respondError(c, e)
@@ -2515,8 +2604,10 @@ export function createScriptVideoRoutes(
 
   app.get('/combat-templates', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
       c.header('Cache-Control', 'no-store')
-      return success(c, { templates: await store.listCombatTemplates() })
+      const templates = (await store.listCombatTemplates()).filter(tpl => canListResource(ctx, tpl))
+      return success(c, { templates })
     } catch (e) {
       return respondError(c, e)
     }
@@ -2524,8 +2615,10 @@ export function createScriptVideoRoutes(
 
   app.post('/combat-templates', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
       const body = await c.req.json()
-      const template = await store.createCombatTemplate(body ?? {})
+      const owner = resolveCreateOwner(ctx, body?.ownerGroupId)
+      const template = await store.createCombatTemplate(body ?? {}, owner)
       return created(c, { template })
     } catch (e) {
       return respondError(c, e)
@@ -2534,8 +2627,14 @@ export function createScriptVideoRoutes(
 
   app.put('/combat-templates/:templateId', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
+      const templateId = c.req.param('templateId')
+      const existing = await store.getCombatTemplate(templateId)
+      if (!existing || !canAccessResource(ctx, existing)) {
+        throw new ScriptVideoStoreError('打斗模板不存在', 404, 'NOT_FOUND')
+      }
       const body = await c.req.json()
-      const template = await store.updateCombatTemplate(c.req.param('templateId'), body ?? {})
+      const template = await store.updateCombatTemplate(templateId, body ?? {})
       return success(c, { template })
     } catch (e) {
       return respondError(c, e)
@@ -2544,7 +2643,13 @@ export function createScriptVideoRoutes(
 
   app.delete('/combat-templates/:templateId', async (c) => {
     try {
-      await store.deleteCombatTemplate(c.req.param('templateId'))
+      const ctx = resolveAccessContext(c)
+      const templateId = c.req.param('templateId')
+      const existing = await store.getCombatTemplate(templateId)
+      if (!existing || !canAccessResource(ctx, existing)) {
+        throw new ScriptVideoStoreError('打斗模板不存在', 404, 'NOT_FOUND')
+      }
+      await store.deleteCombatTemplate(templateId)
       return success(c, { deleted: true })
     } catch (e) {
       return respondError(c, e)
@@ -2553,8 +2658,10 @@ export function createScriptVideoRoutes(
 
   app.get('/asset-extraction-templates', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
       c.header('Cache-Control', 'no-store')
-      return success(c, { templates: await store.listAssetExtractionTemplates() })
+      const templates = (await store.listAssetExtractionTemplates()).filter(tpl => canListResource(ctx, tpl))
+      return success(c, { templates })
     } catch (e) {
       return respondError(c, e)
     }
@@ -2562,8 +2669,10 @@ export function createScriptVideoRoutes(
 
   app.post('/asset-extraction-templates', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
       const body = await c.req.json()
-      const template = await store.createAssetExtractionTemplate(body ?? {})
+      const owner = resolveCreateOwner(ctx, body?.ownerGroupId)
+      const template = await store.createAssetExtractionTemplate(body ?? {}, owner)
       return created(c, { template })
     } catch (e) {
       return respondError(c, e)
@@ -2572,8 +2681,14 @@ export function createScriptVideoRoutes(
 
   app.put('/asset-extraction-templates/:templateId', async (c) => {
     try {
+      const ctx = resolveAccessContext(c)
+      const templateId = c.req.param('templateId')
+      const existing = await store.getAssetExtractionTemplate(templateId)
+      if (!existing || !canAccessResource(ctx, existing)) {
+        throw new ScriptVideoStoreError('资产提取模板不存在', 404, 'NOT_FOUND')
+      }
       const body = await c.req.json()
-      const template = await store.updateAssetExtractionTemplate(c.req.param('templateId'), body ?? {})
+      const template = await store.updateAssetExtractionTemplate(templateId, body ?? {})
       return success(c, { template })
     } catch (e) {
       return respondError(c, e)
@@ -2582,7 +2697,13 @@ export function createScriptVideoRoutes(
 
   app.delete('/asset-extraction-templates/:templateId', async (c) => {
     try {
-      await store.deleteAssetExtractionTemplate(c.req.param('templateId'))
+      const ctx = resolveAccessContext(c)
+      const templateId = c.req.param('templateId')
+      const existing = await store.getAssetExtractionTemplate(templateId)
+      if (!existing || !canAccessResource(ctx, existing)) {
+        throw new ScriptVideoStoreError('资产提取模板不存在', 404, 'NOT_FOUND')
+      }
+      await store.deleteAssetExtractionTemplate(templateId)
       return success(c, { deleted: true })
     } catch (e) {
       return respondError(c, e)

@@ -3,6 +3,7 @@ import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import { created, success } from '../utils/response.js'
+import { canAccessResource, resolveAccessContext } from '../services/user-access.js'
 import {
   extractScriptVideoAssets,
   isScriptVideoAssetExtractionResultUnknown,
@@ -250,6 +251,7 @@ export function registerScriptVideoAssetExtractionRoutes(
     error instanceof ScriptVideoAssetExtractionJobError ? new ScriptVideoStoreError(error.message, error.status, error.code) : error)
 
   async function resolveExtractionCustomTemplate(
+    c: Context,
     project: ScriptVideoProject,
     requestedMode?: string,
   ): Promise<Pick<ScriptVideoAssetExtractionTemplate, 'id' | 'name' | 'content'> | undefined> {
@@ -263,7 +265,8 @@ export function registerScriptVideoAssetExtractionRoutes(
     const templateId = customAssetExtractionTemplateId(effectiveMode)
     if (!templateId) return undefined
     const template = await store.getAssetExtractionTemplate(templateId)
-    if (!template) {
+    const ctx = resolveAccessContext(c)
+    if (!template || !canAccessResource(ctx, template)) {
       throw new ScriptVideoStoreError('所选自定义资产提取模板不存在，请重新选择或先创建模板', 404, 'ASSET_EXTRACTION_TEMPLATE_NOT_FOUND')
     }
     return { id: template.id, name: template.name, content: template.content }
@@ -381,7 +384,7 @@ export function registerScriptVideoAssetExtractionRoutes(
       const previous = jobs.get(id, scopeKey)
       if (previous?.status === 'running') return success(c, previous)
       const project = await store.get(id)
-      const customTemplate = await resolveExtractionCustomTemplate(project, assetExtractionMode)
+      const customTemplate = await resolveExtractionCustomTemplate(c, project, assetExtractionMode)
       if (!sources?.length) {
         sources = project.episodes.flatMap(episode => {
           const script = scriptVideoEpisodeAssetScript(episode)
@@ -417,7 +420,7 @@ export function registerScriptVideoAssetExtractionRoutes(
       const project = await store.get(id)
       const concurrency = parsed.data.concurrency ?? DEFAULT_ASSET_EXTRACTION_CONCURRENCY
       const { model, configId, episodeIds, force, restartFailed, assetExtractionMode } = parsed.data
-      const customTemplate = await resolveExtractionCustomTemplate(project, assetExtractionMode)
+      const customTemplate = await resolveExtractionCustomTemplate(c, project, assetExtractionMode)
       const filterSet = episodeIds?.length ? new Set(episodeIds) : undefined
       const targets = project.episodes
         .filter(episode => {

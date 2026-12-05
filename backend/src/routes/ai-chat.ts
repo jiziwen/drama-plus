@@ -11,6 +11,7 @@ import {
   createChatSession,
   deleteChatSession,
   getChatSession,
+  getChatSessionOwner,
   getDefaultChatModelInfo,
   listChatModels,
   listChatSessions,
@@ -22,6 +23,8 @@ import type { ChatModelSelection } from '../services/ai-chat-types.js'
 import { projectModelSelection } from '../services/project-model-options.js'
 import { safeTaskError } from '../services/video-download.js'
 import { badRequest, created, notFound, success } from '../utils/response.js'
+import { withApiCallContext } from '../services/api-call-log.js'
+import { canAccessResource, canListResource, resolveAccessContext, resolveCreateOwner, respondAccessError } from '../services/user-access.js'
 
 const createSessionSchema = z.object({
   title: z.string().trim().max(120).optional(),
@@ -58,6 +61,20 @@ export function createAiChatRoutes(deps: AiChatRouteDeps = {}) {
   const busySessions = new Set<string>()
   const busy = (c: Parameters<typeof badRequest>[0]) => c.json({ code: 409, message: '这条对话正在处理，请稍后再试。' }, 409)
 
+  const requireChatAccess = async (c: any, next: () => Promise<void>) => {
+    const id = c.req.param('id')
+    if (!id) return next()
+    const ctx = resolveAccessContext(c)
+    const owner = getChatSessionOwner(id)
+    if (!owner || !canAccessResource(ctx, owner)) return notFound(c, '对话不存在')
+    return withApiCallContext({
+      ownerUsername: owner.ownerUsername ?? (ctx.username || null),
+      ownerGroupId: owner.ownerGroupId ?? null,
+    }, () => next())
+  }
+  app.use('/sessions/:id', requireChatAccess)
+  app.use('/sessions/:id/*', requireChatAccess)
+
   // GET /ai-chat/models
   app.get('/models', async (c) => {
     const { models } = listChatModels()
@@ -67,19 +84,28 @@ export function createAiChatRoutes(deps: AiChatRouteDeps = {}) {
 
   // GET /ai-chat/sessions
   app.get('/sessions', (c) => {
-    return success(c, listChatSessions())
+    const ctx = resolveAccessContext(c)
+    return success(c, listChatSessions(owner => canListResource(ctx, owner)))
   })
 
   // POST /ai-chat/sessions
   app.post('/sessions', async (c) => {
-    const parsed = createSessionSchema.safeParse(await c.req.json().catch(() => ({})))
+    const raw = await c.req.json().catch(() => ({}))
+    const parsed = createSessionSchema.safeParse(raw)
     if (!parsed.success) return badRequest(c, '会话参数无效')
+    let owner: { ownerUsername: string | null; ownerGroupId: string | null }
     try {
+      const explicitGroupId = raw && typeof raw === 'object' && 'ownerGroupId' in raw
+        ? (raw as { ownerGroupId?: string | null }).ownerGroupId
+        : undefined
+      owner = resolveCreateOwner(resolveAccessContext(c), explicitGroupId)
       validateModelSelection(parsed.data.model)
     } catch (error) {
+      const handled = respondAccessError(c, error)
+      if (handled) return handled
       return badRequest(c, safeTaskError(error))
     }
-    const session = createChatSession(parsed.data)
+    const session = createChatSession(parsed.data, owner)
     return created(c, session)
   })
 

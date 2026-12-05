@@ -13,10 +13,19 @@ import type { NovelAsset, NovelChapter, NovelCommand, NovelJob, NovelProject, No
 import { projectModelKind, projectModelOptions, projectModelSelection } from '../services/project-model-options.js'
 import { safeTaskError } from '../services/video-download.js'
 import { badRequest, created, notFound, now, success } from '../utils/response.js'
+import { withApiCallContext } from '../services/api-call-log.js'
+import { canAccessResource, canListResource, resolveAccessContext, resolveCreateOwner, respondAccessError } from '../services/user-access.js'
 
 const projects = schema.novelProjects
 const chapters = schema.novelChapters
-const projectFields = { id: projects.id, title: projects.title, fileName: projects.fileName, updatedAt: projects.updatedAt }
+const projectFields = {
+  id: projects.id,
+  title: projects.title,
+  fileName: projects.fileName,
+  updatedAt: projects.updatedAt,
+  ownerUsername: projects.ownerUsername,
+  ownerGroupId: projects.ownerGroupId,
+}
 const summaryFields = { number: chapters.number, title: chapters.title, version: chapters.version, segmentCount: chapters.segmentCount }
 const chapterNumber = z.number().int().min(1).max(3000)
 const leaseMs = 45_000
@@ -145,12 +154,39 @@ export function createNovelStoryboardRoutes(dependencies = { createTextRunner: c
     c.header('Cache-Control', 'no-store')
   })
 
-  app.get('/', c => success(c, db.select(projectFields).from(projects).orderBy(desc(projects.updatedAt)).all()))
+  const requireNovelAccess = async (c: any, next: () => Promise<void>) => {
+    const id = c.req.param('id')
+    if (!id || id === 'models') return next()
+    const ctx = resolveAccessContext(c)
+    const row = db.select({ id: projects.id, ownerUsername: projects.ownerUsername, ownerGroupId: projects.ownerGroupId })
+      .from(projects).where(eq(projects.id, id)).get()
+    if (!row || !canAccessResource(ctx, row)) return notFound(c, '小说项目不存在。')
+    return withApiCallContext({
+      ownerUsername: row.ownerUsername ?? (ctx.username || null),
+      ownerGroupId: row.ownerGroupId ?? null,
+    }, () => next())
+  }
+  app.use('/:id', requireNovelAccess)
+  app.use('/:id/*', requireNovelAccess)
+
+  app.get('/', c => {
+    const ctx = resolveAccessContext(c)
+    const rows = db.select(projectFields).from(projects).orderBy(desc(projects.updatedAt)).all()
+    return success(c, rows.filter(row => canListResource(ctx, row)))
+  })
   app.get('/models', c => success(c, projectModelOptions({ imageMode: 'text' })))
 
   app.post('/', bodyLimit({ maxSize: NOVEL_UPLOAD_BYTES + 65_536,
     onError: c => c.json({ code: 413, message: '小说文件不能超过 8 MB。' }, 413),
   }), async c => {
+    let owner: { ownerUsername: string | null; ownerGroupId: string | null }
+    try {
+      owner = resolveCreateOwner(resolveAccessContext(c))
+    } catch (error) {
+      const handled = respondAccessError(c, error)
+      if (handled) return handled
+      throw error
+    }
     const form = await c.req.parseBody().catch(() => null)
     const file = form?.file
     if (!(file instanceof File) || !/\.(txt|md)$/iu.test(file.name)) return badRequest(c, '请上传 TXT 或 Markdown 小说。')
@@ -172,6 +208,7 @@ export function createNovelStoryboardRoutes(dependencies = { createTextRunner: c
     const document: ProjectDocument = { ...settings.data, assets: [], assetsCurrent: false }
     const row: ProjectRow = {
       id: randomUUID(), fileName, title: fileName.replace(/\.(txt|md)$/iu, '').trim().slice(0, 100) || '未命名小说',
+      ownerUsername: owner.ownerUsername, ownerGroupId: owner.ownerGroupId,
       document: JSON.stringify(document), revision: 1, leaseUntil: 0, updatedAt: now(),
     }
     db.transaction(tx => {

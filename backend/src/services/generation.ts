@@ -23,7 +23,7 @@ import { isMidjourneyBlend, isMidjourneyImageConfig } from './adapters/midjourne
 import type { AIConfig, VideoGenerationRecord } from './adapters/types'
 import { logTaskError, logTaskPayload, logTaskProgress, logTaskStart, logTaskSuccess, logTaskWarn, redactUrl } from '../utils/task-logger.js'
 import { buildComfyWorkflow, comfyHeaders, submitComfyWorkflow, pollComfyWorkflow } from './comfyui.js'
-import { recordedFetch as fetch, withApiCallContext } from './api-call-log.js'
+import { getCurrentCallOwner, recordedFetch as fetch, withApiCallContext } from './api-call-log.js'
 import { resolvePublicMediaUrl, resolvePublicMediaUrls } from './public-media.js'
 import { isPreTlsConnectionReset } from '../utils/network-error.js'
 import { mkdir, mkdtemp, rename, rm, stat } from 'node:fs/promises'
@@ -343,8 +343,19 @@ async function createTask(
 ): Promise<number> {
   control?.signal.throwIfAborted()
   const ts = now()
+  const callOwner = getCurrentCallOwner()
+  let taskOwnerUsername = callOwner.ownerUsername
+  let taskOwnerGroupId = callOwner.ownerGroupId
   const voice = params.scriptVideoVoice as ScriptVideoVoiceRequest | undefined
   const res = db.transaction(tx => {
+    if (fields.dramaId !== undefined && taskOwnerGroupId === null) {
+      const drama = tx.select({ ownerGroupId: schema.dramas.ownerGroupId, ownerUsername: schema.dramas.ownerUsername })
+        .from(schema.dramas).where(eq(schema.dramas.id, fields.dramaId)).get()
+      if (drama) {
+        taskOwnerGroupId = drama.ownerGroupId ?? null
+        taskOwnerUsername = taskOwnerUsername ?? drama.ownerUsername ?? null
+      }
+    }
     if (voice) assertVoiceGenerationAvailable(tx, voice)
     if (fields.storyboardId) {
       const shot = tx.select({ id: schema.storyboards.id, deletedAt: schema.storyboards.deletedAt })
@@ -364,6 +375,8 @@ async function createTask(
     return tx.insert(schema.sysTask).values({
       type,
       ...fields,
+      ownerUsername: taskOwnerUsername,
+      ownerGroupId: taskOwnerGroupId,
       provider: config.provider,
       configId: config.id,
       configBaseUrl: config.baseUrl,
@@ -377,7 +390,15 @@ async function createTask(
 
   const id = getInsertId(res)
   control?.onTaskCreated(id)
-  runBackground(id, () => withApiCallContext({ taskId: id, dramaId: fields.dramaId, provider: config.provider, model: fields.model || config.model, category: type }, () => processTask(id, config)))
+  runBackground(id, () => withApiCallContext({
+    taskId: id,
+    dramaId: fields.dramaId,
+    ownerUsername: taskOwnerUsername,
+    ownerGroupId: taskOwnerGroupId,
+    provider: config.provider,
+    model: fields.model || config.model,
+    category: type,
+  }, () => processTask(id, config)))
   return id
 }
 

@@ -42,6 +42,26 @@ export const siteSessions = sqliteTable('site_sessions', {
   expiresAt: integer('expires_at').notNull(),
 })
 
+export const siteUsers = sqliteTable('site_users', {
+  username: text('username').primaryKey().notNull(),
+  createdAt: text('created_at').notNull(),
+  lastSeenAt: text('last_seen_at').notNull(),
+})
+
+export const userGroups = sqliteTable('user_groups', {
+  id: text('id').primaryKey().notNull(),
+  name: text('name').notNull().unique(),
+  description: text('description').notNull().default(''),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+})
+
+export const userGroupMembers = sqliteTable('user_group_members', {
+  groupId: text('group_id').notNull().references(() => userGroups.id, { onDelete: 'cascade' }),
+  username: text('username').notNull(),
+  createdAt: text('created_at').notNull(),
+}, table => [primaryKey({ columns: [table.groupId, table.username] })])
+
 export const apiCallLogs = sqliteTable('api_call_logs', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   provider: text('provider').notNull(),
@@ -49,6 +69,8 @@ export const apiCallLogs = sqliteTable('api_call_logs', {
   model: text('model'),
   taskId: integer('task_id'),
   dramaId: integer('drama_id'),
+  ownerUsername: text('owner_username'),
+  ownerGroupId: text('owner_group_id'),
   method: text('method').notNull(),
   url: text('url').notNull(),
   status: text('status').notNull(),
@@ -63,6 +85,9 @@ export const apiCallLogs = sqliteTable('api_call_logs', {
 
 export const dramas = sqliteTable('dramas', {
   id: integer('id').primaryKey({ autoIncrement: true }),
+  scriptProjectId: text('script_project_id'),
+  ownerUsername: text('owner_username'),
+  ownerGroupId: text('owner_group_id'),
   title: text('title').notNull(),
   description: text('description'),
   genre: text('genre'),
@@ -280,6 +305,8 @@ export const sysTask = sqliteTable('sys_task', {
   sceneId: integer('scene_id'),
   characterId: integer('character_id'),
   propId: integer('prop_id'),
+  ownerUsername: text('owner_username'),
+  ownerGroupId: text('owner_group_id'),
   provider: text('provider'),
   prompt: text('prompt'),
   model: text('model'),
@@ -372,6 +399,8 @@ export const appSettings = sqliteTable('app_settings', {
 export const downmarketDramas = sqliteTable('downmarket_dramas', {
   id: text('id').primaryKey(),
   title: text('title').notNull(),
+  ownerUsername: text('owner_username'),
+  ownerGroupId: text('owner_group_id'),
   revision: integer('revision').notNull(),
   document: text('document').notNull(),
   leaseUntil: integer('lease_until').notNull().default(0),
@@ -387,6 +416,8 @@ export const novelProjects = sqliteTable('novel_projects', {
   id: text('id').primaryKey(),
   title: text('title').notNull(),
   fileName: text('file_name').notNull(),
+  ownerUsername: text('owner_username'),
+  ownerGroupId: text('owner_group_id'),
   revision: integer('revision').notNull(),
   document: text('document').notNull(),
   leaseUntil: integer('lease_until').notNull().default(0),
@@ -407,6 +438,8 @@ export const novelChapters = sqliteTable('novel_chapters', {
 export const aiChats = sqliteTable('ai_chats', {
   id: text('id').primaryKey(),
   title: text('title').notNull(),
+  ownerUsername: text('owner_username'),
+  ownerGroupId: text('owner_group_id'),
   document: text('document').notNull(),
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at').notNull(),

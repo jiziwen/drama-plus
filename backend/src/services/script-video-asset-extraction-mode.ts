@@ -16,6 +16,8 @@ export type ScriptVideoAssetExtractionTemplate = {
   content: string
   createdAt: string
   updatedAt: string
+  ownerUsername?: string | null
+  ownerGroupId?: string | null
 }
 
 export function isBuiltinScriptVideoAssetExtractionMode(

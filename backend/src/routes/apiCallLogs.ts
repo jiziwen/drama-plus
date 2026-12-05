@@ -1,12 +1,33 @@
 import { Hono } from 'hono'
-import { and, asc, count, desc, eq, gt, like, max, min, sql } from 'drizzle-orm'
+import { and, asc, count, desc, eq, gt, inArray, isNull, like, max, min, or, sql, type SQL } from 'drizzle-orm'
 import { db, schema } from '../db/index.js'
 import { success, notFound } from '../utils/response.js'
 import { describeLoggedRequest, parseLoggedJson, requestParameters } from '../utils/api-call-request.js'
 import { sanitizeCallData } from '../services/api-call-log.js'
+import { canAccessResource, resolveAccessContext, UNGROUPED_FILTER, type AccessContext } from '../services/user-access.js'
 
 const app = new Hono()
 const table = schema.apiCallLogs
+
+function logScopeWhere(ctx: AccessContext, applyActiveFilter: boolean): SQL | undefined {
+  const parts: SQL[] = []
+  if (ctx.enforce && !ctx.isAdmin) {
+    if (!ctx.username) return sql`1 = 0`
+    const ownUngrouped = and(isNull(table.ownerGroupId), eq(table.ownerUsername, ctx.username))!
+    const gids = [...ctx.groupIds]
+    parts.push(gids.length ? or(inArray(table.ownerGroupId, gids), ownUngrouped)! : ownUngrouped)
+  }
+  if (applyActiveFilter && ctx.activeGroupHeader) {
+    if (ctx.activeGroupHeader === UNGROUPED_FILTER) {
+      parts.push(isNull(table.ownerGroupId))
+    } else if (!ctx.isAdmin && ctx.enforce && !ctx.groupIds.has(ctx.activeGroupHeader)) {
+      return sql`1 = 0`
+    } else {
+      parts.push(eq(table.ownerGroupId, ctx.activeGroupHeader))
+    }
+  }
+  return parts.length ? and(...parts) : undefined
+}
 const summary = { id: table.id, provider: table.provider, category: table.category, model: table.model, taskId: table.taskId, dramaId: table.dramaId,
   method: table.method, url: table.url, status: table.status, statusCode: table.statusCode, durationMs: table.durationMs, error: table.error, createdAt: table.createdAt }
 function aggregate(where: ReturnType<typeof and>) {
@@ -19,9 +40,12 @@ function aggregate(where: ReturnType<typeof and>) {
   }).from(table).where(where).groupBy(sql`coalesce(${table.requestKey}, 'id:' || ${table.id})`).as('groups')
 }
 app.get('/', c => {
+  const ctx = resolveAccessContext(c)
   const page = Math.max(1, Math.floor(Number(c.req.query('page')) || 1))
   const pageSize = Math.max(1, Math.min(100, Math.floor(Number(c.req.query('page_size')) || 25)))
-  const filters = []
+  const filters: SQL[] = []
+  const scope = logScopeWhere(ctx, true)
+  if (scope) filters.push(scope)
   for (const key of ['provider', 'category'] as const) {
     const value = c.req.query(key)
     if (value) filters.push(eq(table[key], value))
@@ -48,10 +72,13 @@ app.get('/', c => {
   return success(c, { items, ...totals, grouped: true, page, page_size: pageSize })
 })
 app.get('/:id', c => {
+  const ctx = resolveAccessContext(c)
   let row = db.select().from(table).where(eq(table.id, Number(c.req.param('id')))).get()
-  if (!row) return notFound(c, '调用记录不存在')
-  const sameRequest = row.requestKey ? eq(table.requestKey, row.requestKey) : eq(table.id, row.id)
-  if (c.req.query('grouped') === '1') row = db.select().from(table).where(sameRequest).orderBy(desc(table.id)).get()!
+  if (!row || !canAccessResource(ctx, row)) return notFound(c, '调用记录不存在')
+  const scope = logScopeWhere(ctx, false)
+  const baseSame = row.requestKey ? eq(table.requestKey, row.requestKey) : eq(table.id, row.id)
+  const sameRequest = scope ? and(baseSame, scope) : baseSame
+  if (c.req.query('grouped') === '1') row = db.select().from(table).where(sameRequest).orderBy(desc(table.id)).get() ?? row
   const groups = aggregate(sameRequest)
   const group = db.select().from(groups).get()!
   const attempts = db.select(summary).from(table).where(sameRequest).orderBy(desc(table.id)).limit(50).all()

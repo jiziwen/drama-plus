@@ -15,6 +15,8 @@ import type { ScriptVideoStore } from '../services/script-video-store.js'
 import { safeTaskError } from '../services/video-download.js'
 import { decodeTextFile } from '../services/text-file.js'
 import { badRequest, created, notFound, now, success } from '../utils/response.js'
+import { withApiCallContext } from '../services/api-call-log.js'
+import { canAccessResource, canListResource, resolveAccessContext, resolveCreateOwner, respondAccessError } from '../services/user-access.js'
 
 const drafts = schema.downmarketDramas
 const references = schema.downmarketDramaReferences
@@ -184,12 +186,49 @@ export function createDownmarketDramaRoutes(
     c.header('Cache-Control', 'no-store')
   })
 
-  app.get('/', c => success(c, db.select({ id: drafts.id, title: drafts.title, revision: drafts.revision, updatedAt: drafts.updatedAt })
-    .from(drafts).orderBy(desc(drafts.updatedAt)).all()))
+  const requireDraftAccess = async (c: any, next: () => Promise<void>) => {
+    const id = c.req.param('id')
+    if (!id || id === 'models') return next()
+    const ctx = resolveAccessContext(c)
+    const row = db.select({ id: drafts.id, ownerUsername: drafts.ownerUsername, ownerGroupId: drafts.ownerGroupId })
+      .from(drafts).where(eq(drafts.id, id)).get()
+    if (!row || !canAccessResource(ctx, row)) return notFound(c, '下沉剧项目不存在。')
+    return withApiCallContext({
+      ownerUsername: row.ownerUsername ?? (ctx.username || null),
+      ownerGroupId: row.ownerGroupId ?? null,
+    }, () => next())
+  }
+  app.use('/:id', requireDraftAccess)
+  app.use('/:id/*', requireDraftAccess)
+
+  app.get('/', c => {
+    const ctx = resolveAccessContext(c)
+    const rows = db.select({
+      id: drafts.id,
+      title: drafts.title,
+      revision: drafts.revision,
+      updatedAt: drafts.updatedAt,
+      ownerUsername: drafts.ownerUsername,
+      ownerGroupId: drafts.ownerGroupId,
+    }).from(drafts).orderBy(desc(drafts.updatedAt)).all()
+    return success(c, rows.filter(row => canListResource(ctx, row)))
+  })
 
   app.post('/', commandBodyLimit, async c => {
-    const input = z.object({ title: z.string().trim().min(1).max(100) }).safeParse(await c.req.json().catch(() => null))
+    const body = await c.req.json().catch(() => null)
+    const input = z.object({
+      title: z.string().trim().min(1).max(100),
+      ownerGroupId: z.string().trim().min(1).nullable().optional(),
+    }).safeParse(body)
     if (!input.success) return badRequest(c, '请填写100字以内的项目名称。')
+    let owner: { ownerUsername: string | null; ownerGroupId: string | null }
+    try {
+      owner = resolveCreateOwner(resolveAccessContext(c), input.data.ownerGroupId)
+    } catch (error) {
+      const handled = respondAccessError(c, error)
+      if (handled) return handled
+      throw error
+    }
     const { title } = input.data
     const id = randomUUID()
     const updatedAt = now()
@@ -197,7 +236,10 @@ export function createDownmarketDramaRoutes(
       brief: { reference: '', direction: '', chapterCount: 15, chapterWords: 2_800, runtimeMinutes: 65, style: 'live', humor: false },
       outlineConfirmed: false, chapters: [], pacing: {}, finalized: false, assets: [], assetsCurrent: false,
     } satisfies Omit<DownmarketDrama, 'id' | 'title' | 'updatedAt' | 'revision'>
-    db.insert(drafts).values({ id, title, updatedAt, document: JSON.stringify(document), revision: 1 }).run()
+    db.insert(drafts).values({
+      id, title, updatedAt, document: JSON.stringify(document), revision: 1,
+      ownerUsername: owner.ownerUsername, ownerGroupId: owner.ownerGroupId,
+    }).run()
     return created(c, { ...document, id, title, updatedAt, revision: 1 })
   })
 
@@ -418,7 +460,12 @@ export function createDownmarketDramaRoutes(
         return async (signal, phase) => {
           phase('将剧本与已完成的图片导入剧本转视频')
           signal.throwIfAborted()
-          const project = await store.importScriptSnapshot('dm-' + draft.id + '-' + fingerprint, snapshot)
+          const ownerRow = db.select({ ownerUsername: drafts.ownerUsername, ownerGroupId: drafts.ownerGroupId })
+            .from(drafts).where(eq(drafts.id, draft.id)).get()
+          const project = await store.importScriptSnapshot('dm-' + draft.id + '-' + fingerprint, snapshot, ownerRow ? {
+            ownerUsername: ownerRow.ownerUsername ?? null,
+            ownerGroupId: ownerRow.ownerGroupId ?? null,
+          } : undefined)
           return { delivery: { projectId: project.id, episodeId: project.episodes[0]?.id || '' } }
         }
       }

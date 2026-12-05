@@ -27,8 +27,8 @@
       </label>
       <button v-if="selectedProject" type="button" class="btn btn-primary" aria-haspopup="dialog"
         :disabled="loading" @click="openEditor()"><Plus :size="16" /> 新增资产</button>
-      <NuxtLink v-if="selectedProject" class="btn" :to="`/drama/${selectedProject}?tab=assets`">
-        <Pencil :size="14" /> 管理项目资产
+      <NuxtLink v-if="selectedProject && !selectedProjectIsLegacy" class="btn" :to="interfaceLink(`/script-to-video?project=${encodeURIComponent(selectedProject)}`)">
+        <ArrowUpRight :size="14" /> 前往剧本转视频
       </NuxtLink>
     </div>
 
@@ -73,7 +73,7 @@
           <span class="gallery-kind">{{ kindLabels[asset.kind] }}</span>
         </div>
         <div class="gallery-copy">
-          <h2><NuxtLink class="gallery-card-link" :to="`/drama/${selectedProject}?tab=assets`">{{ asset.name }}<ArrowUpRight :size="17" /></NuxtLink></h2>
+          <h2><button type="button" class="gallery-card-link" :disabled="isGenerating(asset)" @click="openEditor(asset)">{{ asset.name }}<ArrowUpRight :size="17" /></button></h2>
           <p>{{ asset.description || '尚未填写视觉描述' }}</p>
           <div class="gallery-card-footer">
             <div class="gallery-card-status" :class="{ 'gallery-failed': asset.task?.status === 'failed' }">
@@ -165,9 +165,10 @@
 </template>
 
 <script setup lang="ts">
-import { Search, Pencil, LoaderCircle, FolderKanban, Images, ArrowUpRight, UsersRound, Mountain, Box, Sparkles, X, Plus, RotateCcw, Trash2, Download } from 'lucide-vue-next'
+import { Search, LoaderCircle, FolderKanban, Images, ArrowUpRight, UsersRound, Mountain, Box, Sparkles, X, Plus, RotateCcw, Trash2, Download } from 'lucide-vue-next'
 import AssetImagePreview from '~/components/AssetImagePreview.vue'
-import { galleryAssetAPI, listAllDramas, taskAPI } from '~/composables/useApi'
+import { galleryAssetAPI, taskAPI, type GalleryProjectOption } from '~/composables/useApi'
+import { useActiveGroup } from '~/composables/useActiveGroup'
 import { thumbOf } from '~/composables/useMedia'
 import { GALLERY_IMAGE_ASPECTS, type GalleryAsset, type GalleryAssetKind, type GalleryImageAspect } from '../../../backend/src/services/gallery-asset-types'
 import type { ProjectModelOption } from '../../../backend/src/services/project-model-options'
@@ -180,7 +181,7 @@ const kinds: { key: 'all' | GalleryAssetKind; label: string }[] = [
   { key: 'props', label: '道具' },
 ]
 type Editor = {
-  projectId: number
+  projectId: string
   id?: number
   kind: GalleryAssetKind
   name: string
@@ -190,10 +191,12 @@ type Editor = {
   action: string
 }
 
-const { isCinematic } = useStudioInterface()
+const route = useRoute()
+const { isCinematic, interfaceLink } = useStudioInterface()
 const { open: openSettings, revision: settingsRevision } = useSettingsPanel()
-const projects = ref<{ id: number; title: string }[]>([])
-const selectedProject = ref<number | null>(null)
+const { revision: groupRevision } = useActiveGroup()
+const projects = ref<GalleryProjectOption[]>([])
+const selectedProject = ref<string | null>(null)
 const assets = ref<GalleryAsset[]>([])
 const filter = ref<'all' | GalleryAssetKind>('all')
 const search = ref('')
@@ -208,7 +211,7 @@ const saving = ref(false)
 const models = ref<ProjectModelOption[]>([])
 const loadingModels = ref(false)
 const modelError = ref('')
-const deleteTarget = ref<{ projectId: number; asset: GalleryAsset } | null>(null)
+const deleteTarget = ref<{ projectId: string; asset: GalleryAsset } | null>(null)
 const deleting = ref(false)
 const recovering = ref(new Set<number>())
 const failedImages = reactive(new Map<string, string>())
@@ -217,7 +220,9 @@ let modelRequestId = 0
 let pollTimer: ReturnType<typeof setTimeout> | undefined
 let alive = true
 
-const projectTitle = computed(() => projects.value.find(project => project.id === selectedProject.value)?.title)
+const selectedProjectOption = computed(() => projects.value.find(project => project.id === selectedProject.value))
+const selectedProjectIsLegacy = computed(() => Boolean(selectedProjectOption.value?.legacy))
+const projectTitle = computed(() => selectedProjectOption.value?.title)
 const visibleAssets = computed(() => assets.value.filter(asset =>
   (filter.value === 'all' || asset.kind === filter.value)
   && [asset.name, asset.description, asset.prompt].join(' ').toLowerCase().includes(search.value.toLowerCase()),
@@ -264,7 +269,7 @@ function messageOf(cause: unknown, fallback: string) {
   return cause instanceof Error ? cause.message : fallback
 }
 
-async function loadDetail(id: number | null, background = false) {
+async function loadDetail(id: string | null, background = false) {
   const request = ++requestId
   clearTimeout(pollTimer)
   if (!background) {
@@ -294,10 +299,11 @@ async function loadProjects() {
   loading.value = true
   error.value = ''
   try {
-    const result = await listAllDramas()
+    const result = await galleryAssetAPI.projects()
     if (!alive) return
     projects.value = result
-    const id = result.find(project => project.id === selectedProject.value)?.id ?? result[0]?.id ?? null
+    const requested = typeof route.query.project === 'string' ? route.query.project : null
+    const id = result.find(project => project.id === (selectedProject.value ?? requested))?.id ?? result[0]?.id ?? null
     if (selectedProject.value === id) await loadDetail(id)
     else selectedProject.value = id
   } catch (cause) {
@@ -438,6 +444,7 @@ watch(selectedProject, id => {
   void loadDetail(id)
 })
 onMounted(loadProjects)
+watch(groupRevision, loadProjects)
 onBeforeUnmount(() => {
   alive = false
   requestId++
@@ -449,7 +456,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .gallery-controls > .btn { white-space: nowrap; }
 .gallery-notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; color: var(--action-danger); }
-.gallery-card-link { color: inherit; display: block; text-decoration: none; }
+.gallery-card-link { color: inherit; display: block; text-decoration: none; background: transparent; border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer; }
 .gallery-copy h2 .gallery-card-link { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; overflow-wrap: anywhere; }
 .gallery-copy h2 .gallery-card-link svg { flex-shrink: 0; }
 .gallery-preview-trigger { width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }

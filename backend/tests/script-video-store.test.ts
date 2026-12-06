@@ -18,7 +18,11 @@ process.env.SQLITE_PATH = join(isolatedDbDir, 'test.sqlite3')
 process.env.HUOBAO_DATA_DIR = isolatedDbDir
 process.env.MYSQL_AUTO_IMPORT = 'false'
 after(async () => {
-  const { db } = await import('../src/db/index')
+  const [{ db }, { scriptVideoStore }] = await Promise.all([
+    import('../src/db/index.js'),
+    import('../src/routes/script-video.js'),
+  ])
+  await scriptVideoStore.close()
   db.$client.close()
   rmSync(isolatedDbDir, { recursive: true, force: true })
 })
@@ -2630,19 +2634,34 @@ test('single-episode writes and directory edits never decode an unloaded episode
   try {
     // A JSON parse of this unrelated row would fail immediately.
     db.prepare('UPDATE episodes SET document=? WHERE project_id=? AND id=?').run('undecodable', project.id, 'unloaded')
-    const clientId = randomUUID()
-    assert.equal((await store.episode(project.id, own)).episode.id, own)
-    assert.equal((await store.summary(project.id)).episodes.length, 2)
-    const saved = await store.applyChanges(project.id, {      clientId, sequence: 1, changes: [
-        { target: 'episode', id: own, fields: { title: '独立改动' } },
-        { target: 'episode', id: 'new', value: { id: 'new', script: '第三集' } },
-        { target: 'episode', order: ['unloaded', 'new', own] },
-      ]    })
-    assert.deepEqual(saved.project.episodes.map(ep => ep.id), ['unloaded', 'new', own])
-    assert.deepEqual(saved.episodes.map(ep => ep.title), ['独立改动', '未命名分集'])
-    assert.deepEqual(db.prepare('SELECT document, revision FROM episodes WHERE project_id=? AND id=?').get(project.id, 'unloaded'),
-      { document: 'undecodable', revision: 1 })
-  } finally { db.close() }
+    // Legacy summaries missing hasScript are backfilled on startup without decoding invalid rows or touching document at runtime.
+    db.prepare("UPDATE episodes SET summary=json_remove(summary,'$.hasScript','$.hasStoryboard') WHERE project_id=? AND id=?").run(project.id, own)
+    db.close()
+    const reopened = new ScriptVideoStore(directory)
+    try {
+      const summaryAfterMigration = await reopened.summary(project.id)
+      assert.equal(summaryAfterMigration.episodes.find(ep => ep.id === own)?.hasScript, false)
+    } finally {
+      await reopened.close()
+    }
+    const verifyDb = new Database(join(directory, 'workspace.sqlite3'))
+    try {
+      const clientId = randomUUID()
+      assert.equal((await store.episode(project.id, own)).episode.id, own)
+      const unloadedSummary = (await store.summary(project.id)).episodes
+      assert.equal(unloadedSummary.length, 2)
+      assert.equal(unloadedSummary.find(ep => ep.id === 'unloaded')?.hasScript, true)
+      const saved = await store.applyChanges(project.id, {      clientId, sequence: 1, changes: [
+          { target: 'episode', id: own, fields: { title: '独立改动' } },
+          { target: 'episode', id: 'new', value: { id: 'new', script: '第三集' } },
+          { target: 'episode', order: ['unloaded', 'new', own] },
+        ]    })
+      assert.deepEqual(saved.project.episodes.map(ep => ep.id), ['unloaded', 'new', own])
+      assert.deepEqual(saved.episodes.map(ep => ep.title), ['独立改动', '未命名分集'])
+      assert.deepEqual(verifyDb.prepare('SELECT document, revision FROM episodes WHERE project_id=? AND id=?').get(project.id, 'unloaded'),
+        { document: 'undecodable', revision: 1 })
+    } finally { verifyDb.close() }
+  } catch (err) { db.close(); throw err }
 }))
 
 test('shared edits propagate to unloaded episodes and offline references cannot revive a deleted asset', async () => fixture(async store => {

@@ -7,10 +7,11 @@ import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
 
 const require = createRequire(import.meta.url)
-const { parse, compileScript, compileTemplate } = require(resolve('frontend/node_modules/@vue/compiler-sfc'))
+const frontendDir = resolve(import.meta.dirname, '..')
+const { parse, compileScript, compileTemplate } = require(resolve(frontendDir, 'node_modules/@vue/compiler-sfc'))
 
-const pickerPath = resolve('frontend/app/components/ScriptVideoAssetBasePicker.vue')
-const pagePath = resolve('frontend/app/pages/preview/script-to-video.vue')
+const pickerPath = resolve(frontendDir, 'app/components/ScriptVideoAssetBasePicker.vue')
+const pagePath = resolve(frontendDir, 'app/pages/preview/script-to-video.vue')
 
 test('ScriptVideoAssetBasePicker.vue compiles cleanly and prioritizes parent asset ahead of siblings and all other assets', () => {
   const source = readFileSync(pickerPath, 'utf8')

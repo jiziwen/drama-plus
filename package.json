@@ -15,6 +15,9 @@
     "dev:frontend": "cd frontend && npm run dev",
     "dev:desktop": "cd desktop && npm run dev",
     "build:frontend": "cd frontend && npm run generate",
+    "check:backend": "node scripts/pre-push-check.mjs",
+    "check:ci": "node scripts/pre-push-check.mjs --with-frontend",
+    "install:hooks": "node scripts/pre-push-check.mjs --install-hook",
     "dist": "cd desktop && npm run dist"
   },
   "devDependencies": {

@@ -140,6 +140,26 @@ export class ScriptVideoDatabase {
       if (!cols.has('owner_group_id')) this.db.exec(`ALTER TABLE ${table} ADD COLUMN owner_group_id TEXT`)
     }
     this.db.exec('CREATE INDEX IF NOT EXISTS idx_projects_owner_group ON projects(owner_group_id)')
+    const needsEpisodeSummaryFlags = this.db.prepare(
+      "SELECT 1 FROM episodes WHERE json_valid(summary) = 1 AND json_type(summary, '$.hasScript') IS NULL AND json_valid(document) = 1 LIMIT 1",
+    ).get()
+    if (needsEpisodeSummaryFlags) {
+      this.db.exec(`
+        UPDATE episodes
+        SET summary = json_set(
+          summary,
+          '$.hasScript',
+          json(CASE
+            WHEN length(trim(coalesce(json_extract(document, '$.script'), ''))) > 0
+              OR length(trim(coalesce(json_extract(document, '$.confirmedScript'), ''))) > 0
+            THEN 'true' ELSE 'false'
+          END)
+        )
+        WHERE json_valid(summary) = 1
+          AND json_type(summary, '$.hasScript') IS NULL
+          AND json_valid(document) = 1
+      `)
+    }
   }
 
   project(id: string) {
@@ -350,21 +370,19 @@ export class ScriptVideoDatabase {
   }
 
   summary(row: ProjectRow) {
-    const rows = this.db.prepare<[string], { id: string; summary: string; revision: number; hasScript: number }>(
-      `SELECT id,summary,revision,
-        CASE WHEN length(trim(coalesce(json_extract(document,'$.script'),''))) > 0
-               OR length(trim(coalesce(json_extract(document,'$.confirmedScript'),''))) > 0
-             THEN 1 ELSE 0 END AS hasScript
-       FROM episodes WHERE project_id=?`,
+    const rows = this.db.prepare<[string], { id: string; summary: string; revision: number }>(
+      'SELECT id,summary,revision FROM episodes WHERE project_id=?',
     ).all(row.id)
     const byId = new Map(rows.map(item => {
       const parsed = JSON.parse(item.summary)
       return [item.id, {
         ...parsed,
-        hasScript: typeof parsed.hasScript === 'boolean' ? parsed.hasScript : Boolean(item.hasScript),
+        hasScript: typeof parsed.hasScript === 'boolean'
+          ? parsed.hasScript
+          : Boolean(parsed.confirmed || parsed.assetExtractionReady || (parsed.cardCount ?? 0) > 0 || parsed.progress),
         hasStoryboard: typeof parsed.hasStoryboard === 'boolean'
           ? parsed.hasStoryboard
-          : Boolean(parsed.progress === '制作中-视频制作' || parsed.progress === '已完成' || (parsed.cardCount ?? 0) > 0 && parsed.stage === 'production'),
+          : Boolean((parsed.cardCount ?? 0) > 0 && (parsed.progress === '制作中-视频制作' || parsed.progress === '已完成' || parsed.stage === 'production')),
         revision: item.revision,
       }]
     }))

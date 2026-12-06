@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { copyFile, link, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -10,7 +10,7 @@ import { Hono } from 'hono'
 
 test('LibTV hosted web login returns to the site and keeps concurrent accounts isolated', async t => {
   const dir = await mkdtemp(path.join(tmpdir(), 'drama-libtv-multi-'))
-  const binary = path.join(dir, 'mock-libtv')
+  const binary = path.join(dir, process.platform === 'win32' ? 'mock-libtv.exe' : 'mock-libtv')
   const original = { ...process.env }
   Object.assign(process.env, {
     HUOBAO_DATA_DIR: dir, SQLITE_PATH: path.join(dir, 'fixture.sqlite3'), VIDEO_CLI_ACCOUNTS_DIR: path.join(dir, 'profiles'),
@@ -18,12 +18,12 @@ test('LibTV hosted web login returns to the site and keeps concurrent accounts i
     JIMENG_PRIVATE_ORIGIN: 'https://private.example.test', JIMENG_PRIVATE_PROXY_SECRET: 'fixture-private-secret-at-least-32-characters',
     RELEASE_NOTES_ADMIN_USER: 'admin',
   })
-  await writeFile(binary, `#!/usr/bin/env node
+  const cliBody = `#!/usr/bin/env node
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http')
 const dir = process.env.LIBTV_CONFIG_DIR
 fs.mkdirSync(dir, {recursive:true})
 const credential = path.join(dir, 'identity')
-const args = process.argv.slice(2)
+const args = globalThis.__mockLibtvArgs || process.argv.slice(2)
 if (args[0] === 'account') {
   if (!fs.existsSync(credential)) { console.error('接口错误 [401]: 未登录'); process.exitCode = 1 }
   else { const nickname = fs.readFileSync(credential,'utf8'); console.log(JSON.stringify({user:{uuid:nickname,nickname}})) }
@@ -41,7 +41,16 @@ if (args[0] === 'account') {
 } else if (args[0] === 'logout') {
   fs.rmSync(credential,{force:true});console.log(JSON.stringify({loggedOut:true}))
 } else { console.error('接口错误 [429]: 账号并发额度已满'); process.exitCode = 1 }
-`, { mode: 0o700 })
+`
+  if (process.platform === 'win32') {
+    await link(process.execPath, binary).catch(() => copyFile(process.execPath, binary))
+    await writeFile(path.join(dir, 'cli.cjs'), cliBody)
+    for (const cmd of ['account', 'login', 'project', 'logout', 'fail']) {
+      await writeFile(path.join(dir, cmd), `globalThis.__mockLibtvArgs = [${JSON.stringify(cmd)}, ...process.argv.slice(2)]; require('./cli.cjs')\n`)
+    }
+  } else {
+    await writeFile(binary, cliBody, { mode: 0o700 })
+  }
   const [{ default: libtv, libtvCallbackRoutes }, profiles, service, { db, schema }] = await Promise.all([
     import('../src/routes/libtv.js'), import('../src/services/video-cli-accounts.js'),
     import('../src/services/libtv-cli.js'), import('../src/db/index.js'),

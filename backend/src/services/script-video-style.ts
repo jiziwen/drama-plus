@@ -85,15 +85,16 @@ export function getScriptVideoStylePreset(id: string): ScriptVideoStylePreset | 
 export function isScriptVideoStylePreset(value: unknown): value is ScriptVideoStylePreset {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
   const obj = value as Record<string, unknown>
+  const builtin = obj.id === 'cool' || obj.id === 'warm'
   const namedCustom = isScriptVideoCustomStyleId(obj.id)
   return (
-    (obj.id === 'cool' || obj.id === 'warm' || obj.id === 'custom' || namedCustom) &&
+    (builtin || obj.id === 'custom' || namedCustom) &&
     typeof obj.name === 'string' &&
     !!obj.name.trim() &&
     typeof obj.prefix === 'string' &&
-    obj.prefix.length > 0 &&
+    (!builtin || obj.prefix.length > 0) &&
     obj.prefix.length <= 20000 &&
-    (!namedCustom || (obj.name.length <= SCRIPT_VIDEO_CUSTOM_STYLE_NAME_LIMIT && !!obj.prefix.trim()))
+    (!namedCustom || obj.name.length <= SCRIPT_VIDEO_CUSTOM_STYLE_NAME_LIMIT)
   )
 }
 
@@ -156,7 +157,23 @@ export function replaceScriptVideoFinalPromptStyle(
         (end < prompt.length && !/^[^\S\r\n]*[\r\n]/u.test(prompt.slice(end)))) continue
     const lineBreak = /\r\n|[\r\n]/u.exec(text)?.[0] ?? /\r\n|[\r\n]/u.exec(prompt)?.[0] ?? '\n'
     const replacement = grade(scriptVideoPromptStylePrefix(preset)).trim().replace(/\r\n|[\r\n]/gu, lineBreak)
+    if (!replacement) {
+      const before = prompt.slice(0, index)
+      const after = prompt.slice(end).replace(/^(?:[^\S\r\n]*(?:\r\n|[\r\n]))+/u, '')
+      return before
+        ? before.replace(/(?:[^\S\r\n]*(?:\r\n|[\r\n]))+$/u, '') + (after ? lineBreak + lineBreak + after : '')
+        : after
+    }
     return prompt.slice(0, index) + replacement + prompt.slice(end)
+  }
+  if (previous && !scriptVideoPromptStylePrefix(previous)) {
+    const lineBreak = /\r\n|[\r\n]/u.exec(prompt)?.[0] ?? '\n'
+    const replacement = grade(scriptVideoPromptStylePrefix(preset)).trim().replace(/\r\n|[\r\n]/gu, lineBreak)
+    if (replacement) {
+      const head = prompt.slice(0, bodyStart).replace(/(?:[^\S\r\n]*(?:\r\n|[\r\n]))+$/u, '')
+      const tail = prompt.slice(bodyStart).replace(/^(?:[^\S\r\n]*(?:\r\n|[\r\n]))+/u, '')
+      return (head ? head + lineBreak + lineBreak : '') + replacement + (tail ? lineBreak + lineBreak + tail : '')
+    }
   }
   return prompt
 }

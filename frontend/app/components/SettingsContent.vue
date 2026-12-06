@@ -695,7 +695,7 @@
             <span class="field-hint">{{ t('settings.styleDialog.keyHint') }}</span>
           </label>
           <label class="field">
-            <span class="field-label">{{ t('settings.styleDialog.prompt') }} <span class="required">*</span></span>
+            <span class="field-label">{{ t('settings.styleDialog.prompt') }}</span>
             <textarea v-model="styleForm.prompt" class="textarea" rows="3" :placeholder="t('settings.styleDialog.promptPlaceholder')"></textarea>
           </label>
           <label class="field">
@@ -1645,7 +1645,7 @@ function startEditStyle(p) {
 }
 
 async function saveStyle() {
-  if (!styleForm.name?.trim() || !styleForm.prompt?.trim() || (!styleEditId.value && !styleForm.value?.trim())) {
+  if (!styleForm.name?.trim() || (!styleEditId.value && !styleForm.value?.trim())) {
     toast.warning(t('settings.styleDialog.required'))
     return
   }
@@ -1653,12 +1653,12 @@ async function saveStyle() {
     if (styleEditId.value) {
       await stylePresetAPI.update(styleEditId.value, {
         name: styleForm.name,
-        prompt: styleForm.prompt,
+        prompt: styleForm.prompt ?? '',
         description: styleForm.description,
         sort_order: styleForm.sort_order,
       })
     } else {
-      await stylePresetAPI.create({ ...styleForm })
+      await stylePresetAPI.create({ ...styleForm, prompt: styleForm.prompt ?? '' })
     }
     styleDialog.value = false
     toast.success(t('common.saved'))

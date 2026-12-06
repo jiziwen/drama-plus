@@ -37,12 +37,12 @@
       </label>
       <label>
         风格提示词
-        <textarea class="input" :value="modelValue.prefix" :disabled="disabled" maxlength="20000" rows="5" placeholder="填写统一的画风、色调、光影和材质要求" @input="editCustomPreset('prefix', $event)" />
+        <textarea class="input" :value="modelValue.prefix" :disabled="disabled" maxlength="20000" rows="5" placeholder="填写统一的画风、色调、光影和材质要求（可留空，不附加风格前缀）" @input="editCustomPreset('prefix', $event)" />
       </label>
       <button type="button" class="btn btn-sm sv-style-remove" :disabled="disabled" @click="removeCustomPreset">删除此风格</button>
     </div>
     <details v-else class="sv-style-preview">
-      <summary>查看完整前缀原文</summary>
+      <summary>{{ prefix ? '查看完整前缀原文' : '无风格前缀原文（空字符串）' }}</summary>
       <pre aria-label="完整前缀原文" v-text="prefix"></pre>
     </details>
   </section>

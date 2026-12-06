@@ -321,7 +321,7 @@ const styleKeys = ['id', 'name', 'prefix'] as const
 function validStyle(value: unknown): value is ScriptVideoStylePreset {
   if (!isScriptVideoStylePreset(value)) return false
   if (Object.keys(value).length !== styleKeys.length || Object.keys(value).some(key => !styleKeys.includes(key as typeof styleKeys[number]))) return false
-  return value.id.length <= 64 && value.name.length <= 100 && value.prefix.length > 0 && value.prefix.length <= 20000
+  return value.id.length <= 64 && value.name.length <= 100 && value.prefix.length <= 20000
 }
 
 function validateProjectStyles(settings: Record<string, unknown>) {
@@ -1664,6 +1664,11 @@ export class ScriptVideoStore {
     if (this.corruptLegacy.size) throw new ScriptVideoStoreError('部分旧项目无法读取，请检查原始存档', 500, 'CORRUPT')
     return this.catalog.db.transaction(() => this.catalog.directory().map(row => this.readProject(row.id)))()
   }
+  async listCustomStylePresets() {
+    await this.init
+    return this.catalog.customStylePresets()
+  }
+
   async listSummaries() {
     await this.init
     return [

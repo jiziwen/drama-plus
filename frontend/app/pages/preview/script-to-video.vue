@@ -883,7 +883,12 @@
                 <p class="vp-modal-description">
                   一个项目包含多集剧本，角色、场景和道具可在各集间共用。
                 </p>
-                <ScriptVideoStylePresetEditor v-model="newProjectStyle" :presets="stylePresets" />
+                <ScriptVideoStylePresetEditor
+                  v-model="newProjectStyle"
+                  v-model:custom-presets="newProjectCustomStylesDraft"
+                  :presets="newProjectStylePresets"
+                />
+                <p v-if="!validNewProjectStyle" class="vp-modal-description" role="status">请为自定义风格填写名称（风格提示词可留空）。</p>
               </div>
               <footer class="vp-project-form-footer">
                 <button type="button" class="btn" @click="dialog = null">
@@ -905,10 +910,10 @@
                 <ScriptVideoStylePresetEditor
                   v-model="projectStyleDraft"
                   v-model:custom-presets="projectCustomStylesDraft"
-                  :presets="stylePresets"
+                  :presets="projectStylePresets"
                   :disabled="savingStyle || !canEditSharedProject"
                 />
-                <p v-if="!validProjectStyle" class="vp-modal-description" role="status">请为每个自定义风格填写名称和提示词。</p>
+                <p v-if="!validProjectStyle" class="vp-modal-description" role="status">请为每个自定义风格填写名称（风格提示词可留空）。</p>
               </div>
               <footer class="vp-project-form-footer">
                 <button type="button" class="btn" @click="dialog = null">取消</button>
@@ -2923,6 +2928,29 @@ async function deleteAssetExtractionTemplate(id: string) {
   toast.success('已删除资产提取模板')
 }
 const creatingProject = ref(false)
+const savedCustomStylePresets = shallowRef<readonly ScriptVideoStylePreset[]>([])
+const newProjectCustomStylesDraft = ref<Record<string, ScriptVideoStylePreset>>({})
+let savedCustomStyleRequest: Promise<void> | undefined
+const newProjectStylePresets = computed<readonly ScriptVideoStylePreset[]>(() => [
+  ...stylePresets.value,
+  ...savedCustomStylePresets.value.filter(item => !Object.hasOwn(newProjectCustomStylesDraft.value, item.id)),
+])
+const projectStylePresets = computed<readonly ScriptVideoStylePreset[]>(() => [
+  ...stylePresets.value,
+  ...savedCustomStylePresets.value.filter(item => !Object.hasOwn(projectCustomStylesDraft.value, item.id)),
+])
+function loadSavedCustomStylePresets(): Promise<void> {
+  if (savedCustomStyleRequest) return savedCustomStyleRequest
+  savedCustomStyleRequest = (async () => {
+    const response = await scriptVideoRequest<ScriptVideoStylePreset[]>('/custom-style-presets', 'GET', undefined,
+      AbortSignal.any([requestController.signal, AbortSignal.timeout(8000)]))
+    if (!alive || !Array.isArray(response)) return
+    savedCustomStylePresets.value = response.filter(isScriptVideoStylePreset)
+  })().catch(() => {
+    // Keep already loaded custom presets available while offline.
+  }).finally(() => { savedCustomStyleRequest = undefined })
+  return savedCustomStyleRequest
+}
 const savingStyle = ref(false)
 const styleProjectId = ref('')
 const voiceEdits = ref(new Map<string, {
@@ -3052,9 +3080,14 @@ function pendingAudioEdits(projectId: string) {
   if (edits.length) return Promise.all(edits.map(edit => edit.completion))
 }
 const styleProjectTitle = computed(() => projects.value.find(project => project.id === styleProjectId.value)?.title || '')
-const validNewProjectStyle = computed(() => isScriptVideoStylePreset(newProjectStyle.value))
-const validProjectStyle = computed(() => isScriptVideoStylePreset(projectStyleDraft.value) &&
-  Object.values(projectCustomStylesDraft.value).every(preset => isScriptVideoStylePreset(preset) && !!preset.prefix.trim()))
+const validNewProjectStyle = computed(() =>
+  isScriptVideoStylePreset(newProjectStyle.value)
+  && Object.values(newProjectCustomStylesDraft.value).every(preset => isScriptVideoStylePreset(preset)),
+)
+const validProjectStyle = computed(() =>
+  isScriptVideoStylePreset(projectStyleDraft.value)
+  && Object.values(projectCustomStylesDraft.value).every(preset => isScriptVideoStylePreset(preset)),
+)
 const selectedCard = computed(
   () =>
     cards.value.find((card) => card.id === selectedCardId.value) ||
@@ -3911,6 +3944,7 @@ async function reloadForActiveGroup() {
   void loadAssetExtractionTemplates()
   void loadStoryboardTemplates()
   void loadCombatTemplates()
+  void loadSavedCustomStylePresets()
   void loadTextModelOptions()
   void loadVoiceGenerationOptions()
   assetImageModels.value = []
@@ -3952,6 +3986,7 @@ onMounted(async () => {
   void loadAssetExtractionTemplates()
   void loadStoryboardTemplates()
   void loadCombatTemplates()
+  void loadSavedCustomStylePresets()
   void loadTextModelOptions()
   try {
     const [identity, session, directory] = await Promise.all([
@@ -4671,8 +4706,10 @@ async function retryAssetImageDelivery(asset: PreviewAsset) {
 function openProjectDialog() {
   newProjectTitle.value = ''
   newProjectStyle.value = { ...stylePresets.value.find(preset => preset.id === 'cool')! }
+  if (typeof newProjectCustomStylesDraft !== 'undefined') newProjectCustomStylesDraft.value = {}
   dialog.value = 'project'
   void loadStylePresets()
+  if (typeof loadSavedCustomStylePresets === 'function') void loadSavedCustomStylePresets()
 }
 function openStyleDialog() {
   if (!requireSharedProjectEdit()) return
@@ -4687,6 +4724,7 @@ function openStyleDialog() {
   projectStyleBaseline = { ...projectStyleDraft.value }
   dialog.value = 'style'
   void loadStylePresets()
+  if (typeof loadSavedCustomStylePresets === 'function') void loadSavedCustomStylePresets()
 }
 async function saveProjectStyle() {
   if (!validProjectStyle.value || savingStyle.value || !requireSharedProjectEdit()) return
@@ -4705,6 +4743,12 @@ async function saveProjectStyle() {
     }
   }
   const selected = projectStyleDraft.value
+  const reusable = typeof savedCustomStylePresets !== 'undefined'
+    ? savedCustomStylePresets.value.find(preset => preset.id === selected.id)
+    : undefined
+  if (selected.id.startsWith('custom-') && !customStylePresets[selected.id] && reusable) {
+    customStylePresets[selected.id] = { ...selected, name: selected.name.trim() }
+  }
   const style = customStylePresets[selected.id] ??
     (selected.id.startsWith('custom-') ? { ...(project.settings?.stylePreset || stylePresets.value[0]!) } : { ...selected })
   project.settings = {
@@ -4714,6 +4758,7 @@ async function saveProjectStyle() {
   try {
     await saveProjectNow(project.id)
     dialog.value = null
+    if (typeof loadSavedCustomStylePresets === 'function') void loadSavedCustomStylePresets()
     toast.success('项目风格已保存，视频提示词前缀已同步')
   } catch (error: any) {
     if (error instanceof ScriptVideoRequestError && error.code === 'STYLE_PRESET_CHANGED') {
@@ -4729,12 +4774,14 @@ async function createProject() {
   if (!newProjectTitle.value.trim() || !validNewProjectStyle.value || creatingProject.value) return
   creatingProject.value = true
   try {
+    const selectedStyle = { ...newProjectStyle.value, name: newProjectStyle.value.name.trim() }
     const project = await scriptVideoRequest<PreviewProject>(
       '/projects',
       'POST',
-      { title: newProjectTitle.value.trim(), stylePreset: { ...newProjectStyle.value } },
+      { title: newProjectTitle.value.trim(), stylePreset: selectedStyle },
     )
     acceptProject(materialize(project, project.episodes))
+    if (selectedStyle.id.startsWith('custom-')) void loadSavedCustomStylePresets()
     await selectProject(project.id)
     toast.success('项目已创建，可以导入单集或多集剧本开始制作')
   } catch (error: any) {

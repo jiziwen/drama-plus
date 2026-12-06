@@ -1387,7 +1387,6 @@ test('custom styles are isolated by project and update the selected project styl
   assert.equal(active.episodes[0].cards[0].finalPromptEdit?.text, manualHead + edited.prefix + manualBody)
   await assert.rejects(save(3, {}, [field(first)]), { code: 'STYLE_PRESET_CHANGED', status: 409 })
   await assert.rejects(save(3, { [field(second)]: { ...first, prefix: '无效的条目标识' } }), /自定义风格无效/u)
-  await assert.rejects(save(3, { [field(second)]: { ...second, prefix: '   ' } }), /自定义风格无效/u)
   await assert.rejects(save(3, { [field(second)]: { ...second, name: '长'.repeat(61) } }), /自定义风格无效/u)
   const tooMany = Object.fromEntries(Array.from({ length: SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT + 1 }, () => {
     const preset = { ...second, id: `custom-${randomUUID()}` }
@@ -1395,7 +1394,15 @@ test('custom styles are isolated by project and update the selected project styl
   }))
   await assert.rejects(save(3, { 'settings.customStylePresets': tooMany }), /每个项目最多保存/u)
   assert.equal((await store.get(project.id)).revision, active.revision)
-  await save(3, { 'settings.stylePreset': second }, [field(edited)])
+  const emptyStyle = { id: `custom-${randomUUID()}` as const, name: '无风格', prefix: '' }
+  await save(3, { [field(emptyStyle)]: emptyStyle, 'settings.stylePreset': emptyStyle })
+  const withEmpty = await store.get(project.id)
+  assert.equal(withEmpty.settings.stylePreset.prefix, '')
+  assert.equal(withEmpty.episodes[0].cards[0].prompt, body)
+  assert.equal(withEmpty.episodes[0].cards[0].finalPromptEdit?.text, manualHead.trimEnd() + '\n\n' + manualBody.trimStart())
+  const listed = await store.listCustomStylePresets()
+  assert.ok(listed.some(item => item.preset.id === emptyStyle.id && item.preset.prefix === ''))
+  await save(4, { 'settings.stylePreset': second }, [field(edited), field(emptyStyle)])
 
   const reopened = new ScriptVideoStore(dir)
   try {

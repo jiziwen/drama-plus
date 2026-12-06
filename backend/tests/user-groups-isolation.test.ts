@@ -286,7 +286,13 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
   assert.equal((await json(await req('carol', '/asset-gallery/models'))).length, 0)
 
   // 5. Same-group collaboration vs cross-group strict isolation across ALL modules.
-  const projA = await json(await req('alice', '/script-video/projects', { method: 'POST', body: JSON.stringify({ title: '一组剧本' }) }))
+  const emptyCustomStyle = { id: 'custom-00000000-0000-4000-8000-000000000099' as const, name: '无风格前缀', prefix: '' }
+  const projA = await json(await req('alice', '/script-video/projects', {
+    method: 'POST', body: JSON.stringify({ title: '一组剧本', stylePreset: emptyCustomStyle }),
+  }))
+  // Group A members see previously created custom styles when creating new projects; Group B does not.
+  assert.equal((await json(await req('bob', '/script-video/custom-style-presets'))).some((s: any) => s.id === emptyCustomStyle.id && s.prefix === ''), true)
+  assert.equal((await json(await req('carol', '/script-video/custom-style-presets'))).some((s: any) => s.id === emptyCustomStyle.id), false)
   const tplA = (await json(await req('alice', '/script-video/storyboard-templates', {
     method: 'POST', body: JSON.stringify({ name: '一组分镜模板', content: '一组专用分镜规范' }),
   }))).template

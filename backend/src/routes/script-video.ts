@@ -68,8 +68,9 @@ import { assertScriptVideoFormal, getScriptVideoContentWarnings, ScriptVideoAIEr
 import { scriptVideoAssetBindingIssues } from '../services/script-video-asset-bindings.js'
 import { planScriptVideoEpisodeAssets } from '../services/script-video-asset-plan.js'
 import { annotateScriptVideoAssets } from '../services/script-video-mentions.js'
-import { hasScriptVideoPromptBody, scriptVideoPromptStylePrefix } from '../services/script-video-style.js'
+import { hasScriptVideoPromptBody, isScriptVideoStylePreset, scriptVideoPromptStylePrefix, type ScriptVideoStylePreset } from '../services/script-video-style.js'
 import { getCurrentScriptVideoStylePresets } from '../services/script-video-style-source.js'
+import { stylePresetSeeds } from '../db/sqlite-schema.js'
 import {
   customStoryboardTemplateId,
   DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE,
@@ -867,9 +868,42 @@ export function createScriptVideoRoutes(
     return store.episodeSnapshot(project.id, episodeId, true)
   }
 
+  const legacySeedStyleValues = new Set(stylePresetSeeds.map(item => item.value))
+  function settingsStylePresetId(value: string): `custom-${string}` {
+    const hex = createHash('sha256').update(`settings-style-preset:${value}`).digest('hex')
+    return `custom-${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`
+  }
+
   app.get('/style-presets', (c) => {
     c.header('Cache-Control', 'no-store')
     return success(c, getCurrentScriptVideoStylePresets())
+  })
+  app.get('/custom-style-presets', async (c) => {
+    c.header('Cache-Control', 'no-store')
+    try {
+      const ctx = resolveAccessContext(c)
+      const byId = new Map<string, ScriptVideoStylePreset>()
+      for (const item of await store.listCustomStylePresets()) {
+        if (!canListResource(ctx, item)) continue
+        if (!byId.has(item.preset.id)) byId.set(item.preset.id, item.preset)
+      }
+      const settingsRows = db.select().from(schema.stylePresets).all()
+        .filter(row => row.isActive && !legacySeedStyleValues.has(row.value))
+        .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0) || a.id - b.id)
+      for (const row of settingsRows) {
+        const candidate: ScriptVideoStylePreset = {
+          id: settingsStylePresetId(row.value),
+          name: row.name.trim(),
+          prefix: row.prompt ?? '',
+        }
+        if (isScriptVideoStylePreset(candidate) && !byId.has(candidate.id)) {
+          byId.set(candidate.id, candidate)
+        }
+      }
+      return success(c, [...byId.values()])
+    } catch (e) {
+      return respondError(c, e)
+    }
   })
   app.get('/projects', async (c) => {
     try {

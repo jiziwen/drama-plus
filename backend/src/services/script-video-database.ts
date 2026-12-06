@@ -1,6 +1,7 @@
 import Database from 'better-sqlite3'
 import path from 'node:path'
 import type { ScriptVideoJob, ScriptVideoProject } from './script-video-store.js'
+import { isScriptVideoCustomStyleId, isScriptVideoStylePreset, type ScriptVideoStylePreset } from './script-video-style.js'
 import { scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
@@ -210,6 +211,38 @@ export class ScriptVideoDatabase {
       }
     })()
     return changes
+  }
+
+  customStylePresets(): { ownerUsername: string | null; ownerGroupId: string | null; preset: ScriptVideoStylePreset; updatedAt: string }[] {
+    const rows = this.db.prepare<[], { id: string; shared: string; owner_username: string | null; owner_group_id: string | null }>(
+      'SELECT id, shared, owner_username, owner_group_id FROM projects ORDER BY id ASC',
+    ).all()
+    const items: { ownerUsername: string | null; ownerGroupId: string | null; preset: ScriptVideoStylePreset; updatedAt: string }[] = []
+    for (const row of rows) {
+      let shared: Record<string, any> = {}
+      try { shared = JSON.parse(row.shared) || {} } catch { continue }
+      const settings = shared.settings
+      if (!settings || typeof settings !== 'object') continue
+      const updatedAt = typeof shared.updatedAt === 'string' ? shared.updatedAt : (typeof shared.createdAt === 'string' ? shared.createdAt : '')
+      const candidates: unknown[] = []
+      if (settings.customStylePresets && typeof settings.customStylePresets === 'object') {
+        candidates.push(...Object.values(settings.customStylePresets))
+      }
+      if (settings.stylePreset) candidates.push(settings.stylePreset)
+      const seenInProject = new Set<string>()
+      for (const candidate of candidates) {
+        if (!isScriptVideoStylePreset(candidate) || !isScriptVideoCustomStyleId(candidate.id)) continue
+        if (seenInProject.has(candidate.id)) continue
+        seenInProject.add(candidate.id)
+        items.push({
+          ownerUsername: row.owner_username ?? null,
+          ownerGroupId: row.owner_group_id ?? null,
+          preset: { id: candidate.id, name: candidate.name.trim(), prefix: candidate.prefix },
+          updatedAt,
+        })
+      }
+    }
+    return items.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
   }
 
   directory() {

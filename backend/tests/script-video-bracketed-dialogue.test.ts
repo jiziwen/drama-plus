@@ -217,3 +217,65 @@ test('【信息音频】角色画外音与同行分号多说话人各自准确�
   assert.match(inline.prompt, /4\.2–6\.0s｜@图片\d+唐启元 @音频\d+（画外音）｜「从今天起，规矩我定。」/)
 })
 
+test('纯文本无 Markdown 装饰符号（无 ###/####/-/**）的适配版输出同样完整解析镜头、标题与角色配音', () => {
+  const plainPrompt = [
+    '第1集-第1段｜8.0秒｜鑫盛公司办公区·夜 · 唐启元 vs 刘建｜深夜拒加班硬顶主管',
+    '',
+    '8K 3D CG 写实，超精致 3D 建模人物，PBR 物理材质，16:9 画幅，60 帧全程无背景音乐，无字幕，无水印。',
+    '',
+    '场景：@鑫盛公司办公区-夜（惨白日光灯照着压抑办公区）',
+    '人物：@唐启元、@刘建',
+    '道具：@猎杀之刃',
+    '特效基准：纯写实办公室冷白侧光，不使用冲击帧。',
+    '',
+    '[镜头1] 0.0–4.0s｜4.0s｜唐启元指点时间拒加班｜正侧近景',
+    '【复合运镜】：0.0–4.0s 正侧近景捕捉 @唐启元 点向时间数字。',
+    '【极速动势与拆招】：【承接上段】唐启元 转头直视 刘建。',
+    '【锚定特效与碰撞】：纯写实冷光，不使用冲击帧。',
+    '【环境反馈】：隔板后安静无声。',
+    '【音效】：1.0s 桌面轻点提示声。',
+    '【台词】：0.4–3.8s｜@唐启元｜「刘经理，快十一点了，明天再改吧。」｜疲惫隐忍。',
+    '【信息音频】：无。',
+    '',
+    '[镜头2] 4.0–8.0s｜4.0s｜刘建俯身施压｜正面近景',
+    '【复合运镜】：4.0–8.0s 正面近景推进。',
+    '【极速动势与拆招】：【承接上镜】刘建 俯身压近。',
+    '【锚定特效与碰撞】：纯写实光影，不使用冲击帧。',
+    '【环境反馈】：压迫感扩散。',
+    '【音效】：4.2s 撑桌闷响。',
+    '【台词】：4.3–7.8s｜刘建｜「公司是在培养你。」｜笑意骤冷。',
+    '【信息音频】：无。',
+  ].join('\n')
+
+  const parsedShots = extractCustomTemplateShots(plainPrompt, 8)
+  assert.equal(parsedShots.duration, 8)
+  assert.equal(parsedShots.shots.length, 2)
+  assert.deepEqual(parsedShots.shots.map(s => s.duration), [4, 4])
+
+  const card: ScriptVideoCard = {
+    id: 'card-plain',
+    title: resolveCustomSegmentTitle('第1集·第1段', plainPrompt, ''),
+    duration: 8,
+    summary: '深夜拒加班硬顶主管',
+    opening: '',
+    scene: '鑫盛公司办公区-夜',
+    characters: '唐启元、刘建',
+    independentGeneration: '',
+    ending: '',
+    assetIds: ASSETS.map(a => a.id),
+    preservePromptFormat: true,
+    shots: parsedShots.shots,
+    prompt: plainPrompt,
+  }
+
+  const inline = buildScriptVideoDelivery(card, ASSETS, {
+    provider: 'libtv',
+    model: 'seedance-2.5',
+    promptMode: 'inline',
+  })
+  assert.equal(inline.voices.length, 2)
+  assert.doesNotMatch(inline.prompt, /\*\*|###/)
+  assert.match(inline.prompt, /0\.4–3\.8s｜@图片\d+唐启元 @音频1｜「刘经理，快十一点了，明天再改吧。」/)
+  assert.match(inline.prompt, /4\.3–7\.8s｜@图片\d+刘建 @音频2｜「公司是在培养你。」/)
+})
+

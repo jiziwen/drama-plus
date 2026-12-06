@@ -372,8 +372,9 @@ export interface GalleryProjectOption {
 export const scriptVideoProjectAPI = {
   listHome: () => api.get<ScriptVideoHomeProject[]>('/script-video/projects?view=home'),
   listSummaries: () => api.get<{ id: string; title: string; revision: number }[]>('/script-video/projects?view=summary'),
-  stylePresets: () => api.get<{ id: string; name: string; prompt: string; description?: string }[]>('/script-video/style-presets'),
-  create: (title: string, stylePreset?: { id: string; name: string; prompt: string; description?: string }, ownerGroupId?: string | null) =>
+  stylePresets: () => api.get<{ id: string; name: string; prefix: string; prompt?: string; description?: string }[]>('/script-video/style-presets'),
+  customStylePresets: () => api.get<{ id: string; name: string; prefix: string }[]>('/script-video/custom-style-presets'),
+  create: (title: string, stylePreset?: { id: string; name: string; prefix?: string; prompt?: string; description?: string }, ownerGroupId?: string | null) =>
     api.post<{ id: string; title: string; revision: number }>('/script-video/projects', {
       title,
       ...(stylePreset ? { stylePreset } : {}),

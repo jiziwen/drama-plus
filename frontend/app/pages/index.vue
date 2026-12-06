@@ -233,9 +233,17 @@ const filteredDramas = computed(() => {
 async function load() {
   loading.value = true
   try {
-    const [res, presets] = await Promise.all([scriptVideoProjectAPI.listHome(), scriptVideoProjectAPI.stylePresets()])
+    const [res, presets, customPresets] = await Promise.all([
+      scriptVideoProjectAPI.listHome(),
+      scriptVideoProjectAPI.stylePresets(),
+      scriptVideoProjectAPI.customStylePresets().catch(() => []),
+    ])
     dramas.value = res || []
-    stylePresets.value = presets || []
+    const merged = [...(presets || [])]
+    for (const item of customPresets || []) {
+      if (!merged.some(existing => existing.id === item.id)) merged.push(item)
+    }
+    stylePresets.value = merged
     if (!form.value.style && stylePresets.value.length) {
       form.value.style = stylePresets.value[0].id
     }

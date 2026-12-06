@@ -23,9 +23,12 @@ app.post('/', async (c) => {
   if (!body.name?.trim()) return badRequest(c, '风格名称必填')
   if (!body.value?.trim()) return badRequest(c, '风格 key 必填')
   if (!VALUE_PATTERN.test(body.value.trim())) return badRequest(c, '风格 key 仅支持小写字母、数字、中划线')
-  if (!body.prompt?.trim()) return badRequest(c, '提示词片段必填')
+  if (body.prompt !== undefined && body.prompt !== null && typeof body.prompt !== 'string') {
+    return badRequest(c, '提示词片段须为字符串')
+  }
 
   const value = body.value.trim()
+  const prompt = typeof body.prompt === 'string' ? body.prompt.trim() : ''
   const [dup] = await db.select().from(schema.stylePresets)
     .where(eq(schema.stylePresets.value, value))
   if (dup) return badRequest(c, '风格 key 已存在')
@@ -34,7 +37,7 @@ app.post('/', async (c) => {
   const res = await db.insert(schema.stylePresets).values({
     name: body.name.trim(),
     value,
-    prompt: body.prompt.trim(),
+    prompt,
     description: body.description || null,
     sortOrder: Number(body.sort_order ?? body.sortOrder ?? 0),
     isActive: body.is_active === false || body.is_active === 0 ? false : true,

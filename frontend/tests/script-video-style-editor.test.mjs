@@ -134,6 +134,12 @@ test('项目风格可以新增、编辑和删除自定义项，删除后回到�
   assert.equal(props.customPresets[id], undefined)
   assert.equal(props.customPresets[keep.id], keep)
   assert.doesNotMatch(await render(), /删除此风格/u)
+
+  // Empty-string custom style prefix is valid.
+  const emptyCustom = { id: 'custom-00000000-0000-4000-8000-000000000003', name: '无风格', prefix: '' }
+  assert.equal(style.isScriptVideoStylePreset(emptyCustom), true)
+  const emptyMarkup = await renderToString(createSSRApp({ render: () => h(component.default, { modelValue: emptyCustom, presets: [...presets, emptyCustom] }) }))
+  assert.match(emptyMarkup, /无风格前缀原文（空字符串）/u)
 })
 
 test('当前内置快照和自定义风格均不显示更新按钮或自动替换前缀', async () => {

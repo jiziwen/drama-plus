@@ -1341,7 +1341,7 @@ test('style snapshots persist, validate strictly and preserve existing settings 
   }
   assert.deepEqual(project.episodes[0].production.stylePreset, STYLE)
   assert.deepEqual(project.episodes[0].cards[0], oldCard)
-  for (const invalid of [null, { ...STYLE, id: 'unknown' }, { ...STYLE, name: '' }, { ...STYLE, prefix: '' }, { ...STYLE, prefix: 'x'.repeat(20001) }, { ...STYLE, extra: 'unexpected' }]) {
+  for (const invalid of [null, { ...STYLE, id: 'unknown' }, { ...STYLE, name: '' }, { ...STYLE, id: 'cool', prefix: '' }, { ...STYLE, prefix: 'x'.repeat(20001) }, { ...STYLE, extra: 'unexpected' }]) {
     const attempt = structuredClone(project)
     attempt.settings.stylePreset = invalid
     await assert.rejects(store.update(project.id, attempt, attempt.revision), ScriptVideoStoreError)

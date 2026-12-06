@@ -30,7 +30,7 @@ export function scriptVideoDurationOverride(value: unknown): number | undefined 
 }
 
 const promptShotTimelineLine =
-  /^[ \t]*(?:镜头[ \t]*\d+[ \t]*)?(?:[（(][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s)?[ \t]*[-–—~至到][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s)[ \t]*[）)]|[【\[][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s)?[ \t]*[-–—~至到][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s)[ \t]*[】\]])[ \t]*$/gimu
+  /^[ \t]*(?:(?:镜头[ \t]*\d+[ \t]*)?(?:[（(][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s)?[ \t]*[-–—~至到][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s)[ \t]*[）)]|[【\[][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s)?[ \t]*[-–—~至到][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s)[ \t]*[】\]])[ \t]*|(?:#{1,6}[ \t]+)?(?:[【\[]镜头[ \t]*\d+[】\]]|镜头[ \t]*\d+)[ \t]+(\d+(?:\.\d+)?)[ \t]*(?:秒|s)?[ \t]*[-–—~至到][ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s)(?:[ \t]*[｜|][^\r\n]*)?)$/gimu
 const promptDeclaredDurationLine =
   /^[ \t]*(?:(?:分镜[ \t]*\d+[ \t]*[（(][ \t]*)?(?:本段总时长|总时长|全段)[ \t]*[：:]?)[ \t]*(\d+(?:\.\d+)?)[ \t]*(?:秒|s\b)/gimu
 
@@ -44,8 +44,8 @@ export function extractScriptVideoPromptShotTimings(prompt: string | null | unde
   if (!prompt) return []
   const ranges: ScriptVideoPromptShotTiming[] = []
   for (const match of prompt.matchAll(promptShotTimelineLine)) {
-    const start = Number(match[1] ?? match[3])
-    const end = Number(match[2] ?? match[4])
+    const start = Number(match[1] ?? match[3] ?? match[5])
+    const end = Number(match[2] ?? match[4] ?? match[6])
     if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start) continue
     ranges.push({ start, end, duration: Number((end - start).toPrecision(15)) })
   }

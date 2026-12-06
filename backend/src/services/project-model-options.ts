@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { db, schema } from '../db/index.js'
 import { isMidjourneyImagine } from './adapters/midjourney-image.js'
 import { canAccessAiConfigRow, canListAiConfigRow, getGlobalDefaultModel, isOfficialProvider } from './ai.js'
+import { getAiConfigGroupIdsMap } from './ai-config-groups.js'
 import { parseComfySettings } from './comfyui.js'
 import { assertImageMode } from './media-selection.js'
 
@@ -16,6 +17,7 @@ export type ProjectModelOption = ProjectModelSelection & { kind: ProjectModelKin
 
 export function projectModelOptions(filters: { configId?: number; imageMode?: 'text' | 'reference'; midjourneyImagineOnly?: boolean } = {}): ProjectModelOption[] {
   const configs = schema.aiServiceConfigs
+  const groupMap = getAiConfigGroupIdsMap()
   const rows = db.select({
     id: configs.id, name: configs.name, serviceType: configs.serviceType,
     provider: configs.provider, baseUrl: configs.baseUrl, model: configs.model, settings: configs.settings,
@@ -23,6 +25,7 @@ export function projectModelOptions(filters: { configId?: number; imageMode?: 't
   }).from(configs).where(and(eq(configs.isActive, true), inArray(configs.serviceType, projectModelKind.options),
     filters.configId === undefined ? undefined : eq(configs.id, filters.configId)))
     .orderBy(desc(configs.priority), configs.id).all()
+    .map(row => ({ ...row, ownerGroupIds: groupMap.get(row.id) ?? (row.ownerGroupId ? [row.ownerGroupId] : []) }))
     .filter(row => filters.configId !== undefined ? canAccessAiConfigRow(row) : canListAiConfigRow(row))
 
   const options = rows.flatMap(row => {

@@ -20,6 +20,7 @@ import {
   reconcileUserGroupInvariants,
   releaseGroupResourcesToPool,
   releasePersonalResourcesToPool,
+  setAiConfigSharedGroups,
   type AdminResourceItem,
   type AssignableResourceKind,
 } from './user-group-resources.js'
@@ -31,6 +32,7 @@ export {
   collectAllAdminResources,
   reconcileUserGroupInvariants,
   releaseGroupResourcesToPool,
+  setAiConfigSharedGroups,
   type AdminResourceItem,
   type AssignableResourceKind,
 }
@@ -82,8 +84,13 @@ export async function getUserGroupAdminOverview(store: ScriptVideoStore, extraAd
   const resourceCountByGroup = new Map<string, number>()
   let ungroupedResourceCount = 0
   for (const res of resources) {
-    if (res.ownerGroupId) {
-      resourceCountByGroup.set(res.ownerGroupId, (resourceCountByGroup.get(res.ownerGroupId) ?? 0) + 1)
+    const groupIds = res.ownerGroupIds?.length
+      ? res.ownerGroupIds
+      : res.ownerGroupId ? [res.ownerGroupId] : []
+    if (groupIds.length) {
+      for (const gid of groupIds) {
+        resourceCountByGroup.set(gid, (resourceCountByGroup.get(gid) ?? 0) + 1)
+      }
     } else {
       ungroupedResourceCount++
     }

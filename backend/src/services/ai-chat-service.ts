@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { resolveScriptVideoTextModel } from '../agents/index.js'
 import { db, schema } from '../db/index.js'
 import { canListAiConfigRow, getActiveConfig, isOfficialProvider } from './ai.js'
+import { getAiConfigGroupIdsMap } from './ai-config-groups.js'
 import type { ChatAttachmentInput } from './ai-chat-attachments.js'
 import type {
   ChatCompressionNotice,
@@ -120,6 +121,7 @@ export function computeChatBudgets(limits: TextModelLimits = {}) {
 export function listChatModels(): { models: ChatModelOption[]; defaultModel: ChatModelSelection | null } {
   const options = projectModelOptions()
     .filter(option => option.kind === 'text')
+  const groupMap = getAiConfigGroupIdsMap()
   const rows = db.select({
     id: schema.aiServiceConfigs.id,
     provider: schema.aiServiceConfigs.provider,
@@ -130,6 +132,7 @@ export function listChatModels(): { models: ChatModelOption[]; defaultModel: Cha
   }).from(schema.aiServiceConfigs).all()
   const providerByConfig = new Map(
     rows
+      .map(row => ({ ...row, ownerGroupIds: groupMap.get(row.id) ?? (row.ownerGroupId ? [row.ownerGroupId] : []) }))
       .filter(row => row.isActive && row.serviceType === 'text' && isOfficialProvider('text', row.provider) && canListAiConfigRow(row))
       .map(row => [row.id, row.provider || 'openai']),
   )

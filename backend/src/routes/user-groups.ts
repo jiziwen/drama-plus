@@ -17,6 +17,7 @@ import {
   reconcileUserGroupInvariants,
   removeMemberFromGroup,
   resetSiteUserPassword,
+  setAiConfigSharedGroups,
   setSiteUserDisabled,
   setUserGroupMemberships,
   updateUserGroupRecord,
@@ -60,10 +61,15 @@ const userStatusSchema = z.object({
 
 const assignSchema = z.object({
   targetGroupId: z.string().trim().min(1).nullable(),
+  mode: z.enum(['replace', 'add']).optional().default('replace'),
   items: z.array(z.object({
     kind: z.enum(ASSIGNABLE_RESOURCE_KINDS),
     id: z.string().trim().min(1),
   })).min(1).max(200),
+})
+
+const aiConfigGroupsSchema = z.object({
+  groupIds: z.array(z.string().trim().min(1)).max(100),
 })
 
 function handleServiceError(c: Context, error: unknown) {
@@ -243,8 +249,11 @@ export function createUserGroupRoutes(store: ScriptVideoStore = getDefaultScript
     const filtered = all.filter(item => {
       if (kindFilter !== 'all' && item.kind !== kindFilter) return false
       if (groupFilter === 'all') return true
-      if (groupFilter === 'ungrouped') return item.ownerGroupId === null
-      return item.ownerGroupId === groupFilter
+      const groupIds = item.ownerGroupIds?.length
+        ? item.ownerGroupIds
+        : item.ownerGroupId ? [item.ownerGroupId] : []
+      if (groupFilter === 'ungrouped') return groupIds.length === 0
+      return groupIds.includes(groupFilter)
     })
     return success(c, filtered)
   })
@@ -253,8 +262,20 @@ export function createUserGroupRoutes(store: ScriptVideoStore = getDefaultScript
     const parsed = assignSchema.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) return badRequest(c, '请选择需要调整分组的资源')
     try {
-      const updated = await assignResourcesToGroup(store, parsed.data.targetGroupId, parsed.data.items)
-      return success(c, { updated, targetGroupId: parsed.data.targetGroupId })
+      const updated = await assignResourcesToGroup(store, parsed.data.targetGroupId, parsed.data.items, parsed.data.mode)
+      return success(c, { updated, targetGroupId: parsed.data.targetGroupId, mode: parsed.data.mode })
+    } catch (error) {
+      return handleServiceError(c, error)
+    }
+  })
+
+  app.put('/admin/ai-configs/:id/groups', async c => {
+    const configId = Number(c.req.param('id'))
+    const parsed = aiConfigGroupsSchema.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) return badRequest(c, '共享分组参数无效')
+    try {
+      const groupIds = setAiConfigSharedGroups(configId, parsed.data.groupIds)
+      return success(c, { id: configId, groupIds })
     } catch (error) {
       return handleServiceError(c, error)
     }

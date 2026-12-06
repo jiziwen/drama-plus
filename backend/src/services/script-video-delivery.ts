@@ -100,7 +100,7 @@ const pictureDuties: Record<string, string> = {
   scene: '场景布局', prop: '道具形态', character: '人物造型', creature: '生物外形',
 }
 
-const STRUCTURED_STORYBOARD_LINE = /^(?:镜头\s*\d+|[（(]\s*\d+(?:\.\d+)?\s*[s秒]|画面|动作|运镜|机位|台词|对白|音效|配音|【配音指令】|人物[：:]|场景[：:]|道具[：:]|生物[：:]|承上|衔接|→|第\d+集)/u
+const STRUCTURED_STORYBOARD_LINE = /^(?:(?:#{1,6}[ \t]+)?\[?镜头\s*\d+\]?|[（(]\s*\d+(?:\.\d+)?\s*[s秒]|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:画面|动作|运镜|机位|台词|对白|音效|声效|配音|特效基准|【配音指令】|【台词】|【信息音频】|【复合运镜】|【极速动势|【锚定特效|【受击反馈|【环境反馈】|【音效】|【声效】|【系统界面)|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:人物|场景|道具|生物)(?:\*{1,2})?[：:]|承上|←承上|衔接|→|第\d+集)/u
 
 function formatCustomReferenceGuideLine(tag: string, beforeRaw: string, afterRaw: string): string | undefined {
   const before = beforeRaw.trim().replace(/[：:]$/u, '').trim()
@@ -121,7 +121,7 @@ function removeLegacyReferenceNotes(prompt: string) {
 }
 
 function injectInlineDubbingVoice(line: string, voiceTags: readonly string[]): string {
-  const match = /^([ \t]*【配音指令】(?:[：:][ \t]*|[ \t]+))(.+)$/u.exec(line)
+  const match = /^([ \t]*(?:[-*+][ \t]+)?(?:\*{1,2})?【配音指令】(?:\*{1,2})?(?:[：:][ \t]*|[ \t]+))(.+)$/u.exec(line)
   if (!match) return line
   const missing = voiceTags.filter(tag => tag && !line.includes(tag))
   if (!missing.length) return line
@@ -578,15 +578,76 @@ function normalizeBodyFromFinalPromptEdit<A extends ScriptVideoDeliveryAsset>(
   return { body: cleaned.text, namedSpans: cleaned.spans, isEmpty: !cleaned.text.trim() }
 }
 
-const NON_DIALOGUE_LINE = /^[ \t]*(?:←承上|→衔接|末镜停在|开场画面|场景(?:[一二三四五六七八九十\d]+)?|人物|角色设定|总时长|独立生成|本段事件|声音设定|运镜|景别|机位|镜头运动|动作|画面与动作|画面|情绪提示|音效|声效|镜头[ \t]*\d|[（(]\d+(?:\.\d+)?[ \t]*[–—-][ \t]*\d+(?:\.\d+)?[ \t]*秒[）)])/u
+const NON_DIALOGUE_LINE = /^[ \t]*(?:(?:#{1,6}[ \t]+)?[【\[]?镜头[ \t]*\d|[（(]\d+(?:\.\d+)?[ \t]*[–—-][ \t]*\d+(?:\.\d+)?[ \t]*(?:秒|s)[）)]|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:←承上|→承下|→衔接|末镜停在|开场画面|场景(?:[一二三四五六七八九十\d]+)?|人物|道具|生物|角色设定|总时长|时间合计|特效基准|独立生成|本段事件|声音设定|运镜|景别|机位|镜头运动|动作|画面与动作|画面|情绪提示|音效|声效|【复合运镜】|【极速动势[^】]*】|【锚定特效[^】]*】|【受击反馈[^】]*】|【环境反馈】|【音效】|【声效】|【系统界面[^】]*】))/u
 const DIALOGUE_SPEAKER_FOLLOW = /^(?:[ \t]*(?:【[^】\r\n]*】|（[^）\r\n]*）|\([^)\r\n]*\)|\[[^\]\r\n]*\]|内心独白|内心OS|内心|心声|OS|画外音|旁白|说|问|道|答|[^\s@，,。.!！？?；;：:（）()【】\[\]「」『』“”"'｜|]{1,6}(?:说|问|道|答|喊|笑|叹|哼|唤|语|声)))*[ \t]*[：:][ \t]*(?:(?:（[^）\r\n]*）|\([^)\r\n]*\)|【[^】\r\n]*】)[ \t]*)*[「“"『\{]/u
-const DUBBING_INSTRUCTION_LINE = /^[ \t]*【配音指令】(?:[：:][ \t]*|[ \t]+)(.+)$/u
+const DUBBING_INSTRUCTION_LINE = /^[ \t]*(?:[-*+][ \t]+)?(?:\*{1,2})?【配音指令】(?:\*{1,2})?(?:[：:][ \t]*|[ \t]+)(.+)$/u
+const BRACKETED_DIALOGUE_LINE = /^[ \t]*(?:[-*+][ \t]+)?(?:\*{1,2})?【(台词|信息音频)】(?:\*{1,2})?(?:[：:][ \t]*|[ \t]+)(.+)$/u
 const SILENT_DUBBING = /^(?:无台词|无对白|无对话|无声|沉默|静默|无)[。！？.!?]?$/u
+const LEADING_TIME_RANGE_TOKEN = /^\d+(?:\.\d+)?\s*(?:s|秒)?(?:\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:s|秒)?)?$/iu
 const UNKNOWN_AT_TOKEN = /^[^\s@，,。.!！？?；;：:（）()【】\[\]「」『』“”"'|｜]+/u
+
+function splitTopLevelDialogueSegments(
+  text: string,
+  isDelimiter: (ch: string) => boolean,
+): Array<{ start: number; end: number; text: string }> {
+  const segments: Array<{ start: number; end: number; text: string }> = []
+  let parenDepth = 0
+  let quoteCloser = ''
+  let segStart = 0
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]!
+    if (quoteCloser) {
+      if (ch === quoteCloser) quoteCloser = ''
+      continue
+    }
+    if (ch === '「') { quoteCloser = '」'; continue }
+    if (ch === '『') { quoteCloser = '』'; continue }
+    if (ch === '“') { quoteCloser = '”'; continue }
+    if (ch === '"') { quoteCloser = '"'; continue }
+    if (ch === '（' || ch === '(' || ch === '【' || ch === '[') { parenDepth++; continue }
+    if (ch === '）' || ch === ')' || ch === '】' || ch === ']') { parenDepth = Math.max(0, parenDepth - 1); continue }
+    if (parenDepth === 0 && isDelimiter(ch)) {
+      segments.push({ start: segStart, end: i, text: text.slice(segStart, i) })
+      segStart = i + 1
+    }
+  }
+  segments.push({ start: segStart, end: text.length, text: text.slice(segStart) })
+  return segments
+}
+
+function collectBracketedDialogueSpeakerRanges(content: string, contentStart: number): Array<[number, number]> {
+  const ranges: Array<[number, number]> = []
+  const clauses = splitTopLevelDialogueSegments(content, ch => ch === '；' || ch === ';')
+  for (const clause of clauses) {
+    const trimmed = clause.text.trim()
+    if (!trimmed || SILENT_DUBBING.test(trimmed)) continue
+    const pipes = splitTopLevelDialogueSegments(clause.text, ch => ch === '｜' || ch === '|')
+    if (pipes.length >= 2) {
+      const firstTrimmed = pipes[0]!.text.trim()
+      const speakerSeg = LEADING_TIME_RANGE_TOKEN.test(firstTrimmed) ? pipes[1]! : pipes[0]!
+      ranges.push([
+        contentStart + clause.start + speakerSeg.start,
+        contentStart + clause.start + speakerSeg.end,
+      ])
+      continue
+    }
+    const colonParts = splitTopLevelDialogueSegments(clause.text, ch => ch === '：' || ch === ':')
+    const headEnd = colonParts.length >= 2
+      ? colonParts[0]!.end
+      : (() => {
+          const quoteIdx = clause.text.search(/[「『“"]/u)
+          return quoteIdx >= 0 ? quoteIdx : clause.text.length
+        })()
+    if (headEnd > 0) {
+      ranges.push([contentStart + clause.start, contentStart + clause.start + headEnd])
+    }
+  }
+  return ranges
+}
 
 /** 匹配规则：以正文显式 @ 引用为本段唯一资产来源（跳过引号内台词原文）；
  *  已在本段显式 @ 过的资产，其同段内漏掉 @ 的精确全名也会自动补齐匹配，未在本段 @ 的资产绝不匹配；
- *  角色音频在【配音指令】和对白说话人处匹配。 */
+ *  角色音频在【配音指令】、【台词】、【信息音频】和对白说话人处匹配。 */
 function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
   body: string,
   allAssets: readonly A[],
@@ -804,7 +865,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     const line = lineMatch[0]
     const lineStart = lineMatch.index!
     const lineEnd = lineStart + line.length
-    if (DUBBING_INSTRUCTION_LINE.test(line)) continue
+    if (DUBBING_INSTRUCTION_LINE.test(line) || BRACKETED_DIALOGUE_LINE.test(line)) continue
     const lineMentions = mentions.filter(hit => hit.start >= lineStart && hit.end <= lineEnd)
     if (lineMentions.length < 2) continue
     for (let i = 0; i < lineMentions.length - 1; i++) {
@@ -819,7 +880,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     }
   }
 
-  // 音频匹配：仅在【配音指令】行与对白说话人位置将角色标记为 speaker
+  // 音频匹配：仅在【配音指令】、【台词】、【信息音频】行与对白说话人位置将角色标记为 speaker
   for (const lineMatch of body.matchAll(/[^\r\n]+/gu)) {
     const line = lineMatch[0]
     const lineStart = lineMatch.index!
@@ -832,24 +893,65 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
       const content = dubbingMatch[1]!
       if (SILENT_DUBBING.test(content.trim())) continue
       const contentStart = lineStart + line.length - content.length
-      const sepIndex = content.search(/[｜|]/u)
-      const speakerEnd = sepIndex >= 0 ? contentStart + sepIndex : lineEnd
+      const pipes = splitTopLevelDialogueSegments(content, ch => ch === '｜' || ch === '|')
+      const speakerSeg = pipes.length >= 2 && LEADING_TIME_RANGE_TOKEN.test(pipes[0]!.text.trim())
+        ? pipes[1]!
+        : pipes[0]!
+      const speakerStart = contentStart + speakerSeg.start
+      const speakerEnd = pipes.length >= 2 ? contentStart + speakerSeg.end : lineEnd
       const lineSpeakers: ExplicitMention[] = []
       let lastSpeaker: ExplicitMention | undefined
       for (const hit of lineMentions) {
-        if (hit.end <= speakerEnd) {
+        if (hit.start >= speakerStart && hit.end <= speakerEnd) {
           if (hit.usage === 'visual' && isVoiceAssetKind(byId.get(hit.id)?.kind)) {
             hit.usage = 'speaker'
-            hit.inDubbingInstruction = true
+            if (pipes.length < 2 || !LEADING_TIME_RANGE_TOKEN.test(pipes[0]!.text.trim())) {
+              hit.inDubbingInstruction = true
+            }
             lastSpeaker = hit
             lineSpeakers.push(hit)
           } else if (hit.usage === 'audio' && lastSpeaker) {
             lastSpeaker.manualAudioId = hit.id
           }
-        } else if (hit.usage === 'audio' && lastSpeaker) {
+        } else if (hit.end > speakerEnd && hit.usage === 'audio' && lastSpeaker) {
           const beforeHit = body.slice(speakerEnd, hit.start)
           if (/(?:音色参考|声音参考|沿用|使用)[ \t]*$/u.test(beforeHit)) {
             lastSpeaker.manualAudioId = hit.id
+          }
+        }
+      }
+      for (const speaker of lineSpeakers) {
+        if (!speaker.manualAudioId && declaredAudioByCharacterId.has(speaker.id)) {
+          speaker.declaredAudioId = declaredAudioByCharacterId.get(speaker.id)
+        }
+      }
+      continue
+    }
+
+    const bracketedDialogueMatch = BRACKETED_DIALOGUE_LINE.exec(line)
+    if (bracketedDialogueMatch) {
+      const content = bracketedDialogueMatch[2]!
+      if (SILENT_DUBBING.test(content.trim())) continue
+      const contentStart = lineStart + line.length - content.length
+      const speakerRanges = collectBracketedDialogueSpeakerRanges(content, contentStart)
+      if (!speakerRanges.length) continue
+      const lineSpeakers: ExplicitMention[] = []
+      for (const [rangeStart, rangeEnd] of speakerRanges) {
+        let lastSpeaker: ExplicitMention | undefined
+        for (const hit of lineMentions) {
+          if (hit.start >= rangeStart && hit.end <= rangeEnd) {
+            if (hit.usage === 'visual' && isVoiceAssetKind(byId.get(hit.id)?.kind)) {
+              hit.usage = 'speaker'
+              lastSpeaker = hit
+              lineSpeakers.push(hit)
+            } else if (hit.usage === 'audio' && lastSpeaker) {
+              lastSpeaker.manualAudioId = hit.id
+            }
+          } else if (hit.start >= rangeEnd && hit.usage === 'audio' && lastSpeaker) {
+            const beforeHit = body.slice(rangeEnd, hit.start)
+            if (/(?:音色参考|声音参考|沿用|使用)[ \t]*$/u.test(beforeHit)) {
+              lastSpeaker.manualAudioId = hit.id
+            }
           }
         }
       }
@@ -962,7 +1064,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   // Old scene headers can have a background already resolved into a shot
   // without an @ marker in the saved prompt.
   const savedSceneIds = !isEditedBody && !card.preservePromptFormat && /^场景[：:]/mu.test(body) &&
-    !/^【配音指令】[：:]/mu.test(body) && !hasScriptVideoCultivationShots(card.shots)
+    !/^[ \t]*(?:[-*+][ \t]+)?(?:\*{1,2})?(?:【配音指令】|【台词】|【信息音频】)(?:\*{1,2})?[：:]/mu.test(body) && !hasScriptVideoCultivationShots(card.shots)
     ? card.shots.flatMap(shot => (shot.visualAssetIds ?? []).filter(id =>
       preferredIds.has(id) && !excluded.has(id) && byId.get(id)?.kind === 'scene'))
     : []
@@ -1042,7 +1144,7 @@ function voiceAssetIds(
 ) {
   const legacyVisualVoices = !speakingOnly && !card.finalPromptEdit && !card.manuallyAdded &&
     !card.shots.some(shot => typeof shot.dialogue === 'string') &&
-    !/^[ \t]*(?:对白[／/]音效|【配音指令】)[：:]/mu.test(body)
+    !/^[ \t]*(?:[-*+][ \t]+)?(?:\*{1,2})?(?:对白[／/]音效|【配音指令】|【台词】|【信息音频】)(?:\*{1,2})?[：:]/mu.test(body)
   return legacyVisualVoices
     ? [...new Set([...visual.filter(id => !talking.has(id) && !referenceOnlyImages.has(id)), ...automatic])]
     : [...automatic]

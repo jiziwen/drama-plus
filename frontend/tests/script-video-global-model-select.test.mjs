@@ -14,14 +14,16 @@ const compiled = compileScript(descriptor, {id:'model', inlineTemplate:true})
 const { outputText } = ts.transpileModule(compiled.content, {compilerOptions: {module:ts.ModuleKind.CommonJS, target:ts.ScriptTarget.ES2022}})
 
 function createPickers(configs, listConfigs = async () => configs.value) {
-  const revision = vue.ref(0), account = vue.ref({ username: 'producer' }), exported = {}, app = {}
+  const revision = vue.ref(0), account = vue.ref({ username: 'producer' }), activeGroup = vue.ref('all'), groupRevision = vue.ref(0), exported = {}, app = {}
   let currentHooks, time = 0, requests = 0
   const context = { exports: exported, require: name => {
     if (name === 'vue') return {...vue, onMounted: fn => currentHooks.mounted.push(fn), onBeforeUnmount: fn => currentHooks.unmount.push(fn)}
     if (name === '~/composables/useApi') return {aiConfigAPI:{list:async type => { assert.equal(type, 'video'); requests++; return listConfigs() }}}
     if (name.endsWith('/script-video-capabilities')) return {scriptVideoCapabilities: (_provider, model) => model === 'unsupported' ? null : {minDuration:1, maxDuration:10, wholeSeconds:true, maxAudioReferences:0, maxAudioDuration:0}}
     throw Error(name)
-  }, useSettingsPanel: () => ({revision}), useSiteSession: () => ({account}), useNuxtApp: () => app,
+  }, useSettingsPanel: () => ({revision}), useSiteSession: () => ({account}),
+  useActiveGroup: () => ({ activeGroup, revision: groupRevision, loaded: vue.ref(true), ensureLoaded: async () => {} }),
+  useNuxtApp: () => app,
   useModelLabel: () => x => x, Date: { now: () => time } }
   runInNewContext(outputText, context)
   async function flush() { await vue.nextTick(); await new Promise(resolve => setImmediate(resolve)); await vue.nextTick() }
@@ -33,7 +35,7 @@ function createPickers(configs, listConfigs = async () => configs.value) {
     const stop = () => { for (const callback of hooks.unmount) callback(); scope.stop() }
     return { events, props, draw, revision, load, flush, stop }
   }
-  return { mount, revision, account, advanceTime: ms => { time += ms }, get requests() { return requests } }
+  return { mount, revision, account, activeGroup, groupRevision, advanceTime: ms => { time += ms }, get requests() { return requests } }
 }
 
 function createPicker(configs, initial = '') {
@@ -101,7 +103,7 @@ test('switching episodes reuses the catalog without pinning and reloads an expir
   assert.equal(pickers.requests, 1)
   second.stop()
 
-  pickers.advanceTime(30_000)
+  pickers.advanceTime(5 * 60_000)
   const third = pickers.mount()
   assert.equal(third.events.find(([name]) => name === 'loading')[1], true)
   await third.load(); await third.flush()
@@ -141,4 +143,15 @@ test('episode switches share an in-flight catalog, and a new site account gets a
   assert.equal(next.events.filter(([name]) => name === 'change').at(-1)[1].model, 'b')
   assert.equal(pickers.requests, 2)
   next.stop()
+
+  // Switching active group immediately invalidates the 5-minute catalog cache.
+  configs.value = [{ id: 3, provider: 'openai', model: ['c'], is_active: true, global_default_model: 'c' }]
+  pickers.activeGroup.value = 'grp-alpha'
+  pickers.groupRevision.value++
+  const switched = pickers.mount()
+  assert.equal(switched.events.find(([name]) => name === 'loading')[1], true)
+  await switched.load(); await switched.flush()
+  assert.equal(switched.events.filter(([name]) => name === 'change').at(-1)[1].model, 'c')
+  assert.equal(pickers.requests, 3)
+  switched.stop()
 })

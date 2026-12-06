@@ -24,10 +24,15 @@ import {
   AccessControlError,
   canAccessResource,
   canListResource,
+  canManageSharedAiConfig,
+  groupExists,
+  groupHasMembers,
   resolveAccessContext,
   resolveCreateOwner,
   respondAccessError,
+  type AccessContext,
 } from '../services/user-access.js'
+import { getAiConfigGroupIds, getAiConfigGroupIdsMap, setAiConfigGroupIds } from '../services/ai-config-groups.js'
 
 const app = new Hono()
 const libtvPrivateAccess = (c: Parameters<typeof hasLoopbackAccess>[0]) => hasLoopbackAccess(c) || hasPrivateGatewayAccess(c)
@@ -94,10 +99,36 @@ function normalizeTemperature(v: any): number | null {
   return n
 }
 
+function parseRequestedGroupIds(ctx: AccessContext, raw: unknown): string[] {
+  if (!Array.isArray(raw)) throw new AccessControlError('共享分组参数须为数组', 400, 'INVALID_GROUPS')
+  const ids: string[] = []
+  for (const item of raw) {
+    if (typeof item !== 'string') throw new AccessControlError('共享分组 ID 无效', 400, 'INVALID_GROUPS')
+    const clean = item.trim()
+    if (clean && !ids.includes(clean)) ids.push(clean)
+  }
+  for (const groupId of ids) {
+    if (!groupExists(groupId)) {
+      throw new AccessControlError('所选分组不存在', 400, 'GROUP_NOT_FOUND')
+    }
+    if (!ctx.isAdmin && ctx.enforce && !ctx.groupIds.has(groupId)) {
+      throw new AccessControlError('你不在所选分组中，无法分享到该分组', 403, 'GROUP_FORBIDDEN')
+    }
+    if (ctx.isAdmin && !groupHasMembers(groupId)) {
+      throw new AccessControlError('所选分组当前暂无成员，请先添加成员后再共享 AI 服务', 400, 'GROUP_EMPTY')
+    }
+  }
+  return ids
+}
+
 /** 将常用设置透出为顶层字段，便于前端直接读写 */
-function withParsedFields(r: any) {
+function withParsedFields(r: any, ctx?: AccessContext, ownerGroupIds?: string[]) {
+  const groupIds = ownerGroupIds ?? (r?.id != null ? getAiConfigGroupIds(r.id, r.ownerGroupId) : (r?.ownerGroupId ? [r.ownerGroupId] : []))
   const result: Record<string, any> = {
     ...toSnakeCase(r),
+    owner_group_id: groupIds[0] ?? null,
+    owner_group_ids: groupIds,
+    can_manage: ctx ? canManageSharedAiConfig(ctx, { ownerUsername: r.ownerUsername, ownerGroupId: r.ownerGroupId, ownerGroupIds: groupIds }) : true,
     model: r.model ? JSON.parse(r.model) : [],
     temperature: parseConfigTemperature(r.settings),
     comfyui: parseComfySettings(r.settings) || null,
@@ -271,14 +302,17 @@ function buildProbe(serviceType: string, provider: string, baseUrl: string, mode
 app.get('/', async (c) => {
   const ctx = resolveAccessContext(c)
   const serviceType = c.req.query('service_type')
-  let rows = (await db.select().from(schema.aiServiceConfigs)).filter(row => canListResource(ctx, row))
-  if (serviceType) rows = rows.filter(r => r.serviceType === serviceType)
+  const groupMap = getAiConfigGroupIdsMap()
+  let rows = (await db.select().from(schema.aiServiceConfigs))
+    .map(row => ({ row, groupIds: groupMap.get(row.id) ?? (row.ownerGroupId ? [row.ownerGroupId] : []) }))
+    .filter(({ row, groupIds }) => canListResource(ctx, { ...row, ownerGroupIds: groupIds }))
+  if (serviceType) rows = rows.filter(({ row }) => row.serviceType === serviceType)
 
   const defaults = Object.fromEntries((['text', 'image', 'video'] as const).map(type => [type, getGlobalDefaultModel(type, ctx)]))
-  const parsed = rows.map(row => {
+  const parsed = rows.map(({ row, groupIds }) => {
     const type = row.serviceType as ServiceType
     const selected = defaults[type]
-    return { ...withParsedFields(row),
+    return { ...withParsedFields(row, ctx, groupIds),
       global_default_eligible: ['text', 'image', 'video'].includes(type) && isGlobalDefaultEligible(row, type),
       global_default_model: selected?.configId === row.id ? selected.model : null }
   })
@@ -308,8 +342,16 @@ app.post('/', async (c) => {
   const ctx = resolveAccessContext(c)
   const body = await c.req.json()
   let owner: { ownerUsername: string | null; ownerGroupId: string | null }
+  let ownerGroupIds: string[] = []
   try {
-    owner = resolveCreateOwner(ctx, body?.ownerGroupId ?? body?.owner_group_id)
+    const hasExplicitGroupIds = body && typeof body === 'object' && ('owner_group_ids' in body || 'ownerGroupIds' in body)
+    if (hasExplicitGroupIds) {
+      ownerGroupIds = parseRequestedGroupIds(ctx, body.owner_group_ids ?? body.ownerGroupIds)
+      owner = { ownerUsername: ctx.username || null, ownerGroupId: ownerGroupIds[0] ?? null }
+    } else {
+      owner = resolveCreateOwner(ctx, body?.ownerGroupId ?? body?.owner_group_id)
+      ownerGroupIds = owner.ownerGroupId ? [owner.ownerGroupId] : []
+    }
   } catch (error) {
     const handled = respondAccessError(c, error)
     if (handled) return handled
@@ -379,7 +421,8 @@ app.post('/', async (c) => {
     const provider = jimeng ? 'jimeng' : libtv ? 'libtv' : undefined
     if (accountId && !provider) return badRequest(c, '此视频服务不支持关联官方账号')
     const row = provider ? bindVideoCliAccount(provider, accountId, insert) : insert()
-    return created(c, withParsedFields(row))
+    const savedGroupIds = setAiConfigGroupIds(row.id, ownerGroupIds)
+    return created(c, withParsedFields(row, ctx, savedGroupIds))
   } catch (error) {
     if (!(error instanceof VideoCliAccountError)) throw error
     return c.json({ code: error.status, message: error.message }, error.status)
@@ -526,8 +569,10 @@ app.get('/:id', async (c) => {
   const ctx = resolveAccessContext(c)
   const id = Number(c.req.param('id'))
   const [row] = await db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, id))
-  if (!row || !canAccessResource(ctx, row)) return notFound(c)
-  return success(c, withParsedFields(row))
+  if (!row) return notFound(c)
+  const groupIds = getAiConfigGroupIds(row.id, row.ownerGroupId)
+  if (!canAccessResource(ctx, { ...row, ownerGroupIds: groupIds })) return notFound(c)
+  return success(c, withParsedFields(row, ctx, groupIds))
 })
 
 // PUT /ai-configs/:id
@@ -536,7 +581,24 @@ app.put('/:id', async (c) => {
   const id = Number(c.req.param('id'))
   const body = await c.req.json()
   const existing = db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, id)).get()
-  if (!existing || !canAccessResource(ctx, existing)) return notFound(c)
+  if (!existing) return notFound(c)
+  const existingGroupIds = getAiConfigGroupIds(existing.id, existing.ownerGroupId)
+  const existingOwner = { ownerUsername: existing.ownerUsername, ownerGroupId: existing.ownerGroupId, ownerGroupIds: existingGroupIds }
+  if (!canAccessResource(ctx, existingOwner)) return notFound(c)
+  if (!canManageSharedAiConfig(ctx, existingOwner)) {
+    return c.json({ code: 403, message: '该 AI 服务配置已跨分组共享，仅管理员可修改' }, 403)
+  }
+  const hasGroupIdsUpdate = body && typeof body === 'object' && ('owner_group_ids' in body || 'ownerGroupIds' in body)
+  let nextGroupIds: string[] | undefined
+  if (hasGroupIdsUpdate) {
+    try {
+      nextGroupIds = parseRequestedGroupIds(ctx, body.owner_group_ids ?? body.ownerGroupIds)
+    } catch (error) {
+      const handled = respondAccessError(c, error)
+      if (handled) return handled
+      throw error
+    }
+  }
 
   const serviceType = 'service_type' in body ? body.service_type : existing.serviceType
   const provider = 'provider' in body ? body.provider : existing.provider
@@ -622,13 +684,15 @@ app.put('/:id', async (c) => {
       return row
     }
     if (!cliProvider) {
-      write(null)
-      return success(c)
+      const row = write(null)
+      const finalGroupIds = nextGroupIds !== undefined ? setAiConfigGroupIds(id, nextGroupIds) : existingGroupIds
+      return success(c, withParsedFields(row, ctx, finalGroupIds))
     }
     const retained = cliProvider === existing.provider ? existing.videoCliAccountId : null
     if (retained && accountId && accountId !== retained) return badRequest(c, '请在独立的视频服务配置中添加其他账号')
     const row = retained ? write(retained) : bindVideoCliAccount(cliProvider, accountId, write)
-    return success(c, withParsedFields(row))
+    const finalGroupIds = nextGroupIds !== undefined ? setAiConfigGroupIds(id, nextGroupIds) : existingGroupIds
+    return success(c, withParsedFields(row, ctx, finalGroupIds))
   } catch (error) {
     if (!(error instanceof VideoCliAccountError)) throw error
     return c.json({ code: error.status, message: error.message }, error.status)
@@ -652,7 +716,12 @@ app.delete('/:id', async (c) => {
     ownerGroupId: configs.ownerGroupId,
   }).from(configs).where(eq(configs.id, id)).get()
   if (!existing) return success(c)
-  if (!canAccessResource(ctx, existing)) return notFound(c)
+  const existingGroupIds = getAiConfigGroupIds(id, existing.ownerGroupId)
+  const existingOwner = { ownerUsername: existing.ownerUsername, ownerGroupId: existing.ownerGroupId, ownerGroupIds: existingGroupIds }
+  if (!canAccessResource(ctx, existingOwner)) return notFound(c)
+  if (!canManageSharedAiConfig(ctx, existingOwner)) {
+    return c.json({ code: 403, message: '该 AI 服务配置已跨分组共享，仅管理员可删除' }, 403)
+  }
   const { provider, serviceType } = existing
   if (provider === 'jimeng') {
     try { requireJimengPrivateAccess(c) } catch { return denyJimengPrivateAccess(c) }
@@ -674,6 +743,7 @@ app.delete('/:id', async (c) => {
       }
     }
   }
+  db.delete(schema.aiServiceConfigGroups).where(eq(schema.aiServiceConfigGroups.configId, id)).run()
   db.delete(configs).where(and(eq(configs.id, id), eq(configs.serviceType, serviceType),
     provider === null ? isNull(configs.provider) : eq(configs.provider, provider),
   )).run()

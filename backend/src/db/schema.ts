@@ -269,6 +269,12 @@ export const aiServiceConfigs = sqliteTable('ai_service_configs', {
   // 注意: 此表无 deleted_at
 })
 
+export const aiServiceConfigGroups = sqliteTable('ai_service_config_groups', {
+  configId: integer('config_id').notNull().references(() => aiServiceConfigs.id, { onDelete: 'cascade' }),
+  groupId: text('group_id').notNull().references(() => userGroups.id, { onDelete: 'cascade' }),
+  createdAt: text('created_at').notNull(),
+}, table => [primaryKey({ columns: [table.configId, table.groupId] })])
+
 export const aiServiceProviders = sqliteTable('ai_service_providers', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   name: text('name').notNull(),

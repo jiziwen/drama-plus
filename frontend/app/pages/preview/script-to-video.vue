@@ -3899,6 +3899,43 @@ function saveViewOnPageHide() {
 }
 watch([selectedProjectId, selectedEpisodeId, selectingEpisode, stage, () => selectedCard.value?.id, editorTab],
   () => keepViewPosition(), { flush: 'post' })
+const { revision: groupRevision, ensureLoaded: ensureGroupLoaded } = useActiveGroup()
+let pendingGroupReload = false
+async function reloadForActiveGroup() {
+  if (!alive) return
+  if (loadingProjects.value) {
+    pendingGroupReload = true
+    return
+  }
+  pendingGroupReload = false
+  void loadAssetExtractionTemplates()
+  void loadStoryboardTemplates()
+  void loadCombatTemplates()
+  void loadTextModelOptions()
+  void loadVoiceGenerationOptions()
+  assetImageModels.value = []
+  assetReferenceImageModels.value = []
+  try {
+    const rows = await scriptVideoRequest<Pick<PreviewProject, 'id' | 'title' | 'revision'>[]>('/projects?view=summary')
+    if (!alive) return
+    const nextIds = new Set(rows.map(row => row.id))
+    projects.value = projects.value.filter(project => nextIds.has(project.id))
+    for (const row of rows) {
+      if (!localProject(row.id)) acceptProject({ ...row, episodeId: '', assets: [], episodes: [] })
+    }
+    if (!nextIds.has(selectedProjectId.value)) {
+      editingAssetId.value = ''
+      dialog.value = null
+      selectedProjectId.value = rows[0]?.id || ''
+      selectedEpisodeId.value = ''
+      episodeOpen.value = false
+      if (selectedProjectId.value) {
+        await refreshProject(selectedProjectId.value, undefined, undefined, true, 'snapshot')
+        if (alive) await enterFirstEpisode()
+      }
+    }
+  } catch { /* Keep current view if directory reload fails transiently. */ }
+}
 onMounted(async () => {
   const route = useRoute()
   const requestedProject = typeof route.query.project === 'string' ? route.query.project : undefined
@@ -3909,6 +3946,8 @@ onMounted(async () => {
     : readScriptVideoViewPosition()
   window.addEventListener('pagehide', saveViewOnPageHide, true)
   window.addEventListener('online', reconnect)
+  await ensureGroupLoaded?.()
+  if (!alive) return
   void loadStylePresets()
   void loadAssetExtractionTemplates()
   void loadStoryboardTemplates()
@@ -3997,37 +4036,10 @@ onMounted(async () => {
     loadingProjects.value = false
     restoringView = false
     if (alive && episodeOpen.value) keepViewPosition()
+    if (alive && pendingGroupReload) void reloadForActiveGroup()
   }
 })
-const { revision: groupRevision } = useActiveGroup()
-watch(groupRevision, async () => {
-  if (!alive || loadingProjects.value) return
-  void loadAssetExtractionTemplates()
-  void loadStoryboardTemplates()
-  void loadCombatTemplates()
-  void loadTextModelOptions()
-  void loadVoiceGenerationOptions()
-  try {
-    const rows = await scriptVideoRequest<Pick<PreviewProject, 'id' | 'title' | 'revision'>[]>('/projects?view=summary')
-    if (!alive) return
-    const nextIds = new Set(rows.map(row => row.id))
-    projects.value = projects.value.filter(project => nextIds.has(project.id))
-    for (const row of rows) {
-      if (!localProject(row.id)) acceptProject({ ...row, episodeId: '', assets: [], episodes: [] })
-    }
-    if (!nextIds.has(selectedProjectId.value)) {
-      editingAssetId.value = ''
-      dialog.value = null
-      selectedProjectId.value = rows[0]?.id || ''
-      selectedEpisodeId.value = ''
-      episodeOpen.value = false
-      if (selectedProjectId.value) {
-        await refreshProject(selectedProjectId.value, undefined, undefined, true, 'snapshot')
-        if (alive) await enterFirstEpisode()
-      }
-    }
-  } catch { /* Keep current view if directory reload fails transiently. */ }
-})
+watch(groupRevision, () => { void reloadForActiveGroup() })
 function coverAsset(card: PreviewCard) {
   return (
     assets.value.find(

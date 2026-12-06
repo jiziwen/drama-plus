@@ -50,7 +50,17 @@
               aria-label="选择目标归属分组"
             />
           </div>
-          <button type="button" class="btn btn-primary btn-sm" :disabled="!canSubmitAssignment" @click="applyAssignment">
+          <button
+            v-if="canAddShareAiConfigs"
+            type="button"
+            class="btn btn-sm"
+            :disabled="assigning"
+            title="保留已勾选 AI 服务原有的共享分组，并额外共享给目标分组"
+            @click="applyAssignment('add')"
+          >
+            {{ assigning ? '处理中…' : `追加共享 (${addableAiConfigItems.length})` }}
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" :disabled="!canSubmitAssignment" @click="applyAssignment('replace')">
             {{ assigning ? '分配中…' : `确认分配 (${selectedKeys.size})` }}
           </button>
         </div>
@@ -174,17 +184,51 @@ const targetGroupIdValue = computed(() =>
   assignTargetGroupId.value === UNGROUPED_TARGET ? null : assignTargetGroupId.value,
 )
 
+function itemGroupIds(item: AdminResourceItem): string[] {
+  if (Array.isArray(item.ownerGroupIds) && item.ownerGroupIds.length) return item.ownerGroupIds
+  return item.ownerGroupId ? [item.ownerGroupId] : []
+}
+
+function isSameGroupAssignment(item: AdminResourceItem, target: string | null): boolean {
+  const current = itemGroupIds(item)
+  if (target === null) return current.length === 0
+  return current.length === 1 && current[0] === target
+}
+
+const selectedItems = computed(() =>
+  resources.value.filter(item => selectedKeys.value.has(resourceKey(item))),
+)
+
+const addableAiConfigItems = computed(() => {
+  const target = targetGroupIdValue.value
+  if (!target || !populatedGroups.value.some(g => g.id === target)) return []
+  return selectedItems.value.filter(item => item.kind === 'ai_config' && !itemGroupIds(item).includes(target))
+})
+
+const canAddShareAiConfigs = computed(() =>
+  !assigning.value
+  && selectedItems.value.length > 0
+  && selectedItems.value.every(item => item.kind === 'ai_config')
+  && addableAiConfigItems.value.length > 0,
+)
+
 const canSubmitAssignment = computed(() => {
   if (assigning.value || !selectedKeys.value.size) return false
   const target = targetGroupIdValue.value
   if (target !== null && !populatedGroups.value.some(g => g.id === target)) return false
-  return resources.value.some(item => selectedKeys.value.has(resourceKey(item)) && item.ownerGroupId !== target)
+  return selectedItems.value.some(item => !isSameGroupAssignment(item, target))
 })
 
-function ownerLabelOf(groupId: string | null) {
+function groupNameOf(groupId: string | null) {
   if (!groupId) return '未分组'
   const group = props.groups.find(g => g.id === groupId)
   return group ? group.name : '未分组'
+}
+
+function ownerLabelOf(item: AdminResourceItem) {
+  const ids = itemGroupIds(item)
+  if (!ids.length) return '未分组'
+  return ids.map(id => groupNameOf(id)).join('、')
 }
 
 async function loadResources() {
@@ -232,17 +276,22 @@ function toggleExpandAll() {
   else groupListRef.value?.expandAll()
 }
 
-async function applyAssignment() {
-  if (!canSubmitAssignment.value) return
+async function applyAssignment(mode: 'replace' | 'add' = 'replace') {
   const targetGroupId = targetGroupIdValue.value
-  const items = resources.value
-    .filter(item => selectedKeys.value.has(resourceKey(item)) && item.ownerGroupId !== targetGroupId)
+  if (mode === 'add' ? !canAddShareAiConfigs.value : !canSubmitAssignment.value) return
+  const items = (mode === 'add'
+    ? addableAiConfigItems.value
+    : selectedItems.value.filter(item => !isSameGroupAssignment(item, targetGroupId)))
     .map(item => ({ kind: item.kind, id: item.id }))
   if (!items.length) return
   assigning.value = true
   try {
-    const res = await userGroupAPI.assignResources(targetGroupId, items)
-    toast.success(`已将 ${res.updated} 项数据分配至「${ownerLabelOf(targetGroupId)}」`)
+    const res = await userGroupAPI.assignResources(targetGroupId, items, mode)
+    toast.success(
+      mode === 'add'
+        ? `已将 ${res.updated} 项 AI 服务追加共享至「${groupNameOf(targetGroupId)}」`
+        : `已将 ${res.updated} 项数据分配至「${groupNameOf(targetGroupId)}」`,
+    )
     emit('assigned')
     await loadResources()
   } catch (e) {

@@ -7,6 +7,8 @@ import {
   setActiveGroupValue,
 } from '~/utils/activeGroup'
 
+let inFlightRefresh: Promise<void> | null = null
+
 export function useActiveGroup() {
   const enforce = useState<boolean>('active-group-enforce', () => false)
   const username = useState<string>('active-group-username', () => '')
@@ -28,25 +30,36 @@ export function useActiveGroup() {
     return ALL_GROUPS_FILTER
   }
 
-  async function refresh() {
-    try {
-      const data = await userGroupAPI.mine()
-      const userChanged = username.value !== (data.username || '')
-      enforce.value = Boolean(data.enforce)
-      username.value = data.username || ''
-      administrator.value = Boolean(data.administrator)
-      groups.value = Array.isArray(data.groups) ? data.groups : []
-      allGroups.value = Array.isArray(data.allGroups) ? data.allGroups : groups.value
-      const restored = userChanged || !loaded.value ? restoreActiveGroupValue(username.value) : activeGroup.value
-      const valid = normalizeSelection(restored)
-      const changed = valid !== activeGroup.value
-      activeGroup.value = valid
-      setActiveGroupValue(valid, username.value)
-      loaded.value = true
-      if (changed) revision.value++
-    } catch {
-      loaded.value = true
-    }
+  function refresh(): Promise<void> {
+    const run = (async () => {
+      try {
+        const data = await userGroupAPI.mine()
+        const userChanged = username.value !== (data.username || '')
+        enforce.value = Boolean(data.enforce)
+        username.value = data.username || ''
+        administrator.value = Boolean(data.administrator)
+        groups.value = Array.isArray(data.groups) ? data.groups : []
+        allGroups.value = Array.isArray(data.allGroups) ? data.allGroups : groups.value
+        const restored = userChanged || !loaded.value ? restoreActiveGroupValue(username.value) : activeGroup.value
+        const valid = normalizeSelection(restored)
+        const changed = valid !== activeGroup.value
+        activeGroup.value = valid
+        setActiveGroupValue(valid, username.value)
+        loaded.value = true
+        if (changed) revision.value++
+      } catch {
+        loaded.value = true
+      }
+    })()
+    inFlightRefresh = run.finally(() => {
+      if (inFlightRefresh === run) inFlightRefresh = null
+    })
+    return inFlightRefresh
+  }
+
+  function ensureLoaded(): Promise<void> {
+    if (loaded.value) return Promise.resolve()
+    return inFlightRefresh ?? refresh()
   }
 
   function select(value: string) {
@@ -62,6 +75,7 @@ export function useActiveGroup() {
   }
 
   function reset() {
+    inFlightRefresh = null
     enforce.value = false
     username.value = ''
     administrator.value = false
@@ -83,6 +97,7 @@ export function useActiveGroup() {
     revision,
     loaded,
     refresh,
+    ensureLoaded,
     select,
     bumpRevision,
     reset,

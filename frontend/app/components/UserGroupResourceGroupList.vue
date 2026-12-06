@@ -31,7 +31,7 @@
           <input type="checkbox" :checked="selectedKeys.has(resourceKey(item))" @change="emit('toggleItem', item)" />
           <span v-if="splitTitle(item).badge" class="ug-sub-tag">{{ splitTitle(item).badge }}</span>
           <span class="ug-resource-title" :title="item.title">{{ splitTitle(item).text }}</span>
-          <span class="ug-resource-owner">{{ ownerLabelOf(item.ownerGroupId) }}</span>
+          <span class="ug-resource-owner">{{ ownerLabelOf(item) }}</span>
           <small v-if="item.ownerUsername" class="settings-desc">{{ item.ownerUsername }}</small>
         </label>
       </div>
@@ -77,7 +77,7 @@ const KIND_ORDER: { kind: AdminResourceKind; label: string; icon: Component }[] 
 const props = defineProps<{
   items: AdminResourceItem[]
   selectedKeys: Set<string>
-  ownerLabelOf: (groupId: string | null) => string
+  ownerLabelOf: (item: AdminResourceItem) => string
   autoExpandAll: boolean
 }>()
 

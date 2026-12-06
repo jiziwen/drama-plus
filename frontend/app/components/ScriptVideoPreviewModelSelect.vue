@@ -41,6 +41,8 @@ type CatalogOption = {
 type ModelCatalog = { globalKey: string; options: CatalogOption[] }
 type CatalogCache = {
   revision: number
+  groupRevision: number
+  activeGroup: string
   username?: string
   snapshot?: { catalog: ModelCatalog; expiresAt: number }
   pending?: Promise<ModelCatalog>
@@ -73,12 +75,28 @@ const emit = defineEmits<{
 }>()
 const { revision: settingsRevision } = useSettingsPanel()
 const { account } = useSiteSession()
+const activeGroupState = typeof useActiveGroup === 'function' ? useActiveGroup() : null
+const activeGroup = computed(() => activeGroupState?.activeGroup?.value ?? 'all')
+const groupRevision = computed(() => activeGroupState?.revision?.value ?? 0)
+const groupLoaded = computed(() => activeGroupState?.loaded?.value ?? true)
+const ensureGroupLoaded = () => activeGroupState?.ensureLoaded?.() ?? Promise.resolve()
 const username = computed(() => account.value?.username)
 const app = useNuxtApp()
 function currentCache() {
   const entry = catalogCache.get(app)
-  if (entry && entry.revision === settingsRevision.value && entry.username === username.value) return entry
-  const next: CatalogCache = { revision: settingsRevision.value, username: username.value }
+  if (
+    entry
+    && entry.revision === settingsRevision.value
+    && entry.groupRevision === groupRevision.value
+    && entry.activeGroup === activeGroup.value
+    && entry.username === username.value
+  ) return entry
+  const next: CatalogCache = {
+    revision: settingsRevision.value,
+    groupRevision: groupRevision.value,
+    activeGroup: activeGroup.value,
+    username: username.value,
+  }
   catalogCache.set(app, next)
   return next
 }
@@ -161,6 +179,10 @@ function buildCatalog(result: unknown): ModelCatalog {
 let loadVersion = 0
 async function loadConfigs() {
   const version = ++loadVersion
+  if (!groupLoaded.value) {
+    await ensureGroupLoaded()
+    if (version !== loadVersion) return
+  }
   const entry = currentCache()
   const fresh = freshCatalog(entry)
   loadFailed.value = false
@@ -184,7 +206,7 @@ async function loadConfigs() {
 }
 onMounted(loadConfigs)
 onBeforeUnmount(() => { loadVersion++ })
-watch([settingsRevision, username], loadConfigs)
+watch([settingsRevision, username, activeGroup, groupRevision], loadConfigs)
 </script>
 
 <style scoped>

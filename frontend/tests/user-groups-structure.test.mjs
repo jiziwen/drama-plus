@@ -41,6 +41,8 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   assert.match(settings, /tab === 'groups' && canPublishUpdates/)
   assert.match(settings, /<UserGroupSettings \/>/)
   assert.match(settings, /id: 'groups', label: '用户分组'/)
+  assert.match(settings, /owner_group_ids/)
+  assert.match(settings, /共享到分组/)
 
   assert.match(menu, /<BaseSelect/)
   assert.match(menu, /aria-label="切换工作分组"/)
@@ -64,6 +66,7 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   assert.match(matrixPanel, /userGroupAPI\.deleteUser\(/)
   assert.doesNotMatch(matrixPanel, /<select\b/)
   assert.match(assignPanel, /userGroupAPI\.assignResources\(/)
+  assert.match(assignPanel, /追加共享/)
   assert.match(assignPanel, /<UserGroupResourceGroupList/)
   assert.match(assignPanel, /disabled: g\.members\.length === 0/)
   assert.doesNotMatch(assignPanel, /empty_groups/)
@@ -76,9 +79,11 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   assert.match(caddyfile, /handle @sitePasswordLogin \{\s*reverse_proxy 127\.0\.0\.1:5679 \{\s*header_up -X-Drama-Authenticated-User/)
 
   assert.match(read('composables/useSiteSession.ts'), /resetActiveGroup\(\)/)
+  assert.match(read('composables/useActiveGroup.ts'), /ensureLoaded/)
   assert.match(read('components/SettingsContent.vue'), /watch\(groupRevision/)
   assert.match(read('layouts/cinematic.vue'), /watch\(groupRevision/)
   assert.match(read('layouts/default.vue'), /watch\(groupRevision/)
+  assert.match(read('components/ScriptVideoPreviewModelSelect.vue'), /groupRevision/)
 
   for (const [name, content] of [
     ['UserGroupSettings.vue', panel],
@@ -93,6 +98,7 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
     ['backend/src/services/site-user-auth.ts', readFileSync(new URL('../../backend/src/services/site-user-auth.ts', import.meta.url), 'utf8')],
     ['backend/src/services/user-group-service.ts', readFileSync(new URL('../../backend/src/services/user-group-service.ts', import.meta.url), 'utf8')],
     ['backend/src/services/user-group-resources.ts', readFileSync(new URL('../../backend/src/services/user-group-resources.ts', import.meta.url), 'utf8')],
+    ['backend/src/services/ai-config-groups.ts', readFileSync(new URL('../../backend/src/services/ai-config-groups.ts', import.meta.url), 'utf8')],
     ['backend/src/services/user-access.ts', readFileSync(new URL('../../backend/src/services/user-access.ts', import.meta.url), 'utf8')],
     ['backend/src/services/video-cli-account-access.ts', readFileSync(new URL('../../backend/src/services/video-cli-account-access.ts', import.meta.url), 'utf8')],
   ]) {

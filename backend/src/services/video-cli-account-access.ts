@@ -1,6 +1,7 @@
 import { and, eq } from 'drizzle-orm'
 import { db, schema } from '../db/index.js'
-import { canAccessResource, type AccessContext } from './user-access.js'
+import { canAccessResource, type AccessContext, type ResourceOwner } from './user-access.js'
+import { getAiConfigGroupIdsMap } from './ai-config-groups.js'
 import type { listVideoCliAccounts } from './video-cli-accounts.js'
 
 type VideoCliProvider = 'jimeng' | 'libtv'
@@ -24,8 +25,10 @@ export function forgetVideoCliAccountOwner(provider: VideoCliProvider, accountId
   createdUnboundOwners.delete(cacheKey(provider, accountId))
 }
 
-function boundConfigOwners(provider: VideoCliProvider): Map<string, { ownerUsername: string | null; ownerGroupId: string | null }[]> {
+function boundConfigOwners(provider: VideoCliProvider): Map<string, ResourceOwner[]> {
+  const groupMap = getAiConfigGroupIdsMap()
   const rows = db.select({
+    id: schema.aiServiceConfigs.id,
     accountId: schema.aiServiceConfigs.videoCliAccountId,
     ownerUsername: schema.aiServiceConfigs.ownerUsername,
     ownerGroupId: schema.aiServiceConfigs.ownerGroupId,
@@ -33,11 +36,12 @@ function boundConfigOwners(provider: VideoCliProvider): Map<string, { ownerUsern
     .from(schema.aiServiceConfigs)
     .where(and(eq(schema.aiServiceConfigs.serviceType, 'video'), eq(schema.aiServiceConfigs.provider, provider)))
     .all()
-  const map = new Map<string, { ownerUsername: string | null; ownerGroupId: string | null }[]>()
+  const map = new Map<string, ResourceOwner[]>()
   for (const row of rows) {
     const id = row.accountId || 'default'
     const list = map.get(id) ?? []
-    list.push({ ownerUsername: row.ownerUsername ?? null, ownerGroupId: row.ownerGroupId ?? null })
+    const ownerGroupIds = groupMap.get(row.id) ?? (row.ownerGroupId ? [row.ownerGroupId] : [])
+    list.push({ ownerUsername: row.ownerUsername ?? null, ownerGroupId: row.ownerGroupId ?? null, ownerGroupIds })
     map.set(id, list)
   }
   return map

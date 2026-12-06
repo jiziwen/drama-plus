@@ -19,7 +19,9 @@ import { generatedVoiceAudio, generatedVoiceVideoUrl, isScriptVideoVoiceModel, s
 import { safeTaskError } from '../services/video-download.js'
 import { resolveVideoCliAccountId } from '../services/video-cli-accounts.js'
 import { hasLoopbackAccess, hasPrivateGatewayAccess } from '../utils/private-access.js'
-import { canAccessResource, canListResource, resolveAccessContext } from '../services/user-access.js'
+import { resolveAccessContext } from '../services/user-access.js'
+import { canAccessAiConfigRow, canListAiConfigRow } from '../services/ai.js'
+import { getAiConfigGroupIdsMap } from '../services/ai-config-groups.js'
 
 const voiceDuration = 5
 const voiceDescriptionSchema = z.object({
@@ -126,9 +128,10 @@ export function registerScriptVideoVoiceGenerationRoutes(
       requireVoiceGenerationAccess(c)
       await store.summary(c.req.param('id'))
       const ctx = resolveAccessContext(c)
+      const groupMap = getAiConfigGroupIdsMap()
       const rows = db.select(configFields).from(configs).where(enabledVideoCli)
         .orderBy(desc(eq(configs.provider, 'jimeng')), desc(configs.priority), configs.id).all()
-        .filter(row => canListResource(ctx, row))
+        .filter(row => canListAiConfigRow({ ...row, ownerGroupIds: groupMap.get(row.id) ?? (row.ownerGroupId ? [row.ownerGroupId] : []) }, ctx))
       const checks = await Promise.allSettled(rows.map(voiceGenerationOption))
       const options = checks.flatMap(check => {
         if (check.status !== 'fulfilled' || !check.value) return []
@@ -154,7 +157,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
       await voiceTarget(projectId, assetId)
       const ctx = resolveAccessContext(c)
       const config = db.select(configFields).from(configs).where(and(eq(configs.id, configId), enabledVideoCli)).get()
-      if (!config || !canAccessResource(ctx, config) || !isScriptVideoVoiceModel(config.provider ?? '', model))
+      if (!config || !canAccessAiConfigRow(config, ctx) || !isScriptVideoVoiceModel(config.provider ?? '', model))
         throw new ScriptVideoStoreError('请选择已启用的即梦积分或 LibTV Seedance 2.0 Mini 服务')
       if (!(await checkFfmpegSuite()).ffmpeg)
         throw new ScriptVideoStoreError('服务端 FFmpeg 不可用，无法提取角色声音', 503, 'FFMPEG_UNAVAILABLE')

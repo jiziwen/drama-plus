@@ -129,6 +129,11 @@
                     <span v-if="isServerVideoCli(c.provider)" class="tag tag-accent">{{ t('settings.jimeng.cli') }}</span>
                     <span v-else :class="['tag', c.api_key || c.has_secret_key || c.provider === 'comfyui' ? 'tag-success' : 'tag-error']">{{ c.provider === 'comfyui' ? t('settings.comfyui.localService') : c.api_key || c.has_secret_key ? t('settings.ai.hasKey') : t('settings.ai.noKey') }}</span>
                     <span v-if="!c.is_active" class="tag">{{ t('settings.common.disabled') }}</span>
+                    <span v-if="c.can_manage === false" class="tag" title="该服务由管理员跨分组共享，仅管理员可修改或删除">跨组共享</span>
+                    <template v-if="showCfgGroupTags">
+                      <span v-for="gLabel in cfgGroupLabels(c)" :key="gLabel" class="tag cfg-group-tag">{{ gLabel }}</span>
+                      <span v-if="!cfgGroupLabels(c).length && isGroupAdmin" class="tag cfg-group-tag-empty">未分组（仅管理员可见）</span>
+                    </template>
                   </div>
                   <div class="config-models">
                     <span
@@ -145,14 +150,14 @@
                   <div class="config-sub truncate" :class="{ mono: !isServerVideoCli(c.provider) }">{{ c.provider === 'jimeng' ? t('settings.jimeng.billing') : c.provider === 'libtv' ? t('settings.libtv.description') : c.base_url || t('settings.ai.noBaseUrl') }}</div>
                 </div>
                 <div class="config-actions">
-                <button v-if="isServerVideoCli(c.provider)" class="btn btn-ghost btn-sm" @click="startEditCfg(c)">{{ t('settings.jimeng.viewAccount') }}</button>
-                <button v-else-if="st.type === 'text' || ['comfyui', 'aicost', '302ai'].includes(c.provider)" class="btn btn-ghost btn-sm" @click="testExistingCfg(c)">{{ t('settings.ai.test') }}</button>
-                <label class="config-switch">
+                <button v-if="isServerVideoCli(c.provider) && c.can_manage !== false" class="btn btn-ghost btn-sm" @click="startEditCfg(c)">{{ t('settings.jimeng.viewAccount') }}</button>
+                <button v-else-if="!isServerVideoCli(c.provider) && c.can_manage !== false && (st.type === 'text' || ['comfyui', 'aicost', '302ai'].includes(c.provider))" class="btn btn-ghost btn-sm" @click="testExistingCfg(c)">{{ t('settings.ai.test') }}</button>
+                <label v-if="c.can_manage !== false" class="config-switch">
                   <input type="checkbox" class="sr-only" :checked="c.is_active" @change="toggleCfg(c)">
                   <span class="switch" :class="{ on: c.is_active }"></span>
                 </label>
-                <button class="btn btn-ghost btn-icon btn-sm" @click="startEditCfg(c)"><Pencil :size="13" /></button>
-                <button class="btn btn-danger btn-icon btn-sm" :title="t('common.delete')" :aria-label="t('common.delete')" :disabled="deletingCfg" @click="requestCfgDeletion(c)"><Trash2 :size="13" /></button>
+                <button v-if="c.can_manage !== false" class="btn btn-ghost btn-icon btn-sm" @click="startEditCfg(c)"><Pencil :size="13" /></button>
+                <button v-if="c.can_manage !== false" class="btn btn-danger btn-icon btn-sm" :title="t('common.delete')" :aria-label="t('common.delete')" :disabled="deletingCfg" @click="requestCfgDeletion(c)"><Trash2 :size="13" /></button>
                 </div>
               </div>
               <p v-if="!byType(st.type).length" class="config-empty">{{ t('settings.common.empty') }}</p>
@@ -591,6 +596,37 @@
             <input v-model="cfgForm.temperature" class="input" type="number" step="0.1" min="0" max="2" :placeholder="t('settings.cfg.tempPlaceholder')" />
             <span class="field-hint">{{ t('settings.cfg.tempNote') }}</span>
           </label>
+          <div v-if="showCfgGroupPicker" class="field cfg-group-share-field">
+            <div class="cfg-group-share-head">
+              <span class="field-label">共享到分组（可多选）</span>
+              <div class="cfg-group-share-actions">
+                <button v-if="availableShareGroups.length" type="button" class="btn btn-ghost btn-sm" :disabled="cfgOperationPending" @click="selectAllShareGroups">全选可用分组</button>
+                <button v-if="cfgForm.owner_group_ids.length" type="button" class="btn btn-ghost btn-sm" :disabled="cfgOperationPending" @click="cfgForm.owner_group_ids = []">清空</button>
+              </div>
+            </div>
+            <div class="cfg-group-checks">
+              <label
+                v-for="g in cfgShareGroupOptions"
+                :key="g.id"
+                class="cfg-group-check"
+                :class="{ checked: cfgForm.owner_group_ids.includes(g.id), disabled: g.disabled }"
+              >
+                <input
+                  type="checkbox"
+                  :checked="cfgForm.owner_group_ids.includes(g.id)"
+                  :disabled="g.disabled || cfgOperationPending"
+                  @change="toggleCfgShareGroup(g.id)"
+                />
+                <span>{{ g.label }}</span>
+              </label>
+            </div>
+            <span v-if="!cfgForm.owner_group_ids.length && isGroupAdmin" class="field-hint cfg-group-warn">
+              未勾选分组时，该 AI 服务将存为未分组（仅管理员可见）；勾选上方分组后，对应分组内成员均可直接使用。
+            </span>
+            <span v-else class="field-hint">
+              已勾选 {{ cfgForm.owner_group_ids.length }} 个分组；跨分组共享的服务仅管理员可修改或删除。
+            </span>
+          </div>
           <div v-if="cfgTestResult" class="test-result" :class="{ ok: cfgTestResult.ok, bad: !cfgTestResult.ok }">
             <div class="test-result-head">
               <span class="tag" :class="cfgTestResult.ok ? 'tag-success' : 'tag-error'">{{ cfgTestResult.status || 'ERROR' }}</span>
@@ -771,7 +807,45 @@ const settingsTabs = ['ai', 'prompt-mode', 'calls', 'general', 'styles', 'agents
 const initialSettingsTab = props.initialTab || route.query.tab
 const tab = ref(settingsTabs.includes(initialSettingsTab) ? initialSettingsTab : 'ai')
 const { account: siteAccount } = useSiteSession()
-const { revision: groupRevision } = useActiveGroup()
+const activeGroupState = useActiveGroup()
+const groupEnforce = computed(() => Boolean(activeGroupState.enforce?.value))
+const isGroupAdmin = computed(() => Boolean(activeGroupState.administrator?.value))
+const activeGroup = computed(() => activeGroupState.activeGroup?.value ?? 'all')
+const selectableGroups = computed(() => activeGroupState.selectableGroups?.value ?? [])
+const allGroups = computed(() => activeGroupState.allGroups?.value ?? [])
+const groupRevision = activeGroupState.revision
+const ensureGroupLoaded = () => activeGroupState.ensureLoaded?.() ?? Promise.resolve()
+const showCfgGroupTags = computed(() => groupEnforce.value && (isGroupAdmin.value ? allGroups.value.length > 0 : selectableGroups.value.length > 0))
+const cfgShareGroupOptions = computed(() => {
+  const list = isGroupAdmin.value ? allGroups.value : selectableGroups.value
+  return list.map(g => {
+    const empty = isGroupAdmin.value && g.memberCount === 0
+    return {
+      id: g.id,
+      label: empty ? `${g.name}（暂无成员）` : g.name,
+      disabled: empty,
+    }
+  })
+})
+const availableShareGroups = computed(() => cfgShareGroupOptions.value.filter(g => !g.disabled))
+const showCfgGroupPicker = computed(() =>
+  groupEnforce.value && (isGroupAdmin.value ? allGroups.value.length > 0 : selectableGroups.value.length > 1),
+)
+function cfgGroupLabels(c) {
+  const ids = Array.isArray(c.owner_group_ids) && c.owner_group_ids.length
+    ? c.owner_group_ids
+    : (c.owner_group_id ? [c.owner_group_id] : [])
+  const map = new Map((isGroupAdmin.value ? allGroups.value : selectableGroups.value).map(g => [g.id, g.name]))
+  return ids.map(id => map.get(id)).filter(Boolean)
+}
+function toggleCfgShareGroup(groupId) {
+  const idx = cfgForm.owner_group_ids.indexOf(groupId)
+  if (idx >= 0) cfgForm.owner_group_ids.splice(idx, 1)
+  else cfgForm.owner_group_ids.push(groupId)
+}
+function selectAllShareGroups() {
+  cfgForm.owner_group_ids = availableShareGroups.value.map(g => g.id)
+}
 const localPublishAccess = ref(null)
 const canPublishUpdates = computed(() => siteAccount.value?.administrator ?? (localPublishAccess.value === true))
 watch([tab, siteAccount, localPublishAccess], () => {
@@ -895,7 +969,7 @@ const cfgSaving = ref(false)
 const cfgTestResult = ref(null)
 const cfgToDelete = ref(null)
 const deletingCfg = ref(false)
-const cfgForm = reactive({ name: '', provider: '', api_key: '', access_key: '', secret_key: '', base_url: '', models: [], service_type: 'text', temperature: '', comfy_timeout: 120, comfy_resolution: 'auto', comfy_width: 1024, comfy_height: 1024, comfy_json: '' })
+const cfgForm = reactive({ name: '', provider: '', api_key: '', access_key: '', secret_key: '', base_url: '', models: [], service_type: 'text', temperature: '', comfy_timeout: 120, comfy_resolution: 'auto', comfy_width: 1024, comfy_height: 1024, comfy_json: '', owner_group_ids: [] })
 const savedJimengAccessKey = ref('')
 const isServerVideoCli = provider => provider === 'jimeng' || provider === 'libtv'
 const activeVideoCli = computed(() => cfgDialog.value && isServerVideoCli(cfgForm.provider) ? cfgForm.provider : undefined)
@@ -1120,7 +1194,14 @@ function applyProviderPreset(type, key) {
   cfgForm.name = key === 'jimeng' ? t('settings.jimeng.provider') : key === 'libtv' ? 'LibTV' : `${preset.label}-${type}`
 }
 
-async function loadCfgs() { try { cfgs.value = await aiConfigAPI.list() } catch (e) { toastError(e) } }
+let cfgsLoadVersion = 0
+async function loadCfgs() {
+  const version = ++cfgsLoadVersion
+  try {
+    const list = await aiConfigAPI.list()
+    if (version === cfgsLoadVersion) cfgs.value = list
+  } catch (e) { toastError(e) }
+}
 
 // ===== 默认模型选择 =====
 function defaultModelOf(type) {
@@ -1182,13 +1263,24 @@ async function removeCfg(config) {
     deletingCfg.value = false
   }
 }
+function defaultShareGroupIdsForNewCfg() {
+  if (!showCfgGroupPicker.value) return []
+  const current = activeGroup.value
+  if (current && current !== 'all' && current !== 'ungrouped' && availableShareGroups.value.some(g => g.id === current)) {
+    return [current]
+  }
+  if (!isGroupAdmin.value && availableShareGroups.value.length) {
+    return [availableShareGroups.value[0].id]
+  }
+  return []
+}
 function startAddCfg(t) {
   cfgEditId.value = null
   savedJimengAccessKey.value = ''
   cfgAccountBinding.value = null
   cfgSavedForAuthorization.value = false
   cfgTestResult.value = null
-  Object.assign(cfgForm, { name: '', provider: '', api_key: '', access_key: '', secret_key: '', base_url: '', models: [], service_type: t, temperature: '', comfy_timeout: 120, comfy_resolution: 'auto', comfy_width: t === 'video' ? 608 : 1024, comfy_height: t === 'video' ? 320 : 1024, comfy_json: '' })
+  Object.assign(cfgForm, { name: '', provider: '', api_key: '', access_key: '', secret_key: '', base_url: '', models: [], service_type: t, temperature: '', comfy_timeout: 120, comfy_resolution: 'auto', comfy_width: t === 'video' ? 608 : 1024, comfy_height: t === 'video' ? 320 : 1024, comfy_json: '', owner_group_ids: defaultShareGroupIdsForNewCfg() })
   comfyConfigError.value = ''
   const firstPreset = presetsByType(t)[0]
   if (firstPreset) applyProviderPreset(t, firstPreset.key)
@@ -1201,6 +1293,9 @@ function startEditCfg(c) {
   cfgAccountBinding.value = { provider: c.provider, id: c.video_cli_account_id }
   cfgSavedForAuthorization.value = false
   cfgTestResult.value = null
+  const existingGroupIds = Array.isArray(c.owner_group_ids) && c.owner_group_ids.length
+    ? [...c.owner_group_ids]
+    : (c.owner_group_id ? [c.owner_group_id] : [])
   Object.assign(cfgForm, {
     name: c.name || '',
     provider: c.provider,
@@ -1216,6 +1311,7 @@ function startEditCfg(c) {
     comfy_width: c.comfyui?.width ?? (c.service_type === 'video' ? 608 : 1024),
     comfy_height: c.comfyui?.height ?? (c.service_type === 'video' ? 320 : 1024),
     comfy_json: c.comfyui ? JSON.stringify(Object.fromEntries(Object.entries(c.comfyui).filter(([key]) => !['timeoutMinutes', 'width', 'height'].includes(key))), null, 2) : '',
+    owner_group_ids: existingGroupIds,
   })
   cfgDialog.value = true
 }
@@ -1285,6 +1381,7 @@ async function saveCfg() {
       model: models,
       temperature,
       comfyui,
+      ...(showCfgGroupPicker.value && { owner_group_ids: [...cfgForm.owner_group_ids] }),
     }
     const needsAuthorization = isCli && !cliDialogAccountId.value
     const saved = cfgEditId.value
@@ -1569,8 +1666,9 @@ async function saveStyle() {
   } catch (e) { toastError(e) }
 }
 
-onMounted(() => {
+onMounted(async () => {
   const editConfigId = Number(props.configId || useRoute().query.config)
+  await ensureGroupLoaded?.()
   loadCfgs().then(() => {
     const config = cfgs.value.find(c => c.id === editConfigId)
     if (config) { tab.value = 'ai'; startEditCfg(config) }
@@ -2011,6 +2109,20 @@ onBeforeUnmount(stopUsagePoll)
   gap: 6px;
   margin-top: 2px;
 }
+.cfg-group-tag { background: var(--accent-bg, var(--bg-2)); color: var(--accent-text, var(--accent)); }
+.cfg-group-tag-empty { color: var(--warning, #d97706); }
+.cfg-group-share-field { gap: 8px; }
+.cfg-group-share-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.cfg-group-share-actions { display: inline-flex; gap: 6px; }
+.cfg-group-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.cfg-group-check {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+  border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-1);
+  color: var(--text-1); font-size: 12.5px; cursor: pointer; user-select: none;
+}
+.cfg-group-check.checked { border-color: var(--accent); background: var(--accent-bg, var(--bg-2)); color: var(--text-0); font-weight: 500; }
+.cfg-group-check.disabled { opacity: 0.55; cursor: not-allowed; }
+.cfg-group-warn { color: var(--warning, #d97706); }
 .migrate-warn {
   color: var(--error);
 }

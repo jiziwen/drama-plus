@@ -17,11 +17,13 @@ export const UNGROUPED_FILTER = 'ungrouped'
 export interface AccessGroup {
   id: string
   name: string
+  memberCount?: number
 }
 
 export interface ResourceOwner {
   ownerUsername?: string | null
   ownerGroupId?: string | null
+  ownerGroupIds?: readonly string[] | null
 }
 
 export interface AccessContext {
@@ -102,11 +104,18 @@ export function listUserGroups(username: string): AccessGroup[] {
 }
 
 export function listAllGroups(): AccessGroup[] {
-  return db
+  const groups = db
     .select({ id: schema.userGroups.id, name: schema.userGroups.name })
     .from(schema.userGroups)
     .orderBy(asc(schema.userGroups.name), asc(schema.userGroups.id))
     .all()
+  const memberRows = db
+    .select({ groupId: schema.userGroupMembers.groupId })
+    .from(schema.userGroupMembers)
+    .all()
+  const counts = new Map<string, number>()
+  for (const row of memberRows) counts.set(row.groupId, (counts.get(row.groupId) ?? 0) + 1)
+  return groups.map(g => ({ ...g, memberCount: counts.get(g.id) ?? 0 }))
 }
 
 export function groupExists(groupId: string): boolean {
@@ -193,19 +202,47 @@ export function assertSiteAdmin(c: Context): AccessContext {
   return ctx
 }
 
+function resourceGroupIds(owner: ResourceOwner): string[] {
+  const list: string[] = []
+  if (owner.ownerGroupIds) {
+    for (const gid of owner.ownerGroupIds) {
+      if (gid && !list.includes(gid)) list.push(gid)
+    }
+  }
+  if (owner.ownerGroupId && !list.includes(owner.ownerGroupId)) {
+    list.unshift(owner.ownerGroupId)
+  }
+  return list
+}
+
 /**
  * Core authorization predicate for reading or mutating a resource:
  * - Unenforced local/desktop mode or administrator -> always allowed.
- * - Grouped resource -> allowed for any member of that group.
- * - Ungrouped resource (ownerGroupId == null) -> allowed only for its creator (legacy rows with null ownerUsername are admin-only).
+ * - Grouped resource -> allowed for any member of any of its groups.
+ * - Ungrouped resource (no owner groups) -> allowed only for its creator (legacy rows with null ownerUsername are admin-only).
  */
 export function canAccessResource(ctx: AccessContext, owner: ResourceOwner): boolean {
   if (!ctx.enforce || ctx.isAdmin) return true
   if (!ctx.username) return false
-  if (owner.ownerGroupId) {
-    return ctx.groupIds.has(owner.ownerGroupId)
+  const groupIds = resourceGroupIds(owner)
+  if (groupIds.length) {
+    return groupIds.some(gid => ctx.groupIds.has(gid))
   }
   return Boolean(owner.ownerUsername && owner.ownerUsername === ctx.username)
+}
+
+/**
+ * Whether the caller may mutate/delete a potentially multi-group shared AI config.
+ * Cross-group configs shared with groups the caller does not belong to are admin-managed.
+ */
+export function canManageSharedAiConfig(ctx: AccessContext, owner: ResourceOwner): boolean {
+  if (!ctx.enforce || ctx.isAdmin) return true
+  if (!canAccessResource(ctx, owner)) return false
+  const groupIds = resourceGroupIds(owner)
+  if (groupIds.length > 1) {
+    return groupIds.every(gid => ctx.groupIds.has(gid))
+  }
+  return true
 }
 
 /**
@@ -215,13 +252,14 @@ export function canAccessResource(ctx: AccessContext, owner: ResourceOwner): boo
 export function matchesActiveGroupFilter(ctx: AccessContext, owner: ResourceOwner): boolean {
   const filter = ctx.activeGroupHeader
   if (!filter) return true
+  const groupIds = resourceGroupIds(owner)
   if (filter === UNGROUPED_FILTER) {
-    return !owner.ownerGroupId
+    return groupIds.length === 0
   }
   if (!ctx.isAdmin && !ctx.groupIds.has(filter)) {
     return false
   }
-  return owner.ownerGroupId === filter
+  return groupIds.includes(filter)
 }
 
 export function canListResource(ctx: AccessContext, owner: ResourceOwner): boolean {

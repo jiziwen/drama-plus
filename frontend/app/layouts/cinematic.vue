@@ -35,7 +35,7 @@ import { aiConfigAPI } from '~/composables/useApi'
 const route = useRoute()
 const { interfaceLink, interfaceTarget } = useStudioInterface()
 const { open: openSettings, isOpen, revision } = useSettingsPanel()
-const { revision: groupRevision } = useActiveGroup()
+const { revision: groupRevision, ensureLoaded: ensureGroupLoaded } = useActiveGroup()
 const { open: openFeedback, isOpen: feedbackOpen } = useFeedbackPanel()
 useHead({ link: [{ rel: 'stylesheet', href: '/studio/vendor/fonts.css' }] })
 const sky = ref<HTMLElement | null>(null)
@@ -43,10 +43,16 @@ const missing = ref<string[]>([])
 let field: any
 let alive = true
 let screeningOpen = false
+let checkVersion = 0
 async function checkConfigs() {
+  const version = ++checkVersion
   try {
+    await ensureGroupLoaded?.()
+    if (!alive || version !== checkVersion) return
     const configs = await aiConfigAPI.list()
-    if (alive) missing.value = Object.entries({ text: '文本', image: '图片', video: '视频' }).filter(([type]) => !configs.some((c: any) => c.service_type === type && c.is_active)).map(([, label]) => label)
+    if (alive && version === checkVersion) {
+      missing.value = Object.entries({ text: '文本', image: '图片', video: '视频' }).filter(([type]) => !configs.some((c: any) => c.service_type === type && c.is_active)).map(([, label]) => label)
+    }
   } catch { /* Existing pages show API failures in their own context. */ }
 }
 function visibility() { field?.setPaused(document.hidden || isOpen.value || feedbackOpen.value || screeningOpen) }

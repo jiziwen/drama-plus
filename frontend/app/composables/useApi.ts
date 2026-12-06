@@ -246,6 +246,7 @@ export const releaseNotesAPI = {
 export interface UserGroupSummary {
   id: string
   name: string
+  memberCount?: number
 }
 
 export interface AdminUserGroup extends UserGroupSummary {
@@ -281,6 +282,7 @@ export interface AdminResourceItem {
   id: string
   title: string
   ownerGroupId: string | null
+  ownerGroupIds?: string[]
   ownerUsername: string | null
   updatedAt: string
 }
@@ -325,8 +327,14 @@ export const userGroupAPI = {
     if (params?.kind) query.set('kind', params.kind)
     return api.get<AdminResourceItem[]>(`/user-groups/admin/resources${query.size ? `?${query.toString()}` : ''}`)
   },
-  assignResources: (targetGroupId: string | null, items: { kind: AdminResourceKind; id: string }[]) =>
-    api.post<{ updated: number; targetGroupId: string | null }>('/user-groups/admin/assign', { targetGroupId, items }),
+  assignResources: (
+    targetGroupId: string | null,
+    items: { kind: AdminResourceKind; id: string }[],
+    mode: 'replace' | 'add' = 'replace',
+  ) =>
+    api.post<{ updated: number; targetGroupId: string | null; mode?: 'replace' | 'add' }>('/user-groups/admin/assign', { targetGroupId, items, mode }),
+  setAiConfigGroups: (configId: number, groupIds: string[]) =>
+    api.put<{ id: number; groupIds: string[] }>(`/user-groups/admin/ai-configs/${encodeURIComponent(String(configId))}/groups`, { groupIds }),
 }
 
 export const localRuntimeAPI = {

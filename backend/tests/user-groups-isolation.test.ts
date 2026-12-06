@@ -234,6 +234,57 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
   assert.equal((await json(await req('alice', '/asset-gallery/models'))).length, 1)
   assert.equal((await json(await req('carol', '/asset-gallery/models'))).length, 0)
 
+  // 4.6 Admin can share one AI config across multiple groups without leaking to other groups;
+  // per-group defaults remain isolated, cross-group configs are read-only for single-group members,
+  // and deleting/emptying one group preserves access for the remaining shared group.
+  const sharedTextCfg = await json(await req('admin', '/ai-configs', {
+    method: 'POST',
+    body: JSON.stringify({
+      service_type: 'text',
+      provider: 'openai',
+      name: '跨组共享GPT',
+      base_url: 'https://shared.test',
+      api_key: 'sk-shared',
+      model: ['gpt-shared-1', 'gpt-shared-2'],
+      owner_group_ids: [groupA.id, groupB.id],
+    }),
+  }))
+  assert.deepEqual(sharedTextCfg.owner_group_ids.sort(), [groupA.id, groupB.id].sort())
+  // Both Group A (alice) and Group B (carol) see & use it; ungrouped user (solo) still cannot see it.
+  const aliceCfgs = await json(await req('alice', '/ai-configs'))
+  const carolCfgs = await json(await req('carol', '/ai-configs'))
+  assert.equal(aliceCfgs.find((c: any) => c.id === sharedTextCfg.id)?.can_manage, false)
+  assert.equal(carolCfgs.find((c: any) => c.id === sharedTextCfg.id)?.can_manage, false)
+  assert.equal((await json(await req('solo', '/ai-configs'))).some((c: any) => c.id === sharedTextCfg.id), false)
+  // Admin viewing Group A or Group B sees the shared config; viewing Group C does not.
+  assert.equal((await json(await req('admin', '/ai-configs', { activeGroup: groupA.id }))).some((c: any) => c.id === sharedTextCfg.id), true)
+  assert.equal((await json(await req('admin', '/ai-configs', { activeGroup: groupB.id }))).some((c: any) => c.id === sharedTextCfg.id), true)
+  assert.equal((await json(await req('admin', '/ai-configs', { activeGroup: groupC.id }))).some((c: any) => c.id === sharedTextCfg.id), false)
+  // Single-group members cannot edit or delete cross-group shared configs, but can set their own group's default model.
+  assert.equal((await req('alice', `/ai-configs/${sharedTextCfg.id}`, {
+    method: 'PUT', body: JSON.stringify({ name: '试图改名' }),
+  })).status, 403)
+  assert.equal((await req('alice', `/ai-configs/${sharedTextCfg.id}`, { method: 'DELETE' })).status, 403)
+  assert.equal((await req('carol', '/ai-configs/default/text', {
+    method: 'PUT', body: JSON.stringify({ configId: sharedTextCfg.id, model: 'gpt-shared-2' }),
+  })).status, 200)
+  // Carol's change only updates Group B's default; Group A keeps gpt-a-2.
+  assert.equal((await json(await req('alice', '/ai-chat/models'))).defaultModel?.model, 'gpt-a-2')
+  assert.equal((await json(await req('carol', '/ai-chat/models'))).defaultModel?.model, 'gpt-shared-2')
+  // Admin can also add-share an existing single-group AI config to Group B via /admin/assign mode='add'.
+  await req('admin', '/user-groups/admin/assign', {
+    method: 'POST',
+    body: JSON.stringify({ targetGroupId: groupB.id, mode: 'add', items: [{ kind: 'ai_config', id: String(imgConfig.id) }] }),
+  })
+  assert.equal((await json(await req('alice', '/asset-gallery/models'))).length, 1)
+  assert.equal((await json(await req('carol', '/asset-gallery/models'))).length, 1)
+  // Restore imgConfig back to Group A only via PUT /admin/ai-configs/:id/groups.
+  const narrowed = await json(await req('admin', `/user-groups/admin/ai-configs/${imgConfig.id}/groups`, {
+    method: 'PUT', body: JSON.stringify({ groupIds: [groupA.id] }),
+  }))
+  assert.deepEqual(narrowed.groupIds, [groupA.id])
+  assert.equal((await json(await req('carol', '/asset-gallery/models'))).length, 0)
+
   // 5. Same-group collaboration vs cross-group strict isolation across ALL modules.
   const projA = await json(await req('alice', '/script-video/projects', { method: 'POST', body: JSON.stringify({ title: '一组剧本' }) }))
   const tplA = (await json(await req('alice', '/script-video/storyboard-templates', {
@@ -352,12 +403,16 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
   assert.equal((await req('alice', '/novel-storyboard/legacy-novel-1')).status, 200)
   assert.equal((await req('carol', `/script-video/projects/${legacyScriptProject.id}`)).status, 404)
 
-  // 9. Deleting Group A returns ALL its resources (including AI configs & group-created projects) cleanly to the ungrouped stock pool.
+  // 9. Deleting Group A returns its exclusive resources to the ungrouped pool,
+  // while multi-group shared AI configs keep remaining populated groups (Group B).
   assert.equal((await req('admin', `/user-groups/admin/groups/${groupA.id}`, { method: 'DELETE' })).status, 200)
   // Admin still sees every project; former group members (alice & bob) lose access now that group data is back in the stock pool.
   assert.equal((await json(await req('admin', '/script-video/projects?view=summary'))).length, 5)
   assert.equal((await req('bob', `/script-video/projects/${projA.id}`)).status, 404)
   assert.equal((await req('bob', `/ai-configs/${imgConfig.id}`)).status, 404)
+  assert.equal((await req('bob', `/ai-configs/${sharedTextCfg.id}`)).status, 404)
+  assert.equal((await req('carol', `/ai-configs/${sharedTextCfg.id}`)).status, 200)
+  assert.deepEqual((await json(await req('carol', `/ai-configs/${sharedTextCfg.id}`))).owner_group_ids, [groupB.id])
   assert.equal((await req('alice', `/script-video/projects/${projA.id}`)).status, 404)
   assert.equal((await req('alice', `/script-video/projects/${legacyScriptProject.id}`)).status, 404)
 

@@ -1164,3 +1164,123 @@ test('custom template rolling & revision auto-retry unbilled 502 empty_response 
   assert.equal(revised.attempts, 1)
   assert.equal(revised.card.title, '堂内凝目启程')
 })
+
+test('bracketed 【台词】 and 【信息音频】 lines match speaker voices, parse [镜头N] timelines, and extract spoken text cleanly', () => {
+  const directorPrompt = [
+    '### 第1集-第4段 | 10秒 | 樊雨婷家卧房-夜 · 方闲 vs 夏叶 | 冷声拒留与系统播报',
+    '',
+    '8K 3D CG 写实，超精致 3D 建模人物，PBR 物理材质，16:9 画幅，60 帧全程无背景音乐，无字幕，无水印。',
+    '',
+    '- **场景**：@樊雨婷家卧房-夜（昏黄烛火摇曳）',
+    '- **人物**：@方闲_白袍造型、@夏叶_黑裙',
+    '- **道具**：@堂前燕',
+    '- **特效基准**：纯写实光影渲染，不使用冲击帧。',
+    '',
+    '#### [镜头1] 0.0–3.4s｜3.4s｜方闲置剑冷言｜正面近景微推',
+    '- **【复合运镜】**：0.0–3.4s 高位斜俯拍切近景，锁死【画面右侧】@方闲_白袍造型。',
+    '- **【极速动势与拆招】**：【承接上段】@方闲_白袍造型 将 @堂前燕 轻放案几。',
+    '- **【锚定特效与碰撞】**：纯写实烛火侧光，不使用冲击帧。',
+    '- **【环境反馈】**：烛影轻晃。',
+    '- **【音效】**：1.0s 剑鞘轻叩桌面「啪」声。',
+    '- **【台词】**：0.2–3.2s｜@方闲_白袍造型｜「别一醒来就喊我名字。怪恶心的。」｜嫌弃冷淡（跨镜起，本镜覆「别一醒来就喊我名字。」）。',
+    '- **【信息音频】**：无。',
+    '',
+    '[镜头2] 3.4–6.8s | 3.4s | 夏叶扶桌急问 | 过肩反打近景',
+    '- **【复合运镜】**：3.4–6.8s 越过虚化肩背拍向【画面左侧】夏叶_黑裙。',
+    '- **【极速动势与拆招】**：【承接上镜】夏叶_黑裙 上前扶住桌沿。',
+    '- **【锚定特效与碰撞】**：纯写实光影，不使用冲击帧。',
+    '- **【环境反馈】**：木窗微震。',
+    '- **【音效】**：急促脚步「嗒嗒」声。',
+    '- **【台词】**：方闲_白袍造型原声延续收尾（3.4–4.2s，覆「怪恶心的。」）；4.2–6.8s｜夏叶_黑裙｜「掌柜的都说没房了，你还愣着干啥子？」｜冲着@方闲_白袍造型急切埋怨。',
+    '- **【信息音频】**：无。',
+    '',
+    '#### [镜头3] 6.8–10.0s｜3.2s｜系统光幕播报任务｜侧面穿焦近景',
+    '- **【复合运镜】**：6.8–10.0s 侧面近景穿焦眼前光幕。',
+    '- **【极速动势与拆招】**：【承接上镜】方闲_白袍造型 眼神微凝。',
+    '- **【锚定特效与碰撞】**：淡蓝全息界面微光，不使用冲击帧。',
+    '- **【环境反馈】**：室内静谧。',
+    '- **【音效】**：6.8s 清脆电子音「叮！」。',
+    '- **【台词】**：无。',
+    '- **【信息音频】**：7.0–9.8s｜系统面板｜【叮！领路人系统已激活！】｜剧内仅@方闲_白袍造型脑海可闻。',
+  ].join('\n')
+
+  const parsedShots = extractCustomTemplateShots(directorPrompt, 10)
+  assert.equal(parsedShots.duration, 10)
+  assert.equal(parsedShots.shots.length, 3)
+  assert.deepEqual(parsedShots.shots.map(s => s.duration), [3.4, 3.4, 3.2])
+  assert.match(parsedShots.shots[0]!.camera, /高位斜俯拍切近景/)
+  assert.match(parsedShots.shots[0]!.action, /【锚定特效与碰撞】/)
+
+  // Only shot 1 has only 方闲 speaking if we isolate shot 3 (only system speaking, mentioning @方闲 in listener note)
+  const shot3OnlyCard: ScriptVideoCard = {
+    id: 'card-shot3',
+    title: '系统播报',
+    duration: 3.2,
+    summary: '系统播报',
+    opening: '',
+    scene: '樊雨婷家卧房-夜',
+    characters: '方闲_白袍造型',
+    independentGeneration: '',
+    ending: '',
+    assetIds: ['asset-fang', 'asset-room'],
+    preservePromptFormat: true,
+    shots: [parsedShots.shots[2]!],
+    prompt: [
+      '- **场景**：@樊雨婷家卧房-夜',
+      '- **人物**：@方闲_白袍造型',
+      '#### [镜头1] 0.0–3.2s｜3.2s｜系统播报｜近景',
+      '- **【台词】**：无。',
+      '- **【信息音频】**：0.2–3.0s｜系统面板｜【叮！领路人系统已激活！】｜剧内仅@方闲_白袍造型脑海可闻。',
+    ].join('\n'),
+  }
+  const shot3Delivery = buildScriptVideoDelivery(shot3OnlyCard, SAMPLE_ASSETS, {
+    provider: 'libtv',
+    model: 'seedance-2.5',
+    promptMode: 'inline',
+  })
+  // @方闲_白袍造型 is only in the listener note after the quote, NOT in the speaker slot!
+  assert.equal(shot3Delivery.voices.length, 0)
+
+  // Full card: both 方闲 (explicit @ in 【台词】) and 夏叶 (bare name in 【台词】 after explicit @ in 人物) get bound as speakers!
+  const fullCard: ScriptVideoCard = {
+    id: 'card-full',
+    title: resolveCustomSegmentTitle('', directorPrompt, ''),
+    duration: parsedShots.duration,
+    summary: '冷声拒留与系统播报',
+    opening: '',
+    scene: '樊雨婷家卧房-夜',
+    characters: '方闲_白袍造型、夏叶_黑裙',
+    independentGeneration: '',
+    ending: '',
+    assetIds: ['asset-fang', 'asset-xia', 'asset-room', 'asset-sword'],
+    preservePromptFormat: true,
+    shots: parsedShots.shots,
+    prompt: directorPrompt,
+  }
+
+  const inlineDelivery = buildScriptVideoDelivery(fullCard, SAMPLE_ASSETS, {
+    provider: 'libtv',
+    model: 'seedance-2.5',
+    promptMode: 'inline',
+  })
+  assert.equal(inlineDelivery.voices.length, 2)
+  assert.match(inlineDelivery.prompt, /0\.2–3\.2s｜@图片\d+方闲_白袍造型 @音频1｜「别一醒来就喊我名字。怪恶心的。」/)
+  assert.match(inlineDelivery.prompt, /4\.2–6\.8s｜@图片\d+夏叶_黑裙 @音频2｜「掌柜的都说没房了，你还愣着干啥子？」/)
+
+  const guideDelivery = buildScriptVideoDelivery(fullCard, SAMPLE_ASSETS, {
+    provider: 'libtv',
+    model: 'seedance-2.5',
+    promptMode: 'reference-guide',
+  })
+  assert.equal(guideDelivery.voices.length, 2)
+  assert.match(guideDelivery.prompt, /@音频1 是 方闲_白袍造型 的配音音色参考/)
+  assert.match(guideDelivery.prompt, /@音频2 是 夏叶_黑裙 的配音音色参考/)
+
+  const spoken = extractCustomPromptSpokenText(directorPrompt)
+  assert.equal(spoken.hasExplicitDialogueFields, true)
+  assert.match(spoken.text, /别一醒来就喊我名字怪恶心的/)
+  assert.match(spoken.text, /掌柜的都说没房了你还愣着干啥子/)
+  assert.match(spoken.text, /叮领路人系统已激活/)
+  assert.doesNotMatch(spoken.text, /原声延续/)
+  assert.doesNotMatch(spoken.text, /啪|嗒嗒/)
+})

@@ -14,6 +14,7 @@ import {
   UNGROUPED_FILTER,
   type AccessContext,
 } from './user-access.js'
+import { getAiConfigGroupIds, getAiConfigGroupIdsMap } from './ai-config-groups.js'
 
 export type ServiceType = 'text' | 'image' | 'video'
 
@@ -70,40 +71,65 @@ export function isGlobalDefaultEligible(row: ConfigRow, type: ServiceType): bool
 
 const defaultKey = (type: ServiceType) => `global_default_model:${type}`
 
+export interface AiConfigAccessRow {
+  id?: number
+  ownerUsername?: string | null
+  ownerGroupId?: string | null
+  ownerGroupIds?: readonly string[] | null
+}
+
+function withResolvedAiConfigGroups(row: AiConfigAccessRow): AiConfigAccessRow {
+  if (row.ownerGroupIds !== undefined || row.id == null) return row
+  return { ...row, ownerGroupIds: getAiConfigGroupIds(row.id, row.ownerGroupId) }
+}
+
 export function canAccessAiConfigRow(
-  row: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  row: AiConfigAccessRow,
   ctx: AccessContext | undefined = getCurrentAccessContext(),
 ): boolean {
   if (!ctx || !ctx.enforce) return true
-  return canAccessResource(ctx, row)
+  return canAccessResource(ctx, withResolvedAiConfigGroups(row))
 }
 
 export function canListAiConfigRow(
-  row: { ownerUsername?: string | null; ownerGroupId?: string | null },
+  row: AiConfigAccessRow,
   ctx: AccessContext | undefined = getCurrentAccessContext(),
 ): boolean {
   if (!ctx || !ctx.enforce) return true
-  return canListResource(ctx, row)
+  return canListResource(ctx, withResolvedAiConfigGroups(row))
 }
 
 function defaultModelKeyForContext(
   type: ServiceType,
   ctx: AccessContext | undefined,
-  explicitRow?: { ownerGroupId?: string | null; ownerUsername?: string | null },
+  explicitRow?: AiConfigAccessRow,
 ): string {
   if (!ctx || !ctx.enforce) return defaultKey(type)
-  if (explicitRow) {
-    if (explicitRow.ownerGroupId) return `group_default_model:${explicitRow.ownerGroupId}:${type}`
-    if (explicitRow.ownerUsername && !ctx.isAdmin) return `user_default_model:${explicitRow.ownerUsername}:${type}`
-    return defaultKey(type)
-  }
+  const rowGroupIds = explicitRow
+    ? (explicitRow.ownerGroupIds !== undefined
+      ? [...(explicitRow.ownerGroupIds ?? [])]
+      : explicitRow.id != null
+        ? getAiConfigGroupIds(explicitRow.id, explicitRow.ownerGroupId)
+        : explicitRow.ownerGroupId ? [explicitRow.ownerGroupId] : [])
+    : []
   const active = ctx.activeGroupHeader
   if (active && active !== UNGROUPED_FILTER && (ctx.isAdmin || ctx.groupIds.has(active))) {
-    return `group_default_model:${active}:${type}`
+    if (!explicitRow || rowGroupIds.includes(active)) {
+      return `group_default_model:${active}:${type}`
+    }
+  }
+  if (explicitRow) {
+    if (!ctx.isAdmin) {
+      const matched = ctx.groups.find(g => rowGroupIds.includes(g.id))
+      if (matched) return `group_default_model:${matched.id}:${type}`
+      if (explicitRow.ownerUsername) return `user_default_model:${explicitRow.ownerUsername}:${type}`
+    } else if (rowGroupIds.length === 1) {
+      return `group_default_model:${rowGroupIds[0]}:${type}`
+    }
+    return defaultKey(type)
   }
   if (ctx.isAdmin) return defaultKey(type)
-  if (ctx.groups.length === 1) return `group_default_model:${ctx.groups[0]!.id}:${type}`
-  if (ctx.groups.length > 1) return `group_default_model:${ctx.groups[0]!.id}:${type}`
+  if (ctx.groups.length > 0) return `group_default_model:${ctx.groups[0]!.id}:${type}`
   return ctx.username ? `user_default_model:${ctx.username}:${type}` : defaultKey(type)
 }
 
@@ -112,7 +138,9 @@ export function getGlobalDefaultModel(
   type: ServiceType,
   ctx: AccessContext | undefined = getCurrentAccessContext(),
 ): GlobalModelSelection | null {
+  const groupMap = getAiConfigGroupIdsMap()
   const rows = db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.serviceType, type)).all()
+    .map(row => ({ ...row, ownerGroupIds: groupMap.get(row.id) ?? (row.ownerGroupId ? [row.ownerGroupId] : []) }))
     .filter(row => isGlobalDefaultEligible(row, type) && canListAiConfigRow(row, ctx))
     .sort((a, b) => (b.priority || 0) - (a.priority || 0) || a.id - b.id)
   if (!rows.length) return null
@@ -128,6 +156,8 @@ export function getGlobalDefaultModel(
       if (!candidateKeys.includes(userKey)) candidateKeys.push(userKey)
     }
   }
+  const globalKey = defaultKey(type)
+  if (!candidateKeys.includes(globalKey)) candidateKeys.push(globalKey)
   for (const key of candidateKeys) {
     const stored = db.select({ value: schema.appSettings.value }).from(schema.appSettings)
       .where(eq(schema.appSettings.key, key)).get()
@@ -152,13 +182,14 @@ export function setGlobalDefaultModel(
 ): GlobalModelSelection {
   return db.transaction(tx => {
     const row = tx.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, selection.configId)).get()
-    if (!row || !canAccessAiConfigRow(row, ctx)) {
+    const rowWithGroups = row ? withResolvedAiConfigGroups(row) : undefined
+    if (!row || !rowWithGroups || !canAccessAiConfigRow(rowWithGroups, ctx)) {
       throw new AccessControlError('所选模型配置不存在或无权使用', 404, 'NOT_FOUND')
     }
     if (!isGlobalDefaultEligible(row, type) || !configModels(row.model).includes(selection.model)) {
       throw new Error('所选模型配置不可用或不支持设为全局默认，请重新选择')
     }
-    const key = defaultModelKeyForContext(type, ctx, row)
+    const key = defaultModelKeyForContext(type, ctx, rowWithGroups)
     const value = JSON.stringify(selection)
     const updatedAt = new Date().toISOString()
     tx.insert(schema.appSettings).values({ key, value, updatedAt })

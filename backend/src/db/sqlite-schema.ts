@@ -222,6 +222,14 @@ export const sqliteSchemaStatements = [
     updated_at TEXT NOT NULL
   )`,
 
+  `CREATE TABLE IF NOT EXISTS ai_service_config_groups (
+    config_id INTEGER NOT NULL REFERENCES ai_service_configs(id) ON DELETE CASCADE,
+    group_id TEXT NOT NULL REFERENCES user_groups(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (config_id, group_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_ai_service_config_groups_group ON ai_service_config_groups(group_id)`,
+
   `CREATE TABLE IF NOT EXISTS ai_service_providers (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -507,6 +515,10 @@ export function initSqliteSchema(sqlite: Database.Database) {
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_novel_projects_owner_group ON novel_projects(owner_group_id)`)
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_ai_chats_owner_group ON ai_chats(owner_group_id)`)
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_ai_service_configs_owner_group ON ai_service_configs(owner_group_id)`)
+  sqlite.exec(`INSERT OR IGNORE INTO ai_service_config_groups (config_id, group_id, created_at)
+    SELECT id, owner_group_id, COALESCE(updated_at, created_at, '')
+    FROM ai_service_configs
+    WHERE owner_group_id IS NOT NULL AND TRIM(owner_group_id) != ''`)
   sqlite.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_ai_config_video_cli_account
     ON ai_service_configs(provider, video_cli_account_id) WHERE video_cli_account_id IS NOT NULL`)
   const callColumns = new Set((sqlite.prepare('PRAGMA table_info(api_call_logs)').all() as { name: string }[]).map(c => c.name))

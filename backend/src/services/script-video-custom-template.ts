@@ -222,7 +222,10 @@ function extractTitleFromHeadingLine(line: string): string {
 
   const withBody = GENERIC_PREFIX_WITH_BODY_RE.exec(cleanedLine)
   if (withBody?.[1]) {
-    const body = stripOuterTitlePunctuation(cleanMentionsForTitle(withBody[1].replace(DURATION_META_PARENS_RE, '')))
+    const withoutLeadingDuration = withBody[1]
+      .replace(DURATION_META_PARENS_RE, '')
+      .replace(/^[ \t]*(?:总时长[：:]?[ \t]*)?\d+(?:\.\d+)?[ \t]*(?:秒|s)[ \t]*[｜|—–\-·•・：:]+[ \t]*/iu, '')
+    const body = stripOuterTitlePunctuation(cleanMentionsForTitle(withoutLeadingDuration))
     if (body.length >= 2 && !isGenericStoryboardTitle(body) && !ABSTRACT_PACING_RE.test(body)) {
       return trimTitleToLength(body, 18)
     }
@@ -263,7 +266,7 @@ function extractTitleFromSummary(summary?: string): string {
 
 function extractTitleFromPromptAction(prompt?: string): string {
   if (typeof prompt !== 'string' || !prompt.trim()) return ''
-  const match = /^[ \t]*(?:动作|画面与动作)[：:][ \t]*(.+)$/mu.exec(prompt)
+  const match = /^[ \t]*(?:[-*+][ \t]+)?(?:\*{1,2})?(?:动作|画面与动作|【极速动势[^】]*】)(?:\*{1,2})?[：:][ \t]*(.+)$/mu.exec(prompt)
   if (!match?.[1]) return ''
   const candidate = trimTitleToLength(cleanMentionsForTitle(match[1]), 18)
   if (candidate.length < 3 || isGenericStoryboardTitle(candidate)) return ''
@@ -290,7 +293,10 @@ export function resolveCustomSegmentTitle(
   const strippedHeading = stripHeadingDecorations(trimmed)
   const prefixedBody = GENERIC_PREFIX_WITH_BODY_RE.exec(strippedHeading)
   if (prefixedBody?.[1]) {
-    const body = stripOuterTitlePunctuation(cleanMentionsForTitle(prefixedBody[1].replace(DURATION_META_PARENS_RE, '')))
+    const withoutLeadingDuration = prefixedBody[1]
+      .replace(DURATION_META_PARENS_RE, '')
+      .replace(/^[ \t]*(?:总时长[：:]?[ \t]*)?\d+(?:\.\d+)?[ \t]*(?:秒|s)[ \t]*[｜|—–\-·•・：:]+[ \t]*/iu, '')
+    const body = stripOuterTitlePunctuation(cleanMentionsForTitle(withoutLeadingDuration))
     if (body.length >= 2 && !isGenericStoryboardTitle(body) && !ABSTRACT_PACING_RE.test(body)) {
       return trimTitleToLength(body, 24)
     }
@@ -315,7 +321,8 @@ export function resolveCustomSegmentTitle(
   )
 }
 
-const TIMELINE_LINE_RE = /^[ \t]*(?:(?:镜头[ \t]*\d+[ \t]*)?[（(【\[]\s*(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*[-–—~至到]\s*(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*[）)】\]]|(?:镜头[ \t]*\d+[ \t]*)?(\d+(?:\.\d+)?)\s*(?:秒|s)\s*[-–—~至到]\s*(\d+(?:\.\d+)?)\s*(?:秒|s))[ \t]*(?:[^\r\n]*)$/gimu
+const TIMELINE_LINE_RE = /^[ \t]*(?:(?:#{1,6}[ \t]+)?(?:[【\[]镜头[ \t]*\d+[】\]]|镜头[ \t]*\d+)?[ \t]*[（(【\[]\s*(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*[-–—~至到]\s*(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*[）)】\]]|(?:#{1,6}[ \t]+)?(?:[【\[]镜头[ \t]*\d+[】\]]|镜头[ \t]*\d+)[ \t]+(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*[-–—~至到]\s*(\d+(?:\.\d+)?)\s*(?:秒|s)|(\d+(?:\.\d+)?)\s*(?:秒|s)\s*[-–—~至到]\s*(\d+(?:\.\d+)?)\s*(?:秒|s))[ \t]*(?:[^\r\n]*)$/gimu
+const TRAILING_SEGMENT_FOOTER_RE = /\r?\n[ \t]*(?:\*{0,2}时间合计\*{0,2}[：:]|→承下[：:]|---+)[ \t]*[\s\S]*$/u
 
 function parseShotBlock(block: string): Pick<ScriptVideoShot, 'camera' | 'action' | 'dialogue'> {
   const lines = block.split(/\r?\n/u).map(line => line.trim()).filter(Boolean)
@@ -325,13 +332,14 @@ function parseShotBlock(block: string): Pick<ScriptVideoShot, 'camera' | 'action
   let bucket: 'camera' | 'action' | 'dialogue' | null = null
 
   for (const line of lines) {
-    if (/^(?:运镜|景别[／/]机位[／/]运动)[：:]/u.test(line)) {
+    const cleanLine = line.replace(/^(?:[-*+][ \t]+)?(?:\*{1,2})?/u, '')
+    if (/^(?:运镜|【复合运镜】|复合运镜|景别[／/]机位[／/]运动)(?:\*{1,2})?[：:]/u.test(cleanLine)) {
       bucket = 'camera'
-      cameraLines.push(line.replace(/^(?:运镜|景别[／/]机位[／/]运动)[：:][ \t]*/u, ''))
-    } else if (/^(?:动作|画面与动作|情绪提示)[：:]/u.test(line)) {
+      cameraLines.push(cleanLine.replace(/^(?:运镜|【复合运镜】|复合运镜|景别[／/]机位[／/]运动)(?:\*{1,2})?[：:][ \t]*/u, ''))
+    } else if (/^(?:动作|画面与动作|情绪提示|【极速动势[^】]*】|【锚定特效[^】]*】|【受击反馈[^】]*】|【环境反馈】)(?:\*{1,2})?[：:]/u.test(cleanLine)) {
       bucket = 'action'
-      actionLines.push(line.replace(/^(?:动作|画面与动作)[：:][ \t]*/u, ''))
-    } else if (/^(?:台词|对白(?:[／/]音效)?|声效|音效|【配音指令】)(?:[：:]|\s)/u.test(line)) {
+      actionLines.push(cleanLine.replace(/^(?:动作|画面与动作)(?:\*{1,2})?[：:][ \t]*/u, ''))
+    } else if (/^(?:台词|对白(?:[／/]音效)?|声效|音效|信息音频|【配音指令】|【台词】|【信息音频】|【音效】|【声效】)(?:\*{1,2})?(?:[：:]|\s)/u.test(cleanLine)) {
       bucket = 'dialogue'
       dialogueLines.push(line)
     } else if (bucket === 'camera') {
@@ -363,8 +371,8 @@ export function extractCustomTemplateShots(
   const matches = [...prompt.matchAll(TIMELINE_LINE_RE)]
   const intervals: Array<{ start: number; end: number; headerEnd: number; blockStart: number }> = []
   for (const match of matches) {
-    const start = Number(match[1] ?? match[3])
-    const end = Number(match[2] ?? match[4])
+    const start = Number(match[1] ?? match[3] ?? match[5])
+    const end = Number(match[2] ?? match[4] ?? match[6])
     if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start || end > 30 + 1e-6) {
       intervals.length = 0
       break
@@ -391,7 +399,8 @@ export function extractCustomTemplateShots(
       for (let i = 0; i < intervals.length; i++) {
         const current = intervals[i]!
         const next = intervals[i + 1]
-        const block = prompt.slice(current.headerEnd, next ? next.blockStart : prompt.length).trim()
+        const rawSlice = prompt.slice(current.headerEnd, next ? next.blockStart : prompt.length)
+        const block = (next ? rawSlice : rawSlice.replace(TRAILING_SEGMENT_FOOTER_RE, '')).trim()
         const isLast = i === intervals.length - 1
         const shotDuration = isLast
           ? roundSeconds(targetDuration - sum)
@@ -547,13 +556,15 @@ function buildScopedAssetList(assets: ScriptVideoInput['assets']) {
   })
 }
 
-const DIALOGUE_FIELD_HEADING_RE = /^(?:【配音指令】|配音指令|台词|对白(?:[／/]音效)?|画外音|旁白|心声|内心[ \t]*OS)(?:[：:]|[ \t]+|$)/iu
-const NON_DIALOGUE_FIELD_HEADING_RE = /^(?:(?:运镜|景别(?:[／/]机位(?:[／/]运动)?)?|动作|画面(?:与动作)?|声效|音效|环境音|环境声|拟音|配乐|音乐|BGM|SFX|情绪提示|人物|出场人物|角色(?:设定)?|场景|道具|生物|群众|画面规格|声音设定|参考素材|承上|衔接)[ \t]*[：:]|第[零一二三四五六七八九十百\d]+集)/iu
-const FALLBACK_SKIP_HEADING_RE = /^(?:(?:声效|音效|环境音|环境声|拟音|配乐|音乐|BGM|SFX|情绪提示|人物|出场人物|角色(?:设定)?|场景|道具|生物|群众|画面规格|声音设定|参考素材|承上|衔接)[ \t]*[：:]|第[零一二三四五六七八九十百\d]+集)/iu
+const DIALOGUE_FIELD_HEADING_RE = /^(?:[-*+][ \t]+)?(?:\*{1,2})?(?:【(?:配音指令|台词|对白(?:[／/]音效)?|信息音频|画外音|旁白|心声|内心[ \t]*OS)】|配音指令|台词|对白(?:[／/]音效)?|信息音频|画外音|旁白|心声|内心[ \t]*OS)(?:\*{1,2})?(?:[：:]|[ \t]+|$)/iu
+const NON_DIALOGUE_FIELD_HEADING_RE = /^(?:(?:#{1,6}[ \t]+)?第[零一二三四五六七八九十百\d]+集|(?:#{1,6}[ \t]+)?---|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:运镜|景别(?:[／/]机位(?:[／/]运动)?)?|动作|画面(?:与动作)?|声效|音效|环境音|环境声|拟音|配乐|音乐|BGM|SFX|情绪提示|人物|出场人物|角色(?:设定)?|场景|道具|生物|群众|画面规格|声音设定|参考素材|特效基准|时间合计|承上|←承上|→承下|衔接|【复合运镜】|【极速动势[^】]*】|【锚定特效[^】]*】|【受击反馈[^】]*】|【环境反馈】|【音效】|【声效】|【系统界面[^】]*】)(?:\*{1,2})?[ \t]*[：:])/iu
+const FALLBACK_SKIP_HEADING_RE = NON_DIALOGUE_FIELD_HEADING_RE
 const SILENT_DIALOGUE_VALUE_RE = /^(?:无|无台词|无对白|无对话|无声|静默|沉默|[-—/]+)[。.]?$/u
+const CONTINUATION_ONLY_VALUE_RE = /原声(?:延续|收尾)/u
 const DIRECTION_OR_QUOTE_RE = /（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]|“([^”\r\n]+)”|「([^」\r\n]+)」|『([^』\r\n]+)』|"([^"\r\n]+)"/gu
+const PIPE_BRACKETED_SPEECH_RE = /[｜|][ \t]*【([^】\r\n]+)】/gu
 const STAGE_DIRECTION_RE = /（[^）]*）|\([^)]*\)|【[^】]*】|\[[^\]]*\]/gu
-const SINGLE_LINE_TIMELINE_RE = /^[ \t]*(?:(?:镜头[ \t]*\d+[ \t]*)?[（(【\[]\s*\d+(?:\.\d+)?\s*(?:秒|s)?\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:秒|s)?\s*[）)】\]]|(?:镜头[ \t]*\d+[ \t]*)?\d+(?:\.\d+)?\s*(?:秒|s)\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:秒|s))/iu
+const SINGLE_LINE_TIMELINE_RE = /^[ \t]*(?:(?:#{1,6}[ \t]+)?(?:[【\[]镜头[ \t]*\d+[】\]]|镜头[ \t]*\d+)?[ \t]*[（(【\[]\s*\d+(?:\.\d+)?\s*(?:秒|s)?\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:秒|s)?\s*[）)】\]]|(?:#{1,6}[ \t]+)?(?:[【\[]镜头[ \t]*\d+[】\]]|镜头[ \t]*\d+)[ \t]+\d+(?:\.\d+)?\s*(?:秒|s)?\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:秒|s)|\d+(?:\.\d+)?\s*(?:秒|s)\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:秒|s))/iu
 
 function extractSpokenFromDialogueLine(content: string): string {
   const trimmed = content.trim()
@@ -565,8 +576,14 @@ function extractSpokenFromDialogueLine(content: string): string {
   }
   if (quoted.length > 0) return quoted.join('')
 
+  const bracketedSpeech: string[] = []
+  for (const match of trimmed.matchAll(PIPE_BRACKETED_SPEECH_RE)) {
+    if (match[1]) bracketedSpeech.push(match[1])
+  }
+  if (bracketedSpeech.length > 0) return bracketedSpeech.join('')
+
   const withoutDirections = trimmed.replace(STAGE_DIRECTION_RE, '').trim()
-  if (!withoutDirections || SILENT_DIALOGUE_VALUE_RE.test(withoutDirections)) return ''
+  if (!withoutDirections || SILENT_DIALOGUE_VALUE_RE.test(withoutDirections) || CONTINUATION_ONLY_VALUE_RE.test(withoutDirections)) return ''
   const strippedSpeaker = withoutDirections.replace(/^@?[^：:，。！？!?]{1,40}[：:][ \t]*/u, '').trim()
   if (strippedSpeaker !== withoutDirections) {
     return SILENT_DIALOGUE_VALUE_RE.test(strippedSpeaker) ? '' : strippedSpeaker

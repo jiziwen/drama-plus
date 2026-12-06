@@ -1990,13 +1990,14 @@ export function createScriptVideoRoutes(
         const allowMissingReferences = body.allowMissingReferences === true
         const configs = schema.aiServiceConfigs
         const config = db.select({
+          id: configs.id,
           provider: configs.provider,
           videoCliAccountId: configs.videoCliAccountId,
           ownerUsername: configs.ownerUsername,
           ownerGroupId: configs.ownerGroupId,
         })
           .from(configs).where(eq(configs.id, body.configId)).get()
-        if (config && !canAccessResource(resolveAccessContext(c), config)) {
+        if (config && !canAccessAiConfigRow(config, resolveAccessContext(c))) {
           throw new ScriptVideoStoreError('所选视频模型配置不存在或无权使用', 404, 'NOT_FOUND')
         }
         const wholeSeconds = config?.provider ? scriptVideoCapabilities(config.provider, body.model.trim())?.wholeSeconds : undefined

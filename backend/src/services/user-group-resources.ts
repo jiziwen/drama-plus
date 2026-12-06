@@ -3,6 +3,13 @@ import { db, schema } from '../db/index.js'
 import { isSiteAdministratorUsername } from '../utils/private-access.js'
 import type { ScriptVideoStore } from './script-video-store.js'
 import { groupExists } from './user-access.js'
+import {
+  addAiConfigGroupIds,
+  getAiConfigGroupIdsMap,
+  reconcileAiConfigGroups,
+  removeGroupsFromAiConfigs,
+  setAiConfigGroupIds,
+} from './ai-config-groups.js'
 
 export const ASSIGNABLE_RESOURCE_KINDS = [
   'script_project',
@@ -23,6 +30,7 @@ export interface AdminResourceItem {
   id: string
   title: string
   ownerGroupId: string | null
+  ownerGroupIds?: string[]
   ownerUsername: string | null
   updatedAt: string
 }
@@ -53,8 +61,6 @@ export async function releaseGroupResourcesToPool(store: ScriptVideoStore, group
   if (!ids.length) return 0
   let released = 0
   db.transaction(tx => {
-    released += tx.update(schema.aiServiceConfigs).set({ ownerGroupId: null, ownerUsername: null })
-      .where(inArray(schema.aiServiceConfigs.ownerGroupId, ids)).run().changes
     released += tx.update(schema.novelProjects).set({ ownerGroupId: null, ownerUsername: null })
       .where(inArray(schema.novelProjects.ownerGroupId, ids)).run().changes
     released += tx.update(schema.downmarketDramas).set({ ownerGroupId: null, ownerUsername: null })
@@ -71,6 +77,7 @@ export async function releaseGroupResourcesToPool(store: ScriptVideoStore, group
     tx.update(schema.apiCallLogs).set({ ownerGroupId: null, ownerUsername: null })
       .where(inArray(schema.apiCallLogs.ownerGroupId, ids)).run()
   })
+  released += removeGroupsFromAiConfigs(ids)
   for (const gid of ids) {
     released += await store.clearDeletedGroup(gid)
   }
@@ -135,8 +142,8 @@ export async function reconcileUserGroupInvariants(store: ScriptVideoStore, extr
     tx.update(schema.downmarketDramas).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.downmarketDramas.ownerGroupId)).run()
     tx.update(schema.novelProjects).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.novelProjects.ownerGroupId)).run()
     tx.update(schema.aiChats).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.aiChats.ownerGroupId)).run()
-    tx.update(schema.aiServiceConfigs).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.aiServiceConfigs.ownerGroupId)).run()
   })
+  reconcileAiConfigGroups(populatedIds)
   await store.releaseGroupsNotIn(populatedIds)
 }
 
@@ -174,6 +181,7 @@ export async function collectAllAdminResources(
   }))
 
   const serviceTypeLabel: Record<string, string> = { text: '文本', image: '图片', video: '视频' }
+  const aiConfigGroupMap = getAiConfigGroupIdsMap()
   for (const cfg of db.select({
     id: schema.aiServiceConfigs.id,
     name: schema.aiServiceConfigs.name,
@@ -184,11 +192,14 @@ export async function collectAllAdminResources(
     updatedAt: schema.aiServiceConfigs.updatedAt,
   }).from(schema.aiServiceConfigs).orderBy(asc(schema.aiServiceConfigs.id)).all()) {
     const typeTag = serviceTypeLabel[cfg.serviceType] || cfg.serviceType
+    const rawGroupIds = aiConfigGroupMap.get(cfg.id) ?? (cfg.ownerGroupId ? [cfg.ownerGroupId] : [])
+    const groupIds = rawGroupIds.filter(gid => populatedGroupIds.has(gid))
     items.push({
       kind: 'ai_config',
       id: String(cfg.id),
       title: `[${typeTag}] ${cfg.name}${cfg.provider ? ` (${cfg.provider})` : ''}`,
-      ownerGroupId: normalizeGroupId(cfg.ownerGroupId),
+      ownerGroupId: groupIds[0] ?? null,
+      ownerGroupIds: groupIds,
       ownerUsername: cfg.ownerUsername ?? null,
       updatedAt: cfg.updatedAt || '',
     })
@@ -297,10 +308,28 @@ export async function collectAllAdminResources(
   return items
 }
 
+export function setAiConfigSharedGroups(configId: number, groupIds: string[]): string[] {
+  if (!Number.isInteger(configId) || configId <= 0) {
+    throw new UserGroupServiceError('AI 服务配置 ID 无效', 400)
+  }
+  const existing = db.select({ id: schema.aiServiceConfigs.id }).from(schema.aiServiceConfigs)
+    .where(eq(schema.aiServiceConfigs.id, configId)).get()
+  if (!existing) throw new UserGroupServiceError('AI 服务配置不存在', 404)
+  const unique = [...new Set(groupIds.map(g => g.trim()).filter(Boolean))]
+  for (const gid of unique) {
+    if (!groupExists(gid)) throw new UserGroupServiceError(`目标分组不存在：${gid}`, 400)
+    if (listMembersOfGroup(gid).length === 0) {
+      throw new UserGroupServiceError('目标分组当前暂无成员，请先添加成员后再共享 AI 服务', 400)
+    }
+  }
+  return setAiConfigGroupIds(configId, unique, { clearOwnerUsernameWhenEmpty: true })
+}
+
 export async function assignResourcesToGroup(
   store: ScriptVideoStore,
   targetGroupId: string | null,
   items: { kind: AssignableResourceKind; id: string }[],
+  mode: 'replace' | 'add' = 'replace',
 ): Promise<number> {
   if (targetGroupId !== null) {
     if (!groupExists(targetGroupId)) {
@@ -332,8 +361,18 @@ export async function assignResourcesToGroup(
       case 'ai_config': {
         const cfgId = Number(item.id)
         if (Number.isInteger(cfgId) && cfgId > 0) {
-          const res = db.update(schema.aiServiceConfigs).set(ownerPatch).where(eq(schema.aiServiceConfigs.id, cfgId)).run()
-          if (res.changes > 0) updated++
+          const exists = db.select({ id: schema.aiServiceConfigs.id }).from(schema.aiServiceConfigs)
+            .where(eq(schema.aiServiceConfigs.id, cfgId)).get()
+          if (exists) {
+            if (targetGroupId === null) {
+              setAiConfigGroupIds(cfgId, [], { clearOwnerUsernameWhenEmpty: true })
+            } else if (mode === 'add') {
+              addAiConfigGroupIds(cfgId, [targetGroupId])
+            } else {
+              setAiConfigGroupIds(cfgId, [targetGroupId])
+            }
+            updated++
+          }
         }
         break
       }

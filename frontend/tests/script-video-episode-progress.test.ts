@@ -11,12 +11,14 @@ const storyboard = {
   prompt: '近景，角色转身。',
 }
 
-test('项目栏保留新增分集与分集选择，移除批量剧本导入', () => {
+test('项目栏保留新增分集与分集选择，支持上移/下移分集，移除批量剧本导入', () => {
   const source = readFileSync(new URL('../app/components/ScriptVideoPreviewProjectBar.vue', import.meta.url), 'utf8')
   const { descriptor } = parse(source)
   const template = descriptor.template!.content
   assert.match(template, /@click="emit\('addEpisode'\)"[^>]*>\s*<Plus[^>]*\/>新增分集/)
   assert.match(template, /@update:model-value="requestEpisode"/)
+  assert.match(template, /requestEpisodeMove\(option\.value,\s*-1\)/)
+  assert.match(template, /requestEpisodeMove\(option\.value,\s*1\)/)
   assert.doesNotMatch(template, /批量导入剧本|importEpisodes/)
 })
 

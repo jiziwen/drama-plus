@@ -361,24 +361,78 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
         return badRequest(c, error instanceof Error ? error.message : '参考图无效，请重新上传。')
       }
     }
-    const selection = midjourney
-      ? dependencies.selectTextImageModel({}, true)
-      : hasReferences
-        ? dependencies.selectReferenceImageModel(input, referenceImages!.length)
-        : dependencies.selectTextImageModel(input)
-    if (!selection) return badRequest(c, midjourney
-      ? '请在模型设置中启用「火灵灵 · Midjourney」的 mj_imagine 模型后重试。'
-      : hasReferences
-        ? '请在设置中启用支持参考图垫图的图片模型，或重新选择模型。'
-        : '请在设置中启用支持文生图的模型，或重新选择图片模型。')
-
-    let isBlendReference = false
-    if (hasReferences) {
+    let snapshot: Awaited<ReturnType<ScriptVideoStore['summary']>> | undefined
+    if (!midjourney && !hasReferences) {
       try {
-        const meta = await dependencies.validateReferenceModel(selection, referenceImages!.length)
+        snapshot = await store.summary(projectId)
+      } catch (error) {
+        if (error instanceof ScriptVideoStoreError) return c.json({ code: error.code, message: error.message }, error.status as ContentfulStatusCode)
+        return badRequest(c, safeTaskError(error))
+      }
+    }
+    const requestedSet = new Set(input.assetIds)
+    const snapshotAssets = (snapshot?.assets ?? []) as ImageAsset[]
+    const snapshotById = new Map(snapshotAssets.map(asset => [asset.id, asset]))
+    let needsText = false
+    let needsBaseReference = false
+    const missingBaseAssets: Array<{ assetId: string; assetName: string; baseName?: string }> = []
+    if (snapshot) {
+      for (const asset of snapshotAssets) {
+        if (!requestedSet.has(asset.id) || asset.imageStatus === 'generating') continue
+        if (!Object.hasOwn(imageAspect, asset.kind)) continue
+        if (!(asset.imagePrompt ?? '').trim()) continue
+        if (asset.baseAssetId) {
+          const base = snapshotById.get(asset.baseAssetId)
+          if (!base?.image?.trim()) {
+            missingBaseAssets.push({ assetId: asset.id, assetName: asset.name, baseName: base?.name })
+          } else {
+            needsBaseReference = true
+          }
+        } else {
+          needsText = true
+        }
+      }
+    }
+    if (!midjourney && !hasReferences && missingBaseAssets.length > 0 && !needsText && !needsBaseReference) {
+      const first = missingBaseAssets[0]!
+      return badRequest(c, first.baseName
+        ? `关联底图资产「${first.baseName}」暂无图片，请先生成或上传底图后再试。`
+        : `资产「${first.assetName}」关联的底图资产不存在，请重新选择或取消关联。`)
+    }
+
+    let textSelection: ProjectModelSelection | undefined
+    let referenceSelection: ProjectModelSelection | undefined
+    let isBlendReference = false
+    if (midjourney) {
+      textSelection = dependencies.selectTextImageModel({}, true)
+      if (!textSelection) return badRequest(c, '请在模型设置中启用「火灵灵 · Midjourney」的 mj_imagine 模型后重试。')
+    } else if (hasReferences) {
+      referenceSelection = dependencies.selectReferenceImageModel(input, referenceImages!.length)
+      if (!referenceSelection) return badRequest(c, '请在设置中启用支持参考图垫图的图片模型，或重新选择模型。')
+      try {
+        const meta = await dependencies.validateReferenceModel(referenceSelection, referenceImages!.length)
         isBlendReference = meta.isBlend
       } catch (error) {
         return badRequest(c, safeTaskError(error))
+      }
+    } else {
+      if (needsText || !needsBaseReference) {
+        textSelection = dependencies.selectTextImageModel(input)
+        if (!textSelection) return badRequest(c, '请在设置中启用支持文生图的模型，或重新选择图片模型。')
+      }
+      if (needsBaseReference) {
+        referenceSelection = dependencies.selectReferenceImageModel(input, 1)
+        if (!referenceSelection) {
+          const hasExplicit = input.configId !== undefined || !!input.model
+          return badRequest(c, hasExplicit
+            ? '当前所选图片模型不支持关联底图垫图生成，请切换到支持参考图的图片模型或选择「默认」后重试。'
+            : '请在设置中启用支持参考图垫图的图片模型，或重新选择模型。')
+        }
+        try {
+          await dependencies.validateReferenceModel(referenceSelection, 1)
+        } catch (error) {
+          return badRequest(c, safeTaskError(error))
+        }
       }
     }
     const overridePrompt = hasReferences && input.prompt !== undefined ? input.prompt.trim() : undefined
@@ -390,9 +444,27 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     for (const requestId of requests.values()) owned.add(requestId)
     try {
       let missingPromptError = false
+      const skippedMissingBase: string[] = []
       const work = await store.mutateImageAssets(projectId, assets => {
         const items: ImageRequest[] = []
+        const byId = new Map((assets as ImageAsset[]).map(asset => [asset.id, asset]))
         const resolvePrompt = (asset: ImageAsset) => (overridePrompt !== undefined ? overridePrompt : (asset.imagePrompt ?? ''))
+        const resolveGeneration = (asset: ImageAsset): { selection: ProjectModelSelection; refs?: string[] } | 'missing-base' | undefined => {
+          if (hasReferences) return { selection: referenceSelection!, refs: referenceImages }
+          if (midjourney) return { selection: textSelection! }
+          if (asset.baseAssetId) {
+            const base = byId.get(asset.baseAssetId)
+            const baseImg = base?.image?.trim()
+            if (!base || !baseImg || !referenceSelection) return 'missing-base'
+            try {
+              return { selection: referenceSelection, refs: validateReferenceImages([baseImg], true) }
+            } catch {
+              return 'missing-base'
+            }
+          }
+          return textSelection ? { selection: textSelection } : undefined
+        }
+        const resolvedByAssetId = new Map<string, { selection: ProjectModelSelection; refs?: string[] }>()
         const eligible = assets.filter((asset: ImageAsset) => {
           if (!requests.has(asset.id) || asset.imageStatus === 'generating') return false
           if (midjourney && asset.kind !== 'scene') return false
@@ -402,6 +474,13 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
             if (hasReferences) missingPromptError = true
             return false
           }
+          const resolved = resolveGeneration(asset)
+          if (resolved === 'missing-base') {
+            skippedMissingBase.push(asset.id)
+            return false
+          }
+          if (!resolved) return false
+          resolvedByAssetId.set(asset.id, resolved)
           return true
         })
         if (!eligible.length) return { assets, result: items }
@@ -411,16 +490,17 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
           if (!running.length && asset.imageBatchId) asset = { ...asset, imageBatchId: undefined }
           if (asset.imageStatus === 'generating' && !asset.imageBatchId) asset = { ...asset, imageBatchId: batchId }
           const requestId = requests.get(asset.id)
-          if (!requestId || asset.imageStatus === 'generating' || (midjourney && asset.kind !== 'scene')) return asset
+          const resolved = resolvedByAssetId.get(asset.id)
+          if (!requestId || !resolved || asset.imageStatus === 'generating' || (midjourney && asset.kind !== 'scene')) return asset
           const prompt = resolvePrompt(asset)
           const aspect = Object.hasOwn(imageAspect, asset.kind) ? imageAspect[asset.kind as keyof typeof imageAspect] : undefined
           if ((!prompt.trim() && !isBlendReference) || !aspect) return asset
           items.push({
             owner: { projectId, assetId: asset.id, requestId },
             prompt,
-            selection,
+            selection: resolved.selection,
             aspect,
-            ...(referenceImages?.length ? { referenceImages } : {}),
+            ...(resolved.refs?.length ? { referenceImages: resolved.refs } : {}),
           })
           return { ...asset, imageTaskId: undefined, imageError: undefined, imageStatus: 'generating', imageRequestId: requestId, imageBatchId: batchId }
         })
@@ -432,9 +512,15 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       if (missingPromptError && !started.length) {
         return badRequest(c, '请填写垫图生成的提示词或修改要求。')
       }
+      if (skippedMissingBase.length && !started.length) {
+        return badRequest(c, '所选资产关联的底图暂无图片，请先生成或上传底图后再试。')
+      }
       queue.push(...work)
       drain()
-      return success(c, { started })
+      return success(c, {
+        started,
+        ...(skippedMissingBase.length ? { skippedMissingBase } : {}),
+      })
     } catch (error) {
       for (const requestId of requests.values()) owned.delete(requestId)
       if (error instanceof ScriptVideoStoreError) return c.json({ code: error.code, message: error.message }, error.status as ContentfulStatusCode)

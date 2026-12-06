@@ -32,6 +32,7 @@ export type ScriptVideoVoiceDescription = z.infer<typeof scriptVideoVoiceDescrip
 export const scriptVideoAssetImageStatuses = ['pending', 'generating', 'completed', 'failed', 'delivery_pending'] as const
 export type ScriptVideoAssetImageFields = {
   imagePrompt?: string
+  baseAssetId?: string
   imageStatus?: typeof scriptVideoAssetImageStatuses[number]
   imageError?: string
   imageTaskId?: number
@@ -54,6 +55,7 @@ export type ScriptVideoAsset = ScriptVideoAssetExtractionFields & {
   originalName?: string
   requiresPromptMention?: true
   image?: string
+  baseAssetId?: string
   voiceAudio?: ScriptVideoVoiceAudio
   voiceMode?: ScriptVideoVoiceMode
 }

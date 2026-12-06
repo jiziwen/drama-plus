@@ -30,7 +30,7 @@ const forbidden = new Set(['__proto__', 'prototype', 'constructor'])
 const ignored: Record<ScriptVideoChange['target'], Set<string>> = {
   project: new Set(['id', 'revision', 'episodeId', 'assets', 'assetPackage', 'episodes', 'loaded', 'summary', 'episodeRevision']),
   asset: new Set(['id']),
-  episode: new Set(['id', 'revision', 'episodeRevision', 'cards', 'tasks', 'busy', 'selectedCardId', 'generationsHistory', 'loaded', 'summary', 'cardCount', 'readyCardCount', 'progress', 'assetPlan', 'assetSourceDigest', 'assetExtractionReady', 'storyboardMode']),
+  episode: new Set(['id', 'revision', 'episodeRevision', 'cards', 'tasks', 'busy', 'selectedCardId', 'generationsHistory', 'loaded', 'summary', 'cardCount', 'readyCardCount', 'progress', 'assetPlan', 'assetSourceDigest', 'assetExtractionReady', 'storyboardMode', 'hasScript', 'hasStoryboard']),
   card: new Set(['id', 'version', 'status', 'videoUrl', 'videoVersions', 'shots', 'assetPlan', 'manualReferenceAssetIds']),
   shot: new Set(['id']),
 }

@@ -81,6 +81,35 @@ export function buildScriptVideoExtractionExistingAssets(assets: ScriptVideoProj
 }
 
 const normalizedName = (s: string) => s.normalize('NFKC').trim().toLowerCase()
+const MAX_VERSION_NAME_SUFFIX = 40
+
+function extractedAssetVersionSuffix(item: Pick<ScriptVideoExtractedAsset, 'name' | 'assetIdentity'>): string {
+  const parts = (item.assetIdentity ?? '').split(/[｜|]/u).slice(1).map(part => part.trim()).filter(Boolean)
+  if (!parts.length) return ''
+  const cleaned = parts
+    .join('·')
+    .replace(/[\s@｜|/\\]+/gu, '')
+    .replace(/^[-_－＿·・:：,，;；]+|[-_－＿·・:：,，;；]+$/gu, '')
+  if (!cleaned) return ''
+  const truncated = [...cleaned].slice(0, MAX_VERSION_NAME_SUFFIX).join('')
+    .replace(/[-_－＿·・:：,，;；（(【\[]+$/gu, '')
+  if (!truncated || normalizedName(item.name).includes(normalizedName(truncated))) return ''
+  return truncated
+}
+
+function resolveUniqueExtractedAssetName(
+  item: Pick<ScriptVideoExtractedAsset, 'name' | 'assetIdentity'>,
+  displayNames: ReadonlySet<string>,
+): string {
+  if (!displayNames.has(normalizedName(item.name))) return item.name
+  const versionSuffix = extractedAssetVersionSuffix(item)
+  const baseName = versionSuffix ? `${item.name}-${versionSuffix}` : item.name
+  if (!displayNames.has(normalizedName(baseName))) return baseName
+  for (let suffix = 2; ; suffix++) {
+    const candidate = `${baseName}-${suffix}`
+    if (!displayNames.has(normalizedName(candidate))) return candidate
+  }
+}
 
 export function mergeProjectAssets(current: ScriptVideoProject['assets'], items: ScriptVideoExtractedAsset[]) {
   const assets = [...current]
@@ -144,8 +173,7 @@ export function mergeProjectAssets(current: ScriptVideoProject['assets'], items:
       if (!added.has(previous.id)) reused.add(previous.id)
       continue
     }
-    let name = item.name
-    for (let suffix = 2; displayNames.has(normalizedName(name)); suffix++) name = `${item.name}-${suffix}`
+    const name = resolveUniqueExtractedAssetName(item, displayNames)
     displayNames.add(normalizedName(name))
     const id = randomUUID()
     const siblingSubjectId = findScriptVideoSiblingSubjectId(assets, item)

@@ -364,6 +364,8 @@ function validateAsset(asset: any) {
     throw new ScriptVideoStoreError('资产主体或版本信息无效')
   if (asset.imagePrompt !== undefined && (typeof asset.imagePrompt !== 'string' || asset.imagePrompt.length > 16000))
     throw new ScriptVideoStoreError('资产生图提示词无效或过长')
+  if (asset.baseAssetId !== undefined && (asset.kind === 'audio' || !validId(asset.baseAssetId) || asset.baseAssetId === asset.id))
+    throw new ScriptVideoStoreError('资产关联底图无效')
   if (asset.imageStatus !== undefined && !scriptVideoAssetImageStatuses.includes(asset.imageStatus))
     throw new ScriptVideoStoreError('资产生图状态无效')
   if ((asset.assetIdentity !== undefined && (typeof asset.assetIdentity !== 'string' || !asset.assetIdentity.trim())) ||
@@ -1669,6 +1671,64 @@ export class ScriptVideoStore {
     return this.catalog.customStylePresets()
   }
 
+  async deleteCustomStylePreset(
+    presetId: string,
+    canEdit?: (owner: { ownerUsername: string | null; ownerGroupId: string | null }) => boolean,
+  ): Promise<{ removedFromProjects: number; updatedProjectIds: string[] }> {
+    await this.init
+    if (!isScriptVideoCustomStyleId(presetId)) {
+      throw new ScriptVideoStoreError('内置风格预设不可删除')
+    }
+    const candidateIds: string[] = []
+    const rows = this.catalog.db.prepare<[], { id: string; shared: string; owner_username: string | null; owner_group_id: string | null }>(
+      'SELECT id, shared, owner_username, owner_group_id FROM projects ORDER BY id ASC',
+    ).all()
+    for (const row of rows) {
+      if (canEdit && !canEdit({ ownerUsername: row.owner_username ?? null, ownerGroupId: row.owner_group_id ?? null })) {
+        continue
+      }
+      if (!row.shared.includes(presetId)) continue
+      candidateIds.push(row.id)
+    }
+    const updatedProjectIds: string[] = []
+    for (const projectId of candidateIds) {
+      const updated = await this.exclusive(projectId, async () => {
+        return this.catalog.db.transaction(() => {
+          const row = this.catalog.project(projectId)
+          if (!row) return false
+          let shared: Record<string, any>
+          try { shared = JSON.parse(row.shared) || {} } catch { return false }
+          const settings = shared.settings
+          if (!settings || typeof settings !== 'object') return false
+          let changed = false
+          if (settings.customStylePresets && typeof settings.customStylePresets === 'object' && Object.hasOwn(settings.customStylePresets, presetId)) {
+            delete settings.customStylePresets[presetId]
+            if (Object.keys(settings.customStylePresets).length === 0) delete settings.customStylePresets
+            changed = true
+          }
+          if (settings.stylePreset && typeof settings.stylePreset === 'object' && settings.stylePreset.id === presetId) {
+            // Keep the project's active style snapshot valid without re-publishing the deleted reusable preset ID.
+            settings.stylePreset = {
+              id: 'custom',
+              name: typeof settings.stylePreset.name === 'string' && settings.stylePreset.name.trim()
+                ? settings.stylePreset.name
+                : '自定义风格',
+              prefix: typeof settings.stylePreset.prefix === 'string' ? settings.stylePreset.prefix : '',
+            }
+            changed = true
+          }
+          if (!changed) return false
+          shared.updatedAt = new Date().toISOString()
+          this.catalog.db.prepare('UPDATE projects SET revision=revision+1, version=version+1, shared=? WHERE id=?')
+            .run(JSON.stringify(shared), projectId)
+          return true
+        }).immediate()
+      })
+      if (updated) updatedProjectIds.push(projectId)
+    }
+    return { removedFromProjects: updatedProjectIds.length, updatedProjectIds }
+  }
+
   async listSummaries() {
     await this.init
     return [
@@ -1925,7 +1985,7 @@ export class ScriptVideoStore {
     const whole = !voiceModesOnly && !imageFieldsOnly && changes.some(change => {
       const fields = [...Object.keys(change.fields || {}), ...(change.unset || [])]
       if (change.target === 'asset') return !change.order && !isPromptScopedAssetAdd(change) && (change.value || change.remove ||
-        fields.some(field => field !== 'description' && field !== 'imagePrompt' &&
+        fields.some(field => field !== 'description' && field !== 'imagePrompt' && field !== 'baseAssetId' &&
           field !== 'voiceDescription' && !field.startsWith('voiceDescription.')))
       return change.target === 'project' && fields.some(field =>
         field === 'settings' || field === 'settings.stylePreset' || field.startsWith('settings.stylePreset.'))
@@ -2043,6 +2103,49 @@ export class ScriptVideoStore {
           const removedEpisodes = snapshot.allEpisodesForRemoval.filter(ep => removedSet.has(ep.id))
           const remainingEpisodes = snapshot.allEpisodesForRemoval.filter(ep => !removedSet.has(ep.id))
           next.assets = cleanupScriptVideoAssetsForDeletedEpisodes(next.assets, removedEpisodes, remainingEpisodes)
+        }
+        const episodeNumberMap = new Map<number, number>()
+        const editedEpisodeIds = new Set<string>()
+        for (const afterEp of next.episodes) {
+          const beforeEp = before.episodes.find(ep => ep.id === afterEp.id)
+          if (beforeEp && typeof beforeEp.number === 'number' && typeof afterEp.number === 'number' && beforeEp.number !== afterEp.number) {
+            episodeNumberMap.set(beforeEp.number, afterEp.number)
+            editedEpisodeIds.add(afterEp.id)
+          }
+        }
+        if (episodeNumberMap.size > 0) {
+          const otherSummaryRows = db.prepare<[string], { id: string; summary: string }>(
+            'SELECT id, summary FROM episodes WHERE project_id=?',
+          ).all(id)
+          const sharedByUntouched = new Set<number>()
+          for (const epRow of otherSummaryRows) {
+            if (editedEpisodeIds.has(epRow.id)) continue
+            try {
+              const summary = JSON.parse(epRow.summary)
+              if (typeof summary?.number === 'number') sharedByUntouched.add(summary.number)
+            } catch { /* ignore malformed summary */ }
+          }
+          for (const oldNum of [...episodeNumberMap.keys()]) {
+            if (sharedByUntouched.has(oldNum)) episodeNumberMap.delete(oldNum)
+          }
+          if (episodeNumberMap.size > 0) {
+            next.assets = next.assets.map((asset: any) => {
+              let changed = false
+              let sourceEpisodes = asset.sourceEpisodes
+              if (Array.isArray(sourceEpisodes) && sourceEpisodes.some((n: number) => episodeNumberMap.has(n))) {
+                sourceEpisodes = [...new Set<number>(sourceEpisodes.map((n: number) => episodeNumberMap.get(n) ?? n))].sort((a, b) => a - b)
+                changed = true
+              }
+              let occurrences = asset.occurrences
+              if (Array.isArray(occurrences) && occurrences.some((occ: any) => typeof occ?.episodeNumber === 'number' && episodeNumberMap.has(occ.episodeNumber))) {
+                occurrences = occurrences.map((occ: any) => typeof occ?.episodeNumber === 'number' && episodeNumberMap.has(occ.episodeNumber)
+                  ? { ...occ, episodeNumber: episodeNumberMap.get(occ.episodeNumber)! }
+                  : occ)
+                changed = true
+              }
+              return changed ? { ...asset, ...(sourceEpisodes !== undefined && { sourceEpisodes }), ...(occurrences !== undefined && { occurrences }) } : asset
+            })
+          }
         }
         const assetsChanged = !isDeepStrictEqual(before.assets, next.assets)
         const saved = db.transaction(() => {

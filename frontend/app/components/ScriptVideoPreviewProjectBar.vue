@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from "vue";
-import { Check, ChevronDown, Plus, Trash2 } from "lucide-vue-next";
+import { ArrowDown, ArrowUp, Check, ChevronDown, Plus, Trash2 } from "lucide-vue-next";
 import BaseSelect from "~/components/BaseSelect.vue";
 import type { ScriptVideoEpisodeProgress } from "~/utils/scriptVideoPreview";
 
@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<{
   projectId: string;
   deletingProjectId?: string;
   deletingEpisodeId?: string;
+  reorderingEpisode?: boolean;
   episodes: {
     id: string;
     number: number;
@@ -28,6 +29,7 @@ const emit = defineEmits<{
   project: [id: string];
   deleteProject: [id: string];
   episode: [id: string];
+  moveEpisode: [id: string, direction: -1 | 1];
   deleteEpisode: [id: string];
   addEpisode: [];
 }>();
@@ -50,7 +52,7 @@ const episodeProgressColors: Record<ScriptVideoEpisodeProgress, string> = {
   '制作中-视频制作': 'tag-info',
   '已完成': 'tag-success',
 };
-const episodeOptions = computed(() => props.episodes.map(episode => {
+const episodeOptions = computed(() => props.episodes.map((episode, index) => {
   const caption = [
     `第${episode.number}集`,
     episode.title,
@@ -61,6 +63,10 @@ const episodeOptions = computed(() => props.episodes.map(episode => {
     caption,
     progress: episode.progress,
     disabled: false,
+    canMoveUp: index > 0,
+    canMoveDown: index < props.episodes.length - 1,
+    moveUpLabel: `上移第${episode.number}集${episode.title ? ' · ' + episode.title : ''}`,
+    moveDownLabel: `下移第${episode.number}集${episode.title ? ' · ' + episode.title : ''}`,
     deleteLabel: `删除第${episode.number}集${episode.title ? ' · ' + episode.title : ''}`,
   };
 }));
@@ -105,6 +111,10 @@ function confirmProjectDeletion() {
 function requestEpisode(requested: string | number) {
   if (typeof requested !== 'string' || !requested || props.selectingEpisode) return;
   emit('episode', requested);
+}
+function requestEpisodeMove(id: string, direction: -1 | 1) {
+  if (props.selectingEpisode || props.deletingEpisodeId || props.reorderingEpisode) return;
+  emit('moveEpisode', id, direction);
 }
 function requestEpisodeDeletion(id: string, close: () => void) {
   if (props.selectingEpisode || props.deletingEpisodeId) return;
@@ -173,6 +183,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
           :placeholder="episodes.length ? '请选择分集' : '暂无分集'"
           :aria-label="episodeSelectionLabel"
           menu-class="vp-workspace-menu"
+          :menu-min-width="320"
           :searchable="false"
           :disabled="!selectedProject || !episodes.length || selectingEpisode"
           @update:model-value="requestEpisode"
@@ -184,19 +195,45 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
             </span>
           </template>
           <template #option-action="{ option, tabIndex, close }">
-            <button
-              type="button"
-              role="menuitem"
-              class="episode-delete"
-              :aria-label="option.deleteLabel"
-              :title="option.deleteLabel"
-              aria-haspopup="dialog"
-              :tabindex="tabIndex"
-              :disabled="!!deletingEpisodeId"
-              @click.stop="requestEpisodeDeletion(option.value, close)"
-            >
-              <Trash2 :size="14" aria-hidden="true" />
-            </button>
+            <div class="episode-row-actions">
+              <button
+                type="button"
+                role="menuitem"
+                class="episode-move"
+                :aria-label="option.moveUpLabel"
+                :title="option.moveUpLabel"
+                :tabindex="tabIndex"
+                :disabled="!option.canMoveUp || !!deletingEpisodeId || !!reorderingEpisode"
+                @click.stop="requestEpisodeMove(option.value, -1)"
+              >
+                <ArrowUp :size="13" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                class="episode-move"
+                :aria-label="option.moveDownLabel"
+                :title="option.moveDownLabel"
+                :tabindex="tabIndex"
+                :disabled="!option.canMoveDown || !!deletingEpisodeId || !!reorderingEpisode"
+                @click.stop="requestEpisodeMove(option.value, 1)"
+              >
+                <ArrowDown :size="13" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                class="episode-delete"
+                :aria-label="option.deleteLabel"
+                :title="option.deleteLabel"
+                aria-haspopup="dialog"
+                :tabindex="tabIndex"
+                :disabled="!!deletingEpisodeId"
+                @click.stop="requestEpisodeDeletion(option.value, close)"
+              >
+                <Trash2 :size="14" aria-hidden="true" />
+              </button>
+            </div>
           </template>
         </BaseSelect>
       </div>
@@ -360,6 +397,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
 }
 .project-choice,
 .project-delete,
+.episode-move,
 .episode-delete {
   display: flex;
   align-items: center;
@@ -383,8 +421,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
 .project-choice[aria-current] {
   color: var(--accent-text);
 }
-.project-delete,
-.episode-delete {
+.project-delete {
   flex: none;
   justify-content: center;
   width: 28px;
@@ -394,13 +431,50 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   opacity: 0;
   pointer-events: none;
 }
+.episode-row-actions {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--vp-corner-radius, 7px);
+  background: var(--bg-2);
+  box-shadow: -8px 0 10px var(--bg-2);
+  flex: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.episode-move {
+  flex: none;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--text-1);
+}
+.episode-delete {
+  flex: none;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  color: var(--action-danger);
+}
 .project-option:hover .project-delete,
 .project-option:focus-within .project-delete,
-.base-select-option-row:hover > .episode-delete,
-.base-select-option:focus-visible + .episode-delete,
-.episode-delete:focus-visible {
+.base-select-option-row:hover > .episode-row-actions,
+.base-select-option-row:focus-within > .episode-row-actions,
+.base-select-option:focus-visible + .episode-row-actions {
   opacity: 1;
   pointer-events: auto;
+}
+.episode-move:hover:not(:disabled),
+.episode-move:focus-visible {
+  color: var(--accent-text);
+  background: var(--accent-bg);
 }
 .project-delete:hover,
 .project-delete:focus-visible,
@@ -409,8 +483,10 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   background: var(--action-danger-bg);
 }
 .project-option .project-delete:disabled,
+.episode-move:disabled,
 .episode-delete:disabled {
   color: var(--text-3);
+  opacity: 0.28;
   cursor: not-allowed;
 }
 .project-delete-dialog {
@@ -451,10 +527,18 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   }
 }
 @media (any-pointer: coarse) {
-  .episode-delete {
+  .episode-row-actions {
+    position: static;
+    transform: none;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
     opacity: 1;
     pointer-events: auto;
-    width: 36px;
+  }
+  .episode-move,
+  .episode-delete {
+    width: 32px;
     height: 36px;
   }
 }

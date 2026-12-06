@@ -151,6 +151,27 @@
         >
           {{ extractionCanceling ? '正在取消…' : '取消提取' }}
         </button>
+        <button
+          v-if="showBatchExtractionButton"
+          type="button"
+          class="btn"
+          :disabled="disabled || !unstartedPendingExtractionCount"
+          :title="batchExtractionTitle"
+          @click="emit('extract-all-episodes')"
+        >
+          <LoaderCircle v-if="(runningExtractionCount ?? 0) > 0 && !unstartedPendingExtractionCount" :size="14" class="animate-spin" aria-hidden="true" />
+          <Sparkles v-else :size="14" aria-hidden="true" />
+          {{ batchExtractionLabel }}
+        </button>
+        <button
+          v-if="(runningExtractionCount ?? 0) > 1"
+          type="button"
+          class="btn btn-ghost btn-sm"
+          :disabled="extractionCanceling"
+          @click="emit('cancel-all-extractions')"
+        >
+          {{ extractionCanceling ? '正在停止…' : `停止全部（${runningExtractionCount}）` }}
+        </button>
         <span v-if="assetExtractionReady && !extractionRunning" class="ep-ready-pill">
           <Check :size="12" aria-hidden="true" />本集资产已提取
         </span>
@@ -236,6 +257,30 @@
         >
           {{ textCancelRequested ? '正在取消…' : '取消生成' }}
         </button>
+        <button
+          v-if="showBatchStoryboardButton"
+          type="button"
+          class="btn"
+          :disabled="disabled || !unstartedPendingStoryboardCount"
+          :title="batchStoryboardTitle"
+          @click="emit('generate-all-storyboards')"
+        >
+          <LoaderCircle v-if="(runningStoryboardCount ?? 0) > 0 && !unstartedPendingStoryboardCount" :size="14" class="animate-spin" aria-hidden="true" />
+          <Clapperboard v-else :size="14" aria-hidden="true" />
+          {{ batchStoryboardLabel }}
+        </button>
+        <button
+          v-if="(runningStoryboardCount ?? 0) > (textRunning ? 1 : 0)"
+          type="button"
+          class="btn btn-ghost btn-sm"
+          :disabled="batchStoryboardCanceling"
+          @click="emit('cancel-all-storyboards')"
+        >
+          {{ batchStoryboardCanceling ? '正在停止…' : `停止全部（${runningStoryboardCount}）` }}
+        </button>
+        <span v-if="otherRunningStoryboardCount > 0" class="ep-concurrent-pill">
+          <LoaderCircle :size="12" class="animate-spin" aria-hidden="true" />后台另有 {{ otherRunningStoryboardCount }} 集分镜生成中
+        </span>
       </div>
     </div>
   </section>
@@ -318,8 +363,15 @@ const props = defineProps<{
   combatMode?: ScriptVideoCombatMode
   customCombatTemplates?: readonly ScriptVideoCombatTemplate[]
   extractionJob?: EpisodeExtractionJob | null
+  episodeCount?: number
+  pendingExtractionCount?: number
+  unstartedPendingExtractionCount?: number
   runningExtractionCount?: number
   extractionCanceling?: boolean
+  pendingStoryboardCount?: number
+  unstartedPendingStoryboardCount?: number
+  runningStoryboardCount?: number
+  batchStoryboardCanceling?: boolean
   textRunning: boolean
   textCancelRequested?: boolean
   applyingStale?: boolean
@@ -333,9 +385,13 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:textSelection': [value: string]
   'extract-episode': [options?: { restartJobId?: string }]
+  'extract-all-episodes': []
   'resume-extraction': [jobId?: string]
   'cancel-extraction': [jobId?: string]
+  'cancel-all-extractions': []
   'generate-storyboard': [options?: GenerateStoryboardPayload]
+  'generate-all-storyboards': []
+  'cancel-all-storyboards': []
   'apply-stale': [jobId: string]
   'cancel-storyboard': []
   'open-production': []
@@ -384,6 +440,45 @@ const extractionResumable = computed(() => props.extractionJob?.status === 'fail
 const otherRunningCount = computed(() =>
   Math.max(0, (props.runningExtractionCount ?? 0) - (extractionRunning.value ? 1 : 0)),
 )
+const otherRunningStoryboardCount = computed(() =>
+  Math.max(0, (props.runningStoryboardCount ?? 0) - (props.textRunning ? 1 : 0)),
+)
+const showBatchExtractionButton = computed(() =>
+  (props.episodeCount ?? 1) > 1 || (props.pendingExtractionCount ?? 0) > 0 || (props.runningExtractionCount ?? 0) > 0,
+)
+const batchExtractionLabel = computed(() => {
+  const running = props.runningExtractionCount ?? 0
+  const unstarted = props.unstartedPendingExtractionCount ?? 0
+  const pending = props.pendingExtractionCount ?? 0
+  if (running > 0 && !unstarted) return `一键提取中（${running} 集）`
+  if (pending > 0) return `一键提取全部资产（${pending} 集）`
+  return '一键提取全部资产'
+})
+const batchExtractionTitle = computed(() => {
+  const pending = props.pendingExtractionCount ?? 0
+  const unstarted = props.unstartedPendingExtractionCount ?? 0
+  if (unstarted > 0) return '按每集逐集并发提取所有待提取分集的资产，无需逐集点入'
+  if ((props.runningExtractionCount ?? 0) > 0) return '所有待提取分集已在后台并发提取中'
+  return pending === 0 ? '所有有剧本的分集资产均已提取' : ''
+})
+const showBatchStoryboardButton = computed(() =>
+  (props.episodeCount ?? 1) > 1 || (props.pendingStoryboardCount ?? 0) > 0 || (props.runningStoryboardCount ?? 0) > 0,
+)
+const batchStoryboardLabel = computed(() => {
+  const running = props.runningStoryboardCount ?? 0
+  const unstarted = props.unstartedPendingStoryboardCount ?? 0
+  const pending = props.pendingStoryboardCount ?? 0
+  if (running > 0 && !unstarted) return `一键生成分镜中（${running} 集）`
+  if (pending > 0) return `一键生成全部分镜（${pending} 集）`
+  return '一键生成全部分镜'
+})
+const batchStoryboardTitle = computed(() => {
+  const unstarted = props.unstartedPendingStoryboardCount ?? 0
+  if (unstarted > 0) return '按每集逐集并发生成所有已提取资产分集的分镜，无需逐集点入'
+  if ((props.runningStoryboardCount ?? 0) > 0) return '所有可生成分镜的分集已在后台运行中'
+  if ((props.pendingExtractionCount ?? 0) > 0) return '请先一键提取资产，再一键生成全部分镜'
+  return '所有已提取资产的分集均已生成分镜'
+})
 
 const extractionBanner = computed(() => {
   const job = props.extractionJob

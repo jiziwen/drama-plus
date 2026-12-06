@@ -307,6 +307,7 @@ export function mergeScriptVideoProjectAsset(
     if (source.imageStatus) target.imageStatus = source.imageStatus
   }
   if (!target.imagePrompt && source.imagePrompt) target.imagePrompt = source.imagePrompt
+  if (!target.baseAssetId && source.baseAssetId && source.baseAssetId !== target.id) target.baseAssetId = source.baseAssetId
   if (target.kind === 'character' || target.kind === 'creature') {
     if (!target.voiceAudio && source.voiceAudio) target.voiceAudio = structuredClone(source.voiceAudio)
     if (!target.voiceDescription && source.voiceDescription) target.voiceDescription = structuredClone(source.voiceDescription)
@@ -314,6 +315,12 @@ export function mergeScriptVideoProjectAsset(
   }
 
   project.assets.splice(sourceIndex, 1)
+  for (const asset of project.assets) {
+    if (asset.baseAssetId === source.id) {
+      if (asset.id === target.id) delete asset.baseAssetId
+      else asset.baseAssetId = target.id
+    }
+  }
 
   let reboundCards = 0
   const oldImageKey = `image:${source.id}`

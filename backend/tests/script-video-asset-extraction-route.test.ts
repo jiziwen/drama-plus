@@ -9,6 +9,8 @@ import { Hono } from 'hono'
 import { mergeProjectAssets, registerScriptVideoAssetExtractionRoutes } from '../src/routes/script-video-asset-extraction.js'
 import { extractScriptVideoAssets, scriptVideoSceneAssetsFromHeadings } from '../src/services/script-video-asset-extraction.js'
 import { mergeScriptVideoProjectVoices, type ScriptVideoVoiceAssignment, type ScriptVideoVoiceProfile } from '../src/services/script-video-project-voices.js'
+import { buildScriptVideoAssetPackage } from '../src/services/script-video-asset-package.js'
+import { annotateScriptVideoAssets } from '../src/services/script-video-mentions.js'
 import { ScriptVideoStore, ScriptVideoStoreError } from '../src/services/script-video-store.js'
 
 test('场景日夜资产分别复用旧版本 ID，丢弃错时段的复用建议', async () => {
@@ -635,4 +637,99 @@ test('按 episodeId 单集提取只标记对应分集就绪并在任务中返回
     await store.close()
     await rm(directory, { recursive: true, force: true })
   }
+})
+
+test('同名多版本资产入库时优先按 assetIdentity 版本段命名，重名再追加数字并保持 @ 引用可用', () => {
+  const existing = [
+    {
+      id: 'chuyi-main',
+      kind: 'character',
+      name: '楚逸',
+      assetIdentity: '楚逸｜大楚皇帝明黄龙袍',
+      subjectId: 'sub-chuyi',
+      image: '/static/chuyi-main.png',
+      imagePrompt: '明黄龙袍',
+      sourceEpisodes: [1],
+    },
+    {
+      id: 'mystery-prop',
+      kind: 'prop',
+      name: '神秘物',
+      assetIdentity: '神秘物',
+      image: '',
+      imagePrompt: '木匣',
+      sourceEpisodes: [1],
+    },
+  ]
+  const incoming = [
+    {
+      kind: 'character' as const,
+      name: '楚逸',
+      assetIdentity: '楚逸｜前世现代通勤装',
+      aliases: [],
+      imagePrompt: '现代通勤西装',
+      sourceTitles: ['第2集'],
+      sourceEpisodes: [2],
+    },
+    {
+      kind: 'character' as const,
+      name: '楚逸',
+      assetIdentity: '楚逸｜大楚皇帝内廷造型',
+      aliases: [],
+      imagePrompt: '内廷常服',
+      sourceTitles: ['第3集'],
+      sourceEpisodes: [3],
+    },
+    {
+      kind: 'character' as const,
+      name: '楚逸',
+      assetIdentity: '楚逸｜前世/现代通勤装',
+      aliases: [],
+      imagePrompt: '同名清洗后再次冲突时的变体',
+      sourceTitles: ['第4集'],
+      sourceEpisodes: [4],
+    },
+    {
+      kind: 'character' as const,
+      name: '神秘物',
+      assetIdentity: '神秘物',
+      aliases: [],
+      imagePrompt: '无版本段重名时仍回退数字后缀',
+      sourceTitles: ['第4集'],
+      sourceEpisodes: [4],
+    },
+  ]
+
+  const { assets, result } = mergeProjectAssets(existing, incoming)
+  assert.deepEqual(result, { added: 4, reused: 0 })
+  assert.deepEqual(
+    assets.map(asset => ({ name: asset.name, originalName: asset.originalName, subjectId: asset.subjectId })),
+    [
+      { name: '楚逸', originalName: undefined, subjectId: 'sub-chuyi' },
+      { name: '神秘物', originalName: undefined, subjectId: undefined },
+      { name: '楚逸-前世现代通勤装', originalName: '楚逸', subjectId: 'sub-chuyi' },
+      { name: '楚逸-大楚皇帝内廷造型', originalName: '楚逸', subjectId: 'sub-chuyi' },
+      { name: '楚逸-前世现代通勤装-2', originalName: '楚逸', subjectId: 'sub-chuyi' },
+      { name: '神秘物-2', originalName: '神秘物', subjectId: undefined },
+    ],
+  )
+
+  const pkg = buildScriptVideoAssetPackage(assets)
+  const chuyiSubject = pkg.subjects.find(subject => subject.id === 'sub-chuyi')!
+  assert.deepEqual(
+    chuyiSubject.versions.map(v => [v.name, v.label]),
+    [
+      ['楚逸', '大楚皇帝明黄龙袍'],
+      ['楚逸-前世现代通勤装', '前世现代通勤装'],
+      ['楚逸-大楚皇帝内廷造型', '大楚皇帝内廷造型'],
+      ['楚逸-前世现代通勤装-2', '前世/现代通勤装'],
+    ],
+  )
+
+  const modern = assets.find(asset => asset.name === '楚逸-前世现代通勤装')!
+  const annotated = annotateScriptVideoAssets('镜头 01（0-5秒）\n画面与动作：@楚逸-前世现代通勤装推开写字楼玻璃门。', assets, [modern.id])
+  assert.equal(annotated.unknown.length, 0)
+  assert.equal(annotated.ambiguous.length, 0)
+  assert.deepEqual(annotated.assetIds, [modern.id])
+  assert.match(annotated.text, /@楚逸-前世现代通勤装推开写字楼玻璃门/u)
 })

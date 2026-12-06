@@ -2,9 +2,9 @@ import Database from 'better-sqlite3'
 import path from 'node:path'
 import type { ScriptVideoJob, ScriptVideoProject } from './script-video-store.js'
 import { isScriptVideoCustomStyleId, isScriptVideoStylePreset, type ScriptVideoStylePreset } from './script-video-style.js'
-import { scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
+import { hasScriptVideoStoryboard, scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
-import { scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
+import { scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
 import type { ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
 import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
 import type { ScriptVideoAssetExtractionTemplate } from './script-video-asset-extraction-mode.js'
@@ -68,6 +68,8 @@ function episodeSummary(episode: ScriptVideoProject['episodes'][number]) {
     stage: episode.stage,
     confirmed: !!episode.confirmed,
     outlineConfirmed: !!episode.outlineConfirmed,
+    hasScript: Boolean(scriptVideoEpisodeAssetScript(episode)),
+    hasStoryboard: hasScriptVideoStoryboard({ cards, production: episode.production }),
     ...(episode.assetSourceDigest && { assetExtractionReady: scriptVideoEpisodeAssetsReady(episode) }),
     progress: scriptVideoEpisodeProgress({ ...episode, cards }),
     progressOverride: episode.progressOverride ?? null,
@@ -348,10 +350,24 @@ export class ScriptVideoDatabase {
   }
 
   summary(row: ProjectRow) {
-    const rows = this.db.prepare<[string], { id: string; summary: string; revision: number }>(
-      'SELECT id,summary,revision FROM episodes WHERE project_id=?',
+    const rows = this.db.prepare<[string], { id: string; summary: string; revision: number; hasScript: number }>(
+      `SELECT id,summary,revision,
+        CASE WHEN length(trim(coalesce(json_extract(document,'$.script'),''))) > 0
+               OR length(trim(coalesce(json_extract(document,'$.confirmedScript'),''))) > 0
+             THEN 1 ELSE 0 END AS hasScript
+       FROM episodes WHERE project_id=?`,
     ).all(row.id)
-    const byId = new Map(rows.map(item => [item.id, { ...JSON.parse(item.summary), revision: item.revision }]))
+    const byId = new Map(rows.map(item => {
+      const parsed = JSON.parse(item.summary)
+      return [item.id, {
+        ...parsed,
+        hasScript: typeof parsed.hasScript === 'boolean' ? parsed.hasScript : Boolean(item.hasScript),
+        hasStoryboard: typeof parsed.hasStoryboard === 'boolean'
+          ? parsed.hasStoryboard
+          : Boolean(parsed.progress === '制作中-视频制作' || parsed.progress === '已完成' || (parsed.cardCount ?? 0) > 0 && parsed.stage === 'production'),
+        revision: item.revision,
+      }]
+    }))
     const project = this.shared(row)
     project.episodes = JSON.parse(row.episode_order).map((id: string) => byId.get(id))
     return project

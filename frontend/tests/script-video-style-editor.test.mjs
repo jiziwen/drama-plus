@@ -140,6 +140,31 @@ test('项目风格可以新增、编辑和删除自定义项，删除后回到�
   assert.equal(style.isScriptVideoStylePreset(emptyCustom), true)
   const emptyMarkup = await renderToString(createSSRApp({ render: () => h(component.default, { modelValue: emptyCustom, presets: [...presets, emptyCustom] }) }))
   assert.match(emptyMarkup, /无风格前缀原文（空字符串）/u)
+
+  // Saved custom styles expose inline delete button and emit deletePreset when allowDeleteSaved is enabled.
+  const savedProps = { modelValue: emptyCustom, presets: [...presets, emptyCustom], allowDeleteSaved: true }
+  const savedMarkup = await renderToString(createSSRApp({ render: () => h(component.default, savedProps) }))
+  assert.match(savedMarkup, /aria-label="删除风格 无风格"/u)
+  assert.doesNotMatch(savedMarkup, /aria-label="删除风格 冷色调"/u)
+  assert.match(savedMarkup, /删除此风格/u)
+  const deletedEvents = []
+  const savedControls = runInNewContext(outputText + '\n;({ removeCustomPreset })', {
+    defineProps: () => savedProps,
+    defineEmits: () => (event, value) => {
+      if (event === 'update:modelValue') savedProps.modelValue = value
+      if (event === 'deletePreset') deletedEvents.push(value)
+    },
+    useId: () => 'test-group',
+    ref: vue.ref,
+    nextTick: vue.nextTick,
+    computed: getter => ({ get value() { return getter() } }),
+    createScriptVideoUuid: () => id.slice('custom-'.length),
+    formatScriptVideoStylePreset: style.formatScriptVideoStylePreset,
+  })
+  savedControls.removeCustomPreset(emptyCustom)
+  assert.equal(savedProps.modelValue.id, 'cool')
+  assert.equal(deletedEvents.length, 1)
+  assert.equal(deletedEvents[0].id, emptyCustom.id)
 })
 
 test('当前内置快照和自定义风格均不显示更新按钮或自动替换前缀', async () => {

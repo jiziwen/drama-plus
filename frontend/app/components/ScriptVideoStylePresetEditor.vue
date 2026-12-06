@@ -3,23 +3,38 @@
     <h3 :id="headingId">项目统一风格</h3>
     <div class="sv-style-toolbar">
       <div class="sv-style-options" role="radiogroup" :aria-labelledby="headingId">
-        <label
+        <div
           v-for="preset in options"
           :key="preset.id"
-          class="sv-style-option"
-          :class="{ selected: modelValue.id === preset.id }"
+          class="sv-style-option-wrap"
         >
-          <input
-            type="radio"
-            :name="groupId"
-            :value="preset.id"
-            :checked="modelValue.id === preset.id"
-            :disabled="disabled"
-            @change="selectPreset(preset)"
-          />
-          <span class="sv-style-swatch" :data-style="preset.id" aria-hidden="true" />
-          <span>{{ preset.name.trim() || '未命名风格' }}</span>
-        </label>
+          <label
+            class="sv-style-option"
+            :class="{ selected: modelValue.id === preset.id, 'has-delete': canDeletePreset(preset) }"
+          >
+            <input
+              type="radio"
+              :name="groupId"
+              :value="preset.id"
+              :checked="modelValue.id === preset.id"
+              :disabled="disabled || deletingPresetId === preset.id"
+              @change="selectPreset(preset)"
+            />
+            <span class="sv-style-swatch" :data-style="preset.id" aria-hidden="true" />
+            <span>{{ preset.name.trim() || '未命名风格' }}</span>
+          </label>
+          <button
+            v-if="canDeletePreset(preset)"
+            type="button"
+            class="sv-style-option-delete"
+            :aria-label="`删除风格 ${preset.name.trim() || '未命名风格'}`"
+            :title="`删除风格 ${preset.name.trim() || '未命名风格'}`"
+            :disabled="disabled || !!deletingPresetId"
+            @click.prevent.stop="removeCustomPreset(preset)"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
       </div>
       <button v-if="customPresets" type="button" class="btn btn-sm sv-style-add" :disabled="disabled || customLimitReached" @click="addCustomPreset">
         <span aria-hidden="true">＋</span> 新增自定义风格
@@ -39,12 +54,23 @@
         风格提示词
         <textarea class="input" :value="modelValue.prefix" :disabled="disabled" maxlength="20000" rows="5" placeholder="填写统一的画风、色调、光影和材质要求（可留空，不附加风格前缀）" @input="editCustomPreset('prefix', $event)" />
       </label>
-      <button type="button" class="btn btn-sm sv-style-remove" :disabled="disabled" @click="removeCustomPreset">删除此风格</button>
+      <button type="button" class="btn btn-sm sv-style-remove" :disabled="disabled || !!deletingPresetId" @click="removeCustomPreset()">删除此风格</button>
     </div>
-    <details v-else class="sv-style-preview">
-      <summary>{{ prefix ? '查看完整前缀原文' : '无风格前缀原文（空字符串）' }}</summary>
-      <pre aria-label="完整前缀原文" v-text="prefix"></pre>
-    </details>
+    <div v-else class="sv-style-preview-bar">
+      <details class="sv-style-preview">
+        <summary>{{ prefix ? '查看完整前缀原文' : '无风格前缀原文（空字符串）' }}</summary>
+        <pre aria-label="完整前缀原文" v-text="prefix"></pre>
+      </details>
+      <button
+        v-if="canDeleteSelectedSavedPreset"
+        type="button"
+        class="btn btn-sm sv-style-remove"
+        :disabled="disabled || !!deletingPresetId"
+        @click="removeCustomPreset(modelValue)"
+      >
+        {{ deletingPresetId === modelValue.id ? '正在删除…' : '删除此风格' }}
+      </button>
+    </div>
   </section>
 </template>
 
@@ -57,11 +83,14 @@ const props = defineProps<{
   modelValue: ScriptVideoStylePreset
   presets: readonly ScriptVideoStylePreset[]
   customPresets?: Readonly<Record<string, ScriptVideoStylePreset>>
+  allowDeleteSaved?: boolean
+  deletingPresetId?: string
   disabled?: boolean
 }>()
 const emit = defineEmits<{
   'update:modelValue': [value: ScriptVideoStylePreset]
   'update:customPresets': [value: Record<string, ScriptVideoStylePreset>]
+  deletePreset: [value: ScriptVideoStylePreset]
 }>()
 
 const groupId = useId()
@@ -70,12 +99,18 @@ const nameInput = ref<HTMLInputElement>()
 const options = computed(() => [...props.presets, ...Object.values(props.customPresets ?? {})])
 const customLimitReached = computed(() => Object.keys(props.customPresets ?? {}).length >= SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT)
 const editingCustomPreset = computed(() => !!props.customPresets && Object.hasOwn(props.customPresets, props.modelValue.id))
+const canDeleteSelectedSavedPreset = computed(() => !!props.allowDeleteSaved && props.modelValue.id.startsWith('custom-') && !editingCustomPreset.value)
 const prefix = computed(() => formatScriptVideoStylePreset(props.modelValue))
 const latestPreset = computed(() => {
   if (props.modelValue.id !== 'cool' && props.modelValue.id !== 'warm') return
   const preset = props.presets.find(item => item.id === props.modelValue.id)
   return preset && preset.prefix !== props.modelValue.prefix ? preset : undefined
 })
+function canDeletePreset(preset: ScriptVideoStylePreset) {
+  if (preset.id === 'cool' || preset.id === 'warm') return false
+  if (props.customPresets && Object.hasOwn(props.customPresets, preset.id)) return true
+  return !!props.allowDeleteSaved && preset.id.startsWith('custom-')
+}
 function selectPreset(preset: ScriptVideoStylePreset) {
   emit('update:modelValue', { ...preset })
 }
@@ -95,13 +130,22 @@ function editCustomPreset(field: 'name' | 'prefix', event: Event) {
   const input = event.target as HTMLInputElement | HTMLTextAreaElement
   writeCustomPreset({ ...props.modelValue, [field]: input.value })
 }
-function removeCustomPreset() {
-  const fallback = props.presets.find(preset => preset.id === 'cool') ?? props.presets[0]
-  if (!fallback) return
-  const drafts = { ...props.customPresets }
-  delete drafts[props.modelValue.id]
-  emit('update:customPresets', drafts)
-  selectPreset(fallback)
+function removeCustomPreset(target: ScriptVideoStylePreset = props.modelValue) {
+  if (!target || target.id === 'cool' || target.id === 'warm') return
+  const targetId = target.id
+  const fallback = props.presets.find(preset => preset.id === 'cool' && preset.id !== targetId)
+    ?? props.presets.find(preset => preset.id !== targetId)
+  if (props.customPresets && Object.hasOwn(props.customPresets, targetId)) {
+    const drafts = { ...props.customPresets }
+    delete drafts[targetId]
+    emit('update:customPresets', drafts)
+  }
+  if (props.modelValue.id === targetId && fallback) {
+    selectPreset(fallback)
+  }
+  if (props.allowDeleteSaved && targetId.startsWith('custom-')) {
+    emit('deletePreset', { ...target })
+  }
 }
 </script>
 
@@ -114,6 +158,12 @@ function removeCustomPreset() {
   font-weight: 600;
 }
 .sv-style-toolbar, .sv-style-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sv-style-option-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
 .sv-style-option {
   display: inline-flex;
   position: relative;
@@ -128,7 +178,37 @@ function removeCustomPreset() {
   cursor: pointer;
   max-width: 100%;
 }
+.sv-style-option.has-delete { padding-right: 30px; }
 .sv-style-option > span:last-child { overflow-wrap: anywhere; }
+.sv-style-option-delete {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.sv-style-option-wrap:hover .sv-style-option-delete,
+.sv-style-option-delete:focus-visible { opacity: 1; }
+.sv-style-option-delete:hover,
+.sv-style-option-delete:focus-visible {
+  color: var(--danger);
+  background: var(--action-danger-bg, rgba(239, 68, 68, 0.14));
+}
+.sv-style-option-delete:disabled { opacity: 0.35; cursor: not-allowed; }
+.sv-style-preview-bar { display: grid; gap: 8px; }
 .sv-style-option.selected {
   border-color: var(--accent);
   background: var(--accent-bg);

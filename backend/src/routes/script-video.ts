@@ -6,7 +6,8 @@ import {
   registerScriptVideoAssetExtractionRoutes,
 } from './script-video-asset-extraction.js'
 import { extractScriptVideoAssets } from '../services/script-video-asset-extraction.js'
-import { episodeAssetSourceDigest, scriptVideoAssetBelongsToEpisode } from '../services/script-video-episode-assets.js'
+import { episodeAssetSourceDigest, scriptVideoAssetBelongsToEpisode, scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from '../services/script-video-episode-assets.js'
+import { hasScriptVideoStoryboard } from '../services/script-video-episode-progress.js'
 import { createScriptVideoAssetImages } from './script-video-asset-images.js'
 import { registerScriptVideoVoiceGenerationRoutes } from './script-video-voice-generation.js'
 import { listGalleryHomeMediaByScriptProject, resolveGalleryDramaForScriptProject, softDeleteGalleryForScriptProject } from './asset-gallery.js'
@@ -68,7 +69,7 @@ import { assertScriptVideoFormal, getScriptVideoContentWarnings, ScriptVideoAIEr
 import { scriptVideoAssetBindingIssues } from '../services/script-video-asset-bindings.js'
 import { planScriptVideoEpisodeAssets } from '../services/script-video-asset-plan.js'
 import { annotateScriptVideoAssets } from '../services/script-video-mentions.js'
-import { hasScriptVideoPromptBody, isScriptVideoStylePreset, scriptVideoPromptStylePrefix, type ScriptVideoStylePreset } from '../services/script-video-style.js'
+import { hasScriptVideoPromptBody, isScriptVideoCustomStyleId, isScriptVideoStylePreset, scriptVideoPromptStylePrefix, type ScriptVideoStylePreset } from '../services/script-video-style.js'
 import { getCurrentScriptVideoStylePresets } from '../services/script-video-style-source.js'
 import { stylePresetSeeds } from '../db/sqlite-schema.js'
 import {
@@ -657,6 +658,82 @@ export function createScriptVideoRoutes(
     `${project}/${episode}/${session}/${request}`
   const isVideoRequestId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(value)
   const aiJobControllers = new Map<string, AbortController>()
+  const DEFAULT_BATCH_STORYBOARD_CONCURRENCY = 3
+  const MAX_BATCH_STORYBOARD_CONCURRENCY = 5
+  class StoryboardConcurrencyPool {
+    private running = 0
+    private limit = DEFAULT_BATCH_STORYBOARD_CONCURRENCY
+    private readonly waiters: Array<{ grant: () => void }> = []
+    setLimit(limit?: number) {
+      if (limit !== undefined && Number.isInteger(limit) && limit >= 1 && limit <= MAX_BATCH_STORYBOARD_CONCURRENCY) {
+        this.limit = limit
+        this.drain()
+      }
+    }
+    private drain() {
+      while (this.running < this.limit && this.waiters.length) {
+        const next = this.waiters.shift()!
+        this.running++
+        next.grant()
+      }
+    }
+    acquire(signal: AbortSignal): Promise<() => void> {
+      if (signal.aborted) return Promise.reject(signal.reason ?? new Error('任务已取消'))
+      const release = () => {
+        let released = false
+        return () => {
+          if (released) return
+          released = true
+          this.running = Math.max(0, this.running - 1)
+          this.drain()
+        }
+      }
+      if (this.running < this.limit) {
+        this.running++
+        return Promise.resolve(release())
+      }
+      return new Promise<() => void>((resolve, reject) => {
+        const onAbort = () => {
+          const idx = this.waiters.indexOf(entry)
+          if (idx >= 0) this.waiters.splice(idx, 1)
+          reject(signal.reason ?? new Error('任务已取消'))
+        }
+        const entry = {
+          grant: () => {
+            signal.removeEventListener('abort', onAbort)
+            if (signal.aborted) {
+              this.running = Math.max(0, this.running - 1)
+              this.drain()
+              reject(signal.reason ?? new Error('任务已取消'))
+              return
+            }
+            resolve(release())
+          },
+        }
+        signal.addEventListener('abort', onAbort, { once: true })
+        this.waiters.push(entry)
+      })
+    }
+  }
+  const storyboardPools = new Map<string, StoryboardConcurrencyPool>()
+  const storyboardPoolFor = (projectId: string, concurrency?: number) => {
+    let pool = storyboardPools.get(projectId)
+    if (!pool) {
+      pool = new StoryboardConcurrencyPool()
+      storyboardPools.set(projectId, pool)
+    }
+    if (concurrency !== undefined) pool.setLimit(concurrency)
+    return pool
+  }
+  async function listLatestStoryboardJobs(projectId: string) {
+    const all = await store.listJobs(projectId)
+    const latestByEpisode = new Map<string, ScriptVideoJob>()
+    for (const job of all) {
+      if (job.action !== 'storyboard' || !job.episodeId) continue
+      latestByEpisode.set(job.episodeId, job)
+    }
+    return [...latestByEpisode.values()]
+  }
 
   function queuedReferenceCards(project: ScriptVideoProject, episodeId: string, session?: string | null, requestId?: string) {
     const index = project.episodes.findIndex(episode => episode.id === episodeId)
@@ -901,6 +978,35 @@ export function createScriptVideoRoutes(
         }
       }
       return success(c, [...byId.values()])
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+  app.delete('/custom-style-presets/:presetId', async (c) => {
+    try {
+      const presetId = c.req.param('presetId')
+      if (!isScriptVideoCustomStyleId(presetId)) {
+        throw new ScriptVideoStoreError('内置风格预设不可删除')
+      }
+      const ctx = resolveAccessContext(c)
+      const { removedFromProjects, updatedProjectIds } = await store.deleteCustomStylePreset(
+        presetId,
+        owner => canAccessResource(ctx, owner),
+      )
+      let removedFromSettings = 0
+      const settingsRows = db.select().from(schema.stylePresets).all()
+        .filter(row => !legacySeedStyleValues.has(row.value) && settingsStylePresetId(row.value) === presetId)
+      for (const row of settingsRows) {
+        db.delete(schema.stylePresets).where(eq(schema.stylePresets.id, row.id)).run()
+        removedFromSettings++
+      }
+      return success(c, {
+        deleted: true,
+        id: presetId,
+        removedFromProjects,
+        removedFromSettings,
+        updatedProjectIds,
+      })
     } catch (e) {
       return respondError(c, e)
     }
@@ -1652,6 +1758,245 @@ export function createScriptVideoRoutes(
       }
     },
   )
+  app.get('/projects/:id/storyboards/jobs', async (c) => {
+    try {
+      const id = c.req.param('id')
+      c.header('Cache-Control', 'no-store')
+      return success(c, {
+        jobs: await listLatestStoryboardJobs(id),
+        concurrency: DEFAULT_BATCH_STORYBOARD_CONCURRENCY,
+      })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+  app.post('/projects/:id/storyboards/batch', async (c) => {
+    try {
+      const id = c.req.param('id')
+      const body = await c.req.json().catch(() => ({})) || {}
+      const requestedMode = body.storyboardMode ?? DEFAULT_SCRIPT_VIDEO_STORYBOARD_MODE
+      if (!isScriptVideoStoryboardMode(requestedMode))
+        throw new ScriptVideoStoreError('分镜模式无效，请选择内置模式或有效的自定义分镜模板')
+      const accessCtx = resolveAccessContext(c)
+      const requestedTemplateId = customStoryboardTemplateId(requestedMode)
+      const requestedCustomTemplate = requestedTemplateId
+        ? await store.getStoryboardTemplate(requestedTemplateId)
+        : undefined
+      if (requestedTemplateId && (!requestedCustomTemplate || !canAccessResource(accessCtx, requestedCustomTemplate)))
+        throw new ScriptVideoStoreError('所选自定义分镜模板不存在，请重新选择或先创建模板', 404, 'TEMPLATE_NOT_FOUND')
+      if (body.combatMode !== undefined && !isScriptVideoCombatMode(body.combatMode))
+        throw new ScriptVideoStoreError('打斗提示词模式无效，请选择内置打斗或有效的自定义打斗模板')
+      const combatTemplatesById = new Map((await store.listCombatTemplates()).map(item => [item.id, item]))
+      const requestedCombatTemplateId = customCombatTemplateId(body.combatMode)
+      if (body.combatEnabled !== false && requestedCombatTemplateId && !combatTemplatesById.has(requestedCombatTemplateId))
+        throw new ScriptVideoStoreError('所选自定义打斗模板不存在，请重新选择或先创建模板', 404, 'COMBAT_TEMPLATE_NOT_FOUND')
+      if (body.assetExtractionMode !== undefined && !isScriptVideoAssetExtractionMode(body.assetExtractionMode))
+        throw new ScriptVideoStoreError('资产提取模板模式无效，请选择内置模板或有效的自定义资产提取模板')
+      const requestedAssetExtractionTemplateId = customAssetExtractionTemplateId(body.assetExtractionMode)
+      const requestedAssetExtractionTemplate = requestedAssetExtractionTemplateId
+        ? await store.getAssetExtractionTemplate(requestedAssetExtractionTemplateId)
+        : undefined
+      if (requestedAssetExtractionTemplateId && (!requestedAssetExtractionTemplate || !canAccessResource(accessCtx, requestedAssetExtractionTemplate)))
+        throw new ScriptVideoStoreError('所选自定义资产提取模板不存在，请重新选择或先创建模板', 404, 'ASSET_EXTRACTION_TEMPLATE_NOT_FOUND')
+      const rawConcurrency = body.concurrency
+      const concurrency = Number.isInteger(rawConcurrency) && rawConcurrency >= 1 && rawConcurrency <= MAX_BATCH_STORYBOARD_CONCURRENCY
+        ? rawConcurrency
+        : DEFAULT_BATCH_STORYBOARD_CONCURRENCY
+      const force = body.force === true
+      const episodeFilter = Array.isArray(body.episodeIds) && body.episodeIds.length
+        ? new Set(body.episodeIds.filter((value: unknown): value is string => typeof value === 'string' && value.length > 0))
+        : undefined
+
+      const project = await store.get(id)
+      const extractionJobs = await store.assetExtractionJobsFor(id)
+      const activeExtractionJobs = extractionJobs.list(id).filter(item => item.status === 'running')
+      const projectWideExtracting = activeExtractionJobs.some(item => !item.episodeIds?.length)
+      const extractingEpisodeIds = new Set(activeExtractionJobs.flatMap(item => item.episodeIds ?? []))
+      const existingJobs = await store.listJobs(id)
+      const activeStoryboardEpisodeIds = new Set(
+        existingJobs
+          .filter(item => item.action !== 'video' && (item.status === 'queued' || item.status === 'running'))
+          .map(item => item.episodeId),
+      )
+
+      const sortedEpisodes = [...project.episodes].sort((a, b) => a.number - b.number)
+      const targets: typeof sortedEpisodes = []
+      let skippedUnextracted = 0
+      let skippedExtracting = 0
+      let skippedRunning = 0
+      for (const episode of sortedEpisodes) {
+        if (episodeFilter && !episodeFilter.has(episode.id)) continue
+        const scriptText = scriptVideoEpisodeAssetScript(episode)
+        if (!scriptText) continue
+        if (!episodeFilter && !force && hasScriptVideoStoryboard(episode)) continue
+        if (activeStoryboardEpisodeIds.has(episode.id)) {
+          skippedRunning++
+          continue
+        }
+        if (projectWideExtracting || extractingEpisodeIds.has(episode.id)) {
+          skippedExtracting++
+          continue
+        }
+        if (!scriptVideoEpisodeAssetsReady(episode)) {
+          skippedUnextracted++
+          continue
+        }
+        targets.push(episode)
+      }
+
+      if (!targets.length) {
+        if (skippedRunning > 0) {
+          return success(c, {
+            status: 'running' as const,
+            started: 0,
+            concurrency,
+            skippedUnextracted,
+            skippedExtracting,
+            jobs: await listLatestStoryboardJobs(id),
+          })
+        }
+        if (skippedExtracting > 0) {
+          throw new ScriptVideoStoreError('部分分集正在提取资产，请等资产提取完成后再一键生成分镜。', 409, 'EXTRACTION_ACTIVE')
+        }
+        if (skippedUnextracted > 0) {
+          throw new ScriptVideoStoreError(`有 ${skippedUnextracted} 集尚未提取资产，请先「一键提取资产」后再生成分镜。`, 400, 'ASSETS_NOT_EXTRACTED')
+        }
+        if (!sortedEpisodes.some(scriptVideoEpisodeAssetScript)) {
+          throw new ScriptVideoStoreError('请先导入或保存剧本。')
+        }
+        return success(c, {
+          status: 'up-to-date' as const,
+          started: 0,
+          concurrency,
+          skippedUnextracted: 0,
+          skippedExtracting: 0,
+          jobs: await listLatestStoryboardJobs(id),
+        })
+      }
+
+      const pool = storyboardPoolFor(id, concurrency)
+      let startedCount = 0
+      const jobPayload = {
+        ...body,
+        storyboardMode: requestedMode,
+      }
+      for (const target of targets) {
+        const prepared = await store.mutateEpisode(id, target.id, (record) => {
+          const ep = episodeOf(record.project, target.id)
+          if (record.jobs.some(item =>
+            item.episodeId === target.id && item.action !== 'video' &&
+            (item.status === 'queued' || item.status === 'running'))) {
+            return { result: null, recordChanged: false }
+          }
+          const rawScript = ep.script?.trim() || ep.confirmedScript?.trim() || ''
+          if (!rawScript) return { result: null, recordChanged: false }
+          if (!ep.confirmed || (ep.script?.trim() && ep.confirmedScript.trim() !== ep.script.trim())) {
+            ep.confirmedScript = ep.script?.trim() ? ep.script : ep.confirmedScript
+            ep.confirmed = true
+          }
+          const autoSelectCharacterBases = body.autoSelectCharacterBases ?? record.project.settings?.autoSelectCharacterBases
+          if (autoSelectCharacterBases !== undefined && (!Array.isArray(autoSelectCharacterBases) || autoSelectCharacterBases.length >= 100 || autoSelectCharacterBases.some((name: unknown) => typeof name !== 'string' || !name.trim() || name.length > 100)))
+            throw new ScriptVideoStoreError('允许模型选择造型的人物名单无效')
+          const effectiveCombat = (body.combatEnabled ?? record.project.settings?.combatEnabled) !== false
+          const effectiveCombatMode = isScriptVideoCombatMode(body.combatMode ?? record.project.settings?.combatMode)
+            ? (body.combatMode ?? record.project.settings?.combatMode) as ScriptVideoCombatMode
+            : DEFAULT_SCRIPT_VIDEO_COMBAT_MODE
+          const effectiveCombatTemplateId = effectiveCombat ? customCombatTemplateId(effectiveCombatMode) : undefined
+          const effectiveCustomCombatTemplate = effectiveCombatTemplateId ? combatTemplatesById.get(effectiveCombatTemplateId) : undefined
+          if (effectiveCombatTemplateId && !effectiveCustomCombatTemplate) {
+            throw new ScriptVideoStoreError('所选自定义打斗模板不存在，请重新选择或先创建模板', 404, 'COMBAT_TEMPLATE_NOT_FOUND')
+          }
+          const resumeSnapshot = storyboardResumeSnapshot(record.project, target.id, jobPayload, requestedMode, requestedCustomTemplate, effectiveCustomCombatTemplate)
+          const resumeKey = resumeSnapshot.key
+          const resumable = record.jobs.slice().reverse().filter(item =>
+            item.action === 'storyboard' && item.episodeId === target.id && item.resumeKey &&
+            (item.status === 'canceled' || hasResumableStoryboardCheckpoint(item)))
+          const lastResume = resumable.find(item => item.resumeKey === resumeKey)
+          const previous = lastResume && hasResumableStoryboardCheckpoint(lastResume) ? lastResume : undefined
+          const freshAfterFailure = body.restartFromScript === true || previous?.code === 'STORYBOARD_SKILL_CHANGED' ||
+            previous?.code === 'STORYBOARD_REPAIRS_EXHAUSTED'
+          const checkpoint = previous?.checkpoint && !freshAfterFailure ? structuredClone(previous.checkpoint) : undefined
+          const now = new Date().toISOString()
+          const job: ScriptVideoJob & { action: Action } = {
+            id: `job-${randomUUID()}`,
+            projectId: id,
+            episodeId: target.id,
+            action: 'storyboard',
+            status: 'queued',
+            createdAt: now,
+            updatedAt: now,
+            storyboardMode: requestedMode,
+            resumeKey: resumeSnapshot.key,
+            resumeParts: resumeSnapshot.parts,
+            ...(checkpoint ? { checkpoint } : {}),
+            ...(previous?.assetExtractionCheckpoint && !freshAfterFailure && { assetExtractionCheckpoint: structuredClone(previous.assetExtractionCheckpoint) }),
+            progress: checkpoint && previous?.progress
+              ? structuredClone(previous.progress)
+              : { phase: isCustomScriptVideoStoryboardMode(requestedMode) ? 'generating' as const : 'planning' as const, completed: 0, total: 0 },
+          }
+          record.jobs.push(job)
+          return { result: { job } }
+        })
+        if (!prepared) continue
+        startedCount++
+        const controller = new AbortController()
+        aiJobControllers.set(prepared.job.id, controller)
+        void (async () => {
+          let releaseSlot: (() => void) | undefined
+          try {
+            releaseSlot = await pool.acquire(controller.signal)
+            controller.signal.throwIfAborted()
+            const freshProject = await store.get(id)
+            controller.signal.throwIfAborted()
+            const freshBase = digest(freshProject, prepared.job.episodeId, 'storyboard')
+            await runAIJob(prepared.job, freshProject, freshBase, jobPayload, controller.signal)
+          } catch {
+            // Aborted while waiting for a concurrency slot or handled inside runAIJob.
+          } finally {
+            releaseSlot?.()
+            aiJobControllers.delete(prepared.job.id)
+          }
+        })()
+      }
+
+      return created(c, {
+        status: 'running' as const,
+        started: startedCount,
+        concurrency,
+        skippedUnextracted,
+        skippedExtracting,
+        jobs: await listLatestStoryboardJobs(id),
+      })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
+  app.post('/projects/:id/storyboards/cancel-all', async (c) => {
+    try {
+      const id = c.req.param('id')
+      const session = scriptVideoSession(c.req.header(SESSION_HEADER))
+      const all = await store.listJobs(id)
+      const active = all.filter(item => item.action === 'storyboard' && (item.status === 'queued' || item.status === 'running'))
+      let canceledCount = 0
+      for (const item of active) {
+        try {
+          const canceled = await store.cancelTextJob(id, item.id, session)
+          if (canceled.status === 'canceled') {
+            aiJobControllers.get(item.id)?.abort()
+            canceledCount++
+          }
+        } catch {
+          // Job may have already finished before cancel ran.
+        }
+      }
+      return success(c, {
+        canceledCount,
+        jobs: await listLatestStoryboardJobs(id),
+      })
+    } catch (e) {
+      return respondError(c, e)
+    }
+  })
   function commitStoryboardOrOutlineResult(
     record: { project: ScriptVideoProject },
     target: ScriptVideoProject['episodes'][number],

@@ -8,10 +8,12 @@
       :episodes="episodeOptions"
       :episode-id="episodeOpen ? selectedEpisodeId : ''"
       :deleting-episode-id="deletingEpisodeId"
+      :reordering-episode="reorderingEpisode"
       :selecting-episode="episodeNavigationBusy"
       @project="selectProject"
       @delete-project="deleteProject"
       @episode="selectEpisode"
+      @move-episode="moveEpisode"
       @delete-episode="requestEpisodeDeletion"
       @add-episode="addEpisode"
     >
@@ -153,8 +155,15 @@
           :combat-mode="projectCombatMode"
           :custom-combat-templates="combatTemplates"
           :extraction-job="currentEpisodeExtractionJob"
+          :episode-count="currentProject.episodes.length"
+          :pending-extraction-count="pendingExtractionEpisodeCount"
+          :unstarted-pending-extraction-count="unstartedPendingExtractionCount"
           :running-extraction-count="runningExtractionJobs.length"
           :extraction-canceling="assetExtractionCanceling"
+          :pending-storyboard-count="pendingStoryboardEpisodeCount"
+          :unstarted-pending-storyboard-count="unstartedPendingStoryboardCount"
+          :running-storyboard-count="runningStoryboardJobs.length"
+          :batch-storyboard-canceling="batchStoryboardCanceling"
           :text-running="!!currentTextRun"
           :text-cancel-requested="!!currentTextRun?.cancelRequested"
           :applying-stale="!!applyingStaleJobId"
@@ -165,9 +174,13 @@
           :ai-error-summary="currentAIError ? summarizeAIError(currentAIError) : ''"
           @update:text-selection="projectTextSelection = $event"
           @extract-episode="extractEpisodeAssets"
+          @extract-all-episodes="extractAllPendingAssets()"
           @resume-extraction="resumeAssetExtraction"
           @cancel-extraction="cancelAssetExtraction"
+          @cancel-all-extractions="cancelAllAssetExtractions()"
           @generate-storyboard="generateEpisodeStoryboard"
+          @generate-all-storyboards="generateAllPendingStoryboards()"
+          @cancel-all-storyboards="cancelAllBatchStoryboards()"
           @apply-stale="applyStaleStoryboard"
           @cancel-storyboard="cancelTextGeneration"
           @open-production="navigateStage('production')"
@@ -198,7 +211,7 @@
             >
               <LoaderCircle v-if="runningExtractionJobs.length && !unstartedPendingExtractionCount" :size="13" class="animate-spin" aria-hidden="true" />
               <Sparkles v-else :size="13" aria-hidden="true" />
-              {{ runningExtractionJobs.length && !unstartedPendingExtractionCount ? `并发提取中（${runningExtractionJobs.length} 集）` : `并发提取全剧（${pendingExtractionEpisodeCount} 集）` }}
+              {{ runningExtractionJobs.length && !unstartedPendingExtractionCount ? `一键提取中（${runningExtractionJobs.length} 集）` : `一键提取全部资产（${pendingExtractionEpisodeCount} 集）` }}
             </button>
             <button
               v-if="runningExtractionJobs.length > 1"
@@ -887,6 +900,9 @@
                   v-model="newProjectStyle"
                   v-model:custom-presets="newProjectCustomStylesDraft"
                   :presets="newProjectStylePresets"
+                  allow-delete-saved
+                  :deleting-preset-id="deletingStylePresetId"
+                  @delete-preset="deleteSavedCustomStylePreset"
                 />
                 <p v-if="!validNewProjectStyle" class="vp-modal-description" role="status">请为自定义风格填写名称（风格提示词可留空）。</p>
               </div>
@@ -911,7 +927,10 @@
                   v-model="projectStyleDraft"
                   v-model:custom-presets="projectCustomStylesDraft"
                   :presets="projectStylePresets"
+                  allow-delete-saved
+                  :deleting-preset-id="deletingStylePresetId"
                   :disabled="savingStyle || !canEditSharedProject"
+                  @delete-preset="deleteSavedCustomStylePreset"
                 />
                 <p v-if="!validProjectStyle" class="vp-modal-description" role="status">请为每个自定义风格填写名称（风格提示词可留空）。</p>
               </div>
@@ -1460,7 +1479,7 @@
           </div>
         </form>
         <div
-          v-for="{ asset, label } in editingManagedAsset && !managedAssetChildDraft && !managedAssetMergeDraft ? [editingManagedAsset] : []"
+          v-for="{ asset, label, parentAsset, subjectAssetIds } in editingManagedAsset && !managedAssetChildDraft && !managedAssetMergeDraft ? [editingManagedAsset] : []"
           :key="asset.id"
           class="vp-asset-edit-row"
           :title="asset.sourcePath || asset.name"
@@ -1584,6 +1603,16 @@
             </div>
             <p v-if="asset.imageError && (asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending')" class="vp-asset-error" role="status">{{ asset.imageError }}</p>
           </div>
+          <ScriptVideoAssetBasePicker
+            v-if="asset.kind !== 'audio'"
+            :asset="asset"
+            :assets="assets"
+            :parent-asset="parentAsset"
+            :subject-asset-ids="subjectAssetIds"
+            :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id)"
+            @select="setManagedAssetBaseAsset(asset, $event)"
+            @preview="({ image, name, trigger }) => assetImagePreview?.open(image, name, trigger)"
+          />
           <div class="vp-asset-edit-actions">
             <button
               v-if="canRetryAssetImageDelivery(asset)"
@@ -1897,6 +1926,7 @@ import {
 import { toast } from 'vue-sonner'
 import { onBeforeRouteLeave } from 'vue-router'
 import AssetImagePreview from '~/components/AssetImagePreview.vue'
+import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.vue'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
 import { useScriptVideoAssetImageProgress } from '~/composables/useScriptVideoAssetImageProgress'
@@ -2051,6 +2081,8 @@ type PreviewEpisode = {
   confirmed: boolean
   outlineConfirmed: boolean
   outlineDurationPolicy?: '30-except-tail-v1'
+  hasScript?: boolean
+  hasStoryboard?: boolean
   assetExtractionReady?: boolean
   cardCount?: number
   characterAppearanceNotes?: string
@@ -2260,6 +2292,7 @@ let lastViewPosition: ScriptVideoViewPosition | undefined
 const episodeAccessNotice = ref('')
 const deletingProjectId = ref('')
 const deletingEpisodeId = ref('')
+const reorderingEpisode = ref(false)
 const episodeDeleteDialog = ref<HTMLDialogElement>()
 const episodeDeleteTitleId = useId()
 const episodeDeleteMessageId = useId()
@@ -2500,23 +2533,55 @@ const runningExtractionSummary = computed(() => {
   const list = epNumbers.length ? `（第 ${epNumbers.slice(0, 6).join('、')}${epNumbers.length > 6 ? '…' : ''} 集）` : ''
   return `正在并发提取 ${running.length} 集资产${list}…`
 })
+function episodeHasScript(episode: PreviewEpisode) {
+  if (episode._loaded !== false) return Boolean(episode.script?.trim() || episode.confirmedScript?.trim())
+  if (typeof episode.hasScript === 'boolean') return episode.hasScript
+  return Boolean(episode.confirmed || (episode.cardCount ?? 0) > 0 || episode.progress)
+}
+function episodeHasStoryboard(episode: PreviewEpisode) {
+  if (episode._loaded !== false) return hasScriptVideoStoryboard(episode)
+  if (typeof episode.hasStoryboard === 'boolean') return episode.hasStoryboard
+  return Boolean(episode.progress === '制作中-视频制作' || episode.progress === '已完成' || ((episode.cardCount ?? 0) > 0 && episode.stage === 'production'))
+}
 const pendingExtractionEpisodeCount = computed(() =>
-  currentProject.value.episodes.filter(episode => {
-    if (episode.assetExtractionReady) return false
-    if (episode._loaded === false) return Boolean(episode.confirmed || (episode.cardCount ?? 0) > 0 || (episode.progress && episode.progress !== '待制作'))
-    return Boolean(episode.script?.trim() || episode.confirmedScript?.trim())
-  }).length,
+  currentProject.value.episodes.filter(episode => !episode.assetExtractionReady && episodeHasScript(episode)).length,
 )
 const unstartedPendingExtractionCount = computed(() => {
   const running = runningExtractionJobs.value
   const projectWideRunning = running.some(job => !job.episodeIds?.length)
   if (projectWideRunning) return 0
   const runningEpIds = new Set(running.flatMap(job => job.episodeIds ?? []))
-  return currentProject.value.episodes.filter(episode => {
-    if (episode.assetExtractionReady || runningEpIds.has(episode.id)) return false
-    if (episode._loaded === false) return Boolean(episode.confirmed || (episode.cardCount ?? 0) > 0 || (episode.progress && episode.progress !== '待制作'))
-    return Boolean(episode.script?.trim() || episode.confirmedScript?.trim())
-  }).length
+  return currentProject.value.episodes.filter(episode =>
+    !episode.assetExtractionReady && !runningEpIds.has(episode.id) && episodeHasScript(episode),
+  ).length
+})
+const storyboardBatchJobs = reactive(new Map<string, ScriptVideoClientJob[]>())
+const batchStoryboardCanceling = ref(false)
+const DEFAULT_BATCH_STORYBOARD_CONCURRENCY = 3
+const projectStoryboardJobs = computed(() => storyboardBatchJobs.get(currentProject.value.id) ?? [])
+const runningStoryboardJobs = computed(() =>
+  projectStoryboardJobs.value.filter(job => job.status === 'queued' || job.status === 'running'),
+)
+const pendingStoryboardEpisodeCount = computed(() =>
+  currentProject.value.episodes.filter(episode =>
+    episode.assetExtractionReady && episodeHasScript(episode) && !episodeHasStoryboard(episode),
+  ).length,
+)
+const unstartedPendingStoryboardCount = computed(() => {
+  const runningExtraction = runningExtractionJobs.value
+  if (runningExtraction.some(job => !job.episodeIds?.length)) return 0
+  const extractingEpIds = new Set(runningExtraction.flatMap(job => job.episodeIds ?? []))
+  const activeStoryboardEpIds = new Set(runningStoryboardJobs.value.map(job => job.episodeId))
+  for (const run of Object.values(textRuns.value)) {
+    if (run.projectId === currentProject.value.id) activeStoryboardEpIds.add(run.episodeId)
+  }
+  return currentProject.value.episodes.filter(episode =>
+    episode.assetExtractionReady &&
+    episodeHasScript(episode) &&
+    !episodeHasStoryboard(episode) &&
+    !extractingEpIds.has(episode.id) &&
+    !activeStoryboardEpIds.has(episode.id),
+  ).length
 })
 const projectTitle = computed(() => currentProject.value.title)
 const stage = computed({
@@ -2728,9 +2793,18 @@ const editingManagedAsset = computed(() => {
   if (!editingAssetId.value) return
   const subject = projectAssetPackages.value.find(group => group.versions.some(version => version.assetId === editingAssetId.value))
   const version = subject?.versions.find(item => item.assetId === editingAssetId.value)
-  if (subject && version) return { ...version, primary: managedAssetPrimary(subject).assetId === version.assetId }
+  if (subject && version) {
+    const primaryVersion = managedAssetPrimary(subject)
+    const primary = primaryVersion.assetId === version.assetId
+    return {
+      ...version,
+      primary,
+      parentAsset: primary ? undefined : primaryVersion.asset,
+      subjectAssetIds: subject.versions.map(item => item.assetId),
+    }
+  }
   const asset = assets.value.find(item => item.id === editingAssetId.value)
-  if (asset) return { assetId: asset.id, label: asset.versionLabel || '默认', asset, primary: false }
+  if (asset) return { assetId: asset.id, label: asset.versionLabel || '默认', asset, primary: false, parentAsset: undefined, subjectAssetIds: [asset.id] }
 })
 const validation = ref<PreviewValidation>()
 const validationScope = ref('')
@@ -2928,6 +3002,7 @@ async function deleteAssetExtractionTemplate(id: string) {
   toast.success('已删除资产提取模板')
 }
 const creatingProject = ref(false)
+const deletingStylePresetId = ref('')
 const savedCustomStylePresets = shallowRef<readonly ScriptVideoStylePreset[]>([])
 const newProjectCustomStylesDraft = ref<Record<string, ScriptVideoStylePreset>>({})
 let savedCustomStyleRequest: Promise<void> | undefined
@@ -2950,6 +3025,56 @@ function loadSavedCustomStylePresets(): Promise<void> {
     // Keep already loaded custom presets available while offline.
   }).finally(() => { savedCustomStyleRequest = undefined })
   return savedCustomStyleRequest
+}
+async function deleteSavedCustomStylePreset(preset: ScriptVideoStylePreset) {
+  if (!preset?.id?.startsWith('custom-') || deletingStylePresetId.value) return
+  const id = preset.id
+  const persisted = savedCustomStylePresets.value.some(item => item.id === id)
+    || Object.hasOwn(projectCustomStylesBaseline, id)
+  if (!persisted) return
+  deletingStylePresetId.value = id
+  const previousSaved = savedCustomStylePresets.value
+  savedCustomStylePresets.value = savedCustomStylePresets.value.filter(item => item.id !== id)
+  try {
+    const response = await scriptVideoRequest<{
+      deleted: boolean
+      id: string
+      removedFromProjects: number
+      removedFromSettings: number
+      updatedProjectIds: string[]
+    }>(`/custom-style-presets/${encodeURIComponent(id)}`, 'DELETE')
+    if (!alive) return
+    if (Object.hasOwn(projectCustomStylesBaseline, id)) {
+      const nextBaseline = { ...projectCustomStylesBaseline }
+      delete nextBaseline[id]
+      projectCustomStylesBaseline = nextBaseline
+    }
+    if (Object.hasOwn(projectCustomStylesDraft.value, id)) {
+      const nextDraft = { ...projectCustomStylesDraft.value }
+      delete nextDraft[id]
+      projectCustomStylesDraft.value = nextDraft
+    }
+    if (Object.hasOwn(newProjectCustomStylesDraft.value, id)) {
+      const nextNewDraft = { ...newProjectCustomStylesDraft.value }
+      delete nextNewDraft[id]
+      newProjectCustomStylesDraft.value = nextNewDraft
+    }
+    const fallback = stylePresets.value.find(item => item.id === 'cool') ?? stylePresets.value[0]
+    if (projectStyleDraft.value.id === id && fallback) projectStyleDraft.value = { ...fallback }
+    if (newProjectStyle.value.id === id && fallback) newProjectStyle.value = { ...fallback }
+    for (const projectId of response?.updatedProjectIds ?? []) {
+      if (projects.value.some(project => project.id === projectId)) {
+        void refreshProject(projectId, undefined, undefined, true).catch(() => {})
+      }
+    }
+    toast.success(`已删除风格「${preset.name.trim() || '未命名风格'}」`)
+  } catch (error: any) {
+    savedCustomStylePresets.value = previousSaved
+    void loadSavedCustomStylePresets()
+    toast.error(error?.message || '删除风格失败，请重试')
+  } finally {
+    deletingStylePresetId.value = ''
+  }
 }
 const savingStyle = ref(false)
 const styleProjectId = ref('')
@@ -3595,7 +3720,7 @@ const episodeNavigationBusy = computed(() => selectingEpisode.value || scriptImp
   assetImporting.value || savingStyle.value || voiceEdits.value.size > 0 || !!deletingProjectId.value ||
   !!deletingEpisodeId.value || !!currentTextRun.value?.cancelRequested)
 const canEditSharedProject = computed(() => episodeOpen.value)
-type EpisodeSummary = Pick<PreviewEpisode, 'id' | 'number' | 'title' | 'stage' | 'confirmed' | 'outlineConfirmed' | 'progressOverride' | 'assetExtractionReady' | 'cardCount'> &
+type EpisodeSummary = Pick<PreviewEpisode, 'id' | 'number' | 'title' | 'stage' | 'confirmed' | 'outlineConfirmed' | 'progressOverride' | 'assetExtractionReady' | 'hasScript' | 'hasStoryboard' | 'cardCount'> &
   { progress?: PreviewEpisode['progress']; revision?: number }
 type ProjectSummary = Omit<PreviewProject, 'assets' | 'episodes'> & { assets?: PreviewAsset[]; episodes: EpisodeSummary[] }
 type SavedChanges = { project: ProjectSummary; episodes: PreviewEpisode[]; revision: number; sequence: number }
@@ -3644,15 +3769,17 @@ function sameProjectSnapshotQuick(previous: PreviewProject, remote: PreviewProje
   if (previous.assets.length !== remote.assets.length || previous.episodes.length !== remote.episodes.length) return false
   for (let i = 0; i < previous.episodes.length; i++) {
     const a = previous.episodes[i]!, b = remote.episodes[i]!
-    if (a.id !== b.id || a._loaded !== b._loaded || a._episodeRevision !== b._episodeRevision ||
+    if (a.id !== b.id || a.number !== b.number || a._loaded !== b._loaded || a._episodeRevision !== b._episodeRevision ||
         a.title !== b.title || a.stage !== b.stage || a.cardCount !== b.cardCount ||
         a.confirmed !== b.confirmed || a.outlineConfirmed !== b.outlineConfirmed ||
-        a.assetExtractionReady !== b.assetExtractionReady || a.progressOverride !== b.progressOverride ||
+        a.assetExtractionReady !== b.assetExtractionReady || a.hasScript !== b.hasScript ||
+        a.hasStoryboard !== b.hasStoryboard || a.progressOverride !== b.progressOverride ||
         a.progress?.key !== b.progress?.key || a.progress?.label !== b.progress?.label) return false
   }
   for (let i = 0; i < previous.assets.length; i++) {
     const a = previous.assets[i]!, b = remote.assets[i]!
     if (a.id !== b.id || a.name !== b.name || a.kind !== b.kind || a.image !== b.image ||
+        a.baseAssetId !== b.baseAssetId ||
         a.voiceMode !== b.voiceMode || a.voiceAudio?.url !== b.voiceAudio?.url ||
         a.assetIdentity !== b.assetIdentity || a.imageGenerationStatus !== b.imageGenerationStatus ||
         (a.aliases?.length ?? 0) !== (b.aliases?.length ?? 0) ||
@@ -4214,6 +4341,54 @@ async function enterFirstEpisode() {
   )
   if (alive && first) await selectEpisode(first.id)
 }
+async function moveEpisode(id: string, direction: -1 | 1) {
+  const project = currentProject.value
+  if (!project || reorderingEpisode.value || episodeNavigationBusy.value || !requireSharedProjectEdit()) return
+  const index = project.episodes.findIndex(item => item.id === id)
+  const targetIndex = index + direction
+  if (index < 0 || targetIndex < 0 || targetIndex >= project.episodes.length) return
+  const upperIndex = Math.min(index, targetIndex)
+  const lowerIndex = Math.max(index, targetIndex)
+  const upperEpisode = project.episodes[upperIndex]!
+  const lowerEpisode = project.episodes[lowerIndex]!
+  const smallNum = Math.min(upperEpisode.number, lowerEpisode.number)
+  const largeNum = Math.max(upperEpisode.number, lowerEpisode.number)
+  const nextOrder = project.episodes.map(item => item.id)
+  nextOrder[upperIndex] = lowerEpisode.id
+  nextOrder[lowerIndex] = upperEpisode.id
+  const reorderChanges: ScriptVideoChange[] = []
+  if (lowerEpisode.number !== smallNum) {
+    reorderChanges.push({ target: 'episode', id: lowerEpisode.id, fields: { number: smallNum } })
+  }
+  if (upperEpisode.number !== largeNum) {
+    reorderChanges.push({ target: 'episode', id: upperEpisode.id, fields: { number: largeNum } })
+  }
+  reorderChanges.push({ target: 'episode', order: nextOrder })
+  reorderingEpisode.value = true
+  try {
+    await saveProjectNow(project.id)
+    if (!alive) return
+    if (!canSend || !navigator.onLine) throw new Error('请恢复连接后再调整分集顺序')
+    const state = writer(project.id)
+    const sequence = ++state.sequence
+    const saved = await scriptVideoRequest<SavedChanges>(`/projects/${encodeURIComponent(project.id)}/changes`, 'PATCH', {
+      clientId: `${state.clientId}-episode-reorder`,
+      sequence,
+      expectedUser: draftAccount,
+      changes: reorderChanges,
+      loadedEpisodeIds: selectedProjectId.value === project.id && selectedEpisodeId.value ? [selectedEpisodeId.value] : [],
+    }, AbortSignal.timeout(20_000))
+    if (!alive) return
+    if (saved.sequence !== sequence) throw new Error('尚未收到分集排序确认，请重试')
+    const latest = serverSnapshots.get(project.id)
+    const updated = materialize(saved.project, saved.episodes, latest)
+    acceptProject(updated)
+  } catch (error: any) {
+    toast.error(error?.message || '分集排序保存失败，请重试')
+  } finally {
+    reorderingEpisode.value = false
+  }
+}
 async function requestEpisodeDeletion(id: string) {
   const confirmation = episodeDeleteDialog.value
   const project = currentProject.value
@@ -4486,12 +4661,13 @@ function openAssetReferenceDialog(asset: PreviewAsset, event: MouseEvent) {
   let defaultVersionLabel = '垫图变体'
   for (let suffix = 2; usedLabels.has(defaultVersionLabel); suffix++) defaultVersionLabel = `垫图变体 ${suffix}`
   const defaultChildName = uniqueName(`${subjectName}-${defaultVersionLabel}`)
+  const linkedBaseImage = asset.baseAssetId ? assets.value.find(item => item.id === asset.baseAssetId)?.image : undefined
   void assetReferenceDialog.value?.open(
     {
       id: asset.id,
       name: asset.name,
       kind: asset.kind,
-      image: asset.image,
+      image: asset.image || linkedBaseImage,
       imagePrompt: asset.imagePrompt,
       subjectName,
       defaultVersionLabel,
@@ -4658,16 +4834,18 @@ async function generateAssetImages(targets: PreviewAsset[], mode?: 'midjourney')
   const selection = mode ? undefined : assetImageModels.value.find(option => option.key === assetImageModelKey.value)
   const keys = assetIds.map(id => `${projectId}/${id}`)
   const started: string[] = []
+  const skippedMissingBase: string[] = []
   keys.forEach(key => assetImageSubmissions.add(key))
   try {
     await saveProjectNow(projectId)
     const path = `/projects/${encodeURIComponent(projectId)}/assets/generate`
     for (let index = 0; index < assetIds.length; index += 1000) {
-      const result = await scriptVideoRequest<{ started: string[] }>(path, 'POST', {
+      const result = await scriptVideoRequest<{ started: string[]; skippedMissingBase?: string[] }>(path, 'POST', {
         assetIds: assetIds.slice(index, index + 1000),
         ...(mode ? { mode } : { configId: selection?.configId, model: selection?.model }),
       })
       started.push(...result.started)
+      if (result.skippedMissingBase?.length) skippedMissingBase.push(...result.skippedMissingBase)
     }
     if (!started.length) toast.info('所选图片已在生成，请查看进度')
   } catch (error) {
@@ -4677,7 +4855,11 @@ async function generateAssetImages(targets: PreviewAsset[], mode?: 'midjourney')
       started.forEach(id => selectedAssetImages.value.delete(id))
       await refreshProject(projectId).catch(() => {})
       requestActivityRefresh?.()
-      if (started.length) toast.success(`已提交 ${started.length} 项生图任务`)
+      if (started.length && skippedMissingBase.length) {
+        toast.success(`已提交 ${started.length} 项生图任务；另有 ${skippedMissingBase.length} 项等待关联底图生成后再试`)
+      } else if (started.length) {
+        toast.success(`已提交 ${started.length} 项生图任务`)
+      }
     }
     keys.forEach(key => assetImageSubmissions.delete(key))
   }
@@ -5255,6 +5437,89 @@ function confirmStoryboardRestart() {
   pendingStoryboardRestart.value = null
   if (dialog.value === 'storyboard-restart') dialog.value = null
   void generateEpisodeStoryboard({ restartFromScript: true, confirmedRestart: true })
+}
+let wakeStoryboardBatchPoll: (() => void) | undefined
+const notifiedStoryboardBatchJobs = new Set<string>()
+async function generateAllPendingStoryboards(options?: { episodeIds?: string[]; force?: boolean }) {
+  if (!requireSharedProjectEdit()) return
+  const project = currentProject.value
+  if (!project || project.id === 'loading') return
+  try {
+    await ensureTextModelOptionsLoaded()
+    await saveProjectNow(project.id)
+    if (!alive) return
+    const result = await scriptVideoRequest<{
+      status: 'running' | 'up-to-date'
+      started: number
+      concurrency: number
+      skippedUnextracted?: number
+      skippedExtracting?: number
+      jobs: ScriptVideoClientJob[]
+    }>(
+      `/projects/${encodeURIComponent(project.id)}/storyboards/batch`,
+      'POST',
+      {
+        ...(options?.episodeIds?.length ? { episodeIds: options.episodeIds } : {}),
+        ...(options?.force ? { force: true } : {}),
+        concurrency: DEFAULT_BATCH_STORYBOARD_CONCURRENCY,
+        storyboardMode: projectStoryboardMode.value,
+        ...textRequestOptions(project),
+        combatEnabled: projectCombatEnabled.value,
+        combatMode: projectCombatMode.value,
+        assetExtractionMode: projectAssetExtractionMode.value,
+        ...(projectSystemPrompt.value.trim() ? { systemPrompt: projectSystemPrompt.value.trim() } : {}),
+      },
+    )
+    if (Array.isArray(result.jobs)) {
+      storyboardBatchJobs.set(project.id, result.jobs)
+      for (const job of result.jobs) {
+        if (job.status === 'queued' || job.status === 'running') notifiedStoryboardBatchJobs.delete(job.id)
+      }
+    }
+    if (result.status === 'running' && result.started > 0) {
+      wakeStoryboardBatchPoll?.()
+      if (selectedEpisodeId.value && result.jobs?.some(job =>
+        job.episodeId === selectedEpisodeId.value && (job.status === 'queued' || job.status === 'running'))) {
+        void restoreEpisodeAIJobs(project.id, selectedEpisodeId.value, true)
+      }
+      const extra: string[] = []
+      if (result.skippedUnextracted) extra.push(`另有 ${result.skippedUnextracted} 集需先提取资产`)
+      if (result.skippedExtracting) extra.push(`另有 ${result.skippedExtracting} 集正在提取资产`)
+      toast.info(`已启动 ${result.started} 集分镜生成（最多 ${result.concurrency} 集并发）${extra.length ? `；${extra.join('，')}` : ''}`)
+    } else if (result.status === 'up-to-date') {
+      toast.info('所有已提取资产的分集均已生成分镜')
+    } else {
+      wakeStoryboardBatchPoll?.()
+      toast.info('所选分集的分镜已在后台生成中')
+    }
+  } catch (error: any) {
+    wakeStoryboardBatchPoll?.()
+    toast.error(error?.message || '一键生成分镜启动失败，请重试')
+  }
+}
+async function cancelAllBatchStoryboards() {
+  const project = currentProject.value
+  if (!project || project.id === 'loading' || batchStoryboardCanceling.value) return
+  batchStoryboardCanceling.value = true
+  try {
+    const result = await scriptVideoRequest<{ canceledCount: number; jobs: ScriptVideoClientJob[] }>(
+      `/projects/${encodeURIComponent(project.id)}/storyboards/cancel-all`,
+      'POST',
+    )
+    storyboardBatchJobs.set(project.id, result.jobs ?? [])
+    for (const run of Object.values(textRuns.value)) {
+      if (run.projectId === project.id && run.action === 'storyboard') {
+        run.cancelRequested = true
+        run.controller.abort()
+      }
+    }
+    toast.info(result.canceledCount ? `已停止 ${result.canceledCount} 个分镜生成任务` : '当前没有运行中的分镜生成任务')
+  } catch (error: any) {
+    wakeStoryboardBatchPoll?.()
+    toast.error(error?.message || '停止批量分镜生成失败，请重试')
+  } finally {
+    batchStoryboardCanceling.value = false
+  }
 }
 async function generateEpisodeStoryboard(options?: GenerateStoryboardPayload) {
   if (!requireSharedProjectEdit()) return
@@ -7028,6 +7293,17 @@ function renameManagedAssetVersion(asset: PreviewAsset, event: Event) {
     toast.error(error instanceof Error ? error.message : '资产版本保存失败')
   })
 }
+function setManagedAssetBaseAsset(asset: PreviewAsset, baseAssetId?: string) {
+  if (!requireSharedProjectEdit()) return
+  const nextId = baseAssetId?.trim() || ''
+  if (nextId === asset.id) return
+  if (nextId === (asset.baseAssetId ?? '')) return
+  if (nextId) asset.baseAssetId = nextId
+  else delete asset.baseAssetId
+  void saveProjectNow(currentProject.value.id).catch(error => {
+    toast.error(error instanceof Error ? error.message : '关联底图保存失败')
+  })
+}
 function beginManagedAssetChild(primary: PreviewAsset) {
   if (!requireSharedProjectEdit()) return
   const subject = projectAssetPackages.value.find(group => managedAssetPrimary(group).assetId === primary.id)
@@ -7343,6 +7619,9 @@ async function confirmAssetDeletion() {
       const batch = project.assets.filter(asset => batchIds.has(asset.id))
       batch.forEach(releaseAssetImage)
       project.assets = project.assets.filter(asset => !batchIds.has(asset.id))
+      for (const remaining of project.assets) {
+        if (remaining.baseAssetId && batchIds.has(remaining.baseAssetId)) delete remaining.baseAssetId
+      }
       batch.forEach(asset => selectedAssetImages.value.delete(asset.id))
       await saveProjectNow(project.id)
       removedCount += batch.length
@@ -7736,6 +8015,73 @@ watch(() => pageVisible.value && !loadingProjects.value && selectedProjectId.val
   wakeAssetExtractionPoll = () => { void poll() }
   void poll()
   onCleanup(() => { ctrl.abort(); clearTimeout(timer); wakeAssetExtractionPoll = undefined })
+})
+watch(() => pageVisible.value && !loadingProjects.value && selectedProjectId.value ? selectedProjectId.value : '', (projectId, _, onCleanup) => {
+  if (!projectId || projectId === 'loading') return
+  const ctrl = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let polling = false
+  async function poll() {
+    if (polling || ctrl.signal.aborted) return
+    polling = true
+    clearTimeout(timer)
+    try {
+      const previousList = storyboardBatchJobs.get(projectId) ?? []
+      const previousById = new Map(previousList.map(job => [job.id, job]))
+      const response = await scriptVideoRequest<{ jobs: ScriptVideoClientJob[]; concurrency: number }>(
+        `/projects/${encodeURIComponent(projectId)}/storyboards/jobs`,
+        'GET',
+        undefined,
+        AbortSignal.any([ctrl.signal, AbortSignal.timeout(8000)]),
+      )
+      if (ctrl.signal.aborted || selectedProjectId.value !== projectId) return
+      const jobs = Array.isArray(response?.jobs) ? response.jobs : []
+      storyboardBatchJobs.set(projectId, jobs)
+      const newlyCompleted: ScriptVideoClientJob[] = []
+      const newlyFailed: ScriptVideoClientJob[] = []
+      for (const job of jobs) {
+        const previous = previousById.get(job.id)
+        const wasActive = previous?.status === 'queued' || previous?.status === 'running'
+        if (wasActive && job.status === 'completed' && !notifiedStoryboardBatchJobs.has(job.id)) {
+          notifiedStoryboardBatchJobs.add(job.id)
+          newlyCompleted.push(job)
+        } else if (wasActive && job.status === 'failed' && !notifiedStoryboardBatchJobs.has(job.id)) {
+          notifiedStoryboardBatchJobs.add(job.id)
+          newlyFailed.push(job)
+        }
+      }
+      if (newlyCompleted.length) {
+        await refreshProject(projectId, selectedEpisodeId.value || undefined, ctrl.signal).catch(() => {})
+        const nonSelected = newlyCompleted.filter(job => job.episodeId !== selectedEpisodeId.value)
+        if (nonSelected.length === 1) {
+          const ep = currentProject.value.episodes.find(item => item.id === nonSelected[0]!.episodeId)
+          toast.success(ep ? `第 ${ep.number} 集分镜已生成` : '1 集分镜已生成')
+        } else if (nonSelected.length > 1) {
+          toast.success(`${nonSelected.length} 集分镜生成完成`)
+        }
+      }
+      if (newlyFailed.length) {
+        const nonSelected = newlyFailed.filter(job => job.episodeId !== selectedEpisodeId.value)
+        if (nonSelected.length) {
+          const ep = currentProject.value.episodes.find(item => item.id === nonSelected[0]!.episodeId)
+          const prefix = ep ? `第 ${ep.number} 集分镜失败：` : '部分分集分镜生成失败：'
+          toast.error(`${prefix}${summarizeAIError(scriptVideoJobError(nonSelected[0]!))}`)
+        }
+      }
+      if (!ctrl.signal.aborted && jobs.some(job => job.status === 'queued' || job.status === 'running')) {
+        timer = setTimeout(() => { void poll() }, 2500)
+      }
+    } catch {
+      if (!ctrl.signal.aborted && storyboardBatchJobs.get(projectId)?.some(job => job.status === 'queued' || job.status === 'running')) {
+        timer = setTimeout(() => { void poll() }, 3500)
+      }
+    } finally {
+      polling = false
+    }
+  }
+  wakeStoryboardBatchPoll = () => { void poll() }
+  void poll()
+  onCleanup(() => { ctrl.abort(); clearTimeout(timer); wakeStoryboardBatchPoll = undefined })
 })
 onBeforeUnmount(() => {
   alive = false

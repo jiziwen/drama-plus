@@ -1415,6 +1415,64 @@ test('custom styles are isolated by project and update the selected project styl
   } finally {
     await reopened.close()
   }
+
+  await assert.rejects(store.deleteCustomStylePreset('cool'), ScriptVideoStoreError)
+  const deleted = await store.deleteCustomStylePreset(second.id)
+  assert.equal(deleted.removedFromProjects, 1)
+  assert.deepEqual(deleted.updatedProjectIds, [project.id])
+  assert.equal((await store.listCustomStylePresets()).some(item => item.preset.id === second.id), false)
+  const afterDelete = await store.get(project.id)
+  assert.equal(afterDelete.settings.customStylePresets, undefined)
+  assert.equal(afterDelete.settings.stylePreset.id, 'custom')
+  assert.equal(afterDelete.settings.stylePreset.prefix, second.prefix)
+}))
+
+test('分集排序通过 episode order 与集号互换原子持久化，并同步资产集号引用', async () => fixture(async (store, dir) => {
+  const project = await store.create('分集排序')
+  const ep1 = project.episodes[0].id
+  await store.applyChanges(project.id, {
+    clientId: randomUUID(), sequence: 1,
+    changes: [
+      { target: 'episode', id: 'ep-24', value: { id: 'ep-24', number: 24, title: '第二十四集' } },
+      { target: 'episode', id: 'ep-25', value: { id: 'ep-25', number: 25, title: '未命名分集' } },
+    ],
+  })
+  await store.mutateAssets(project.id, () => ({
+    assets: [
+      {
+        id: 'asset-24', kind: 'character', name: '甲', image: '/static/uploads/a24.png', sourceEpisodes: [1, 24],
+        occurrences: [{ label: '甲', quote: '甲出场', sourceTitle: '第24集', episodeNumber: 24, offset: 0 }],
+      },
+      {
+        id: 'asset-25', kind: 'character', name: '乙', image: '/static/uploads/a25.png', sourceEpisodes: [25],
+        occurrences: [{ label: '乙', quote: '乙出场', sourceTitle: '第25集', episodeNumber: 25, offset: 0 }],
+      },
+    ],
+    result: undefined,
+  }))
+  // Move ep-25 up above ep-24 and swap their episode numbers (25 -> 24, 24 -> 25).
+  await store.applyChanges(project.id, {
+    clientId: randomUUID(), sequence: 1,
+    changes: [
+      { target: 'episode', id: 'ep-25', fields: { number: 24 } },
+      { target: 'episode', id: 'ep-24', fields: { number: 25 } },
+      { target: 'episode', order: [ep1, 'ep-25', 'ep-24'] },
+    ],
+  })
+  const after = await store.get(project.id)
+  assert.deepEqual(after.episodes.map(ep => [ep.id, ep.number]), [[ep1, 1], ['ep-25', 24], ['ep-24', 25]])
+  const asset24 = after.assets.find((a: any) => a.id === 'asset-24')
+  const asset25 = after.assets.find((a: any) => a.id === 'asset-25')
+  assert.deepEqual(asset24.sourceEpisodes, [1, 25])
+  assert.equal(asset24.occurrences[0].episodeNumber, 25)
+  assert.deepEqual(asset25.sourceEpisodes, [24])
+  assert.equal(asset25.occurrences[0].episodeNumber, 24)
+  const reopened = new ScriptVideoStore(dir)
+  try {
+    assert.deepEqual((await reopened.get(project.id)).episodes.map(ep => [ep.id, ep.number]), [[ep1, 1], ['ep-25', 24], ['ep-24', 25]])
+  } finally {
+    await reopened.close()
+  }
 }))
 
 test('明确重应用相同项目风格时同步旧分集，保留历史且重复提交幂等', async t => {

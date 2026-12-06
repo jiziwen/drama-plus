@@ -473,3 +473,92 @@ test('垫图生成路由支持参考图列表、自定义提示词与模型列�
   finished = true
   for (let i = 0; i < 60 && (await store.summary(id)).assets[0]!.imageStatus === 'generating'; i++) await delay(5)
 }))
+
+test('资产关联底图 baseAssetId：生图自动使用底图作为参考图、校验无图底图与批量混排', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: [
+    { id: 'parent', kind: 'character', name: '楚逸', image: '/static/images/chuyi-parent.png', imagePrompt: '皇帝龙袍' },
+    { id: 'child', kind: 'character', name: '楚逸-10', image: '', imagePrompt: '侍卫皂衣', baseAssetId: 'parent' },
+    { id: 'empty-base', kind: 'scene', name: '空场景', image: '', imagePrompt: '雨夜客栈' },
+    { id: 'waiting-child', kind: 'prop', name: '青铜灯', image: '', imagePrompt: '古灯', baseAssetId: 'empty-base' },
+    { id: 'plain', kind: 'prop', name: '玉佩', image: '', imagePrompt: '白玉佩' },
+  ], result: undefined }))
+
+  // Reject self-reference on applyChanges
+  await assert.rejects(
+    () => store.applyChanges(id, { clientId: 'editor', sequence: 1, changes: [
+      { target: 'asset', id: 'plain', fields: { baseAssetId: 'plain' } },
+    ] }),
+    /资产关联底图无效/,
+  )
+
+  // Allow linking any non-audio asset via applyChanges
+  await store.applyChanges(id, { clientId: 'editor', sequence: 2, changes: [
+    { target: 'asset', id: 'plain', fields: { baseAssetId: 'parent' } },
+  ] })
+  assert.equal((await store.summary(id)).assets.find(a => a.id === 'plain')?.baseAssetId, 'parent')
+
+  // Unset baseAssetId back to plain text generation
+  await store.applyChanges(id, { clientId: 'editor', sequence: 3, changes: [
+    { target: 'asset', id: 'plain', unset: ['baseAssetId'] },
+  ] })
+  assert.equal((await store.summary(id)).assets.find(a => a.id === 'plain')?.baseAssetId, undefined)
+
+  const calls: Parameters<typeof generateImage>[0][] = []
+  let finished = false
+  let counter = 300
+  const textModel = { configId: 1, model: 'text-only' }
+  const refModel = { configId: 5, model: 'gemini-image' }
+  const { routes } = createScriptVideoAssetImages(store, {
+    selectTextImageModel: () => textModel,
+    selectReferenceImageModel: (_selection, count) => count === 1 ? refModel : undefined,
+    validateReferenceModel: async () => ({ isBlend: false }),
+    async generateImage(params) {
+      calls.push(params)
+      return ++counter
+    },
+    readImageTask: (_owner, taskId) => ({
+      id: taskId || 301,
+      status: finished ? 'completed' : 'processing',
+      localPath: finished ? 'static/images/generated-from-base.png' : null,
+      error: null,
+    }),
+    pollIntervalMs: 5,
+    workers: 3,
+  })
+
+  // 1) Single asset whose linked base asset has no image -> 400
+  const missingRes = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ assetIds: ['waiting-child'] }),
+  })
+  assert.equal(missingRes.status, 400)
+
+  // 2) Mixed batch: plain (text) + child (baseAssetId -> parent image) + waiting-child (skippedMissingBase)
+  const batchRes = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ assetIds: ['plain', 'child', 'waiting-child'] }),
+  })
+  assert.equal(batchRes.status, 200)
+  const batchBody = (await batchRes.json()) as { data: { started: string[]; skippedMissingBase?: string[] } }
+  assert.deepEqual(batchBody.data.started.sort(), ['child', 'plain'])
+  assert.deepEqual(batchBody.data.skippedMissingBase, ['waiting-child'])
+
+  for (let i = 0; i < 40 && calls.length < 2; i++) await delay(5)
+  assert.equal(calls.length, 2)
+  const childCall = calls.find(call => call.scriptVideoAsset?.assetId === 'child')!
+  const plainCall = calls.find(call => call.scriptVideoAsset?.assetId === 'plain')!
+  assert.equal(childCall.model, 'gemini-image')
+  assert.deepEqual(childCall.referenceImages, ['/static/images/chuyi-parent.png'])
+  assert.equal(childCall.prompt, '侍卫皂衣')
+  assert.equal(plainCall.model, 'text-only')
+  assert.equal(plainCall.referenceImages, undefined)
+
+  finished = true
+  for (let i = 0; i < 60; i++) {
+    const current = (await store.summary(id)).assets
+    if (current.every(asset => asset.imageStatus !== 'generating')) break
+    await delay(5)
+  }
+}))

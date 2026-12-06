@@ -1,6 +1,6 @@
 <template>
   <div class="base-select" :class="{ 'base-select-inspector': variant === 'inspector' }">
-    <AppMenu v-model:open="isOpen" :disabled="disabled" :teleport-to="teleportTo" :panel-class="menuClass" block match-width :min-width="132" :max-height="380">
+    <AppMenu v-model:open="isOpen" :disabled="disabled" :teleport-to="teleportTo" :panel-class="menuClass" block :match-width="!menuMinWidth" :min-width="menuMinWidth || 132" :max-height="380">
       <template #trigger>
         <button :id="inputId || undefined" ref="triggerEl" type="button" class="base-select-trigger" :class="{ open: isOpen }" :disabled="disabled" :aria-label="ariaLabel || undefined" :aria-describedby="inspectorValueId" :aria-expanded="isOpen" aria-haspopup="menu" @keydown="onTriggerKeydown">
           <span :id="inspectorValueId" :class="selectedLabel ? '' : 'placeholder'" class="base-select-label" :title="selectedLabel || effectivePlaceholder">
@@ -72,6 +72,7 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   teleportTo: { type: [String, Object], default: 'body' },
   menuClass: { type: String, default: '' },
+  menuMinWidth: { type: Number, default: 0 },
   variant: { type: String, default: 'default' },
 })
 const emit = defineEmits(['update:modelValue', 'open'])
@@ -385,6 +386,7 @@ function onSearchKeydown(e) {
 
 .base-select-option-row { display: contents; }
 .base-select-option-row.has-action {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;

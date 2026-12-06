@@ -48,7 +48,7 @@ export function bindScriptVideoLighting(
     lightingRanges.push(tag ? range : description)
     const span = wholeClip ? '全段' : range.startShot === range.endShot ? `镜头${range.startShot}` : `镜头${range.startShot}至${range.endShot}`
     const atCut = range.transitionIn ? `，从镜头${range.startShot}切入该场的画面起` : ''
-    const source = tag ? `用${tag}参考同场人物受光、阴影、曝光与色调。机位、构图、人物和动作按本镜分镜。` : ''
+    const source = tag ? `${tag}此帧只做站位和光线参考，不能直接生成画面。` : ''
     instructions.push(`${span}「${range.sceneName}」${atCut}：${[range.lighting?.trim(), source].filter(Boolean).join(' ')}`)
   }
   const prompt = instructions.length

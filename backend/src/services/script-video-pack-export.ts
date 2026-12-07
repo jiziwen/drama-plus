@@ -4,6 +4,7 @@ import path from 'node:path'
 import { Readable } from 'node:stream'
 import { ZipFile } from 'yazl'
 import { STORAGE_ROOT } from '../utils/paths.js'
+import { collectPackExportEpisodeAssetIds } from './script-video-pack-episode-assets.js'
 import {
   normalizePackKey,
   type DramaPack,
@@ -81,18 +82,10 @@ async function resolveStoredPackMedia(source: unknown, kind: 'image' | 'audio'):
 
 function collectReferencedAssetIdsForEpisodes(episodes: readonly any[], allAssets: readonly any[]): Set<string> {
   const ids = new Set<string>()
-  for (const ep of episodes) {
-    for (const id of ep.allowedAssetIds ?? []) if (typeof id === 'string') ids.add(id)
-    for (const card of ep.cards ?? []) {
-      for (const id of card.assetIds ?? []) if (typeof id === 'string') ids.add(id)
-      for (const id of card.manualAssetIds ?? []) if (typeof id === 'string') ids.add(id)
-      for (const id of card.manualReferenceAssetIds ?? []) if (typeof id === 'string') ids.add(id)
-      for (const id of card.excludedAssetIds ?? []) if (typeof id === 'string') ids.add(id)
-      for (const ov of card.assetOverrides ?? []) if (typeof ov?.assetId === 'string') ids.add(ov.assetId)
-      for (const ref of card.finalPromptEdit?.references ?? []) {
-        const match = /^(?:image|audio):(.+)$/u.exec(ref?.key ?? '')
-        if (match?.[1]) ids.add(match[1])
-      }
+  for (const [idx, ep] of episodes.entries()) {
+    const epNumber = Number.isSafeInteger(ep?.number) && ep.number > 0 ? ep.number : idx + 1
+    for (const id of collectPackExportEpisodeAssetIds(ep, epNumber, allAssets)) {
+      ids.add(id)
     }
   }
   const byId = new Map(allAssets.map(asset => [asset.id, asset]))
@@ -320,7 +313,8 @@ export async function buildDramaPackExport(
       })
     segmentCount += segments.length
 
-    const epAssetNames = mapIdsToNames(ep.allowedAssetIds)
+    const epAssetIds = collectPackExportEpisodeAssetIds(ep, number, targetAssets)
+    const epAssetNames = mapIdsToNames(epAssetIds)
     const epStylePreset = ep.production?.stylePreset
     return {
       number,

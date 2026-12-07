@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { getAbsolutePath, saveUploadedFile } from '../utils/storage.js'
-import { episodeAssetSourceDigest } from './script-video-episode-assets.js'
+import { reconcileImportedPackEpisodeAssets } from './script-video-pack-episode-assets.js'
 import {
   applyPackVoiceFields,
   buildImportedPackCard,
@@ -24,7 +24,6 @@ import {
 } from './script-video-pack-parser.js'
 import {
   makeScriptVideoEpisode,
-  refreshScriptVideoAssetPlan,
   ScriptVideoStoreError,
   type ScriptVideoProject,
   type ScriptVideoStore,
@@ -401,8 +400,6 @@ export async function commitDramaPackImport(
         target.outlineConfirmed = hasSegments
         target.stage = hasSegments ? 'production' : 'materials'
         target.storyboardMode = incomingEp.storyboardMode || target.storyboardMode || 'original'
-        target.assetSourceDigest = scriptText ? episodeAssetSourceDigest(scriptText) : undefined
-        target.assetExtractionReady = Boolean(scriptText) || hasSegments || (incomingEp.assetNames?.length ?? 0) > 0
 
         const episodeAssetSet = new Set<string>(resolveAssetIdsByNames(incomingEp.assetNames))
         const cards: ScriptVideoCard[] = incomingEp.segments.map((seg, idx) => {
@@ -419,24 +416,23 @@ export async function commitDramaPackImport(
           return card
         })
 
-        const allowedAssetIds = [...episodeAssetSet]
+        const resolvedAssetIds = [...episodeAssetSet]
         const epStylePreset = resolvePackStylePreset(incomingEp.stylePreset)
-        target.allowedAssetIds = allowedAssetIds
         target.production = hasSegments
-          ? buildPackProduction(project, project.assets, allowedAssetIds, epStylePreset)
+          ? buildPackProduction(project, project.assets, resolvedAssetIds, epStylePreset)
           : (epStylePreset ? { ...(target.production || {}), stylePreset: epStylePreset } : target.production)
         target.cards = cards
         target.selectedCardId = cards[0]?.id || ''
         target.tasks = []
 
-        for (const assetId of allowedAssetIds) {
-          const asset = project.assets.find(item => item.id === assetId)
-          if (asset) {
-            asset.sourceEpisodes = [...new Set([...(asset.sourceEpisodes || []), incomingEp.number])].sort((a: number, b: number) => a - b)
-          }
-        }
-
-        refreshScriptVideoAssetPlan(target, project.assets)
+        reconcileImportedPackEpisodeAssets({
+          episode: target,
+          scriptText,
+          hasSegments,
+          explicitAssetNames: incomingEp.assetNames,
+          resolvedAssetIds,
+          projectAssets: project.assets,
+        })
         importedSegments += cards.length
         importedEpisodeIds.push(target.id)
       }

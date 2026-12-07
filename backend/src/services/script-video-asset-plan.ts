@@ -3,6 +3,7 @@ import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { scriptVideoAssetBelongsToEpisode } from './script-video-episode-assets.js'
 import { scriptVideoShotHeadings } from './script-video-asset-scope.js'
 import { normalizeScriptVideoSceneNumbers } from './script-video-asset-scenes.js'
+import { extractChunkSceneManifest } from './script-video-scene-manifest.js'
 import { annotateScriptVideoAssets, isScriptVideoCharacterRoleName, type AssetMention } from './script-video-mentions.js'
 import { scriptVideoFinalPromptAssetIds } from './script-video-final-prompt-edit.js'
 import { resolveScriptVideoMentions, type ScriptVideoAsset, type ScriptVideoCard, type ScriptVideoShot } from './script-video-types.js'
@@ -336,6 +337,21 @@ export function planScriptVideoEpisodeAssets({ script, episodeNumber, assets, ca
   for (const name of declared) for (const asset of roleAssets(name)) automatic.add(asset.id)
   for (const scope of source.scopes) for (const role of scope.scan.declaredRoles)
     for (const asset of resolvedDeclaration(scope, role)) automatic.add(asset.id)
+  const manifest = extractChunkSceneManifest(
+    { source: { title: '', script, episodeNumber }, offset: 0, end: script.length, text: script, kinds: ['character', 'prop', 'creature'] },
+    source.scenes,
+  )
+  for (const [kind, names] of [
+    ['character', manifest.crowdHeadings],
+    ['prop', manifest.propHeadings],
+    ['creature', manifest.creatureHeadings],
+  ] as const) {
+    for (const name of names) {
+      for (const asset of episodeAssets) {
+        if (asset.kind === kind && sameAssetName(asset.name, name)) automatic.add(asset.id)
+      }
+    }
+  }
   const episodeAllowed = permitted ?? automatic
   const issues: Issue[] = []
   for (const scope of source.scopes) {

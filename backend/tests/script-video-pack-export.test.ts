@@ -258,3 +258,94 @@ test('round-trips drama-pack-v1 ZIP with baseAssetName, stylePreset, voiceProfil
     }
   }
 })
+
+test('未生成分镜前的剧本+资产制作包导出与导入：保留本集资产关联、场头道具/生物匹配，且未提取集不误标已就绪', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'drama-pack-pre-storyboard-'))
+  const store = new ScriptVideoStore(dir)
+  try {
+    const ep1Script = [
+      '**场次**: 1-01',
+      '**场景**: 慈宁宫_大殿内_白天',
+      '**人物**: 楚逸_龙袍、赵横_禁军铠甲',
+      '**道具**: 青瓷茶盏、赵横的佩刀',
+      '**生物**: 无',
+      '**群众**: 慈宁宫宫女群',
+      '大殿内，楚逸_龙袍迈步走入，赵横_禁军铠甲大手死死按在刀柄上，端起青瓷茶盏。',
+    ].join('\n')
+    const ep2UnextractedScript = [
+      '**场次**: 2-01',
+      '**场景**: 李府_室内_夜',
+      '**人物**: 楚逸_龙袍、钱多多_红色官袍',
+      '**道具**: 运银木箱',
+      '**生物**: 战马群',
+      '**群众**: 无',
+      '子时，钱多多_红色官袍翻身下马。',
+    ].join('\n')
+
+    const source = await store.create('无分镜制作包源项目')
+    await store.mutate(source.id, record => {
+      const { project } = record
+      project.assets = [
+        { id: 'a-chuyi', name: '楚逸_龙袍', kind: 'character', assetIdentity: '楚逸｜龙袍', image: '', imagePrompt: '楚逸', imageStatus: 'pending', sourceEpisodes: [1] },
+        { id: 'a-zhao', name: '赵横_禁军铠甲', kind: 'character', assetIdentity: '赵横｜禁军铠甲', image: '', imagePrompt: '赵横', imageStatus: 'pending', sourceEpisodes: [1] },
+        { id: 'a-maids', name: '慈宁宫宫女群', kind: 'character', assetIdentity: '慈宁宫宫女群', image: '', imagePrompt: '宫女群', imageStatus: 'pending', sourceEpisodes: [1] },
+        { id: 'a-cup', name: '青瓷茶盏', kind: 'prop', assetIdentity: '青瓷茶盏', image: '', imagePrompt: '茶盏', imageStatus: 'pending', sourceEpisodes: [1] },
+        { id: 'a-saber', name: '赵横的佩刀', kind: 'prop', assetIdentity: '赵横的佩刀', image: '', imagePrompt: '佩刀', imageStatus: 'pending', sourceEpisodes: [1] },
+        { id: 'a-hall', name: '慈宁宫_大殿内_白天', kind: 'scene', assetIdentity: '慈宁宫_大殿内｜日间', image: '', imagePrompt: '慈宁宫', imageStatus: 'pending', sourceEpisodes: [1] },
+      ] as any
+      const ep1 = project.episodes[0]!
+      ep1.number = 1
+      ep1.title = '第1集'
+      ep1.script = ep1Script
+      ep1.confirmedScript = ep1Script
+      ep1.confirmed = true
+      ep1.cards = []
+      project.episodes.push({
+        ...structuredClone(ep1),
+        id: `ep-${randomUUID()}`,
+        number: 2,
+        title: '第2集（尚未提资产）',
+        script: ep2UnextractedScript,
+        confirmedScript: ep2UnextractedScript,
+        assetSourceDigest: undefined,
+        assetExtractionReady: false,
+      })
+      return { result: null, documentChanged: true }
+    })
+
+    const exported = await buildDramaPackExport(await store.get(source.id), { format: 'json', includeAllAssets: true })
+    // 第 1 集导出了本集全部 6 个资产名；未提取的第 2 集不导出伪空的 assetNames
+    assert.equal(exported.pack.episodes[0]!.assetNames?.length, 6)
+    assert.ok(exported.pack.episodes[0]!.assetNames?.includes('赵横的佩刀'))
+    assert.equal(exported.pack.episodes[1]!.assetNames, undefined)
+
+    // 1) 标准导入（带 episode.assetNames）
+    const target1 = await store.create('导入目标1')
+    const { project: imported1 } = await commitDramaPackImport(store, target1.id, parseDramaPackJsonInput(exported.pack))
+    const imp1Ep1 = imported1.episodes.find(e => e.number === 1)!
+    const imp1Ep2 = imported1.episodes.find(e => e.number === 2)!
+    assert.equal(imp1Ep1.assetExtractionReady, true)
+    assert.equal(imp1Ep1.assetPlan?.assetIds.length, 6)
+    assert.equal(imp1Ep1.assetPlan?.issues.length, 0)
+    assert.equal(imp1Ep2.assetExtractionReady, false, '未提取分集不应误标为已提取')
+    assert.equal(imp1Ep2.allowedAssetIds, undefined, '无分镜集绝不能写入空数组 allowedAssetIds: []')
+
+    // 2) 外部/旧版包导入（完全不带 episode.assetNames 且 segments: []）
+    const legacyPack = structuredClone(exported.pack)
+    delete legacyPack.episodes[0]!.assetNames
+    const target2 = await store.create('外部无assetNames导入目标')
+    const { project: imported2 } = await commitDramaPackImport(store, target2.id, parseDramaPackJsonInput(legacyPack))
+    const imp2Ep1 = imported2.episodes.find(e => e.number === 1)!
+    const imp2Ep2 = imported2.episodes.find(e => e.number === 2)!
+    assert.equal(imp2Ep1.allowedAssetIds, undefined)
+    assert.equal(imp2Ep1.assetExtractionReady, true)
+    assert.equal(imp2Ep1.assetPlan?.assetIds.length, 6, '即使包未提供 episode.assetNames，也按场头清单精确匹配齐全部 6 项本集资产')
+    assert.equal(imp2Ep1.assetPlan?.issues.length, 0)
+    assert.deepEqual(imported2.assets.find((a: any) => a.name === '赵横的佩刀')?.sourceEpisodes, [1])
+    assert.deepEqual(imported2.assets.find((a: any) => a.name === '楚逸_龙袍')?.sourceEpisodes, [1, 2])
+    assert.equal(imp2Ep2.assetExtractionReady, false)
+  } finally {
+    await store.close()
+    await fs.rm(dir, { recursive: true, force: true })
+  }
+})

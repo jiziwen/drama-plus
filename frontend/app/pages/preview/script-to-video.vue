@@ -467,8 +467,15 @@
           />
           <div v-else class="vp-empty">
             <Clapperboard :size="35" />
-            <h2>为这场戏添加第一个片段</h2>
-            <button class="btn btn-primary" @click="addCard">添加片段</button>
+            <h2>为这场戏添加或导入分镜片段</h2>
+            <div class="vp-empty-actions">
+              <button type="button" class="btn btn-primary" @click="dialog = 'pack-import'">
+                <Package :size="14" aria-hidden="true" />导入制作包
+              </button>
+              <button type="button" class="btn" @click="addCard">
+                <Plus :size="14" aria-hidden="true" />添加片段
+              </button>
+            </div>
           </div>
         </div>
 
@@ -597,11 +604,14 @@
             >
           </div>
           <div class="vp-rail-actions">
-            <button type="button" class="btn vp-segment-export" @click="episodePreview?.open()">
+            <button type="button" class="btn vp-segment-export" :disabled="!cards.length" @click="episodePreview?.open()">
               <MonitorPlay :size="13" aria-hidden="true" />查看本集样片
             </button>
             <button type="button" class="btn btn-primary vp-segment-export" :disabled="!cards.length" @click="openSegmentExport">
               <Download :size="13" />一键导出
+            </button>
+            <button type="button" class="vp-link" @click="dialog = 'pack-import'">
+              <Package :size="13" />导入制作包
             </button>
             <button type="button" class="vp-link" @click="addCard">
               <Plus :size="13" />添加片段
@@ -2633,7 +2643,7 @@ const unstartedPendingStoryboardCount = computed(() => {
 })
 const projectTitle = computed(() => currentProject.value.title)
 const stage = computed({
-  get: (): Stage => restoredStage.value === 'production' && hasStoryboard.value ? 'production' : 'materials',
+  get: (): Stage => restoredStage.value === 'production' ? 'production' : 'materials',
   set: (value: Stage) => { restoredStage.value = value },
 })
 watch(stage, next => {
@@ -3509,7 +3519,7 @@ function openScriptImport(event?: MouseEvent, returnFocus?: HTMLElement | null) 
 function closeWorkspaceDialog() {
   if (!scriptImportCommitting.value) dialog.value = null
 }
-async function handlePackImported(summary: { importedEpisodeIds: string[] }) {
+async function handlePackImported(summary: { importedEpisodeIds: string[]; importedSegments?: number }) {
   const projectId = currentProject.value.id
   dialog.value = null
   const targetEpisodeId = summary.importedEpisodeIds[0]
@@ -3517,6 +3527,9 @@ async function handlePackImported(summary: { importedEpisodeIds: string[] }) {
     await refreshProject(projectId, targetEpisodeId, undefined, true)
     if (targetEpisodeId) {
       selectedEpisodeId.value = targetEpisodeId
+      if ((summary.importedSegments ?? 0) > 0 || hasStoryboard.value) {
+        restoredStage.value = 'production'
+      }
     }
   } catch (error) {
     toast.error((error as Error)?.message || '导入后刷新项目失败，请手动刷新页面')
@@ -4671,11 +4684,6 @@ async function leaveEpisode() {
   }
 }
 function navigateStage(next: Stage) {
-  if (next === 'production' && !hasStoryboard.value) {
-    stage.value = 'materials'
-    if (!currentTextRun.value) toast.info('请先生成本集分镜')
-    return
-  }
   stage.value = next
 }
 function editAsset(id: string) {
@@ -9176,6 +9184,13 @@ onBeforeUnmount(() => {
 }
 .vp-empty h2 {
   font-size: 16px;
+}
+.vp-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 .vp-materials {
   flex: 1;

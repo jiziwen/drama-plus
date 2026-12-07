@@ -707,6 +707,18 @@
       @preview="({ image, name, trigger }) => assetImagePreview?.open(image, name, trigger)"
       @submit="submitAssetReferenceImageGeneration"
     />
+    <ScriptVideoAssetImageReplaceDialog
+      ref="assetImageReplaceDialog"
+      :current-project-id="currentProject.id"
+      :library="crossProjectImageLibrary"
+      :loading="crossProjectImageLibraryLoading"
+      :error="crossProjectImageLibraryError"
+      :busy="!!editingManagedAsset && replacingImages.has(editingManagedAsset.asset.id)"
+      @reload="loadCrossProjectImageLibrary"
+      @preview="({ image, name, trigger }) => assetImagePreview?.open(image, name, trigger)"
+      @select-file="({ assetId, file }) => replaceAssetImageFile(assetId, file)"
+      @select-item="({ assetId, item }) => replaceAssetImageFromLibrary(assetId, item)"
+    />
     <Teleport to="body"
       ><div
         v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'pack-import' || dialog === 'pack-export' || dialog === 'project-settings' || dialog === 'style' || dialog === 'storyboard-templates' || dialog === 'combat-templates' || dialog === 'asset-extraction-templates')"
@@ -1695,19 +1707,21 @@
                 @change="replacePromptAudio(asset.id, $event)"
               />
             </label>
-            <label v-else class="btn btn-sm vp-asset-replace" :class="{ 'is-replacing': replacingImages.has(asset.id) }" :aria-busy="replacingImages.has(asset.id)">
+            <button
+              v-else
+              type="button"
+              class="btn btn-sm vp-asset-replace"
+              :class="{ 'is-replacing': replacingImages.has(asset.id) }"
+              :aria-busy="replacingImages.has(asset.id)"
+              :aria-label="`替换图片 ${asset.name}`"
+              aria-haspopup="dialog"
+              :disabled="!canEditSharedProject || replacingImages.has(asset.id) || assetImageRunning(asset)"
+              @click="openAssetImageReplaceDialog(asset, $event)"
+            >
               <LoaderCircle v-if="replacingImages.has(asset.id)" :size="13" class="animate-spin" aria-hidden="true" />
               <Upload v-else :size="13" aria-hidden="true" />
               {{ replacingImages.has(asset.id) ? '替换中…' : '替换图片' }}
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                class="vp-replace-file"
-                :aria-label="`替换图片 ${asset.name}`"
-                :disabled="!canEditSharedProject || replacingImages.has(asset.id) || assetImageRunning(asset)"
-                @change="replaceAssetImage(asset.id, $event)"
-              />
-            </label>
+            </button>
             <button
               type="button"
               class="btn btn-icon vp-asset-delete"
@@ -1947,8 +1961,10 @@ import AssetImagePreview from '~/components/AssetImagePreview.vue'
 import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.vue'
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
+import ScriptVideoAssetImageReplaceDialog from '~/components/ScriptVideoAssetImageReplaceDialog.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
 import { useScriptVideoAssetImageProgress } from '~/composables/useScriptVideoAssetImageProgress'
+import { useScriptVideoCrossProjectImages } from '~/composables/useScriptVideoCrossProjectImages'
 import { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
 import { usesJimengVideo } from '~/utils/jimengVideo'
 import { splitScriptVideoDeliveryPrefix } from '../../../../backend/src/services/script-video-final-prompt-edit'
@@ -2756,6 +2772,7 @@ const assetReferenceSubmitting = ref(false)
 const editingAssetImagePromptId = ref('')
 const assetImagePreview = ref<InstanceType<typeof AssetImagePreview>>()
 const assetReferenceDialog = ref<InstanceType<typeof ScriptVideoAssetReferenceDialog>>()
+const assetImageReplaceDialog = ref<InstanceType<typeof ScriptVideoAssetImageReplaceDialog>>()
 const selectedAssetImages = ref(new Set<string>())
 const assetImageSubmissions = reactive(new Set<string>())
 const midjourneyPromptRequests = reactive(new Set<string>())
@@ -4152,6 +4169,12 @@ function saveViewOnPageHide() {
 watch([selectedProjectId, selectedEpisodeId, selectingEpisode, stage, () => selectedCard.value?.id, editorTab],
   () => keepViewPosition(), { flush: 'post' })
 const { revision: groupRevision, ensureLoaded: ensureGroupLoaded } = useActiveGroup()
+const {
+  crossProjectImageLibrary,
+  crossProjectImageLibraryLoading,
+  crossProjectImageLibraryError,
+  loadCrossProjectImageLibrary,
+} = useScriptVideoCrossProjectImages(groupRevision)
 let pendingGroupReload = false
 async function reloadForActiveGroup() {
   if (!alive) return
@@ -7101,13 +7124,25 @@ async function dropAssets(event: DragEvent) {
 const replacingImages = ref(new Set<string>())
 const replacingImagePreviews = ref<Record<string, string>>({})
 const replacingImageErrors = ref<Record<string, string>>({})
-async function replaceAssetImage(id: string, event: Event) {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file || replacingImages.value.has(id) || !requireSharedProjectEdit()) {
-    input.value = ''
-    return
-  }
+function openAssetImageReplaceDialog(asset: PreviewAsset, event: MouseEvent) {
+  if (asset.kind === 'audio' || replacingImages.value.has(asset.id) || assetImageRunning(asset) || !requireSharedProjectEdit()) return
+  void loadCrossProjectImageLibrary()
+  const subject = projectAssetPackages.value.find(group => group.versions.some(version => version.assetId === asset.id))
+  void assetImageReplaceDialog.value?.open(
+    {
+      id: asset.id,
+      name: asset.name,
+      kind: asset.kind,
+      image: asset.image,
+      versionLabel: asset.versionLabel,
+      subjectName: subject?.name || asset.name,
+      aliases: asset.aliases,
+    },
+    event.currentTarget,
+  )
+}
+async function replaceAssetImageFile(id: string, file: File) {
+  if (!file || replacingImages.value.has(id) || !requireSharedProjectEdit()) return
   const projectId = currentProject.value.id
   const nextActive = new Set(replacingImages.value)
   nextActive.add(id)
@@ -7131,7 +7166,6 @@ async function replaceAssetImage(id: string, event: Event) {
     replacingImageErrors.value = { ...replacingImageErrors.value, [id]: message }
     toast.error(message)
   } finally {
-    input.value = ''
     const remaining = new Set(replacingImages.value)
     remaining.delete(id)
     replacingImages.value = remaining
@@ -7143,6 +7177,51 @@ async function replaceAssetImage(id: string, event: Event) {
       if (typeof URL?.revokeObjectURL === 'function') URL.revokeObjectURL(previewUrl)
     }
   }
+}
+async function replaceAssetImageFromLibrary(id: string, chosen: { image: string; projectTitle: string; name: string }) {
+  const nextUrl = chosen?.image?.trim()
+  if (!nextUrl || replacingImages.value.has(id) || !requireSharedProjectEdit()) return
+  const projectId = currentProject.value.id
+  const project = typeof localProject === 'function' ? localProject(projectId) : currentProject.value
+  const asset = project?.assets.find(item => item.id === id)
+  if (!asset) {
+    toast.error('素材已移除')
+    return
+  }
+  const previousImage = asset.image
+  const nextActive = new Set(replacingImages.value)
+  nextActive.add(id)
+  replacingImages.value = nextActive
+  if (replacingImageErrors.value[id]) {
+    const { [id]: _removedError, ...restErrors } = replacingImageErrors.value
+    replacingImageErrors.value = restErrors
+  }
+  replacingImagePreviews.value = { ...replacingImagePreviews.value, [id]: nextUrl }
+  try {
+    asset.image = nextUrl
+    await saveProjectNow(projectId)
+    toast.success(chosen.projectTitle ? `已替换为「${chosen.projectTitle} · ${chosen.name}」的图片` : '素材图片已替换')
+  } catch (error) {
+    asset.image = previousImage
+    const message = error instanceof Error ? error.message : '图片替换失败'
+    replacingImageErrors.value = { ...replacingImageErrors.value, [id]: message }
+    toast.error(message)
+  } finally {
+    const remaining = new Set(replacingImages.value)
+    remaining.delete(id)
+    replacingImages.value = remaining
+    if (replacingImagePreviews.value[id] === nextUrl) {
+      const { [id]: _removedPreview, ...restPreviews } = replacingImagePreviews.value
+      replacingImagePreviews.value = restPreviews
+    }
+  }
+}
+async function replaceAssetImage(id: string, event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+  await replaceAssetImageFile(id, file)
 }
 function releaseAssetImage(asset: { image: string }) {
   if (asset.image.startsWith('blob:')) URL.revokeObjectURL(asset.image)
@@ -9332,7 +9411,8 @@ onBeforeUnmount(() => {
   letter-spacing: 0.13em;
   color: var(--accent-text);
 }
-.vp-modal-body {
+.vp-modal-body,
+.vp-modal :deep(.vp-modal-body:not(.vp-assets-body)) {
   padding: 24px 26px;
   overflow: auto;
   display: flex;
@@ -10281,6 +10361,7 @@ button.vp-asset-preview-trigger {
   }
   .vp-modal > header,
   .vp-modal-body,
+  .vp-modal :deep(.vp-modal-body:not(.vp-assets-body)),
   .vp-modal > footer,
   .vp-project-form-footer {
     padding: 12px;

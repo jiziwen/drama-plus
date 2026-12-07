@@ -941,12 +941,13 @@ test('本集资产点击非图片区域通过 openAssetDetail 直接打开详情
   assert.equal(app.editingAssetId.value, 'gate')
 })
 
-test('替换资产图片时立刻进入替换中状态、展示本地预览并在完成后释放，失败时记录弹框内错误', async () => {
-  const replaceLabel = section('<label v-else class="btn btn-sm vp-asset-replace"', '</label>')
-  assert.match(replaceLabel, /:class="\{ 'is-replacing': replacingImages\.has\(asset\.id\) \}"/u)
-  assert.match(replaceLabel, /:aria-busy="replacingImages\.has\(asset\.id\)"/u)
-  assert.match(replaceLabel, /<LoaderCircle v-if="replacingImages\.has\(asset\.id\)"/u)
-  assert.match(replaceLabel, /replacingImages\.has\(asset\.id\) \? '替换中…' : '替换图片'/u)
+test('替换资产图片支持打开替换弹窗、本地上传乐观预览以及选用其他项目已有图片并支持失败回滚', async () => {
+  const replaceButton = section('class="btn btn-sm vp-asset-replace"\n              :class="{ \'is-replacing\': replacingImages.has(asset.id) }"', '</button>')
+  assert.match(replaceButton, /:aria-busy="replacingImages\.has\(asset\.id\)"/u)
+  assert.match(replaceButton, /aria-haspopup="dialog"/u)
+  assert.match(replaceButton, /@click="openAssetImageReplaceDialog\(asset, \$event\)"/u)
+  assert.match(replaceButton, /<LoaderCircle v-if="replacingImages\.has\(asset\.id\)"/u)
+  assert.match(replaceButton, /replacingImages\.has\(asset\.id\) \? '替换中…' : '替换图片'/u)
   assert.match(source, /if \(replacingImages\.value\.has\(asset\.id\)\) return '替换中…'/u)
   assert.match(source, /<span v-if="replacingImagePreviews\[asset\.id\]" class="vp-asset-edit-image is-replacing"/u)
   assert.match(source, /<p v-if="replacingImageErrors\[asset\.id\]" class="vp-asset-error vp-asset-replace-error" role="alert">/u)
@@ -960,19 +961,30 @@ test('替换资产图片时立刻进入替换中状态、展示本地预览并�
   let resolveUpload
   let rejectUpload
   let nextPromise = () => new Promise((resolve, reject) => { resolveUpload = resolve; rejectUpload = reject })
+  let failSave = false
   const saved = [], errors = [], successes = [], revoked = []
-  const ctx = runInNewContext(replaceController + '\n;({ replacingImages, replacingImagePreviews, replacingImageErrors, replaceAssetImage })', {
-    Error,
-    ref,
-    currentProject: ref(project),
-    localProject: () => project,
-    requireSharedProjectEdit: () => true,
-    uploadAPI: { image: () => nextPromise() },
-    prepareImageUpload: async file => file,
-    saveProjectNow: async id => saved.push(id),
-    URL: { createObjectURL: () => 'blob:preview-1', revokeObjectURL: url => revoked.push(url) },
-    toast: { success: msg => successes.push(msg), error: msg => errors.push(msg) },
-  })
+  const ctx = runInNewContext(
+    replaceController + '\n;({ replacingImages, replacingImagePreviews, replacingImageErrors, replaceAssetImage, replaceAssetImageFile, replaceAssetImageFromLibrary })',
+    {
+      Error,
+      ref,
+      currentProject: ref(project),
+      localProject: () => project,
+      projectAssetPackages: ref([]),
+      assetImageReplaceDialog: ref(undefined),
+      assetImageRunning: () => false,
+      loadCrossProjectImageLibrary: async () => {},
+      requireSharedProjectEdit: () => true,
+      uploadAPI: { image: () => nextPromise() },
+      prepareImageUpload: async file => file,
+      saveProjectNow: async id => {
+        if (failSave) throw new Error('保存失败')
+        saved.push(id)
+      },
+      URL: { createObjectURL: () => 'blob:preview-1', revokeObjectURL: url => revoked.push(url) },
+      toast: { success: msg => successes.push(msg), error: msg => errors.push(msg) },
+    },
+  )
 
   const input = { files: [{ name: 'yanqing.png' }], value: 'C:\\fakepath\\yanqing.png' }
   const task = ctx.replaceAssetImage('hero', { target: input })
@@ -990,6 +1002,26 @@ test('替换资产图片时立刻进入替换中状态、展示本地预览并�
   assert.deepEqual(successes, ['素材图片已替换'])
   assert.equal(input.value, '')
 
+  // 跨项目选用已有图片替换
+  await ctx.replaceAssetImageFromLibrary('hero', {
+    image: '/static/images/chuyi-hero.png',
+    projectTitle: '楚逸',
+    name: '燕庆',
+  })
+  assert.equal(asset.image, '/static/images/chuyi-hero.png')
+  assert.equal(successes.at(-1), '已替换为「楚逸 · 燕庆」的图片')
+
+  // 跨项目替换保存失败时自动回滚原图片并记录错误
+  failSave = true
+  await ctx.replaceAssetImageFromLibrary('hero', {
+    image: '/static/images/broken.png',
+    projectTitle: '楚逸',
+    name: '燕庆',
+  })
+  assert.equal(asset.image, '/static/images/chuyi-hero.png')
+  assert.equal(ctx.replacingImageErrors.value.hero, '保存失败')
+  failSave = false
+
   const failInput = { files: [{ name: 'bad.png' }], value: 'bad.png' }
   const failedTask = ctx.replaceAssetImage('hero', { target: failInput })
   assert.equal(ctx.replacingImages.value.has('hero'), true)
@@ -998,7 +1030,7 @@ test('替换资产图片时立刻进入替换中状态、展示本地预览并�
   await failedTask
   assert.equal(ctx.replacingImages.value.has('hero'), false)
   assert.equal(ctx.replacingImageErrors.value.hero, '文件过大')
-  assert.deepEqual(errors, ['文件过大'])
+  assert.equal(errors.at(-1), '文件过大')
 })
 
 test('已有角色声音模型缓存时后台刷新不置灰开始生成，且旧资产弹框 close 事件不误关新弹框', async () => {

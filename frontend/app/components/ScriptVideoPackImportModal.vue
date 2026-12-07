@@ -259,6 +259,7 @@ async function commitImport() {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding: 22px 26px;
   max-height: min(68vh, 620px);
   overflow-y: auto;
 }
@@ -476,10 +477,21 @@ async function commitImport() {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 16px 26px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sv-pack-footer > .vp-muted {
+  font-size: 12px;
+  color: var(--text-3);
 }
 .sv-pack-footer-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+@media (max-width: 640px) {
+  .sv-pack-body { padding: 14px 16px; }
+  .sv-pack-footer { padding: 12px 16px; flex-wrap: wrap; }
 }
 </style>

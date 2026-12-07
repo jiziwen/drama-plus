@@ -185,6 +185,7 @@ async function handleExport() {
 .sv-pack-export-root {
   display: flex;
   flex-direction: column;
+  flex: 1;
   min-height: 0;
 }
 
@@ -192,6 +193,10 @@ async function handleExport() {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding: 22px 26px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
 }
 
 .sv-pack-export-controls {
@@ -319,12 +324,23 @@ async function handleExport() {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 20px;
+  padding: 16px 26px;
   border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sv-pack-export-footer > .vp-muted {
+  font-size: 12px;
+  color: var(--text-3);
 }
 
 .sv-pack-export-actions {
   display: flex;
   gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .sv-pack-export-body { padding: 14px 16px; }
+  .sv-pack-export-footer { padding: 12px 16px; flex-wrap: wrap; }
 }
 </style>

@@ -1740,6 +1740,26 @@ export class ScriptVideoStore {
     await this.init
     return this.catalog.homeProjects()
   }
+  async listProjectAssetRows() {
+    await this.init
+    return this.catalog.db.prepare<[], {
+      id: string
+      title: string
+      revision: number
+      shared: string
+      assets: string
+      owner_username: string | null
+      owner_group_id: string | null
+    }>('SELECT id,title,revision,shared,assets,owner_username,owner_group_id FROM projects ORDER BY id').all().map(row => ({
+      id: row.id,
+      title: row.title,
+      revision: row.revision,
+      shared: row.shared,
+      assets: row.assets,
+      ownerUsername: row.owner_username ?? null,
+      ownerGroupId: row.owner_group_id ?? null,
+    }))
+  }
   async projectMeta(id: string) {
     await this.init
     assertId(id)

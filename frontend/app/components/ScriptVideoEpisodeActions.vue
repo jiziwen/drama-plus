@@ -134,13 +134,13 @@
         <button
           type="button"
           class="btn"
-          :class="{ 'btn-primary': !assetExtractionReady }"
+          :class="{ 'btn-primary': !showReExtractLabel }"
           :disabled="disabled || !hasScript || extractionRunning || textRunning"
           @click="onClickExtractEpisode"
         >
           <LoaderCircle v-if="extractionRunning" :size="14" class="animate-spin" aria-hidden="true" />
           <Sparkles v-else :size="14" aria-hidden="true" />
-          {{ extractionRunning ? '正在提取本集资产…' : assetExtractionReady ? '重新提取本集资产' : '1. 提取本集资产' }}
+          {{ extractionRunning ? '正在提取本集资产…' : showReExtractLabel ? '重新提取本集资产' : '提取本集资产' }}
         </button>
         <button
           v-if="extractionRunning && extractionJob"
@@ -172,7 +172,7 @@
         >
           {{ extractionCanceling ? '正在停止…' : `停止全部（${runningExtractionCount}）` }}
         </button>
-        <span v-if="assetExtractionReady && !extractionRunning" class="ep-ready-pill">
+        <span v-if="showReExtractLabel && !extractionRunning" class="ep-ready-pill">
           <Check :size="12" aria-hidden="true" />本集资产已提取
         </span>
         <span v-else-if="hasScript && !extractionRunning" class="ep-prereq-hint">
@@ -353,6 +353,7 @@ const props = defineProps<{
   hasScript: boolean
   hasStoryboard: boolean
   assetExtractionReady: boolean
+  hasEpisodeAssets?: boolean
   disabled?: boolean
   textOptions: readonly TextModelChoice[]
   textSelection: string
@@ -436,6 +437,7 @@ const defaultTextLabel = computed(() => {
   return first ? `默认（${first.label || first.model}）` : '默认文字模型'
 })
 
+const showReExtractLabel = computed(() => props.assetExtractionReady && props.hasEpisodeAssets !== false)
 const extractionRunning = computed(() => props.extractionJob?.status === 'running')
 const extractionResumable = computed(() => props.extractionJob?.status === 'failed' && !!props.extractionJob.resumable)
 const otherRunningCount = computed(() =>

@@ -187,22 +187,29 @@ export function reconcileImportedPackEpisodeAssets(input: {
   if (manifest.isStructured) {
     const knownMap = buildKnownRefsFromProjectAssets(projectAssets)
     const plan = planStructuredSceneManifest(manifest, knownMap.refs, VISUAL_MANIFEST_KINDS)
-    const matchedIds: string[] = []
-    const matchedAssets: any[] = []
-    for (const item of plan.items) {
-      if (!item.knownTarget) continue
-      const asset = knownMap.get(item.knownTarget.lookupId)
-      if (!asset) continue
-      matchedIds.push(asset.id)
-      matchedAssets.push(asset)
-      addEpisodeTag(asset, episode.number)
-    }
-    attachStructuredHeaderOccurrences(scriptText, episode, matchedAssets)
     const allSatisfied = plan.items.length > 0 && plan.mustGenerate.length === 0
-    episode.assetExtractionReady = allSatisfied
-    episode.assetSourceDigest = allSatisfied ? episodeAssetSourceDigest(scriptText) : undefined
+    if (allSatisfied) {
+      const matchedIds: string[] = []
+      const matchedAssets: any[] = []
+      for (const item of plan.items) {
+        if (!item.knownTarget) continue
+        const asset = knownMap.get(item.knownTarget.lookupId)
+        if (!asset) continue
+        matchedIds.push(asset.id)
+        matchedAssets.push(asset)
+        addEpisodeTag(asset, episode.number)
+      }
+      attachStructuredHeaderOccurrences(scriptText, episode, matchedAssets)
+      episode.assetExtractionReady = true
+      episode.assetSourceDigest = episodeAssetSourceDigest(scriptText)
+      refreshScriptVideoAssetPlan(episode, projectAssets)
+      unionEpisodePlanAssetIds(episode, [...new Set(matchedIds)])
+      return
+    }
+    episode.assetExtractionReady = false
+    episode.assetSourceDigest = undefined
     refreshScriptVideoAssetPlan(episode, projectAssets)
-    unionEpisodePlanAssetIds(episode, [...new Set(matchedIds)])
+    episode.assetPlan = { assetIds: [], scenes: episode.assetPlan?.scenes?.map((s: any) => ({ ...s, assetIds: [] })) ?? [], cards: [], issues: [] }
     return
   }
 
@@ -212,12 +219,19 @@ export function reconcileImportedPackEpisodeAssets(input: {
     assets: projectAssets,
     cards: [],
   })
-  for (const assetId of discovered.assetIds) {
-    const asset = projectAssets.find(item => item.id === assetId)
-    if (asset) addEpisodeTag(asset, episode.number)
-  }
   const ready = discovered.assetIds.length > 0 && discovered.issues.length === 0
-  episode.assetExtractionReady = ready
-  episode.assetSourceDigest = ready ? episodeAssetSourceDigest(scriptText) : undefined
+  if (ready) {
+    for (const assetId of discovered.assetIds) {
+      const asset = projectAssets.find(item => item.id === assetId)
+      if (asset) addEpisodeTag(asset, episode.number)
+    }
+    episode.assetExtractionReady = true
+    episode.assetSourceDigest = episodeAssetSourceDigest(scriptText)
+    refreshScriptVideoAssetPlan(episode, projectAssets)
+    return
+  }
+  episode.assetExtractionReady = false
+  episode.assetSourceDigest = undefined
   refreshScriptVideoAssetPlan(episode, projectAssets)
+  episode.assetPlan = { assetIds: [], scenes: episode.assetPlan?.scenes?.map((s: any) => ({ ...s, assetIds: [] })) ?? [], cards: [], issues: [] }
 }

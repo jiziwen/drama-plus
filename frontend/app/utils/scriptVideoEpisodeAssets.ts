@@ -27,16 +27,21 @@ export function scriptVideoPrimaryAssetIds<T extends { id: string; name: string 
   return new Set(packages.map(subject => scriptVideoPrimaryPackageVersion(subject).assetId))
 }
 
-/** 项目资产共享存储，分集面板只展示与当前集有关联的资产。 */
+/** 项目资产共享存储，分集面板只展示与当前集有关联的资产；未提取且无分镜的分集不预先自动匹配其他集的老资产。 */
 export function scriptVideoAssetsForEpisode<T extends { id: string; sourceEpisodes?: number[] }>(
   assets: readonly T[],
   episode: {
     number: number
+    assetExtractionReady?: boolean
     assetPlan?: { assetIds: readonly string[] }
     allowedAssetIds?: readonly string[]
     cards?: readonly { assetIds?: readonly string[]; manualAssetIds?: readonly string[] }[]
   },
 ): T[] {
+  if (episode.assetExtractionReady === false && !episode.cards?.length && !episode.allowedAssetIds?.length) {
+    return assets.filter(asset => Boolean(asset.sourceEpisodes?.includes(episode.number)))
+  }
+
   const plannedIds = episode.assetPlan?.assetIds ?? episode.allowedAssetIds
   if (plannedIds) {
     const ids = new Set(plannedIds)

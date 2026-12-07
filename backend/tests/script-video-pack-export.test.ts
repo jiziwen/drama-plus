@@ -342,8 +342,9 @@ test('未生成分镜前的剧本+资产制作包导出与导入：保留本集�
     assert.equal(imp2Ep1.assetPlan?.assetIds.length, 6, '即使包未提供 episode.assetNames，也按场头清单精确匹配齐全部 6 项本集资产')
     assert.equal(imp2Ep1.assetPlan?.issues.length, 0)
     assert.deepEqual(imported2.assets.find((a: any) => a.name === '赵横的佩刀')?.sourceEpisodes, [1])
-    assert.deepEqual(imported2.assets.find((a: any) => a.name === '楚逸_龙袍')?.sourceEpisodes, [1, 2])
+    assert.deepEqual(imported2.assets.find((a: any) => a.name === '楚逸_龙袍')?.sourceEpisodes, [1], '未提取的第 2 集不预先自动匹配老资产')
     assert.equal(imp2Ep2.assetExtractionReady, false)
+    assert.deepEqual(imp2Ep2.assetPlan?.assetIds, [])
   } finally {
     await store.close()
     await fs.rm(dir, { recursive: true, force: true })

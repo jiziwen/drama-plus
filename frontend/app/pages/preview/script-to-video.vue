@@ -144,6 +144,7 @@
           :has-script="!!script.trim()"
           :has-storyboard="hasStoryboard"
           :asset-extraction-ready="!!currentEpisode.assetExtractionReady"
+          :has-episode-assets="episodeAssets.length > 0"
           :disabled="deletingProjectId === currentProject.id || episodeNavigationBusy || !canEditSharedProject"
           :text-options="textOptions"
           :text-selection="projectTextSelection"
@@ -197,7 +198,7 @@
                 <LoaderCircle :size="11" class="animate-spin" aria-hidden="true" />生成中 {{ episodeGeneratingAssetsCount }}
               </span>
             </div>
-            <p v-if="currentEpisode.assetPlan?.issues.length && (currentEpisode.confirmed || hasStoryboard) && !currentTextRun">
+            <p v-if="currentEpisode.assetPlan?.issues.length && (currentEpisode.assetExtractionReady || hasStoryboard) && (currentEpisode.confirmed || hasStoryboard) && !currentTextRun">
               {{ currentEpisode.assetPlan.issues.length }} 项资产关联待核对
             </p>
           </div>

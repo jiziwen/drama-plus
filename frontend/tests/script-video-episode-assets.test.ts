@@ -25,4 +25,14 @@ test('尚无资产计划时使用提取来源和分镜绑定，没有关联时�
     number: 1, cards: [{ manualAssetIds: ['manual'] }],
   }).map(asset => asset.id), ['shared', 'first', 'manual'])
   assert.deepEqual(scriptVideoAssetsForEpisode(assets, { number: 1, allowedAssetIds: [] }), [])
+  assert.deepEqual(
+    scriptVideoAssetsForEpisode(assets, {
+      number: 3,
+      assetExtractionReady: false,
+      assetPlan: { assetIds: ['shared', 'first'] },
+      cards: [],
+    }),
+    [],
+    '未提取且无分镜的分集不预先展示其他集的自动匹配老资产',
+  )
 })

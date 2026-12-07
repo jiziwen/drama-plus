@@ -15,11 +15,13 @@ export type ScriptVideoSceneLocation = {
 const day = /^(?:(?:次日|翌日|第二天)?(?:清晨|早晨|黎明|拂晓|上午|中午|正午|午后|下午|傍晚|黄昏|白天|日间|日景)|雪日|雨日|日|日内|日外|内日|外日)$/u
 const night = /^(?:夜间|夜景|夜晚|深夜|午夜|雨夜|雪夜|风雪夜|雷雨夜|暴雨夜|半夜|凌晨|晚上|夜|夜内|夜外|内夜|外夜)$/u
 const placement = /^(?:室内|室外|内景|外景|内|外)$/u
+const outerPlacement = /^(?:内景|外景|内|外)$/u
+const outerSinglePlacement = /^(?:内|外)$/u
 const separator = '[\\s,，、;；|｜:：/／_\\-‐‑‒–—―·・]+'
 const weatherQualifier = '(?:暴雪|大雪|风雪夜|风雪|雪夜|雪日|雪景|雪天|下雪|飘雪|暴雨夜|雷雨夜|暴雨|大雨|雷雨|雨夜|雨日|雨景|雨天|下雨|大火|火海|着火|失火|焚毁|战损废墟|战损|废墟|坍塌|浓雾|大雾|迷雾|血雾|黑雾)'
-const qualifier = `(?:(?:次日|翌日|第二天)?(?:清晨|早晨|黎明|拂晓|上午|中午|正午|午后|下午|傍晚|黄昏|白天|日间|日景)|夜间|夜景|夜晚|深夜|午夜|雨夜|雪夜|风雪夜|雷雨夜|暴雨夜|半夜|凌晨|晚上|日内|日外|内日|外日|夜内|夜外|内夜|外夜|${weatherQualifier}|室内|室外|内景|外景|日|夜|内|外)`
-const leadingQualifier = new RegExp('^(' + qualifier + ')' + separator, 'u')
-const trailingQualifier = new RegExp(separator + '(' + qualifier + ')$', 'u')
+const outerQualifier = `(?:(?:次日|翌日|第二天)?(?:清晨|早晨|黎明|拂晓|上午|中午|正午|午后|下午|傍晚|黄昏|白天|日间|日景)|夜间|夜景|夜晚|深夜|午夜|雨夜|雪夜|风雪夜|雷雨夜|暴雨夜|半夜|凌晨|晚上|日内|日外|内日|外日|夜内|夜外|内夜|外夜|${weatherQualifier}|内景|外景|日|夜|内|外)`
+const leadingQualifier = new RegExp('^(' + outerQualifier + ')' + separator, 'u')
+const trailingQualifier = new RegExp('(' + separator + ')(' + outerQualifier + ')$', 'u')
 const qualifierList = /[\s,，、;；|｜:：/／_\-‐‑‒–—―·・()（）]+/u
 
 const weatherStateRules: ReadonlyArray<[RegExp, string]> = [
@@ -97,14 +99,14 @@ function stripOuterSceneQualifiers(raw: string): { name: string; terms: string[]
   for (;;) {
     const bracket = /[（(]([^）()]*)[）)]$/u.exec(name)
     const bracketTerms = bracket?.[1].split(qualifierList).filter(Boolean)
-    if (bracketTerms?.length && bracketTerms.every(term => placement.test(term) || sceneTimeWord(term) || sceneStateWord(term))) {
+    if (bracketTerms?.length && bracketTerms.every(term => outerPlacement.test(term) || sceneTimeWord(term) || sceneStateWord(term))) {
       terms.push(...bracketTerms)
       name = name.slice(0, bracket!.index).trim()
       continue
     }
     const trailing = trailingQualifier.exec(name)
-    if (trailing) {
-      terms.push(trailing[1])
+    if (trailing && !(outerSinglePlacement.test(trailing[2]) && /[_－＿]/u.test(trailing[1]))) {
+      terms.push(trailing[2])
       name = name.slice(0, trailing.index).trim()
       continue
     }
@@ -116,7 +118,7 @@ function stripOuterSceneQualifiers(raw: string): { name: string; terms: string[]
   return { name, terms }
 }
 
-function splitCompoundSceneSegments(text: string): string[] {
+export function splitCompoundSceneSegments(text: string): string[] {
   const parts: string[] = []
   let depth = 0
   let start = 0

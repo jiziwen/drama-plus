@@ -1,0 +1,332 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { extractScriptVideoAssets, scriptVideoSceneAssetsFromHeadings } from '../src/services/script-video-asset-extraction.js'
+import { mergeProjectAssets } from '../src/routes/script-video-asset-extraction.js'
+import { buildScriptVideoAssetPackage, isScriptVideoSceneQualifier } from '../src/services/script-video-asset-package.js'
+
+const CUSTOM_TEMPLATE = {
+  id: 'aet-test',
+  name: '新版通用测试',
+  content: '严格按结构化场头提取资产。',
+}
+
+test('结构化场头白名单：场景完全保留原名并区分室内/室外，且正文简称不误杀场头已列出的道具与生物', async () => {
+  assert.equal(isScriptVideoSceneQualifier('室内'), true)
+  assert.equal(isScriptVideoSceneQualifier('室外'), true)
+
+  const script = [
+    '**场次**: 3-05',
+    '**场景**: 李府_室内_夜',
+    '**天气/环境**: 子夜火把通明的前尚书府正堂。',
+    '**人物**: 钱多多_红色官袍',
+    '**道具**: 火把、运银木箱',
+    '**生物**: 战马群',
+    '**群众**: 锦衣卫群',
+    '子时刚过，钱多多_红色官袍翻身下马，指挥众人搬出木箱。',
+    '**场次**: 3-06',
+    '**场景**: 李府_室外_夜',
+    '**人物**: 钱多多_红色官袍',
+    '**道具**: 无',
+    '**生物**: 无',
+    '**群众**: 无',
+    '钱多多_红色官袍走出府门望向夜色长街。',
+    '**场次**: 3-07',
+    '**场景**: 皇帝寝宫_殿内_白天',
+    '**人物**: 楚逸_龙袍',
+    '**道具**: 无',
+    '**生物**: 无',
+    '**群众**: 无',
+    '清晨暖阳照进寝宫，楚逸_龙袍坐在榻边。',
+  ].join('\n')
+
+  let seenPayload: Record<string, unknown> = {}
+  const items = await extractScriptVideoAssets(
+    {
+      sources: [{ episodeId: 'ep-3', title: '第3集', episodeNumber: 3, script }],
+      existingAssets: [],
+      customTemplate: CUSTOM_TEMPLATE,
+    },
+    async ({ message }) => {
+      seenPayload = JSON.parse(message)
+      return JSON.stringify({
+        reused: [],
+        assets: [
+          {
+            kind: 'scene',
+            name: '李府-夜',
+            assetIdentity: '李府_室内｜夜间',
+            imagePrompt: '[0.画风与光影]：古风室内正堂夜景。',
+          },
+          {
+            kind: 'scene',
+            name: '李府_室外_夜',
+            assetIdentity: '李府_室外｜夜间',
+            imagePrompt: '[0.画风与光影]：古风府门室外夜景。',
+          },
+          {
+            kind: 'scene',
+            name: '皇帝寝宫_殿内-日',
+            assetIdentity: '皇帝寝宫_殿内｜日间',
+            imagePrompt: '[0.画风与光影]：古风皇帝寝宫白天。',
+          },
+          {
+            kind: 'character',
+            name: '钱多多_红色官袍',
+            assetIdentity: '钱多多｜红色官袍',
+            imagePrompt: '钱多多红色官袍三视图。',
+            voice: { character: '钱多多', design: { tag: '圆滑机灵中年男声（38岁左右）' } },
+          },
+          {
+            kind: 'character',
+            name: '锦衣卫群',
+            assetIdentity: '锦衣卫群',
+            imagePrompt: '锦衣卫群像。',
+            voice: { character: '锦衣卫群', design: { tag: '肃杀齐声男声（30岁左右）' } },
+          },
+          {
+            kind: 'character',
+            name: '楚逸_龙袍',
+            assetIdentity: '楚逸｜龙袍',
+            imagePrompt: '楚逸龙袍三视图。',
+            voice: { character: '楚逸', design: { tag: '清朗明亮青年男声（24岁左右）' } },
+          },
+          {
+            kind: 'prop',
+            name: '火把',
+            assetIdentity: '火把',
+            imagePrompt: '火把道具图。',
+          },
+          {
+            kind: 'prop',
+            name: '运银木箱',
+            assetIdentity: '运银木箱',
+            imagePrompt: '运银木箱道具图。',
+          },
+          {
+            kind: 'creature',
+            name: '战马群',
+            assetIdentity: '战马群',
+            imagePrompt: '战马生物图。',
+            voice: { character: '战马群', design: { tag: '战马嘶鸣声' } },
+          },
+        ],
+        incomplete: false,
+      })
+    },
+  )
+
+  assert.ok(seenPayload.strictManifest, '结构化场头剧本应启用 strictManifest 白名单')
+  const scenes = items.filter(item => item.kind === 'scene')
+  assert.deepEqual(
+    scenes.map(item => [item.name, item.assetIdentity]),
+    [
+      ['李府_室内_夜', '李府_室内｜夜间'],
+      ['李府_室外_夜', '李府_室外｜夜间'],
+      ['皇帝寝宫_殿内_白天', '皇帝寝宫_殿内｜日间'],
+    ],
+  )
+  // 正文只写了“翻身下马”“搬出木箱”，依靠场头锚点仍 100% 保留 战马群 与 运银木箱
+  assert.deepEqual(items.filter(i => i.kind === 'prop').map(i => i.name), ['火把', '运银木箱'])
+  assert.deepEqual(items.filter(i => i.kind === 'creature').map(i => i.name), ['战马群'])
+
+  const offline = scriptVideoSceneAssetsFromHeadings([{ title: '第3集', episodeNumber: 3, script }])
+  assert.deepEqual(offline.map(item => item.name), ['李府_室内_夜', '李府_室外_夜', '皇帝寝宫_殿内_白天'])
+
+  const pkg = buildScriptVideoAssetPackage(
+    scenes.map((s, idx) => ({ id: `s-${idx}`, kind: 'scene', name: s.name, assetIdentity: s.assetIdentity })),
+  )
+  assert.deepEqual(pkg.subjects.map(s => s.name), ['李府_室内', '李府_室外', '皇帝寝宫_殿内'])
+})
+
+test('根源白名单硬拦截：严禁提取场头清单外的过场地点（凤鸾宫内殿/澜州外海）、路人、杂物及佩戴道具衍生角色', async () => {
+  const existingAssets = [
+    {
+      id: 'chuyi-robe',
+      name: '楚逸_龙袍',
+      kind: 'character' as const,
+      assetIdentity: '楚逸｜龙袍',
+      imagePrompt: '已有楚逸龙袍三视图提示词。',
+      voiceProfile: { character: '楚逸', clues: [], conflicts: [], design: { tag: '清朗明亮青年男声（24岁左右）' } },
+      sourceEpisodes: [1, 2],
+    },
+    {
+      id: 'xiaofuzi',
+      name: '小福子_太监服',
+      kind: 'character' as const,
+      assetIdentity: '小福子｜太监服',
+      imagePrompt: '已有小福子太监服提示词。',
+      voiceProfile: { character: '小福子', clues: [], conflicts: [], design: { tag: '尖细少年男声（18岁左右）' } },
+      sourceEpisodes: [1, 2],
+    },
+    {
+      id: 'fengluangong-inner-night',
+      name: '凤鸾宫_殿内_夜',
+      kind: 'scene' as const,
+      assetIdentity: '凤鸾宫_殿内｜夜间',
+      imagePrompt: '已有凤鸾宫殿内夜景四宫格提示词。',
+      sourceEpisodes: [6, 55],
+    },
+  ]
+
+  const script = [
+    '**场次**：59-03',
+    '**场景**：凤鸾宫_殿外_夜',
+    '**人物**：楚逸_龙袍、小福子_太监服',
+    '**道具**：楚逸的现代墨镜',
+    '**生物**：无',
+    '**群众**：凤鸾宫宫女群',
+    '马车停在凤鸾宫门前。楚逸_龙袍展开漆黑锃亮的现代墨镜架在鼻梁上。',
+    '画面转入凤鸾宫内殿。红烛摇曳，一名年轻侍女退下，桌上有青瓷花瓶。',
+    '画面切至漆黑的澜州外海：三艘黑铁巨舰停泊。',
+  ].join('\n')
+
+  let mustGenerateSeen: unknown = undefined
+  const extracted = await extractScriptVideoAssets(
+    {
+      sources: [{ episodeId: 'ep-59', title: '第59集', episodeNumber: 59, script }],
+      existingAssets,
+      customTemplate: CUSTOM_TEMPLATE,
+    },
+    async ({ message }) => {
+      const payload = JSON.parse(message)
+      mustGenerateSeen = payload.strictManifest?.mustGenerate
+      return JSON.stringify({
+        reused: [],
+        assets: [
+          // 白名单内新增项
+          {
+            kind: 'scene',
+            name: '凤鸾宫_殿外_夜',
+            assetIdentity: '凤鸾宫_殿外｜夜间',
+            imagePrompt: '凤鸾宫殿外夜景四宫格。',
+          },
+          {
+            kind: 'character',
+            name: '凤鸾宫宫女群',
+            assetIdentity: '凤鸾宫宫女群',
+            imagePrompt: '凤鸾宫宫女群像。',
+            voice: { character: '凤鸾宫宫女群', design: { tag: '轻柔少女群声（18岁左右）' } },
+          },
+          {
+            kind: 'prop',
+            name: '楚逸的现代墨镜',
+            assetIdentity: '楚逸的现代墨镜',
+            imagePrompt: '现代墨镜道具图。',
+          },
+          // 以下全部为模型违规越界输出的野生资产，必须被白名单从根源上拦截或回正：
+          {
+            kind: 'character',
+            name: '楚逸_龙袍（佩戴现代墨镜）',
+            assetIdentity: '楚逸｜龙袍·佩戴现代墨镜',
+            imagePrompt: '违规拆出的戴墨镜子资产。',
+          },
+          {
+            kind: 'scene',
+            name: '凤鸾宫内殿',
+            assetIdentity: '凤鸾宫内殿｜夜间',
+            imagePrompt: '违规从正文过场提取的凤鸾宫内殿。',
+          },
+          {
+            kind: 'scene',
+            name: '澜州外海-夜',
+            assetIdentity: '澜州外海｜夜间',
+            imagePrompt: '违规从正文过场提取的澜州外海。',
+          },
+          {
+            kind: 'character',
+            name: '年轻侍女',
+            assetIdentity: '年轻侍女',
+            imagePrompt: '违规提取的野生路人。',
+            voice: { character: '年轻侍女', design: { tag: '少女声' } },
+          },
+          {
+            kind: 'prop',
+            name: '青瓷花瓶',
+            assetIdentity: '青瓷花瓶',
+            imagePrompt: '违规提取的背景陈设杂物。',
+          },
+        ],
+        incomplete: false,
+      })
+    },
+  )
+
+  // 发送给模型的 mustGenerate 只包含本段真正缺失的 3 项白名单资产
+  assert.deepEqual(mustGenerateSeen, [
+    { kind: 'scene', name: '凤鸾宫_殿外_夜', role: 'scene' },
+    { kind: 'character', name: '凤鸾宫宫女群', role: 'crowd' },
+    { kind: 'prop', name: '楚逸的现代墨镜', role: 'prop' },
+  ])
+
+  const merged = mergeProjectAssets(
+    existingAssets.map(a => ({ ...a, image: '', imageStatus: 'pending' as const })),
+    extracted,
+  )
+  const allNames = merged.assets.map(a => `${a.kind}:${a.name}`).sort()
+  assert.deepEqual(allNames, [
+    'character:小福子_太监服',
+    'character:楚逸_龙袍',
+    'character:凤鸾宫宫女群',
+    'prop:楚逸的现代墨镜',
+    'scene:凤鸾宫_殿内_夜',
+    'scene:凤鸾宫_殿外_夜',
+  ].sort())
+
+  // 已有白名单角色（楚逸_龙袍、小福子_太监服）准确记入第 59 集，而未在 59-03 场头列出的 凤鸾宫_殿内_夜 保持原集数不乱入，更不新建 凤鸾宫内殿
+  assert.deepEqual(merged.assets.find(a => a.id === 'chuyi-robe')?.sourceEpisodes, [1, 2, 59])
+  assert.deepEqual(merged.assets.find(a => a.id === 'xiaofuzi')?.sourceEpisodes, [1, 2, 59])
+  assert.deepEqual(merged.assets.find(a => a.id === 'fengluangong-inner-night')?.sourceEpisodes, [6, 55])
+})
+
+test('结构化场头全已知分集直接零模型调用完成关联（canSkipModelCall）', async () => {
+  const existingAssets = [
+    {
+      id: 'palace-day',
+      name: '皇帝寝宫_殿内_白天',
+      kind: 'scene' as const,
+      assetIdentity: '皇帝寝宫_殿内｜日间',
+      imagePrompt: '已有寝宫白天提示词。',
+      sourceEpisodes: [2],
+    },
+    {
+      id: 'chuyi-robe',
+      name: '楚逸_龙袍',
+      kind: 'character' as const,
+      assetIdentity: '楚逸｜龙袍',
+      imagePrompt: '已有楚逸龙袍提示词。',
+      voiceProfile: { character: '楚逸', clues: [], conflicts: [], design: { tag: '清朗青年男声（24岁）' } },
+      sourceEpisodes: [1, 2],
+    },
+  ]
+  const script = [
+    '**场次**：8-01',
+    '**场景**：皇帝寝宫_殿内_白天',
+    '**人物**：楚逸_龙袍',
+    '**道具**：无',
+    '**生物**：无',
+    '**群众**：无',
+    '楚逸_龙袍坐在窗前沉思。',
+  ].join('\n')
+
+  let modelCalls = 0
+  const extracted = await extractScriptVideoAssets(
+    {
+      sources: [{ episodeId: 'ep-8', title: '第8集', episodeNumber: 8, script }],
+      existingAssets,
+      customTemplate: CUSTOM_TEMPLATE,
+    },
+    async () => {
+      modelCalls++
+      return JSON.stringify({ reused: [], assets: [], incomplete: false })
+    },
+  )
+
+  assert.equal(modelCalls, 0, '全部场头资产均已就绪时无需请求文字模型')
+  assert.equal(extracted.length, 2)
+  const merged = mergeProjectAssets(
+    existingAssets.map(a => ({ ...a, image: '', imageStatus: 'pending' as const })),
+    extracted,
+  )
+  assert.deepEqual(merged.assets.find(a => a.id === 'palace-day')?.sourceEpisodes, [2, 8])
+  assert.deepEqual(merged.assets.find(a => a.id === 'chuyi-robe')?.sourceEpisodes, [1, 2, 8])
+})

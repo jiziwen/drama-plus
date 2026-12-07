@@ -35,6 +35,7 @@ import { isSameScriptVideoSceneAssetVersion, scriptVideoSceneAssetVersionKey } f
 import { ScriptVideoStoreError, type ScriptVideoProject, type ScriptVideoStore } from '../services/script-video-store.js'
 import { scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from '../services/script-video-episode-assets.js'
 import { safeTaskError } from '../services/video-download.js'
+import { resolveScriptVideoTextSelection } from '../services/agy-cli-access.js'
 
 const MAX_SCRIPT_BYTES = 16 * 1024 * 1024
 export const DEFAULT_ASSET_EXTRACTION_CONCURRENCY = 5
@@ -406,7 +407,8 @@ export function registerScriptVideoAssetExtractionRoutes(
       if (!input.success) throw new ScriptVideoStoreError('请检查导入的剧本和文字模型设置。')
       const id = c.req.param('id')
       const jobs = await store.assetExtractionJobsFor(id)
-      const { model, configId, restartJobId, assetExtractionMode } = input.data
+      const { model: rawModel, configId: rawConfigId, restartJobId, assetExtractionMode } = input.data
+      const { model, configId } = resolveScriptVideoTextSelection({ configId: rawConfigId, model: rawModel })
       let sources = input.data.sources
       const scopeKey = scriptVideoExtractionScopeKey(sources ?? [])
       const previous = jobs.get(id, scopeKey)
@@ -447,7 +449,8 @@ export function registerScriptVideoAssetExtractionRoutes(
       const jobs = await store.assetExtractionJobsFor(id)
       const project = await store.get(id)
       const concurrency = parsed.data.concurrency ?? DEFAULT_ASSET_EXTRACTION_CONCURRENCY
-      const { model, configId, episodeIds, force, restartFailed, assetExtractionMode } = parsed.data
+      const { model: rawModel, configId: rawConfigId, episodeIds, force, restartFailed, assetExtractionMode } = parsed.data
+      const { model, configId } = resolveScriptVideoTextSelection({ configId: rawConfigId, model: rawModel })
       const customTemplate = await resolveExtractionCustomTemplate(c, project, assetExtractionMode)
       const filterSet = episodeIds?.length ? new Set(episodeIds) : undefined
       const targets = project.episodes

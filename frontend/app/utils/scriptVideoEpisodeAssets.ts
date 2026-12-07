@@ -13,6 +13,20 @@ export function scriptVideoVisibleAssetPackages<T extends { id: string }>(assetP
   })
 }
 
+export type ScriptVideoVisibleAssetPackage<T extends { id: string }> = ReturnType<typeof scriptVideoVisibleAssetPackages<T>>[number]
+
+export function scriptVideoPrimaryPackageVersion<T extends { id: string; name: string }>(
+  subject: ScriptVideoVisibleAssetPackage<T>,
+) {
+  return subject.versions.find(version => version.label === '默认' || version.asset.name === subject.name) ?? subject.versions[0]!
+}
+
+export function scriptVideoPrimaryAssetIds<T extends { id: string; name: string }>(
+  packages: readonly ScriptVideoVisibleAssetPackage<T>[],
+): Set<string> {
+  return new Set(packages.map(subject => scriptVideoPrimaryPackageVersion(subject).assetId))
+}
+
 /** 项目资产共享存储，分集面板只展示与当前集有关联的资产。 */
 export function scriptVideoAssetsForEpisode<T extends { id: string; sourceEpisodes?: number[] }>(
   assets: readonly T[],

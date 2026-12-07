@@ -3,14 +3,20 @@
  * JS template literals normalize physical line endings; restore the original CRLF.
  * The shared module runs in the browser as well as the backend, without filesystem access. */
 type ScriptVideoCustomStyleId = `custom-${string}`
+export type ScriptVideoBuiltinStyleId = 'cool' | 'warm' | 'empty'
 
 export type ScriptVideoStylePreset = {
-  id: 'cool' | 'warm' | 'custom' | ScriptVideoCustomStyleId
+  id: ScriptVideoBuiltinStyleId | 'custom' | ScriptVideoCustomStyleId
   name: string
   prefix: string
 }
+export const SCRIPT_VIDEO_DEFAULT_STYLE_ID: ScriptVideoBuiltinStyleId = 'empty'
 export const SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT = 50
 export const SCRIPT_VIDEO_CUSTOM_STYLE_NAME_LIMIT = 60
+
+export function isScriptVideoBuiltinStyleId(value: unknown): value is ScriptVideoBuiltinStyleId {
+  return value === 'cool' || value === 'warm' || value === 'empty'
+}
 
 export function isScriptVideoCustomStyleId(value: unknown): value is ScriptVideoCustomStyleId {
   return typeof value === 'string' && /^custom-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u.test(value)
@@ -75,6 +81,7 @@ export const SCRIPT_VIDEO_STYLE_PRESETS: ReadonlyArray<Readonly<ScriptVideoStyle
   Object.freeze([
     Object.freeze({ id: 'cool', name: '冷色调', prefix: cool }),
     Object.freeze({ id: 'warm', name: '暖色调', prefix: warm }),
+    Object.freeze({ id: 'empty', name: '空模板', prefix: '' }),
   ])
 
 export function getScriptVideoStylePreset(id: string): ScriptVideoStylePreset | undefined {
@@ -85,14 +92,16 @@ export function getScriptVideoStylePreset(id: string): ScriptVideoStylePreset | 
 export function isScriptVideoStylePreset(value: unknown): value is ScriptVideoStylePreset {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
   const obj = value as Record<string, unknown>
-  const builtin = obj.id === 'cool' || obj.id === 'warm'
+  const builtinWithPrefix = obj.id === 'cool' || obj.id === 'warm'
+  const builtinEmpty = obj.id === 'empty'
   const namedCustom = isScriptVideoCustomStyleId(obj.id)
   return (
-    (builtin || obj.id === 'custom' || namedCustom) &&
+    (builtinWithPrefix || builtinEmpty || obj.id === 'custom' || namedCustom) &&
     typeof obj.name === 'string' &&
     !!obj.name.trim() &&
     typeof obj.prefix === 'string' &&
-    (!builtin || obj.prefix.length > 0) &&
+    (!builtinWithPrefix || obj.prefix.length > 0) &&
+    (!builtinEmpty || obj.prefix.length === 0) &&
     obj.prefix.length <= 20000 &&
     (!namedCustom || obj.name.length <= SCRIPT_VIDEO_CUSTOM_STYLE_NAME_LIMIT)
   )

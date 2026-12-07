@@ -186,6 +186,32 @@
           </button>
 
           <button
+            type="button"
+            class="sv-ps-action-btn"
+            :disabled="noProjects || loadingProjects || episodeNavigationBusy || !!loadError"
+            @click="emit('open-pack-import')"
+          >
+            <Package :size="15" aria-hidden="true" />
+            <div>
+              <strong>导入制作包</strong>
+              <small>导入外部制作的剧本、资产与分镜包</small>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="sv-ps-action-btn"
+            :disabled="noProjects || loadingProjects || episodeNavigationBusy || !!loadError"
+            @click="emit('open-pack-export')"
+          >
+            <Download :size="15" aria-hidden="true" />
+            <div>
+              <strong>导出制作包</strong>
+              <small>导出 drama-pack-v1（.zip / .json）跨环境导入</small>
+            </div>
+          </button>
+
+          <button
             v-if="episodeOpen"
             type="button"
             class="sv-ps-action-btn"
@@ -472,6 +498,8 @@ const emit = defineEmits<{
   'update:characterAppearanceNotes': [value: string]
   'open-project-dialog': []
   'open-script-import': []
+  'open-pack-import': []
+  'open-pack-export': []
   'open-style-dialog': []
   'open-script-view': []
   'open-project-video-export': []

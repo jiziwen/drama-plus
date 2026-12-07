@@ -6,6 +6,12 @@ import { scriptVideoCharacterBase, scriptVideoCharacterName } from './script-vid
 import { scriptVideoSpokenText } from './script-video-spoken-text.js'
 import { loadScriptVideoCombatGuidance } from './script-video-skill.js'
 import {
+  buildCustomBatchInstructions,
+  customRollingBatchOutput,
+  parseCustomBatchOutput,
+  resolveCustomTemplateBatchSize,
+} from './script-video-custom-template-batch.js'
+import {
   getScriptVideoContentWarnings,
   resolveScriptVideoMentions,
   ScriptVideoAIError,
@@ -919,7 +925,7 @@ async function callCustomModel(
   runner: ScriptVideoModelRunner | undefined,
   params: {
     step: string
-    mode: 'custom_segment' | 'custom_revision'
+    mode: 'custom_segment' | 'custom_segment_batch' | 'custom_revision'
     stage: 'storyboard' | 'revision'
     instructions: string
     message: string
@@ -1020,6 +1026,8 @@ export async function generateCustomTemplateCards(
     skillReads,
   })
 
+  const batchSize = resolveCustomTemplateBatchSize(input.configId)
+
   const report = async (phase: ScriptVideoStoryboardProgress['phase'], total = 0) => {
     input.signal?.throwIfAborted()
     await options.onProgress?.(
@@ -1027,7 +1035,7 @@ export async function generateCustomTemplateCards(
         phase,
         completed: cards.length,
         total,
-        batchSize: 1,
+        batchSize,
         repairAttempts,
         segmentRepairAttempts,
       },
@@ -1043,11 +1051,15 @@ export async function generateCustomTemplateCards(
   while (cards.length < MAX_CUSTOM_ROLLING_SEGMENTS) {
     input.signal?.throwIfAborted()
     const segmentNumber = cards.length + 1
+    const remainingSlots = MAX_CUSTOM_ROLLING_SEGMENTS - cards.length
+    const targetBatchSize = batchSize > 1 ? Math.min(batchSize, remainingSlots) : 1
+    const useBatchMode = targetBatchSize > 1
     let streamInterruptedRetries = 0
-    let accepted: CustomRollingSegment | undefined
+    let acceptedSegments: CustomRollingSegment[] = []
+    let batchCompleted = false
     let stopWithoutAppending = false
 
-    while (!accepted) {
+    while (acceptedSegments.length === 0) {
       input.signal?.throwIfAborted()
       const lastCard = cards.at(-1)
       const maxCoveredLine = cards.reduce((max, item) => Math.max(max, item.dialogueThrough?.line ?? 0), 0)
@@ -1059,7 +1071,7 @@ export async function generateCustomTemplateCards(
             coveredLines: coveredLine,
             totalLines: spokenLines.length,
             remainingCount: spokenLines.length - coveredLine,
-            nextLines: spokenLines.slice(coveredLine, coveredLine + 6).map((item, idx) => ({
+            nextLines: spokenLines.slice(coveredLine, coveredLine + (useBatchMode ? 16 : 6)).map((item, idx) => ({
               line: coveredLine + idx + 1,
               speaker: item.speaker,
               ...(item.voiceMode ? { voiceMode: item.voiceMode } : {}),
@@ -1071,7 +1083,9 @@ export async function generateCustomTemplateCards(
       const payload = {
         projectTitle: input.projectTitle,
         episodeNumber: input.episodeNumber,
-        segmentNumber,
+        ...(useBatchMode
+          ? { startSegmentNumber: segmentNumber, targetBatchSize }
+          : { segmentNumber }),
         confirmedScript: input.script,
         ...(spokenLines.length > 0 && {
           sourceSpokenLines: spokenLines.map((item, idx) => ({
@@ -1100,12 +1114,14 @@ export async function generateCustomTemplateCards(
       try {
         attempts++
         const raw = await callCustomModel(runner, {
-          step: `第${segmentNumber}段分镜`,
-          mode: 'custom_segment',
+          step: useBatchMode ? `第${segmentNumber}–${segmentNumber + targetBatchSize - 1}段分镜` : `第${segmentNumber}段分镜`,
+          mode: useBatchMode ? 'custom_segment_batch' : 'custom_segment',
           stage: 'storyboard',
-          instructions: buildRollingInstructions(template, segmentNumber, combatGuidance?.instructions),
+          instructions: useBatchMode
+            ? buildCustomBatchInstructions(template, segmentNumber, targetBatchSize, combatGuidance?.instructions)
+            : buildRollingInstructions(template, segmentNumber, combatGuidance?.instructions),
           message: JSON.stringify(payload),
-          schema: customRollingSegmentOutput,
+          schema: useBatchMode ? customRollingBatchOutput : customRollingSegmentOutput,
           signal: input.signal,
           configId: input.configId,
           model: input.model,
@@ -1114,23 +1130,57 @@ export async function generateCustomTemplateCards(
           stream: true,
         })
         streamInterruptedRetries = 0
-        const parsed = parseCustomSchema(customRollingSegmentOutput, raw)
-        const trimmedPrompt = parsed.prompt.trim()
-        if (lastCard && isNearDuplicateSegment(lastCard, { ...parsed, prompt: trimmedPrompt }, spokenLines)) {
-          if (forcedUncoveredLine !== undefined && segmentRepairAttempts >= 1) {
-            stopWithoutAppending = true
-            feedback = []
-            continuationReminder = ''
-            forcedUncoveredLine = undefined
-            segmentRepairAttempts = 0
-            break
+        if (useBatchMode) {
+          const parsedBatch = parseCustomBatchOutput(raw, remainingSlots)
+          const validPrefix: CustomRollingSegment[] = []
+          let prevCheck: Pick<ScriptVideoCard, 'prompt'> | undefined = lastCard
+          let trimmedByDuplicate = false
+          for (let i = 0; i < parsedBatch.segments.length; i++) {
+            const candidate = parsedBatch.segments[i]!
+            if (prevCheck && isNearDuplicateSegment(prevCheck as ScriptVideoCard, candidate, spokenLines)) {
+              if (i === 0) {
+                if (forcedUncoveredLine !== undefined && segmentRepairAttempts >= 1) {
+                  stopWithoutAppending = true
+                  feedback = []
+                  continuationReminder = ''
+                  forcedUncoveredLine = undefined
+                  segmentRepairAttempts = 0
+                  break
+                }
+                throw new ScriptVideoAIError(
+                  'DUPLICATE_SEGMENT',
+                  `第 ${segmentNumber} 段与上一段剧情或对白高度重复，请直接承接上一段结尾推进后续未演剧情，切勿重写上一段。`,
+                )
+              }
+              trimmedByDuplicate = true
+              break
+            }
+            validPrefix.push(candidate)
+            prevCheck = { prompt: candidate.prompt }
           }
-          throw new ScriptVideoAIError(
-            'DUPLICATE_SEGMENT',
-            `第 ${segmentNumber} 段与上一段剧情或对白高度重复，请直接承接上一段结尾推进后续未演剧情，切勿重写上一段。`,
-          )
+          if (stopWithoutAppending) break
+          acceptedSegments = validPrefix
+          batchCompleted = trimmedByDuplicate ? false : parsedBatch.episodeCompleted
+        } else {
+          const parsed = parseCustomSchema(customRollingSegmentOutput, raw)
+          const trimmedPrompt = parsed.prompt.trim()
+          if (lastCard && isNearDuplicateSegment(lastCard, { ...parsed, prompt: trimmedPrompt }, spokenLines)) {
+            if (forcedUncoveredLine !== undefined && segmentRepairAttempts >= 1) {
+              stopWithoutAppending = true
+              feedback = []
+              continuationReminder = ''
+              forcedUncoveredLine = undefined
+              segmentRepairAttempts = 0
+              break
+            }
+            throw new ScriptVideoAIError(
+              'DUPLICATE_SEGMENT',
+              `第 ${segmentNumber} 段与上一段剧情或对白高度重复，请直接承接上一段结尾推进后续未演剧情，切勿重写上一段。`,
+            )
+          }
+          acceptedSegments = [{ ...parsed, prompt: trimmedPrompt }]
+          batchCompleted = parsed.episodeCompleted
         }
-        accepted = { ...parsed, prompt: trimmedPrompt }
         feedback = []
         continuationReminder = ''
         forcedUncoveredLine = undefined
@@ -1165,43 +1215,48 @@ export async function generateCustomTemplateCards(
         repairAttempts++
         segmentRepairAttempts++
         const guidance = error.code === 'USER_INPUT_REQUIRED'
-          ? '工作台正在自动逐段生成整集，请勿询问或等待用户回复“继续”，直接返回当前分段 JSON。'
+          ? (useBatchMode
+              ? '工作台正在自动批量生成整集，请勿询问或等待用户回复“继续”，直接返回本批 segments JSON。'
+              : '工作台正在自动逐段生成整集，请勿询问或等待用户回复“继续”，直接返回当前分段 JSON。')
           : error.message
         feedback = [{ code: error.code, message: guidance }]
         await report('repairing', 0)
       }
     }
 
-    if (stopWithoutAppending || !accepted) break
+    if (stopWithoutAppending || acceptedSegments.length === 0) break
 
-    const { duration, shots } = extractCustomTemplateShots(accepted.prompt, accepted.duration)
-    const assetIds = collectCustomPromptAssetIds(accepted.prompt, accepted.assetIds, input.assets, input.episodeAssetIds)
-    const maxPriorLine = cards.reduce((max, item) => Math.max(max, item.dialogueThrough?.line ?? 0), 0)
-    const normalizedDialogueThrough = accepted.dialogueThrough
-      ? (accepted.dialogueThrough.line === 0 && maxPriorLine > 0 && !extractCustomPromptSpokenText(accepted.prompt).text
-        ? cards.at(-1)?.dialogueThrough ?? accepted.dialogueThrough
-        : accepted.dialogueThrough)
-      : undefined
-    const card: ScriptVideoCard = {
-      id: randomUUID(),
-      title: resolveCustomSegmentTitle(accepted.title, accepted.prompt, accepted.summary),
-      duration,
-      summary: accepted.summary,
-      assetIds,
-      combat: Boolean(input.combatEnabled !== false && accepted.combat),
-      shots,
-      prompt: accepted.prompt,
-      preservePromptFormat: true,
-      storyboardTemplateId: template.id,
-      ...(normalizedDialogueThrough ? { dialogueThrough: normalizedDialogueThrough } : {}),
-      status: 'draft',
-      version: 1,
+    for (const accepted of acceptedSegments) {
+      const { duration, shots } = extractCustomTemplateShots(accepted.prompt, accepted.duration)
+      const assetIds = collectCustomPromptAssetIds(accepted.prompt, accepted.assetIds, input.assets, input.episodeAssetIds)
+      const maxPriorLine = cards.reduce((max, item) => Math.max(max, item.dialogueThrough?.line ?? 0), 0)
+      const normalizedDialogueThrough = accepted.dialogueThrough
+        ? (accepted.dialogueThrough.line === 0 && maxPriorLine > 0 && !extractCustomPromptSpokenText(accepted.prompt).text
+          ? cards.at(-1)?.dialogueThrough ?? accepted.dialogueThrough
+          : accepted.dialogueThrough)
+        : undefined
+      const card: ScriptVideoCard = {
+        id: randomUUID(),
+        title: resolveCustomSegmentTitle(accepted.title, accepted.prompt, accepted.summary),
+        duration,
+        summary: accepted.summary,
+        assetIds,
+        combat: Boolean(input.combatEnabled !== false && accepted.combat),
+        shots,
+        prompt: accepted.prompt,
+        preservePromptFormat: true,
+        storyboardTemplateId: template.id,
+        ...(normalizedDialogueThrough ? { dialogueThrough: normalizedDialogueThrough } : {}),
+        status: 'draft',
+        version: 1,
+      }
+      cards.push(card)
     }
-    cards.push(card)
 
-    let completed = accepted.episodeCompleted
+    const lastAccepted = acceptedSegments[acceptedSegments.length - 1]!
+    let completed = batchCompleted
     if (completed && forcedContinuations < 3) {
-      const uncovered = hasUncoveredTrailingDialogue(spokenLines, cards.slice(0, -1), accepted)
+      const uncovered = hasUncoveredTrailingDialogue(spokenLines, cards.slice(0, -1), lastAccepted)
       if (uncovered) {
         forcedContinuations++
         completed = false

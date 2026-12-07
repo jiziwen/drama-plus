@@ -66,7 +66,7 @@ test('script-to-video.vue creates child asset under current subject on 垫图生
   assert.deepEqual(tpl.errors, [])
 
   assert.match(source, /<ScriptVideoAssetReferenceDialog[\s\S]*?@submit="submitAssetReferenceImageGeneration"/)
-  assert.match(source, /@click="openAssetReferenceDialog\(asset, \$event\)"[\s\S]*?垫图生成/)
+  assert.match(source, /@click="openAssetReferenceDialog\(asset, \$event\)"[\s\S]*?垫图生成子资产/)
   assert.match(source, /scriptVideoRequest<ProjectModelOption\[\]>\('\/asset-image-models\?mode=reference'\)/)
   // Creates new child asset linked to subjectId + versionLabel + assetIdentity
   assert.match(source, /const childId = previewId\('asset'\)/)

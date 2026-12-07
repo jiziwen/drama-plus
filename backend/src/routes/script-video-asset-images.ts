@@ -11,6 +11,7 @@ import { assertImageMode, resolveMediaConfig, validateReferenceImages } from '..
 import { projectModelOptions, projectModelSelection, type ProjectModelSelection } from '../services/project-model-options.js'
 import { scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt } from '../services/script-video-asset-image-prompt.js'
 import { rewriteScriptVideoMidjourneyScene } from '../services/script-video-midjourney-scene-rewrite.js'
+import { parseTextSelectionKey, resolveScriptVideoTextSelection } from '../services/agy-cli-access.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
 import type { ScriptVideoAssetImageFields } from '../services/script-video-types.js'
 import { safeTaskError } from '../services/video-download.js'
@@ -331,7 +332,12 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       const description = scriptVideoMidjourneySceneDescription(prompt)
       let rewritten: string | undefined
       if (description) {
-        try { rewritten = await dependencies.rewriteScriptVideoMidjourneyScene(description) }
+        const textSelection = resolveScriptVideoTextSelection(parseTextSelectionKey(project.settings?.textSelection))
+        try {
+          rewritten = textSelection.configId
+            ? await dependencies.rewriteScriptVideoMidjourneyScene(description, textSelection)
+            : await dependencies.rewriteScriptVideoMidjourneyScene(description)
+        }
         catch (error) {
           logTaskWarn('ScriptVideoAssetImage', 'midjourney-prompt-fallback', { projectId, assetId, error: safeTaskError(error) })
         }

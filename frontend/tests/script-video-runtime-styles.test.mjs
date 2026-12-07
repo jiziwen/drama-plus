@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import { ref, shallowRef } from 'vue'
 import ts from 'typescript'
-import { SCRIPT_VIDEO_STYLE_PRESETS, getScriptVideoStylePreset, isScriptVideoStylePreset } from '../../backend/src/services/script-video-style.ts'
+import { SCRIPT_VIDEO_DEFAULT_STYLE_ID, SCRIPT_VIDEO_STYLE_PRESETS, getScriptVideoStylePreset, isScriptVideoStylePreset } from '../../backend/src/services/script-video-style.ts'
 
 const source = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
 function section(startMarker, endMarker) {
@@ -26,7 +26,7 @@ function setup(request) {
   const currentProject = ref({ id: 'project', settings: { stylePreset: getScriptVideoStylePreset('cool') } })
   const dialog = ref(null)
   const context = {
-    ref, shallowRef, SCRIPT_VIDEO_STYLE_PRESETS, getScriptVideoStylePreset, isScriptVideoStylePreset,
+    ref, shallowRef, SCRIPT_VIDEO_DEFAULT_STYLE_ID, SCRIPT_VIDEO_STYLE_PRESETS, getScriptVideoStylePreset, isScriptVideoStylePreset,
     alive: true, requestController: new AbortController(), AbortSignal, createScriptVideoUuid: () => crypto.randomUUID(),
     currentProject, dialog, sharedLoaded, serverSnapshots, newProjectTitle: ref(''), styleProjectId: ref(''),
     requireSharedProjectEdit: () => true,
@@ -40,17 +40,24 @@ function setup(request) {
   const controls = runInNewContext(script + '\n;({ stylePresets, newProjectStyle, projectStyleDraft, projectCustomStylesDraft, loadStylePresets, refreshProject, openProjectDialog, openStyleDialog, saveProjectStyle })', context)
   return { ...controls, calls, context, currentProject, dialog }
 }
-const latestPresets = () => SCRIPT_VIDEO_STYLE_PRESETS.map(preset => ({ ...preset, prefix: preset.prefix + '\r\n运行期更新。' }))
+const latestPresets = () => SCRIPT_VIDEO_STYLE_PRESETS.map(preset => (
+  preset.id === 'empty' ? { ...preset } : { ...preset, prefix: preset.prefix + '\r\n运行期更新。' }
+))
 
-test('运行期预设并发只请求一次，更新未改动的草稿，相同响应保持对象稳定', async () => {
+test('运行期预设并发只请求一次，新建项目默认选空模板，更新未改动的草稿且相同响应保持对象稳定', async () => {
   let release
   const latest = latestPresets()
   const app = setup(() => new Promise(resolve => { release = resolve }))
+  assert.equal(app.newProjectStyle.value.id, 'empty')
+  assert.equal(app.newProjectStyle.value.name, '空模板')
+  assert.equal(app.newProjectStyle.value.prefix, '')
+  app.newProjectStyle.value = getScriptVideoStylePreset('cool')
   const first = app.loadStylePresets()
   const second = app.loadStylePresets()
   assert.deepEqual(app.calls, ['/style-presets'])
   release(latest)
   await Promise.all([first, second])
+  assert.deepEqual(Array.from(app.stylePresets.value, preset => preset.id), ['cool', 'warm', 'empty'])
   assert.equal(app.stylePresets.value[0].prefix, latest[0].prefix)
   assert.equal(app.newProjectStyle.value.prefix, latest[0].prefix)
   const list = app.stylePresets.value, draft = app.newProjectStyle.value
@@ -59,6 +66,10 @@ test('运行期预设并发只请求一次，更新未改动的草稿，相同�
   await third
   assert.equal(app.stylePresets.value, list)
   assert.equal(app.newProjectStyle.value, draft)
+  app.openProjectDialog()
+  assert.equal(app.newProjectStyle.value.id, 'empty')
+  assert.equal(app.newProjectStyle.value.name, '空模板')
+  assert.equal(app.newProjectStyle.value.prefix, '')
 })
 
 test('打开弹窗刷新预设，更新未改动的旧内置快照，保留自定义和已经编辑的草稿', async () => {

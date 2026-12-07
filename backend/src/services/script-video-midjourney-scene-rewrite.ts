@@ -14,12 +14,15 @@ const instructions = [
 const midjourneySyntax = /(?:^|\s)(?:--[a-z]|\/imagine\b)|::|[{}]|https?:\/\//iu
 const nonDescriptionSyntax = /[\p{Cc}\p{Zl}\p{Zp}`<>\[\]]|^(?:#+|[-*]\s|(?:提示词|画面描述|prompt)\s*:)/iu
 
-export async function rewriteScriptVideoMidjourneyScene(description: string): Promise<string | undefined> {
+export async function rewriteScriptVideoMidjourneyScene(
+  description: string,
+  selection?: { configId?: number; model?: string },
+): Promise<string | undefined> {
   const sceneDescription = description.trim()
-  if (!sceneDescription || !getGlobalDefaultModel('text')) return
+  if (!sceneDescription || (!selection?.configId && !getGlobalDefaultModel('text'))) return
 
   const { resolveScriptVideoTextModel } = await import('../agents/index.js')
-  const resolved = await resolveScriptVideoTextModel(undefined, undefined, false)
+  const resolved = await resolveScriptVideoTextModel(selection?.model, selection?.configId, false)
   const signal = AbortSignal.timeout(25_000)
   const result = await resolved.model.doGenerate({
     prompt: [

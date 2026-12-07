@@ -2,7 +2,12 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SCRIPT_VIDEO_STYLE_PRESETS, isScriptVideoStylePreset, type ScriptVideoStylePreset } from './script-video-style.js'
+import {
+  SCRIPT_VIDEO_STYLE_PRESETS,
+  getScriptVideoStylePreset,
+  isScriptVideoStylePreset,
+  type ScriptVideoStylePreset,
+} from './script-video-style.js'
 
 const relativeSource = 'skills/script-to-video/references/项目风格前缀原文.txt'
 const bundledSource = fileURLToPath(new URL('../../workspace/' + relativeSource, import.meta.url))
@@ -32,7 +37,9 @@ function currentSource() {
   const stamp = info ? `${info.mtimeMs}:${info.ctimeMs}:${info.size}` : 'bundled'
   if (cached?.file === (file || '') && cached.stamp === stamp) return cached
   const source = file ? readFileSync(file, 'utf8') : undefined
-  const presets = source === undefined ? SCRIPT_VIDEO_STYLE_PRESETS.map(preset => ({ ...preset })) : parseScriptVideoStylePresets(source)
+  const presets = source === undefined
+    ? SCRIPT_VIDEO_STYLE_PRESETS.map(preset => ({ ...preset }))
+    : [...parseScriptVideoStylePresets(source), getScriptVideoStylePreset('empty')!]
   cached = { file: file || '', stamp, presets, revision: createHash('sha256').update(JSON.stringify(presets)).digest('hex') }
   return cached
 }

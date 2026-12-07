@@ -708,7 +708,7 @@
     />
     <Teleport to="body"
       ><div
-        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'project-settings' || dialog === 'style' || dialog === 'storyboard-templates' || dialog === 'combat-templates' || dialog === 'asset-extraction-templates')"
+        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'pack-import' || dialog === 'pack-export' || dialog === 'project-settings' || dialog === 'style' || dialog === 'storyboard-templates' || dialog === 'combat-templates' || dialog === 'asset-extraction-templates')"
         class="vp-modal-overlay"
         @keydown.esc="closeWorkspaceDialog"
       >
@@ -770,6 +770,22 @@
             @commit="commitScriptImport"
             @close="closeWorkspaceDialog"
           />
+          <ScriptVideoPackImportModal
+            v-else-if="dialog === 'pack-import'"
+            :project-id="currentProject.id"
+            :project-title="currentProject.title"
+            @imported="handlePackImported"
+            @close="closeWorkspaceDialog"
+          />
+          <ScriptVideoPackExportModal
+            v-else-if="dialog === 'pack-export'"
+            :project-id="currentProject.id"
+            :project-title="currentProject.title"
+            :asset-count="assets.length"
+            :episodes="exportablePackEpisodes"
+            :current-episode-id="episodeOpen ? currentEpisode.id : undefined"
+            @close="closeWorkspaceDialog"
+          />
           <ScriptVideoProjectSettingsModal
             v-else-if="dialog === 'project-settings'"
             :initial-tab="projectSettingsTab"
@@ -822,6 +838,8 @@
             @update:character-appearance-notes="episodeCharacterAppearanceNotes = $event"
             @open-project-dialog="openProjectDialog()"
             @open-script-import="openScriptImport(undefined, workspaceActionsTrigger)"
+            @open-pack-import="dialog = 'pack-import'"
+            @open-pack-export="dialog = 'pack-export'"
             @open-style-dialog="openStyleDialog()"
             @open-script-view="dialog = 'script'"
             @open-project-video-export="openProjectVideoExport()"
@@ -1144,8 +1162,7 @@
                     :disabled="!batchAssetImageTargets.length || !canEditSharedProject"
                     @click="generateAssetImages(batchAssetImageTargets)"
                   >
-                    <Sparkles :size="13" />{{ selectedAssetImages.size ? '生成所选' : '批量生成待出图' }}
-                    <template v-if="batchAssetImageTargets.length">（{{ batchAssetImageTargets.length }}）</template>
+                    <Sparkles :size="13" />{{ selectedAssetImages.size ? '生成所选' : '批量生成待出图（主图）' }}<template v-if="!selectedAssetImages.size || batchAssetImageTargets.length">（{{ batchAssetImageTargets.length }}）</template>
                   </button>
                   <button
                     v-if="assetImageProgress?.running"
@@ -1645,7 +1662,7 @@
               @click="openAssetReferenceDialog(asset, $event)"
             >
               <ImagePlus :size="13" />
-              垫图生成
+              垫图生成子资产
             </button>
             <button
               v-if="asset.kind !== 'audio' && assetImageRunning(asset) && !canRetryAssetImageDelivery(asset)"
@@ -1927,6 +1944,7 @@ import { toast } from 'vue-sonner'
 import { onBeforeRouteLeave } from 'vue-router'
 import AssetImagePreview from '~/components/AssetImagePreview.vue'
 import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.vue'
+import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
 import { useScriptVideoAssetImageProgress } from '~/composables/useScriptVideoAssetImageProgress'
@@ -1936,6 +1954,7 @@ import { splitScriptVideoDeliveryPrefix } from '../../../../backend/src/services
 import { formatJimengScriptPrompt } from '../../../../backend/src/services/jimeng-reference-labels'
 import { LIBTV_VIDEO_RATIOS, libtvVideoModel } from '../../../../backend/src/services/libtv-video-models'
 import {
+  SCRIPT_VIDEO_DEFAULT_STYLE_ID,
   SCRIPT_VIDEO_STYLE_PRESETS,
   getScriptVideoStylePreset,
   hasScriptVideoPromptBody,
@@ -1987,7 +2006,12 @@ import {
   type PreviewVoiceGenerationRequest,
 } from '~/utils/scriptVideoPreview'
 import { downloadPreviewFile, exportPreviewPackage } from '~/utils/scriptVideoPreviewExport'
-import { scriptVideoAssetsForEpisode, scriptVideoVisibleAssetPackages } from '~/utils/scriptVideoEpisodeAssets'
+import {
+  scriptVideoAssetsForEpisode,
+  scriptVideoPrimaryAssetIds,
+  scriptVideoPrimaryPackageVersion,
+  scriptVideoVisibleAssetPackages,
+} from '~/utils/scriptVideoEpisodeAssets'
 import {
   importPreviewAssets,
   planPreviewAssetImport,
@@ -2000,6 +2024,7 @@ import {
 import { aiConfigAPI, galleryAssetAPI, uploadAPI } from '~/composables/useApi'
 import { prepareImageUpload } from '~/utils/prepareImageUpload'
 import { resolveTextModelSelection } from '~/utils/text-model-selection'
+import { fetchAgyCliTextOptions } from '~/utils/agyCliClient'
 import type { ExistingScriptEpisode, PlannedScriptImportItem } from '~/utils/scriptVideoScriptImport'
 import type { ProjectSettingsTab } from '~/components/ScriptVideoProjectSettingsModal.vue'
 import type {
@@ -2355,14 +2380,17 @@ async function loadTextModelOptions() {
   const version = ++textOptionsVersion
   const pending = (async () => {
     try {
-      const configs = await aiConfigAPI.list('text') as Array<{
-        id: number
-        name: string
-        provider: string
-        is_active?: boolean
-        model: string | string[]
-        global_default_model?: string | null
-      }>
+      const [configs, agyOptions] = await Promise.all([
+        aiConfigAPI.list('text').catch(() => []) as Promise<Array<{
+          id: number
+          name: string
+          provider: string
+          is_active?: boolean
+          model: string | string[]
+          global_default_model?: string | null
+        }>>,
+        fetchAgyCliTextOptions(),
+      ])
       if (!alive || version !== textOptionsVersion) return
       const options: TextModelChoice[] = []
       let defaultKey = ''
@@ -2380,6 +2408,9 @@ async function loadTextModelOptions() {
       if (defaultKey) {
         const index = options.findIndex(option => option.key === defaultKey)
         if (index > 0) options.unshift(...options.splice(index, 1))
+      }
+      for (const option of agyOptions) {
+        if (!options.some(existing => existing.key === option.key)) options.push(option)
       }
       textOptions.value = options
     } catch { /* Keep previous options if config endpoint is temporarily unreachable. */ }
@@ -2728,14 +2759,17 @@ const selectedAssetImages = ref(new Set<string>())
 const assetImageSubmissions = reactive(new Set<string>())
 const midjourneyPromptRequests = reactive(new Set<string>())
 const assetImageProgress = useScriptVideoAssetImageProgress(currentProject, assetImageSubmissions)
+const primaryAssetImageIds = computed(() => scriptVideoPrimaryAssetIds(projectAssetPackages.value))
 const batchAssetImageTargets = computed(() => assets.value.filter(asset => asset.imageStatus !== 'delivery_pending' && canGenerateAssetImage(asset) && (
-  selectedAssetImages.value.size ? selectedAssetImages.value.has(asset.id) : !asset.image || asset.imageStatus === 'failed'
+  selectedAssetImages.value.size
+    ? selectedAssetImages.value.has(asset.id)
+    : primaryAssetImageIds.value.has(asset.id) && (!asset.image || asset.imageStatus === 'failed')
 )))
 const assetManageSearch = ref('')
 const assetManageKind = ref('all')
 type ManagedAssetPackage = (typeof projectAssetPackages.value)[number]
 function managedAssetPrimary(subject: ManagedAssetPackage) {
-  return subject.versions.find(version => version.label === '默认' || version.asset.name === subject.name) ?? subject.versions[0]!
+  return scriptVideoPrimaryPackageVersion(subject)
 }
 const managedAssetPackages = computed(() => {
   const query = assetManageSearch.value.trim().toLowerCase()
@@ -2810,8 +2844,8 @@ const validation = ref<PreviewValidation>()
 const validationScope = ref('')
 const newProjectTitle = ref('')
 const stylePresets = shallowRef<readonly ScriptVideoStylePreset[]>(SCRIPT_VIDEO_STYLE_PRESETS)
-const newProjectStyle = ref<ScriptVideoStylePreset>(getScriptVideoStylePreset('cool')!)
-const projectStyleDraft = ref<ScriptVideoStylePreset>(getScriptVideoStylePreset('cool')!)
+const newProjectStyle = ref<ScriptVideoStylePreset>(getScriptVideoStylePreset(SCRIPT_VIDEO_DEFAULT_STYLE_ID)!)
+const projectStyleDraft = ref<ScriptVideoStylePreset>(getScriptVideoStylePreset(SCRIPT_VIDEO_DEFAULT_STYLE_ID)!)
 const projectCustomStylesDraft = ref<Record<string, ScriptVideoStylePreset>>({})
 let projectCustomStylesBaseline: Record<string, ScriptVideoStylePreset> = {}
 let projectStyleBaseline: ScriptVideoStylePreset | undefined
@@ -2835,9 +2869,14 @@ function loadStylePresets(): Promise<void> {
       AbortSignal.any([requestController.signal, AbortSignal.timeout(8000)]))
     if (!alive || !Array.isArray(response)) return
     const previous = stylePresets.value
-    const latest = (['cool', 'warm'] as const).map(id => response.find(preset =>
-      isScriptVideoStylePreset(preset) && preset.id === id && preset.name === (id === 'cool' ? '冷色调' : '暖色调')))
-    if (latest.some(preset => !preset)) return
+    const builtinNames = { cool: '冷色调', warm: '暖色调', empty: '空模板' } as const
+    const latestCore = (['cool', 'warm'] as const).map(id => response.find(preset =>
+      isScriptVideoStylePreset(preset) && preset.id === id && preset.name === builtinNames[id]))
+    if (latestCore.some(preset => !preset)) return
+    const emptyPreset = response.find(preset =>
+      isScriptVideoStylePreset(preset) && preset.id === 'empty' && preset.name === builtinNames.empty)
+      ?? getScriptVideoStylePreset('empty')!
+    const latest = [...latestCore, emptyPreset]
     const next = latest.map(preset => previous.find(saved => sameStylePreset(saved, preset)) || { ...preset! })
     refreshStyleDraft(newProjectStyle, previous, next)
     refreshStyleDraft(projectStyleDraft, previous, next, projectStyleBaseline)
@@ -3059,7 +3098,7 @@ async function deleteSavedCustomStylePreset(preset: ScriptVideoStylePreset) {
       delete nextNewDraft[id]
       newProjectCustomStylesDraft.value = nextNewDraft
     }
-    const fallback = stylePresets.value.find(item => item.id === 'cool') ?? stylePresets.value[0]
+    const fallback = stylePresets.value.find(item => item.id === SCRIPT_VIDEO_DEFAULT_STYLE_ID) ?? stylePresets.value[0]
     if (projectStyleDraft.value.id === id && fallback) projectStyleDraft.value = { ...fallback }
     if (newProjectStyle.value.id === id && fallback) newProjectStyle.value = { ...fallback }
     for (const projectId of response?.updatedProjectIds ?? []) {
@@ -3351,6 +3390,8 @@ const dialog = ref<
     | 'project'
     | 'project-settings'
     | 'style'
+    | 'pack-import'
+    | 'pack-export'
     | 'storyboard-templates'
     | 'combat-templates'
     | 'asset-extraction-templates'
@@ -3393,6 +3434,8 @@ const dialogTitle = computed(
     ({
       script: '已确认剧本原文',
       'script-import': '导入剧本',
+      'pack-import': '导入制作包',
+      'pack-export': '导出制作包',
       project: '新建剧本转视频项目',
       'project-settings': '项目设置',
       style: '项目统一风格',
@@ -3410,6 +3453,15 @@ const dialogTitle = computed(
     })[dialog.value || ''] || '',
 )
 const modalClose = ref<HTMLButtonElement | null>(null)
+const exportablePackEpisodes = computed(() =>
+  currentProject.value.episodes.map(ep => ({
+    id: ep.id,
+    number: ep.number,
+    title: ep.title,
+    segmentCount: Array.isArray(ep.cards) ? ep.cards.length : 0,
+    loaded: ep._loaded !== false,
+  })),
+)
 const scriptImportComponent = ref<{ finishCommit: () => void } | null>(null)
 let scriptImportTrigger: HTMLElement | null = null
 const scriptImportCommitting = ref(false)
@@ -3438,6 +3490,19 @@ function openScriptImport(event?: MouseEvent, returnFocus?: HTMLElement | null) 
 }
 function closeWorkspaceDialog() {
   if (!scriptImportCommitting.value) dialog.value = null
+}
+async function handlePackImported(summary: { importedEpisodeIds: string[] }) {
+  const projectId = currentProject.value.id
+  dialog.value = null
+  const targetEpisodeId = summary.importedEpisodeIds[0]
+  try {
+    await refreshProject(projectId, targetEpisodeId, undefined, true)
+    if (targetEpisodeId) {
+      selectedEpisodeId.value = targetEpisodeId
+    }
+  } catch (error) {
+    toast.error((error as Error)?.message || '导入后刷新项目失败，请手动刷新页面')
+  }
 }
 async function commitScriptImport(payload: { items: PlannedScriptImportItem[]; extractAfterImport: boolean }) {
   const project = currentProject.value
@@ -3498,7 +3563,7 @@ async function commitScriptImport(payload: { items: PlannedScriptImportItem[]; e
       void extractAllPendingAssets({ episodeIds: affectedIds })
     }
   } catch (error: any) {
-    toast.error(error?.message || '剧本导入失败，请重试')
+    toast.error(isRequestTimeoutError(error) ? '导入保存响应超时，数据可能已完成同步，请刷新页面确认' : (error?.message || '剧本导入失败，请重试'))
   } finally {
     scriptImportCommitting.value = false
     scriptImportComponent.value?.finishCommit()
@@ -3833,8 +3898,14 @@ function acceptProject(remote: PreviewProject, submitted?: PreviewProject) {
   }
   else projects.value.push(installed)
 }
+function isRequestTimeoutError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false
+  const err = error as { name?: unknown; message?: unknown }
+  return err.name === 'TimeoutError'
+    || (typeof err.message === 'string' && /signal timed out|timed out|timeout/i.test(err.message))
+}
 async function refreshProject(projectId: string, episodeId?: string, signal?: AbortSignal, withShared = true, view?: 'snapshot') {
-  if (view === 'snapshot') signal = AbortSignal.any([signal ?? requestController.signal, AbortSignal.timeout(12_000)])
+  if (view === 'snapshot') signal = AbortSignal.any([signal ?? requestController.signal, AbortSignal.timeout(30_000)])
   const basePath = `/projects/${encodeURIComponent(projectId)}`
   const readShared = withShared || !sharedLoaded.has(projectId)
   if (readShared) void loadStylePresets()
@@ -3903,11 +3974,28 @@ async function syncProject(projectId: string) {
     }
     // 在线时与 PATCH 并发落盘本机草稿，避免大项目 JSON 深拷贝与 IndexedDB 写入阻塞图片替换/上传保存响应
     const draftWrite = persistDraft(projectId, true).catch(() => { locallySaved.value.delete(projectId) })
-    const saved = await scriptVideoRequest<SavedChanges>(`/projects/${projectId}/changes`, 'PATCH', {
+    const syncPayload = {
       clientId: state.clientId, sequence: batch.sequence, changes: batch.changes,
       expectedUser: draftAccount,
       loadedEpisodeIds: selectedProjectId.value === projectId && selectedEpisodeId.value ? [selectedEpisodeId.value] : [],
-    }, AbortSignal.timeout(20_000)).catch(async error => {
+    }
+    const syncTimeoutMs = Math.min(120_000, Math.max(30_000, 30_000 + batch.changes.length * 4_000))
+    const sendSyncBatch = () => scriptVideoRequest<SavedChanges>(
+      `/projects/${projectId}/changes`, 'PATCH', syncPayload, AbortSignal.timeout(syncTimeoutMs),
+    )
+    const saved = await sendSyncBatch().catch(async error => {
+      // PATCH /changes 按 (clientId, sequence) 幂等；若首次请求刚好在服务端写盘完成前后超时，
+      // 自动用同一 sequence 重试一次以直接拿到服务端确认，避免误报 "signal timed out"。
+      if (isRequestTimeoutError(error) && alive && navigator.onLine && canSend) {
+        await new Promise(resolve => setTimeout(resolve, 1200))
+        if (alive && navigator.onLine && canSend) {
+          try {
+            return await sendSyncBatch()
+          } catch (retryError) {
+            error = retryError
+          }
+        }
+      }
       await draftWrite
       // A definite rejection has not consumed the write. Let a corrected edit replace
       // it. An ambiguous failure retains its exact sequence and payload for replay.
@@ -3916,6 +4004,9 @@ async function syncProject(projectId: string) {
         void persistDraft(projectId, true).catch(() => {})
       }
       if (error instanceof ScriptVideoRequestError && [401, 403].includes(error.status)) canSend = false
+      if (isRequestTimeoutError(error)) {
+        throw new Error('保存响应超时，数据正在后台同步，请稍后刷新确认')
+      }
       throw error
     })
     if (saved.sequence !== batch.sequence) throw new Error('未收到本次保存确认，修改已保留')
@@ -4291,9 +4382,19 @@ function storyboardProgressText(state?: AIProgress) {
     return total ? `已保存 ${completed}/${total} 段草稿。` : `已保存 ${completed} 段草稿。`
   }
   if (!total) {
-    if (phase === 'repairing') return `正在修复第 ${completed + 1} 段（第 ${repairAttempts}/3 次）${completed ? `，已保存 ${completed} 段` : ''}`
+    const isMultiBatch = Boolean(batchSize && batchSize > 1)
+    if (phase === 'repairing') {
+      return isMultiBatch
+        ? `正在修复第 ${completed + 1}–${completed + batchSize!} 段批次（第 ${repairAttempts}/3 次）${completed ? `，已保存 ${completed} 段` : ''}`
+        : `正在修复第 ${completed + 1} 段（第 ${repairAttempts}/3 次）${completed ? `，已保存 ${completed} 段` : ''}`
+    }
     if (phase === 'validating') return completed ? `正在校验整集（共 ${completed} 段）…` : '正在校验分镜…'
     if (phase === 'generating' || isCustomScriptVideoStoryboardMode(state.storyboardMode)) {
+      if (isMultiBatch) {
+        return completed
+          ? `正在批量生成第 ${completed + 1}–${completed + batchSize!} 段，已保存 ${completed} 段…`
+          : `正在批量生成第 1–${batchSize!} 段…`
+      }
       return completed ? `正在逐段生成第 ${completed + 1} 段，已保存 ${completed} 段…` : '正在逐段生成第 1 段…'
     }
     return ''
@@ -4377,14 +4478,14 @@ async function moveEpisode(id: string, direction: -1 | 1) {
       expectedUser: draftAccount,
       changes: reorderChanges,
       loadedEpisodeIds: selectedProjectId.value === project.id && selectedEpisodeId.value ? [selectedEpisodeId.value] : [],
-    }, AbortSignal.timeout(20_000))
+    }, AbortSignal.timeout(30_000))
     if (!alive) return
     if (saved.sequence !== sequence) throw new Error('尚未收到分集排序确认，请重试')
     const latest = serverSnapshots.get(project.id)
     const updated = materialize(saved.project, saved.episodes, latest)
     acceptProject(updated)
   } catch (error: any) {
-    toast.error(error?.message || '分集排序保存失败，请重试')
+    toast.error(isRequestTimeoutError(error) ? '分集排序响应超时，请刷新页面确认' : (error?.message || '分集排序保存失败，请重试'))
   } finally {
     reorderingEpisode.value = false
   }
@@ -4415,7 +4516,7 @@ async function confirmEpisodeDeletion() {
     const saved = await scriptVideoRequest<SavedChanges>(`/projects/${encodeURIComponent(project.id)}/changes`, 'PATCH', {
       clientId: `${state.clientId}-episode-delete`, sequence, expectedUser: draftAccount,
       changes: [{ target: 'episode', id: pending.id, remove: true }],
-    }, AbortSignal.timeout(20_000))
+    }, AbortSignal.timeout(30_000))
     if (!alive) return
     if (saved.sequence !== sequence || saved.project.episodes.some(item => item.id === pending.id)) {
       throw new Error('尚未收到分集删除确认，请重试')
@@ -4887,7 +4988,7 @@ async function retryAssetImageDelivery(asset: PreviewAsset) {
 }
 function openProjectDialog() {
   newProjectTitle.value = ''
-  newProjectStyle.value = { ...stylePresets.value.find(preset => preset.id === 'cool')! }
+  newProjectStyle.value = { ...(stylePresets.value.find(preset => preset.id === SCRIPT_VIDEO_DEFAULT_STYLE_ID) ?? getScriptVideoStylePreset(SCRIPT_VIDEO_DEFAULT_STYLE_ID)!) }
   if (typeof newProjectCustomStylesDraft !== 'undefined') newProjectCustomStylesDraft.value = {}
   dialog.value = 'project'
   void loadStylePresets()
@@ -4897,7 +4998,7 @@ function openStyleDialog() {
   if (!requireSharedProjectEdit()) return
   styleProjectId.value = currentProject.value.id
   const settings = currentProject.value.settings
-  const active = { ...(settings?.stylePreset || stylePresets.value.find(preset => preset.id === 'cool')!) }
+  const active = { ...(settings?.stylePreset || stylePresets.value.find(preset => preset.id === SCRIPT_VIDEO_DEFAULT_STYLE_ID) || stylePresets.value[0]!) }
   projectCustomStylesBaseline = { ...settings?.customStylePresets }
   projectCustomStylesDraft.value = { ...projectCustomStylesBaseline }
   if (active.id === 'custom') active.id = `custom-${createScriptVideoUuid()}`

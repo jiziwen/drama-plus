@@ -158,8 +158,11 @@
       </dialog>
     </Teleport>
 
-    <ConfirmDialog :open="Boolean(deleteTarget)" title="删除资产" confirm-text="删除资产" :loading="deleting"
-      :message="`确定删除「${deleteTarget?.asset.name ?? ''}」？它会从该项目的资产列表移除。`"
+    <ConfirmDialog :open="Boolean(deleteTarget)" :title="deleteTarget?.asset.source === 'script-video' ? '移除资产图片' : '删除资产'"
+      :confirm-text="deleteTarget?.asset.source === 'script-video' ? '移除图片' : '删除资产'" :loading="deleting"
+      :message="deleteTarget?.asset.source === 'script-video'
+        ? `确定移除「${deleteTarget?.asset.name ?? ''}」的图片？将从资产画廊移除，并保留剧本转视频中的资产设定。`
+        : `确定删除「${deleteTarget?.asset.name ?? ''}」？它会从该项目的资产列表移除。`"
       @confirm="deleteAsset" @cancel="cancelDelete" />
   </div>
 </template>
@@ -182,7 +185,7 @@ const kinds: { key: 'all' | GalleryAssetKind; label: string }[] = [
 ]
 type Editor = {
   projectId: string
-  id?: number
+  id?: number | string
   kind: GalleryAssetKind
   name: string
   prompt: string

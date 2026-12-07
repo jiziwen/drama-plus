@@ -273,4 +273,67 @@ test('画廊创建项目资产，按所选比例生成和重绘，并从项目�
     assert.match(asset.task.error, /503.*模型无可用渠道/)
     rejectGeneration = false
   })
+
+  await t.test('剧本转视频创建的图片在资产画廊中展示，并支持重绘回写与移除图片', async () => {
+    const svProject = await store.create('剧本转视频画廊联动')
+    const { mkdir, writeFile } = await import('node:fs/promises')
+    const imagesDir = join(root, 'static', 'images')
+    await mkdir(imagesDir, { recursive: true })
+    await writeFile(join(imagesDir, 'sv-hero.png'), output)
+    await writeFile(join(imagesDir, 'sv-yard.png'), output)
+    await store.mutateAssets(svProject.id, () => ({
+      assets: [
+        { id: 'hero-1', name: '二球', kind: 'character', image: '/static/images/sv-hero.png', imagePrompt: '土黄色中华田园犬', imageStatus: 'completed' },
+        { id: 'yard-1', name: '老张家院落', kind: 'scene', image: '/static/images/sv-yard.png', imagePrompt: '乡村青砖院落', imageStatus: 'completed' },
+        { id: 'pending-1', name: '未生图角色', kind: 'character', image: '', imagePrompt: '尚未生成图片', imageStatus: 'pending' },
+      ],
+      result: undefined,
+    }))
+
+    const svUrl = `/${svProject.id}`
+    const svList = async () => (await (await gallery.request(svUrl)).json()).data
+    const initial = await svList()
+    assert.equal(initial.length, 2)
+    const hero = initial.find((item: any) => item.id === 'sv:hero-1')
+    const yard = initial.find((item: any) => item.id === 'sv:yard-1')
+    assert.equal(hero?.kind, 'characters')
+    assert.equal(hero?.source, 'script-video')
+    assert.equal(hero?.image, '/static/images/sv-hero.png')
+    assert.equal(yard?.kind, 'scenes')
+    assert.equal(yard?.image, '/static/images/sv-yard.png')
+
+    // 重绘剧本转视频资产并同步回写到 ScriptVideoStore
+    imageResponse = { b64_json: encoded }
+    const regenResp = await gallery.request(`${svUrl}/characters/sv:hero-1/generate`, post({
+      aspect: '16:9', model, configId: config.id, prompt: '阳光下的二球特写',
+    }))
+    assert.equal(regenResp.status, 200)
+    const regenTaskId = (await regenResp.json()).data.taskId
+    assert.ok(regenTaskId)
+
+    let updatedHero: any
+    for (let attempt = 0; attempt < 150; attempt++) {
+      const items = await svList()
+      updatedHero = items.find((item: any) => item.id === 'sv:hero-1')
+      if (updatedHero?.task?.status !== 'processing') break
+      await new Promise(resolve => setTimeout(resolve, 20))
+    }
+    assert.equal(updatedHero?.task?.status, 'completed')
+    assert.notEqual(updatedHero?.image, '/static/images/sv-hero.png')
+    const syncedSummary = await store.summary(svProject.id)
+    const syncedAsset = syncedSummary.assets.find((item: any) => item.id === 'hero-1')
+    assert.equal(syncedAsset?.image, updatedHero.image)
+    assert.equal(syncedAsset?.imagePrompt, '阳光下的二球特写')
+
+    // 移除图片：从画廊隐藏，但保留剧本转视频资产本体
+    const delResp = await gallery.request(`${svUrl}/characters/sv:hero-1`, { method: 'DELETE' })
+    assert.equal(delResp.status, 200)
+    const afterDelete = await svList()
+    assert.equal(afterDelete.some((item: any) => item.id === 'sv:hero-1'), false)
+    assert.equal(afterDelete.some((item: any) => item.id === 'sv:yard-1'), true)
+    const afterSummary = await store.summary(svProject.id)
+    const preservedAsset = afterSummary.assets.find((item: any) => item.id === 'hero-1')
+    assert.ok(preservedAsset)
+    assert.equal(preservedAsset?.image, '')
+  })
 })

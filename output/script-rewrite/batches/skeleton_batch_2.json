@@ -1,0 +1,2029 @@
+{
+  "batch": 2,
+  "episode_start": 18,
+  "episode_end": 34,
+  "total_episodes": 17,
+  "total_scenes": 99,
+  "skipped_empty_shell_headers": [],
+  "episodes": [
+    {
+      "episode": 18,
+      "title_line": "第18集：兵变之夜箭雨不穿，角楼一炮炸翻八千叛军",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 18,
+          "scene_id": "18-01",
+          "scene_index": 1,
+          "raw_header_line": "【御书房·子时】",
+          "raw_header_line_num": 2,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 3,
+          "body_line_end": 16,
+          "dialogue_char_count": 64,
+          "action_char_count": 355,
+          "suggested_duration_sec": 38,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 18,
+          "scene_id": "18-02",
+          "scene_index": 2,
+          "raw_header_line": "【皇城北区·玄武门·后日子时】",
+          "raw_header_line_num": 17,
+          "standard_scene": "玄武门广场_室外_夜",
+          "weather_env": "子夜狂风大作、火光冲天映红半边天际的皇城北端青石广场，南侧玄武门巍峨城楼与沉重包铁宫门在跳跃火影中森严矗立，北侧石桥与远处官署区火烟翻滚，东西两侧红墙高耸、暗影幢幢，地面青石板反射暗红火光。",
+          "body_line_start": 18,
+          "body_line_end": 22,
+          "dialogue_char_count": 0,
+          "action_char_count": 190,
+          "suggested_duration_sec": 15,
+          "detected_speakers_hint": []
+        },
+        {
+          "episode": 18,
+          "scene_id": "18-03",
+          "scene_index": 3,
+          "raw_header_line": "【御书房·子时】",
+          "raw_header_line_num": 23,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 24,
+          "body_line_end": 35,
+          "dialogue_char_count": 116,
+          "action_char_count": 210,
+          "suggested_duration_sec": 41,
+          "detected_speakers_hint": [
+            "锦衣卫百户",
+            "钱多多",
+            "楚逸",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 18,
+          "scene_id": "18-04",
+          "scene_index": 4,
+          "raw_header_line": "【神武门广场·子时】",
+          "raw_header_line_num": 36,
+          "standard_scene": "神武门广场_室外_夜",
+          "weather_env": "子夜无数火把照如白昼的皇城正北门外开阔青石广场，北侧为巍峨高耸的神武门朱墙城楼与厚重包铁宫门，南侧笔直宽阔的御道向皇城外纵深延展，东西两侧高耸朱红夹墙与石狮矗立，青石地面宽广平坦、寒意肃杀。",
+          "body_line_start": 37,
+          "body_line_end": 60,
+          "dialogue_char_count": 280,
+          "action_char_count": 661,
+          "suggested_duration_sec": 103,
+          "detected_speakers_hint": [
+            "苏威",
+            "震惊续命系统",
+            "李太后",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 18,
+          "scene_id": "18-05",
+          "scene_index": 5,
+          "raw_header_line": "【神武门城头与广场·深夜】",
+          "raw_header_line_num": 61,
+          "standard_scene": "神武门城楼_室外_夜",
+          "weather_env": "深夜火把摇曳、夜风呼啸的皇城巍峨主门城楼顶层，南侧青砖箭垛女墙外火光映照开阔广场（角楼垛口覆着黑布的精钢火炮朝南昂立），北侧通向皇城内廷陡峭石阶与暗影宫殿，东西两侧城头插满火把架、堆放箭矢木箱与木盾。",
+          "body_line_start": 62,
+          "body_line_end": 114,
+          "dialogue_char_count": 138,
+          "action_char_count": 1559,
+          "suggested_duration_sec": 121,
+          "detected_speakers_hint": [
+            "小福子",
+            "苏威",
+            "年轻小兵",
+            "震惊续命系统",
+            "楚逸",
+            "袁啸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 19,
+      "title_line": "第19集：形意拳单挑百死士，瓮城破防老贼弃剑跪降",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 19,
+          "scene_id": "19-01",
+          "scene_index": 1,
+          "raw_header_line": "【神武门内广场·深夜】",
+          "raw_header_line_num": 3,
+          "standard_scene": "神武门广场_室外_夜",
+          "weather_env": "子夜无数火把照如白昼的皇城正北门外开阔青石广场，北侧为巍峨高耸的神武门朱墙城楼与厚重包铁宫门，南侧笔直宽阔的御道向皇城外纵深延展，东西两侧高耸朱红夹墙与石狮矗立，青石地面宽广平坦、寒意肃杀。",
+          "body_line_start": 5,
+          "body_line_end": 90,
+          "dialogue_char_count": 124,
+          "action_char_count": 1259,
+          "suggested_duration_sec": 102,
+          "detected_speakers_hint": [
+            "震惊续命系统",
+            "叛军死士群",
+            "袁啸",
+            "小福子",
+            "楚逸",
+            "京营将士群"
+          ]
+        },
+        {
+          "episode": 19,
+          "scene_id": "19-02",
+          "scene_index": 2,
+          "raw_header_line": "【北门瓮城上方城头·凌晨】",
+          "raw_header_line_num": 92,
+          "standard_scene": "皇城北门瓮城_室外_夜",
+          "weather_env": "凌晨漆黑寒冷、四周高墙城头火把通明的皇城北门方形瓮城，三面合围着三丈高的青砖绝壁与箭垛通道，南侧紧闭千斤包铁内宫门，北侧外城闸门轰然锁死，中央狭窄青石空地散落停驻马车与杂物，上下形成密不透风的绝地格局。",
+          "body_line_start": 94,
+          "body_line_end": 150,
+          "dialogue_char_count": 220,
+          "action_char_count": 1012,
+          "suggested_duration_sec": 109,
+          "detected_speakers_hint": [
+            "苏威",
+            "李太后",
+            "楚逸",
+            "苏婉儿"
+          ]
+        },
+        {
+          "episode": 19,
+          "scene_id": "19-03",
+          "scene_index": 3,
+          "raw_header_line": "【神武门城头·破晓】",
+          "raw_header_line_num": 152,
+          "standard_scene": "神武门城楼_室外_白天",
+          "weather_env": "破晓微光撕开天际、晨风拂过的皇城巍峨主门城楼顶层，南侧为半人高青砖箭垛女墙（角楼垛口架设三尺黑铁精钢火炮，俯瞰笔直空旷的宫外御道与广场），北侧连接皇城内廷陡峭石阶与朱墙飞檐，东西两侧城墙绵延、立着旗杆与箭矢木箱。",
+          "body_line_start": 154,
+          "body_line_end": 174,
+          "dialogue_char_count": 241,
+          "action_char_count": 221,
+          "suggested_duration_sec": 70,
+          "detected_speakers_hint": [
+            "小福子",
+            "楚逸",
+            "钱多多",
+            "锦衣卫斥候"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 20,
+      "title_line": "第20集：赦九族百官真心跪服，旧时代落幕神武雷丸现",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 20,
+          "scene_id": "20-01",
+          "scene_index": 1,
+          "raw_header_line": "【神武门城头·清晨】",
+          "raw_header_line_num": 3,
+          "standard_scene": "神武门城楼_室外_白天",
+          "weather_env": "破晓微光撕开天际、晨风拂过的皇城巍峨主门城楼顶层，南侧为半人高青砖箭垛女墙（角楼垛口架设三尺黑铁精钢火炮，俯瞰笔直空旷的宫外御道与广场），北侧连接皇城内廷陡峭石阶与朱墙飞檐，东西两侧城墙绵延、立着旗杆与箭矢木箱。",
+          "body_line_start": 5,
+          "body_line_end": 19,
+          "dialogue_char_count": 209,
+          "action_char_count": 76,
+          "suggested_duration_sec": 55,
+          "detected_speakers_hint": [
+            "楚逸",
+            "程虎"
+          ]
+        },
+        {
+          "episode": 20,
+          "scene_id": "20-02",
+          "scene_index": 2,
+          "raw_header_line": "【金銮殿·上午】",
+          "raw_header_line_num": 21,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 23,
+          "body_line_end": 74,
+          "dialogue_char_count": 353,
+          "action_char_count": 687,
+          "suggested_duration_sec": 121,
+          "detected_speakers_hint": [
+            "楚逸",
+            "韩正道",
+            "满朝文武",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 20,
+          "scene_id": "20-03",
+          "scene_index": 3,
+          "raw_header_line": "【大理寺公堂·御书房·慈宁宫·同日正午至申时】",
+          "raw_header_line_num": 76,
+          "standard_scene": "大理寺公堂_室内_白天",
+          "weather_env": "正午日光穿过高耸廊檐映照庄严肃杀的三司大堂，北侧公案高台置红木审案长案、惊堂木、令签筒与笔砚（正上方高悬“明镜高悬”黑底金匾），南侧朱漆公堂大门洞开、正对青石大院，东西两侧整齐排列黑红水火棍与回避肃静木牌，青砖地面冰冷宽阔。",
+          "body_line_start": 78,
+          "body_line_end": 102,
+          "dialogue_char_count": 106,
+          "action_char_count": 407,
+          "suggested_duration_sec": 50,
+          "detected_speakers_hint": [
+            "苏威",
+            "楚逸",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 20,
+          "scene_id": "20-04",
+          "scene_index": 4,
+          "raw_header_line": "【凤鸾宫·夜】",
+          "raw_header_line_num": 104,
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "weather_env": "夜间暖黄宫灯与烛火摇曳的典雅皇后正殿，北侧设雕凤紫檀宝座与双面织锦花鸟屏风，南侧朱红殿门紧闭，东侧紫檀圆桌与圈椅上置青瓷茶具与烛台，西侧雕花木窗严实紧闭、临窗梳妆台前铜镜映出微光。",
+          "body_line_start": 106,
+          "body_line_end": 130,
+          "dialogue_char_count": 69,
+          "action_char_count": 189,
+          "suggested_duration_sec": 30,
+          "detected_speakers_hint": [
+            "楚逸",
+            "苏婉儿"
+          ]
+        },
+        {
+          "episode": 20,
+          "scene_id": "20-05",
+          "scene_index": 5,
+          "raw_header_line": "【菜市口·五日后午时三刻】",
+          "raw_header_line_num": 132,
+          "standard_scene": "京城菜市口_室外_白天",
+          "weather_env": "白昼日光笼罩开阔喧嚣的城南十字街口，中央为青石高砌的木质行刑台（台上置长条木案与令牌架），四周街面铺满青石板，东西两侧分布豆腐摊、菜摊与青砖民居商铺，南北大道纵横交汇。",
+          "body_line_start": 134,
+          "body_line_end": 134,
+          "dialogue_char_count": 0,
+          "action_char_count": 38,
+          "suggested_duration_sec": 10,
+          "detected_speakers_hint": []
+        },
+        {
+          "episode": 20,
+          "scene_id": "20-06",
+          "scene_index": 6,
+          "raw_header_line": "【御书房·五日后午后】",
+          "raw_header_line_num": 136,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 138,
+          "body_line_end": 155,
+          "dialogue_char_count": 181,
+          "action_char_count": 239,
+          "suggested_duration_sec": 58,
+          "detected_speakers_hint": [
+            "程虎",
+            "震惊续命系统",
+            "楚逸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 21,
+      "title_line": "第21集：手雷炸穿重骑厚甲，烈酒辣哭巨贪急报至",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 21,
+          "scene_id": "21-01",
+          "scene_index": 1,
+          "raw_header_line": "【京郊矿场·午后】",
+          "raw_header_line_num": 3,
+          "standard_scene": "京郊兵工矿场_室外_白天",
+          "weather_env": "日光映照三面环山、一面临河的京郊山谷兵工矿场，中央矗立两座浓烟滚滚的砖砌炼铁高炉与水力锻锤架，北侧山壁开凿矿洞并堆放成山铁矿石与煤炭，南侧溪流架设引水水车，东西两侧排开打铁棚、淬火水槽与装运货车。",
+          "body_line_start": 5,
+          "body_line_end": 23,
+          "dialogue_char_count": 177,
+          "action_char_count": 244,
+          "suggested_duration_sec": 57,
+          "detected_speakers_hint": [
+            "周铁柱",
+            "楚逸",
+            "孙老三"
+          ]
+        },
+        {
+          "episode": 21,
+          "scene_id": "21-02",
+          "scene_index": 2,
+          "raw_header_line": "【矿场废矿坑·半个时辰后】",
+          "raw_header_line_num": 25,
+          "standard_scene": "京郊兵工矿场废矿坑_室外_白天",
+          "weather_env": "日光直射后山荒芜碎石坡地，中央为一处丈许深、坑壁陡峭的废弃露天矿坑（坑底散落碎石与试爆用的厚钢胸甲），四周黄土裸露、杂草稀疏，南侧有一条通往矿场主区的碎石小径，北侧紧贴灰褐岩壁。",
+          "body_line_start": 27,
+          "body_line_end": 76,
+          "dialogue_char_count": 235,
+          "action_char_count": 633,
+          "suggested_duration_sec": 91,
+          "detected_speakers_hint": [
+            "楚逸",
+            "程虎",
+            "震惊续命系统",
+            "钱多多",
+            "韩正道"
+          ]
+        },
+        {
+          "episode": 21,
+          "scene_id": "21-03",
+          "scene_index": 3,
+          "raw_header_line": "【京郊矿场木棚·三日后清晨】",
+          "raw_header_line_num": 78,
+          "standard_scene": "京郊兵工矿场厂房_室内_白天",
+          "weather_env": "白昼光线从高窗与门洞透入宽敞喧鸣的砖木兵工厂房，中央整齐排列十几台齿轮咬合的新式金属加工机床与流水装配长台（桌面置卡尺、刀头、油壶与炮管枪坯），北侧墙边架设蒸汽传动主轴，南侧木门敞开，东西两侧堆满装弹木箱与干燥药粉架。",
+          "body_line_start": 80,
+          "body_line_end": 102,
+          "dialogue_char_count": 168,
+          "action_char_count": 313,
+          "suggested_duration_sec": 59,
+          "detected_speakers_hint": [
+            "孙老三",
+            "楚逸",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 21,
+          "scene_id": "21-04",
+          "scene_index": 4,
+          "raw_header_line": "【御书房·同日午后】",
+          "raw_header_line_num": 104,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 106,
+          "body_line_end": 128,
+          "dialogue_char_count": 193,
+          "action_char_count": 329,
+          "suggested_duration_sec": 65,
+          "detected_speakers_hint": [
+            "钱多多",
+            "震惊续命系统",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 21,
+          "scene_id": "21-05",
+          "scene_index": 5,
+          "raw_header_line": "【京营校场·傍晚】",
+          "raw_header_line_num": 130,
+          "standard_scene": "京营校场_室外_白天",
+          "weather_env": "晴光映照辽阔平坦的夯土大校场，北侧为高三尺的木质点将高台（立大旗杆、帅案与战鼓架），南侧为高大营门与木栅栏，东侧设兵器木架与石锁，西侧为连绵营房与靶桩区，校场中央开阔可容数万兵马列阵。",
+          "body_line_start": 132,
+          "body_line_end": 166,
+          "dialogue_char_count": 108,
+          "action_char_count": 482,
+          "suggested_duration_sec": 55,
+          "detected_speakers_hint": [
+            "老兵",
+            "楚逸",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 21,
+          "scene_id": "21-06",
+          "scene_index": 6,
+          "raw_header_line": "【御书房·深夜】",
+          "raw_header_line_num": 168,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 170,
+          "body_line_end": 190,
+          "dialogue_char_count": 111,
+          "action_char_count": 286,
+          "suggested_duration_sec": 45,
+          "detected_speakers_hint": [
+            "锦衣卫百户",
+            "杨铁山",
+            "楚逸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 22,
+      "title_line": "第22集：十天死线拆矿装车，移动兵工厂震撼开拔",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 22,
+          "scene_id": "22-01",
+          "scene_index": 1,
+          "raw_header_line": "【御书房·深夜】",
+          "raw_header_line_num": 3,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 5,
+          "body_line_end": 39,
+          "dialogue_char_count": 408,
+          "action_char_count": 358,
+          "suggested_duration_sec": 115,
+          "detected_speakers_hint": [
+            "韩正道",
+            "程虎",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 22,
+          "scene_id": "22-02",
+          "scene_index": 2,
+          "raw_header_line": "【极北草原·黑狼王帐·同夜】",
+          "raw_header_line_num": 41,
+          "standard_scene": "北燕黑狼王帐_帐内_雪夜",
+          "weather_env": "雪夜朔风夹雪猛烈拍打帐壁的黑色兽皮王帐，北侧高台铺整张黑狼皮并设兽骨雕花大汗宝座，南侧厚重双层毛毡帐门严实封紧，中央青铜大火盆炭火通红驱散严寒，东西两侧排列实木矮案、弯刀兵器架与狼头战旗。",
+          "body_line_start": 43,
+          "body_line_end": 57,
+          "dialogue_char_count": 120,
+          "action_char_count": 166,
+          "suggested_duration_sec": 40,
+          "detected_speakers_hint": [
+            "耶律敏",
+            "拓跋烈"
+          ]
+        },
+        {
+          "episode": 22,
+          "scene_id": "22-03",
+          "scene_index": 3,
+          "raw_header_line": "【京城御书房·三个时辰后黎明】",
+          "raw_header_line_num": 59,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 61,
+          "body_line_end": 100,
+          "dialogue_char_count": 324,
+          "action_char_count": 381,
+          "suggested_duration_sec": 97,
+          "detected_speakers_hint": [
+            "传令兵",
+            "楚逸",
+            "程虎",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 22,
+          "scene_id": "22-04",
+          "scene_index": 4,
+          "raw_header_line": "【京郊矿场·清晨】",
+          "raw_header_line_num": 102,
+          "standard_scene": "京郊兵工矿场_室外_白天",
+          "weather_env": "日光映照三面环山、一面临河的京郊山谷兵工矿场，中央矗立两座浓烟滚滚的砖砌炼铁高炉与水力锻锤架，北侧山壁开凿矿洞并堆放成山铁矿石与煤炭，南侧溪流架设引水水车，东西两侧排开打铁棚、淬火水槽与装运货车。",
+          "body_line_start": 104,
+          "body_line_end": 108,
+          "dialogue_char_count": 45,
+          "action_char_count": 65,
+          "suggested_duration_sec": 18,
+          "detected_speakers_hint": [
+            "周铁柱"
+          ]
+        },
+        {
+          "episode": 22,
+          "scene_id": "22-05",
+          "scene_index": 5,
+          "raw_header_line": "【御书房·十日后出征前夜】",
+          "raw_header_line_num": 110,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 112,
+          "body_line_end": 128,
+          "dialogue_char_count": 88,
+          "action_char_count": 301,
+          "suggested_duration_sec": 40,
+          "detected_speakers_hint": [
+            "楚逸",
+            "苏婉儿",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 22,
+          "scene_id": "22-06",
+          "scene_index": 6,
+          "raw_header_line": "【凤鸾宫·出征前夜】",
+          "raw_header_line_num": 130,
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "weather_env": "夜间暖黄宫灯与烛火摇曳的典雅皇后正殿，北侧设雕凤紫檀宝座与双面织锦花鸟屏风，南侧朱红殿门紧闭，东侧紫檀圆桌与圈椅上置青瓷茶具与烛台，西侧雕花木窗严实紧闭、临窗梳妆台前铜镜映出微光。",
+          "body_line_start": 132,
+          "body_line_end": 140,
+          "dialogue_char_count": 8,
+          "action_char_count": 185,
+          "suggested_duration_sec": 16,
+          "detected_speakers_hint": [
+            "苏婉儿"
+          ]
+        },
+        {
+          "episode": 22,
+          "scene_id": "22-07",
+          "scene_index": 7,
+          "raw_header_line": "【京城北门外·翌日卯时】",
+          "raw_header_line_num": 142,
+          "standard_scene": "京城北门_室外_白天",
+          "weather_env": "清晨微光映照巍峨庄严的京城北城门外广场，南侧为三丈高青砖包铁城墙与洞开的拱形城门洞（门楼高悬城匾），北侧宽阔黄土官道笔直延伸至远方十里长亭与荒野，东西两侧矗立护城河石桥与木质哨卡。",
+          "body_line_start": 144,
+          "body_line_end": 180,
+          "dialogue_char_count": 27,
+          "action_char_count": 723,
+          "suggested_duration_sec": 50,
+          "detected_speakers_hint": [
+            "震惊续命系统",
+            "楚逸",
+            "京营将士群"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 23,
+      "title_line": "第23集：牛油拉炮破泥沼，精钢劈甲夜袭狼骑",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 23,
+          "scene_id": "23-01",
+          "scene_index": 1,
+          "raw_header_line": "【北部山区官道·雨日】",
+          "raw_header_line_num": 3,
+          "standard_scene": "北部山区官道_室外_白天",
+          "weather_env": "秋雨绵绵、乌云低垂的险峻北部盘山土路，道路狭窄曲折、黄泥翻浆积满深洼，东侧紧贴湿滑陡峭的青灰山岩，西侧临近草木茂密的深涧坡谷，南北两段泥泞官道蜿蜒没入灰蒙雨雾。",
+          "body_line_start": 5,
+          "body_line_end": 53,
+          "dialogue_char_count": 252,
+          "action_char_count": 589,
+          "suggested_duration_sec": 93,
+          "detected_speakers_hint": [
+            "程虎",
+            "斥候",
+            "老兵",
+            "楚逸",
+            "匠人学徒群",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 23,
+          "scene_id": "23-02",
+          "scene_index": 2,
+          "raw_header_line": "【背风坡大营·夜】",
+          "raw_header_line_num": 55,
+          "standard_scene": "背风坡大营_室外_夜",
+          "weather_env": "夜雨初歇、篝火点点的北部山谷背风坡临时军营，北侧紧依湿润陡峭的密林山坡遮挡寒风，中央泥泞平地整齐扎起数十顶深灰行军帐篷与燃着劈柴的篝火堆（旁立兵器架与运炮木车），南侧营区边缘架设木栅哨卡，东西山影沉沉。",
+          "body_line_start": 57,
+          "body_line_end": 109,
+          "dialogue_char_count": 293,
+          "action_char_count": 596,
+          "suggested_duration_sec": 102,
+          "detected_speakers_hint": [
+            "锦衣卫百户",
+            "楚逸",
+            "年轻小兵",
+            "震惊续命系统",
+            "周铁柱",
+            "军需官",
+            "锦衣卫斥候"
+          ]
+        },
+        {
+          "episode": 23,
+          "scene_id": "23-03",
+          "scene_index": 3,
+          "raw_header_line": "【镇朔关城门与城楼·十日后黄昏】",
+          "raw_header_line_num": 111,
+          "standard_scene": "镇朔关城楼_室外_白天",
+          "weather_env": "黄昏残阳与漫卷黄沙笼罩巍峨沧桑的北疆雄关城楼，北侧为斑驳焦黑、坑洼遍布的厚重石砌城墙与箭垛（俯瞰关外苍茫塞外战场），南侧宽阔石砌马道连向关内广场与营房，东侧架设火炮炮位与箭矢滚石堆，西侧高耸箭楼飞檐与猎猎黑龙大旗。",
+          "body_line_start": 113,
+          "body_line_end": 143,
+          "dialogue_char_count": 208,
+          "action_char_count": 478,
+          "suggested_duration_sec": 77,
+          "detected_speakers_hint": [
+            "杨铁山",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 23,
+          "scene_id": "23-04",
+          "scene_index": 4,
+          "raw_header_line": "【镇朔关城墙根·黄昏】",
+          "raw_header_line_num": 145,
+          "standard_scene": "镇朔关城墙根_室外_白天",
+          "weather_env": "黄昏残阳斜照北疆雄关厚重高耸的青石城墙根下空地，北侧紧贴斑驳坑洼、凝着干涸烟痕的数丈巨石城墙与城门洞，南侧开阔夯土平地整齐码放上百口长条重木箱（箱内浸油干草中寒光闪闪地排列精钢战刀与步兵胸甲），东西两侧马道延伸、碎石黄沙遍地。",
+          "body_line_start": 147,
+          "body_line_end": 180,
+          "dialogue_char_count": 88,
+          "action_char_count": 519,
+          "suggested_duration_sec": 52,
+          "detected_speakers_hint": [
+            "楚逸",
+            "杨铁山",
+            "震惊续命系统",
+            "程虎"
+          ]
+        },
+        {
+          "episode": 23,
+          "scene_id": "23-05",
+          "scene_index": 5,
+          "raw_header_line": "【镇朔关城楼之巅·残阳将尽】",
+          "raw_header_line_num": 182,
+          "standard_scene": "镇朔关城楼_室外_白天",
+          "weather_env": "黄昏残阳与漫卷黄沙笼罩巍峨沧桑的北疆雄关城楼，北侧为斑驳焦黑、坑洼遍布的厚重石砌城墙与箭垛（俯瞰关外苍茫塞外战场），南侧宽阔石砌马道连向关内广场与营房，东侧架设火炮炮位与箭矢滚石堆，西侧高耸箭楼飞檐与猎猎黑龙大旗。",
+          "body_line_start": 184,
+          "body_line_end": 198,
+          "dialogue_char_count": 87,
+          "action_char_count": 86,
+          "suggested_duration_sec": 28,
+          "detected_speakers_hint": [
+            "楚逸",
+            "杨铁山"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 24,
+      "title_line": "第24集：五百雷丸夜灭狼骑，血染镇朔初见战争真容",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 24,
+          "scene_id": "24-01",
+          "scene_index": 1,
+          "raw_header_line": "【镇朔关外十里·北燕前锋大营·子时三刻】",
+          "raw_header_line_num": 3,
+          "standard_scene": "北燕前锋大营_室外_夜",
+          "weather_env": "子夜残月如钩、秋风卷沙的塞外荒原军营，营外全无鹿角拒马防备，中央数十座灰色圆顶毡帐错落排布，营地空地燃着数堆噼啪作响的篝火（火旁架着烤羊铁架、矮几与散落皮酒囊），南北四周皆为无垠黑漆荒漠。",
+          "body_line_start": 5,
+          "body_line_end": 81,
+          "dialogue_char_count": 111,
+          "action_char_count": 1096,
+          "suggested_duration_sec": 90,
+          "detected_speakers_hint": [
+            "呼延拔",
+            "楚逸",
+            "震惊续命系统",
+            "杨铁山"
+          ]
+        },
+        {
+          "episode": 24,
+          "scene_id": "24-02",
+          "scene_index": 2,
+          "raw_header_line": "【北燕王帐·黎明前】",
+          "raw_header_line_num": 83,
+          "standard_scene": "北燕黑狼王帐_帐内_夜",
+          "weather_env": "深夜火把与油灯阴森摇曳的黑色兽皮王帐，北侧高台铺整张黑狼皮并设兽骨雕花大汗宝座（旁置酒案与金印木匣），南侧厚重毛毡帐门紧闭，中央青铜大火盆烈焰跳跃、铺设厚毛毡，东西两侧排列实木矮案、兵器架与狼头战旗。",
+          "body_line_start": 85,
+          "body_line_end": 91,
+          "dialogue_char_count": 70,
+          "action_char_count": 66,
+          "suggested_duration_sec": 23,
+          "detected_speakers_hint": [
+            "北燕将领",
+            "拓跋烈"
+          ]
+        },
+        {
+          "episode": 24,
+          "scene_id": "24-03",
+          "scene_index": 3,
+          "raw_header_line": "【镇朔关城头·次日清晨】",
+          "raw_header_line_num": 93,
+          "standard_scene": "镇朔关城楼_室外_白天",
+          "weather_env": "黄昏残阳与漫卷黄沙笼罩巍峨沧桑的北疆雄关城楼，北侧为斑驳焦黑、坑洼遍布的厚重石砌城墙与箭垛（俯瞰关外苍茫塞外战场），南侧宽阔石砌马道连向关内广场与营房，东侧架设火炮炮位与箭矢滚石堆，西侧高耸箭楼飞檐与猎猎黑龙大旗。",
+          "body_line_start": 95,
+          "body_line_end": 103,
+          "dialogue_char_count": 39,
+          "action_char_count": 178,
+          "suggested_duration_sec": 23,
+          "detected_speakers_hint": [
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 24,
+          "scene_id": "24-04",
+          "scene_index": 4,
+          "raw_header_line": "【镇朔关城头与关外·上午】",
+          "raw_header_line_num": 105,
+          "standard_scene": "镇朔关城楼_室外_白天",
+          "weather_env": "黄昏残阳与漫卷黄沙笼罩巍峨沧桑的北疆雄关城楼，北侧为斑驳焦黑、坑洼遍布的厚重石砌城墙与箭垛（俯瞰关外苍茫塞外战场），南侧宽阔石砌马道连向关内广场与营房，东侧架设火炮炮位与箭矢滚石堆，西侧高耸箭楼飞檐与猎猎黑龙大旗。",
+          "body_line_start": 107,
+          "body_line_end": 181,
+          "dialogue_char_count": 242,
+          "action_char_count": 1208,
+          "suggested_duration_sec": 125,
+          "detected_speakers_hint": [
+            "杨铁山",
+            "程虎",
+            "楚逸",
+            "北燕将领",
+            "老兵"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 25,
+      "title_line": "第25集：三圈齐射碾压狼骑，弹药告罄天子跃城",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 25,
+          "scene_id": "25-01",
+          "scene_index": 1,
+          "raw_header_line": "【镇朔关指挥所·夜】",
+          "raw_header_line_num": 3,
+          "standard_scene": "镇朔关指挥所_室内_夜",
+          "weather_env": "深夜油灯摇晃、炭火烧得发白的雄关砖石指挥所，北侧墙面巨幅北疆堪舆图在灯光下明暗交错，中央宽大原木作战长案上摊着布防图纸、笔墨与摇曳铜油灯，南侧厚重门帘严密垂闭隔绝寒风，东西两侧堆放弹药木箱与通红炭盆。",
+          "body_line_start": 5,
+          "body_line_end": 29,
+          "dialogue_char_count": 233,
+          "action_char_count": 259,
+          "suggested_duration_sec": 70,
+          "detected_speakers_hint": [
+            "程虎",
+            "楚逸",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 25,
+          "scene_id": "25-02",
+          "scene_index": 2,
+          "raw_header_line": "【镇朔关伤兵营·夜至次日清晨】",
+          "raw_header_line_num": 31,
+          "standard_scene": "镇朔关伤兵营_室内_夜",
+          "weather_env": "深夜油灯昏暗、弥漫浓重血腥与草药苦味的边关砖木伤兵大营，中央狭窄泥土过道两旁整齐排列数十张简陋木板床铺与草垫，北侧角落架设烧红炭炉、铁烙铁、沸水铜锅与叠放的麻布绷带，南侧厚重布帘低垂挡风，东西两侧木柱悬着昏黄马灯。",
+          "body_line_start": 33,
+          "body_line_end": 72,
+          "dialogue_char_count": 181,
+          "action_char_count": 602,
+          "suggested_duration_sec": 78,
+          "detected_speakers_hint": [
+            "老军医",
+            "楚逸",
+            "震惊续命系统",
+            "杨铁山"
+          ]
+        },
+        {
+          "episode": 25,
+          "scene_id": "25-03",
+          "scene_index": 3,
+          "raw_header_line": "【镇朔关城头与关外旷野·次日黎明】",
+          "raw_header_line_num": 74,
+          "standard_scene": "镇朔关城楼_室外_白天",
+          "weather_env": "黄昏残阳与漫卷黄沙笼罩巍峨沧桑的北疆雄关城楼，北侧为斑驳焦黑、坑洼遍布的厚重石砌城墙与箭垛（俯瞰关外苍茫塞外战场），南侧宽阔石砌马道连向关内广场与营房，东侧架设火炮炮位与箭矢滚石堆，西侧高耸箭楼飞檐与猎猎黑龙大旗。",
+          "body_line_start": 76,
+          "body_line_end": 143,
+          "dialogue_char_count": 90,
+          "action_char_count": 903,
+          "suggested_duration_sec": 74,
+          "detected_speakers_hint": [
+            "楚逸",
+            "杨铁山",
+            "震惊续命系统",
+            "周铁柱",
+            "小福子",
+            "拓跋烈"
+          ]
+        },
+        {
+          "episode": 25,
+          "scene_id": "25-04",
+          "scene_index": 4,
+          "raw_header_line": "【镇朔关南段城墙·上午】",
+          "raw_header_line_num": 145,
+          "standard_scene": "镇朔关城楼_室外_白天",
+          "weather_env": "黄昏残阳与漫卷黄沙笼罩巍峨沧桑的北疆雄关城楼，北侧为斑驳焦黑、坑洼遍布的厚重石砌城墙与箭垛（俯瞰关外苍茫塞外战场），南侧宽阔石砌马道连向关内广场与营房，东侧架设火炮炮位与箭矢滚石堆，西侧高耸箭楼飞檐与猎猎黑龙大旗。",
+          "body_line_start": 147,
+          "body_line_end": 193,
+          "dialogue_char_count": 72,
+          "action_char_count": 695,
+          "suggested_duration_sec": 59,
+          "detected_speakers_hint": [
+            "小福子",
+            "楚逸",
+            "杨铁山",
+            "草原部众群"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 26,
+      "title_line": "第26集：天子一拳轰杀万夫长，立碑铸魂皇后夜镇京师",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 26,
+          "scene_id": "26-01",
+          "scene_index": 1,
+          "raw_header_line": "【镇朔关南段城墙下·上午】",
+          "raw_header_line_num": 3,
+          "standard_scene": "镇朔关城墙根_室外_白天",
+          "weather_env": "黄昏残阳斜照北疆雄关厚重高耸的青石城墙根下空地，北侧紧贴斑驳坑洼、凝着干涸烟痕的数丈巨石城墙与城门洞，南侧开阔夯土平地整齐码放上百口长条重木箱（箱内浸油干草中寒光闪闪地排列精钢战刀与步兵胸甲），东西两侧马道延伸、碎石黄沙遍地。",
+          "body_line_start": 5,
+          "body_line_end": 58,
+          "dialogue_char_count": 79,
+          "action_char_count": 916,
+          "suggested_duration_sec": 72,
+          "detected_speakers_hint": [
+            "北燕将领",
+            "杨铁山",
+            "拓跋烈",
+            "震惊续命系统",
+            "京营将士群"
+          ]
+        },
+        {
+          "episode": 26,
+          "scene_id": "26-02",
+          "scene_index": 2,
+          "raw_header_line": "【镇朔关指挥所与关内广场·午后至傍晚】",
+          "raw_header_line_num": 60,
+          "standard_scene": "镇朔关指挥所_室内_白天",
+          "weather_env": "午后光线透过厚重毡帘缝隙照入凝重简朴的雄关砖石指挥所，北侧墙面悬挂巨幅北疆山川堪舆图与军令架，中央摆一张宽大原木作战长案与数把木椅（案上置军情卷宗、铜油灯与沙盘标记），南侧厚重门帘半垂，东西两侧堆放空弹药木箱与青铜炭盆。",
+          "body_line_start": 62,
+          "body_line_end": 84,
+          "dialogue_char_count": 164,
+          "action_char_count": 313,
+          "suggested_duration_sec": 58,
+          "detected_speakers_hint": [
+            "杨铁山",
+            "小福子",
+            "楚逸",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 26,
+          "scene_id": "26-03",
+          "scene_index": 3,
+          "raw_header_line": "【望戎城粮仓与城头·深夜】",
+          "raw_header_line_num": 86,
+          "standard_scene": "望戎城粮仓_室外_夜",
+          "weather_env": "深夜火把明灭的塞外边城石砌粮草总仓大院，北侧一字排开五座高大厚壁石库（库门敞开、内堆如山麻袋粮草与草料垛），南侧为厚木大院门与青石车道，东西两侧立有木质警戒哨台与堆放整齐的空麻袋架。",
+          "body_line_start": 88,
+          "body_line_end": 122,
+          "dialogue_char_count": 307,
+          "action_char_count": 352,
+          "suggested_duration_sec": 92,
+          "detected_speakers_hint": [
+            "斥候",
+            "程虎",
+            "楚逸",
+            "钱多多",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 26,
+          "scene_id": "26-04",
+          "scene_index": 4,
+          "raw_header_line": "【极北草原王帐·同夜】",
+          "raw_header_line_num": 124,
+          "standard_scene": "北燕黑狼王帐_帐内_夜",
+          "weather_env": "深夜火把与油灯阴森摇曳的黑色兽皮王帐，北侧高台铺整张黑狼皮并设兽骨雕花大汗宝座（旁置酒案与金印木匣），南侧厚重毛毡帐门紧闭，中央青铜大火盆烈焰跳跃、铺设厚毛毡，东西两侧排列实木矮案、兵器架与狼头战旗。",
+          "body_line_start": 126,
+          "body_line_end": 130,
+          "dialogue_char_count": 47,
+          "action_char_count": 53,
+          "suggested_duration_sec": 17,
+          "detected_speakers_hint": [
+            "拓跋烈"
+          ]
+        },
+        {
+          "episode": 26,
+          "scene_id": "26-05",
+          "scene_index": 5,
+          "raw_header_line": "【京城·凤鸾宫与韩府书房·深夜】",
+          "raw_header_line_num": 132,
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "weather_env": "夜间暖黄宫灯与烛火摇曳的典雅皇后正殿，北侧设雕凤紫檀宝座与双面织锦花鸟屏风，南侧朱红殿门紧闭，东侧紫檀圆桌与圈椅上置青瓷茶具与烛台，西侧雕花木窗严实紧闭、临窗梳妆台前铜镜映出微光。",
+          "body_line_start": 134,
+          "body_line_end": 174,
+          "dialogue_char_count": 254,
+          "action_char_count": 557,
+          "suggested_duration_sec": 91,
+          "detected_speakers_hint": [
+            "锦衣卫",
+            "苏婉儿",
+            "韩正道"
+          ]
+        },
+        {
+          "episode": 26,
+          "scene_id": "26-06",
+          "scene_index": 6,
+          "raw_header_line": "【凤鸾宫·子时过半】",
+          "raw_header_line_num": 176,
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "weather_env": "夜间暖黄宫灯与烛火摇曳的典雅皇后正殿，北侧设雕凤紫檀宝座与双面织锦花鸟屏风，南侧朱红殿门紧闭，东侧紫檀圆桌与圈椅上置青瓷茶具与烛台，西侧雕花木窗严实紧闭、临窗梳妆台前铜镜映出微光。",
+          "body_line_start": 178,
+          "body_line_end": 182,
+          "dialogue_char_count": 55,
+          "action_char_count": 97,
+          "suggested_duration_sec": 22,
+          "detected_speakers_hint": [
+            "苏婉儿"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 27,
+      "title_line": "第27集：皇后带兵闯朝堂清内鬼，水泥铸壁天子直捣寒云",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": true,
+      "scenes": [
+        {
+          "episode": 27,
+          "scene_id": "27-01",
+          "scene_index": 1,
+          "raw_header_line": "【凤鸾宫·深夜】",
+          "raw_header_line_num": 3,
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "weather_env": "夜间暖黄宫灯与烛火摇曳的典雅皇后正殿，北侧设雕凤紫檀宝座与双面织锦花鸟屏风，南侧朱红殿门紧闭，东侧紫檀圆桌与圈椅上置青瓷茶具与烛台，西侧雕花木窗严实紧闭、临窗梳妆台前铜镜映出微光。",
+          "body_line_start": 5,
+          "body_line_end": 19,
+          "dialogue_char_count": 94,
+          "action_char_count": 199,
+          "suggested_duration_sec": 36,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "刘安"
+          ]
+        },
+        {
+          "episode": 27,
+          "scene_id": "27-02",
+          "scene_index": 2,
+          "raw_header_line": "【兵部尚书府地下密室与暗巷·深夜】",
+          "raw_header_line_num": 21,
+          "standard_scene": "兵部尚书府地下密室_室内_夜",
+          "weather_env": "深夜炭火暗红的隐蔽地下砖石密室，中央摆一张紫檀长案与两把太师椅（案上置油灯、铜印与笔墨密纸），北侧石壁嵌有暗格与铁箱，南侧为隐蔽石阶与厚重机关石门，东西两侧角落置烧红炭盆与旧木柜，空气阴冷闭塞。",
+          "body_line_start": 23,
+          "body_line_end": 33,
+          "dialogue_char_count": 115,
+          "action_char_count": 202,
+          "suggested_duration_sec": 41,
+          "detected_speakers_hint": [
+            "赵元勋"
+          ]
+        },
+        {
+          "episode": 27,
+          "scene_id": "27-03",
+          "scene_index": 3,
+          "raw_header_line": "【金銮殿·次日清晨】",
+          "raw_header_line_num": 35,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 37,
+          "body_line_end": 87,
+          "dialogue_char_count": 223,
+          "action_char_count": 669,
+          "suggested_duration_sec": 91,
+          "detected_speakers_hint": [
+            "赵元勋",
+            "小太监",
+            "韩正道",
+            "苏婉儿"
+          ]
+        },
+        {
+          "episode": 27,
+          "scene_id": "27-04",
+          "scene_index": 4,
+          "raw_header_line": "【望戎城兵工厂与北城墙·数日间】",
+          "raw_header_line_num": 89,
+          "standard_scene": "望戎城兵工厂_室内_白天",
+          "weather_env": "白昼烟尘滚滚、火光映壁的塞外边城石砌兵工作坊，中央并排搭设四组流水作业长木台（分置铸铁壳模、火药铜斗、拉火管盒与封蜡热锅），北侧燃着炽热冶铁小炉与风箱，南侧宽大木门敞开，东西两侧高码装满黑铁雷丸的军械木箱。",
+          "body_line_start": 91,
+          "body_line_end": 129,
+          "dialogue_char_count": 184,
+          "action_char_count": 448,
+          "suggested_duration_sec": 70,
+          "detected_speakers_hint": [
+            "楚逸",
+            "年轻小兵",
+            "杨铁山",
+            "震惊续命系统",
+            "京营将士群"
+          ]
+        },
+        {
+          "episode": 27,
+          "scene_id": "27-05",
+          "scene_index": 5,
+          "raw_header_line": "【望戎城指挥所·七日后傍晚】",
+          "raw_header_line_num": 131,
+          "standard_scene": "望戎城指挥所_室内_白天",
+          "weather_env": "傍晚斜阳透过毡帘缝隙照入简朴紧凑的边城军务指挥大厅，中央摆一张宽大原木行军长案与木凳（案上摊开塞外军事舆图、令牌、笔墨与蜜蜡竹筒），北侧墙面挂满边关布防图与铁剑，南侧厚重帆布门帘微晃，东西两侧码放装满军械账册的木箱与炭火盆。",
+          "body_line_start": 133,
+          "body_line_end": 175,
+          "dialogue_char_count": 496,
+          "action_char_count": 431,
+          "suggested_duration_sec": 138,
+          "detected_speakers_hint": [
+            "杨铁山",
+            "钱多多",
+            "楚逸",
+            "程虎",
+            "京营将士群",
+            "小福子"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 28,
+      "title_line": "第28集：推土机奔袭破敌阵，半个时辰轰塌寒云城",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 28,
+          "scene_id": "28-01",
+          "scene_index": 1,
+          "raw_header_line": "【望戎城校场·三日后深夜】",
+          "raw_header_line_num": 3,
+          "standard_scene": "望戎城校场_室外_夜",
+          "weather_env": "深夜寒风卷沙、四周成排火把照如白昼的边城演武大校场，北侧为石砌点将高台（立帅旗杆与铜火盆），中央平坦黄土校场宽广开阔、停放四门精钢火炮与成排军械辎重车，南侧通向高大城门，东西两侧为连绵砖砌营房与拴马桩。",
+          "body_line_start": 5,
+          "body_line_end": 13,
+          "dialogue_char_count": 67,
+          "action_char_count": 99,
+          "suggested_duration_sec": 24,
+          "detected_speakers_hint": [
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 28,
+          "scene_id": "28-02",
+          "scene_index": 2,
+          "raw_header_line": "【大漠草原·次日子时】",
+          "raw_header_line_num": 15,
+          "standard_scene": "大漠草原_室外_夜",
+          "weather_env": "子夜寒风如刀、星月清冷的无垠大漠草原荒野，脚下枯草与硬沙交错绵延、起伏平缓，远方地平线隐约可见连绵沙丘与低矮山脊黑影，东西南北四野空旷死寂，无任何遮蔽村落。",
+          "body_line_start": 17,
+          "body_line_end": 71,
+          "dialogue_char_count": 120,
+          "action_char_count": 1001,
+          "suggested_duration_sec": 86,
+          "detected_speakers_hint": [
+            "周铁柱",
+            "北燕将领",
+            "钱多多",
+            "楚逸",
+            "程虎"
+          ]
+        },
+        {
+          "episode": 28,
+          "scene_id": "28-03",
+          "scene_index": 3,
+          "raw_header_line": "【寒云城外·次日黎明】",
+          "raw_header_line_num": 73,
+          "standard_scene": "寒云城外_室外_白天",
+          "weather_env": "晨曦与黄沙交织的辽阔塞外荒原，北侧矗立包铁城门紧闭、灰白水泥加固的边城高墙与箭楼，南侧为漫无边际的枯黄草原与土丘，东西两侧黄土官道尘沙飞扬，城前十步散落拒马桩与浅沟。",
+          "body_line_start": 75,
+          "body_line_end": 122,
+          "dialogue_char_count": 176,
+          "action_char_count": 716,
+          "suggested_duration_sec": 83,
+          "detected_speakers_hint": [
+            "呼延卓",
+            "程虎",
+            "楚逸",
+            "北燕将领",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 28,
+          "scene_id": "28-04",
+          "scene_index": 4,
+          "raw_header_line": "【寒云城粮草总仓·清晨】",
+          "raw_header_line_num": 124,
+          "standard_scene": "寒云城粮仓_室外_白天",
+          "weather_env": "晨光照耀高墙环绕的边城粮草总仓院落，北侧为一字排开的七间石基木顶大粮库（门前堆积如山的麻袋粮囤与干草垛），南侧为敞开的包铁木大门与青石通道，东西两侧建有瞭望木台与巡逻栈道。",
+          "body_line_start": 126,
+          "body_line_end": 148,
+          "dialogue_char_count": 33,
+          "action_char_count": 378,
+          "suggested_duration_sec": 32,
+          "detected_speakers_hint": [
+            "呼延卓",
+            "程虎"
+          ]
+        },
+        {
+          "episode": 28,
+          "scene_id": "28-05",
+          "scene_index": 5,
+          "raw_header_line": "【北燕王帐·三百里外·同日午后】",
+          "raw_header_line_num": 150,
+          "standard_scene": "北燕黑狼王帐_帐内_白天",
+          "weather_env": "白昼微光自穹顶天窗照入宏阔阴森的黑色兽皮王帐，北侧高台铺整张黑狼皮并设兽骨雕花大汗宝座（旁置酒案与粗陶酒碗），南侧厚重毛毡帐门紧闭，中央为铺着厚毯的议事空地与青铜大火盆，东西两侧排列实木矮案、弯刀兵器架与狼头战旗。",
+          "body_line_start": 152,
+          "body_line_end": 168,
+          "dialogue_char_count": 217,
+          "action_char_count": 149,
+          "suggested_duration_sec": 60,
+          "detected_speakers_hint": [
+            "斥候",
+            "拓跋烈"
+          ]
+        },
+        {
+          "episode": 28,
+          "scene_id": "28-06",
+          "scene_index": 6,
+          "raw_header_line": "【寒云城城头·次日午后】",
+          "raw_header_line_num": 170,
+          "standard_scene": "寒云城城楼_室外_白天",
+          "weather_env": "秋日晴光映照巍峨边城城头，北侧高耸厚重石砌女墙与灰白水泥浇筑的城墙豁口（垛口排列火炮与黑铁雷丸筐），南侧为俯瞰城内兵工厂熔炉与广场的青石马道，东侧设遮阳凉棚与太师椅，西侧立高大木质旗杆与战鼓架。",
+          "body_line_start": 172,
+          "body_line_end": 190,
+          "dialogue_char_count": 115,
+          "action_char_count": 353,
+          "suggested_duration_sec": 49,
+          "detected_speakers_hint": [
+            "程虎",
+            "楚逸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 29,
+      "title_line": "第29集 四炮轰崩八万联军，热气球升天破偷家",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 29,
+          "scene_id": "29-01",
+          "scene_index": 1,
+          "raw_header_line": "【寒云城外·白天】",
+          "raw_header_line_num": 3,
+          "standard_scene": "寒云城外_室外_白天",
+          "weather_env": "晨曦与黄沙交织的辽阔塞外荒原，北侧矗立包铁城门紧闭、灰白水泥加固的边城高墙与箭楼，南侧为漫无边际的枯黄草原与土丘，东西两侧黄土官道尘沙飞扬，城前十步散落拒马桩与浅沟。",
+          "body_line_start": 5,
+          "body_line_end": 23,
+          "dialogue_char_count": 144,
+          "action_char_count": 141,
+          "suggested_duration_sec": 44,
+          "detected_speakers_hint": [
+            "耶律敏",
+            "拓跋烈",
+            "传令兵"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-02",
+          "scene_index": 2,
+          "raw_header_line": "【寒云城头·白天（紧接上场）】",
+          "raw_header_line_num": 25,
+          "standard_scene": "寒云城城楼_室外_白天",
+          "weather_env": "秋日晴光映照巍峨边城城头，北侧高耸厚重石砌女墙与灰白水泥浇筑的城墙豁口（垛口排列火炮与黑铁雷丸筐），南侧为俯瞰城内兵工厂熔炉与广场的青石马道，东侧设遮阳凉棚与太师椅，西侧立高大木质旗杆与战鼓架。",
+          "body_line_start": 27,
+          "body_line_end": 45,
+          "dialogue_char_count": 40,
+          "action_char_count": 175,
+          "suggested_duration_sec": 23,
+          "detected_speakers_hint": [
+            "程虎",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-03",
+          "scene_index": 3,
+          "raw_header_line": "【寒云城外·白天（紧接上场）】",
+          "raw_header_line_num": 47,
+          "standard_scene": "寒云城外_室外_白天",
+          "weather_env": "晨曦与黄沙交织的辽阔塞外荒原，北侧矗立包铁城门紧闭、灰白水泥加固的边城高墙与箭楼，南侧为漫无边际的枯黄草原与土丘，东西两侧黄土官道尘沙飞扬，城前十步散落拒马桩与浅沟。",
+          "body_line_start": 49,
+          "body_line_end": 75,
+          "dialogue_char_count": 36,
+          "action_char_count": 401,
+          "suggested_duration_sec": 34,
+          "detected_speakers_hint": [
+            "草原士兵",
+            "北燕将领",
+            "拓跋烈"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-04",
+          "scene_index": 4,
+          "raw_header_line": "【寒云城头·白天（紧接上场）】",
+          "raw_header_line_num": 77,
+          "standard_scene": "寒云城城楼_室外_白天",
+          "weather_env": "秋日晴光映照巍峨边城城头，北侧高耸厚重石砌女墙与灰白水泥浇筑的城墙豁口（垛口排列火炮与黑铁雷丸筐），南侧为俯瞰城内兵工厂熔炉与广场的青石马道，东侧设遮阳凉棚与太师椅，西侧立高大木质旗杆与战鼓架。",
+          "body_line_start": 79,
+          "body_line_end": 117,
+          "dialogue_char_count": 223,
+          "action_char_count": 431,
+          "suggested_duration_sec": 78,
+          "detected_speakers_hint": [
+            "震惊续命系统",
+            "楚逸",
+            "程虎",
+            "杨铁山",
+            "钱多多",
+            "拓跋烈"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-05",
+          "scene_index": 5,
+          "raw_header_line": "【北燕中军马车内·黄昏】",
+          "raw_header_line_num": 119,
+          "standard_scene": "北燕中军马车_车内_白天",
+          "weather_env": "黄昏微光透过颠簸晃动的厚重皮帘缝隙透入宽大王旗马车车厢，前侧车壁悬羊皮堪舆图与金狼徽饰，后侧为铺着厚狼皮的宽敞木榻，左侧矮几固定铜酒壶与果盘，右侧木壁挂弯刀与箭囊，车厢狭长沉闷。",
+          "body_line_start": 121,
+          "body_line_end": 125,
+          "dialogue_char_count": 59,
+          "action_char_count": 66,
+          "suggested_duration_sec": 21,
+          "detected_speakers_hint": [
+            "耶律敏"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-06",
+          "scene_index": 6,
+          "raw_header_line": "【寒云城指挥所·夜】",
+          "raw_header_line_num": 127,
+          "standard_scene": "寒云城指挥所_室内_夜",
+          "weather_env": "夜间油灯与烛火通明的砖石军务大厅，中央摆着宽大木质军事沙盘（标刻山谷河脉与红线），北侧墙面悬挂巨幅塞北堪舆图与军令架，南侧厚重木门紧闭，东侧设长案与笔墨文书，西侧置炭火盆与兵器架。",
+          "body_line_start": 129,
+          "body_line_end": 151,
+          "dialogue_char_count": 162,
+          "action_char_count": 68,
+          "suggested_duration_sec": 44,
+          "detected_speakers_hint": [
+            "程虎",
+            "杨铁山",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-07",
+          "scene_index": 7,
+          "raw_header_line": "【寒云城内城避风广场·深夜】",
+          "raw_header_line_num": 153,
+          "standard_scene": "寒云城内广场_室外_夜",
+          "weather_env": "夜色沉沉、四周火把通明的边城避风广场，北侧为石砌官署与连排木棚，南侧通向城门主街，广场中央空地铺满大片防风丝绸、硝制牛皮、成排火油木桶与打铁铜管架，东西两侧高耸灰白城墙遮挡夜风。",
+          "body_line_start": 155,
+          "body_line_end": 191,
+          "dialogue_char_count": 92,
+          "action_char_count": 440,
+          "suggested_duration_sec": 49,
+          "detected_speakers_hint": [
+            "楚逸",
+            "杨铁山",
+            "年轻小兵",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-08",
+          "scene_index": 8,
+          "raw_header_line": "【数百丈高空·深夜（紧接上场）】",
+          "raw_header_line_num": 193,
+          "standard_scene": "寒云城高空_室外_夜",
+          "weather_env": "深夜星月朗照的数百丈高空云端，下方低空沙暴层如灰雾翻涌，穿透云隙可俯瞰纵横如微缩沙盘的茫茫草原、河脉与东南侧狭长山谷，高空寒风凛冽，热气球巨大丝绸球囊悬于头顶、下方藤篮与喷灯铜管微微摇晃。",
+          "body_line_start": 195,
+          "body_line_end": 213,
+          "dialogue_char_count": 72,
+          "action_char_count": 209,
+          "suggested_duration_sec": 32,
+          "detected_speakers_hint": [
+            "楚逸",
+            "杨铁山"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-09",
+          "scene_index": 9,
+          "raw_header_line": "【寒云城指挥所·黎明前】",
+          "raw_header_line_num": 215,
+          "standard_scene": "寒云城指挥所_室内_夜",
+          "weather_env": "夜间油灯与烛火通明的砖石军务大厅，中央摆着宽大木质军事沙盘（标刻山谷河脉与红线），北侧墙面悬挂巨幅塞北堪舆图与军令架，南侧厚重木门紧闭，东侧设长案与笔墨文书，西侧置炭火盆与兵器架。",
+          "body_line_start": 217,
+          "body_line_end": 279,
+          "dialogue_char_count": 606,
+          "action_char_count": 367,
+          "suggested_duration_sec": 159,
+          "detected_speakers_hint": [
+            "楚逸",
+            "钱多多",
+            "杨铁山",
+            "程虎",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-10",
+          "scene_index": 10,
+          "raw_header_line": "【寒云城南门外·清晨】",
+          "raw_header_line_num": 281,
+          "standard_scene": "寒云城外_室外_白天",
+          "weather_env": "晨曦与黄沙交织的辽阔塞外荒原，北侧矗立包铁城门紧闭、灰白水泥加固的边城高墙与箭楼，南侧为漫无边际的枯黄草原与土丘，东西两侧黄土官道尘沙飞扬，城前十步散落拒马桩与浅沟。",
+          "body_line_start": 283,
+          "body_line_end": 289,
+          "dialogue_char_count": 3,
+          "action_char_count": 149,
+          "suggested_duration_sec": 13,
+          "detected_speakers_hint": [
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 29,
+          "scene_id": "29-11",
+          "scene_index": 11,
+          "raw_header_line": "【黑松谷深处·清晨】",
+          "raw_header_line_num": 291,
+          "standard_scene": "黑松谷_室外_白天",
+          "weather_env": "清晨万里无云、日光朗照的塞外狭长幽深山谷，东西两侧连绵起伏的黑松密林山脊如铁钳夹峙，中央宽阔黄土谷底尘土飞扬、草木稀疏且曲折绵长，南北两端仅余狭长谷口，极易合围伏击。",
+          "body_line_start": 293,
+          "body_line_end": 301,
+          "dialogue_char_count": 31,
+          "action_char_count": 103,
+          "suggested_duration_sec": 17,
+          "detected_speakers_hint": [
+            "拓跋烈"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 30,
+      "title_line": "第30集 凤袍战刀斩龙案，玄武门前大楚不跪",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 30,
+          "scene_id": "30-01",
+          "scene_index": 1,
+          "raw_header_line": "【首辅值房·清晨】",
+          "raw_header_line_num": 3,
+          "standard_scene": "内阁值房_室内_白天",
+          "weather_env": "白昼日光透过格窗洒入庄重雅致的中枢公署值房，北侧靠墙设三张宽大楠木公案与圈椅（案上叠满朱批奏折、笔架与印匣），南侧雕花木门紧闭，东侧墙面悬挂大楚疆域舆图与通顶书柜，西侧窗下置旺火青铜炭盆与茶水几案。",
+          "body_line_start": 5,
+          "body_line_end": 21,
+          "dialogue_char_count": 59,
+          "action_char_count": 217,
+          "suggested_duration_sec": 29,
+          "detected_speakers_hint": [
+            "礼部官员",
+            "韩正道"
+          ]
+        },
+        {
+          "episode": 30,
+          "scene_id": "30-02",
+          "scene_index": 2,
+          "raw_header_line": "【金銮殿·清晨（紧接上场）】",
+          "raw_header_line_num": 23,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 25,
+          "body_line_end": 83,
+          "dialogue_char_count": 378,
+          "action_char_count": 471,
+          "suggested_duration_sec": 114,
+          "detected_speakers_hint": [
+            "韩正道",
+            "官员甲",
+            "礼部右侍郎",
+            "苏婉儿",
+            "满朝文武"
+          ]
+        },
+        {
+          "episode": 30,
+          "scene_id": "30-03",
+          "scene_index": 3,
+          "raw_header_line": "【京城一百零八坊·白天（快切）】",
+          "raw_header_line_num": 85,
+          "standard_scene": "京城街坊_室外_白天",
+          "weather_env": "晴朗白昼下的京城百坊青砖街巷，东西两侧紧密排列着居民院落与炉火通明的铁匠铺（铺内风箱铁砧林立、门外堆放柴炭与农具），中央青石长街宽敞规整，南北两端通向皇城外街与九门城墙。",
+          "body_line_start": 87,
+          "body_line_end": 91,
+          "dialogue_char_count": 24,
+          "action_char_count": 84,
+          "suggested_duration_sec": 14,
+          "detected_speakers_hint": [
+            "百姓甲"
+          ]
+        },
+        {
+          "episode": 30,
+          "scene_id": "30-04",
+          "scene_index": 4,
+          "raw_header_line": "【京城东段城头·次日清晨】",
+          "raw_header_line_num": 93,
+          "standard_scene": "京城外城城楼_室外_白天",
+          "weather_env": "晨雾缭绕的京城东段外城高大城头，东侧为厚重青砖女墙与箭垛（城外旷野一览无余），西侧为通向城内坊市的陡峭石阶与宽阔马道，南北两侧城头堆放滚木、礌石、石灰包与箭矢木箱，旌旗迎风猎猎。",
+          "body_line_start": 95,
+          "body_line_end": 143,
+          "dialogue_char_count": 91,
+          "action_char_count": 801,
+          "suggested_duration_sec": 69,
+          "detected_speakers_hint": [
+            "拓跋烈",
+            "韩正道",
+            "锦衣卫百户",
+            "百姓乙",
+            "苏婉儿"
+          ]
+        },
+        {
+          "episode": 30,
+          "scene_id": "30-05",
+          "scene_index": 5,
+          "raw_header_line": "【京城外城头至内城主街·上午】",
+          "raw_header_line_num": 145,
+          "standard_scene": "京城主街_室外_白天",
+          "weather_env": "晴空日光照耀宽阔笔直的京城中轴水泥大道，南北贯通城门与皇城御道，道路东西两侧整齐排列路灯杆、青砖灰瓦商铺与高大酒楼，远处清晰矗立着五层高的灰白钢筋混凝土大楼，街面整洁宽敞。",
+          "body_line_start": 147,
+          "body_line_end": 165,
+          "dialogue_char_count": 28,
+          "action_char_count": 310,
+          "suggested_duration_sec": 27,
+          "detected_speakers_hint": [
+            "拓跋烈",
+            "京城百姓群",
+            "苏婉儿"
+          ]
+        },
+        {
+          "episode": 30,
+          "scene_id": "30-06",
+          "scene_index": 6,
+          "raw_header_line": "【玄武门广场·上午（紧接上场）】",
+          "raw_header_line_num": 167,
+          "standard_scene": "玄武门广场_室外_白天",
+          "weather_env": "上午日光映照皇城北端最后一道宫门前的开阔青石广场，南侧为巍峨高大的玄武门朱红城楼与厚重包铁宫门（门额悬金匾），北侧连接跨河石桥与通往外城的长街，东西两侧红墙黄瓦高耸、护城河水波微澜，地面青石板宽广平整。",
+          "body_line_start": 169,
+          "body_line_end": 215,
+          "dialogue_char_count": 68,
+          "action_char_count": 636,
+          "suggested_duration_sec": 54,
+          "detected_speakers_hint": [
+            "翰林编修",
+            "韩正道",
+            "拓跋烈",
+            "苏婉儿"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 31,
+      "title_line": "第31集 雷火洗地擒蛮汗，摧毁一拜誓斩逃兵",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 31,
+          "scene_id": "31-01",
+          "scene_index": 1,
+          "raw_header_line": "【玄武门广场·上午（紧接上场）】",
+          "raw_header_line_num": 3,
+          "standard_scene": "玄武门广场_室外_白天",
+          "weather_env": "上午日光映照皇城北端最后一道宫门前的开阔青石广场，南侧为巍峨高大的玄武门朱红城楼与厚重包铁宫门（门额悬金匾），北侧连接跨河石桥与通往外城的长街，东西两侧红墙黄瓦高耸、护城河水波微澜，地面青石板宽广平整。",
+          "body_line_start": 5,
+          "body_line_end": 27,
+          "dialogue_char_count": 66,
+          "action_char_count": 337,
+          "suggested_duration_sec": 37,
+          "detected_speakers_hint": [
+            "北燕将领",
+            "拓跋烈",
+            "苏婉儿",
+            "韩正道",
+            "京城百姓群"
+          ]
+        },
+        {
+          "episode": 31,
+          "scene_id": "31-02",
+          "scene_index": 2,
+          "raw_header_line": "【百丈高空·上午（紧接上场）】",
+          "raw_header_line_num": 29,
+          "standard_scene": "京城高空_室外_白天",
+          "weather_env": "上午晴空百丈云端，冷风吹拂着巨大的丝绸热气球囊与下方随风微晃的坚固藤篮（篮内前侧架设铜制喷灯、后侧码满黑铁雷丸木箱），俯瞰下方南北贯通的外城街巷焦烟升腾、中央皇城朱墙与宫门广场清晰可见。",
+          "body_line_start": 31,
+          "body_line_end": 37,
+          "dialogue_char_count": 2,
+          "action_char_count": 139,
+          "suggested_duration_sec": 12,
+          "detected_speakers_hint": [
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 31,
+          "scene_id": "31-03",
+          "scene_index": 3,
+          "raw_header_line": "【玄武门外长街·上午（紧接上场）】",
+          "raw_header_line_num": 39,
+          "standard_scene": "玄武门外长街_室外_白天",
+          "weather_env": "上午晴光照耀皇城北门外的宽阔青石御道长街，南侧高耸巍峨的玄武门朱墙城楼与石桥，北侧笔直长街直通京城外城坊市（路面遍布碎砖弹坑与倒伏断旗），东西两侧青砖官署高墙林立、街面开阔肃杀。",
+          "body_line_start": 41,
+          "body_line_end": 67,
+          "dialogue_char_count": 34,
+          "action_char_count": 453,
+          "suggested_duration_sec": 37,
+          "detected_speakers_hint": [
+            "楚逸",
+            "震惊续命系统",
+            "苏婉儿"
+          ]
+        },
+        {
+          "episode": 31,
+          "scene_id": "31-04",
+          "scene_index": 4,
+          "raw_header_line": "【玄武门废墟前·午后】",
+          "raw_header_line_num": 69,
+          "standard_scene": "玄武门广场_室外_白天",
+          "weather_env": "上午日光映照皇城北端最后一道宫门前的开阔青石广场，南侧为巍峨高大的玄武门朱红城楼与厚重包铁宫门（门额悬金匾），北侧连接跨河石桥与通往外城的长街，东西两侧红墙黄瓦高耸、护城河水波微澜，地面青石板宽广平整。",
+          "body_line_start": 71,
+          "body_line_end": 97,
+          "dialogue_char_count": 84,
+          "action_char_count": 327,
+          "suggested_duration_sec": 41,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "楚逸",
+            "拓跋烈"
+          ]
+        },
+        {
+          "episode": 31,
+          "scene_id": "31-05",
+          "scene_index": 5,
+          "raw_header_line": "【外城废墟街道·黄昏】",
+          "raw_header_line_num": 99,
+          "standard_scene": "京城外城废墟街道_室外_白天",
+          "weather_env": "残阳映照战火劫后的外城破败街道，南北向青石街面满布碎砖瓦砾、碎玻璃与焦黑炭灰，东侧为半塌的铁匠铺断壁残垣（墙根散落铁砧与黑灰），西侧为烧毁坍塌的民居木梁与破损店铺招牌，焦烟味犹存。",
+          "body_line_start": 101,
+          "body_line_end": 121,
+          "dialogue_char_count": 140,
+          "action_char_count": 306,
+          "suggested_duration_sec": 52,
+          "detected_speakers_hint": [
+            "刘安",
+            "楚逸",
+            "户部官员"
+          ]
+        },
+        {
+          "episode": 31,
+          "scene_id": "31-06",
+          "scene_index": 6,
+          "raw_header_line": "【凤鸾宫内·黄昏（平行切）】",
+          "raw_header_line_num": 123,
+          "standard_scene": "凤鸾宫_殿内_白天",
+          "weather_env": "午后柔和日光透过茜纱雕花木窗洒入典雅华贵的皇后正殿，北侧设雕凤紫檀宝座与双面织锦花鸟屏风，南侧朱红殿门半开（门外可见青石丹陛与庭院花木），东侧为摆满青瓷花瓶与茶具的紫檀圆桌及圈椅，西侧通往内寝、临窗置精雕梳妆台与铜镜。",
+          "body_line_start": 125,
+          "body_line_end": 131,
+          "dialogue_char_count": 158,
+          "action_char_count": 71,
+          "suggested_duration_sec": 43,
+          "detected_speakers_hint": [
+            "锦衣卫百户",
+            "苏婉儿"
+          ]
+        },
+        {
+          "episode": 31,
+          "scene_id": "31-07",
+          "scene_index": 7,
+          "raw_header_line": "【外城铁匠铺废墟·傍晚】",
+          "raw_header_line_num": 133,
+          "standard_scene": "京城外城废墟街道_室外_白天",
+          "weather_env": "残阳映照战火劫后的外城破败街道，南北向青石街面满布碎砖瓦砾、碎玻璃与焦黑炭灰，东侧为半塌的铁匠铺断壁残垣（墙根散落铁砧与黑灰），西侧为烧毁坍塌的民居木梁与破损店铺招牌，焦烟味犹存。",
+          "body_line_start": 135,
+          "body_line_end": 151,
+          "dialogue_char_count": 95,
+          "action_char_count": 308,
+          "suggested_duration_sec": 42,
+          "detected_speakers_hint": [
+            "楚逸",
+            "京城百姓群"
+          ]
+        },
+        {
+          "episode": 31,
+          "scene_id": "31-08",
+          "scene_index": 8,
+          "raw_header_line": "【凤鸾宫内·夜】",
+          "raw_header_line_num": 153,
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "weather_env": "夜间暖黄宫灯与烛火摇曳的典雅皇后正殿，北侧设雕凤紫檀宝座与双面织锦花鸟屏风，南侧朱红殿门紧闭，东侧紫檀圆桌与圈椅上置青瓷茶具与烛台，西侧雕花木窗严实紧闭、临窗梳妆台前铜镜映出微光。",
+          "body_line_start": 155,
+          "body_line_end": 197,
+          "dialogue_char_count": 448,
+          "action_char_count": 408,
+          "suggested_duration_sec": 126,
+          "detected_speakers_hint": [
+            "楚逸",
+            "苏婉儿",
+            "锦衣卫百户"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 32,
+      "title_line": "第32集 钱多多劈佛挖伪诏，金銮殿手撕安亲王",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 32,
+          "scene_id": "32-01",
+          "scene_index": 1,
+          "raw_header_line": "【凤鸾宫·夜（紧接上场）】",
+          "raw_header_line_num": 3,
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "weather_env": "夜间暖黄宫灯与烛火摇曳的典雅皇后正殿，北侧设雕凤紫檀宝座与双面织锦花鸟屏风，南侧朱红殿门紧闭，东侧紫檀圆桌与圈椅上置青瓷茶具与烛台，西侧雕花木窗严实紧闭、临窗梳妆台前铜镜映出微光。",
+          "body_line_start": 5,
+          "body_line_end": 11,
+          "dialogue_char_count": 39,
+          "action_char_count": 77,
+          "suggested_duration_sec": 17,
+          "detected_speakers_hint": [
+            "楚逸",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 32,
+          "scene_id": "32-02",
+          "scene_index": 2,
+          "raw_header_line": "【工部左侍郎府·深夜】",
+          "raw_header_line_num": 13,
+          "standard_scene": "工部左侍郎府_室内_夜",
+          "weather_env": "深夜火光映照奢华考究的朝廷命官府邸正堂与后院过道，北侧正堂居中设紫檀太师椅、八仙桌与满架珍贵古董瓷器字画，南侧被踹开的朱漆大门外连着青石前院，东侧穿过垂花门通往杂草丛生的后院（院角藏一口石盘盖顶的废弃枯井），西侧为雕花游廊。",
+          "body_line_start": 15,
+          "body_line_end": 35,
+          "dialogue_char_count": 76,
+          "action_char_count": 243,
+          "suggested_duration_sec": 34,
+          "detected_speakers_hint": [
+            "工部侍郎",
+            "钱多多",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 32,
+          "scene_id": "32-03",
+          "scene_index": 3,
+          "raw_header_line": "【京营左副将府·深夜（快切）】",
+          "raw_header_line_num": 37,
+          "standard_scene": "京营左副将府_室外_夜",
+          "weather_env": "深夜火把摇曳的将领宅邸内院，北侧为雕梁画栋的三间正堂（门窗敞开、内设太师椅与青砖暗格），南侧高耸朱漆府门与照壁，东侧花园通往幽暗地窖入口，西侧廊下堆放木箱与兵器架，院中青石铺地。",
+          "body_line_start": 39,
+          "body_line_end": 47,
+          "dialogue_char_count": 85,
+          "action_char_count": 220,
+          "suggested_duration_sec": 35,
+          "detected_speakers_hint": [
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 32,
+          "scene_id": "32-04",
+          "scene_index": 4,
+          "raw_header_line": "【宗正寺卿府宗祠·黎明】",
+          "raw_header_line_num": 49,
+          "standard_scene": "宗正寺卿府宗祠_室内_白天",
+          "weather_env": "黎明微光映照庄重阴森的皇族宗亲府邸祠堂，北侧高台供奉鎏金泥塑大佛与层叠黑漆祖宗牌位（前置厚重紫檀供案、青铜香炉、蜡台与蒲团），南侧朱漆宗祠大门敞开，东西两侧悬挂历代画像与肃穆楹联，青砖地面光可鉴人。",
+          "body_line_start": 51,
+          "body_line_end": 67,
+          "dialogue_char_count": 83,
+          "action_char_count": 239,
+          "suggested_duration_sec": 36,
+          "detected_speakers_hint": [
+            "宗正寺卿",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 32,
+          "scene_id": "32-05",
+          "scene_index": 5,
+          "raw_header_line": "【外城南城坊废墟·上午】",
+          "raw_header_line_num": 69,
+          "standard_scene": "京城外城废墟街道_室外_白天",
+          "weather_env": "残阳映照战火劫后的外城破败街道，南北向青石街面满布碎砖瓦砾、碎玻璃与焦黑炭灰，东侧为半塌的铁匠铺断壁残垣（墙根散落铁砧与黑灰），西侧为烧毁坍塌的民居木梁与破损店铺招牌，焦烟味犹存。",
+          "body_line_start": 71,
+          "body_line_end": 99,
+          "dialogue_char_count": 201,
+          "action_char_count": 455,
+          "suggested_duration_sec": 74,
+          "detected_speakers_hint": [
+            "楚逸",
+            "程虎",
+            "老汉"
+          ]
+        },
+        {
+          "episode": 32,
+          "scene_id": "32-06",
+          "scene_index": 6,
+          "raw_header_line": "【御书房·午后】",
+          "raw_header_line_num": 101,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 103,
+          "body_line_end": 123,
+          "dialogue_char_count": 215,
+          "action_char_count": 206,
+          "suggested_duration_sec": 63,
+          "detected_speakers_hint": [
+            "韩正道",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 32,
+          "scene_id": "32-07",
+          "scene_index": 7,
+          "raw_header_line": "【金銮殿·次日早朝】",
+          "raw_header_line_num": 125,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 127,
+          "body_line_end": 187,
+          "dialogue_char_count": 467,
+          "action_char_count": 588,
+          "suggested_duration_sec": 140,
+          "detected_speakers_hint": [
+            "安亲王",
+            "御史",
+            "宗室族老群",
+            "楚逸",
+            "韩正道"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 33,
+      "title_line": "第33集 毒士夜刺金刚体，皇后一夜端七窝",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 33,
+          "scene_id": "33-01",
+          "scene_index": 1,
+          "raw_header_line": "【御书房·深夜】",
+          "raw_header_line_num": 3,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 5,
+          "body_line_end": 9,
+          "dialogue_char_count": 0,
+          "action_char_count": 105,
+          "suggested_duration_sec": 10,
+          "detected_speakers_hint": []
+        },
+        {
+          "episode": 33,
+          "scene_id": "33-02",
+          "scene_index": 2,
+          "raw_header_line": "【大楚诏狱最深处·深夜】",
+          "raw_header_line_num": 11,
+          "standard_scene": "诏狱_室内_夜",
+          "weather_env": "深夜阴湿森冷、壁挂稀疏油灯摇曳的深地青砖诏狱最底层与出口闸门甬道，中央为狭窄漫水青石通道，北侧通道尽头耸立厚重千斤断龙石闸与粗大麻绳滑轮机关，东西两侧排列森严铁栅死牢（内有铁链与刑具木架），南侧连着幽暗审讯刑堂。",
+          "body_line_start": 13,
+          "body_line_end": 21,
+          "dialogue_char_count": 17,
+          "action_char_count": 171,
+          "suggested_duration_sec": 17,
+          "detected_speakers_hint": [
+            "城防营军官"
+          ]
+        },
+        {
+          "episode": 33,
+          "scene_id": "33-03",
+          "scene_index": 3,
+          "raw_header_line": "【法令狱出口闸门处·深夜（紧接上场）】",
+          "raw_header_line_num": 23,
+          "standard_scene": "诏狱_室内_夜",
+          "weather_env": "深夜阴湿森冷、壁挂稀疏油灯摇曳的深地青砖诏狱最底层与出口闸门甬道，中央为狭窄漫水青石通道，北侧通道尽头耸立厚重千斤断龙石闸与粗大麻绳滑轮机关，东西两侧排列森严铁栅死牢（内有铁链与刑具木架），南侧连着幽暗审讯刑堂。",
+          "body_line_start": 25,
+          "body_line_end": 47,
+          "dialogue_char_count": 44,
+          "action_char_count": 368,
+          "suggested_duration_sec": 34,
+          "detected_speakers_hint": [
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 33,
+          "scene_id": "33-04",
+          "scene_index": 4,
+          "raw_header_line": "【御书房·深夜（平行切）】",
+          "raw_header_line_num": 49,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 51,
+          "body_line_end": 79,
+          "dialogue_char_count": 11,
+          "action_char_count": 517,
+          "suggested_duration_sec": 35,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 33,
+          "scene_id": "33-05",
+          "scene_index": 5,
+          "raw_header_line": "【御书房·半个时辰后】",
+          "raw_header_line_num": 81,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 83,
+          "body_line_end": 107,
+          "dialogue_char_count": 230,
+          "action_char_count": 233,
+          "suggested_duration_sec": 68,
+          "detected_speakers_hint": [
+            "钱多多",
+            "苏婉儿",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 33,
+          "scene_id": "33-06",
+          "scene_index": 6,
+          "raw_header_line": "【凤鸾宫偏殿·子夜】",
+          "raw_header_line_num": 109,
+          "standard_scene": "凤鸾宫偏殿_殿内_夜",
+          "weather_env": "子夜孤灯冷照的雅致皇后偏殿，中央摆一张黑漆宽大书案与圈椅（案上置青铜烛台、笔砚、舆图与卷宗），北侧挂工笔兰竹立轴与博古架，南侧木门紧闭，东侧设垂着素纱帐幔的软榻，西侧雕花木窗紧闭、偶透夜风寒意。",
+          "body_line_start": 111,
+          "body_line_end": 125,
+          "dialogue_char_count": 105,
+          "action_char_count": 137,
+          "suggested_duration_sec": 35,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "锦衣卫百户"
+          ]
+        },
+        {
+          "episode": 33,
+          "scene_id": "33-07",
+          "scene_index": 7,
+          "raw_header_line": "【城郊报国寺大雄宝殿至地下密室·后半夜】",
+          "raw_header_line_num": 127,
+          "standard_scene": "报国寺大雄宝殿_殿内_夜",
+          "weather_env": "后半夜漆黑阴森、仅透微弱月影的城郊古刹正殿，北侧莲花高台矗立高大泥塑金身大佛（佛座底座暗藏生铁机括与青砖翻板暗道），中央设长条木供案、青铜大香炉与蒲团，南侧斑驳朱漆殿门紧闭，东西两侧泥塑罗汉森然而立。",
+          "body_line_start": 129,
+          "body_line_end": 157,
+          "dialogue_char_count": 58,
+          "action_char_count": 501,
+          "suggested_duration_sec": 45,
+          "detected_speakers_hint": [
+            "刺客头目",
+            "锦衣卫百户"
+          ]
+        },
+        {
+          "episode": 33,
+          "scene_id": "33-08",
+          "scene_index": 8,
+          "raw_header_line": "【凤鸾宫广场至御书房·破晓】",
+          "raw_header_line_num": 159,
+          "standard_scene": "凤鸾宫_殿外_白天",
+          "weather_env": "破晓薄雾轻笼的皇后宫殿前青石广场，北侧为汉白玉三级丹陛与朱红雕花殿门（门额高悬鎏金“凤鸾宫”匾额），南侧宽阔宫道连向中宫主路，东西两侧修筑朱红游廊、铜鹤香炉与翠绿海棠花坛。",
+          "body_line_start": 161,
+          "body_line_end": 191,
+          "dialogue_char_count": 248,
+          "action_char_count": 345,
+          "suggested_duration_sec": 78,
+          "detected_speakers_hint": [
+            "锦衣卫百户",
+            "苏婉儿",
+            "楚逸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 34,
+      "title_line": "第34集 菜市口血泪公审，人头祭英灵立新政",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 34,
+          "scene_id": "34-01",
+          "scene_index": 1,
+          "raw_header_line": "【菜市口法场·清晨】",
+          "raw_header_line_num": 3,
+          "standard_scene": "京城菜市口_室外_白天",
+          "weather_env": "白昼日光笼罩开阔喧嚣的城南十字街口，中央为青石高砌的木质行刑台（台上置长条木案与令牌架），四周街面铺满青石板，东西两侧分布豆腐摊、菜摊与青砖民居商铺，南北大道纵横交汇。",
+          "body_line_start": 5,
+          "body_line_end": 163,
+          "dialogue_char_count": 841,
+          "action_char_count": 1963,
+          "suggested_duration_sec": 300,
+          "detected_speakers_hint": [
+            "楚逸",
+            "韩正道",
+            "安亲王",
+            "百姓甲",
+            "钱多多",
+            "铁匠少年",
+            "老兵",
+            "京城百姓群",
+            "官员甲",
+            "锦衣卫",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 34,
+          "scene_id": "34-02",
+          "scene_index": 2,
+          "raw_header_line": "【菜市口御道·午后（紧接上场）】",
+          "raw_header_line_num": 165,
+          "standard_scene": "京城菜市口_室外_白天",
+          "weather_env": "白昼日光笼罩开阔喧嚣的城南十字街口，中央为青石高砌的木质行刑台（台上置长条木案与令牌架），四周街面铺满青石板，东西两侧分布豆腐摊、菜摊与青砖民居商铺，南北大道纵横交汇。",
+          "body_line_start": 167,
+          "body_line_end": 175,
+          "dialogue_char_count": 61,
+          "action_char_count": 99,
+          "suggested_duration_sec": 23,
+          "detected_speakers_hint": [
+            "楚逸"
+          ]
+        }
+      ]
+    }
+  ]
+}

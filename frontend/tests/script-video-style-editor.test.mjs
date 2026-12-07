@@ -28,14 +28,18 @@ runInNewContext(outputText, {
 })
 const presets = style.SCRIPT_VIDEO_STYLE_PRESETS
 
-test('实际界面仅呈现冷、暖两项，切换后完整显示项目所选前缀', async () => {
-  assert.deepEqual(presets.map(item => item.name), ['冷色调', '暖色调'])
+test('实际界面呈现冷、暖、空模板三项，切换后完整显示项目所选前缀且空模板不可删除', async () => {
+  assert.deepEqual(presets.map(item => item.name), ['冷色调', '暖色调', '空模板'])
   for (const value of presets) {
-    const app = createSSRApp({ render: () => h(component.default, {modelValue: value, presets}) })
+    const app = createSSRApp({ render: () => h(component.default, { modelValue: value, presets, allowDeleteSaved: true }) })
     const markup = await renderToString(app)
-    assert.equal((markup.match(/type="radio"/g) || []).length, 2)
-    assert.ok(markup.includes('冷色调') && markup.includes('暖色调'))
+    assert.equal((markup.match(/type="radio"/g) || []).length, 3)
+    assert.ok(markup.includes('冷色调') && markup.includes('暖色调') && markup.includes('空模板'))
     assert.ok(!markup.includes('自定义') && !markup.includes('<textarea'))
+    assert.doesNotMatch(markup, /删除此风格|aria-label="删除风格 /u)
+    if (value.id === 'empty') {
+      assert.match(markup, /无风格前缀原文（空字符串）/u)
+    }
     const expected = await renderToString(h('pre', {'aria-label': '完整前缀原文'}, value.prefix))
     assert.ok(markup.includes(expected))
     assert.ok(!markup.includes('项目风格：' + value.name))
@@ -56,6 +60,8 @@ test('选择风格时发送独立项目快照，不裁剪空行或改写任何�
     ref: vue.ref,
     computed: getter => ({get value() { return getter() }}),
     formatScriptVideoStylePreset: style.formatScriptVideoStylePreset,
+    isScriptVideoBuiltinStyleId: style.isScriptVideoBuiltinStyleId,
+    SCRIPT_VIDEO_DEFAULT_STYLE_ID: style.SCRIPT_VIDEO_DEFAULT_STYLE_ID,
   }
   const controls = runInNewContext(outputText + '\n;({ selectPreset, prefix })', context)
   const literal = {id: 'warm', name: '暖色调', prefix: '  段首空格\r\n\r\n<与 & 均保留>\n'}
@@ -66,7 +72,7 @@ test('选择风格时发送独立项目快照，不裁剪空行或改写任何�
 })
 
 test('已选内置风格可直接使用最新预设，点击前保留旧快照，点击后完整更新预览', async () => {
-  for (const latest of presets) {
+  for (const latest of presets.filter(item => item.id === 'cool' || item.id === 'warm')) {
     const oldPrefix = latest.name + '\r\n\r\n旧泛光段。\r\n'
     const saved = { ...latest, prefix: oldPrefix }
     const props = { presets, modelValue: saved }
@@ -86,6 +92,8 @@ test('已选内置风格可直接使用最新预设，点击前保留旧快照�
       ref: vue.ref,
       computed: getter => ({ get value() { return getter() } }),
       formatScriptVideoStylePreset: style.formatScriptVideoStylePreset,
+    isScriptVideoBuiltinStyleId: style.isScriptVideoBuiltinStyleId,
+    SCRIPT_VIDEO_DEFAULT_STYLE_ID: style.SCRIPT_VIDEO_DEFAULT_STYLE_ID,
     })
     assert.equal(events.length, 0)
     assert.equal(controls.latestPreset.value, latest)
@@ -102,7 +110,7 @@ test('已选内置风格可直接使用最新预设，点击前保留旧快照�
   }
 })
 
-test('项目风格可以新增、编辑和删除自定义项，删除后回到冷色调', async () => {
+test('项目风格可以新增、编辑和删除自定义项，删除后回到空模板且内置空模板不可删除', async () => {
   const id = 'custom-00000000-0000-4000-8000-000000000001'
   const keep = { id: 'custom-00000000-0000-4000-8000-000000000002', name: '定格动画', prefix: '羊毛毡质感' }
   const props = { modelValue: presets[0], presets, customPresets: { [keep.id]: keep } }
@@ -120,6 +128,8 @@ test('项目风格可以新增、编辑和删除自定义项，删除后回到�
     computed: getter => ({ get value() { return getter() } }),
     createScriptVideoUuid: () => id.slice('custom-'.length),
     formatScriptVideoStylePreset: style.formatScriptVideoStylePreset,
+    isScriptVideoBuiltinStyleId: style.isScriptVideoBuiltinStyleId,
+    SCRIPT_VIDEO_DEFAULT_STYLE_ID: style.SCRIPT_VIDEO_DEFAULT_STYLE_ID,
   })
   await controls.addCustomPreset()
   controls.editCustomPreset('name', { target: { value: '水墨动画' } })
@@ -130,10 +140,13 @@ test('项目风格可以新增、编辑和删除自定义项，删除后回到�
   assert.match(await render(), /水墨动画.*风格名称.*风格提示词.*删除此风格/su)
 
   controls.removeCustomPreset()
-  assert.equal(props.modelValue.id, 'cool')
+  assert.equal(props.modelValue.id, 'empty')
   assert.equal(props.customPresets[id], undefined)
   assert.equal(props.customPresets[keep.id], keep)
   assert.doesNotMatch(await render(), /删除此风格/u)
+  // 内置空模板不可删除
+  controls.removeCustomPreset(presets.find(item => item.id === 'empty'))
+  assert.equal(props.modelValue.id, 'empty')
 
   // Empty-string custom style prefix is valid.
   const emptyCustom = { id: 'custom-00000000-0000-4000-8000-000000000003', name: '无风格', prefix: '' }
@@ -146,6 +159,7 @@ test('项目风格可以新增、编辑和删除自定义项，删除后回到�
   const savedMarkup = await renderToString(createSSRApp({ render: () => h(component.default, savedProps) }))
   assert.match(savedMarkup, /aria-label="删除风格 无风格"/u)
   assert.doesNotMatch(savedMarkup, /aria-label="删除风格 冷色调"/u)
+  assert.doesNotMatch(savedMarkup, /aria-label="删除风格 空模板"/u)
   assert.match(savedMarkup, /删除此风格/u)
   const deletedEvents = []
   const savedControls = runInNewContext(outputText + '\n;({ removeCustomPreset })', {
@@ -160,9 +174,11 @@ test('项目风格可以新增、编辑和删除自定义项，删除后回到�
     computed: getter => ({ get value() { return getter() } }),
     createScriptVideoUuid: () => id.slice('custom-'.length),
     formatScriptVideoStylePreset: style.formatScriptVideoStylePreset,
+    isScriptVideoBuiltinStyleId: style.isScriptVideoBuiltinStyleId,
+    SCRIPT_VIDEO_DEFAULT_STYLE_ID: style.SCRIPT_VIDEO_DEFAULT_STYLE_ID,
   })
   savedControls.removeCustomPreset(emptyCustom)
-  assert.equal(savedProps.modelValue.id, 'cool')
+  assert.equal(savedProps.modelValue.id, 'empty')
   assert.equal(deletedEvents.length, 1)
   assert.equal(deletedEvents[0].id, emptyCustom.id)
 })

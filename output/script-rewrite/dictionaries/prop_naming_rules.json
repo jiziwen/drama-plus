@@ -1,0 +1,754 @@
+{
+  "meta": {
+    "version": "1.0",
+    "aligned_with_entity_replacements": true,
+    "prop_naming_format": "[归属人的]道具名称[_状态]",
+    "state_rules": {
+      "intact": "完好状态严禁加任何状态后缀（如：青瓷茶盏、楚逸的佩剑、明黄圣旨）",
+      "allowed_damaged_states": [
+        "_碎裂状态",
+        "_断裂状态",
+        "_撕裂状态"
+      ],
+      "examples": [
+        "青瓷茶盏_碎裂状态",
+        "韩正道的折扇_断裂状态",
+        "密信_撕裂状态",
+        "楚逸的扳指",
+        "钱多多的算盘"
+      ]
+    },
+    "ownership_rules": "全剧高频专属道具、有明确持有归属的人物随身物品（如扳指、折扇、算盘、拐杖、佩刀、佩剑、密信、圣旨、盲盒物品等）统一采用“归属人的+道具名称”；多人共享或一次性通用手持交互道具可省去归属前缀（如青瓷茶盏、银票、木柄手榴弹、后装步枪）。",
+    "extraction_boundary": "仅提取角色实际手持、递交、把玩、使用、挥舞、摔砸、阅读等直接交互的非场景自带物品；凡属于建筑结构、固定陈设、静置背景摆件、重型工业机械与大型载具，一律归入场景 **天气/环境**，绝不写入 **道具**。",
+    "stats": {
+      "total_excluded_fixed_furnishings": 92,
+      "total_standard_props": 100,
+      "prop_categories": {
+        "blind_box_and_modern_props": 28,
+        "character_signature_props": 22,
+        "royal_and_official_documents": 19,
+        "weapons_and_tactical_props": 17,
+        "containers_and_daily_interactive_props": 14
+      }
+    }
+  },
+  "scene_fixed_furnishings_excluded": {
+    "palace_thrones_and_platforms": [
+      "龙椅",
+      "凤椅",
+      "王座",
+      "宝座",
+      "丹陛",
+      "玉阶",
+      "台阶",
+      "高台",
+      "城垛",
+      "检阅台",
+      "裁判席",
+      "观众席"
+    ],
+    "architecture_and_structures": [
+      "盘龙柱",
+      "蟠龙柱",
+      "殿门",
+      "宫门",
+      "城门",
+      "城墙",
+      "窗棂",
+      "雕花木窗",
+      "廊柱",
+      "房梁",
+      "吊桥",
+      "防波堤",
+      "船坞",
+      "跑道",
+      "铁轨",
+      "站台",
+      "炮台",
+      "城楼",
+      "哨塔",
+      "箭塔",
+      "瞭望塔",
+      "矿洞",
+      "地牢铁栏杆",
+      "木寨墙",
+      "公告栏",
+      "旗杆"
+    ],
+    "indoor_fixed_furniture_and_decor": [
+      "御案",
+      "龙案",
+      "案几",
+      "条案",
+      "紫檀条案",
+      "太师椅",
+      "圈椅",
+      "圆桌",
+      "长桌",
+      "木桌",
+      "桌椅",
+      "书架",
+      "多宝阁",
+      "软榻",
+      "龙榻",
+      "床榻",
+      "屏风",
+      "织锦屏风",
+      "背景挂画",
+      "匾额",
+      "牌匾",
+      "地毯",
+      "香炉",
+      "烛台",
+      "油灯",
+      "电灯",
+      "水晶吊灯",
+      "电石灯",
+      "盆景",
+      "陈列青瓷花瓶",
+      "陈列玉如意",
+      "炭火盆",
+      "固定大型沙盘",
+      "行军帐篷",
+      "铁柜"
+    ],
+    "heavy_industry_and_large_vehicles": [
+      "炼钢高炉",
+      "加工机床",
+      "水压机",
+      "龙门吊",
+      "蒸馏锅",
+      "蒸汽机",
+      "内燃机",
+      "航空发动机",
+      "蒸汽火车头",
+      "火车车厢",
+      "马车",
+      "铁甲舰",
+      "航空母舰",
+      "远洋补给舰",
+      "大型热气球",
+      "单翼战机",
+      "固定岸防巨炮",
+      "舰载旋转主炮",
+      "升降梯"
+    ],
+    "edge_case_guidelines": [
+      "茶盏/酒杯/花瓶静置于条案或桌面无人触碰时，写入 **天气/环境**；角色端起、敬酒、摔砸时提取为道具（摔碎后用 `青瓷茶盏_碎裂状态`）。",
+      "充气沙发首次从盲盒取出、摊开或作为核心喜剧交互物时提取为 `楚逸的充气沙发`；后续作为御书房固定家具背景出现时直接归入 **天气/环境**。",
+      "大型火炮若为城头/炮台/战舰固定重炮归入环境；行军便携移动式 `虎蹲炮` 或拆箱展示的精钢炮管在强交互场次可作为战术道具提取。"
+    ]
+  },
+  "standard_props": {
+    "blind_box_and_modern_props": [
+      {
+        "standard_name": "楚逸的奢雅世家联名黑丝",
+        "category": "盲盒物品",
+        "episodes": "ep001,ep004,ep045",
+        "notes": "初级盲盒奖励，楚逸赠予苏婉儿"
+      },
+      {
+        "standard_name": "冰镇爽口汽水",
+        "category": "盲盒物品",
+        "episodes": "ep002,ep047,ep090,ep100",
+        "notes": "初级盲盒奖励（含保温箱），楚逸常饮"
+      },
+      {
+        "standard_name": "脆香薯片桶",
+        "category": "盲盒物品",
+        "episodes": "ep003,ep013,ep045,ep051,ep102",
+        "notes": "初级盲盒奖励，楚逸早朝与办公常吃零食"
+      },
+      {
+        "standard_name": "金露霓裳香水",
+        "category": "盲盒物品",
+        "episodes": "ep004,ep015,ep086",
+        "notes": "初级盲盒奖励，楚逸赠予苏婉儿"
+      },
+      {
+        "standard_name": "楚逸的百巧精钢折刀",
+        "category": "盲盒物品",
+        "episodes": "ep006",
+        "notes": "初级盲盒奖励，慈宁宫震慑李太后"
+      },
+      {
+        "standard_name": "楚逸的现代墨镜",
+        "category": "盲盒物品",
+        "episodes": "ep007",
+        "notes": "初级盲盒奖励，楚逸早朝耍酷佩戴"
+      },
+      {
+        "standard_name": "楚逸的充气沙发",
+        "category": "盲盒物品",
+        "episodes": "ep008,ep015,ep042,ep045",
+        "notes": "初级盲盒奖励，首次展示为道具"
+      },
+      {
+        "standard_name": "现代急救医疗包",
+        "category": "盲盒物品",
+        "episodes": "ep008,ep022",
+        "notes": "初级盲盒奖励，抢救遇刺苏婉儿与战场急救"
+      },
+      {
+        "standard_name": "高产红薯种子袋",
+        "category": "盲盒物品",
+        "episodes": "ep009-ep010,ep016",
+        "notes": "高级盲盒奖励（含种植手册）"
+      },
+      {
+        "standard_name": "太阳能蓝牙音箱",
+        "category": "盲盒物品",
+        "episodes": "ep010,ep012-ep013",
+        "notes": "初级盲盒奖励，街头循环播报宫廷秘闻"
+      },
+      {
+        "standard_name": "扑克牌",
+        "category": "盲盒物品",
+        "episodes": "ep013",
+        "notes": "初级盲盒奖励"
+      },
+      {
+        "standard_name": "方便面桶",
+        "category": "盲盒物品",
+        "episodes": "ep015,ep041",
+        "notes": "初级盲盒奖励，楚逸解馋零食"
+      },
+      {
+        "standard_name": "单筒望远镜",
+        "category": "盲盒物品",
+        "episodes": "ep015,ep026,ep054,ep072,ep088,ep092",
+        "notes": "又称千里镜，战场与海战高频指挥道具"
+      },
+      {
+        "standard_name": "楚逸的金属打火机",
+        "category": "盲盒物品",
+        "episodes": "ep015,ep049,ep054",
+        "notes": "品酒会点燃烈酒展示天火神迹"
+      },
+      {
+        "standard_name": "防弹衣",
+        "category": "盲盒物品",
+        "episodes": "ep018",
+        "notes": "中级盲盒奖励，神武门挡箭防刺"
+      },
+      {
+        "standard_name": "军用消毒酒精罐",
+        "category": "盲盒物品",
+        "episodes": "ep025,ep039",
+        "notes": "战场与急诊创口消毒用密封陶罐"
+      },
+      {
+        "standard_name": "手摇式小型发电机",
+        "category": "盲盒物品",
+        "episodes": "ep042",
+        "notes": "中级盲盒奖励，配电灯泡震撼极北使团"
+      },
+      {
+        "standard_name": "电灯泡",
+        "category": "盲盒物品",
+        "episodes": "ep042",
+        "notes": "配套手摇发电机点亮"
+      },
+      {
+        "standard_name": "天眼无人机",
+        "category": "盲盒物品",
+        "episodes": "ep047,ep057",
+        "notes": "初级盲盒奖励，清水河谷上帝视角侦察"
+      },
+      {
+        "standard_name": "多功能开瓶器",
+        "category": "盲盒物品",
+        "episodes": "ep048-ep049",
+        "notes": "品酒会配橡木塞高价捆绑销售法器"
+      },
+      {
+        "standard_name": "楚逸的卫星电话",
+        "category": "盲盒物品",
+        "episodes": "ep049",
+        "notes": "终极盲盒奖励"
+      },
+      {
+        "standard_name": "铁皮大喇叭",
+        "category": "现代/军工道具",
+        "episodes": "ep048,ep050,ep054",
+        "notes": "边市叫卖、黑风口喊话与钱庄开业扩音"
+      },
+      {
+        "standard_name": "军用肉罐头",
+        "category": "现代/军工道具",
+        "episodes": "ep054,ep056",
+        "notes": "温控灭菌工艺密封军粮"
+      },
+      {
+        "standard_name": "基因优化液",
+        "category": "盲盒物品",
+        "episodes": "ep059",
+        "notes": "系统2.0终极礼包"
+      },
+      {
+        "standard_name": "无线电发报机",
+        "category": "现代/军工道具",
+        "episodes": "ep057,ep088-ep089",
+        "notes": "点划电码收发急电核心通讯器材"
+      },
+      {
+        "standard_name": "无线电对讲机",
+        "category": "现代/军工道具",
+        "episodes": "ep091,ep093",
+        "notes": "钱多多谈判桌掉落震慑三国使者的实时通话小盒"
+      },
+      {
+        "standard_name": "爆米花桶",
+        "category": "现代生活道具",
+        "episodes": "ep099",
+        "notes": "选美大赛观众与包厢观赛零食"
+      },
+      {
+        "standard_name": "王若嫣的民谣吉他",
+        "category": "现代生活道具",
+        "episodes": "ep100",
+        "notes": "选美才艺环节自弹自唱乐器"
+      }
+    ],
+    "character_signature_props": [
+      {
+        "standard_name": "楚逸的扳指",
+        "owner": "楚逸",
+        "episodes": "全局通用",
+        "notes": "楚逸随身玉扳指"
+      },
+      {
+        "standard_name": "楚逸的折扇",
+        "owner": "楚逸",
+        "episodes": "全局通用",
+        "notes": "楚逸常服把玩折扇"
+      },
+      {
+        "standard_name": "楚逸的佩剑",
+        "owner": "楚逸",
+        "episodes": "ep024-ep025,ep056",
+        "notes": "御驾亲征与北伐誓师挥指佩剑"
+      },
+      {
+        "standard_name": "楚逸的尚方宝剑",
+        "owner": "楚逸",
+        "episodes": "ep095-ep097",
+        "notes": "御赐张猛统帅远征军的尚方宝剑"
+      },
+      {
+        "standard_name": "苏婉儿的食盒",
+        "owner": "苏婉儿",
+        "episodes": "ep006",
+        "notes": "苏婉儿携往寝殿的紫檀食盒"
+      },
+      {
+        "standard_name": "苏婉儿的凤印",
+        "owner": "苏婉儿",
+        "episodes": "ep055",
+        "notes": "苏婉儿震慑叛党加盖凤印"
+      },
+      {
+        "standard_name": "韩正道的拐杖",
+        "owner": "韩正道",
+        "episodes": "ep035-ep084",
+        "notes": "韩老首辅拄持拐杖"
+      },
+      {
+        "standard_name": "韩正道的折扇",
+        "owner": "韩正道",
+        "episodes": "ep073",
+        "notes": "韩正道震撼坠地的折扇"
+      },
+      {
+        "standard_name": "钱多多的算盘",
+        "owner": "钱多多",
+        "episodes": "ep003-ep102",
+        "notes": "钱多多随身招牌紫檀算盘"
+      },
+      {
+        "standard_name": "赵横的佩刀",
+        "owner": "赵横",
+        "episodes": "ep002",
+        "notes": "慈宁宫险些拔出的禁军佩刀"
+      },
+      {
+        "standard_name": "程虎的精钢战刀",
+        "owner": "程虎",
+        "episodes": "ep015-ep082",
+        "notes": "程虎率军冲锋指挥战刀"
+      },
+      {
+        "standard_name": "杨铁山的精钢战刀",
+        "owner": "杨铁山",
+        "episodes": "ep023-ep076",
+        "notes": "杨铁山削铁如泥的御赐精钢战刀"
+      },
+      {
+        "standard_name": "郑大海的战刀",
+        "owner": "郑大海",
+        "episodes": "ep080-ep091",
+        "notes": "郑大海舰桥挥劈下令战刀"
+      },
+      {
+        "standard_name": "赵大年的绣春刀",
+        "owner": "赵大年",
+        "episodes": "ep039-ep065",
+        "notes": "锦衣卫百户赵大年随身佩刀"
+      },
+      {
+        "standard_name": "过山风的朴刀",
+        "owner": "过山风",
+        "episodes": "ep052",
+        "notes": "玄峰山洞口断臂死战兵器"
+      },
+      {
+        "standard_name": "张猛的鬼头刀",
+        "owner": "张猛",
+        "episodes": "ep096",
+        "notes": "张猛率死囚冲锋斩敌重刀"
+      },
+      {
+        "standard_name": "耶律真的念珠",
+        "owner": "耶律真",
+        "episodes": "ep046-ep047",
+        "notes": "耶律真盘算谋略时随手拨弄的念珠"
+      },
+      {
+        "standard_name": "赵小虎的牛皮防风镜",
+        "owner": "赵小虎",
+        "episodes": "ep087-ep091",
+        "notes": "飞行员标志护目风镜"
+      },
+      {
+        "standard_name": "保罗的铅笔",
+        "owner": "保罗",
+        "episodes": "ep087,ep089",
+        "notes": "震惊时捏断的绘图铅笔（断裂时作 `保罗的铅笔_断裂状态`）"
+      },
+      {
+        "standard_name": "爱德蒙的雪茄",
+        "owner": "爱德蒙",
+        "episodes": "ep092",
+        "notes": "议会演讲叼着的雪茄"
+      },
+      {
+        "standard_name": "沃尔顿的礼帽",
+        "owner": "沃尔顿",
+        "episodes": "ep092",
+        "notes": "被低空战机狂风吹飞的礼帽"
+      },
+      {
+        "standard_name": "林婉兮的古筝",
+        "owner": "林婉兮",
+        "episodes": "ep100",
+        "notes": "选美才艺演奏古筝"
+      }
+    ],
+    "royal_and_official_documents": [
+      {
+        "standard_name": "明黄圣旨",
+        "category": "公文信物",
+        "episodes": "全剧高频",
+        "notes": "皇帝诏书与封赏宣读圣旨"
+      },
+      {
+        "standard_name": "传国玉玺",
+        "category": "公文信物",
+        "episodes": "ep053,ep099,ep101",
+        "notes": "加盖国债、公告与公约的玉玺"
+      },
+      {
+        "standard_name": "密信",
+        "category": "公文信物",
+        "episodes": "全剧高频",
+        "notes": "火漆密报与往来密信（有明确发件人可作 `苏威的密信`/`拓跋烈的密信`）"
+      },
+      {
+        "standard_name": "赵广义的血书",
+        "category": "公文信物",
+        "episodes": "ep006-ep007",
+        "notes": "边关守将血写绝笔奏书"
+      },
+      {
+        "standard_name": "贪腐账本",
+        "category": "公文信物",
+        "episodes": "ep003-ep014,ep035",
+        "notes": "户部与抄家起获的暗账名册（泛用账本作 `户部账本`）"
+      },
+      {
+        "standard_name": "大楚忠臣榜名册",
+        "category": "公文信物",
+        "episodes": "ep051",
+        "notes": "金銮殿处斩通敌官员名册"
+      },
+      {
+        "standard_name": "奏折",
+        "category": "公文信物",
+        "episodes": "全剧高频",
+        "notes": "朝臣上呈折子"
+      },
+      {
+        "standard_name": "工业图纸卷轴",
+        "category": "公文信物",
+        "episodes": "全剧高频",
+        "notes": "火炮、蒸汽机、步枪、铁甲舰、战机、雷达与核聚变设计图纸"
+      },
+      {
+        "standard_name": "舆图",
+        "category": "公文信物",
+        "episodes": "全剧高频",
+        "notes": "边疆行军地图与全球世界地图（手持展开时为道具，壁挂固定归环境）"
+      },
+      {
+        "standard_name": "条约文本",
+        "category": "公文信物",
+        "episodes": "ep047,ep093,ep101",
+        "notes": "十年铁矿协议、战败赔款条约、《天下公约》"
+      },
+      {
+        "standard_name": "国书",
+        "category": "公文信物",
+        "episodes": "ep078,ep091,ep093",
+        "notes": "各国递交国书与大楚最后通牒"
+      },
+      {
+        "standard_name": "锦衣卫腰牌",
+        "category": "公文信物",
+        "episodes": "ep015,ep053",
+        "notes": "含锦衣卫指挥令牌"
+      },
+      {
+        "standard_name": "大楚通行牙牌",
+        "category": "公文信物",
+        "episodes": "ep038,ep046-ep047",
+        "notes": "边市与西陲商道紫檀/金漆特许牙牌"
+      },
+      {
+        "standard_name": "皇室通商宝卡",
+        "category": "公文信物",
+        "episodes": "ep054",
+        "notes": "大楚皇家钱庄发行的贷款与折扣金卡"
+      },
+      {
+        "standard_name": "大楚国债债券",
+        "category": "公文信物",
+        "episodes": "ep053",
+        "notes": "盖有玉玺印章的朝廷国债凭券"
+      },
+      {
+        "standard_name": "银票",
+        "category": "公文信物",
+        "episodes": "全剧高频",
+        "notes": "含大额白银汇票"
+      },
+      {
+        "standard_name": "澜州日报",
+        "category": "公文信物",
+        "episodes": "ep091,ep099",
+        "notes": "刊登战报与选美公告的大楚官办报纸"
+      },
+      {
+        "standard_name": "西罗时报",
+        "category": "公文信物",
+        "episodes": "ep091",
+        "notes": "刊登联军全灭惊天战报的西罗报刊"
+      },
+      {
+        "standard_name": "暗纹铜牌",
+        "category": "公文信物",
+        "episodes": "ep008-ep009",
+        "notes": "刺客遗落指向幕后主使的铜牌信物"
+      }
+    ],
+    "weapons_and_tactical_props": [
+      {
+        "standard_name": "木柄手榴弹",
+        "category": "军工武器",
+        "episodes": "ep020-ep056",
+        "notes": "军中通称雷丸子"
+      },
+      {
+        "standard_name": "开花手雷",
+        "category": "军工武器",
+        "episodes": "ep095-ep097",
+        "notes": "苍溟大陆远征军高爆手雷"
+      },
+      {
+        "standard_name": "后装步枪",
+        "category": "军工武器",
+        "episodes": "ep053-ep097",
+        "notes": "大楚制式线膛后装步枪（升级版 `神威连珠枪`）"
+      },
+      {
+        "standard_name": "火龙转轮机枪",
+        "category": "军工武器",
+        "episodes": "ep082,ep095-ep097",
+        "notes": "重型连发转轮机枪"
+      },
+      {
+        "standard_name": "虎蹲炮",
+        "category": "军工武器",
+        "episodes": "ep052-ep057",
+        "notes": "轻型便携精钢野战火炮（配套 `开花弹`）"
+      },
+      {
+        "standard_name": "暴雨梨花弩",
+        "category": "军工武器",
+        "episodes": "ep052",
+        "notes": "楚逸玄峰山亲手射杀冰狼卫头领的漆黑重型连弩"
+      },
+      {
+        "standard_name": "神臂弩",
+        "category": "军工武器",
+        "episodes": "ep052-ep053",
+        "notes": "京营制式强弩"
+      },
+      {
+        "standard_name": "锦衣卫绣春刀",
+        "category": "冷兵器",
+        "episodes": "ep014-ep095",
+        "notes": "锦衣卫制式佩刀"
+      },
+      {
+        "standard_name": "草原弯刀",
+        "category": "冷兵器",
+        "episodes": "ep010-ep058",
+        "notes": "北燕、极北与西陲武士弯刀"
+      },
+      {
+        "standard_name": "精钢短匕",
+        "category": "冷兵器",
+        "episodes": "ep046,ep054",
+        "notes": "钱多多斩卷西陲弯刀的展示短匕"
+      },
+      {
+        "standard_name": "刺客匕首",
+        "category": "冷兵器",
+        "episodes": "ep008,ep039",
+        "notes": "行刺冷兵器"
+      },
+      {
+        "standard_name": "西洋指挥刀",
+        "category": "冷兵器",
+        "episodes": "ep080,ep088,ep090-ep091",
+        "notes": "西洋海军将官佩刀/佩剑"
+      },
+      {
+        "standard_name": "黑牙妖刀",
+        "category": "冷兵器",
+        "episodes": "ep077-ep078",
+        "notes": "三寸岛大名与武士名刀"
+      },
+      {
+        "standard_name": "燧发枪",
+        "category": "火器",
+        "episodes": "ep061,ep079,ep096",
+        "notes": "西洋陆战队与叛军老式火绳/燧发枪"
+      },
+      {
+        "standard_name": "黑龙战旗",
+        "category": "军旗信物",
+        "episodes": "ep051-ep092",
+        "notes": "大楚军旗与舰旗"
+      },
+      {
+        "standard_name": "令旗",
+        "category": "军旗信物",
+        "episodes": "ep050,ep087,ep089",
+        "notes": "战场与试飞指挥红旗/令旗"
+      },
+      {
+        "standard_name": "投降白旗",
+        "category": "军旗信物",
+        "episodes": "ep091",
+        "notes": "敌舰惨败升起白旗"
+      }
+    ],
+    "containers_and_daily_interactive_props": [
+      {
+        "standard_name": "青瓷茶盏",
+        "category": "容器饮食",
+        "episodes": "全剧高频",
+        "notes": "宫廷议事端起或摔砸的茶盏"
+      },
+      {
+        "standard_name": "无暇琉璃杯",
+        "category": "商战奇珍",
+        "episodes": "ep037-ep047,ep086",
+        "notes": "大楚量产天价琉璃/玻璃杯"
+      },
+      {
+        "standard_name": "水晶高脚杯",
+        "category": "商战奇珍",
+        "episodes": "ep048-ep049",
+        "notes": "万国品酒会专用高脚杯"
+      },
+      {
+        "standard_name": "大楚仙酿酒坛",
+        "category": "商战奇珍",
+        "episodes": "ep038,ep046-ep049",
+        "notes": "高度蒸馏烈酒白瓷/琉璃酒坛"
+      },
+      {
+        "standard_name": "雕花琉璃镜",
+        "category": "商战奇珍",
+        "episodes": "ep044-ep048,ep086,ep094",
+        "notes": "大楚高清平板玻璃镜"
+      },
+      {
+        "standard_name": "皇家香皂",
+        "category": "商战奇珍",
+        "episodes": "ep044-ep048",
+        "notes": "大楚西陲商战热销香皂"
+      },
+      {
+        "standard_name": "檀木匣",
+        "category": "容器饮食",
+        "episodes": "ep046,ep048,ep054",
+        "notes": "盛放奇珍礼物与香皂的精致木盒"
+      },
+      {
+        "standard_name": "运银木箱",
+        "category": "容器饮食",
+        "episodes": "ep044-ep052,ep094,ep097",
+        "notes": "装满金砖、银锭、金条或弹药的木箱"
+      },
+      {
+        "standard_name": "烤红薯",
+        "category": "容器饮食",
+        "episodes": "ep010,ep016,ep043-ep044",
+        "notes": "含红薯干，楚逸与小福子常啃零食"
+      },
+      {
+        "standard_name": "银耳莲子羹碗",
+        "category": "容器饮食",
+        "episodes": "ep044,ep101",
+        "notes": "苏婉儿亲手端给楚逸的甜羹碗"
+      },
+      {
+        "standard_name": "参汤碗",
+        "category": "容器饮食",
+        "episodes": "ep012,ep102",
+        "notes": "御膳房参茶与韩书文端给韩正道的参汤"
+      },
+      {
+        "standard_name": "火折子",
+        "category": "随身杂物",
+        "episodes": "ep046",
+        "notes": "钱多多点燃高度烈酒用火折子"
+      },
+      {
+        "standard_name": "铜锣",
+        "category": "随身杂物",
+        "episodes": "ep049,ep087",
+        "notes": "品酒拍卖落槌与铁路开工敲响铜锣"
+      },
+      {
+        "standard_name": "毛笔",
+        "category": "文房工具",
+        "episodes": "ep045-ep094",
+        "notes": "含炭笔、记账秃笔与签约毛笔"
+      }
+    ]
+  }
+}

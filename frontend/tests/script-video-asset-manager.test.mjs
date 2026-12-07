@@ -8,7 +8,11 @@ import ts from 'typescript'
 import { buildScriptVideoAssetPackage } from '../../backend/src/services/script-video-asset-package.ts'
 import { useScriptVideoAssetImageProgress } from '../app/composables/useScriptVideoAssetImageProgress.ts'
 import { thumbOf } from '../app/composables/useMedia.ts'
-import { scriptVideoVisibleAssetPackages } from '../app/utils/scriptVideoEpisodeAssets.ts'
+import {
+  scriptVideoPrimaryAssetIds,
+  scriptVideoPrimaryPackageVersion,
+  scriptVideoVisibleAssetPackages,
+} from '../app/utils/scriptVideoEpisodeAssets.ts'
 
 const { computed, ref } = vue
 const source = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
@@ -55,7 +59,7 @@ function manager(extraAssets = []) {
     beginManagedAssetChild, cancelManagedAssetChild, createManagedAssetChild, onManagedAssetEditorCancel, renameManagedAssetVersion, changeAssetKind,
   })`, {
     computed, ref, watch: vue.watch, nextTick: vue.nextTick, assets, episodeAssets, episodeKey, dialog, editingAssetId,
-    buildScriptVideoAssetPackage, scriptVideoVisibleAssetPackages, currentProject: computed(() => ({ id: 'project', assets: assets.value })),
+    buildScriptVideoAssetPackage, scriptVideoVisibleAssetPackages, scriptVideoPrimaryPackageVersion, currentProject: computed(() => ({ id: 'project', assets: assets.value })),
     requireSharedProjectEdit: () => true, previewId: kind => `${kind}-${++nextAssetId}`,
     saveProjectNow: async id => saved.push(id), toast: { error: assert.fail },
   })
@@ -357,33 +361,58 @@ test('从引用打开编辑时清空旧搜索并切到目标分类，保证目�
   assert.equal(app.managedAssets.value.length, 5)
 })
 
-test('资产弹框在已有生图提示词和后台更新出图状态时都能显示批量目标', () => {
+test('资产弹框在已有生图提示词和后台更新出图状态时都能显示批量目标，默认批量只生主图不生子资产', () => {
+  assert.match(
+    source,
+    /@click="generateAssetImages\(batchAssetImageTargets\)"[\s\S]*?selectedAssetImages\.size \? '生成所选' : '批量生成待出图（主图）'[\s\S]*?（\{\{ batchAssetImageTargets\.length \}\}）/u,
+  )
   const imageGenerationController = ts.transpileModule([
+    section('const projectAssetPackage =', 'const episodeAssets ='),
     section('const selectedAssetImages =', 'const assetManageSearch ='),
     section('const replacingImages =', 'async function replaceAssetImage('),
     section('function assetImageRunning(', 'function assetImageStatusLabel('),
   ].join('\n'), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText
-  const assets = ref([{ id: 'gate', kind: 'scene', imagePrompt: '北城门' }])
-  const { batchAssetImageTargets, replacingImages } = runInNewContext(
-    imageGenerationController + '\n;({ batchAssetImageTargets, replacingImages })',
+  const assets = ref([
+    { id: 'gate', kind: 'scene', name: '北城门', imagePrompt: '北城门白天' },
+    { id: 'gate-night', kind: 'scene', name: '北城门-夜', subjectId: 'scene:北城门', versionLabel: '夜间', imagePrompt: '北城门夜景' },
+    { id: 'hero', kind: 'character', name: '顾凌天', imagePrompt: '顾凌天常服' },
+    { id: 'hero-hurt', kind: 'character', name: '顾凌天-战损', assetIdentity: '顾凌天｜战损', versionLabel: '战损', imagePrompt: '顾凌天战损' },
+  ])
+  const { batchAssetImageTargets, replacingImages, selectedAssetImages } = runInNewContext(
+    imageGenerationController + '\n;({ batchAssetImageTargets, replacingImages, selectedAssetImages })',
     { assets, currentProject: computed(() => ({ id: 'project', assets: assets.value })), computed, ref,
-      reactive: vue.reactive, useScriptVideoAssetImageProgress },
+      reactive: vue.reactive, useScriptVideoAssetImageProgress,
+      buildScriptVideoAssetPackage, scriptVideoVisibleAssetPackages, scriptVideoPrimaryAssetIds },
   )
 
   const targetIds = () => Array.from(batchAssetImageTargets.value, asset => asset.id)
-  assert.deepEqual(targetIds(), ['gate'])
-  assets.value = [{ ...assets.value[0], imageStatus: 'generating' }]
-  assert.deepEqual(targetIds(), [])
-  assets.value = [{ ...assets.value[0], imageStatus: 'delivery_pending', imageTaskId: 63 }]
-  assert.deepEqual(targetIds(), [])
-  assets.value = [{ ...assets.value[0], imageStatus: 'failed' }]
-  assert.deepEqual(targetIds(), ['gate'])
+  // 默认批量待出图只包含主图（北城门、顾凌天），排除所有子资产（北城门-夜、顾凌天-战损）
+  assert.deepEqual(targetIds(), ['gate', 'hero'])
+  // 主图进入生成中 / delivery_pending / 失败 / 替换中等状态切换
+  assets.value = [{ ...assets.value[0], imageStatus: 'generating' }, ...assets.value.slice(1)]
+  assert.deepEqual(targetIds(), ['hero'])
+  assets.value = [{ ...assets.value[0], imageStatus: 'delivery_pending', imageTaskId: 63 }, ...assets.value.slice(1)]
+  assert.deepEqual(targetIds(), ['hero'])
+  assets.value = [{ ...assets.value[0], imageStatus: 'failed' }, ...assets.value.slice(1)]
+  assert.deepEqual(targetIds(), ['gate', 'hero'])
   replacingImages.value.add('gate')
-  assert.deepEqual(targetIds(), [])
+  assert.deepEqual(targetIds(), ['hero'])
   replacingImages.value.delete('gate')
-  assert.deepEqual(targetIds(), ['gate'])
+  assert.deepEqual(targetIds(), ['gate', 'hero'])
+  // 所有主图均已有图时，即使子资产尚未出图，默认批量目标也为空
+  assets.value = assets.value.map(asset => (
+    asset.id === 'gate' || asset.id === 'hero'
+      ? { ...asset, image: `/static/${asset.id}.png`, imageStatus: 'completed' }
+      : asset
+  ))
+  assert.deepEqual(targetIds(), [])
+  // 手动勾选子资产加入批量时，仍支持「生成所选」生成指定子资产
+  selectedAssetImages.value.add('gate-night')
+  assert.deepEqual(targetIds(), ['gate-night'])
+  selectedAssetImages.value.clear()
+  assert.deepEqual(targetIds(), [])
 })
 
 test('旧导入图片资产始终有生图入口，音频不显示该按钮', () => {
@@ -590,7 +619,7 @@ function deletionManager(initialAssets, afterSave = () => {}) {
     requestAllAssetDeletion, confirmAssetDeletion,
   })`, {
     computed, ref, assets, currentProject, selectedAssetImages, Error,
-    buildScriptVideoAssetPackage, scriptVideoVisibleAssetPackages,
+    buildScriptVideoAssetPackage, scriptVideoVisibleAssetPackages, scriptVideoPrimaryPackageVersion,
     useId: () => 'confirmation', nextTick: vue.nextTick,
     alive: true, episodeOpen: ref(true), requireSharedProjectEdit: () => true,
     URL: { revokeObjectURL: url => released.push(url) },

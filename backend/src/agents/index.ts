@@ -16,6 +16,14 @@ import type { LanguageModelV3 } from '@ai-sdk/provider'
 import { Agent as HttpAgent, EnvHttpProxyAgent } from 'undici'
 import { adapt302JsonObjectFetch, adaptOfficialOpenAIFetch, requires302JsonObject, selectAgentOpenAIModel, withExplicitOpenAIStream } from './openai-model.js'
 import { createClaudeMessagesModel } from './anthropic-model.js'
+import { createAgyCliLanguageModel } from './agy-cli-model.js'
+import {
+  AGY_CLI_PROVIDER,
+  AGY_CLI_VIRTUAL_CONFIG_ID,
+  assertAgyCliAllowed,
+  DEFAULT_AGY_CLI_MODEL,
+  isAgyCliConfigId,
+} from '../services/agy-cli-access.js'
 import { configModels, getTextConfig, getTextProviderBaseUrl, getConfigById } from '../services/ai.js'
 import { claudeMessagesBaseUrl, isClaudeModel } from '../services/claude-messages.js'
 import { resolveTextModelLimits, type TextModelLimits } from '../services/script-video-output-limit.js'
@@ -284,6 +292,17 @@ type ResolvedTextModel = TextModelLimits & { model: LanguageModelV3; preferNonSt
 async function readTextModelConfig(modelOverride?: string, textConfigId?: number, requireActive = false) {
   // An explicit account must never fall through to a different billing provider.
   if (textConfigId === undefined) return getTextConfig()
+  if (isAgyCliConfigId(textConfigId)) {
+    assertAgyCliAllowed()
+    return {
+      id: AGY_CLI_VIRTUAL_CONFIG_ID,
+      provider: AGY_CLI_PROVIDER,
+      baseUrl: '',
+      apiKey: '',
+      model: modelOverride?.trim() || DEFAULT_AGY_CLI_MODEL,
+      temperature: null,
+    }
+  }
   if (!Number.isSafeInteger(textConfigId) || textConfigId < 1) throw new Error('文字模型配置无效')
   const row = db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, textConfigId)).get()
   if (row?.serviceType !== 'text' || (requireActive && !row.isActive)) throw new Error('所选文字模型配置不可用，请重新选择')
@@ -300,6 +319,21 @@ async function getModel(fileModel: string | undefined, modelOverride?: string, t
 
 async function createTextModel(textConfig: Awaited<ReturnType<typeof readTextModelConfig>>, modelName: string, retryTls: boolean, standardParameters: boolean): Promise<ResolvedTextModel> {
   const providerName = textConfig.provider.toLowerCase()
+  if (providerName === AGY_CLI_PROVIDER) {
+    const endpointKey = `${providerName}|local|${modelName}`
+    if (endpointKey !== lastLoggedTextEndpointKey) {
+      lastLoggedTextEndpointKey = endpointKey
+      logTaskProgress('AIConfig', 'text-model-endpoint', {
+        provider: AGY_CLI_PROVIDER,
+        model: modelName,
+      })
+    }
+    return {
+      model: createAgyCliLanguageModel(modelName),
+      contextWindow: 1_000_000,
+      maxOutputTokens: 65_536,
+    }
+  }
   const claude = isClaudeModel(modelName)
   const resolvedBaseURL = claude ? claudeMessagesBaseUrl(textConfig.baseUrl) : getTextProviderBaseUrl(textConfig)
   const temperature = claude ? null : textConfig.temperature ?? null

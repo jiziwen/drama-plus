@@ -311,6 +311,7 @@ import type { ScriptVideoClientJob, ScriptVideoJobProgress } from '~/utils/scrip
 export type TextModelChoice = {
   key: string
   model: string
+  label?: string
   provider: string
   configId: number
   configName: string
@@ -432,7 +433,7 @@ const settingsSummary = computed(() => {
 
 const defaultTextLabel = computed(() => {
   const first = props.textOptions[0]
-  return first ? `默认（${first.model}）` : '默认文字模型'
+  return first ? `默认（${first.label || first.model}）` : '默认文字模型'
 })
 
 const extractionRunning = computed(() => props.extractionJob?.status === 'running')
@@ -517,7 +518,7 @@ const canRetryCurrentSegment = computed(() =>
   props.storyboardProgress?.status === 'failed' &&
   props.storyboardProgress.resumable &&
   props.storyboardProgress.code === 'STORYBOARD_REPAIRS_EXHAUSTED' &&
-  props.storyboardProgress.progress.batchSize === 1,
+  (props.storyboardProgress.progress.batchSize ?? 0) >= 1,
 )
 const canResumeStoryboard = computed(() =>
   !props.textRunning &&

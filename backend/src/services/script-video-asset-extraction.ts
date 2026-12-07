@@ -39,6 +39,7 @@ import {
 import { isTextModelInputLimit } from './text-model-input-limit.js'
 import { isUnbilledEmptyUpstreamError } from './script-video-model-error.js'
 import type { ScriptVideoAssetExtractionTemplate } from './script-video-asset-extraction-mode.js'
+import { isAgyCliConfigId } from './agy-cli-access.js'
 import { textModelJsonOptions } from './text-model-structured-output.js'
 
 const kinds = ['character', 'scene', 'prop', 'creature'] as const
@@ -278,6 +279,7 @@ function chunkText(pointer: ChunkPointer, source: Source): Chunk {
 }
 
 const INITIAL_SCENE_CHUNK_CHARS = 1_800
+const AGY_CLI_INITIAL_SCENE_CHUNK_CHARS = 10_000
 const DEFAULT_STREAM_RETRY_DELAYS_MS: readonly number[] = [2_000, 5_000]
 const SLOW_STREAM_SPLIT_THRESHOLD_CHARS = 1_500
 
@@ -308,11 +310,11 @@ function trimChunkBounds(script: string, start: number, end: number): [number, n
   return left < right ? [left, right] : undefined
 }
 
-function initialChunks(sources: Source[]): ChunkPointer[] {
+function initialChunks(sources: Source[], maxChunkChars = INITIAL_SCENE_CHUNK_CHARS): ChunkPointer[] {
   return sources.flatMap(({ script }, sourceIndex) => {
     if (!script) return []
     const scenes = scriptVideoAssetSourceScenes(script)
-    if (script.length <= INITIAL_SCENE_CHUNK_CHARS || scenes.length < 2) {
+    if (script.length <= maxChunkChars || scenes.length < 2) {
       return [{
         sourceIndex, offset: 0, end: script.length,
         previousStart: 0, previousEnd: 0, kinds: [...kinds], memoryBudget: 9000,
@@ -323,7 +325,7 @@ function initialChunks(sources: Source[]): ChunkPointer[] {
     let groupEnd = scenes[0].end
     for (let i = 1; i < scenes.length; i++) {
       const scene = scenes[i]
-      if (scene.end - groupStart > INITIAL_SCENE_CHUNK_CHARS && groupEnd > groupStart) {
+      if (scene.end - groupStart > maxChunkChars && groupEnd > groupStart) {
         groups.push({ start: groupStart, end: groupEnd })
         groupStart = scene.start
       }
@@ -1354,7 +1356,8 @@ export async function extractScriptVideoAssets(
   const signal = input.signal ?? new AbortController().signal
   signal.throwIfAborted()
   const sources = input.sources.map(source => ({ ...source, script: source.script.trim() }))
-  const initial = initialChunks(sources)
+  const chunkLimit = isAgyCliConfigId(input.configId) ? AGY_CLI_INITIAL_SCENE_CHUNK_CHARS : INITIAL_SCENE_CHUNK_CHARS
+  const initial = initialChunks(sources, chunkLimit)
   if (!initial.length && !input.checkpoint) return []
   const known = input.existingAssets.flatMap<KnownAsset>((asset) => {
     if (!kinds.includes(asset.kind as AssetKind)) return []

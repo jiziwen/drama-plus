@@ -850,8 +850,9 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
     const presets = await app.request('http://localhost/style-presets')
     assert.equal(presets.status, 200)
     const presetRows = ((await presets.json()) as any).data
-    assert.deepEqual(presetRows.map((row: any) => row.id), ['cool', 'warm'])
-    assert.ok(presetRows.every((row: any) => typeof row.prefix === 'string' && row.prefix.length > 0))
+    assert.deepEqual(presetRows.map((row: any) => row.id), ['cool', 'warm', 'empty'])
+    assert.ok(presetRows.slice(0, 2).every((row: any) => typeof row.prefix === 'string' && row.prefix.length > 0))
+    assert.deepEqual(presetRows[2], { id: 'empty', name: '空模板', prefix: '' })
     const started = await post(`${root}/outline`, { stylePreset: STYLE_TWO })
     assert.equal(started.status, 201)
     const jobId = ((await started.json()) as any).data.id

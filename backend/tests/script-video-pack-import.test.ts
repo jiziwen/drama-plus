@@ -1,0 +1,233 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+import { test } from 'node:test'
+import { ZipFile } from 'yazl'
+import {
+  commitDramaPackImport,
+  parseDramaPackJsonInput,
+  parseDramaPackUpload,
+  previewDramaPackImport,
+  type DramaPack,
+} from '../src/services/script-video-pack-import.js'
+import { buildScriptVideoDelivery } from '../src/services/script-video-delivery.js'
+import { ScriptVideoStore } from '../src/services/script-video-store.js'
+import { assertScriptVideoFormal } from '../src/services/script-video-types.js'
+import { getAbsolutePath } from '../src/utils/storage.js'
+
+const TINY_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2dIAAAAASUVORK5CYII=',
+  'base64',
+)
+
+function buildZip(entries: Array<{ name: string; data: Buffer | string }>): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const zip = new ZipFile()
+    const chunks: Buffer[] = []
+    zip.outputStream.on('data', chunk => chunks.push(chunk))
+    zip.outputStream.on('error', reject)
+    zip.outputStream.on('end', () => resolve(Buffer.concat(chunks)))
+    for (const entry of entries) {
+      zip.addBuffer(Buffer.isBuffer(entry.data) ? entry.data : Buffer.from(entry.data, 'utf8'), entry.name)
+    }
+    zip.end()
+  })
+}
+
+function samplePack(withImage = false): DramaPack {
+  return {
+    schema: 'drama-pack-v1',
+    project: { title: '二球流浪记' },
+    assets: [
+      {
+        name: '元宝',
+        kind: 'character',
+        assetIdentity: '元宝｜常态',
+        aliases: ['肥猫'],
+        imagePrompt: '超写实棚拍三视图，发腮棕橘黑虎斑肥猫，四只白爪',
+        voiceDescription: '30岁冷面毒舌青年男声',
+        voiceMode: 'model',
+        ...(withImage ? { imageFile: 'images/yuanbao.png' } : {}),
+      },
+      {
+        name: '二球',
+        kind: 'character',
+        assetIdentity: '二球｜常态',
+        imagePrompt: '超写实棚拍三视图，金黄蓬松卷尾柴犬，吐舌憨笑',
+        voiceDescription: '22岁阳光憨直青年男声',
+        voiceMode: 'model',
+      },
+      {
+        name: '老张家院落',
+        kind: 'scene',
+        assetIdentity: '老张家院落｜日景',
+        imagePrompt: '超写实农村小院定场图，青砖墙、水泥地、上午自然日光，无人物动物',
+      },
+    ],
+    episodes: [
+      {
+        number: 1,
+        title: '救狗把自己搭进去，还焊死了？！',
+        script: '第 1 场 · 老张家院落（上午 · 外）\n元宝蹲在墙头冷冷看二球。',
+        segments: [
+          {
+            title: '第1段·墙头看戏',
+            duration: 15,
+            summary: '墙头元宝吐槽二球',
+            prompt: [
+              '分镜1（总时长：15秒）',
+              '场景：@老张家院落（唯一空间）',
+              '',
+              '镜头01（0s-8s）',
+              '中景仰拍，@老张家院落 院墙顶上，@元宝 揣着白手套前爪冷眼俯视院中的 @二球 。',
+              '【配音指令】：@元宝｜（动物频道心声，冷漠）：“少往自己脸上贴金，咱俩很熟吗？”',
+              '',
+              '镜头02（8s-15s）',
+              '切低机位近景，@二球 委屈抬头看向墙头的 @元宝 。',
+              '【配音指令】：@二球｜（动物频道心声，焦急）：“你快走，别下来掺和！”',
+            ].join('\n'),
+          },
+        ],
+      },
+    ],
+  }
+}
+
+test('imports pure JSON drama-pack directly into production stage with formal video readiness', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'drama-pack-json-'))
+  const store = new ScriptVideoStore(dir)
+  try {
+    const project = await store.create('二球流浪记')
+    const parsed = parseDramaPackJsonInput(samplePack(false))
+    const preview = previewDramaPackImport(project, parsed)
+
+    assert.equal(preview.assets.createCount, 3)
+    assert.equal(preview.assets.reuseCount, 0)
+    assert.equal(preview.episodes.length, 1)
+    assert.equal(preview.episodes[0]!.action, 'create')
+
+    const { project: saved, summary } = await commitDramaPackImport(store, project.id, parsed)
+    assert.equal(summary.createdAssets, 3)
+    assert.equal(summary.createdEpisodes, 1)
+    assert.equal(saved.episodes.length, 1)
+
+    const ep = saved.episodes[0]!
+    assert.equal(ep.number, 1)
+    assert.equal(ep.stage, 'production')
+    assert.equal(ep.confirmed, true)
+    assert.equal(ep.outlineConfirmed, true)
+    assert.equal(ep.cards.length, 1)
+    assert.equal(ep.cards[0]!.preservePromptFormat, true)
+    assert.equal(ep.cards[0]!.duration, 15)
+    assert.equal(ep.cards[0]!.shots.length, 2)
+    assert.equal(ep.allowedAssetIds.length, 3)
+
+    const yuanbao = saved.assets.find((a: any) => a.name === '元宝')
+    assert.equal(yuanbao.image, '')
+    assert.equal(yuanbao.imageStatus, 'pending')
+    assert.equal(yuanbao.voiceDescription.text, '30岁冷面毒舌青年男声')
+    assert.equal(yuanbao.voiceMode, 'model')
+
+    assert.doesNotThrow(() => {
+      assertScriptVideoFormal({
+        production: ep.production,
+        script: ep.confirmedScript,
+        assets: saved.assets,
+        cards: ep.cards,
+      })
+    })
+  } finally {
+    await store.close()
+    await fs.rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('imports ZIP pack with bundled images, reuses assets on episode 2, and resolves @图片N in video delivery', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'drama-pack-zip-'))
+  const store = new ScriptVideoStore(dir)
+  const uploadedFiles: string[] = []
+  try {
+    const project = await store.create('二球流浪记')
+    const zipBuffer = await buildZip([
+      { name: 'drama-pack.json', data: JSON.stringify(samplePack(true)) },
+      { name: 'images/yuanbao.png', data: TINY_PNG },
+    ])
+    const parsedZip = await parseDramaPackUpload(zipBuffer, 'ep1.zip')
+    const { project: afterEp1, summary: s1 } = await commitDramaPackImport(store, project.id, parsedZip)
+
+    assert.equal(s1.uploadedImages, 1)
+    const yuanbao = afterEp1.assets.find((a: any) => a.name === '元宝')
+    assert.ok(yuanbao.image.startsWith('/static/uploads/'))
+    assert.equal(yuanbao.imageStatus, 'completed')
+    uploadedFiles.push(yuanbao.image.slice(1))
+
+    const delivery = buildScriptVideoDelivery(afterEp1.episodes[0]!.cards[0]!, afterEp1.assets, {
+      model: 'doubao-seedance-2-5-260628',
+      provider: 'volcengine',
+      episodeAssetIds: afterEp1.episodes[0]!.allowedAssetIds,
+      preview: true,
+    })
+    assert.equal(delivery.images.length, 1)
+    assert.equal(delivery.images[0]!.name, '元宝')
+    assert.ok(delivery.prompt.includes('@图片1'))
+
+    // Now append episode 2 reusing 元宝 & 二球 without overwriting 元宝's image
+    const ep2Pack: DramaPack = {
+      schema: 'drama-pack-v1',
+      assets: [
+        {
+          name: '元宝',
+          kind: 'character',
+          assetIdentity: '元宝｜常态',
+          imagePrompt: '新提示词不应覆盖已有图片',
+        },
+        {
+          name: '陌生河岸渡口',
+          kind: 'scene',
+          imagePrompt: '超写实清晨河岸渡口定场图，无人物动物',
+        },
+      ],
+      episodes: [
+        {
+          number: 2,
+          title: '五米之内，谁也别想甩掉谁',
+          script: '第 1 场 · 陌生河岸渡口（清晨 · 外）\n元宝爬上榕树。',
+          segments: [
+            {
+              title: '第1段·渡口突围',
+              duration: 30,
+              summary: '元宝被五米引力拉下树杈',
+              prompt: [
+                '分镜1（总时长：30秒）',
+                '场景：@陌生河岸渡口（唯一空间）',
+                '',
+                '镜头01（0s-30s）',
+                '全景跟拍，@陌生河岸渡口 晨雾里，@元宝 敏捷蹿上老树杈。',
+                '【配音指令】：@元宝｜（动物频道心声，冷笑）：“狼不会爬树，你自己想办法吧！”',
+              ].join('\n'),
+            },
+          ],
+        },
+      ],
+    }
+    const { project: afterEp2, summary: s2 } = await commitDramaPackImport(
+      store,
+      project.id,
+      parseDramaPackJsonInput(ep2Pack),
+    )
+    assert.equal(s2.reusedAssets, 1)
+    assert.equal(s2.createdAssets, 1)
+    assert.equal(s2.createdEpisodes, 1)
+    assert.equal(afterEp2.episodes.length, 2)
+    const yuanbaoAfter = afterEp2.assets.find((a: any) => a.name === '元宝')
+    assert.equal(yuanbaoAfter.image, yuanbao.image)
+    assert.deepEqual(yuanbaoAfter.sourceEpisodes, [1, 2])
+  } finally {
+    await store.close()
+    await fs.rm(dir, { recursive: true, force: true })
+    for (const rel of uploadedFiles) {
+      await fs.rm(getAbsolutePath(rel), { force: true }).catch(() => {})
+    }
+  }
+})

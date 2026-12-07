@@ -1,0 +1,5405 @@
+{
+  "source_docx": "/Users/jiwen/.gemini/antigravity/brain/fbe323fd-54d6-4460-85ed-952cc2972bc1/.user_uploaded/media_1796620410904_1801cc96.docx",
+  "total_episodes": 102,
+  "total_paragraphs": 16487,
+  "total_chars": 317979,
+  "total_non_whitespace_chars": 317685,
+  "joined_text_sha256": "8a7422bfd826bff364c3b8af7e6635d185c8923af7abbae7b7f0cadd3f0363a2",
+  "total_scene_headers": 544,
+  "episodes": [
+    {
+      "episode": 1,
+      "file": "raw/ep001.txt",
+      "title": "第1集：开局寿命七天，当众飞踹三朝元老",
+      "title_para_idx": 1,
+      "start_para": 0,
+      "end_para": 155,
+      "para_count": 156,
+      "char_count": 2689,
+      "non_whitespace_char_count": 2689,
+      "scene_count": 2,
+      "raw_scenes": [
+        {
+          "para_idx": 3,
+          "line_in_episode": 3,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 118,
+          "line_in_episode": 118,
+          "raw_line": "【金銮殿外长廊·清晨】",
+          "standard_scene": "金銮殿外长廊_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "file": "raw/ep002.txt",
+      "title": "第2集：怒骂太后老妖婆，禁军统领当场跪服",
+      "title_para_idx": 156,
+      "start_para": 156,
+      "end_para": 336,
+      "para_count": 181,
+      "char_count": 2645,
+      "non_whitespace_char_count": 2645,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 158,
+          "line_in_episode": 2,
+          "raw_line": "【慈宁宫·上午】",
+          "standard_scene": "慈宁宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 271,
+          "line_in_episode": 115,
+          "raw_line": "【寝宫·傍晚】",
+          "standard_scene": "皇帝寝宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 307,
+          "line_in_episode": 151,
+          "raw_line": "【慈宁宫·夜】",
+          "standard_scene": "慈宁宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 317,
+          "line_in_episode": 161,
+          "raw_line": "【寝宫·夜】",
+          "standard_scene": "皇帝寝宫_殿内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 3,
+      "file": "raw/ep003.txt",
+      "title": "第3集：启用天下第一巨贪，连夜抄家国库暴涨",
+      "title_para_idx": 337,
+      "start_para": 337,
+      "end_para": 559,
+      "para_count": 223,
+      "char_count": 3316,
+      "non_whitespace_char_count": 3316,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 339,
+          "line_in_episode": 2,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 411,
+          "line_in_episode": 74,
+          "raw_line": "【天牢·上午】",
+          "standard_scene": "京城天牢_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 477,
+          "line_in_episode": 140,
+          "raw_line": "【金銮殿外公告栏·下午】",
+          "standard_scene": "金銮殿_大殿外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 490,
+          "line_in_episode": 153,
+          "raw_line": "【皇宫校场·傍晚】",
+          "standard_scene": "皇宫校场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 500,
+          "line_in_episode": 163,
+          "raw_line": "【前户部尚书李府·深夜】",
+          "standard_scene": "李府_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 518,
+          "line_in_episode": 181,
+          "raw_line": "【寝宫·次日夜】",
+          "standard_scene": "皇帝寝宫_殿内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 4,
+      "file": "raw/ep004.txt",
+      "title": "第4集：赏赐皇后天蚕丝袜，军粮黑幕惊天曝光",
+      "title_para_idx": 560,
+      "start_para": 560,
+      "end_para": 722,
+      "para_count": 163,
+      "char_count": 2491,
+      "non_whitespace_char_count": 2491,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 562,
+          "line_in_episode": 2,
+          "raw_line": "【寝宫·夜】",
+          "standard_scene": "皇帝寝宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 631,
+          "line_in_episode": 71,
+          "raw_line": "【凤鸾宫·夜】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 649,
+          "line_in_episode": 89,
+          "raw_line": "【寝宫·深夜】",
+          "standard_scene": "皇帝寝宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 681,
+          "line_in_episode": 121,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 5,
+      "file": "raw/ep005.txt",
+      "title": "第5集：早朝公开贪官账本，太后设宴密下七日醉",
+      "title_para_idx": 723,
+      "start_para": 723,
+      "end_para": 897,
+      "para_count": 175,
+      "char_count": 2669,
+      "non_whitespace_char_count": 2669,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 725,
+          "line_in_episode": 2,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 810,
+          "line_in_episode": 87,
+          "raw_line": "【太和门外·清晨】",
+          "standard_scene": "太和门广场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 822,
+          "line_in_episode": 99,
+          "raw_line": "【慈宁宫·夜】",
+          "standard_scene": "慈宁宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 844,
+          "line_in_episode": 121,
+          "raw_line": "【寝宫·次日午后】",
+          "standard_scene": "皇帝寝宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 864,
+          "line_in_episode": 141,
+          "raw_line": "【慈宁宫·夜】",
+          "standard_scene": "慈宁宫_殿内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 6,
+      "file": "raw/ep006.txt",
+      "title": "第6集：生吞毒酒吓破太后胆，血书现世皇后首度倒戈",
+      "title_para_idx": 898,
+      "start_para": 898,
+      "end_para": 1088,
+      "para_count": 191,
+      "char_count": 3104,
+      "non_whitespace_char_count": 3104,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 900,
+          "line_in_episode": 2,
+          "raw_line": "【慈宁宫·夜】",
+          "standard_scene": "慈宁宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 977,
+          "line_in_episode": 79,
+          "raw_line": "【宫道·夜】",
+          "standard_scene": "皇宫宫道_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 989,
+          "line_in_episode": 91,
+          "raw_line": "【寝宫·子时】",
+          "standard_scene": "皇帝寝宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1051,
+          "line_in_episode": 153,
+          "raw_line": "【凤鸾宫·深夜】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1073,
+          "line_in_episode": 175,
+          "raw_line": "【寝宫·次日清晨】",
+          "standard_scene": "皇帝寝宫_殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 7,
+      "file": "raw/ep007.txt",
+      "title": "第7集：血书震朝堂痛打丞相脸，密信揭惊天养兵谋反局",
+      "title_para_idx": 1089,
+      "start_para": 1089,
+      "end_para": 1255,
+      "para_count": 167,
+      "char_count": 2736,
+      "non_whitespace_char_count": 2736,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 1091,
+          "line_in_episode": 2,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1164,
+          "line_in_episode": 75,
+          "raw_line": "【太和门外·清晨】",
+          "standard_scene": "太和门广场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1180,
+          "line_in_episode": 91,
+          "raw_line": "【寝宫·下午】",
+          "standard_scene": "皇帝寝宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1198,
+          "line_in_episode": 109,
+          "raw_line": "【御书房·深夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1224,
+          "line_in_episode": 135,
+          "raw_line": "【金銮殿·次日清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 8,
+      "file": "raw/ep008.txt",
+      "title": "第8集：全批辞呈气疯丞相，深夜遇刺皇后舍身挡刀",
+      "title_para_idx": 1256,
+      "start_para": 1256,
+      "end_para": 1475,
+      "para_count": 220,
+      "char_count": 3109,
+      "non_whitespace_char_count": 3109,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 1258,
+          "line_in_episode": 2,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1317,
+          "line_in_episode": 61,
+          "raw_line": "【御书房·上午】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1337,
+          "line_in_episode": 81,
+          "raw_line": "【丞相府书房·午后】",
+          "standard_scene": "丞相府书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1355,
+          "line_in_episode": 99,
+          "raw_line": "【偏殿·子时】",
+          "standard_scene": "御书房偏殿_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1363,
+          "line_in_episode": 107,
+          "raw_line": "【御书房·子时】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1440,
+          "line_in_episode": 184,
+          "raw_line": "【御书房偏殿·深夜】",
+          "standard_scene": "御书房偏殿_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1448,
+          "line_in_episode": 192,
+          "raw_line": "【御书房外廊下·黎明】",
+          "standard_scene": "御书房外廊_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 9,
+      "file": "raw/ep009.txt",
+      "title": "第9集：血衣上朝夺太后权，密信破译惊现谋反局",
+      "title_para_idx": 1476,
+      "start_para": 1476,
+      "end_para": 1639,
+      "para_count": 164,
+      "char_count": 2612,
+      "non_whitespace_char_count": 2612,
+      "scene_count": 3,
+      "raw_scenes": [
+        {
+          "para_idx": 1478,
+          "line_in_episode": 2,
+          "raw_line": "【御书房·黎明前】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1500,
+          "line_in_episode": 24,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1582,
+          "line_in_episode": 106,
+          "raw_line": "【御书房·上午】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 10,
+      "file": "raw/ep010.txt",
+      "title": "第10集：皇庄种红薯老臣跪泥痛哭，北燕皇子闯殿狂言索地",
+      "title_para_idx": 1640,
+      "start_para": 1640,
+      "end_para": 1810,
+      "para_count": 171,
+      "char_count": 3235,
+      "non_whitespace_char_count": 3235,
+      "scene_count": 3,
+      "raw_scenes": [
+        {
+          "para_idx": 1642,
+          "line_in_episode": 2,
+          "raw_line": "【京郊皇庄·上午】",
+          "standard_scene": "京郊皇庄_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1743,
+          "line_in_episode": 103,
+          "raw_line": "【京郊官道·午后】",
+          "standard_scene": "京郊官道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1755,
+          "line_in_episode": 115,
+          "raw_line": "【金銮殿·次日辰时】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 11,
+      "file": "raw/ep011.txt",
+      "title": "第11集：金銮殿夺刀立誓收三城，御花园夜爆火药惊权臣",
+      "title_para_idx": 1811,
+      "start_para": 1811,
+      "end_para": 1983,
+      "para_count": 173,
+      "char_count": 3001,
+      "non_whitespace_char_count": 3001,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 1813,
+          "line_in_episode": 2,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1884,
+          "line_in_episode": 73,
+          "raw_line": "【宫门外马车内·上午】",
+          "standard_scene": "苏威马车_车内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1890,
+          "line_in_episode": 79,
+          "raw_line": "【御书房·午后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1918,
+          "line_in_episode": 107,
+          "raw_line": "【御花园西北角·次日寅时】",
+          "standard_scene": "御花园废鹤舍_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1956,
+          "line_in_episode": 145,
+          "raw_line": "【丞相府书房·清晨】",
+          "standard_scene": "丞相府书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 1966,
+          "line_in_episode": 155,
+          "raw_line": "【御书房·深夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 12,
+      "file": "raw/ep012.txt",
+      "title": "第12集：火药坊开工烧光匠人胡，皇后递投名状反喂假情报",
+      "title_para_idx": 1984,
+      "start_para": 1984,
+      "end_para": 2179,
+      "para_count": 196,
+      "char_count": 3440,
+      "non_whitespace_char_count": 3440,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 1986,
+          "line_in_episode": 2,
+          "raw_line": "【御书房·深夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2058,
+          "line_in_episode": 74,
+          "raw_line": "【凤鸾宫·次日午后】",
+          "standard_scene": "凤鸾宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2112,
+          "line_in_episode": 128,
+          "raw_line": "【御书房·傍晚】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2136,
+          "line_in_episode": 152,
+          "raw_line": "【御书房·三日后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 13,
+      "file": "raw/ep013.txt",
+      "title": "第13集：蓝牙评书炸翻京城，火药试爆盐价危机起",
+      "title_para_idx": 2180,
+      "start_para": 2180,
+      "end_para": 2337,
+      "para_count": 158,
+      "char_count": 3088,
+      "non_whitespace_char_count": 3088,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 2182,
+          "line_in_episode": 2,
+          "raw_line": "【御书房·夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2200,
+          "line_in_episode": 20,
+          "raw_line": "【悦来茶馆二楼·次日午后】",
+          "standard_scene": "悦来茶馆二楼_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2224,
+          "line_in_episode": 44,
+          "raw_line": "【城南菜市口·傍晚】",
+          "standard_scene": "京城菜市口_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2236,
+          "line_in_episode": 56,
+          "raw_line": "【御书房·傍晚】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2253,
+          "line_in_episode": 73,
+          "raw_line": "【御花园西北角·废鹤舍·傍晚】",
+          "standard_scene": "御花园废鹤舍_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2285,
+          "line_in_episode": 105,
+          "raw_line": "【京城城南·安定坊盐铺·次日清晨】",
+          "standard_scene": "安定坊刘记盐铺_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2297,
+          "line_in_episode": 117,
+          "raw_line": "【御书房·清晨】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 14,
+      "file": "raw/ep014.txt",
+      "title": "第14集：八文官盐砸烂黑市，巨贪抄扬州挖出叛国暗线",
+      "title_para_idx": 2338,
+      "start_para": 2338,
+      "end_para": 2499,
+      "para_count": 162,
+      "char_count": 3060,
+      "non_whitespace_char_count": 3060,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 2340,
+          "line_in_episode": 2,
+          "raw_line": "【五城兵马司衙门前·午后】",
+          "standard_scene": "五城兵马司衙门_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2366,
+          "line_in_episode": 28,
+          "raw_line": "【城南安定坊·刘记盐铺·傍晚】",
+          "standard_scene": "安定坊刘记盐铺_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2378,
+          "line_in_episode": 40,
+          "raw_line": "【丞相府书房·三日后傍晚】",
+          "standard_scene": "丞相府书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2392,
+          "line_in_episode": 54,
+          "raw_line": "【扬州城东·聚丰号盐行·同时】",
+          "standard_scene": "扬州聚丰号盐行_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2422,
+          "line_in_episode": 84,
+          "raw_line": "【扬州各盐商府邸·当夜】",
+          "standard_scene": "扬州盐商府邸_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2438,
+          "line_in_episode": 100,
+          "raw_line": "【扬州运河驳船·次日深夜】",
+          "standard_scene": "扬州运河驳船_舱外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2480,
+          "line_in_episode": 142,
+          "raw_line": "【御书房·数日后深夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 15,
+      "file": "raw/ep015.txt",
+      "title": "第15集：盐案悬刀逼急老贼，夜巡京营八十万两收兵心",
+      "title_para_idx": 2500,
+      "start_para": 2500,
+      "end_para": 2689,
+      "para_count": 190,
+      "char_count": 3422,
+      "non_whitespace_char_count": 3422,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 2502,
+          "line_in_episode": 2,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2543,
+          "line_in_episode": 43,
+          "raw_line": "【太和门外·清晨】",
+          "standard_scene": "太和门广场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2557,
+          "line_in_episode": 57,
+          "raw_line": "【御书房·子时】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2601,
+          "line_in_episode": 101,
+          "raw_line": "【京城西郊·京营大营·寅时三刻】",
+          "standard_scene": "京营大营_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2627,
+          "line_in_episode": 127,
+          "raw_line": "【京营校场·清晨】",
+          "standard_scene": "京营校场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2667,
+          "line_in_episode": 167,
+          "raw_line": "【京郊官道马车内·上午】",
+          "standard_scene": "皇家马车_车内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 16,
+      "file": "raw/ep016.txt",
+      "title": "第16集：青松案撕碎丞相假面，红薯千斤解锁精钢神技",
+      "title_para_idx": 2690,
+      "start_para": 2690,
+      "end_para": 2867,
+      "para_count": 178,
+      "char_count": 3010,
+      "non_whitespace_char_count": 3010,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 2692,
+          "line_in_episode": 2,
+          "raw_line": "【金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2753,
+          "line_in_episode": 63,
+          "raw_line": "【太和门外·清晨】",
+          "standard_scene": "太和门广场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2759,
+          "line_in_episode": 69,
+          "raw_line": "【丞相府书房·上午】",
+          "standard_scene": "丞相府书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2771,
+          "line_in_episode": 81,
+          "raw_line": "【御书房·子时】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2783,
+          "line_in_episode": 93,
+          "raw_line": "【京郊皇庄·数日后黎明】",
+          "standard_scene": "京郊皇庄_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2817,
+          "line_in_episode": 127,
+          "raw_line": "【金銮殿·同日午后】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2839,
+          "line_in_episode": 149,
+          "raw_line": "【御花园西北角·废鹤舍·傍晚】",
+          "standard_scene": "御花园废鹤舍_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 17,
+      "file": "raw/ep017.txt",
+      "title": "第17集：油淬炼精钢一炮碎石墙，形意断枯木火炮暗入城",
+      "title_para_idx": 2868,
+      "start_para": 2868,
+      "end_para": 3050,
+      "para_count": 183,
+      "char_count": 3117,
+      "non_whitespace_char_count": 3117,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 2870,
+          "line_in_episode": 2,
+          "raw_line": "【京郊废矿坳·十日间】",
+          "standard_scene": "京郊兵工矿场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2910,
+          "line_in_episode": 42,
+          "raw_line": "【废矿坳后山谷·十三日后午后】",
+          "standard_scene": "京郊兵工矿场后山靶场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 2971,
+          "line_in_episode": 103,
+          "raw_line": "【御书房·当夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3023,
+          "line_in_episode": 155,
+          "raw_line": "【皇城西北角暗道·神武门角楼·深夜】",
+          "standard_scene": "皇城西北角暗道_室内_夜",
+          "secondary_scenes": [
+            "神武门城楼_室外_夜"
+          ]
+        },
+        {
+          "para_idx": 3031,
+          "line_in_episode": 163,
+          "raw_line": "【凤鸾宫·同夜子时】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 18,
+      "file": "raw/ep018.txt",
+      "title": "第18集：兵变之夜箭雨不穿，角楼一炮炸翻八千叛军",
+      "title_para_idx": 3051,
+      "start_para": 3051,
+      "end_para": 3166,
+      "para_count": 116,
+      "char_count": 3803,
+      "non_whitespace_char_count": 3800,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 3052,
+          "line_in_episode": 1,
+          "raw_line": "【御书房·子时】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3067,
+          "line_in_episode": 16,
+          "raw_line": "【皇城北区·玄武门·后日子时】",
+          "standard_scene": "玄武门广场_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3073,
+          "line_in_episode": 22,
+          "raw_line": "【御书房·子时】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3086,
+          "line_in_episode": 35,
+          "raw_line": "【神武门广场·子时】",
+          "standard_scene": "神武门广场_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3111,
+          "line_in_episode": 60,
+          "raw_line": "【神武门城头与广场·深夜】",
+          "standard_scene": "神武门城楼_室外_夜",
+          "secondary_scenes": [
+            "神武门广场_室外_夜"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 19,
+      "file": "raw/ep019.txt",
+      "title": "第19集：形意拳单挑百死士，瓮城破防老贼弃剑跪降",
+      "title_para_idx": 3167,
+      "start_para": 3167,
+      "end_para": 3343,
+      "para_count": 177,
+      "char_count": 3294,
+      "non_whitespace_char_count": 3294,
+      "scene_count": 3,
+      "raw_scenes": [
+        {
+          "para_idx": 3169,
+          "line_in_episode": 2,
+          "raw_line": "【神武门内广场·深夜】",
+          "standard_scene": "神武门广场_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3258,
+          "line_in_episode": 91,
+          "raw_line": "【北门瓮城上方城头·凌晨】",
+          "standard_scene": "皇城北门瓮城_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3318,
+          "line_in_episode": 151,
+          "raw_line": "【神武门城头·破晓】",
+          "standard_scene": "神武门城楼_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 20,
+      "file": "raw/ep020.txt",
+      "title": "第20集：赦九族百官真心跪服，旧时代落幕神武雷丸现",
+      "title_para_idx": 3344,
+      "start_para": 3344,
+      "end_para": 3500,
+      "para_count": 157,
+      "char_count": 2801,
+      "non_whitespace_char_count": 2801,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 3346,
+          "line_in_episode": 2,
+          "raw_line": "【神武门城头·清晨】",
+          "standard_scene": "神武门城楼_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3364,
+          "line_in_episode": 20,
+          "raw_line": "【金銮殿·上午】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3419,
+          "line_in_episode": 75,
+          "raw_line": "【大理寺公堂·御书房·慈宁宫·同日正午至申时】",
+          "standard_scene": "大理寺公堂_室内_白天",
+          "secondary_scenes": [
+            "御书房_室内_白天",
+            "慈宁宫_殿内_白天"
+          ]
+        },
+        {
+          "para_idx": 3447,
+          "line_in_episode": 103,
+          "raw_line": "【凤鸾宫·夜】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3475,
+          "line_in_episode": 131,
+          "raw_line": "【菜市口·五日后午时三刻】",
+          "standard_scene": "京城菜市口_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3479,
+          "line_in_episode": 135,
+          "raw_line": "【御书房·五日后午后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 21,
+      "file": "raw/ep021.txt",
+      "title": "第21集：手雷炸穿重骑厚甲，烈酒辣哭巨贪急报至",
+      "title_para_idx": 3501,
+      "start_para": 3501,
+      "end_para": 3693,
+      "para_count": 193,
+      "char_count": 3548,
+      "non_whitespace_char_count": 3548,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 3503,
+          "line_in_episode": 2,
+          "raw_line": "【京郊矿场·午后】",
+          "standard_scene": "京郊兵工矿场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3525,
+          "line_in_episode": 24,
+          "raw_line": "【矿场废矿坑·半个时辰后】",
+          "standard_scene": "京郊兵工矿场废矿坑_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3578,
+          "line_in_episode": 77,
+          "raw_line": "【京郊矿场木棚·三日后清晨】",
+          "standard_scene": "京郊兵工矿场厂房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3604,
+          "line_in_episode": 103,
+          "raw_line": "【御书房·同日午后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3630,
+          "line_in_episode": 129,
+          "raw_line": "【京营校场·傍晚】",
+          "standard_scene": "京营校场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3668,
+          "line_in_episode": 167,
+          "raw_line": "【御书房·深夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 22,
+      "file": "raw/ep022.txt",
+      "title": "第22集：十天死线拆矿装车，移动兵工厂震撼开拔",
+      "title_para_idx": 3694,
+      "start_para": 3694,
+      "end_para": 3876,
+      "para_count": 183,
+      "char_count": 3525,
+      "non_whitespace_char_count": 3525,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 3696,
+          "line_in_episode": 2,
+          "raw_line": "【御书房·深夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3734,
+          "line_in_episode": 40,
+          "raw_line": "【极北草原·黑狼王帐·同夜】",
+          "standard_scene": "北燕黑狼王帐_帐内_雪夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3752,
+          "line_in_episode": 58,
+          "raw_line": "【京城御书房·三个时辰后黎明】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3795,
+          "line_in_episode": 101,
+          "raw_line": "【京郊矿场·清晨】",
+          "standard_scene": "京郊兵工矿场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3803,
+          "line_in_episode": 109,
+          "raw_line": "【御书房·十日后出征前夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3823,
+          "line_in_episode": 129,
+          "raw_line": "【凤鸾宫·出征前夜】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3835,
+          "line_in_episode": 141,
+          "raw_line": "【京城北门外·翌日卯时】",
+          "standard_scene": "京城北门_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 23,
+      "file": "raw/ep023.txt",
+      "title": "第23集：牛油拉炮破泥沼，精钢劈甲夜袭狼骑",
+      "title_para_idx": 3877,
+      "start_para": 3877,
+      "end_para": 4077,
+      "para_count": 201,
+      "char_count": 3521,
+      "non_whitespace_char_count": 3521,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 3879,
+          "line_in_episode": 2,
+          "raw_line": "【北部山区官道·雨日】",
+          "standard_scene": "北部山区官道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3931,
+          "line_in_episode": 54,
+          "raw_line": "【背风坡大营·夜】",
+          "standard_scene": "背风坡大营_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 3987,
+          "line_in_episode": 110,
+          "raw_line": "【雁门关城门与城楼·十日后黄昏】",
+          "standard_scene": "雁门关城楼_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4021,
+          "line_in_episode": 144,
+          "raw_line": "【雁门关城墙根·黄昏】",
+          "standard_scene": "雁门关城墙根_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4058,
+          "line_in_episode": 181,
+          "raw_line": "【雁门关城楼之巅·残阳将尽】",
+          "standard_scene": "雁门关城楼_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 24,
+      "file": "raw/ep024.txt",
+      "title": "第24集：五百雷丸夜灭狼骑，血染雁门初见战争真容",
+      "title_para_idx": 4078,
+      "start_para": 4078,
+      "end_para": 4261,
+      "para_count": 184,
+      "char_count": 3301,
+      "non_whitespace_char_count": 3301,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 4080,
+          "line_in_episode": 2,
+          "raw_line": "【雁门关外十里·北燕前锋大营·子时三刻】",
+          "standard_scene": "北燕前锋大营_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4160,
+          "line_in_episode": 82,
+          "raw_line": "【北燕王帐·黎明前】",
+          "standard_scene": "北燕黑狼王帐_帐内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4170,
+          "line_in_episode": 92,
+          "raw_line": "【雁门关城头·次日清晨】",
+          "standard_scene": "雁门关城楼_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4182,
+          "line_in_episode": 104,
+          "raw_line": "【雁门关城头与关外·上午】",
+          "standard_scene": "雁门关城楼_室外_白天",
+          "secondary_scenes": [
+            "雁门关外战场_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 25,
+      "file": "raw/ep025.txt",
+      "title": "第25集：三圈齐射碾压狼骑，弹药告罄天子跃城",
+      "title_para_idx": 4262,
+      "start_para": 4262,
+      "end_para": 4457,
+      "para_count": 196,
+      "char_count": 3282,
+      "non_whitespace_char_count": 3282,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 4264,
+          "line_in_episode": 2,
+          "raw_line": "【雁门关指挥所·夜】",
+          "standard_scene": "雁门关指挥所_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4292,
+          "line_in_episode": 30,
+          "raw_line": "【雁门关伤兵营·夜至次日清晨】",
+          "standard_scene": "雁门关伤兵营_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4335,
+          "line_in_episode": 73,
+          "raw_line": "【雁门关城头与关外旷野·次日黎明】",
+          "standard_scene": "雁门关城楼_室外_白天",
+          "secondary_scenes": [
+            "雁门关外战场_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 4406,
+          "line_in_episode": 144,
+          "raw_line": "【雁门关南段城墙·上午】",
+          "standard_scene": "雁门关城楼_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 26,
+      "file": "raw/ep026.txt",
+      "title": "第26集：天子一拳轰杀万夫长，立碑铸魂皇后夜镇京师",
+      "title_para_idx": 4458,
+      "start_para": 4458,
+      "end_para": 4642,
+      "para_count": 185,
+      "char_count": 3486,
+      "non_whitespace_char_count": 3486,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 4460,
+          "line_in_episode": 2,
+          "raw_line": "【雁门关南段城墙下·上午】",
+          "standard_scene": "雁门关城墙根_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4517,
+          "line_in_episode": 59,
+          "raw_line": "【雁门关指挥所与关内广场·午后至傍晚】",
+          "standard_scene": "雁门关指挥所_室内_白天",
+          "secondary_scenes": [
+            "雁门关内广场_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 4543,
+          "line_in_episode": 85,
+          "raw_line": "【望戎城粮仓与城头·深夜】",
+          "standard_scene": "望戎城粮仓_室外_夜",
+          "secondary_scenes": [
+            "望戎城城楼_室外_夜"
+          ]
+        },
+        {
+          "para_idx": 4581,
+          "line_in_episode": 123,
+          "raw_line": "【极北草原王帐·同夜】",
+          "standard_scene": "北燕黑狼王帐_帐内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4589,
+          "line_in_episode": 131,
+          "raw_line": "【京城·凤鸾宫与韩府书房·深夜】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": [
+            "韩府书房_室内_夜"
+          ]
+        },
+        {
+          "para_idx": 4633,
+          "line_in_episode": 175,
+          "raw_line": "【凤鸾宫·子时过半】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 27,
+      "file": "raw/ep027.txt",
+      "title": "第27集：皇后带兵闯朝堂清内鬼，水泥铸壁天子直捣云中",
+      "title_para_idx": 4643,
+      "start_para": 4643,
+      "end_para": 4820,
+      "para_count": 178,
+      "char_count": 3430,
+      "non_whitespace_char_count": 3430,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 4645,
+          "line_in_episode": 2,
+          "raw_line": "【凤鸾宫·深夜】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4663,
+          "line_in_episode": 20,
+          "raw_line": "【兵部尚书府地下密室与暗巷·深夜】",
+          "standard_scene": "兵部尚书府地下密室_室内_夜",
+          "secondary_scenes": [
+            "京城暗巷_室外_夜"
+          ]
+        },
+        {
+          "para_idx": 4677,
+          "line_in_episode": 34,
+          "raw_line": "【金銮殿·次日清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4731,
+          "line_in_episode": 88,
+          "raw_line": "【望戎城兵工厂与北城墙·数日间】",
+          "standard_scene": "望戎城兵工厂_室内_白天",
+          "secondary_scenes": [
+            "望戎城城楼_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 4773,
+          "line_in_episode": 130,
+          "raw_line": "【望戎城指挥所·七日后傍晚】",
+          "standard_scene": "望戎城指挥所_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 28,
+      "file": "raw/ep028.txt",
+      "title": "第28集：推土机奔袭破敌阵，半个时辰轰塌云中城",
+      "title_para_idx": 4821,
+      "start_para": 4821,
+      "end_para": 5011,
+      "para_count": 191,
+      "char_count": 3688,
+      "non_whitespace_char_count": 3688,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 4823,
+          "line_in_episode": 2,
+          "raw_line": "【望戎城校场·三日后深夜】",
+          "standard_scene": "望戎城校场_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4835,
+          "line_in_episode": 14,
+          "raw_line": "【大漠草原·次日子时】",
+          "standard_scene": "大漠草原_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4893,
+          "line_in_episode": 72,
+          "raw_line": "【云中城外·次日黎明】",
+          "standard_scene": "云中城外_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4944,
+          "line_in_episode": 123,
+          "raw_line": "【云中城粮草总仓·清晨】",
+          "standard_scene": "云中城粮仓_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4970,
+          "line_in_episode": 149,
+          "raw_line": "【北燕王帐·三百里外·同日午后】",
+          "standard_scene": "北燕黑狼王帐_帐内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 4990,
+          "line_in_episode": 169,
+          "raw_line": "【云中城城头·次日午后】",
+          "standard_scene": "云中城城楼_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 29,
+      "file": "raw/ep029.txt",
+      "title": "第29集 四炮轰崩八万联军，热气球升天破偷家",
+      "title_para_idx": 5012,
+      "start_para": 5012,
+      "end_para": 5312,
+      "para_count": 301,
+      "char_count": 4390,
+      "non_whitespace_char_count": 4384,
+      "scene_count": 11,
+      "raw_scenes": [
+        {
+          "para_idx": 5014,
+          "line_in_episode": 2,
+          "raw_line": "【云中城外·白天】",
+          "standard_scene": "云中城外_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5036,
+          "line_in_episode": 24,
+          "raw_line": "【云中城头·白天（紧接上场）】",
+          "standard_scene": "云中城城楼_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5058,
+          "line_in_episode": 46,
+          "raw_line": "【云中城外·白天（紧接上场）】",
+          "standard_scene": "云中城外_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5088,
+          "line_in_episode": 76,
+          "raw_line": "【云中城头·白天（紧接上场）】",
+          "standard_scene": "云中城城楼_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5130,
+          "line_in_episode": 118,
+          "raw_line": "【北燕中军马车内·黄昏】",
+          "standard_scene": "北燕中军马车_车内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5138,
+          "line_in_episode": 126,
+          "raw_line": "【云中城指挥所·夜】",
+          "standard_scene": "云中城指挥所_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5164,
+          "line_in_episode": 152,
+          "raw_line": "【云中城内城避风广场·深夜】",
+          "standard_scene": "云中城内广场_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5204,
+          "line_in_episode": 192,
+          "raw_line": "【数百丈高空·深夜（紧接上场）】",
+          "standard_scene": "云中城高空_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5226,
+          "line_in_episode": 214,
+          "raw_line": "【云中城指挥所·黎明前】",
+          "standard_scene": "云中城指挥所_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5292,
+          "line_in_episode": 280,
+          "raw_line": "【云中城南门外·清晨】",
+          "standard_scene": "云中城外_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5302,
+          "line_in_episode": 290,
+          "raw_line": "【黑松谷深处·清晨】",
+          "standard_scene": "黑松谷_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 30,
+      "file": "raw/ep030.txt",
+      "title": "第30集 凤袍战刀斩龙案，玄武门前大楚不跪",
+      "title_para_idx": 5313,
+      "start_para": 5313,
+      "end_para": 5528,
+      "para_count": 216,
+      "char_count": 3439,
+      "non_whitespace_char_count": 3438,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 5315,
+          "line_in_episode": 2,
+          "raw_line": "【首辅值房·清晨】",
+          "standard_scene": "内阁值房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5335,
+          "line_in_episode": 22,
+          "raw_line": "【金銮殿·清晨（紧接上场）】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5397,
+          "line_in_episode": 84,
+          "raw_line": "【京城一百零八坊·白天（快切）】",
+          "standard_scene": "京城街坊_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5405,
+          "line_in_episode": 92,
+          "raw_line": "【京城东段城头·次日清晨】",
+          "standard_scene": "京城外城城楼_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5457,
+          "line_in_episode": 144,
+          "raw_line": "【京城外城头至内城主街·上午】",
+          "standard_scene": "京城主街_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5479,
+          "line_in_episode": 166,
+          "raw_line": "【玄武门广场·上午（紧接上场）】",
+          "standard_scene": "玄武门广场_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 31,
+      "file": "raw/ep031.txt",
+      "title": "第31集 雷火洗地擒蛮汗，摧毁一拜誓斩逃兵",
+      "title_para_idx": 5529,
+      "start_para": 5529,
+      "end_para": 5726,
+      "para_count": 198,
+      "char_count": 3649,
+      "non_whitespace_char_count": 3647,
+      "scene_count": 8,
+      "raw_scenes": [
+        {
+          "para_idx": 5531,
+          "line_in_episode": 2,
+          "raw_line": "【玄武门广场·上午（紧接上场）】",
+          "standard_scene": "玄武门广场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5557,
+          "line_in_episode": 28,
+          "raw_line": "【百丈高空·上午（紧接上场）】",
+          "standard_scene": "京城高空_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5567,
+          "line_in_episode": 38,
+          "raw_line": "【玄武门外长街·上午（紧接上场）】",
+          "standard_scene": "玄武门外长街_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5597,
+          "line_in_episode": 68,
+          "raw_line": "【玄武门废墟前·午后】",
+          "standard_scene": "玄武门广场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5627,
+          "line_in_episode": 98,
+          "raw_line": "【外城废墟街道·黄昏】",
+          "standard_scene": "京城外城废墟街道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5651,
+          "line_in_episode": 122,
+          "raw_line": "【凤鸾宫内·黄昏（平行切）】",
+          "standard_scene": "凤鸾宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5661,
+          "line_in_episode": 132,
+          "raw_line": "【外城铁匠铺废墟·傍晚】",
+          "standard_scene": "京城外城废墟街道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5681,
+          "line_in_episode": 152,
+          "raw_line": "【凤鸾宫内·夜】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 32,
+      "file": "raw/ep032.txt",
+      "title": "第32集 钱多多劈佛挖伪诏，金銮殿手撕安亲王",
+      "title_para_idx": 5727,
+      "start_para": 5727,
+      "end_para": 5914,
+      "para_count": 188,
+      "char_count": 3453,
+      "non_whitespace_char_count": 3452,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 5729,
+          "line_in_episode": 2,
+          "raw_line": "【凤鸾宫·夜（紧接上场）】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5739,
+          "line_in_episode": 12,
+          "raw_line": "【工部左侍郎府·深夜】",
+          "standard_scene": "工部左侍郎府_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5763,
+          "line_in_episode": 36,
+          "raw_line": "【京营左副将府·深夜（快切）】",
+          "standard_scene": "京营左副将府_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5775,
+          "line_in_episode": 48,
+          "raw_line": "【宗正寺卿府宗祠·黎明】",
+          "standard_scene": "宗正寺卿府宗祠_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5795,
+          "line_in_episode": 68,
+          "raw_line": "【外城南城坊废墟·上午】",
+          "standard_scene": "京城外城废墟街道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5827,
+          "line_in_episode": 100,
+          "raw_line": "【御书房·午后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5851,
+          "line_in_episode": 124,
+          "raw_line": "【金銮殿·次日早朝】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 33,
+      "file": "raw/ep033.txt",
+      "title": "第33集 毒士夜刺金刚体，皇后一夜端七窝",
+      "title_para_idx": 5915,
+      "start_para": 5915,
+      "end_para": 6106,
+      "para_count": 192,
+      "char_count": 3333,
+      "non_whitespace_char_count": 3332,
+      "scene_count": 8,
+      "raw_scenes": [
+        {
+          "para_idx": 5917,
+          "line_in_episode": 2,
+          "raw_line": "【御书房·深夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5925,
+          "line_in_episode": 10,
+          "raw_line": "【大楚诏狱最深处·深夜】",
+          "standard_scene": "诏狱_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5937,
+          "line_in_episode": 22,
+          "raw_line": "【法令狱出口闸门处·深夜（紧接上场）】",
+          "standard_scene": "诏狱_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5963,
+          "line_in_episode": 48,
+          "raw_line": "【御书房·深夜（平行切）】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 5995,
+          "line_in_episode": 80,
+          "raw_line": "【御书房·半个时辰后】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6023,
+          "line_in_episode": 108,
+          "raw_line": "【凤鸾宫偏殿·子夜】",
+          "standard_scene": "凤鸾宫偏殿_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6041,
+          "line_in_episode": 126,
+          "raw_line": "【城郊报国寺大雄宝殿至地下密室·后半夜】",
+          "standard_scene": "报国寺大雄宝殿_殿内_夜",
+          "secondary_scenes": [
+            "报国寺地下密室_室内_夜"
+          ]
+        },
+        {
+          "para_idx": 6073,
+          "line_in_episode": 158,
+          "raw_line": "【凤鸾宫广场至御书房·破晓】",
+          "standard_scene": "凤鸾宫_殿外_白天",
+          "secondary_scenes": [
+            "御书房_室内_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 34,
+      "file": "raw/ep034.txt",
+      "title": "第34集 菜市口血泪公审，人头祭英灵立新政",
+      "title_para_idx": 6107,
+      "start_para": 6107,
+      "end_para": 6282,
+      "para_count": 176,
+      "char_count": 3187,
+      "non_whitespace_char_count": 3184,
+      "scene_count": 2,
+      "raw_scenes": [
+        {
+          "para_idx": 6109,
+          "line_in_episode": 2,
+          "raw_line": "【菜市口法场·清晨】",
+          "standard_scene": "京城菜市口_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6271,
+          "line_in_episode": 164,
+          "raw_line": "【菜市口御道·午后（紧接上场）】",
+          "standard_scene": "京城菜市口_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 35,
+      "file": "raw/ep035.txt",
+      "title": "第35集 镇国皇后入阁，读心破防推炮轰佛寺",
+      "title_para_idx": 6283,
+      "start_para": 6283,
+      "end_para": 6476,
+      "para_count": 194,
+      "char_count": 3423,
+      "non_whitespace_char_count": 3421,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 6285,
+          "line_in_episode": 2,
+          "raw_line": "【金銮殿·次日早朝】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6363,
+          "line_in_episode": 80,
+          "raw_line": "【金銮殿·散朝后】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6373,
+          "line_in_episode": 90,
+          "raw_line": "【内务府大院·午后】",
+          "standard_scene": "内务府衙门_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6467,
+          "line_in_episode": 184,
+          "raw_line": "【京城西郊官道·暴雨夜】",
+          "standard_scene": "京郊官道_室外_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 36,
+      "file": "raw/ep036.txt",
+      "title": "第36集 时代变了 大师！炮轰佛寺手撕常如海",
+      "title_para_idx": 6477,
+      "start_para": 6477,
+      "end_para": 6720,
+      "para_count": 244,
+      "char_count": 4348,
+      "non_whitespace_char_count": 4344,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 6479,
+          "line_in_episode": 2,
+          "raw_line": "【皇家清虚寺山门外·暴雨夜】",
+          "standard_scene": "皇家清虚寺山门_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6567,
+          "line_in_episode": 90,
+          "raw_line": "【清虚寺后院佛塔底·暴雨夜】",
+          "standard_scene": "皇家清虚寺后院佛塔_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6601,
+          "line_in_episode": 124,
+          "raw_line": "【地宫石室深处·深夜（紧接上场）】",
+          "standard_scene": "皇家清虚寺地宫石室_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6627,
+          "line_in_episode": 150,
+          "raw_line": "【地宫石室·深夜（紧接上场）】",
+          "standard_scene": "皇家清虚寺地宫石室_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 37,
+      "file": "raw/ep037.txt",
+      "title": "第37集 流水线暴走日产三千，首辅演戏狂骗一千万",
+      "title_para_idx": 6721,
+      "start_para": 6721,
+      "end_para": 6960,
+      "para_count": 240,
+      "char_count": 4189,
+      "non_whitespace_char_count": 4187,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 6723,
+          "line_in_episode": 2,
+          "raw_line": "【京郊长青皇庄·次日清晨】",
+          "standard_scene": "京郊长青皇庄_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6791,
+          "line_in_episode": 70,
+          "raw_line": "【金銮殿·十日后庆功国宴】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6881,
+          "line_in_episode": 160,
+          "raw_line": "【金銮殿层面·片刻后】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 6891,
+          "line_in_episode": 170,
+          "raw_line": "【长青皇庄废墟·半个时辰后】",
+          "standard_scene": "京郊长青皇庄_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 38,
+      "file": "raw/ep038.txt",
+      "title": "第38集 雷丸子炸服边市，钱多多一鱼两吃宰蛮王",
+      "title_para_idx": 6961,
+      "start_para": 6961,
+      "end_para": 7174,
+      "para_count": 214,
+      "char_count": 4112,
+      "non_whitespace_char_count": 4109,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 6963,
+          "line_in_episode": 2,
+          "raw_line": "【雁门关外荒原边市·一月后白天】",
+          "standard_scene": "雁门关外边市_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7047,
+          "line_in_episode": 86,
+          "raw_line": "【雁门关外边市·一月后第二次开市】",
+          "standard_scene": "雁门关外边市_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7063,
+          "line_in_episode": 102,
+          "raw_line": "【草原深处·左谷蠡王王帐·白天】",
+          "standard_scene": "左谷蠡王王帐_帐内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7087,
+          "line_in_episode": 126,
+          "raw_line": "【边市卫署·数日后清晨】",
+          "standard_scene": "边市卫署_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7099,
+          "line_in_episode": 138,
+          "raw_line": "【雁门关外边市·第三次开市】",
+          "standard_scene": "雁门关外边市_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7157,
+          "line_in_episode": 196,
+          "raw_line": "【边市卫署·深夜】",
+          "standard_scene": "边市卫署_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 39,
+      "file": "raw/ep039.txt",
+      "title": "第39集 鹞子岭血战，据称他有救，必须活",
+      "title_para_idx": 7175,
+      "start_para": 7175,
+      "end_para": 7364,
+      "para_count": 190,
+      "char_count": 3698,
+      "non_whitespace_char_count": 3696,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 7177,
+          "line_in_episode": 2,
+          "raw_line": "【边市卫署·深夜至一月后清晨】",
+          "standard_scene": "边市卫署_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7189,
+          "line_in_episode": 14,
+          "raw_line": "【鹞子岭走廊官道·半月后午后】",
+          "standard_scene": "鹞子岭官道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7237,
+          "line_in_episode": 62,
+          "raw_line": "【御书房·傍晚】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7249,
+          "line_in_episode": 74,
+          "raw_line": "【鹞子岭高度·傍晚】",
+          "standard_scene": "鹞子岭山坡_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7275,
+          "line_in_episode": 100,
+          "raw_line": "【鹞子岭前五十里官道·夜】",
+          "standard_scene": "鹞子岭官道_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7307,
+          "line_in_episode": 132,
+          "raw_line": "【鹞子岭高度·深夜】",
+          "standard_scene": "鹞子岭山坡_室外_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 40,
+      "file": "raw/ep040.txt",
+      "title": "第40集 读心击煤炭冰狼卫，以工代赈震朝堂",
+      "title_para_idx": 7365,
+      "start_para": 7365,
+      "end_para": 7594,
+      "para_count": 230,
+      "char_count": 3632,
+      "non_whitespace_char_count": 3630,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 7367,
+          "line_in_episode": 2,
+          "raw_line": "【北镇抚司诏狱·夜】",
+          "standard_scene": "诏狱_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7433,
+          "line_in_episode": 68,
+          "raw_line": "【太医院偏殿·深夜】",
+          "standard_scene": "太医院偏殿_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7455,
+          "line_in_episode": 90,
+          "raw_line": "【北镇抚司正堂·次日】",
+          "standard_scene": "北镇抚司正堂_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7505,
+          "line_in_episode": 140,
+          "raw_line": "【京城外城南坊废墟·次日清晨】",
+          "standard_scene": "京城外城废墟街道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7529,
+          "line_in_episode": 164,
+          "raw_line": "【御书房·午后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7577,
+          "line_in_episode": 212,
+          "raw_line": "【极北汗庭·冰原深处金顶大帐·夜】",
+          "standard_scene": "极北汗庭金顶大帐_帐内_雪夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 41,
+      "file": "raw/ep041.txt",
+      "title": "第41集 刀砍水泥震万民，皇城设卡宰极北",
+      "title_para_idx": 7595,
+      "start_para": 7595,
+      "end_para": 7802,
+      "para_count": 208,
+      "char_count": 3569,
+      "non_whitespace_char_count": 3565,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 7597,
+          "line_in_episode": 2,
+          "raw_line": "【外城南坊退休区·三日后清晨】",
+          "standard_scene": "京城外城废墟街道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7615,
+          "line_in_episode": 20,
+          "raw_line": "【外城工地·三日后上午】",
+          "standard_scene": "京城外城工地_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7639,
+          "line_in_episode": 44,
+          "raw_line": "【外城工地·三日后上午】",
+          "standard_scene": "京城外城工地_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7687,
+          "line_in_episode": 92,
+          "raw_line": "【御书房·半月后上午】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7733,
+          "line_in_episode": 138,
+          "raw_line": "【外城新水泥大道·次日上午】",
+          "standard_scene": "京城外城新水泥大道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7753,
+          "line_in_episode": 158,
+          "raw_line": "【御书房·数日后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 42,
+      "file": "raw/ep042.txt",
+      "title": "第42集 炮指城门收进城费，手摇太阳狂榨极北",
+      "title_para_idx": 7803,
+      "start_para": 7803,
+      "end_para": 8043,
+      "para_count": 241,
+      "char_count": 3670,
+      "non_whitespace_char_count": 3669,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 7805,
+          "line_in_episode": 2,
+          "raw_line": "**【京城北门外·十日后上午】**",
+          "standard_scene": "京城北门_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7843,
+          "line_in_episode": 40,
+          "raw_line": "**【城南大楚皇家至尊洗浴中心·上午】**",
+          "standard_scene": "大楚皇家至尊洗浴中心_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7877,
+          "line_in_episode": 74,
+          "raw_line": "**【金銮殿·第四日上午】**",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7938,
+          "line_in_episode": 135,
+          "raw_line": "**【御书房·午后（快切）】**",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 7950,
+          "line_in_episode": 147,
+          "raw_line": "**【皇家迎宾馆大厅·入夜】**",
+          "standard_scene": "皇家迎宾馆大厅_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8008,
+          "line_in_episode": 205,
+          "raw_line": "**【皇家迎宾馆大厅·片刻后】**",
+          "standard_scene": "皇家迎宾馆大厅_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 43,
+      "file": "raw/ep043.txt",
+      "title": "第43集 展销会榨干九千马，赠镜敲 打破大月氏局",
+      "title_para_idx": 8044,
+      "start_para": 8044,
+      "end_para": 8247,
+      "para_count": 204,
+      "char_count": 3445,
+      "non_whitespace_char_count": 3443,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 8046,
+          "line_in_episode": 2,
+          "raw_line": "【外城新水泥大道展销会·次日清晨】",
+          "standard_scene": "京城外城新水泥大道_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8112,
+          "line_in_episode": 68,
+          "raw_line": "【御书房·当晚】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8128,
+          "line_in_episode": 84,
+          "raw_line": "【极北汗庭·金顶大帐·夜】",
+          "standard_scene": "极北汗庭金顶大帐_帐内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8156,
+          "line_in_episode": 112,
+          "raw_line": "【御书房·数日后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8182,
+          "line_in_episode": 138,
+          "raw_line": "【御书房·半个时辰后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 44,
+      "file": "raw/ep044.txt",
+      "title": "第44集 烧饼与面粉！带着大炮去买矿",
+      "title_para_idx": 8248,
+      "start_para": 8248,
+      "end_para": 8402,
+      "para_count": 155,
+      "char_count": 3054,
+      "non_whitespace_char_count": 3050,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 8249,
+          "line_in_episode": 1,
+          "raw_line": "【京城北门城楼·日】",
+          "standard_scene": "京城北门_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8263,
+          "line_in_episode": 15,
+          "raw_line": "【御书房·同日午后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8307,
+          "line_in_episode": 59,
+          "raw_line": "【金銮殿·次日早朝】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8343,
+          "line_in_episode": 95,
+          "raw_line": "【御书房·散朝后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8357,
+          "line_in_episode": 109,
+          "raw_line": "【户部大库入口·三日后清晨】",
+          "standard_scene": "户部银库_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8385,
+          "line_in_episode": 137,
+          "raw_line": "【御书房·同日傍晚】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 45,
+      "file": "raw/ep045.txt",
+      "title": "第45集 假情报吓瘫铁木尔！月产六十门大炮",
+      "title_para_idx": 8403,
+      "start_para": 8403,
+      "end_para": 8523,
+      "para_count": 121,
+      "char_count": 2851,
+      "non_whitespace_char_count": 2845,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 8404,
+          "line_in_episode": 1,
+          "raw_line": "【御书房·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8440,
+          "line_in_episode": 37,
+          "raw_line": "【御书房·片刻后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8448,
+          "line_in_episode": 45,
+          "raw_line": "【御书房·四十二天后·晨】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8468,
+          "line_in_episode": 65,
+          "raw_line": "【御书房·五日后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8496,
+          "line_in_episode": 93,
+          "raw_line": "【极北汗庭·金顶大帐·数日后】",
+          "standard_scene": "极北汗庭金顶大帐_帐内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 46,
+      "file": "raw/ep046.txt",
+      "title": "第46集 钞票能力下降维打击！大王你也不想灭国吧",
+      "title_para_idx": 8524,
+      "start_para": 8524,
+      "end_para": 8640,
+      "para_count": 117,
+      "char_count": 2838,
+      "non_whitespace_char_count": 2835,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 8525,
+          "line_in_episode": 1,
+          "raw_line": "【大月氏王宫正殿·一个多月前·日】",
+          "standard_scene": "大月氏王宫正殿_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8557,
+          "line_in_episode": 33,
+          "raw_line": "【王宫回廊·同日傍晚】",
+          "standard_scene": "大月氏王宫回廊_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8569,
+          "line_in_episode": 45,
+          "raw_line": "【王宫内廷·次日】",
+          "standard_scene": "大月氏王宫内廷_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8585,
+          "line_in_episode": 61,
+          "raw_line": "【铁勒部巴雅尔私邸·同夜】",
+          "standard_scene": "铁勒部巴雅尔私邸_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8595,
+          "line_in_episode": 71,
+          "raw_line": "【大月氏王宫宴厅·三日后】",
+          "standard_scene": "大月氏王宫宴厅_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8607,
+          "line_in_episode": 83,
+          "raw_line": "【王宫后花园小书房·次日清晨】",
+          "standard_scene": "大月氏王宫后花园书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8625,
+          "line_in_episode": 101,
+          "raw_line": "【铁勒部巴雅尔私邸·当夜】",
+          "standard_scene": "铁勒部巴雅尔私邸_室外_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 47,
+      "file": "raw/ep047.txt",
+      "title": "第47集 不讲道理就讲炮！西域排队送钱，设局坑大宛",
+      "title_para_idx": 8641,
+      "start_para": 8641,
+      "end_para": 8753,
+      "para_count": 113,
+      "char_count": 2884,
+      "non_whitespace_char_count": 2878,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 8642,
+          "line_in_episode": 1,
+          "raw_line": "【大月氏王宫正殿·次日辰时】",
+          "standard_scene": "大月氏王宫正殿_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8658,
+          "line_in_episode": 17,
+          "raw_line": "【王宫广场的路径·紧接上场】",
+          "standard_scene": "大月氏王宫广场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8680,
+          "line_in_episode": 39,
+          "raw_line": "【大月氏王都南门·半个时辰后】",
+          "standard_scene": "大月氏王都南门_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8690,
+          "line_in_episode": 49,
+          "raw_line": "【西域焉耆国王宫·五日后夜】",
+          "standard_scene": "焉耆国王宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8708,
+          "line_in_episode": 67,
+          "raw_line": "【西域商道蒙太奇·数日后】",
+          "standard_scene": "龟兹王宫_殿内_白天",
+          "secondary_scenes": [
+            "西域沙漠戈壁_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 8726,
+          "line_in_episode": 85,
+          "raw_line": "【大楚京城御书房·数日后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 48,
+      "file": "raw/ep048.txt",
+      "title": "第48集 炮架城 开始搞促销！一口仙酿干翻大宛使臣",
+      "title_para_idx": 8754,
+      "start_para": 8754,
+      "end_para": 8863,
+      "para_count": 110,
+      "char_count": 2495,
+      "non_whitespace_char_count": 2485,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 8755,
+          "line_in_episode": 1,
+          "raw_line": "【大宛王宫·贵山城·日】",
+          "standard_scene": "大宛王宫正殿_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8777,
+          "line_in_episode": 23,
+          "raw_line": "【大楚内务府酿酒坊·数日后】",
+          "standard_scene": "内务府酿酒坊_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8789,
+          "line_in_episode": 35,
+          "raw_line": "【御书房·同日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8803,
+          "line_in_episode": 49,
+          "raw_line": "【大宛东境·玉门城外·数日后】",
+          "standard_scene": "玉门城外_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8815,
+          "line_in_episode": 61,
+          "raw_line": "【贵山城王宫 & 玉门城内外·快切】",
+          "standard_scene": "大宛王宫正殿_殿内_白天",
+          "secondary_scenes": [
+            "玉门城外_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 8837,
+          "line_in_episode": 83,
+          "raw_line": "【雁门关外边市·万国酒楼·同日】",
+          "standard_scene": "万国酒楼一楼_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 49,
+      "file": "raw/ep049.txt",
+      "title": "第49集 蓝火封神狂赚千万两！两文一斤收大宛酒酿醋",
+      "title_para_idx": 8864,
+      "start_para": 8864,
+      "end_para": 8999,
+      "para_count": 136,
+      "char_count": 2918,
+      "non_whitespace_char_count": 2910,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 8865,
+          "line_in_episode": 1,
+          "raw_line": "【雁门关外边市·万国酒楼一楼·日（紧接上场）】",
+          "standard_scene": "万国酒楼一楼_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8923,
+          "line_in_episode": 59,
+          "raw_line": "【万国酒楼一楼·紧接上场】",
+          "standard_scene": "万国酒楼一楼_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8957,
+          "line_in_episode": 93,
+          "raw_line": "【万国酒楼角落·片刻后】",
+          "standard_scene": "万国酒楼一楼_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 8989,
+          "line_in_episode": 125,
+          "raw_line": "【大宛王宫·贵山城·数日后】",
+          "standard_scene": "大宛王宫正殿_殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 50,
+      "file": "raw/ep050.txt",
+      "title": "第50集 黑风口瓮中捉鳖！百两买路财逼疯五万铁骑",
+      "title_para_idx": 9000,
+      "start_para": 9000,
+      "end_para": 9126,
+      "para_count": 127,
+      "char_count": 2915,
+      "non_whitespace_char_count": 2904,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 9001,
+          "line_in_episode": 1,
+          "raw_line": "【万国酒楼三楼雅间·日】",
+          "standard_scene": "万国酒楼三楼雅间_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9031,
+          "line_in_episode": 31,
+          "raw_line": "【黑风口通道·数日后黎明前】",
+          "standard_scene": "黑风口峡谷_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9059,
+          "line_in_episode": 59,
+          "raw_line": "【黑风口崖壁 & 高速公路内·紧接上场】",
+          "standard_scene": "黑风口峡谷_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9085,
+          "line_in_episode": 85,
+          "raw_line": "【黑风口补偿 & 陡壁·片刻后】",
+          "standard_scene": "黑风口峡谷_室外_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 51,
+      "file": "raw/ep051.txt",
+      "title": "第51集 暴君表彰大会！封通敌第一侯，金銮殿连斩二十七官",
+      "title_para_idx": 9127,
+      "start_para": 9127,
+      "end_para": 9243,
+      "para_count": 117,
+      "char_count": 2860,
+      "non_whitespace_char_count": 2847,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 9128,
+          "line_in_episode": 1,
+          "raw_line": "【黑风口牧场·黄昏】",
+          "standard_scene": "黑风口峡谷_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9148,
+          "line_in_episode": 21,
+          "raw_line": "【玉门关外大楚营地 & 大宛王宫贵山城·数日后（快切）】",
+          "standard_scene": "玉门城外_室外_白天",
+          "secondary_scenes": [
+            "大宛王宫正殿_殿内_白天"
+          ]
+        },
+        {
+          "para_idx": 9172,
+          "line_in_episode": 45,
+          "raw_line": "【大楚京城城门 & 皇宫门口·数日后】",
+          "standard_scene": "京城北门_室外_白天",
+          "secondary_scenes": [
+            "太和门广场_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 9190,
+          "line_in_episode": 63,
+          "raw_line": "【御书房·片刻后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9198,
+          "line_in_episode": 71,
+          "raw_line": "【金銮殿·三日后早朝】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 52,
+      "file": "raw/ep052.txt",
+      "title": "第52集 冰狼卫敢动吾人的财神爷？一月造百炮，吾要灭国！",
+      "title_para_idx": 9244,
+      "start_para": 9244,
+      "end_para": 9378,
+      "para_count": 135,
+      "char_count": 2965,
+      "non_whitespace_char_count": 2954,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 9245,
+          "line_in_episode": 1,
+          "raw_line": "【御书房·同日午后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9289,
+          "line_in_episode": 45,
+          "raw_line": "【燕山一线天山洞内外·黄昏】",
+          "standard_scene": "燕山一线天山洞_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9317,
+          "line_in_episode": 73,
+          "raw_line": "【燕山一线天谷口·紧接上场】",
+          "standard_scene": "燕山一线天谷口_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9355,
+          "line_in_episode": 111,
+          "raw_line": "【回京马车 & 京郊兵工矿场·次日】",
+          "standard_scene": "皇家马车_车内_白天",
+          "secondary_scenes": [
+            "京郊兵工矿场_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 53,
+      "file": "raw/ep053.txt",
+      "title": "第53集发行国债血赚两千万！五百步爆头，时代变了大人！",
+      "title_para_idx": 9379,
+      "start_para": 9379,
+      "end_para": 9497,
+      "para_count": 119,
+      "char_count": 3154,
+      "non_whitespace_char_count": 3140,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 9380,
+          "line_in_episode": 1,
+          "raw_line": "【金銮殿·次日早朝】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9406,
+          "line_in_episode": 27,
+          "raw_line": "【户部衙门外 & 后堂·昨日】",
+          "standard_scene": "户部衙门_室外_白天",
+          "secondary_scenes": [
+            "户部衙门_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 9424,
+          "line_in_episode": 45,
+          "raw_line": "【极北汗庭王帐·数日后】",
+          "standard_scene": "极北汗庭金顶大帐_帐内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9444,
+          "line_in_episode": 65,
+          "raw_line": "【大楚御书房·七日后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9460,
+          "line_in_episode": 81,
+          "raw_line": "【京郊兵工矿场厂房 & 后山靶场·同日】",
+          "standard_scene": "京郊兵工矿场厂房_室内_白天",
+          "secondary_scenes": [
+            "京郊兵工矿场后山靶场_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 54,
+      "file": "raw/ep054.txt",
+      "title": "第54集 皇家钱庄 挖空草原！百名步枪兵三段齐射，屠尽三百铁骑",
+      "title_para_idx": 9498,
+      "start_para": 9498,
+      "end_para": 9600,
+      "para_count": 103,
+      "char_count": 2786,
+      "non_whitespace_char_count": 2775,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 9499,
+          "line_in_episode": 1,
+          "raw_line": "【京城东市僻静宅院地窖·深夜】",
+          "standard_scene": "京城东市宅院地窖_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9507,
+          "line_in_episode": 9,
+          "raw_line": "【凤鸾宫 & 京郊工坊·次日】",
+          "standard_scene": "凤鸾宫_殿内_白天",
+          "secondary_scenes": [
+            "京郊兵工矿场厂房_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 9527,
+          "line_in_episode": 29,
+          "raw_line": "【雁门关外边市新城·半月后·日】",
+          "standard_scene": "雁门关外边市_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9549,
+          "line_in_episode": 51,
+          "raw_line": "【西域铁勒部王帐·深夜 → 三日后日】",
+          "standard_scene": "西域铁勒部王帐_帐内_夜",
+          "secondary_scenes": [
+            "西域铁勒部王帐_帐内_白天"
+          ]
+        },
+        {
+          "para_idx": 9573,
+          "line_in_episode": 75,
+          "raw_line": "【草原深处 & 边市门口·数日后】",
+          "standard_scene": "极北草原_室外_白天",
+          "secondary_scenes": [
+            "雁门关外边市_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 55,
+      "file": "raw/ep055.txt",
+      "title": "第55集 凤印密信吓瘫痪反贼！两炮以理服人，大楚主动猎杀",
+      "title_para_idx": 9601,
+      "start_para": 9601,
+      "end_para": 9661,
+      "para_count": 61,
+      "char_count": 2805,
+      "non_whitespace_char_count": 2794,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 9602,
+          "line_in_episode": 1,
+          "raw_line": "【京城城南僻静府邸密室·日】",
+          "standard_scene": "王启泰府密室_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9608,
+          "line_in_episode": 7,
+          "raw_line": "【凤鸾宫 & 王启泰书房·当夜】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": [
+            "王启泰府书房_室内_夜"
+          ]
+        },
+        {
+          "para_idx": 9617,
+          "line_in_episode": 16,
+          "raw_line": "【金銮殿·次日早朝】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9622,
+          "line_in_episode": 21,
+          "raw_line": "【极北汗庭王帐·数日后】",
+          "standard_scene": "极北汗庭金顶大帐_帐内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9633,
+          "line_in_episode": 32,
+          "raw_line": "【西域铁勒部王帐 & 草原外围·同日 → 半日后】",
+          "standard_scene": "西域铁勒部王帐_帐内_白天",
+          "secondary_scenes": [
+            "极北草原_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 9647,
+          "line_in_episode": 46,
+          "raw_line": "【大楚京城御书房·数日后】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 56,
+      "file": "raw/ep056.txt",
+      "title": "第56集 英格兰 征服大草原！三万步兵出关，诱杀五万铁骑",
+      "title_para_idx": 9662,
+      "start_para": 9662,
+      "end_para": 9774,
+      "para_count": 113,
+      "char_count": 2937,
+      "non_whitespace_char_count": 2928,
+      "scene_count": 3,
+      "raw_scenes": [
+        {
+          "para_idx": 9663,
+          "line_in_episode": 1,
+          "raw_line": "【御书房·次日清晨】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9725,
+          "line_in_episode": 63,
+          "raw_line": "【京城北门外·十里长亭·三日后晨】",
+          "standard_scene": "京城北门_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9751,
+          "line_in_episode": 89,
+          "raw_line": "【极北汗庭王帐·数日后】",
+          "standard_scene": "极北汗庭金顶大帐_帐内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 57,
+      "file": "raw/ep057.txt",
+      "title": "第57集 真理只在射程内！无人机轰灭五万铁骑，草原连夜跪降",
+      "title_para_idx": 9775,
+      "start_para": 9775,
+      "end_para": 9887,
+      "para_count": 113,
+      "char_count": 2796,
+      "non_whitespace_char_count": 2788,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 9776,
+          "line_in_episode": 1,
+          "raw_line": "【清水河谷高坡·日】",
+          "standard_scene": "清水河谷战场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9792,
+          "line_in_episode": 17,
+          "raw_line": "【大楚“真理阵地”·紧接上场】",
+          "standard_scene": "清水河谷大楚阵地_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9806,
+          "line_in_episode": 31,
+          "raw_line": "【清水河谷战场·紧接上场】",
+          "standard_scene": "清水河谷战场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9838,
+          "line_in_episode": 63,
+          "raw_line": "【大楚中军大帐外·一个时辰后】",
+          "standard_scene": "大楚中军大帐_帐外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9874,
+          "line_in_episode": 99,
+          "raw_line": "【极北草原官道 & 大楚军营外·数日后】",
+          "standard_scene": "极北草原_室外_白天",
+          "secondary_scenes": [
+            "大楚中军大帐_帐外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 58,
+      "file": "raw/ep058.txt",
+      "title": "第58集 草原之王，罚去养马",
+      "title_para_idx": 9888,
+      "start_para": 9888,
+      "end_para": 10099,
+      "para_count": 212,
+      "char_count": 3592,
+      "non_whitespace_char_count": 3589,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 9889,
+          "line_in_episode": 1,
+          "raw_line": "【极北汗庭·王帐外·白昼】",
+          "standard_scene": "极北汗庭金顶大帐_帐外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9931,
+          "line_in_episode": 43,
+          "raw_line": "【字幕：三日后·夜】",
+          "standard_scene": "极北汗庭金顶大帐_帐外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9937,
+          "line_in_episode": 49,
+          "raw_line": "【大楚中军大帐·夜】",
+          "standard_scene": "大楚中军大帐_帐内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 9999,
+          "line_in_episode": 111,
+          "raw_line": "【一线天山谷入口·五日后·白昼】",
+          "standard_scene": "极北一线天峡谷_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10051,
+          "line_in_episode": 163,
+          "raw_line": "【大楚大营·傍晚】",
+          "standard_scene": "大楚中军大帐_帐外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 59,
+      "file": "raw/ep059.txt",
+      "title": "第59集 封禅狼居胥，黑铁巨舰叩关",
+      "title_para_idx": 10100,
+      "start_para": 10100,
+      "end_para": 10236,
+      "para_count": 137,
+      "char_count": 2590,
+      "non_whitespace_char_count": 2584,
+      "scene_count": 3,
+      "raw_scenes": [
+        {
+          "para_idx": 10101,
+          "line_in_episode": 1,
+          "raw_line": "【狼居胥高原·白昼】",
+          "standard_scene": "狼居胥山祭坛_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10161,
+          "line_in_episode": 61,
+          "raw_line": "【京雁水泥路·十日后·白昼】",
+          "standard_scene": "京雁水泥路_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10181,
+          "line_in_episode": 81,
+          "raw_line": "【皇宫·凤鸾宫外→内殿·黄昏转夜】",
+          "standard_scene": "凤鸾宫_殿外_夜",
+          "secondary_scenes": [
+            "凤鸾宫_殿内_夜"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 60,
+      "file": "raw/ep060.txt",
+      "title": "第60集 御驾赴广州，巨炮震洋舰",
+      "title_para_idx": 10237,
+      "start_para": 10237,
+      "end_para": 10393,
+      "para_count": 157,
+      "char_count": 3123,
+      "non_whitespace_char_count": 3122,
+      "scene_count": 3,
+      "raw_scenes": [
+        {
+          "para_idx": 10238,
+          "line_in_episode": 1,
+          "raw_line": "【皇宫·金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10316,
+          "line_in_episode": 79,
+          "raw_line": "【京城南门→南下官道·三日后·白昼】",
+          "standard_scene": "京城南门_室外_白天",
+          "secondary_scenes": [
+            "京城南郊官道_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 10336,
+          "line_in_episode": 99,
+          "raw_line": "【广州外海·日不落旗舰“胜利号”·数日后·白昼】",
+          "standard_scene": "胜利号_舱外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 61,
+      "file": "raw/ep061.txt",
+      "title": "第61集 朕是来旅游的，一炮轰穿补给船",
+      "title_para_idx": 10394,
+      "start_para": 10394,
+      "end_para": 10553,
+      "para_count": 160,
+      "char_count": 3009,
+      "non_whitespace_char_count": 3008,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 10395,
+          "line_in_episode": 1,
+          "raw_line": "【广州城门·白昼】",
+          "standard_scene": "广州城门_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10421,
+          "line_in_episode": 27,
+          "raw_line": "【广州南城墙·白昼】",
+          "standard_scene": "广州南城墙_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10453,
+          "line_in_episode": 59,
+          "raw_line": "【广州外海·胜利号甲板→舰长室·傍晚】",
+          "standard_scene": "胜利号_舱外_白天",
+          "secondary_scenes": [
+            "胜利号_舱内_白天"
+          ]
+        },
+        {
+          "para_idx": 10477,
+          "line_in_episode": 83,
+          "raw_line": "【广州码头→荔湾别院水榭·次日上午】",
+          "standard_scene": "广州港码头_室外_白天",
+          "secondary_scenes": [
+            "广州荔湾别院水榭_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 62,
+      "file": "raw/ep062.txt",
+      "title": "第62集 一枪吓尿洋兵，朕要白嫖铁甲舰",
+      "title_para_idx": 10554,
+      "start_para": 10554,
+      "end_para": 10710,
+      "para_count": 157,
+      "char_count": 2783,
+      "non_whitespace_char_count": 2782,
+      "scene_count": 2,
+      "raw_scenes": [
+        {
+          "para_idx": 10555,
+          "line_in_episode": 1,
+          "raw_line": "【广州·荔湾别院水榭·白昼】",
+          "standard_scene": "广州荔湾别院水榭_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10689,
+          "line_in_episode": 135,
+          "raw_line": "【广州外海·胜利号舰长室·黄昏】",
+          "standard_scene": "胜利号_舱内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 63,
+      "file": "raw/ep063.txt",
+      "title": "第63集 坐地起价气吐洋将，汉奸暗炸巨炮",
+      "title_para_idx": 10711,
+      "start_para": 10711,
+      "end_para": 10895,
+      "para_count": 185,
+      "char_count": 3087,
+      "non_whitespace_char_count": 3086,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 10712,
+          "line_in_episode": 1,
+          "raw_line": "【广州·行宫·白昼】",
+          "standard_scene": "广州行宫正殿_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10734,
+          "line_in_episode": 23,
+          "raw_line": "【广州外海·“胜利号”甲板·次日上午】",
+          "standard_scene": "胜利号_舱外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10770,
+          "line_in_episode": 59,
+          "raw_line": "【“胜利号”·动力舱·白昼】",
+          "standard_scene": "胜利号动力舱_舱内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10838,
+          "line_in_episode": 127,
+          "raw_line": "【广州行宫→官道·数日后·白昼】",
+          "standard_scene": "广州行宫正殿_殿内_白天",
+          "secondary_scenes": [
+            "广州城外官道_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 10852,
+          "line_in_episode": 141,
+          "raw_line": "【广州某处偏僻民宅·楚逸离京第三日·夜】",
+          "standard_scene": "广州偏僻民宅_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10874,
+          "line_in_episode": 163,
+          "raw_line": "【广州南城墙炮台火药库→“胜利号”甲板·数日后·深夜】",
+          "standard_scene": "广州南城墙_室外_夜",
+          "secondary_scenes": [
+            "胜利号_舱外_夜"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 64,
+      "file": "raw/ep064.txt",
+      "title": "第64集 断水断粮围铁舰，洋将亲手扔盟友",
+      "title_para_idx": 10896,
+      "start_para": 10896,
+      "end_para": 11096,
+      "para_count": 201,
+      "char_count": 3530,
+      "non_whitespace_char_count": 3529,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 10897,
+          "line_in_episode": 1,
+          "raw_line": "【北归官道·皇家马车内·白昼】",
+          "standard_scene": "皇家马车_车内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10943,
+          "line_in_episode": 47,
+          "raw_line": "【广州外海·“胜利号”船舱·数日后·白昼】",
+          "standard_scene": "胜利号_舱内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 10987,
+          "line_in_episode": 91,
+          "raw_line": "【“胜利号”甲板与海面·白昼】",
+          "standard_scene": "胜利号_舱外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11077,
+          "line_in_episode": 181,
+          "raw_line": "【北归官道·行营大帐·数日后·傍晚】",
+          "standard_scene": "北归行营大帐_帐内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 65,
+      "file": "raw/ep065.txt",
+      "title": "第65集 万人公审斩逆贼，一笔震碎洋人胆",
+      "title_para_idx": 11097,
+      "start_para": 11097,
+      "end_para": 11269,
+      "para_count": 173,
+      "char_count": 3283,
+      "non_whitespace_char_count": 3282,
+      "scene_count": 3,
+      "raw_scenes": [
+        {
+          "para_idx": 11098,
+          "line_in_episode": 1,
+          "raw_line": "【广州行宫·大厅·白昼】",
+          "standard_scene": "广州行宫正殿_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11130,
+          "line_in_episode": 33,
+          "raw_line": "【广州外海·“胜利号”舰长室·次日·白昼】",
+          "standard_scene": "胜利号_舱内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11144,
+          "line_in_episode": 47,
+          "raw_line": "【广州城南广场·第三日·正午】",
+          "standard_scene": "广州城南广场_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 66,
+      "file": "raw/ep066.txt",
+      "title": "第66集 拆空铁甲舰！洋人设套反被薅秃",
+      "title_para_idx": 11270,
+      "start_para": 11270,
+      "end_para": 11399,
+      "para_count": 130,
+      "char_count": 3016,
+      "non_whitespace_char_count": 3011,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 11271,
+          "line_in_episode": 1,
+          "raw_line": "【广州外海·“胜利号”舰长室·黄昏】",
+          "standard_scene": "胜利号_舱内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11293,
+          "line_in_episode": 23,
+          "raw_line": "【广州行宫·正厅·两日后·白昼】",
+          "standard_scene": "广州行宫正殿_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11327,
+          "line_in_episode": 57,
+          "raw_line": "【“胜利号”舰长室 → 广州行宫·次日·白昼】",
+          "standard_scene": "胜利号_舱内_白天",
+          "secondary_scenes": [
+            "广州行宫正殿_殿内_白天"
+          ]
+        },
+        {
+          "para_idx": 11365,
+          "line_in_episode": 95,
+          "raw_line": "【广州码头 → 广州南城墙·五日后·白昼】",
+          "standard_scene": "广州港码头_室外_白天",
+          "secondary_scenes": [
+            "广州南城墙_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 67,
+      "file": "raw/ep067.txt",
+      "title": "第67集 蒸汽机炸裂！五百万两砸出特种钢",
+      "title_para_idx": 11400,
+      "start_para": 11400,
+      "end_para": 11558,
+      "para_count": 159,
+      "char_count": 3038,
+      "non_whitespace_char_count": 3037,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 11401,
+          "line_in_episode": 1,
+          "raw_line": "【广州码头·白昼】",
+          "standard_scene": "广州港码头_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11417,
+          "line_in_episode": 17,
+          "raw_line": "【京城·御书房·一月后·白昼】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11441,
+          "line_in_episode": 41,
+          "raw_line": "【广州城外·大楚皇家科学院厂房·半月后·白昼】",
+          "standard_scene": "广州皇家科学院厂房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11509,
+          "line_in_episode": 109,
+          "raw_line": "【皇家科学院·钢铁实验室·一月后·白昼】",
+          "standard_scene": "广州皇家科学院钢铁实验室_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11531,
+          "line_in_episode": 131,
+          "raw_line": "【皇家科学院厂房外空地·半月后·白昼】",
+          "standard_scene": "广州皇家科学院空地_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 68,
+      "file": "raw/ep068.txt",
+      "title": "第68集 发行大楚龙元，皇家海军剑指全球",
+      "title_para_idx": 11559,
+      "start_para": 11559,
+      "end_para": 11695,
+      "para_count": 137,
+      "char_count": 2927,
+      "non_whitespace_char_count": 2926,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 11560,
+          "line_in_episode": 1,
+          "raw_line": "【广州·皇家科学院外空地·白昼】",
+          "standard_scene": "广州皇家科学院空地_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11584,
+          "line_in_episode": 25,
+          "raw_line": "【广州行宫·书房·数日后·白昼】",
+          "standard_scene": "广州行宫书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11646,
+          "line_in_episode": 87,
+          "raw_line": "【广州海滨造船厂→行宫庭院·两月后·傍晚】",
+          "standard_scene": "广州造船厂_室外_白天",
+          "secondary_scenes": [
+            "广州行宫庭院_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 11660,
+          "line_in_episode": 101,
+          "raw_line": "【广州城外官道→京城金銮殿·半月后·清晨】",
+          "standard_scene": "广州城外官道_室外_白天",
+          "secondary_scenes": [
+            "金銮殿_大殿内_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 69,
+      "file": "raw/ep069.txt",
+      "title": "第69集 铁血废科举，铁牛火车震朝堂",
+      "title_para_idx": 11696,
+      "start_para": 11696,
+      "end_para": 11839,
+      "para_count": 144,
+      "char_count": 3088,
+      "non_whitespace_char_count": 3087,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 11697,
+          "line_in_episode": 1,
+          "raw_line": "【皇宫·金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11759,
+          "line_in_episode": 63,
+          "raw_line": "【大楚各地·蒙太奇快切·数月间】",
+          "standard_scene": "广州造船厂_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11772,
+          "line_in_episode": 76,
+          "raw_line": "【皇宫·御书房→御花园·白昼】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": [
+            "御花园_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 11820,
+          "line_in_episode": 124,
+          "raw_line": "【皇宫·金銮殿·半年后·白昼】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 70,
+      "file": "raw/ep070.txt",
+      "title": "第70集 火车轰鸣震天下，荒地一小时狂揽八百万两",
+      "title_para_idx": 11840,
+      "start_para": 11840,
+      "end_para": 11998,
+      "para_count": 159,
+      "char_count": 3269,
+      "non_whitespace_char_count": 3268,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 11841,
+          "line_in_episode": 1,
+          "raw_line": "【广州城外·广州火车站月台·一月后·白昼】",
+          "standard_scene": "广州火车站月台_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11881,
+          "line_in_episode": 41,
+          "raw_line": "【佛山火车站月台·白昼】",
+          "standard_scene": "佛山火车站月台_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11939,
+          "line_in_episode": 99,
+          "raw_line": "【佛山火车站月台·紧接·白昼】",
+          "standard_scene": "佛山火车站月台_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 11979,
+          "line_in_episode": 139,
+          "raw_line": "【京城·内阁值房·数日后·白昼】",
+          "standard_scene": "内阁值房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 71,
+      "file": "raw/ep071.txt",
+      "title": "第71集 炮轰高楼纹丝不动，洋人彻底跪服",
+      "title_para_idx": 11999,
+      "start_para": 11999,
+      "end_para": 12155,
+      "para_count": 157,
+      "char_count": 3002,
+      "non_whitespace_char_count": 3001,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 12000,
+          "line_in_episode": 1,
+          "raw_line": "【广州行宫·正殿·深夜】",
+          "standard_scene": "广州行宫正殿_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12032,
+          "line_in_episode": 33,
+          "raw_line": "【京城·内阁值房·三日后·白昼】",
+          "standard_scene": "内阁值房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12046,
+          "line_in_episode": 47,
+          "raw_line": "【佛山新城工地·数日后→两月半后·白昼】",
+          "standard_scene": "佛山新城工地_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12074,
+          "line_in_episode": 75,
+          "raw_line": "【佛山新城·皇家百货大楼前广场·三日后·白昼】",
+          "standard_scene": "佛山皇家百货大楼广场_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 72,
+      "file": "raw/ep072.txt",
+      "title": "第72集 一下午狂揽千二百万两，镇远号出征南海",
+      "title_para_idx": 12156,
+      "start_para": 12156,
+      "end_para": 12278,
+      "para_count": 123,
+      "char_count": 2903,
+      "non_whitespace_char_count": 2898,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 12157,
+          "line_in_episode": 1,
+          "raw_line": "【佛山新城·皇家百货大楼前广场·白昼】",
+          "standard_scene": "佛山皇家百货大楼广场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12195,
+          "line_in_episode": 39,
+          "raw_line": "【京城·内阁值房 → 韩府书房·数日后·白昼】",
+          "standard_scene": "内阁值房_室内_白天",
+          "secondary_scenes": [
+            "韩府书房_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 12217,
+          "line_in_episode": 61,
+          "raw_line": "【佛山新城高台 → 广州行宫·数日后·白昼】",
+          "standard_scene": "佛山新城工地_室外_白天",
+          "secondary_scenes": [
+            "广州行宫正殿_殿内_白天"
+          ]
+        },
+        {
+          "para_idx": 12247,
+          "line_in_episode": 91,
+          "raw_line": "【南海·万里石塘海域·数日后·白昼】",
+          "standard_scene": "南海万里石塘海域_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 73,
+      "file": "raw/ep073.txt",
+      "title": "第73集 零伤亡灭洋舰，造假惨胜钓大鱼",
+      "title_para_idx": 12279,
+      "start_para": 12279,
+      "end_para": 12426,
+      "para_count": 148,
+      "char_count": 3317,
+      "non_whitespace_char_count": 3314,
+      "scene_count": 3,
+      "raw_scenes": [
+        {
+          "para_idx": 12280,
+          "line_in_episode": 1,
+          "raw_line": "【南海·万里石塘海域·白昼】",
+          "standard_scene": "南海万里石塘海域_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12318,
+          "line_in_episode": 39,
+          "raw_line": "【广州行宫·御书房·白昼】",
+          "standard_scene": "广州行宫书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12368,
+          "line_in_episode": 89,
+          "raw_line": "【广州大茶馆 → 行宫御书房·半月后·白昼】",
+          "standard_scene": "广州大茶馆_室内_白天",
+          "secondary_scenes": [
+            "广州行宫书房_室内_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 74,
+      "file": "raw/ep074.txt",
+      "title": "第74集 皇家海军成立！北疆突报拓跋烈谋反",
+      "title_para_idx": 12427,
+      "start_para": 12427,
+      "end_para": 12569,
+      "para_count": 143,
+      "char_count": 3083,
+      "non_whitespace_char_count": 3082,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 12428,
+          "line_in_episode": 1,
+          "raw_line": "【广州行宫·御书房·白昼】",
+          "standard_scene": "广州行宫书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12464,
+          "line_in_episode": 37,
+          "raw_line": "【广州·户部临时官署·次日·白昼】",
+          "standard_scene": "广州户部临时官署_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12480,
+          "line_in_episode": 53,
+          "raw_line": "【广州郊外·海军基地→皇家科学院·数日后·白昼】",
+          "standard_scene": "广州海军基地_室外_白天",
+          "secondary_scenes": [
+            "广州皇家科学院厂房_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 12520,
+          "line_in_episode": 93,
+          "raw_line": "【广州城外→京雁水泥路·两月后·白昼】",
+          "standard_scene": "广州城外官道_室外_白天",
+          "secondary_scenes": [
+            "京雁水泥路_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 75,
+      "file": "raw/ep075.txt",
+      "title": "第75集 五公里炮火犁地，一枪狙杀罗斯将",
+      "title_para_idx": 12570,
+      "start_para": 12570,
+      "end_para": 12755,
+      "para_count": 186,
+      "char_count": 3519,
+      "non_whitespace_char_count": 3518,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 12571,
+          "line_in_episode": 1,
+          "raw_line": "【雁门关城头·十日后·白昼】",
+          "standard_scene": "雁门关城楼_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12591,
+          "line_in_episode": 21,
+          "raw_line": "【雁门关外·叛军阵地→楚军中军·白昼】",
+          "standard_scene": "雁门关外战场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12639,
+          "line_in_episode": 69,
+          "raw_line": "【雁门关外·战场·白昼】",
+          "standard_scene": "雁门关外战场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12711,
+          "line_in_episode": 141,
+          "raw_line": "【雁门关城门外→雁门关城楼·傍晚】",
+          "standard_scene": "雁门关城楼_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 76,
+      "file": "raw/ep076.txt",
+      "title": "第76集 军工展销锁草原，东海急报倭寇犯境",
+      "title_para_idx": 12756,
+      "start_para": 12756,
+      "end_para": 12885,
+      "para_count": 130,
+      "char_count": 3004,
+      "non_whitespace_char_count": 3003,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 12757,
+          "line_in_episode": 1,
+          "raw_line": "【雁门关·城楼议事厅·白昼】",
+          "standard_scene": "雁门关城楼议事厅_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12777,
+          "line_in_episode": 21,
+          "raw_line": "【雁门关外·古战场展销会场·半月后·白昼】",
+          "standard_scene": "雁门关外战场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12817,
+          "line_in_episode": 61,
+          "raw_line": "【回京官道·皇家马车内·数日后·白昼】",
+          "standard_scene": "皇家马车_车内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12835,
+          "line_in_episode": 79,
+          "raw_line": "【京城·皇宫御书房·数月后·白昼】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 77,
+      "file": "raw/ep077.txt",
+      "title": "第77集 双舰轰杀倭酋，水下鱼雷现世",
+      "title_para_idx": 12886,
+      "start_para": 12886,
+      "end_para": 13033,
+      "para_count": 148,
+      "char_count": 2845,
+      "non_whitespace_char_count": 2844,
+      "scene_count": 4,
+      "raw_scenes": [
+        {
+          "para_idx": 12887,
+          "line_in_episode": 1,
+          "raw_line": "【皇宫·金銮殿·白昼】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12917,
+          "line_in_episode": 31,
+          "raw_line": "【山东·青州城头·三日后·白昼】",
+          "standard_scene": "青州城楼_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 12945,
+          "line_in_episode": 59,
+          "raw_line": "【青州城墙→东面海面·黄昏】",
+          "standard_scene": "青州城楼_室外_白天",
+          "secondary_scenes": [
+            "东海海域_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 12987,
+          "line_in_episode": 101,
+          "raw_line": "【青州城街道→东海海岸·残阳如血】",
+          "standard_scene": "青州城街道_室外_白天",
+          "secondary_scenes": [
+            "东海海岸_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 78,
+      "file": "raw/ep078.txt",
+      "title": "第78集：跪下当狗？四国合围，我国直接掀桌子！",
+      "title_para_idx": 13034,
+      "start_para": 13034,
+      "end_para": 13202,
+      "para_count": 169,
+      "char_count": 2911,
+      "non_whitespace_char_count": 2909,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 13037,
+          "line_in_episode": 3,
+          "raw_line": "第一场【倭国·织田大殿·日】",
+          "standard_scene": "倭国织田大殿_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13059,
+          "line_in_episode": 25,
+          "raw_line": "第二场【大楚京城·御书房·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13099,
+          "line_in_episode": 65,
+          "raw_line": "第三场【大楚京城·金銮殿·日】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13151,
+          "line_in_episode": 117,
+          "raw_line": "第四场【日不落帝国·白金汉宫·日】",
+          "standard_scene": "白金汉宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13171,
+          "line_in_episode": 137,
+          "raw_line": "第五场【大楚京城·御书房·夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 79,
+      "file": "raw/ep079.txt",
+      "title": "第79集：流氓最高境界，黑吃黑！",
+      "title_para_idx": 13203,
+      "start_para": 13203,
+      "end_para": 13360,
+      "para_count": 158,
+      "char_count": 3170,
+      "non_whitespace_char_count": 3167,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 13206,
+          "line_in_episode": 3,
+          "raw_line": "第一场【大楚京城·金銮殿·日】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13240,
+          "line_in_episode": 37,
+          "raw_line": "第二场【大楚京城·御书房·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13276,
+          "line_in_episode": 73,
+          "raw_line": "第三场【鸿胪寺驿馆·日 → 西域边关·日（快切）】",
+          "standard_scene": "鸿胪寺驿馆_室内_白天",
+          "secondary_scenes": [
+            "西域边关_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 13294,
+          "line_in_episode": 91,
+          "raw_line": "【画面猛地快切·西域边关黄沙漫天】",
+          "standard_scene": "西域边关_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13304,
+          "line_in_episode": 101,
+          "raw_line": "第四场【大楚京城·御书房·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13334,
+          "line_in_episode": 131,
+          "raw_line": "第五场【大楚皇家科学院·后院水池·日】",
+          "standard_scene": "广州皇家科学院后院水池_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 80,
+      "file": "raw/ep080.txt",
+      "title": "第80集：水下杀手首秀！ 查理：我也不想背叛，奈何石头太重！",
+      "title_para_idx": 13361,
+      "start_para": 13361,
+      "end_para": 13529,
+      "para_count": 169,
+      "char_count": 2996,
+      "non_whitespace_char_count": 2990,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 13364,
+          "line_in_episode": 3,
+          "raw_line": "第一场【南海海面·日不落先遣旗舰广场·清晨】",
+          "standard_scene": "南海海域_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13388,
+          "line_in_episode": 27,
+          "raw_line": "第二场【广州内港·山坡阵地及海面·清晨】",
+          "standard_scene": "广州内港山坡阵地_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13420,
+          "line_in_episode": 59,
+          "raw_line": "第三场【广州内港·码头·日】",
+          "standard_scene": "广州港码头_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13464,
+          "line_in_episode": 103,
+          "raw_line": "第四场【广州码头 → 广州行宫偏殿·日】",
+          "standard_scene": "广州港码头_室外_白天",
+          "secondary_scenes": [
+            "广州行宫偏殿_殿内_白天"
+          ]
+        },
+        {
+          "para_idx": 13492,
+          "line_in_episode": 131,
+          "raw_line": "【画面快切·广州行宫偏殿】",
+          "standard_scene": "广州行宫偏殿_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13504,
+          "line_in_episode": 143,
+          "raw_line": "第五场【广州行宫偏殿·黄昏】",
+          "standard_scene": "广州行宫偏殿_殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 81,
+      "file": "raw/ep081.txt",
+      "title": "第81集：韩首辅影帝级假哭！伶仃洋百雷炸翻日不落！",
+      "title_para_idx": 13530,
+      "start_para": 13530,
+      "end_para": 13692,
+      "para_count": 163,
+      "char_count": 2890,
+      "non_whitespace_char_count": 2884,
+      "scene_count": 9,
+      "raw_scenes": [
+        {
+          "para_idx": 13533,
+          "line_in_episode": 3,
+          "raw_line": "第一场【广州行宫偏殿·日】",
+          "standard_scene": "广州行宫偏殿_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13569,
+          "line_in_episode": 39,
+          "raw_line": "第二场【大楚京城·金銮殿·日】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13589,
+          "line_in_episode": 59,
+          "raw_line": "第三场【三线快切：印度洋·皇家方舟号→西伯利亚荒原→东海海面·日】",
+          "standard_scene": "皇家方舟号_舱内_白天",
+          "secondary_scenes": [
+            "西伯利亚荒原_室外_下雪白天",
+            "东海海域_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 13591,
+          "line_in_episode": 61,
+          "raw_line": "【印度洋·皇家方舟号船长室】",
+          "standard_scene": "皇家方舟号_舱内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13599,
+          "line_in_episode": 69,
+          "raw_line": "【画面猛切·西伯利亚风雪荒原】",
+          "standard_scene": "西伯利亚荒原_室外_下雪白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13607,
+          "line_in_episode": 77,
+          "raw_line": "【画面再切·东海波涛】",
+          "standard_scene": "东海海域_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13613,
+          "line_in_episode": 83,
+          "raw_line": "第四场【广州行宫院内 → 伶仃洋前线高塔指挥所·日】",
+          "standard_scene": "广州行宫庭院_室外_白天",
+          "secondary_scenes": [
+            "伶仃洋高塔指挥所_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 13623,
+          "line_in_episode": 93,
+          "raw_line": "【画面快切·伶仃洋岸边高塔】",
+          "standard_scene": "伶仃洋高塔指挥所_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13645,
+          "line_in_episode": 115,
+          "raw_line": "第五场【伶仃洋海面·皇家方舟号舰桥及海域·日】",
+          "standard_scene": "皇家方舟号_舱外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 82,
+      "file": "raw/ep082.txt",
+      "title": "第82集：三路全灭！加特林血洗毛子，万国跪迎全球殖民！",
+      "title_para_idx": 13693,
+      "start_para": 13693,
+      "end_para": 13851,
+      "para_count": 159,
+      "char_count": 2823,
+      "non_whitespace_char_count": 2822,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 13696,
+          "line_in_episode": 3,
+          "raw_line": "第一场【伶仃洋海面·镇远号与皇家方舟号·日】",
+          "standard_scene": "伶仃洋海域_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13732,
+          "line_in_episode": 39,
+          "raw_line": "第二场【广州前线指挥所·日】",
+          "standard_scene": "广州前线指挥所_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13762,
+          "line_in_episode": 69,
+          "raw_line": "第三场【北疆·雁门关城头及关外雪地·日】",
+          "standard_scene": "雁门关城楼_室外_下雪白天",
+          "secondary_scenes": [
+            "雁门关外战场_室外_下雪白天"
+          ]
+        },
+        {
+          "para_idx": 13800,
+          "line_in_episode": 107,
+          "raw_line": "第四场【东海沿岸·织田旗舰店广场·日】",
+          "standard_scene": "织田旗舰_舱外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13816,
+          "line_in_episode": 123,
+          "raw_line": "第五场【大楚京城·金銮殿·日】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 83,
+      "file": "raw/ep083.txt",
+      "title": "第83集：炮架白金汉宫！五年磨一剑，大楚飞天震乾坤！",
+      "title_para_idx": 13852,
+      "start_para": 13852,
+      "end_para": 14012,
+      "para_count": 161,
+      "char_count": 3013,
+      "non_whitespace_char_count": 3008,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 13855,
+          "line_in_episode": 3,
+          "raw_line": "第一场【大楚京城·御书房 → 菜市口（快切）·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": [
+            "京城菜市口_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 13869,
+          "line_in_episode": 17,
+          "raw_line": "【快切·菜市口】",
+          "standard_scene": "京城菜市口_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13873,
+          "line_in_episode": 21,
+          "raw_line": "【画面切回·御书房】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13887,
+          "line_in_episode": 35,
+          "raw_line": "第二场【大楚京城·金銮殿·日】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13919,
+          "line_in_episode": 67,
+          "raw_line": "第三场【字幕：五年后·大楚京城·御书房·雨日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13943,
+          "line_in_episode": 91,
+          "raw_line": "第四场【京郊·皇家科学院秘密试验场·阴雨】",
+          "standard_scene": "京郊皇家科学院试验场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 13987,
+          "line_in_episode": 135,
+          "raw_line": "第五场【京郊·秘密试验场·阴雨】",
+          "standard_scene": "京郊皇家科学院试验场_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 84,
+      "file": "raw/ep084.txt",
+      "title": "第84集：马六甲收费站开张！荷兰人跪得比谁都快！",
+      "title_para_idx": 14013,
+      "start_para": 14013,
+      "end_para": 14179,
+      "para_count": 167,
+      "char_count": 3296,
+      "non_whitespace_char_count": 3293,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 14016,
+          "line_in_episode": 3,
+          "raw_line": "第一场【凤鸾宫·夜 → 金銮殿·次日早朝】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": [
+            "金銮殿_大殿内_白天"
+          ]
+        },
+        {
+          "para_idx": 14024,
+          "line_in_episode": 11,
+          "raw_line": "【画面快切·金銮殿·清晨】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14064,
+          "line_in_episode": 51,
+          "raw_line": "第二场【大楚京城·御书房·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14090,
+          "line_in_episode": 77,
+          "raw_line": "第三场【南海·马六甲海峡·威远号舰桥与荷兰商站·一月后·日】",
+          "standard_scene": "威远号_舱外_白天",
+          "secondary_scenes": [
+            "马六甲荷兰商站大厅_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 14102,
+          "line_in_episode": 89,
+          "raw_line": "【画面快切·荷兰东印度公司商站大厅】",
+          "standard_scene": "马六甲荷兰商站大厅_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14126,
+          "line_in_episode": 113,
+          "raw_line": "第四场【马六甲海峡码头·日】",
+          "standard_scene": "马六甲海峡码头_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14152,
+          "line_in_episode": 139,
+          "raw_line": "第五场【大楚京城·御书房·夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 85,
+      "file": "raw/ep085.txt",
+      "title": "第85集：国库一亿七千万惊呆百官！五千万修铁路，法王算盘打飞了！",
+      "title_para_idx": 14180,
+      "start_para": 14180,
+      "end_para": 14300,
+      "para_count": 121,
+      "char_count": 2661,
+      "non_whitespace_char_count": 2659,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 14183,
+          "line_in_episode": 3,
+          "raw_line": "第一场【法兰西·凡尔赛宫·日】",
+          "standard_scene": "凡尔赛宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14201,
+          "line_in_episode": 21,
+          "raw_line": "第二场【大楚京城·御书房·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14223,
+          "line_in_episode": 43,
+          "raw_line": "第三场【大楚京城·金銮殿·次日早朝】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14259,
+          "line_in_episode": 79,
+          "raw_line": "第四场【大楚京城·御书房·黄昏】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14277,
+          "line_in_episode": 97,
+          "raw_line": "第五场【大楚京城·御书房·夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 86,
+      "file": "raw/ep086.txt",
+      "title": "第86集：两千万两不要！五百马力V12轰鸣，黑鹰计划启动！",
+      "title_para_idx": 14301,
+      "start_para": 14301,
+      "end_para": 14423,
+      "para_count": 123,
+      "char_count": 2482,
+      "non_whitespace_char_count": 2478,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 14304,
+          "line_in_episode": 3,
+          "raw_line": "第一场【大楚京城大道 → 鸿胪寺驿馆·日】",
+          "standard_scene": "京城主街_室外_白天",
+          "secondary_scenes": [
+            "鸿胪寺驿馆_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 14314,
+          "line_in_episode": 13,
+          "raw_line": "【快切·鸿胪寺驿馆】",
+          "standard_scene": "鸿胪寺驿馆_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14326,
+          "line_in_episode": 25,
+          "raw_line": "第二场【大楚京城·金銮殿·第五日·日】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14358,
+          "line_in_episode": 57,
+          "raw_line": "第三场【皇家科学院·第七号保密试验车间·日】",
+          "standard_scene": "京郊皇家科学院七号实验室_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14396,
+          "line_in_episode": 95,
+          "raw_line": "第四场【大楚京城·御书房·三日后·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14408,
+          "line_in_episode": 107,
+          "raw_line": "第五场【大楚京城·御书房·夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 87,
+      "file": "raw/ep087.txt",
+      "title": "第87集：全占南洋！飞机投弹吓傻法国佬，掉包密信坑法王！",
+      "title_para_idx": 14424,
+      "start_para": 14424,
+      "end_para": 14548,
+      "para_count": 125,
+      "char_count": 2696,
+      "non_whitespace_char_count": 2692,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 14427,
+          "line_in_episode": 3,
+          "raw_line": "第一场【京城南门外三十里旷野 → 皇宫·日】",
+          "standard_scene": "京城南郊旷野_室外_白天",
+          "secondary_scenes": [
+            "凤鸾宫_殿内_白天"
+          ]
+        },
+        {
+          "para_idx": 14443,
+          "line_in_episode": 19,
+          "raw_line": "【画面快切·凤鸾宫·下午】",
+          "standard_scene": "凤鸾宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14457,
+          "line_in_episode": 33,
+          "raw_line": "第二场【大楚京城·御书房·三月后·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14473,
+          "line_in_episode": 49,
+          "raw_line": "第三场【京郊·皇家科学院秘密试验场·日】",
+          "standard_scene": "京郊皇家科学院试验场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14501,
+          "line_in_episode": 77,
+          "raw_line": "第四场【皇家科学院试验场·随后】",
+          "standard_scene": "京郊皇家科学院试验场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14523,
+          "line_in_episode": 99,
+          "raw_line": "第五场【大楚京城·行宫御书房·傍晚】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 88,
+      "file": "raw/ep088.txt",
+      "title": "第88集：一句点破吓破法国胆！两小时闪击锡兰，印度洋变大楚内海！",
+      "title_para_idx": 14549,
+      "start_para": 14549,
+      "end_para": 14691,
+      "para_count": 143,
+      "char_count": 3005,
+      "non_whitespace_char_count": 2999,
+      "scene_count": 8,
+      "raw_scenes": [
+        {
+          "para_idx": 14552,
+          "line_in_episode": 3,
+          "raw_line": "第一场【皇家理工大学·物理楼办公室 → 造船厂船坞·日】",
+          "standard_scene": "皇家理工大学物理楼办公室_室内_白天",
+          "secondary_scenes": [
+            "广州造船厂_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 14578,
+          "line_in_episode": 29,
+          "raw_line": "【画面快切·巨大船坞】",
+          "standard_scene": "广州造船厂_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14586,
+          "line_in_episode": 37,
+          "raw_line": "第二场【九江·长江南岸江畔·日】",
+          "standard_scene": "九江长江南岸_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14610,
+          "line_in_episode": 61,
+          "raw_line": "第三场【大楚京城·御书房 → 广州海军司令部·日】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": [
+            "广州海军司令部_室内_夜"
+          ]
+        },
+        {
+          "para_idx": 14626,
+          "line_in_episode": 77,
+          "raw_line": "【画面快切·广州海军司令部】",
+          "standard_scene": "广州海军司令部_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14638,
+          "line_in_episode": 89,
+          "raw_line": "第四场【印度洋·科伦坡港外海与英军总督府·一个半月后·日】",
+          "standard_scene": "科伦坡港外海_室外_白天",
+          "secondary_scenes": [
+            "科伦坡总督府_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 14648,
+          "line_in_episode": 99,
+          "raw_line": "【画面快切·科伦坡总督府】",
+          "standard_scene": "科伦坡总督府_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14668,
+          "line_in_episode": 119,
+          "raw_line": "第五场【锡兰岛·科伦坡海滩及总督府广场·日】",
+          "standard_scene": "科伦坡海滩_室外_白天",
+          "secondary_scenes": [
+            "科伦坡总督府_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 89,
+      "file": "raw/ep089.txt",
+      "title": "第89集：日入八万两！黑鹰撕裂苍穹，同步机枪震跪法国佬！",
+      "title_para_idx": 14692,
+      "start_para": 14692,
+      "end_para": 14832,
+      "para_count": 141,
+      "char_count": 3142,
+      "non_whitespace_char_count": 3140,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 14695,
+          "line_in_episode": 3,
+          "raw_line": "第一场【大楚京城·御书房·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14709,
+          "line_in_episode": 17,
+          "raw_line": "【画面快切·半月后·御书房】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14725,
+          "line_in_episode": 33,
+          "raw_line": "第二场【九江·长江南岸与江心工程船·日】",
+          "standard_scene": "九江长江南岸_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14741,
+          "line_in_episode": 49,
+          "raw_line": "【快切·一月后·长江江心】",
+          "standard_scene": "九江长江江心_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14747,
+          "line_in_episode": 55,
+          "raw_line": "第三场【皇家科学院·黑鹰研发车间·日】",
+          "standard_scene": "京郊皇家科学院黑鹰车间_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14765,
+          "line_in_episode": 73,
+          "raw_line": "第四场【京郊秘密机场·水泥跑道·三月后·日】",
+          "standard_scene": "京郊皇家秘密机场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14805,
+          "line_in_episode": 113,
+          "raw_line": "第五场【京郊秘密机场·遮阳棚与跑道·随后】",
+          "standard_scene": "京郊皇家秘密机场_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 90,
+      "file": "raw/ep090.txt",
+      "title": "第90集：五十艘联军围港！千钧一发，三架黑鹰点火升空！",
+      "title_para_idx": 14833,
+      "start_para": 14833,
+      "end_para": 14962,
+      "para_count": 130,
+      "char_count": 2915,
+      "non_whitespace_char_count": 2911,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 14836,
+          "line_in_episode": 3,
+          "raw_line": "第一场【京郊秘密试验场·一月后·日】",
+          "standard_scene": "京郊皇家科学院试验场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14862,
+          "line_in_episode": 29,
+          "raw_line": "第二场【京城南站·豪华蒸汽列车车厢·三日后·日】",
+          "standard_scene": "皇家蒸汽列车_舱内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14882,
+          "line_in_episode": 49,
+          "raw_line": "第三场【法兰西·凡尔赛宫 → 广州珠江口造船厂·日】",
+          "standard_scene": "凡尔赛宫_殿内_白天",
+          "secondary_scenes": [
+            "广州造船厂_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 14884,
+          "line_in_episode": 51,
+          "raw_line": "【凡尔赛宫】",
+          "standard_scene": "凡尔赛宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14894,
+          "line_in_episode": 61,
+          "raw_line": "【画面快切·广州珠江口造船厂】",
+          "standard_scene": "广州造船厂_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14906,
+          "line_in_episode": 73,
+          "raw_line": "第四场【印度洋·锡兰科伦坡港外海与要塞指挥塔·十日后·日】",
+          "standard_scene": "科伦坡港外海_室外_白天",
+          "secondary_scenes": [
+            "科伦坡港要塞指挥塔_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 14932,
+          "line_in_episode": 99,
+          "raw_line": "第五场【科伦坡港要塞指挥塔与后方水泥跑道·次日·日】",
+          "standard_scene": "科伦坡港要塞指挥塔_室外_白天",
+          "secondary_scenes": [
+            "科伦坡水泥跑道_室外_白天"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 91,
+      "file": "raw/ep091.txt",
+      "title": "第91集：黑鹰屠舰活捉统帅！索赔六亿两，要在伦敦建租界！",
+      "title_para_idx": 14963,
+      "start_para": 14963,
+      "end_para": 15092,
+      "para_count": 130,
+      "char_count": 2869,
+      "non_whitespace_char_count": 2865,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 14966,
+          "line_in_episode": 3,
+          "raw_line": "第一场【印度洋·科伦坡外海与云端·日】",
+          "standard_scene": "科伦坡港外海_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 14998,
+          "line_in_episode": 35,
+          "raw_line": "第二场【科伦坡港口防波堤与海面·日】",
+          "standard_scene": "科伦坡港口防波堤_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15026,
+          "line_in_episode": 63,
+          "raw_line": "第三场【广州行宫·凉亭·日】",
+          "standard_scene": "广州行宫庭院_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15048,
+          "line_in_episode": 85,
+          "raw_line": "第四场【皇家理工大学物理实验室 → 行宫书房·日】",
+          "standard_scene": "皇家理工大学物理实验室_室内_白天",
+          "secondary_scenes": [
+            "广州行宫书房_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 15058,
+          "line_in_episode": 95,
+          "raw_line": "【画面快切·行宫书房】",
+          "standard_scene": "广州行宫书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15068,
+          "line_in_episode": 105,
+          "raw_line": "第五场【广州城·西洋秘密洋行·次日·日】",
+          "standard_scene": "广州西洋洋行_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 92,
+      "file": "raw/ep092.txt",
+      "title": "第92集：欧洲彻底崩盘！列强逛完大楚，连夜心态稀碎！",
+      "title_para_idx": 15093,
+      "start_para": 15093,
+      "end_para": 15221,
+      "para_count": 129,
+      "char_count": 2840,
+      "non_whitespace_char_count": 2830,
+      "scene_count": 9,
+      "raw_scenes": [
+        {
+          "para_idx": 15096,
+          "line_in_episode": 3,
+          "raw_line": "第一场【欧洲三线快切：伦敦议会 → 巴黎凡尔赛宫 → 阿姆斯特丹议会·日】",
+          "standard_scene": "伦敦白金汉宫议会下院_室内_白天",
+          "secondary_scenes": [
+            "凡尔赛宫_殿内_白天",
+            "阿姆斯特丹议会_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 15098,
+          "line_in_episode": 5,
+          "raw_line": "【伦敦·白金汉宫议会下院】",
+          "standard_scene": "伦敦白金汉宫议会下院_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15112,
+          "line_in_episode": 19,
+          "raw_line": "【快切·巴黎凡尔赛宫】",
+          "standard_scene": "凡尔赛宫_殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15116,
+          "line_in_episode": 23,
+          "raw_line": "【快切·阿姆斯特丹议会】",
+          "standard_scene": "阿姆斯特丹议会_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15122,
+          "line_in_episode": 29,
+          "raw_line": "第二场【广州行宫书房·日】",
+          "standard_scene": "广州行宫书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15148,
+          "line_in_episode": 55,
+          "raw_line": "第三场【广州行宫书房·随后】",
+          "standard_scene": "广州行宫书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15172,
+          "line_in_episode": 79,
+          "raw_line": "第四场【广州港外海 → 广州港码头·数日后·日】",
+          "standard_scene": "广州港外海_室外_白天",
+          "secondary_scenes": [
+            "广州港码头_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 15200,
+          "line_in_episode": 107,
+          "raw_line": "第五场【广州与佛山新城三日快切 → 皇家酒店宴会厅·第三夜】",
+          "standard_scene": "广州造船厂_室外_白天",
+          "secondary_scenes": [
+            "佛山皇家酒店顶层宴会厅_室内_夜"
+          ]
+        },
+        {
+          "para_idx": 15208,
+          "line_in_episode": 115,
+          "raw_line": "【第三夜·佛山新城皇家酒店顶层】",
+          "standard_scene": "佛山皇家酒店顶层宴会厅_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 93,
+      "file": "raw/ep093.txt",
+      "title": "第93集：拖一天加一千万！无线电吓破列强胆，爆出核聚变图纸！",
+      "title_para_idx": 15222,
+      "start_para": 15222,
+      "end_para": 15337,
+      "para_count": 116,
+      "char_count": 2832,
+      "non_whitespace_char_count": 2828,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 15225,
+          "line_in_episode": 3,
+          "raw_line": "第一场【广州总督府·议事大厅·日】",
+          "standard_scene": "广州总督府议事大厅_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15247,
+          "line_in_episode": 25,
+          "raw_line": "第二场【广州总督府 → 广州行宫院内·数日后·夜】",
+          "standard_scene": "广州总督府议事大厅_室内_白天",
+          "secondary_scenes": [
+            "广州行宫庭院_室外_夜"
+          ]
+        },
+        {
+          "para_idx": 15249,
+          "line_in_episode": 27,
+          "raw_line": "【快切·议事大厅】",
+          "standard_scene": "广州总督府议事大厅_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15259,
+          "line_in_episode": 37,
+          "raw_line": "【画面快切·广州行宫院内·夜】",
+          "standard_scene": "广州行宫庭院_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15275,
+          "line_in_episode": 53,
+          "raw_line": "第三场【广州总督府·议事大厅·次日·日】",
+          "standard_scene": "广州总督府议事大厅_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15299,
+          "line_in_episode": 77,
+          "raw_line": "第四场【广州总督府·议事大厅·随后】",
+          "standard_scene": "广州总督府议事大厅_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15317,
+          "line_in_episode": 95,
+          "raw_line": "第五场【广州行宫·书房·夜】",
+          "standard_scene": "广州行宫书房_室内_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 94,
+      "file": "raw/ep094.txt",
+      "title": "第94集：数钱数到手抽筋！新大陆叛乱，朕拿三千死囚试新枪！",
+      "title_para_idx": 15338,
+      "start_para": 15338,
+      "end_para": 15452,
+      "para_count": 115,
+      "char_count": 2560,
+      "non_whitespace_char_count": 2556,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 15341,
+          "line_in_episode": 3,
+          "raw_line": "第一场【广州港码头·日】",
+          "standard_scene": "广州港码头_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15363,
+          "line_in_episode": 25,
+          "raw_line": "第二场【广州行宫书房·日】",
+          "standard_scene": "广州行宫书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15389,
+          "line_in_episode": 51,
+          "raw_line": "第三场【大楚京城·金銮殿 → 御书房·日】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": [
+            "御书房_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 15397,
+          "line_in_episode": 59,
+          "raw_line": "【快切·御书房·下午】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15409,
+          "line_in_episode": 71,
+          "raw_line": "第四场【新大陆（澳洲）·战俘营地·日】",
+          "standard_scene": "新大陆战俘营地_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15427,
+          "line_in_episode": 89,
+          "raw_line": "第五场【大楚京城·御书房·黄昏】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 95,
+      "file": "raw/ep095.txt",
+      "title": "第95集：恶人自有恶人磨！三千疯狗配神兵，提刀杀向新大陆！",
+      "title_para_idx": 15453,
+      "start_para": 15453,
+      "end_para": 15598,
+      "para_count": 146,
+      "char_count": 3146,
+      "non_whitespace_char_count": 3144,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 15456,
+          "line_in_episode": 3,
+          "raw_line": "第一场【广州行宫·御书房·日】",
+          "standard_scene": "广州行宫书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15478,
+          "line_in_episode": 25,
+          "raw_line": "第二场【广州大牢·死囚区·三日后·日】",
+          "standard_scene": "广州大牢死囚区_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15498,
+          "line_in_episode": 45,
+          "raw_line": "第三场【广州大牢·死囚区·随后】",
+          "standard_scene": "广州大牢死囚区_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15538,
+          "line_in_episode": 85,
+          "raw_line": "第四场【广州郊外·秘密军营校场·三日后·日】",
+          "standard_scene": "广州郊外秘密军营校场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15558,
+          "line_in_episode": 105,
+          "raw_line": "第五场【秘密军营校场·随后】",
+          "standard_scene": "广州郊外秘密军营校场_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 96,
+      "file": "raw/ep096.txt",
+      "title": "第96集：飞一趟烧十万！刀枪不入三千疯狗，血洗黄金王座！",
+      "title_para_idx": 15599,
+      "start_para": 15599,
+      "end_para": 15712,
+      "para_count": 114,
+      "char_count": 2544,
+      "non_whitespace_char_count": 2540,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 15602,
+          "line_in_episode": 3,
+          "raw_line": "第一场【京城·皇家秘密机场·日】",
+          "standard_scene": "京郊皇家秘密机场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15622,
+          "line_in_episode": 23,
+          "raw_line": "第二场【新大陆·威廉营地总督府 → 后山金矿洞·日】",
+          "standard_scene": "新大陆威廉总督府_室内_白天",
+          "secondary_scenes": [
+            "新大陆后山金矿洞_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 15632,
+          "line_in_episode": 33,
+          "raw_line": "【画面快切·昏暗金矿洞】",
+          "standard_scene": "新大陆后山金矿洞_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15646,
+          "line_in_episode": 47,
+          "raw_line": "第三场【新大陆海岸·观察哨与沙滩·日】",
+          "standard_scene": "新大陆海岸沙滩_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15662,
+          "line_in_episode": 63,
+          "raw_line": "第四场【威廉营寨外围与围墙·日】",
+          "standard_scene": "新大陆威廉营寨_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15682,
+          "line_in_episode": 83,
+          "raw_line": "第五场【威廉营寨·战火纷飞·日】",
+          "standard_scene": "新大陆威廉营寨_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 97,
+      "file": "raw/ep097.txt",
+      "title": "第97集：百弹抹平总督府！疯狗封侯，铁血筑起镇远城！",
+      "title_para_idx": 15713,
+      "start_para": 15713,
+      "end_para": 15840,
+      "para_count": 128,
+      "char_count": 2754,
+      "non_whitespace_char_count": 2753,
+      "scene_count": 6,
+      "raw_scenes": [
+        {
+          "para_idx": 15716,
+          "line_in_episode": 3,
+          "raw_line": "第一场【新大陆·威廉总督府及五百丈高空·日】",
+          "standard_scene": "新大陆威廉总督府_室内_白天",
+          "secondary_scenes": [
+            "黑鹰战机_舱内_白天"
+          ]
+        },
+        {
+          "para_idx": 15734,
+          "line_in_episode": 21,
+          "raw_line": "【画面猛切·五百丈高空·黑鹰长机座舱】",
+          "standard_scene": "黑鹰战机_舱内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15752,
+          "line_in_episode": 39,
+          "raw_line": "第二场【新大陆·营地废墟与后山金矿洞·日】",
+          "standard_scene": "新大陆营地废墟_室外_白天",
+          "secondary_scenes": [
+            "新大陆后山金矿洞_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 15780,
+          "line_in_episode": 67,
+          "raw_line": "第三场【大楚京城·御书房·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15792,
+          "line_in_episode": 79,
+          "raw_line": "第四场【新大陆·营地广场·半月后·日】",
+          "standard_scene": "新大陆营地广场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15814,
+          "line_in_episode": 101,
+          "raw_line": "第五场【新大陆·镇远城广场与码头·数月后·日】",
+          "standard_scene": "新大陆镇远城广场_室外_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 98,
+      "file": "raw/ep098.txt",
+      "title": "第98集：老臣逼宫选秀？朕反手办选美大赛卖门票！",
+      "title_para_idx": 15841,
+      "start_para": 15841,
+      "end_para": 15949,
+      "para_count": 109,
+      "char_count": 2574,
+      "non_whitespace_char_count": 2570,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 15843,
+          "line_in_episode": 2,
+          "raw_line": "第一场【帝国盛世快切：广州港 → 长江大桥 → 造船厂·日】",
+          "standard_scene": "广州港码头_室外_白天",
+          "secondary_scenes": [
+            "九江长江大桥_室外_白天",
+            "广州造船厂_室外_白天"
+          ]
+        },
+        {
+          "para_idx": 15853,
+          "line_in_episode": 12,
+          "raw_line": "第二场【大楚京城·金銮殿·日】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15881,
+          "line_in_episode": 40,
+          "raw_line": "第三场【大楚京城·金銮殿·随后】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15903,
+          "line_in_episode": 62,
+          "raw_line": "第四场【大楚京城·金銮殿·次日早朝】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15927,
+          "line_in_episode": 86,
+          "raw_line": "第五场【大楚京城·金銮殿·随后】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 99,
+      "file": "raw/ep099.txt",
+      "title": "第99集：西洋公主卷汉语！选美旗袍配丝袜，首辅当场破防！",
+      "title_para_idx": 15950,
+      "start_para": 15950,
+      "end_para": 16069,
+      "para_count": 120,
+      "char_count": 2781,
+      "non_whitespace_char_count": 2775,
+      "scene_count": 8,
+      "raw_scenes": [
+        {
+          "para_idx": 15952,
+          "line_in_episode": 2,
+          "raw_line": "第一场【京城官府报名点 → 广州十三行 → 组委会花厅·日】",
+          "standard_scene": "京城官府报名点_室外_白天",
+          "secondary_scenes": [
+            "广州十三行洋行_室内_白天",
+            "选美组委会花厅_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 15958,
+          "line_in_episode": 8,
+          "raw_line": "【快切·广州十三行豪华洋行】",
+          "standard_scene": "广州十三行洋行_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15964,
+          "line_in_episode": 14,
+          "raw_line": "【快切·一月后·选美组委会花厅】",
+          "standard_scene": "选美组委会花厅_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 15976,
+          "line_in_episode": 26,
+          "raw_line": "第二场【皇家理工大学物理实验室 → 金銮殿·次日早朝】",
+          "standard_scene": "皇家理工大学物理实验室_室内_白天",
+          "secondary_scenes": [
+            "金銮殿_大殿内_白天"
+          ]
+        },
+        {
+          "para_idx": 15986,
+          "line_in_episode": 36,
+          "raw_line": "【画面快切·次日金銮殿】",
+          "standard_scene": "金銮殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16006,
+          "line_in_episode": 56,
+          "raw_line": "第三场【广州总督府花厅·一月后·日】",
+          "standard_scene": "广州总督府花厅_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16020,
+          "line_in_episode": 70,
+          "raw_line": "第四场【京城皇家大学城·露天大剧院·三月后·夜】",
+          "standard_scene": "大楚皇家大剧院_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16048,
+          "line_in_episode": 98,
+          "raw_line": "第五场【大楚皇家大剧院·T台与皇家包厢·夜】",
+          "standard_scene": "大楚皇家大剧院_室外_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 100,
+      "file": "raw/ep100.txt",
+      "title": "第100集：吉他炸场！朕骗了天下，科举开女科惊哭韩首辅！",
+      "title_para_idx": 16070,
+      "start_para": 16070,
+      "end_para": 16203,
+      "para_count": 134,
+      "char_count": 2849,
+      "non_whitespace_char_count": 2849,
+      "scene_count": 5,
+      "raw_scenes": [
+        {
+          "para_idx": 16072,
+          "line_in_episode": 2,
+          "raw_line": "第一场【大楚皇家大剧院·舞台与裁判席·夜】",
+          "standard_scene": "大楚皇家大剧院_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16102,
+          "line_in_episode": 32,
+          "raw_line": "第二场【大楚皇家大剧院·皇家包厢与舞台·夜】",
+          "standard_scene": "大楚皇家大剧院_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16122,
+          "line_in_episode": 52,
+          "raw_line": "第三场【大楚皇家大剧院·舞台与皇家包厢·夜】",
+          "standard_scene": "大楚皇家大剧院_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16150,
+          "line_in_episode": 80,
+          "raw_line": "第四场【大楚皇家大剧院·舞台·夜】",
+          "standard_scene": "大楚皇家大剧院_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16176,
+          "line_in_episode": 106,
+          "raw_line": "第五场【大楚皇家大剧院·全场与皇家包厢·夜】",
+          "standard_scene": "大楚皇家大剧院_室外_夜",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 101,
+      "file": "raw/ep101.txt",
+      "title": "第101集：点亮人造太阳！二十七国跪签公约，系统功成退场！",
+      "title_para_idx": 16204,
+      "start_para": 16204,
+      "end_para": 16350,
+      "para_count": 147,
+      "char_count": 3217,
+      "non_whitespace_char_count": 3211,
+      "scene_count": 7,
+      "raw_scenes": [
+        {
+          "para_idx": 16206,
+          "line_in_episode": 2,
+          "raw_line": "第一场【字幕：五年后 · 大楚京城·御书房·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16236,
+          "line_in_episode": 32,
+          "raw_line": "第二场【京郊·皇家科学院 → 凤鸾宫·夜】",
+          "standard_scene": "京郊皇家科学院_室外_白天",
+          "secondary_scenes": [
+            "凤鸾宫_殿内_夜"
+          ]
+        },
+        {
+          "para_idx": 16246,
+          "line_in_episode": 42,
+          "raw_line": "【画面快切·凤鸾宫·夜】",
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16254,
+          "line_in_episode": 50,
+          "raw_line": "第三场【大楚京城·御书房·次日 → 西郊天下殿·一月后·日】",
+          "standard_scene": "御书房_室内_白天",
+          "secondary_scenes": [
+            "天下殿_大殿外_白天"
+          ]
+        },
+        {
+          "para_idx": 16268,
+          "line_in_episode": 64,
+          "raw_line": "【画面快切·一月后·京城西郊·天下殿】",
+          "standard_scene": "天下殿_大殿外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16278,
+          "line_in_episode": 74,
+          "raw_line": "第四场【大楚京城·天下殿·日】",
+          "standard_scene": "天下殿_大殿内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16320,
+          "line_in_episode": 116,
+          "raw_line": "第五场【大楚京城·天下殿·午后】",
+          "standard_scene": "天下殿_大殿内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    },
+    {
+      "episode": 102,
+      "file": "raw/ep102.txt",
+      "title": "第102集（大结局）：千古一帝！这万里星河，是朕亲手踹出来的！",
+      "title_para_idx": 16351,
+      "start_para": 16351,
+      "end_para": 16486,
+      "para_count": 136,
+      "char_count": 2787,
+      "non_whitespace_char_count": 2787,
+      "scene_count": 9,
+      "raw_scenes": [
+        {
+          "para_idx": 16353,
+          "line_in_episode": 2,
+          "raw_line": "第一场【大楚京城·御书房·夜】",
+          "standard_scene": "御书房_室内_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16393,
+          "line_in_episode": 42,
+          "raw_line": "第二场【京城·承天门城楼·夜】",
+          "standard_scene": "承天门城楼_室外_夜",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16407,
+          "line_in_episode": 56,
+          "raw_line": "第三场【三百年史书旁白＋群像终章快切·日】",
+          "standard_scene": "国史馆_室内_白天",
+          "secondary_scenes": [
+            "韩府书房_室内_白天",
+            "户部银库_室内_白天",
+            "凤鸾宫偏殿_殿外_白天",
+            "京郊皇家科学院七号实验室_室内_白天"
+          ]
+        },
+        {
+          "para_idx": 16413,
+          "line_in_episode": 62,
+          "raw_line": "【快切·韩府书房】",
+          "standard_scene": "韩府书房_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16423,
+          "line_in_episode": 72,
+          "raw_line": "【快切·户部银库】",
+          "standard_scene": "户部银库_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16429,
+          "line_in_episode": 78,
+          "raw_line": "【快切·凤鸾宫偏殿院内】",
+          "standard_scene": "凤鸾宫偏殿_殿外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16435,
+          "line_in_episode": 84,
+          "raw_line": "【快切·皇家科学院七号实验室】",
+          "standard_scene": "京郊皇家科学院七号实验室_室内_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16441,
+          "line_in_episode": 90,
+          "raw_line": "第四场【京城南郊·皇家机场跑道·日】",
+          "standard_scene": "京郊皇家秘密机场_室外_白天",
+          "secondary_scenes": []
+        },
+        {
+          "para_idx": 16453,
+          "line_in_episode": 102,
+          "raw_line": "第五场【银白双发客机机舱及万米云端·日】",
+          "standard_scene": "双发客机_舱内_白天",
+          "secondary_scenes": []
+        }
+      ]
+    }
+  ]
+}

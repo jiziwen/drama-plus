@@ -245,7 +245,7 @@ async function load() {
     }
     stylePresets.value = merged
     if (!form.value.style && stylePresets.value.length) {
-      form.value.style = stylePresets.value[0].id
+      form.value.style = (stylePresets.value.find(p => p.id === 'empty') || stylePresets.value[0]).id
     }
   } catch (e) {
     toastError(e)

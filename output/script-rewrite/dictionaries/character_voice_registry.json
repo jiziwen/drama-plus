@@ -1,0 +1,4415 @@
+{
+  "meta": {
+    "version": "1.0",
+    "total_episodes": 102,
+    "aligned_with_entity_replacements": true,
+    "entity_replacement_source": "dictionaries/entity_replacements.json",
+    "asset_naming_rules": {
+      "format": "人物名称_服装[_当前人的状态]",
+      "clothing_principles": [
+        "服装名称必须极简且全局统一，同一角色同类型服装全局锁定唯一名称（如 楚逸_龙袍、苏威_紫色官袍、韩正道_红色官袍）。",
+        "严禁将人物神态、伤病或脏污状态混入服装名（严禁出现 褶皱龙袍、病弱龙袍、沾灰常服、染血战甲、破损官袍 等写法）。",
+        "第三段状态仅在剧情确有明显视觉变化时添加，无特殊视觉状态时仅保留两段 人物名称_服装。"
+      ],
+      "allowed_states": [
+        "带血迹",
+        "带伤",
+        "断袖",
+        "衣衫破损",
+        "湿身",
+        "蒙面"
+      ],
+      "forbidden_costume_patterns": [
+        "褶皱",
+        "病弱",
+        "沾灰",
+        "染血",
+        "破损",
+        "脏污",
+        "狼狈",
+        "凌乱",
+        "残破",
+        "湿透",
+        "歪斜"
+      ]
+    },
+    "voice_format_rule": {
+      "individual": "角色名＝⏱️[音色描述（年龄左右）]｜年龄岁",
+      "group": "群众名＝⏱️[群体声音描述]｜XX岁",
+      "strict_symbols": "全角等号 ＝、计时器图标 ⏱️、半角方括号 [...]、全角竖线 ｜"
+    },
+    "user_locked_baseline_voices": {
+      "楚逸": "楚逸＝⏱️[清朗明亮青年男声（24岁左右）]｜24岁",
+      "李太后": "李太后＝⏱️[雍容沉稳中年女声（45岁左右）]｜45岁",
+      "苏威": "苏威＝⏱️[低沉威严中年男声（50岁左右）]｜50岁",
+      "赵横": "赵横＝⏱️[粗犷沉稳中年男声（35岁左右）]｜35岁",
+      "珍珠": "珍珠＝⏱️[温婉端庄青年女声（22岁左右）]｜22岁",
+      "震惊续命系统": "震惊续命系统＝⏱️[冰冷平稳机械女声（25岁左右）]｜25岁",
+      "慈宁宫宫女群": "慈宁宫宫女群＝⏱️[侍立宫女齐声]｜20岁"
+    },
+    "stats": {
+      "total_characters": 190,
+      "total_groups": 14,
+      "total_locked_voices": 204,
+      "total_creatures": 8,
+      "total_speaker_aliases": 401
+    }
+  },
+  "characters": {
+    "楚逸": {
+      "canonical_name": "楚逸",
+      "category": "核心主角",
+      "gender": "男",
+      "age": 24,
+      "role": "大楚皇帝（穿越者），机敏果决、幽默毒舌、杀伐果断",
+      "default_costume": "龙袍",
+      "costumes": [
+        "龙袍",
+        "玄甲",
+        "常服"
+      ],
+      "asset_examples": [
+        "楚逸_龙袍",
+        "楚逸_玄甲",
+        "楚逸_常服"
+      ],
+      "voice_tag": "楚逸＝⏱️[清朗明亮青年男声（24岁左右）]｜24岁",
+      "aliases": [
+        "陛下",
+        "皇上",
+        "永兴帝"
+      ],
+      "episodes": "ep001-ep102"
+    },
+    "苏婉儿": {
+      "canonical_name": "苏婉儿",
+      "category": "核心主角",
+      "gender": "女",
+      "age": 22,
+      "role": "大楚皇后，苏威之女，外冷内慧、深明大义、坚定站在楚逸身侧",
+      "default_costume": "红色凤袍",
+      "costumes": [
+        "红色凤袍",
+        "素色常服"
+      ],
+      "asset_examples": [
+        "苏婉儿_红色凤袍",
+        "苏婉儿_素色常服"
+      ],
+      "voice_tag": "苏婉儿＝⏱️[清冷温润青年女声（22岁左右）]｜22岁",
+      "aliases": [
+        "皇后",
+        "皇后娘娘"
+      ],
+      "episodes": "ep004-ep102"
+    },
+    "钱多多": {
+      "canonical_name": "钱多多",
+      "category": "核心主角",
+      "gender": "男",
+      "age": 38,
+      "role": "原名钱有德，死牢获赦后任户部尚书，爱财精明、忠心耿耿、擅长商战敛财",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍",
+        "囚服"
+      ],
+      "asset_examples": [
+        "钱多多_红色官袍",
+        "钱多多_囚服"
+      ],
+      "voice_tag": "钱多多＝⏱️[圆滑机灵中年男声（38岁左右）]｜38岁",
+      "aliases": [
+        "钱有德",
+        "钱大人",
+        "钱尚书"
+      ],
+      "episodes": "ep003-ep102"
+    },
+    "韩正道": {
+      "canonical_name": "韩正道",
+      "category": "核心主角",
+      "gender": "男",
+      "age": 73,
+      "role": "三朝元老、内阁首辅，刚正死谏、忠心为国，后成为大楚改革与开拓核心重臣",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍",
+        "常服"
+      ],
+      "asset_examples": [
+        "韩正道_红色官袍",
+        "韩正道_常服"
+      ],
+      "voice_tag": "韩正道＝⏱️[苍老浑厚老年男声（73岁左右）]｜73岁",
+      "aliases": [
+        "韩首辅",
+        "老首辅",
+        "韩大人"
+      ],
+      "episodes": "ep001-ep102"
+    },
+    "小福子": {
+      "canonical_name": "小福子",
+      "category": "核心主角",
+      "gender": "男",
+      "age": 18,
+      "role": "楚逸贴身小太监，胆小忠心、嘴快机敏，随驾左右兼顾宫廷与军前差事",
+      "default_costume": "太监服",
+      "costumes": [
+        "太监服",
+        "战甲"
+      ],
+      "asset_examples": [
+        "小福子_太监服",
+        "小福子_战甲"
+      ],
+      "voice_tag": "小福子＝⏱️[尖细机灵少年男声（18岁左右）]｜18岁",
+      "aliases": [
+        "福公公"
+      ],
+      "episodes": "ep001-ep101"
+    },
+    "程虎": {
+      "canonical_name": "程虎",
+      "category": "核心主角",
+      "gender": "男",
+      "age": 34,
+      "role": "京营中卫指挥使、北伐与京营主力猛将，粗犷豪爽、忠勇善战",
+      "default_costume": "黑铁战甲",
+      "costumes": [
+        "黑铁战甲",
+        "常服"
+      ],
+      "asset_examples": [
+        "程虎_黑铁战甲",
+        "程虎_常服"
+      ],
+      "voice_tag": "程虎＝⏱️[洪亮刚猛中年男声（34岁左右）]｜34岁",
+      "aliases": [
+        "程将军"
+      ],
+      "episodes": "ep015-ep082"
+    },
+    "宋景明": {
+      "canonical_name": "宋景明",
+      "category": "核心主角",
+      "gender": "男",
+      "age": 58,
+      "role": "工部尚书、后任大楚皇家科学院院长（科圣公），潜心格物钻研军工与蒸汽航空科技",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍",
+        "青色长袍"
+      ],
+      "asset_examples": [
+        "宋景明_红色官袍",
+        "宋景明_青色长袍"
+      ],
+      "voice_tag": "宋景明＝⏱️[儒雅沉稳老年男声（58岁左右）]｜58岁",
+      "aliases": [
+        "宋大人",
+        "科圣公"
+      ],
+      "episodes": "ep052-ep102"
+    },
+    "周铁柱": {
+      "canonical_name": "周铁柱",
+      "category": "核心主角",
+      "gender": "男",
+      "age": 46,
+      "role": "皇家军工铸造大匠，满臂烫疤、技艺精湛，主导火药火炮、蒸汽机与战机试制",
+      "default_costume": "工匠短打",
+      "costumes": [
+        "工匠短打"
+      ],
+      "asset_examples": [
+        "周铁柱_工匠短打"
+      ],
+      "voice_tag": "周铁柱＝⏱️[粗哑豪爽中年男声（46岁左右）]｜46岁",
+      "aliases": [
+        "周大匠",
+        "老周"
+      ],
+      "episodes": "ep011-ep092"
+    },
+    "郑大海": {
+      "canonical_name": "郑大海",
+      "category": "核心主角",
+      "gender": "男",
+      "age": 38,
+      "role": "大楚皇家海军提督，胆大狠辣、熟稔海战，率铁甲舰队纵横四海",
+      "default_costume": "海军制服",
+      "costumes": [
+        "海军制服"
+      ],
+      "asset_examples": [
+        "郑大海_海军制服"
+      ],
+      "voice_tag": "郑大海＝⏱️[豪迈响亮中年男声（38岁左右）]｜38岁",
+      "aliases": [
+        "郑提督"
+      ],
+      "episodes": "ep072-ep091"
+    },
+    "杨铁山": {
+      "canonical_name": "杨铁山",
+      "category": "核心主角",
+      "gender": "男",
+      "age": 50,
+      "role": "镇朔关边军老将，满脸刀疤、治军死战，誓死守卫北疆门户",
+      "default_costume": "边军战甲",
+      "costumes": [
+        "边军战甲"
+      ],
+      "asset_examples": [
+        "杨铁山_边军战甲"
+      ],
+      "voice_tag": "杨铁山＝⏱️[沧桑刚毅中年男声（50岁左右）]｜50岁",
+      "aliases": [
+        "杨将军"
+      ],
+      "episodes": "ep021-ep076"
+    },
+    "李太后": {
+      "canonical_name": "李太后",
+      "category": "重要配角",
+      "gender": "女",
+      "age": 45,
+      "role": "大楚太后，擅权阴狠、与苏威联手逼宫并私通悟明，后被夺权软禁",
+      "default_costume": "紫色宫装",
+      "costumes": [
+        "紫色宫装",
+        "鹅黄常服"
+      ],
+      "asset_examples": [
+        "李太后_紫色宫装",
+        "李太后_鹅黄常服"
+      ],
+      "voice_tag": "李太后＝⏱️[雍容沉稳中年女声（45岁左右）]｜45岁",
+      "aliases": [
+        "太后李氏",
+        "太后",
+        "太后娘娘"
+      ],
+      "episodes": "ep002-ep019"
+    },
+    "苏威": {
+      "canonical_name": "苏威",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 50,
+      "role": "大楚前丞相、苏婉儿之父，老谋深算、权倾朝野，图谋逼宫造反终被楚逸覆灭",
+      "default_costume": "紫色官袍",
+      "costumes": [
+        "紫色官袍",
+        "战甲"
+      ],
+      "asset_examples": [
+        "苏威_紫色官袍",
+        "苏威_战甲"
+      ],
+      "voice_tag": "苏威＝⏱️[低沉威严中年男声（50岁左右）]｜50岁",
+      "aliases": [
+        "苏相",
+        "丞相"
+      ],
+      "episodes": "ep001-ep020"
+    },
+    "赵横": {
+      "canonical_name": "赵横",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 35,
+      "role": "原皇宫禁军统领，魁梧肃然，曾效忠太后，被楚逸震慑后归顺",
+      "default_costume": "禁军铠甲",
+      "costumes": [
+        "禁军铠甲"
+      ],
+      "asset_examples": [
+        "赵横_禁军铠甲"
+      ],
+      "voice_tag": "赵横＝⏱️[粗犷沉稳中年男声（35岁左右）]｜35岁",
+      "aliases": [
+        "赵统领"
+      ],
+      "episodes": "ep002-ep009"
+    },
+    "珍珠": {
+      "canonical_name": "珍珠",
+      "category": "重要配角",
+      "gender": "女",
+      "age": 22,
+      "role": "慈宁宫大宫女，太后心腹传话人，外表恭敬实则傲慢",
+      "default_costume": "华贵宫装",
+      "costumes": [
+        "华贵宫装"
+      ],
+      "asset_examples": [
+        "珍珠_华贵宫装"
+      ],
+      "voice_tag": "珍珠＝⏱️[温婉端庄青年女声（22岁左右）]｜22岁",
+      "aliases": [
+        "大宫女珍珠"
+      ],
+      "episodes": "ep001"
+    },
+    "翠竹": {
+      "canonical_name": "翠竹",
+      "category": "重要配角",
+      "gender": "女",
+      "age": 20,
+      "role": "苏婉儿贴身宫女，早期负责替相府传递消息",
+      "default_costume": "宫女服",
+      "costumes": [
+        "宫女服"
+      ],
+      "asset_examples": [
+        "翠竹_宫女服"
+      ],
+      "voice_tag": "翠竹＝⏱️[轻柔谨慎青年女声（20岁左右）]｜20岁",
+      "aliases": [],
+      "episodes": "ep004-ep006"
+    },
+    "刘嬷嬷": {
+      "canonical_name": "刘嬷嬷",
+      "category": "重要配角",
+      "gender": "女",
+      "age": 52,
+      "role": "慈宁宫掌事嬷嬷，替太后传旨邀楚逸赴家宴",
+      "default_costume": "嬷嬷宫装",
+      "costumes": [
+        "嬷嬷宫装"
+      ],
+      "asset_examples": [
+        "刘嬷嬷_嬷嬷宫装"
+      ],
+      "voice_tag": "刘嬷嬷＝⏱️[尖锐世故中年女声（52岁左右）]｜52岁",
+      "aliases": [
+        "掌事嬷嬷刘氏"
+      ],
+      "episodes": "ep005"
+    },
+    "赵大年": {
+      "canonical_name": "赵大年",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 32,
+      "role": "锦衣卫精锐百户，忠勇死战，屡次护卫钱多多出使西陲与边市",
+      "default_costume": "飞鱼服",
+      "costumes": [
+        "飞鱼服"
+      ],
+      "asset_examples": [
+        "赵大年_飞鱼服"
+      ],
+      "voice_tag": "赵大年＝⏱️[干练刚毅青年男声（32岁左右）]｜32岁",
+      "aliases": [
+        "赵百户",
+        "老赵"
+      ],
+      "episodes": "ep039-ep065"
+    },
+    "陈清越": {
+      "canonical_name": "陈清越",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 62,
+      "role": "礼部侍郎，清流老臣代表，常以祖制死谏，屡被楚逸奇招刷新三观",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "陈清越_蓝色官袍"
+      ],
+      "voice_tag": "陈清越＝⏱️[清亮固执老年男声（62岁左右）]｜62岁",
+      "aliases": [
+        "陈侍郎"
+      ],
+      "episodes": "ep035-ep085"
+    },
+    "宋老尚书": {
+      "canonical_name": "宋老尚书",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 65,
+      "role": "原工部老尚书，笃信古法手工，在流水线烧制琉璃现场被彻底震撼",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍"
+      ],
+      "asset_examples": [
+        "宋老尚书_红色官袍"
+      ],
+      "voice_tag": "宋老尚书＝⏱️[倔强苍老老年男声（65岁左右）]｜65岁",
+      "aliases": [],
+      "episodes": "ep037"
+    },
+    "宋怀瑾": {
+      "canonical_name": "宋怀瑾",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 56,
+      "role": "前期工部尚书，督办外城建房与边关军工，亲眼见证水泥问世",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍"
+      ],
+      "asset_examples": [
+        "宋怀瑾_红色官袍"
+      ],
+      "voice_tag": "宋怀瑾＝⏱️[谨小慎微中年男声（56岁左右）]｜56岁",
+      "aliases": [],
+      "episodes": "ep040-ep044"
+    },
+    "李德才": {
+      "canonical_name": "李德才",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 48,
+      "role": "后期新任工部尚书，主持南北大铁路与跨江大桥修建工程",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍",
+        "常服"
+      ],
+      "asset_examples": [
+        "李德才_红色官袍",
+        "李德才_常服"
+      ],
+      "voice_tag": "李德才＝⏱️[焦灼干练中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep087-ep089"
+    },
+    "刘文清": {
+      "canonical_name": "刘文清",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 36,
+      "role": "户部侍郎、钱多多得力副手，随行西陲商战并协理户部财政",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "刘文清_蓝色官袍"
+      ],
+      "voice_tag": "刘文清＝⏱️[精明细致中年男声（36岁左右）]｜36岁",
+      "aliases": [],
+      "episodes": "ep047-ep071"
+    },
+    "李卫民": {
+      "canonical_name": "李卫民",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 58,
+      "role": "澜州知府，面临洋人坚船利炮手足无措，痛哭迎驾楚逸南下",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "李卫民_蓝色官袍"
+      ],
+      "voice_tag": "李卫民＝⏱️[惶恐苍老老年男声（58岁左右）]｜58岁",
+      "aliases": [],
+      "episodes": "ep061-ep073"
+    },
+    "孙老三": {
+      "canonical_name": "孙老三",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 52,
+      "role": "工部配药老匠，左手缺两指，与周铁柱共研颗粒火药、手榴弹与开花弹",
+      "default_costume": "工匠短打",
+      "costumes": [
+        "工匠短打"
+      ],
+      "asset_examples": [
+        "孙老三_工匠短打"
+      ],
+      "voice_tag": "孙老三＝⏱️[沙哑质朴中年男声（52岁左右）]｜52岁",
+      "aliases": [],
+      "episodes": "ep011-ep052"
+    },
+    "马大海": {
+      "canonical_name": "马大海",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 42,
+      "role": "工部烧窑大匠，脸带长疤，协助研造厚壁陶罐火药与特种工艺",
+      "default_costume": "工匠短打",
+      "costumes": [
+        "工匠短打"
+      ],
+      "asset_examples": [
+        "马大海_工匠短打"
+      ],
+      "voice_tag": "马大海＝⏱️[憨厚粗犷中年男声（42岁左右）]｜42岁",
+      "aliases": [],
+      "episodes": "ep011-ep013"
+    },
+    "赵小虎": {
+      "canonical_name": "赵小虎",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 18,
+      "role": "年轻工匠学徒，胆大心细，成为大楚首位动力试飞员与王牌战机飞行员",
+      "default_costume": "飞行皮夹克",
+      "costumes": [
+        "飞行皮夹克",
+        "工匠短打"
+      ],
+      "asset_examples": [
+        "赵小虎_飞行皮夹克",
+        "赵小虎_工匠短打"
+      ],
+      "voice_tag": "赵小虎＝⏱️[朝气爽朗少年男声（18岁左右）]｜18岁",
+      "aliases": [],
+      "episodes": "ep083-ep097"
+    },
+    "张铁牛": {
+      "canonical_name": "张铁牛",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 40,
+      "role": "造船厂副提督，满身油污却干劲十足，督造航母与大型铁甲舰",
+      "default_costume": "工匠短打",
+      "costumes": [
+        "工匠短打",
+        "海军制服"
+      ],
+      "asset_examples": [
+        "张铁牛_工匠短打",
+        "张铁牛_海军制服"
+      ],
+      "voice_tag": "张铁牛＝⏱️[爽朗浑厚中年男声（40岁左右）]｜40岁",
+      "aliases": [],
+      "episodes": "ep088"
+    },
+    "陆镇溟": {
+      "canonical_name": "陆镇溟",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 30,
+      "role": "东岚总兵，铁血守城抗击海盗进犯，誓死不退",
+      "default_costume": "战甲",
+      "costumes": [
+        "战甲"
+      ],
+      "asset_examples": [
+        "陆镇溟_战甲"
+      ],
+      "voice_tag": "陆镇溟＝⏱️[刚烈铿锵青年男声（30岁左右）]｜30岁",
+      "aliases": [
+        "戚总兵"
+      ],
+      "episodes": "ep077"
+    },
+    "张猛": {
+      "canonical_name": "张猛",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 38,
+      "role": "原北地边军校尉、澜州死牢重犯（人称张屠夫），受命率三千死囚平定苍溟大陆，封镇溟侯兼首任总督",
+      "default_costume": "黑色囚服",
+      "costumes": [
+        "黑色囚服",
+        "侯爵官袍"
+      ],
+      "asset_examples": [
+        "张猛_黑色囚服",
+        "张猛_侯爵官袍"
+      ],
+      "voice_tag": "张猛＝⏱️[狠厉嘶哑中年男声（38岁左右）]｜38岁",
+      "aliases": [
+        "张屠夫",
+        "镇溟侯",
+        "张总督"
+      ],
+      "episodes": "ep095-ep097"
+    },
+    "李三": {
+      "canonical_name": "李三",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 30,
+      "role": "外号“鬼手”李三，死囚远征军副统领，精于操作转轮机枪，平叛后获赦免",
+      "default_costume": "黑色囚服",
+      "costumes": [
+        "黑色囚服",
+        "军装"
+      ],
+      "asset_examples": [
+        "李三_黑色囚服",
+        "李三_军装"
+      ],
+      "voice_tag": "李三＝⏱️[阴冷尖锐青年男声（30岁左右）]｜30岁",
+      "aliases": [
+        "鬼手李三",
+        "“鬼手”李三"
+      ],
+      "episodes": "ep095-ep097"
+    },
+    "过山风": {
+      "canonical_name": "过山风",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 36,
+      "role": "原流沙关外三千马匪首领，被钱多多收编，玄峰山断臂死护银箱后授锦衣卫百户",
+      "default_costume": "粗布短打",
+      "costumes": [
+        "粗布短打",
+        "飞鱼服"
+      ],
+      "asset_examples": [
+        "过山风_粗布短打",
+        "过山风_飞鱼服"
+      ],
+      "voice_tag": "过山风＝⏱️[剽悍沙哑中年男声（36岁左右）]｜36岁",
+      "aliases": [],
+      "episodes": "ep050-ep053"
+    },
+    "韩书文": {
+      "canonical_name": "韩书文",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 20,
+      "role": "韩正道之孙，偷看祖父回忆录时直爽吐槽",
+      "default_costume": "青色长衫",
+      "costumes": [
+        "青色长衫"
+      ],
+      "asset_examples": [
+        "韩书文_青色长衫"
+      ],
+      "voice_tag": "韩书文＝⏱️[清朗俏皮青年男声（20岁左右）]｜20岁",
+      "aliases": [],
+      "episodes": "ep102"
+    },
+    "林清源": {
+      "canonical_name": "林清源",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 32,
+      "role": "吏部主事，朝堂清流新锐，奉楚逸旨意协办新政",
+      "default_costume": "青色官袍",
+      "costumes": [
+        "青色官袍"
+      ],
+      "asset_examples": [
+        "林清源_青色官袍"
+      ],
+      "voice_tag": "林清源＝⏱️[恭谨清朗青年男声（32岁左右）]｜32岁",
+      "aliases": [],
+      "episodes": "ep008"
+    },
+    "裴知县": {
+      "canonical_name": "裴知县",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 28,
+      "role": "年轻知县，亲见高产红薯亩产奇迹后深受震撼",
+      "default_costume": "青色官袍",
+      "costumes": [
+        "青色官袍"
+      ],
+      "asset_examples": [
+        "裴知县_青色官袍"
+      ],
+      "voice_tag": "裴知县＝⏱️[激昂清朗青年男声（28岁左右）]｜28岁",
+      "aliases": [],
+      "episodes": "ep016"
+    },
+    "赵广义": {
+      "canonical_name": "赵广义",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 48,
+      "role": "前镇朔关守将（画外音血书），守城四十七日弹尽粮绝、以血书上呈天听",
+      "default_costume": "边军战甲",
+      "costumes": [
+        "边军战甲"
+      ],
+      "asset_examples": [
+        "赵广义_边军战甲"
+      ],
+      "voice_tag": "赵广义＝⏱️[悲壮嘶哑中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep006-ep007"
+    },
+    "王铁柱": {
+      "canonical_name": "王铁柱",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 26,
+      "role": "锦衣卫护卫，鹞子岭遇伏后拼死突围回京报信求援",
+      "default_costume": "飞鱼服",
+      "costumes": [
+        "飞鱼服"
+      ],
+      "asset_examples": [
+        "王铁柱_飞鱼服"
+      ],
+      "voice_tag": "王铁柱＝⏱️[急切刚毅青年男声（26岁左右）]｜26岁",
+      "aliases": [],
+      "episodes": "ep039"
+    },
+    "邓安国": {
+      "canonical_name": "邓安国",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 42,
+      "role": "京营右卫指挥使，忠于皇权，参与镇压京城叛乱",
+      "default_costume": "黑铁战甲",
+      "costumes": [
+        "黑铁战甲"
+      ],
+      "asset_examples": [
+        "邓安国_黑铁战甲"
+      ],
+      "voice_tag": "邓安国＝⏱️[沉厚刚毅中年男声（42岁左右）]｜42岁",
+      "aliases": [],
+      "episodes": "ep015-ep016"
+    },
+    "李维庸": {
+      "canonical_name": "李维庸",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 52,
+      "role": "原户部尚书、苏威党羽，因贪腐渎职在朝堂被楚逸当众革职抄家",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍"
+      ],
+      "asset_examples": [
+        "李维庸_红色官袍"
+      ],
+      "voice_tag": "李维庸＝⏱️[滑腻焦躁中年男声（52岁左右）]｜52岁",
+      "aliases": [],
+      "episodes": "ep003"
+    },
+    "陈和光": {
+      "canonical_name": "陈和光",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 48,
+      "role": "吏部侍郎、苏威门生，联名参劾钱多多反遭楚逸揭老底",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "陈和光_蓝色官袍"
+      ],
+      "voice_tag": "陈和光＝⏱️[虚伪洪亮中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep004-ep008"
+    },
+    "袁啸": {
+      "canonical_name": "袁啸",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 40,
+      "role": "原京营左卫佥事，受苏威收买意图率部叛乱，被楚逸提前瓦解",
+      "default_costume": "黑铁战甲",
+      "costumes": [
+        "黑铁战甲"
+      ],
+      "asset_examples": [
+        "袁啸_黑铁战甲"
+      ],
+      "voice_tag": "袁啸＝⏱️[阴鸷粗犷中年男声（40岁左右）]｜40岁",
+      "aliases": [],
+      "episodes": "ep015-ep019"
+    },
+    "安亲王": {
+      "canonical_name": "安亲王",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 60,
+      "role": "皇室宗亲楚衡，勾结兵部与暗桩企图伪造遗诏篡位，终在午门被斩",
+      "default_costume": "紫色蟒袍",
+      "costumes": [
+        "紫色蟒袍",
+        "囚服"
+      ],
+      "asset_examples": [
+        "安亲王_紫色蟒袍",
+        "安亲王_囚服"
+      ],
+      "voice_tag": "安亲王＝⏱️[傲慢嘶哑老年男声（60岁左右）]｜60岁",
+      "aliases": [
+        "安亲王楚衡"
+      ],
+      "episodes": "ep027-ep034"
+    },
+    "赵元勋": {
+      "canonical_name": "赵元勋",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 54,
+      "role": "原兵部尚书，勾结外虏与城防营统领孙克己图谋趁御驾亲征另立新君",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍",
+        "囚服"
+      ],
+      "asset_examples": [
+        "赵元勋_红色官袍",
+        "赵元勋_囚服"
+      ],
+      "voice_tag": "赵元勋＝⏱️[阴狠急躁中年男声（54岁左右）]｜54岁",
+      "aliases": [],
+      "episodes": "ep026-ep034"
+    },
+    "孙克己": {
+      "canonical_name": "孙克己",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 44,
+      "role": "原京城城防营统领，与赵元勋密谋趁御驾亲征封城篡位",
+      "default_costume": "铁甲",
+      "costumes": [
+        "铁甲",
+        "囚服"
+      ],
+      "asset_examples": [
+        "孙克己_铁甲",
+        "孙克己_囚服"
+      ],
+      "voice_tag": "孙克己＝⏱️[阴沉焦躁中年男声（44岁左右）]｜44岁",
+      "aliases": [],
+      "episodes": "ep026-ep034"
+    },
+    "悟明": {
+      "canonical_name": "悟明",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 46,
+      "role": "清虚寺方丈，私通李太后、散布谣言并豢养武僧，终被大炮震慑伏法",
+      "default_costume": "金色袈裟",
+      "costumes": [
+        "金色袈裟"
+      ],
+      "asset_examples": [
+        "悟明_金色袈裟"
+      ],
+      "voice_tag": "悟明＝⏱️[伪善低沉中年男声（46岁左右）]｜46岁",
+      "aliases": [
+        "悟明方丈",
+        "悟明大师"
+      ],
+      "episodes": "ep001-ep036"
+    },
+    "常如海": {
+      "canonical_name": "常如海",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 64,
+      "role": "先帝旧首领太监、青松堂幕后创立者，诈死潜伏多年，终被楚逸剿灭",
+      "default_costume": "暗色长袍",
+      "costumes": [
+        "暗色长袍"
+      ],
+      "asset_examples": [
+        "常如海_暗色长袍"
+      ],
+      "voice_tag": "常如海＝⏱️[阴柔阴毒老年男声（64岁左右）]｜64岁",
+      "aliases": [],
+      "episodes": "ep033-ep036"
+    },
+    "福全": {
+      "canonical_name": "福全",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 55,
+      "role": "贪腐内务府总管、常如海干儿子，私吞八十万两库银被当场抄拿",
+      "default_costume": "内务府官袍",
+      "costumes": [
+        "内务府官袍"
+      ],
+      "asset_examples": [
+        "福全_内务府官袍"
+      ],
+      "voice_tag": "福全＝⏱️[谄媚尖细中年男声（55岁左右）]｜55岁",
+      "aliases": [],
+      "episodes": "ep035"
+    },
+    "刘安": {
+      "canonical_name": "刘安",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 40,
+      "role": "御膳房管事太监，潜伏宫中的眼线，借献参茶窥探机密",
+      "default_costume": "太监服",
+      "costumes": [
+        "太监服"
+      ],
+      "asset_examples": [
+        "刘安_太监服"
+      ],
+      "voice_tag": "刘安＝⏱️[油滑尖细中年男声（40岁左右）]｜40岁",
+      "aliases": [],
+      "episodes": "ep012-ep031"
+    },
+    "王启年": {
+      "canonical_name": "王启年",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 46,
+      "role": "吏部左侍郎，勾结西陲出卖军情，在金銮殿“忠臣榜”表彰大会上被斩",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "王启年_蓝色官袍"
+      ],
+      "voice_tag": "王启年＝⏱️[虚伪慌张中年男声（46岁左右）]｜46岁",
+      "aliases": [],
+      "episodes": "ep051"
+    },
+    "王启泰": {
+      "canonical_name": "王启泰",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 42,
+      "role": "国子监博士、王启年堂弟，受草原密使黄金策动京城纵火，被苏婉儿精准威慑崩溃",
+      "default_costume": "青色官袍",
+      "costumes": [
+        "青色官袍"
+      ],
+      "asset_examples": [
+        "王启泰_青色官袍"
+      ],
+      "voice_tag": "王启泰＝⏱️[阴沉癫狂中年男声（42岁左右）]｜42岁",
+      "aliases": [
+        "王博士"
+      ],
+      "episodes": "ep055"
+    },
+    "吴谦": {
+      "canonical_name": "吴谦",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 35,
+      "role": "礼部主事，好赌欠债被草原密探收买，反被楚逸用来喂假情报",
+      "default_costume": "青色官袍",
+      "costumes": [
+        "青色官袍"
+      ],
+      "asset_examples": [
+        "吴谦_青色官袍"
+      ],
+      "voice_tag": "吴谦＝⏱️[猥琐贪婪中年男声（35岁左右）]｜35岁",
+      "aliases": [],
+      "episodes": "ep054-ep056"
+    },
+    "沈东家": {
+      "canonical_name": "沈东家",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 48,
+      "role": "锦南大盐商，屯盐居奇、暗通苏威，被钱多多带锦衣卫突袭拿捏",
+      "default_costume": "锦缎商袍",
+      "costumes": [
+        "锦缎商袍"
+      ],
+      "asset_examples": [
+        "沈东家_锦缎商袍"
+      ],
+      "voice_tag": "沈东家＝⏱️[油滑惊恐中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep014"
+    },
+    "王德发": {
+      "canonical_name": "王德发",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 45,
+      "role": "南方奸商头目，盗卖步枪、勾结西洋势力炸毁炮台，终在刑场被斩",
+      "default_costume": "锦缎商袍",
+      "costumes": [
+        "锦缎商袍",
+        "囚服"
+      ],
+      "asset_examples": [
+        "王德发_锦缎商袍",
+        "王德发_囚服"
+      ],
+      "voice_tag": "王德发＝⏱️[狡黠惊恐中年男声（45岁左右）]｜45岁",
+      "aliases": [],
+      "episodes": "ep063-ep065"
+    },
+    "王德发之子": {
+      "canonical_name": "王德发之子",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 18,
+      "role": "王德发之子，被锦衣卫押至港口震慑其父投降",
+      "default_costume": "锦缎常服",
+      "costumes": [
+        "锦缎常服"
+      ],
+      "asset_examples": [
+        "王德发之子_锦缎常服"
+      ],
+      "voice_tag": "王德发之子＝⏱️[凄厉慌张少年男声（18岁左右）]｜18岁",
+      "aliases": [],
+      "episodes": "ep064"
+    },
+    "刘老三": {
+      "canonical_name": "刘老三",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 40,
+      "role": "王德发同伙奸商，躲在西洋军舰上仍被抓回伏法",
+      "default_costume": "锦缎商袍",
+      "costumes": [
+        "锦缎商袍",
+        "囚服"
+      ],
+      "asset_examples": [
+        "刘老三_锦缎商袍",
+        "刘老三_囚服"
+      ],
+      "voice_tag": "刘老三＝⏱️[怯懦颤抖中年男声（40岁左右）]｜40岁",
+      "aliases": [],
+      "episodes": "ep064-ep065"
+    },
+    "张麻子": {
+      "canonical_name": "张麻子",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 42,
+      "role": "王德发同伙奸商，参与盗枪泄密终在刑场伏法",
+      "default_costume": "锦缎商袍",
+      "costumes": [
+        "锦缎商袍",
+        "囚服"
+      ],
+      "asset_examples": [
+        "张麻子_锦缎商袍",
+        "张麻子_囚服"
+      ],
+      "voice_tag": "张麻子＝⏱️[粗俗慌乱中年男声（42岁左右）]｜42岁",
+      "aliases": [],
+      "episodes": "ep064-ep065"
+    },
+    "李善": {
+      "canonical_name": "李善",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 38,
+      "role": "原兵工厂后勤管事，监守自盗偷枪泄密给西洋势力终伏法",
+      "default_costume": "青色长衫",
+      "costumes": [
+        "青色长衫",
+        "囚服"
+      ],
+      "asset_examples": [
+        "李善_青色长衫",
+        "李善_囚服"
+      ],
+      "voice_tag": "李善＝⏱️[胆怯狡黠中年男声（38岁左右）]｜38岁",
+      "aliases": [],
+      "episodes": "ep065"
+    },
+    "钱万三": {
+      "canonical_name": "钱万三",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 50,
+      "role": "南方豪商巨贾，被楚逸基建地产与升降梯彻底折服，疯狂抢购租约投资",
+      "default_costume": "锦缎商袍",
+      "costumes": [
+        "锦缎商袍"
+      ],
+      "asset_examples": [
+        "钱万三_锦缎商袍"
+      ],
+      "voice_tag": "钱万三＝⏱️[精明亢奋中年男声（50岁左右）]｜50岁",
+      "aliases": [
+        "老钱"
+      ],
+      "episodes": "ep070-ep072"
+    },
+    "老李": {
+      "canonical_name": "老李",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 48,
+      "role": "与钱万三同行的富商同伴，对升降梯惊叹不已",
+      "default_costume": "锦缎商袍",
+      "costumes": [
+        "锦缎商袍"
+      ],
+      "asset_examples": [
+        "老李_锦缎商袍"
+      ],
+      "voice_tag": "老李＝⏱️[惊疑质朴中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep072"
+    },
+    "老刘头": {
+      "canonical_name": "老刘头",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 62,
+      "role": "京郊皇庄老农，起初怀疑红薯亩产，丰收后彻底折服",
+      "default_costume": "粗布短打",
+      "costumes": [
+        "粗布短打"
+      ],
+      "asset_examples": [
+        "老刘头_粗布短打"
+      ],
+      "voice_tag": "老刘头＝⏱️[朴实苍老老年男声（62岁左右）]｜62岁",
+      "aliases": [],
+      "episodes": "ep010-ep016"
+    },
+    "老张头": {
+      "canonical_name": "老张头",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 55,
+      "role": "皇庄蒸馏工坊领头老师傅，负责提纯高度蒸馏酒",
+      "default_costume": "工匠短打",
+      "costumes": [
+        "工匠短打"
+      ],
+      "asset_examples": [
+        "老张头_工匠短打"
+      ],
+      "voice_tag": "老张头＝⏱️[忠厚苍老老年男声（55岁左右）]｜55岁",
+      "aliases": [],
+      "episodes": "ep048"
+    },
+    "李四": {
+      "canonical_name": "李四",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 22,
+      "role": "工部烧窑学徒，如实交代催火引发塌窑的经过",
+      "default_costume": "工匠短打",
+      "costumes": [
+        "工匠短打"
+      ],
+      "asset_examples": [
+        "李四_工匠短打"
+      ],
+      "voice_tag": "李四＝⏱️[紧张质朴青年男声（22岁左右）]｜22岁",
+      "aliases": [],
+      "episodes": "ep037"
+    },
+    "林婉兮": {
+      "canonical_name": "林婉兮",
+      "category": "重要配角",
+      "gender": "女",
+      "age": 20,
+      "role": "锦南才女，古筝空灵绝尘，夺得大楚皇家选美大赛冠军",
+      "default_costume": "淡雅长裙",
+      "costumes": [
+        "淡雅长裙"
+      ],
+      "asset_examples": [
+        "林婉兮_淡雅长裙"
+      ],
+      "voice_tag": "林婉兮＝⏱️[清雅温婉青年女声（20岁左右）]｜20岁",
+      "aliases": [],
+      "episodes": "ep099-ep100"
+    },
+    "王若嫣": {
+      "canonical_name": "王若嫣",
+      "category": "重要配角",
+      "gender": "女",
+      "age": 19,
+      "role": "南方丝绸商女，抱着吉他自弹自唱市井民谣，凭新意赢得满场喝彩",
+      "default_costume": "淡黄长裙",
+      "costumes": [
+        "淡黄长裙"
+      ],
+      "asset_examples": [
+        "王若嫣_淡黄长裙"
+      ],
+      "voice_tag": "王若嫣＝⏱️[质朴略沙哑青年女声（19岁左右）]｜19岁",
+      "aliases": [],
+      "episodes": "ep099-ep100"
+    },
+    "李清宁": {
+      "canonical_name": "李清宁",
+      "category": "重要配角",
+      "gender": "女",
+      "age": 20,
+      "role": "镇国公孙女，红衣舞剑虎虎生风，获选美季军",
+      "default_costume": "红色劲装",
+      "costumes": [
+        "红色劲装"
+      ],
+      "asset_examples": [
+        "李清宁_红色劲装"
+      ],
+      "voice_tag": "李清宁＝⏱️[明艳爽朗青年女声（20岁左右）]｜20岁",
+      "aliases": [],
+      "episodes": "ep099-ep100"
+    },
+    "慕容雪": {
+      "canonical_name": "慕容雪",
+      "category": "重要配角",
+      "gender": "女",
+      "age": 21,
+      "role": "北疆将门之女，台上打出刚猛军中拳法，获选美亚军",
+      "default_costume": "劲装长裙",
+      "costumes": [
+        "劲装长裙"
+      ],
+      "asset_examples": [
+        "慕容雪_劲装长裙"
+      ],
+      "voice_tag": "慕容雪＝⏱️[英气干练青年女声（21岁左右）]｜21岁",
+      "aliases": [],
+      "episodes": "ep099-ep100"
+    },
+    "海伦娜": {
+      "canonical_name": "海伦娜",
+      "category": "反派/外国角色",
+      "gender": "女",
+      "age": 17,
+      "role": "西洋公国公主，苦学大楚官话参赛，以格局谈吐获“最佳风采奖”",
+      "default_costume": "白色公主裙",
+      "costumes": [
+        "白色公主裙"
+      ],
+      "asset_examples": [
+        "海伦娜_白色公主裙"
+      ],
+      "voice_tag": "海伦娜＝⏱️[清甜自信少女女声（17岁左右）]｜17岁",
+      "aliases": [
+        "海伦娜公主"
+      ],
+      "episodes": "ep099-ep100"
+    },
+    "娜塔莎": {
+      "canonical_name": "娜塔莎",
+      "category": "反派/外国角色",
+      "gender": "女",
+      "age": 19,
+      "role": "极北洋邦贵族少女，在宫中跟楚逸学习大楚官话",
+      "default_costume": "西洋宫廷裙",
+      "costumes": [
+        "西洋宫廷裙"
+      ],
+      "asset_examples": [
+        "娜塔莎_西洋宫廷裙"
+      ],
+      "voice_tag": "娜塔莎＝⏱️[清脆略带异域口音少女女声（19岁左右）]｜19岁",
+      "aliases": [],
+      "episodes": "ep071"
+    },
+    "拓跋烈": {
+      "canonical_name": "拓跋烈",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 40,
+      "role": "北燕大汗，悍勇残暴，率铁骑围攻镇朔关惨败被俘，后仍暗通极北终被彻底碾压",
+      "default_costume": "狼皮战甲",
+      "costumes": [
+        "狼皮战甲",
+        "囚服"
+      ],
+      "asset_examples": [
+        "拓跋烈_狼皮战甲",
+        "拓跋烈_囚服"
+      ],
+      "voice_tag": "拓跋烈＝⏱️[暴戾粗豪中年男声（40岁左右）]｜40岁",
+      "aliases": [],
+      "episodes": "ep022-ep075"
+    },
+    "完颜拓跋": {
+      "canonical_name": "完颜拓跋",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 32,
+      "role": "北燕二皇子，出使大楚金銮殿耀武扬威，反被楚逸狠狠震慑",
+      "default_costume": "狼皮战甲",
+      "costumes": [
+        "狼皮战甲"
+      ],
+      "asset_examples": [
+        "完颜拓跋_狼皮战甲"
+      ],
+      "voice_tag": "完颜拓跋＝⏱️[骄横狂傲青年男声（32岁左右）]｜32岁",
+      "aliases": [],
+      "episodes": "ep010-ep011"
+    },
+    "呼延拔": {
+      "canonical_name": "呼延拔",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 38,
+      "role": "北燕前锋主将，轻敌冒进遭大楚掷弹营雷丸子重创",
+      "default_costume": "草原皮甲",
+      "costumes": [
+        "草原皮甲"
+      ],
+      "asset_examples": [
+        "呼延拔_草原皮甲"
+      ],
+      "voice_tag": "呼延拔＝⏱️[狂妄粗野中年男声（38岁左右）]｜38岁",
+      "aliases": [],
+      "episodes": "ep024"
+    },
+    "呼延卓": {
+      "canonical_name": "呼延卓",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 42,
+      "role": "北燕守城将领，狂笑大楚无攻城器械，旋即被精钢火炮轰破城门",
+      "default_costume": "草原皮甲",
+      "costumes": [
+        "草原皮甲"
+      ],
+      "asset_examples": [
+        "呼延卓_草原皮甲"
+      ],
+      "voice_tag": "呼延卓＝⏱️[傲慢嘶哑中年男声（42岁左右）]｜42岁",
+      "aliases": [],
+      "episodes": "ep028"
+    },
+    "耶律敏": {
+      "canonical_name": "耶律敏",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 48,
+      "role": "北燕谋士，屡劝拓跋烈谨慎退兵",
+      "default_costume": "草原长袍",
+      "costumes": [
+        "草原长袍"
+      ],
+      "asset_examples": [
+        "耶律敏_草原长袍"
+      ],
+      "voice_tag": "耶律敏＝⏱️[沉郁焦急中年男声（48岁左右）]｜48岁",
+      "aliases": [
+        "精瘦谋士"
+      ],
+      "episodes": "ep022-ep029"
+    },
+    "左谷蠡王": {
+      "canonical_name": "左谷蠡王",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 45,
+      "role": "北燕残部王爷，带病羊赴边市强换大楚奇珍，被钱多多反手拿捏",
+      "default_costume": "草原皮袍",
+      "costumes": [
+        "草原皮袍"
+      ],
+      "asset_examples": [
+        "左谷蠡王_草原皮袍"
+      ],
+      "voice_tag": "左谷蠡王＝⏱️[狡诈粗犷中年男声（45岁左右）]｜45岁",
+      "aliases": [],
+      "episodes": "ep038"
+    },
+    "独眼龙": {
+      "canonical_name": "独眼龙",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 42,
+      "role": "黑水部落首领，左眼失明，倒卖大楚烈酒暴富，后因私通极北遭钱庄拉黑",
+      "default_costume": "草原皮甲",
+      "costumes": [
+        "草原皮甲"
+      ],
+      "asset_examples": [
+        "独眼龙_草原皮甲"
+      ],
+      "voice_tag": "独眼龙＝⏱️[剽悍豪横中年男声（42岁左右）]｜42岁",
+      "aliases": [
+        "黑水部落独眼龙"
+      ],
+      "episodes": "ep038-ep054"
+    },
+    "乌尔罕": {
+      "canonical_name": "乌尔罕",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 60,
+      "role": "极北汗庭大汗，枭雄气度、心机深沉，与楚逸展开商战与军事终极对决，终兵败归降",
+      "default_costume": "狼皮大氅",
+      "costumes": [
+        "狼皮大氅"
+      ],
+      "asset_examples": [
+        "乌尔罕_狼皮大氅"
+      ],
+      "voice_tag": "乌尔罕＝⏱️[雄浑霸道老年男声（60岁左右）]｜60岁",
+      "aliases": [
+        "极北汗庭大汗"
+      ],
+      "episodes": "ep040-ep058"
+    },
+    "明珠公主": {
+      "canonical_name": "明珠公主",
+      "category": "重要配角",
+      "gender": "女",
+      "age": 20,
+      "role": "极北汗庭最受宠的公主，聪慧果敢，率使团入京后对楚逸心生敬服与复杂情愫",
+      "default_costume": "红色皮袄",
+      "costumes": [
+        "红色皮袄",
+        "丝绸长裙"
+      ],
+      "asset_examples": [
+        "明珠公主_红色皮袄",
+        "明珠公主_丝绸长裙"
+      ],
+      "voice_tag": "明珠公主＝⏱️[清亮飒爽青年女声（20岁左右）]｜20岁",
+      "aliases": [
+        "明珠"
+      ],
+      "episodes": "ep041-ep056"
+    },
+    "桑格": {
+      "canonical_name": "桑格",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 28,
+      "role": "极北汗庭七王子，满脸络腮胡，入京后沉迷大楚洗浴美食豪掷巨资",
+      "default_costume": "貂皮大氅",
+      "costumes": [
+        "貂皮大氅"
+      ],
+      "asset_examples": [
+        "桑格_貂皮大氅"
+      ],
+      "voice_tag": "桑格＝⏱️[骄躁洪亮青年男声（28岁左右）]｜28岁",
+      "aliases": [
+        "七王子桑格"
+      ],
+      "episodes": "ep041-ep043"
+    },
+    "耶律真": {
+      "canonical_name": "耶律真",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 58,
+      "role": "极北汗庭首席谋士，老谋深算、手拨念珠，屡次策划西陲外交与反间计皆被楚逸击破",
+      "default_costume": "黑色长袍",
+      "costumes": [
+        "黑色长袍"
+      ],
+      "asset_examples": [
+        "耶律真_黑色长袍"
+      ],
+      "voice_tag": "耶律真＝⏱️[阴沉干涩老年男声（58岁左右）]｜58岁",
+      "aliases": [
+        "耶律特使",
+        "老真"
+      ],
+      "episodes": "ep043-ep058"
+    },
+    "图鲁翰": {
+      "canonical_name": "图鲁翰",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 50,
+      "role": "极北汗庭谋士，分析楚逸兵工厂假情报力主抢矿备战",
+      "default_costume": "草原长袍",
+      "costumes": [
+        "草原长袍"
+      ],
+      "asset_examples": [
+        "图鲁翰_草原长袍"
+      ],
+      "voice_tag": "图鲁翰＝⏱️[沉稳深沉中年男声（50岁左右）]｜50岁",
+      "aliases": [],
+      "episodes": "ep045"
+    },
+    "霍都": {
+      "canonical_name": "霍都",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 38,
+      "role": "极北汗庭左翼万夫长，听闻大楚月产六十门火炮时暴跳怒吼",
+      "default_costume": "草原战甲",
+      "costumes": [
+        "草原战甲"
+      ],
+      "asset_examples": [
+        "霍都_草原战甲"
+      ],
+      "voice_tag": "霍都＝⏱️[暴躁粗犷中年男声（38岁左右）]｜38岁",
+      "aliases": [],
+      "episodes": "ep045"
+    },
+    "呼延泰": {
+      "canonical_name": "呼延泰",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 40,
+      "role": "极北悍将，率万骑突袭玄铁部遭虎蹲炮与步枪队全线击溃",
+      "default_costume": "草原战甲",
+      "costumes": [
+        "草原战甲"
+      ],
+      "asset_examples": [
+        "呼延泰_草原战甲"
+      ],
+      "voice_tag": "呼延泰＝⏱️[凶狠粗犷中年男声（40岁左右）]｜40岁",
+      "aliases": [],
+      "episodes": "ep055"
+    },
+    "呼延豹": {
+      "canonical_name": "呼延豹",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 42,
+      "role": "极北汗庭精锐统帅，率五万铁骑扑向清水河谷遭“真理阵地”全歼被俘",
+      "default_costume": "草原战甲",
+      "costumes": [
+        "草原战甲"
+      ],
+      "asset_examples": [
+        "呼延豹_草原战甲"
+      ],
+      "voice_tag": "呼延豹＝⏱️[狂傲刚烈中年男声（42岁左右）]｜42岁",
+      "aliases": [],
+      "episodes": "ep056-ep057"
+    },
+    "阿古拉": {
+      "canonical_name": "阿古拉",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 34,
+      "role": "极北暗影卫密探，在京城收买吴谦刺探军工情报",
+      "default_costume": "黑色常服",
+      "costumes": [
+        "黑色常服"
+      ],
+      "asset_examples": [
+        "阿古拉_黑色常服"
+      ],
+      "voice_tag": "阿古拉＝⏱️[阴冷低沉中年男声（34岁左右）]｜34岁",
+      "aliases": [],
+      "episodes": "ep054"
+    },
+    "阿古达": {
+      "canonical_name": "阿古达",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 40,
+      "role": "极北密使，深夜潜入玄铁部重金拉拢巴雅尔私运铁矿",
+      "default_costume": "草原皮袍",
+      "costumes": [
+        "草原皮袍"
+      ],
+      "asset_examples": [
+        "阿古达_草原皮袍"
+      ],
+      "voice_tag": "阿古达＝⏱️[油滑阴沉中年男声（40岁左右）]｜40岁",
+      "aliases": [],
+      "episodes": "ep054"
+    },
+    "哈丹": {
+      "canonical_name": "哈丹",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 44,
+      "role": "黑山部落首领，在大楚皇家钱庄率先领到十万两无息额度",
+      "default_costume": "草原皮袍",
+      "costumes": [
+        "草原皮袍"
+      ],
+      "asset_examples": [
+        "哈丹_草原皮袍"
+      ],
+      "voice_tag": "哈丹＝⏱️[憨直激动中年男声（44岁左右）]｜44岁",
+      "aliases": [],
+      "episodes": "ep054"
+    },
+    "巴图": {
+      "canonical_name": "巴图",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 36,
+      "role": "草原部落猛将/旧部亲卫（前期劫掠商队遇伏；后期苍溟大陆矿奴起义配角）",
+      "default_costume": "草原皮甲",
+      "costumes": [
+        "草原皮甲",
+        "矿奴粗衣"
+      ],
+      "asset_examples": [
+        "巴图_草原皮甲",
+        "巴图_矿奴粗衣"
+      ],
+      "voice_tag": "巴图＝⏱️[剽悍焦躁中年男声（36岁左右）]｜36岁",
+      "aliases": [],
+      "episodes": "ep054-ep097"
+    },
+    "乌尔罕妻子": {
+      "canonical_name": "乌尔罕妻子",
+      "category": "反派/外国角色",
+      "gender": "女",
+      "age": 48,
+      "role": "极北汗庭王妃，山谷绝境中跪地哭求大汗归降保命",
+      "default_costume": "皮毛长袍",
+      "costumes": [
+        "皮毛长袍"
+      ],
+      "asset_examples": [
+        "乌尔罕妻子_皮毛长袍"
+      ],
+      "voice_tag": "乌尔罕妻子＝⏱️[凄婉哽咽中年女声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep058"
+    },
+    "图兰沙": {
+      "canonical_name": "图兰沙",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 46,
+      "role": "西陲铁矿大国国王，好酒重利，被钱多多奇珍与火炮彻底折服签下十年独家铁矿协议",
+      "default_costume": "西陲王袍",
+      "costumes": [
+        "西陲王袍"
+      ],
+      "asset_examples": [
+        "图兰沙_西陲王袍"
+      ],
+      "voice_tag": "图兰沙＝⏱️[暴躁豪爽中年男声（46岁左右）]｜46岁",
+      "aliases": [],
+      "episodes": "ep045-ep047"
+    },
+    "娜尔吉斯": {
+      "canonical_name": "娜尔吉斯",
+      "category": "反派/外国角色",
+      "gender": "女",
+      "age": 35,
+      "role": "西陲铁矿大国掌财王后，痴迷大楚高清镜与香皂，力促铁矿独家协议落地",
+      "default_costume": "西陲华服",
+      "costumes": [
+        "西陲华服"
+      ],
+      "asset_examples": [
+        "娜尔吉斯_西陲华服"
+      ],
+      "voice_tag": "娜尔吉斯＝⏱️[妩媚精明中年女声（35岁左右）]｜35岁",
+      "aliases": [],
+      "episodes": "ep045-ep046"
+    },
+    "巴雅尔": {
+      "canonical_name": "巴雅尔",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 44,
+      "role": "玄铁部拥兵三万的大头人，左右逢源、私卖铁矿被锦衣卫抓把柄后彻底臣服",
+      "default_costume": "西陲皮袍",
+      "costumes": [
+        "西陲皮袍"
+      ],
+      "asset_examples": [
+        "巴雅尔_西陲皮袍"
+      ],
+      "voice_tag": "巴雅尔＝⏱️[贪婪圆滑中年男声（44岁左右）]｜44岁",
+      "aliases": [],
+      "episodes": "ep046-ep055"
+    },
+    "黑沙王": {
+      "canonical_name": "黑沙王",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 50,
+      "role": "西陲商道咽喉小国国王，与钱多多谈妥七三分成建转运站",
+      "default_costume": "西陲王袍",
+      "costumes": [
+        "西陲王袍"
+      ],
+      "asset_examples": [
+        "黑沙王_西陲王袍"
+      ],
+      "voice_tag": "黑沙王＝⏱️[精明圆滑中年男声（50岁左右）]｜50岁",
+      "aliases": [],
+      "episodes": "ep047"
+    },
+    "蒲类": {
+      "canonical_name": "蒲类",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 48,
+      "role": "西陲产酒强国国王，葡萄酒生意被楚逸砸垮后气急吐血，与极北结盟惨败",
+      "default_costume": "西陲王袍",
+      "costumes": [
+        "西陲王袍"
+      ],
+      "asset_examples": [
+        "蒲类_西陲王袍"
+      ],
+      "voice_tag": "蒲类＝⏱️[傲慢暴怒中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep048-ep051"
+    },
+    "西骏亲王": {
+      "canonical_name": "西骏亲王",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 36,
+      "role": "西陲产酒强国亲王，品酒会上被烈酒呛倒，百车葡萄酒被韩正道两文一斤强买酿醋",
+      "default_costume": "西陲锦袍",
+      "costumes": [
+        "西陲锦袍"
+      ],
+      "asset_examples": [
+        "西骏亲王_西陲锦袍"
+      ],
+      "voice_tag": "西骏亲王＝⏱️[傲慢屈辱中年男声（36岁左右）]｜36岁",
+      "aliases": [],
+      "episodes": "ep048-ep049"
+    },
+    "巴赫曼": {
+      "canonical_name": "巴赫曼",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 45,
+      "role": "西陲强国第一勇将“沙漠之狐”，黑风口中伏惨败，为护部下献甲被杀",
+      "default_costume": "西陲重甲",
+      "costumes": [
+        "西陲重甲"
+      ],
+      "asset_examples": [
+        "巴赫曼_西陲重甲"
+      ],
+      "voice_tag": "巴赫曼＝⏱️[雄浑刚烈中年男声（45岁左右）]｜45岁",
+      "aliases": [],
+      "episodes": "ep050"
+    },
+    "乌鲁·贺沙": {
+      "canonical_name": "乌鲁·贺沙",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 38,
+      "role": "西陲使臣，在朝堂炫耀夜光酒樽反遭楚逸批量玻璃杯打脸",
+      "default_costume": "西陲锦袍",
+      "costumes": [
+        "西陲锦袍"
+      ],
+      "asset_examples": [
+        "乌鲁·贺沙_西陲锦袍"
+      ],
+      "voice_tag": "乌鲁·贺沙＝⏱️[傲慢尖锐中年男声（38岁左右）]｜38岁",
+      "aliases": [],
+      "episodes": "ep037"
+    },
+    "贾木提": {
+      "canonical_name": "贾木提",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 42,
+      "role": "西陲大商贾，在边市率先高价抢购琉璃杯与仙酿",
+      "default_costume": "西陲商袍",
+      "costumes": [
+        "西陲商袍"
+      ],
+      "asset_examples": [
+        "贾木提_西陲商袍"
+      ],
+      "voice_tag": "贾木提＝⏱️[精明亢奋中年男声（42岁左右）]｜42岁",
+      "aliases": [],
+      "episodes": "ep038"
+    },
+    "威克": {
+      "canonical_name": "威克",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 44,
+      "role": "西洋帝国海军将军，多次率铁甲舰挑衅大楚皆惨败，后被发配苍溟大陆称王叛乱终遭轰平",
+      "default_costume": "海军将官服",
+      "costumes": [
+        "海军将官服",
+        "皮草王袍"
+      ],
+      "asset_examples": [
+        "威克_海军将官服",
+        "威克_皮草王袍"
+      ],
+      "voice_tag": "威克＝⏱️[傲慢阴鸷中年男声（44岁左右）]｜44岁",
+      "aliases": [
+        "威克将军",
+        "威克舰长"
+      ],
+      "episodes": "ep060-ep097"
+    },
+    "托马斯": {
+      "canonical_name": "托马斯",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 36,
+      "role": "西洋陆战队中校、威克副手，傲慢登岸谈判却屡次被楚逸碾压",
+      "default_costume": "红色军服",
+      "costumes": [
+        "红色军服"
+      ],
+      "asset_examples": [
+        "托马斯_红色军服"
+      ],
+      "voice_tag": "托马斯＝⏱️[骄矜精明中年男声（36岁左右）]｜36岁",
+      "aliases": [
+        "托马斯中校"
+      ],
+      "episodes": "ep061-ep078"
+    },
+    "女王": {
+      "canonical_name": "女王",
+      "category": "反派/外国角色",
+      "gender": "女",
+      "age": 42,
+      "role": "西洋帝国女王，企图联手多国瓜分大楚，赔款崩盘后遭议会弹劾",
+      "default_costume": "西洋王后礼服",
+      "costumes": [
+        "西洋王后礼服"
+      ],
+      "asset_examples": [
+        "女王_西洋王后礼服"
+      ],
+      "voice_tag": "女王＝⏱️[威严贪婪中年女声（42岁左右）]｜42岁",
+      "aliases": [
+        "女王陛下"
+      ],
+      "episodes": "ep078"
+    },
+    "雷金纳德": {
+      "canonical_name": "雷金纳德",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 40,
+      "role": "金发碧眼的西洋使者，企图借通商麻痹大楚，被楚逸将计就计反钓鱼",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "雷金纳德_西洋礼服"
+      ],
+      "voice_tag": "雷金纳德＝⏱️[虚伪优雅中年男声（40岁左右）]｜40岁",
+      "aliases": [
+        "雷金的",
+        "雷金的支持者"
+      ],
+      "episodes": "ep079"
+    },
+    "查理": {
+      "canonical_name": "查理",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 35,
+      "role": "西洋先遣舰队指挥官，突袭港口被鱼雷击沉生擒，秒怂招供联军全盘计划",
+      "default_costume": "海军将官服",
+      "costumes": [
+        "海军将官服"
+      ],
+      "asset_examples": [
+        "查理_海军将官服"
+      ],
+      "voice_tag": "查理＝⏱️[傲慢狼狈中年男声（35岁左右）]｜35岁",
+      "aliases": [],
+      "episodes": "ep080"
+    },
+    "亨利": {
+      "canonical_name": "亨利",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 55,
+      "role": "西洋老工程师，痴迷铁路与工业工程，率数十名工程师归心效命大楚",
+      "default_costume": "西洋工装",
+      "costumes": [
+        "西洋工装"
+      ],
+      "asset_examples": [
+        "亨利_西洋工装"
+      ],
+      "voice_tag": "亨利＝⏱️[热忱颤抖老年男声（55岁左右）]｜55岁",
+      "aliases": [],
+      "episodes": "ep068-ep071"
+    },
+    "阿尔瓦雷斯": {
+      "canonical_name": "阿尔瓦雷斯",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 42,
+      "role": "魁梧的金阳国舰队指挥官，叫嚣海上霸主却被大楚铁甲舰瞬间击溃",
+      "default_costume": "海军将官服",
+      "costumes": [
+        "海军将官服"
+      ],
+      "asset_examples": [
+        "阿尔瓦雷斯_海军将官服"
+      ],
+      "voice_tag": "阿尔瓦雷斯＝⏱️[狂妄粗犷中年男声（42岁左右）]｜42岁",
+      "aliases": [
+        "唐·阿尔瓦雷斯"
+      ],
+      "episodes": "ep072-ep073"
+    },
+    "伊万": {
+      "canonical_name": "伊万",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 38,
+      "role": "极北强国炮兵顾问，协助北燕叛乱时狂妄叫嚣被一枪爆头",
+      "default_costume": "毛皮军大衣",
+      "costumes": [
+        "毛皮军大衣"
+      ],
+      "asset_examples": [
+        "伊万_毛皮军大衣"
+      ],
+      "voice_tag": "伊万＝⏱️[狂傲冷硬中年男声（38岁左右）]｜38岁",
+      "aliases": [],
+      "episodes": "ep075"
+    },
+    "伊万诺夫": {
+      "canonical_name": "伊万诺夫",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 46,
+      "role": "极北强国大公，率十万大军猛攻北疆遭机枪与火炮屠戮惨败",
+      "default_costume": "毛皮军大衣",
+      "costumes": [
+        "毛皮军大衣"
+      ],
+      "asset_examples": [
+        "伊万诺夫_毛皮军大衣"
+      ],
+      "voice_tag": "伊万诺夫＝⏱️[凶悍惊骇中年男声（46岁左右）]｜46岁",
+      "aliases": [
+        "伊万诺夫大公"
+      ],
+      "episodes": "ep080-ep082"
+    },
+    "黑岩狂丸": {
+      "canonical_name": "黑岩狂丸",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 45,
+      "role": "三寸岛第一大名，野心勃勃妄图袭扰大楚沿海，舰队全灭后悲愤落幕",
+      "default_costume": "三寸岛武士甲",
+      "costumes": [
+        "三寸岛武士甲"
+      ],
+      "asset_examples": [
+        "黑岩狂丸_三寸岛武士甲"
+      ],
+      "voice_tag": "黑岩狂丸＝⏱️[阴狠嘶哑中年男声（45岁左右）]｜45岁",
+      "aliases": [],
+      "episodes": "ep077-ep082"
+    },
+    "赤牙猛": {
+      "canonical_name": "赤牙猛",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 48,
+      "role": "三寸岛头号猛将，狂妄攻城被一箭射断帅旗后惨遭覆灭",
+      "default_costume": "三寸岛武士甲",
+      "costumes": [
+        "三寸岛武士甲"
+      ],
+      "asset_examples": [
+        "赤牙猛_三寸岛武士甲"
+      ],
+      "voice_tag": "赤牙猛＝⏱️[狂暴嘶吼中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep077"
+    },
+    "灰猿吉": {
+      "canonical_name": "灰猿吉",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 42,
+      "role": "三寸岛乞和使者，屈辱携黄金矿产国书叩见大楚求饶",
+      "default_costume": "三寸岛礼服",
+      "costumes": [
+        "三寸岛礼服"
+      ],
+      "asset_examples": [
+        "灰猿吉_三寸岛礼服"
+      ],
+      "voice_tag": "灰猿吉＝⏱️[卑微狡黠中年男声（42岁左右）]｜42岁",
+      "aliases": [],
+      "episodes": "ep078"
+    },
+    "石丸一": {
+      "canonical_name": "石丸一",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 34,
+      "role": "三寸岛流亡武士、苍溟大陆金矿矿奴头目，率矿奴归顺远征军",
+      "default_costume": "矿奴粗衣",
+      "costumes": [
+        "矿奴粗衣"
+      ],
+      "asset_examples": [
+        "石丸一_矿奴粗衣"
+      ],
+      "voice_tag": "石丸一＝⏱️[阴冷压抑中年男声（34岁左右）]｜34岁",
+      "aliases": [],
+      "episodes": "ep096-ep097"
+    },
+    "范德贝尔赫": {
+      "canonical_name": "范德贝尔赫",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 50,
+      "role": "海峡商贸总管，见大楚铁甲舰杀到当场投降，成为万国峰会最识趣的代表",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "范德贝尔赫_西洋礼服"
+      ],
+      "voice_tag": "范德贝尔赫＝⏱️[慌张圆滑中年男声（50岁左右）]｜50岁",
+      "aliases": [],
+      "episodes": "ep084-ep101"
+    },
+    "路德": {
+      "canonical_name": "路德",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 44,
+      "role": "西洋强国国王，派使者兼间谍窥探大楚，惨败后怒摔瓷器",
+      "default_costume": "西洋王袍",
+      "costumes": [
+        "西洋王袍"
+      ],
+      "asset_examples": [
+        "路德_西洋王袍"
+      ],
+      "voice_tag": "路德＝⏱️[高傲暴怒中年男声（44岁左右）]｜44岁",
+      "aliases": [],
+      "episodes": "ep085-ep092"
+    },
+    "德·蒙克": {
+      "canonical_name": "德·蒙克",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 52,
+      "role": "西洋强国外交大臣伯爵，敏锐察觉大楚钢铁战舰的恐怖威胁",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "德·蒙克_西洋礼服"
+      ],
+      "voice_tag": "德·蒙克＝⏱️[审慎低沉中年男声（52岁左右）]｜52岁",
+      "aliases": [],
+      "episodes": "ep085"
+    },
+    "蒙洛": {
+      "canonical_name": "蒙洛",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 46,
+      "role": "西洋使团领队侯爵，入京见识高楼奇珍后彻底震撼",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "蒙洛_西洋礼服"
+      ],
+      "voice_tag": "蒙洛＝⏱️[矜持震骇中年男声（46岁左右）]｜46岁",
+      "aliases": [
+        "让·德·蒙洛"
+      ],
+      "episodes": "ep086"
+    },
+    "保罗": {
+      "canonical_name": "保罗",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 40,
+      "role": "西洋皇家科学院首席物理学家，原奉命刺探大楚航空技术，反被彻底折服归顺入籍研发单翼战机",
+      "default_costume": "西洋西装",
+      "costumes": [
+        "西洋西装"
+      ],
+      "asset_examples": [
+        "保罗_西洋西装"
+      ],
+      "voice_tag": "保罗＝⏱️[严谨学者中年男声（40岁左右）]｜40岁",
+      "aliases": [
+        "保罗·梅尔"
+      ],
+      "episodes": "ep087-ep094"
+    },
+    "安东·罗兰": {
+      "canonical_name": "安东·罗兰",
+      "category": "重要配角",
+      "gender": "男",
+      "age": 48,
+      "role": "西洋水利桥梁专家，协助大楚勘测跨江大桥并惊叹基建魄力",
+      "default_costume": "西洋西装",
+      "costumes": [
+        "西洋西装"
+      ],
+      "asset_examples": [
+        "安东·罗兰_西洋西装"
+      ],
+      "voice_tag": "安东·罗兰＝⏱️[沉稳专业中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep088"
+    },
+    "克劳德": {
+      "canonical_name": "克劳德",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 50,
+      "role": "海岛港口西洋总督爵士，正饮红茶遭大楚舰队八公里外炮击摧毁，绝望扔剑投降",
+      "default_costume": "西洋总督服",
+      "costumes": [
+        "西洋总督服"
+      ],
+      "asset_examples": [
+        "克劳德_西洋总督服"
+      ],
+      "voice_tag": "克劳德＝⏱️[傲慢绝望中年男声（50岁左右）]｜50岁",
+      "aliases": [
+        "克劳德爵士"
+      ],
+      "episodes": "ep088"
+    },
+    "霍尔顿": {
+      "canonical_name": "霍尔顿",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 45,
+      "role": "西洋联合舰队海军上将，率五十艘战舰强攻港口惨遭黑鹰战机与鱼雷全歼被俘",
+      "default_costume": "海军将官服",
+      "costumes": [
+        "海军将官服"
+      ],
+      "asset_examples": [
+        "霍尔顿_海军将官服"
+      ],
+      "voice_tag": "霍尔顿＝⏱️[桀骜悲愤中年男声（45岁左右）]｜45岁",
+      "aliases": [
+        "霍尔顿上将"
+      ],
+      "episodes": "ep090-ep091"
+    },
+    "约翰": {
+      "canonical_name": "约翰",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 42,
+      "role": "西洋首席情报官“绅士”约翰，读到最后通牒当场气吐老血昏死",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "约翰_西洋礼服"
+      ],
+      "voice_tag": "约翰＝⏱️[阴沉慌乱中年男声（42岁左右）]｜42岁",
+      "aliases": [],
+      "episodes": "ep091"
+    },
+    "爱德蒙": {
+      "canonical_name": "爱德蒙",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 52,
+      "role": "西洋鹰派首相，叼着雪茄狂吹无敌舰队，旋即惨遭全灭噩耗打脸",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "爱德蒙_西洋礼服"
+      ],
+      "voice_tag": "爱德蒙＝⏱️[狂热咆哮中年男声（52岁左右）]｜52岁",
+      "aliases": [],
+      "episodes": "ep090-ep092"
+    },
+    "沃尔顿": {
+      "canonical_name": "沃尔顿",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 50,
+      "role": "西洋铁血公爵，赴大楚谈判赔款被狠狠拿捏，忍辱签下条约",
+      "default_costume": "西洋军礼服",
+      "costumes": [
+        "西洋军礼服"
+      ],
+      "asset_examples": [
+        "沃尔顿_西洋军礼服"
+      ],
+      "voice_tag": "沃尔顿＝⏱️[刚硬压抑中年男声（50岁左右）]｜50岁",
+      "aliases": [
+        "沃尔顿公爵"
+      ],
+      "episodes": "ep092-ep094"
+    },
+    "拉莫尔": {
+      "canonical_name": "拉莫尔",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 54,
+      "role": "西洋笑面虎外交大臣，谈判桌上标志性微笑彻底崩塌，万国峰会屈膝签字",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "拉莫尔_西洋礼服"
+      ],
+      "voice_tag": "拉莫尔＝⏱️[圆滑老辣中年男声（54岁左右）]｜54岁",
+      "aliases": [],
+      "episodes": "ep092-ep101"
+    },
+    "亚瑟": {
+      "canonical_name": "亚瑟",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 40,
+      "role": "万国峰会西洋新特使，拍案质疑龙元结算却无力反抗大楚霸权",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "亚瑟_西洋礼服"
+      ],
+      "voice_tag": "亚瑟＝⏱️[矜持惊怒中年男声（40岁左右）]｜40岁",
+      "aliases": [],
+      "episodes": "ep101"
+    },
+    "奥列格": {
+      "canonical_name": "奥列格",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 46,
+      "role": "霜熊国出席万国峰会的使臣代表",
+      "default_costume": "毛皮礼服",
+      "costumes": [
+        "毛皮礼服"
+      ],
+      "asset_examples": [
+        "奥列格_毛皮礼服"
+      ],
+      "voice_tag": "奥列格＝⏱️[低沉恭顺中年男声（46岁左右）]｜46岁",
+      "aliases": [],
+      "episodes": "ep101"
+    },
+    "费林德": {
+      "canonical_name": "费林德",
+      "category": "反派/外国角色",
+      "gender": "男",
+      "age": 44,
+      "role": "铁鹰国出席万国峰会的使臣代表",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "费林德_西洋礼服"
+      ],
+      "voice_tag": "费林德＝⏱️[严谨沉稳中年男声（44岁左右）]｜44岁",
+      "aliases": [],
+      "episodes": "ep101"
+    },
+    "震惊续命系统": {
+      "canonical_name": "震惊续命系统",
+      "category": "系统/旁白/播音",
+      "gender": "机械/中性",
+      "age": 25,
+      "role": "绑定楚逸的震惊续命金手指系统，播报寿命延长与盲盒奖励（含系统2.0语音）",
+      "default_costume": "无（虚空光幕）",
+      "costumes": [
+        "无（虚空光幕）"
+      ],
+      "asset_examples": [],
+      "voice_tag": "震惊续命系统＝⏱️[冰冷平稳机械女声（25岁左右）]｜25岁",
+      "aliases": [
+        "系统音",
+        "系统"
+      ],
+      "episodes": "ep001-ep102"
+    },
+    "旁白": {
+      "canonical_name": "旁白",
+      "category": "系统/旁白/播音",
+      "gender": "男",
+      "age": 55,
+      "role": "终章史书画外旁白，沉雄厚重地讲述永兴帝千古伟业",
+      "default_costume": "无（画外音）",
+      "costumes": [
+        "无（画外音）"
+      ],
+      "asset_examples": [],
+      "voice_tag": "旁白＝⏱️[浑厚苍劲史诗男声（55岁左右）]｜55岁",
+      "aliases": [
+        "画外旁白"
+      ],
+      "episodes": "ep102"
+    },
+    "蓝牙音箱": {
+      "canonical_name": "蓝牙音箱",
+      "category": "系统/旁白/播音",
+      "gender": "男",
+      "age": 30,
+      "role": "楚逸在茶馆外播放预录八卦的太阳能扩音装置",
+      "default_costume": "无（道具发声）",
+      "costumes": [
+        "无（道具发声）"
+      ],
+      "asset_examples": [],
+      "voice_tag": "蓝牙音箱＝⏱️[略带电流戏谑播音男声（30岁左右）]｜30岁",
+      "aliases": [],
+      "episodes": "ep012-ep013"
+    },
+    "巡逻舰大喇叭": {
+      "canonical_name": "巡逻舰大喇叭",
+      "category": "系统/旁白/播音",
+      "gender": "男",
+      "age": 32,
+      "role": "大楚铁甲巡逻舰扩音喊话器，威慑逼停洋船受检",
+      "default_costume": "无（道具发声）",
+      "costumes": [
+        "无（道具发声）"
+      ],
+      "asset_examples": [],
+      "voice_tag": "巡逻舰大喇叭＝⏱️[洪亮扩音威严男声（32岁左右）]｜32岁",
+      "aliases": [],
+      "episodes": "ep092"
+    },
+    "锦衣卫指挥使": {
+      "canonical_name": "锦衣卫指挥使",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 38,
+      "role": "统领锦衣卫情报与诏狱的高级武官",
+      "default_costume": "飞鱼服",
+      "costumes": [
+        "飞鱼服"
+      ],
+      "asset_examples": [
+        "锦衣卫指挥使_飞鱼服"
+      ],
+      "voice_tag": "锦衣卫指挥使＝⏱️[冷峻低沉中年男声（38岁左右）]｜38岁",
+      "aliases": [],
+      "episodes": "ep087"
+    },
+    "锦衣卫百户": {
+      "canonical_name": "锦衣卫百户",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 32,
+      "role": "锦衣卫基层执行官，负责缉拿、传旨、抄家与密报",
+      "default_costume": "飞鱼服",
+      "costumes": [
+        "飞鱼服"
+      ],
+      "asset_examples": [
+        "锦衣卫百户_飞鱼服"
+      ],
+      "voice_tag": "锦衣卫百户＝⏱️[干练利落青年男声（32岁左右）]｜32岁",
+      "aliases": [
+        "百户"
+      ],
+      "episodes": "ep014-ep095"
+    },
+    "锦衣卫": {
+      "canonical_name": "锦衣卫",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 28,
+      "role": "锦衣卫值守与传令精锐",
+      "default_costume": "飞鱼服",
+      "costumes": [
+        "飞鱼服"
+      ],
+      "asset_examples": [
+        "锦衣卫_飞鱼服"
+      ],
+      "voice_tag": "锦衣卫＝⏱️[沉稳果决青年男声（28岁左右）]｜28岁",
+      "aliases": [
+        "锦衣卫死士"
+      ],
+      "episodes": "ep014-ep101"
+    },
+    "锦衣卫斥候": {
+      "canonical_name": "锦衣卫斥候",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 26,
+      "role": "锦衣卫前线侦察暗探",
+      "default_costume": "黑色劲装",
+      "costumes": [
+        "黑色劲装"
+      ],
+      "asset_examples": [
+        "锦衣卫斥候_黑色劲装"
+      ],
+      "voice_tag": "锦衣卫斥候＝⏱️[急促警敏青年男声（26岁左右）]｜26岁",
+      "aliases": [],
+      "episodes": "ep019-ep023"
+    },
+    "殿前侍卫": {
+      "canonical_name": "殿前侍卫",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 30,
+      "role": "皇宫金銮殿前值守侍卫",
+      "default_costume": "禁军铠甲",
+      "costumes": [
+        "禁军铠甲"
+      ],
+      "asset_examples": [
+        "殿前侍卫_禁军铠甲"
+      ],
+      "voice_tag": "殿前侍卫＝⏱️[洪亮肃穆青年男声（30岁左右）]｜30岁",
+      "aliases": [],
+      "episodes": "ep010"
+    },
+    "小太监": {
+      "canonical_name": "小太监",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 17,
+      "role": "皇宫传话奔跑的小太监",
+      "default_costume": "太监服",
+      "costumes": [
+        "太监服"
+      ],
+      "asset_examples": [
+        "小太监_太监服"
+      ],
+      "voice_tag": "小太监＝⏱️[清细怯懦少年男声（17岁左右）]｜17岁",
+      "aliases": [
+        "太监"
+      ],
+      "episodes": "ep027-ep059"
+    },
+    "细作太监": {
+      "canonical_name": "细作太监",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 32,
+      "role": "潜伏皇宫替洋人传递假病重情报的细作太监",
+      "default_costume": "太监服",
+      "costumes": [
+        "太监服"
+      ],
+      "asset_examples": [
+        "细作太监_太监服"
+      ],
+      "voice_tag": "细作太监＝⏱️[阴柔狡黠中年男声（32岁左右）]｜32岁",
+      "aliases": [],
+      "episodes": "ep081"
+    },
+    "太医": {
+      "canonical_name": "太医",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 55,
+      "role": "太医院当值御医，负责诊治皇室伤病",
+      "default_costume": "青色官袍",
+      "costumes": [
+        "青色官袍"
+      ],
+      "asset_examples": [
+        "太医_青色官袍"
+      ],
+      "voice_tag": "太医＝⏱️[恭谨苍老老年男声（55岁左右）]｜55岁",
+      "aliases": [],
+      "episodes": "ep008"
+    },
+    "老军医": {
+      "canonical_name": "老军医",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 60,
+      "role": "军营随军老医官，见证楚逸用消毒酒精急救重伤员",
+      "default_costume": "灰色布袍",
+      "costumes": [
+        "灰色布袍"
+      ],
+      "asset_examples": [
+        "老军医_灰色布袍"
+      ],
+      "voice_tag": "老军医＝⏱️[焦急沧桑老年男声（60岁左右）]｜60岁",
+      "aliases": [],
+      "episodes": "ep025-ep040"
+    },
+    "礼部尚书": {
+      "canonical_name": "礼部尚书",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 56,
+      "role": "主持皇家选美与外交礼仪的礼部主官",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍"
+      ],
+      "asset_examples": [
+        "礼部尚书_红色官袍"
+      ],
+      "voice_tag": "礼部尚书＝⏱️[圆滑苦笑老年男声（56岁左右）]｜56岁",
+      "aliases": [],
+      "episodes": "ep099-ep100"
+    },
+    "兵部尚书": {
+      "canonical_name": "兵部尚书",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 54,
+      "role": "后期兵部尚书，听到铁路三日驰援南北时激动振奋",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍"
+      ],
+      "asset_examples": [
+        "兵部尚书_红色官袍"
+      ],
+      "voice_tag": "兵部尚书＝⏱️[沉稳激昂中年男声（54岁左右）]｜54岁",
+      "aliases": [],
+      "episodes": "ep077-ep085"
+    },
+    "兵部侍郎": {
+      "canonical_name": "兵部侍郎",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 48,
+      "role": "兵部副官，朝堂询问远征南溟的战略价值",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "兵部侍郎_蓝色官袍"
+      ],
+      "voice_tag": "兵部侍郎＝⏱️[审慎浑厚中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep084"
+    },
+    "工部侍郎": {
+      "canonical_name": "工部侍郎",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 50,
+      "role": "工部副官，参与皇室与基建事务议政",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "工部侍郎_蓝色官袍"
+      ],
+      "voice_tag": "工部侍郎＝⏱️[严谨惊叹中年男声（50岁左右）]｜50岁",
+      "aliases": [],
+      "episodes": "ep032"
+    },
+    "礼部右侍郎": {
+      "canonical_name": "礼部右侍郎",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 52,
+      "role": "以孝道礼法谏言的礼部老臣",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "礼部右侍郎_蓝色官袍"
+      ],
+      "voice_tag": "礼部右侍郎＝⏱️[古板激昂中年男声（52岁左右）]｜52岁",
+      "aliases": [
+        "礼部侍郎",
+        "侍郎"
+      ],
+      "episodes": "ep009-ep036"
+    },
+    "礼部官员": {
+      "canonical_name": "礼部官员",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 36,
+      "role": "负责外宾接待与仪典传达的礼部官员",
+      "default_costume": "青色官袍",
+      "costumes": [
+        "青色官袍"
+      ],
+      "asset_examples": [
+        "礼部官员_青色官袍"
+      ],
+      "voice_tag": "礼部官员＝⏱️[拘谨清朗中年男声（36岁左右）]｜36岁",
+      "aliases": [
+        "礼部主事"
+      ],
+      "episodes": "ep030-ep060"
+    },
+    "户部官员": {
+      "canonical_name": "户部官员",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 38,
+      "role": "户部经办钱粮与国债发行事务的官吏",
+      "default_costume": "青色官袍",
+      "costumes": [
+        "青色官袍"
+      ],
+      "asset_examples": [
+        "户部官员_青色官袍"
+      ],
+      "voice_tag": "户部官员＝⏱️[干练急切中年男声（38岁左右）]｜38岁",
+      "aliases": [
+        "主事",
+        "小主事",
+        "记账官"
+      ],
+      "episodes": "ep031-ep094"
+    },
+    "宗正寺卿": {
+      "canonical_name": "宗正寺卿",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 60,
+      "role": "执掌皇室宗谱与宗亲事务的老臣",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍"
+      ],
+      "asset_examples": [
+        "宗正寺卿_红色官袍"
+      ],
+      "voice_tag": "宗正寺卿＝⏱️[沧桑威严老年男声（60岁左右）]｜60岁",
+      "aliases": [],
+      "episodes": "ep032"
+    },
+    "宗室王爷": {
+      "canonical_name": "宗室王爷",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 65,
+      "role": "白发皇室宗亲，金銮殿哭求皇帝广纳秀女开枝散叶",
+      "default_costume": "紫色蟒袍",
+      "costumes": [
+        "紫色蟒袍"
+      ],
+      "asset_examples": [
+        "宗室王爷_紫色蟒袍"
+      ],
+      "voice_tag": "宗室王爷＝⏱️[苍老激愤老年男声（65岁左右）]｜65岁",
+      "aliases": [
+        "白发宗室王爷"
+      ],
+      "episodes": "ep098"
+    },
+    "御史": {
+      "canonical_name": "御史",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 54,
+      "role": "都察院言官与老御史，朝堂弹劾进谏",
+      "default_costume": "青色官袍",
+      "costumes": [
+        "青色官袍"
+      ],
+      "asset_examples": [
+        "御史_青色官袍"
+      ],
+      "voice_tag": "御史＝⏱️[尖锐刚直中年男声（54岁左右）]｜54岁",
+      "aliases": [
+        "佥都御史",
+        "老御史",
+        "刘御史"
+      ],
+      "episodes": "ep032-ep077"
+    },
+    "翰林编修": {
+      "canonical_name": "翰林编修",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 32,
+      "role": "翰林院年轻文官",
+      "default_costume": "青色官袍",
+      "costumes": [
+        "青色官袍"
+      ],
+      "asset_examples": [
+        "翰林编修_青色官袍"
+      ],
+      "voice_tag": "翰林编修＝⏱️[书卷清朗青年男声（32岁左右）]｜32岁",
+      "aliases": [],
+      "episodes": "ep030"
+    },
+    "钦差": {
+      "canonical_name": "钦差",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 45,
+      "role": "远赴苍溟大陆宣读封赏圣旨的大楚钦差大臣",
+      "default_costume": "红色官袍",
+      "costumes": [
+        "红色官袍"
+      ],
+      "asset_examples": [
+        "钦差_红色官袍"
+      ],
+      "voice_tag": "钦差＝⏱️[洪亮庄严中年男声（45岁左右）]｜45岁",
+      "aliases": [],
+      "episodes": "ep097"
+    },
+    "磐山知府": {
+      "canonical_name": "磐山知府",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 50,
+      "role": "主持地方铁路与招商事务的知府官员",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "磐山知府_蓝色官袍"
+      ],
+      "voice_tag": "磐山知府＝⏱️[恭敬热络中年男声（50岁左右）]｜50岁",
+      "aliases": [],
+      "episodes": "ep070"
+    },
+    "官员甲": {
+      "canonical_name": "官员甲",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 44,
+      "role": "朝堂议论或受审的通用官员代表",
+      "default_costume": "蓝色官袍",
+      "costumes": [
+        "蓝色官袍"
+      ],
+      "asset_examples": [
+        "官员甲_蓝色官袍"
+      ],
+      "voice_tag": "官员甲＝⏱️[慌张嘈杂中年男声（44岁左右）]｜44岁",
+      "aliases": [
+        "高官甲"
+      ],
+      "episodes": "ep030-ep034"
+    },
+    "幕僚": {
+      "canonical_name": "幕僚",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 45,
+      "role": "相府出谋划策的师爷幕僚",
+      "default_costume": "青色长衫",
+      "costumes": [
+        "青色长衫"
+      ],
+      "asset_examples": [
+        "幕僚_青色长衫"
+      ],
+      "voice_tag": "幕僚＝⏱️[低沉谨慎中年男声（45岁左右）]｜45岁",
+      "aliases": [],
+      "episodes": "ep007"
+    },
+    "管家": {
+      "canonical_name": "管家",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 52,
+      "role": "相府或高官宅邸的贴身老管家",
+      "default_costume": "深色长衫",
+      "costumes": [
+        "深色长衫"
+      ],
+      "asset_examples": [
+        "管家_深色长衫"
+      ],
+      "voice_tag": "管家＝⏱️[恭顺焦急中年男声（52岁左右）]｜52岁",
+      "aliases": [],
+      "episodes": "ep008-ep046"
+    },
+    "主持人": {
+      "canonical_name": "主持人",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 30,
+      "role": "穿燕尾服登台主持大楚皇家选美大赛总决赛的礼部司仪",
+      "default_costume": "黑色燕尾服",
+      "costumes": [
+        "黑色燕尾服"
+      ],
+      "asset_examples": [
+        "主持人_黑色燕尾服"
+      ],
+      "voice_tag": "主持人＝⏱️[亢奋嘹亮青年男声（30岁左右）]｜30岁",
+      "aliases": [],
+      "episodes": "ep099-ep100"
+    },
+    "说书先生": {
+      "canonical_name": "说书先生",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 56,
+      "role": "茶楼拍案讲说大楚海军神威的说书人",
+      "default_costume": "灰色长衫",
+      "costumes": [
+        "灰色长衫"
+      ],
+      "asset_examples": [
+        "说书先生_灰色长衫"
+      ],
+      "voice_tag": "说书先生＝⏱️[抑扬顿挫老年男声（56岁左右）]｜56岁",
+      "aliases": [],
+      "episodes": "ep073"
+    },
+    "掷弹营统领": {
+      "canonical_name": "掷弹营统领",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 32,
+      "role": "边市护卫掷弹营现场指挥军官",
+      "default_costume": "黑铁战甲",
+      "costumes": [
+        "黑铁战甲"
+      ],
+      "asset_examples": [
+        "掷弹营统领_黑铁战甲"
+      ],
+      "voice_tag": "掷弹营统领＝⏱️[刚猛洪亮青年男声（32岁左右）]｜32岁",
+      "aliases": [],
+      "episodes": "ep038"
+    },
+    "城防营军官": {
+      "canonical_name": "城防营军官",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 35,
+      "role": "京城城防营带队查缉军官",
+      "default_costume": "铁甲",
+      "costumes": [
+        "铁甲"
+      ],
+      "asset_examples": [
+        "城防营军官_铁甲"
+      ],
+      "voice_tag": "城防营军官＝⏱️[严肃沉稳中年男声（35岁左右）]｜35岁",
+      "aliases": [],
+      "episodes": "ep033"
+    },
+    "军需官": {
+      "canonical_name": "军需官",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 40,
+      "role": "负责军械补给与向外商高价推销改装火铳的军官",
+      "default_costume": "青色军服",
+      "costumes": [
+        "青色军服"
+      ],
+      "asset_examples": [
+        "军需官_青色军服"
+      ],
+      "voice_tag": "军需官＝⏱️[精明大嗓门中年男声（40岁左右）]｜40岁",
+      "aliases": [],
+      "episodes": "ep023-ep079"
+    },
+    "大楚海军副官": {
+      "canonical_name": "大楚海军副官",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 30,
+      "role": "郑大海身边指挥塔与舰桥值守副官",
+      "default_costume": "海军制服",
+      "costumes": [
+        "海军制服"
+      ],
+      "asset_examples": [
+        "大楚海军副官_海军制服"
+      ],
+      "voice_tag": "大楚海军副官＝⏱️[紧迫响亮青年男声（30岁左右）]｜30岁",
+      "aliases": [
+        "副官"
+      ],
+      "episodes": "ep088-ep090"
+    },
+    "大楚副将": {
+      "canonical_name": "大楚副将",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 36,
+      "role": "守城与边关主将身旁的副将",
+      "default_costume": "战甲",
+      "costumes": [
+        "战甲"
+      ],
+      "asset_examples": [
+        "大楚副将_战甲"
+      ],
+      "voice_tag": "大楚副将＝⏱️[焦灼沙哑中年男声（36岁左右）]｜36岁",
+      "aliases": [
+        "副将",
+        "随行将领"
+      ],
+      "episodes": "ep061-ep077"
+    },
+    "斥候": {
+      "canonical_name": "斥候",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 25,
+      "role": "前线侦察敌情飞马回报的军中斥候",
+      "default_costume": "轻甲",
+      "costumes": [
+        "轻甲"
+      ],
+      "asset_examples": [
+        "斥候_轻甲"
+      ],
+      "voice_tag": "斥候＝⏱️[急促喘息青年男声（25岁左右）]｜25岁",
+      "aliases": [
+        "斥候信使"
+      ],
+      "episodes": "ep023-ep081"
+    },
+    "传令兵": {
+      "canonical_name": "传令兵",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 24,
+      "role": "战场疾驰传令报捷的传令兵",
+      "default_costume": "轻甲",
+      "costumes": [
+        "轻甲"
+      ],
+      "asset_examples": [
+        "传令兵_轻甲"
+      ],
+      "voice_tag": "传令兵＝⏱️[高亢利落青年男声（24岁左右）]｜24岁",
+      "aliases": [
+        "信使",
+        "驿骑"
+      ],
+      "episodes": "ep022-ep077"
+    },
+    "瞭望手": {
+      "canonical_name": "瞭望手",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 24,
+      "role": "军舰桅杆或炮台高塔上的敌情瞭望哨兵",
+      "default_costume": "水兵服",
+      "costumes": [
+        "水兵服"
+      ],
+      "asset_examples": [
+        "瞭望手_水兵服"
+      ],
+      "voice_tag": "瞭望手＝⏱️[尖亮警觉青年男声（24岁左右）]｜24岁",
+      "aliases": [
+        "观察手",
+        "哨兵",
+        "瞭望塔观察员"
+      ],
+      "episodes": "ep060-ep087"
+    },
+    "老兵": {
+      "canonical_name": "老兵",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 46,
+      "role": "久经沙场的边关老兵与伤残老卒",
+      "default_costume": "边军战甲",
+      "costumes": [
+        "边军战甲"
+      ],
+      "asset_examples": [
+        "老兵_边军战甲"
+      ],
+      "voice_tag": "老兵＝⏱️[沧桑粗哑中年男声（46岁左右）]｜46岁",
+      "aliases": [
+        "断臂老兵"
+      ],
+      "episodes": "ep021-ep034"
+    },
+    "年轻小兵": {
+      "canonical_name": "年轻小兵",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 20,
+      "role": "京营与边关初上战场的年轻士兵",
+      "default_costume": "战甲",
+      "costumes": [
+        "战甲"
+      ],
+      "asset_examples": [
+        "年轻小兵_战甲"
+      ],
+      "voice_tag": "年轻小兵＝⏱️[稚嫩激动青年男声（20岁左右）]｜20岁",
+      "aliases": [
+        "新兵",
+        "士兵甲",
+        "守军士兵",
+        "守岛士兵",
+        "岚州守军"
+      ],
+      "episodes": "ep015-ep077"
+    },
+    "刺客头目": {
+      "canonical_name": "刺客头目",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 36,
+      "role": "受极北指使截杀钱多多车队的冰狼卫死士头目",
+      "default_costume": "黑色夜行衣",
+      "costumes": [
+        "黑色夜行衣"
+      ],
+      "asset_examples": [
+        "刺客头目_黑色夜行衣"
+      ],
+      "voice_tag": "刺客头目＝⏱️[阴冷狠辣中年男声（36岁左右）]｜36岁",
+      "aliases": [
+        "刺客",
+        "暗桩头目"
+      ],
+      "episodes": "ep014-ep040"
+    },
+    "武僧头目": {
+      "canonical_name": "武僧头目",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 38,
+      "role": "清虚寺手持戒棍的悍勇武僧领队",
+      "default_costume": "灰色僧袍",
+      "costumes": [
+        "灰色僧袍"
+      ],
+      "asset_examples": [
+        "武僧头目_灰色僧袍"
+      ],
+      "voice_tag": "武僧头目＝⏱️[凶悍洪亮中年男声（38岁左右）]｜38岁",
+      "aliases": [
+        "年轻武僧"
+      ],
+      "episodes": "ep036"
+    },
+    "西骏副使": {
+      "canonical_name": "西骏副使",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 38,
+      "role": "随西陲亲王赴品酒会的副使，拔刀起哄并痛骂两文酿醋",
+      "default_costume": "西陲锦袍",
+      "costumes": [
+        "西陲锦袍"
+      ],
+      "asset_examples": [
+        "西骏副使_西陲锦袍"
+      ],
+      "voice_tag": "西骏副使＝⏱️[暴躁尖厉中年男声（38岁左右）]｜38岁",
+      "aliases": [
+        "副使"
+      ],
+      "episodes": "ep048-ep049"
+    },
+    "西陲使臣": {
+      "canonical_name": "西陲使臣",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 44,
+      "role": "流玉、赤岩、沙罗等西陲诸国争相签约竞拍的使臣代表",
+      "default_costume": "西陲锦袍",
+      "costumes": [
+        "西陲锦袍"
+      ],
+      "asset_examples": [
+        "西陲使臣_西陲锦袍"
+      ],
+      "voice_tag": "西陲使臣＝⏱️[热切略带口音中年男声（44岁左右）]｜44岁",
+      "aliases": [
+        "流玉使臣",
+        "赤岩使臣",
+        "沙罗使臣"
+      ],
+      "episodes": "ep037-ep049"
+    },
+    "北燕将领": {
+      "canonical_name": "北燕将领",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 40,
+      "role": "北燕骑兵万夫长与溃逃军官",
+      "default_costume": "草原皮甲",
+      "costumes": [
+        "草原皮甲"
+      ],
+      "asset_examples": [
+        "北燕将领_草原皮甲"
+      ],
+      "voice_tag": "北燕将领＝⏱️[粗野惊恐中年男声（40岁左右）]｜40岁",
+      "aliases": [
+        "北燕万夫长",
+        "北燕统领",
+        "北燕老兵",
+        "北燕溃兵",
+        "溃兵"
+      ],
+      "episodes": "ep024-ep031"
+    },
+    "草原部落首领": {
+      "canonical_name": "草原部落首领",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 46,
+      "role": "边市与草原大小部落头人代表",
+      "default_costume": "草原皮袍",
+      "costumes": [
+        "草原皮袍"
+      ],
+      "asset_examples": [
+        "草原部落首领_草原皮袍"
+      ],
+      "voice_tag": "草原部落首领＝⏱️[粗犷豪放中年男声（46岁左右）]｜46岁",
+      "aliases": [
+        "草原小部落首领",
+        "草原首领乙",
+        "另一大部落首领",
+        "满脸横肉首领"
+      ],
+      "episodes": "ep038-ep076"
+    },
+    "草原士兵": {
+      "canonical_name": "草原士兵",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 28,
+      "role": "极北与西陲基层兵卒、斥候及随从",
+      "default_costume": "草原皮甲",
+      "costumes": [
+        "草原皮甲"
+      ],
+      "asset_examples": [
+        "草原士兵_草原皮甲"
+      ],
+      "voice_tag": "草原士兵＝⏱️[粗哑惶恐青年男声（28岁左右）]｜28岁",
+      "aliases": [
+        "极北斥候",
+        "百夫长",
+        "西陲士兵",
+        "心腹",
+        "随从"
+      ],
+      "episodes": "ep029-ep063"
+    },
+    "西洋舰队副官": {
+      "canonical_name": "西洋舰队副官",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 32,
+      "role": "威克、阿尔瓦雷斯、查理、霍尔顿麾下的西洋舰桥副官",
+      "default_costume": "西洋军服",
+      "costumes": [
+        "西洋军服"
+      ],
+      "asset_examples": [
+        "西洋舰队副官_西洋军服"
+      ],
+      "voice_tag": "西洋舰队副官＝⏱️[惊慌急促青年男声（32岁左右）]｜32岁",
+      "aliases": [
+        "副手",
+        "年轻金狮国军官"
+      ],
+      "episodes": "ep060-ep097"
+    },
+    "西洋使团副使": {
+      "canonical_name": "西洋使团副使",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 34,
+      "role": "蒙洛身旁惊叹大楚高楼的西洋副使",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "西洋使团副使_西洋礼服"
+      ],
+      "voice_tag": "西洋使团副使＝⏱️[惊叹恭谨青年男声（34岁左右）]｜34岁",
+      "aliases": [],
+      "episodes": "ep086"
+    },
+    "西洋水兵": {
+      "canonical_name": "西洋水兵",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 26,
+      "role": "西洋战舰甲板水兵与陆战队士兵",
+      "default_costume": "西洋水兵服",
+      "costumes": [
+        "西洋水兵服"
+      ],
+      "asset_examples": [
+        "西洋水兵_西洋水兵服"
+      ],
+      "voice_tag": "西洋水兵＝⏱️[恐慌尖喊青年男声（26岁左右）]｜26岁",
+      "aliases": [
+        "金狮国士兵",
+        "金狮军水兵",
+        "金阳国士兵",
+        "总督侍从",
+        "侍从",
+        "手下",
+        "小特务"
+      ],
+      "episodes": "ep065-ep091"
+    },
+    "金狮国特使": {
+      "canonical_name": "金狮国特使",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 46,
+      "role": "携五千万两汇票进京求和却仍企图施压的西洋特使",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "金狮国特使_西洋礼服"
+      ],
+      "voice_tag": "金狮国特使＝⏱️[僵硬傲慢中年男声（46岁左右）]｜46岁",
+      "aliases": [],
+      "episodes": "ep083"
+    },
+    "铁鹰国特使": {
+      "canonical_name": "铁鹰国特使",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 44,
+      "role": "替海伦娜公主报名参加选美大赛的公国特使",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "铁鹰国特使_西洋礼服"
+      ],
+      "voice_tag": "铁鹰国特使＝⏱️[恭敬谨慎中年男声（44岁左右）]｜44岁",
+      "aliases": [],
+      "episodes": "ep099"
+    },
+    "霜熊特使": {
+      "canonical_name": "霜熊特使",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 48,
+      "role": "北疆惨败后在大殿磕头求饶割地的极北洋邦特使",
+      "default_costume": "毛皮礼服",
+      "costumes": [
+        "毛皮礼服"
+      ],
+      "asset_examples": [
+        "霜熊特使_毛皮礼服"
+      ],
+      "voice_tag": "霜熊特使＝⏱️[颤抖卑微中年男声（48岁左右）]｜48岁",
+      "aliases": [],
+      "episodes": "ep082"
+    },
+    "郁兰财政大臣": {
+      "canonical_name": "郁兰财政大臣",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 54,
+      "role": "胖成肉球的联军谈判代表，被滞纳金吓得险些当场昏厥",
+      "default_costume": "西洋礼服",
+      "costumes": [
+        "西洋礼服"
+      ],
+      "asset_examples": [
+        "郁兰财政大臣_西洋礼服"
+      ],
+      "voice_tag": "郁兰财政大臣＝⏱️[肥厚哭腔中年男声（54岁左右）]｜54岁",
+      "aliases": [],
+      "episodes": "ep092-ep093"
+    },
+    "紫鸢国间谍": {
+      "canonical_name": "紫鸢国间谍",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 36,
+      "role": "藏身南方洋行的西洋情报探子，听闻联军全灭面如死灰",
+      "default_costume": "西洋常服",
+      "costumes": [
+        "西洋常服"
+      ],
+      "asset_examples": [
+        "紫鸢国间谍_西洋常服"
+      ],
+      "voice_tag": "紫鸢国间谍＝⏱️[绝望颤抖中年男声（36岁左右）]｜36岁",
+      "aliases": [],
+      "episodes": "ep091"
+    },
+    "西洋商人": {
+      "canonical_name": "西洋商人",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 45,
+      "role": "在南方港口围观报纸与惊叹大楚科技的西洋商贾",
+      "default_costume": "西洋常服",
+      "costumes": [
+        "西洋常服"
+      ],
+      "asset_examples": [
+        "西洋商人_西洋常服"
+      ],
+      "voice_tag": "西洋商人＝⏱️[精明热络中年男声（45岁左右）]｜45岁",
+      "aliases": [],
+      "episodes": "ep073-ep099"
+    },
+    "幸存武士": {
+      "canonical_name": "幸存武士",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 30,
+      "role": "从海战逃回向黑岩狂丸禀报大楚灭国威胁的三寸岛武士",
+      "default_costume": "三寸岛武士甲",
+      "costumes": [
+        "三寸岛武士甲"
+      ],
+      "asset_examples": [
+        "幸存武士_三寸岛武士甲"
+      ],
+      "voice_tag": "幸存武士＝⏱️[颤抖绝望青年男声（30岁左右）]｜30岁",
+      "aliases": [],
+      "episodes": "ep078"
+    },
+    "胖商人": {
+      "canonical_name": "胖商人",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 44,
+      "role": "京城与南方市井商贾及豪绅代表",
+      "default_costume": "锦缎商袍",
+      "costumes": [
+        "锦缎商袍"
+      ],
+      "asset_examples": [
+        "胖商人_锦缎商袍"
+      ],
+      "voice_tag": "胖商人＝⏱️[谄媚圆滑中年男声（44岁左右）]｜44岁",
+      "aliases": [
+        "商人",
+        "胖乡绅",
+        "瘦高乡绅"
+      ],
+      "episodes": "ep063-ep070"
+    },
+    "伙计": {
+      "canonical_name": "伙计",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 22,
+      "role": "酒楼茶肆与选美剧院中吆喝售货的年轻跑堂",
+      "default_costume": "粗布短打",
+      "costumes": [
+        "粗布短打"
+      ],
+      "asset_examples": [
+        "伙计_粗布短打"
+      ],
+      "voice_tag": "伙计＝⏱️[麻利嘹亮青年男声（22岁左右）]｜22岁",
+      "aliases": [],
+      "episodes": "ep043-ep099"
+    },
+    "百姓甲": {
+      "canonical_name": "百姓甲",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 35,
+      "role": "街头巷尾议论朝政与欢呼大捷的成年男子百姓",
+      "default_costume": "粗布衣",
+      "costumes": [
+        "粗布衣"
+      ],
+      "asset_examples": [
+        "百姓甲_粗布衣"
+      ],
+      "voice_tag": "百姓甲＝⏱️[质朴热烈中年男声（35岁左右）]｜35岁",
+      "aliases": [
+        "瘦汉子"
+      ],
+      "episodes": "ep014-ep094"
+    },
+    "百姓乙": {
+      "canonical_name": "百姓乙",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 28,
+      "role": "与百姓甲搭腔议论大楚神威的青年百姓",
+      "default_costume": "粗布衣",
+      "costumes": [
+        "粗布衣"
+      ],
+      "asset_examples": [
+        "百姓乙_粗布衣"
+      ],
+      "voice_tag": "百姓乙＝⏱️[清亮兴奋青年男声（28岁左右）]｜28岁",
+      "aliases": [],
+      "episodes": "ep014-ep094"
+    },
+    "老妇人": {
+      "canonical_name": "老妇人",
+      "category": "功能性龙套",
+      "gender": "女",
+      "age": 64,
+      "role": "京城菜市与施粥棚的市井阿婆与老妇",
+      "default_costume": "粗布衣",
+      "costumes": [
+        "粗布衣"
+      ],
+      "asset_examples": [
+        "老妇人_粗布衣"
+      ],
+      "voice_tag": "老妇人＝⏱️[苍老慈祥老年女声（64岁左右）]｜64岁",
+      "aliases": [
+        "卖菜老太太",
+        "豆腐大娘"
+      ],
+      "episodes": "ep013-ep041"
+    },
+    "老汉": {
+      "canonical_name": "老汉",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 60,
+      "role": "市井与围观法场的年长百姓",
+      "default_costume": "粗布衣",
+      "costumes": [
+        "粗布衣"
+      ],
+      "asset_examples": [
+        "老汉_粗布衣"
+      ],
+      "voice_tag": "老汉＝⏱️[嘶哑质朴老年男声（60岁左右）]｜60岁",
+      "aliases": [],
+      "episodes": "ep032"
+    },
+    "铁匠少年": {
+      "canonical_name": "铁匠少年",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 16,
+      "role": "午门观刑后深受触动立志报国的少年学徒",
+      "default_costume": "粗布短打",
+      "costumes": [
+        "粗布短打"
+      ],
+      "asset_examples": [
+        "铁匠少年_粗布短打"
+      ],
+      "voice_tag": "铁匠少年＝⏱️[稚嫩激昂少年男声（16岁左右）]｜16岁",
+      "aliases": [],
+      "episodes": "ep034"
+    },
+    "冻疮孩童": {
+      "canonical_name": "冻疮孩童",
+      "category": "功能性龙套",
+      "gender": "男",
+      "age": 9,
+      "role": "冬日街头与灾民群中领热粥的年幼孩童",
+      "default_costume": "粗布衣",
+      "costumes": [
+        "粗布衣"
+      ],
+      "asset_examples": [
+        "冻疮孩童_粗布衣"
+      ],
+      "voice_tag": "冻疮孩童＝⏱️[清脆稚嫩童声（9岁左右）]｜9岁",
+      "aliases": [
+        "小孩",
+        "男孩"
+      ],
+      "episodes": "ep014-ep040"
+    }
+  },
+  "groups": {
+    "慈宁宫宫女群": {
+      "canonical_name": "慈宁宫宫女群",
+      "age": 20,
+      "role": "慈宁宫侍立宫女群体，受惊齐跪或齐声应诺",
+      "default_costume": "宫女服",
+      "asset_example": "慈宁宫宫女群_宫女服",
+      "voice_tag": "慈宁宫宫女群＝⏱️[侍立宫女齐声]｜20岁",
+      "aliases": [
+        "宫女们"
+      ]
+    },
+    "满朝文武": {
+      "canonical_name": "满朝文武",
+      "age": 45,
+      "role": "金銮殿上朝文武百官群体，齐声劝谏、震惊喧哗或山呼万岁",
+      "default_costume": "官袍",
+      "asset_example": "满朝文武_官袍",
+      "voice_tag": "满朝文武＝⏱️[文武百官齐声混响]｜45岁",
+      "aliases": [
+        "众官员",
+        "百官",
+        "众臣",
+        "三十余名官员",
+        "四十七名官员",
+        "众清流",
+        "众老臣",
+        "韩正道等人"
+      ]
+    },
+    "禁军侍卫群": {
+      "canonical_name": "禁军侍卫群",
+      "age": 28,
+      "role": "皇宫大内与御道值守禁军侍卫群体",
+      "default_costume": "禁军铠甲",
+      "asset_example": "禁军侍卫群_禁军铠甲",
+      "voice_tag": "禁军侍卫群＝⏱️[精壮侍卫整齐低喝]｜28岁",
+      "aliases": [
+        "禁军",
+        "侍卫群",
+        "宫廷侍卫"
+      ]
+    },
+    "锦衣卫群": {
+      "canonical_name": "锦衣卫群",
+      "age": 30,
+      "role": "奉旨抄家、镇压与护卫的锦衣卫精锐群体",
+      "default_costume": "飞鱼服",
+      "asset_example": "锦衣卫群_飞鱼服",
+      "voice_tag": "锦衣卫群＝⏱️[肃杀冷峻齐声领命]｜30岁",
+      "aliases": [
+        "百名锦衣卫",
+        "三百锦衣卫"
+      ]
+    },
+    "京营将士群": {
+      "canonical_name": "京营将士群",
+      "age": 26,
+      "role": "京营、边军与北伐大军将士群体，齐声宣誓、呼啸冲锋",
+      "default_costume": "黑铁战甲",
+      "asset_example": "京营将士群_黑铁战甲",
+      "voice_tag": "京营将士群＝⏱️[万千铁血将士齐声怒吼]｜26岁",
+      "aliases": [
+        "两万京营将士",
+        "两万将士",
+        "三军将士",
+        "三万精锐",
+        "众将",
+        "程虎与万余京营",
+        "三人",
+        "三人齐呼",
+        "众人轰然领命"
+      ]
+    },
+    "京城百姓群": {
+      "canonical_name": "京城百姓群",
+      "age": 35,
+      "role": "京城街头、午门法场、酒楼茶馆与选美观众席的广大百姓群体",
+      "default_costume": "粗布衣",
+      "asset_example": "京城百姓群_粗布衣",
+      "voice_tag": "京城百姓群＝⏱️[市井百姓喧闹齐呼]｜35岁",
+      "aliases": [
+        "众百姓",
+        "百姓",
+        "百姓齐呼",
+        "百姓齐吼",
+        "十万百姓",
+        "数万百姓",
+        "三千军民",
+        "军民齐呼",
+        "愤怒的人群",
+        "三百名茶客",
+        "众灾民",
+        "众人齐呼",
+        "众人齐声起哄",
+        "观众席人群",
+        "台下观众",
+        "广场人群"
+      ]
+    },
+    "远征军死囚群": {
+      "canonical_name": "远征军死囚群",
+      "age": 34,
+      "role": "澜州死牢编成的三千讨逆远征军群体，在苍溟大陆平叛建城",
+      "default_costume": "黑色囚服",
+      "asset_example": "远征军死囚群_黑色囚服",
+      "voice_tag": "远征军死囚群＝⏱️[狂热粗犷亡命徒齐吼]｜34岁",
+      "aliases": [
+        "三千远征军",
+        "众囚犯",
+        "三千死囚",
+        "三千亡命徒",
+        "死囚群"
+      ]
+    },
+    "商贾乡绅群": {
+      "canonical_name": "商贾乡绅群",
+      "age": 45,
+      "role": "招商会、拍卖会与边市集市中的中外商贾乡绅群体",
+      "default_costume": "锦缎商袍",
+      "asset_example": "商贾乡绅群_锦缎商袍",
+      "voice_tag": "商贾乡绅群＝⏱️[富商乡绅喧嚷议论]｜45岁",
+      "aliases": [
+        "众乡绅",
+        "众富商",
+        "异族商贾们",
+        "众人",
+        "伙计们",
+        "几名胡商"
+      ]
+    },
+    "叛军死士群": {
+      "canonical_name": "叛军死士群",
+      "age": 32,
+      "role": "左卫叛军与潜伏死士群体",
+      "default_costume": "战甲",
+      "asset_example": "叛军死士群_战甲",
+      "voice_tag": "叛军死士群＝⏱️[凶悍杂乱叛卒呐喊]｜32岁",
+      "aliases": [
+        "众叛军",
+        "三名死士"
+      ]
+    },
+    "宗室族老群": {
+      "canonical_name": "宗室族老群",
+      "age": 62,
+      "role": "金銮殿跪谏的皇室宗室族老群体",
+      "default_costume": "紫色蟒袍",
+      "asset_example": "宗室族老群_紫色蟒袍",
+      "voice_tag": "宗室族老群＝⏱️[苍老齐声悲叹附和]｜62岁",
+      "aliases": [
+        "宗室众老"
+      ]
+    },
+    "匠人学徒群": {
+      "canonical_name": "匠人学徒群",
+      "age": 30,
+      "role": "皇家工坊、矿场与船厂的铸造烧窑工匠学徒群体",
+      "default_costume": "工匠短打",
+      "asset_example": "匠人学徒群_工匠短打",
+      "voice_tag": "匠人学徒群＝⏱️[朴实工匠惊叹齐应]｜30岁",
+      "aliases": [
+        "三名匠人",
+        "三百壮汉"
+      ]
+    },
+    "学堂孩童群": {
+      "canonical_name": "学堂孩童群",
+      "age": 10,
+      "role": "大楚新式学堂内齐声朗读拼音与算术的学童群体",
+      "default_costume": "青布学童服",
+      "asset_example": "学堂孩童群_青布学童服",
+      "voice_tag": "学堂孩童群＝⏱️[稚嫩童声整齐朗读]｜10岁",
+      "aliases": [
+        "满堂孩童"
+      ]
+    },
+    "草原部众群": {
+      "canonical_name": "草原部众群",
+      "age": 34,
+      "role": "北燕、极北与西陲草原部落首领与骑兵群体",
+      "default_costume": "草原皮甲",
+      "asset_example": "草原部众群_草原皮甲",
+      "voice_tag": "草原部众群＝⏱️[粗犷呼啸草原骑兵齐喊]｜34岁",
+      "aliases": [
+        "众首领",
+        "三名北燕悍卒",
+        "极北铁骑群",
+        "西骏降兵群"
+      ]
+    },
+    "西洋兵众群": {
+      "canonical_name": "西洋兵众群",
+      "age": 32,
+      "role": "西洋战舰水兵、西罗战俘与极北洋军群体",
+      "default_costume": "西洋军服",
+      "asset_example": "西洋兵众群_西洋军服",
+      "voice_tag": "西洋兵众群＝⏱️[杂乱异域士兵惊呼呐喊]｜32岁",
+      "aliases": [
+        "十万霜熊军",
+        "众议员",
+        "西罗战俘群",
+        "西洋叛军群",
+        "郁兰商人们"
+      ]
+    }
+  },
+  "creatures": [
+    {
+      "name": "御赐招财",
+      "species": "猫",
+      "owner": "钱多多（户部内库）",
+      "episodes": "ep044-ep045",
+      "description": "户部养来看守银箱、吃月俸二两白银的编制花猫"
+    },
+    {
+      "name": "纯黑骏马",
+      "species": "战马",
+      "owner": "楚逸",
+      "episodes": "ep022-ep058",
+      "description": "楚逸御驾亲征与北伐时骑乘的纯黑高头骏马"
+    },
+    {
+      "name": "战马群",
+      "species": "马",
+      "owner": "大楚骑兵/草原铁骑",
+      "episodes": "ep006-ep082",
+      "description": "贯穿边关与草原战役的军用战马及缴获马群"
+    },
+    {
+      "name": "汗血宝马",
+      "species": "名马",
+      "owner": "西陲/草原王室",
+      "episodes": "ep038-ep049",
+      "description": "西陲进贡与品酒会竞拍的珍贵宝马"
+    },
+    {
+      "name": "纯白骆驼",
+      "species": "骆驼",
+      "owner": "西陲商队",
+      "episodes": "ep047",
+      "description": "西陲邦国国王亲自牵迎大楚商队的纯白骆驼"
+    },
+    {
+      "name": "信鸽",
+      "species": "鸽",
+      "owner": "边军/暗探",
+      "episodes": "ep030-ep054",
+      "description": "传递八百里边关血报与密文的信鸽"
+    },
+    {
+      "name": "牛羊群",
+      "species": "牛羊",
+      "owner": "草原部落",
+      "episodes": "ep022-ep058",
+      "description": "草原抵债与边市交易的牛羊牲畜"
+    },
+    {
+      "name": "大象",
+      "species": "象",
+      "owner": "南溟使团",
+      "episodes": "ep101",
+      "description": "万国峰会南溟邦国进贡的贡象"
+    }
+  ],
+  "speaker_alias_lookup": {
+    "楚逸": "楚逸",
+    "陛下": "楚逸",
+    "皇上": "楚逸",
+    "永兴帝": "楚逸",
+    "苏婉儿": "苏婉儿",
+    "皇后": "苏婉儿",
+    "皇后娘娘": "苏婉儿",
+    "钱多多": "钱多多",
+    "钱有德": "钱多多",
+    "钱大人": "钱多多",
+    "钱尚书": "钱多多",
+    "韩正道": "韩正道",
+    "韩首辅": "韩正道",
+    "老首辅": "韩正道",
+    "韩大人": "韩正道",
+    "小福子": "小福子",
+    "福公公": "小福子",
+    "程虎": "程虎",
+    "程将军": "程虎",
+    "宋景明": "宋景明",
+    "宋大人": "宋景明",
+    "科圣公": "宋景明",
+    "周铁柱": "周铁柱",
+    "周大匠": "周铁柱",
+    "老周": "周铁柱",
+    "郑大海": "郑大海",
+    "郑提督": "郑大海",
+    "杨铁山": "杨铁山",
+    "杨将军": "杨铁山",
+    "李太后": "李太后",
+    "太后李氏": "李太后",
+    "太后": "李太后",
+    "太后娘娘": "李太后",
+    "苏威": "苏威",
+    "苏相": "苏威",
+    "丞相": "苏威",
+    "赵横": "赵横",
+    "赵统领": "赵横",
+    "珍珠": "珍珠",
+    "大宫女珍珠": "珍珠",
+    "翠竹": "翠竹",
+    "刘嬷嬷": "刘嬷嬷",
+    "掌事嬷嬷刘氏": "刘嬷嬷",
+    "赵大年": "赵大年",
+    "赵百户": "赵大年",
+    "老赵": "赵大年",
+    "陈清越": "陈清越",
+    "陈侍郎": "陈清越",
+    "宋老尚书": "宋老尚书",
+    "宋怀瑾": "宋怀瑾",
+    "李德才": "李德才",
+    "刘文清": "刘文清",
+    "李卫民": "李卫民",
+    "孙老三": "孙老三",
+    "马大海": "马大海",
+    "赵小虎": "赵小虎",
+    "张铁牛": "张铁牛",
+    "陆镇溟": "陆镇溟",
+    "戚总兵": "陆镇溟",
+    "张猛": "张猛",
+    "张屠夫": "张猛",
+    "镇溟侯": "张猛",
+    "张总督": "张猛",
+    "李三": "李三",
+    "鬼手李三": "李三",
+    "“鬼手”李三": "李三",
+    "过山风": "过山风",
+    "韩书文": "韩书文",
+    "林清源": "林清源",
+    "裴知县": "裴知县",
+    "赵广义": "赵广义",
+    "王铁柱": "王铁柱",
+    "邓安国": "邓安国",
+    "李维庸": "李维庸",
+    "陈和光": "陈和光",
+    "袁啸": "袁啸",
+    "安亲王": "安亲王",
+    "安亲王楚衡": "安亲王",
+    "赵元勋": "赵元勋",
+    "孙克己": "孙克己",
+    "悟明": "悟明",
+    "悟明方丈": "悟明",
+    "悟明大师": "悟明",
+    "常如海": "常如海",
+    "福全": "福全",
+    "刘安": "刘安",
+    "王启年": "王启年",
+    "王启泰": "王启泰",
+    "王博士": "王启泰",
+    "吴谦": "吴谦",
+    "沈东家": "沈东家",
+    "王德发": "王德发",
+    "王德发之子": "王德发之子",
+    "刘老三": "刘老三",
+    "张麻子": "张麻子",
+    "李善": "李善",
+    "钱万三": "钱万三",
+    "老钱": "钱万三",
+    "老李": "老李",
+    "老刘头": "老刘头",
+    "老张头": "老张头",
+    "李四": "李四",
+    "林婉兮": "林婉兮",
+    "王若嫣": "王若嫣",
+    "李清宁": "李清宁",
+    "慕容雪": "慕容雪",
+    "海伦娜": "海伦娜",
+    "海伦娜公主": "海伦娜",
+    "娜塔莎": "娜塔莎",
+    "拓跋烈": "拓跋烈",
+    "完颜拓跋": "完颜拓跋",
+    "呼延拔": "呼延拔",
+    "呼延卓": "呼延卓",
+    "耶律敏": "耶律敏",
+    "精瘦谋士": "耶律敏",
+    "左谷蠡王": "左谷蠡王",
+    "独眼龙": "独眼龙",
+    "黑水部落独眼龙": "独眼龙",
+    "乌尔罕": "乌尔罕",
+    "极北汗庭大汗": "乌尔罕",
+    "明珠公主": "明珠公主",
+    "明珠": "明珠公主",
+    "桑格": "桑格",
+    "七王子桑格": "桑格",
+    "耶律真": "耶律真",
+    "耶律特使": "耶律真",
+    "老真": "耶律真",
+    "图鲁翰": "图鲁翰",
+    "霍都": "霍都",
+    "呼延泰": "呼延泰",
+    "呼延豹": "呼延豹",
+    "阿古拉": "阿古拉",
+    "阿古达": "阿古达",
+    "哈丹": "哈丹",
+    "巴图": "巴图",
+    "乌尔罕妻子": "乌尔罕妻子",
+    "图兰沙": "图兰沙",
+    "娜尔吉斯": "娜尔吉斯",
+    "巴雅尔": "巴雅尔",
+    "黑沙王": "黑沙王",
+    "蒲类": "蒲类",
+    "西骏亲王": "西骏亲王",
+    "巴赫曼": "巴赫曼",
+    "乌鲁·贺沙": "乌鲁·贺沙",
+    "贾木提": "贾木提",
+    "威克": "威克",
+    "威克将军": "威克",
+    "威克舰长": "威克",
+    "托马斯": "托马斯",
+    "托马斯中校": "托马斯",
+    "女王": "女王",
+    "女王陛下": "女王",
+    "雷金纳德": "雷金纳德",
+    "雷金的": "雷金纳德",
+    "雷金的支持者": "雷金纳德",
+    "查理": "查理",
+    "亨利": "亨利",
+    "阿尔瓦雷斯": "阿尔瓦雷斯",
+    "唐·阿尔瓦雷斯": "阿尔瓦雷斯",
+    "伊万": "伊万",
+    "伊万诺夫": "伊万诺夫",
+    "伊万诺夫大公": "伊万诺夫",
+    "黑岩狂丸": "黑岩狂丸",
+    "赤牙猛": "赤牙猛",
+    "灰猿吉": "灰猿吉",
+    "石丸一": "石丸一",
+    "范德贝尔赫": "范德贝尔赫",
+    "路德": "路德",
+    "德·蒙克": "德·蒙克",
+    "蒙洛": "蒙洛",
+    "让·德·蒙洛": "蒙洛",
+    "保罗": "保罗",
+    "保罗·梅尔": "保罗",
+    "安东·罗兰": "安东·罗兰",
+    "克劳德": "克劳德",
+    "克劳德爵士": "克劳德",
+    "霍尔顿": "霍尔顿",
+    "霍尔顿上将": "霍尔顿",
+    "约翰": "约翰",
+    "爱德蒙": "爱德蒙",
+    "沃尔顿": "沃尔顿",
+    "沃尔顿公爵": "沃尔顿",
+    "拉莫尔": "拉莫尔",
+    "亚瑟": "亚瑟",
+    "奥列格": "奥列格",
+    "费林德": "费林德",
+    "震惊续命系统": "震惊续命系统",
+    "系统音": "震惊续命系统",
+    "系统": "震惊续命系统",
+    "旁白": "旁白",
+    "画外旁白": "旁白",
+    "蓝牙音箱": "蓝牙音箱",
+    "巡逻舰大喇叭": "巡逻舰大喇叭",
+    "锦衣卫指挥使": "锦衣卫指挥使",
+    "锦衣卫百户": "锦衣卫百户",
+    "百户": "锦衣卫百户",
+    "锦衣卫": "锦衣卫",
+    "锦衣卫死士": "锦衣卫",
+    "锦衣卫斥候": "锦衣卫斥候",
+    "殿前侍卫": "殿前侍卫",
+    "小太监": "小太监",
+    "太监": "小太监",
+    "细作太监": "细作太监",
+    "太医": "太医",
+    "老军医": "老军医",
+    "礼部尚书": "礼部尚书",
+    "兵部尚书": "兵部尚书",
+    "兵部侍郎": "兵部侍郎",
+    "工部侍郎": "工部侍郎",
+    "礼部右侍郎": "礼部右侍郎",
+    "礼部侍郎": "礼部右侍郎",
+    "侍郎": "礼部右侍郎",
+    "礼部官员": "礼部官员",
+    "礼部主事": "礼部官员",
+    "户部官员": "户部官员",
+    "主事": "户部官员",
+    "小主事": "户部官员",
+    "记账官": "户部官员",
+    "宗正寺卿": "宗正寺卿",
+    "宗室王爷": "宗室王爷",
+    "白发宗室王爷": "宗室王爷",
+    "御史": "御史",
+    "佥都御史": "御史",
+    "老御史": "御史",
+    "刘御史": "御史",
+    "翰林编修": "翰林编修",
+    "钦差": "钦差",
+    "磐山知府": "磐山知府",
+    "官员甲": "官员甲",
+    "高官甲": "官员甲",
+    "幕僚": "幕僚",
+    "管家": "管家",
+    "主持人": "主持人",
+    "说书先生": "说书先生",
+    "掷弹营统领": "掷弹营统领",
+    "城防营军官": "城防营军官",
+    "军需官": "军需官",
+    "大楚海军副官": "大楚海军副官",
+    "副官": "大楚海军副官",
+    "大楚副将": "大楚副将",
+    "副将": "大楚副将",
+    "随行将领": "大楚副将",
+    "斥候": "斥候",
+    "斥候信使": "斥候",
+    "传令兵": "传令兵",
+    "信使": "传令兵",
+    "驿骑": "传令兵",
+    "瞭望手": "瞭望手",
+    "观察手": "瞭望手",
+    "哨兵": "瞭望手",
+    "瞭望塔观察员": "瞭望手",
+    "老兵": "老兵",
+    "断臂老兵": "老兵",
+    "年轻小兵": "年轻小兵",
+    "新兵": "年轻小兵",
+    "士兵甲": "年轻小兵",
+    "守军士兵": "年轻小兵",
+    "守岛士兵": "年轻小兵",
+    "岚州守军": "年轻小兵",
+    "刺客头目": "刺客头目",
+    "刺客": "刺客头目",
+    "暗桩头目": "刺客头目",
+    "武僧头目": "武僧头目",
+    "年轻武僧": "武僧头目",
+    "西骏副使": "西骏副使",
+    "副使": "西骏副使",
+    "西陲使臣": "西陲使臣",
+    "流玉使臣": "西陲使臣",
+    "赤岩使臣": "西陲使臣",
+    "沙罗使臣": "西陲使臣",
+    "北燕将领": "北燕将领",
+    "北燕万夫长": "北燕将领",
+    "北燕统领": "北燕将领",
+    "北燕老兵": "北燕将领",
+    "北燕溃兵": "北燕将领",
+    "溃兵": "北燕将领",
+    "草原部落首领": "草原部落首领",
+    "草原小部落首领": "草原部落首领",
+    "草原首领乙": "草原部落首领",
+    "另一大部落首领": "草原部落首领",
+    "满脸横肉首领": "草原部落首领",
+    "草原士兵": "草原士兵",
+    "极北斥候": "草原士兵",
+    "百夫长": "草原士兵",
+    "西陲士兵": "草原士兵",
+    "心腹": "草原士兵",
+    "随从": "草原士兵",
+    "西洋舰队副官": "西洋舰队副官",
+    "副手": "西洋舰队副官",
+    "年轻金狮国军官": "西洋舰队副官",
+    "西洋使团副使": "西洋使团副使",
+    "西洋水兵": "西洋水兵",
+    "金狮国士兵": "西洋水兵",
+    "金狮军水兵": "西洋水兵",
+    "金阳国士兵": "西洋水兵",
+    "总督侍从": "西洋水兵",
+    "侍从": "西洋水兵",
+    "手下": "西洋水兵",
+    "小特务": "西洋水兵",
+    "金狮国特使": "金狮国特使",
+    "铁鹰国特使": "铁鹰国特使",
+    "霜熊特使": "霜熊特使",
+    "郁兰财政大臣": "郁兰财政大臣",
+    "紫鸢国间谍": "紫鸢国间谍",
+    "西洋商人": "西洋商人",
+    "幸存武士": "幸存武士",
+    "胖商人": "胖商人",
+    "商人": "胖商人",
+    "胖乡绅": "胖商人",
+    "瘦高乡绅": "胖商人",
+    "伙计": "伙计",
+    "百姓甲": "百姓甲",
+    "瘦汉子": "百姓甲",
+    "百姓乙": "百姓乙",
+    "老妇人": "老妇人",
+    "卖菜老太太": "老妇人",
+    "豆腐大娘": "老妇人",
+    "老汉": "老汉",
+    "铁匠少年": "铁匠少年",
+    "冻疮孩童": "冻疮孩童",
+    "小孩": "冻疮孩童",
+    "男孩": "冻疮孩童",
+    "慈宁宫宫女群": "慈宁宫宫女群",
+    "宫女们": "慈宁宫宫女群",
+    "满朝文武": "满朝文武",
+    "众官员": "满朝文武",
+    "百官": "满朝文武",
+    "众臣": "满朝文武",
+    "三十余名官员": "满朝文武",
+    "四十七名官员": "满朝文武",
+    "众清流": "满朝文武",
+    "众老臣": "满朝文武",
+    "韩正道等人": "满朝文武",
+    "禁军侍卫群": "禁军侍卫群",
+    "禁军": "禁军侍卫群",
+    "侍卫群": "禁军侍卫群",
+    "宫廷侍卫": "禁军侍卫群",
+    "锦衣卫群": "锦衣卫群",
+    "百名锦衣卫": "锦衣卫群",
+    "三百锦衣卫": "锦衣卫群",
+    "京营将士群": "京营将士群",
+    "两万京营将士": "京营将士群",
+    "两万将士": "京营将士群",
+    "三军将士": "京营将士群",
+    "三万精锐": "京营将士群",
+    "众将": "京营将士群",
+    "程虎与万余京营": "京营将士群",
+    "三人": "京营将士群",
+    "三人齐呼": "京营将士群",
+    "众人轰然领命": "京营将士群",
+    "京城百姓群": "京城百姓群",
+    "众百姓": "京城百姓群",
+    "百姓": "京城百姓群",
+    "百姓齐呼": "京城百姓群",
+    "百姓齐吼": "京城百姓群",
+    "十万百姓": "京城百姓群",
+    "数万百姓": "京城百姓群",
+    "三千军民": "京城百姓群",
+    "军民齐呼": "京城百姓群",
+    "愤怒的人群": "京城百姓群",
+    "三百名茶客": "京城百姓群",
+    "众灾民": "京城百姓群",
+    "众人齐呼": "京城百姓群",
+    "众人齐声起哄": "京城百姓群",
+    "观众席人群": "京城百姓群",
+    "台下观众": "京城百姓群",
+    "广场人群": "京城百姓群",
+    "远征军死囚群": "远征军死囚群",
+    "三千远征军": "远征军死囚群",
+    "众囚犯": "远征军死囚群",
+    "三千死囚": "远征军死囚群",
+    "三千亡命徒": "远征军死囚群",
+    "死囚群": "远征军死囚群",
+    "商贾乡绅群": "商贾乡绅群",
+    "众乡绅": "商贾乡绅群",
+    "众富商": "商贾乡绅群",
+    "异族商贾们": "商贾乡绅群",
+    "众人": "商贾乡绅群",
+    "伙计们": "商贾乡绅群",
+    "几名胡商": "商贾乡绅群",
+    "叛军死士群": "叛军死士群",
+    "众叛军": "叛军死士群",
+    "三名死士": "叛军死士群",
+    "宗室族老群": "宗室族老群",
+    "宗室众老": "宗室族老群",
+    "匠人学徒群": "匠人学徒群",
+    "三名匠人": "匠人学徒群",
+    "三百壮汉": "匠人学徒群",
+    "学堂孩童群": "学堂孩童群",
+    "满堂孩童": "学堂孩童群",
+    "草原部众群": "草原部众群",
+    "众首领": "草原部众群",
+    "三名北燕悍卒": "草原部众群",
+    "极北铁骑群": "草原部众群",
+    "西骏降兵群": "草原部众群",
+    "西洋兵众群": "西洋兵众群",
+    "十万霜熊军": "西洋兵众群",
+    "众议员": "西洋兵众群",
+    "西罗战俘群": "西洋兵众群",
+    "西洋叛军群": "西洋兵众群",
+    "郁兰商人们": "西洋兵众群"
+  },
+  "voice_table_flat": {
+    "楚逸": "楚逸＝⏱️[清朗明亮青年男声（24岁左右）]｜24岁",
+    "苏婉儿": "苏婉儿＝⏱️[清冷温润青年女声（22岁左右）]｜22岁",
+    "钱多多": "钱多多＝⏱️[圆滑机灵中年男声（38岁左右）]｜38岁",
+    "韩正道": "韩正道＝⏱️[苍老浑厚老年男声（73岁左右）]｜73岁",
+    "小福子": "小福子＝⏱️[尖细机灵少年男声（18岁左右）]｜18岁",
+    "程虎": "程虎＝⏱️[洪亮刚猛中年男声（34岁左右）]｜34岁",
+    "宋景明": "宋景明＝⏱️[儒雅沉稳老年男声（58岁左右）]｜58岁",
+    "周铁柱": "周铁柱＝⏱️[粗哑豪爽中年男声（46岁左右）]｜46岁",
+    "郑大海": "郑大海＝⏱️[豪迈响亮中年男声（38岁左右）]｜38岁",
+    "杨铁山": "杨铁山＝⏱️[沧桑刚毅中年男声（50岁左右）]｜50岁",
+    "李太后": "李太后＝⏱️[雍容沉稳中年女声（45岁左右）]｜45岁",
+    "苏威": "苏威＝⏱️[低沉威严中年男声（50岁左右）]｜50岁",
+    "赵横": "赵横＝⏱️[粗犷沉稳中年男声（35岁左右）]｜35岁",
+    "珍珠": "珍珠＝⏱️[温婉端庄青年女声（22岁左右）]｜22岁",
+    "翠竹": "翠竹＝⏱️[轻柔谨慎青年女声（20岁左右）]｜20岁",
+    "刘嬷嬷": "刘嬷嬷＝⏱️[尖锐世故中年女声（52岁左右）]｜52岁",
+    "赵大年": "赵大年＝⏱️[干练刚毅青年男声（32岁左右）]｜32岁",
+    "陈清越": "陈清越＝⏱️[清亮固执老年男声（62岁左右）]｜62岁",
+    "宋老尚书": "宋老尚书＝⏱️[倔强苍老老年男声（65岁左右）]｜65岁",
+    "宋怀瑾": "宋怀瑾＝⏱️[谨小慎微中年男声（56岁左右）]｜56岁",
+    "李德才": "李德才＝⏱️[焦灼干练中年男声（48岁左右）]｜48岁",
+    "刘文清": "刘文清＝⏱️[精明细致中年男声（36岁左右）]｜36岁",
+    "李卫民": "李卫民＝⏱️[惶恐苍老老年男声（58岁左右）]｜58岁",
+    "孙老三": "孙老三＝⏱️[沙哑质朴中年男声（52岁左右）]｜52岁",
+    "马大海": "马大海＝⏱️[憨厚粗犷中年男声（42岁左右）]｜42岁",
+    "赵小虎": "赵小虎＝⏱️[朝气爽朗少年男声（18岁左右）]｜18岁",
+    "张铁牛": "张铁牛＝⏱️[爽朗浑厚中年男声（40岁左右）]｜40岁",
+    "陆镇溟": "陆镇溟＝⏱️[刚烈铿锵青年男声（30岁左右）]｜30岁",
+    "张猛": "张猛＝⏱️[狠厉嘶哑中年男声（38岁左右）]｜38岁",
+    "李三": "李三＝⏱️[阴冷尖锐青年男声（30岁左右）]｜30岁",
+    "过山风": "过山风＝⏱️[剽悍沙哑中年男声（36岁左右）]｜36岁",
+    "韩书文": "韩书文＝⏱️[清朗俏皮青年男声（20岁左右）]｜20岁",
+    "林清源": "林清源＝⏱️[恭谨清朗青年男声（32岁左右）]｜32岁",
+    "裴知县": "裴知县＝⏱️[激昂清朗青年男声（28岁左右）]｜28岁",
+    "赵广义": "赵广义＝⏱️[悲壮嘶哑中年男声（48岁左右）]｜48岁",
+    "王铁柱": "王铁柱＝⏱️[急切刚毅青年男声（26岁左右）]｜26岁",
+    "邓安国": "邓安国＝⏱️[沉厚刚毅中年男声（42岁左右）]｜42岁",
+    "李维庸": "李维庸＝⏱️[滑腻焦躁中年男声（52岁左右）]｜52岁",
+    "陈和光": "陈和光＝⏱️[虚伪洪亮中年男声（48岁左右）]｜48岁",
+    "袁啸": "袁啸＝⏱️[阴鸷粗犷中年男声（40岁左右）]｜40岁",
+    "安亲王": "安亲王＝⏱️[傲慢嘶哑老年男声（60岁左右）]｜60岁",
+    "赵元勋": "赵元勋＝⏱️[阴狠急躁中年男声（54岁左右）]｜54岁",
+    "孙克己": "孙克己＝⏱️[阴沉焦躁中年男声（44岁左右）]｜44岁",
+    "悟明": "悟明＝⏱️[伪善低沉中年男声（46岁左右）]｜46岁",
+    "常如海": "常如海＝⏱️[阴柔阴毒老年男声（64岁左右）]｜64岁",
+    "福全": "福全＝⏱️[谄媚尖细中年男声（55岁左右）]｜55岁",
+    "刘安": "刘安＝⏱️[油滑尖细中年男声（40岁左右）]｜40岁",
+    "王启年": "王启年＝⏱️[虚伪慌张中年男声（46岁左右）]｜46岁",
+    "王启泰": "王启泰＝⏱️[阴沉癫狂中年男声（42岁左右）]｜42岁",
+    "吴谦": "吴谦＝⏱️[猥琐贪婪中年男声（35岁左右）]｜35岁",
+    "沈东家": "沈东家＝⏱️[油滑惊恐中年男声（48岁左右）]｜48岁",
+    "王德发": "王德发＝⏱️[狡黠惊恐中年男声（45岁左右）]｜45岁",
+    "王德发之子": "王德发之子＝⏱️[凄厉慌张少年男声（18岁左右）]｜18岁",
+    "刘老三": "刘老三＝⏱️[怯懦颤抖中年男声（40岁左右）]｜40岁",
+    "张麻子": "张麻子＝⏱️[粗俗慌乱中年男声（42岁左右）]｜42岁",
+    "李善": "李善＝⏱️[胆怯狡黠中年男声（38岁左右）]｜38岁",
+    "钱万三": "钱万三＝⏱️[精明亢奋中年男声（50岁左右）]｜50岁",
+    "老李": "老李＝⏱️[惊疑质朴中年男声（48岁左右）]｜48岁",
+    "老刘头": "老刘头＝⏱️[朴实苍老老年男声（62岁左右）]｜62岁",
+    "老张头": "老张头＝⏱️[忠厚苍老老年男声（55岁左右）]｜55岁",
+    "李四": "李四＝⏱️[紧张质朴青年男声（22岁左右）]｜22岁",
+    "林婉兮": "林婉兮＝⏱️[清雅温婉青年女声（20岁左右）]｜20岁",
+    "王若嫣": "王若嫣＝⏱️[质朴略沙哑青年女声（19岁左右）]｜19岁",
+    "李清宁": "李清宁＝⏱️[明艳爽朗青年女声（20岁左右）]｜20岁",
+    "慕容雪": "慕容雪＝⏱️[英气干练青年女声（21岁左右）]｜21岁",
+    "海伦娜": "海伦娜＝⏱️[清甜自信少女女声（17岁左右）]｜17岁",
+    "娜塔莎": "娜塔莎＝⏱️[清脆略带异域口音少女女声（19岁左右）]｜19岁",
+    "拓跋烈": "拓跋烈＝⏱️[暴戾粗豪中年男声（40岁左右）]｜40岁",
+    "完颜拓跋": "完颜拓跋＝⏱️[骄横狂傲青年男声（32岁左右）]｜32岁",
+    "呼延拔": "呼延拔＝⏱️[狂妄粗野中年男声（38岁左右）]｜38岁",
+    "呼延卓": "呼延卓＝⏱️[傲慢嘶哑中年男声（42岁左右）]｜42岁",
+    "耶律敏": "耶律敏＝⏱️[沉郁焦急中年男声（48岁左右）]｜48岁",
+    "左谷蠡王": "左谷蠡王＝⏱️[狡诈粗犷中年男声（45岁左右）]｜45岁",
+    "独眼龙": "独眼龙＝⏱️[剽悍豪横中年男声（42岁左右）]｜42岁",
+    "乌尔罕": "乌尔罕＝⏱️[雄浑霸道老年男声（60岁左右）]｜60岁",
+    "明珠公主": "明珠公主＝⏱️[清亮飒爽青年女声（20岁左右）]｜20岁",
+    "桑格": "桑格＝⏱️[骄躁洪亮青年男声（28岁左右）]｜28岁",
+    "耶律真": "耶律真＝⏱️[阴沉干涩老年男声（58岁左右）]｜58岁",
+    "图鲁翰": "图鲁翰＝⏱️[沉稳深沉中年男声（50岁左右）]｜50岁",
+    "霍都": "霍都＝⏱️[暴躁粗犷中年男声（38岁左右）]｜38岁",
+    "呼延泰": "呼延泰＝⏱️[凶狠粗犷中年男声（40岁左右）]｜40岁",
+    "呼延豹": "呼延豹＝⏱️[狂傲刚烈中年男声（42岁左右）]｜42岁",
+    "阿古拉": "阿古拉＝⏱️[阴冷低沉中年男声（34岁左右）]｜34岁",
+    "阿古达": "阿古达＝⏱️[油滑阴沉中年男声（40岁左右）]｜40岁",
+    "哈丹": "哈丹＝⏱️[憨直激动中年男声（44岁左右）]｜44岁",
+    "巴图": "巴图＝⏱️[剽悍焦躁中年男声（36岁左右）]｜36岁",
+    "乌尔罕妻子": "乌尔罕妻子＝⏱️[凄婉哽咽中年女声（48岁左右）]｜48岁",
+    "图兰沙": "图兰沙＝⏱️[暴躁豪爽中年男声（46岁左右）]｜46岁",
+    "娜尔吉斯": "娜尔吉斯＝⏱️[妩媚精明中年女声（35岁左右）]｜35岁",
+    "巴雅尔": "巴雅尔＝⏱️[贪婪圆滑中年男声（44岁左右）]｜44岁",
+    "黑沙王": "黑沙王＝⏱️[精明圆滑中年男声（50岁左右）]｜50岁",
+    "蒲类": "蒲类＝⏱️[傲慢暴怒中年男声（48岁左右）]｜48岁",
+    "西骏亲王": "西骏亲王＝⏱️[傲慢屈辱中年男声（36岁左右）]｜36岁",
+    "巴赫曼": "巴赫曼＝⏱️[雄浑刚烈中年男声（45岁左右）]｜45岁",
+    "乌鲁·贺沙": "乌鲁·贺沙＝⏱️[傲慢尖锐中年男声（38岁左右）]｜38岁",
+    "贾木提": "贾木提＝⏱️[精明亢奋中年男声（42岁左右）]｜42岁",
+    "威克": "威克＝⏱️[傲慢阴鸷中年男声（44岁左右）]｜44岁",
+    "托马斯": "托马斯＝⏱️[骄矜精明中年男声（36岁左右）]｜36岁",
+    "女王": "女王＝⏱️[威严贪婪中年女声（42岁左右）]｜42岁",
+    "雷金纳德": "雷金纳德＝⏱️[虚伪优雅中年男声（40岁左右）]｜40岁",
+    "查理": "查理＝⏱️[傲慢狼狈中年男声（35岁左右）]｜35岁",
+    "亨利": "亨利＝⏱️[热忱颤抖老年男声（55岁左右）]｜55岁",
+    "阿尔瓦雷斯": "阿尔瓦雷斯＝⏱️[狂妄粗犷中年男声（42岁左右）]｜42岁",
+    "伊万": "伊万＝⏱️[狂傲冷硬中年男声（38岁左右）]｜38岁",
+    "伊万诺夫": "伊万诺夫＝⏱️[凶悍惊骇中年男声（46岁左右）]｜46岁",
+    "黑岩狂丸": "黑岩狂丸＝⏱️[阴狠嘶哑中年男声（45岁左右）]｜45岁",
+    "赤牙猛": "赤牙猛＝⏱️[狂暴嘶吼中年男声（48岁左右）]｜48岁",
+    "灰猿吉": "灰猿吉＝⏱️[卑微狡黠中年男声（42岁左右）]｜42岁",
+    "石丸一": "石丸一＝⏱️[阴冷压抑中年男声（34岁左右）]｜34岁",
+    "范德贝尔赫": "范德贝尔赫＝⏱️[慌张圆滑中年男声（50岁左右）]｜50岁",
+    "路德": "路德＝⏱️[高傲暴怒中年男声（44岁左右）]｜44岁",
+    "德·蒙克": "德·蒙克＝⏱️[审慎低沉中年男声（52岁左右）]｜52岁",
+    "蒙洛": "蒙洛＝⏱️[矜持震骇中年男声（46岁左右）]｜46岁",
+    "保罗": "保罗＝⏱️[严谨学者中年男声（40岁左右）]｜40岁",
+    "安东·罗兰": "安东·罗兰＝⏱️[沉稳专业中年男声（48岁左右）]｜48岁",
+    "克劳德": "克劳德＝⏱️[傲慢绝望中年男声（50岁左右）]｜50岁",
+    "霍尔顿": "霍尔顿＝⏱️[桀骜悲愤中年男声（45岁左右）]｜45岁",
+    "约翰": "约翰＝⏱️[阴沉慌乱中年男声（42岁左右）]｜42岁",
+    "爱德蒙": "爱德蒙＝⏱️[狂热咆哮中年男声（52岁左右）]｜52岁",
+    "沃尔顿": "沃尔顿＝⏱️[刚硬压抑中年男声（50岁左右）]｜50岁",
+    "拉莫尔": "拉莫尔＝⏱️[圆滑老辣中年男声（54岁左右）]｜54岁",
+    "亚瑟": "亚瑟＝⏱️[矜持惊怒中年男声（40岁左右）]｜40岁",
+    "奥列格": "奥列格＝⏱️[低沉恭顺中年男声（46岁左右）]｜46岁",
+    "费林德": "费林德＝⏱️[严谨沉稳中年男声（44岁左右）]｜44岁",
+    "震惊续命系统": "震惊续命系统＝⏱️[冰冷平稳机械女声（25岁左右）]｜25岁",
+    "旁白": "旁白＝⏱️[浑厚苍劲史诗男声（55岁左右）]｜55岁",
+    "蓝牙音箱": "蓝牙音箱＝⏱️[略带电流戏谑播音男声（30岁左右）]｜30岁",
+    "巡逻舰大喇叭": "巡逻舰大喇叭＝⏱️[洪亮扩音威严男声（32岁左右）]｜32岁",
+    "锦衣卫指挥使": "锦衣卫指挥使＝⏱️[冷峻低沉中年男声（38岁左右）]｜38岁",
+    "锦衣卫百户": "锦衣卫百户＝⏱️[干练利落青年男声（32岁左右）]｜32岁",
+    "锦衣卫": "锦衣卫＝⏱️[沉稳果决青年男声（28岁左右）]｜28岁",
+    "锦衣卫斥候": "锦衣卫斥候＝⏱️[急促警敏青年男声（26岁左右）]｜26岁",
+    "殿前侍卫": "殿前侍卫＝⏱️[洪亮肃穆青年男声（30岁左右）]｜30岁",
+    "小太监": "小太监＝⏱️[清细怯懦少年男声（17岁左右）]｜17岁",
+    "细作太监": "细作太监＝⏱️[阴柔狡黠中年男声（32岁左右）]｜32岁",
+    "太医": "太医＝⏱️[恭谨苍老老年男声（55岁左右）]｜55岁",
+    "老军医": "老军医＝⏱️[焦急沧桑老年男声（60岁左右）]｜60岁",
+    "礼部尚书": "礼部尚书＝⏱️[圆滑苦笑老年男声（56岁左右）]｜56岁",
+    "兵部尚书": "兵部尚书＝⏱️[沉稳激昂中年男声（54岁左右）]｜54岁",
+    "兵部侍郎": "兵部侍郎＝⏱️[审慎浑厚中年男声（48岁左右）]｜48岁",
+    "工部侍郎": "工部侍郎＝⏱️[严谨惊叹中年男声（50岁左右）]｜50岁",
+    "礼部右侍郎": "礼部右侍郎＝⏱️[古板激昂中年男声（52岁左右）]｜52岁",
+    "礼部官员": "礼部官员＝⏱️[拘谨清朗中年男声（36岁左右）]｜36岁",
+    "户部官员": "户部官员＝⏱️[干练急切中年男声（38岁左右）]｜38岁",
+    "宗正寺卿": "宗正寺卿＝⏱️[沧桑威严老年男声（60岁左右）]｜60岁",
+    "宗室王爷": "宗室王爷＝⏱️[苍老激愤老年男声（65岁左右）]｜65岁",
+    "御史": "御史＝⏱️[尖锐刚直中年男声（54岁左右）]｜54岁",
+    "翰林编修": "翰林编修＝⏱️[书卷清朗青年男声（32岁左右）]｜32岁",
+    "钦差": "钦差＝⏱️[洪亮庄严中年男声（45岁左右）]｜45岁",
+    "磐山知府": "磐山知府＝⏱️[恭敬热络中年男声（50岁左右）]｜50岁",
+    "官员甲": "官员甲＝⏱️[慌张嘈杂中年男声（44岁左右）]｜44岁",
+    "幕僚": "幕僚＝⏱️[低沉谨慎中年男声（45岁左右）]｜45岁",
+    "管家": "管家＝⏱️[恭顺焦急中年男声（52岁左右）]｜52岁",
+    "主持人": "主持人＝⏱️[亢奋嘹亮青年男声（30岁左右）]｜30岁",
+    "说书先生": "说书先生＝⏱️[抑扬顿挫老年男声（56岁左右）]｜56岁",
+    "掷弹营统领": "掷弹营统领＝⏱️[刚猛洪亮青年男声（32岁左右）]｜32岁",
+    "城防营军官": "城防营军官＝⏱️[严肃沉稳中年男声（35岁左右）]｜35岁",
+    "军需官": "军需官＝⏱️[精明大嗓门中年男声（40岁左右）]｜40岁",
+    "大楚海军副官": "大楚海军副官＝⏱️[紧迫响亮青年男声（30岁左右）]｜30岁",
+    "大楚副将": "大楚副将＝⏱️[焦灼沙哑中年男声（36岁左右）]｜36岁",
+    "斥候": "斥候＝⏱️[急促喘息青年男声（25岁左右）]｜25岁",
+    "传令兵": "传令兵＝⏱️[高亢利落青年男声（24岁左右）]｜24岁",
+    "瞭望手": "瞭望手＝⏱️[尖亮警觉青年男声（24岁左右）]｜24岁",
+    "老兵": "老兵＝⏱️[沧桑粗哑中年男声（46岁左右）]｜46岁",
+    "年轻小兵": "年轻小兵＝⏱️[稚嫩激动青年男声（20岁左右）]｜20岁",
+    "刺客头目": "刺客头目＝⏱️[阴冷狠辣中年男声（36岁左右）]｜36岁",
+    "武僧头目": "武僧头目＝⏱️[凶悍洪亮中年男声（38岁左右）]｜38岁",
+    "西骏副使": "西骏副使＝⏱️[暴躁尖厉中年男声（38岁左右）]｜38岁",
+    "西陲使臣": "西陲使臣＝⏱️[热切略带口音中年男声（44岁左右）]｜44岁",
+    "北燕将领": "北燕将领＝⏱️[粗野惊恐中年男声（40岁左右）]｜40岁",
+    "草原部落首领": "草原部落首领＝⏱️[粗犷豪放中年男声（46岁左右）]｜46岁",
+    "草原士兵": "草原士兵＝⏱️[粗哑惶恐青年男声（28岁左右）]｜28岁",
+    "西洋舰队副官": "西洋舰队副官＝⏱️[惊慌急促青年男声（32岁左右）]｜32岁",
+    "西洋使团副使": "西洋使团副使＝⏱️[惊叹恭谨青年男声（34岁左右）]｜34岁",
+    "西洋水兵": "西洋水兵＝⏱️[恐慌尖喊青年男声（26岁左右）]｜26岁",
+    "金狮国特使": "金狮国特使＝⏱️[僵硬傲慢中年男声（46岁左右）]｜46岁",
+    "铁鹰国特使": "铁鹰国特使＝⏱️[恭敬谨慎中年男声（44岁左右）]｜44岁",
+    "霜熊特使": "霜熊特使＝⏱️[颤抖卑微中年男声（48岁左右）]｜48岁",
+    "郁兰财政大臣": "郁兰财政大臣＝⏱️[肥厚哭腔中年男声（54岁左右）]｜54岁",
+    "紫鸢国间谍": "紫鸢国间谍＝⏱️[绝望颤抖中年男声（36岁左右）]｜36岁",
+    "西洋商人": "西洋商人＝⏱️[精明热络中年男声（45岁左右）]｜45岁",
+    "幸存武士": "幸存武士＝⏱️[颤抖绝望青年男声（30岁左右）]｜30岁",
+    "胖商人": "胖商人＝⏱️[谄媚圆滑中年男声（44岁左右）]｜44岁",
+    "伙计": "伙计＝⏱️[麻利嘹亮青年男声（22岁左右）]｜22岁",
+    "百姓甲": "百姓甲＝⏱️[质朴热烈中年男声（35岁左右）]｜35岁",
+    "百姓乙": "百姓乙＝⏱️[清亮兴奋青年男声（28岁左右）]｜28岁",
+    "老妇人": "老妇人＝⏱️[苍老慈祥老年女声（64岁左右）]｜64岁",
+    "老汉": "老汉＝⏱️[嘶哑质朴老年男声（60岁左右）]｜60岁",
+    "铁匠少年": "铁匠少年＝⏱️[稚嫩激昂少年男声（16岁左右）]｜16岁",
+    "冻疮孩童": "冻疮孩童＝⏱️[清脆稚嫩童声（9岁左右）]｜9岁",
+    "慈宁宫宫女群": "慈宁宫宫女群＝⏱️[侍立宫女齐声]｜20岁",
+    "满朝文武": "满朝文武＝⏱️[文武百官齐声混响]｜45岁",
+    "禁军侍卫群": "禁军侍卫群＝⏱️[精壮侍卫整齐低喝]｜28岁",
+    "锦衣卫群": "锦衣卫群＝⏱️[肃杀冷峻齐声领命]｜30岁",
+    "京营将士群": "京营将士群＝⏱️[万千铁血将士齐声怒吼]｜26岁",
+    "京城百姓群": "京城百姓群＝⏱️[市井百姓喧闹齐呼]｜35岁",
+    "远征军死囚群": "远征军死囚群＝⏱️[狂热粗犷亡命徒齐吼]｜34岁",
+    "商贾乡绅群": "商贾乡绅群＝⏱️[富商乡绅喧嚷议论]｜45岁",
+    "叛军死士群": "叛军死士群＝⏱️[凶悍杂乱叛卒呐喊]｜32岁",
+    "宗室族老群": "宗室族老群＝⏱️[苍老齐声悲叹附和]｜62岁",
+    "匠人学徒群": "匠人学徒群＝⏱️[朴实工匠惊叹齐应]｜30岁",
+    "学堂孩童群": "学堂孩童群＝⏱️[稚嫩童声整齐朗读]｜10岁",
+    "草原部众群": "草原部众群＝⏱️[粗犷呼啸草原骑兵齐喊]｜34岁",
+    "西洋兵众群": "西洋兵众群＝⏱️[杂乱异域士兵惊呼呐喊]｜32岁"
+  }
+}

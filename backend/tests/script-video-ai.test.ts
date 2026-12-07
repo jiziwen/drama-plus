@@ -1327,15 +1327,20 @@ test('two presets exactly partition the supplied original file, preserving all C
   )
   const split = source.indexOf(Buffer.from('\r\n暖色调\r\n')) + 2
   const cool = getScriptVideoStylePreset('cool')!,
-    warm = getScriptVideoStylePreset('warm')!
+    warm = getScriptVideoStylePreset('warm')!,
+    empty = getScriptVideoStylePreset('empty')!
   assert.deepEqual(
     SCRIPT_VIDEO_STYLE_PRESETS.map((p) => [p.id, p.name]),
     [
       ['cool', '冷色调'],
       ['warm', '暖色调'],
+      ['empty', '空模板'],
     ],
   )
-  assert.ok(isScriptVideoStylePreset(cool) && isScriptVideoStylePreset(warm))
+  assert.ok(isScriptVideoStylePreset(cool) && isScriptVideoStylePreset(warm) && isScriptVideoStylePreset(empty))
+  assert.equal(empty.prefix, '')
+  assert.equal(scriptVideoPromptStylePrefix(empty), '')
+  assert.ok(!isScriptVideoStylePreset({ ...empty, prefix: '空模板不允许带前缀' }))
   assert.deepEqual(Buffer.from(formatScriptVideoStylePreset(cool)), source.subarray(0, split))
   assert.deepEqual(Buffer.from(formatScriptVideoStylePreset(warm)), source.subarray(split))
   assert.deepEqual(Buffer.from(cool.prefix + warm.prefix), source)

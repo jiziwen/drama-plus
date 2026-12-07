@@ -23,6 +23,8 @@ test('改源文件立即更新同一运行进程的预设和版本，返回值�
     process.env.SCRIPT_VIDEO_STYLE_SOURCE = file
     writeFileSync(file, '冷色调\r\n\r\n旧风格\r\n\r\n暖色调\r\n暖光\r\n')
     const first = getCurrentScriptVideoStylePresets(), revision = getCurrentScriptVideoStyleRevision()
+    assert.deepEqual(first.map(preset => [preset.id, preset.name]), [['cool', '冷色调'], ['warm', '暖色调'], ['empty', '空模板']])
+    assert.equal(first[2]!.prefix, '')
     first[0]!.prefix = '不应写入缓存'
     assert.match(getCurrentScriptVideoStylePresets()[0]!.prefix, /旧风格/u)
     writeFileSync(file, '冷色调\r\n\r\n新的冷色风格\r\n\r\n暖色调\r\n暖光也更新\r\n')

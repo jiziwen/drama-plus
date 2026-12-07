@@ -1,0 +1,1789 @@
+{
+  "batch": 5,
+  "episode_start": 69,
+  "episode_end": 85,
+  "total_episodes": 17,
+  "total_scenes": 84,
+  "skipped_empty_shell_headers": [
+    {
+      "episode": 81,
+      "line_num": 60,
+      "raw_header_line": "第三场【三线快切：碧溟洋·皇家铁鲸号→玄冰荒原→东溟海面·日】",
+      "standard_scene": "皇家铁鲸号_舱内_白天",
+      "reason": "empty_outer_shell_header_merged_with_following_scene"
+    }
+  ],
+  "episodes": [
+    {
+      "episode": 69,
+      "title_line": "第69集 铁血废科举，铁牛火车震朝堂",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 69,
+          "scene_id": "69-01",
+          "scene_index": 1,
+          "raw_header_line": "【皇宫·金銮殿·清晨】",
+          "raw_header_line_num": 2,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 4,
+          "body_line_end": 62,
+          "dialogue_char_count": 599,
+          "action_char_count": 468,
+          "suggested_duration_sec": 163,
+          "detected_speakers_hint": [
+            "楚逸",
+            "韩正道",
+            "御史",
+            "满朝文武",
+            "程虎",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 69,
+          "scene_id": "69-02",
+          "scene_index": 2,
+          "raw_header_line": "【大楚各地·蒙太奇快切·数月间】",
+          "raw_header_line_num": 64,
+          "standard_scene": "澜州造船厂_室外_白天",
+          "weather_env": "白昼烈日映照热火朝天的巨型滨海造船基地，南侧紧邻深水海湾与闸门高耸的巨型干船坞（坞内稳稳架着涂有深灰底漆的钢铁巨舰龙骨与平直甲板），北侧林立高大钢制龙门吊机、红砖锅炉车间与冒烟烟囱，东西两侧堆满厚重特种钢板、铆钉箱与钢铁构件。",
+          "body_line_start": 66,
+          "body_line_end": 75,
+          "dialogue_char_count": 40,
+          "action_char_count": 152,
+          "suggested_duration_sec": 21,
+          "detected_speakers_hint": [
+            "程虎"
+          ]
+        },
+        {
+          "episode": 69,
+          "scene_id": "69-03",
+          "scene_index": 3,
+          "raw_header_line": "【皇宫·御书房→御花园·白昼】",
+          "raw_header_line_num": 77,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 79,
+          "body_line_end": 123,
+          "dialogue_char_count": 529,
+          "action_char_count": 427,
+          "suggested_duration_sec": 145,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "楚逸",
+            "韩正道"
+          ]
+        },
+        {
+          "episode": 69,
+          "scene_id": "69-04",
+          "scene_index": 4,
+          "raw_header_line": "【皇宫·金銮殿·半年后·白昼】",
+          "raw_header_line_num": 125,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 127,
+          "body_line_end": 143,
+          "dialogue_char_count": 159,
+          "action_char_count": 272,
+          "suggested_duration_sec": 54,
+          "detected_speakers_hint": [
+            "传令兵",
+            "韩正道",
+            "楚逸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 70,
+      "title_line": "第70集 火车轰鸣震天下，荒地一小时狂揽八百万两",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 70,
+          "scene_id": "70-01",
+          "scene_index": 1,
+          "raw_header_line": "【澜州城外·澜州火车站月台·一月后·白昼】",
+          "raw_header_line_num": 2,
+          "standard_scene": "澜州火车站月台_室外_白天",
+          "weather_env": "白昼彩旗招展的宏伟新建南港火车站高挑月台，中央两条泛着冷光的精钢铁轨自南向北笔直延伸至天际（轨面停放漆黑蒸汽机车头与三节华丽木车厢），西侧为砖石拱顶候车大楼与宽大遮雨廊棚，东侧为信号灯杆与木栅护栏，月台地面平整宽敞。",
+          "body_line_start": 4,
+          "body_line_end": 40,
+          "dialogue_char_count": 125,
+          "action_char_count": 525,
+          "suggested_duration_sec": 61,
+          "detected_speakers_hint": [
+            "小福子",
+            "京城百姓群",
+            "韩正道",
+            "楚逸",
+            "程虎"
+          ]
+        },
+        {
+          "episode": 70,
+          "scene_id": "70-02",
+          "scene_index": 2,
+          "raw_header_line": "【磐山火车站月台·白昼】",
+          "raw_header_line_num": 42,
+          "standard_scene": "磐山火车站月台_室外_白天",
+          "weather_env": "白昼晴光映照郊野崭新修建的石砌火车站月台，中央两条精钢铁轨自东向西笔直穿过站台，北侧为刚落成的砖木候车站房与遮雨檐棚（棚下立站牌木柱），南侧为荒草萋萋的开阔空地与土路，月台边缘刷有醒目白线。",
+          "body_line_start": 44,
+          "body_line_end": 98,
+          "dialogue_char_count": 593,
+          "action_char_count": 512,
+          "suggested_duration_sec": 164,
+          "detected_speakers_hint": [
+            "京城百姓群",
+            "楚逸",
+            "磐山知府",
+            "胖商人",
+            "震惊续命系统"
+          ]
+        },
+        {
+          "episode": 70,
+          "scene_id": "70-03",
+          "scene_index": 3,
+          "raw_header_line": "【磐山火车站月台·紧接·白昼】",
+          "raw_header_line_num": 100,
+          "standard_scene": "磐山火车站月台_室外_白天",
+          "weather_env": "白昼晴光映照郊野崭新修建的石砌火车站月台，中央两条精钢铁轨自东向西笔直穿过站台，北侧为刚落成的砖木候车站房与遮雨檐棚（棚下立站牌木柱），南侧为荒草萋萋的开阔空地与土路，月台边缘刷有醒目白线。",
+          "body_line_start": 102,
+          "body_line_end": 138,
+          "dialogue_char_count": 317,
+          "action_char_count": 410,
+          "suggested_duration_sec": 97,
+          "detected_speakers_hint": [
+            "钱万三",
+            "商贾乡绅群",
+            "楚逸",
+            "磐山知府"
+          ]
+        },
+        {
+          "episode": 70,
+          "scene_id": "70-04",
+          "scene_index": 4,
+          "raw_header_line": "【京城·内阁值房·数日后·白昼】",
+          "raw_header_line_num": 140,
+          "standard_scene": "内阁值房_室内_白天",
+          "weather_env": "白昼日光透过格窗洒入庄重雅致的中枢公署值房，北侧靠墙设三张宽大楠木公案与圈椅（案上叠满朱批奏折、笔架与印匣），南侧雕花木门紧闭，东侧墙面悬挂大楚疆域舆图与通顶书柜，西侧窗下置旺火青铜炭盆与茶水几案。",
+          "body_line_start": 142,
+          "body_line_end": 158,
+          "dialogue_char_count": 220,
+          "action_char_count": 196,
+          "suggested_duration_sec": 64,
+          "detected_speakers_hint": [
+            "刘文清",
+            "陈清越"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 71,
+      "title_line": "第71集 炮轰高楼纹丝不动，洋人彻底跪服",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 71,
+          "scene_id": "71-01",
+          "scene_index": 1,
+          "raw_header_line": "【澜州行宫·正殿·深夜】",
+          "raw_header_line_num": 2,
+          "standard_scene": "澜州行宫正殿_殿内_夜",
+          "weather_env": "深夜灯火暖融的南港行宫正殿，北侧三级青石高台设鎏金盘龙宝座与山水大屏风，南侧朱红殿门紧闭，东西两侧红漆巨柱间紫檀条案陈列瓷器、雕花木窗紧闭，殿中摆一张紫檀圆桌与锦垫圈椅（桌面置明亮烛台、酒壶与高脚酒杯）。",
+          "body_line_start": 4,
+          "body_line_end": 32,
+          "dialogue_char_count": 312,
+          "action_char_count": 154,
+          "suggested_duration_sec": 82,
+          "detected_speakers_hint": [
+            "楚逸",
+            "娜塔莎",
+            "小福子",
+            "苏婉儿"
+          ]
+        },
+        {
+          "episode": 71,
+          "scene_id": "71-02",
+          "scene_index": 2,
+          "raw_header_line": "【京城·内阁值房·三日后·白昼】",
+          "raw_header_line_num": 34,
+          "standard_scene": "内阁值房_室内_白天",
+          "weather_env": "白昼日光透过格窗洒入庄重雅致的中枢公署值房，北侧靠墙设三张宽大楠木公案与圈椅（案上叠满朱批奏折、笔架与印匣），南侧雕花木门紧闭，东侧墙面悬挂大楚疆域舆图与通顶书柜，西侧窗下置旺火青铜炭盆与茶水几案。",
+          "body_line_start": 36,
+          "body_line_end": 46,
+          "dialogue_char_count": 104,
+          "action_char_count": 118,
+          "suggested_duration_sec": 34,
+          "detected_speakers_hint": [
+            "陈清越",
+            "刘文清"
+          ]
+        },
+        {
+          "episode": 71,
+          "scene_id": "71-03",
+          "scene_index": 3,
+          "raw_header_line": "【磐山新城工地·数日后→两月半后·白昼】",
+          "raw_header_line_num": 48,
+          "standard_scene": "磐山新城工地_室外_白天",
+          "weather_env": "烈日照耀热火朝天的南方新城建设工地，中央数栋钢筋混凝土大楼框架拔地而起（脚手架与吊木林立），北侧高台设简易观景棚与图纸长案，南侧纵横交错着刚浇筑的宽阔水泥路网，东西两侧堆满钢筋、水泥袋、砂石与红砖。",
+          "body_line_start": 50,
+          "body_line_end": 74,
+          "dialogue_char_count": 291,
+          "action_char_count": 319,
+          "suggested_duration_sec": 86,
+          "detected_speakers_hint": [
+            "周铁柱",
+            "楚逸",
+            "亨利"
+          ]
+        },
+        {
+          "episode": 71,
+          "scene_id": "71-04",
+          "scene_index": 4,
+          "raw_header_line": "【磐山新城·皇家百货大楼前广场·三日后·白昼】",
+          "raw_header_line_num": 76,
+          "standard_scene": "磐山皇家百货大楼广场_室外_白天",
+          "weather_env": "烈日高悬于宽阔平整的水泥商业广场，北侧矗立一栋气派的五层钢筋混凝土百货大楼（底层拱门宽阔、镶嵌明亮玻璃大橱窗），大楼东侧并排立着一面钢筋混凝土墙与一面青砖对比墙，南侧五十步外设木质观礼高台与火炮试射位，西侧为整齐商业街区。",
+          "body_line_start": 78,
+          "body_line_end": 156,
+          "dialogue_char_count": 394,
+          "action_char_count": 980,
+          "suggested_duration_sec": 146,
+          "detected_speakers_hint": [
+            "楚逸",
+            "亨利",
+            "程虎",
+            "京城百姓群",
+            "钱万三",
+            "震惊续命系统"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 72,
+      "title_line": "第72集 一下午狂揽千二百万两，镇澜号出征南溟海",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 72,
+          "scene_id": "72-01",
+          "scene_index": 1,
+          "raw_header_line": "【磐山新城·皇家百货大楼前广场·白昼】",
+          "raw_header_line_num": 2,
+          "standard_scene": "磐山皇家百货大楼广场_室外_白天",
+          "weather_env": "烈日高悬于宽阔平整的水泥商业广场，北侧矗立一栋气派的五层钢筋混凝土百货大楼（底层拱门宽阔、镶嵌明亮玻璃大橱窗），大楼东侧并排立着一面钢筋混凝土墙与一面青砖对比墙，南侧五十步外设木质观礼高台与火炮试射位，西侧为整齐商业街区。",
+          "body_line_start": 4,
+          "body_line_end": 38,
+          "dialogue_char_count": 453,
+          "action_char_count": 491,
+          "suggested_duration_sec": 132,
+          "detected_speakers_hint": [
+            "老李",
+            "钱万三",
+            "京城百姓群",
+            "楚逸",
+            "商贾乡绅群"
+          ]
+        },
+        {
+          "episode": 72,
+          "scene_id": "72-02",
+          "scene_index": 2,
+          "raw_header_line": "【京城·内阁值房 → 韩府书房·数日后·白昼】",
+          "raw_header_line_num": 40,
+          "standard_scene": "内阁值房_室内_白天",
+          "weather_env": "白昼日光透过格窗洒入庄重雅致的中枢公署值房，北侧靠墙设三张宽大楠木公案与圈椅（案上叠满朱批奏折、笔架与印匣），南侧雕花木门紧闭，东侧墙面悬挂大楚疆域舆图与通顶书柜，西侧窗下置旺火青铜炭盆与茶水几案。",
+          "body_line_start": 42,
+          "body_line_end": 60,
+          "dialogue_char_count": 197,
+          "action_char_count": 224,
+          "suggested_duration_sec": 60,
+          "detected_speakers_hint": [
+            "陈清越",
+            "韩正道"
+          ]
+        },
+        {
+          "episode": 72,
+          "scene_id": "72-03",
+          "scene_index": 3,
+          "raw_header_line": "【磐山新城高台 → 澜州行宫·数日后·白昼】",
+          "raw_header_line_num": 62,
+          "standard_scene": "磐山新城工地_室外_白天",
+          "weather_env": "烈日照耀热火朝天的南方新城建设工地，中央数栋钢筋混凝土大楼框架拔地而起（脚手架与吊木林立），北侧高台设简易观景棚与图纸长案，南侧纵横交错着刚浇筑的宽阔水泥路网，东西两侧堆满钢筋、水泥袋、砂石与红砖。",
+          "body_line_start": 64,
+          "body_line_end": 90,
+          "dialogue_char_count": 333,
+          "action_char_count": 157,
+          "suggested_duration_sec": 87,
+          "detected_speakers_hint": [
+            "楚逸",
+            "郑大海"
+          ]
+        },
+        {
+          "episode": 72,
+          "scene_id": "72-04",
+          "scene_index": 4,
+          "raw_header_line": "【南溟海·万里暗礁海域·数日后·白昼】",
+          "raw_header_line_num": 92,
+          "standard_scene": "南溟万里暗礁海域_室外_白天",
+          "weather_env": "晴空碧海之下辽阔清澈的远洋珊瑚海域，中央矗立一座白沙环绕、礁石嶙峋的小型珊瑚海岛（岛顶立着石砌哨塔与旗杆），海岛四周海域水色湛蓝、波涛轻涌，东西南北远方皆为无边海平线与零星礁盘。",
+          "body_line_start": 94,
+          "body_line_end": 122,
+          "dialogue_char_count": 258,
+          "action_char_count": 425,
+          "suggested_duration_sec": 85,
+          "detected_speakers_hint": [
+            "大楚海军副官",
+            "阿尔瓦雷斯",
+            "瞭望手",
+            "郑大海"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 73,
+      "title_line": "第73集 零伤亡灭洋舰，造假惨胜钓大鱼",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 73,
+          "scene_id": "73-01",
+          "scene_index": 1,
+          "raw_header_line": "【南溟海·万里暗礁海域·白昼】",
+          "raw_header_line_num": 2,
+          "standard_scene": "南溟万里暗礁海域_室外_白天",
+          "weather_env": "晴空碧海之下辽阔清澈的远洋珊瑚海域，中央矗立一座白沙环绕、礁石嶙峋的小型珊瑚海岛（岛顶立着石砌哨塔与旗杆），海岛四周海域水色湛蓝、波涛轻涌，东西南北远方皆为无边海平线与零星礁盘。",
+          "body_line_start": 4,
+          "body_line_end": 38,
+          "dialogue_char_count": 136,
+          "action_char_count": 560,
+          "suggested_duration_sec": 65,
+          "detected_speakers_hint": [
+            "阿尔瓦雷斯",
+            "西洋水兵",
+            "郑大海",
+            "年轻小兵"
+          ]
+        },
+        {
+          "episode": 73,
+          "scene_id": "73-02",
+          "scene_index": 2,
+          "raw_header_line": "【澜州行宫·御书房·白昼】",
+          "raw_header_line_num": 40,
+          "standard_scene": "澜州行宫书房_室内_白天",
+          "weather_env": "白昼日光透过百叶雕花长窗洒入清雅宽敞的南港行宫御书房，北侧靠墙设黑漆宽大书案与圈椅（案上置开销账册、海外报刊、笔砚与鎏金镇纸），南侧雕花木门敞开（门外可见绿树庭院），东侧墙面悬挂巨幅彩绘世界舆图与博古书架，西侧窗下设酸枝木茶几与软榻。",
+          "body_line_start": 42,
+          "body_line_end": 88,
+          "dialogue_char_count": 653,
+          "action_char_count": 361,
+          "suggested_duration_sec": 169,
+          "detected_speakers_hint": [
+            "郑大海",
+            "楚逸",
+            "钱多多",
+            "李卫民"
+          ]
+        },
+        {
+          "episode": 73,
+          "scene_id": "73-03",
+          "scene_index": 3,
+          "raw_header_line": "【澜州大茶馆 → 行宫御书房·半月后·白昼】",
+          "raw_header_line_num": 90,
+          "standard_scene": "澜州大茶馆_室内_白天",
+          "weather_env": "白昼阳光透过雕花彩玻木窗照入热气腾腾的南港大茶馆，北侧为三尺高的红木说书台（设醒木、折扇、方桌与茶壶），中央及东西两侧密密麻麻摆放数十张八仙方桌与长条木凳（桌面摆满紫砂茶壶与青瓷茶碗），南侧敞开双扇木门直面闹市。",
+          "body_line_start": 92,
+          "body_line_end": 148,
+          "dialogue_char_count": 527,
+          "action_char_count": 689,
+          "suggested_duration_sec": 159,
+          "detected_speakers_hint": [
+            "说书先生",
+            "西洋商人",
+            "震惊续命系统",
+            "周铁柱",
+            "宋景明",
+            "楚逸",
+            "钱多多",
+            "韩正道"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 74,
+      "title_line": "第74集 皇家海军成立！北疆突报拓跋烈谋反",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 74,
+          "scene_id": "74-01",
+          "scene_index": 1,
+          "raw_header_line": "【澜州行宫·御书房·白昼】",
+          "raw_header_line_num": 2,
+          "standard_scene": "澜州行宫书房_室内_白天",
+          "weather_env": "白昼日光透过百叶雕花长窗洒入清雅宽敞的南港行宫御书房，北侧靠墙设黑漆宽大书案与圈椅（案上置开销账册、海外报刊、笔砚与鎏金镇纸），南侧雕花木门敞开（门外可见绿树庭院），东侧墙面悬挂巨幅彩绘世界舆图与博古书架，西侧窗下设酸枝木茶几与软榻。",
+          "body_line_start": 4,
+          "body_line_end": 36,
+          "dialogue_char_count": 485,
+          "action_char_count": 230,
+          "suggested_duration_sec": 125,
+          "detected_speakers_hint": [
+            "楚逸",
+            "钱多多",
+            "韩正道"
+          ]
+        },
+        {
+          "episode": 74,
+          "scene_id": "74-02",
+          "scene_index": 2,
+          "raw_header_line": "【澜州·户部临时官署·次日·白昼】",
+          "raw_header_line_num": 38,
+          "standard_scene": "澜州户部临时官署_室内_白天",
+          "weather_env": "白昼阳光透过格子木窗照入堆满文书的繁忙南港临时官署，北侧墙面悬挂一幅巨大的全境与远洋彩绘世界舆图，中央及东西两侧排开数张沾满墨迹的宽大木质账案（案上高摞账本、算盘、笔架与朱红官印），南侧木门半掩，墙角码满装银木箱。",
+          "body_line_start": 40,
+          "body_line_end": 52,
+          "dialogue_char_count": 184,
+          "action_char_count": 143,
+          "suggested_duration_sec": 53,
+          "detected_speakers_hint": [
+            "韩正道",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 74,
+          "scene_id": "74-03",
+          "scene_index": 3,
+          "raw_header_line": "【澜州郊外·海军基地→皇家科学院·数日后·白昼】",
+          "raw_header_line_num": 54,
+          "standard_scene": "澜州海军基地_室外_白天",
+          "weather_env": "艳阳高照的宽阔滨海海军陆战队练兵大校场，北侧为营房兵舍与木质检阅高台（台前立黑龙军旗杆），南侧临近深水港湾码头与高耸龙门吊影，东侧竖立成排靶场人像木靶与射击沙袋墙，西侧停放步枪架与登岸演练木艇。",
+          "body_line_start": 56,
+          "body_line_end": 92,
+          "dialogue_char_count": 392,
+          "action_char_count": 388,
+          "suggested_duration_sec": 113,
+          "detected_speakers_hint": [
+            "郑大海",
+            "楚逸",
+            "宋景明",
+            "周铁柱"
+          ]
+        },
+        {
+          "episode": 74,
+          "scene_id": "74-04",
+          "scene_index": 4,
+          "raw_header_line": "【澜州城外→京朔水泥路·两月后·白昼】",
+          "raw_header_line_num": 94,
+          "standard_scene": "澜州城外官道_室外_白天",
+          "weather_env": "清晨日光映照南港城郊宽阔平整的黄土官道，南侧回望可见海港巍峨青砖城墙与高耸城楼，北侧官道穿过翠绿榕树林与丘陵蜿蜒北上，东西两侧田畴交错、水渠纵横，路边立着遮阴凉亭与里程石碑。",
+          "body_line_start": 96,
+          "body_line_end": 142,
+          "dialogue_char_count": 446,
+          "action_char_count": 466,
+          "suggested_duration_sec": 129,
+          "detected_speakers_hint": [
+            "楚逸",
+            "苏婉儿",
+            "斥候",
+            "传令兵",
+            "程虎"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 75,
+      "title_line": "第75集 五公里炮火犁地，一枪狙杀霜熊将",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 75,
+          "scene_id": "75-01",
+          "scene_index": 1,
+          "raw_header_line": "【镇朔关城头·十日后·白昼】",
+          "raw_header_line_num": 2,
+          "standard_scene": "镇朔关城楼_室外_白天",
+          "weather_env": "黄昏残阳与漫卷黄沙笼罩巍峨沧桑的北疆雄关城楼，北侧为斑驳焦黑、坑洼遍布的厚重石砌城墙与箭垛（俯瞰关外苍茫塞外战场），南侧宽阔石砌马道连向关内广场与营房，东侧架设火炮炮位与箭矢滚石堆，西侧高耸箭楼飞檐与猎猎黑龙大旗。",
+          "body_line_start": 4,
+          "body_line_end": 20,
+          "dialogue_char_count": 93,
+          "action_char_count": 233,
+          "suggested_duration_sec": 38,
+          "detected_speakers_hint": [
+            "大楚副将",
+            "杨铁山",
+            "年轻小兵"
+          ]
+        },
+        {
+          "episode": 75,
+          "scene_id": "75-02",
+          "scene_index": 2,
+          "raw_header_line": "【镇朔关外·叛军阵地→楚军中军·白昼】",
+          "raw_header_line_num": 22,
+          "standard_scene": "镇朔关外战场_室外_白天",
+          "weather_env": "上午晴朗风沙轻扬的北疆雄关外辽阔荒原战场，南侧雄踞百丈高大青石关城与森严箭楼，北侧是一望无际的起伏黄土戈壁与枯草平川（地表留有深浅马蹄印、焦黑弹坑与零星断箭），东西两侧群山夹峙、视野极度宽广。",
+          "body_line_start": 24,
+          "body_line_end": 68,
+          "dialogue_char_count": 356,
+          "action_char_count": 464,
+          "suggested_duration_sec": 109,
+          "detected_speakers_hint": [
+            "拓跋烈",
+            "伊万",
+            "瞭望手",
+            "程虎",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 75,
+          "scene_id": "75-03",
+          "scene_index": 3,
+          "raw_header_line": "【镇朔关外·战场·白昼】",
+          "raw_header_line_num": 70,
+          "standard_scene": "镇朔关外战场_室外_白天",
+          "weather_env": "上午晴朗风沙轻扬的北疆雄关外辽阔荒原战场，南侧雄踞百丈高大青石关城与森严箭楼，北侧是一望无际的起伏黄土戈壁与枯草平川（地表留有深浅马蹄印、焦黑弹坑与零星断箭），东西两侧群山夹峙、视野极度宽广。",
+          "body_line_start": 72,
+          "body_line_end": 140,
+          "dialogue_char_count": 163,
+          "action_char_count": 965,
+          "suggested_duration_sec": 94,
+          "detected_speakers_hint": [
+            "伊万",
+            "拓跋烈",
+            "楚逸",
+            "程虎"
+          ]
+        },
+        {
+          "episode": 75,
+          "scene_id": "75-04",
+          "scene_index": 4,
+          "raw_header_line": "【镇朔关城门外→镇朔关城楼·傍晚】",
+          "raw_header_line_num": 142,
+          "standard_scene": "镇朔关城楼_室外_白天",
+          "weather_env": "黄昏残阳与漫卷黄沙笼罩巍峨沧桑的北疆雄关城楼，北侧为斑驳焦黑、坑洼遍布的厚重石砌城墙与箭垛（俯瞰关外苍茫塞外战场），南侧宽阔石砌马道连向关内广场与营房，东侧架设火炮炮位与箭矢滚石堆，西侧高耸箭楼飞檐与猎猎黑龙大旗。",
+          "body_line_start": 144,
+          "body_line_end": 186,
+          "dialogue_char_count": 459,
+          "action_char_count": 369,
+          "suggested_duration_sec": 126,
+          "detected_speakers_hint": [
+            "杨铁山",
+            "楚逸",
+            "拓跋烈",
+            "震惊续命系统",
+            "程虎"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 76,
+      "title_line": "第76集 军工展销锁草原，东溟急报三寸丁犯境",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 76,
+          "scene_id": "76-01",
+          "scene_index": 1,
+          "raw_header_line": "【镇朔关·城楼议事厅·白昼】",
+          "raw_header_line_num": 2,
+          "standard_scene": "镇朔关城楼议事厅_室内_白天",
+          "weather_env": "白昼天光透过厚石墙小窗射入冷峻粗犷的雄关城楼砖石议事厅，北侧墙面高挂巨幅北疆边防堪舆图与长刀，中央摆一张厚重原木议事长案与木椅（案上置令箭筒、茶碗与地图），南侧厚木门紧闭，东侧墙角堆放缴获的锈蚀火绳枪与旧铁炮，西侧置炭火盆。",
+          "body_line_start": 4,
+          "body_line_end": 20,
+          "dialogue_char_count": 326,
+          "action_char_count": 153,
+          "suggested_duration_sec": 85,
+          "detected_speakers_hint": [
+            "杨铁山",
+            "楚逸",
+            "程虎"
+          ]
+        },
+        {
+          "episode": 76,
+          "scene_id": "76-02",
+          "scene_index": 2,
+          "raw_header_line": "【镇朔关外·古战场展销会场·半月后·白昼】",
+          "raw_header_line_num": 22,
+          "standard_scene": "镇朔关外战场_室外_白天",
+          "weather_env": "上午晴朗风沙轻扬的北疆雄关外辽阔荒原战场，南侧雄踞百丈高大青石关城与森严箭楼，北侧是一望无际的起伏黄土戈壁与枯草平川（地表留有深浅马蹄印、焦黑弹坑与零星断箭），东西两侧群山夹峙、视野极度宽广。",
+          "body_line_start": 24,
+          "body_line_end": 60,
+          "dialogue_char_count": 210,
+          "action_char_count": 578,
+          "suggested_duration_sec": 83,
+          "detected_speakers_hint": [
+            "钱多多",
+            "草原部落首领",
+            "草原部众群",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 76,
+          "scene_id": "76-03",
+          "scene_index": 3,
+          "raw_header_line": "【回京官道·皇家马车内·数日后·白昼】",
+          "raw_header_line_num": 62,
+          "standard_scene": "皇家马车_车内_白天",
+          "weather_env": "白昼微光透过雕花木窗纱帘渗入宽敞平稳的御用四轮豪华马车车厢，前侧车壁嵌有暗格与茶具托架，后侧设铺着明黄织锦软垫的宽大卧座，左侧折叠红木小几上摆着炭笔图纸、温茶壶与点心碟，右侧木窗垂挂流苏锦帘，车厢雕饰考究。",
+          "body_line_start": 64,
+          "body_line_end": 78,
+          "dialogue_char_count": 245,
+          "action_char_count": 85,
+          "suggested_duration_sec": 63,
+          "detected_speakers_hint": [
+            "钱多多",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 76,
+          "scene_id": "76-04",
+          "scene_index": 4,
+          "raw_header_line": "【京城·皇宫御书房·数月后·白昼】",
+          "raw_header_line_num": 80,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 82,
+          "body_line_end": 130,
+          "dialogue_char_count": 538,
+          "action_char_count": 448,
+          "suggested_duration_sec": 148,
+          "detected_speakers_hint": [
+            "楚逸",
+            "苏婉儿",
+            "小福子"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 77,
+      "title_line": "第77集 双舰轰杀三寸丁头目，水下鱼雷现世",
+      "pre_scene_lines": [],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 77,
+          "scene_id": "77-01",
+          "scene_index": 1,
+          "raw_header_line": "【皇宫·金銮殿·白昼】",
+          "raw_header_line_num": 2,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 4,
+          "body_line_end": 30,
+          "dialogue_char_count": 360,
+          "action_char_count": 213,
+          "suggested_duration_sec": 96,
+          "detected_speakers_hint": [
+            "陈清越",
+            "兵部尚书",
+            "楚逸",
+            "御史"
+          ]
+        },
+        {
+          "episode": 77,
+          "scene_id": "77-02",
+          "scene_index": 2,
+          "raw_header_line": "【东岚·岚州城头·三日后·白昼】",
+          "raw_header_line_num": 32,
+          "standard_scene": "岚州城楼_室外_白天",
+          "weather_env": "白昼烈风呼啸、血迹与烟尘遍布的滨海孤城残破高大城楼，东侧与北侧青砖女墙残缺斑驳（垛口堆着见底的箭篓与滚石、俯瞰城外荒野与远海），西侧石阶马道通往城内残破街巷，南侧城楼木柱插着残破染血战旗与战鼓架。",
+          "body_line_start": 34,
+          "body_line_end": 58,
+          "dialogue_char_count": 176,
+          "action_char_count": 263,
+          "suggested_duration_sec": 58,
+          "detected_speakers_hint": [
+            "大楚副将",
+            "陆镇溟",
+            "赤牙猛"
+          ]
+        },
+        {
+          "episode": 77,
+          "scene_id": "77-03",
+          "scene_index": 3,
+          "raw_header_line": "【岚州城墙→东面海面·黄昏】",
+          "raw_header_line_num": 60,
+          "standard_scene": "岚州城楼_室外_白天",
+          "weather_env": "白昼烈风呼啸、血迹与烟尘遍布的滨海孤城残破高大城楼，东侧与北侧青砖女墙残缺斑驳（垛口堆着见底的箭篓与滚石、俯瞰城外荒野与远海），西侧石阶马道通往城内残破街巷，南侧城楼木柱插着残破染血战旗与战鼓架。",
+          "body_line_start": 62,
+          "body_line_end": 100,
+          "dialogue_char_count": 51,
+          "action_char_count": 655,
+          "suggested_duration_sec": 52,
+          "detected_speakers_hint": [
+            "传令兵",
+            "陆镇溟",
+            "年轻小兵"
+          ]
+        },
+        {
+          "episode": 77,
+          "scene_id": "77-04",
+          "scene_index": 4,
+          "raw_header_line": "【岚州城街道→东溟海岸·残阳如血】",
+          "raw_header_line_num": 102,
+          "standard_scene": "岚州城街道_室外_白天",
+          "weather_env": "残阳如血、硝烟渐渐散尽的劫后滨海古城主街，中央青石长街散落碎砖木屑与战火焦痕，东西两侧饱经摧残的青砖瓦房民居与商铺门窗洞开，北侧远眺巍峨残破的古城城楼，南侧街口直通东郊海岸方向。",
+          "body_line_start": 104,
+          "body_line_end": 146,
+          "dialogue_char_count": 354,
+          "action_char_count": 491,
+          "suggested_duration_sec": 110,
+          "detected_speakers_hint": [
+            "京城百姓群",
+            "陆镇溟",
+            "楚逸",
+            "震惊续命系统"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 78,
+      "title_line": "第78集：跪下当狗？四国合围，我国直接掀桌子！",
+      "pre_scene_lines": [
+        {
+          "line_num": 2,
+          "text": "【武装原著】第202章—第204章篇开（衔接岚州海战全歼三寸丁主力，正式引爆四国联军合围主线） "
+        }
+      ],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 78,
+          "scene_id": "78-01",
+          "scene_index": 1,
+          "raw_header_line": "第一场【三寸岛·黑岩大殿·日】",
+          "raw_header_line_num": 4,
+          "standard_scene": "三寸岛黑岩大殿_殿内_白天",
+          "weather_env": "残阳透过格子纸窗斜照阴沉压抑的东岛木构大殿，地面铺满整齐草席，北侧高台上设黑色漆木主座与金箔屏风（屏风绘松鹰图），南侧推拉纸门紧闭，东侧设兵器架（横置长刀与甲胄），西侧格子木窗透出微红暮光，殿柱乌黑低矮。",
+          "body_line_start": 6,
+          "body_line_end": 24,
+          "dialogue_char_count": 145,
+          "action_char_count": 176,
+          "suggested_duration_sec": 46,
+          "detected_speakers_hint": [
+            "幸存武士",
+            "黑岩狂丸"
+          ]
+        },
+        {
+          "episode": 78,
+          "scene_id": "78-02",
+          "scene_index": 2,
+          "raw_header_line": "第二场【大楚京城·御书房·日】",
+          "raw_header_line_num": 26,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 28,
+          "body_line_end": 64,
+          "dialogue_char_count": 436,
+          "action_char_count": 200,
+          "suggested_duration_sec": 112,
+          "detected_speakers_hint": [
+            "钱多多",
+            "楚逸",
+            "苏婉儿",
+            "小福子"
+          ]
+        },
+        {
+          "episode": 78,
+          "scene_id": "78-03",
+          "scene_index": 3,
+          "raw_header_line": "第三场【大楚京城·金銮殿·日】",
+          "raw_header_line_num": 66,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 68,
+          "body_line_end": 116,
+          "dialogue_char_count": 354,
+          "action_char_count": 308,
+          "suggested_duration_sec": 100,
+          "detected_speakers_hint": [
+            "灰猿吉",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 78,
+          "scene_id": "78-04",
+          "scene_index": 4,
+          "raw_header_line": "第四场【金狮帝国·金狮王宫·日】",
+          "raw_header_line_num": 118,
+          "standard_scene": "金狮王宫_殿内_白天",
+          "weather_env": "白昼日光穿透高大拱形落地窗照入极尽华丽的西陆王国御殿，北侧铺着猩红绒毯的大理石高台设鎏金雕花王座与红丝绒天幕华盖，南侧双开描金白漆宫门紧闭，东西两侧矗立白色大理石雕花石柱、巨幅王室油画与硕大水晶枝形吊灯，气派雍容。",
+          "body_line_start": 120,
+          "body_line_end": 136,
+          "dialogue_char_count": 273,
+          "action_char_count": 112,
+          "suggested_duration_sec": 71,
+          "detected_speakers_hint": [
+            "威克",
+            "女王",
+            "托马斯"
+          ]
+        },
+        {
+          "episode": 78,
+          "scene_id": "78-05",
+          "scene_index": 5,
+          "raw_header_line": "第五场【大楚京城·御书房·夜】",
+          "raw_header_line_num": 138,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 140,
+          "body_line_end": 168,
+          "dialogue_char_count": 252,
+          "action_char_count": 188,
+          "suggested_duration_sec": 70,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "楚逸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 79,
+      "title_line": "第79集：流氓最高境界，黑吃黑！",
+      "pre_scene_lines": [
+        {
+          "line_num": 2,
+          "text": "【坦克原著】第204章后半—第206章（金銮殿战略忽悠、密谋关门打狗、气炸韩正道、水下鱼雷紧急攻关） "
+        }
+      ],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 79,
+          "scene_id": "79-01",
+          "scene_index": 1,
+          "raw_header_line": "第一场【大楚京城·金銮殿·日】",
+          "raw_header_line_num": 4,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 6,
+          "body_line_end": 36,
+          "dialogue_char_count": 476,
+          "action_char_count": 171,
+          "suggested_duration_sec": 119,
+          "detected_speakers_hint": [
+            "雷金纳德",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 79,
+          "scene_id": "79-02",
+          "scene_index": 2,
+          "raw_header_line": "第二场【大楚京城·御书房·日】",
+          "raw_header_line_num": 38,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 40,
+          "body_line_end": 72,
+          "dialogue_char_count": 493,
+          "action_char_count": 185,
+          "suggested_duration_sec": 124,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "楚逸",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 79,
+          "scene_id": "79-03",
+          "scene_index": 3,
+          "raw_header_line": "第三场【鸿胪寺驿馆·日 → 西陲边关·日（快切）】",
+          "raw_header_line_num": 74,
+          "standard_scene": "鸿胪寺驿馆_室内_白天",
+          "weather_env": "白昼晴光透过宽大花格长窗洒入富丽端庄的京城皇家外交驿馆正厅，北侧设铺着锦垫的紫檀主客太师椅与条案（案上置青瓷花瓶与山水画轴），中央摆一张雕花红木圆桌与围椅（桌面置通商条约卷轴、印泥与青瓷茶具），南侧朱漆格门敞开正对清雅庭院，东西两侧立博古架。",
+          "body_line_start": 76,
+          "body_line_end": 90,
+          "dialogue_char_count": 122,
+          "action_char_count": 93,
+          "suggested_duration_sec": 36,
+          "detected_speakers_hint": [
+            "钱多多",
+            "雷金纳德"
+          ]
+        },
+        {
+          "episode": 79,
+          "scene_id": "79-04",
+          "scene_index": 4,
+          "raw_header_line": "【画面猛地快切·西陲边关黄沙漫天】",
+          "raw_header_line_num": 92,
+          "standard_scene": "西陲边关_室外_白天",
+          "weather_env": "白昼黄沙漫天、烈风呼啸的西漠边关集市空地，北侧矗立沧桑斑驳的夯土关墙与拱形关门，南侧开阔砂砾坪上搭起简陋布棚并摆满敞开的军械木箱与试枪粗木桩，东西两侧商旅驼队歇脚木栏林立、沙尘扑面。",
+          "body_line_start": 94,
+          "body_line_end": 100,
+          "dialogue_char_count": 27,
+          "action_char_count": 90,
+          "suggested_duration_sec": 15,
+          "detected_speakers_hint": [
+            "军需官"
+          ]
+        },
+        {
+          "episode": 79,
+          "scene_id": "79-05",
+          "scene_index": 5,
+          "raw_header_line": "第四场【大楚京城·御书房·日】",
+          "raw_header_line_num": 102,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 104,
+          "body_line_end": 130,
+          "dialogue_char_count": 392,
+          "action_char_count": 228,
+          "suggested_duration_sec": 104,
+          "detected_speakers_hint": [
+            "韩正道",
+            "楚逸",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 79,
+          "scene_id": "79-06",
+          "scene_index": 6,
+          "raw_header_line": "第五场【大楚皇家科学院·后院水池·日】",
+          "raw_header_line_num": 132,
+          "standard_scene": "澜州皇家科学院后院水池_室外_白天",
+          "weather_env": "晴空白昼下科学院砖墙合围的宽敞试验后院，中央砌有一座三丈见方、蓄满清水的青石大试验水池（池边架设铁质吊臂与木质测速标尺，池底可见黑铁圆柱潜航模型），北侧为实验室后门与绘图木桌，南侧绿树成荫，东西两侧堆放铁锤、齿轮与修船工具。",
+          "body_line_start": 134,
+          "body_line_end": 158,
+          "dialogue_char_count": 271,
+          "action_char_count": 158,
+          "suggested_duration_sec": 73,
+          "detected_speakers_hint": [
+            "周铁柱",
+            "宋景明",
+            "楚逸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 80,
+      "title_line": "第80集：水下杀手首秀！ 查理：我也不想背叛，奈何石头太重！",
+      "pre_scene_lines": [
+        {
+          "line_num": 2,
+          "text": "【武装原著】第207章—第208章（澜州港关门打狗、鱼雷首秀炸沉遣舰、水底捞先月吓破胆胆、伪造密信诱杀威克主力） "
+        }
+      ],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 80,
+          "scene_id": "80-01",
+          "scene_index": 1,
+          "raw_header_line": "第一场【南溟海面·金狮国先遣旗舰广场·清晨】",
+          "raw_header_line_num": 4,
+          "standard_scene": "南溟海域_室外_白天",
+          "weather_env": "初冬薄雾轻笼的开阔南方近海海面，海水深青、涌浪平缓，北侧隐约可见连绵海岸山影与港口轮廓，南侧通向浩瀚无垠的远洋航道，东西两侧海雾微茫、海天一色。",
+          "body_line_start": 6,
+          "body_line_end": 26,
+          "dialogue_char_count": 130,
+          "action_char_count": 227,
+          "suggested_duration_sec": 46,
+          "detected_speakers_hint": [
+            "大楚海军副官",
+            "查理"
+          ]
+        },
+        {
+          "episode": 80,
+          "scene_id": "80-02",
+          "scene_index": 2,
+          "raw_header_line": "第二场【澜州内港·山坡阵地及海面·清晨】",
+          "raw_header_line_num": 28,
+          "standard_scene": "澜州内港山坡阵地_室外_白天",
+          "weather_env": "清晨海雾初散的港口隐蔽沿海高坡阵地，北侧紧贴葱郁灌木密林与伪装土石掩体（掩体内架设测距仪与信号旗架），南侧陡坡下方俯瞰波光粼粼的内港深水航道与潜伏的钢铁巨舰，东西两侧巨石林立、海风飒飒。",
+          "body_line_start": 30,
+          "body_line_end": 58,
+          "dialogue_char_count": 147,
+          "action_char_count": 323,
+          "suggested_duration_sec": 55,
+          "detected_speakers_hint": [
+            "郑大海",
+            "查理",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 80,
+          "scene_id": "80-03",
+          "scene_index": 3,
+          "raw_header_line": "第三场【澜州内港·码头·日】",
+          "raw_header_line_num": 60,
+          "standard_scene": "澜州港码头_室外_白天",
+          "weather_env": "烈日高悬于繁忙喧嚣的南港深水石砌大码头，南侧为停泊巨舰与商船的宽阔碧蓝港湾水域（石堤边缘设系船铁桩与木质栈桥），北侧一字排开高大砖木货栈、海关关税木棚与巨型铁质吊装龙门架，东西两侧码满装货木箱、钢板与煤炭堆。",
+          "body_line_start": 62,
+          "body_line_end": 102,
+          "dialogue_char_count": 342,
+          "action_char_count": 347,
+          "suggested_duration_sec": 99,
+          "detected_speakers_hint": [
+            "郑大海",
+            "楚逸",
+            "查理",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 80,
+          "scene_id": "80-04",
+          "scene_index": 4,
+          "raw_header_line": "第四场【澜州码头 → 澜州行宫偏殿·日】",
+          "raw_header_line_num": 104,
+          "standard_scene": "澜州港码头_室外_白天",
+          "weather_env": "烈日高悬于繁忙喧嚣的南港深水石砌大码头，南侧为停泊巨舰与商船的宽阔碧蓝港湾水域（石堤边缘设系船铁桩与木质栈桥），北侧一字排开高大砖木货栈、海关关税木棚与巨型铁质吊装龙门架，东西两侧码满装货木箱、钢板与煤炭堆。",
+          "body_line_start": 106,
+          "body_line_end": 130,
+          "dialogue_char_count": 269,
+          "action_char_count": 109,
+          "suggested_duration_sec": 70,
+          "detected_speakers_hint": [
+            "查理",
+            "郑大海",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 80,
+          "scene_id": "80-05",
+          "scene_index": 5,
+          "raw_header_line": "【画面快切·澜州行宫偏殿】",
+          "raw_header_line_num": 132,
+          "standard_scene": "澜州行宫偏殿_殿内_白天",
+          "weather_env": "白昼晴光斜照肃静宽敞的行宫偏殿，北侧居中摆一张酸枝木太师椅与方桌（桌面置青瓷碟、茶盏与文房四宝），南侧朱漆木门紧闭，东侧设两把客座圈椅与矮茶几，西侧高大花格木窗半开、窗外可见庭院芭蕉与青石廊道。",
+          "body_line_start": 134,
+          "body_line_end": 142,
+          "dialogue_char_count": 157,
+          "action_char_count": 75,
+          "suggested_duration_sec": 43,
+          "detected_speakers_hint": [
+            "楚逸",
+            "查理"
+          ]
+        },
+        {
+          "episode": 80,
+          "scene_id": "80-06",
+          "scene_index": 6,
+          "raw_header_line": "第五场【澜州行宫偏殿·黄昏】",
+          "raw_header_line_num": 144,
+          "standard_scene": "澜州行宫偏殿_殿内_白天",
+          "weather_env": "白昼晴光斜照肃静宽敞的行宫偏殿，北侧居中摆一张酸枝木太师椅与方桌（桌面置青瓷碟、茶盏与文房四宝），南侧朱漆木门紧闭，东侧设两把客座圈椅与矮茶几，西侧高大花格木窗半开、窗外可见庭院芭蕉与青石廊道。",
+          "body_line_start": 146,
+          "body_line_end": 168,
+          "dialogue_char_count": 194,
+          "action_char_count": 127,
+          "suggested_duration_sec": 54,
+          "detected_speakers_hint": [
+            "楚逸",
+            "郑大海",
+            "钱多多"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 81,
+      "title_line": "第81集：韩首辅影帝级假哭！孤礁洋百雷炸翻金狮国！",
+      "pre_scene_lines": [
+        {
+          "line_num": 2,
+          "text": "【武器原著】第209章—第210章（孤礁洋口袋阵、餐饮水下绊马索、韩正道金銮殿演戏诱敌、三路敌军齐上钩、二十艘铁甲舰闯入水雷死地） "
+        }
+      ],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 81,
+          "scene_id": "81-01",
+          "scene_index": 1,
+          "raw_header_line": "第一场【澜州行宫偏殿·日】",
+          "raw_header_line_num": 4,
+          "standard_scene": "澜州行宫偏殿_殿内_白天",
+          "weather_env": "白昼晴光斜照肃静宽敞的行宫偏殿，北侧居中摆一张酸枝木太师椅与方桌（桌面置青瓷碟、茶盏与文房四宝），南侧朱漆木门紧闭，东侧设两把客座圈椅与矮茶几，西侧高大花格木窗半开、窗外可见庭院芭蕉与青石廊道。",
+          "body_line_start": 6,
+          "body_line_end": 38,
+          "dialogue_char_count": 434,
+          "action_char_count": 127,
+          "suggested_duration_sec": 108,
+          "detected_speakers_hint": [
+            "钱多多",
+            "楚逸",
+            "宋景明",
+            "郑大海"
+          ]
+        },
+        {
+          "episode": 81,
+          "scene_id": "81-02",
+          "scene_index": 2,
+          "raw_header_line": "第二场【大楚京城·金銮殿·日】",
+          "raw_header_line_num": 40,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 42,
+          "body_line_end": 58,
+          "dialogue_char_count": 113,
+          "action_char_count": 206,
+          "suggested_duration_sec": 41,
+          "detected_speakers_hint": [
+            "韩正道",
+            "陈清越",
+            "细作太监"
+          ]
+        },
+        {
+          "episode": 81,
+          "scene_id": "81-03",
+          "scene_index": 3,
+          "raw_header_line": "【碧溟洋·皇家铁鲸号船长室】",
+          "raw_header_line_num": 62,
+          "standard_scene": "皇家铁鲸号_舱内_白天",
+          "weather_env": "白昼阳光透过铜框圆形舷窗洒入气派奢华的远洋铁甲旗舰舰长室，中央摆一张固定在地板上的厚重红木海图长桌与皮面扶手椅（桌面置红酒瓶、高脚杯、航海罗盘与密信），前侧木壁挂满世界海图与指挥官佩剑，后侧为厚重舱门，左右两侧设书柜与雕花卧榻。",
+          "body_line_start": 64,
+          "body_line_end": 68,
+          "dialogue_char_count": 73,
+          "action_char_count": 48,
+          "suggested_duration_sec": 23,
+          "detected_speakers_hint": [
+            "威克"
+          ]
+        },
+        {
+          "episode": 81,
+          "scene_id": "81-04",
+          "scene_index": 4,
+          "raw_header_line": "【画面猛切·玄冰风雪荒原】",
+          "raw_header_line_num": 70,
+          "standard_scene": "玄冰荒原_室外_下雪白天",
+          "weather_env": "大雪漫天、朔风如刀的极寒苦寒大荒原，东西两侧枯死寒松与冻土雪丘起伏绵延，中央一条被深深碾压的宽阔行军雪道自北向南笔直延伸向苍茫风雪深处，放眼望去天地一色、积雪没膝、视野一片苍白。",
+          "body_line_start": 72,
+          "body_line_end": 76,
+          "dialogue_char_count": 43,
+          "action_char_count": 54,
+          "suggested_duration_sec": 17,
+          "detected_speakers_hint": [
+            "伊万诺夫",
+            "西洋兵众群"
+          ]
+        },
+        {
+          "episode": 81,
+          "scene_id": "81-05",
+          "scene_index": 5,
+          "raw_header_line": "【画面再切·东溟波涛】",
+          "raw_header_line_num": 78,
+          "standard_scene": "东溟海域_室外_白天",
+          "weather_env": "日光映照波涛翻涌的辽阔海面，海风猎猎卷起层层白浪，东侧海天相接处雾气微茫，西侧隐约可见蜿蜒海岸线与低矮礁石群，海面波光粼粼、长空开阔。",
+          "body_line_start": 80,
+          "body_line_end": 82,
+          "dialogue_char_count": 48,
+          "action_char_count": 46,
+          "suggested_duration_sec": 17,
+          "detected_speakers_hint": [
+            "黑岩狂丸"
+          ]
+        },
+        {
+          "episode": 81,
+          "scene_id": "81-06",
+          "scene_index": 6,
+          "raw_header_line": "第四场【澜州行宫院内 → 孤礁洋前线高塔指挥所·日】",
+          "raw_header_line_num": 84,
+          "standard_scene": "澜州行宫庭院_室外_白天",
+          "weather_env": "傍晚暖阳轻抚濒海雅致的南港行宫大庭院，北侧为雕梁画栋的行宫正殿飞檐与青石台阶，中央为碧绿草坪、蜿蜒青石小径与一座六角琉璃瓦凉亭（亭内置圆形石桌与石凳），南侧临海低矮花墙外可遥望辽阔碧海与造船厂轮廓，东西两侧广植榕树与芭蕉。",
+          "body_line_start": 86,
+          "body_line_end": 92,
+          "dialogue_char_count": 98,
+          "action_char_count": 57,
+          "suggested_duration_sec": 29,
+          "detected_speakers_hint": [
+            "钱多多",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 81,
+          "scene_id": "81-07",
+          "scene_index": 7,
+          "raw_header_line": "【画面快切·孤礁洋岸边高塔】",
+          "raw_header_line_num": 94,
+          "standard_scene": "孤礁洋高塔指挥所_室外_白天",
+          "weather_env": "晴朗白昼下巍然矗立于海湾悬崖顶端的砖石瞭望高塔平台，四周砌有半人高石砌护栏与挡风矮墙，北侧设遮阳木棚与海图长案（案上置高倍望远镜与信号旗架），南侧与东西两侧视野极度开阔，可俯瞰整片主航道海面与港湾炮台。",
+          "body_line_start": 96,
+          "body_line_end": 114,
+          "dialogue_char_count": 210,
+          "action_char_count": 108,
+          "suggested_duration_sec": 57,
+          "detected_speakers_hint": [
+            "楚逸",
+            "钱多多",
+            "斥候"
+          ]
+        },
+        {
+          "episode": 81,
+          "scene_id": "81-08",
+          "scene_index": 8,
+          "raw_header_line": "第五场【孤礁洋海面·皇家铁鲸号舰桥及海域·日】",
+          "raw_header_line_num": 116,
+          "standard_scene": "皇家铁鲸号_舱外_白天",
+          "weather_env": "晴朗白昼下破浪疾驰的钢铁装甲旗舰宽敞露天舰桥与甲板，船身披挂厚重深灰钢甲、高耸烟囱喷吐黑烟，前侧甲板排列大口径后膛重型舰炮炮塔，中央装甲指挥台设铜制舵轮、传话筒与望远镜架，后侧主桅高悬远洋舰旗，左右舷外碧波翻涌。",
+          "body_line_start": 118,
+          "body_line_end": 162,
+          "dialogue_char_count": 194,
+          "action_char_count": 401,
+          "suggested_duration_sec": 69,
+          "detected_speakers_hint": [
+            "威克",
+            "西洋水兵",
+            "大楚海军副官",
+            "楚逸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 82,
+      "title_line": "第82集：三路全灭！转管机枪血洗霜熊蛮子，万国跪迎全球殖民！",
+      "pre_scene_lines": [
+        {
+          "line_num": 2,
+          "text": "【重构原著】第211章—第212章（孤礁洋降维屠杀、威克投降签五千万两欠条、镇朔关转管机枪绞肉机、黑岩狂丸剖腹、金銮殿开启全球殖民计划） "
+        }
+      ],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 82,
+          "scene_id": "82-01",
+          "scene_index": 1,
+          "raw_header_line": "第一场【孤礁洋海面·镇澜号与皇家铁鲸号·日】",
+          "raw_header_line_num": 4,
+          "standard_scene": "孤礁洋海域_室外_白天",
+          "weather_env": "晴空日光映照波光粼粼的宽阔入海口海域，海面辽阔、水色青蓝，航道间隐蔽浮标随波微晃，北侧远方可见岸边陡峭山崖与高塔轮廓，南侧通向无垠外海，东西两侧零星分布礁屿与海湾浅滩。",
+          "body_line_start": 6,
+          "body_line_end": 38,
+          "dialogue_char_count": 158,
+          "action_char_count": 309,
+          "suggested_duration_sec": 56,
+          "detected_speakers_hint": [
+            "楚逸",
+            "郑大海",
+            "大楚海军副官",
+            "威克"
+          ]
+        },
+        {
+          "episode": 82,
+          "scene_id": "82-02",
+          "scene_index": 2,
+          "raw_header_line": "第二场【澜州前线指挥所·日】",
+          "raw_header_line_num": 40,
+          "standard_scene": "澜州前线指挥所_室内_白天",
+          "weather_env": "白昼光线穿过百叶木窗照入严肃干练的滨海前线军务指挥所，北侧墙面挂满大幅近海布防海图与战舰编队标记，中央摆一张宽大红木作战长桌与靠背椅（桌面置电报机、望远镜、铜铃与笔墨），南侧厚重木门半掩，东西两侧立文件铁柜与兵器架。",
+          "body_line_start": 42,
+          "body_line_end": 68,
+          "dialogue_char_count": 334,
+          "action_char_count": 102,
+          "suggested_duration_sec": 84,
+          "detected_speakers_hint": [
+            "威克",
+            "楚逸",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 82,
+          "scene_id": "82-03",
+          "scene_index": 3,
+          "raw_header_line": "第三场【北疆·镇朔关城头及关外雪地·日】",
+          "raw_header_line_num": 70,
+          "standard_scene": "镇朔关城楼_室外_下雪白天",
+          "weather_env": "寒风刺骨、大雪纷飞的北疆雄关厚重城楼，北侧覆满厚雪的坚固石砌城墙与箭垛外白茫茫一片（俯瞰风雪弥漫的关外雪地战场），南侧积雪石阶马道连向关内，东侧覆盖防雪油布的火炮炮位与弹药箱森然严整，西侧箭楼屋檐垂挂冰棱、黑龙大旗在风雪中翻卷。",
+          "body_line_start": 72,
+          "body_line_end": 106,
+          "dialogue_char_count": 157,
+          "action_char_count": 405,
+          "suggested_duration_sec": 61,
+          "detected_speakers_hint": [
+            "伊万诺夫",
+            "程虎"
+          ]
+        },
+        {
+          "episode": 82,
+          "scene_id": "82-04",
+          "scene_index": 4,
+          "raw_header_line": "第四场【东溟沿岸·黑岩旗舰店广场·日】",
+          "raw_header_line_num": 108,
+          "standard_scene": "黑岩旗舰_舱外_白天",
+          "weather_env": "白昼海风猛烈、波涛起伏的东岛老式木质盖伦旗舰宽敞露天甲板，中央高耸三根挂满帆索的粗大木桅杆（顶悬东岛家纹大旗），前后甲板木板厚重并排列老式铜铁前膛炮与绳索卷盘，船尾高挑多层木雕艉楼，左右船舷木栏外海浪翻滚。",
+          "body_line_start": 110,
+          "body_line_end": 122,
+          "dialogue_char_count": 30,
+          "action_char_count": 188,
+          "suggested_duration_sec": 21,
+          "detected_speakers_hint": [
+            "黑岩狂丸"
+          ]
+        },
+        {
+          "episode": 82,
+          "scene_id": "82-05",
+          "scene_index": 5,
+          "raw_header_line": "第五场【大楚京城·金銮殿·日】",
+          "raw_header_line_num": 124,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 126,
+          "body_line_end": 158,
+          "dialogue_char_count": 348,
+          "action_char_count": 229,
+          "suggested_duration_sec": 94,
+          "detected_speakers_hint": [
+            "楚逸",
+            "雷金纳德",
+            "霜熊特使",
+            "满朝文武"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 83,
+      "title_line": "第83集：炮架金狮王宫！五年磨一剑，大楚飞天震乾坤！",
+      "pre_scene_lines": [
+        {
+          "line_num": 2,
+          "text": "【火箭原著】第213章—第214章（铁腕清洗内鬼、爆炸与内燃机图纸、怒吼金狮国特使、成立大楚东溟公司、五年后首次动力飞行触发成功终极盲盒） "
+        }
+      ],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 83,
+          "scene_id": "83-01",
+          "scene_index": 1,
+          "raw_header_line": "第一场【大楚京城·御书房 → 菜市口（快切）·日】",
+          "raw_header_line_num": 4,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 6,
+          "body_line_end": 16,
+          "dialogue_char_count": 150,
+          "action_char_count": 71,
+          "suggested_duration_sec": 41,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 83,
+          "scene_id": "83-02",
+          "scene_index": 2,
+          "raw_header_line": "【快切·菜市口】",
+          "raw_header_line_num": 18,
+          "standard_scene": "京城菜市口_室外_白天",
+          "weather_env": "白昼日光笼罩开阔喧嚣的城南十字街口，中央为青石高砌的木质行刑台（台上置长条木案与令牌架），四周街面铺满青石板，东西两侧分布豆腐摊、菜摊与青砖民居商铺，南北大道纵横交汇。",
+          "body_line_start": 20,
+          "body_line_end": 20,
+          "dialogue_char_count": 0,
+          "action_char_count": 68,
+          "suggested_duration_sec": 10,
+          "detected_speakers_hint": []
+        },
+        {
+          "episode": 83,
+          "scene_id": "83-03",
+          "scene_index": 3,
+          "raw_header_line": "【画面切回·御书房】",
+          "raw_header_line_num": 22,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 24,
+          "body_line_end": 34,
+          "dialogue_char_count": 170,
+          "action_char_count": 65,
+          "suggested_duration_sec": 45,
+          "detected_speakers_hint": [
+            "宋景明",
+            "楚逸",
+            "周铁柱"
+          ]
+        },
+        {
+          "episode": 83,
+          "scene_id": "83-04",
+          "scene_index": 4,
+          "raw_header_line": "第二场【大楚京城·金銮殿·日】",
+          "raw_header_line_num": 36,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 38,
+          "body_line_end": 66,
+          "dialogue_char_count": 440,
+          "action_char_count": 125,
+          "suggested_duration_sec": 109,
+          "detected_speakers_hint": [
+            "金狮国特使",
+            "楚逸",
+            "韩正道",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 83,
+          "scene_id": "83-05",
+          "scene_index": 5,
+          "raw_header_line": "第三场【字幕：五年后·大楚京城·御书房·雨日】",
+          "raw_header_line_num": 68,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 70,
+          "body_line_end": 90,
+          "dialogue_char_count": 119,
+          "action_char_count": 139,
+          "suggested_duration_sec": 38,
+          "detected_speakers_hint": [
+            "宋景明",
+            "楚逸",
+            "小福子"
+          ]
+        },
+        {
+          "episode": 83,
+          "scene_id": "83-06",
+          "scene_index": 6,
+          "raw_header_line": "第四场【京郊·皇家科学院秘密试验场·阴雨】",
+          "raw_header_line_num": 92,
+          "standard_scene": "京郊皇家科学院试验场_室外_白天",
+          "weather_env": "阴雨微蒙的宽阔京郊旷野试验场，中央平坦泥地上停放着竹木骨架、桐油布蒙皮的双翼原型飞行器（机头装乌黑内燃机与木质螺旋桨），北侧搭起防雨木棚与检修长案（案上置扳手与机油桶），南侧为长直泥土滑行道，东西两侧铁丝木栅围合、远处山峦隐现。",
+          "body_line_start": 94,
+          "body_line_end": 134,
+          "dialogue_char_count": 157,
+          "action_char_count": 444,
+          "suggested_duration_sec": 64,
+          "detected_speakers_hint": [
+            "楚逸",
+            "周铁柱",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 83,
+          "scene_id": "83-07",
+          "scene_index": 7,
+          "raw_header_line": "第五场【京郊·秘密试验场·阴雨】",
+          "raw_header_line_num": 136,
+          "standard_scene": "京郊皇家科学院试验场_室外_白天",
+          "weather_env": "阴雨微蒙的宽阔京郊旷野试验场，中央平坦泥地上停放着竹木骨架、桐油布蒙皮的双翼原型飞行器（机头装乌黑内燃机与木质螺旋桨），北侧搭起防雨木棚与检修长案（案上置扳手与机油桶），南侧为长直泥土滑行道，东西两侧铁丝木栅围合、远处山峦隐现。",
+          "body_line_start": 138,
+          "body_line_end": 160,
+          "dialogue_char_count": 121,
+          "action_char_count": 365,
+          "suggested_duration_sec": 51,
+          "detected_speakers_hint": [
+            "赵小虎",
+            "震惊续命系统",
+            "楚逸"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 84,
+      "title_line": "第84集：龙喉收费站开张！郁兰人跪得比谁都快！",
+      "pre_scene_lines": [
+        {
+          "line_num": 2,
+          "text": "【武装原著】第215章—第216章（朝堂定调南溟与石油命脉、筹建殖民管理学院、十批量铁甲舰兵临龙喉、郁兰总管吓破胆不战而降、一年狂赚三千万两过路费） "
+        }
+      ],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 84,
+          "scene_id": "84-01",
+          "scene_index": 1,
+          "raw_header_line": "第一场【凤鸾宫·夜 → 金銮殿·次日早朝】",
+          "raw_header_line_num": 4,
+          "standard_scene": "凤鸾宫_殿内_夜",
+          "weather_env": "夜间暖黄宫灯与烛火摇曳的典雅皇后正殿，北侧设雕凤紫檀宝座与双面织锦花鸟屏风，南侧朱红殿门紧闭，东侧紫檀圆桌与圈椅上置青瓷茶具与烛台，西侧雕花木窗严实紧闭、临窗梳妆台前铜镜映出微光。",
+          "body_line_start": 6,
+          "body_line_end": 10,
+          "dialogue_char_count": 52,
+          "action_char_count": 13,
+          "suggested_duration_sec": 16,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 84,
+          "scene_id": "84-02",
+          "scene_index": 2,
+          "raw_header_line": "【画面快切·金銮殿·清晨】",
+          "raw_header_line_num": 12,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 14,
+          "body_line_end": 50,
+          "dialogue_char_count": 488,
+          "action_char_count": 163,
+          "suggested_duration_sec": 122,
+          "detected_speakers_hint": [
+            "楚逸",
+            "韩正道",
+            "钱多多",
+            "满朝文武",
+            "郑大海"
+          ]
+        },
+        {
+          "episode": 84,
+          "scene_id": "84-03",
+          "scene_index": 3,
+          "raw_header_line": "第二场【大楚京城·御书房·日】",
+          "raw_header_line_num": 52,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 54,
+          "body_line_end": 76,
+          "dialogue_char_count": 306,
+          "action_char_count": 95,
+          "suggested_duration_sec": 77,
+          "detected_speakers_hint": [
+            "楚逸",
+            "韩正道"
+          ]
+        },
+        {
+          "episode": 84,
+          "scene_id": "84-04",
+          "scene_index": 4,
+          "raw_header_line": "第三场【南溟海·龙喉海峡·威澜号舰桥与郁兰商站·一月后·日】",
+          "raw_header_line_num": 78,
+          "standard_scene": "威澜号_舱外_白天",
+          "weather_env": "晴日海天一色下的新型万吨铁甲旗舰宽敞露天舰桥与前甲板，船体覆以深灰合金装甲，前侧两座双联装重型主炮炮塔昂然指向前方海面，中央高耸装甲司令塔与钢铁烟囱（塔顶悬黑底金龙旗舰），后侧通向船尾炮位，左右舷栏杆外碧波万顷。",
+          "body_line_start": 80,
+          "body_line_end": 88,
+          "dialogue_char_count": 63,
+          "action_char_count": 125,
+          "suggested_duration_sec": 25,
+          "detected_speakers_hint": [
+            "郑大海"
+          ]
+        },
+        {
+          "episode": 84,
+          "scene_id": "84-05",
+          "scene_index": 5,
+          "raw_header_line": "【画面快切·郁兰东溟公司商站大厅】",
+          "raw_header_line_num": 90,
+          "standard_scene": "龙喉郁兰商站大厅_室内_白天",
+          "weather_env": "白昼海风透过百叶木窗吹入海峡石堡内的西陆海外商站议事大厅，中央摆一张厚重柚木长桌与藤编高背椅（桌面置精致红茶瓷具、账簿与航运图），北侧石壁挂着商行徽章与巨大海峡海图，南侧厚重木门直通堡垒广场，东西两侧立满装存香料样本的玻璃陈列柜与铜灯。",
+          "body_line_start": 92,
+          "body_line_end": 112,
+          "dialogue_char_count": 92,
+          "action_char_count": 219,
+          "suggested_duration_sec": 37,
+          "detected_speakers_hint": [
+            "范德贝尔赫",
+            "西洋水兵"
+          ]
+        },
+        {
+          "episode": 84,
+          "scene_id": "84-06",
+          "scene_index": 6,
+          "raw_header_line": "第四场【龙喉海峡码头·日】",
+          "raw_header_line_num": 114,
+          "standard_scene": "龙喉海峡码头_室外_白天",
+          "weather_env": "白昼海风猎猎、艳阳高照的咽喉海峡半岛石砌码头，南侧为碧波深邃的狭窄黄金海峡航道与停泊数艘武装商船的天然港湾，北侧半岛高地上矗立一座低矮灰石堡垒（堡顶高耸旗杆、墙垛架设老式前膛炮），东西两侧码满木桶货箱、石砌货栈与热带棕榈林。",
+          "body_line_start": 116,
+          "body_line_end": 138,
+          "dialogue_char_count": 189,
+          "action_char_count": 292,
+          "suggested_duration_sec": 62,
+          "detected_speakers_hint": [
+            "郑大海",
+            "范德贝尔赫"
+          ]
+        },
+        {
+          "episode": 84,
+          "scene_id": "84-07",
+          "scene_index": 7,
+          "raw_header_line": "第五场【大楚京城·御书房·夜】",
+          "raw_header_line_num": 140,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 142,
+          "body_line_end": 166,
+          "dialogue_char_count": 229,
+          "action_char_count": 246,
+          "suggested_duration_sec": 69,
+          "detected_speakers_hint": [
+            "楚逸",
+            "钱多多"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": 85,
+      "title_line": "第85集：国库一亿七千万惊呆百官！五千万修铁路，紫鸢王算盘打飞了！",
+      "pre_scene_lines": [
+        {
+          "line_num": 2,
+          "text": "【适配原著】 第217章—第218章（龙喉易主震动西罗、紫鸢王路德暗派间谍、楚逸天价玻璃宰紫鸢佬、豪砸五千万两修京澜铁路、国库一亿七千万吓傻满朝、V12发动机样品出炉） "
+        }
+      ],
+      "removed_trailing_book_separator": false,
+      "scenes": [
+        {
+          "episode": 85,
+          "scene_id": "85-01",
+          "scene_index": 1,
+          "raw_header_line": "第一场【紫鸢国·镜辉宫·日】",
+          "raw_header_line_num": 4,
+          "standard_scene": "镜辉宫_殿内_白天",
+          "weather_env": "白昼阳光透过高大弧形落地镜窗洒入金碧辉煌的西陆宏伟宫殿，北侧大理石台阶上设鎏金丝绒王座与巨幅油画帷幕，中央摆一张铺有世界海图的雕花长桌与高脚酒杯架，南侧鎏金双开宫门紧闭，东西两侧立满汉白玉廊柱、水晶吊灯与巨大镀金落地镜。",
+          "body_line_start": 6,
+          "body_line_end": 20,
+          "dialogue_char_count": 324,
+          "action_char_count": 40,
+          "suggested_duration_sec": 78,
+          "detected_speakers_hint": [
+            "德·蒙克",
+            "路德"
+          ]
+        },
+        {
+          "episode": 85,
+          "scene_id": "85-02",
+          "scene_index": 2,
+          "raw_header_line": "第二场【大楚京城·御书房·日】",
+          "raw_header_line_num": 22,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 24,
+          "body_line_end": 42,
+          "dialogue_char_count": 320,
+          "action_char_count": 32,
+          "suggested_duration_sec": 77,
+          "detected_speakers_hint": [
+            "钱多多",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 85,
+          "scene_id": "85-03",
+          "scene_index": 3,
+          "raw_header_line": "第三场【大楚京城·金銮殿·次日早朝】",
+          "raw_header_line_num": 44,
+          "standard_scene": "金銮殿_大殿内_白天",
+          "weather_env": "清晨日光透过高大朱红殿门与鎏金格窗斜照恢宏肃穆的金砖大殿，北侧为九级汉白玉丹陛相连的龙椅高台（设雕龙鎏金宝座、紫檀御案与九龙金屏风），南侧巍峨朱红殿门敞开（门外可见白玉露台与广场），东西两侧立十二根粗大金漆盘龙巨柱、青铜仙鹤香炉与百官朝班玉砖。",
+          "body_line_start": 46,
+          "body_line_end": 78,
+          "dialogue_char_count": 325,
+          "action_char_count": 376,
+          "suggested_duration_sec": 97,
+          "detected_speakers_hint": [
+            "楚逸",
+            "钱多多"
+          ]
+        },
+        {
+          "episode": 85,
+          "scene_id": "85-04",
+          "scene_index": 4,
+          "raw_header_line": "第四场【大楚京城·御书房·黄昏】",
+          "raw_header_line_num": 80,
+          "standard_scene": "御书房_室内_白天",
+          "weather_env": "白昼日光透过雕花格子长窗洒入庄重宽敞的皇家御书房，北侧居中为厚重紫檀御案与明黄软垫靠背椅（案上叠放奏折、玉玺匣、笔架与青石砚），南侧朱红殿门半掩（门外可见青石廊下），东侧通顶紫檀书架满列典籍与巨幅疆域挂图，西侧窗明几净、墙角摆着一只饱满柔软的充气沙发与小茶几。",
+          "body_line_start": 82,
+          "body_line_end": 96,
+          "dialogue_char_count": 232,
+          "action_char_count": 51,
+          "suggested_duration_sec": 58,
+          "detected_speakers_hint": [
+            "苏婉儿",
+            "楚逸"
+          ]
+        },
+        {
+          "episode": 85,
+          "scene_id": "85-05",
+          "scene_index": 5,
+          "raw_header_line": "第五场【大楚京城·御书房·夜】",
+          "raw_header_line_num": 98,
+          "standard_scene": "御书房_室内_夜",
+          "weather_env": "深夜烛火暖黄摇曳的皇家御书房，北侧紫檀御案与靠背椅上堆满奏折、密函、玉玺匣与高脚铜烛台，南侧朱红殿门虚掩，东侧通顶紫檀书架与巨幅疆域挂图映在昏黄光影里，西侧雕花木窗紧闭、墙角摆着柔软充气沙发与温茶几案。",
+          "body_line_start": 100,
+          "body_line_end": 120,
+          "dialogue_char_count": 118,
+          "action_char_count": 206,
+          "suggested_duration_sec": 42,
+          "detected_speakers_hint": [
+            "楚逸",
+            "震惊续命系统"
+          ]
+        }
+      ]
+    }
+  ]
+}

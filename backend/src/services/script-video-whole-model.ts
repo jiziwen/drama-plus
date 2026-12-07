@@ -18,6 +18,7 @@ const draftDescriptions = {
   continuity_review: '一次提交整集衔接复核，填写 passed、continuityReview 和 issues。',
   revision: '一次交付调整后的 card 和 summary。',
   custom_segment: '一次交付当前这 1 个分镜片段的完整 JSON 字段（title、duration、prompt、summary、assetIds、episodeCompleted 等），prompt 内严格保持用户自定义模板排版。',
+  custom_segment_batch: '一次连续交付本批 1 至多段分镜片段 JSON（顶层为 segments 数组与 episodeCompleted 布尔值），每段含 title、duration、prompt、summary、assetIds、dialogueThrough 等，每段 prompt 严格保持用户自定义模板排版。',
   custom_revision: '一次交付修订后的分镜片段 JSON（title、duration、prompt、summary、assetIds 等），prompt 内保持原有自定义模板排版。',
 }
 

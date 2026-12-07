@@ -76,7 +76,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from 'vue'
-import { formatScriptVideoStylePreset, SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT, SCRIPT_VIDEO_CUSTOM_STYLE_NAME_LIMIT, type ScriptVideoStylePreset } from '../../../backend/src/services/script-video-style'
+import { formatScriptVideoStylePreset, isScriptVideoBuiltinStyleId, SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT, SCRIPT_VIDEO_CUSTOM_STYLE_NAME_LIMIT, SCRIPT_VIDEO_DEFAULT_STYLE_ID, type ScriptVideoStylePreset } from '../../../backend/src/services/script-video-style'
 import { createScriptVideoUuid } from '../utils/scriptVideoClient'
 
 const props = defineProps<{
@@ -107,7 +107,7 @@ const latestPreset = computed(() => {
   return preset && preset.prefix !== props.modelValue.prefix ? preset : undefined
 })
 function canDeletePreset(preset: ScriptVideoStylePreset) {
-  if (preset.id === 'cool' || preset.id === 'warm') return false
+  if (isScriptVideoBuiltinStyleId(preset.id)) return false
   if (props.customPresets && Object.hasOwn(props.customPresets, preset.id)) return true
   return !!props.allowDeleteSaved && preset.id.startsWith('custom-')
 }
@@ -131,9 +131,10 @@ function editCustomPreset(field: 'name' | 'prefix', event: Event) {
   writeCustomPreset({ ...props.modelValue, [field]: input.value })
 }
 function removeCustomPreset(target: ScriptVideoStylePreset = props.modelValue) {
-  if (!target || target.id === 'cool' || target.id === 'warm') return
+  if (!target || isScriptVideoBuiltinStyleId(target.id)) return
   const targetId = target.id
-  const fallback = props.presets.find(preset => preset.id === 'cool' && preset.id !== targetId)
+  const fallback = props.presets.find(preset => preset.id === SCRIPT_VIDEO_DEFAULT_STYLE_ID && preset.id !== targetId)
+    ?? props.presets.find(preset => preset.id === 'cool' && preset.id !== targetId)
     ?? props.presets.find(preset => preset.id !== targetId)
   if (props.customPresets && Object.hasOwn(props.customPresets, targetId)) {
     const drafts = { ...props.customPresets }
@@ -223,7 +224,15 @@ function removeCustomPreset(target: ScriptVideoStylePreset = props.modelValue) {
 .sv-style-swatch { width: 36px; height: 24px; flex: none; border-radius: 4px; }
 .sv-style-swatch[data-style="cool"] { background: linear-gradient(130deg, #23384b, #7599b3); }
 .sv-style-swatch[data-style="warm"] { background: linear-gradient(130deg, #a4663f, #efd299); }
-.sv-style-swatch:not([data-style="cool"], [data-style="warm"]) { background: linear-gradient(130deg, #454767, #9c8cba); }
+.sv-style-swatch[data-style="empty"] {
+  border: 1px dashed var(--border-strong, var(--border));
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    var(--surface-2, rgba(148, 163, 184, 0.14)) 5px 10px
+  );
+}
+.sv-style-swatch:not([data-style="cool"], [data-style="warm"], [data-style="empty"]) { background: linear-gradient(130deg, #454767, #9c8cba); }
 .sv-style-custom {
   display: grid;
   gap: 12px;

@@ -1,5 +1,6 @@
 import { registerScriptVideoQueueRoutes } from './script-video-queue.js'
 import { registerScriptVideoProjectExportRoutes } from './script-video-project-export.js'
+import { registerScriptVideoPackImportRoutes } from './script-video-pack-import.js'
 import {
   buildScriptVideoExtractionExistingAssets,
   mergeProjectAssets,
@@ -35,6 +36,7 @@ import {
 } from '../services/script-video-store.js'
 import { cancelDispatchedVideoTask, cancelUnsubmittedVideoTask, recoverVideoTask } from '../services/generation.js'
 import { canAccessAiConfigRow, getActiveConfig, getConfigById, getGlobalDefaultModel, getTextProviderBaseUrl } from '../services/ai.js'
+import { isAgyCliConfigId, isAgyCliUsable, resolveScriptVideoTextSelection } from '../services/agy-cli-access.js'
 import { getVideoPromptMode } from '../services/app-settings.js'
 import { isVideoPromptMode, type ScriptVideoPromptMode } from '../services/video-prompt-mode.js'
 import { requireJimengPrivateAccess } from './jimeng.js'
@@ -386,8 +388,12 @@ function storyboardResumeSnapshot(
     .where(eq(schema.aiServiceConfigs.serviceType, 'text')).all()
     .filter(row => canAccessAiConfigRow(row))
     .sort((a, b) => a.id - b.id)
-  const requestedConfigId = body.configId ?? ep.textConfigId
-  const requestedModel = body.model ?? ep.textModel
+  const effectiveRequestedText = resolveScriptVideoTextSelection({
+    configId: body.configId ?? ep.textConfigId,
+    model: body.model ?? ep.textModel,
+  })
+  const requestedConfigId = effectiveRequestedText.configId
+  const requestedModel = effectiveRequestedText.model
   const defaultText = requestedConfigId === undefined && requestedModel === undefined
     ? getGlobalDefaultModel('text')
     : null
@@ -516,9 +522,14 @@ async function storyboardBatchSize(configId: number | undefined, job: ScriptVide
     checkpoint.reviewRepairs || checkpoint.repairIssues?.length || checkpoint.reviewDrafts?.length || checkpoint.reviewed
   )) return progress?.batchSize
 
-  const config = configId == null
+  let effectiveBatchConfigId = configId
+  if (isAgyCliConfigId(effectiveBatchConfigId)) {
+    if (isAgyCliUsable()) return
+    effectiveBatchConfigId = undefined
+  }
+  const config = effectiveBatchConfigId == null
     ? await getActiveConfig('text')
-    : Number.isSafeInteger(configId) && configId > 0 ? await getConfigById(configId) : undefined
+    : Number.isSafeInteger(effectiveBatchConfigId) && effectiveBatchConfigId > 0 ? await getConfigById(effectiveBatchConfigId) : undefined
   if (!config) return
   const provider = config.provider.toLowerCase()
   if (provider === 'gemini') return
@@ -648,6 +659,7 @@ export function createScriptVideoRoutes(
 
   registerScriptVideoQueueRoutes(app, store, queue)
   registerScriptVideoProjectExportRoutes(app, store, respondError)
+  registerScriptVideoPackImportRoutes(app, store, respondError)
   registerScriptVideoAssetExtractionRoutes(app, store, respondError, dependencies.extractScriptVideoAssets)
   registerScriptVideoVoiceGenerationRoutes(app, store, respondError)
   const assetImages = createScriptVideoAssetImages(store)
@@ -1690,7 +1702,7 @@ export function createScriptVideoRoutes(
           const lastResume = resumable.find(item => item.resumeKey === resumeKey)
           const previous = lastResume && hasResumableStoryboardCheckpoint(lastResume) ? lastResume : undefined
           const retryCurrentSegment = previous?.code === 'STORYBOARD_REPAIRS_EXHAUSTED' &&
-            previous.progress?.batchSize === 1 &&
+            (previous.progress?.batchSize ?? 0) >= 1 &&
             (body.retryCurrentSegment === true || body.restartAfterRepairs === true)
           if (action === 'storyboard' && body.resumeFromJobId !== undefined &&
               (!previous || previous.id !== body.resumeFromJobId ||
@@ -2098,12 +2110,19 @@ export function createScriptVideoRoutes(
           if (assetTemplateId && !assetTemplate) {
             throw new ScriptVideoStoreError('所选自定义资产提取模板不存在，请重新选择或先创建模板', 404, 'ASSET_EXTRACTION_TEMPLATE_NOT_FOUND')
           }
+          const extractSelection = resolveScriptVideoTextSelection({
+            configId: body.configId ?? ep.textConfigId,
+            model: body.model ?? ep.textModel,
+          })
+          if (extractSelection.fellBackFromAgy) {
+            logTaskWarn('AgyCLI', 'stale-text-config-fallback', { stage: 'storyboard-extract', episodeId: ep.id })
+          }
           const extracted = await extract({
             sources: [{ episodeId: ep.id, title: (ep.title || `第${ep.number}集`).slice(0, 400), script: ep.confirmedScript, episodeNumber: ep.number }],
             existingAssets: buildScriptVideoExtractionExistingAssets(project.assets),
             style: project.settings?.stylePreset?.prefix,
-            configId: body.configId ?? ep.textConfigId,
-            model: body.model ?? ep.textModel,
+            configId: extractSelection.configId,
+            model: extractSelection.model,
             ...(assetTemplate && { customTemplate: { id: assetTemplate.id, name: assetTemplate.name, content: assetTemplate.content } }),
             signal,
             checkpoint: job.assetExtractionCheckpoint,
@@ -2202,6 +2221,13 @@ export function createScriptVideoRoutes(
       if (job.action === 'storyboard' && activeCombatTemplateId && !activeCustomCombatTemplate) {
         throw new ScriptVideoStoreError('所选自定义打斗模板已被删除，请重新选择打斗模板后再试', 404, 'COMBAT_TEMPLATE_NOT_FOUND')
       }
+      const jobTextSelection = resolveScriptVideoTextSelection({
+        configId: body.configId ?? ep.textConfigId,
+        model: body.model ?? ep.textModel,
+      })
+      if (jobTextSelection.fellBackFromAgy) {
+        logTaskWarn('AgyCLI', 'stale-text-config-fallback', { stage: job.action, episodeId: ep.id })
+      }
       const input: ScriptVideoInput = {
         projectTitle: project.title,
         episodeNumber: ep.number,
@@ -2209,8 +2235,8 @@ export function createScriptVideoRoutes(
         assets: project.assets,
         episodeAssetIds: [...new Set([...episodeAssetIds, ...intentionalAssets, ...revisionReferenceIds])],
         signal,
-        configId: body.configId ?? ep.textConfigId,
-        model: body.model ?? ep.textModel,
+        configId: jobTextSelection.configId,
+        model: jobTextSelection.model,
         production: ep.production,
         stylePreset: job.action === 'revisions' ? ep.production?.stylePreset : project.settings?.stylePreset,
         deliverySpecs: {

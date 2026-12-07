@@ -3,6 +3,7 @@ import type { Context, MiddlewareHandler } from 'hono'
 import { asc, eq } from 'drizzle-orm'
 import { db, schema } from '../db/index.js'
 import {
+  hasLoopbackAccess,
   hasPrivateGatewayAccess,
   isReleaseNotesAdministrator,
   isSiteAdministratorUsername,
@@ -31,6 +32,8 @@ export interface AccessContext {
   enforce: boolean
   username: string
   isAdmin: boolean
+  /** True when the HTTP request originated directly from loopback (localhost / 127.0.0.1 / ::1). */
+  isLoopback?: boolean
   groups: AccessGroup[]
   groupIds: Set<string>
   /**
@@ -142,6 +145,7 @@ function normalizeActiveGroupHeader(raw: string | undefined): string | undefined
 
 export function resolveAccessContext(c: Context): AccessContext {
   const activeGroupHeader = normalizeActiveGroupHeader(c.req.header(ACTIVE_GROUP_HEADER))
+  const isLoopback = hasLoopbackAccess(c)
   const localIdentity = c.get('localSiteIdentity')
   if (localIdentity) {
     touchSiteUser(localIdentity.username)
@@ -150,6 +154,7 @@ export function resolveAccessContext(c: Context): AccessContext {
       enforce: true,
       username: localIdentity.username,
       isAdmin: localIdentity.administrator,
+      isLoopback,
       groups,
       groupIds: new Set(groups.map(g => g.id)),
       activeGroupHeader,
@@ -162,6 +167,7 @@ export function resolveAccessContext(c: Context): AccessContext {
       enforce: true,
       username: '',
       isAdmin: false,
+      isLoopback,
       groups: [],
       groupIds: new Set(),
       activeGroupHeader,
@@ -177,6 +183,7 @@ export function resolveAccessContext(c: Context): AccessContext {
       enforce: true,
       username,
       isAdmin,
+      isLoopback: false,
       groups,
       groupIds: new Set(groups.map(g => g.id)),
       activeGroupHeader,
@@ -188,6 +195,7 @@ export function resolveAccessContext(c: Context): AccessContext {
     enforce: false,
     username: '',
     isAdmin: true,
+    isLoopback,
     groups: [],
     groupIds: new Set(),
     activeGroupHeader,

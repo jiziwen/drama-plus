@@ -12,6 +12,13 @@ import { projectModelOptions, projectModelSelection } from '../services/project-
 import { safeTaskError } from '../services/video-download.js'
 import { getDefaultScriptVideoStore, ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
 import { withApiCallContext } from '../services/api-call-log.js'
+import {
+  clearScriptVideoGalleryAssetImage,
+  listScriptVideoGalleryAssets,
+  normalizeGalleryImageKey,
+  parseScriptVideoGalleryAssetId,
+  regenerateScriptVideoGalleryAsset,
+} from '../services/asset-gallery-script-video.js'
 import { canAccessResource, canListResource, resolveAccessContext, type AccessContext } from '../services/user-access.js'
 
 const kindSchema = z.enum(GALLERY_ASSET_KINDS)
@@ -356,8 +363,11 @@ export function createAssetGalleryRoutes(store: ScriptVideoStore = getDefaultScr
     const projectId = c.req.param('projectId')
     const resolved = await resolveAuthorizedProject(ctx, projectId, false)
     if (!resolved) return notFound(c, '项目不存在')
-    if (resolved.dramaId === null) return success(c, [])
-    return success(c, listAssets(resolved.dramaId))
+    const galleryItems = resolved.dramaId === null ? [] : listAssets(resolved.dramaId)
+    if (parseLegacyDramaId(projectId) !== null) return success(c, galleryItems)
+    const existingImages = new Set(galleryItems.map(item => normalizeGalleryImageKey(item.image)).filter(Boolean))
+    const scriptItems = await listScriptVideoGalleryAssets(store, projectId, existingImages)
+    return success(c, [...galleryItems, ...scriptItems])
   })
 
   app.post('/:projectId', async c => {
@@ -387,13 +397,28 @@ export function createAssetGalleryRoutes(store: ScriptVideoStore = getDefaultScr
   app.post('/:projectId/:kind/:id/generate', async c => {
     const ctx = resolveAccessContext(c)
     const projectId = c.req.param('projectId')
-    const id = Number(c.req.param('id'))
+    const rawId = c.req.param('id')
     const kind = kindSchema.safeParse(c.req.param('kind'))
     const input = imageSchema.safeParse(await c.req.json().catch(() => null))
     if (!kind.success || !input.success) return badRequest(c, '请填写提示词并选择有效的尺寸和生图模型。')
     const resolved = await resolveAuthorizedProject(ctx, projectId, false)
+    if (!resolved) return notFound(c, '项目资产不存在')
+    const scriptAssetId = parseScriptVideoGalleryAssetId(rawId)
+    if (scriptAssetId && parseLegacyDramaId(projectId) === null) {
+      try {
+        const result = await regenerateScriptVideoGalleryAsset(store, projectId, scriptAssetId, input.data, {
+          ownerUsername: resolved.ownerUsername ?? (ctx.username || null),
+          ownerGroupId: resolved.ownerGroupId ?? null,
+        })
+        if (!result.ok) return result.status === 404 ? notFound(c, result.message) : badRequest(c, result.message)
+        return success(c, { id: result.id, taskId: result.taskId })
+      } catch (error) {
+        return badRequest(c, safeTaskError(error))
+      }
+    }
+    const id = Number(rawId)
     const table = schema[kind.data]
-    if (!resolved || resolved.dramaId === null || !db.select({ id: table.id }).from(table).where(assetCondition(table, resolved.dramaId, id)).get()) {
+    if (resolved.dramaId === null || !db.select({ id: table.id }).from(table).where(assetCondition(table, resolved.dramaId, id)).get()) {
       return notFound(c, '项目资产不存在')
     }
     try {
@@ -410,12 +435,22 @@ export function createAssetGalleryRoutes(store: ScriptVideoStore = getDefaultScr
   app.delete('/:projectId/:kind/:id', async c => {
     const ctx = resolveAccessContext(c)
     const projectId = c.req.param('projectId')
-    const id = Number(c.req.param('id'))
+    const rawId = c.req.param('id')
     const kind = kindSchema.safeParse(c.req.param('kind'))
     if (!kind.success) return notFound(c, '资产类型不存在')
     const resolved = await resolveAuthorizedProject(ctx, projectId, false)
+    if (!resolved) return notFound(c, '项目资产不存在')
+    const scriptAssetId = parseScriptVideoGalleryAssetId(rawId)
+    if (scriptAssetId && parseLegacyDramaId(projectId) === null) {
+      const result = await clearScriptVideoGalleryAssetImage(store, projectId, scriptAssetId)
+      if (!result.ok) {
+        return result.status === 409 ? c.json({ code: 409, message: result.message }, 409) : notFound(c, result.message)
+      }
+      return success(c)
+    }
+    const id = Number(rawId)
     const table = schema[kind.data]
-    if (!resolved || resolved.dramaId === null || !db.select({ id: table.id }).from(table).where(assetCondition(table, resolved.dramaId, id)).get()) {
+    if (resolved.dramaId === null || !db.select({ id: table.id }).from(table).where(assetCondition(table, resolved.dramaId, id)).get()) {
       return notFound(c, '项目资产不存在')
     }
     const active = db.select({ id: task.id }).from(task).where(and(eq(task.type, 'image'),

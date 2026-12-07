@@ -389,10 +389,10 @@ export const galleryAssetAPI = {
   list: (projectId: string) => api.get<GalleryAsset[]>(`/asset-gallery/${encodeURIComponent(projectId)}`),
   create: (projectId: string, data: GalleryImageRequest & { kind: GalleryAssetKind; name?: string }) =>
     req<{ id: number; name: string; taskId: number | null; error?: string }>('POST', `/asset-gallery/${encodeURIComponent(projectId)}`, data, false),
-  generate: (projectId: string, kind: GalleryAssetKind, id: number, data: GalleryImageRequest) =>
-    req<{ id: number; taskId: number }>('POST', `/asset-gallery/${encodeURIComponent(projectId)}/${kind}/${id}/generate`, data, false),
-  delete: (projectId: string, kind: GalleryAssetKind, id: number) =>
-    api.del(`/asset-gallery/${encodeURIComponent(projectId)}/${kind}/${id}`),
+  generate: (projectId: string, kind: GalleryAssetKind, id: number | string, data: GalleryImageRequest) =>
+    req<{ id: number | string; taskId: number }>('POST', `/asset-gallery/${encodeURIComponent(projectId)}/${kind}/${encodeURIComponent(String(id))}/generate`, data, false),
+  delete: (projectId: string, kind: GalleryAssetKind, id: number | string) =>
+    api.del(`/asset-gallery/${encodeURIComponent(projectId)}/${kind}/${encodeURIComponent(String(id))}`),
 }
 
 // 统一生成任务（图片/视频）：POST 带 type 字段，列表按 type 过滤

@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { scriptVideoCharacterBase, scriptVideoCharacterName } from './script-video-asset-identity.js'
 import type { ScriptVideoProject } from './script-video-store.js'
 import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
+import { parseTextSelectionKey, resolveScriptVideoTextSelection } from './agy-cli-access.js'
 import type { ScriptVideoVoiceDescription } from './script-video-types.js'
 import {
   formatScriptVideoVoiceDescription,
@@ -149,10 +150,12 @@ function defaultTextModelSelection(project: ScriptVideoProject, episodeId?: stri
   const episode = project.episodes.find(item => item.id === episodeId)
     ?? project.episodes.find(item => item.id === project.episodeId)
     ?? project.episodes[0]
-  return {
-    model: clean(episode?.textModel) || undefined,
-    configId: typeof episode?.textConfigId === 'number' && episode.textConfigId > 0 ? episode.textConfigId : undefined,
+  const episodeConfigId = typeof episode?.textConfigId === 'number' && episode.textConfigId > 0 ? episode.textConfigId : undefined
+  const episodeModel = clean(episode?.textModel) || undefined
+  if (episodeConfigId || episodeModel) {
+    return resolveScriptVideoTextSelection({ model: episodeModel, configId: episodeConfigId })
   }
+  return resolveScriptVideoTextSelection(parseTextSelectionKey(project.settings?.textSelection))
 }
 
 async function createVoiceDescriptionRunner(project: ScriptVideoProject, episodeId?: string): Promise<VoiceDescriptionRunner> {

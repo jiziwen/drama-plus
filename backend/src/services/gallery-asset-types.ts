@@ -20,8 +20,10 @@ export type GalleryImageRequest = {
   configId: number
 }
 
+export type GalleryAssetSource = 'gallery' | 'script-video'
+
 export type GalleryAsset = {
-  id: number
+  id: number | string
   kind: GalleryAssetKind
   name: string
   description: string
@@ -30,5 +32,6 @@ export type GalleryAsset = {
   model: string | null
   configId: number | null
   aspect: GalleryImageAspect | null
+  source?: GalleryAssetSource
   task: { id: number; status: string | null; stage: string | null; error: string | null; canRetryDelivery: boolean } | null
 }

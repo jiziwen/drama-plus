@@ -163,6 +163,9 @@ export function classifyAgyError(message: string): AgyCliError {
   if (/not logged in|unauthenticated|401|login required|token source/u.test(lower)) {
     return new AgyCliError('本机 Antigravity CLI 尚未登录，请先在终端运行 `agy` 完成登录。', 'AUTH', 401)
   }
+  if (/timed?\s*out|deadline exceeded|print-timeout/u.test(lower)) {
+    return new AgyCliError(`Antigravity CLI 响应超时：${message}`, 'FAILED', 504)
+  }
   if (/eof|econnreset|tls|ssl_error|connection reset|unexpected eof|eligibility check failed/u.test(lower)) {
     return new AgyCliError(`Antigravity CLI 网络握手失败（请检查本机代理节点稳定性）：${message}`, 'TRANSIENT', 502)
   }

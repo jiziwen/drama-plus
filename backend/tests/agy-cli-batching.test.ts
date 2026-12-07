@@ -5,10 +5,11 @@ import { extractScriptVideoAssets } from '../src/services/script-video-asset-ext
 import { generateCustomTemplateCards } from '../src/services/script-video-custom-template.js'
 import {
   AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE,
+  nextCustomBatchSizeAfterFailure,
   parseCustomBatchOutput,
   resolveCustomTemplateBatchSize,
 } from '../src/services/script-video-custom-template-batch.js'
-import type { ScriptVideoInput } from '../src/services/script-video-types.js'
+import { ScriptVideoAIError, type ScriptVideoInput } from '../src/services/script-video-types.js'
 
 function buildTwoSceneScript(bodyRepeat = 40): string {
   const scene1 = [
@@ -66,8 +67,9 @@ test('extractScriptVideoAssets uses 10,000-char chunks ONLY for agy-cli while pr
   assert.deepEqual(progressEvents, [[0, 1], [1, 1]])
 })
 
-test('resolveCustomTemplateBatchSize enables 4-segment batching strictly for agy-cli', () => {
+test('resolveCustomTemplateBatchSize enables 2-segment batching strictly for agy-cli', () => {
   assert.equal(resolveCustomTemplateBatchSize(AGY_CLI_VIRTUAL_CONFIG_ID), AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE)
+  assert.equal(AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE, 2)
   assert.equal(resolveCustomTemplateBatchSize(undefined), 1)
   assert.equal(resolveCustomTemplateBatchSize(1), 1)
   assert.equal(resolveCustomTemplateBatchSize(42), 1)
@@ -135,7 +137,7 @@ function makeCustomStoryboardInput(configId?: number): ScriptVideoInput {
   }
 }
 
-test('generateCustomTemplateCards batches up to 4 segments per call ONLY for agy-cli and keeps 1-by-1 for normal models', async () => {
+test('generateCustomTemplateCards batches up to 2 segments per call ONLY for agy-cli and keeps 1-by-1 for normal models', async () => {
   // 1) Normal model stays strictly single-segment rolling.
   const normalPayloads: Array<Record<string, unknown>> = []
   const normalProgressBatchSizes: Array<number | undefined> = []
@@ -174,7 +176,7 @@ test('generateCustomTemplateCards batches up to 4 segments per call ONLY for agy
   assert.ok(normalProgressBatchSizes.every(size => size === 1))
   assert.equal(normalRes.cards.length, 2)
 
-  // 2) agy-cli batches 4 segments per call (6 total segments in 2 calls instead of 6).
+  // 2) agy-cli batches up to 2 segments per call (5 total segments in 3 calls instead of 5).
   const agyPayloads: Array<Record<string, unknown>> = []
   const agyProgressEvents: Array<{ completed: number; batchSize?: number }> = []
   const agyRes = await generateCustomTemplateCards(
@@ -183,7 +185,8 @@ test('generateCustomTemplateCards batches up to 4 segments per call ONLY for agy
       const payload = JSON.parse(req.message) as Record<string, unknown>
       agyPayloads.push(payload)
       if (agyPayloads.length === 1) {
-        assert.match(req.instructions, /连续生成从第 1 段起的 4 个连续片段/)
+        assert.match(req.instructions, /连续生成从第 1 段起最多 2 个连续片段/)
+        assert.match(req.instructions, /严禁为了凑满 2 段或凑满单段时长而注水拉长/)
         return {
           segments: [
             {
@@ -202,6 +205,16 @@ test('generateCustomTemplateCards batches up to 4 segments per call ONLY for agy
               assetIds: ['a-xy'],
               dialogueThrough: { line: 2 },
             },
+          ],
+          episodeCompleted: false,
+        }
+      }
+      if (agyPayloads.length === 2) {
+        assert.equal(payload.startSegmentNumber, 3)
+        assert.equal(payload.targetBatchSize, 2)
+        assert.equal((payload.previousSegments as unknown[]).length, 2)
+        return {
+          segments: [
             {
               title: '凝剑指天蓄势',
               duration: 14,
@@ -223,7 +236,7 @@ test('generateCustomTemplateCards batches up to 4 segments per call ONLY for agy
         }
       }
       assert.equal(payload.startSegmentNumber, 5)
-      assert.equal(payload.targetBatchSize, 4)
+      assert.equal(payload.targetBatchSize, 2)
       assert.equal((payload.previousSegments as unknown[]).length, 4)
       return {
         segments: [
@@ -242,13 +255,14 @@ test('generateCustomTemplateCards batches up to 4 segments per call ONLY for agy
     { onProgress: (p) => { agyProgressEvents.push({ completed: p.completed, batchSize: p.batchSize }) } },
   )
 
-  assert.equal(agyPayloads.length, 2, '5 segments completed in just 2 batched calls')
+  assert.equal(agyPayloads.length, 3, '5 segments completed in 3 batched calls (2+2+1)')
   assert.equal(agyPayloads[0]!.startSegmentNumber, 1)
-  assert.equal(agyPayloads[0]!.targetBatchSize, 4)
+  assert.equal(agyPayloads[0]!.targetBatchSize, 2)
   assert.equal(agyRes.cards.length, 5)
   assert.deepEqual(agyRes.cards.map(c => c.dialogueThrough?.line), [1, 2, 3, 4, 5])
-  assert.ok(agyProgressEvents.every(e => e.batchSize === 4))
-  assert.equal(agyProgressEvents[1]?.completed, 4)
+  assert.ok(agyProgressEvents.every(e => e.batchSize === 2))
+  assert.equal(agyProgressEvents[1]?.completed, 2)
+  assert.equal(agyProgressEvents[2]?.completed, 4)
 })
 
 test('generateCustomTemplateCards trims intra-batch trailing duplicate and continues cleanly for agy-cli', async () => {
@@ -286,6 +300,69 @@ test('generateCustomTemplateCards trims intra-batch trailing duplicate and conti
     },
   )
   assert.equal(calls, 2)
+  assert.equal(res.cards.length, 2)
+  assert.deepEqual(res.cards.map(c => c.dialogueThrough?.line), [2, 5])
+})
+
+test('nextCustomBatchSizeAfterFailure and AGY_STORYBOARD_BATCH_SIZE handle fallback cleanly', () => {
+  const prev = process.env.AGY_STORYBOARD_BATCH_SIZE
+  try {
+    delete process.env.AGY_STORYBOARD_BATCH_SIZE
+    assert.equal(resolveCustomTemplateBatchSize(AGY_CLI_VIRTUAL_CONFIG_ID), 2)
+    process.env.AGY_STORYBOARD_BATCH_SIZE = '3'
+    assert.equal(resolveCustomTemplateBatchSize(AGY_CLI_VIRTUAL_CONFIG_ID), 3)
+    process.env.AGY_STORYBOARD_BATCH_SIZE = '9'
+    assert.equal(resolveCustomTemplateBatchSize(AGY_CLI_VIRTUAL_CONFIG_ID), 4)
+    process.env.AGY_STORYBOARD_BATCH_SIZE = '0'
+    assert.equal(resolveCustomTemplateBatchSize(AGY_CLI_VIRTUAL_CONFIG_ID), 1)
+  } finally {
+    if (prev === undefined) delete process.env.AGY_STORYBOARD_BATCH_SIZE
+    else process.env.AGY_STORYBOARD_BATCH_SIZE = prev
+  }
+
+  assert.equal(nextCustomBatchSizeAfterFailure(4, 'MODEL_TIMEOUT'), 2)
+  assert.equal(nextCustomBatchSizeAfterFailure(2, 'MODEL_TIMEOUT'), 1)
+  assert.equal(nextCustomBatchSizeAfterFailure(2, 'MODEL_STREAM_INTERRUPTED'), 1)
+  assert.equal(nextCustomBatchSizeAfterFailure(1, 'MODEL_TIMEOUT'), undefined)
+  assert.equal(nextCustomBatchSizeAfterFailure(2, 'OUTPUT_FORMAT'), undefined)
+})
+
+test('generateCustomTemplateCards halves agy-cli batch size on MODEL_TIMEOUT and finishes cleanly', async () => {
+  const seenBatchSizes: Array<number | undefined> = []
+  let calls = 0
+  const res = await generateCustomTemplateCards(
+    makeCustomStoryboardInput(AGY_CLI_VIRTUAL_CONFIG_ID),
+    async (req) => {
+      const payload = JSON.parse(req.message) as Record<string, unknown>
+      seenBatchSizes.push(payload.targetBatchSize as number | undefined)
+      calls++
+      if (calls === 1) {
+        throw new ScriptVideoAIError('MODEL_TIMEOUT', '第1–2段分镜等待文字模型响应超时。', [], 504)
+      }
+      if (calls === 2) {
+        assert.equal(payload.segmentNumber, 1)
+        assert.equal(payload.targetBatchSize, undefined)
+        return {
+          title: '降批单段开场',
+          duration: 15,
+          prompt: '0-15s\n运镜：近景\n动作：@方闲 落地\n台词：方闲：「第一句台词到了。」\n夏叶：「第二句台词回应。」',
+          summary: '开场。',
+          dialogueThrough: { line: 2 },
+          episodeCompleted: false,
+        }
+      }
+      assert.equal(payload.segmentNumber, 2)
+      return {
+        title: '降批单段收尾',
+        duration: 18,
+        prompt: '0-18s\n运镜：全景\n动作：@方闲 挥剑破云\n台词：方闲：「第三句台词推进。」\n夏叶：「第四句台词转折。」\n方闲：「第五句台词收尾。」',
+        summary: '完结。',
+        dialogueThrough: { line: 5 },
+        episodeCompleted: true,
+      }
+    },
+  )
+  assert.deepEqual(seenBatchSizes, [2, undefined, undefined])
   assert.equal(res.cards.length, 2)
   assert.deepEqual(res.cards.map(c => c.dialogueThrough?.line), [2, 5])
 })

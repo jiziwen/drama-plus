@@ -25,7 +25,7 @@ import {
 import { loadScriptVideoAssetSkill } from './script-video-skill.js'
 import { receiveScriptVideoModelStream, ScriptVideoInterruptedStreamError } from './script-video-model-stream.js'
 import { scanScriptVideoSourceEvidence, scriptVideoSourceQuoteSupportsAsset } from './script-video-source-evidence.js'
-import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
+import { AGY_CLI_TEXT_TIMEOUT_MS, SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
 import {
   isScriptVideoVoiceAssetKind,
   readScriptVideoVoiceObservation,
@@ -222,8 +222,9 @@ async function createRunner(input: ExtractionInput): Promise<ScriptVideoAssetExt
   const resolved = await resolveScriptVideoTextModel(input.model, input.configId, false).catch((cause) => {
     throw new Error('所选文字模型不可用，请核对项目模型和服务配置。', { cause })
   })
+  const isAgyCli = isAgyCliConfigId(input.configId)
   return async ({ instructions, message, signal }) => {
-    const timeout = AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)
+    const timeout = AbortSignal.timeout(isAgyCli ? AGY_CLI_TEXT_TIMEOUT_MS : SCRIPT_VIDEO_TEXT_TIMEOUT_MS)
     const controller = new AbortController()
     const deadline = AbortSignal.any([signal, timeout, controller.signal])
     try {
@@ -236,7 +237,8 @@ async function createRunner(input: ExtractionInput): Promise<ScriptVideoAssetExt
         abortSignal: deadline,
         ...extractionJsonOptions,
       } satisfies Parameters<typeof resolved.model.doGenerate>[0]
-      const result = resolved.preferNonStreaming
+      const useNonStreaming = Boolean(resolved.preferNonStreaming || isAgyCli)
+      const result = useNonStreaming
         ? await resolved.model.doGenerate(options)
         : await receiveScriptVideoModelStream(resolved.model, options)
       deadline.throwIfAborted()
@@ -246,7 +248,7 @@ async function createRunner(input: ExtractionInput): Promise<ScriptVideoAssetExt
       }
       const text = result.content.flatMap(part => part.type === 'text' ? [part.text] : []).join('')
       if (!text.trim()) throw new Error('文字模型未返回资产清单正文。')
-      if (resolved.preferNonStreaming && result.finishReason.unified !== 'stop') {
+      if (useNonStreaming && result.finishReason.unified !== 'stop') {
         throw new Error('文字模型未返回完整的资产清单。')
       }
       return text

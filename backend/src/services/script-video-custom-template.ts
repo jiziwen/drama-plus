@@ -8,6 +8,7 @@ import { loadScriptVideoCombatGuidance } from './script-video-skill.js'
 import {
   buildCustomBatchInstructions,
   customRollingBatchOutput,
+  nextCustomBatchSizeAfterFailure,
   parseCustomBatchOutput,
   resolveCustomTemplateBatchSize,
 } from './script-video-custom-template-batch.js'
@@ -1026,7 +1027,7 @@ export async function generateCustomTemplateCards(
     skillReads,
   })
 
-  const batchSize = resolveCustomTemplateBatchSize(input.configId)
+  let activeBatchSize = resolveCustomTemplateBatchSize(input.configId)
 
   const report = async (phase: ScriptVideoStoryboardProgress['phase'], total = 0) => {
     input.signal?.throwIfAborted()
@@ -1035,7 +1036,7 @@ export async function generateCustomTemplateCards(
         phase,
         completed: cards.length,
         total,
-        batchSize,
+        batchSize: activeBatchSize,
         repairAttempts,
         segmentRepairAttempts,
       },
@@ -1052,8 +1053,6 @@ export async function generateCustomTemplateCards(
     input.signal?.throwIfAborted()
     const segmentNumber = cards.length + 1
     const remainingSlots = MAX_CUSTOM_ROLLING_SEGMENTS - cards.length
-    const targetBatchSize = batchSize > 1 ? Math.min(batchSize, remainingSlots) : 1
-    const useBatchMode = targetBatchSize > 1
     let streamInterruptedRetries = 0
     let acceptedSegments: CustomRollingSegment[] = []
     let batchCompleted = false
@@ -1061,6 +1060,8 @@ export async function generateCustomTemplateCards(
 
     while (acceptedSegments.length === 0) {
       input.signal?.throwIfAborted()
+      const targetBatchSize = activeBatchSize > 1 ? Math.min(activeBatchSize, remainingSlots) : 1
+      const useBatchMode = targetBatchSize > 1
       const lastCard = cards.at(-1)
       const maxCoveredLine = cards.reduce((max, item) => Math.max(max, item.dialogueThrough?.line ?? 0), 0)
       const coveredLine = forcedUncoveredLine !== undefined
@@ -1187,6 +1188,13 @@ export async function generateCustomTemplateCards(
         segmentRepairAttempts = 0
       } catch (error) {
         if (!(error instanceof ScriptVideoAIError)) throw error
+        const reducedBatch = nextCustomBatchSizeAfterFailure(targetBatchSize, error.code)
+        if (reducedBatch !== undefined) {
+          activeBatchSize = reducedBatch
+          streamInterruptedRetries = 0
+          await report('generating', 0)
+          continue
+        }
         if (isRetryableScriptVideoModelError(error) && streamInterruptedRetries < streamRetryDelays.length) {
           const delayMs = streamRetryDelays[streamInterruptedRetries]!
           streamInterruptedRetries++

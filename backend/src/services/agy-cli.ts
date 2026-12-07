@@ -35,6 +35,7 @@ export interface AgyCliRunOptions {
   signal?: AbortSignal
   timeoutMs?: number
   onDelta?: (delta: string) => void
+  onStepReset?: () => void
 }
 
 const MODEL_CACHE_TTL_MS = 10 * 60_000
@@ -156,9 +157,11 @@ async function runAgyCliOnce(options: AgyCliRunOptions): Promise<AgyCliStreamRes
 
     let settled = false
     let emittedAnyDelta = false
+    let activeStepIndex: number | undefined
+    let resetBeforeNextDelta = false
     let lineBuffer = ''
     let stderrText = ''
-    const deltaChunks: string[] = []
+    let deltaChunks: string[] = []
     let finalResult: {
       conversationId: string
       status: string
@@ -226,10 +229,27 @@ async function runAgyCliOnce(options: AgyCliRunOptions): Promise<AgyCliStreamRes
       }
       if (parsed.event === 'step_update' && parsed.step_update && typeof parsed.step_update === 'object') {
         const update = parsed.step_update as Record<string, unknown>
-        if (update.step_type === 'agent_response' && typeof update.text_delta === 'string' && update.text_delta.length > 0) {
-          emittedAnyDelta = true
-          deltaChunks.push(update.text_delta)
-          options.onDelta?.(update.text_delta)
+        const stepType = typeof update.step_type === 'string' ? update.step_type : ''
+        const state = typeof update.state === 'string' ? update.state.toUpperCase() : ''
+        if (stepType === 'error_message' || state === 'ERROR' || state === 'CANCELED') {
+          resetBeforeNextDelta = true
+          return
+        }
+        if (stepType === 'agent_response') {
+          const stepIndex = toNumber(update.step_index)
+          const hasDelta = typeof update.text_delta === 'string' && update.text_delta.length > 0
+          const stepChanged = stepIndex !== undefined && activeStepIndex !== undefined && stepIndex !== activeStepIndex
+          if (stepChanged || (resetBeforeNextDelta && hasDelta)) {
+            deltaChunks = []
+            resetBeforeNextDelta = false
+            options.onStepReset?.()
+          }
+          if (stepIndex !== undefined) activeStepIndex = stepIndex
+          if (hasDelta) {
+            emittedAnyDelta = true
+            deltaChunks.push(update.text_delta as string)
+            options.onDelta?.(update.text_delta as string)
+          }
         }
         return
       }
@@ -276,7 +296,9 @@ async function runAgyCliOnce(options: AgyCliRunOptions): Promise<AgyCliStreamRes
       if (lineBuffer.trim()) handleNdjsonLine(lineBuffer)
       if (settled) return
       if (finalResult && finalResult.status === 'SUCCESS') {
-        const text = deltaChunks.join('') || finalResult.response
+        // Prefer the authoritative final result over streamed chunks so internal
+        // retries after mid-stream EOF can never concatenate partial + full outputs.
+        const text = finalResult.response || deltaChunks.join('')
         logTaskProgress('AgyCLI', 'run-done', {
           model,
           durationSeconds: finalResult.durationSeconds,

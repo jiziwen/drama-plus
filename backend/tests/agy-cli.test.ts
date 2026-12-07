@@ -143,6 +143,7 @@ claude-sonnet-5-5-high         Claude Sonnet 5.5 (High)
   assert.equal(classifyAgyError('403 PERMISSION_DENIED TOS_VIOLATION').code, 'FORBIDDEN')
   assert.equal(classifyAgyError('429 RESOURCE_EXHAUSTED').code, 'RATE_LIMIT')
   assert.equal(classifyAgyError('Post "https://daily-cloudcode-pa.googleapis.com": EOF').code, 'TRANSIENT')
+  assert.equal(classifyAgyError('print-timeout exceeded after 600s').statusCode, 504)
 
   process.env.AGY_MAX_CONCURRENCY = '6'
   assert.equal(getAgyCliMaxConcurrency(), 6)
@@ -225,6 +226,16 @@ if (mode === 'forbidden') {
   console.log(JSON.stringify({ event: 'result', result: { conversation_id: '', status: 'ERROR', error: '403 PERMISSION_DENIED TOS_VIOLATION', num_turns: 0 } }))
   process.exit(1)
 }
+if (mode === 'mid-stream-retry') {
+  console.log(JSON.stringify({ event: 'init', conversation_id: 'conv-retry', init: { model: 'gemini-4-neon-high' } }))
+  console.log(JSON.stringify({ event: 'step_update', step_update: { step_index: 1, step_type: 'agent_response', state: 'ACTIVE', text_delta: '{"segments":[{"title":"半截截断' } }))
+  console.log(JSON.stringify({ event: 'step_update', step_update: { step_index: 1, step_type: 'agent_response', state: 'ERROR' } }))
+  console.log(JSON.stringify({ event: 'step_update', step_update: { step_index: 2, step_type: 'error_message', state: 'DONE' } }))
+  console.log(JSON.stringify({ event: 'step_update', step_update: { step_index: 3, step_type: 'agent_response', state: 'ACTIVE', text_delta: '{"segments":[{"title":"完整成稿"}]' } }))
+  console.log(JSON.stringify({ event: 'step_update', step_update: { step_index: 3, step_type: 'agent_response', state: 'DONE', text_delta: ',"episodeCompleted":true}' } }))
+  console.log(JSON.stringify({ event: 'result', result: { conversation_id: 'conv-retry', status: 'SUCCESS', response: '{"segments":[{"title":"完整成稿"}],"episodeCompleted":true}', finished_reason: 'stop', num_turns: 1, duration_seconds: 1.5, usage: { input_tokens: 200, output_tokens: 40, thinking_tokens: 10, cache_read_tokens: 0, total_tokens: 240 } } }))
+  process.exit(0)
+}
 console.log(JSON.stringify({ event: 'init', conversation_id: 'conv-1', init: { model: 'gemini-4-neon-high' } }))
 console.log(JSON.stringify({ event: 'step_update', step_update: { step_type: 'agent_response', state: 'ACTIVE', text_delta: '{"ok":' } }))
 console.log(JSON.stringify({ event: 'step_update', step_update: { step_type: 'agent_response', state: 'DONE', text_delta: 'true}' } }))
@@ -293,6 +304,29 @@ console.log(JSON.stringify({ event: 'result', result: { conversation_id: 'conv-1
   })
   assert.equal(deniedResp.status, 200)
   assert.equal(((await deniedResp.json()) as any).data.enabled, false)
+
+  // 5) Mid-stream internal retry after unexpected EOF must NEVER concatenate partial + full JSON.
+  await fs.writeFile(modeFile, 'mid-stream-retry')
+  let resetCount = 0
+  const retriedDirect = await runAgyCliStream({
+    model: 'gemini-4-neon-high',
+    prompt: 'test',
+    onStepReset: () => { resetCount++ },
+  })
+  assert.equal(resetCount, 1)
+  assert.deepEqual(JSON.parse(retriedDirect.text), { segments: [{ title: '完整成稿' }], episodeCompleted: true })
+
+  const retriedStreamed = await receiveScriptVideoModelStream(model, {
+    prompt: [{ role: 'user', content: [{ type: 'text', text: 'test' }] }],
+    responseFormat: {
+      type: 'json',
+      name: 'storyboard',
+      schema: { type: 'object', properties: { segments: { type: 'array' } } },
+    },
+  })
+  assert.equal(retriedStreamed.finishReason.unified, 'stop')
+  const streamedText = retriedStreamed.content.flatMap(part => part.type === 'text' ? [part.text] : []).join('')
+  assert.deepEqual(JSON.parse(streamedText), { segments: [{ title: '完整成稿' }], episodeCompleted: true })
 
   restoreEnv()
 })

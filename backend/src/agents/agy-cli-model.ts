@@ -9,7 +9,7 @@ import type {
 } from '@ai-sdk/provider'
 import { AGY_CLI_PROVIDER } from '../services/agy-cli-access.js'
 import { runAgyCliStream, type AgyCliUsage } from '../services/agy-cli.js'
-import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from '../services/script-video-text-timeout.js'
+import { AGY_CLI_TEXT_TIMEOUT_MS } from '../services/script-video-text-timeout.js'
 
 const MAX_INLINE_SCHEMA_CHARS = 18_000
 
@@ -123,7 +123,7 @@ export function createAgyCliLanguageModel(modelId: string): LanguageModelV3 {
         model: modelId,
         prompt,
         signal: options.abortSignal,
-        timeoutMs: SCRIPT_VIDEO_TEXT_TIMEOUT_MS,
+        timeoutMs: AGY_CLI_TEXT_TIMEOUT_MS,
       })
       return {
         content: [{ type: 'text', text: result.text }],
@@ -140,6 +140,9 @@ export function createAgyCliLanguageModel(modelId: string): LanguageModelV3 {
       const linkedSignal = options.abortSignal
         ? AbortSignal.any([options.abortSignal, abortController.signal])
         : abortController.signal
+      // Structured JSON outputs cannot roll back already-emitted deltas when agy
+      // retries internally after a mid-stream EOF; emit the authoritative final text once ready.
+      const deferStructuredJson = options.responseFormat?.type === 'json' && options.responseFormat.name !== 'chat_answer'
 
       const stream = new ReadableStream<LanguageModelV3StreamPart>({
         start(controller) {
@@ -148,14 +151,16 @@ export function createAgyCliLanguageModel(modelId: string): LanguageModelV3 {
             model: modelId,
             prompt,
             signal: linkedSignal,
-            timeoutMs: SCRIPT_VIDEO_TEXT_TIMEOUT_MS,
-            onDelta(delta) {
-              if (!started) {
-                started = true
-                controller.enqueue({ type: 'text-start', id: textId })
-              }
-              controller.enqueue({ type: 'text-delta', id: textId, delta })
-            },
+            timeoutMs: AGY_CLI_TEXT_TIMEOUT_MS,
+            ...(deferStructuredJson ? {} : {
+              onDelta(delta) {
+                if (!started) {
+                  started = true
+                  controller.enqueue({ type: 'text-start', id: textId })
+                }
+                controller.enqueue({ type: 'text-delta', id: textId, delta })
+              },
+            }),
           }).then((result) => {
             if (!started && result.text) {
               started = true

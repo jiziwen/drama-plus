@@ -2,7 +2,9 @@ import { z } from 'zod'
 import { isAgyCliConfigId } from './agy-cli-access.js'
 import { ScriptVideoAIError } from './script-video-types.js'
 
-export const AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE = 4
+export const AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE = 2
+const MIN_AGY_CUSTOM_STORYBOARD_BATCH_SIZE = 1
+const MAX_AGY_CUSTOM_STORYBOARD_BATCH_SIZE = 4
 
 const nonEmptyText = z.string().trim().min(1)
 const dialogueBoundarySchema = z.object({
@@ -37,7 +39,27 @@ export type CustomRollingBatchResult = {
 }
 
 export function resolveCustomTemplateBatchSize(configId?: number): number {
-  return isAgyCliConfigId(configId) ? AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE : 1
+  if (!isAgyCliConfigId(configId)) return 1
+  const raw = process.env.AGY_STORYBOARD_BATCH_SIZE?.trim()
+  if (!raw) return AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE
+  const parsed = Number.parseInt(raw, 10)
+  if (!Number.isFinite(parsed)) return AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE
+  return Math.min(MAX_AGY_CUSTOM_STORYBOARD_BATCH_SIZE, Math.max(MIN_AGY_CUSTOM_STORYBOARD_BATCH_SIZE, parsed))
+}
+
+export function nextCustomBatchSizeAfterFailure(
+  currentBatchSize: number,
+  errorCode: string,
+): number | undefined {
+  if (currentBatchSize <= 1) return undefined
+  if (
+    errorCode !== 'MODEL_TIMEOUT'
+    && errorCode !== 'MODEL_STREAM_INTERRUPTED'
+    && errorCode !== 'MODEL_CONNECTION_CLOSED'
+  ) {
+    return undefined
+  }
+  return Math.max(1, Math.floor(currentBatchSize / 2))
 }
 
 function roundSeconds(value: number): number {
@@ -134,7 +156,7 @@ export function buildCustomBatchInstructions(
     '',
     '---',
     '【工作台自动化批量执行桥接约定（仅定义交付包装，不覆盖上方模板的写作风格、节奏、运镜与正文排版）】',
-    `1. 当前正在工作台中自动批量生成整集分镜，本次请一次性连续生成从第 ${startSegmentNumber} 段起的 ${targetBatchSize} 个连续片段（第 ${startSegmentNumber}–${endSegmentNumber} 段），无需等待用户回复“继续”或询问确认。若剩余剧本不足 ${targetBatchSize} 段即可完整演完本集，只输出实际需要的剩余段数并将 episodeCompleted 设为 true。`,
+    `1. 当前正在工作台中自动批量生成整集分镜，本次请连续生成从第 ${startSegmentNumber} 段起最多 ${targetBatchSize} 个连续片段（第 ${startSegmentNumber}–${endSegmentNumber} 段），无需等待用户回复“继续”或询问确认。按紧凑节奏自然推进，严禁为了凑满 ${targetBatchSize} 段或凑满单段时长而注水拉长；若剩余剧本不足 ${targetBatchSize} 段即可完整演完本集，只输出实际需要的剩余段数并将 episodeCompleted 设为 true。`,
     '2. 连续性与完整度硬约束：请通读 confirmedScript、已有前段记录 previousSegments 与上一段完整正文 previousSegmentFullPrompt。本批第 1 段严格承接上一段结尾，本批内部相邻两段之间同样严格承接在场人数、固定站位、动作落点、伤势与道具状态；按上方自定义模板的自然分段、时长上限（0 < T ≤ 30 秒）与完整台词保留规则写作，严禁因为批量输出而偷懒压缩细节、跳过中间动作或删减原文台词，也严禁重复前段已演过的台词与剧情。',
     '3. 请严格返回一个 JSON 对象：{"segments":[...],"episodeCompleted":false}：',
     '   - segments：按播放顺序排列的片段数组，每项包含：',

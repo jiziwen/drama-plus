@@ -1,8 +1,9 @@
 import { z } from 'zod'
 import { ScriptVideoAIError } from './script-video-types.js'
 import { isScriptVideoTimingQuestion } from './script-video-speech-planning.js'
+import { AGY_CLI_PROVIDER, isAgyCliConfigId } from './agy-cli-access.js'
 import { interruptedScriptVideoModelStream, receiveScriptVideoModelStream, ScriptVideoInterruptedStreamError } from './script-video-model-stream.js'
-import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
+import { AGY_CLI_TEXT_TIMEOUT_MS, SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
 import { textModelJsonOptions } from './text-model-structured-output.js'
 
 type ResolvedModel = Awaited<ReturnType<typeof import('../agents/index.js').resolveScriptVideoTextModel>>
@@ -172,7 +173,8 @@ export async function runScriptVideoWholeModel(
     request.signal?.throwIfAborted()
     throw new ScriptVideoAIError('TEXT_MODEL_UNAVAILABLE', '所选文字模型配置不可用，请核对模型与服务配置。', [], 400)
   }
-  const deadline = AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)
+  const isAgyCli = resolved.model.provider === AGY_CLI_PROVIDER || isAgyCliConfigId(request.configId)
+  const deadline = AbortSignal.timeout(isAgyCli ? AGY_CLI_TEXT_TIMEOUT_MS : SCRIPT_VIDEO_TEXT_TIMEOUT_MS)
   const controller = new AbortController()
   const signal = AbortSignal.any([deadline, controller.signal, ...(request.signal ? [request.signal] : [])])
   try {
@@ -199,7 +201,7 @@ export async function runScriptVideoWholeModel(
       abortSignal: signal,
       ...textModelJsonOptions(responseSchema, 'storyboard'),
     }
-    const result = request.stream && !resolved.preferNonStreaming
+    const result = request.stream && !resolved.preferNonStreaming && !isAgyCli
       ? await receiveScriptVideoModelStream(model, options)
       : await model.doGenerate(options)
     signal.throwIfAborted()

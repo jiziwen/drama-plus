@@ -1,5 +1,6 @@
 import type { ScriptVideoProject } from './script-video-store.js'
-import { scriptVideoReferenceSourceUrl } from './script-video-reference-settings.js'
+import type { ScriptVideoContinuationSource } from './script-video-generation.js'
+import { scriptVideoReferenceSourceUrl, type ScriptVideoFrameChoice } from './script-video-reference-settings.js'
 import { listScriptVideoVersions } from './script-video-versions.js'
 
 type ReferenceEpisode = { id: string; cards: readonly { id: string }[] }
@@ -12,7 +13,7 @@ export function previousScriptVideoEpisode<Episode extends ReferenceEpisode>(
   if (project.episodes[index]?.cards[0]?.id === cardId) return project.episodes[index - 1]
 }
 
-/** Automatic references use the adjacent segment, including an episode boundary. */
+/** Legacy unqualified references use the adjacent segment, including an episode boundary. */
 export function previousScriptVideoCard<Episode extends ReferenceEpisode>(
   project: { episodes: readonly Episode[] }, episodeId: string, cardId: string,
 ): { episode: Episode; card: Episode['cards'][number]; index: number; episodeIndex: number } | undefined {
@@ -46,4 +47,15 @@ export function previousScriptVideoRender(project: Pick<ScriptVideoProject, 'epi
     item.cardId === previous.id && item.status === 'completed' && scriptVideoReferenceSourceUrl(item.videoUrl) === url)
   return { cardId: previous.id as string, taskId: task?.taskId as number | undefined, videoUrl: url,
     ...(sourceCardId !== undefined && { sourceEpisodeId: episode.id as string }) }
+}
+
+export function manualScriptVideoContinuationSource(
+  project: ScriptVideoProject, episodeId: string, cardId: string, choice: ScriptVideoFrameChoice | undefined,
+): ScriptVideoContinuationSource | undefined {
+  if (choice?.mode !== 'manual') return
+  const source = previousScriptVideoRender(project, episodeId, cardId, choice.videoUrl, choice.sourceCardId, choice.sourceEpisodeId)
+  if (source) return {
+    previousCardId: source.cardId, previousTaskId: source.taskId,
+    videoUrl: source.videoUrl, sourceEpisodeId: source.sourceEpisodeId, manualSeconds: choice.seconds,
+  }
 }

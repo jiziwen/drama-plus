@@ -1,6 +1,6 @@
 import type { ScriptVideoLightingRange } from './script-video-delivery.js'
 import { buildScriptVideoEpisodeLightingPlan, type ScriptVideoLightingSceneRange } from './script-video-lighting-plan.js'
-import { previousScriptVideoCard, previousScriptVideoRender } from './script-video-predecessor.js'
+import { previousScriptVideoRender } from './script-video-predecessor.js'
 import type { ScriptVideoJob, ScriptVideoProject } from './script-video-store.js'
 import { officialScriptVideoUrl, type ScriptVideoVersion } from './script-video-versions.js'
 import type { ScriptVideoFrameChoice } from './script-video-reference-settings.js'
@@ -21,13 +21,7 @@ type PlannedRange = {
   range: ScriptVideoLightingRange
   sceneKey: string
   source?: LightingSource
-  previous?: LightingSource
-  sampleStart: number
-  sampleEnd: number
-  pendingCardId?: string
   choice?: ScriptVideoFrameChoice
-  automaticSource?: LightingSource
-  automaticPendingCardId?: string
 }
 export type RenderLightingRange = ScriptVideoLightingRange & {
   sceneKey: string
@@ -37,11 +31,6 @@ export type LightingCheck = { shot: number; start: number; end: number; referenc
 type SelectedRender = { taskId?: number; cardVersion?: number; videoUrl: string; videoDuration?: number }
 
 type VideoCard = { id: string; status?: string; videoUrl?: string; videoVersions?: readonly ScriptVideoVersion[]; version: number }
-
-export function isActiveScriptVideoRender(job: ScriptVideoJob, card: VideoCard) {
-  return job.action === 'video' && job.cardId === card.id && job.cardVersion === card.version &&
-    (job.status === 'queued' || job.status === 'running')
-}
 
 export function selectedScriptVideoRenders(episode: ScriptVideoProject['episodes'][number], jobs: readonly ScriptVideoJob[]) {
   const ready = new Map<string, SelectedRender>()
@@ -79,116 +68,55 @@ function manualLightingSource(
   if (owner) return { ...owner, start: choice.seconds, end: choice.seconds, stableStart: choice.seconds, manualSeconds: choice.seconds }
 }
 
-function shotEnd(card: { shots: { duration: number }[] }, index: number) {
-  return card.shots.slice(0, index).reduce((sum, shot) => sum + shot.duration, 0)
-}
-
-/** Take a read-only snapshot of server-owned renders inside the project lock.
- * The selected ready URL also identifies an explicitly restored older result. */
-export function planScriptVideoLighting(
-  project: ScriptVideoProject, episodeId: string, jobs: ScriptVideoJob[], queuedCards: ReadonlySet<string> = new Set(),
-) {
+/** Keep scene lighting text and attach only explicitly chosen reference frames. */
+export function planScriptVideoLighting(project: ScriptVideoProject, episodeId: string) {
   const episode = project.episodes.find(item => item.id === episodeId)
   const result: Record<string, PlannedRange[]> = Object.create(null)
   if (!episode) return result
   const ranges = buildScriptVideoEpisodeLightingPlan(project, episodeId)
-  const predecessor = episode.cards[0] && previousScriptVideoCard(project, episodeId, episode.cards[0].id)
-  const previousEpisode = predecessor?.episode.id !== episodeId ? predecessor?.episode : undefined
-  const cards = [...(previousEpisode ? [predecessor!.card] : []), ...episode.cards]
-  const ready = new Map([
-    ...(previousEpisode ? selectedScriptVideoRenders(previousEpisode, jobs) : []),
-    ...selectedScriptVideoRenders(episode, jobs),
-  ])
-  const cardsById = new Map<string, VideoCard>(cards.map((card: VideoCard) => [card.id, card]))
-  const pending = new Set(queuedCards)
-  for (const job of jobs) {
-    if (job.episodeId !== episodeId && job.episodeId !== previousEpisode?.id || !job.cardId) continue
-    const card = cardsById.get(job.cardId)
-    if (card && isActiveScriptVideoRender(job, card)) pending.add(card.id)
-  }
-  const previousSources = new Map<string, { source?: LightingSource; pendingCardId?: string }>()
-  let boundary: { sceneKey: string; source: LightingSource } | undefined
-  for (const card of cards) {
-    const task = ready.get(card.id)
+  for (const card of episode.cards) {
     const scenes = ranges[card.id] || []
     result[card.id] = scenes.map((scene: ScriptVideoLightingSceneRange) => {
-      const sampleShot = scene.transitionIn ? scene.firstShot + 1 : scene.firstShot
       const choice: ScriptVideoFrameChoice | undefined = card.referenceFrameSettings?.lighting?.[String(scene.firstShot)]
-      const automatic = previousSources.get(scene.sceneKey)
       return {
         range: { startShot: scene.firstShot, endShot: scene.lastShot, sceneName: scene.sceneName,
           lighting: scene.lighting, ...(scene.transitionIn && { transitionIn: true }) },
         sceneKey: scene.sceneKey,
-        ...(choice ? { choice, automaticSource: automatic?.source, automaticPendingCardId: automatic?.pendingCardId,
-          source: manualLightingSource(project, episodeId, card.id, choice) } : automatic),
-        previous: !choice && scene.firstShot === 1 && boundary?.sceneKey === scene.sceneKey ? boundary.source : undefined,
-        sampleStart: scene.stableStartSeconds,
-        sampleEnd: Math.min(scene.stableEndSeconds, scene.stableStartSeconds + 2, shotEnd(card, sampleShot)),
+        choice,
+        source: manualLightingSource(project, episodeId, card.id, choice),
       }
     })
     const fallbackChoice: ScriptVideoFrameChoice | undefined = card.referenceFrameSettings?.lighting?.['1']
     if (!scenes.length && fallbackChoice?.mode === 'manual') {
       result[card.id].push({ range: fallbackScriptVideoLightingRange(card.shots?.length ?? 0), sceneKey: card.id,
-        choice: fallbackChoice, source: manualLightingSource(project, episodeId, card.id, fallbackChoice), sampleStart: 0, sampleEnd: 0 })
-    }
-    previousSources.clear()
-    boundary = undefined
-    if (pending.has(card.id)) {
-      for (const scene of scenes) {
-        if (scene.stableEndSeconds > scene.stableStartSeconds) previousSources.set(scene.sceneKey, { pendingCardId: card.id })
-      }
-      continue
-    }
-    if (!task) continue
-    const durationScale = task.videoDuration === undefined ? 1 : task.videoDuration / shotEnd(card, card.shots.length)
-    for (const scene of scenes) {
-      if (scene.stableEndSeconds <= scene.stableStartSeconds) continue
-      const end = scene.stableEndSeconds
-      const last = card.shots.findIndex((_: unknown, i: number) => shotEnd(card, i + 1) >= end - 0.001)
-      const start = Math.max(scene.stableStartSeconds, end - 2.5 / durationScale, shotEnd(card, Math.max(0, last)))
-      const source: LightingSource = { cardId: card.id, taskId: task.taskId, videoUrl: task.videoUrl,
-        start: start * durationScale, end: end * durationScale, stableStart: scene.stableStartSeconds * durationScale }
-      previousSources.set(scene.sceneKey, { source })
-      if (scene.lastShot === card.shots.length) boundary = { sceneKey: scene.sceneKey, source }
+        choice: fallbackChoice, source: manualLightingSource(project, episodeId, card.id, fallbackChoice) })
     }
   }
-  if (previousEpisode) delete result[predecessor!.card.id]
   return result
 }
 
 export async function prepareScriptVideoLighting(
-  plans: readonly PlannedRange[], extract = extractVideoLightingFrame,
-  exact = extractVideoReferenceFrame,
+  plans: readonly PlannedRange[], extract = extractVideoReferenceFrame,
 ) {
   const ranges: RenderLightingRange[] = []
-  const checks: LightingCheck[] = []
   const warnings: string[] = []
   const frames = new Map<string, Promise<string | null>>()
-  function frame(source: LightingSource) {
-    const key = JSON.stringify(source)
-    let value = frames.get(key)
-    if (!value) {
-      value = (async () => {
-        if (source.manualSeconds !== undefined) return exact(source.videoUrl, source.manualSeconds)
-        const image = await extract(source.videoUrl, source.start, source.end)
-        if (image || source.stableStart >= source.start) return image
-        return extract(source.videoUrl, source.stableStart, source.end)
-      })().catch(() => null)
-      frames.set(key, value)
+  for (const { range, sceneKey, source, choice } of plans) {
+    let imageUrl: string | null = null
+    if (source?.manualSeconds !== undefined) {
+      const key = JSON.stringify([source.videoUrl, source.manualSeconds])
+      let frame = frames.get(key)
+      if (!frame) {
+        frame = extract(source.videoUrl, source.manualSeconds).catch(() => null)
+        frames.set(key, frame)
+      }
+      imageUrl = await frame
     }
-    return value
-  }
-  for (const { range, sceneKey, source, previous, sampleStart, sampleEnd, choice } of plans) {
-    const imageUrl = source && await frame(source)
-    if (choice?.mode === 'manual' && (source || choice.sourceCardId) && !imageUrl)
-      warnings.push('镜头' + range.startShot + '的手选光线参考帧不可用，请重新选帧或恢复自动。')
+    if (choice?.mode === 'manual' && !imageUrl)
+      warnings.push('镜头' + range.startShot + '的手选光线参考帧不可用，请重新选帧或移除该参考。')
     ranges.push({ ...range, sceneKey, ...(imageUrl && { source, imageUrl }) })
-    if (previous && sampleEnd > sampleStart) {
-      const reference = await frame(previous)
-      if (reference) checks.push({ shot: range.startShot, start: sampleStart, end: sampleEnd, reference })
-    }
   }
-  return { ranges, checks, warnings }
+  return { ranges, warnings }
 }
 
 export async function reviewScriptVideoLighting(

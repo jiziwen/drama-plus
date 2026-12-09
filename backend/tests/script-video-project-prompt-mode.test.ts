@@ -43,6 +43,8 @@ test('项目设置中的 videoPromptMode 持久化存储、校验非法值，并
     Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1sAAAAASUVORK5CYII=', 'base64'))
 
   const { id } = await store.create('项目入参模式测试')
+  assert.equal((await store.get(id)).settings?.videoPromptMode, 'inline')
+  assert.equal((await store.summary(id)).settings?.videoPromptMode, 'inline')
   const episodeId = await store.mutate(id, record => {
     record.project.assets = [{ id: 'prop', kind: 'prop', name: '古伞', image: '/static/uploads/prop.png' }]
     const episode = record.project.episodes[0]
@@ -56,7 +58,7 @@ test('项目设置中的 videoPromptMode 持久化存储、校验非法值，并
     return { documentChanged: true, result: episode.id }
   })
 
-  setVideoPromptMode('inline')
+  setVideoPromptMode('reference-guide')
   const submissions: { promptMode?: string }[] = []
   const unused = () => { throw new Error('不应调用其他生成服务') }
   const app = createScriptVideoRoutes(store, {
@@ -77,10 +79,20 @@ test('项目设置中的 videoPromptMode 持久化存储、校验非法值，并
   })
   const previewBody = { cardId: 'part-0', cardVersion: 2, configId: config.id, model, aspectRatio: '16:9', resolution: '480p' }
 
-  // 1. 项目未配置 videoPromptMode 时，缺省请求沿用全局 inline
+  // 1. 新建项目默认 inline，缺省请求优先于全局 reference-guide
   const globalPreview = await post('/final-prompt', previewBody)
   assert.equal(globalPreview.status, 200, await globalPreview.clone().text())
   assert.doesNotMatch((await globalPreview.json()).data.prompt, /^参考素材：/u)
+
+  // 旧项目没有项目级设置时，仍沿用原有全局模式。
+  await store.mutate(id, record => {
+    delete record.project.settings!.videoPromptMode
+    return { documentChanged: true, result: null }
+  })
+  const legacyPreview = await post('/final-prompt', previewBody)
+  assert.equal(legacyPreview.status, 200, await legacyPreview.clone().text())
+  assert.match((await legacyPreview.json()).data.prompt, /^参考素材：/u)
+  setVideoPromptMode('inline')
 
   // 2. 通过项目设置写入 reference-guide 后，缺省请求优先使用项目设置且不改全局设置
   const saveMode = await app.request(`/projects/${id}/changes`, {

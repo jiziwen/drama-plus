@@ -60,7 +60,6 @@ import {
   ScriptVideoGenerationValidationError,
   previewScriptVideoPrompt,
   scriptVideoMissingVoicesMessage,
-  type ScriptVideoContinuationSource,
   type ScriptVideoGenerationInput,
   type ScriptVideoGenerationStatus,
 } from '../services/script-video-generation.js'
@@ -103,8 +102,8 @@ import {
   reviseScriptVideoCard,
 } from '../services/script-video-ai.js'
 import { getScriptVideoContinuationScene } from '../services/script-video-scene-boundary.js'
-import { previousScriptVideoCard, previousScriptVideoEpisode, previousScriptVideoRender } from '../services/script-video-predecessor.js'
-import { fallbackScriptVideoLightingRange, isActiveScriptVideoRender, planScriptVideoLighting, prepareScriptVideoLighting, reviewScriptVideoLighting, selectedScriptVideoRenders, type RenderLightingRange } from '../services/script-video-lighting.js'
+import { manualScriptVideoContinuationSource, previousScriptVideoCard, previousScriptVideoEpisode, previousScriptVideoRender } from '../services/script-video-predecessor.js'
+import { fallbackScriptVideoLightingRange, planScriptVideoLighting, prepareScriptVideoLighting, reviewScriptVideoLighting, selectedScriptVideoRenders, type RenderLightingRange } from '../services/script-video-lighting.js'
 import { extractVideoReferenceFrame } from '../utils/video-reference-frame.js'
 import { scriptVideoReferenceSourceUrl, validScriptVideoFrameTime, validScriptVideoReferenceCardId, type ScriptVideoReferenceFrameRow, type ScriptVideoReferenceFrames } from '../services/script-video-reference-settings.js'
 import { safeTaskError } from '../services/video-download.js'
@@ -749,62 +748,6 @@ export function createScriptVideoRoutes(
     return [...latestByEpisode.values()]
   }
 
-  function queuedReferenceCards(project: ScriptVideoProject, episodeId: string, session?: string | null, requestId?: string) {
-    const index = project.episodes.findIndex(episode => episode.id === episodeId)
-    return new Set(project.episodes.slice(Math.max(0, index - 1), index + 1).flatMap(episode => queue.list(project.id, episode.id))
-      .filter(row => row.episodeId !== episodeId || row.session !== session || row.requestId !== requestId)
-      .map(row => row.cardId))
-  }
-
-  async function continuationSource(
-    project: ScriptVideoProject, jobs: ScriptVideoJob[], episodeId: string, cardId: string,
-    queuedCards: ReadonlySet<string>, readOnly = false, automatic = false,
-  ): Promise<ScriptVideoContinuationSource | 'pending' | 'missing' | undefined> {
-    const episode = episodeOf(project, episodeId)
-    const index = episode.cards.findIndex((card: { id: string }) => card.id === cardId)
-    if (index < 0) return undefined
-    const choice = automatic ? undefined : episode.cards[index].referenceFrameSettings?.tail
-    if (choice?.mode === 'off') return undefined
-    if (choice?.mode === 'manual') {
-      const owner = previousScriptVideoRender(project, episodeId, cardId, choice.videoUrl, choice.sourceCardId, choice.sourceEpisodeId)
-      if (owner) return { previousCardId: owner.cardId, previousTaskId: owner.taskId, videoUrl: owner.videoUrl,
-        ...(owner.sourceEpisodeId && { sourceEpisodeId: owner.sourceEpisodeId }), manualSeconds: choice.seconds }
-      if (choice.sourceCardId && !readOnly)
-        throw new ScriptVideoStoreError('手选尾帧的来源成片已不可用，请重新选帧。', 422, 'REFERENCE_FRAME_UNAVAILABLE')
-      return undefined
-    }
-    const adjacent = previousScriptVideoCard(project, episodeId, cardId)
-    if (!adjacent) return undefined
-    const predecessor: ScriptVideoCard = adjacent.card
-    if (!getScriptVideoContinuationScene(predecessor, episode.cards[index], project.assets)) return undefined
-    if (queuedCards.has(predecessor.id) || jobs.some(job => job.episodeId === adjacent.episode.id && isActiveScriptVideoRender(job, predecessor))) return 'pending'
-    const previous = selectedScriptVideoRenders(adjacent.episode, jobs).get(predecessor.id)
-    if (!previous) return 'missing'
-    const sameVersion = previous.cardVersion === undefined || previous.cardVersion === predecessor.version
-    const shots = sameVersion && Array.isArray(predecessor.shots) ? predecessor.shots : []
-    const state = previous.taskId && await dependencies.getScriptVideoGeneration(previous.taskId, {
-      reconcileRejection: !readOnly, finalShotNumber: sameVersion ? shots.length : 'last',
-    }).catch(() => null)
-    const submitted = state && state.status === 'completed' && state.videoUrl === previous.videoUrl ? state : undefined
-    if (!submitted && !await resolveStoredVideo(previous.videoUrl).catch(() => null)) return 'missing'
-    const matchesDuration = (seconds: number, duration: number) => Number.isFinite(duration) && Math.abs(seconds - duration) <= 0.001
-    const durations = shots.map(shot => shot?.duration)
-    const shotEndSeconds = durations.reduce((total, duration) => total + duration, 0)
-    const hasShotTiming = durations.length > 0 && durations.every(duration => Number.isFinite(duration) && duration > 0) &&
-      matchesDuration(shotEndSeconds, predecessor.duration)
-    const previousDuration = previous.videoDuration ?? (sameVersion ? predecessor.duration : undefined)
-    const submittedRange = submitted?.finalShotRange
-    const shotRange = submittedRange && (previousDuration === undefined || matchesDuration(submittedRange.shotEndSeconds, previousDuration)) ? submittedRange
-      : hasShotTiming && previousDuration !== undefined ? {
-        shotStartSeconds: (shotEndSeconds - durations.at(-1)!) * previousDuration / predecessor.duration,
-        shotEndSeconds: previousDuration,
-      } : undefined
-    return {
-      previousCardId: predecessor.id, ...(previous.taskId && { previousTaskId: previous.taskId }), videoUrl: previous.videoUrl,
-      ...shotRange,
-    }
-  }
-
   async function reconcileVideoResults(projectId: string, checks: VideoCheck[]) {
     const updates = checks.filter(needsVideoReconciliation)
     if (!updates.length) return
@@ -930,33 +873,6 @@ export function createScriptVideoRoutes(
       logTaskWarn('ScriptVideo', 'background-video-refresh', { projectId, episodeId, error: safeTaskError(error) })
     })
     return refresh
-  }
-
-  async function refreshVideoReferenceSources(
-    snapshot: Awaited<ReturnType<ScriptVideoStore['episodeSnapshot']>>, episodeId: string, cardId: string,
-  ) {
-    const { project, jobs } = snapshot
-    if (!jobs.some(job => job.action === 'video' && job.taskId && (job.status === 'queued' || job.status === 'running'))) return snapshot
-    const episode = episodeOf(project, episodeId)
-    const index = episode.cards.findIndex((card: ScriptVideoCard) => card.id === cardId)
-    const adjacent = previousScriptVideoCard(project, episodeId, cardId)
-    if (!adjacent) return snapshot
-    const predecessor: ScriptVideoCard = adjacent.card
-    const activeSources = new Set((planScriptVideoLighting(project, episodeId, jobs)[cardId] || []).flatMap(range =>
-      range.pendingCardId ? [range.pendingCardId] : [],
-    ))
-    if (!episode.cards[index].referenceFrameSettings?.tail && getScriptVideoContinuationScene(predecessor, episode.cards[index], project.assets)) activeSources.add(predecessor.id)
-    const activeCards = new Map<string, ScriptVideoCard>(adjacent.episode.cards.filter((card: ScriptVideoCard) => activeSources.has(card.id))
-      .map((card: ScriptVideoCard) => [card.id, card]))
-    const checks = (await Promise.all(jobs.map(async (job): Promise<VideoCheck | null> => {
-      const card = job.cardId && activeCards.get(job.cardId)
-      if (job.episodeId !== adjacent.episode.id || !job.taskId || !card || !isActiveScriptVideoRender(job, card)) return null
-      const state = await dependencies.getScriptVideoGeneration(job.taskId).catch(() => null)
-      return state && needsVideoReconciliation({ job, state }) ? { job, state } : null
-    }))).filter((item): item is VideoCheck => item !== null)
-    if (!checks.length) return snapshot
-    await reconcileVideoResults(project.id, checks)
-    return store.episodeSnapshot(project.id, episodeId, true)
   }
 
   const legacySeedStyleValues = new Set(stylePresetSeeds.map(item => item.value))
@@ -1241,8 +1157,8 @@ export function createScriptVideoRoutes(
       const body = await c.req.json().catch(() => null)
       if (!body || typeof body !== 'object' || Array.isArray(body)) throw new ScriptVideoStoreError('无效的选帧参数')
       const fields = Object.keys(body)
-      const automatic = fields.length === 1 && body.scope === 'automatic'
-      const seek = fields.length > 0 && !automatic
+      const selectedOnly = fields.length === 1 && body.scope === 'automatic'
+      const seek = fields.length > 0 && !selectedOnly
       if (seek && (!['tail', 'lighting'].includes(body.kind) || !validScriptVideoFrameTime(body.seconds) ||
           (body.kind === 'lighting' ? !Number.isSafeInteger(body.startShot) || body.startShot < 1 : body.startShot !== undefined) ||
           (body.expectedVideoUrl !== undefined && typeof body.expectedVideoUrl !== 'string') ||
@@ -1252,18 +1168,11 @@ export function createScriptVideoRoutes(
           Object.keys(body).some(key => !['kind', 'startShot', 'seconds', 'expectedVideoUrl', 'sourceCardId', 'sourceEpisodeId'].includes(key)))) {
         throw new ScriptVideoStoreError('无效的参考帧或时间点')
       }
-      // Background previews use the same adjacent and explicitly saved sources
-      // as delivery. Load the full catalog only for the picker or an explicit seek.
-      const [snapshot, catalog] = await Promise.all([
-        store.episodeSnapshot(id, episodeId, true), automatic ? undefined : store.get(id),
-      ])
-      const { jobs } = snapshot
-      const project = catalog ?? snapshot.project
+      const project = selectedOnly ? (await store.episodeSnapshot(id, episodeId, true)).project : await store.get(id)
       const episode = episodeOf(project, episodeId)
       const card = episode.cards.find((item: ScriptVideoCard) => item.id === cardId)
       if (!card) throw new ScriptVideoStoreError('分镜不存在', 404, 'NOT_FOUND')
       const adjacent = previousScriptVideoCard(project, episodeId, cardId)
-      const previous: ScriptVideoCard | undefined = adjacent?.card
       const previousEpisode = previousScriptVideoEpisode(project, episodeId, cardId)
       type SourceEntry = { card: ScriptVideoCard; index: number; episode: ScriptVideoProject['episodes'][number]; episodeIndex: number }
       const sourceCards: SourceEntry[] = project.episodes.flatMap((episode, episodeIndex) =>
@@ -1277,25 +1186,20 @@ export function createScriptVideoRoutes(
       ].map(scriptVideoReferenceSourceUrl).filter((url): url is string => !!url))]
       const sourceInfo = (id: string | undefined, selectedUrl?: string, sourceEpisodeId?: string):
         Pick<ScriptVideoReferenceFrameRow, 'sourceLabel' | 'videoUrl' | 'sourceCardId' | 'sourceEpisodeId'> => {
-        // Unqualified rows come from the original automatic context. Only
-        // an explicit episode may resolve a source elsewhere in the project.
+        // Legacy choices without a source episode use the adjacent context.
         const candidates = sourceCards.filter(source => source.card.id === id && (sourceEpisodeId
           ? source.episode.id === sourceEpisodeId : source.episode.id === episodeId || source.episode.id === adjacent?.episode.id))
         const normalizedUrl = scriptVideoReferenceSourceUrl(selectedUrl)
         const source = normalizedUrl ? candidates.find(source => sourceVersions(source).includes(normalizedUrl)) :
           candidates.find(source => source.episode.id === adjacent?.episode.id) ?? candidates[0]
         if (!source) return {}
-        // While automatic selection waits for a remake, the existing take is
-        // still a legitimate source for a new, explicit manual selection.
         const videoUrl = scriptVideoReferenceSourceUrl(selectedUrl ?? officialScriptVideoUrl(source.card))
         const segmentLabel = '第 ' + (source.index + 1) + ' 段'
         const label = sourceEpisodeId || source.episode.id !== episodeId && source.episode.id !== previousEpisode?.id
           ? sourceLabel(source) : source.episode.id === previousEpisode?.id ? '上一集 · ' + segmentLabel : segmentLabel
         return { sourceLabel: label, sourceCardId: source.card.id, sourceEpisodeId: source.episode.id, ...(videoUrl && { videoUrl }) }
       }
-      // Playback also exposes completed historical renders when the inputs
-      // changed during generation. Keep them available for explicit selection
-      // without promoting them to the automatic continuation/light source.
+      // Include historical takes for manual selection without promoting them to the official result.
       const readable = new Map<string, ReturnType<typeof resolveStoredVideo>>()
       const playableSource = async (options: ReturnType<typeof sourceInfo>[]) => {
         for (const option of options) {
@@ -1310,16 +1214,14 @@ export function createScriptVideoRoutes(
         }
       }
       const previousEntry = adjacent && sourceCards.find(source => source.episode.id === adjacent.episode.id && source.index === adjacent.index)
-      const previousVersions = previousEntry ? sourceVersions(previousEntry).map(url => sourceInfo(previous!.id, url)) : []
-      const withManualSource = async (source: ReturnType<typeof sourceInfo>, pending: boolean, exact = false) =>
-        await playableSource(exact ? [source] : [source, ...previousVersions]) ?? (pending ? { sourceLabel: source.sourceLabel } : {})
-      const queued = queuedReferenceCards(project, episodeId)
-      const plans = planScriptVideoLighting(project, episodeId, jobs, queued)[cardId] || []
-      const tailMode = card.referenceFrameSettings?.tail?.mode ?? 'auto'
-      const tailSource = await continuationSource(project, jobs, episodeId, cardId, queued, true, tailMode === 'off')
-      const selectedTail = typeof tailSource === 'object' ? tailSource : undefined
+      const adjacentCandidate = !selectedOnly && previousEntry
+        ? await playableSource(sourceVersions(previousEntry).map(url => sourceInfo(previousEntry.card.id, url)))
+        : undefined
+      const plans = planScriptVideoLighting(project, episodeId)[cardId] || []
+      const tailChoice = card.referenceFrameSettings?.tail
+      const selectedTail = manualScriptVideoContinuationSource(project, episodeId, cardId, tailChoice)
       const result: ScriptVideoReferenceFrames = { lighting: [] }
-      if (!automatic) {
+      if (!selectedOnly) {
         const projectSources = await Promise.all(sourceCards.map(async source => {
           const info = await playableSource(sourceVersions(source).map(url => sourceInfo(source.card.id, url, source.episode.id)))
           if (info?.videoUrl) return { cardId: source.card.id, sourceEpisodeId: source.episode.id,
@@ -1330,7 +1232,7 @@ export function createScriptVideoRoutes(
         result.previousPlayableSource = precedingSources[0]
         result.projectSources = [...precedingSources, ...projectSources.slice(currentIndex).filter(source => source !== undefined)]
       }
-      if (previousEpisode) {
+      if (!selectedOnly && previousEpisode) {
         const sources = await Promise.all(previousEpisode.cards.map(async (card: ScriptVideoCard) => {
           const entry = sourceCards.find(source => source.episode.id === previousEpisode.id && source.card.id === card.id)!
           const info = await playableSource(sourceVersions(entry).map(url => sourceInfo(card.id, url)))
@@ -1338,30 +1240,27 @@ export function createScriptVideoRoutes(
         }))
         result.previousEpisodeSources = sources.filter(source => source !== undefined)
       }
-      const fallbackChoice = card.referenceFrameSettings?.lighting?.['1']
-      type EditablePlan = Pick<(typeof plans)[number], 'range' | 'choice' | 'source' | 'automaticSource' | 'pendingCardId' | 'automaticPendingCardId'>
+      type EditablePlan = Pick<(typeof plans)[number], 'range' | 'choice' | 'source'>
       const editablePlans: EditablePlan[] = plans.length ? plans : [{
         range: fallbackScriptVideoLightingRange(card.shots?.length ?? 0),
-        ...(fallbackChoice?.mode === 'off' && { choice: fallbackChoice }),
       }]
       for (const plan of editablePlans) {
         const { startShot, endShot, sceneName } = plan.range
-        const mode = plan.choice?.mode ?? 'auto'
-        const source = mode === 'off' ? plan.automaticSource : plan.source
-        const pendingId = mode === 'off' ? plan.automaticPendingCardId : plan.pendingCardId
-        const exact = plan.choice?.mode === 'manual' && !!plan.choice.sourceCardId
-        const info = await withManualSource(sourceInfo(source?.cardId ?? pendingId, source?.videoUrl, source?.sourceEpisodeId), !!pendingId, exact)
+        const { source } = plan
+        const mode = plan.choice?.mode ?? 'off'
+        const info = mode === 'manual'
+          ? await playableSource([sourceInfo(source?.cardId, source?.videoUrl, source?.sourceEpisodeId)])
+          : adjacentCandidate
         result.lighting.push({ kind: 'lighting', startShot, ...(card.shots?.length && { endShot }), sceneName, mode,
-          state: mode === 'off' ? 'off' : pendingId ? 'pending' : 'missing',
-          ...info, ...(source?.manualSeconds !== undefined && info.videoUrl === source.videoUrl && { seconds: source.manualSeconds }) })
+          state: mode === 'off' ? 'off' : 'missing',
+          ...info, ...(info && { seconds: source?.manualSeconds }) })
       }
-      const tailInfo = await withManualSource(
-        sourceInfo(selectedTail?.previousCardId ?? (tailSource === 'pending' ? previous?.id : undefined), selectedTail?.videoUrl, selectedTail?.sourceEpisodeId), tailSource === 'pending',
-        tailMode === 'manual' && card.referenceFrameSettings?.tail?.mode === 'manual' && !!card.referenceFrameSettings.tail.sourceCardId,
-      )
-      result.tail = { kind: 'tail', mode: tailMode,
-        state: tailMode === 'off' ? 'off' : tailSource === 'pending' ? 'pending' : 'missing',
-        ...tailInfo, ...(selectedTail?.manualSeconds !== undefined && tailInfo.videoUrl === selectedTail.videoUrl && { seconds: selectedTail.manualSeconds }) }
+      const tailMode = tailChoice?.mode ?? 'off'
+      const tailInfo = tailMode === 'manual'
+        ? await playableSource([sourceInfo(selectedTail?.previousCardId, selectedTail?.videoUrl, selectedTail?.sourceEpisodeId)])
+        : adjacentCandidate
+      result.tail = { kind: 'tail', mode: tailMode, state: tailMode === 'off' ? 'off' : 'missing',
+        ...tailInfo, ...(tailInfo && { seconds: selectedTail?.manualSeconds }) }
       if (seek) {
         const row: ScriptVideoReferenceFrameRow | undefined = body.kind === 'tail' ? result.tail :
           result.lighting.find(range => range.startShot === body.startShot)
@@ -1386,7 +1285,7 @@ export function createScriptVideoRoutes(
       }
       const [prepared, tailImage] = await Promise.all([
         prepareScriptVideoLighting(plans),
-        tailMode !== 'off' && selectedTail ? scriptVideoOpeningImage(selectedTail).catch(() => null) : undefined,
+        selectedTail ? scriptVideoOpeningImage(selectedTail).catch(() => null) : undefined,
       ])
       for (const range of prepared.ranges) {
         if (!range.imageUrl) continue
@@ -1433,7 +1332,7 @@ export function createScriptVideoRoutes(
       if (body.duration !== undefined && duration === undefined) {
         throw new ScriptVideoStoreError('生成时长须为 1–30 的整数秒')
       }
-      const { project, jobs } = await store.episodeSnapshot(id, episodeId, true)
+      const { project } = await store.episodeSnapshot(id, episodeId, true)
       const episode = episodeOf(project, episodeId)
       const card = episode.cards.find((item: any) => item.id === body.cardId)
       if (!card) throw new ScriptVideoStoreError('分镜不存在', 404, 'NOT_FOUND')
@@ -1461,20 +1360,13 @@ export function createScriptVideoRoutes(
           }
         }
       }
-      const queued = queuedReferenceCards(project, episodeId)
-      const lightingPlan = planScriptVideoLighting(project, episodeId, jobs, queued)[card.id] || []
+      const lightingPlan = planScriptVideoLighting(project, episodeId)[card.id] || []
       try {
-        const [source, lighting] = await Promise.all([
-          continuationSource(project, jobs, episodeId, card.id, queued, true),
-          prepareScriptVideoLighting(lightingPlan),
-        ])
         const tailChoice = card.referenceFrameSettings?.tail
-        if (!source && tailChoice?.mode === 'manual' && tailChoice.sourceCardId)
-          warnings.add('手选尾帧的来源成片已不可用，请重新选帧。')
-        const continuationSourceForPreview = typeof source === 'string' ? undefined : source
-        const pending = source === 'pending' ? '上一段成片仍在生成，出片后将自动补入尾帧。'
-          : source === 'missing' ? '先生成上一段视频，系统会自动补入成片尾帧。'
-            : lightingPlan.some(range => range.pendingCardId) ? '同场上一段正在制作，出片后将自动补入光线参考图。' : undefined
+        const source = manualScriptVideoContinuationSource(project, episodeId, card.id, tailChoice)
+        if (!source && tailChoice?.mode === 'manual')
+          warnings.add('手选尾帧的来源成片已不可用，请重新选帧或移除该参考。')
+        const lighting = await prepareScriptVideoLighting(lightingPlan)
         for (const warning of lighting.warnings) warnings.add(warning)
         const result = await previewScriptVideoPrompt({ card, assets: project.assets, episodeAssetIds: deliveryEpisodeAssetIds(project, episode), cast, stylePreset, projectId: id, episodeId,
           selection: hasSelection ? {
@@ -1483,11 +1375,11 @@ export function createScriptVideoRoutes(
           } : undefined,
           duration,
           promptMode: projectVideoPromptMode(project, promptMode),
-          continuationSource: continuationSourceForPreview,
+          continuationSource: source,
           lightingRanges: lighting.ranges.map(({ source, sceneKey, ...range }) => range),
         })
         for (const warning of result.warnings ?? []) warnings.add(warning)
-        return success(c, { ...result, ...(warnings.size && { warnings: [...warnings] }), ...(pending && { pending }) })
+        return success(c, { ...result, ...(warnings.size && { warnings: [...warnings] }) })
       } catch (error) {
         throw new ScriptVideoStoreError(safeTaskError(error), 422, 'VIDEO_PROMPT_PREVIEW')
       }
@@ -1506,16 +1398,18 @@ export function createScriptVideoRoutes(
         throw new ScriptVideoStoreError('视频模型配置或分镜无效')
       }
       const id = c.req.param('id'), episodeId = c.req.param('episodeId')
-      const { project, jobs } = await store.episodeSnapshot(id, episodeId, true)
+      const { project } = await store.episodeSnapshot(id, episodeId, true)
       const episode = episodeOf(project, episodeId)
-      const queued = queuedReferenceCards(project, episodeId)
-      const lightingPlans = Object.entries(planScriptVideoLighting(project, episodeId, jobs, queued))
+      const lightingPlans = Object.entries(planScriptVideoLighting(project, episodeId))
         .filter(([cardId]) => cardIds.includes(cardId))
-      const inputs = await Promise.all(episode.cards.filter((card: ScriptVideoCard) => cardIds.includes(card.id))
-        .map(async (card: ScriptVideoCard) => {
-          const source = await continuationSource(project, jobs, episodeId, card.id, queued)
-          return { card, source: source && typeof source !== 'string' ? source : undefined }
-        }))
+      const inputs = episode.cards.filter((card: ScriptVideoCard) => cardIds.includes(card.id))
+        .map((card: ScriptVideoCard) => {
+          const choice = card.referenceFrameSettings?.tail
+          const source = manualScriptVideoContinuationSource(project, episodeId, card.id, choice)
+          if (!source && choice?.mode === 'manual')
+            throw new ScriptVideoStoreError('手选尾帧的来源成片已不可用，请重新选帧或移除该参考。', 422, 'REFERENCE_FRAME_UNAVAILABLE')
+          return { card, source }
+        })
       const options = { configId, model, promptMode: projectVideoPromptMode(project, promptMode), cast: episode.production?.characters,
         stylePreset: episode.production?.stylePreset || project.settings?.stylePreset }
       try {
@@ -2418,23 +2312,15 @@ export function createScriptVideoRoutes(
         const session = scriptVideoSession(c.req.header(SESSION_HEADER))
         if (body.requestId !== undefined && !isVideoRequestId(body.requestId))
           throw new ScriptVideoStoreError('视频请求标识无效')
-        let snapshot = await store.episodeSnapshot(id, episodeId, true)
+        const snapshot = await store.episodeSnapshot(id, episodeId)
         const active = (job: ScriptVideoJob) => job.action === 'video' && job.episodeId === episodeId && job.cardId === cardId &&
           (job.status === 'queued' || job.status === 'running')
         const rejectActive = () => new ScriptVideoStoreError('此分镜已有视频任务正在提交或处理中', 409, 'VIDEO_ACTIVE')
         queue.assertCanSubmit(id, episodeId, cardId, session, body.requestId)
         if (snapshot.jobs.some(active)) throw rejectActive()
-        snapshot = await refreshVideoReferenceSources(snapshot, episodeId, cardId)
-        const queued = queuedReferenceCards(snapshot.project, episodeId, session, body.requestId)
-        // File and task lookups can wait outside the write queue. Recheck the
-        // episode and reservations at commit before handing anything to a provider.
-        const [source, rejected] = await Promise.all([
-          continuationSource(snapshot.project, snapshot.jobs, episodeId, cardId, queued),
-          Promise.all(snapshot.jobs.filter(job => job.episodeId === episodeId && job.cardId === cardId && job.status === 'failed' &&
-            job.code === 'SUBMISSION_UNKNOWN' && job.taskId).map(async job => ({
-              job, state: await dependencies.getScriptVideoGeneration(job.taskId!).catch(() => null),
-            }))),
-        ])
+        const rejected = await Promise.all(snapshot.jobs.filter(job =>
+          job.episodeId === episodeId && job.cardId === cardId && job.status === 'failed' && job.code === 'SUBMISSION_UNKNOWN' && job.taskId,
+        ).map(async job => ({ job, state: await dependencies.getScriptVideoGeneration(job.taskId!).catch(() => null) })))
         const prepared = await store.mutateEpisode<Pick<ScriptVideoGenerationInput, 'card' | 'assets' | 'episodeAssetIds' | 'cast' | 'stylePreset' | 'continuationSource' | 'resolution' | 'promptMode'> & {
           job: ScriptVideoJob
           lightingPlan: ReturnType<typeof planScriptVideoLighting>[string]
@@ -2446,14 +2332,6 @@ export function createScriptVideoRoutes(
             throw new ScriptVideoStoreError('视频生成已取消', 409, 'CANCELED')
           }
           if (record.jobs.some(active)) throw rejectActive()
-          if (record.episodeRevision !== snapshot.episodeRevision)
-            throw new ScriptVideoStoreError('分集刚刚更新，请重试生成', 409, 'CONFLICT')
-          const prior = previousScriptVideoCard(record.project, episodeId, cardId)
-          const snapshotPrior = previousScriptVideoCard(snapshot.project, episodeId, cardId)
-          if (prior?.episode.id !== snapshotPrior?.episode.id || prior?.episode.id !== episodeId &&
-              JSON.stringify(prior?.episode) !== JSON.stringify(snapshotPrior?.episode)) {
-            throw new ScriptVideoStoreError('上一集刚刚更新，请重试生成', 409, 'CONFLICT')
-          }
           requireStoryboardSource(episode)
           const card = episode.cards.find((item: any) => item.id === cardId)
           if (!card)
@@ -2465,10 +2343,9 @@ export function createScriptVideoRoutes(
               'CONFLICT',
             )
           const manualTail = card.referenceFrameSettings?.tail
-          if (manualTail?.mode === 'manual' && manualTail.sourceCardId &&
-              !previousScriptVideoRender(record.project, episodeId, cardId, manualTail.videoUrl,
-                manualTail.sourceCardId, manualTail.sourceEpisodeId)) {
-            throw new ScriptVideoStoreError('手选尾帧的来源成片已不可用，请重新选帧。', 422, 'REFERENCE_FRAME_UNAVAILABLE')
+          const source = manualScriptVideoContinuationSource(record.project, episodeId, cardId, manualTail)
+          if (!source && manualTail?.mode === 'manual') {
+            throw new ScriptVideoStoreError('手选尾帧的来源成片已不可用，请重新选帧或移除该参考。', 422, 'REFERENCE_FRAME_UNAVAILABLE')
           }
           const cast = episode.production?.characters
           const stylePreset = episode.production?.stylePreset || record.project.settings?.stylePreset
@@ -2523,17 +2400,7 @@ export function createScriptVideoRoutes(
               409,
               uncertain.code,
             )
-          const remainingQueued = queuedReferenceCards(record.project, episodeId, session, body.requestId)
-          if (source === 'pending' || source && typeof source !== 'string' && source.manualSeconds === undefined && remainingQueued.has(source.previousCardId)) {
-            throw new ScriptVideoStoreError('本段从上一段尾帧继续，请等待上一段视频生成完成', 409, 'CONTINUATION_PENDING')
-          }
-          if (source === 'missing') {
-            throw new ScriptVideoStoreError('本段从上一段尾帧继续，请先生成上一段视频', 409, 'CONTINUATION_REQUIRED')
-          }
-          const lightingPlan = planScriptVideoLighting(record.project, episodeId, record.jobs, remainingQueued)[cardId] || []
-          if (lightingPlan.some(range => range.pendingCardId)) {
-            throw new ScriptVideoStoreError('同场上一段正在制作，出片后将自动提取光线参考图', 409, 'LIGHTING_PENDING')
-          }
+          const lightingPlan = planScriptVideoLighting(record.project, episodeId)[cardId] || []
           const generation = {
             card: structuredClone(card), assets: structuredClone(record.project.assets),
             episodeAssetIds: deliveryEpisodeAssetIds(record.project, episode),
@@ -2555,11 +2422,6 @@ export function createScriptVideoRoutes(
                 if (task) task.code = item.code
               }
           const time = new Date().toISOString()
-          const frameChoices = card.referenceFrameSettings
-          const pickedPreviousEpisode = [frameChoices?.tail, ...Object.values(frameChoices?.lighting ?? {})]
-            .some(choice => choice?.mode === 'manual' && choice.sourceCardId)
-          const usesAutomaticSource = source?.manualSeconds === undefined && !!source ||
-            lightingPlan.some(plan => plan.previous || plan.source && plan.source.manualSeconds === undefined)
           const videoJob: ScriptVideoJob = {
             id: `job-${randomUUID()}`,
             projectId: id,
@@ -2568,7 +2430,7 @@ export function createScriptVideoRoutes(
             cardVersion: card.version,
             ...(body.requestId && { requestId: body.requestId, ownerSession: session || undefined }),
             videoDigestVersion: 10,
-            ...(pickedPreviousEpisode && !usesAutomaticSource && { videoIgnoresPredecessor: true }),
+            videoIgnoresPredecessor: true,
             videoModel: body.model.trim(),
             videoProvider: episode.modelName === body.model.trim() ? episode.modelProvider : undefined,
             videoPromptMode: promptMode,
@@ -2637,10 +2499,6 @@ export function createScriptVideoRoutes(
           if (current.status === 'canceled') return { result: false, recordChanged: false }
           current.status = 'running'
           current.taskId = submitted.taskId
-          if (lighting.checks.length) {
-            const durationScale = (current.videoDuration ?? resolveScriptVideoCardDuration(prepared.card)) / prepared.card.duration
-            current.lightingChecks = lighting.checks.map(check => ({ ...check, start: check.start * durationScale, end: check.end * durationScale }))
-          }
           if (submitted.referenceNames) current.videoReferenceNames = submitted.referenceNames
           current.updatedAt = new Date().toISOString()
           const task = record.project.episodes

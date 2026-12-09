@@ -523,7 +523,7 @@
             v-else
             type="button"
             class="sv-button sv-primary"
-            :disabled="isGenerating || waitingForFinalPrompt || !!actionWarnings.length"
+            :disabled="isGenerating || !!frameEditor?.changing.value || !!actionWarnings.length"
             :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
             @click="$emit('generate')"
           >

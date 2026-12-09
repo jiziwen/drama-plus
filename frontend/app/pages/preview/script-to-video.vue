@@ -449,14 +449,9 @@
             :restored-revision="selectedRestoredRevision"
             @cancel-revision="cancelTextGeneration"
             @consume-restored-revision="clearRestoredRevision"
-            :running="
-              videoRequestPending || videoCanceling || activeCardIds.includes(selectedCard.id) || tasks.some(
-                (t) =>
-                  t.cardId === selectedCard?.id && t.status === 'processing',
-              )
-            "
+            :running="selectedVideoRunning"
             :can-cancel-video="canCancelSelectedVideo"
-            :canceling-video="videoCanceling || !!selectedVideoTask && cancelingVideo.has(selectedVideoTask.id)"
+            :canceling-video="selectedVideoCanceling"
             @update="updateCard"
             @generate="requestVideoGeneration([selectedCard!.id], { allowMissingReferences: true })"
             @cancel-video="cancelVideoGeneration(selectedVideoTask, selectedCard!.id)"
@@ -541,7 +536,7 @@
                     variant="inspector"
                     :options="videoResolutionOptions"
                     :searchable="false"
-                    :disabled="!selectedCard || videoModelLoading || videoSelectionPending || videoRequestPending"
+                    :disabled="!selectedCard || videoModelLoading || videoSelectionPending || !!selectedVideoRun"
                   />
                   <p v-if="videoResolutionHint" class="vp-field-hint">{{ videoResolutionHint }}</p>
                 </div>
@@ -556,7 +551,7 @@
                   variant="inspector"
                   :options="videoDurationOptions"
                   :searchable="false"
-                  :disabled="!currentEpisode.modelMaxDuration || videoRequestPending"
+                  :disabled="!currentEpisode.modelMaxDuration || !!selectedVideoRun"
                 />
                 <p v-if="videoDurationHint" class="vp-field-hint" :class="{ 'vp-duration-warning': selectedVideoDurationIssue }">
                   {{ videoDurationHint }}
@@ -565,16 +560,13 @@
             </div>
           </details>
           <div class="vp-inspector-actions">
-            <p v-if="videoTailWaiting" class="vp-field-hint" role="status">
-              等待上一段出片，出片后接续生成。
-            </p>
-            <button v-if="activeVideoRun || videoCanceling" class="btn vp-wide" type="button" :disabled="videoCanceling" @click="cancelVideoGeneration()">
+            <button v-if="videoRequestPending || videoCanceling" class="btn vp-wide" type="button" :disabled="videoCanceling" @click="cancelVideoGeneration()">
               <X :size="13" />{{ videoCanceling ? '正在取消…' : '取消本集视频生成' }}
             </button>
             <button v-else
               class="btn vp-wide"
               type="button"
-              :disabled="!cards.length || running || !!activeCardIds.length || batchVideoBlocked"
+              :disabled="!cards.length || running || !!activeCardIds.length || batchVideoBlocked || frameEditor.changing.value"
               :aria-describedby="batchVideoBlocked ? 'vp-episode-checks-summary' : undefined"
               @click="requestVideoGeneration(cards.map(card => card.id))"
             >
@@ -1966,6 +1958,7 @@ import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vu
 import { useScriptVideoAssetImageProgress } from '~/composables/useScriptVideoAssetImageProgress'
 import { useScriptVideoCrossProjectImages } from '~/composables/useScriptVideoCrossProjectImages'
 import { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
+import { useScriptVideoRuns, type VideoRun } from '~/composables/useScriptVideoRuns'
 import { usesJimengVideo } from '~/utils/jimengVideo'
 import { splitScriptVideoDeliveryPrefix } from '../../../../backend/src/services/script-video-final-prompt-edit'
 import { formatJimengScriptPrompt } from '../../../../backend/src/services/jimeng-reference-labels'
@@ -1981,8 +1974,6 @@ import {
 } from '../../../../backend/src/services/script-video-style'
 import { buildScriptVideoDelivery, getScriptVideoMissingVoices, scriptVideoDeliveryTags, type ScriptVideoContinuation, type ScriptVideoLightingRange } from '../../../../backend/src/services/script-video-delivery'
 import { extractScriptVideoPromptDuration, resolveScriptVideoCardDuration, scriptVideoModelDuration } from '../../../../backend/src/services/script-video-capabilities'
-import { buildScriptVideoEpisodeLightingPlan } from '../../../../backend/src/services/script-video-lighting-plan'
-import { previousScriptVideoCard } from '../../../../backend/src/services/script-video-predecessor'
 import { DEFAULT_VIDEO_PROMPT_MODE, isVideoPromptMode, type ScriptVideoPromptMode } from '../../../../backend/src/services/video-prompt-mode'
 import {
   customStoryboardTemplateId,
@@ -2010,7 +2001,6 @@ import { scriptVideoAssetBindingIssues } from '../../../../backend/src/services/
 import type { ScriptVideoAssetPlan } from '../../../../backend/src/services/script-video-asset-plan'
 import { buildScriptVideoAssetPackage } from '../../../../backend/src/services/script-video-asset-package'
 import { isScriptVideoEpisodeProgress, SCRIPT_VIDEO_EPISODE_PROGRESS_OPTIONS, type ScriptVideoEpisodeProgress } from '../../../../backend/src/services/script-video-episode-progress'
-import { getScriptVideoContinuationScene } from '../../../../backend/src/services/script-video-scene-boundary'
 import {
   hasScriptVideoStoryboard,
   scriptVideoCardPlayback,
@@ -3670,7 +3660,7 @@ const videoResolution = computed({
     ? savedVideoResolution.value : '',
   set: (value: string) => {
     const card = selectedCard.value
-    if (!card || !episodeOpen.value || videoSelectionPending.value || videoRequestPending.value) return
+    if (!card || !episodeOpen.value || videoSelectionPending.value || selectedVideoRun.value) return
     const selected = normalizeScriptVideoResolution(value)
     if (value !== '' && (!selected || !modelResolutions.value.includes(selected))) return
     const episode = currentEpisode.value
@@ -3701,7 +3691,7 @@ const videoDuration = computed<number | string>({
   get: () => selectedCard.value ? (currentEpisode.value.videoDurations?.[selectedCard.value.id] ?? '') : '',
   set: (value) => {
     const card = selectedCard.value
-    if (!card || !episodeOpen.value || videoRequestPending.value) return
+    if (!card || !episodeOpen.value || selectedVideoRun.value) return
     const episode = currentEpisode.value
     const durations = { ...episode.videoDurations }
     if (value === '') delete durations[card.id]
@@ -5762,7 +5752,7 @@ const processingSegmentIds = computed(() => new Set(tasks.value.filter(task => t
 function segmentDisplayStatus(card: PreviewCard) {
   if (queuedCardIds.value.includes(card.id)) return 'queued'
   if (activeCardIds.value.includes(card.id) || processingSegmentIds.value.has(card.id)) return 'generating'
-  const pending = activeVideoRun.value?.cardStatuses.get(card.id)
+  const pending = videoRunForCard(episodeKey.value, card.id)?.cardStatuses.get(card.id)
   if (pending) return pending
   if (segmentPlayback.value.get(card.id)?.kind === 'previous') return 'previous'
   const latest = latestTaskByCard.value.get(card.id)
@@ -5955,24 +5945,11 @@ type VideoGenerationRequest = {
   promptMode: ScriptVideoPromptMode
   allowMissingReferences: boolean
 }
-type VideoSubmission = number | 'needs-approval' | undefined
 const pendingVideoRetry = ref<(VideoGenerationRequest & { jobs: Map<string, string> }) | null>(null)
-type VideoRun = {
-  id: string
-  controller: AbortController
-  cardIds: string[]
-  promptMode: ScriptVideoPromptMode
-  allowMissingReferences: boolean
-  cardStatuses: Map<string, 'queued' | 'generating'>
-  waitingToSubmit: Set<string>
-}
-const activeVideoRequests = ref(new Map<string, VideoRun>())
-const activeVideoRun = computed(() => activeVideoRequests.value.get(episodeKey.value))
+const { activeVideoRequests, activeVideoRuns, videoRunForCard, startVideoRun, finishVideoRun, enqueueVideoSubmission } = useScriptVideoRuns(episodeKey)
 const cancelingVideo = ref(new Set<string>())
 const videoCanceling = computed(() => cancelingVideo.value.has(episodeKey.value))
-const activeTailWaits = ref(new Map<string, number>())
-const videoRequestPending = computed(() => activeVideoRequests.value.has(episodeKey.value))
-const videoTailWaiting = computed(() => activeTailWaits.value.has(episodeKey.value))
+const videoRequestPending = computed(() => activeVideoRuns.value.length > 0)
 const latestTaskByCard = computed(
   () => indexVideoTasks(tasks.value),
 )
@@ -5986,32 +5963,39 @@ const selectedVideoTask = computed(() => {
   const task = latestTaskByCard.value.get(selectedCardId.value)
   return task?.status === 'processing' ? task : undefined
 })
-const canCancelSelectedVideo = computed(() => {
-  const run = activeVideoRun.value
-  return !!selectedVideoTask.value || run?.cardIds.length === 1 && run.cardIds[0] === selectedCardId.value
-})
+const selectedVideoRun = computed(() => videoRunForCard(episodeKey.value, selectedCardId.value))
+const selectedVideoCanceling = computed(() => videoCanceling.value || cancelingVideo.value.has(`${episodeKey.value}/${selectedCardId.value}`))
+const selectedVideoRunning = computed(() => !!selectedVideoRun.value || selectedVideoCanceling.value ||
+  activeCardIds.value.includes(selectedCardId.value) || tasks.value.some(task => task.cardId === selectedCardId.value && task.status === 'processing'))
+const canCancelSelectedVideo = computed(() => !!selectedVideoTask.value || selectedVideoRun.value?.cardIds.length === 1 || selectedVideoCanceling.value)
 async function cancelVideoGeneration(task?: Task, cardId?: string) {
   const projectId = currentProject.value.id, episodeId = currentEpisode.value.id
   const scope = `${projectId}/${episodeId}`
-  const key = task?.id ?? scope
+  const targetCardId = task?.cardId ?? cardId
+  const key = targetCardId ? `${scope}/${targetCardId}` : scope
   if (cancelingVideo.value.has(key) || videoCanceling.value || !isSelectedEpisode(projectId, episodeId)) return
-  const run = !task ? activeVideoRequests.value.get(scope) : undefined
+  const runs = task ? [] : activeVideoRuns.value.filter(run => !cardId || run.cardIds.length === 1 && run.cardIds[0] === cardId)
+  if (!task && !runs.length) return
   cancelingVideo.value.add(key)
-  if (run) {
-    run.controller.abort()
-    run.cardStatuses.clear()
-  }
+  for (const run of runs) run.controller.abort()
   try {
-    const result = await scriptVideoRequest<{ canceled: number; upstreamUnconfirmed: number }>(
-      `/projects/${projectId}/episodes/${episodeId}/video-cancel`, 'POST',
-      { ...(task && { jobIds: [task.id] }), ...(cardId && { cardId }), ...(run && { requestId: run.id }) },
-    )
-    if (run && activeVideoRequests.value.get(scope)?.id === run.id) activeVideoRequests.value.delete(scope)
+    const cancel = (target: { jobIds?: string[]; requestId?: string }) =>
+      scriptVideoRequest<{ canceled: number; upstreamUnconfirmed: number }>(
+        `/projects/${projectId}/episodes/${episodeId}/video-cancel`, 'POST',
+        { ...target, ...(cardId && { cardId }) },
+      )
+    const results = await Promise.allSettled(task ? [cancel({ jobIds: [task.id] })] : runs.map(async run => {
+      const result = await cancel({ requestId: run.id })
+      finishVideoRun(run)
+      return result
+    }))
     await refreshProject(projectId, episodeId).catch(() =>
       toast.error('取消请求已处理，任务列表加载失败。刷新页面可查看最新状态。'),
     )
-    if (result.upstreamUnconfirmed) toast.info('已停止站内等待。未确认服务商已取消，可能仍在生成或已计费。')
-    else if (result.canceled || run) toast.info('视频生成已取消')
+    const failure = results.find(result => result.status === 'rejected')
+    if (failure) throw failure.reason
+    if (results.some(result => result.status === 'fulfilled' && result.value.upstreamUnconfirmed)) toast.info('已停止站内等待。未确认服务商已取消，可能仍在生成或已计费。')
+    else if (runs.length || results.some(result => result.status === 'fulfilled' && result.value.canceled)) toast.info('视频生成已取消')
     else toast.info('该视频任务已结束')
   } catch (error) {
     toast.error(error instanceof Error ? error.message : '取消视频生成失败，请重试')
@@ -6161,19 +6145,10 @@ function readyVideoCardIds(request: VideoGenerationRequest) {
   }
   return ready
 }
-function pendingVideoTask(episode: PreviewEpisode, card: PreviewCard) {
-  return episode.tasks.filter(task => task.cardId === card.id && task.cardVersion === card.version && task.status === 'processing').at(-1)
-}
 function videoEpisode(projectId: string, episodeId: string) {
   return projects.value
     .find((project) => project.id === projectId)
     ?.episodes.find((item) => item.id === episodeId)
-}
-async function loadPreviousVideoEpisode(projectId: string, episodeId: string, signal?: AbortSignal) {
-  const project = projects.value.find(item => item.id === projectId)
-  const index = project?.episodes.findIndex(item => item.id === episodeId) ?? -1
-  const previous = project?.episodes[index - 1]
-  if (previous?._loaded === false) await refreshProject(projectId, previous.id, signal, false)
 }
 function videoTaskError(task: { status?: Task['status']; code?: string; error?: string; canRecover?: boolean }) {
   if (task.status === 'canceled') return task.error || ''
@@ -6198,13 +6173,13 @@ function openVideoRetry(request: VideoGenerationRequest, jobs = retryJobs(reques
   if (!jobs.size) return false
   // A different workspace may be visible by the time a provider reports an
   // uncertain submission. The failed task in the source episode retains its retry action.
-  if (!isSelectedEpisode(request.projectId, request.episodeId)) return true
+  if (!isSelectedEpisode(request.projectId, request.episodeId) || dialog.value === 'video-retry' && pendingVideoRetry.value) return true
   pendingVideoRetry.value = { ...request, jobs }
   dialog.value = 'video-retry'
   return true
 }
 async function requestVideoGeneration(cardIds: string[], { allowMissingReferences = false } = {}) {
-  if (cardIds.some(id => activeCardIds.value.includes(id))) return
+  if (cardIds.some(id => activeCardIds.value.includes(id) || videoRunForCard(episodeKey.value, id))) return
   if (videoModelLoading.value || videoSelectionPending.value) { toast.info('正在读取视频模型，请稍后再试'); return }
   if (!navigator.onLine) { toast.info('联网后可生成视频'); return }
   const episode = currentEpisode.value
@@ -6251,73 +6226,49 @@ function reportVideoError(projectId: string, episodeId: string, message: string)
   const source = [project?.title, episode?.number ? `第${episode.number}集` : episode?.title].filter(Boolean).join(' · ')
   toast.error(`${source || '原分集'}：${message}`)
 }
-async function refreshVideoEpisodeAfterTaskUpdate(projectId: string, episodeId: string, signal = requestController.signal) {
-  // The task was already accepted or reached a terminal state on the server.
-  // A temporarily unavailable UI snapshot must not interrupt dependent segments.
+async function refreshVideoEpisodeAfterTaskUpdate(projectId: string, episodeId: string) {
   try {
-    await refreshProject(projectId, episodeId, AbortSignal.any([signal, AbortSignal.timeout(8000)]))
+    await refreshProject(projectId, episodeId, AbortSignal.any([requestController.signal, AbortSignal.timeout(8000)]))
   } catch { /* The next episode activity refresh will update the cached snapshot. */ }
 }
 async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: Map<string, string>) {
   const { projectId, episodeId } = request
   const scope = `${projectId}/${episodeId}`
-  const run = reactive<VideoRun>({
-    id: previewId('video-request'), controller: new AbortController(), cardIds: request.cardIds,
+  const episode = videoEpisode(projectId, episodeId)
+  if (!alive || !episode || !isSelectedEpisode(projectId, episodeId) || videoModelLoading.value || videoSelectionPending.value ||
+      cancelingVideo.value.has(scope) || request.cardIds.some(id => videoRunForCard(scope, id) || cancelingVideo.value.has(`${scope}/${id}`))) return
+  const run = startVideoRun({
+    id: previewId('video-request'), scope, cardIds: request.cardIds,
     promptMode: request.promptMode, allowMissingReferences: request.allowMissingReferences,
-    cardStatuses: new Map(), waitingToSubmit: new Set(),
   })
-  let episode = videoEpisode(projectId, episodeId)
-  let project = projects.value.find(item => item.id === projectId)
-  if (!alive || !project || !episode || !isSelectedEpisode(projectId, episodeId) || videoModelLoading.value || videoSelectionPending.value ||
-      activeVideoRequests.value.has(scope) || cancelingVideo.value.has(scope)) return
   const canContinue = () => alive && !run.controller.signal.aborted && !!videoEpisode(projectId, episodeId)
-  const selected = new Set(request.cardIds)
   const initialTasks = indexVideoTasksForGeneration(episode.tasks)
-  const scheduled = new Map<string, Promise<VideoSubmission>>()
-  const waits = new Map<number, Promise<boolean>>()
-  function waitForRender(taskId: number, sourceEpisodeId = episodeId) {
-    let wait = waits.get(taskId)
-    if (!wait) {
-      wait = waitForVideoTail(projectId, episodeId, taskId, run.controller.signal, sourceEpisodeId)
-      waits.set(taskId, wait)
+  async function submit(cardId: string): Promise<'needs-approval' | undefined> {
+    if (!canContinue()) return
+    const current = videoEpisode(projectId, episodeId)
+    const card = current?.cards.find(item => item.id === cardId)
+    if (!current || !card) return
+    const task = indexVideoTasksForGeneration(current.tasks).get(cardId)
+    if (task?.status === 'processing') return
+    if (task && isVideoDeliveryRecovery(task)) {
+      await recoverFailedVideo(projectId, episodeId, task)
+      return
     }
-    return wait
-  }
-  const blocked: Array<{ segment: number; previous: string }> = []
-  let submitting = Promise.resolve()
-  function submit(cardId: string) {
-    const next = submitting.then(async (): Promise<VideoSubmission> => {
-      if (!canContinue()) return
-      const current = videoEpisode(projectId, episodeId)
-      const card = current?.cards.find(item => item.id === cardId)
-      if (!current || !card) return
-      const task = indexVideoTasksForGeneration(current.tasks).get(cardId)
-      if (task?.status === 'processing') return task.taskId
-      if (task && isVideoDeliveryRecovery(task)) return recoverFailedVideo(projectId, episodeId, task)
-      const uncertainJob = retryJobs({ ...request, cardIds: [cardId] }).get(cardId)
-      const uncertain = !!uncertainJob
-      const approved = uncertain && approvedJobs?.get(cardId) === uncertainJob
-      if (uncertain && !approved) return 'needs-approval'
-      run.cardStatuses.set(cardId, 'generating')
-      return generateCard(card, projectId, episodeId, approved, request.durations?.[cardId], run)
-    })
-    submitting = next.then(() => {}, () => {})
-    return next
+    const uncertainJob = retryJobs({ ...request, cardIds: [cardId] }).get(cardId)
+    const approved = !!uncertainJob && approvedJobs?.get(cardId) === uncertainJob
+    if (uncertainJob && !approved) return 'needs-approval'
+    return generateCard(card, projectId, episodeId, approved, request.durations?.[cardId], run)
   }
 
-  activeVideoRequests.value.set(scope, run)
   const queuePath = `/projects/${projectId}/episodes/${episodeId}/video-queue`
   const toReserve = request.cardIds.filter(id => initialTasks.get(id)?.status !== 'processing' && !isVideoDeliveryRecovery(initialTasks.get(id)))
   let reserved = false, renewing = false
   let keepQueue: ReturnType<typeof setInterval> | undefined
   try {
-    await saveProjectNow(projectId)
+    await enqueueVideoSubmission(scope, async () => {
+      if (canContinue()) await saveProjectNow(projectId)
+    })
     if (!canContinue()) return
-    if (selected.has(episode.cards[0]?.id || '')) await loadPreviousVideoEpisode(projectId, episodeId, run.controller.signal)
-    if (!canContinue()) return
-    project = projects.value.find(item => item.id === projectId)!
-    episode = videoEpisode(projectId, episodeId)!
-    const lightingPlan = episodeLightingPlan(project, episode)
     if (toReserve.length) {
       await scriptVideoRequest(queuePath, 'POST', { requestId: run.id, cardIds: toReserve }, run.controller.signal)
       reserved = true
@@ -6333,71 +6284,16 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
         finally { renewing = false }
       }, 30_000)
     }
-    for (const [index, card] of episode.cards.entries()) {
-      if (!selected.has(card.id)) continue
-      const predecessor = previousScriptVideoCard(project, episodeId, card.id)
-      const previous = predecessor?.card
-      const sourceEpisodeId = predecessor?.episode.id || episodeId
-      const precedingSubmission = previous && sourceEpisodeId === episodeId ? scheduled.get(previous.id) : undefined
-      const existing = initialTasks.get(card.id)
-      const alreadySubmitted = existing?.status === 'processing' ||
-        isVideoDeliveryRecovery(existing)
-      if (!alreadySubmitted) run.cardStatuses.set(card.id, 'queued')
-      const needsTail = !alreadySubmitted && previous && !card.referenceFrameSettings?.tail &&
-        getScriptVideoContinuationScene(previous, card, project.assets)
-      const automaticRanges = (lightingPlan[card.id] || []).filter(range => !card.referenceFrameSettings?.lighting?.[range.firstShot])
-      const sceneKeys = new Set(automaticRanges.map(range => range.sceneKey))
-      const previousTask = previous && (sourceEpisodeId === episodeId ? initialTasks : indexVideoTasks(predecessor!.episode.tasks)).get(previous.id)
-      const pendingLighting = !alreadySubmitted && previous && lightingPlan[previous.id]?.some(range => sceneKeys.has(range.sceneKey))
-        ? precedingSubmission || (previousTask?.status === 'processing' ? previousTask.taskId : undefined)
-        : undefined
-      scheduled.set(card.id, (async (): Promise<VideoSubmission> => {
-        if (needsTail) {
-          let ready = false
-          if (precedingSubmission) {
-            const prior = await precedingSubmission
-            if (prior === 'needs-approval') return prior
-            if (prior) ready = await waitForRender(prior, sourceEpisodeId)
-          }
-          if (!ready) {
-            const current = videoEpisode(projectId, sourceEpisodeId)
-            const source = current?.cards.find(item => item.id === previous.id)
-            const task = current && source && pendingVideoTask(current, source)
-            if (task?.taskId) ready = await waitForRender(task.taskId, sourceEpisodeId)
-            const latest = videoEpisode(projectId, sourceEpisodeId)?.cards.find(item => item.id === previous.id)
-            ready ||= !!(latest && officialScriptVideoUrl(latest) && (!task || task.taskId))
-          }
-          if (!ready) {
-            if (canContinue()) blocked.push({ segment: index + 1, previous: sourceEpisodeId === episodeId
-              ? `第 ${predecessor!.index + 1} 段` : `第 ${predecessor!.episode.number} 集第 ${predecessor!.index + 1} 段` })
-            return
-          }
-        }
-        if (pendingLighting) {
-          const taskId = await pendingLighting
-          if (taskId === 'needs-approval') return
-          if (taskId) await waitForRender(taskId, sourceEpisodeId)
-        }
-        return submit(card.id)
-      })())
-    }
-    const results = await Promise.all([...scheduled].map(async ([id, result]) => {
+    const results = await Promise.all(request.cardIds.map(async id => {
       try {
-        return [id, await result] as const
+        return await submit(id) === 'needs-approval' ? id : undefined
       } finally {
         run.cardStatuses.delete(id)
         run.waitingToSubmit.delete(id)
       }
     }))
     if (!canContinue()) return
-    if (blocked.length === 1) {
-      const [{ segment, previous }] = blocked
-      reportVideoError(projectId, episodeId, `第 ${segment} 段需要${previous}的尾帧，请等${previous}出片后再生成。`)
-    } else if (blocked.length > 1) {
-      const segments = blocked.map(item => item.segment).sort((a, b) => a - b).join('、')
-      reportVideoError(projectId, episodeId, `第 ${segments} 段需要上一段的尾帧。请等各自承接的上一段出片后再生成。`)
-    }
-    const needsApproval = results.filter(([, result]) => result === 'needs-approval').map(([id]) => id)
+    const needsApproval = results.filter(id => id !== undefined)
     if (needsApproval.length) openVideoRetry({ ...request, cardIds: needsApproval })
   } catch (error) {
     if (!run.controller.signal.aborted) reportVideoError(projectId, episodeId, error instanceof Error ? error.message : '生成任务未提交')
@@ -6405,46 +6301,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
     clearInterval(keepQueue)
     if (reserved) void scriptVideoRequest(queuePath, 'DELETE', { requestId: run.id }).catch(() => {})
     if (isSelectedEpisode(projectId, episodeId)) requestActivityRefresh?.()
-    if (activeVideoRequests.value.get(scope)?.id === run.id) activeVideoRequests.value.delete(scope)
-  }
-}
-async function waitForVideoTail(projectId: string, episodeId: string, taskId: number, runSignal: AbortSignal, sourceEpisodeId = episodeId) {
-  const scope = `${projectId}/${episodeId}`
-  const canContinue = () => alive && !runSignal.aborted && !!videoEpisode(projectId, episodeId)
-  activeTailWaits.value.set(scope, (activeTailWaits.value.get(scope) || 0) + 1)
-  try {
-    let failures = 0
-    while (canContinue()) {
-      const signal = AbortSignal.any([requestController.signal, runSignal, AbortSignal.timeout(10_000)])
-      try {
-        const state = await scriptVideoRequest<{ status: Task['status']; videoUrl?: string }>(
-          `/projects/${projectId}/video/${taskId}`, 'GET', undefined, signal,
-        )
-        if (!canContinue()) return false
-        if (state.status !== 'processing') {
-          await refreshVideoEpisodeAfterTaskUpdate(projectId, sourceEpisodeId, signal)
-          return state.status === 'completed' && !!state.videoUrl
-        }
-        failures = 0
-      } catch {
-        if (++failures >= 3 || !canContinue()) return false
-      }
-      await new Promise<void>(resolve => {
-        function finish() {
-          clearTimeout(timer)
-          runSignal.removeEventListener('abort', finish)
-          resolve()
-        }
-        const timer = setTimeout(finish, 5000)
-        runSignal.addEventListener('abort', finish, { once: true })
-        if (runSignal.aborted) finish()
-      })
-    }
-    return false
-  } finally {
-    const remaining = (activeTailWaits.value.get(scope) || 1) - 1
-    if (remaining) activeTailWaits.value.set(scope, remaining)
-    else activeTailWaits.value.delete(scope)
+    finishVideoRun(run)
   }
 }
 async function recoverFailedVideo(projectId: string, episodeId: string, task: Task) {
@@ -6454,7 +6311,6 @@ async function recoverFailedVideo(projectId: string, episodeId: string, task: Ta
   try {
     await scriptVideoRequest(`/projects/${projectId}/video/${taskId}/recover`, 'POST')
     await refreshVideoEpisodeAfterTaskUpdate(projectId, episodeId)
-    return taskId
   } catch (error) {
     reportVideoError(projectId, episodeId, error instanceof Error ? error.message : '恢复视频任务失败')
   } finally {
@@ -6476,7 +6332,7 @@ async function generateCard(
   confirmedRetry: boolean,
   duration: number | undefined,
   run: VideoRun,
-): Promise<VideoSubmission> {
+): Promise<'needs-approval' | undefined> {
   const voiceReplacement = pendingAudioEdits(projectId)
   if (voiceReplacement) await voiceReplacement
   if (!alive || run.controller.signal.aborted) return
@@ -6539,39 +6395,43 @@ async function generateCard(
     }
   }
   try {
-    await saveProjectNow(project.id)
-    if (!alive || run.controller.signal.aborted) return
-    const saved = projects.value.find(item => item.id === projectId)
-    const current = saved?.episodes.find(item => item.id === episodeId)
-    const latest = current?.cards.find(item => item.id === card.id)
-    if (!saved || !current || !latest) return
-    const savedDurationIssue = videoDurationIssue(current, duration ?? resolveScriptVideoCardDuration(latest))
-    if (savedDurationIssue) {
-      reportVideoError(projectId, episodeId, savedDurationIssue)
-      return
-    }
-    const materialWarning = videoMaterialWarning(latest, saved.assets, deliveryOptions(saved, current, promptMode), run.allowMissingReferences)
-    if (materialWarning) {
-      reportVideoError(projectId, episodeId, materialWarning)
-      return
-    }
-    const path = `/projects/${project.id}/episodes/${episode.id}/cards/${card.id}/video`
-    const payload = {
-      expectedCardVersion: latest.version,
-      configId: current.modelConfigId,
-      model: current.modelName,
-      aspectRatio: current.aspectRatio,
-      resolution: effectiveVideoResolution(current, saved, latest.id),
-      requestId: run.id,
-      promptMode,
-      ...(run.allowMissingReferences && { allowMissingReferences: true }),
-      ...(duration === undefined ? {} : { duration }),
-      ...(confirmedRetry ? { confirmRetryAfterUnknown: true } : {}),
-    }
-    run.waitingToSubmit.delete(card.id)
-    const result = await scriptVideoRequest<{ taskId: number }>(path, 'POST', payload)
+    const result = await enqueueVideoSubmission(run.scope, async () => {
+      if (!alive || run.controller.signal.aborted) return
+      run.cardStatuses.set(card.id, 'generating')
+      await saveProjectNow(project.id)
+      if (!alive || run.controller.signal.aborted) return
+      const saved = projects.value.find(item => item.id === projectId)
+      const current = saved?.episodes.find(item => item.id === episodeId)
+      const latest = current?.cards.find(item => item.id === card.id)
+      if (!saved || !current || !latest) return
+      const savedDurationIssue = videoDurationIssue(current, duration ?? resolveScriptVideoCardDuration(latest))
+      if (savedDurationIssue) {
+        reportVideoError(projectId, episodeId, savedDurationIssue)
+        return
+      }
+      const materialWarning = videoMaterialWarning(latest, saved.assets, deliveryOptions(saved, current, promptMode), run.allowMissingReferences)
+      if (materialWarning) {
+        reportVideoError(projectId, episodeId, materialWarning)
+        return
+      }
+      const path = `/projects/${project.id}/episodes/${episode.id}/cards/${card.id}/video`
+      const payload = {
+        expectedCardVersion: latest.version,
+        configId: current.modelConfigId,
+        model: current.modelName,
+        aspectRatio: current.aspectRatio,
+        resolution: effectiveVideoResolution(current, saved, latest.id),
+        requestId: run.id,
+        promptMode,
+        ...(run.allowMissingReferences && { allowMissingReferences: true }),
+        ...(duration === undefined ? {} : { duration }),
+        ...(confirmedRetry ? { confirmRetryAfterUnknown: true } : {}),
+      }
+      run.waitingToSubmit.delete(card.id)
+      return scriptVideoRequest<{ taskId: number }>(path, 'POST', payload)
+    })
+    if (!result || run.controller.signal.aborted) return
     await refreshVideoEpisodeAfterTaskUpdate(project.id, episodeId)
-    return result.taskId
   } catch (error: any) {
     if (run.controller.signal.aborted || error instanceof ScriptVideoRequestError && error.code === 'CANCELED') return
     if (
@@ -6587,11 +6447,6 @@ async function generateCard(
     }
     reportVideoError(projectId, episodeId, videoTaskError({ code: error.code, error: error.message }) || '视频提交失败')
   }
-}
-function episodeLightingPlan(project: PreviewProject, episode: PreviewEpisode): ReturnType<typeof buildScriptVideoEpisodeLightingPlan> {
-  return episode.cards.some(card => card.shots?.length)
-    ? buildScriptVideoEpisodeLightingPlan(project, episode.id)
-    : {}
 }
 function deliveryOptions(project: PreviewProject, episode: PreviewEpisode, promptMode?: ScriptVideoPromptMode) {
   const plannedIds = episode.assetPlan?.assetIds ?? episode.allowedAssetIds
@@ -6615,16 +6470,12 @@ function deliveryOptions(project: PreviewProject, episode: PreviewEpisode, promp
     ...(episodeAssetIds && { episodeAssetIds }),
   }
 }
+function manualVideoReferenceChoices(card: PreviewCard) {
+  return [card.referenceFrameSettings?.tail, ...Object.values(card.referenceFrameSettings?.lighting ?? {})]
+    .flatMap(choice => choice?.mode === 'manual' ? [choice] : [])
+}
 async function deliveryContinuations(project: PreviewProject, episode: PreviewEpisode, cards: PreviewCard[], promptMode: ScriptVideoPromptMode) {
-  if (cards.some(card => card.id === episode.cards[0]?.id)) await loadPreviousVideoEpisode(project.id, episode.id)
-  project = projects.value.find(item => item.id === project.id) || project
-  episode = project.episodes.find(item => item.id === episode.id) || episode
-  const plan = episodeLightingPlan(project, episode)
-  const cardIds = cards.filter(card => {
-    const previous = previousScriptVideoCard(project, episode.id, card.id)?.card
-    return card.referenceFrameSettings?.tail?.mode === 'manual' || Object.values(card.referenceFrameSettings?.lighting || {}).some(choice => choice.mode === 'manual') ||
-      plan[card.id]?.length || previous && getScriptVideoContinuationScene(previous, card, project.assets)
-  }).map(card => card.id)
+  const cardIds = cards.filter(card => manualVideoReferenceChoices(card).length > 0).map(card => card.id)
   if (!cardIds.length) return { continuations: {}, lightingRanges: {} }
   await saveProjectNow(project.id)
   const prepared = await scriptVideoRequest<{
@@ -6664,8 +6515,7 @@ function draftFinalPrompt(project: PreviewProject, episode: PreviewEpisode, card
     }),
     missingVoices: delivery.missingVoices,
     warnings: [...new Set([saveWarning, ...(delivery.warnings || [])])],
-    ...((episode.cards[0]?.id !== card.id || project.episodes.findIndex(item => item.id === episode.id) > 0) &&
-      { pending: '本机草稿未核对上一段的续接尾帧及同场光线参考图，需同步后确认。' }),
+    ...(manualVideoReferenceChoices(card).length > 0 && { pending: '本机草稿未核对已选参考帧，需同步后确认。' }),
   }
 }
 async function loadFinalPrompt(
@@ -7816,7 +7666,6 @@ async function confirmAssetDeletion() {
   }
 }
 const sharedActivity = ref<{ scope: string; activeCardIds: string[]; queuedCardIds: string[] }>({ scope: '', activeCardIds: [], queuedCardIds: [] })
-const referenceSourceActivity = ref<{ scope: string; episodeId: string; queuedCardIds: string[] }>({ scope: '', episodeId: '', queuedCardIds: [] })
 const activeCardIds = computed(() => sharedActivity.value.scope === episodeKey.value ? sharedActivity.value.activeCardIds : [])
 const queuedCardIds = computed(() => sharedActivity.value.scope === episodeKey.value ? sharedActivity.value.queuedCardIds : [])
 const frameEditor = useScriptVideoReferenceFrames(
@@ -7825,21 +7674,12 @@ const frameEditor = useScriptVideoReferenceFrames(
   () => {
     const card = selectedCard.value, episode = currentEpisode.value, project = currentProject.value
     if (!episodeOpen.value || stage.value !== 'production' || !card) return ''
-    const isFirst = episode.cards[0]?.id === card.id
-    const previousEpisode = isFirst ? project.episodes[project.episodes.findIndex(item => item.id === episode.id) - 1] : undefined
-    const manualChoices = [card.referenceFrameSettings?.tail, ...Object.values(card.referenceFrameSettings?.lighting || {})]
-    const externalSourceIds = new Set(manualChoices.flatMap(choice => choice?.mode === 'manual' && choice.sourceEpisodeId ? [choice.sourceEpisodeId] : []))
-    const sources = previousEpisode ? new Set([...externalSourceIds, previousEpisode.id]) : externalSourceIds
-    const queued = isFirst && referenceSourceActivity.value.scope === episodeKey.value &&
-      referenceSourceActivity.value.episodeId === previousEpisode?.id ? referenceSourceActivity.value.queuedCardIds : []
-    return JSON.stringify([
-      [episode, ...project.episodes.filter(source => source.id !== episode.id && sources.has(source.id))].map(source => [
-        source.id, source.number, source._episodeRevision ?? source.revision,
-        source.cards.map(part => [part.id, part.title, part.version, officialScriptVideoUrl(part), part.videoVersions]),
-        source.tasks.map(task => [task.cardId, task.id, task.status, task.videoUrl]),
-      ]),
-      queuedCardIds.value, queued,
-    ])
+    return JSON.stringify(manualVideoReferenceChoices(card).map(choice => {
+      const source = choice.sourceEpisodeId ? project.episodes.find(item => item.id === choice.sourceEpisodeId) : episode
+      const sourceCard = source?.cards.find(item => item.id === choice.sourceCardId)
+      return [sourceCard?.title, sourceCard && officialScriptVideoUrl(sourceCard), sourceCard?.videoVersions,
+        source?.tasks.filter(task => task.cardId === choice.sourceCardId && task.status === 'completed').map(task => task.videoUrl)]
+    }))
   },
   (projectId: string) => (writeStatus(projectId) || saveQueues.has(projectId)) ? saveProjectNow(projectId) : Promise.resolve(),
   (path, body, signal) => scriptVideoRequest(path, 'POST', body, signal),
@@ -7860,8 +7700,6 @@ function deliveryMatchesActiveFrames(delivery: FinalPromptDelivery | undefined, 
   const readyUrls = activeFrames
     .map(row => Array.isArray(row) && row[1] === 'ready' && typeof row[5] === 'string' ? row[5] : '')
     .filter(Boolean)
-  const hasPending = activeFrames.some(row => Array.isArray(row) && row[1] === 'pending')
-  if (hasPending && !delivery.pending) return false
   if (!readyUrls.length) {
     return !delivery.firstFrame?.url &&
       !(delivery.images ?? []).some(image => image.category === 'continuation' || image.category === 'style')
@@ -7908,7 +7746,7 @@ const finalPromptState = computed(() => {
 
   const frames = frameEditor.frames.value
   const activeFrames = [frames?.tail, ...(frames?.lighting || [])]
-    .filter(row => row && (row.state === 'ready' || row.state === 'pending'))
+    .filter(row => row?.mode === 'manual' && row.state === 'ready')
     .map(row => row && [row.kind, row.state, row.startShot, row.endShot, row.sceneName,
       row.imageUrl, row.videoUrl, row.seconds, row.sourceCardId, row.sourceEpisodeId])
   const coreKey = JSON.stringify([
@@ -8089,20 +7927,6 @@ watch(() => pageVisible.value && episodeOpen.value ? episodeKey.value : '', (sco
       const sharedChanged = status.revision > (sharedLoaded.get(projectId) ?? -1)
       if (bodyChanged || sharedChanged) await refreshProject(projectId, bodyChanged ? episodeId : undefined, signal, sharedChanged, 'snapshot')
       if (ctrl.signal.aborted || episodeKey.value !== scope) return
-      if (stage.value === 'production' && selectedCard.value?.id === currentEpisode.value.cards[0]?.id) {
-        const project = currentProject.value
-        const previous = project.episodes[project.episodes.findIndex(item => item.id === episodeId) - 1]
-        if (previous) {
-          const source = await scriptVideoRequest<unknown>(`/projects/${projectId}/episodes/${previous.id}/activity?refresh=background`, 'GET', undefined, signal)
-          if (ctrl.signal.aborted || episodeKey.value !== scope) return
-          if (isEpisodeActivity(source)) {
-            referenceSourceActivity.value = { scope, episodeId: previous.id, queuedCardIds: source.queuedCardIds || [] }
-            if (previous._loaded === false || source.episodeRevision > (previous._episodeRevision ?? -1))
-              await refreshProject(projectId, previous.id, signal, false, 'snapshot')
-            if (ctrl.signal.aborted || episodeKey.value !== scope) return
-          }
-        }
-      }
       const active = status.jobs.find(job => job.action !== 'video' && ['queued','running'].includes(job.status))
       if (active && !textRuns.value[scope]) void restoreEpisodeAIJobs(projectId, episodeId)
     } catch { /* The editor and the local draft stay available while the status service is unreachable. */ }
@@ -8266,7 +8090,7 @@ watch(() => pageVisible.value && !loadingProjects.value && selectedProjectId.val
 })
 onBeforeUnmount(() => {
   alive = false
-  for (const run of activeVideoRequests.value.values()) run.controller.abort()
+  for (const run of activeVideoRequests.values()) run.controller.abort()
   window.removeEventListener('pagehide', saveViewOnPageHide, true)
   window.removeEventListener('online', reconnect)
   window.removeEventListener('focus', refreshVisibleStyles)

@@ -89,13 +89,13 @@ test('相邻段因输入变化只保留历史成片时，下一段仍可明确�
     })
     const frames = await read(framesRoute)
     for (const row of [frames.tail, frames.lighting[0]]) {
-      assert.equal(row.state, 'missing')
+      assert.equal(row.state, 'off')
       assert.equal(row.imageUrl, undefined)
       assert.equal(row.videoUrl, historyUrl, '历史成片可供手选，不能显示“暂无可选成片”')
       assert.equal(row.sourceLabel, '第 1 段')
     }
     const preview = await read('/final-prompt', { cardId: 'target', cardVersion: 2 })
-    assert.deepEqual(preview.images, [], '自动模式不接受尚未选中的过期历史视频')
+    assert.deepEqual(preview.images, [], '未选中的历史视频只供选择')
     const exported = await read('/continuations', { cardIds: ['target'] })
     assert.deepEqual(exported.continuations, {})
     assert.ok(exported.lightingRanges.target.every((range: { imageUrl?: string }) => !range.imageUrl))
@@ -168,7 +168,7 @@ test('相邻段因输入变化只保留历史成片时，下一段仍可明确�
     })
     const frames = await read(framesRoute)
     for (const row of [frames.tail, frames.lighting[0]]) {
-      assert.equal(row.state, 'missing')
+      assert.equal(row.state, 'off')
       assert.equal(row.imageUrl, undefined)
       assert.equal(row.videoUrl, historyUrl)
       assert.equal(row.sourceLabel, '第 1 段')
@@ -208,7 +208,7 @@ test('相邻段因输入变化只保留历史成片时，下一段仍可明确�
     }
     const frames = await readNext(framesRoute)
     for (const row of [frames.tail, frames.lighting[0]]) {
-      assert.equal(row.state, 'missing')
+      assert.equal(row.state, 'off')
       assert.equal(row.imageUrl, undefined)
       assert.equal(row.videoUrl, historyUrl)
       assert.equal(row.sourceLabel, '上一集 · 第 1 段')

@@ -7,7 +7,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import type { ScriptVideoGenerationInput } from '../src/services/script-video-generation.js'
 
-test('任意片段手选全项目各集成片，自动来源仍限原相邻片段', async t => {
+test('任意片段手选全项目各集成片，后台只读取已选参考', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'all-episode-frames-'))
   Object.assign(process.env, { SQLITE_PATH: path.join(root, 'test.sqlite3'), HUOBAO_DATA_DIR: root,
     STORAGE_PATH: path.join(root, 'static'), MYSQL_AUTO_IMPORT: 'false' })
@@ -109,8 +109,9 @@ test('任意片段手选全项目各集成片，自动来源仍限原相邻片�
     } finally { wholeProject.mock.restore() }
   }
   const automatic = await readWithoutProjectCatalog()
-  assert.deepEqual(automatic.tail, initial.tail)
-  assert.deepEqual(automatic.lighting, initial.lighting)
+  assert.deepEqual([automatic.tail.state, automatic.lighting[0].state], ['off', 'off'])
+  assert.equal(automatic.tail.videoUrl, undefined)
+  assert.equal(automatic.lighting[0].videoUrl, undefined)
   assert.deepEqual(initial.projectSources.map((source: any) => [source.sourceEpisodeId, source.cardId]), [
     [episodeId, 'before'], [oldId, 'old-ending'], [oldId, 'old-source'], [episodeId, 'target'],
     [episodeId, 'same-episode-history'], [futureId, 'future-source'],
@@ -118,9 +119,9 @@ test('任意片段手选全项目各集成片，自动来源仍限原相邻片�
   assert.deepEqual(initial.previousPlayableSource, initial.projectSources[0])
   const crossEpisode = await read('/cards/before/reference-frames')
   const automaticCrossEpisode = await readWithoutProjectCatalog('/cards/before/reference-frames')
-  assert.deepEqual(automaticCrossEpisode.previousEpisodeSources, crossEpisode.previousEpisodeSources)
-  assert.deepEqual(automaticCrossEpisode.tail, crossEpisode.tail)
-  assert.deepEqual(automaticCrossEpisode.lighting, crossEpisode.lighting)
+  assert.equal(automaticCrossEpisode.previousEpisodeSources, undefined)
+  assert.deepEqual([automaticCrossEpisode.tail.state, automaticCrossEpisode.lighting[0].state], ['off', 'off'])
+  assert.equal(automaticCrossEpisode.tail.videoUrl, undefined)
   assert.deepEqual(crossEpisode.projectSources.slice(0, 3).map((source: any) => source.cardId),
     ['old-ending', 'old-source', 'before'], '本集第一段从上一集最后一个可用成片开始倒排')
   assert.deepEqual(crossEpisode.previousPlayableSource, crossEpisode.projectSources[0])
@@ -159,8 +160,8 @@ test('任意片段手选全项目各集成片，自动来源仍限原相邻片�
     return { documentChanged: true, result: null }
   })
   const afterDuplicate = await read(framesRoute)
-  assert.equal(afterDuplicate.tail.sourceEpisodeId, episodeId, '自动尾帧仍定位真实相邻段，不能跳到同ID同视频的更早集')
-  assert.equal(afterDuplicate.lighting[0].sourceEpisodeId, episodeId, '自动风格参考也保持原相邻集段归属')
+  assert.equal(afterDuplicate.tail.sourceEpisodeId, episodeId, '相邻选帧候选应定位真实相邻段')
+  assert.equal(afterDuplicate.lighting[0].sourceEpisodeId, episodeId, '风格候选也保持原相邻集段归属')
   const duplicateSources = afterDuplicate.projectSources.filter((source: any) => source.cardId === 'duplicate-source')
   assert.deepEqual(duplicateSources.map((source: any) => source.sourceEpisodeId), [oldId, futureId],
     '两个分集具有相同片段ID与视频时，来源目录仍保留各自所属集')

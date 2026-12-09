@@ -13,6 +13,17 @@ const rows = () => ({
   lighting: [{ kind: 'lighting', startShot: 2, endShot: 3, sceneName: '院落', mode: 'auto', state: 'ready', videoUrl: clip, imageUrl: '/static/light.jpg' }],
 })
 
+test('参考帧只有手动选择或移除，准备提示词预览时仍可提交视频', () => {
+  const picker = readFileSync(new URL('../app/components/ScriptVideoReferenceFrames.vue', import.meta.url), 'utf8')
+  const editor = readFileSync(new URL('../app/components/ScriptVideoPreviewEditor.vue', import.meta.url), 'utf8')
+  const generateButton = editor.split('<button').find(button => button.includes('@click="$emit(\'generate\')"'))
+  assert.ok(generateButton)
+  assert.match(generateButton, /:disabled="isGenerating \|\| .*actionWarnings\.length"/u)
+  assert.doesNotMatch(generateButton.split('>')[0], /waitingForFinalPrompt/u)
+  assert.doesNotMatch(picker, /恢复自动/u)
+  assert.match(picker, /row\.mode === 'manual'.*change\(row, 'clear'\)/u)
+})
+
 async function setup(t, candidate, read = rows) {
   const scope = effectScope(), selected = ref({ projectId: 'p', episodeId: 'e', card: { id: 'b' } })
   const revision = ref('1'), calls = [], saved = []
@@ -43,17 +54,24 @@ test('定位时准备一次，重复相同上游状态不额外请求；切卡�
   assert.equal(calls.length, 3)
 })
 
-test('点选帧才读取全剧成片，后台更新参考行时保留已打开的来源', async t => {
+test('未选帧时不附加图片，点选帧才读取成片且打开来源不保存设置', async t => {
   const source = { cardId: 'other', sourceEpisodeId: 'another-episode', videoUrl: clip, sourceLabel: '第 5 集 · 第 1 段' }
-  const catalog = () => ({ ...rows(), projectSources: [source], previousPlayableSource: source })
-  const { app, calls } = await setup(t, undefined, body => body.scope === 'automatic' ? rows() : catalog())
-  const picker = framePlayer(t, () => app.frames.value, [], undefined, app.loadSources)
+  const summary = () => ({
+    tail: { kind: 'tail', mode: 'off', state: 'off' },
+    lighting: [{ kind: 'lighting', startShot: 1, mode: 'off', state: 'off' }],
+  })
+  const catalog = () => ({ ...summary(), projectSources: [source], previousPlayableSource: source })
+  const { app, calls } = await setup(t, undefined, body => body.scope === 'automatic' ? summary() : catalog())
+  const selections = [], picker = framePlayer(t, () => app.frames.value, selections, undefined, app.loadSources)
   assert.equal(app.frames.value.projectSources, undefined)
+  assert.equal(picker.frameStatus(app.frames.value.tail), '未选帧')
+  assert.equal(picker.frameStatus(app.frames.value.lighting[0]), '未选帧')
   assert.equal(calls.length, 1)
   await picker.openPicker(app.frames.value.tail)
   assert.deepEqual(calls.map(call => call.body), [{ scope: 'automatic' }, {}])
   assert.equal(picker.pickedSource.value, clip)
   assert.equal(picker.sourceOptions.value.length, 1)
+  assert.deepEqual(selections, [])
   await app.refresh()
   assert.deepEqual(calls.at(-1).body, { scope: 'automatic' })
   assert.equal(picker.pickedSource.value, clip)
@@ -99,7 +117,7 @@ test('同一片段的来源状态变化时，保留旧参考行直到确认成�
   assert.deepEqual(app.frames.value, empty)
 })
 
-test('仅保存服务端截取成功的正确视频时间，保留并发更新的其它行，恢复最后一项时清理设置', async t => {
+test('仅保存服务端截取成功的正确视频时间，保留并发更新的其它行，移除最后一项时清理设置', async t => {
   const reply = Promise.withResolvers()
   const { app, selected, calls, saved } = await setup(t, () => reply.promise)
   const row = app.frames.value.lighting[0]
@@ -111,11 +129,9 @@ test('仅保存服务端截取成功的正确视频时间，保留并发更新�
   assert.equal(await applying, true)
   assert.deepEqual(selected.value.card.referenceFrameSettings, { tail: { mode: 'off' }, lighting: { 2: { mode: 'manual', videoUrl: clip, seconds: 1.235 } } })
   assert.match(saved.at(-1), /1\.235/u)
-  await app.choose(app.frames.value.lighting[0], 'off')
-  assert.deepEqual(selected.value.card.referenceFrameSettings.lighting, { 2: { mode: 'off' } })
-  await app.choose(app.frames.value.lighting[0], 'auto')
+  await app.choose(app.frames.value.lighting[0], 'clear')
   assert.deepEqual(selected.value.card.referenceFrameSettings, { tail: { mode: 'off' } })
-  await app.choose(app.frames.value.tail, 'auto')
+  await app.choose(app.frames.value.tail, 'clear')
   assert.equal(Object.hasOwn(selected.value.card, 'referenceFrameSettings'), false)
 })
 
@@ -244,7 +260,7 @@ test('截帧中切换片段，迟到的结果与原片段按钮无法修改新�
   assert.equal(capture.signal.aborted, true)
   reply.resolve({ ...rows(), candidate: { imageUrl: '/static/old.jpg', videoUrl: clip, seconds: 3 } })
   assert.equal(await applying, false)
-  assert.equal(await app.choose(oldRow, 'off'), false)
+  assert.equal(await app.choose(oldRow, 'clear'), false)
   assert.equal(oldCard.referenceFrameSettings, undefined)
   assert.equal(selected.value.card.referenceFrameSettings, undefined)
 })
@@ -257,7 +273,7 @@ function framePlayer(t, frames, calls, choose = async () => true, loadSources) {
     choose: (...params) => { calls.push(params); return choose(...params) } }
   const scope = effectScope()
   t.after(() => scope.stop())
-  return scope.run(() => runInNewContext(script + '\n;({ rows, openPicker, metadata, readTime, useFrame, videos, canPick, pickedKey, pickedSource, sourceOptions, changeSource, sourceMenuOpeningValue, ready, seconds })', {
+  return scope.run(() => runInNewContext(script + '\n;({ rows, openPicker, metadata, readTime, useFrame, videos, canPick, frameStatus, pickedKey, pickedSource, sourceOptions, changeSource, sourceMenuOpeningValue, ready, seconds })', {
     URL, computed, ref, watch, defineProps: () => props, defineEmits: () => () => {},
   }))
 }

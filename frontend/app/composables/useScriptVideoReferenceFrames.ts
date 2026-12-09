@@ -4,7 +4,7 @@ import type { ScriptVideoFrameChoice, ScriptVideoReferenceFrameRow, ScriptVideoR
 
 type Scope = { projectId: string; episodeId: string; card: { id: string; version?: number; referenceFrameSettings?: ScriptVideoReferenceSettings } }
 type Request = (path: string, body: object, signal: AbortSignal) => Promise<ScriptVideoReferenceFrames>
-export type FrameSelection = 'auto' | 'off' | 'manual'
+export type FrameSelection = 'clear' | 'manual'
 export type FrameSource = NonNullable<ScriptVideoReferenceFrames['projectSources']>[number]
 
 export function useScriptVideoReferenceFrames(
@@ -134,7 +134,7 @@ export function useScriptVideoReferenceFrames(
     error.value = ''
     let saved = false
     try {
-      let choice: ScriptVideoFrameChoice | undefined = mode === 'off' ? { mode: 'off' } : undefined
+      let choice: ScriptVideoFrameChoice | undefined
       if (mode === 'manual') {
         const result = await request(endpoint, {
           kind: row.kind, ...(row.kind === 'lighting' && { startShot: row.startShot }), seconds, expectedVideoUrl: videoUrl,

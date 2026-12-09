@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  scriptVideoAssetImagePrompt, scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt,
+  isIndoorScenePrompt,
+  scriptVideoAssetImagePrompt,
+  scriptVideoMidjourneySceneDescription,
+  scriptVideoMidjourneyScenePrompt,
 } from '../src/services/script-video-asset-image-prompt.js'
 
 test('MJ 将场景档案压成四机位画面描述，保留空间细节并去掉通用排版说明', () => {
@@ -63,4 +66,24 @@ test('人物三栏版式、场景四宫格与道具白底模板包含文件 1 �
   const prop = scriptVideoAssetImagePrompt('prop', '青铜古令牌，表面刻有磨损云纹。', '令牌')
   assert.match(prop, /不分屏、不拼贴/u)
   assert.match(prop, /无额外人物、手部、其他生物、陪衬道具、剧情布景、可辨文字、标志和水印/u)
+})
+
+test('室内场景四宫格采用方案 A 约束侧墙不开门且 45° 俯视不强塞入口，室外场景保持开放视角', () => {
+  const indoorPrompt = [
+    '[1.空间档案]：场景名：皇帝寝宫_殿内_白天；类型：室内；',
+    '[2.建筑骨架]：南门与北侧龙榻正对。',
+  ].join('\n')
+  assert.equal(isIndoorScenePrompt(indoorPrompt, '皇帝寝宫_殿内_白天'), true)
+  const indoor = scriptVideoAssetImagePrompt('scene', indoorPrompt, '皇帝寝宫_殿内_白天')
+  assert.match(indoor, /严禁在侧墙上开设入口门洞/u)
+  assert.match(indoor, /唯一入口大门位于机位正下方背后不入画，左右两侧墙严禁开设额外门洞或通道口/u)
+
+  const outdoorPrompt = [
+    '[1.空间档案]：场景名：皇宫校场_室外_白天；类型：室外；',
+    '[2.建筑骨架]：开阔校场，南仪门对北检阅台。',
+  ].join('\n')
+  assert.equal(isIndoorScenePrompt(outdoorPrompt, '皇宫校场_室外_白天'), false)
+  const outdoor = scriptVideoAssetImagePrompt('scene', outdoorPrompt, '皇宫校场_室外_白天')
+  assert.match(outdoor, /从入口一侧或东南高空约 45° 斜俯瞰/u)
+  assert.doesNotMatch(outdoor, /左右两侧墙严禁开设额外门洞/u)
 })

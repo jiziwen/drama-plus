@@ -21,6 +21,23 @@ const characterLayout = [
 const sceneLayoutHeading = '[5.四宫格多机位排版]'
 const sceneDetailHeadings = /\[(?:0[.．]\s*画风与光影|1[.．]\s*空间档案|2[.．]\s*建筑骨架|3[.．]\s*五方十字坐标陈设|4[.．]\s*光影与色彩)\][ \t]*[:：]?/gu
 const sceneLayoutStart = /\[5[.．]\s*四宫格多机位排版\]/u
+const explicitOutdoorTypePattern = /类型\s*[:：]\s*(?:室外|户外|露天|自然环境|半开放|庭院|广场|街道|山林)/u
+const explicitIndoorTypePattern = /类型\s*[:：]\s*[^；。\n]*?(?:室内|殿内|房内|舱内|密室|地宫|牢房|死牢)/u
+const outdoorSceneCuePattern = /(?:室外|户外|露天|大殿外|殿外|宫外|府外|城外|广场|校场|外长廊|长廊|庭院|院落|花园|御道|街道|街巷|山林|山谷|荒野|渡口|码头|竹林|城门外)/u
+const indoorSceneCuePattern = /(?:室内|殿内|大殿内|宫内|寝宫|寝殿|房内|客房|书房|书斋|大堂|正堂|偏殿|正殿|厅内|天牢|牢房|石室|密室|地牢|帐内|营帐|客栈|酒楼|茶楼|车厢|船舱|洞府)/u
+
+export function isIndoorScenePrompt(prompt: string, name?: string): boolean {
+  const combined = `${name ?? ''}\n${prompt}`
+  if (explicitOutdoorTypePattern.test(prompt)) return false
+  if (explicitIndoorTypePattern.test(prompt)) {
+    // 部分剧本场头标“室内”但实际写的是露天庭院/长廊，优先按空间结构判断
+    if (/(?:经庭院|越庭院|俯全院|露天庭院|庭院平拍)/u.test(prompt)) return false
+    return true
+  }
+  if (outdoorSceneCuePattern.test(name ?? '')) return false
+  if (indoorSceneCuePattern.test(combined) && !outdoorSceneCuePattern.test(prompt)) return true
+  return /(?:四壁|围墙内|高顶|殿门|房门|宫殿内|殿内)/u.test(prompt) && !outdoorSceneCuePattern.test(name ?? '')
+}
 const midjourneyParameterStart = /(?:^|\s)(?=--[a-z][a-z-]*(?:\s|$))/iu
 const midjourneySceneLayout = '同一空景的 2×2 场景设定图，等格、相同布局与光照，以入口或主通道为轴。'
   + '四格短标题：左上入口向内正视 "FRONT"，右上从左侧 90° 平视 "SIDE"，左下朝入口 180° 反打 "REVERSE"，右下 45° 全局俯视 "OVERVIEW"。'
@@ -67,16 +84,25 @@ export function scriptVideoAssetImagePrompt(kind: string, prompt: string, name?:
   if (kind === 'scene') {
     if (prompt.includes(sceneLayoutHeading)) return prompt
     const frontLabel = name ? `${name}-正视（朝内）` : '正视（朝内）'
+    const indoor = isIndoorScenePrompt(prompt, name)
     return [
       prompt,
       '',
       sceneLayoutHeading,
       '一张横向场景设定图，等分为 2×2 四宫格，四幅都是同一三维空间的固定机位空镜。以场景档案定义的入口、空间主轴和固定地标为准。开放空间以主要通道的进入方向作为入口基准。',
-      `左上【${frontLabel}】。从入口沿主轴向内平视，前景交代入口和动线，中景交代核心空间，远景交代边界或地标。`,
-      '右上【90°侧视】。机位从正视画面的左侧朝右平拍，视线与主轴垂直，展示侧面结构、进深和实际有的高差。',
-      '左下【180°反打（朝入口）】。从场景深处沿主轴朝入口反拍，画面左右由机位自然换位，建筑、地标和通道的实际位置一致。',
-      '右下【45°全局俯视】。从入口一侧的斜上方约 45° 俯看，展示整体边界、核心结构、出入口和完整动线。',
-      '四格沿用同一地点、同一时刻。结构、尺度、陈设位置、材质、光源方向和天气一致，只变化机位。四格用细线分隔，各格左上角仅标注对应机位标签。全场为纯空镜，无人物、人体、剪影、镜面人影、人像照片、人形雕像、动物、可辨文字、标志和水印。',
+      indoor
+        ? `左上【${frontLabel}】。从唯一入口内侧沿主轴向内平视，前景交代中轴动线，中景交代核心空间，远景正对深处主墙与主景，左右交代两侧立面。`
+        : `左上【${frontLabel}】。从入口或主通道沿主轴向内平视，前景交代通道和动线，中景交代核心空间，远景交代边界或地标。`,
+      indoor
+        ? '右上【90°侧视】。机位与主轴垂直平拍侧墙立面，完整展示正前方侧墙陈设与空间进深，画面边缘仅可隐约带出深处主墙一角；正前方侧墙保持完整连贯，严禁在侧墙上开设入口门洞，切勿在此格强行塞入正门。'
+        : '右上【90°侧视】。机位与主轴垂直平拍侧面立面或地形边界，展示侧面结构、进深和实际有的高差，不把主入口强行挪到侧边。',
+      indoor
+        ? '左下【180°反打（朝入口）】。从场景深处主景前沿主轴朝唯一入口反拍，正前清晰交代入口大门全貌，画面左右由机位自然换位，建筑、地标和通道的实际位置一致。'
+        : '左下【180°反打（朝入口）】。从场景深处沿主轴朝入口反拍，画面左右由机位自然换位，建筑、地标和通道的实际位置一致。',
+      indoor
+        ? '右下【45°全局俯视】。机位架于入口墙正上方高位朝场景深处约 45° 斜俯瞰，完整呈现深处主墙、中央动线与左右两侧立面；唯一入口大门位于机位正下方背后不入画，左右两侧墙严禁开设额外门洞或通道口。'
+        : '右下【45°全局俯视】。从入口一侧或东南高空约 45° 斜俯瞰，展示整体地形边界、核心结构、中轴动线与出入口方位，各区空间关系保持一致。',
+      '四格沿用同一地点、同一时刻，唯一出入口方位、结构、尺度、陈设位置、材质、光源方向和天气严格一致，只变化机位。四格用细线分隔，各格左上角仅标注对应机位标签。全场为纯空镜，无人物、人体、剪影、镜面人影、人像照片、人形雕像、动物、可辨文字、标志和水印。',
     ].join('\n')
   }
   if (kind !== 'character' || prompt.startsWith(characterLayout)) return prompt

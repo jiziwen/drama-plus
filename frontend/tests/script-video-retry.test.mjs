@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { computed, effectScope, nextTick, reactive, ref, shallowRef, watch } from 'vue'
+import { computed, effectScope, nextTick, ref, shallowRef, watch } from 'vue'
 import ts from 'typescript'
 import { formatJimengScriptPrompt } from '../../backend/src/services/jimeng-reference-labels.ts'
 import { resolveScriptVideoCardDuration, scriptVideoModelDuration } from '../../backend/src/services/script-video-capabilities.ts'
@@ -11,8 +11,8 @@ import { buildScriptVideoDelivery, scriptVideoDeliveryTags } from '../../backend
 import { splitScriptVideoDeliveryPrefix } from '../../backend/src/services/script-video-final-prompt-edit.ts'
 import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../../backend/src/services/script-video-resolution.ts'
 import { hasScriptVideoPromptBody, splitScriptVideoPromptStyle } from '../../backend/src/services/script-video-style.ts'
-import { previousScriptVideoCard } from '../../backend/src/services/script-video-predecessor.ts'
 import { DEFAULT_VIDEO_PROMPT_MODE, isVideoPromptMode } from '../../backend/src/services/video-prompt-mode.ts'
+import { useScriptVideoRuns } from '../app/composables/useScriptVideoRuns.ts'
 
 const source = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
 const scriptDraftStart = source.indexOf('function scriptComparisonText(')
@@ -24,6 +24,7 @@ const resolutionEnd = source.indexOf('\n}', resolutionStart) + 2
 const start = source.indexOf('const taskActions =')
 const end = source.indexOf('function sourceChapterCount(', start)
 assert.ok(scriptDraftStart >= 0 && scriptDraftEnd > scriptDraftStart && promptModeStart >= 0 && promptModeEnd > promptModeStart && resolutionStart >= 0 && resolutionEnd > resolutionStart && start >= 0 && end > start)
+assert.match(source, /<ScriptVideoPreviewEditor\b[\s\S]*?\s:running="selectedVideoRunning"/)
 const controllerSource = ts.transpileModule([
   source.slice(scriptDraftStart, scriptDraftEnd), source.slice(promptModeStart, promptModeEnd), source.slice(resolutionStart, resolutionEnd), source.slice(start, end),
 ].join('\n'), {
@@ -62,6 +63,7 @@ function controller(initialTasks = [], {
   const selectedProjectId = ref(project.id), selectedEpisodeId = ref(episode.id)
   const selectedCardId = ref(cardIds[0])
   const selectedCard = computed(() => currentEpisode.value.cards.find(card => card.id === selectedCardId.value))
+  const activeCardIds = ref(remoteActiveIds), tasks = computed(() => currentEpisode.value.tasks)
   const episodeKey = computed(() => `${selectedProjectId.value}/${selectedEpisodeId.value}`)
   const refreshes = []
   function navigate(otherProject = false) {
@@ -81,19 +83,20 @@ function controller(initialTasks = [], {
     selectedProjectId.value = project.id
     selectedEpisodeId.value = episode.id
   }
-  const value = runInNewContext(controllerSource + '\n;({ script, scriptDraftEdited, requestVideoGeneration, cancelVideoGeneration, confirmVideoRetry, pendingVideoRetry, videoTaskError, selectedVideoFailure, resolveCurrentFinalPrompt, batchVideoVoicesByCard, batchVideoBlocked, videoVoiceWarningForCard, activeVideoRun, activeVideoRequests, videoTailWaiting, deliveryContinuations, exportCards, videoPromptMode })', {
-    ref, shallowRef, computed, reactive, dialog, activeCardIds: ref(remoteActiveIds), requestActivityRefresh: () => {}, setInterval: queueTimer, clearInterval, ScriptVideoRequestError, alive: true, AbortController, AbortSignal, requestController: new AbortController(),
-    officialScriptVideoUrl, previousScriptVideoCard,
+  let nextRequestId = 0
+  const value = runInNewContext(controllerSource + '\n;({ script, scriptDraftEdited, requestVideoGeneration, cancelVideoGeneration, confirmVideoRetry, pendingVideoRetry, videoTaskError, selectedVideoFailure, resolveCurrentFinalPrompt, batchVideoVoicesByCard, batchVideoBlocked, videoVoiceWarningForCard, activeVideoRuns, activeVideoRequests, deliveryContinuations, exportCards, videoPromptMode, selectedVideoRunning })', {
+    ref, shallowRef, computed, useScriptVideoRuns, dialog, activeCardIds, requestActivityRefresh: () => {}, setInterval: queueTimer, clearInterval, ScriptVideoRequestError, alive: true, AbortController, AbortSignal, requestController: new AbortController(),
+    officialScriptVideoUrl,
     resolveScriptVideoResolution, scriptVideoModelResolutions,
     watch: () => {}, // The batch asset watcher has its own test harness.
     videoModelLoading: ref(false), videoSelectionPending: ref(false),
-    episodeKey, previewId: () => 'video-request-fixture',
+    episodeKey, previewId: () => `video-request-fixture-${++nextRequestId}`,
     setTimeout: done => queueMicrotask(done), clearTimeout,
     isSelectedEpisode: (projectId, episodeId) => selectionActive.value && projectId === selectedProjectId.value && episodeId === selectedEpisodeId.value,
     getScriptVideoContinuationScene: (previous, next) => connections.includes(`${previous.id}/${next.id}`),
     buildScriptVideoEpisodeLightingPlan: () => Object.fromEntries(Object.entries(lightingScenes).map(([id, scenes]) =>
       [id, (Array.isArray(scenes) ? scenes : [scenes]).map((sceneKey, i) => ({ sceneKey, firstShot: i + 1 }))])),
-    currentProject, currentEpisode, projects, tasks: computed(() => currentEpisode.value.tasks),
+    currentProject, currentEpisode, projects, tasks,
     DEFAULT_VIDEO_PROMPT_MODE, isVideoPromptMode, canEditSharedProject: ref(true), exporting: ref(false),
     exportPreviewPackage: async (...args) => { await onExport?.(...args) },
     cards: computed(() => currentEpisode.value.cards), assets: computed(() => currentProject.value.assets),
@@ -131,6 +134,81 @@ function finalDelivery(overrides = {}) {
   return { prompt: '原提示词', images: [], audios: [], missingVoices: [], source: 'preview', ...overrides }
 }
 
+test('上一段还在提交时可切到下一段并排队，重复点击原片段只提交一次', async () => {
+  const started = Promise.withResolvers(), firstResponse = Promise.withResolvers()
+  const refreshing = Promise.withResolvers(), firstRefresh = Promise.withResolvers()
+  let refreshes = 0
+  const app = controller([], {
+    onSubmit(path) {
+      if (path.endsWith('/a/video')) {
+        started.resolve()
+        return firstResponse.promise
+      }
+      return { taskId: 22 }
+    },
+    onRefresh() {
+      if (++refreshes !== 1) return
+      refreshing.resolve()
+      return firstRefresh.promise
+    },
+  })
+  const first = app.requestVideoGeneration(['a'])
+  let second
+  try {
+    await started.promise
+    assert.equal(app.selectedVideoRunning.value, true)
+    app.selectedCardId.value = 'b'
+    assert.equal(app.selectedVideoRunning.value, false)
+    second = app.requestVideoGeneration(['b'])
+    assert.equal(app.selectedVideoRunning.value, true)
+    await app.requestVideoGeneration(['a'])
+    assert.equal(app.submissions.length, 1)
+    firstResponse.resolve({ taskId: 21 })
+    await refreshing.promise
+    await second
+    assert.deepEqual(app.submissions.map(({ path }) => path.split('/').at(-2)), ['a', 'b'])
+    assert.notEqual(app.submissions[0].body.requestId, app.submissions[1].body.requestId)
+  } finally {
+    firstResponse.resolve({ taskId: 21 })
+    firstRefresh.resolve()
+    await Promise.all([first, second])
+  }
+})
+
+test('同场续接未手选参考帧时，上一段生成中也可直接提交下一段', async () => {
+  const app = controller([{ id: 'previous', cardId: 'a', cardVersion: 1, taskId: 20, status: 'processing' }], {
+    connections: ['a/b'], lightingScenes: { a: '大殿', b: '大殿' },
+    onLookup: () => ({ status: 'failed' }),
+  })
+  await app.requestVideoGeneration(['b'])
+  assert.match(app.submissions[0]?.path ?? '', /\/cards\/b\/video$/)
+  assert.equal(app.calls.some(call => call.path.endsWith('/video/20')), false)
+  assert.deepEqual(app.toasts, [])
+})
+
+test('取消排队中的下一段只取消该段，上一段照常提交', async () => {
+  const started = Promise.withResolvers(), response = Promise.withResolvers()
+  const app = controller([], { onSubmit() { started.resolve(); return response.promise } })
+  const first = app.requestVideoGeneration(['a'])
+  await started.promise
+  app.selectedCardId.value = 'b'
+  const second = app.requestVideoGeneration(['b'])
+  try {
+    const queued = app.activeVideoRuns.value.find(run => run.cardIds[0] === 'b')
+    await app.cancelVideoGeneration(undefined, 'b')
+    const cancel = app.calls.find(call => call.path.endsWith('/video-cancel'))
+    assert.equal(cancel.body.requestId, queued.id)
+    assert.equal(cancel.body.cardId, 'b')
+    assert.equal(app.selectedVideoRunning.value, false)
+    app.selectedCardId.value = 'a'
+    assert.equal(app.selectedVideoRunning.value, true)
+  } finally {
+    response.resolve({ taskId: 21 })
+    await Promise.all([first, second])
+  }
+  assert.equal(app.submissions.length, 1)
+})
+
 test('选中失败片段时展示原因，切换片段或恢复中任务时更新提示', () => {
   const app = controller([
     { ...failed('a-failed', 'a', 'VIDEO_FAILED', 22), error: '即梦鉴权失败' },
@@ -155,14 +233,14 @@ for (const cardId of [undefined, 'a']) test(cardId ? '提交中取消单段时�
       return new Promise(resolve => { finishSubmit = resolve })
     },
   })
-  assert.equal(app.activeVideoRun.value, undefined)
+  assert.equal(app.activeVideoRuns.value.length, 0)
   const generating = app.requestVideoGeneration(cardId ? [cardId] : ['a', 'b'])
   await started
-  assert.deepEqual([...app.activeVideoRun.value.cardStatuses], cardId
+  assert.deepEqual([...app.activeVideoRuns.value[0].cardStatuses], cardId
     ? [['a', 'generating']]
     : [['a', 'generating'], ['b', 'queued']])
   await app.cancelVideoGeneration(undefined, cardId)
-  assert.equal(app.activeVideoRun.value, undefined)
+  assert.equal(app.activeVideoRuns.value.length, 0)
   const cancel = app.calls.find(call => call.path.endsWith('/video-cancel'))
   assert.equal(cancel.body.requestId, app.submissions[0].body.requestId)
   assert.equal(cancel.body.cardId, cardId)
@@ -225,6 +303,7 @@ test('提示词导出在准备参考图和交付包时使用同一个模式', as
     onExport(_cards, _assets, _filename, context) { exportedMode = context.delivery.promptMode },
   })
   app.videoPromptMode.value = 'inline'
+  app.episode.cards[1].referenceFrameSettings = { tail: { mode: 'manual', videoUrl: '/static/videos/source.mp4', seconds: 1 } }
   await app.exportCards([app.episode.cards[1]])
   assert.equal(app.calls.find(({ path }) => path.endsWith('/continuations')).body.promptMode, 'inline')
   assert.equal(app.calls.find(({ path }) => path.endsWith('/validate')).body.promptMode, 'inline')
@@ -311,8 +390,8 @@ for (const otherProject of [false, true]) test(otherProject ? '批量提交中�
   await started
   const other = app.navigate(otherProject)
   assert.equal(app.videoPromptMode.value, otherProject ? 'reference-guide' : 'inline')
-  assert.equal(app.activeVideoRun.value, undefined)
-  assert.ok(app.activeVideoRequests.value.has('project/episode'))
+  assert.equal(app.activeVideoRuns.value.length, 0)
+  assert.equal([...app.activeVideoRequests.values()][0]?.scope, 'project/episode')
   finishFirst({ taskId: 21 })
   await generation
   assert.equal(app.submissions.length, 2)
@@ -325,27 +404,10 @@ for (const otherProject of [false, true]) test(otherProject ? '批量提交中�
   assert.equal(app.videoPromptMode.value, 'inline')
 })
 
-test('等待上一段尾帧期间切换分集，前段完成后仍会提交原分集续接段', async () => {
-  let startedLookup, finishLookup
-  const started = new Promise(resolve => { startedLookup = resolve })
-  const app = controller([], { connections: ['a/b'], onLookup() {
-    startedLookup()
-    return new Promise(resolve => { finishLookup = resolve })
-  } })
-  const generation = app.requestVideoGeneration(['a', 'b'])
-  await started
-  app.navigate()
-  finishLookup({ status: 'completed', videoUrl: '/static/videos/task-21.mp4' })
-  await generation
-  assert.equal(app.submissions.length, 2)
-  assert.match(app.submissions[1].path, /\/projects\/project\/episodes\/episode\/cards\/b\/video$/u)
-})
-
-test('视频已成功提交后缓存刷新失败，仍保留任务编号并继续等待续接段', async () => {
-  const app = controller([], { connections: ['a/b'], onRefresh() { throw new Error('临时读取失败') } })
+test('已提交视频后即使任务列表暂时刷新失败，也继续提交同批其他片段', async () => {
+  const app = controller([], { onRefresh() { throw new Error('临时读取失败') } })
   await app.requestVideoGeneration(['a', 'b'])
   assert.equal(app.submissions.length, 2)
-  assert.ok(app.calls.some(call => call.method === 'GET' && call.path.endsWith('/video/21')))
 })
 
 test('切走后再返回明确取消批次，未提交的后续片段不会继续生成', async () => {
@@ -603,63 +665,32 @@ test('确认重试前失去分集占用时不会再次提交', async () => {
   assert.equal(app.submissions.length, 0)
 })
 
-test('批量仅让连续镜头等待上一段，独立片段可先提交', async () => {
-  let completeFirst
-  const previous = new Promise(resolve => { completeFirst = resolve })
-  const app = controller([], {
-    connections: ['a/b'], cardIds: ['a', 'b', 'c'],
-    onLookup: path => path.endsWith('/21') ? previous : undefined,
-    onSubmit: path => ({ taskId: path.endsWith('/a/video') ? 21 : 22 }),
-  })
-  const generation = app.requestVideoGeneration(['a', 'b', 'c'])
-  await new Promise(resolve => setImmediate(resolve))
-  assert.equal(app.submissions.length, 2)
-  assert.match(app.submissions[0].path, /\/a\/video$/)
-  assert.match(app.submissions[1].path, /\/c\/video$/)
-  completeFirst({ status: 'completed', videoUrl: '/static/videos/task-21.mp4' })
-  await generation
-  assert.match(app.submissions[2].path, /\/b\/video$/)
+test('批量按分镜顺序提交，同场和续接片段不用先查询上一段任务', async () => {
+  const cardIds = ['a', 'b', 'c']
+  const app = controller([], { cardIds, connections: ['a/b'], lightingScenes: { a: '院落', b: '院落', c: '大殿' } })
+  await app.requestVideoGeneration(cardIds)
+  assert.deepEqual(app.submissions.map(call => call.path.split('/').at(-2)), cardIds)
+  assert.equal(app.calls.some(call => call.method === 'GET'), false)
 })
 
-test('上一段失败后连续镜头跳过，独立片段仍可生成', async () => {
-  const app = controller([], {
-    connections: ['a/b'], cardIds: ['a', 'b', 'c'],
-    onLookup: () => ({ status: 'failed' }),
-  })
-  await app.requestVideoGeneration(['a', 'b', 'c'])
-  assert.equal(app.submissions.length, 2)
-  assert.match(app.submissions[1].path, /\/c\/video$/)
-  assert.match(app.toasts[0], /第 2 段需要第 1 段的尾帧/)
-})
-
-test('单发连续镜头时，上段无成片只给提示，相同场景独立镜头可生成', async () => {
-  const app = controller([], { connections: ['a/b'], cardIds: ['a', 'b', 'c'] })
-  await app.requestVideoGeneration(['b'])
-  assert.equal(app.submissions.length, 0)
-  assert.match(app.toasts[0], /第 2 段需要第 1 段的尾帧/)
-  await app.requestVideoGeneration(['c'])
-  assert.equal(app.submissions.length, 1)
-})
-
-test('连续镜头重试读取正片，导出重新查询尾帧和光线而非沿用任务快照', async () => {
-  const archived = '/static/videos/from-old.mp4'
-  const fresh = '/static/videos/current.jpg'
+test('导出仅处理已手选的参考帧，旧视频任务使用过的参考帧不带入', async () => {
+  const imageUrl = '/static/frames/manual.jpg'
   const app = controller([
-    { ...failed('retry', 'a', 'VIDEO_FAILED', 11), cardVersion: 1 },
-    { ...failed('next', 'b', 'VIDEO_FAILED', 12), cardVersion: 1, modelLabel: 'custom-model',
-      continuation: { previousTaskId: 3, imageUrl: '/static/videos/outdated.jpg' },
-      lightingRanges: [{ imageUrl: '/static/videos/old-light.jpg' }] },
+    { ...failed('old', 'a', 'VIDEO_FAILED', 11), continuation: { imageUrl: '/static/frames/old.jpg' } },
   ], {
-    connections: ['a/b'], lightingScenes: { b: 'hall' },
-    onContinuations: () => ({ continuations: { b: { previousTaskId: 9, imageUrl: fresh } }, lightingRanges: {} }),
+    connections: ['a/b'], lightingScenes: { a: '大殿', b: '大殿' },
+    onContinuations: () => ({ continuations: {}, lightingRanges: { b: [{ imageUrl }] } }),
   })
-  Object.assign(app.episode.cards[0], { status: 'draft', videoUrl: archived, videoVersions: [{ url: archived }] })
-  await app.requestVideoGeneration(['b'])
-  assert.equal(app.submissions.length, 1)
-  const references = await app.deliveryContinuations(app.project, app.episode, [app.episode.cards[1]], app.videoPromptMode.value)
-  assert.deepEqual(Array.from(app.calls.find(call => call.path.endsWith('/continuations')).body.cardIds), ['b'])
-  assert.equal(references.continuations.b.imageUrl, fresh)
-  assert.equal(references.lightingRanges.b, undefined)
+  const [first, second] = app.episode.cards
+  const unselected = await app.deliveryContinuations(app.project, app.episode, [first, second], app.videoPromptMode.value)
+  assert.equal(Object.keys(unselected.continuations).length, 0)
+  assert.equal(Object.keys(unselected.lightingRanges).length, 0)
+  assert.equal(app.calls.length, 0)
+
+  second.referenceFrameSettings = { lighting: { 1: { mode: 'manual', videoUrl: '/static/videos/source.mp4', seconds: 1 } } }
+  const selected = await app.deliveryContinuations(app.project, app.episode, [first, second], app.videoPromptMode.value)
+  assert.deepEqual(Array.from(app.calls[0].body.cardIds), ['b'])
+  assert.equal(selected.lightingRanges.b[0].imageUrl, imageUrl)
 })
 
 test('准备当前片段的最终提示词时使用实际模型、片段分辨率和提示词模式', async () => {
@@ -764,7 +795,7 @@ test('保存遇到已删除素材时返回本机草稿，按类别为现存素�
   assert.deepEqual(Array.from(delivery.audios, ref => [ref.index, ref.tag, ref.name, ref.url]), [
     [1, '<Audio 1>', '吴良', '/static/uploads/wu.wav'],
   ])
-  assert.match(delivery.pending, /尾帧/u)
+  assert.equal(delivery.pending, undefined)
   assert.equal(delivery.firstFrame, undefined)
   assert.deepEqual(card, before)
   assert.equal(app.calls.length, 0)
@@ -782,11 +813,11 @@ test('登录、普通保存冲突和网络错误仍然中止预览，不用本�
   }
 })
 
-test('当前最终提示词保留等待尾帧及缺音频的状态', async () => {
-  const app = controller([], { onFinalPrompt: () => finalDelivery({ pending: '上一段出片后会带入尾帧', missingVoices: ['赵峰'] }) })
+test('没选参考帧的最终提示词仍显示缺音频提示', async () => {
+  const app = controller([], { onFinalPrompt: () => finalDelivery({ missingVoices: ['赵峰'] }) })
   app.selectedCardId.value = 'b'
   const delivery = await app.resolveCurrentFinalPrompt()
-  assert.match(delivery.pending, /上一段/u)
+  assert.equal(delivery.pending, undefined)
   assert.deepEqual(delivery.missingVoices, ['赵峰'])
   assert.equal(delivery.firstFrame, undefined)
   assert.equal(app.submissions.length, 0)
@@ -816,84 +847,6 @@ for (const [scope, change] of [
   prepared.resolve(finalDelivery())
   assert.equal(await viewing, undefined)
   assert.equal(app.submissions.length, 0)
-})
-
-test('同场换机位的批量任务等待实际成片，另一场可先提交', async () => {
-  let finish
-  const prior = new Promise(resolve => { finish = resolve })
-  const app = controller([], {
-    cardIds: ['a', 'b', 'c'], lightingScenes: { a: '院落', b: '院落', c: '大殿' },
-    onLookup: path => path.endsWith('/21') ? prior : undefined,
-    onSubmit: path => ({ taskId: path.endsWith('/a/video') ? 21 : 22 }),
-  })
-  const batch = app.requestVideoGeneration(['a', 'b', 'c'])
-  await new Promise(resolve => setImmediate(resolve))
-  assert.deepEqual(app.submissions.map(call => call.path.split('/').at(-2)), ['a', 'c'])
-  finish({ status: 'completed', videoUrl: '/static/videos/task-21.mp4' })
-  await batch
-  assert.equal(app.submissions[2].path.split('/').at(-2), 'b')
-})
-
-test('尾帧与多个光线范围独立等待，只跳过手选或移除的来源并保留后段取光', async () => {
-  for (const mode of ['off', 'manual']) {
-    const results = { a: Promise.withResolvers(), b: Promise.withResolvers(), c: Promise.withResolvers() }
-    const ids = ['a', 'b', 'c', 'd'], tasks = new Map(ids.map((id, i) => [id, 21 + i]))
-    const app = controller([], {
-      cardIds: ids, connections: ['b/c'], lightingScenes: { a: '松林', b: '院落', c: ['松林', '院落'], d: '松林' },
-      onLookup: path => results[ids[Number(path.split('/').at(-1)) - 21]].promise,
-      onSubmit: path => ({ taskId: tasks.get(path.split('/').at(-2)) }),
-    })
-    const choice = mode === 'off' ? { mode } : { mode, videoUrl: '/static/videos/source.mp4', seconds: 1 }
-    // B's automatic tail is disabled in C, and C's first light range also has
-    // an explicit choice. C should still wait for B's second-range light.
-    app.episode.cards[2].referenceFrameSettings = { tail: choice, lighting: { 1: choice } }
-    const batch = app.requestVideoGeneration(ids)
-    const submitted = () => app.submissions.map(call => call.path.split('/').at(-2))
-    await new Promise(resolve => setImmediate(resolve))
-    assert.deepEqual(submitted(), ['a','b'])
-    results.b.resolve({ status: 'completed', videoUrl: '/static/videos/b.mp4' })
-    await new Promise(resolve => setImmediate(resolve))
-    assert.deepEqual(submitted(), ['a','b','c'])
-    results.c.resolve({ status: 'completed', videoUrl: '/static/videos/c.mp4' })
-    await batch
-    assert.deepEqual(submitted(), ids)
-    results.a.resolve({ status: 'completed', videoUrl: '/static/videos/a.mp4' })
-  }
-})
-
-test('关闭光线范围仍等待自动尾帧，单独关闭尾帧能直接提交', async () => {
-  for (const disableTail of [false, true]) {
-    const first = Promise.withResolvers()
-    const app = controller([], {
-      connections: ['a/b'], lightingScenes: { a: '大堂', b: '大堂' },
-      onLookup: () => first.promise, onSubmit: path => ({ taskId: path.endsWith('/a/video') ? 21 : 22 }),
-    })
-    app.episode.cards[1].referenceFrameSettings = { ...(disableTail && { tail: { mode:'off' } }), lighting: { 1: { mode:'off' } } }
-    const batch = app.requestVideoGeneration(['a','b'])
-    await new Promise(resolve => setImmediate(resolve))
-    assert.equal(app.submissions.length, disableTail ? 2 : 1)
-    first.resolve({ status: 'completed', videoUrl: '/static/videos/a.mp4' })
-    await batch
-    assert.equal(app.submissions.length, 2)
-  }
-})
-
-test('紧邻上一段没有成片时，批量生成不等待更早的同场光线', async () => {
-  const earlier = Promise.withResolvers()
-  const app = controller([{ id: 'prior', cardId: 'a', cardVersion: 1, status: 'processing', taskId: 21 }], {
-    cardIds: ['a', 'b', 'c'],
-    lightingScenes: { a: '松林', b: '院落', c: '松林' },
-    onLookup: () => earlier.promise,
-    onSubmit: () => ({ taskId: 23 }),
-  })
-  const batch = app.requestVideoGeneration(['c'])
-  await new Promise(resolve => setImmediate(resolve))
-  const submittedBeforeEarlier = app.submissions.map(call => call.path.split('/').at(-2))
-  earlier.resolve({ status: 'completed', videoUrl: '/static/videos/earlier.mp4' })
-  await batch
-
-  assert.deepEqual(submittedBeforeEarlier, ['c'])
-  assert.ok(!app.calls.some(call => call.method === 'GET' && call.path.endsWith('/video/21')))
 })
 
 test('分镜资料导出没有选择模型、没有自动续接时仍取回手选帧', async () => {
@@ -955,123 +908,46 @@ const precedingEpisode = (overrides = {}) => ({
   cards: [{ id: 'previous-last', version: 1, duration: 30, shots: [] }], ...overrides,
 })
 
-test('下一集第一段等待上一集末段尾帧，等待状态属于当前集且完成后刷新来源集', async () => {
-  const ready = Promise.withResolvers(), lookup = Promise.withResolvers()
-  const previous = precedingEpisode({ tasks: [
+test('未手选时生成和导出首段无需加载上一集或查询上一集任务', async () => {
+  const previous = precedingEpisode({ _loaded: false, tasks: [
     { id: 'previous-task', cardId: 'previous-last', cardVersion: 1, status: 'processing', taskId: 61 },
   ] })
   const app = controller([], {
-    cardIds: ['a'], previousEpisodes: [previous], connections: ['previous-last/a'],
-    onLookup: () => { lookup.resolve(); return ready.promise },
+    cardIds: ['a'], previousEpisodes: [previous], connections: ['previous-last/a'], lightingScenes: { 'previous-last': '院落', a: '院落' },
   })
-  const generation = app.requestVideoGeneration(['a'])
-  await lookup.promise
-  assert.equal(app.submissions.length, 0)
-  assert.equal(app.videoTailWaiting.value, true)
-  assert.equal(app.selectedEpisodeId.value, 'episode')
-  ready.resolve({ status: 'completed', videoUrl: '/static/videos/previous-last.mp4' })
-  await generation
-  assert.equal(app.submissions.length, 1)
-  assert.match(app.submissions[0].path, /episodes\/episode\/cards\/a\/video$/u)
-  assert.deepEqual(app.refreshes[0], { projectId: 'project', episodeId: previous.id })
-  assert.equal(app.videoTailWaiting.value, false)
-  assert.equal(app.selectedEpisodeId.value, 'episode')
-})
-
-test('跨集同场换机位单独等待光线，手选或关闭后不等待上集任务', async () => {
-  for (const mode of [undefined, 'manual', 'off']) {
-    const ready = Promise.withResolvers()
-    const previous = precedingEpisode({ tasks: [
-      { id: 'previous-task', cardId: 'previous-last', cardVersion: 1, status: 'processing', taskId: 61 },
-    ] })
-    const app = controller([], {
-      cardIds: ['a'], previousEpisodes: [previous], lightingScenes: { 'previous-last': '院落', a: '院落' },
-      onLookup: () => ready.promise,
-    })
-    if (mode) app.episode.cards[0].referenceFrameSettings = { lighting: { 1: mode === 'off'
-      ? { mode } : { mode, videoUrl: '/static/videos/manual.mp4', seconds: 1 } } }
-    const generation = app.requestVideoGeneration(['a'])
-    await new Promise(resolve => setImmediate(resolve))
-    assert.equal(app.submissions.length, mode ? 1 : 0)
-    ready.resolve({ status: 'completed', videoUrl: '/static/videos/previous-last.mp4' })
-    await generation
-    assert.equal(app.submissions.length, 1)
-  }
-})
-
-test('生成和导出第一段只读加载上一集，保留当前分集选择并带入跨集参考帧', async () => {
-  for (const action of ['generate', 'export']) {
-    const previous = precedingEpisode({ _loaded: false, cards: [] })
-    const app = controller([], {
-      cardIds: ['a'], previousEpisodes: [previous], connections: ['previous-last/a'],
-      onRefresh(_projectId, episodeId) {
-        if (episodeId !== previous.id) return
-        Object.assign(previous, precedingEpisode())
-        Object.assign(previous.cards[0], { status: 'ready', videoUrl: '/static/videos/previous-last.mp4' })
-      },
-      onContinuations: () => ({ continuations: { a: { imageUrl: '/static/videos/previous-tail.jpg' } }, lightingRanges: {} }),
-    })
-    if (action === 'generate') {
-      await app.requestVideoGeneration(['a'])
-      assert.equal(app.submissions.length, 1)
-    } else {
-      const result = await app.deliveryContinuations(app.project, app.episode, app.episode.cards, app.videoPromptMode.value)
-      assert.equal(result.continuations.a.imageUrl, '/static/videos/previous-tail.jpg')
-      assert.deepEqual([...app.calls.find(call => call.path.endsWith('/continuations')).body.cardIds], ['a'])
-    }
-    assert.deepEqual(app.refreshes[0], { projectId: 'project', episodeId: previous.id })
-    assert.equal(app.selectedEpisodeId.value, 'episode')
-  }
-})
-
-test('上一集末段缺少成片时首段提示明确集号，空上一集不会回溯更早一集', async () => {
-  const previous = precedingEpisode()
-  const app = controller([], { cardIds: ['a'], previousEpisodes: [previous], connections: ['previous-last/a'] })
   await app.requestVideoGeneration(['a'])
-  assert.equal(app.submissions.length, 0)
-  assert.match(app.toasts[0], /第 1 段需要第 1 集第 1 段的尾帧/u)
-
-  previous.cards[0].status = 'ready'
-  previous.cards[0].videoUrl = '/static/videos/previous-last.mp4'
-  const empty = precedingEpisode({ id: 'empty-episode', number: 2, cards: [] })
-  const separated = controller([], { cardIds: ['a'], previousEpisodes: [previous, empty], connections: ['previous-last/a'] })
-  await separated.requestVideoGeneration(['a'])
-  assert.equal(separated.submissions.length, 1)
-  assert.ok(!separated.calls.some(call => call.method === 'GET'))
+  await app.exportCards(app.episode.cards)
+  assert.equal(app.submissions.length, 1)
+  assert.equal(app.selectedEpisodeId.value, 'episode')
+  assert.ok(app.refreshes.every(refresh => refresh.episodeId === 'episode'))
+  assert.equal(app.calls.some(call => call.method === 'GET' || call.path.endsWith('/continuations')), false)
 })
 
-test('首段选帧监听上一集所有来源片段的成片、任务和排队变化', () => {
+test('参考帧仅监听已手选的来源片段', () => {
+  const helperStart = source.indexOf('function manualVideoReferenceChoices(')
+  const helperEnd = source.indexOf('async function deliveryContinuations(', helperStart)
   const start = source.indexOf('const frameEditor = useScriptVideoReferenceFrames(')
   const end = source.indexOf('const pageVisible =', start)
-  const previous = precedingEpisode({
-    cards: [{ id: 'previous-first', version: 1 }, ...precedingEpisode().cards],
-    tasks: [{ id: 'source-task', cardId: 'previous-first', status: 'processing' }],
-  })
-  const episode = { id: 'episode', cards: [{ id: 'a' }], tasks: [] }
+  const previous = precedingEpisode({ cards: [
+    { id: 'previous-first', version: 1 },
+    { id: 'previous-last', version: 1, status: 'ready', videoUrl: '/static/videos/previous-last.mp4' },
+  ] })
+  const card = { id: 'a', referenceFrameSettings: { tail: { mode: 'manual', sourceCardId: 'previous-last', sourceEpisodeId: previous.id } } }
+  const episode = { id: 'episode', cards: [card], tasks: [] }
   const project = { id: 'project', episodes: [previous, episode] }
-  const sourceActivity = ref({ scope: 'project/episode', episodeId: previous.id, queuedCardIds: [] })
   let revision
-  runInNewContext(ts.transpileModule(source.slice(start, end), {
+  runInNewContext(ts.transpileModule(source.slice(helperStart, helperEnd) + source.slice(start, end), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText, {
     useScriptVideoReferenceFrames: (_current, sourceRevision) => { revision = sourceRevision },
-    episodeOpen: ref(true), stage: ref('production'), selectedCard: ref(episode.cards[0]),
-    currentEpisode: ref(episode), currentProject: ref(project), episodeKey: ref('project/episode'),
-    previousScriptVideoCard, officialScriptVideoUrl, queuedCardIds: ref([]), referenceSourceActivity: sourceActivity,
-    saveProjectNow: () => {},
+    episodeOpen: ref(true), stage: ref('production'), selectedCard: ref(card),
+    currentEpisode: ref(episode), currentProject: ref(project), officialScriptVideoUrl,
   })
   const before = revision()
   Object.assign(previous.cards[0], { status: 'ready', videoUrl: '/static/videos/previous-first.mp4' })
+  assert.equal(revision(), before)
+  previous.cards[1].videoUrl = '/static/videos/previous-last-new.mp4'
   assert.notEqual(revision(), before)
-  const rendered = revision()
-  previous.tasks[0].status = 'completed'
-  assert.notEqual(revision(), rendered)
-  const completed = revision()
-  sourceActivity.value.queuedCardIds = ['previous-last']
-  assert.notEqual(revision(), completed)
-  const queued = revision()
-  Object.assign(previous.cards[1], { status: 'ready', videoUrl: '/static/videos/previous-last.mp4' })
-  assert.notEqual(revision(), queued)
 })
 
 function finalPromptController(t) {
@@ -1123,7 +999,7 @@ test('同一片段的参考帧更新时保留已显示的最终提示词，后�
   const app = finalPromptController(t)
   await app.finishRequest(await app.beginRequest(), '原最终提示词。')
 
-  app.frames.value = { tail: { state: 'ready', imageUrl: '/static/previous-tail.jpg' } }
+  app.frames.value = { tail: { mode: 'manual', state: 'ready', imageUrl: '/static/previous-tail.jpg' } }
   const request = await app.beginRequest()
   assert.equal(request.cardId, 'first')
   assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '原最终提示词。')
@@ -1185,7 +1061,7 @@ test('切回已加载的分段直接命中缓存不重发请求；尾帧已包�
   assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '带尾帧的第一段。')
 
   // reference-frames 返回的尾帧已在当前 delivery 中，不触发重复请求
-  app.frames.value = { tail: { state: 'ready', imageUrl: '/static/tail-1.jpg' } }
+  app.frames.value = { tail: { mode: 'manual', state: 'ready', imageUrl: '/static/tail-1.jpg' } }
   await app.beginRequest()
   assert.equal(app.requestCount, 1)
 
@@ -1197,7 +1073,7 @@ test('切回已加载的分段直接命中缓存不重发请求；尾帧已包�
   assert.equal(app.requestCount, 2)
 
   app.selectedCard.value = firstCard
-  app.frames.value = { tail: { state: 'ready', imageUrl: '/static/tail-1.jpg' } }
+  app.frames.value = { tail: { mode: 'manual', state: 'ready', imageUrl: '/static/tail-1.jpg' } }
   await nextTick()
   assert.equal(app.currentFinalPrompt.value.delivery?.prompt, '带尾帧的第一段。')
   await app.beginRequest()

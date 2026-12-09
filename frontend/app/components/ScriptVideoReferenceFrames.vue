@@ -7,7 +7,7 @@
       <button type="button" class="btn btn-sm btn-ghost" :disabled="busy" @click="$emit('retry')">重新读取</button>
     </p>
     <div v-for="row in rows" :key="keyOf(row)" class="sv-frame-row">
-      <button v-if="row.imageUrl" type="button" class="sv-frame-preview" :aria-label="`查看${label(row)}图片`"
+      <button v-if="row.mode === 'manual' && row.imageUrl" type="button" class="sv-frame-preview" :aria-label="`查看${label(row)}图片`"
         aria-haspopup="dialog" title="点击查看大图" @click="previewFrame(row)">
         <img :src="thumbOf(row.imageUrl)" :alt="label(row)" class="sv-frame-thumb" loading="lazy" decoding="async" />
       </button>
@@ -18,8 +18,7 @@
       </div>
       <div class="sv-frame-actions">
         <button type="button" class="btn btn-sm btn-ghost" :aria-label="`为${label(row)}选帧`" :disabled="busy || !canPick(row)" @click="openPicker(row)">选帧</button>
-        <button v-if="row.mode !== 'off' && (row.state !== 'missing' || row.mode === 'manual')" type="button" class="btn btn-sm btn-ghost" :aria-label="`移除${label(row)}`" :disabled="busy" @click="change(row, 'off')">移除</button>
-        <button v-if="row.mode !== 'auto'" type="button" class="btn btn-sm btn-ghost" :aria-label="`恢复${label(row)}自动选帧`" :disabled="busy" @click="change(row, 'auto')">恢复自动</button>
+        <button v-if="row.mode === 'manual'" type="button" class="btn btn-sm btn-ghost" :aria-label="`移除${label(row)}`" :disabled="busy" @click="change(row, 'clear')">移除</button>
       </div>
       <div v-if="pickedKey === keyOf(row)" class="sv-frame-picker">
         <div v-if="sourceOptions.length" class="sv-frame-source">
@@ -58,8 +57,8 @@ const props = defineProps<{
   choose: (row: Row, mode: FrameSelection, seconds?: number, source?: FrameSource) => Promise<boolean>
 }>()
 const emit = defineEmits<{ retry: []; preview: [name: string, url: string] }>()
-const emptyTail: Row = { kind: 'tail', mode: 'auto', state: 'missing' }
-const emptyStyle: Row = { kind: 'lighting', mode: 'auto', state: 'missing' }
+const emptyTail: Row = { kind: 'tail', mode: 'off', state: 'off' }
+const emptyStyle: Row = { kind: 'lighting', mode: 'off', state: 'off' }
 const rows = computed(() => [props.frames?.tail ?? emptyTail, ...(props.frames?.lighting.length
   ? [...props.frames.lighting].sort((a, b) => (a.startShot ?? Infinity) - (b.startShot ?? Infinity)) : [emptyStyle])])
 const loadingSources = ref(false)
@@ -113,10 +112,8 @@ function previewFrame(row: Row) {
   if (row.imageUrl) emit('preview', label(row), row.imageUrl)
 }
 function frameStatus(row: Row) {
-  if (row.state === 'off') return '已移除'
-  if (row.state === 'pending') return props.frames?.previousEpisodeSources?.length ? '等待自动来源成片' : '等待来源成片'
-  if (row.state === 'missing') return canPick(row) ? '未选帧' : '暂无可选成片'
-  return row.mode === 'manual' ? '手动选帧' : '自动选帧'
+  if (row.mode !== 'manual') return '未选帧'
+  return row.state === 'ready' ? '手动选帧' : '已选帧暂不可用'
 }
 const sourceAvailable = computed(() => pickedSourceCardId.value ? !!selectedSource.value :
   !!pickedSource.value && pickerRow.value?.videoUrl === pickedSource.value)

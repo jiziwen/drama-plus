@@ -32,7 +32,7 @@ import { buildScriptVideoEpisodeLightingPlan } from './script-video-lighting-pla
 import type { ScriptVideoStoryboardCheckpoint, ScriptVideoStoryboardProgress } from './script-video-ai.js'
 import type { LightingCheck } from './script-video-lighting.js'
 import type { ScriptVideoReferenceNames } from './script-video-generation.js'
-import { isVideoPromptMode, type ScriptVideoPromptMode } from './video-prompt-mode.js'
+import { isVideoPromptMode, NEW_PROJECT_VIDEO_PROMPT_MODE, type ScriptVideoPromptMode } from './video-prompt-mode.js'
 import { isScriptVideoGenerationDuration } from './script-video-capabilities.js'
 import { normalizeScriptVideoResolution } from './script-video-resolution.js'
 import { listScriptVideoVersions, type ScriptVideoVersion } from './script-video-versions.js'
@@ -1860,7 +1860,7 @@ export class ScriptVideoStore {
       assets: [],
       episodes: [episode],
       episodeId: episode.id,
-      settings: initialProjectStyle(stylePreset),
+      settings: { ...initialProjectStyle(stylePreset), videoPromptMode: NEW_PROJECT_VIDEO_PROMPT_MODE },
     })
     project.revision = 1
     await this.exclusive(id, async () => this.writeRecord({ project, jobs: [] }, undefined, owner))
@@ -1885,7 +1885,8 @@ export class ScriptVideoStore {
       }))
       const project = sanitizeProject({
         id, title: input.title, revision: 1, assets: input.assets, episodes,
-        episodeId: episodes[0]?.id || '', settings: initialProjectStyle(input.stylePreset),
+        episodeId: episodes[0]?.id || '',
+        settings: { ...initialProjectStyle(input.stylePreset), videoPromptMode: NEW_PROJECT_VIDEO_PROMPT_MODE },
       })
       this.writeRecord({ project, jobs: [] }, undefined, owner)
       return project

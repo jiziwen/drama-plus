@@ -8,7 +8,7 @@ import { test } from 'node:test'
 import type { ScriptVideoGenerationInput } from '../src/services/script-video-generation.js'
 import type { ScriptVideoReferenceSettings } from '../src/services/script-video-reference-settings.js'
 
-test('参考帧后台预处理、按时间替换、移除和恢复在预览、提交及无模型导出一致', async t => {
+test('手选参考帧按时间替换、移除后预览、提交及无模型导出一致', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'reference-frames-route-'))
   process.env.SQLITE_PATH = path.join(root, 'test.sqlite3')
   process.env.HUOBAO_DATA_DIR = root
@@ -86,20 +86,22 @@ test('参考帧后台预处理、按时间替换、移除和恢复在预览、�
     else delete target.referenceFrameSettings
     return { documentChanged: true, result: null }
   })
-  const [auto, first] = await Promise.all([read(framesRoute, {}), read('/cards/prior/reference-frames', {})])
-  assert.equal(first.tail.state, 'missing')
+  const [unselectedRows, first] = await Promise.all([read(framesRoute, {}), read('/cards/prior/reference-frames', {})])
+  assert.equal(first.tail.state, 'off')
   assert.equal(first.tail.videoUrl, undefined)
-  assert.equal(first.lighting[0].state, 'missing')
+  assert.equal(first.lighting[0].state, 'off')
   assert.equal(first.lighting[0].videoUrl, undefined)
-  assert.equal(auto.tail.state, 'ready')
-  assert.equal(auto.lighting[0].state, 'ready')
-  assert.equal(auto.tail.videoUrl, videoUrl)
-  assert.equal(auto.tail.sourceLabel, '第 1 段')
+  assert.equal(unselectedRows.tail.state, 'off')
+  assert.equal(unselectedRows.lighting[0].state, 'off')
+  assert.equal(unselectedRows.tail.imageUrl, undefined)
+  assert.equal(unselectedRows.lighting[0].imageUrl, undefined)
+  assert.equal(unselectedRows.tail.videoUrl, videoUrl)
+  assert.equal(unselectedRows.tail.sourceLabel, '第 1 段')
   const gapRoute = '/cards/after-gap/reference-frames'
   async function assertEmptyGap() {
     const rows = await read(gapRoute, {})
     for (const row of [rows.tail, ...rows.lighting]) {
-      assert.equal(row.state, 'missing')
+      assert.equal(row.state, 'off')
       assert.equal(row.videoUrl, undefined, '第 2 段没有成片，第 3 段无可选来源')
       assert.equal(row.imageUrl, undefined)
       assert.equal(row.sourceLabel, undefined)
@@ -120,7 +122,11 @@ test('参考帧后台预处理、按时间替换、移除和恢复在预览、�
     record.project.episodes[0].cards[2].referenceFrameSettings = { tail: archivedChoice, lighting: { '1': archivedChoice } }
     return { documentChanged: true, result: null }
   })
-  await assertEmptyGap()
+  const unavailable = await read(gapRoute, {})
+  assert.deepEqual([unavailable.tail.state, unavailable.lighting[0].state], ['missing', 'missing'])
+  const unavailablePrompt = await read('/final-prompt', { cardId: 'after-gap', cardVersion: 2 })
+  assert.equal(unavailablePrompt.warnings.length, 2)
+  assert.equal((await post('/continuations', { cardIds: ['after-gap'] })).status, 422)
   const seek = { kind: 'tail', seconds: 0.25, expectedVideoUrl: videoUrl }
   const tail = (await read(framesRoute, seek)).candidate
   const light = (await read(framesRoute, { ...seek, kind: 'lighting', startShot: 1, seconds: 0.5 })).candidate
@@ -140,7 +146,7 @@ test('参考帧后台预处理、按时间替换、移除和恢复在预览、�
     return { result: null, recordChanged: true }
   })
   const waiting = await read(framesRoute, {})
-  assert.deepEqual([waiting.tail.state, waiting.lighting[0].state], ['pending', 'pending'])
+  assert.deepEqual([waiting.tail.state, waiting.lighting[0].state], ['off', 'off'])
   assert.deepEqual([waiting.tail.videoUrl, waiting.lighting[0].videoUrl], [videoUrl, videoUrl])
   assert.deepEqual((await read(framesRoute, seek)).candidate, tail)
   await settings({ tail: { mode: 'off' }, lighting: { '1': { mode: 'off' } } })
@@ -165,7 +171,7 @@ test('参考帧后台预处理、按时间替换、移除和恢复在预览、�
     return { result: null, recordChanged: true }
   })
   await settings()
-  assert.deepEqual(await read(framesRoute, {}), auto)
+  assert.deepEqual(await read(framesRoute, {}), unselectedRows)
   await settings({ tail: { mode: 'manual', videoUrl, seconds: tail.seconds },
     lighting: { '1': { mode: 'manual', videoUrl, seconds: light.seconds } } })
   await store.mutate(id, record => {
@@ -206,7 +212,7 @@ test('参考帧后台预处理、按时间替换、移除和恢复在预览、�
     return { documentChanged: true, result: null }
   })
   const empty = await read(framesRoute, {})
-  assert.deepEqual([empty.tail.state, empty.lighting[0].state], ['missing', 'missing'])
+  assert.deepEqual([empty.tail.state, empty.lighting[0].state], ['off', 'off'])
   assert.deepEqual([empty.tail.imageUrl, empty.lighting[0].imageUrl], [undefined, undefined])
   assert.deepEqual([empty.tail.videoUrl, empty.lighting[0].videoUrl], [newerUrl, newerUrl])
   const unselected = await read('/final-prompt', { cardId: 'target', cardVersion: 2 })

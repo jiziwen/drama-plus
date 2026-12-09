@@ -17,7 +17,7 @@ const setup = ts.transpileModule([
   'const currentEpisode = ref(makeEpisode("新分集", 1))',
   'const currentProject = ref({ settings: {} })',
   'const selectedCard = ref({ id: "first" })',
-  'const episodeOpen = ref(true), videoRequestPending = ref(false), videoSelectionPending = ref(false)',
+  'const episodeOpen = ref(true), selectedVideoRun = ref(), videoSelectionPending = ref(false)',
   slice('const videoModel =', 'const videoDuration ='),
   slice('function setVideoModel(', 'function beginTextRun('),
 ].join('\n'), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText

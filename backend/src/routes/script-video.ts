@@ -1349,7 +1349,7 @@ export function createScriptVideoRoutes(
       const cast = episode.production?.characters
       const warnings = new Set<string>()
       if (hasSelection) {
-        requireStoryboardSource(episode)
+        if (!card.manuallyAdded && !card.preservePromptFormat) requireStoryboardSource(episode)
         if (!card.manuallyAdded) {
           try {
             dependencies.assertScriptVideoFormal({ production: episode.production, script: episode.confirmedScript,
@@ -2332,10 +2332,10 @@ export function createScriptVideoRoutes(
             throw new ScriptVideoStoreError('视频生成已取消', 409, 'CANCELED')
           }
           if (record.jobs.some(active)) throw rejectActive()
-          requireStoryboardSource(episode)
           const card = episode.cards.find((item: any) => item.id === cardId)
           if (!card)
             throw new ScriptVideoStoreError('分镜不存在', 404, 'NOT_FOUND')
+          if (!card.manuallyAdded && !card.preservePromptFormat) requireStoryboardSource(episode)
           if (card.version !== body.expectedCardVersion)
             throw new ScriptVideoStoreError(
               '分镜已更新，请刷新后重试',

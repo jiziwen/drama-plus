@@ -37,10 +37,10 @@ export function writeScriptVideoViewPosition(position: ScriptVideoViewPosition) 
 
 export function restoreScriptVideoStage(
   stage: ScriptVideoViewPosition['stage'],
-  episode: { hasStoryboard: boolean },
+  _episode?: { hasStoryboard: boolean },
 ): ScriptVideoStage | undefined {
   if (!stage || stage === 'materials') return stage
-  return stage === 'production' && episode.hasStoryboard ? 'production' : 'materials'
+  return stage === 'production' ? 'production' : 'materials'
 }
 
 const scrollTargets = {

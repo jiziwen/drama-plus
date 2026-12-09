@@ -185,7 +185,7 @@
 
       <div class="ep-cta-group">
         <button
-          v-if="hasStoryboard && !textRunning"
+          v-if="!textRunning"
           type="button"
           class="btn"
           :disabled="disabled"

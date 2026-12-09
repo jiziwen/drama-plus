@@ -69,7 +69,7 @@ test('恢复时按当前分集前置条件选择可用的制作步骤', () => {
   assert.equal(restoreScriptVideoStage('materials', ready), 'materials')
   assert.equal(restoreScriptVideoStage('production', ready), 'production')
   assert.equal(restoreScriptVideoStage('outline', ready), 'materials')
-  assert.equal(restoreScriptVideoStage('production', { hasStoryboard: false }), 'materials')
+  assert.equal(restoreScriptVideoStage('production', { hasStoryboard: false }), 'production')
 })
 
 function panels(values: Record<string, { scrollTop: number; scrollLeft: number }>) {
@@ -169,6 +169,8 @@ test('两个操作者独立切换制作页面，同步分集内容不会改变�
   assert.equal(second.stage.value, 'materials')
   second.stage.value = 'production'
   first.stage.value = 'materials'
+  assert.equal(second.stage.value, 'production')
+  second.context.hasStoryboard.value = false
   assert.equal(second.stage.value, 'production')
 })
 

@@ -56,6 +56,7 @@ export function manualScriptVideoContinuationSource(
   const source = previousScriptVideoRender(project, episodeId, cardId, choice.videoUrl, choice.sourceCardId, choice.sourceEpisodeId)
   if (source) return {
     previousCardId: source.cardId, previousTaskId: source.taskId,
-    videoUrl: source.videoUrl, sourceEpisodeId: source.sourceEpisodeId, manualSeconds: choice.seconds,
+    videoUrl: source.videoUrl, manualSeconds: choice.seconds,
+    ...(source.sourceEpisodeId && { sourceEpisodeId: source.sourceEpisodeId }),
   }
 }

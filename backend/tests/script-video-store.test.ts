@@ -2364,7 +2364,7 @@ test('in-flight renders ignore other model selections and only their own audio c
   assert.equal(result.cards[2].status, 'ready')
   assert.equal(result.cards[2].videoUrl, `/static/videos/task-${independentTask}.mp4`)
   await submit('continued')
-  assert.equal(continuedFrom, originalTask)
+  assert.equal(continuedFrom, undefined)
 
   const beforeLegacy = await store.get(project.id)
   beforeLegacy.assets = beforeLegacy.assets.filter(asset => asset.id !== 'unreferenced')
@@ -2380,6 +2380,8 @@ test('in-flight renders ignore other model selections and only their own audio c
     // Captured from the previous release for this exact legacy fixture.
     job.baseDigest = '6f050eae23c54670cc11d634a05d6095509d45a8ca0913f4a359b7732ab55ab8'
     job.videoDigestVersion = 4
+    // The version-4 digest was recorded before projects had a video prompt mode.
+    delete project.settings?.videoPromptMode
     // An unset mode used the same model voice source under version 4.
     delete project.assets[1].voiceMode
     return { result: null, documentChanged: true }
@@ -2394,7 +2396,7 @@ test('in-flight renders ignore other model selections and only their own audio c
   for (const prompt of submittedPrompts) assert.doesNotMatch(prompt, /角色闭口|嘴唇不动|不对口型/u)
 }))
 
-test('video submission uses only the saved current predecessor for a matching handoff', async () => fixture(async (store) => {
+test('concurrent same-scene segments submit independently and manual references pin a saved take', async () => fixture(async (store) => {
   const { createScriptVideoRoutes } = await import('../src/routes/script-video')
   const project = await store.create('跨段尾帧')
   const scene = '院落（唯一空间）'
@@ -2414,18 +2416,18 @@ test('video submission uses only the saved current predecessor for a matching ha
   })
   const complete = new Set<number>()
   const submitted: Array<{ cardId: string; duration?: number; source?: unknown }> = []
-  const continuation = { previousCardId: 'prior', previousTaskId: 31, imageUrl: '/static/videos/prior_tail.jpg', mode: 'first-frame' }
+  const lookedUp: number[] = []
   const app = createScriptVideoRoutes(store, {
     assertScriptVideoFormal: () => {},
-    getScriptVideoGeneration: async (taskId: number, options?: { finalShotNumber?: number }) => complete.has(taskId)
-      ? { taskId, status: 'completed', stage: 'completed', videoUrl: `/static/videos/task-${taskId}.mp4`,
-        ...(taskId === 31 && options?.finalShotNumber === 2 && { finalShotRange: { shotStartSeconds: 5, shotEndSeconds: 9 } }) }
-      : { taskId, status: 'processing', stage: 'polling' },
+    getScriptVideoGeneration: async (taskId: number) => {
+      lookedUp.push(taskId)
+      return complete.has(taskId)
+        ? { taskId, status: 'completed', stage: 'completed', videoUrl: `/static/videos/task-${taskId}.mp4` }
+        : { taskId, status: 'processing', stage: 'polling' }
+    },
     startScriptVideoGeneration: async ({ card, duration, continuationSource }: any) => {
       submitted.push({ cardId: card.id, source: continuationSource, ...(duration === undefined ? {} : { duration }) })
-      return { taskId: 30 + submitted.length, status: 'processing', ...(continuationSource && {
-        continuation: { ...continuation, previousTaskId: continuationSource.previousTaskId },
-      }) }
+      return { taskId: 30 + submitted.length, status: 'processing' }
     },
   } as any)
   const base = `http://localhost/projects/${project.id}`
@@ -2434,63 +2436,41 @@ test('video submission uses only the saved current predecessor for a matching ha
   assert.equal((await app.request(`${episode}/lock`, { method: 'POST', headers })).status, 200)
   const submit = (id: string, duration?: number) => app.request(`${episode}/cards/${id}/video`, { method: 'POST', headers,
     body: JSON.stringify({ expectedCardVersion: 1, configId: 1, model: 'test-video', aspectRatio: '16:9', resolution: '720p', duration }) })
+  const finish = async (taskId: number) => {
+    complete.add(taskId)
+    assert.equal((await app.request(`${base}/video/${taskId}`)).status, 200)
+  }
+  const taskId = async (response: Response) => {
+    assert.equal(response.status, 201, await response.clone().text())
+    return (await response.json() as any).data.taskId as number
+  }
 
-  assert.equal((await (await submit('next')).json() as any).errorCode, 'CONTINUATION_REQUIRED')
-  assert.equal((await submit('prior', 9)).status, 201)
-  assert.equal((await (await submit('next')).json() as any).errorCode, 'CONTINUATION_PENDING')
-  assert.equal((await submit('cut')).status, 201)
-  assert.deepEqual(submitted, [{ cardId: 'prior', duration: 9, source: undefined }, { cardId: 'cut', source: undefined }])
-
-  complete.add(31)
-  const accepted = await submit('next')
-  assert.equal(accepted.status, 201, await accepted.clone().text())
-  assert.deepEqual((await accepted.json() as any).data.continuation, continuation)
-  assert.deepEqual(submitted.at(-1)?.source, { previousCardId: 'prior', previousTaskId: 31, videoUrl: '/static/videos/task-31.mp4',
-    shotStartSeconds: 5, shotEndSeconds: 9 })
-  await app.request(`${base}/video/31`)
-  complete.add(33)
-  await app.request(`${base}/video/33`)
-  const saved = (await store.get(project.id)).episodes[0]
-  assert.equal(saved.cards[0].duration, 5)
-  assert.equal(saved.tasks.find((task: any) => task.cardId === 'prior').duration, 9)
-  assert.equal(saved.tasks.find((task: any) => task.cardId === 'cut').duration, 5)
-  assert.equal(saved.cards[1].videoUrl, '/static/videos/task-33.mp4')
-  assert.deepEqual(saved.tasks.find((task: any) => task.cardId === 'next').continuation, continuation)
-
+  const [prior, next] = await Promise.all([submit('prior', 9), submit('next')])
+  const [priorTask, nextTask] = await Promise.all([taskId(prior), taskId(next)])
+  assert.deepEqual(lookedUp, [], '提交下一段不查询上一段的生成结果')
+  assert.deepEqual(submitted.find(item => item.cardId === 'next'), { cardId: 'next', source: undefined })
+  assert.deepEqual(submitted.find(item => item.cardId === 'prior'), { cardId: 'prior', duration: 9, source: undefined })
+  assert.equal((await submit('next')).status, 409, '同一段仍不重复提交')
+  await finish(priorTask)
+  await store.mutate(project.id, ({ project }) => {
+    project.episodes[0].cards[0].ending = '上一段描述改动。'
+    return { result: null, documentChanged: true }
+  })
+  await finish(nextTask)
+  assert.equal((await store.get(project.id)).episodes[0].cards[1].videoUrl, `/static/videos/task-${nextTask}.mp4`)
+  const priorUrl = `/static/videos/task-${priorTask}.mp4`
   const otherTab = randomUUID()
   store.queue.reserve(project.id, project.episodeId, otherTab, 'quote-predecessor', ['prior'])
-  assert.equal((await (await submit('next')).json() as any).errorCode, 'CONTINUATION_PENDING')
-  store.queue.release(project.id, project.episodeId, otherTab, 'quote-predecessor')
-
-  assert.equal((await submit('prior', 8)).status, 201)
-  assert.equal((await (await submit('next')).json() as any).errorCode, 'CONTINUATION_PENDING')
-  complete.add(34)
-  assert.equal((await submit('next')).status, 201)
-  assert.deepEqual(submitted.at(-1)?.source, { previousCardId: 'prior', previousTaskId: 34, videoUrl: '/static/videos/task-34.mp4',
-    shotStartSeconds: 4, shotEndSeconds: 8 })
-
-  // The official choice can return to an older render while a dependent job runs.
   await store.mutate(project.id, ({ project }) => {
-    project.episodes[0].cards[0].videoUrl = '/static/videos/task-31.mp4'
+    project.episodes[0].cards[1].referenceFrameSettings = { tail: { mode: 'manual', videoUrl: priorUrl, seconds: 2 } }
     return { result: null, documentChanged: true }
   })
-  complete.add(35)
-  await app.request(`${base}/video/35`)
-  const restored = (await store.get(project.id)).episodes[0]
-  assert.equal(restored.cards[1].videoUrl, '/static/videos/task-33.mp4')
-  assert.equal(restored.tasks.find((task: any) => task.taskId === 35).staleResult, true)
-  assert.equal((await submit('next')).status, 201)
-  assert.deepEqual(submitted.at(-1)?.source, { previousCardId: 'prior', previousTaskId: 31, videoUrl: '/static/videos/task-31.mp4',
-    shotStartSeconds: 5, shotEndSeconds: 9 })
-  complete.add(36)
-  await app.request(`${base}/video/36`)
-
-  await store.mutate(project.id, ({ project }) => {
-    Object.assign(project.episodes[0].cards[0], { version: 2, status: 'draft', videoUrl: undefined })
-    return { result: null, documentChanged: true }
-  })
-  assert.equal((await (await submit('next')).json() as any).errorCode, 'CONTINUATION_REQUIRED')
-  assert.equal(submitted.length, 6)
+  try {
+    await taskId(await submit('next'))
+  } finally {
+    store.queue.release(project.id, project.episodeId, otherTab, 'quote-predecessor')
+  }
+  assert.deepEqual(submitted.at(-1)?.source, { previousCardId: 'prior', previousTaskId: priorTask, videoUrl: priorUrl, manualSeconds: 2 })
 }))
 
 test('concurrent editors can save fields; legacy whole PUT still needs its revision', async () => fixture(async store => {

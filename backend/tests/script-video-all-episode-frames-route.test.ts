@@ -101,7 +101,7 @@ test('任意片段手选全项目各集成片，后台只读取已选参考', as
   const readWithoutProjectCatalog = async (route = framesRoute, ep = episodeId) => {
     const wholeProject = t.mock.method(store, 'get', async () => { throw new Error('自动选帧不应读取整部剧') })
     try {
-      const scoped = await read(route, { scope: 'automatic' }, ep)
+      const scoped = await read(route, { scope: 'selected' }, ep)
       assert.equal(wholeProject.mock.callCount(), 0)
       assert.equal(scoped.projectSources, undefined)
       assert.equal(scoped.previousPlayableSource, undefined)
@@ -109,6 +109,7 @@ test('任意片段手选全项目各集成片，后台只读取已选参考', as
     } finally { wholeProject.mock.restore() }
   }
   const automatic = await readWithoutProjectCatalog()
+  assert.deepEqual(await read(framesRoute, { scope: 'automatic' }), automatic)
   assert.deepEqual([automatic.tail.state, automatic.lighting[0].state], ['off', 'off'])
   assert.equal(automatic.tail.videoUrl, undefined)
   assert.equal(automatic.lighting[0].videoUrl, undefined)
@@ -211,7 +212,7 @@ test('任意片段手选全项目各集成片，后台只读取已选参考', as
   let sourceDeleted = false
   const intercept = t.mock.method(store, 'episodeSnapshot', async (...args) => {
     const result = await snapshot(...args)
-    if (!sourceDeleted && args[0] === id && args[1] === episodeId && args[2] === true) {
+    if (!sourceDeleted && args[0] === id && args[1] === episodeId) {
       sourceDeleted = true
       await store.mutateEpisode(id, futureId, record => {
         const episode = record.project.episodes.find(episode => episode.id === futureId)

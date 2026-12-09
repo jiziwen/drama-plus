@@ -587,17 +587,20 @@ function getCaretCoordinates(textarea, position) {
   const div = document.createElement('div')
   const style = getComputedStyle(textarea)
   const propsToCopy = [
-    'boxSizing', 'width', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+    'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
     'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth',
-    'fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textIndent',
+    'fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textIndent', 'fontVariantLigatures', 'tabSize',
   ]
   div.style.position = 'absolute'
   div.style.visibility = 'hidden'
+  div.style.boxSizing = 'content-box'
+  div.style.borderStyle = 'solid'
   div.style.whiteSpace = 'pre-wrap'
   div.style.wordWrap = 'break-word'
   div.style.top = '0'
   div.style.left = '-9999px'
   for (const p of propsToCopy) div.style[p] = style[p]
+  div.style.width = `${Math.max(0, textarea.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight))}px`
   div.textContent = textarea.value.substring(0, position)
   const span = document.createElement('span')
   span.textContent = textarea.value.substring(position) || '.'
@@ -760,7 +763,8 @@ function syncBackdropMetrics() {
     const borderBottom = parseFloat(style.borderBottomWidth) || 0
     const scrollbarRight = Math.max(0, ta.offsetWidth - ta.clientWidth - borderLeft - borderRight)
     const scrollbarBottom = Math.max(0, ta.offsetHeight - ta.clientHeight - borderTop - borderBottom)
-    backdrop.style.right = `${scrollbarRight}px`
+    // The shared input class sets width: 100%, which wins over a right inset.
+    backdrop.style.width = `calc(100% - ${scrollbarRight}px)`
     backdrop.style.bottom = `${scrollbarBottom}px`
   }
   syncBackdropScroll()

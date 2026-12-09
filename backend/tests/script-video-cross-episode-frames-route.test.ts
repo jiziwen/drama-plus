@@ -8,7 +8,12 @@ import { test } from 'node:test'
 import type { ScriptVideoGenerationInput } from '../src/services/script-video-generation.js'
 import type { ScriptVideoReferenceSettings } from '../src/services/script-video-reference-settings.js'
 
-test('下一集首段在选帧、预览、导出和视频提交中承接上一集末段', async t => {
+const script = '场景：外墙\n时间：早晨\n天气/环境：室外散射光'
+const card = (id: string) => ({ id, title: id, scene: '外墙｜早晨', version: 2, status: 'draft', duration: 2,
+  prompt: '小旗停步。', assetIds: [], shots: [{ id: id + '-1', duration: 2,
+    camera: '平视固定', action: '小旗半抬右手扶住门闩。', dialogue: '无对白。' }] })
+
+test('跨集参考帧只在手选后用于预览、导出和生成', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'cross-episode-frames-'))
   process.env.SQLITE_PATH = path.join(root, 'test.sqlite3')
   process.env.HUOBAO_DATA_DIR = root
@@ -41,10 +46,6 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
   const { id } = await store.create('跨集参考帧')
   const { priorId, episodeId } = await store.mutate(id, record => {
     const previous = record.project.episodes[0]
-    const script = '场景：外墙\n时间：早晨\n天气/环境：室外散射光'
-    const card = (id: string) => ({ id, title: id, scene: '外墙｜早晨', version: 2, status: 'draft', duration: 2,
-      prompt: '小旗停步。', assetIds: [], shots: [{ id: id + '-1', duration: 2,
-        camera: '平视固定', action: '小旗半抬右手扶住门闩。', dialogue: '无对白。' }] })
     previous.number = 1
     previous.confirmed = true
     previous.confirmedScript = script
@@ -75,14 +76,16 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
         videoUrl: taskId === 101 ? videoUrl : taskId === 501 ? '/static/videos/result.mp4' : '/static/videos/result-next.mp4' }
     },
     async startScriptVideoGeneration(input) {
+      const taskId = 501 + accepted.length
       accepted.push(input)
       const source = input.continuationSource
       const imageUrl = source && await scriptVideoOpeningImage(source)
-      assert.ok(source && imageUrl)
-      return { taskId: 500 + accepted.length, status: 'processing', lightingRanges: input.lightingRanges?.slice(), continuation: {
+      assert.ok(!source || imageUrl)
+      return { taskId, status: 'processing', lightingRanges: input.lightingRanges?.slice(), ...(source && imageUrl && { continuation: {
         previousCardId: source.previousCardId, previousTaskId: source.previousTaskId, previousVideoUrl: source.videoUrl,
+        ...(source.sourceEpisodeId && { previousEpisodeId: source.sourceEpisodeId }),
         ...(source.manualSeconds !== undefined && { manualSeconds: source.manualSeconds }), mode: 'reference', imageUrl,
-      } }
+      } }) }
     },
   })
   const base = '/projects/' + id + '/episodes/' + episodeId, framesRoute = '/cards/next-first/reference-frames'
@@ -121,37 +124,36 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
     assert.equal((await store.get(id)).episodes.find(episode => episode.id === episodeId).title, '第二集制作')
   })
 
-  await t.test('自动尾帧与光线帧来自上一集最后一段，预览和导出一致', async () => {
-    const frames = await read(framesRoute)
-    assert.deepEqual([frames.tail.state, frames.lighting[0].state], ['ready', 'ready'])
-    for (const row of [frames.tail, frames.lighting[0]]) {
+  await t.test('跨集续接与同场只提供成片候选，未选帧时预览和导出不附图', async () => {
+    const selected = await read(framesRoute, { scope: 'automatic' })
+    assert.deepEqual([selected.tail.state, selected.lighting[0].state], ['off', 'off'])
+    assert.equal(selected.tail.videoUrl, undefined)
+    assert.equal(selected.projectSources, undefined)
+    const catalog = await read(framesRoute)
+    assert.equal(catalog.previousPlayableSource.videoUrl, videoUrl)
+    for (const row of [catalog.tail, catalog.lighting[0]]) {
       assert.equal(row.videoUrl, videoUrl)
       assert.match(row.sourceLabel, /上一集.*第 2 段/u)
-      assert.ok(row.imageUrl)
+      assert.equal(row.imageUrl, undefined)
     }
-    const firstResponse = await app.request('/projects/' + id + '/episodes/' + priorId + '/cards/earlier/reference-frames', {
-      method: 'POST', headers, body: '{}',
-    })
-    assert.equal(firstResponse.status, 200)
-    assert.equal((await firstResponse.json()).data.tail.videoUrl, undefined)
     const preview = await read('/final-prompt', { cardId: 'next-first', cardVersion: 2 })
-    assert.deepEqual(new Set(preview.images.map((item: { url: string }) => item.url)), new Set([frames.tail.imageUrl, frames.lighting[0].imageUrl]))
+    assert.deepEqual(preview.images, [])
+    assert.equal(preview.pending, undefined)
     const exported = await read('/continuations', { cardIds: ['next-first'] })
-    assert.equal(exported.continuations['next-first'].previousCardId, 'prior-last')
-    assert.equal(exported.continuations['next-first'].imageUrl, frames.tail.imageUrl)
-    assert.equal(exported.lightingRanges['next-first'][0].imageUrl, frames.lighting[0].imageUrl)
+    assert.deepEqual(exported.continuations, {})
+    assert.equal(exported.lightingRanges['next-first'][0].imageUrl, undefined)
   })
 
-  await t.test('上一集末段排队时等待来源，手选旧成片、关闭与恢复均可跨集使用', async () => {
+  await t.test('上一集末段排队时可直接提交首段，仍可另外手选已有成片', async () => {
     store.queue.reserve(id, priorId, headers['X-Script-Video-Session'], 'remake-last', ['prior-last'])
     try {
-      const waiting = await read(framesRoute)
-      assert.deepEqual([waiting.tail.state, waiting.lighting[0].state], ['pending', 'pending'])
-      assert.deepEqual([waiting.tail.videoUrl, waiting.lighting[0].videoUrl], [videoUrl, videoUrl])
-      const blocked = await submit()
-      assert.equal(blocked.status, 409)
-      assert.equal((await blocked.json()).errorCode, 'CONTINUATION_PENDING')
-      assert.equal(accepted.length, 0)
+      const submission = await submit()
+      assert.equal(submission.status, 201, await submission.clone().text())
+      assert.equal(accepted.length, 1)
+      assert.equal(accepted[0].continuationSource, undefined)
+      assert.ok(accepted[0].lightingRanges?.every(range => !range.imageUrl))
+      const completed = await app.request('/projects/' + id + '/video/501')
+      assert.equal(completed.status, 200, await completed.clone().text())
       const tail = (await read(framesRoute, { kind: 'tail', seconds: 0.25, expectedVideoUrl: videoUrl })).candidate
       const light = (await read(framesRoute, { kind: 'lighting', startShot: 1, seconds: 0.5, expectedVideoUrl: videoUrl })).candidate
       await settings({ tail: { mode: 'manual', videoUrl, seconds: tail.seconds },
@@ -166,129 +168,96 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
       assert.deepEqual([manual.tail.state, manual.lighting[0].state], ['ready', 'ready'])
       assert.deepEqual([manual.tail.imageUrl, manual.lighting[0].imageUrl], [tail.imageUrl, light.imageUrl])
       assert.equal(manual.tail.videoUrl, videoUrl, '上一集换成新成片后仍保留明确选择的旧版')
-      await settings({ tail: { mode: 'off' }, lighting: { '1': { mode: 'off' } } })
-      const off = await read(framesRoute)
-      assert.deepEqual([off.tail.state, off.lighting[0].state], ['off', 'off'])
+      const preview = await read('/final-prompt', { cardId: 'next-first', cardVersion: 2 })
+      assert.deepEqual(new Set(preview.images.map((item: { url: string }) => item.url)), new Set([tail.imageUrl, light.imageUrl]))
       const exported = await read('/continuations', { cardIds: ['next-first'] })
-      assert.deepEqual(exported.continuations, {})
-      assert.ok(!exported.lightingRanges['next-first'][0].imageUrl)
+      assert.equal(exported.continuations['next-first'].previousCardId, 'prior-last')
+      assert.equal(exported.continuations['next-first'].imageUrl, tail.imageUrl)
+      assert.equal(exported.lightingRanges['next-first'][0].imageUrl, light.imageUrl)
     } finally {
       store.queue.release(id, priorId, headers['X-Script-Video-Session'], 'remake-last')
+      await settings()
     }
-    await settings()
-    const restored = await read(framesRoute)
-    assert.deepEqual([restored.tail.state, restored.lighting[0].state], ['ready', 'ready'])
-    assert.deepEqual([restored.tail.videoUrl, restored.lighting[0].videoUrl], [newerUrl, newerUrl])
+    const cleared = await read(framesRoute)
+    assert.deepEqual([cleared.tail.state, cleared.lighting[0].state], ['off', 'off'])
+    assert.deepEqual([cleared.tail.imageUrl, cleared.lighting[0].imageUrl], [undefined, undefined])
   })
 
-  await t.test('跨集同场切镜只沿用光线，换场或相邻末段无成片不回退到更早片段', async () => {
-    const original = (await store.get(id)).episodes.find(episode => episode.id === episodeId).cards[0]
+  await t.test('旧版未指定来源的手选设置仍校验相邻成片归属', async () => {
+    const current = (await store.get(id)).episodes.find(episode => episode.id === priorId)
     await store.mutate(id, record => {
-      record.project.episodes.find(episode => episode.id === episodeId).cards[0].opening = '同场切镜，重新构图。'
+      const previous = record.project.episodes.find(episode => episode.id === priorId)
+      const last = previous.cards[1]
+      last.status = 'draft'
+      delete last.videoUrl
+      last.videoVersions = []
+      previous.tasks = []
       return { documentChanged: true, result: null }
     })
-    const cut = await read(framesRoute)
-    assert.equal(cut.tail.imageUrl, undefined)
-    assert.equal(cut.lighting[0].state, 'ready')
-    await store.mutate(id, record => {
-      const episode = record.project.episodes.find(episode => episode.id === episodeId)
-      episode.cards[0].scene = '书房｜夜间'
-      episode.confirmedScript = '场景：书房\n时间：夜间\n天气/环境：烛光'
-      return { documentChanged: true, result: null }
-    })
-    const changed = await read(framesRoute)
-    assert.deepEqual([changed.tail.imageUrl, changed.lighting[0].imageUrl], [undefined, undefined])
-    const current = (await store.get(id)).episodes.find(episode => episode.id === priorId).cards[1]
-    await store.mutate(id, record => {
-      const episode = record.project.episodes.find(episode => episode.id === episodeId)
-      episode.cards[0] = structuredClone(original)
-      episode.confirmedScript = '场景：外墙\n时间：早晨\n天气/环境：室外散射光'
-      const previous = record.project.episodes.find(episode => episode.id === priorId).cards[1]
-      previous.status = 'draft'
-      delete previous.videoUrl
-      previous.videoVersions = []
-      record.project.episodes.find(episode => episode.id === priorId).tasks = []
-      return { documentChanged: true, result: null }
-    })
-    const missing = await read(framesRoute)
-    assert.deepEqual([missing.tail.imageUrl, missing.lighting[0].imageUrl], [undefined, undefined])
-    assert.deepEqual([missing.tail.videoUrl, missing.lighting[0].videoUrl], [undefined, undefined])
-    await settings({ tail: { mode: 'manual', videoUrl: newerUrl, seconds: 0.25 },
-      lighting: { '1': { mode: 'manual', videoUrl: newerUrl, seconds: 0.5 } } })
-    const unrelated = await read(framesRoute)
-    assert.deepEqual([unrelated.tail.imageUrl, unrelated.lighting[0].imageUrl], [undefined, undefined], '不能把上集倒数第二段误认成相邻来源')
-    await store.mutate(id, record => {
-      record.project.episodes.find(episode => episode.id === priorId).cards[1] = current
-      return { documentChanged: true, result: null }
-    })
-    await settings()
+    try {
+      const unselected = await read(framesRoute)
+      assert.equal(unselected.tail.videoUrl, undefined)
+      assert.equal(unselected.previousPlayableSource.videoUrl, newerUrl)
+      await settings({ tail: { mode: 'manual', videoUrl: newerUrl, seconds: 0.25 },
+        lighting: { '1': { mode: 'manual', videoUrl: newerUrl, seconds: 0.5 } } })
+      const invalid = await read(framesRoute)
+      assert.deepEqual([invalid.tail.state, invalid.lighting[0].state], ['missing', 'missing'])
+      assert.deepEqual([invalid.tail.imageUrl, invalid.lighting[0].imageUrl], [undefined, undefined])
+      const preview = await read('/final-prompt', { cardId: 'next-first', cardVersion: 2 })
+      assert.ok(preview.warnings.some((message: string) => message.includes('手选尾帧')))
+      const submission = await submit()
+      assert.equal(submission.status, 422, await submission.clone().text())
+      assert.equal((await submission.json()).errorCode, 'REFERENCE_FRAME_UNAVAILABLE')
+    } finally {
+      await store.mutate(id, record => {
+        const previous = record.project.episodes.find(episode => episode.id === priorId)
+        previous.cards[1] = current.cards[1]
+        previous.tasks = current.tasks
+        return { documentChanged: true, result: null }
+      })
+      await settings()
+    }
   })
 
-  await t.test('提交保存跨集参考来源，完成后正常成为本集成片且不改上一集', async () => {
-    const before = (await store.get(id)).episodes.find(episode => episode.id === priorId)
-    const submission = await submit()
-    assert.equal(submission.status, 201, await submission.clone().text())
-    assert.equal(accepted.length, 1)
-    assert.equal(accepted[0].continuationSource?.previousCardId, 'prior-last')
-    assert.equal(accepted[0].continuationSource?.videoUrl, newerUrl)
-    assert.ok(accepted[0].lightingRanges?.[0].imageUrl)
-    const completed = await app.request('/projects/' + id + '/video/501')
-    assert.equal(completed.status, 200, await completed.clone().text())
-    const project = await store.get(id)
-    const episode = project.episodes.find(episode => episode.id === episodeId)
-    assert.equal(episode.cards[0].status, 'ready')
-    assert.equal(episode.cards[0].videoUrl, '/static/videos/result.mp4')
-    const task = episode.tasks.find((item: { taskId?: number }) => item.taskId === 501)
-    assert.equal(task.continuation.previousVideoUrl, newerUrl)
-    assert.ok(task.lightingRanges[0].imageUrl)
-    assert.equal(task.staleResult, undefined)
-    assert.deepEqual(project.episodes.find(episode => episode.id === priorId), before)
+  await t.test('已提交的手选帧锁定版本，来源脚本或正片更新不将结果标成历史', async () => {
+    const choice = { mode: 'manual' as const, videoUrl: newerUrl, seconds: 0.25, sourceCardId: 'prior-last', sourceEpisodeId: priorId }
+    await settings({ tail: choice, lighting: { '1': { ...choice, seconds: 0.5 } } })
+    try {
+      const submission = await submit()
+      assert.equal(submission.status, 201, await submission.clone().text())
+      assert.equal(accepted.length, 2)
+      assert.equal(accepted[1].continuationSource?.videoUrl, newerUrl)
+      assert.ok(accepted[1].lightingRanges?.[0].imageUrl)
+      await store.mutate(id, record => {
+        const prior = record.project.episodes.find(episode => episode.id === priorId).cards[1]
+        prior.videoUrl = videoUrl
+        prior.shots[0].action = '小旗半抬右手扶住门闩，左手握住钥匙。'
+        return { documentChanged: true, result: null }
+      })
+      const before = (await store.get(id)).episodes.find(episode => episode.id === priorId)
+      const completed = await app.request('/projects/' + id + '/video/502')
+      assert.equal(completed.status, 200, await completed.clone().text())
+      const project = await store.get(id)
+      const episode = project.episodes.find(episode => episode.id === episodeId)
+      assert.equal(episode.cards[0].status, 'ready')
+      assert.equal(episode.cards[0].videoUrl, '/static/videos/result-next.mp4')
+      const task = episode.tasks.find((item: { taskId?: number }) => item.taskId === 502)
+      assert.equal(task.continuation.previousVideoUrl, newerUrl)
+      assert.ok(task.lightingRanges[0].imageUrl)
+      assert.equal(task.staleResult, undefined)
+      assert.deepEqual(project.episodes.find(episode => episode.id === priorId), before)
+    } finally {
+      await settings()
+    }
   })
 
-  await t.test('生成期间上一集切换成片会使本次结果进入历史，不覆盖本集已选成片', async () => {
-    const submission = await submit()
-    assert.equal(submission.status, 201, await submission.clone().text())
-    assert.equal(accepted.length, 2)
-    assert.equal(accepted[1].continuationSource?.videoUrl, newerUrl)
-    await store.mutate(id, record => {
-      record.project.episodes.find(episode => episode.id === priorId).cards[1].videoUrl = videoUrl
-      return { documentChanged: true, result: null }
-    })
-    const completed = await app.request('/projects/' + id + '/video/502')
-    assert.equal(completed.status, 200, await completed.clone().text())
-    const episode = (await store.get(id)).episodes.find(episode => episode.id === episodeId)
-    assert.equal(episode.cards[0].videoUrl, '/static/videos/result.mp4')
-    const task = episode.tasks.find((item: { taskId?: number }) => item.taskId === 502)
-    assert.equal(task.videoUrl, '/static/videos/result-next.mp4')
-    assert.equal(task.staleResult, true)
-  })
-
-  await t.test('跨集来源视频未变但上一集末段脚本变化时，本集结果仍标为历史', async () => {
-    const submission = await submit()
-    assert.equal(submission.status, 201, await submission.clone().text())
-    assert.equal(accepted.length, 3)
-    assert.equal(accepted[2].continuationSource?.videoUrl, videoUrl)
-    await store.mutate(id, record => {
-      record.project.episodes.find(episode => episode.id === priorId).cards[1].shots[0].action = '小旗半抬右手扶住门闩，左手握住钥匙。'
-      return { documentChanged: true, result: null }
-    })
-    const completed = await app.request('/projects/' + id + '/video/503')
-    assert.equal(completed.status, 200, await completed.clone().text())
-    const episode = (await store.get(id)).episodes.find(episode => episode.id === episodeId)
-    assert.equal(episode.cards[0].videoUrl, '/static/videos/result.mp4')
-    assert.equal(episode.tasks.find((item: { taskId?: number }) => item.taskId === 503).staleResult, true)
-  })
-
-  await t.test('首段提交自动核对上一集正在运行的任务，已出片即可续接提交', async () => {
+  await t.test('下一集首段无需查询仍在生成的上一集末段', async () => {
     const refreshedProject = await store.create('跨集来源任务刷新')
     const refreshedId = refreshedProject.id
     const { sourceEpisodeId, nextEpisodeId } = await store.mutate(refreshedId, record => {
       const previous = record.project.episodes[0]
       previous.confirmed = true
-      previous.confirmedScript = '场景：外墙\n时间：早晨\n天气/环境：室外散射光'
-      const card = (id: string) => ({ id, title: id, scene: '外墙｜早晨', version: 2, status: 'draft', duration: 2,
-        prompt: '小旗停步。', assetIds: [], shots: [{ id: id + '-1', duration: 2,
-          camera: '平视固定', action: '小旗半抬右手扶住门闩。', dialogue: '无对白。' }] })
+      previous.confirmedScript = script
       previous.cards = [{ ...card('refresh-last'), ending: '小旗半抬右手扶住门闩。下一段从本段尾帧继续。' }]
       const next = { ...structuredClone(previous), id: 'refresh-next', title: '第二集', number: 2, tasks: [], cards: [
         { ...card('refresh-first'), opening: '同一镜头续接上一段尾帧，小旗半抬右手扶住门闩。' },
@@ -296,26 +265,18 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
       record.project.episodes.push(next)
       return { documentChanged: true, result: { sourceEpisodeId: previous.id, nextEpisodeId: next.id } }
     })
-    let sourceCompleted = false
+    const statusReads: number[] = []
     const refreshedInputs: ScriptVideoGenerationInput[] = []
     const refreshApp = createScriptVideoRoutes(store, {
       generateScriptVideoOutline: unused, generateScriptVideoCards: unused, reviseScriptVideoCard: unused,
       recoverVideoTask: unused, assertScriptVideoFormal() {},
       async getScriptVideoGeneration(taskId) {
-        return taskId === 701 && sourceCompleted
-          ? { taskId, status: 'completed', stage: 'completed', videoUrl }
-          : { taskId, status: 'processing', stage: 'polling' }
+        statusReads.push(taskId)
+        return { taskId, status: 'processing', stage: 'polling' }
       },
       async startScriptVideoGeneration(input) {
         refreshedInputs.push(input)
-        const source = input.continuationSource
-        if (!source) return { taskId: 701, status: 'processing' }
-        const imageUrl = await scriptVideoOpeningImage(source)
-        assert.ok(imageUrl)
-        return { taskId: 702, status: 'processing', lightingRanges: input.lightingRanges?.slice(), continuation: {
-          previousCardId: source.previousCardId, previousTaskId: source.previousTaskId,
-          previousVideoUrl: source.videoUrl, mode: 'reference', imageUrl,
-        } }
+        return { taskId: 700 + refreshedInputs.length, status: 'processing' }
       },
     })
     const submitRefresh = (episodeId: string, cardId: string) => refreshApp.request('/projects/' + refreshedId + '/episodes/' + episodeId + '/cards/' + cardId + '/video', {
@@ -325,34 +286,27 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
     const sourceSubmission = await submitRefresh(sourceEpisodeId, 'refresh-last')
     assert.equal(sourceSubmission.status, 201, await sourceSubmission.clone().text())
     assert.equal((await store.listJobs(refreshedId, sourceEpisodeId))[0].status, 'running')
-    sourceCompleted = true
     const nextSubmission = await submitRefresh(nextEpisodeId, 'refresh-first')
     assert.equal(nextSubmission.status, 201, await nextSubmission.clone().text())
     assert.equal(refreshedInputs.length, 2)
-    assert.equal(refreshedInputs[1].continuationSource?.previousTaskId, 701)
-    assert.equal(refreshedInputs[1].continuationSource?.videoUrl, videoUrl)
-    assert.ok(refreshedInputs[1].lightingRanges?.[0].imageUrl)
-    const previous = (await store.get(refreshedId)).episodes.find(episode => episode.id === sourceEpisodeId)
-    assert.equal(previous.cards[0].status, 'ready')
-    assert.equal(previous.cards[0].videoUrl, videoUrl)
-    assert.equal(previous.tasks[0].status, 'completed')
-    assert.equal((await store.listJobs(refreshedId, sourceEpisodeId))[0].status, 'completed')
+    assert.equal(refreshedInputs[1].continuationSource, undefined)
+    assert.ok(refreshedInputs[1].lightingRanges?.every(range => !range.imageUrl))
+    assert.deepEqual(statusReads, [])
+    assert.equal((await store.listJobs(refreshedId, sourceEpisodeId))[0].status, 'running')
   })
 
-  await t.test('全项目同批出片先接纳上集重做，再将引用旧来源的下集结果标为历史', async () => {
+  await t.test('上下集同批完成时，上一集重做不影响下一集手选旧版本', async () => {
     const simultaneousProject = await store.create('跨集同批出片')
     const simultaneousId = simultaneousProject.id
     const { sourceEpisodeId, nextEpisodeId } = await store.mutate(simultaneousId, record => {
       const previous = record.project.episodes[0]
       previous.confirmed = true
-      previous.confirmedScript = '场景：外墙\n时间：早晨\n天气/环境：室外散射光'
-      const card = (id: string) => ({ id, title: id, scene: '外墙｜早晨', version: 2, status: 'ready', duration: 2,
-        prompt: '小旗停步。', assetIds: [], shots: [{ id: id + '-1', duration: 2,
-          camera: '平视固定', action: '小旗半抬右手扶住门闩。', dialogue: '无对白。' }] })
-      previous.cards = [{ ...card('simultaneous-last'), videoUrl, videoVersions: [{ url: videoUrl, duration: 2 }],
+      previous.confirmedScript = script
+      previous.cards = [{ ...card('simultaneous-last'), status: 'ready', videoUrl, videoVersions: [{ url: videoUrl, duration: 2 }],
         ending: '小旗半抬右手扶住门闩。下一段从本段尾帧继续。' }]
       const next = { ...structuredClone(previous), id: 'simultaneous-next', title: '第二集', number: 2, tasks: [], cards: [
-        { ...card('simultaneous-first'), videoUrl: '/static/videos/result.mp4', videoVersions: [{ url: '/static/videos/result.mp4', duration: 2 }],
+        { ...card('simultaneous-first'), status: 'ready', videoUrl: '/static/videos/result.mp4', videoVersions: [{ url: '/static/videos/result.mp4', duration: 2 }],
+          referenceFrameSettings: { tail: { mode: 'manual', videoUrl, seconds: 0.25, sourceCardId: 'simultaneous-last', sourceEpisodeId: previous.id } },
           opening: '同一镜头续接上一段尾帧，小旗半抬右手扶住门闩。' },
       ] }
       record.project.episodes.push(next)
@@ -375,6 +329,7 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
         assert.ok(imageUrl)
         return { taskId: 802, status: 'processing', lightingRanges: input.lightingRanges?.slice(), continuation: {
           previousCardId: source.previousCardId, previousVideoUrl: source.videoUrl, mode: 'reference', imageUrl,
+          previousEpisodeId: source.sourceEpisodeId, manualSeconds: source.manualSeconds,
         } }
       },
     })
@@ -396,11 +351,11 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
     const next = project.episodes.find((episode: { id: string }) => episode.id === nextEpisodeId)
     assert.equal(previous.cards[0].videoUrl, newerUrl)
     assert.equal(previous.tasks.find((task: { taskId?: number }) => task.taskId === 801).staleResult, undefined)
-    assert.equal(next.cards[0].videoUrl, '/static/videos/result.mp4')
-    const stale = next.tasks.find((task: { taskId?: number }) => task.taskId === 802)
-    assert.equal(stale.status, 'completed')
-    assert.equal(stale.videoUrl, '/static/videos/result-next.mp4')
-    assert.equal(stale.staleResult, true)
+    assert.equal(next.cards[0].videoUrl, '/static/videos/result-next.mp4')
+    const result = next.tasks.find((task: { taskId?: number }) => task.taskId === 802)
+    assert.equal(result.status, 'completed')
+    assert.equal(result.continuation.previousVideoUrl, videoUrl)
+    assert.equal(result.staleResult, undefined)
   })
 
   await t.test('首段可手选上一集任一已有成片，保存后预览、导出和生成使用同一帧', async () => {
@@ -408,10 +363,6 @@ test('下一集首段在选帧、预览、导出和视频提交中承接上一�
     const historicalUrl = '/static/videos/result-next.mp4'
     const { targetId } = await store.mutate(projectId, record => {
       const oldest = record.project.episodes[0]
-      const script = '场景：外墙\n时间：早晨\n天气/环境：室外散射光'
-      const card = (cardId: string) => ({ id: cardId, title: cardId, scene: '外墙｜早晨', version: 2, status: 'draft', duration: 2,
-        prompt: '小旗停步。', assetIds: [], shots: [{ id: cardId + '-1', duration: 2,
-          camera: '平视固定', action: '小旗半抬右手扶住门闩。', dialogue: '无对白。' }] })
       oldest.number = 1
       oldest.confirmed = true
       oldest.confirmedScript = script

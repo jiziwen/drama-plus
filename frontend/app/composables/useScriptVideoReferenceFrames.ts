@@ -38,7 +38,7 @@ export function useScriptVideoReferenceFrames(
     try {
       if (saveFirst) await save(scope.projectId)
       if (controller.signal.aborted) return
-      const result = await request(endpoint, { scope: 'automatic' }, controller.signal)
+      const result = await request(endpoint, { scope: 'selected' }, controller.signal)
       if (!controller.signal.aborted) {
         if (initial) error.value = ''
         rows.value = result
@@ -147,7 +147,7 @@ export function useScriptVideoReferenceFrames(
             !validScriptVideoFrameTime(frame.seconds))
           throw new Error('来源成片已变化，请刷新后重新选帧。')
         if (sourceVersion !== version) {
-          const latest = await request(endpoint, source ? {} : { scope: 'automatic' }, controller.signal)
+          const latest = await request(endpoint, source ? {} : { scope: 'selected' }, controller.signal)
           if (controller.signal.aborted) return false
           const latestRow = selectedRow(latest)
           if (!latestRow || (source ? !matchesSource(latest, latestRow, source) : latestRow.videoUrl !== videoUrl))

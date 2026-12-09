@@ -287,6 +287,8 @@ test('提示词键盘删除引用时记录删除前的位置，并将 Ctrl+Z 和
   const preventDefault = () => { prevented++ }
   app.onKeydown({ key: 'Backspace', preventDefault })
   assert.equal(ta.value, '对白： @音频12：“别回头。”')
+  assert.equal(ta.selectionStart, start)
+  assert.equal(ta.selectionEnd, start)
   assert.equal(app.events[0][3].selectionStart, end)
   app.onKeydown({ key: 'z', ctrlKey: true, preventDefault })
   app.onKeydown({ key: 'Z', metaKey: true, shiftKey: true, preventDefault })
@@ -454,19 +456,30 @@ test('紧邻同主体纯文本后敲 @ 选资产时智能替换旧名，避免�
   app.dispose()
 })
 
-test('长文本出现滚动条时同步镜像层 right/bottom 边距，防止高亮文字与真实光标横向错位', () => {
-  const app = controller({ modelValue: '红裙@洞门上空踏空回眸', options: [role('洞门')] })
+test('扣除滚动条后，高亮层在删除引用前后都按输入框的可见宽度折行', async () => {
+  const modelValue = `${'镜头扫过廊下，'.repeat(8)}@侍卫长_礼服 回头。`
+  const start = modelValue.indexOf('@'), end = modelValue.indexOf(' 回头')
+  const app = controller({ modelValue, resolvePreviewRanges: () => [{ start, end }] })
   app.window.getComputedStyle = () => ({
     borderLeftWidth: '1px',
     borderRightWidth: '1px',
     borderTopWidth: '1px',
     borderBottomWidth: '1px',
   })
-  app.backdropEl.value.style = {}
-  Object.assign(app.taEl.value, { offsetWidth: 800, clientWidth: 783, offsetHeight: 400, clientHeight: 398, scrollTop: 42, scrollLeft: 0 })
+  const ta = app.taEl.value, backdrop = app.backdropEl.value
+  backdrop.style = {}
+  Object.assign(ta, { value: modelValue, selectionStart: end, selectionEnd: end,
+    offsetWidth: 800, clientWidth: 783, offsetHeight: 400, clientHeight: 398, scrollTop: 42, scrollLeft: 0,
+    focus() {}, setSelectionRange(from, to) { ta.selectionStart = from; ta.selectionEnd = to } })
   app.onScroll()
-  assert.equal(app.backdropEl.value.style.right, '15px')
-  assert.equal(app.backdropEl.value.style.bottom, '0px')
-  assert.equal(app.backdropEl.value.scrollTop, 42)
+  assert.equal(backdrop.style.width, 'calc(100% - 15px)')
+  assert.equal(backdrop.style.bottom, '0px')
+
+  app.onKeydown({ key: 'Backspace', preventDefault() {} })
+  await nextTick()
+  assert.equal(ta.value, modelValue.slice(0, start) + modelValue.slice(end))
+  assert.equal(ta.selectionStart, start)
+  assert.equal(backdrop.style.width, 'calc(100% - 15px)')
+  assert.equal(backdrop.scrollTop, 42)
   app.dispose()
 })

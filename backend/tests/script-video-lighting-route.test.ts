@@ -9,7 +9,7 @@ import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import type { ScriptVideoGenerationInput } from '../src/services/script-video-generation.js'
 
-test('换机位使用最近成片重取光线，出片记下跳光镜号，换场重读当前光线', async t => {
+test('手选风格参考保留场次光线，后续同场片段无须等正在生成的成片', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'lighting-route-'))
   process.env.SQLITE_PATH = path.join(root, 'test.sqlite3')
   process.env.HUOBAO_DATA_DIR = root
@@ -55,13 +55,16 @@ test('换机位使用最近成片重取光线，出片记下跳光镜号，换�
     })
     episode.cards = [
       { ...card('one', single, ['站在廊下。']), status: 'ready', videoUrl: '/static/videos/dark.mp4' },
-      card('two', single, ['同场切镜，看向窗边。']),
+      { ...card('two', single, ['同场切镜，看向窗边。']), referenceFrameSettings: {
+        lighting: { '1': { mode: 'manual', videoUrl: '/static/videos/dark.mp4', seconds: 1 } },
+      } },
       card('three', multi, ['同场切镜。', '画面切入书房。', '拿起纸笔。']),
       { ...card('legacy', '外墙｜早晨', ['小旗半抬右手扶住门闩。']), videoUrl: '/static/videos/dark.mp4',
         videoVersions: [{ url: '/static/videos/dark.mp4', duration: 2 }],
         ending: '小旗半抬右手扶住门闩。下一段从本段尾帧继续。' },
       { ...card('legacy-next', '外墙｜早晨', ['小旗半抬右手扶住门闩。']),
-        opening: '同一镜头续接上一段尾帧，小旗半抬右手扶住门闩。' },
+        opening: '同一镜头续接上一段尾帧，小旗半抬右手扶住门闩。',
+        referenceFrameSettings: { tail: { mode: 'manual', videoUrl: '/static/videos/dark.mp4', seconds: 1.5 } } },
     ]
     const old = { id: 'restored', cardId: 'one', taskId: 101, cardVersion: 1, status: 'completed' as const }
     episode.tasks = [{ ...old, videoUrl: '/static/videos/dark.mp4' }]
@@ -97,7 +100,7 @@ test('换机位使用最近成片重取光线，出片记下跳光镜号，换�
   assert.equal(promptResponse.headers.get('Cache-Control'), 'no-store')
   const { data: preview } = await promptResponse.json()
   assert.equal(preview.source, 'preview')
-  assert.match(preview.prompt, /用@图片1参考同场人物受光/u)
+  assert.match(preview.prompt, /@图片1此帧只做站位和光线参考/u)
   assert.deepEqual(preview.images.map(({ name, index, tag }) => [name, index, tag]), [['外廊光线参考图', 1, '@图片1']])
   assert.equal(observer.pragma('data_version', { simple: true }), snapshot)
   assert.equal((await finalPrompt({ cardId: 'two', cardVersion: 1 })).status, 409)
@@ -117,15 +120,17 @@ test('换机位使用最近成片重取光线，出片记下跳光镜号，换�
   const waiting = await finalPrompt({ cardId: 'three', cardVersion: 2 })
   assert.equal(waiting.status, 200)
   const { data: pendingPreview } = await waiting.json()
-  assert.match(pendingPreview.pending, /光线参考图/u)
+  assert.equal(pendingPreview.pending, undefined)
   assert.deepEqual(pendingPreview.images, [])
-  const blocked = await submit('three')
-  assert.equal(blocked.status, 409)
-  assert.equal((await blocked.json()).errorCode, 'LIGHTING_PENDING')
+  const third = await submit('three')
+  assert.equal(third.status, 201, await third.text())
+  assert.deepEqual(accepted[1].lightingRanges?.map(r => [r.startShot, r.endShot, r.imageUrl, r.transitionIn]), [
+    [1, 1, undefined, undefined], [2, 3, undefined, true],
+  ])
   completed.add(102)
   assert.equal((await app.request('/projects/' + id + '/video/102')).status, 200)
   const firstResult = (await store.get(id)).episodes[0]
-  assert.deepEqual(firstResult.tasks.find(task => task.taskId === 102).lightingReviewShots, [1])
+  assert.equal(firstResult.tasks.find(task => task.taskId === 102).lightingReviewShots, undefined)
   assert.deepEqual(firstResult.cards.slice(0, 2).map(card => card.status), ['ready', 'ready'])
   const task = firstResult.tasks.find(task => task.taskId === 102)
   db.insert(schema.sysTask).values({
@@ -134,28 +139,20 @@ test('换机位使用最近成片重取光线，出片记下跳光镜号，换�
   }).run()
   const actual = await finalPrompt({ cardId: 'two', jobId: task.id })
   assert.equal(actual.status, 200)
-  assert.deepEqual((await actual.json()).data, { ...preview, source: 'submitted' })
+  const { data: submittedPrompt } = await actual.json()
+  assert.equal(submittedPrompt.source, 'submitted')
+  assert.equal(submittedPrompt.prompt, preview.prompt)
+  const imageDetails = (images: typeof preview.images) => images.map(({ index, tag, url, category }) => [index, tag, url, category])
+  assert.deepEqual(imageDetails(submittedPrompt.images), imageDetails(preview.images))
   assert.equal((await finalPrompt({ cardId: 'one', jobId: task.id })).status, 404)
-  const fresh = await finalPrompt({ cardId: 'three', cardVersion: 2 })
-  assert.equal(fresh.status, 200)
-  const { data: refreshedPreview } = await fresh.json()
-  const freshAnchor = refreshedPreview.images[0]?.url
-  assert.ok(freshAnchor)
-  assert.notEqual(freshAnchor, anchor)
-  const third = await submit('three')
-  assert.equal(third.status, 201, await third.text())
-  assert.deepEqual(accepted[1].lightingRanges?.map(r => [r.startShot, r.endShot, r.imageUrl, r.transitionIn]), [
-    [1, 1, freshAnchor, undefined], [2, 3, undefined, true],
-  ])
 
-  // Imported legacy files can be selected as official even without a job record.
+  // An imported take can still be selected manually without a job record.
   const fromArchive = await finalPrompt({ cardId: 'legacy-next', cardVersion: 2 })
   assert.equal(fromArchive.status, 200, await fromArchive.clone().text())
   const { data: archivePreview } = await fromArchive.json()
   assert.ok(archivePreview.images.some((image: { name: string; url: string }) =>
-    image.name === '上一段成片尾帧' && image.url.endsWith('_tail.jpg')))
+    image.name === '上一段成片尾帧' && image.url.endsWith('.jpg')))
   const fourth = await submit('legacy-next')
   assert.equal(fourth.status, 201, await fourth.text())
-  assert.deepEqual(accepted[2].continuationSource, { previousCardId: 'legacy', videoUrl: '/static/videos/dark.mp4',
-    shotStartSeconds: 0, shotEndSeconds: 2 })
+  assert.deepEqual(accepted[2].continuationSource, { previousCardId: 'legacy', previousTaskId: undefined, videoUrl: '/static/videos/dark.mp4', manualSeconds: 1.5 })
 })

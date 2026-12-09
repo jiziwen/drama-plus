@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { buildScriptVideoEpisodeLightingPlan } from '../src/services/script-video-lighting-plan.js'
 import { planScriptVideoLighting, prepareScriptVideoLighting, previousScriptVideoRender } from '../src/services/script-video-lighting.js'
-import type { ScriptVideoJob, ScriptVideoProject } from '../src/services/script-video-store.js'
+import type { ScriptVideoProject } from '../src/services/script-video-store.js'
 
 function fixture() {
   const card = (id: string) => ({
@@ -18,23 +18,18 @@ function fixture() {
   const after = { id: 'after', script: '', confirmedScript: script.replace('1-01', '2-01'), cards: [target, next], tasks: [] as any[] }
   const project: ScriptVideoProject = { id: 'project', title: '跨集衔接', revision: 1, episodeId: after.id,
     assets: [{ id: 'porch', name: '外廊', kind: 'scene' }], episodes: [before, after] }
-  const jobs: ScriptVideoJob[] = []
-  const plan = () => planScriptVideoLighting(project, after.id, jobs)
-  return { project, before, after, prior, target, next, jobs, plan }
+  const plan = () => planScriptVideoLighting(project, after.id)
+  return { project, before, after, prior, target, next, plan }
 }
 
-test('下一集开场从上一集末段重取光线，独立剧本的场次编号不影响同场衔接', async () => {
-  const { project, after, prior, plan } = fixture()
+test('同场跨集保留光线描述，未手选时没有成片参考', async () => {
+  const { project, after, plan } = fixture()
   const ranges = buildScriptVideoEpisodeLightingPlan(project, after.id)
   assert.equal(ranges.prior[0].sceneKey, ranges.target[0].sceneKey)
-  assert.equal(plan().target[0].source?.cardId, prior.id)
-  const prepared = await prepareScriptVideoLighting(plan().target, async (url, start, end) => {
-    assert.deepEqual([url, start, end], [prior.videoUrl, 2, 4])
-    return '/static/videos/prior-light.jpg'
-  })
-  assert.equal(prepared.ranges[0].imageUrl, '/static/videos/prior-light.jpg')
-  assert.equal(prepared.checks[0].reference, '/static/videos/prior-light.jpg')
-  assert.equal(plan().next[0].source, undefined, '本集第一段尚无成片，第二段不能越过它引用上一集')
+  assert.equal(plan().target[0].source, undefined)
+  const prepared = await prepareScriptVideoLighting(plan().target, async () => assert.fail('未手选'))
+  assert.equal(prepared.ranges[0].imageUrl, undefined)
+  assert.match(prepared.ranges[0].lighting!, /散射光/u)
 })
 
 test('跨集换场、换时段、次日、天气和光源变化不继承旧光线', () => {
@@ -63,7 +58,7 @@ test('上一集末镜中的实际光源变化连续传到下一集，开场新�
   prior.shots.push({ camera: '近景固定', action: '廊下灯火骤然熄灭。', duration: 2 },
     { camera: '近景固定', action: '人物在廊下停步。', duration: 2 })
   prior.videoVersions[0].duration = 8
-  assert.equal(plan().target[0].source?.cardId, prior.id)
+  assert.equal(plan().target[0].source, undefined)
   assert.match(plan().target[0].range.lighting!, /灯火骤然熄灭/u)
   target.shots[0].action = '廊下灯火骤然亮起。'
   assert.equal(plan().target[0].source, undefined)
@@ -78,33 +73,20 @@ test('相邻上一集为空或末段没有成片时，不向更早段或集寻�
   assert.equal(plan().target[0].source, undefined)
 })
 
-test('上一集末段重做或排队时等待新成片，过期版本任务不阻塞', () => {
-  const { project, before, after, prior, jobs, plan } = fixture()
-  const now = new Date().toISOString()
-  jobs.push({ id: 'remake', projectId: project.id, episodeId: before.id, cardId: prior.id,
-    cardVersion: prior.version, action: 'video', status: 'running', createdAt: now, updatedAt: now })
-  assert.equal(plan().target[0].pendingCardId, prior.id)
-  assert.equal(plan().target[0].source, undefined)
-  jobs[0].cardVersion--
-  assert.equal(plan().target[0].source?.cardId, prior.id)
-  assert.equal(planScriptVideoLighting(project, after.id, [], new Set([prior.id])).target[0].pendingCardId, prior.id)
-})
-
-test('跨集手选允许上一集末段的历史成片，关闭后保留光线文字及自动恢复来源', async () => {
+test('跨集手选允许上一集末段的历史成片，移除后保留光线文字', async () => {
   const { project, before, after, prior, target, plan } = fixture()
   const archived = '/static/videos/archived.mp4'
   before.tasks.push({ id: 'old', taskId: 10, cardId: prior.id, status: 'completed', videoUrl: archived })
   assert.equal(previousScriptVideoRender(project, after.id, target.id, archived)?.cardId, prior.id)
   Object.assign(target, { referenceFrameSettings: { lighting: { '1': { mode: 'manual', videoUrl: archived, seconds: 0.5 } } } })
-  const prepared = await prepareScriptVideoLighting(plan().target, async () => assert.fail('不应自动取帧'), async (url, seconds) => {
+  const prepared = await prepareScriptVideoLighting(plan().target, async (url, seconds) => {
     assert.deepEqual([url, seconds], [archived, 0.5])
     return '/static/videos/manual.jpg'
   })
   assert.equal(prepared.ranges[0].imageUrl, '/static/videos/manual.jpg')
   Object.assign(target, { referenceFrameSettings: { lighting: { '1': { mode: 'off' } } } })
   assert.equal(plan().target[0].source, undefined)
-  assert.equal(plan().target[0].automaticSource?.cardId, prior.id)
   assert.match(plan().target[0].range.lighting!, /散射光/u)
   Object.assign(target, { referenceFrameSettings: {} })
-  assert.equal(plan().target[0].source?.cardId, prior.id)
+  assert.equal(plan().target[0].source, undefined)
 })

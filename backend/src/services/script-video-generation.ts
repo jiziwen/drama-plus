@@ -190,7 +190,7 @@ async function prepareOpeningFrame(
   hasReferences: boolean,
 ): Promise<ScriptVideoContinuation> {
   const imageUrl = await scriptVideoOpeningImage(source)
-  if (!imageUrl && source.manualSeconds !== undefined) throw new Error('手选尾帧不可用，请重新选帧或恢复自动。')
+  if (!imageUrl && source.manualSeconds !== undefined) throw new Error('手选尾帧不可用，请重新选帧或移除该参考。')
   if (!imageUrl) throw new Error('上一段末镜没有找到稳定的续接画面，请检查上一段视频后再试')
   const supportsFirstFrame = ['volcengine', 'minimax', 'aliyun'].includes(provider) ||
     provider === 'aicost' && isAicostMiniMaxH3Model(model)

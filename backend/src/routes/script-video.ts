@@ -1157,7 +1157,7 @@ export function createScriptVideoRoutes(
       const body = await c.req.json().catch(() => null)
       if (!body || typeof body !== 'object' || Array.isArray(body)) throw new ScriptVideoStoreError('无效的选帧参数')
       const fields = Object.keys(body)
-      const selectedOnly = fields.length === 1 && body.scope === 'automatic'
+      const selectedOnly = fields.length === 1 && (body.scope === 'selected' || body.scope === 'automatic')
       const seek = fields.length > 0 && !selectedOnly
       if (seek && (!['tail', 'lighting'].includes(body.kind) || !validScriptVideoFrameTime(body.seconds) ||
           (body.kind === 'lighting' ? !Number.isSafeInteger(body.startShot) || body.startShot < 1 : body.startShot !== undefined) ||

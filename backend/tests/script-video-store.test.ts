@@ -2070,11 +2070,12 @@ test('confirmed video rejections repair stale unknown failures on status and ret
       episode.confirmed = true
       const now = new Date().toISOString()
       for (const prior of priorTasks) {
+        const recoverable = prior.id === 'prior-unknown'
         episode.cards.push({ id: prior.cardId, version: 1, prompt: '甲推开门。', shots: [], assetIds: [] })
-        episode.tasks.push({ ...prior, status: 'failed', code: 'SUBMISSION_UNKNOWN', error: '旧错误' })
+        episode.tasks.push({ ...prior, status: 'failed', code: 'SUBMISSION_UNKNOWN', error: '旧错误', ...(recoverable && { canRecover: true }) })
         record.jobs.push({
           ...prior, projectId: project.id, episodeId: episode.id, action: 'video', status: 'failed',
-          code: 'SUBMISSION_UNKNOWN', error: '旧错误', createdAt: now, updatedAt: now,
+          code: 'SUBMISSION_UNKNOWN', error: '旧错误', ...(recoverable && { canRecover: true }), createdAt: now, updatedAt: now,
         })
       }
       return { result: null, documentChanged: true }
@@ -2116,8 +2117,12 @@ test('confirmed video rejections repair stale unknown failures on status and ret
     assert.doesNotMatch(error.message, /核对服务商/)
     assert.equal(submitted, 1)
     assert.equal((await submit('unknown-card', true)).status, 201)
-    assert.equal((await store.getJob(project.id, 'prior-unknown')).code, 'SUBMISSION_UNKNOWN_ACKNOWLEDGED')
-    assert.equal((await store.get(project.id)).episodes[0].tasks[2].code, 'SUBMISSION_UNKNOWN_ACKNOWLEDGED')
+    const acknowledgedJob = await store.getJob(project.id, 'prior-unknown')
+    const acknowledgedTask = (await store.get(project.id)).episodes[0].tasks[2]
+    assert.equal(acknowledgedJob.code, 'SUBMISSION_UNKNOWN_ACKNOWLEDGED')
+    assert.equal(acknowledgedJob.canRecover, undefined)
+    assert.equal(acknowledgedTask.code, 'SUBMISSION_UNKNOWN_ACKNOWLEDGED')
+    assert.equal(acknowledgedTask.canRecover, undefined)
   } finally {
     if (previousDb === undefined) delete process.env.SQLITE_PATH
     else process.env.SQLITE_PATH = previousDb

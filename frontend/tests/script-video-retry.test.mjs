@@ -553,6 +553,41 @@ test('LibTV 查询超时后查询原任务，不进入重新计费确认或创�
   assert.equal(app.calls.filter(call => call.method === 'POST' && call.path === '/projects/project/video/23/recover').length, 1)
 })
 
+test('LibTV 持续待查询时，主动重新生成走二次确认并带重试授权提交新任务', async () => {
+  const task = { ...failed('libtv-stuck', 'a', 'SUBMISSION_UNKNOWN', 23), canRecover: true,
+    error: 'LibTV 尚未返回可确认的任务状态' }
+  const app = controller([task], {
+    onLookup: () => ({ status: 'failed', code: 'SUBMISSION_UNKNOWN', canRecover: true }),
+  })
+  await app.requestVideoGeneration(['a'], { allowMissingReferences: true, forceRegenerate: true })
+  assert.equal(app.dialog.value, 'video-retry')
+  assert.equal(app.pendingVideoRetry.value.forceRegenerate, true)
+  assert.equal(app.pendingVideoRetry.value.jobs.get('a'), 'libtv-stuck')
+  assert.equal(app.submissions.length, 0)
+  assert.ok(!app.calls.some(call => call.path.endsWith('/recover')))
+  await app.confirmVideoRetry(true)
+  assert.equal(app.dialog.value, null)
+  assert.equal(app.submissions.length, 1)
+  assert.equal(app.submissions[0].body.confirmRetryAfterUnknown, true)
+  assert.ok(!app.calls.some(call => call.path.endsWith('/recover')))
+})
+
+test('主动重新生成前核对原任务，若已出片则跳过重复提交', async () => {
+  const task = { ...failed('libtv-done', 'a', 'SUBMISSION_UNKNOWN', 23), canRecover: true,
+    error: 'LibTV 尚未返回可确认的任务状态' }
+  const app = controller([task], {
+    onLookup(path, episode) {
+      if (path.endsWith('/23')) episode.tasks = [{ ...task, status: 'completed', canRecover: undefined, code: undefined }]
+      return { status: 'completed', videoUrl: '/static/videos/task-23.mp4' }
+    },
+  })
+  await app.requestVideoGeneration(['a'], { allowMissingReferences: true, forceRegenerate: true })
+  assert.equal(app.dialog.value, null)
+  assert.equal(app.submissions.length, 0)
+  assert.ok(!app.calls.some(call => call.path.endsWith('/recover')))
+  assert.match(app.toasts.at(-1) || '', /原任务已完成并同步成片/u)
+})
+
 for (const latestCode of ['VIDEO_FAILED', 'SUBMISSION_UNKNOWN']) test(`LibTV 历史原任务可查询时优先恢复，后续 ${latestCode} 不触发新生成`, async () => {
   const original = { ...failed('original', 'b', 'SUBMISSION_UNKNOWN', 23), canRecover: true }
   const app = controller([original, failed('later', 'b', latestCode)], {

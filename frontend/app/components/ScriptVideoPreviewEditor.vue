@@ -474,7 +474,7 @@
       <div v-if="videoFailure && !isGenerating" class="sv-video-failure" role="status">
         <strong>{{ videoFailure.canRecover ? '原任务待查询' : '视频生成失败' }}</strong>
         <span>{{ videoFailure.message }}</span>
-        <span v-if="videoFailure.canRecover">可查询原任务，继续获取结果。</span>
+        <span v-if="videoFailure.canRecover">可点击「查询原任务」继续获取结果；若确认原任务已异常，可点击「重新生成」。</span>
       </div>
       <p v-if="actionWarnings.length" :id="actionWarningId" class="sr-only" role="status">{{ actionWarnings.join(' ') }}</p>
       <div class="sv-footer-actions">
@@ -519,17 +519,28 @@
             :disabled="cancelingVideo"
             @click="$emit('cancel-video')"
           >{{ cancelingVideo ? '正在取消…' : '取消生成' }}</button>
-          <button
-            v-else
-            type="button"
-            class="sv-button sv-primary"
-            :disabled="isGenerating || !!frameEditor?.changing.value || !!actionWarnings.length"
-            :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
-            @click="$emit('generate')"
-          >
-            {{ isGenerating ? '正在生成视频…' : videoFailure?.canRecover ? '查询原任务' : '生成视频' }}
-            <span>↗</span>
-          </button>
+          <template v-else>
+            <button
+              v-if="videoFailure?.canRecover"
+              type="button"
+              class="sv-button sv-quiet"
+              :disabled="isGenerating || !!frameEditor?.changing.value || !!actionWarnings.length"
+              :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
+              @click="$emit('regenerate')"
+            >
+              重新生成
+            </button>
+            <button
+              type="button"
+              class="sv-button sv-primary"
+              :disabled="isGenerating || !!frameEditor?.changing.value || !!actionWarnings.length"
+              :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
+              @click="$emit('generate')"
+            >
+              {{ isGenerating ? '正在生成视频…' : videoFailure?.canRecover ? '查询原任务' : '生成视频' }}
+              <span>↗</span>
+            </button>
+          </template>
         </div>
       </div>
     </footer>
@@ -791,6 +802,7 @@ const emit = defineEmits<{
   'update:editingPrompt': [editing: boolean]
   'retry-final-prompt': []
   generate: []
+  regenerate: []
   'cancel-video': []
   'cancel-revision': []
   'consume-restored-revision': []

@@ -2415,11 +2415,18 @@ export function createScriptVideoRoutes(
             for (const item of previous)
               if (
                 item.code === 'SUBMISSION_UNKNOWN' ||
-                item.code === 'DELIVERY_FAILED'
+                item.code === 'DELIVERY_FAILED' ||
+                item.canRecover === true
               ) {
-                item.code = `${item.code}_ACKNOWLEDGED`
+                if (item.code === 'SUBMISSION_UNKNOWN' || item.code === 'DELIVERY_FAILED') {
+                  item.code = `${item.code}_ACKNOWLEDGED`
+                }
+                item.canRecover = undefined
                 const task = episode.tasks?.find((entry: any) => entry.id === item.id)
-                if (task) task.code = item.code
+                if (task) {
+                  task.code = item.code
+                  task.canRecover = undefined
+                }
               }
           const time = new Date().toISOString()
           const videoJob: ScriptVideoJob = {

@@ -454,6 +454,7 @@
             :canceling-video="selectedVideoCanceling"
             @update="updateCard"
             @generate="requestVideoGeneration([selectedCard!.id], { allowMissingReferences: true })"
+            @regenerate="requestVideoGeneration([selectedCard!.id], { allowMissingReferences: true, forceRegenerate: true })"
             @cancel-video="cancelVideoGeneration(selectedVideoTask, selectedCard!.id)"
             @promote-video-version="promoteVideoVersion(selectedCard!.id, $event)"
             @export="exportCards([selectedCard!])"
@@ -1045,7 +1046,9 @@
           <template v-else-if="dialog === 'video-retry' && pendingVideoRetry">
             <div class="vp-modal-body">
               <p class="vp-modal-description">
-                {{ pendingVideoRetry.jobs.size }} 个片段的上次提交可能已被服务商受理。重新生成可能重复计费。
+                {{ pendingVideoRetry.forceRegenerate
+                  ? '将放弃当前待查询的原任务并重新提交生成。若原任务已被服务商受理，重新生成可能重复计费。'
+                  : `${pendingVideoRetry.jobs.size} 个片段的上次提交可能已被服务商受理。重新生成可能重复计费。` }}
               </p>
             </div>
             <footer>
@@ -5952,6 +5955,7 @@ type VideoGenerationRequest = {
   durations?: Record<string, number>
   promptMode: ScriptVideoPromptMode
   allowMissingReferences: boolean
+  forceRegenerate?: boolean
 }
 const pendingVideoRetry = ref<(VideoGenerationRequest & { jobs: Map<string, string> }) | null>(null)
 const { activeVideoRequests, activeVideoRuns, videoRunForCard, startVideoRun, finishVideoRun, enqueueVideoSubmission } = useScriptVideoRuns(episodeKey)
@@ -6141,7 +6145,7 @@ function readyVideoCardIds(request: VideoGenerationRequest) {
   for (const card of episode.cards) {
     if (!requested.has(card.id)) continue
     const task = taskIndex.get(card.id)
-    const warning = task?.status === 'processing' || isVideoDeliveryRecovery(task)
+    const warning = task?.status === 'processing' || (!request.forceRegenerate && isVideoDeliveryRecovery(task))
       ? '' : videoMaterialWarning(card, project.assets, options, request.allowMissingReferences)
     if (warning) warnings.push(warning)
     else ready.push(card.id)
@@ -6165,15 +6169,18 @@ function videoTaskError(task: { status?: Task['status']; code?: string; error?: 
   if (task.code === 'SUBMISSION_UNKNOWN_ACKNOWLEDGED') return '提交结果待确认，已选择重新生成。'
   return task.error || ''
 }
-function retryJobs(request: Pick<VideoGenerationRequest, 'projectId' | 'episodeId' | 'cardIds'>) {
+function retryJobs(request: Pick<VideoGenerationRequest, 'projectId' | 'episodeId' | 'cardIds' | 'forceRegenerate'>) {
   const tasks = videoEpisode(request.projectId, request.episodeId)?.tasks || []
   const latest = indexVideoTasksForGeneration(tasks)
   const jobs = new Map<string, string>()
   // The server guards every unacknowledged submission, including older attempts
   // followed by another failure. Keep the approval tied to that original job.
   for (const task of tasks) {
-    if (!request.cardIds.includes(task.cardId) || latest.get(task.cardId)?.status === 'processing' || isVideoDeliveryRecovery(latest.get(task.cardId))) continue
-    if ((task.status === 'failed' || task.status === 'canceled') && task.code === 'SUBMISSION_UNKNOWN' && !isVideoDeliveryRecovery(task)) jobs.set(task.cardId, task.id)
+    if (!request.cardIds.includes(task.cardId) || latest.get(task.cardId)?.status === 'processing') continue
+    if (!request.forceRegenerate && isVideoDeliveryRecovery(latest.get(task.cardId))) continue
+    const unacknowledgedUnknown = (task.status === 'failed' || task.status === 'canceled') && task.code === 'SUBMISSION_UNKNOWN'
+    const unacknowledgedRecovery = !!request.forceRegenerate && isVideoDeliveryRecovery(task)
+    if (unacknowledgedRecovery || (unacknowledgedUnknown && !isVideoDeliveryRecovery(task))) jobs.set(task.cardId, task.id)
   }
   return jobs
 }
@@ -6186,7 +6193,7 @@ function openVideoRetry(request: VideoGenerationRequest, jobs = retryJobs(reques
   dialog.value = 'video-retry'
   return true
 }
-async function requestVideoGeneration(cardIds: string[], { allowMissingReferences = false } = {}) {
+async function requestVideoGeneration(cardIds: string[], { allowMissingReferences = false, forceRegenerate = false } = {}) {
   if (cardIds.some(id => activeCardIds.value.includes(id) || videoRunForCard(episodeKey.value, id))) return
   if (videoModelLoading.value || videoSelectionPending.value) { toast.info('正在读取视频模型，请稍后再试'); return }
   if (!navigator.onLine) { toast.info('联网后可生成视频'); return }
@@ -6194,6 +6201,7 @@ async function requestVideoGeneration(cardIds: string[], { allowMissingReference
   const request: VideoGenerationRequest = {
     projectId: currentProject.value.id, episodeId: episode.id, cardIds,
     durations: { ...episode.videoDurations }, promptMode: videoPromptMode.value, allowMissingReferences,
+    ...(forceRegenerate && { forceRegenerate: true }),
   }
   const voiceReplacement = pendingAudioEdits(request.projectId)
   if (voiceReplacement) {
@@ -6204,7 +6212,8 @@ async function requestVideoGeneration(cardIds: string[], { allowMissingReference
   if (!request.cardIds.length) return
   let jobs = retryJobs(request)
   if (jobs.size) {
-    // A stored unknown submission may have since resolved to an ordinary failure.
+    // A stored unknown submission may have since resolved to an ordinary failure or completed clip.
+    const checkedJobs = new Map(jobs)
     const uncertain = (videoEpisode(request.projectId, request.episodeId)?.tasks || [])
       .filter((task) => task.taskId && jobs.get(task.cardId) === task.id)
     await Promise.allSettled(uncertain.map((task) =>
@@ -6212,6 +6221,21 @@ async function requestVideoGeneration(cardIds: string[], { allowMissingReference
     ))
     try {
       await refreshProject(request.projectId, request.episodeId)
+      if (request.forceRegenerate) {
+        const refreshedTasks = videoEpisode(request.projectId, request.episodeId)?.tasks || []
+        const completedCards = new Set(
+          refreshedTasks
+            .filter((task) => checkedJobs.get(task.cardId) === task.id && task.status === 'completed')
+            .map((task) => task.cardId),
+        )
+        if (completedCards.size) {
+          request.cardIds = request.cardIds.filter((id) => !completedCards.has(id))
+          if (!request.cardIds.length) {
+            toast.info('原任务已完成并同步成片，无需重新生成。')
+            return
+          }
+        }
+      }
       jobs = retryJobs(request)
     } catch { /* Keep the local uncertainty if status is temporarily unavailable. */ }
   }
@@ -6258,7 +6282,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
     if (!current || !card) return
     const task = indexVideoTasksForGeneration(current.tasks).get(cardId)
     if (task?.status === 'processing') return
-    if (task && isVideoDeliveryRecovery(task)) {
+    if (task && isVideoDeliveryRecovery(task) && !request.forceRegenerate) {
       await recoverFailedVideo(projectId, episodeId, task)
       return
     }
@@ -6269,7 +6293,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
   }
 
   const queuePath = `/projects/${projectId}/episodes/${episodeId}/video-queue`
-  const toReserve = request.cardIds.filter(id => initialTasks.get(id)?.status !== 'processing' && !isVideoDeliveryRecovery(initialTasks.get(id)))
+  const toReserve = request.cardIds.filter(id => initialTasks.get(id)?.status !== 'processing' && (request.forceRegenerate || !isVideoDeliveryRecovery(initialTasks.get(id))))
   let reserved = false, renewing = false
   let keepQueue: ReturnType<typeof setInterval> | undefined
   try {

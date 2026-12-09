@@ -5,6 +5,7 @@ node_modules/
 dist/
 # Nuxt generate also creates a dist symlink, which the directory-only rule misses.
 /frontend/dist
+/output
 
 # IDE
 .idea/

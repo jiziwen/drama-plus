@@ -1,4 +1,6 @@
-type Provider = 'jimeng' | 'libtv'
+import { translateVideoCliMessages, type VideoCliProvider } from './video-cli-error-catalog.js'
+
+type Provider = VideoCliProvider
 
 /** 只提取平台诊断字段，不回传进程参数、凭据或原始命令输出。 */
 export function videoCliFailure(provider: Provider, info: unknown, fallback: string): string {
@@ -60,9 +62,8 @@ export function videoCliFailure(provider: Provider, info: unknown, fallback: str
   } else inspect(info, 0)
   if (!messages.length && !identifiers.length) return clean(fallback).slice(0, 600)
   const name = provider === 'jimeng' ? '即梦' : 'LibTV'
-  const detail = messages.map(message => provider === 'jimeng' && identifiers.includes('20115') &&
-    /^Generated video copyright verification failed\.?$/iu.test(message)
-    ? '生成视频版权校验未通过' : message).join('；') || clean(fallback)
+  const resolved = translateVideoCliMessages(provider, messages, identifiers)
+  const detail = resolved.join('；') || clean(fallback)
   const suffix = identifiers.length ? `（${identifiers.join('，')}）` : ''
   return `${name}：${detail.slice(0, Math.max(0, 600 - name.length - 1 - suffix.length))}${suffix}`.slice(0, 600)
 }

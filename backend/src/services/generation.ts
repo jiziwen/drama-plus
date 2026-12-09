@@ -32,7 +32,7 @@ import sharp from 'sharp'
 import { STORAGE_ROOT } from '../utils/paths.js'
 import { downloadJimengVideo, inspectJimengVideo, JimengCliError, runJimengVideo, withJimengAccount, type JimengVideoRunInput } from './jimeng-cli.js'
 import { prepareJimengVideo, validateJimengVideo } from './jimeng-video.js'
-import { createLibTVVideoNode, inspectLibTVVideoStatus, LIBTV_GENERATION_TIMEOUT_MS, LibTVCliError, libtvProjectId, runLibTVVideo, validateLibTVVideo, withLibTVAccount, withLibTVCanvas, type LibTVNode } from './libtv-cli.js'
+import { createLibTVVideoNode, inspectLibTVVideoStatus, LIBTV_GENERATION_TIMEOUT_MS, LIBTV_QUEUE_TIMEOUT_MS, LibTVCliError, libtvProjectId, runLibTVVideo, validateLibTVVideo, withLibTVAccount, withLibTVCanvas, withLibTVRunSlot, type LibTVNode } from './libtv-cli.js'
 import { assertVideoCliNotDisconnecting, holdVideoCliSubmission } from './video-cli-tasks.js'
 import { resolveVideoCliAccountId } from './video-cli-accounts.js'
 import { cancelUpstreamVideo } from './video-upstream-cancel.js'
@@ -446,15 +446,22 @@ async function processTask(id: number, config: AIConfig) {
     }
     if (config.provider === 'libtv') {
       const createdAt = Date.parse(record.createdAt || '')
-      const deadline = (Number.isFinite(createdAt) ? createdAt : Date.now()) + LIBTV_GENERATION_TIMEOUT_MS
-      await withLibTVAccount(params.videoCliAccountId || 'default', () => withLibTVCanvas(async () => {
-        if (Date.now() >= deadline) throw new LibTVCliError('LibTV 排队等待超时，尚未提交生成，请稍后重试', false, 'timeout')
-        const node = await createLibTVVideoNode({
-          ...params, model: record.model || config.model, prompt: record.prompt || '', generateAudio: params.generateAudio !== 0,
-        }, id).catch(async error => {
+      const queueDeadline = (Number.isFinite(createdAt) ? createdAt : Date.now()) + LIBTV_QUEUE_TIMEOUT_MS
+      await withLibTVAccount(params.videoCliAccountId || 'default', () => withLibTVRunSlot(async () => {
+        if (db.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, id)).get()?.status === 'canceled') return
+        if (Date.now() >= queueDeadline) throw new LibTVCliError('LibTV 排队等待超时，尚未提交生成，请稍后重试', false, 'timeout')
+        const project = await libtvProjectId()
+        const node = await withLibTVCanvas(async () => {
+          if (db.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, id)).get()?.status === 'canceled') return undefined
+          return createLibTVVideoNode({
+            ...params, model: record.model || config.model, prompt: record.prompt || '', generateAudio: params.generateAudio !== 0,
+          }, id, project)
+        }, Math.max(1, queueDeadline - Date.now()), project).catch(async error => {
           await failTask(id, safeTaskError(error), 'submission_not_sent')
+          return undefined
         })
         if (!node) return
+        if (db.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, id)).get()?.status === 'canceled') return
         // Store the original canvas/node before the only potentially billable invocation.
         record.taskId = node.nodeKey
         record.params = JSON.stringify({ ...params, libtv: node })
@@ -462,14 +469,12 @@ async function processTask(id: number, config: AIConfig) {
           taskId: record.taskId, params: record.params,
           stage: record.stage === 'preparing' ? 'preparing' : 'polling', updatedAt: now(),
         }).where(and(eq(schema.sysTask.id, id), ne(schema.sysTask.status, 'canceled')))
-        if (Date.now() >= deadline) {
-          await failTask(id, 'LibTV 准备素材超时，尚未提交生成，请稍后重试', 'submission_not_sent')
-          return
-        }
         beginSubmission('polling')
+        // Each run slot gets its own full generation budget once it actually begins executing.
+        const runDeadline = Date.now() + LIBTV_GENERATION_TIMEOUT_MS
         let url: string | undefined
         let submissionFailure: string | undefined
-        try { url = await runLibTVVideo(node, Math.max(1, deadline - Date.now())) } catch (error) {
+        try { url = await runLibTVVideo(node, Math.max(1, runDeadline - Date.now())) } catch (error) {
           if (error instanceof LibTVCliError && error.terminal) {
             await failTask(id, safeTaskError(error), 'generation_failed')
             return
@@ -477,8 +482,8 @@ async function processTask(id: number, config: AIConfig) {
           submissionFailure = safeTaskError(error)
         }
         if (url) await handleVideoComplete(record, url, params.duration)
-        else await recoverLibTVNode(record, node, submissionFailure)
-      }, Math.max(1, deadline - Date.now())))
+        else await recoverLibTVNode(record, node, submissionFailure, false)
+      }, Math.max(1, queueDeadline - Date.now())))
       return
     }
     if (config.provider === 'comfyui') {
@@ -712,7 +717,7 @@ async function pollTaskResponse(record: SysTaskRecord, config: AIConfig, taskId:
   if (config.provider === 'libtv') {
     const node = parseTaskParams(record.params).libtv as LibTVNode | undefined
     if (!node || node.nodeKey !== taskId) throw new Error('未找到原 LibTV 画布节点')
-    return recoverLibTVNode(record, node)
+    return recoverLibTVNode(record, node, undefined, recover)
   }
   if (config.provider === 'comfyui') return pollComfyTask(record, config, taskId)
   const type = record.type as TaskType
@@ -805,29 +810,52 @@ async function pollTaskResponse(record: SysTaskRecord, config: AIConfig, taskId:
   await failTask(record.id, 'Timeout: polling attempts exhausted', type === 'video' ? 'poll_timeout' : undefined)
 }
 
-async function recoverLibTVNode(record: SysTaskRecord, node: LibTVNode, submissionFailure?: string) {
-  let result: Awaited<ReturnType<typeof inspectLibTVVideoStatus>>
-  try { result = await inspectLibTVVideoStatus(node) } catch (error) {
-    await failTask(record.id, [submissionFailure, safeTaskError(error)].filter(Boolean).join('；'),
-      error instanceof LibTVCliError && error.terminal ? 'generation_failed' : 'submission_unknown')
-    return
+async function recoverLibTVNode(record: SysTaskRecord, node: LibTVNode, submissionFailure?: string, poll = false) {
+  const maxPendingAttempts = poll ? 60 : 1
+  const maxUnknownAttempts = poll ? 3 : !submissionFailure ? 3 : 1
+  const pollIntervalMs = Number.isFinite(Number(process.env.LIBTV_RECOVERY_POLL_MS))
+    ? Math.max(10, Number(process.env.LIBTV_RECOVERY_POLL_MS)) : 5_000
+  const unknownRetryMs = Math.min(pollIntervalMs, 1_500)
+  let pendingChecks = 0
+  let unknownChecks = 0
+  let result!: Awaited<ReturnType<typeof inspectLibTVVideoStatus>>
+  while (true) {
+    if (db.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, record.id)).get()?.status === 'canceled') return
+    try {
+      result = await inspectLibTVVideoStatus(node)
+    } catch (error) {
+      await failTask(record.id, [submissionFailure, safeTaskError(error)].filter(Boolean).join('；'),
+        error instanceof LibTVCliError && error.terminal ? 'generation_failed' : 'submission_unknown')
+      return
+    }
+    if (result.upstreamTaskId && node.upstreamTaskId !== result.upstreamTaskId) {
+      node.upstreamTaskId = result.upstreamTaskId
+      record.params = JSON.stringify({ ...parseTaskParams(record.params), libtv: node })
+      await db.update(schema.sysTask).set({ params: record.params, updatedAt: now() })
+        .where(and(eq(schema.sysTask.id, record.id), ne(schema.sysTask.status, 'canceled')))
+    }
+    if (result.state === 'completed' && result.url) {
+      await handleVideoComplete(record, result.url, parseTaskParams(record.params).duration)
+      return
+    }
+    if (result.state === 'failed') {
+      await failTask(record.id, result.message || 'LibTV 已确认原视频任务失败', 'generation_failed')
+      return
+    }
+    if (result.state === 'pending') {
+      pendingChecks++
+      if (pendingChecks >= maxPendingAttempts) break
+      await new Promise(resolve => setTimeout(resolve, pollIntervalMs))
+      continue
+    }
+    unknownChecks++
+    if (unknownChecks >= maxUnknownAttempts) break
+    await new Promise(resolve => setTimeout(resolve, unknownRetryMs))
   }
-  if (result.upstreamTaskId && node.upstreamTaskId !== result.upstreamTaskId) {
-    node.upstreamTaskId = result.upstreamTaskId
-    record.params = JSON.stringify({ ...parseTaskParams(record.params), libtv: node })
-    await db.update(schema.sysTask).set({ params: record.params, updatedAt: now() })
-      .where(and(eq(schema.sysTask.id, record.id), ne(schema.sysTask.status, 'canceled')))
-  }
-  if (result.state === 'completed' && result.url) {
-    await handleVideoComplete(record, result.url, parseTaskParams(record.params).duration)
-  } else if (result.state === 'failed') {
-    await failTask(record.id, result.message || 'LibTV 已确认原视频任务失败', 'generation_failed')
-  } else {
-    const pending = result.state === 'pending'
-      ? 'LibTV 原任务仍在排队或生成，站内已停止本次等待。可点击「查询原任务」获取结果，不会重新生成。'
-      : '暂未确认 LibTV 原任务结果。可点击「查询原任务」继续查询，不会重新生成。'
-    await failTask(record.id, [submissionFailure, result.message, pending].filter(Boolean).join('；'), 'submission_unknown')
-  }
+  const pending = result.state === 'pending'
+    ? 'LibTV 原任务仍在排队或生成中，不会重复提交，稍后可点击「查询原任务」获取结果。'
+    : '暂未确认 LibTV 原任务结果（可能仍在排队或状态回写延迟），不会重复提交，可稍后点击「查询原任务」。'
+  await failTask(record.id, [submissionFailure, result.message, pending].filter(Boolean).join('；'), 'submission_unknown')
 }
 
 async function pollJimengTask(record: SysTaskRecord, input: JimengVideoRunInput) {

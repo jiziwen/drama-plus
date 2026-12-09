@@ -7,6 +7,7 @@ import { homedir } from 'node:os'
 import path from 'node:path'
 import { getActiveVideoCliAccountId, resolveVideoCliAccountId, updateVideoCliAccountNameFromPlatform, videoCliAccountDirectory } from './video-cli-accounts.js'
 import { videoCliFailure } from './video-cli-errors.js'
+import { CanvasMediaCache, ConcurrencyLimiter, hashLocalMediaFile, resolvePositiveIntEnv, retryTransientVideoCli } from './video-cli-resilience.js'
 import { libtvWebAssistant } from './libtv-web-assistant.js'
 import { STORAGE_ROOT } from '../utils/paths.js'
 import type { GenerateVideoParams } from './generation.js'
@@ -61,6 +62,12 @@ function libtvRuntime() {
 }
 
 export const LIBTV_GENERATION_TIMEOUT_MS = 12 * 60_000
+export const LIBTV_QUEUE_TIMEOUT_MS = 60 * 60_000
+export const LIBTV_MAX_CONCURRENCY = resolvePositiveIntEnv('LIBTV_MAX_CONCURRENCY', 10, 20)
+
+function isTransientLibTVTimeout(error: unknown): boolean {
+  return error instanceof LibTVCliError && !error.terminal && error.reason === 'timeout'
+}
 
 export async function runLibTVCli(args: readonly string[], generation = false, timeout = generation ? LIBTV_GENERATION_TIMEOUT_MS : 120_000): Promise<CliObject> {
   const { executable, options } = libtvRuntime()
@@ -270,7 +277,10 @@ function loginFailureMessage(line: string) {
 
 async function inspectAuthenticatedAccount() {
   const profileId = currentProfileId()
-  const account = await runLibTVCli(['account', 'info'], false, ACCOUNT_TIMEOUT_MS)
+  const account = await retryTransientVideoCli(
+    attempt => runLibTVCli(['account', 'info'], false, attempt === 1 ? ACCOUNT_TIMEOUT_MS : 15_000),
+    { maxAttempts: 2, shouldRetry: isTransientLibTVTimeout },
+  )
   const accountId = libtvAccountIdentifier(account)
   if (!accountId) throw new LibTVCliError('LibTV 未返回可识别的账号信息，请确认使用官方 CLI 或重新登录')
   const nickname = asObject(account.user)?.nickname
@@ -676,7 +686,7 @@ function returnedNode(output: CliObject) {
   throw new LibTVCliError('LibTV 官方 CLI 未返回有效画布节点编号')
 }
 
-export function bindLibTVPrompt(prompt: string, media: { kind: MediaKind; key: string }[]) {
+export function bindLibTVPrompt(prompt: string, media: readonly { kind: MediaKind; key: string }[]) {
   const keys = { image: [] as string[], video: [] as string[], audio: [] as string[] }
   for (const { kind, key } of media) keys[kind].push(key)
   return prompt.replace(/@(?:图片|图像|视频|音频|声音)\s*(\d+)/gu, (tag, number) => {
@@ -694,28 +704,54 @@ function assertNode(node: LibTVNode) {
   }
 }
 
-export async function createLibTVVideoNode(params: GenerateVideoParams, taskId: number): Promise<LibTVNode> {
+const libtvMediaCache = new CanvasMediaCache(500)
+
+export async function createLibTVVideoNode(params: GenerateVideoParams, taskId: number, resolvedProject?: string): Promise<LibTVNode> {
   const input = validateLibTVVideo(params)
-  const project = await libtvProjectId()
+  const project = resolvedProject ?? await libtvProjectId()
+  const profileId = currentProfileId()
   // Pin the project's scope rather than the account's currently selected team.
   let teamId: number | undefined
   try { teamId = await readLibTVProjectTeamId(project) } catch {}
   const files = await Promise.all(input.refs.map(localMediaFile))
+  const hashes = await Promise.all(files.map(hashLocalMediaFile))
   const name = `小李短剧-${taskId}-${randomUUID().slice(0, 8)}`
-  const media = []
-  for (const [index, ref] of input.refs.entries()) {
-    const result = await runLibTVCli(['upload', `${name}-${index + 1}`, '--project', project, '--type', ref.kind, '--file', files[index]])
-    media.push({ kind: ref.kind, key: returnedNode(result) })
+  const uploadAll = async (skipCache: boolean) => {
+    const media: { kind: MediaKind; key: string; cacheKey: string; fromCache: boolean }[] = []
+    for (const [index, ref] of input.refs.entries()) {
+      const cacheKey = `${profileId}:${project}:${ref.kind}:${hashes[index]}`
+      const fromCache = !skipCache && libtvMediaCache.has(cacheKey)
+      const uploadOnce = () => retryTransientVideoCli(
+        async () => returnedNode(await runLibTVCli(['upload', `${name}-${index + 1}`, '--project', project, '--type', ref.kind, '--file', files[index]])),
+        { maxAttempts: 2, shouldRetry: isTransientLibTVTimeout },
+      )
+      const key = skipCache ? await uploadOnce() : await libtvMediaCache.getOrUpload(cacheKey, uploadOnce)
+      media.push({ kind: ref.kind, key, cacheKey, fromCache })
+    }
+    return media
   }
-  const output = await runLibTVCli([
-    'node', 'create', name, '--project', project, '--type', 'video',
-    '-s', `model=${input.model.name}`, '-s', `modeType=${input.mode}`,
-    '-s', `ratio=${input.ratio}`, '-s', `resolution=${input.resolution}`, '-s', `duration=${input.duration}`,
-    '-s', 'count=1', '-s', `enableSound=${input.generateAudio ? 'on' : 'off'}`,
-    ...media.flatMap(({ key }) => ['--left', key]),
-    `--prompt=${bindLibTVPrompt(input.prompt, media)}`,
-  ])
-  return { projectId: project, nodeKey: returnedNode(output), profileId: currentProfileId(), ...(teamId !== undefined && { teamId }) }
+  const createNodeWithMedia = async (media: readonly { kind: MediaKind; key: string }[]) => retryTransientVideoCli(
+    () => runLibTVCli([
+      'node', 'create', name, '--project', project, '--type', 'video',
+      '-s', `model=${input.model.name}`, '-s', `modeType=${input.mode}`,
+      '-s', `ratio=${input.ratio}`, '-s', `resolution=${input.resolution}`, '-s', `duration=${input.duration}`,
+      '-s', 'count=1', '-s', `enableSound=${input.generateAudio ? 'on' : 'off'}`,
+      ...media.flatMap(({ key }) => ['--left', key]),
+      `--prompt=${bindLibTVPrompt(input.prompt, media)}`,
+    ]),
+    { maxAttempts: 2, shouldRetry: isTransientLibTVTimeout },
+  )
+  const media = await uploadAll(false)
+  let output: CliObject
+  try {
+    output = await createNodeWithMedia(media)
+  } catch (error) {
+    // 若画布内复用缓存节点已被手动删除，清空对应缓存并重新上传重试一次。
+    if (!media.some(item => item.fromCache) || isTransientLibTVTimeout(error)) throw error
+    libtvMediaCache.evict(media.map(item => item.cacheKey))
+    output = await createNodeWithMedia(await uploadAll(true))
+  }
+  return { projectId: project, nodeKey: returnedNode(output), profileId, ...(teamId !== undefined && { teamId }) }
 }
 
 function videoUrl(source: unknown) {
@@ -754,18 +790,47 @@ export interface LibTVVideoStatus {
   upstreamTaskId?: string
 }
 
+function normalizeLibTVStatus(rawStatus: unknown): number | undefined {
+  if (rawStatus === undefined || rawStatus === null || rawStatus === '') return undefined
+  const numeric = Number(rawStatus)
+  if (Number.isInteger(numeric) && numeric >= 0 && numeric <= 4) return numeric
+  if (typeof rawStatus !== 'string') return undefined
+  const label = rawStatus.trim().toLowerCase()
+  if (['pending', 'queued', 'queue', 'waiting', 'running', 'processing', 'in_progress', 'submitted'].includes(label)) return 1
+  if (['succeeded', 'success', 'completed', 'done', 'finished'].includes(label)) return 2
+  if (['timeout', 'timed_out'].includes(label)) return 4
+  if (['failed', 'failure', 'error', 'rejected', 'canceled', 'cancelled'].includes(label)) return 3
+  return undefined
+}
+
+function extractTaskResultVideoUrl(taskResult: unknown): string | undefined {
+  let result = asObject(taskResult)
+  if (typeof taskResult === 'string') {
+    try { result = asObject(JSON.parse(taskResult)) } catch {}
+  }
+  if (!result) return undefined
+  const videos = Array.isArray(result.videos) && result.videos.length ? result.videos : result.images
+  const urls = Array.isArray(videos) ? videos.flatMap(item => {
+    const video = asObject(item)
+    return video ? [video.videoUrl, video.previewPath, video.url, video.originalPath, video.storagePath] : []
+  }) : []
+  return videoUrl([...urls, result.videoUrl, result.url])
+}
+
 function statusFromLibTVNode(output: CliObject): LibTVVideoStatus {
   const focus = asObject(output.node) || asObject(output.focus) || output
   const data = asObject(focus.data) ?? focus
-  const task = asObject(data.taskInfo)
-  const rawStatus = task?.status ?? output.status ?? data.status
-  const status = rawStatus === undefined ? undefined : Number(rawStatus)
-  const upstreamTaskId = typeof task?.taskId === 'string' ? task.taskId : typeof output.taskId === 'string' ? output.taskId : undefined
+  const task = asObject(data.taskInfo) ?? asObject(focus.taskInfo) ?? asObject(output.taskInfo)
+  const rawStatus = task?.status ?? output.status ?? data.status ?? focus.status
+  const status = normalizeLibTVStatus(rawStatus)
+  const upstreamCandidate = task?.taskId ?? task?.task_id ?? data.taskId ?? data.task_id ?? focus.taskId ?? output.taskId ?? output.task_id
+  const upstreamTaskId = typeof upstreamCandidate === 'string' && upstreamCandidate.trim() ? upstreamCandidate.trim() : undefined
   const base = { source: 'canvas' as const, ...(upstreamTaskId && { upstreamTaskId }),
     ...(typeof task?.progressPercent === 'number' && { progress: task.progressPercent }) }
   if ([3, 4].includes(status!)) return { ...base, state: 'failed', message: videoCliFailure('libtv', { ...output, ...data, ...task }, status === 4 ? 'LibTV 视频生成超时' : 'LibTV 已确认视频任务失败') }
   if ([0, 1].includes(status!)) return { ...base, state: 'pending' }
-  const url = videoUrl(data.url ?? output.url)
+  const url = videoUrl(data.url ?? output.url ?? data.videoUrl ?? output.videoUrl) ??
+    extractTaskResultVideoUrl(task?.taskResult ?? data.taskResult ?? data)
   if (url && (status === 2 || rawStatus === undefined)) return { ...base, state: 'completed', url }
   return { ...base, state: 'unknown', message: status === 2 ? 'LibTV 已生成完成，但尚未返回有效视频地址' : 'LibTV 尚未返回可确认的任务状态' }
 }
@@ -776,7 +841,10 @@ export async function inspectLibTVVideoStatus(node: LibTVNode): Promise<LibTVVid
   assertNode(node)
   // A saved upstream identity remains authoritative if the canvas node is rerun elsewhere.
   if (node.upstreamTaskId) return inspectOriginalLibTVTask(node, node.upstreamTaskId)
-  const output = await runLibTVCli(['node', node.nodeKey, '--project', node.projectId], false, ACCOUNT_TIMEOUT_MS)
+  const output = await retryTransientVideoCli(
+    () => runLibTVCli(['node', node.nodeKey, '--project', node.projectId], false, ACCOUNT_TIMEOUT_MS),
+    { maxAttempts: 2, shouldRetry: isTransientLibTVTimeout },
+  )
   const snapshot = statusFromLibTVNode(output)
   if (snapshot.state === 'completed' || snapshot.state === 'failed' || !snapshot.upstreamTaskId) return snapshot
   return inspectOriginalLibTVTask(node, snapshot.upstreamTaskId)
@@ -811,17 +879,18 @@ async function libtvReadonlyRequest(endpoint: string, body?: CliObject): Promise
   const token = typeof credential?.usertoken === 'string' ? credential.usertoken.trim() : ''
   const webid = typeof credential?.webid === 'string' ? credential.webid.trim() : ''
   if (!token || !webid) throw new LibTVCliError('请重新授权原 LibTV 账号后查询原视频任务', false, 'auth_required')
-  let response: Response
-  try {
-    // Same read-only progress request and headers used by official CLI 1.2.0.
-    response = await fetch(`https://api.liblib.tv${endpoint}`, {
-      method: body ? 'POST' : 'GET', headers: { token, webid, 'x-language': 'zh', 'X-Log-ID': randomUUID(), 'X-from-client': 'cli', 'Content-Type': 'application/json' },
-      ...(body && { body: JSON.stringify(body) }),
-      signal: AbortSignal.timeout(ACCOUNT_TIMEOUT_MS), redirect: 'error',
-    })
-  } catch (error) {
-    throw new LibTVCliError((error as Error)?.name === 'TimeoutError' ? '查询 LibTV 原视频任务超时，可稍后继续查询' : '连接 LibTV 原视频任务查询接口失败，可稍后继续查询', false, 'timeout')
-  }
+  const response = await retryTransientVideoCli(async () => {
+    try {
+      // Same read-only progress request and headers used by official CLI 1.2.0.
+      return await fetch(`https://api.liblib.tv${endpoint}`, {
+        method: body ? 'POST' : 'GET', headers: { token, webid, 'x-language': 'zh', 'X-Log-ID': randomUUID(), 'X-from-client': 'cli', 'Content-Type': 'application/json' },
+        ...(body && { body: JSON.stringify(body) }),
+        signal: AbortSignal.timeout(ACCOUNT_TIMEOUT_MS), redirect: 'error',
+      })
+    } catch (error) {
+      throw new LibTVCliError((error as Error)?.name === 'TimeoutError' ? '查询 LibTV 原视频任务超时，可稍后继续查询' : '连接 LibTV 原视频任务查询接口失败，可稍后继续查询', false, 'timeout')
+    }
+  }, { maxAttempts: 2, shouldRetry: isTransientLibTVTimeout })
   const output = asObject(await response.json().catch(() => undefined))
   if (response.status === 401) throw new LibTVCliError('原 LibTV 账号授权已失效，请重新授权后查询原任务', false, 'auth_required')
   if (!response.ok || !output || Number(output.code) !== 0) throw new LibTVCliError(videoCliFailure('libtv', output, `查询 LibTV 原任务失败（HTTP ${response.status}）`))
@@ -856,11 +925,11 @@ async function readOriginalLibTVTask(taskId: string, teamId: number): Promise<Li
   return { ...base, state: 'unknown', message: 'LibTV 原任务返回了未识别的状态，请稍后继续查询' }
 }
 
-// A node command saves canvas revisions. Avoid interleaving mutations and terminal writeback in one canvas.
+// A node command saves canvas revisions. Avoid interleaving topology writes in one canvas.
 const canvasTails = new Map<string, Promise<unknown>>()
-export async function withLibTVCanvas<T>(update: () => Promise<T>, waitTimeoutMs = LIBTV_GENERATION_TIMEOUT_MS): Promise<T> {
-  const canvasId = await libtvProjectId()
-  const waitMs = Number.isFinite(waitTimeoutMs) && waitTimeoutMs >= 0 ? Math.min(waitTimeoutMs, LIBTV_GENERATION_TIMEOUT_MS) : LIBTV_GENERATION_TIMEOUT_MS
+export async function withLibTVCanvas<T>(update: () => Promise<T>, waitTimeoutMs = LIBTV_GENERATION_TIMEOUT_MS, resolvedCanvasId?: string): Promise<T> {
+  const canvasId = resolvedCanvasId ?? await libtvProjectId()
+  const waitMs = Number.isFinite(waitTimeoutMs) && waitTimeoutMs >= 0 ? Math.min(waitTimeoutMs, LIBTV_QUEUE_TIMEOUT_MS) : LIBTV_QUEUE_TIMEOUT_MS
   const deadline = Date.now() + waitMs
   const timeoutError = () => new LibTVCliError('LibTV 排队等待超时，尚未提交生成，请稍后重试', false, 'timeout')
   let expired = false
@@ -885,4 +954,20 @@ export async function withLibTVCanvas<T>(update: () => Promise<T>, waitTimeoutMs
   canvasTails.set(canvasId, tail)
   void tail.finally(() => { if (canvasTails.get(canvasId) === tail) canvasTails.delete(canvasId) })
   return result
+}
+
+// Each LibTV account supports up to 10 concurrent video runs once nodes are created on the canvas.
+const runLimiters = new Map<string, ConcurrencyLimiter>()
+export function withLibTVRunSlot<T>(action: () => Promise<T>, waitTimeoutMs = LIBTV_QUEUE_TIMEOUT_MS): Promise<T> {
+  const profileId = currentProfileId()
+  let limiter = runLimiters.get(profileId)
+  if (!limiter) {
+    limiter = new ConcurrencyLimiter(LIBTV_MAX_CONCURRENCY)
+    runLimiters.set(profileId, limiter)
+  }
+  const timeoutMs = Number.isFinite(waitTimeoutMs) && waitTimeoutMs >= 0 ? Math.min(waitTimeoutMs, LIBTV_QUEUE_TIMEOUT_MS) : LIBTV_QUEUE_TIMEOUT_MS
+  return limiter.run(action, {
+    timeoutMs,
+    onTimeout: () => new LibTVCliError('LibTV 排队等待超时，尚未提交生成，请稍后重试', false, 'timeout'),
+  })
 }

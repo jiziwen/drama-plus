@@ -7,6 +7,7 @@ import path from 'node:path'
 import { jimengVideoModelSpecs } from './jimeng-video-models.js'
 import { whileVideoCliDisconnecting } from './video-cli-tasks.js'
 import { videoCliFailure } from './video-cli-errors.js'
+import { retryTransientVideoCli } from './video-cli-resilience.js'
 import { getActiveVideoCliAccountId, resolveVideoCliAccountId, updateVideoCliAccountNameFromPlatform, videoCliAccountDirectory } from './video-cli-accounts.js'
 
 type CliData = Record<string, unknown>
@@ -357,20 +358,52 @@ function requirePersonalSubject(subject: CliData, accountId: string) {
   }
 }
 
+function isTransientJimengPreRunError(error: unknown): boolean {
+  return error instanceof JimengCliError && (
+    error.code === 40012 || error.code === 40008 || error.code === 502 || error.code === 503 || error.code === 504 ||
+    error.reason === 'timeout' || error.reason === 'network_timeout'
+  )
+}
+
 export async function createJimengCanvas(title: string, projectId = randomUUID()): Promise<{ projectId: string; webUrl?: string }> {
-  const data = await invoke(['canvas', 'create', `--project-id=${projectId}`, '--', title])
+  const data = await retryTransientVideoCli(
+    () => invoke(['canvas', 'create', `--project-id=${projectId}`, '--', title], 60_000),
+    { maxAttempts: 3, shouldRetry: isTransientJimengPreRunError },
+  )
   const project = object(data.project)
   if (project.projectId !== projectId) throw new JimengCliError('即梦没有返回预期的画布 ID')
   return { projectId, webUrl: officialVerificationUrl(project.webUrl) }
 }
 
+async function confirmUploadedJimengReference(projectId: string, resourceId: string, kind: JimengReferenceKind): Promise<boolean> {
+  try {
+    const resource = await invoke(['resource', 'get', `--project-id=${projectId}`, '--', resourceId], 30_000)
+    const status = String(resource.status ?? '').toLowerCase()
+    return resource.resourceId === resourceId && String(resource.type).toLowerCase() === kind &&
+      !['failed', 'failure', 'rejected', 'error'].includes(status)
+  } catch {
+    return false
+  }
+}
+
 export async function uploadJimengReference(projectId: string, filePath: string, kind: JimengReferenceKind, displayName?: string): Promise<string> {
   const resourceId = randomUUID()
-  const data = await invoke(['resource', 'upload', `--project-id=${projectId}`, `--resource-id=${resourceId}`, `--file=${filePath}`, `--type=${kind}`,
+  const args = ['resource', 'upload', `--project-id=${projectId}`, `--resource-id=${resourceId}`, `--file=${filePath}`, `--type=${kind}`,
     ...(displayName ? [`--name=${displayName}`] : []),
-  ], 120_000)
-  if (data.resourceId !== resourceId || String(data.mediaType).toLowerCase() !== kind) throw new JimengCliError('即梦没有返回预期的参考素材')
-  return resourceId
+  ]
+  return retryTransientVideoCli(async () => {
+    try {
+      const data = await invoke(args, 120_000)
+      if (data.resourceId !== resourceId || String(data.mediaType).toLowerCase() !== kind) throw new JimengCliError('即梦没有返回预期的参考素材')
+      return resourceId
+    } catch (error) {
+      // 官方规范：上传身份冻结后遇 40012/超时应先按原 resourceId 只读回查，确认落库后直接复用，避免重复上传。
+      if (isTransientJimengPreRunError(error) && await confirmUploadedJimengReference(projectId, resourceId, kind)) {
+        return resourceId
+      }
+      throw error
+    }
+  }, { maxAttempts: 3, shouldRetry: isTransientJimengPreRunError })
 }
 
 function draftFingerprint(node: CliData): string {
@@ -415,7 +448,10 @@ function verifyVideoDraft(input: JimengVideoDraftInput, canonicalModel: string, 
 }
 
 async function quoteNode(projectId: string, nodeId: string, accountId: string) {
-  const data = await invoke(['node', 'quote', `--project-id=${projectId}`, `--node-id=${nodeId}`])
+  const data = await retryTransientVideoCli(
+    () => invoke(['node', 'quote', `--project-id=${projectId}`, `--node-id=${nodeId}`], 60_000),
+    { maxAttempts: 2, shouldRetry: isTransientJimengPreRunError },
+  )
   requirePersonalSubject(object(data.consumptionSubject), accountId)
   const total = data.totalMaxCredits
   const version = data.draftVersion
@@ -437,15 +473,33 @@ export function createJimengVideoDraft(input: JimengVideoDraftInput, accountId: 
 async function createScopedJimengVideoDraft(input: JimengVideoDraftInput, accountId: string): Promise<JimengVideoRunInput> {
   const models = (await getJimengVideoModels()).filter(item => item.id === input.model || item.canonicalModel === input.model)
   if (models.length !== 1) throw new JimengCliError('当前即梦账号未返回唯一可用的所选 Seedance 模型')
-  const data = await invoke([
-    'node', 'create', 'video', `--project-id=${input.projectId}`, `--mode=${input.mode}`, `--model=${models[0].canonicalModel}`,
+  const frozenNodeId = randomUUID()
+  const createArgs = [
+    'node', 'create', 'video', `--project-id=${input.projectId}`, `--node-id=${frozenNodeId}`, `--mode=${input.mode}`, `--model=${models[0].canonicalModel}`,
     `--prompt=${input.prompt}`, `--duration=${input.duration}`, `--ratio=${input.aspectRatio}`,
     `--resolution=${input.resolution.toUpperCase()}`, '--count=1',
     ...(input.references || []).map(ref => `--ref=res:${ref.resourceId}`),
-  ])
-  const nodeId = string(object(data.node).nodeId)
-  if (!nodeId) throw new JimengCliError('即梦未返回视频草稿节点 ID')
-  const node = await showVideoNode(input.projectId, nodeId)
+  ]
+  const nodeId = await retryTransientVideoCli(async () => {
+    try {
+      const data = await invoke(createArgs, 60_000)
+      const returned = string(object(data.node).nodeId)
+      if (!returned) throw new JimengCliError('即梦未返回视频草稿节点 ID')
+      return returned
+    } catch (error) {
+      if (isTransientJimengPreRunError(error)) {
+        try {
+          await showVideoNode(input.projectId, frozenNodeId)
+          return frozenNodeId
+        } catch {}
+      }
+      throw error
+    }
+  }, { maxAttempts: 3, shouldRetry: isTransientJimengPreRunError })
+  const node = await retryTransientVideoCli(
+    () => showVideoNode(input.projectId, nodeId),
+    { maxAttempts: 2, shouldRetry: isTransientJimengPreRunError },
+  )
   verifyVideoDraft(input, models[0].canonicalModel, node)
   return { projectId: input.projectId, nodeId, accountId, profileId: getCurrentJimengAccountId(), draftFingerprint: draftFingerprint(node), submitId: randomUUID() }
 }
@@ -458,9 +512,16 @@ async function runScopedJimengVideo(input: JimengVideoRunInput, beforeRun?: () =
   if (input.credits !== undefined && (!Number.isSafeInteger(input.credits) || input.credits < 0)) {
     throw new JimengCliError('已确认的即梦积分上限无效')
   }
-  if (await getJimengPersonalSpaceAccountId() !== accountId) throw new JimengCliError('即梦授权账号已变更，请重新提交')
+  const currentAccountId = await retryTransientVideoCli(
+    () => getJimengPersonalSpaceAccountId(),
+    { maxAttempts: 2, shouldRetry: isTransientJimengPreRunError },
+  )
+  if (currentAccountId !== accountId) throw new JimengCliError('即梦授权账号已变更，请重新提交')
   const context = [`--project-id=${projectId}`, `--node-id=${nodeId}`]
-  const current = await showVideoNode(projectId, nodeId)
+  const current = await retryTransientVideoCli(
+    () => showVideoNode(projectId, nodeId),
+    { maxAttempts: 2, shouldRetry: isTransientJimengPreRunError },
+  )
   if (draftFingerprint(current) !== input.draftFingerprint) throw new JimengCliError('即梦视频草稿已变更，请重新提交')
   // The official CLI requires a short-lived token issued under an exact credit ceiling.
   const latest = await quoteNode(projectId, nodeId, accountId)
@@ -468,7 +529,10 @@ async function runScopedJimengVideo(input: JimengVideoRunInput, beforeRun?: () =
     throw new JimengCliError('即梦最新报价超过已确认的积分上限，请重新提交')
   }
   const credits = input.credits ?? latest
-  const approval = await invoke(['node', 'confirm', ...context, `--credit-ceiling=${credits}`])
+  const approval = await retryTransientVideoCli(
+    () => invoke(['node', 'confirm', ...context, `--credit-ceiling=${credits}`], 60_000),
+    { maxAttempts: 2, shouldRetry: isTransientJimengPreRunError },
+  )
   requirePersonalSubject(object(approval.consumptionSubject), accountId)
   const token = string(approval.creditConfirmationToken)
   if (!token || approval.creditCeiling !== credits) throw new JimengCliError('即梦未返回对应的积分上限授权')
@@ -526,7 +590,10 @@ export function downloadJimengVideo(projectId: string, resourceId: string, desti
   return withJimengAccount(profileId, () => downloadScopedJimengVideo(projectId, resourceId, destinationPath))
 }
 async function downloadScopedJimengVideo(projectId: string, resourceId: string, destinationPath: string): Promise<void> {
-  const data = await invoke(['resource', 'download', `--project-id=${projectId}`, `--output=${destinationPath}`, '--', resourceId], 120_000)
+  const data = await retryTransientVideoCli(
+    () => invoke(['resource', 'download', `--project-id=${projectId}`, `--output=${destinationPath}`, '--', resourceId], 120_000),
+    { maxAttempts: 2, shouldRetry: isTransientJimengPreRunError },
+  )
   const file = await fs.open(destinationPath, 'r')
   try {
     const media = Buffer.alloc(12)

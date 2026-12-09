@@ -9,8 +9,10 @@ import {
 } from './jimeng-cli.js'
 import { JIMENG_SEEDANCE_20_MINI_MODEL, jimengVideoModel } from './jimeng-video-models.js'
 import { formatJimengReferenceLabel } from './jimeng-reference-labels.js'
+import { ConcurrencyLimiter, resolvePositiveIntEnv } from './video-cli-resilience.js'
 
 export { jimengVideoModels } from './jimeng-video-models.js'
+export const JIMENG_MAX_PREPARE_CONCURRENCY = resolvePositiveIntEnv('JIMENG_MAX_PREPARE_CONCURRENCY', 10, 20)
 const maxReferenceBytes = 100 * 1024 * 1024
 const mediaExtensions = {
   image: ['.png', '.jpg', '.jpeg', '.webp', '.bmp', '.gif'],
@@ -19,7 +21,15 @@ const mediaExtensions = {
 }
 type Reference = { kind: keyof typeof mediaExtensions; source: string }
 const canvases = new Map<string, Promise<{ projectId: string }>>()
-let preparing = 0
+const prepareLimiters = new Map<string, ConcurrencyLimiter>()
+function prepareLimiterForAccount(accountKey: string): ConcurrencyLimiter {
+  let limiter = prepareLimiters.get(accountKey)
+  if (!limiter) {
+    limiter = new ConcurrencyLimiter(JIMENG_MAX_PREPARE_CONCURRENCY)
+    prepareLimiters.set(accountKey, limiter)
+  }
+  return limiter
+}
 
 function draftInput(params: GenerateVideoParams, config: AIConfig) {
   const model = config.model
@@ -106,27 +116,27 @@ export function prepareJimengVideo(params: GenerateVideoParams, config: AIConfig
   return withJimengAccount(params.videoCliAccountId, () => prepareScopedJimengVideo(params, config, signal))
 }
 async function prepareScopedJimengVideo(params: GenerateVideoParams, config: AIConfig, signal?: AbortSignal) {
-  if (preparing >= 3) throw new JimengCliError('即梦正在准备的任务过多，请稍后再试')
-  preparing++
-  let scratch: string | undefined
-  try {
-    const draft = draftInput(params, config)
-    const accountId = await getJimengPersonalSpaceAccountId()
-    scratch = await mkdtemp(path.join(tmpdir(), 'drama-jimeng-'))
-    const files = await Promise.all(draft.references.map((ref, index) => resolveReference(ref, scratch!, index)))
-    signal?.throwIfAborted()
-    const { projectId } = await getCanvas(accountId)
-    const references = []
-    for (const [index, ref] of draft.references.entries()) {
+  const limiter = prepareLimiterForAccount(getCurrentJimengAccountId())
+  return limiter.run(async () => {
+    let scratch: string | undefined
+    try {
+      const draft = draftInput(params, config)
+      const accountId = await getJimengPersonalSpaceAccountId()
+      scratch = await mkdtemp(path.join(tmpdir(), 'drama-jimeng-'))
+      const files = await Promise.all(draft.references.map((ref, index) => resolveReference(ref, scratch!, index)))
       signal?.throwIfAborted()
-      const displayName = formatJimengReferenceLabel(ref.kind, index + 1)
-      references.push({ kind: ref.kind, resourceId: await uploadJimengReference(projectId, files[index], ref.kind, displayName) })
+      const { projectId } = await getCanvas(accountId)
+      const references = []
+      for (const [index, ref] of draft.references.entries()) {
+        signal?.throwIfAborted()
+        const displayName = formatJimengReferenceLabel(ref.kind, index + 1)
+        references.push({ kind: ref.kind, resourceId: await uploadJimengReference(projectId, files[index], ref.kind, displayName) })
+      }
+      signal?.throwIfAborted()
+      const { references: _references, ...input } = draft
+      return await createJimengVideoDraft({ ...input, projectId, prompt: bindJimengPrompt(input.prompt, references), references }, accountId)
+    } finally {
+      if (scratch) await rm(scratch, { recursive: true, force: true }).catch(() => {})
     }
-    signal?.throwIfAborted()
-    const { references: _references, ...input } = draft
-    return await createJimengVideoDraft({ ...input, projectId, prompt: bindJimengPrompt(input.prompt, references), references }, accountId)
-  } finally {
-    if (scratch) await rm(scratch, { recursive: true, force: true }).catch(() => {})
-    preparing--
-  }
+  }, { signal })
 }

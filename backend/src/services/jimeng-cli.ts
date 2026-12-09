@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process'
 import { AsyncLocalStorage } from 'node:async_hooks'
-import { createHash, randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
@@ -160,7 +160,7 @@ function invoke(args: readonly string[], timeout = 30_000, signal?: AbortSignal)
             list(info.diagnostics).some(item => item.detail === 'The requested command path is not available in this CLI schema.')) {
           return reject(new JimengCliError('当前即梦 CLI 不支持 model ls', 2, 'unsupported_cli_command'))
         }
-        return reject(cliError({ ...info, diagnostics: failure.diagnostics }))
+        return reject(cliError({ ...info, diagnostics: info.diagnostics ?? failure.diagnostics }))
       }
       if (error?.code === 'ENOENT' || error?.code === 'EACCES') {
         return reject(new JimengCliError('当前服务环境无法运行即梦官方画布 CLI，请检查安装及执行权限', undefined, 'unavailable'))
@@ -380,7 +380,7 @@ async function confirmUploadedJimengReference(projectId: string, resourceId: str
     const resource = await invoke(['resource', 'get', `--project-id=${projectId}`, '--', resourceId], 30_000)
     const status = String(resource.status ?? '').toLowerCase()
     return resource.resourceId === resourceId && String(resource.type).toLowerCase() === kind &&
-      !['failed', 'failure', 'rejected', 'error'].includes(status)
+      !['failed', 'failure', 'rejected', 'error', 'canceled', 'cancelled'].includes(status)
   } catch {
     return false
   }
@@ -467,15 +467,26 @@ async function quoteNode(projectId: string, nodeId: string, accountId: string) {
   return total
 }
 
+const CROCKFORD_BASE32 = '0123456789abcdefghjkmnpqrstvwxyz'
+
+/** 官方 dreamina-canvas node create 要求 canonical Node ID: `node_` + 10 位小写 Crockford Base32。 */
+export function randomJimengNodeId(): string {
+  const bytes = randomBytes(10)
+  let suffix = ''
+  for (let i = 0; i < 10; i++) suffix += CROCKFORD_BASE32[bytes[i]! & 31]
+  return `node_${suffix}`
+}
+
 export function createJimengVideoDraft(input: JimengVideoDraftInput, accountId: string): Promise<JimengVideoRunInput> {
   return withJimengAccount(undefined, () => createScopedJimengVideoDraft(input, accountId))
 }
 async function createScopedJimengVideoDraft(input: JimengVideoDraftInput, accountId: string): Promise<JimengVideoRunInput> {
   const models = (await getJimengVideoModels()).filter(item => item.id === input.model || item.canonicalModel === input.model)
   if (models.length !== 1) throw new JimengCliError('当前即梦账号未返回唯一可用的所选 Seedance 模型')
-  const frozenNodeId = randomUUID()
+  const frozenNodeId = randomJimengNodeId()
+  const frozenUpdateId = randomUUID()
   const createArgs = [
-    'node', 'create', 'video', `--project-id=${input.projectId}`, `--node-id=${frozenNodeId}`, `--mode=${input.mode}`, `--model=${models[0].canonicalModel}`,
+    'node', 'create', 'video', `--project-id=${input.projectId}`, `--node-id=${frozenNodeId}`, `--update-id=${frozenUpdateId}`, `--mode=${input.mode}`, `--model=${models[0].canonicalModel}`,
     `--prompt=${input.prompt}`, `--duration=${input.duration}`, `--ratio=${input.aspectRatio}`,
     `--resolution=${input.resolution.toUpperCase()}`, '--count=1',
     ...(input.references || []).map(ref => `--ref=res:${ref.resourceId}`),

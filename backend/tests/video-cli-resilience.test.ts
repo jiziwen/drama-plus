@@ -121,6 +121,18 @@ switch (cmd) {
   case 'node create': {
     state.createAttempts = (state.createAttempts || 0) + 1;
     const nid = flag('node-id');
+    if (!/^node_[0-9a-hjkmnp-tv-z]{10}$/.test(nid)) {
+      console.error(JSON.stringify({
+        ok: false,
+        error: {
+          code: 2,
+          message: 'The request parameters are invalid.',
+          diagnostics: [{ detail: 'node-id does not match node_ followed by 10 lowercase Crockford Base32 characters.' }],
+        },
+      }));
+      process.exitCode = 2;
+      break;
+    }
     const node = {
       nodeId: nid, type: 'video',
       generation: { model: flag('model'), mode: flag('mode'), prompt: flag('prompt'), durationSeconds: Number(flag('duration')), ratio: flag('ratio'), resolution: flag('resolution'), outputCount: 1, references: [] },
@@ -191,6 +203,7 @@ switch (cmd) {
   }, '999')
   const draftCmds = await commands()
   assert.equal(draftCmds.filter(entry => entry.cmd === 'node create').length, 1, 'node create 40012 后通过 node show 回查确认已落库，不再重复创建')
+  assert.match(draft.nodeId, /^node_[0-9a-hjkmnp-tv-z]{10}$/, '冻结的 node-id 必须符合官方 canonical Node ID 规范')
 
   await runJimengVideo(draft)
   const runCmds = await commands()

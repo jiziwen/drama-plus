@@ -1,6 +1,9 @@
 <template>
+  <span v-if="audioOnly" class="preview-kind-icon preview-audio-only" aria-hidden="true">
+    <Headphones :size="15" :stroke-width="1.8" />
+  </span>
   <img
-    v-if="imageSrc"
+    v-else-if="imageSrc"
     :key="imageSrc"
     class="preview-uploaded"
     :src="imageSrc"
@@ -21,7 +24,7 @@ import { Box, Headphones, MapPin, PawPrint, UserRound } from 'lucide-vue-next'
 import { thumbOf } from '~/composables/useMedia'
 import type { PreviewAsset } from '~/utils/scriptVideoPreview'
 
-const props = defineProps<{ asset: PreviewAsset; kindIconFallback?: boolean }>()
+const props = defineProps<{ asset: PreviewAsset; kindIconFallback?: boolean; audioOnly?: boolean }>()
 const kindIcons = { character: UserRound, scene: MapPin, prop: Box, creature: PawPrint, audio: Headphones }
 const failedSrc = ref<string>()
 
@@ -62,6 +65,10 @@ function onImageError(event: Event) {
   place-items: center;
   background: var(--surface-soft, var(--bg-hover));
   color: var(--text-2);
+}
+.preview-audio-only {
+  background: var(--accent-bg);
+  color: var(--accent-text);
 }
 .preview-unavailable {
   padding: 4px;

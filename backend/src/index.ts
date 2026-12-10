@@ -17,6 +17,7 @@ import skills from './routes/skills.js'
 import settings from './routes/settings.js'
 import storage from './routes/storage.js'
 import apiCallLogs from './routes/apiCallLogs.js'
+import { createActiveTasksBoardRoutes } from './routes/active-tasks-board.js'
 import localRuntime from './routes/localRuntime.js'
 import scriptVideo, { scriptVideoStore } from './routes/script-video.js'
 import { createDownmarketDramaRoutes } from './routes/downmarket-drama.js'
@@ -78,6 +79,7 @@ api.route('/skills', skills)
 api.route('/storage', storage)
 api.route('/settings', settings)
 api.route('/api-call-logs', apiCallLogs)
+api.route('/active-tasks-board', createActiveTasksBoardRoutes(scriptVideoStore))
 api.route('/local-runtime', localRuntime)
 api.route('/script-video', scriptVideo)
 api.route('/downmarket-drama', createDownmarketDramaRoutes(scriptVideoStore))

@@ -266,10 +266,11 @@ export function mergeScriptVideoProjectAsset(
             ?? scriptVideoVoiceDisguiseFromLabel(asset.assetIdentity)
             ?? scriptVideoVoiceDisguiseFromLabel(asset.name))
           : undefined
-        if (!disguise && target.voiceProfile && !target.voiceProfile.disguise) {
-          asset.voiceProfile = structuredClone(target.voiceProfile)
+        if (!disguise && !target.voiceProfile?.disguise) {
+          if (target.voiceProfile) asset.voiceProfile = structuredClone(target.voiceProfile)
           if (target.voiceDescription && !asset.voiceDescription) asset.voiceDescription = structuredClone(target.voiceDescription)
           if (target.voiceAudio && !asset.voiceAudio) asset.voiceAudio = structuredClone(target.voiceAudio)
+          if (target.voiceMode && !asset.voiceMode) asset.voiceMode = target.voiceMode
         }
       }
       if (siblingId === source.id) assignedLabel = label

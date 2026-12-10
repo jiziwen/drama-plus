@@ -6,7 +6,8 @@
           <div class="nav-group-label">{{ t('settings.groupBase') }}</div>
           <button v-for="nt in baseTabs" :key="nt.id" :class="['nav-item', { active: tab === nt.id }]" @click="tab = nt.id">
             <component :is="nt.icon" :size="14" />
-            {{ nt.label }}
+            <span>{{ nt.label }}</span>
+            <span v-if="nt.id === 'tasks-board' && activeTasksBadge > 0" class="nav-live-badge">{{ activeTasksBadge }}</span>
           </button>
         </div>
       </aside>
@@ -14,7 +15,8 @@
       <div class="settings-content">
 
         <!-- ===== 通用 ===== -->
-        <div v-if="tab === 'calls'" class="settings-scroll"><ApiCallLogPanel /></div>
+        <div v-if="tab === 'tasks-board'" class="settings-scroll"><ActiveTasksBoardPanel @active-count="activeTasksBadge = $event" /></div>
+        <div v-else-if="tab === 'calls'" class="settings-scroll"><ApiCallLogPanel /></div>
         <div v-else-if="tab === 'groups' && canPublishUpdates" class="settings-scroll"><UserGroupSettings /></div>
         <div v-else-if="tab === 'release-notes' && canPublishUpdates" class="settings-scroll"><ReleaseNotesSettings /></div>
         <div v-else-if="tab === 'general'" class="settings-scroll">
@@ -782,12 +784,12 @@
 </template>
 
 <script setup>
-import { Plus, Pencil, Trash2, FileText, ChevronDown, Check, Loader2, Bot, Cpu, Palette, Star, HardDrive, Database, Languages, SunMoon, Film, X, Bell, Users } from 'lucide-vue-next'
+import { Plus, Pencil, Trash2, FileText, ChevronDown, Check, Loader2, Bot, Cpu, Palette, Star, HardDrive, Database, Languages, SunMoon, Film, X, Bell, Users, Activity } from 'lucide-vue-next'
 import BaseSelect from '~/components/BaseSelect.vue'
 import { toast } from 'vue-sonner'
 import { toastError } from '~/composables/useToast'
 import { useI18n } from 'vue-i18n'
-import { aiConfigAPI, api, blackVideoOver10sAPI, promptAPI, promptModeAPI, releaseNotesAPI, skillsAPI, storageAPI, stylePresetAPI } from '~/composables/useApi'
+import { activeTasksBoardAPI, aiConfigAPI, api, blackVideoOver10sAPI, promptAPI, promptModeAPI, releaseNotesAPI, skillsAPI, storageAPI, stylePresetAPI } from '~/composables/useApi'
 import { useDesktopBridge } from '~/composables/useDesktopBridge'
 import { useMigrateState } from '~/composables/useMigrateState'
 import { useVideoCliAccount } from '~/composables/useVideoCliAccount'
@@ -803,9 +805,10 @@ const { t } = useI18n()
 const showBrandImage = ref(true)
 const props = defineProps({ initialTab: String, configId: Number, embedded: Boolean })
 const route = useRoute()
-const settingsTabs = ['ai', 'prompt-mode', 'calls', 'general', 'styles', 'agents', 'storage', 'groups', 'release-notes']
+const settingsTabs = ['ai', 'prompt-mode', 'tasks-board', 'calls', 'general', 'styles', 'agents', 'storage', 'groups', 'release-notes']
 const initialSettingsTab = props.initialTab || route.query.tab
 const tab = ref(settingsTabs.includes(initialSettingsTab) ? initialSettingsTab : 'ai')
+const activeTasksBadge = ref(0)
 const { account: siteAccount } = useSiteSession()
 const activeGroupState = useActiveGroup()
 const groupEnforce = computed(() => Boolean(activeGroupState.enforce?.value))
@@ -854,6 +857,9 @@ watch([tab, siteAccount, localPublishAccess], () => {
   }
 }, { immediate: true })
 onMounted(async () => {
+  void activeTasksBoardAPI.get().then(res => {
+    if (typeof res?.summary?.activeTotal === 'number') activeTasksBadge.value = res.summary.activeTotal
+  }).catch(() => {})
   if (siteAccount.value) return
   try { localPublishAccess.value = (await releaseNotesAPI.access()).canPublish === true }
   catch { localPublishAccess.value = false }
@@ -861,6 +867,7 @@ onMounted(async () => {
 const baseTabs = computed(() => [
   { id: 'ai', label: t('settings.tabs.ai'), icon: Cpu },
   { id: 'prompt-mode', label: t('settings.tabs.promptMode'), icon: FileText },
+  { id: 'tasks-board', label: '任务看板', icon: Activity },
   { id: 'calls', label: '接口调用记录', icon: FileText },
   { id: 'general', label: t('settings.tabs.general'), icon: Languages },
   { id: 'styles', label: t('settings.tabs.styles'), icon: Palette },
@@ -1793,6 +1800,20 @@ onBeforeUnmount(stopUsagePoll)
 }
 .nav-item:hover { background: var(--bg-hover); color: var(--text-0); }
 .nav-item.active { background: var(--accent-bg); color: var(--accent-text); font-weight: 650; }
+.nav-live-badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-gradient, var(--accent));
+  color: var(--on-accent, #fff);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
 .nav-item:focus-visible { outline: none; box-shadow: 0 0 0 3.5px var(--button-focus); }
 
 .settings-content { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }

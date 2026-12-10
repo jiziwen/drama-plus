@@ -19,7 +19,7 @@
       @keydown="onKeydown"
       @focus="emit('focus')"
       @blur="onBlur"
-      @click="closeMention"
+      @click="onTextareaClick"
       @scroll="onScroll"
       @mousemove="onPreviewMove"
       @mouseleave="leavePreview"
@@ -46,10 +46,11 @@
           :key="opt.id || opt.value"
           type="button"
           class="mention-option"
+          :data-reference-asset-kind="mentionTokenGroup(opt.kind)"
           @mousedown.prevent
           @click="chooseReference(opt)"
         >
-          <span class="mention-avatar" :data-reference-asset-kind="mentionTokenGroup(opt.kind)">
+          <span class="mention-avatar">
             <img v-if="opt.image" :src="thumbOf(opt.image)" alt="" loading="lazy" decoding="async" />
             <component v-else :is="groupIcon(opt.kind)" :size="12" :stroke-width="2" />
           </span>
@@ -135,6 +136,7 @@ import { User, MapPin, Package, Headphones, Film, Image as ImageIcon } from 'luc
 import { useI18n } from 'vue-i18n'
 import { thumbOf } from '~/composables/useMedia'
 import { activateScriptVideoAudio, deactivateScriptVideoAudio, useScriptVideoAudioPreview } from '~/composables/useScriptVideoAudioPreview'
+import { extractMentionTokenAtOffset } from '~/utils/scriptVideoSuspiciousMentions'
 
 const { t } = useI18n()
 
@@ -156,8 +158,10 @@ const props = defineProps({
   // Script-to-video also highlights literal names within spoken lines, without
   // inserting reference syntax into the actor's words or moving the caret.
   resolvePreviewRanges: { type: Function, default: null },
+  searchHighlights: { type: Array, default: () => [] },
+  pickMentionOnClick: { type: Boolean, default: false },
 })
-const emit = defineEmits(['update:modelValue', 'commit', 'focus', 'compositionstart', 'compositionend', 'history'])
+const emit = defineEmits(['update:modelValue', 'commit', 'focus', 'compositionstart', 'compositionend', 'history', 'mention-click'])
 
 const taEl = ref(null)
 const backdropEl = ref(null)
@@ -471,13 +475,36 @@ const highlightRegex = computed(() => {
   return new RegExp(`@(${alt})`, 'g')
 })
 
-// 镜像层高亮 HTML：@引用 包上分组色彩 span，其余文本原样
+function renderTextWithSearch(source, sliceStart, sliceEnd, searchHits) {
+  if (sliceEnd <= sliceStart) return ''
+  if (!searchHits?.length) return escapeHtml(source.slice(sliceStart, sliceEnd))
+  let out = ''
+  let cursor = sliceStart
+  for (const hit of searchHits) {
+    if (hit.end <= cursor) continue
+    if (hit.start >= sliceEnd) break
+    const segStart = Math.max(cursor, hit.start)
+    const segEnd = Math.min(sliceEnd, hit.end)
+    if (segStart > cursor) out += escapeHtml(source.slice(cursor, segStart))
+    out += `<mark class="mention-search-hit${hit.active ? ' is-active' : ''}">${escapeHtml(source.slice(segStart, segEnd))}</mark>`
+    cursor = segEnd
+  }
+  if (cursor < sliceEnd) out += escapeHtml(source.slice(cursor, sliceEnd))
+  return out
+}
+
+// 镜像层高亮 HTML：@引用 包上分组色彩 span，其余文本原样；叠加查找高亮 mark
 const highlightedHtml = computed(() => {
   let html = ''
   let last = 0
   const indexOf = new Map(props.options.map((option, index) => [option.value, index]))
   const spans = highlightRanges.value
   const re = highlightRegex.value
+  const searchHits = props.searchHighlights?.length
+    ? props.searchHighlights
+        .filter(hit => hit && hit.end > hit.start && hit.start < text.value.length)
+        .sort((a, b) => a.start - b.start)
+    : null
   if (spans) {
     const indexById = new Map()
     props.options.forEach((option, index) => {
@@ -486,16 +513,16 @@ const highlightedHtml = computed(() => {
     for (const [rangeIndex, hit] of spans.entries()) {
       if (hit.start < last || hit.end <= hit.start || hit.end > text.value.length) continue
       if (hit.resolve) {
-        html += escapeHtml(text.value.slice(last, hit.start))
-        html += `<span class="mention-token mention-token-unresolved" data-reference-index="${rangeIndex}">${escapeHtml(text.value.slice(hit.start, hit.end))}</span>`
+        html += renderTextWithSearch(text.value, last, hit.start, searchHits)
+        html += `<span class="mention-token mention-token-unresolved" data-reference-index="${rangeIndex}">${renderTextWithSearch(text.value, hit.start, hit.end, searchHits)}</span>`
         last = hit.end
         continue
       }
       const index = indexById.size && hit.id != null ? indexById.get(hit.id) : indexOf.get(hit.name)
       if (index == null) continue
       const group = mentionTokenGroup(props.options[index].kind)
-      html += escapeHtml(text.value.slice(last, hit.start))
-      html += `<span class="mention-token" data-reference-asset-kind="${group}" data-mention-index="${index}">${escapeHtml(text.value.slice(hit.start, hit.end))}</span>`
+      html += renderTextWithSearch(text.value, last, hit.start, searchHits)
+      html += `<span class="mention-token" data-reference-asset-kind="${group}" data-mention-index="${index}">${renderTextWithSearch(text.value, hit.start, hit.end, searchHits)}</span>`
       last = hit.end
     }
   } else if (re) {
@@ -503,12 +530,13 @@ const highlightedHtml = computed(() => {
     for (const match of text.value.matchAll(re)) {
       // An unimported costume suffix must not preview a different base asset.
       if (/[A-Za-z0-9_-]/u.test(text.value[match.index + match[0].length] || '')) continue
-      html += escapeHtml(text.value.slice(last, match.index))
-      html += `<span class="mention-token" data-reference-asset-kind="${groupOf[match[1]]}" data-mention-index="${indexOf.get(match[1])}">${escapeHtml(match[0])}</span>`
-      last = match.index + match[0].length
+      const matchEnd = match.index + match[0].length
+      html += renderTextWithSearch(text.value, last, match.index, searchHits)
+      html += `<span class="mention-token" data-reference-asset-kind="${groupOf[match[1]]}" data-mention-index="${indexOf.get(match[1])}">${renderTextWithSearch(text.value, match.index, matchEnd, searchHits)}</span>`
+      last = matchEnd
     }
   }
-  html += escapeHtml(text.value.slice(last))
+  html += renderTextWithSearch(text.value, last, text.value.length, searchHits)
   if (html.endsWith('\n')) html += '\u200b'
   return html
 })
@@ -667,6 +695,26 @@ function resetMentionSelection() {
 function closeMention() {
   mention.value.open = false
   searchInput.value = null
+}
+
+function onTextareaClick(event) {
+  closeMention()
+  if (!props.pickMentionOnClick) return
+  const ta = taEl.value
+  if (!ta || ta.selectionStart !== ta.selectionEnd) return
+  const pos = ta.selectionStart
+  const knownRanges = highlightRanges.value
+    ? highlightRanges.value.filter(hit => hit && ta.value[hit.start] === '@')
+    : undefined
+  const hit = extractMentionTokenAtOffset(ta.value, pos, knownRanges)
+  if (!hit) return
+  if (pos === hit.end && (pos === ta.value.length || ta.value[pos] === '\n')) {
+    const caret = getCaretCoordinates(ta, pos)
+    const rect = ta.getBoundingClientRect()
+    const caretViewportX = rect.left + caret.left - ta.scrollLeft
+    if (event.clientX - caretViewportX > 18) return
+  }
+  emit('mention-click', hit)
 }
 
 function dismissMention() {
@@ -942,7 +990,23 @@ function focusUnresolvedReference() {
     scrollTop: ta.scrollTop, scrollLeft: ta.scrollLeft })
 }
 
-defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnresolvedReference })
+function getSelectedText() {
+  const ta = taEl.value
+  if (!ta || ta.selectionStart === ta.selectionEnd) return ''
+  return ta.value.slice(ta.selectionStart, ta.selectionEnd)
+}
+
+function scrollToRange(start, end) {
+  const ta = taEl.value
+  if (!ta) return
+  const safeStart = Math.max(0, Math.min(start, ta.value.length))
+  const caret = getCaretCoordinates(ta, safeStart)
+  const targetTop = Math.max(0, caret.top - ta.clientHeight / 2 + caret.lineHeight / 2)
+  ta.scrollTop = targetTop
+  syncBackdropScroll()
+}
+
+defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnresolvedReference, getSelectedText, scrollToRange })
 </script>
 
 <style scoped>
@@ -1006,6 +1070,15 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
+.mention-backdrop :deep(.mention-search-hit) {
+  border-radius: 3px;
+  color: inherit;
+  background: color-mix(in srgb, var(--warning, #f59e0b) 28%, transparent);
+}
+.mention-backdrop :deep(.mention-search-hit.is-active) {
+  background: color-mix(in srgb, var(--warning, #f59e0b) 55%, transparent);
+  box-shadow: 0 0 0 1px var(--warning, #f59e0b);
+}
 .mention-dropdown {
   position: fixed;
   z-index: var(--z-menu);
@@ -1028,7 +1101,7 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
 }
 .mention-resolution .mention-option:hover,
 .mention-resolution .mention-option:focus-visible {
-  background: var(--accent-bg);
+  background: var(--mention-background, var(--accent-bg));
 }
 .mention-resolution .mention-name { overflow-wrap: anywhere; }
 .mention-search {
@@ -1160,7 +1233,7 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
   min-width: 0;
   font-size: 12px;
   font-weight: 550;
-  color: var(--text-0);
+  color: var(--mention-color, var(--text-0));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1168,7 +1241,7 @@ defineExpose({ syncDisplay, remapDisplay, editingPosition, focusEditor, focusUnr
 .mention-type {
   flex-shrink: 0;
   font-size: 10px;
-  color: var(--text-3);
+  color: color-mix(in srgb, var(--mention-color, var(--text-3)) 72%, var(--text-3));
 }
 .mention-empty {
   padding: 10px;

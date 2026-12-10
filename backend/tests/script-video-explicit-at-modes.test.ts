@@ -372,4 +372,23 @@ test('26集第5段回归：本段已显式 @ 角色时，同段动作与【配�
   const guarded = buildScriptVideoDelivery(prefixGuardCard, redDressAssets, { ...options, promptMode: 'inline' })
   assert.match(guarded.prompt, /动作：@图片1方闲 抬头，未提及方闲_白袍造型或方闲_夜行服。/u)
   assert.deepEqual(guarded.images.map(a => a.id), ['fang-base'])
+
+  // 5. 仅通过 @音色[某角色] 引用声音时，即使正文其他位置出现该角色的裸名，也绝不把其人物图塞进最终提示词 images
+  const audioOnlyRoleCard: ScriptVideoDeliveryCard = {
+    duration: 8,
+    assetIds: ['fang-red', 'fang-other'],
+    shots: [],
+    preservePromptFormat: true,
+    prompt: [
+      '人物：@方闲_梦境凤冠红袍。',
+      '【环境反馈】：殿外似乎传来 方闲_白袍造型 留下的回声。',
+      '【台词】：@方闲_梦境凤冠红袍 @音色[方闲_白袍造型] | 「皇帝来了，坐吧。」',
+    ].join('\n'),
+  }
+  const audioOnlyDelivered = buildScriptVideoDelivery(audioOnlyRoleCard, noOwnVoiceAssets, { ...options, promptMode: 'inline' })
+  assert.deepEqual(audioOnlyDelivered.images.map(a => a.id), ['fang-red'])
+  assert.deepEqual(audioOnlyDelivered.voices.map(v => v.asset.id), ['fang-other'])
+  const audioOnlyMaterial = getScriptVideoMaterialUse(audioOnlyRoleCard, noOwnVoiceAssets, options)
+  assert.deepEqual(audioOnlyMaterial.imageIds, ['fang-red'])
+  assert.deepEqual(audioOnlyMaterial.audioIds, ['fang-other'])
 })

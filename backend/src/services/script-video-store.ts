@@ -387,7 +387,7 @@ function validateAsset(asset: any) {
   if (asset.confirmedVoiceAge !== undefined && (!isScriptVideoVoiceAssetKind(asset.kind) || asset.confirmedVoiceAge === 'unknown' ||
       !scriptVideoVoiceAgeStageSchema.safeParse(asset.confirmedVoiceAge).success))
     throw new ScriptVideoStoreError('角色或生物音色年龄无效')
-  if (asset.voiceAudio !== undefined || asset.kind === 'audio') {
+  if (asset.voiceAudio !== undefined) {
     const voice = asset.voiceAudio
     if (!['character', 'creature', 'audio'].includes(asset.kind) || !voice || typeof voice !== 'object' || Array.isArray(voice) || Object.keys(voice).some(key => !['url', 'name', 'mimeType', 'duration'].includes(key)) || typeof voice.url !== 'string' || !/^\/static\/uploads\/[a-z0-9_-]+\.(?:mp3|wav|m4a|aac)$/iu.test(voice.url) || typeof voice.name !== 'string' || !voice.name.trim() || voice.name.length > 255 || (voice.mimeType !== undefined && (typeof voice.mimeType !== 'string' || voice.mimeType.length > 100 || !/^audio\/[a-z0-9.+-]+$/iu.test(voice.mimeType))) || (voice.duration !== undefined && (typeof voice.duration !== 'number' || !Number.isFinite(voice.duration) || voice.duration <= 0 || voice.duration > 86400))) {
       throw new ScriptVideoStoreError('参考音频信息无效，请重新上传音频')
@@ -2681,6 +2681,70 @@ export class ScriptVideoStore {
     assertId(templateId)
     if (!this.catalog.deleteAssetExtractionTemplate(templateId)) {
       throw new ScriptVideoStoreError('资产提取模板不存在', 404, 'NOT_FOUND')
+    }
+  }
+
+  /** 只读任务看板快照：汇总项目/分集基础信息、进行中与近期分镜/视频作业、提取资产作业与视频排队队列。 */
+  async readActiveTasksSnapshot(sinceIso: string) {
+    await this.init
+    const db = this.catalog.db
+    const projectRows = db.prepare<[], {
+      id: string
+      title: string
+      assets: string
+      owner_username: string | null
+      owner_group_id: string | null
+    }>('SELECT id, title, assets, owner_username, owner_group_id FROM projects').all()
+
+    const episodeRows = db.prepare<[], {
+      project_id: string
+      id: string
+      document: string
+    }>('SELECT project_id, id, document FROM episodes').all()
+
+    const jobRows = db.prepare<[string], {
+      project_id: string
+      id: string
+      episode_id: string
+      action: string
+      status: string
+      task_id: number | null
+      document: string
+    }>(
+      `SELECT project_id, id, episode_id, action, status, task_id, document
+       FROM jobs
+       WHERE status IN ('queued', 'running') OR json_extract(document, '$.updatedAt') >= ?`,
+    ).all(sinceIso)
+
+    const sinceMs = Date.parse(sinceIso) || 0
+    const nowMs = Date.now()
+    const extractionRows = db.prepare<[number], {
+      project_id: string
+      scope_key: string
+      id: string
+      status: string
+      completed: number
+      total: number
+      stage: string | null
+      added: number | null
+      reused: number | null
+      error: string | null
+      episode_ids: string | null
+      lease_until: number | null
+      updated_at: number
+    }>(
+      `SELECT project_id, scope_key, id, status, completed, total, stage, added, reused, error, episode_ids, lease_until, updated_at
+       FROM asset_extraction_jobs
+       WHERE status = 'running' OR updated_at >= ?`,
+    ).all(sinceMs)
+
+    return {
+      nowMs,
+      projects: projectRows,
+      episodes: episodeRows,
+      jobs: jobRows,
+      extractions: extractionRows,
+      queuedCards: this.queue.listAll(),
     }
   }
 }

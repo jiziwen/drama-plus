@@ -433,7 +433,9 @@
             :video-provider="currentEpisode.modelProvider"
             :video-model="currentEpisode.modelName"
             :prompt-mode="videoPromptMode"
+            :episode-id="currentEpisode.id"
             :episode-number="currentEpisode.number"
+            :find-replace="findReplace"
             :segment-number="cards.findIndex((item) => item.id === selectedCard?.id) + 1"
             :segment-count="cards.length"
             :segment-start="cards.slice(0, cards.findIndex((item) => item.id === selectedCard?.id)).reduce((sum, item) => sum + item.duration, 0)"
@@ -726,7 +728,7 @@
       ><div
         v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'pack-import' || dialog === 'pack-export' || dialog === 'project-settings' || dialog === 'style' || dialog === 'storyboard-templates' || dialog === 'combat-templates' || dialog === 'asset-extraction-templates')"
         class="vp-modal-overlay"
-        @keydown.esc="closeWorkspaceDialog"
+        @keydown.esc="onWorkspaceDialogEsc"
       >
         <section
           class="vp-modal"
@@ -1167,31 +1169,43 @@
                     >{{ assetExtractionCanceling ? '取消中…' : runningExtractionJobs.length ? '取消提取' : '清除断点' }}</button>
                   </div>
                 </div>
-                <div v-if="editingAssetImagePromptId || assets.some(asset => asset.imagePrompt)" class="vp-asset-generation-bar">
-                  <ModelSelect
-                    v-model="assetImageModelKey"
-                    label="生图模型"
-                    :options="assetImageModels"
-                    :show-config="true"
-                    :disabled="assetImageModelsLoading || !canEditSharedProject"
-                  />
+                <div class="vp-asset-generation-bar">
+                  <template v-if="editingAssetImagePromptId || assets.some(asset => asset.imagePrompt)">
+                    <ModelSelect
+                      v-model="assetImageModelKey"
+                      label="生图模型"
+                      :options="assetImageModels"
+                      :show-config="true"
+                      :disabled="assetImageModelsLoading || !canEditSharedProject"
+                    />
+                    <button
+                      type="button" class="btn btn-sm"
+                      :disabled="!batchAssetImageTargets.length || !canEditSharedProject"
+                      @click="generateAssetImages(batchAssetImageTargets)"
+                    >
+                      <Sparkles :size="13" />{{ selectedAssetImages.size ? '生成所选' : '批量生成待出图（主图）' }}<template v-if="!selectedAssetImages.size || batchAssetImageTargets.length">（{{ batchAssetImageTargets.length }}）</template>
+                    </button>
+                    <button
+                      v-if="assetImageProgress?.running"
+                      type="button"
+                      class="btn btn-ghost btn-sm"
+                      :disabled="cancelingAssetImages"
+                      @click="cancelAssetImages()"
+                    >
+                      {{ cancelingAssetImages ? '取消中…' : `取消生图（${assetImageProgress.running}）` }}
+                    </button>
+                    <button v-if="selectedAssetImages.size" type="button" class="btn btn-ghost btn-sm" @click="selectedAssetImages.clear()">清除选中</button>
+                  </template>
                   <button
-                    type="button" class="btn btn-sm"
-                    :disabled="!batchAssetImageTargets.length || !canEditSharedProject"
-                    @click="generateAssetImages(batchAssetImageTargets)"
-                  >
-                    <Sparkles :size="13" />{{ selectedAssetImages.size ? '生成所选' : '批量生成待出图（主图）' }}<template v-if="!selectedAssetImages.size || batchAssetImageTargets.length">（{{ batchAssetImageTargets.length }}）</template>
-                  </button>
-                  <button
-                    v-if="assetImageProgress?.running"
+                    ref="managedAssetCreateTrigger"
                     type="button"
-                    class="btn btn-ghost btn-sm"
-                    :disabled="cancelingAssetImages"
-                    @click="cancelAssetImages()"
+                    class="btn btn-primary btn-sm vp-asset-create-trigger"
+                    :disabled="!canEditSharedProject"
+                    :aria-expanded="creatingManagedAsset"
+                    @click="beginCreateManagedAsset"
                   >
-                    {{ cancelingAssetImages ? '取消中…' : `取消生图（${assetImageProgress.running}）` }}
+                    <Plus :size="13" />新增资产
                   </button>
-                  <button v-if="selectedAssetImages.size" type="button" class="btn btn-ghost btn-sm" @click="selectedAssetImages.clear()">清除选中</button>
                 </div>
                 <p v-if="assetImageModelsError" class="vp-asset-error" role="status">{{ assetImageModelsError }} <button type="button" class="btn btn-ghost btn-sm" @click="loadAssetImageModels">重试</button></p>
                 <div class="vp-search">
@@ -1219,6 +1233,7 @@
               </div>
               <div
                 id="vp-managed-assets"
+                ref="managedAssetsPanel"
                 class="vp-managed-assets"
                 role="tabpanel"
                 :aria-labelledby="`vp-asset-tab-${assetManageKind}`"
@@ -1230,6 +1245,16 @@
                   v-bind="assetImportReport"
                 />
                 <div class="vp-asset-edit-grid">
+                  <ScriptVideoManagedAssetCreateCard
+                    v-if="creatingManagedAsset"
+                    ref="managedAssetCreateCard"
+                    :initial-kind="assetManageKind"
+                    :existing-assets="assets"
+                    :primary-asset-ids="primaryAssetImageIds"
+                    :disabled="!canEditSharedProject"
+                    @create="confirmCreateManagedAsset"
+                    @cancel="cancelCreateManagedAsset"
+                  />
                   <section
                     v-for="subject in managedAssetPackages"
                     :key="subject.id"
@@ -1315,10 +1340,10 @@
                     </ul>
                   </section>
                 </div>
-                <div v-if="!managedAssets.length" class="vp-assets-empty" role="status">
+                <div v-if="!managedAssets.length" v-show="!creatingManagedAsset" class="vp-assets-empty" role="status">
                   <Images :size="28" />
                   <strong>{{ assets.length ? '没有匹配的资产' : '还没有资产' }}</strong>
-                  <span>{{ assetManageSearch ? '试试其他名称或目录关键词' : '可从剧本提取，或导入已有图片' }}</span>
+                  <span>{{ assetManageSearch ? '试试其他名称或目录关键词' : '可点击上方「新增资产」、从剧本提取，或导入已有图片' }}</span>
                 </div>
               </div>
             </div>
@@ -1394,16 +1419,16 @@
         :key="editingManagedAsset.assetId"
         ref="managedAssetEditor"
         class="vp-managed-asset-editor"
-        :aria-label="managedAssetChildDraft ? '添加子资产' : managedAssetMergeDraft ? '合并主体或归并形态' : editingManagedAsset?.asset.name ? `编辑资产 ${editingManagedAsset.asset.name}` : '编辑资产'"
+        :aria-label="managedAssetChildDraft ? '添加子资产' : managedAssetMergeDraft ? '合并主体或归并形态' : managedAssetCopyDraft ? '复制资产' : editingManagedAsset?.asset.name ? `编辑资产 ${editingManagedAsset.asset.name}` : '编辑资产'"
         @cancel="onManagedAssetEditorCancel"
         @keydown.esc="onManagedAssetEditorCancel"
         @close="onManagedAssetEditorClose"
       >
         <header>
-          <h2>{{ managedAssetChildDraft ? '添加子资产' : managedAssetMergeDraft ? `合并「${editingManagedAsset?.asset.name}」` : editingManagedAsset?.asset.name }}</h2>
+          <h2>{{ managedAssetChildDraft ? '添加子资产' : managedAssetMergeDraft ? `合并「${editingManagedAsset?.asset.name}」` : managedAssetCopyDraft ? `复制「${editingManagedAsset?.asset.name}」` : editingManagedAsset?.asset.name }}</h2>
           <div class="vp-modal-header-actions">
             <button
-              v-if="editingManagedAsset && editingManagedAsset.asset.kind !== 'audio' && !managedAssetChildDraft && !managedAssetMergeDraft"
+              v-if="editingManagedAsset && editingManagedAsset.asset.kind !== 'audio' && !managedAssetChildDraft && !managedAssetMergeDraft && !managedAssetCopyDraft"
               type="button"
               class="btn btn-sm"
               :disabled="!editingManagedAsset.asset.image || downloadingAssetImageId === editingManagedAsset.asset.id"
@@ -1415,7 +1440,16 @@
               {{ downloadingAssetImageId === editingManagedAsset.asset.id ? '下载中…' : '下载图片' }}
             </button>
             <button
-              v-if="editingManagedAsset && editingManagedAsset.asset.kind !== 'audio' && mergeCandidateAssets.length && !managedAssetChildDraft && !managedAssetMergeDraft"
+              v-if="editingManagedAsset && !managedAssetChildDraft && !managedAssetMergeDraft && !managedAssetCopyDraft"
+              ref="managedAssetCopyButton"
+              type="button"
+              class="btn btn-sm"
+              :disabled="!canEditSharedProject"
+              title="复制资产并清空原图，方便修改提示词重新生成"
+              @click="beginManagedAssetCopy(editingManagedAsset.asset)"
+            ><Copy :size="14" />复制资产</button>
+            <button
+              v-if="editingManagedAsset && editingManagedAsset.asset.kind !== 'audio' && mergeCandidateAssets.length && !managedAssetChildDraft && !managedAssetMergeDraft && !managedAssetCopyDraft"
               type="button"
               class="btn btn-sm"
               :disabled="!canEditSharedProject || runningExtractionJobs.length > 0"
@@ -1423,7 +1457,7 @@
               @click="beginManagedAssetMerge(editingManagedAsset.asset)"
             ><Layers :size="14" />合并到…</button>
             <button
-              v-if="editingManagedAsset?.primary && !managedAssetChildDraft && !managedAssetMergeDraft"
+              v-if="editingManagedAsset?.primary && !managedAssetChildDraft && !managedAssetMergeDraft && !managedAssetCopyDraft"
               ref="managedAssetAddButton"
               type="button"
               class="btn btn-sm"
@@ -1513,8 +1547,22 @@
             </button>
           </div>
         </form>
+        <ScriptVideoManagedAssetCopyForm
+          v-else-if="managedAssetCopyDraft && editingManagedAsset"
+          :key="`copy-${managedAssetCopyDraft.sourceId}`"
+          :source-asset="editingManagedAsset.asset"
+          :is-source-primary="managedAssetCopyDraft.isSourcePrimary"
+          :subject-name="managedAssetCopyDraft.subjectName"
+          :default-name="managedAssetCopyDraft.defaultName"
+          :default-version-label="managedAssetCopyDraft.defaultVersionLabel"
+          :existing-assets="assets"
+          :primary-asset-ids="primaryAssetImageIds"
+          :disabled="!canEditSharedProject"
+          @submit="confirmManagedAssetCopy"
+          @cancel="cancelManagedAssetCopy"
+        />
         <div
-          v-for="{ asset, label, parentAsset, subjectAssetIds } in editingManagedAsset && !managedAssetChildDraft && !managedAssetMergeDraft ? [editingManagedAsset] : []"
+          v-for="{ asset, label, parentAsset, subjectAssetIds } in editingManagedAsset && !managedAssetChildDraft && !managedAssetMergeDraft && !managedAssetCopyDraft ? [editingManagedAsset] : []"
           :key="asset.id"
           class="vp-asset-edit-row"
           :title="asset.sourcePath || asset.name"
@@ -1702,7 +1750,7 @@
             <label v-if="asset.kind === 'audio'" class="btn btn-sm vp-asset-replace" :class="{ 'is-replacing': voiceEdits.has(asset.id) }" :aria-busy="voiceEdits.has(asset.id)">
               <LoaderCircle v-if="voiceEdits.has(asset.id)" :size="13" class="animate-spin" aria-hidden="true" />
               <Upload v-else :size="13" aria-hidden="true" />
-              {{ voiceEdits.has(asset.id) ? '替换中…' : '替换音频' }}
+              {{ voiceEdits.has(asset.id) ? (asset.voiceAudio?.url ? '替换中…' : '上传中…') : (asset.voiceAudio?.url ? '替换音频' : '上传音频') }}
               <input
                 type="file"
                 accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav"
@@ -1938,6 +1986,7 @@ import {
   ChevronDown,
   ChevronRight,
   Clapperboard,
+  Copy,
   Download,
   FileText,
   FolderOpen,
@@ -1967,9 +2016,26 @@ import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoAssetImageReplaceDialog from '~/components/ScriptVideoAssetImageReplaceDialog.vue'
+import ScriptVideoManagedAssetCreateCard from '~/components/ScriptVideoManagedAssetCreateCard.vue'
+import ScriptVideoManagedAssetCopyForm from '~/components/ScriptVideoManagedAssetCopyForm.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
+import {
+  createManagedPlaceholderAsset,
+  inheritPrimaryAssetVoiceFields,
+  insertCreatedManagedAsset,
+  validateManagedAssetCreate,
+  type CreatableManagedAssetKind,
+} from '~/utils/scriptVideoManagedAssetCreate'
+import {
+  buildCopiedManagedAsset,
+  nextCopiedManagedAssetName,
+  nextCopiedManagedAssetVersionLabel,
+  validateManagedAssetCopy,
+  type ManagedAssetCopyRole,
+} from '~/utils/scriptVideoManagedAssetCopy'
 import { useScriptVideoAssetImageProgress } from '~/composables/useScriptVideoAssetImageProgress'
 import { useScriptVideoCrossProjectImages } from '~/composables/useScriptVideoCrossProjectImages'
+import { useScriptVideoFindReplace } from '~/composables/useScriptVideoFindReplace'
 import { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
 import { useScriptVideoRuns, type VideoRun } from '~/composables/useScriptVideoRuns'
 import { usesJimengVideo } from '~/utils/jimengVideo'
@@ -2811,8 +2877,17 @@ const managedAssets = computed(() => managedAssetPackages.value.flatMap(({ prima
 const managedAssetEditor = ref<HTMLDialogElement>()
 const managedAssetMenuHost = ref<HTMLDivElement>()
 const managedAssetAddButton = ref<HTMLButtonElement>()
+const managedAssetCopyButton = ref<HTMLButtonElement>()
 const managedAssetChildName = ref<HTMLInputElement>()
 const managedAssetChildDraft = ref<{ projectId: string; parentId: string; name: string; versionLabel: string }>()
+const managedAssetCopyDraft = ref<{
+  projectId: string
+  sourceId: string
+  isSourcePrimary: boolean
+  subjectName: string
+  defaultName: string
+  defaultVersionLabel: string
+}>()
 const managedAssetMergeDraft = ref<{
   projectId: string
   sourceId: string
@@ -3426,7 +3501,7 @@ const dialog = ref<
     | null
   >(null),
   editingAssetId = ref('')
-async function syncManagedAssetEditorDialog(expectedId?: string) {
+async function syncManagedAssetEditorDialog(expectedId?: string, focusSelector = '.vp-asset-edit-fields input') {
   await nextTick()
   const editor = managedAssetEditor.value
   const currentId = editingManagedAsset.value?.assetId
@@ -3439,14 +3514,186 @@ async function syncManagedAssetEditorDialog(expectedId?: string) {
     editor.scrollTop = 0
     try { editor.showModal() } catch { /* ignore if already open */ }
   }
-  editor.querySelector<HTMLElement>('.vp-asset-edit-fields input')?.focus()
+  const target = editor.querySelector<HTMLElement>(focusSelector)
+    ?? editor.querySelector<HTMLElement>('.vp-asset-edit-fields input')
+  target?.focus()
 }
-watch(selectedProjectId, () => { editingAssetId.value = ''; managedAssetChildDraft.value = undefined; managedAssetReturnFocus = undefined })
+const creatingManagedAsset = ref(false)
+const managedAssetsPanel = ref<HTMLDivElement>()
+const managedAssetCreateTrigger = ref<HTMLButtonElement>()
+const managedAssetCreateCard = ref<InstanceType<typeof ScriptVideoManagedAssetCreateCard>>()
+function beginCreateManagedAsset() {
+  if (!requireSharedProjectEdit()) return
+  if (!creatingManagedAsset.value) {
+    creatingManagedAsset.value = true
+  } else {
+    managedAssetCreateCard.value?.syncKindIfPristine(assetManageKind.value)
+  }
+  void nextTick(() => {
+    if (managedAssetsPanel.value) managedAssetsPanel.value.scrollTop = 0
+    managedAssetCreateCard.value?.focusInput()
+  })
+}
+function cancelCreateManagedAsset() {
+  creatingManagedAsset.value = false
+  void nextTick(() => managedAssetCreateTrigger.value?.focus())
+}
+function confirmCreateManagedAsset(payload: { kind: CreatableManagedAssetKind; name: string }) {
+  if (!requireSharedProjectEdit()) return
+  const project = currentProject.value
+  const check = validateManagedAssetCreate({
+    rawName: payload.name,
+    kind: payload.kind,
+    existingAssets: project.assets,
+    primaryAssetIds: primaryAssetImageIds.value,
+  })
+  if (!check.ok) {
+    toast.error(check.message)
+    managedAssetCreateCard.value?.focusInput(check.reason === 'duplicate')
+    return
+  }
+  const created = createManagedPlaceholderAsset({
+    id: previewId('asset'),
+    subjectId: previewId('asset-subject'),
+    kind: payload.kind,
+    rawName: payload.name,
+    existingAssets: project.assets,
+    primaryAssetIds: primaryAssetImageIds.value,
+  })
+  insertCreatedManagedAsset(project.assets, created)
+  creatingManagedAsset.value = false
+  if (assetManageKind.value !== 'all' && assetManageKind.value !== created.kind) {
+    assetManageKind.value = created.kind
+  }
+  if (assetManageSearch.value.trim() && !created.name.toLowerCase().includes(assetManageSearch.value.trim().toLowerCase())) {
+    assetManageSearch.value = ''
+  }
+  managedAssetChildDraft.value = undefined
+  managedAssetMergeDraft.value = undefined
+  if (typeof managedAssetCopyDraft !== 'undefined') managedAssetCopyDraft.value = undefined
+  if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
+  addingAliasForAssetId.value = ''
+  aliasInputDraft.value = ''
+  managedAssetReturnFocus = managedAssetCreateTrigger.value
+  editingAssetId.value = created.id
+  if (created.kind === 'character' || created.kind === 'creature') {
+    if (typeof wakeVoicePoll === 'function') wakeVoicePoll()
+    if (typeof loadVoiceGenerationOptions === 'function') void loadVoiceGenerationOptions()
+  }
+  void syncManagedAssetEditorDialog(created.id)
+  void saveProjectNow(project.id).catch(error => {
+    toast.error(error instanceof Error ? error.message : '新增资产保存失败')
+  })
+}
+function beginManagedAssetCopy(source: PreviewAsset) {
+  if (!requireSharedProjectEdit()) return
+  const project = currentProject.value
+  const subject = projectAssetPackages.value.find(group => group.versions.some(version => version.assetId === source.id))
+  const primary = subject ? managedAssetPrimary(subject).asset : source
+  const isSourcePrimary = primary.id === source.id
+  const subjectName = subject?.name || primary.name
+  const usedLabels = subject ? subject.versions.map(({ label, asset }) => asset.versionLabel ?? label) : []
+  const sourceVersion = subject?.versions.find(version => version.assetId === source.id)
+  const sourceLabel = source.versionLabel ?? (sourceVersion && sourceVersion.label !== '默认' ? sourceVersion.label : undefined)
+  managedAssetChildDraft.value = undefined
+  managedAssetMergeDraft.value = undefined
+  managedAssetCopyDraft.value = {
+    projectId: project.id,
+    sourceId: source.id,
+    isSourcePrimary,
+    subjectName,
+    defaultName: nextCopiedManagedAssetName(source.name, source.kind, project.assets),
+    defaultVersionLabel: nextCopiedManagedAssetVersionLabel(isSourcePrimary ? undefined : sourceLabel, usedLabels),
+  }
+}
+function cancelManagedAssetCopy() {
+  managedAssetCopyDraft.value = undefined
+  void nextTick(() => managedAssetCopyButton.value?.focus())
+}
+function confirmManagedAssetCopy(payload: { name: string; role: ManagedAssetCopyRole; versionLabel: string }) {
+  const draft = managedAssetCopyDraft.value
+  const project = currentProject.value
+  const selected = editingManagedAsset.value
+  if (!draft || draft.projectId !== project.id || !selected || selected.assetId !== draft.sourceId || !requireSharedProjectEdit()) return
+  const source = selected.asset
+  const effectiveRole: ManagedAssetCopyRole = source.kind === 'audio' ? 'primary' : payload.role
+  const check = validateManagedAssetCopy({
+    rawName: payload.name,
+    kind: source.kind,
+    role: effectiveRole,
+    versionLabel: payload.versionLabel,
+    existingAssets: project.assets,
+    primaryAssetIds: primaryAssetImageIds.value,
+  })
+  if (!check.ok) {
+    toast.error(check.message)
+    return
+  }
+  const subject = projectAssetPackages.value.find(group => group.versions.some(version => version.assetId === source.id))
+  const primary = subject ? managedAssetPrimary(subject).asset : source
+  const subjectName = subject?.name || primary.name
+  let targetSubjectId = previewId('asset-subject')
+  if (effectiveRole === 'child') {
+    const resolvedSubjectId = subject
+      ? (subject.id.length <= 180 ? subject.id : previewId('asset-subject'))
+      : (primary.subjectId || previewId('asset-subject'))
+    if (subject && resolvedSubjectId !== subject.id) {
+      for (const version of subject.versions) version.asset.subjectId = resolvedSubjectId
+    } else if (subject && !primary.subjectId && !primary.assetIdentity) {
+      primary.subjectId = resolvedSubjectId
+    } else if (!subject && !primary.subjectId) {
+      primary.subjectId = resolvedSubjectId
+    }
+    targetSubjectId = resolvedSubjectId
+  }
+  const created = buildCopiedManagedAsset({
+    id: previewId('asset'),
+    source,
+    primary,
+    subjectName,
+    targetSubjectId,
+    role: effectiveRole,
+    rawName: payload.name,
+    versionLabel: payload.versionLabel,
+    existingAssets: project.assets,
+    primaryAssetIds: primaryAssetImageIds.value,
+  })
+  if (effectiveRole === 'child') {
+    project.assets.push(created)
+  } else {
+    insertCreatedManagedAsset(project.assets, created)
+  }
+  managedAssetCopyDraft.value = undefined
+  if (assetManageKind.value !== 'all' && assetManageKind.value !== created.kind) {
+    assetManageKind.value = created.kind
+  }
+  if (assetManageSearch.value.trim() && !created.name.toLowerCase().includes(assetManageSearch.value.trim().toLowerCase())) {
+    assetManageSearch.value = ''
+  }
+  addingAliasForAssetId.value = ''
+  aliasInputDraft.value = ''
+  editingAssetId.value = created.id
+  if (created.kind === 'character' || created.kind === 'creature') {
+    if (typeof wakeVoicePoll === 'function') wakeVoicePoll()
+    if (typeof loadVoiceGenerationOptions === 'function') void loadVoiceGenerationOptions()
+  }
+  void syncManagedAssetEditorDialog(
+    created.id,
+    created.kind === 'audio' ? '.vp-asset-edit-fields input' : '.vp-asset-image-prompt textarea',
+  )
+  toast.success(`已复制为「${created.name}」，可修改提示词后重新生成`)
+  void saveProjectNow(project.id).catch(error => {
+    toast.error(error instanceof Error ? error.message : '复制资产保存失败')
+  })
+}
+watch(selectedProjectId, () => { creatingManagedAsset.value = false; editingAssetId.value = ''; managedAssetChildDraft.value = undefined; managedAssetCopyDraft.value = undefined; managedAssetReturnFocus = undefined })
 watch(dialog, (value, previous) => {
   if (value === 'assets') { wakeVoicePoll?.(); void loadVoiceGenerationOptions() }
   else if (previous === 'assets' || value !== null) {
+    creatingManagedAsset.value = false
     editingAssetId.value = ''
     managedAssetChildDraft.value = undefined
+    managedAssetCopyDraft.value = undefined
     managedAssetReturnFocus = undefined
   }
 })
@@ -3511,6 +3758,13 @@ function openScriptImport(event?: MouseEvent, returnFocus?: HTMLElement | null) 
 }
 function closeWorkspaceDialog() {
   if (!scriptImportCommitting.value) dialog.value = null
+}
+function onWorkspaceDialogEsc() {
+  if (dialog.value === 'assets' && creatingManagedAsset.value) {
+    cancelCreateManagedAsset()
+    return
+  }
+  closeWorkspaceDialog()
 }
 async function handlePackImported(summary: { importedEpisodeIds: string[]; importedSegments?: number }) {
   const projectId = currentProject.value.id
@@ -4371,6 +4625,61 @@ function updateCard(card: PreviewCard, targetEpisode?: PreviewEpisode) {
     }
   }
 }
+
+const findReplace = useScriptVideoFindReplace({
+  projectId: computed(() => currentProject.value.id),
+  episodes: computed(() =>
+    currentProject.value.episodes.map((ep) => ({
+      id: ep.id,
+      number: ep.number,
+      title: ep.title,
+      loaded: ep._loaded !== false,
+      cards: ep.cards,
+      production: ep.production,
+      allowedAssetIds: ep.allowedAssetIds,
+    })),
+  ),
+  activeEpisodeId: computed(() => currentEpisode.value.id),
+  activeCardId: computed(() => selectedCard.value?.id || ''),
+  assets: computed(() => assets.value),
+  stylePreset: computed(() => currentProject.value.settings?.stylePreset),
+  promptMode: computed(() => videoPromptMode.value),
+  ensureAllEpisodesLoaded: async () => {
+    const projectId = currentProject.value.id
+    const pendingIds = currentProject.value.episodes
+      .filter((ep) => ep._loaded === false)
+      .map((ep) => ep.id)
+    const concurrency = 3
+    for (let i = 0; i < pendingIds.length; i += concurrency) {
+      const batch = pendingIds.slice(i, i + concurrency)
+      await Promise.all(
+        batch.map((epId) =>
+          refreshProject(projectId, epId, requestController.signal, false, 'snapshot'),
+        ),
+      )
+    }
+  },
+  navigateToCard: async (episodeId, cardId) => {
+    if (episodeId === currentEpisode.value.id) {
+      selectedCardId.value = cardId
+      editorTab.value = 'prompt'
+      return
+    }
+    await selectEpisode(episodeId, { stage: 'production', cardId, tab: 'prompt' })
+  },
+  applyCardUpdates: async (updates, opts) => {
+    const episodesById = new Map(currentProject.value.episodes.map((ep) => [ep.id, ep]))
+    for (const item of updates) {
+      const episode = episodesById.get(item.episodeId)
+      if (episode) updateCard(item.card, episode)
+    }
+    if (opts?.saveNow) {
+      await saveProjectNow(currentProject.value.id).catch((error) => {
+        if (error instanceof Error && error.message) toast.error(error.message)
+      })
+    }
+  },
+})
 function summarizeAIError(message: string) {
   const text = message.trim()
   if (/请确定[^\n：:]+的造型[：:]/u.test(text)) return '上次 AI 编排要求确认人物造型。'
@@ -4682,6 +4991,7 @@ function navigateStage(next: Stage) {
 function editAsset(id: string) {
   managedAssetChildDraft.value = undefined
   managedAssetMergeDraft.value = undefined
+  if (typeof managedAssetCopyDraft !== 'undefined') managedAssetCopyDraft.value = undefined
   if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   addingAliasForAssetId.value = ''
   aliasInputDraft.value = ''
@@ -4694,6 +5004,7 @@ function editAsset(id: string) {
 function openAssetDetail(id: string, event?: MouseEvent) {
   managedAssetChildDraft.value = undefined
   managedAssetMergeDraft.value = undefined
+  if (typeof managedAssetCopyDraft !== 'undefined') managedAssetCopyDraft.value = undefined
   if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   addingAliasForAssetId.value = ''
   aliasInputDraft.value = ''
@@ -4709,6 +5020,7 @@ function openAssetDetail(id: string, event?: MouseEvent) {
 function selectManagedAsset(id: string, event: MouseEvent) {
   managedAssetChildDraft.value = undefined
   managedAssetMergeDraft.value = undefined
+  if (typeof managedAssetCopyDraft !== 'undefined') managedAssetCopyDraft.value = undefined
   if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   addingAliasForAssetId.value = ''
   aliasInputDraft.value = ''
@@ -4726,6 +5038,7 @@ function onManagedAssetEditorClose(event?: Event) {
   if (managedAssetEditor.value?.open) return
   managedAssetChildDraft.value = undefined
   managedAssetMergeDraft.value = undefined
+  if (typeof managedAssetCopyDraft !== 'undefined') managedAssetCopyDraft.value = undefined
   if (typeof closeManagedAssetMergeConfirmation === 'function') closeManagedAssetMergeConfirmation()
   addingAliasForAssetId.value = ''
   aliasInputDraft.value = ''
@@ -4744,6 +5057,12 @@ function onManagedAssetEditorCancel(event: Event) {
     event.preventDefault()
     event.stopPropagation()
     cancelManagedAssetMerge()
+    return
+  }
+  if (typeof managedAssetCopyDraft !== 'undefined' && managedAssetCopyDraft.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    if (typeof cancelManagedAssetCopy === 'function') cancelManagedAssetCopy()
   }
 }
 function requireSharedProjectEdit() {
@@ -4849,6 +5168,7 @@ async function submitAssetReferenceImageGeneration(payload: ReferenceImageSubmit
     image: '',
     assetIdentity: `${subjectName}｜${versionLabel}`,
     imagePrompt: payload.prompt,
+    ...inheritPrimaryAssetVoiceFields(primary),
   }
   const key = `${projectId}/${childId}`
   assetReferenceSubmitting.value = true
@@ -7128,9 +7448,10 @@ function replacePromptAudio(assetId: string, event: Event) {
     const project = projects.value.find(item => item.id === projectId)
     const asset = project?.assets.find(item => item.id === assetId && item.kind === 'audio')
     if (!alive || !project || !asset) return
+    const hadAudio = Boolean(asset.voiceAudio?.url)
     asset.voiceAudio = voiceAudio
     await saveProjectNow(projectId)
-    toast.success('素材音频已替换')
+    toast.success(hadAudio ? '素材音频已替换' : '素材音频已上传')
   }, '音频替换失败')
 }
 function changeAssetKind(asset: PreviewAsset, kind: string) {
@@ -7401,10 +7722,19 @@ function createManagedAssetChild() {
     primary.subjectId = subjectId
   }
   const id = previewId('asset')
+  const inheritedVoice = typeof inheritPrimaryAssetVoiceFields === 'function'
+    ? inheritPrimaryAssetVoiceFields(primary)
+    : ((primary.kind === 'character' || primary.kind === 'creature') ? {
+        ...(primary.voiceAudio && { voiceAudio: { ...primary.voiceAudio } }),
+        ...(primary.voiceMode && { voiceMode: primary.voiceMode }),
+        ...(primary.voiceDescription && { voiceDescription: { ...primary.voiceDescription } }),
+        ...(primary.voiceProfile && { voiceProfile: JSON.parse(JSON.stringify(primary.voiceProfile)) }),
+      } : {})
   project.assets.push({
     id, name: uniqueName(name), kind: primary.kind, subjectId, versionLabel, image: '',
     assetIdentity: `${subject.name}｜${versionLabel}`,
     ...(primary.kind !== 'audio' && { imagePrompt: '' }),
+    ...inheritedVoice,
   })
   assetManageSearch.value = ''
   editingAssetId.value = id
@@ -9414,6 +9744,9 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+.vp-asset-create-trigger {
+  margin-left: auto;
 }
 .vp-asset-error {
   margin: 0;

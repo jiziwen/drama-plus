@@ -797,7 +797,6 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
   for (const hit of mentions) {
     const asset = byId.get(hit.id)
     if (hit.usage !== 'audio') registerExplicitBound(asset)
-    else if (isVoiceAssetKind(asset?.kind)) registerExplicitBound(asset)
   }
   const uniqueBoundByName = new Map<string, A>()
   for (const [name, entry] of explicitBoundByExactName) {

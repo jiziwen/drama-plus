@@ -81,7 +81,7 @@ function cardInspectionSignature(card: PreviewCard, assets: readonly PreviewAsse
 function assetExplicitlyMentionedInPrompt(asset: Pick<PreviewAsset, "name" | "aliases" | "kind">, promptText: string) {
   if (!promptText.includes("@")) return false;
   if (asset.name && promptText.includes("@" + asset.name)) return true;
-  if (asset.kind === "character" && asset.name && promptText.includes(`@音色[${asset.name}]`)) return true;
+  if ((asset.kind === "character" || asset.kind === "creature") && asset.name && promptText.includes(`@音色[${asset.name}]`)) return true;
   return (asset.aliases ?? []).some(alias => {
     const trimmed = alias.trim();
     return !!trimmed && promptText.includes("@" + trimmed);

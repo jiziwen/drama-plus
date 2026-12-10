@@ -2960,3 +2960,49 @@ test('删除提取资产并将导入资产改名为同名时，运镜/动作/配
   assert.deepEqual(delivery.voices.map(voice => voice.asset.voiceAudio?.url), ['/static/uploads/new.mp3'])
   assert.match(delivery.prompt, /【配音指令】：@图片2方闲_梦境凤冠红袍 @音频1｜（惊讶）：“方闲_梦境凤冠红袍怎会在此？”/u)
 }))
+
+test('资产库支持手动新建无图视觉资产与待上传音频占位资产，仍拒绝非法音频地址', async () => fixture(async store => {
+  const project = await store.create('手动新增资产占位')
+  const clientId = randomUUID()
+  await store.applyChanges(project.id, {
+    clientId,
+    sequence: 1,
+    changes: [
+      {
+        target: 'asset',
+        id: 'manual-prop',
+        value: { id: 'manual-prop', name: '青铜古镜', kind: 'prop', image: '', imagePrompt: '' },
+      },
+      {
+        target: 'asset',
+        id: 'manual-audio',
+        value: { id: 'manual-audio', name: '夜雨环境音', kind: 'audio', image: '' },
+      },
+    ],
+  })
+
+  const saved = await store.get(project.id)
+  assert.equal(saved.assets.length, 2)
+  assert.deepEqual(
+    saved.assets.map(item => ({ id: item.id, name: item.name, kind: item.kind, image: item.image, imagePrompt: item.imagePrompt })),
+    [
+      { id: 'manual-prop', name: '青铜古镜', kind: 'prop', image: '', imagePrompt: '' },
+      { id: 'manual-audio', name: '夜雨环境音', kind: 'audio', image: '', imagePrompt: undefined },
+    ],
+  )
+
+  await assert.rejects(
+    store.applyChanges(project.id, {
+      clientId,
+      sequence: 2,
+      changes: [
+        {
+          target: 'asset',
+          id: 'manual-audio',
+          fields: { voiceAudio: { url: 'https://evil.example/a.mp3', name: 'a.mp3' } },
+        },
+      ],
+    }),
+    /参考音频信息无效/u,
+  )
+}))

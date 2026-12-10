@@ -48,6 +48,10 @@ export class ScriptVideoQueue {
     this.prune()
     return this.db.prepare('SELECT * FROM video_queue WHERE projectId=? AND episodeId=? ORDER BY cardId').all(projectId, episodeId) as Reservation[]
   }
+  listAll(): Reservation[] {
+    this.prune()
+    return this.db.prepare('SELECT * FROM video_queue ORDER BY expiresAt ASC').all() as Reservation[]
+  }
   assertCanSubmit(projectId: string, episodeId: string, cardId: string, session: string | null, requestId?: string) {
     const row = this.db.prepare('SELECT * FROM video_queue WHERE projectId=? AND episodeId=? AND cardId=? AND expiresAt>?')
       .get(projectId, episodeId, cardId, this.clock()) as Reservation | undefined

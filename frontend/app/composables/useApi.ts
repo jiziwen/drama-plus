@@ -198,6 +198,10 @@ export const apiCallLogAPI = {
   detail: (id: number, grouped = false) => api.get(`/api-call-logs/${id}?grouped=${grouped ? '1' : '0'}`),
 }
 
+export const activeTasksBoardAPI = {
+  get: () => api.get('/active-tasks-board'),
+}
+
 export type FeedbackStatus = 'open' | 'in_progress' | 'resolved'
 
 export interface FeedbackEntry {

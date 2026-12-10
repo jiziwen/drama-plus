@@ -33,6 +33,24 @@
         <p v-else class="sv-prompt-guide" :title="promptGuide">{{ promptGuide }}</p>
         <div class="sv-prompt-actions">
           <span class="sv-caption">{{ promptDisplayText.length }} 字</span>
+          <button
+            v-if="findReplace"
+            class="sv-button sv-quiet sv-find-trigger"
+            :class="{ active: findReplace.open.value }"
+            type="button"
+            aria-keyshortcuts="Control+H Meta+Shift+H"
+            :aria-pressed="findReplace.open.value"
+            title="查找与替换提示词或错配资产 (Ctrl+H / ⌘⇧H)"
+            @click="openFindReplaceFromToolbar"
+          >
+            <Search :size="12" aria-hidden="true" />
+            <span>查找替换</span>
+            <span
+              v-if="!findReplace.open.value && findReplace.episodeSuspiciousCount.value > 0"
+              class="sv-find-badge"
+              :title="`本集发现 ${findReplace.episodeSuspiciousCount.value} 类疑似错配 @资产`"
+            />
+          </button>
           <button class="sv-button sv-quiet" type="button" aria-keyshortcuts="Control+Z Meta+Z"
             :disabled="!canUndoPrompt" @click="undoPromptFromToolbar">撤销</button>
           <button
@@ -49,6 +67,16 @@
       </div>
     </div>
 
+    <ScriptVideoFindReplaceBar
+      v-if="tab === 'prompt' && findReplace?.open.value"
+      :controller="findReplace"
+      :assets="assets"
+      :episode-asset-ids="episodeAssetIds"
+      :active-episode-id="episodeId || ''"
+      :active-card-id="card.id"
+      @close="focusPromptAfterFindClose"
+    />
+
     <div class="sv-body" :class="{
       'sv-body-prompt': tab === 'prompt',
       'sv-body-preview': tab === 'preview' && previewVideoUrl,
@@ -63,6 +91,8 @@
           ref="promptInput"
           :model-value="promptDisplayText"
           :options="promptDisplayOptions"
+          :search-highlights="findReplace?.activeCardHighlights.value"
+          :pick-mention-on-click="Boolean(findReplace?.open.value)"
           searchable
           manage-history
           :preview-on-hover="true"
@@ -76,6 +106,7 @@
           @update:model-value="editPrompt"
           @history="movePromptHistory"
           @commit="finishPromptEdit"
+          @mention-click="onPromptMentionClick"
         />
       </template>
 
@@ -231,6 +262,7 @@
               :key="asset.id"
               type="button"
               class="sv-reference-picker-option"
+              :data-reference-asset-kind="referenceOptionTokenKind(asset)"
               @click="addReference(asset.id)"
             >
               <span class="sv-thumb" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" kind-icon-fallback /></span>
@@ -277,6 +309,7 @@
                       :key="asset.id"
                       class="sv-button sv-quiet"
                       type="button"
+                      :data-reference-asset-kind="referenceOptionTokenKind(asset)"
                       :disabled="isGenerating || !asset.image"
                       @pointerenter="showBindingCandidatePreview(asset, $event)"
                       @pointerleave="closeBindingCandidatePreview"
@@ -294,7 +327,11 @@
                       placeholder="搜索已上传的素材"
                       variant="inspector"
                       @update:model-value="confirmAssetBinding(row.requirement.key, String($event))"
-                    />
+                    >
+                      <template #label="{ option }">
+                        <span class="sv-binding-select-label" :data-reference-asset-kind="row.requirement.kind === 'character' ? 'role' : row.requirement.kind">{{ option.label }}</span>
+                      </template>
+                    </BaseSelect>
                   </details>
                   <p v-else-if="!row.hasUsableCandidates" class="sv-asset-binding-source">请在项目资产补充同类图片。</p>
                 </li>
@@ -328,6 +365,7 @@
                         :key="asset.id"
                         class="sv-button sv-quiet"
                         type="button"
+                        :data-reference-asset-kind="referenceOptionTokenKind(asset)"
                         :disabled="isGenerating || !canUseShotMaterial(item.issue, asset)"
                         :aria-pressed="card.assetOverrides?.some(entry => entry.shotId === row.id && entry.assetId === asset.id && entry.usage === shotMaterialUsage(item.issue, asset)) || false"
                         @pointerenter="showBindingCandidatePreview(asset, $event)"
@@ -359,16 +397,16 @@
               <button
                 type="button"
                 class="sv-reference-thumb"
-                :aria-label="hasAssetMedia(asset) ? (asset.kind === 'audio' ? `试听音频 ${asset.name}` : `查看参考图 ${asset.name}`) : `进入资产详情 ${asset.name}`"
-                :title="hasAssetMedia(asset) ? (asset.kind === 'audio' ? '点击试听音频' : '点击查看大图') : '暂无素材预览，点击进入详情补充'"
+                :aria-label="hasAssetMedia(asset) ? (isAudioOnlyReference(asset) ? `试听音频 ${asset.name}` : `查看参考图 ${asset.name}`) : `进入资产详情 ${asset.name}`"
+                :title="hasAssetMedia(asset) ? (isAudioOnlyReference(asset) ? '仅引用声音，点击试听音频' : '点击查看大图') : '暂无素材预览，点击进入详情补充'"
                 aria-haspopup="dialog"
                 @focus="showReferenceAssetPreview(asset, $event)"
                 @blur="closeBindingCandidatePreview"
                 @click="hasAssetMedia(asset) ? openAssetPreview(asset) : openAssetDetail(asset, $event)"
               >
-                <span class="sv-thumb" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" kind-icon-fallback /></span>
+                <span class="sv-thumb" aria-hidden="true"><ScriptVideoPreviewAssetImage :asset="asset" :audio-only="isAudioOnlyReference(asset)" kind-icon-fallback /></span>
                 <span v-if="hasAssetMedia(asset)" class="sv-thumb-preview-badge" aria-hidden="true">
-                  <Headphones v-if="asset.kind === 'audio'" :size="12" />
+                  <Headphones v-if="isAudioOnlyReference(asset)" :size="12" />
                   <ZoomIn v-else :size="12" />
                 </span>
               </button>
@@ -385,11 +423,11 @@
                 <span class="sv-asset-copy">
                   <strong>{{ asset.name }}</strong>
                   <small :class="{
-                    'is-generating': asset.imageStatus === 'generating',
-                    'is-missing-media': asset.imageStatus !== 'generating' && !hasAssetMedia(asset),
+                    'is-generating': !isAudioOnlyReference(asset) && asset.imageStatus === 'generating',
+                    'is-missing-media': (isAudioOnlyReference(asset) || asset.imageStatus !== 'generating') && !hasAssetMedia(asset),
                   }">
-                    <LoaderCircle v-if="asset.imageStatus === 'generating'" :size="10" class="animate-spin" aria-hidden="true" />
-                    {{ assetKindLabel(asset) }} · {{ materialStatus(asset) }}
+                    <LoaderCircle v-if="!isAudioOnlyReference(asset) && asset.imageStatus === 'generating'" :size="10" class="animate-spin" aria-hidden="true" />
+                    {{ referenceAssetKindLabel(asset) }} · {{ materialStatus(asset) }}
                   </small>
                 </span>
               </button>
@@ -727,8 +765,10 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowReactive, shallowRef, useId, watch, type CSSProperties } from 'vue'
-import { Film, Headphones, LoaderCircle, Upload, X, ZoomIn } from 'lucide-vue-next'
+import { Film, Headphones, LoaderCircle, Search, Upload, X, ZoomIn } from 'lucide-vue-next'
 import MentionTextarea from './MentionTextarea.vue'
+import ScriptVideoFindReplaceBar from './ScriptVideoFindReplaceBar.vue'
+import type { ScriptVideoFindReplaceController } from '~/composables/useScriptVideoFindReplace'
 import { mergeScriptVideoCheckMessages } from '~/utils/scriptVideoCheckMessages'
 import type { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
 import { getPreviewMaterialUse, inspectPreviewCardAssets, inspectPreviewPromptEdit, previewAssetsInEpisode, validatePreviewCards } from '~/utils/scriptVideoPreviewValidation'
@@ -771,6 +811,8 @@ const props = withDefaults(
     editingPrompt?: boolean
     resolveFinalPrompt?: () => Promise<FinalPromptDelivery | undefined>
     episodeNumber?: number
+    episodeId?: string
+    findReplace?: ScriptVideoFindReplaceController
     segmentNumber?: number
     segmentCount?: number
     segmentStart?: number
@@ -1269,7 +1311,7 @@ function closeBindingCandidatePreview() {
 }
 
 function showReferenceAssetPreview(asset: PreviewAsset, event: FocusEvent | PointerEvent) {
-  if (asset.kind === 'audio' || previewedMedia.value) return
+  if (isAudioOnlyReference(asset) || previewedMedia.value) return
   if (event.type === 'focus' && !(event.currentTarget as HTMLElement).matches(':focus-visible')) return
   showBindingCandidatePreview(asset, event)
 }
@@ -1345,11 +1387,29 @@ function canRemoveReference(id: PreviewAsset['id']) {
     materialUse.value.audioIds.includes(id) ||
     missingPlanImageIds.value.includes(id)
 }
+function isAudioOnlyReference(asset: PreviewAsset) {
+  if (asset.kind === 'audio') return true
+  const { imageIds, audioIds } = materialUse.value
+  return audioIds.includes(asset.id) && !imageIds.includes(asset.id)
+}
 function assetKindLabel(asset: PreviewAsset) {
   return asset.kind !== 'audio' && isScriptVideoPromptUpload(asset) ? '参考图' : kindLabel(asset.kind)
 }
+function referenceOptionTokenKind(asset: PreviewAsset) {
+  if (asset.kind !== 'audio' && isScriptVideoPromptUpload(asset)) return 'reference'
+  return asset.kind === 'scene' || asset.kind === 'prop' || asset.kind === 'creature' || asset.kind === 'audio' ? asset.kind : 'role'
+}
+function referenceAssetKindLabel(asset: PreviewAsset) {
+  if (isAudioOnlyReference(asset) && asset.kind !== 'audio') {
+    return asset.kind === 'creature' ? '生物音色' : '角色音色'
+  }
+  return assetKindLabel(asset)
+}
 function materialStatus(asset: PreviewAsset) {
   const { imageIds, speakerIds, audioIds, contextIds, missingVoices } = materialUse.value
+  if (isAudioOnlyReference(asset) && asset.kind !== 'audio') {
+    return asset.voiceAudio?.url ? '仅用声音' : '缺少音频'
+  }
   const labels = []
   if (asset.imageStatus === 'generating') labels.push('生成中')
   else if (asset.kind !== 'audio' && !asset.image) labels.push('缺少参考图')
@@ -1429,7 +1489,7 @@ type MediaPreview = { kind: keyof typeof mediaLabel; name: string; url: string; 
 const previewedMedia = shallowRef<MediaPreview | null>(null)
 const mediaPreviewFailed = ref(false)
 function hasAssetMedia(asset: PreviewAsset) {
-  return asset.kind === 'audio' ? !!asset.voiceAudio?.url : !!asset.image
+  return isAudioOnlyReference(asset) ? !!asset.voiceAudio?.url : !!asset.image
 }
 async function openMediaPreview(kind: MediaPreview['kind'], name: string, url?: string, assetId?: string) {
   if (!url) return
@@ -1441,7 +1501,10 @@ async function openMediaPreview(kind: MediaPreview['kind'], name: string, url?: 
   if (mediaDialog.value?.isConnected && !mediaDialog.value.open) mediaDialog.value.showModal()
 }
 function openAssetPreview(asset: PreviewAsset) {
-  if (asset.kind === 'audio') return openMediaPreview('audio', asset.name, asset.voiceAudio?.url, asset.id)
+  if (isAudioOnlyReference(asset)) {
+    const label = asset.kind === 'audio' ? asset.name : `${asset.name}（音色）`
+    return openMediaPreview('audio', label, asset.voiceAudio?.url, asset.id)
+  }
   return openMediaPreview('image', asset.name, asset.image, asset.id)
 }
 function openAssetDetail(asset: PreviewAsset, event?: MouseEvent) {
@@ -1973,10 +2036,64 @@ function movePromptHistory(action: 'undo' | 'redo') {
   return true
 }
 
+function openFindReplaceFromToolbar() {
+  if (!props.findReplace) return
+  const selected = promptInput.value?.getSelectedText()
+  props.findReplace.toggleBar(selected)
+}
+
+function onPromptMentionClick(payload: { token: string; start: number; end: number }) {
+  props.findReplace?.pickQueryFromTextClick(payload.token, payload.start)
+}
+
+function focusPromptAfterFindClose() {
+  void nextTick(() => promptInput.value?.focusEditor())
+}
+
+watch(
+  [() => props.findReplace?.open.value, promptDisplayText],
+  ([isOpen, displayText]) => {
+    if (!props.findReplace) return
+    props.findReplace.syncActiveCardDisplayText(isOpen && tab.value === 'prompt' ? displayText : undefined)
+  },
+  { immediate: true },
+)
+
+watch(
+  () => props.findReplace?.scrollRequest.value,
+  (req) => {
+    if (!req || req.cardId !== props.card.id) return
+    if (props.episodeId && req.episodeId !== props.episodeId) return
+    if (tab.value !== 'prompt') tab.value = 'prompt'
+    void nextTick(() => promptInput.value?.scrollToRange(req.start, req.end))
+  },
+  { immediate: true },
+)
+
+watch(
+  () => [props.card.prompt, props.card.finalPromptEdit?.text] as const,
+  () => {
+    if (props.findReplace?.open.value && !props.editingPrompt) {
+      clearPromptEdit()
+      finalDraft.value = undefined
+    }
+  },
+)
+
+onBeforeUnmount(() => {
+  props.findReplace?.syncActiveCardDisplayText(undefined)
+})
+
 function onPromptHistoryKeydown(event: KeyboardEvent) {
-  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || !(event.ctrlKey || event.metaKey) ||
-      (event.target as Element | null)?.closest?.('input, textarea, select, [contenteditable], [role="textbox"]')) return
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || !(event.ctrlKey || event.metaKey)) return
   const key = event.key.toLowerCase()
+  if (props.findReplace && ((key === 'h' && (event.ctrlKey || event.shiftKey)) || (key === 'f' && event.shiftKey))) {
+    event.preventDefault()
+    if (tab.value !== 'prompt') tab.value = 'prompt'
+    props.findReplace.openBar(promptInput.value?.getSelectedText())
+    return
+  }
+  if ((event.target as Element | null)?.closest?.('input, textarea, select, [contenteditable], [role="textbox"]')) return
   if ((key === 'z' || key === 'y') && movePromptHistory(key === 'y' || event.shiftKey ? 'redo' : 'undo')) event.preventDefault()
 }
 
@@ -2303,6 +2420,19 @@ function removeShot(index: number) {
   gap: 4px;
   color: var(--accent-text);
 }
+.sv-find-trigger {
+  position: relative;
+}
+.sv-find-trigger.active {
+  background: var(--accent-bg);
+}
+.sv-find-badge {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warning, #d97706);
+  flex: none;
+}
 .sv-editor {
   display: flex;
   flex-direction: column;
@@ -2552,6 +2682,7 @@ p {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: var(--mention-color, var(--text-0));
   font-size: 12px;
   font-weight: 550;
 }
@@ -2634,11 +2765,15 @@ p {
   max-width: 100%;
   text-align: left;
   white-space: normal;
+  color: var(--mention-color, var(--text-0));
 }
 .sv-asset-binding-options button[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent-bg);
-  color: var(--text-0);
+  border-color: var(--mention-color, var(--accent));
+  background: var(--mention-background, var(--accent-bg));
+  color: var(--mention-color, var(--text-0));
+}
+.sv-binding-select-label {
+  color: var(--mention-color, var(--text-0));
 }
 .sv-asset-binding-options small {
   margin-inline-start: 4px;

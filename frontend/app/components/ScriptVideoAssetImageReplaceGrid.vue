@@ -54,7 +54,7 @@
         </div>
 
         <div class="vp-replace-card-body">
-          <div class="vp-replace-card-title-row">
+          <div class="vp-replace-card-title-row" :data-reference-asset-kind="item.kind === 'character' ? 'role' : item.kind">
             <strong class="vp-replace-card-name" :title="item.name">{{ item.name }}</strong>
             <span class="vp-replace-kind-pill">{{ CROSS_PROJECT_KIND_LABELS[item.kind] }}</span>
           </div>
@@ -168,8 +168,8 @@ function onThumbError(image: string) {
 .vp-replace-zoom:hover { opacity: 1; background: rgb(15 23 42 / 92%); }
 .vp-replace-card-body { display: flex; flex-direction: column; gap: 5px; padding: 9px 10px 10px; flex: 1; }
 .vp-replace-card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
-.vp-replace-card-name { font-size: 12.5px; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.vp-replace-kind-pill { flex-shrink: 0; padding: 1px 6px; border-radius: 5px; background: color-mix(in srgb, var(--surface-outline) 65%, transparent); color: var(--text-2); font-size: 11px; }
+.vp-replace-card-name { font-size: 12.5px; color: var(--mention-color, var(--text-0)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.vp-replace-kind-pill { flex-shrink: 0; padding: 1px 6px; border-radius: 5px; background: var(--mention-background, color-mix(in srgb, var(--surface-outline) 65%, transparent)); color: var(--mention-color, var(--text-2)); font-size: 11px; }
 .vp-replace-card-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-3); min-width: 0; }
 .vp-replace-version { padding: 0 5px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
 .vp-replace-project { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }

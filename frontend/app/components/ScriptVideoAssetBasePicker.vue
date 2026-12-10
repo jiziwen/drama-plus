@@ -39,7 +39,7 @@
     </div>
 
     <!-- 当前已关联的底图资产 -->
-    <div v-if="linkedAsset" class="vp-asset-base-card is-linked">
+    <div v-if="linkedAsset" class="vp-asset-base-card is-linked" :data-reference-asset-kind="linkedAsset.kind === 'character' ? 'role' : linkedAsset.kind">
       <button
         v-if="linkedAsset.image"
         type="button"
@@ -74,7 +74,7 @@
     </p>
 
     <!-- 未关联时：优先展示父资产快捷关联卡片 -->
-    <div v-else-if="parentAsset" class="vp-asset-base-card is-parent-suggestion">
+    <div v-else-if="parentAsset" class="vp-asset-base-card is-parent-suggestion" :data-reference-asset-kind="parentAsset.kind === 'character' ? 'role' : parentAsset.kind">
       <button
         v-if="parentAsset.image"
         type="button"
@@ -153,6 +153,7 @@
           role="option"
           class="vp-asset-base-option"
           :class="{ 'is-selected': candidate.id === asset.baseAssetId, 'is-parent': isParent(candidate) }"
+          :data-reference-asset-kind="candidate.kind === 'character' ? 'role' : candidate.kind"
           :aria-selected="candidate.id === asset.baseAssetId"
           :disabled="disabled"
           @click="chooseAsset(candidate.id)"
@@ -427,9 +428,9 @@ function clearSelection() {
 }
 .vp-asset-base-name {
   overflow: hidden;
-  color: var(--text-1);
+  color: var(--mention-color, var(--text-1));
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 550;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

@@ -11,34 +11,45 @@ import {
   formatProviderLabel,
   formatStageLabel,
   parseJsonSafe,
+  resolveBoardDateRange,
   safeElapsedSec,
   startOfLocalDayMs,
   storyboardActionTitle,
+  type ActiveTaskHistoryItem,
   type ActiveTaskItem,
   type ActiveTaskRecentItem,
+  type ActiveTasksBoardQuery,
+  type ActiveTasksBoardRangePreset,
   type ActiveTasksBoardSnapshot,
   type ActiveTaskType,
 } from './active-tasks-board-types.js'
 
 export type {
+  ActiveTaskHistoryItem,
   ActiveTaskItem,
   ActiveTaskRecentItem,
+  ActiveTasksBoardQuery,
+  ActiveTasksBoardRangePreset,
   ActiveTasksBoardSnapshot,
   ActiveTaskStatus,
   ActiveTaskType,
 } from './active-tasks-board-types.js'
 
+const MAX_HISTORY_ITEMS = 500
+
 export async function buildActiveTasksBoard(
   ctx: AccessContext,
   store: ScriptVideoStore,
+  query?: ActiveTasksBoardQuery,
 ): Promise<ActiveTasksBoardSnapshot> {
   const nowMs = Date.now()
   const dayStartMs = startOfLocalDayMs(nowMs)
   const last24hMs = nowMs - 24 * 60 * 60 * 1000
   const recent30mMs = nowMs - 30 * 60 * 1000
-  const since24hIso = new Date(Math.min(dayStartMs, last24hMs)).toISOString()
+  const range = resolveBoardDateRange(query, nowMs)
+  const inRange = (ms: number) => ms >= range.startMs && ms <= range.endMs
 
-  const svSnapshot = await store.readActiveTasksSnapshot(since24hIso)
+  const svSnapshot = await store.readActiveTasksSnapshot(range.querySinceIso)
 
   const accessibleProjectIds = new Set<string>()
   const projectMeta = new Map<string, {
@@ -96,7 +107,11 @@ export async function buildActiveTasksBoard(
   const sysTasks = db
     .select()
     .from(schema.sysTask)
-    .where(or(inArray(schema.sysTask.status, ['pending', 'processing']), gte(schema.sysTask.updatedAt, since24hIso)))
+    .where(or(
+      inArray(schema.sysTask.status, ['pending', 'processing']),
+      gte(schema.sysTask.updatedAt, range.querySinceIso),
+      gte(schema.sysTask.completedAt, range.querySinceIso),
+    ))
     .orderBy(desc(schema.sysTask.createdAt))
     .all()
 
@@ -115,12 +130,23 @@ export async function buildActiveTasksBoard(
   }
 
   const items: ActiveTaskItem[] = []
+  const historyItems: ActiveTaskHistoryItem[] = []
   const recentFinished: ActiveTaskRecentItem[] = []
   const latencyBuckets: Record<'video' | 'image' | 'storyboard' | 'asset', number[]> = { video: [], image: [], storyboard: [], asset: [] }
   const projectTodayDone = new Map<string, number>()
+  const projectHistoryStats = new Map<string, { projectId: string | null; title: string; rangeDone: number; rangeFailed: number }>()
   let todayCompleted = 0
   let todayFailed = 0
+  let rangeCompleted = 0
+  let rangeFailed = 0
   const bumpProjectDone = (projectKey: string) => projectTodayDone.set(projectKey, (projectTodayDone.get(projectKey) ?? 0) + 1)
+  const recordHistoryProject = (projectId: string | null, title: string, ok: boolean) => {
+    const existing = projectHistoryStats.get(title) ?? { projectId, title, rangeDone: 0, rangeFailed: 0 }
+    if (!existing.projectId && projectId) existing.projectId = projectId
+    if (ok) existing.rangeDone += 1
+    else existing.rangeFailed += 1
+    projectHistoryStats.set(title, existing)
+  }
 
   // 1. sys_task (video / image / voice)
   for (const task of sysTasks) {
@@ -176,16 +202,33 @@ export async function buildActiveTasksBoard(
       })
     } else if (status === 'completed' || status === 'failed') {
       const durationSec = safeElapsedSec(createdMs, updatedMs)
+      const ok = status === 'completed'
+      const finishedAt = task.completedAt || task.updatedAt
+      const providerLabel = formatProviderLabel(task.provider)
+      const reason = !ok && task.errorMsg ? safeTaskError(task.errorMsg) : undefined
       if (updatedMs >= dayStartMs) {
-        if (status === 'completed') { todayCompleted += 1; bumpProjectDone(projectTitle) }
+        if (ok) { todayCompleted += 1; bumpProjectDone(projectTitle) }
         else todayFailed += 1
       }
-      if (status === 'completed' && updatedMs >= last24hMs && (type === 'video' || type === 'image')) latencyBuckets[type].push(durationSec)
+      if (inRange(updatedMs)) {
+        if (ok) rangeCompleted += 1
+        else rangeFailed += 1
+        recordHistoryProject(svProjectId, projectTitle, ok)
+        historyItems.push({
+          id: `sys-hist-${task.id}`, type, title, projectId: svProjectId, projectTitle, episodeLabel, episodeId, cardId,
+          provider: providerLabel, model: task.model || '默认模型', durationSec, startedAt: task.createdAt, finishedAt, ok,
+          ...(reason ? { reason } : {}),
+          upstreamId: task.taskId || `#${task.id}`, owner: owner.ownerUsername || '系统',
+          targetRoute: buildScriptVideoRoute(svProjectId, episodeId),
+        })
+      }
+      const latencyMatch = range.preset === 'today' ? updatedMs >= last24hMs : inRange(updatedMs)
+      if (ok && latencyMatch && (type === 'video' || type === 'image')) latencyBuckets[type].push(durationSec)
       if (updatedMs >= recent30mMs) {
         recentFinished.push({
-          id: `sys-fin-${task.id}`, type, title, projectTitle, episodeLabel, provider: formatProviderLabel(task.provider),
-          durationSec, finishedAt: task.completedAt || task.updatedAt, ok: status === 'completed',
-          ...(status === 'failed' && task.errorMsg ? { reason: safeTaskError(task.errorMsg) } : {}),
+          id: `sys-fin-${task.id}`, type, title, projectTitle, episodeLabel, provider: providerLabel,
+          durationSec, finishedAt, ok,
+          ...(reason ? { reason } : {}),
         })
       }
     }
@@ -201,17 +244,34 @@ export async function buildActiveTasksBoard(
 
     if (job.action === 'video') {
       if (typeof job.taskId === 'number') continue
+      const createdMs = Date.parse(job.createdAt) || nowMs
+      const updatedMs = Date.parse(job.updatedAt) || nowMs
+      const videoTitle = card ? `片段 ${String(card.index).padStart(2, '0')} · ${card.title}` : '视频提交准备中'
       if (job.status === 'queued' || job.status === 'running') {
-        const elapsedSec = safeElapsedSec(Date.parse(job.createdAt) || nowMs, nowMs)
+        const elapsedSec = safeElapsedSec(createdMs, nowMs)
         items.push({
           id: `sv-job-${job.id}`, type: 'video',
-          title: card ? `片段 ${String(card.index).padStart(2, '0')} · ${card.title}` : '视频提交准备中',
+          title: videoTitle,
           projectId: job.projectId, projectTitle: proj.title, episodeLabel, episodeId: job.episodeId, cardId: job.cardId ?? null,
           status: job.status === 'queued' ? 'queued' : 'running',
           stage: job.status === 'queued' ? '等待提交视频任务' : '准备参考素材并提交上游',
           provider: formatProviderLabel(job.videoProvider), model: job.videoModel || '默认模型',
           elapsedSec, progress: null, slow: job.status === 'running' && elapsedSec >= 180,
           upstreamId: job.id, startedAt: job.createdAt, owner: proj.ownerUsername || '系统',
+          targetRoute: buildScriptVideoRoute(job.projectId, job.episodeId),
+        })
+      } else if (job.status === 'failed' && inRange(updatedMs)) {
+        rangeFailed += 1
+        if (updatedMs >= dayStartMs) todayFailed += 1
+        recordHistoryProject(job.projectId, proj.title, false)
+        historyItems.push({
+          id: `sv-job-hist-${job.id}`, type: 'video',
+          title: card ? `片段 ${String(card.index).padStart(2, '0')} · ${card.title}` : '视频生成提交失败',
+          projectId: job.projectId, projectTitle: proj.title, episodeLabel, episodeId: job.episodeId, cardId: job.cardId ?? null,
+          provider: formatProviderLabel(job.videoProvider), model: job.videoModel || '默认模型',
+          durationSec: safeElapsedSec(createdMs, updatedMs), startedAt: job.createdAt, finishedAt: job.updatedAt, ok: false,
+          ...(job.error ? { reason: job.error.slice(0, 120) } : {}),
+          upstreamId: job.id, owner: proj.ownerUsername || '系统',
           targetRoute: buildScriptVideoRoute(job.projectId, job.episodeId),
         })
       }
@@ -240,16 +300,33 @@ export async function buildActiveTasksBoard(
       })
     } else if (job.status === 'completed' || job.status === 'failed') {
       const durationSec = safeElapsedSec(createdMs, updatedMs)
+      const ok = job.status === 'completed'
+      const reason = !ok && job.error ? job.error.slice(0, 120) : undefined
       if (updatedMs >= dayStartMs) {
-        if (job.status === 'completed') { todayCompleted += 1; bumpProjectDone(proj.title) }
+        if (ok) { todayCompleted += 1; bumpProjectDone(proj.title) }
         else todayFailed += 1
       }
-      if (job.status === 'completed' && updatedMs >= last24hMs) latencyBuckets.storyboard.push(durationSec)
+      if (inRange(updatedMs)) {
+        if (ok) rangeCompleted += 1
+        else rangeFailed += 1
+        recordHistoryProject(job.projectId, proj.title, ok)
+        historyItems.push({
+          id: `sv-job-hist-${job.id}`, type: 'storyboard', title,
+          projectId: job.projectId, projectTitle: proj.title, episodeLabel, episodeId: job.episodeId, cardId: job.cardId ?? null,
+          provider: 'AI 文本模型', model: job.storyboardMode || '标准模式', durationSec,
+          startedAt: job.createdAt, finishedAt: job.updatedAt, ok,
+          ...(reason ? { reason } : {}),
+          upstreamId: job.id, owner: proj.ownerUsername || '系统',
+          targetRoute: buildScriptVideoRoute(job.projectId, job.episodeId),
+        })
+      }
+      const latencyMatch = range.preset === 'today' ? updatedMs >= last24hMs : inRange(updatedMs)
+      if (ok && latencyMatch) latencyBuckets.storyboard.push(durationSec)
       if (updatedMs >= recent30mMs) {
         recentFinished.push({
           id: `sv-job-fin-${job.id}`, type: 'storyboard', title, projectTitle: proj.title, episodeLabel,
-          provider: 'AI 文本模型', durationSec, finishedAt: job.updatedAt, ok: job.status === 'completed',
-          ...(job.status === 'failed' && job.error ? { reason: job.error.slice(0, 80) } : {}),
+          provider: 'AI 文本模型', durationSec, finishedAt: job.updatedAt, ok,
+          ...(reason ? { reason: reason.slice(0, 80) } : {}),
         })
       }
     }
@@ -279,17 +356,34 @@ export async function buildActiveTasksBoard(
         targetRoute: buildScriptVideoRoute(ext.project_id, firstEpId),
       })
     } else if (ext.status === 'completed' || ext.status === 'failed') {
+      const ok = ext.status === 'completed'
+      const finishedIso = new Date(updatedMs).toISOString()
+      const extTitle = ext.added != null ? `提取剧本资产（新增 ${ext.added} 项）` : '提取剧本资产'
+      const reason = !ok && ext.error ? ext.error.slice(0, 120) : undefined
       if (updatedMs >= dayStartMs) {
-        if (ext.status === 'completed') { todayCompleted += 1; bumpProjectDone(proj.title) }
+        if (ok) { todayCompleted += 1; bumpProjectDone(proj.title) }
         else todayFailed += 1
+      }
+      if (inRange(updatedMs)) {
+        if (ok) rangeCompleted += 1
+        else rangeFailed += 1
+        recordHistoryProject(ext.project_id, proj.title, ok)
+        historyItems.push({
+          id: `ext-hist-${ext.project_id}-${ext.id}`, type: 'asset', title: extTitle,
+          projectId: ext.project_id, projectTitle: proj.title, episodeLabel, episodeId: firstEpId, cardId: null,
+          provider: 'AI 文本模型', model: '资产提取', durationSec: null,
+          startedAt: finishedIso, finishedAt: finishedIso, ok,
+          ...(reason ? { reason } : {}),
+          upstreamId: ext.id, owner: proj.ownerUsername || '系统',
+          targetRoute: buildScriptVideoRoute(ext.project_id, firstEpId),
+        })
       }
       if (updatedMs >= recent30mMs) {
         recentFinished.push({
-          id: `ext-fin-${ext.project_id}-${ext.id}`, type: 'asset',
-          title: ext.added != null ? `提取剧本资产（新增 ${ext.added} 项）` : '提取剧本资产',
+          id: `ext-fin-${ext.project_id}-${ext.id}`, type: 'asset', title: extTitle,
           projectTitle: proj.title, episodeLabel, provider: 'AI 文本模型', durationSec: null,
-          finishedAt: new Date(updatedMs).toISOString(), ok: ext.status === 'completed',
-          ...(ext.status === 'failed' && ext.error ? { reason: ext.error.slice(0, 80) } : {}),
+          finishedAt: finishedIso, ok,
+          ...(reason ? { reason: reason.slice(0, 80) } : {}),
         })
       }
     }
@@ -314,9 +408,11 @@ export async function buildActiveTasksBoard(
   }
 
   items.sort((a, b) => (a.status !== b.status ? (a.status === 'running' ? -1 : 1) : a.slow !== b.slow ? (a.slow ? -1 : 1) : b.elapsedSec - a.elapsedSec))
+  historyItems.sort((a, b) => (Date.parse(b.finishedAt) || 0) - (Date.parse(a.finishedAt) || 0))
   recentFinished.sort((a, b) => (Date.parse(b.finishedAt) || 0) - (Date.parse(a.finishedAt) || 0))
 
   const typeCounts: Record<ActiveTaskType, number> = { video: 0, image: 0, storyboard: 0, asset: 0, voice: 0 }
+  const historyTypeCounts: Record<ActiveTaskType, number> = { video: 0, image: 0, storyboard: 0, asset: 0, voice: 0 }
   const projBuckets = new Map<string, { projectId: string | null; title: string; active: number; running: number; queued: number; todayDone: number }>()
   let runningCount = 0, queuedCount = 0, slowCount = 0
 
@@ -332,12 +428,37 @@ export async function buildActiveTasksBoard(
     projBuckets.set(item.projectTitle, bucket)
   }
 
+  for (const h of historyItems) historyTypeCounts[h.type] += 1
+
+  const historyProjects = [...projectHistoryStats.values()]
+    .map(stat => {
+      const live = projBuckets.get(stat.title)
+      return {
+        projectId: stat.projectId ?? live?.projectId ?? null,
+        title: stat.title,
+        active: live?.active ?? 0,
+        running: live?.running ?? 0,
+        queued: live?.queued ?? 0,
+        rangeDone: stat.rangeDone,
+        rangeFailed: stat.rangeFailed,
+      }
+    })
+    .sort((a, b) => (b.rangeDone + b.rangeFailed) - (a.rangeDone + a.rangeFailed))
+
   const totalToday = todayCompleted + todayFailed
+  const totalRange = rangeCompleted + rangeFailed
   return {
     generatedAt: new Date(nowMs).toISOString(),
+    range: { preset: range.preset, from: range.from, to: range.to, label: range.label },
     summary: {
       activeTotal: items.length, runningCount, queuedCount, slowCount, todayCompleted, todayFailed,
       todaySuccessRate: totalToday > 0 ? Number(((todayCompleted / totalToday) * 100).toFixed(1)) : null,
+    },
+    rangeSummary: {
+      completed: rangeCompleted,
+      failed: rangeFailed,
+      successRate: totalRange > 0 ? Number(((rangeCompleted / totalRange) * 100).toFixed(1)) : null,
+      label: range.label,
     },
     avgLatencySec: {
       video: averageOrNull(latencyBuckets.video), image: averageOrNull(latencyBuckets.image),
@@ -349,8 +470,12 @@ export async function buildActiveTasksBoard(
       { key: 'ai', name: 'AI 编排 / 提取', used: items.filter(i => i.status === 'running' && (i.type === 'storyboard' || i.type === 'asset')).length, max: 6, type: 'storyboard' },
     ],
     typeCounts,
+    historyTypeCounts,
     projects: [...projBuckets.values()].sort((a, b) => b.active - a.active),
+    historyProjects,
     items,
+    historyItems: historyItems.slice(0, MAX_HISTORY_ITEMS),
+    historyTotal: historyItems.length,
     recentFinished: recentFinished.slice(0, 15),
   }
 }

@@ -44,7 +44,7 @@ export function parseConfigTemperature(settingsRaw: string | null | undefined): 
 export const officialProviders: Record<ServiceType, readonly string[]> = {
   text: ['openai', 'gemini', 'volcengine', '302ai', 'aicost'],
   image: ['openai', 'gemini', 'volcengine', 'comfyui', 'midjourney', '302ai'],
-  video: ['volcengine', 'minimax', 'aliyun', 'comfyui', 'aicost', 'jimeng', 'jimeng-agent', 'libtv', '302ai'],
+  video: ['volcengine', 'minimax', 'aliyun', 'comfyui', 'aicost', 'jimeng', 'jimeng-agent', 'libtv', '302ai', 'updream'],
 }
 
 export function isOfficialProvider(serviceType?: string | null, provider?: string | null): boolean {
@@ -65,7 +65,7 @@ export function configModels(model: string | null): string[] {
 /** CLI-only video providers require workflow-specific authorization and inputs. */
 export function isGlobalDefaultEligible(row: ConfigRow, type: ServiceType): boolean {
   return row.serviceType === type && !!row.isActive && isOfficialProvider(type, row.provider) &&
-    !(type === 'video' && ['jimeng', 'libtv'].includes((row.provider || '').toLowerCase())) &&
+    !(type === 'video' && ['jimeng', 'libtv', 'updream'].includes((row.provider || '').toLowerCase())) &&
     configModels(row.model).length > 0
 }
 

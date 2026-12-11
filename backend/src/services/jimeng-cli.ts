@@ -7,6 +7,7 @@ import path from 'node:path'
 import { jimengVideoModelSpecs } from './jimeng-video-models.js'
 import { whileVideoCliDisconnecting } from './video-cli-tasks.js'
 import { videoCliFailure } from './video-cli-errors.js'
+import { inspectJimengNodeOutput, inspectJimengOperation, type JimengVideoStatus } from './jimeng-operation-status.js'
 import { retryTransientVideoCli } from './video-cli-resilience.js'
 import { getActiveVideoCliAccountId, resolveVideoCliAccountId, updateVideoCliAccountNameFromPlatform, videoCliAccountDirectory } from './video-cli-accounts.js'
 
@@ -62,12 +63,7 @@ export interface JimengVideoRunInput {
   credits?: number
 }
 
-export interface JimengVideoStatus {
-  state: 'pending' | 'completed' | 'failed'
-  resourceId?: string
-  duration?: number
-  message?: string
-}
+export type { JimengVideoStatus } from './jimeng-operation-status.js'
 
 export class JimengCliError extends Error {
   constructor(message: string, readonly code?: number, readonly reason?: string, readonly possiblySubmitted = false) {
@@ -414,8 +410,8 @@ function draftFingerprint(node: CliData): string {
   return createHash('sha256').update(JSON.stringify(fields)).digest('hex')
 }
 
-async function showVideoNode(projectId: string, nodeId: string) {
-  const data = await invoke(['node', 'show', `--project-id=${projectId}`, `--node-id=${nodeId}`])
+async function showVideoNode(projectId: string, nodeId: string, signal?: AbortSignal) {
+  const data = await invoke(['node', 'show', `--project-id=${projectId}`, `--node-id=${nodeId}`], undefined, signal)
   const item = list(data.nodes).find(entry => String(entry.result).toUpperCase() === 'FOUND' && object(entry.node).nodeId === nodeId)
   const node = object(item?.node)
   if (node.type !== 'video') throw new JimengCliError('即梦未返回可核对的视频草稿')
@@ -477,10 +473,10 @@ export function randomJimengNodeId(): string {
   return `node_${suffix}`
 }
 
-export function createJimengVideoDraft(input: JimengVideoDraftInput, accountId: string): Promise<JimengVideoRunInput> {
-  return withJimengAccount(undefined, () => createScopedJimengVideoDraft(input, accountId))
+export function createJimengVideoDraft(input: JimengVideoDraftInput, accountId: string, beforeCreate?: () => void): Promise<JimengVideoRunInput> {
+  return withJimengAccount(undefined, () => createScopedJimengVideoDraft(input, accountId, beforeCreate))
 }
-async function createScopedJimengVideoDraft(input: JimengVideoDraftInput, accountId: string): Promise<JimengVideoRunInput> {
+async function createScopedJimengVideoDraft(input: JimengVideoDraftInput, accountId: string, beforeCreate?: () => void): Promise<JimengVideoRunInput> {
   const models = (await getJimengVideoModels()).filter(item => item.id === input.model || item.canonicalModel === input.model)
   if (models.length !== 1) throw new JimengCliError('当前即梦账号未返回唯一可用的所选 Seedance 模型')
   const frozenNodeId = randomJimengNodeId()
@@ -491,6 +487,7 @@ async function createScopedJimengVideoDraft(input: JimengVideoDraftInput, accoun
     `--resolution=${input.resolution.toUpperCase()}`, '--count=1',
     ...(input.references || []).map(ref => `--ref=res:${ref.resourceId}`),
   ]
+  beforeCreate?.()
   const nodeId = await retryTransientVideoCli(async () => {
     try {
       const data = await invoke(createArgs, 60_000)
@@ -561,40 +558,32 @@ async function runScopedJimengVideo(input: JimengVideoRunInput, beforeRun?: () =
   if (state !== 'ACCEPTED') throw new JimengCliError('即梦提交状态暂不明确，将查询原任务', undefined, undefined, true)
 }
 
-export function inspectJimengVideo(projectId: string, submitId: string, profileId = 'default'): Promise<JimengVideoStatus> {
-  return withJimengAccount(profileId, () => inspectScopedJimengVideo(projectId, submitId))
+export function inspectJimengVideo(projectId: string, submitId: string, profileId = 'default',
+  options: { nodeId?: string; signal?: AbortSignal } = {}): Promise<JimengVideoStatus> {
+  return withJimengAccount(profileId, () => inspectScopedJimengVideo(projectId, submitId, options))
 }
-async function inspectScopedJimengVideo(projectId: string, submitId: string): Promise<JimengVideoStatus> {
+async function inspectScopedJimengVideo(projectId: string, submitId: string, { nodeId, signal }: {
+  nodeId?: string; signal?: AbortSignal
+}): Promise<JimengVideoStatus> {
   const context = `--project-id=${projectId}`
-  let operation: CliData
+  let operation: CliData | undefined
+  let status: JimengVideoStatus
   try {
-    operation = await invoke(['operation', 'status', context, '--', submitId])
+    operation = await invoke(['operation', 'status', context, '--', submitId], undefined, signal)
+    status = await inspectJimengOperation(operation,
+      resourceId => invoke(['resource', 'get', context, '--', resourceId], undefined, signal))
   } catch (error) {
-    if (error instanceof JimengCliError && error.code === 40012) return { state: 'pending' }
-    throw error
+    if (!(error instanceof JimengCliError) || ![40012, 20089].includes(error.code ?? 0)) throw error
+    status = { state: 'unknown', message: error.message }
   }
-  const state = String(operation.state).toLowerCase()
-  if (state === 'failed' || state === 'awaiting_confirmation' || state === 'rejected') {
-    const failedResources = list(operation.resources).filter(item =>
-      ['failed', 'failure', 'rejected', 'error'].includes(String(item.state ?? item.status).toLowerCase()))
-    const message = videoCliFailure('jimeng', { ...operation, resources: failedResources },
-      state === 'awaiting_confirmation' ? '即梦未受理生成，请检查积分授权后重试' : '即梦视频生成失败（平台未提供具体原因）')
-    return { state: 'failed', message }
-  }
-  if (!['succeeded', 'success', 'completed'].includes(state)) return { state: 'pending' }
-  for (const item of list(operation.resources)) {
-    const resourceId = string(item.resourceId)
-    if (!resourceId) continue
-    const resource = await invoke(['resource', 'get', context, '--', resourceId])
-    if (['failed', 'failure', 'rejected', 'error'].includes(String(resource.status).toLowerCase())) {
-      return { state: 'failed', message: videoCliFailure('jimeng', resource.error ?? resource, '即梦视频素材生成失败') }
+  if (nodeId && (status.state === 'unknown' || status.state === 'pending' && !list(operation?.resources).length)) {
+    try {
+      return inspectJimengNodeOutput(await showVideoNode(projectId, nodeId, signal), submitId) ?? status
+    } catch {
+      // A missing/empty node cannot establish the outcome of the original submission.
     }
-    if (resource.resourceId !== resourceId || String(resource.type).toLowerCase() !== 'video' ||
-      !['succeeded', 'success', 'completed'].includes(String(resource.status).toLowerCase())) continue
-    const duration = object(resource.video).durationSeconds
-    return { state: 'completed', resourceId, duration: typeof duration === 'number' ? duration : undefined }
   }
-  return { state: 'pending' }
+  return status
 }
 
 export function downloadJimengVideo(projectId: string, resourceId: string, destinationPath: string, profileId = 'default'): Promise<void> {

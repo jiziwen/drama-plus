@@ -3,6 +3,7 @@ import { seedanceModelLimits } from './seedance-models.js'
 import { jimengVideoModel } from './jimeng-video-models.js'
 import { libtvVideoModel } from './libtv-video-models.js'
 import { jimengAgentVideoModel } from './jimeng-agent-video-models.js'
+import { updreamVideoModel } from './updream-video-models.js'
 
 /** Limits for a single script-to-video card, as implemented by the project's video adapters. */
 export interface ScriptVideoCapabilities {
@@ -10,6 +11,7 @@ export interface ScriptVideoCapabilities {
   maxDuration: number
   maxReferences: number | null
   maxAudioReferences: number | null
+  maxVideoReferences?: number | null
   maxAudioDuration: number
   maxTotalReferences: number | null
   wholeSeconds: boolean
@@ -98,6 +100,15 @@ interface ComfyVideoSettings {
 
 export function scriptVideoCapabilities(provider: string, model: string, comfy?: ComfyVideoSettings | null): ScriptVideoCapabilities | null {
   switch (provider.toLowerCase()) {
+    case 'updream': {
+      if (!model.trim()) return null
+      const spec = updreamVideoModel(model)
+      return spec ? { minDuration: spec.minDuration, maxDuration: spec.maxDuration, maxReferences: spec.maxImages,
+        maxVideoReferences: spec.maxVideos, maxAudioReferences: spec.maxAudios, maxAudioDuration: 0,
+        maxTotalReferences: spec.maxTotalReferences, wholeSeconds: true }
+        : { minDuration: 1, maxDuration: 30, maxReferences: 1, maxAudioReferences: 0,
+          maxAudioDuration: 0, maxTotalReferences: 1, wholeSeconds: true }
+    }
     case 'jimeng-agent': {
       const spec = jimengAgentVideoModel(model)
       return spec ? { minDuration: 4, maxDuration: spec.maxDuration, maxReferences: spec.images,

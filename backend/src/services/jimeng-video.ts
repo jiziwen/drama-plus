@@ -9,6 +9,8 @@ import {
 } from './jimeng-cli.js'
 import { JIMENG_SEEDANCE_20_MINI_MODEL, jimengVideoModel } from './jimeng-video-models.js'
 import { formatJimengReferenceLabel } from './jimeng-reference-labels.js'
+import { findLegacyJimengCanvas } from './jimeng-canvas-binding.js'
+import { withRotatingVideoCanvas } from './video-canvas-rotation.js'
 import { ConcurrencyLimiter, resolvePositiveIntEnv } from './video-cli-resilience.js'
 
 export { jimengVideoModels } from './jimeng-video-models.js'
@@ -20,7 +22,6 @@ const mediaExtensions = {
   audio: ['.mp3', '.wav', '.m4a', '.aac', '.ogg', '.flac'],
 }
 type Reference = { kind: keyof typeof mediaExtensions; source: string }
-const canvases = new Map<string, Promise<{ projectId: string }>>()
 const prepareLimiters = new Map<string, ConcurrencyLimiter>()
 function prepareLimiterForAccount(accountKey: string): ConcurrencyLimiter {
   let limiter = prepareLimiters.get(accountKey)
@@ -98,16 +99,6 @@ export function bindJimengPrompt(prompt: string, references: readonly { kind: Re
   })
 }
 
-function getCanvas(accountId: string) {
-  const key = `${getCurrentJimengAccountId()}:${accountId}`
-  let canvas = canvases.get(key)
-  if (!canvas) {
-    canvas = createJimengCanvas('小李短剧 · Seedance 分镜').catch(error => { canvases.delete(key); throw error })
-    canvases.set(key, canvas)
-  }
-  return canvas
-}
-
 export function validateJimengVideo(params: GenerateVideoParams, config: AIConfig) {
   draftInput(params, config)
 }
@@ -116,25 +107,37 @@ export function prepareJimengVideo(params: GenerateVideoParams, config: AIConfig
   return withJimengAccount(params.videoCliAccountId, () => prepareScopedJimengVideo(params, config, signal))
 }
 async function prepareScopedJimengVideo(params: GenerateVideoParams, config: AIConfig, signal?: AbortSignal) {
-  const limiter = prepareLimiterForAccount(getCurrentJimengAccountId())
+  const profileId = getCurrentJimengAccountId()
+  const limiter = prepareLimiterForAccount(profileId)
   return limiter.run(async () => {
     let scratch: string | undefined
     try {
       const draft = draftInput(params, config)
-      const accountId = await getJimengPersonalSpaceAccountId()
       scratch = await mkdtemp(path.join(tmpdir(), 'drama-jimeng-'))
       const files = await Promise.all(draft.references.map((ref, index) => resolveReference(ref, scratch!, index)))
       signal?.throwIfAborted()
-      const { projectId } = await getCanvas(accountId)
-      const references = []
-      for (const [index, ref] of draft.references.entries()) {
+      const accountId = await getJimengPersonalSpaceAccountId()
+      const profile = process.env.JIMENG_CLI_PROFILE?.trim() || 'drama-plus'
+      return await withRotatingVideoCanvas({
+        provider: 'jimeng', scope: JSON.stringify([profile, profileId, accountId]), title: '小李短剧 · Seedance 分镜',
+        // Legacy task rows record the local profile ID, but not a custom base profile name.
+        initial: profile === 'drama-plus' ? async () => findLegacyJimengCanvas(profileId, accountId) : undefined,
+        create: async ({ id, title, markDispatched }) => {
+          markDispatched()
+          return (await createJimengCanvas(title, id)).projectId
+        },
+      }, async (projectId, markUsed) => {
+        const references = []
+        for (const [index, ref] of draft.references.entries()) {
+          signal?.throwIfAborted()
+          const displayName = formatJimengReferenceLabel(ref.kind, index + 1)
+          references.push({ kind: ref.kind, resourceId: await uploadJimengReference(projectId, files[index], ref.kind, displayName) })
+        }
         signal?.throwIfAborted()
-        const displayName = formatJimengReferenceLabel(ref.kind, index + 1)
-        references.push({ kind: ref.kind, resourceId: await uploadJimengReference(projectId, files[index], ref.kind, displayName) })
-      }
-      signal?.throwIfAborted()
-      const { references: _references, ...input } = draft
-      return await createJimengVideoDraft({ ...input, projectId, prompt: bindJimengPrompt(input.prompt, references), references }, accountId)
+        const { references: _references, ...input } = draft
+        return createJimengVideoDraft({ ...input, projectId, prompt: bindJimengPrompt(input.prompt, references), references }, accountId,
+          () => { signal?.throwIfAborted(); markUsed() })
+      }, signal)
     } finally {
       if (scratch) await rm(scratch, { recursive: true, force: true }).catch(() => {})
     }

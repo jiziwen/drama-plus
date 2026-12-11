@@ -7,7 +7,9 @@ import { computed, ref } from 'vue'
 import { AICOST_VIDEO_RATIOS, aicostVideoModelCapabilities } from '../../backend/src/services/aicost-video-models'
 import { LIBTV_VIDEO_RATIOS, libtvVideoModel } from '../../backend/src/services/libtv-video-models'
 import { normalizeScriptVideoResolution, resolveScriptVideoResolution, scriptVideoModelResolutions } from '../../backend/src/services/script-video-resolution'
+import { resolveScriptVideoCardDuration, scriptVideoCapabilities, scriptVideoModelDuration } from '../../backend/src/services/script-video-capabilities'
 import { seedanceModelLimits } from '../../backend/src/services/seedance-models'
+import { updreamVideoModel } from '../../backend/src/services/updream-video-models'
 import { usesJimengVideo } from '../app/utils/jimengVideo'
 
 const page = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
@@ -18,24 +20,43 @@ const setup = ts.transpileModule([
   'const currentProject = ref({ settings: {} })',
   'const selectedCard = ref({ id: "first" })',
   'const episodeOpen = ref(true), selectedVideoRun = ref(), videoSelectionPending = ref(false)',
-  slice('const videoModel =', 'const videoDuration ='),
+  slice('const videoModel =', 'const assetInput ='),
+  slice('function videoDurationIssue(', 'async function generateCard('),
   slice('function setVideoModel(', 'function beginTextRun('),
 ].join('\n'), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
 
 function editor() {
-  const state = runInNewContext(setup + '\n;({ currentEpisode, currentProject, selectedCard, videoModel, videoResolution, inheritedVideoResolution, effectiveVideoResolution, videoResolutionOptions, videoResolutionHint, setVideoModel })', {
+  const state = runInNewContext(setup + '\n;({ currentEpisode, currentProject, selectedCard, videoModel, videoResolution, inheritedVideoResolution, effectiveVideoResolution, videoResolutionOptions, videoResolutionHint, setVideoModel, aspectRatioOptions, videoDuration, videoDurationOptions, selectedVideoDurationIssue })', {
     computed, ref, usesJimengVideo, libtvVideoModel, seedanceModelLimits, normalizeScriptVideoResolution,
     resolveScriptVideoResolution, scriptVideoModelResolutions, aicostVideoModelCapabilities, AICOST_VIDEO_RATIOS, LIBTV_VIDEO_RATIOS,
+    updreamVideoModel, resolveScriptVideoCardDuration, scriptVideoModelDuration,
   })
   // The picker first updates the episode's model key, then emits the selected model's capabilities.
   function select(model: string, provider: string, configId = 1) {
     const key = `config:${configId}:${model}`
     state.videoModel.value = key
     state.setVideoModel({ key, model, provider, configId, label: model, minDuration: 4, maxDuration: 30,
-      wholeSeconds: true, maxAudioReferences: 10, maxAudioDuration: 15 })
+      wholeSeconds: true, maxAudioReferences: 10, maxAudioDuration: 15, ...scriptVideoCapabilities(provider, model) })
   }
   return { ...state, select }
 }
+
+test('Updream Seedance 2.0 使用模型画幅，超长分镜需选择有效出片时长', () => {
+  const view = editor()
+  view.selectedCard.value = { id: 'long-shot', duration: 19.1, shots: [] }
+  view.select('sed2', 'updream')
+
+  assert.deepEqual(Array.from(view.aspectRatioOptions.value, (option: { value: string }) => option.value), [...updreamVideoModel('sed2')!.ratios])
+  assert.equal(view.videoDurationOptions.value[0].label, '跟随分镜（20 秒）')
+  assert.deepEqual(Array.from(view.videoDurationOptions.value.slice(1), (option: { value: number }) => option.value),
+    Array.from({ length: 12 }, (_, index) => index + 4))
+  assert.match(view.selectedVideoDurationIssue.value, /最多 15 秒/u)
+
+  view.videoDuration.value = 15
+  assert.equal(view.videoDuration.value, 15)
+  assert.equal(view.selectedVideoDurationIssue.value, '')
+  assert.equal(view.selectedCard.value.duration, 19.1)
+})
 
 test('未设置项目分辨率时保持已存分集兼容值和新模型初始化规则', () => {
   const view = editor()

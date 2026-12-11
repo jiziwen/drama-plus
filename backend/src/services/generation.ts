@@ -7,6 +7,7 @@ import { inlineSeedanceVoice } from './seedance-reference-media.js'
 import { db, getInsertId, schema } from '../db/index.js'
 import { and, desc, eq, gt, isNull, ne, or } from 'drizzle-orm'
 import fs from 'node:fs'
+import { randomUUID } from 'node:crypto'
 import { getAbsolutePath } from '../utils/storage.js'
 import { downloadVideo, safeTaskError } from './video-download.js'
 import { getActiveConfig, getConfigById } from './ai.js'
@@ -31,8 +32,9 @@ import path from 'node:path'
 import sharp from 'sharp'
 import { STORAGE_ROOT } from '../utils/paths.js'
 import { downloadJimengVideo, inspectJimengVideo, JimengCliError, runJimengVideo, withJimengAccount, type JimengVideoRunInput } from './jimeng-cli.js'
+import { JIMENG_VIDEO_WAIT_MS, waitForJimengVideo } from './jimeng-operation-poll.js'
 import { prepareJimengVideo, validateJimengVideo } from './jimeng-video.js'
-import { createLibTVVideoNode, inspectLibTVVideoStatus, LIBTV_GENERATION_TIMEOUT_MS, LIBTV_QUEUE_TIMEOUT_MS, LibTVCliError, libtvProjectId, runLibTVVideo, validateLibTVVideo, withLibTVAccount, withLibTVCanvas, withLibTVRunSlot, type LibTVNode } from './libtv-cli.js'
+import { createLibTVVideoNode, inspectLibTVVideoStatus, LIBTV_GENERATION_TIMEOUT_MS, LIBTV_QUEUE_TIMEOUT_MS, LibTVCliError, libtvProjectId, runLibTVVideo, validateLibTVVideo, withLibTVAccount, withLibTVCanvas, withLibTVGenerationCanvas, withLibTVRunSlot, type LibTVNode } from './libtv-cli.js'
 import { assertVideoCliNotDisconnecting, holdVideoCliSubmission } from './video-cli-tasks.js'
 import { resolveVideoCliAccountId } from './video-cli-accounts.js'
 import { cancelUpstreamVideo } from './video-upstream-cancel.js'
@@ -40,6 +42,10 @@ import { scheduleRetiredUploadCleanup } from './script-video-media-retention.js'
 import { isScriptVideoVoiceModel, sameScriptVideoVoiceOwner, saveGeneratedCharacterVoice, scriptVideoVoiceParam, scriptVideoVoiceTaskScope, scriptVideoVoiceRequest, type ScriptVideoVoiceRequest } from './script-video-voice-generation.js'
 import { ScriptVideoStoreError } from './script-video-store.js'
 import { GALLERY_IMAGE_SIZES, isGalleryImageAspect, type GalleryImageAspect } from './gallery-asset-types.js'
+import { assertUpdreamVideoModelAccess, prepareUpdreamVideo, updreamAvailable, UpdreamCliError, validateUpdreamVideo } from './updream-cli.js'
+import { reserveUpdreamProject } from './updream-project-rotation.js'
+import { commitUpdreamSubmission } from './updream-project-quota.js'
+import { pollUpdreamVideoJob, submitUpdreamVideoJob, updreamSubmissionFailure } from './updream-video-job.js'
 
 type TaskType = 'image' | 'video'
 
@@ -115,6 +121,7 @@ export interface GenerateVideoParams {
   forceNew?: boolean
   allowJimeng?: boolean
   allowLibTV?: boolean
+  allowUpdream?: boolean
   /** 提交时固定的本地账号，切换默认账号不改变已有任务。 */
   videoCliAccountId?: string
   scriptVideoVoice?: ScriptVideoVoiceRequest
@@ -195,6 +202,12 @@ export async function generateVideo(params: GenerateVideoParams, control?: Video
       if (latest?.status === 'failed' && params.forceNew !== true) throw new Error('请先恢复原任务；重新生成需确认可能再次计费')
     }
     const config = await resolveMediaConfig('video', params, voice ? isScriptVideoVoiceModel : undefined)
+    if (config.provider === 'updream') {
+      if (!params.allowUpdream) throw new UpdreamCliError('请通过本机的「剧本转视频」使用 Updream', 'PERMISSION_DENIED')
+      if (!updreamAvailable()) throw new UpdreamCliError('请检查本机 Updream 官方 CLI 的安装及路径', 'UPDREAM_UNAVAILABLE')
+      validateUpdreamVideo(params, config.model)
+      await assertUpdreamVideoModelAccess(config.model, config.apiKey)
+    }
     if (voice && !isScriptVideoVoiceModel(config.provider, config.model))
       throw new ScriptVideoStoreError('请选择即梦积分或 LibTV 的 Seedance 2.0 Mini 视频服务')
     if (config.provider === 'jimeng' || config.provider === 'libtv') {
@@ -311,6 +324,7 @@ async function buildVideoProviderRequest(
 
 /** Build and validate the provider submission locally, without enqueuing a task or sending it. */
 export async function validateVideoSubmissionRequest(config: AIConfig, params: GenerateVideoParams): Promise<void> {
+  if (config.provider === 'updream') { validateUpdreamVideo(params, config.model); return }
   if (config.provider === 'jimeng') return validateJimengVideo(params, config)
   if (config.provider === 'libtv') {
     validateLibTVVideo({ ...params, model: config.model })
@@ -427,6 +441,19 @@ async function processTask(id: number, config: AIConfig) {
         .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.status, 'processing'), eq(schema.sysTask.stage, 'preparing'))).run()
       if (!dispatched.changes) throw new DOMException('视频生成已取消', 'AbortError')
     }
+    if (type === 'video' && config.provider === 'updream') {
+      const project = await reserveUpdreamProject(id, { id: config.id!, apiKey: config.apiKey })
+      const prepared = await prepareUpdreamVideo({ ...params, prompt: record.prompt || '' },
+        record.model || config.model, undefined, config.apiKey, project)
+      const idempotencyKey = randomUUID()
+      const taskParams = commitUpdreamSubmission(id, project, idempotencyKey)
+      if (!taskParams) return
+      record.params = taskParams
+      submittedVideoRequest = true
+      const taskId = await submitUpdreamVideoJob(prepared, idempotencyKey, config.apiKey)
+      if (await markPolling(id, taskId)) await pollTask(record, config, taskId)
+      return
+    }
     if (config.provider === 'jimeng') {
       const input = params.jimeng as JimengVideoRunInput | undefined
       if (!input) throw new Error('缺少即梦视频草稿')
@@ -450,13 +477,18 @@ async function processTask(id: number, config: AIConfig) {
       await withLibTVAccount(params.videoCliAccountId || 'default', () => withLibTVRunSlot(async () => {
         if (db.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, id)).get()?.status === 'canceled') return
         if (Date.now() >= queueDeadline) throw new LibTVCliError('LibTV 排队等待超时，尚未提交生成，请稍后重试', false, 'timeout')
-        const project = await libtvProjectId()
-        const node = await withLibTVCanvas(async () => {
+        const remaining = () => Math.max(1, queueDeadline - Date.now())
+        const node = await withLibTVGenerationCanvas((project, markUsed) => withLibTVCanvas(async () => {
           if (db.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, id)).get()?.status === 'canceled') return undefined
           return createLibTVVideoNode({
             ...params, model: record.model || config.model, prompt: record.prompt || '', generateAudio: params.generateAudio !== 0,
-          }, id, project)
-        }, Math.max(1, queueDeadline - Date.now()), project).catch(async error => {
+          }, id, project, () => {
+            if (db.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, id)).get()?.status === 'canceled') {
+              throw new DOMException('视频生成已取消', 'AbortError')
+            }
+            markUsed()
+          })
+        }, remaining(), project), AbortSignal.timeout(remaining())).catch(async error => {
           await failTask(id, safeTaskError(error), 'submission_not_sent')
           return undefined
         })
@@ -638,6 +670,10 @@ async function processTask(id: number, config: AIConfig) {
   } catch (err: any) {
     const [current] = await db.select().from(schema.sysTask).where(eq(schema.sysTask.id, id))
     if (current?.status === 'canceled' || current?.status === 'completed') return
+    if (current?.provider === 'updream') {
+      await failTask(id, safeTaskError(err), updreamSubmissionFailure(err, submittedVideoRequest))
+      return
+    }
     const uncertain = submittedVideoRequest && current?.type === 'video' && !current.resultUrl
       && (err instanceof TypeError || err instanceof SyntaxError || /timeout|abort|No task_id|API error 5/i.test(err.message))
     await failTask(id, safeTaskError(err), err instanceof JimengAgentResponseError ? 'submission_rejected' : uncertain ? 'submission_unknown'
@@ -709,6 +745,15 @@ async function pollTask(record: SysTaskRecord, config: AIConfig, taskId: string,
 }
 
 async function pollTaskResponse(record: SysTaskRecord, config: AIConfig, taskId: string, recover: boolean) {
+  if (config.provider === 'updream') {
+    const params = parseTaskParams(record.params)
+    return pollUpdreamVideoJob(taskId, params.updreamProject, {
+      canceled: () => db.select({ status: schema.sysTask.status }).from(schema.sysTask)
+        .where(eq(schema.sysTask.id, record.id)).get()?.status === 'canceled',
+      complete: url => handleVideoComplete(record, url, params.duration),
+      fail: (message, code) => failTask(record.id, message, code),
+    }, POLL_PROFILES.video, config.apiKey)
+  }
   if (config.provider === 'jimeng') {
     const input = parseTaskParams(record.params).jimeng as JimengVideoRunInput | undefined
     if (!input || input.submitId !== taskId) throw new Error('未找到原即梦提交信息')
@@ -859,44 +904,36 @@ async function recoverLibTVNode(record: SysTaskRecord, node: LibTVNode, submissi
 }
 
 async function pollJimengTask(record: SysTaskRecord, input: JimengVideoRunInput) {
-  const profile = POLL_PROFILES.video
-  let lastError = ''
-  for (let attempt = 0; attempt < profile.attempts; attempt++) {
-    if (attempt > 0) await new Promise(resolve => setTimeout(resolve, profile.intervalMs))
-    let operation: Awaited<ReturnType<typeof inspectJimengVideo>>
-    try {
-      operation = await inspectJimengVideo(input.projectId, input.submitId, input.profileId)
-    } catch (error) {
-      lastError = safeTaskError(error)
-      continue
-    }
-    if (operation.state === 'failed') {
-      await failTask(record.id, operation.message || '即梦生成失败', 'generation_failed')
-      return
-    }
-    if (operation.state !== 'completed' || !operation.resourceId) continue
-    const duration = operation.duration ?? parseTaskParams(record.params).duration
-    const localPath = `static/videos/jimeng-${input.submitId}.mp4`
-    try {
-      const folder = path.join(STORAGE_ROOT, 'videos')
-      await mkdir(folder, { recursive: true })
-      await db.update(schema.sysTask).set({ stage: 'downloading', updatedAt: now() }).where(eq(schema.sysTask.id, record.id))
-      if (!fs.existsSync(getAbsolutePath(localPath))) {
-        const temporary = await mkdtemp(path.join(folder, '.jimeng-'))
-        try {
-          const output = path.join(temporary, 'result.mp4')
-          await downloadJimengVideo(input.projectId, operation.resourceId, output, input.profileId)
-          if (!(await stat(output)).size) throw new Error('即梦返回了空视频文件')
-          await rename(output, getAbsolutePath(localPath))
-        } finally { await rm(temporary, { recursive: true, force: true }).catch(() => {}) }
-      }
-      await saveCompletedVideo(record, localPath, duration)
-    } catch (error) {
-      await failTask(record.id, safeTaskError(error), 'delivery_failed')
-    }
-    return
+  const createdAt = Date.parse(record.createdAt)
+  const elapsed = Number.isFinite(createdAt) ? Math.max(0, Date.now() - createdAt) : 0
+  const operation = await waitForJimengVideo(
+    signal => inspectJimengVideo(input.projectId, input.submitId, input.profileId, { nodeId: input.nodeId, signal }),
+    () => db.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, record.id)).get()?.status === 'processing',
+    { waitMs: Math.max(0, JIMENG_VIDEO_WAIT_MS - elapsed) },
+  )
+  if (operation.state === 'stopped') return
+  if (operation.state !== 'completed') {
+    return failTask(record.id, operation.message, operation.state === 'failed' ? 'generation_failed' : 'poll_timeout')
   }
-  await failTask(record.id, lastError || '即梦任务仍未返回结果，可恢复原任务继续查询', 'poll_timeout')
+  const duration = operation.duration ?? parseTaskParams(record.params).duration
+  const localPath = `static/videos/jimeng-${input.submitId}.mp4`
+  try {
+    const folder = path.join(STORAGE_ROOT, 'videos')
+    await mkdir(folder, { recursive: true })
+    await db.update(schema.sysTask).set({ stage: 'downloading', updatedAt: now() }).where(eq(schema.sysTask.id, record.id))
+    if (!fs.existsSync(getAbsolutePath(localPath))) {
+      const temporary = await mkdtemp(path.join(folder, '.jimeng-'))
+      try {
+        const output = path.join(temporary, 'result.mp4')
+        await downloadJimengVideo(input.projectId, operation.resourceId, output, input.profileId)
+        if (!(await stat(output)).size) throw new Error('即梦返回了空视频文件')
+        await rename(output, getAbsolutePath(localPath))
+      } finally { await rm(temporary, { recursive: true, force: true }).catch(() => {}) }
+    }
+    await saveCompletedVideo(record, localPath, duration)
+  } catch (error) {
+    await failTask(record.id, safeTaskError(error), 'delivery_failed')
+  }
 }
 
 function resolveVideoDownload(config: AIConfig, taskId?: string | null, videoUrl?: string) {
@@ -1206,6 +1243,8 @@ export async function resumeRecoverableVideoTask(record: SysTaskRecord): Promise
   const readTask = () => db.select().from(schema.sysTask).where(eq(schema.sysTask.id, record.id)).get()
   const current = readTask()
   if (!current || !canRecoverOriginalVideoTask(current) || activeTasks.has(current.id)) return current ?? record
+  // Keep a timed-out Jimeng task visible as unconfirmed until a user queries its original submission.
+  if (current.provider === 'jimeng' && current.status === 'failed' && current.errorCode === 'poll_timeout') return current
   if (current.status === 'failed' && Date.now() - Date.parse(current.updatedAt) < VIDEO_RECOVERY_RETRY_MS) return current
   try {
     await recoverStoredVideoTask(current)
@@ -1314,6 +1353,8 @@ export async function resumeInterruptedTasks() {
       })
     } else if (task.type === 'video' && canRecoverOriginalVideoTask(task)) {
       await resumeRecoverableVideoTask(task)
+    } else if (task.provider === 'updream' && !parseTaskParams(task.params).updreamIdempotencyKey) {
+      await failTask(task.id, VIDEO_REQUEST_NOT_SENT_MESSAGE, 'submission_not_sent')
     } else {
       await failTask(task.id, task.type === 'video' ? '服务中断，提交结果待确认，请先核对上游记录' : '服务重启，生成任务中断，请重试',
         task.type === 'video' ? 'submission_unknown' : 'interrupted')

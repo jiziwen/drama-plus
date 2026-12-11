@@ -37,6 +37,8 @@ import { splitScriptVideoDeliveryPrefix } from './script-video-final-prompt-edit
 import { manualScriptVideoLightingRanges, sceneGradedStyle } from './script-video-lighting-delivery.js'
 import { JimengCliError } from './jimeng-cli.js'
 import { LibTVCliError } from './libtv-cli.js'
+import { UpdreamCliError } from './updream-cli.js'
+import { formatUpdreamReferenceTags, updreamVideoModel } from './updream-video-models.js'
 import { formatJimengScriptPrompt } from './jimeng-reference-labels.js'
 import { LIBTV_VIDEO_RATIOS, libtvVideoModel } from './libtv-video-models.js'
 import { scriptVideoAssetBindingIssues } from './script-video-asset-bindings.js'
@@ -72,6 +74,7 @@ export interface ScriptVideoGenerationInput {
   allowMissingReferences?: boolean
   allowJimeng?: boolean
   allowLibTV?: boolean
+  allowUpdream?: boolean
   videoCliAccountId?: string
 }
 
@@ -192,7 +195,7 @@ async function prepareOpeningFrame(
   const imageUrl = await scriptVideoOpeningImage(source)
   if (!imageUrl && source.manualSeconds !== undefined) throw new Error('手选尾帧不可用，请重新选帧或移除该参考。')
   if (!imageUrl) throw new Error('上一段末镜没有找到稳定的续接画面，请检查上一段视频后再试')
-  const supportsFirstFrame = ['volcengine', 'minimax', 'aliyun'].includes(provider) ||
+  const supportsFirstFrame = ['volcengine', 'minimax', 'aliyun', 'updream'].includes(provider) ||
     provider === 'aicost' && isAicostMiniMaxH3Model(model)
   return {
     previousCardId: source.previousCardId, previousVideoUrl: source.videoUrl,
@@ -326,6 +329,8 @@ function formatScriptVideoPrompt(
 ) {
   const { imageTag, videoTag, audioTag } = scriptVideoDeliveryTags(options)
   const jimeng = options.provider === 'jimeng'
+  const render = options.provider === 'updream' && updreamVideoModel(options.model)
+    ? formatUpdreamReferenceTags : (value: string) => value
   const text = jimeng ? formatJimengScriptPrompt(prompt, images.length, audios.length, videos.length)
     : options.provider === 'aliyun' ? aliyunWanVideoPrompt(prompt) : prompt
   const { style, prefix } = splitScriptVideoPromptStyle(text, stylePreset, value => {
@@ -340,20 +345,20 @@ function formatScriptVideoPrompt(
     },
   })
   return {
-    prompt: text,
-    ...(editableBody !== undefined && { editableBody }),
-    ...(deliveryPrefix.bodyStart > 0 && { bodyStart: deliveryPrefix.bodyStart }),
-    ...(style && { style: { ...style, bodyStart: prefix.length } }),
-    images: images.map((image, i) => ({ ...image, index: i + 1, tag: imageTag(i + 1) })),
+    prompt: render(text),
+    ...(editableBody !== undefined && { editableBody: render(editableBody) }),
+    ...(deliveryPrefix.bodyStart > 0 && { bodyStart: render(text.slice(0, deliveryPrefix.bodyStart)).length }),
+    ...(style && { style: { ...style, bodyStart: render(prefix).length } }),
+    images: images.map((image, i) => ({ ...image, index: i + 1, tag: render(imageTag(i + 1)) })),
     ...(videos.length && {
       videos: videos.map((video, i) => {
         const index = (jimeng ? images.length : 0) + i + 1
-        return { ...video, index, tag: videoTag(index) }
+        return { ...video, index, tag: render(videoTag(index)) }
       }),
     }),
     audios: audios.map((audio, i) => {
       const index = (jimeng ? images.length + videos.length : 0) + i + 1
-      return { ...audio, index, tag: audioTag(index) }
+      return { ...audio, index, tag: render(audioTag(index)) }
     }),
     ...(firstFrameUrl && { firstFrame: promptReference(firstFrameUrl, tailFrameName) }),
   }
@@ -385,6 +390,9 @@ function referenceLimitWarnings(limits: ScriptVideoCapabilities, images: number,
   }
   if (audios && limits.maxAudioReferences === 0) messages.push('当前视频模型或工作流不支持声音参考，请选择支持声音参考的模型')
   else if (limits.maxAudioReferences !== null && audios > limits.maxAudioReferences) messages.push(`所选模型最多支持 ${limits.maxAudioReferences} 段参考音频`)
+  if (limits.maxVideoReferences != null && videos > limits.maxVideoReferences) {
+    messages.push(`所选模型最多支持 ${limits.maxVideoReferences} 段参考视频`)
+  }
   if (limits.maxTotalReferences !== null && images + videos + audios > limits.maxTotalReferences) {
     messages.push(`所选模型最多支持 ${limits.maxTotalReferences} 项${videos ? '参考素材' : '图片与音频参考素材'}`)
   }
@@ -415,6 +423,9 @@ export async function previewScriptVideoPrompt(input: PromptPreviewInput) {
   let assets = input.assets
   let baseline = buildScriptVideoDelivery(card, assets, options)
   const warnings = new Set<string>()
+  if (config?.provider === 'updream' && limits && duration !== undefined && duration > limits.maxDuration) {
+    warnings.add(`所选模型单次最多 ${limits.maxDuration} 秒，请调整生成时长或拆分本段`)
+  }
   if (blackVideoDecision.reason === 'missing-public-media') warnings.add(SCRIPT_VIDEO_BLACK_REFERENCE_MISSING_PUBLIC_BASE_WARNING)
   const invalidImages = new Set<string>(), invalidAudios = new Set<string>()
   // Check only files used by this card. Image conversion, audio decoding and
@@ -531,11 +542,14 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   const seedance = config.provider === 'volcengine' ? seedanceModelLimits(config.model) : null
   const usesAicost = config.provider.toLowerCase() === 'aicost'
   const usesJimeng = config.provider === 'jimeng'
+  const usesUpdream = config.provider === 'updream'
+  const updream = usesUpdream ? updreamVideoModel(config.model) : undefined
   const libtv = config.provider === 'libtv' ? libtvVideoModel(config.model) : undefined
   const aicost = usesAicost ? aicostVideoModelCapabilities(config.model) : null
   const is25 = seedance?.version === '2.5'
   const standardRatios = ['16:9', '9:16', '1:1', '4:3', '3:4']
   const ratios = usesAicost ? aicost?.ratios ?? AICOST_VIDEO_RATIOS : libtv ? LIBTV_VIDEO_RATIOS
+    : updream ? updream.ratios
     : is25 ? [...standardRatios, '21:9', 'adaptive'] : usesJimeng ? [...standardRatios, '21:9'] : standardRatios
   if (!ratios.includes(aspectRatio)) throw new Error('所选画幅无效')
   const size = resolution?.toLowerCase()
@@ -572,14 +586,17 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
     if (references.some(item => item.duration < minAudioDuration || item.duration > capabilities.maxAudioDuration)) throw new Error(`所选模型要求每段参考音频为 ${minAudioDuration}–${capabilities.maxAudioDuration} 秒`)
     if (references.reduce((sum, item) => sum + item.duration, 0) > capabilities.maxAudioDuration + 1e-6) throw new Error(`所选模型要求参考音频总时长不超过 ${capabilities.maxAudioDuration} 秒`)
   }
-  if (references.length && !urls.length && !videoUrls.length && (seedance?.version === '2.0' || config.provider === 'minimax' || usesAicost && isAicostMiniMaxH3Model(model))) throw new Error('参考音频需要至少一张参考图片或视频')
-  const needsPublicMedia = config.provider !== 'comfyui' && !usesJimeng && !libtv
+  if (references.length && !urls.length && !videoUrls.length && !firstFrameUrl &&
+      (updream || seedance?.version === '2.0' || config.provider === 'minimax' || usesAicost && isAicostMiniMaxH3Model(model))) {
+    throw new Error('参考音频需要至少一张参考图片或视频')
+  }
+  const needsPublicMedia = config.provider !== 'comfyui' && !usesJimeng && !libtv && !usesUpdream
   const publicBase = needsPublicMedia && (urls.length || videoUrls.length || references.length) ? publicMediaBaseUrl() : null
-  if (references.length && !publicBase && !usesAicost && !usesJimeng && !libtv && !is25) {
+  if (references.length && !publicBase && !usesAicost && !usesJimeng && !libtv && !usesUpdream && !is25) {
     throw new Error('参考音频为本地文件，需要配置外网可访问的 PUBLIC_BASE_URL 后重试')
   }
   const referenceAudioUrls = references.map(item => item.url)
-  const prompt = delivery.prompt
+  const prompt = updream ? formatUpdreamReferenceTags(delivery.prompt) : delivery.prompt
   if (config.provider === 'minimax' && prompt.length > 7000) throw new Error('MiniMax H3 单次提示词最多 7000 字符，请缩短本段提示词')
   if (config.provider === 'aliyun' && aliyunWanVideoPrompt(prompt).length > 20000) throw new Error('Wan 3.0 单次提示词最多 20000 字符')
   const params = {
@@ -589,6 +606,7 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
     ...(sourceUploadUrls.length && { sourceUploadUrls }),
     ...(usesJimeng && { allowJimeng: input.allowJimeng }),
     ...(libtv && { allowLibTV: input.allowLibTV }),
+    ...(config.provider === 'updream' && { allowUpdream: input.allowUpdream }),
     ...((usesJimeng || libtv) && { videoCliAccountId: input.videoCliAccountId }),
   } satisfies Parameters<typeof generateVideo>[0]
   // The direct API requires public reference URLs. Validate before creating the
@@ -610,8 +628,8 @@ export async function startScriptVideoGeneration(input: ScriptVideoGenerationInp
   let taskId: number
   try { taskId = await generateVideo(prepared.params, control) }
   catch (error) {
-    // CLI 账号、画布与参数检查都在创建生成任务前完成，此时尚未向服务商提交。
-    if (error instanceof JimengCliError || error instanceof LibTVCliError)
+    // An enqueue error occurs before submitting a video generation request.
+    if (error instanceof JimengCliError || error instanceof LibTVCliError || error instanceof UpdreamCliError)
       throw new ScriptVideoGenerationValidationError(safeTaskError(error))
     throw error
   }

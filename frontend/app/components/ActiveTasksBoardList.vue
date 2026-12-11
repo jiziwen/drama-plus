@@ -4,8 +4,31 @@
     <section class="atb-list-card">
       <div class="atb-list-head">
         <div class="atb-list-title-group">
-          <h3>实时任务明细</h3>
-          <span class="atb-count-pill">显示 {{ items.length }} / {{ totalCount }} 项</span>
+          <div class="atb-status-seg" role="tablist" aria-label="切换实时或历史任务">
+            <button
+              type="button"
+              role="tab"
+              class="atb-seg-btn"
+              :class="{ active: viewTab === 'active' }"
+              :aria-selected="viewTab === 'active'"
+              @click="emit('update:viewTab', 'active')"
+            >
+              <span>实时任务明细</span>
+              <span class="atb-tab-num">{{ totalCount }}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="atb-seg-btn"
+              :class="{ active: viewTab === 'history' }"
+              :aria-selected="viewTab === 'history'"
+              @click="emit('update:viewTab', 'history')"
+            >
+              <span>历史任务记录</span>
+              <span class="atb-tab-num">{{ historyTotalCount }}</span>
+            </button>
+          </div>
+          <span class="atb-count-pill">显示 {{ visibleCount }} / {{ activeBaseCount }} 项</span>
         </div>
         <div class="atb-list-controls">
           <div class="atb-search-wrap">
@@ -14,11 +37,11 @@
               :value="search"
               type="search"
               placeholder="搜索项目、分集、片段、渠道或模型…"
-              aria-label="搜索进行中任务"
+              :aria-label="viewTab === 'active' ? '搜索进行中任务' : '搜索历史任务'"
               @input="emit('update:search', ($event.target as HTMLInputElement).value)"
             />
           </div>
-          <div class="atb-status-seg" role="radiogroup" aria-label="按状态筛选">
+          <div v-if="viewTab === 'active'" class="atb-status-seg" role="radiogroup" aria-label="按进行状态筛选">
             <button
               v-for="opt in statusOptions"
               :key="opt.value"
@@ -32,9 +55,24 @@
               {{ opt.label }}
             </button>
           </div>
+          <div v-else class="atb-status-seg" role="radiogroup" aria-label="按历史结果筛选">
+            <button
+              v-for="opt in historyStatusOptions"
+              :key="opt.value"
+              type="button"
+              role="radio"
+              class="atb-seg-btn"
+              :class="{ active: historyStatusFilter === opt.value }"
+              :aria-checked="historyStatusFilter === opt.value"
+              @click="emit('update:historyStatusFilter', opt.value)"
+            >
+              {{ opt.label }}
+            </button>
+          </div>
         </div>
       </div>
 
+      <template v-if="viewTab === 'active'">
       <div v-if="items.length" class="atb-rows">
         <article
           v-for="item in items"
@@ -84,7 +122,7 @@
                 v-if="item.targetRoute"
                 type="button"
                 class="atb-btn"
-                @click="emit('navigate', item)"
+                @click="emit('navigate', item.targetRoute)"
               >
                 <ExternalLink :size="11" aria-hidden="true" />
                 <span>前往查看</span>
@@ -135,40 +173,15 @@
         <strong>{{ totalCount > 0 ? '没有符合筛选条件的进行中任务' : '当前没有进行中的任务' }}</strong>
         <p>{{ totalCount > 0 ? '可清空搜索词或切换上方筛选条件查看全部任务。' : '发起生视频、生图、生分镜、提取资产或配音后，此处会自动实时呈现。' }}</p>
       </div>
-    </section>
+      </template>
 
-    <!-- Collapsible recent finished feed (last 30m) -->
-    <details v-if="recentFinished.length" class="atb-recent">
-      <summary class="atb-recent-summary">
-        <span class="atb-recent-title">
-          <span>近 30 分钟刚结束动态</span>
-          <span v-if="recentOkCount" class="atb-pill-ok">完成 {{ recentOkCount }}</span>
-          <span v-if="recentFailCount" class="atb-pill-err">失败 {{ recentFailCount }}</span>
-        </span>
-        <span class="atb-recent-toggle">点击展开 / 收起</span>
-      </summary>
-      <div class="atb-recent-rows">
-        <div
-          v-for="row in recentFinished"
-          :key="row.id"
-          class="atb-recent-row"
-          :data-reference-asset-kind="ACTIVE_TASK_TYPE_META[row.type].assetKind"
-        >
-          <div class="atb-recent-left">
-            <span class="atb-type-badge">{{ ACTIVE_TASK_TYPE_META[row.type].label }}</span>
-            <strong class="atb-recent-name" :title="row.title">{{ row.title }}</strong>
-            <span class="atb-recent-proj">《{{ row.projectTitle }}》· {{ row.episodeLabel }}</span>
-            <span v-if="row.reason" class="atb-recent-reason" :title="row.reason">· {{ row.reason }}</span>
-          </div>
-          <div class="atb-recent-right">
-            <span>{{ row.provider }}</span>
-            <span v-if="row.durationSec !== null">· {{ formatTaskElapsed(row.durationSec) }}</span>
-            <span class="atb-res-tag" :class="row.ok ? 'is-ok' : 'is-err'">{{ row.ok ? '成功' : '失败' }}</span>
-            <span>{{ formatRelativeTime(row.finishedAt) }}</span>
-          </div>
-        </div>
-      </div>
-    </details>
+      <ActiveTasksBoardHistoryRows
+        v-else
+        :items="historyItems"
+        :total-count="historyTotalCount"
+        @navigate="emit('navigate', $event)"
+      />
+    </section>
   </div>
 </template>
 
@@ -176,29 +189,36 @@
 import { computed, ref } from 'vue'
 import { CheckCircle2, Copy, ExternalLink, Search } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
+import ActiveTasksBoardHistoryRows from './ActiveTasksBoardHistoryRows.vue'
 import {
   ACTIVE_TASK_TYPE_META,
   formatClockTime,
-  formatRelativeTime,
   formatTaskElapsed,
   type ActiveTaskFilterStatus,
+  type ActiveTaskHistoryFilterStatus,
+  type ActiveTaskHistoryItem,
   type ActiveTaskItem,
-  type ActiveTaskRecentItem,
+  type ActiveTaskViewTab,
 } from '~/utils/activeTasksBoard'
 
 const props = defineProps<{
   items: readonly ActiveTaskItem[]
   totalCount: number
-  recentFinished: readonly ActiveTaskRecentItem[]
+  historyItems: readonly ActiveTaskHistoryItem[]
+  historyTotalCount: number
+  viewTab: ActiveTaskViewTab
   search: string
   statusFilter: ActiveTaskFilterStatus
+  historyStatusFilter: ActiveTaskHistoryFilterStatus
   elapsedFor: (item: ActiveTaskItem) => number
 }>()
 
 const emit = defineEmits<{
+  'update:viewTab': [value: ActiveTaskViewTab]
   'update:search': [value: string]
   'update:statusFilter': [value: ActiveTaskFilterStatus]
-  navigate: [item: ActiveTaskItem]
+  'update:historyStatusFilter': [value: ActiveTaskHistoryFilterStatus]
+  navigate: [targetRoute: string | null]
 }>()
 
 const expandedIds = ref<Set<string>>(new Set())
@@ -210,8 +230,14 @@ const statusOptions: Array<{ value: ActiveTaskFilterStatus; label: string }> = [
   { value: 'slow', label: '耗时较长' },
 ]
 
-const recentOkCount = computed(() => props.recentFinished.filter(i => i.ok).length)
-const recentFailCount = computed(() => props.recentFinished.filter(i => !i.ok).length)
+const historyStatusOptions: Array<{ value: ActiveTaskHistoryFilterStatus; label: string }> = [
+  { value: 'all', label: '全部' },
+  { value: 'ok', label: '已完成' },
+  { value: 'fail', label: '失败' },
+]
+
+const visibleCount = computed(() => (props.viewTab === 'active' ? props.items.length : props.historyItems.length))
+const activeBaseCount = computed(() => (props.viewTab === 'active' ? props.totalCount : props.historyTotalCount))
 
 function toggleExpand(id: string) {
   const next = new Set(expandedIds.value)
@@ -273,10 +299,12 @@ async function copyId(id: string) {
   background: var(--surface-input, var(--bg-0)); border: 1px solid var(--border-strong, var(--border));
 }
 .atb-seg-btn {
+  display: inline-flex; align-items: center; gap: 5px;
   padding: 2px 8px; border: 0; border-radius: 6px; background: transparent;
-  color: var(--text-1); font: inherit; font-size: 11px; font-weight: 500; cursor: pointer;
+  color: var(--text-1); font: inherit; font-size: 11px; font-weight: 500; cursor: pointer; white-space: nowrap;
 }
 .atb-seg-btn.active { background: var(--accent-gradient, var(--accent)); color: var(--on-accent, #fff); font-weight: 700; }
+.atb-tab-num { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.85; }
 
 .atb-rows { display: flex; flex-direction: column; }
 .atb-row {
@@ -371,27 +399,6 @@ async function copyId(id: string) {
 .atb-empty { display: grid; place-items: center; gap: 4px; padding: 28px 16px; text-align: center; color: var(--text-2); }
 .atb-empty strong { font-size: 12.5px; color: var(--text-0); }
 .atb-empty p { margin: 0; font-size: 11px; color: var(--text-3); }
-
-.atb-recent { border-radius: 12px; background: var(--surface-raised); border: 1px solid var(--border); overflow: hidden; }
-.atb-recent-summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 12px; font-size: 11.5px; font-weight: 600; color: var(--text-0); cursor: pointer; user-select: none;
-}
-.atb-recent-title { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.atb-pill-ok { padding: 1px 7px; border-radius: 999px; background: var(--success-bg); color: var(--success); font-size: 10.5px; font-family: var(--font-mono); }
-.atb-pill-err { padding: 1px 7px; border-radius: 999px; background: var(--error-bg); color: var(--error); font-size: 10.5px; font-family: var(--font-mono); }
-.atb-recent-toggle { font-size: 11px; font-weight: 500; color: var(--text-2); }
-.atb-recent-rows { border-top: 1px solid var(--border); }
-.atb-recent-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 7px 12px; font-size: 11px; }
-.atb-recent-row + .atb-recent-row { border-top: 1px solid var(--border); }
-.atb-recent-left { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.atb-recent-name { color: var(--text-0); font-weight: 600; }
-.atb-recent-proj { color: var(--text-2); }
-.atb-recent-reason { color: var(--error); font-weight: 600; }
-.atb-recent-right { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.atb-res-tag { padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 600; }
-.atb-res-tag.is-ok { background: var(--success-bg); color: var(--success); }
-.atb-res-tag.is-err { background: var(--error-bg); color: var(--error); }
 
 .atb-radar { position: relative; display: inline-flex; width: 5px; height: 5px; color: var(--accent); }
 .atb-radar::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: atbRadar 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }

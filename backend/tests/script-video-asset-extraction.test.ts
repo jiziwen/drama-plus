@@ -1,17 +1,23 @@
 import assert from 'node:assert/strict'
-import test from 'node:test'
-import {
+import test, { after } from 'node:test'
+import type {
+  ScriptVideoAssetExtractionCheckpoint,
+  ScriptVideoAssetExtractionRunner,
+} from '../src/services/script-video-asset-extraction.js'
+
+process.env.SQLITE_PATH = ':memory:'
+process.env.MYSQL_AUTO_IMPORT = 'false'
+const {
   extractScriptVideoAssets,
   isScriptVideoAssetExtractionResultUnknown,
   isTransientScriptVideoAssetExtractionError,
   scriptVideoSceneAssetsFromHeadings,
-  type ScriptVideoAssetExtractionCheckpoint,
-  type ScriptVideoAssetExtractionRunner,
-} from '../src/services/script-video-asset-extraction.js'
-import { buildScriptVideoAssetPackage } from '../src/services/script-video-asset-package.js'
-import { ScriptVideoInterruptedStreamError } from '../src/services/script-video-model-stream.js'
-import { scanScriptVideoSourceEvidence } from '../src/services/script-video-source-evidence.js'
-import { mergeScriptVideoVoiceDrafts, scriptVideoVoiceProfileDraftSchema } from '../src/services/script-video-voice-profile.js'
+} = await import('../src/services/script-video-asset-extraction.js')
+const { buildScriptVideoAssetPackage } = await import('../src/services/script-video-asset-package.js')
+const { ScriptVideoInterruptedStreamError } = await import('../src/services/script-video-model-stream.js')
+const { scanScriptVideoSourceEvidence } = await import('../src/services/script-video-source-evidence.js')
+const { mergeScriptVideoVoiceDrafts, scriptVideoVoiceProfileDraftSchema } = await import('../src/services/script-video-voice-profile.js')
+after(async () => (await import('../src/db/index.js')).db.$client.close())
 
 const asset = (
   kind: 'character' | 'scene' | 'prop' | 'creature',
@@ -669,16 +675,6 @@ test('分段进度写入失败时不发送下一次模型请求', async () => {
 })
 
 test('一键提取使用所选模型的流式文本响应，整段完成后才写入资产', async t => {
-  const previousDb = process.env.SQLITE_PATH
-  const previousImport = process.env.MYSQL_AUTO_IMPORT
-  process.env.SQLITE_PATH = ':memory:'
-  process.env.MYSQL_AUTO_IMPORT = 'false'
-  t.after(() => {
-    if (previousDb === undefined) delete process.env.SQLITE_PATH
-    else process.env.SQLITE_PATH = previousDb
-    if (previousImport === undefined) delete process.env.MYSQL_AUTO_IMPORT
-    else process.env.MYSQL_AUTO_IMPORT = previousImport
-  })
   const { db, schema } = await import('../src/db/index.js')
   const baseUrl = 'https://asset-extraction.invalid'
   const aicostBaseUrl = 'https://www.aicost.me'

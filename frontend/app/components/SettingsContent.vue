@@ -128,7 +128,7 @@
                 <div class="config-main">
                   <div class="config-line">
                     <span class="config-name">{{ c.name || `${c.provider}-${c.service_type}` }}</span>
-                    <span v-if="isServerVideoCli(c.provider)" class="tag tag-accent">{{ t('settings.jimeng.cli') }}</span>
+                    <span v-if="isServerVideoCli(c.provider) || c.provider === 'updream'" class="tag tag-accent">{{ t('settings.jimeng.cli') }}</span>
                     <span v-else :class="['tag', c.api_key || c.has_secret_key || c.provider === 'comfyui' ? 'tag-success' : 'tag-error']">{{ c.provider === 'comfyui' ? t('settings.comfyui.localService') : c.api_key || c.has_secret_key ? t('settings.ai.hasKey') : t('settings.ai.noKey') }}</span>
                     <span v-if="!c.is_active" class="tag">{{ t('settings.common.disabled') }}</span>
                     <span v-if="c.can_manage === false" class="tag" title="该服务由管理员跨分组共享，仅管理员可修改或删除">跨组共享</span>
@@ -149,11 +149,12 @@
                       {{ modelLabel(m) }}
                     </span>
                   </div>
-                  <div class="config-sub truncate" :class="{ mono: !isServerVideoCli(c.provider) }">{{ c.provider === 'jimeng' ? t('settings.jimeng.billing') : c.provider === 'libtv' ? t('settings.libtv.description') : c.base_url || t('settings.ai.noBaseUrl') }}</div>
+                  <div v-if="c.provider === 'updream'" class="config-sub truncate">{{ t('settings.updream.description') }}</div>
+                  <div v-else class="config-sub truncate" :class="{ mono: !isServerVideoCli(c.provider) }">{{ c.provider === 'jimeng' ? t('settings.jimeng.billing') : c.provider === 'libtv' ? t('settings.libtv.description') : c.base_url || t('settings.ai.noBaseUrl') }}</div>
                 </div>
                 <div class="config-actions">
                 <button v-if="isServerVideoCli(c.provider) && c.can_manage !== false" class="btn btn-ghost btn-sm" @click="startEditCfg(c)">{{ t('settings.jimeng.viewAccount') }}</button>
-                <button v-else-if="!isServerVideoCli(c.provider) && c.can_manage !== false && (st.type === 'text' || ['comfyui', 'aicost', '302ai'].includes(c.provider))" class="btn btn-ghost btn-sm" @click="testExistingCfg(c)">{{ t('settings.ai.test') }}</button>
+                <button v-else-if="!isServerVideoCli(c.provider) && c.can_manage !== false && (st.type === 'text' || ['comfyui', 'aicost', '302ai', 'updream'].includes(c.provider))" class="btn btn-ghost btn-sm" @click="testExistingCfg(c)">{{ t('settings.ai.test') }}</button>
                 <label v-if="c.can_manage !== false" class="config-switch">
                   <input type="checkbox" class="sr-only" :checked="c.is_active" @change="toggleCfg(c)">
                   <span class="switch" :class="{ on: c.is_active }"></span>
@@ -526,6 +527,16 @@
             <label class="field"><span class="field-label">Secret Key (SK)</span><input v-model="cfgForm.secret_key" class="input" type="password" autocomplete="new-password" :placeholder="cfgEditId ? '留空保留已保存的密钥' : '输入即梦 API Secret Key'" /></label>
             <p class="field-hint">即梦 API 使用独立 Token 计费；参考素材需要可供即梦访问的公网链接。</p>
           </template>
+          <UpdreamVideoConfigFields
+            v-else-if="cfgForm.provider === 'updream'"
+            v-model:api-key="updreamApiKey"
+            v-model:project-id="updreamProjectId"
+            :config-id="updreamConfigId"
+            :has-api-key="savedUpdreamApiKey"
+            :selected-models="cfgForm.models"
+            :disabled="cfgOperationPending"
+            @add-model="cfgForm.models = [...new Set([...cfgForm.models, $event])]"
+          />
           <template v-else>
             <label class="field"><span class="field-label">API Key</span><input v-model="cfgForm.api_key" class="input" type="password" placeholder="sk-..." /></label>
             <label class="field"><span class="field-label">Base URL</span><input v-model="cfgForm.base_url" class="input" placeholder="https://..." /></label>
@@ -786,6 +797,7 @@
 <script setup>
 import { Plus, Pencil, Trash2, FileText, ChevronDown, Check, Loader2, Bot, Cpu, Palette, Star, HardDrive, Database, Languages, SunMoon, Film, X, Bell, Users, Activity } from 'lucide-vue-next'
 import BaseSelect from '~/components/BaseSelect.vue'
+import UpdreamVideoConfigFields from '~/components/UpdreamVideoConfigFields.vue'
 import { toast } from 'vue-sonner'
 import { toastError } from '~/composables/useToast'
 import { useI18n } from 'vue-i18n'
@@ -981,6 +993,18 @@ const savedJimengAccessKey = ref('')
 const isServerVideoCli = provider => provider === 'jimeng' || provider === 'libtv'
 const activeVideoCli = computed(() => cfgDialog.value && isServerVideoCli(cfgForm.provider) ? cfgForm.provider : undefined)
 const cfgAccountBinding = ref(null)
+const updreamApiKey = ref('')
+const updreamProjectId = ref('')
+const originalUpdreamProjectId = ref('')
+const updreamProjectPatch = computed(() => updreamProjectId.value.trim() === originalUpdreamProjectId.value
+  ? {} : { updream_project_id: updreamProjectId.value.trim() })
+const savedUpdreamApiKey = ref(false)
+const updreamConfigId = computed(() => cfgAccountBinding.value?.provider === 'updream' ? cfgEditId.value : null)
+watch(cfgDialog, open => { if (!open) updreamApiKey.value = '' })
+watch(() => cfgForm.provider, (provider, previous) => {
+  if (previous === 'updream') updreamApiKey.value = ''
+  if (provider === 'updream') Object.assign(cfgForm, { api_key: '', access_key: '', secret_key: '', base_url: '' })
+}, { flush: 'sync' })
 const cfgSavedForAuthorization = ref(false)
 const cliDialogAccountId = computed(() => {
   const binding = cfgAccountBinding.value
@@ -1126,13 +1150,21 @@ const serviceTypes = computed(() => [
   { type: 'video', label: t('common.serviceType.video') },
 ])
 const providers = ['gemini', 'openai', 'volcengine', 'minimax', 'aliyun', 'comfyui']
+function isLocalUpdreamSettings() {
+  return typeof window !== 'undefined' && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+}
 const providerSelectOptions = computed(() => {
   const available = providers.filter(provider => provider !== 'comfyui' || cfgForm.service_type !== 'text')
     .map(provider => ({ label: provider === 'comfyui' ? 'ComfyUI' : provider, value: provider }))
   if (['text', 'image', 'video'].includes(cfgForm.service_type)) available.push({ label: '302.AI', value: '302ai' })
   if (['text', 'video'].includes(cfgForm.service_type)) available.push({ label: 'AICost', value: 'aicost' })
   if (cfgForm.service_type === 'image') available.push({ label: '火灵灵 · Midjourney', value: 'midjourney' })
-  if (cfgForm.service_type === 'video') available.push({ label: '即梦积分', value: 'jimeng' }, { label: '即梦 API', value: 'jimeng-agent' }, { label: 'LibTV', value: 'libtv' })
+  if (cfgForm.service_type === 'video') {
+    available.push({ label: '即梦积分', value: 'jimeng' }, { label: '即梦 API', value: 'jimeng-agent' }, { label: 'LibTV', value: 'libtv' })
+    if (isLocalUpdreamSettings()) {
+      available.push({ label: 'Updream', value: 'updream' })
+    }
+  }
   return available
 })
 const serviceMeta = computed(() => ({
@@ -1165,6 +1197,7 @@ const providerPresets = {
     jimeng: { label: '即梦积分 · 官方 CLI', baseUrl: '', models: ['jimeng-seedance-2.5'] },
     'jimeng-agent': { label: '即梦 API', baseUrl: 'https://jimeng.jianying.com', models: ['seedance25', 'seedance25_flash', 'seedance20', 'seedance20_fast', 'seedance20_mini'] },
     libtv: { label: 'LibTV · 官方 CLI', baseUrl: '', models: libtvVideoModels },
+    updream: { label: 'Updream', baseUrl: '', models: [] },
   },
 }
 function byType(t) { return cfgs.value.filter(c => c.service_type === t) }
@@ -1172,11 +1205,13 @@ function countActive(t) { return byType(t).filter(c => c.is_active).length }
 function fmtModel(m) { return Array.isArray(m) ? m.join(', ') : m || '—' }
 function presetsByType(type) {
   const group = providerPresets[type] || {}
-  return Object.entries(group).map(([key, preset]) => ({ key, provider: key, ...preset }))
+  return Object.entries(group)
+    .filter(([key]) => key !== 'updream' || isLocalUpdreamSettings())
+    .map(([key, preset]) => ({ key, provider: key, ...preset }))
 }
 function selectCfgProvider(provider) {
   if (cfgOperationPending.value || cfgForm.provider === provider) return
-  if (isServerVideoCli(provider) || provider === 'jimeng-agent') {
+  if (isServerVideoCli(provider) || provider === 'jimeng-agent' || provider === 'updream') {
     applyProviderPreset('video', provider)
     return
   }
@@ -1283,6 +1318,9 @@ function defaultShareGroupIdsForNewCfg() {
 }
 function startAddCfg(t) {
   cfgEditId.value = null
+  updreamApiKey.value = ''
+  updreamProjectId.value = originalUpdreamProjectId.value = ''
+  savedUpdreamApiKey.value = false
   savedJimengAccessKey.value = ''
   cfgAccountBinding.value = null
   cfgSavedForAuthorization.value = false
@@ -1296,6 +1334,9 @@ function startAddCfg(t) {
 function startEditCfg(c) {
   comfyConfigError.value = ''
   cfgEditId.value = c.id
+  updreamApiKey.value = ''
+  updreamProjectId.value = originalUpdreamProjectId.value = c.provider === 'updream' ? c.updream_project_id || '' : ''
+  savedUpdreamApiKey.value = c.provider === 'updream' && c.has_api_key === true
   savedJimengAccessKey.value = c.provider === 'jimeng-agent' ? (c.access_key || '') : ''
   cfgAccountBinding.value = { provider: c.provider, id: c.video_cli_account_id }
   cfgSavedForAuthorization.value = false
@@ -1306,7 +1347,7 @@ function startEditCfg(c) {
   Object.assign(cfgForm, {
     name: c.name || '',
     provider: c.provider,
-    api_key: c.api_key || '',
+    api_key: c.provider === 'updream' ? '' : c.api_key || '',
     access_key: c.access_key || '',
     secret_key: '',
     base_url: c.base_url || '',
@@ -1335,6 +1376,11 @@ async function testCfgPayload(payload) {
   }
 }
 async function testDraftCfg() {
+  if (cfgForm.provider === 'updream') {
+    const apiKey = updreamApiKey.value.trim()
+    return testCfgPayload({ service_type: 'video', provider: 'updream', model: [...cfgForm.models], ...updreamProjectPatch.value,
+      ...(apiKey && { api_key: apiKey }), ...(updreamConfigId.value && { config_id: updreamConfigId.value }) })
+  }
   let comfyui
   try { comfyui = comfyOptions(); comfyConfigError.value = '' }
   catch (error) { comfyConfigError.value = error.message; return }
@@ -1350,6 +1396,7 @@ async function testDraftCfg() {
 }
 async function testExistingCfg(c) {
   startEditCfg(c)
+  if (c.provider === 'updream') return testDraftCfg()
   await testCfgPayload({
     service_type: c.service_type,
     provider: c.provider,
@@ -1378,13 +1425,16 @@ async function saveCfg() {
     const comfyui = comfyOptions()
     comfyConfigError.value = ''
     const isCli = isServerVideoCli(cfgForm.provider)
+    const updreamKey = updreamApiKey.value.trim()
     const payload = {
       name: cfgForm.name,
       provider: cfgForm.provider,
-      api_key: isCli ? '' : cfgForm.provider === 'jimeng-agent'
-        ? (cfgForm.secret_key ? JSON.stringify({ accessKey: cfgForm.access_key, secretKey: cfgForm.secret_key }) : '')
-        : cfgForm.api_key,
-      base_url: isCli ? '' : cfgForm.base_url,
+      ...(cfgForm.provider === 'updream'
+        ? { base_url: '', ...updreamProjectPatch.value, ...(updreamKey && { api_key: updreamKey }) }
+        : { base_url: isCli ? '' : cfgForm.base_url,
+          api_key: isCli ? '' : cfgForm.provider === 'jimeng-agent'
+            ? (cfgForm.secret_key ? JSON.stringify({ accessKey: cfgForm.access_key, secretKey: cfgForm.secret_key }) : '')
+            : cfgForm.api_key }),
       model: models,
       temperature,
       comfyui,

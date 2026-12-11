@@ -111,8 +111,8 @@ export function stripUnboundScriptVideoVoiceGuideRows(prompt: string, boundTags:
   const heading = /^参考素材[：:][ \t]*\r?\n/u.exec(prompt)?.[0]
   if (!heading) return prompt
   const rows = /^(?:[^\r\n]+(?:\r?\n|$))*/u.exec(prompt.slice(heading.length))?.[0] ?? ''
-  const kept = rows.replace(/^[ \t]*(@?音频\d+|<Audio \d+>) (?:是 [^\r\n]+ 的(?:配音音色参考(?:（声音素材：[^\r\n]+）)?，只参考音色，不照搬音频中的内容|声音参考，按本段标注使用)|也用于 [^\r\n]+ 的配音音色)。[ \t]*(?:\r?\n|$)/gmu,
-    (line, tag: string) => boundTags.has(tag) ? line : '')
+  const kept = rows.replace(/^[ \t]*(\[@音频\d+\]|@?音频\d+|<Audio \d+>) (?:是 [^\r\n]+ 的(?:配音音色参考(?:（声音素材：[^\r\n]+）)?，只参考音色，不照搬音频中的内容|声音参考，按本段标注使用)|也用于 [^\r\n]+ 的配音音色)。[ \t]*(?:\r?\n|$)/gmu,
+    (line, tag: string) => boundTags.has(tag) || tag.startsWith('[') && boundTags.has(tag.slice(1, -1)) ? line : '')
   if (kept === rows) return prompt
   const body = prompt.slice(heading.length + rows.length)
   return kept ? heading + kept + body : body.replace(/^(?:[ \t]*\r?\n)+/u, '')
@@ -176,7 +176,7 @@ export function syncScriptVideoFinalPromptEditDisplay(
     const deliveredGuide = extractGuide(deliveredText)
     if (deliveredGuide?.rows.length) {
       const tagOf = (line: string) =>
-        /^(@图片\d+|图\d+|<Picture \d+>|@?音频\d+|<Audio \d+>|@?视频\d+)/u.exec(line.trimStart())?.[1]
+        /^(\[@(?:图片|音频|视频)\d+\]|@图片\d+|图\d+|<Picture \d+>|@?音频\d+|<Audio \d+>|@?视频\d+)/u.exec(line.trimStart())?.[1]
       const editGuide = extractGuide(text)
       if (!editGuide) {
         text = `参考素材：\n${deliveredGuide.rows.join('\n')}\n\n${text}`
@@ -215,11 +215,11 @@ const REFERENCE_GUIDE_HEADING = /^参考素材[：:][ \t]*\n/u
 const CONTINUITY_BOILERPLATE = /^请同时参考以上素材，保持人物形象、(?:人物音色|人物衣着)、场景、道具和画面的连续性。[ \t]*(?:\n|$)/u
 const CAST_CONTINUITY_BOILERPLATE = /^各角色沿用各自参考图的脸、发型和服装。各镜的走位、动作与画内对白由该镜指定的人物完成。[ \t]*(?:\n|$)/u
 const BLACK_VIDEO_BOILERPLATE = /^(?:@?视频\d+|@?图\d+|<Video \d+>) 为纯黑占位视频，不参与本段视频制作，请完全忽略其画面、(?:运镜|动作)与声音。[ \t]*(?:\n|$)/u
-const OPENING_FRAME_BOILERPLATE = /^(?:以(?:@?图片\d+|@?图\d+|图\d+|<Picture \d+>)作为(?:本段首帧，这是从上一段成片[^\n]+开场保持该帧的构图、机位、角色站位和道具状态，接着完成当前动作，再按本段分镜继续。|尾帧参考。)|本次提交的首帧是从上一段成片[^\n]+开场保持该帧的构图、机位、角色站位和道具状态，接着完成当前动作，再按本段分镜继续。)[ \t]*(?:\n|$)/u
+const OPENING_FRAME_BOILERPLATE = /^(?:以(?:\[@图片\d+\]|@?图片\d+|@?图\d+|图\d+|<Picture \d+>)作为(?:本段首帧，这是从上一段成片[^\n]+开场保持该帧的构图、机位、角色站位和道具状态，接着完成当前动作，再按本段分镜继续。|尾帧参考。)|本次提交的首帧是从上一段成片[^\n]+开场保持该帧的构图、机位、角色站位和道具状态，接着完成当前动作，再按本段分镜继续。)[ \t]*(?:\n|$)/u
 const SPACE_CONTINUITY_BOILERPLATE = /^本段全程在[^\n]+，机位和景别随分镜变化，拍摄空间保持一致。[ \t]*(?:\n|$)/u
 const LIGHTING_PLAN_HEADING = /^分镜光线与影调（[^）\n]+）[：:][ \t]*\n/u
-const INLINE_IMAGE_HEADER_PARAGRAPH = /^(?:(?:@?图片\d+|@?图\d+|图\d+|<Picture \d+>)(?:\s+[^\n（）]+（[^（）\n]+）|\s+是\s+[^\n。]+参考图(?:（[^（）\n]+）)?。))(?:，(?:@?图片\d+|@?图\d+|图\d+|<Picture \d+>)(?:\s+[^\n（）]+（[^（）\n]+）|\s+是\s+[^\n。]+参考图(?:（[^（）\n]+）)?。))*$/u
-const INLINE_VOICE_LINE = /^[^\n]+的(?:角色|对白|配音)音色参考(?:@?音频\d+|@?图\d+|<Audio \d+>)，只参考音色，不照搬音频中的内容。[ \t]*$/u
+const INLINE_IMAGE_HEADER_PARAGRAPH = /^(?:(?:\[@图片\d+\]|@?图片\d+|@?图\d+|图\d+|<Picture \d+>)(?:\s+[^\n（）]+（[^（）\n]+）|\s+是\s+[^\n。]+参考图(?:（[^（）\n]+）)?。))(?:，(?:\[@图片\d+\]|@?图片\d+|@?图\d+|图\d+|<Picture \d+>)(?:\s+[^\n（）]+（[^（）\n]+）|\s+是\s+[^\n。]+参考图(?:（[^（）\n]+）)?。))*$/u
+const INLINE_VOICE_LINE = /^[^\n]+的(?:角色|对白|配音)音色参考(?:\[@音频\d+\]|@?音频\d+|@?图\d+|<Audio \d+>)，只参考音色，不照搬音频中的内容。[ \t]*$/u
 
 function consumeParagraph(text: string): { paragraph: string; nextIndex: number } {
   const blank = /\n[ \t]*\n/u.exec(text)

@@ -28,19 +28,19 @@
       <div class="atb-kpi-frame">
         <div class="atb-kpi-inner atb-kpi-ring-layout atb-sheen">
           <div class="atb-kpi-ring-copy">
-            <span class="atb-kpi-label">今日累计产出</span>
+            <span class="atb-kpi-label">{{ rangeSummary.label }}累计产出</span>
             <div class="atb-kpi-value-row">
-              <span class="atb-kpi-num">{{ board.summary.todayCompleted }}</span>
+              <span class="atb-kpi-num">{{ rangeSummary.completed }}</span>
               <span class="atb-rate-text">
-                {{ board.summary.todaySuccessRate !== null ? `成功率 ${board.summary.todaySuccessRate}%` : '暂无完成' }}
+                {{ rangeSummary.successRate !== null ? `成功率 ${rangeSummary.successRate}%` : '暂无完成' }}
               </span>
             </div>
             <div class="atb-kpi-sub">
-              成功 <strong class="is-ok">{{ board.summary.todayCompleted }}</strong>
-              · 失败 <strong class="is-err">{{ board.summary.todayFailed }}</strong>
+              成功 <strong class="is-ok">{{ rangeSummary.completed }}</strong>
+              · 失败 <strong class="is-err">{{ rangeSummary.failed }}</strong>
             </div>
           </div>
-          <svg width="48" height="48" viewBox="0 0 60 60" class="atb-ring-svg" :aria-label="`今日成功率 ${ringLabel}`">
+          <svg width="48" height="48" viewBox="0 0 60 60" class="atb-ring-svg" :aria-label="`${rangeSummary.label}成功率 ${ringLabel}`">
             <circle cx="30" cy="30" r="24" fill="none" class="atb-ring-track" stroke-width="4" />
             <circle
               cx="30"
@@ -62,8 +62,8 @@
       <div class="atb-kpi-frame">
         <div class="atb-kpi-inner atb-sheen">
           <div class="atb-kpi-head">
-            <span class="atb-kpi-label">今日平均耗时</span>
-            <span class="atb-kpi-hint">近 24h</span>
+            <span class="atb-kpi-label">{{ rangeSummary.label }}平均耗时</span>
+            <span class="atb-kpi-hint">{{ latencyHint }}</span>
           </div>
           <div class="atb-latency-grid">
             <div class="atb-latency-cell" data-reference-asset-kind="role">
@@ -116,7 +116,7 @@
       <section class="atb-panel atb-type-panel">
         <div class="atb-panel-head">
           <div>
-            <h3>进行中任务类型分布</h3>
+            <h3>{{ isHistoryView ? `${rangeSummary.label}历史任务类型分布` : '进行中任务类型分布' }}</h3>
             <p>点击分类胶囊可快速筛选下方任务明细</p>
           </div>
           <button v-if="selectedType !== 'all'" type="button" class="atb-link-btn" @click="emit('update:selectedType', 'all')">
@@ -124,15 +124,15 @@
           </button>
         </div>
         <div class="atb-stacked-bar">
-          <template v-if="totalActive > 0">
+          <template v-if="displayTypeTotal > 0">
             <div
               v-for="typeKey in ACTIVE_TASK_TYPES"
               :key="typeKey"
-              v-show="board.typeCounts[typeKey] > 0"
+              v-show="displayTypeCounts[typeKey] > 0"
               class="atb-stacked-seg"
               :data-reference-asset-kind="ACTIVE_TASK_TYPE_META[typeKey].assetKind"
-              :style="{ width: `${(board.typeCounts[typeKey] / totalActive) * 100}%` }"
-              :title="`${ACTIVE_TASK_TYPE_META[typeKey].label} ${board.typeCounts[typeKey]} 项`"
+              :style="{ width: `${(displayTypeCounts[typeKey] / displayTypeTotal) * 100}%` }"
+              :title="`${ACTIVE_TASK_TYPE_META[typeKey].label} ${displayTypeCounts[typeKey]} 项`"
             />
           </template>
         </div>
@@ -150,7 +150,7 @@
               <span class="atb-type-dot" aria-hidden="true" />
               <span class="atb-type-name">{{ ACTIVE_TASK_TYPE_META[typeKey].label }}</span>
             </span>
-            <strong class="atb-type-count">{{ board.typeCounts[typeKey] }}</strong>
+            <strong class="atb-type-count">{{ displayTypeCounts[typeKey] }}</strong>
           </button>
         </div>
       </section>
@@ -158,16 +158,16 @@
       <section class="atb-panel atb-proj-panel">
         <div class="atb-panel-head">
           <div>
-            <h3>活跃项目排行</h3>
-            <p>点击项目过滤对应进行中任务</p>
+            <h3>{{ isHistoryView ? `${rangeSummary.label}项目产出排行` : '活跃项目排行' }}</h3>
+            <p>{{ isHistoryView ? '点击项目过滤对应历史任务' : '点击项目过滤对应进行中任务' }}</p>
           </div>
           <button v-if="selectedProject !== 'all'" type="button" class="atb-link-btn" @click="emit('update:selectedProject', 'all')">
             全部项目
           </button>
         </div>
-        <div v-if="board.projects.length" class="atb-proj-list">
+        <div v-if="displayProjects.length" class="atb-proj-list">
           <button
-            v-for="proj in board.projects.slice(0, 4)"
+            v-for="proj in displayProjects.slice(0, 4)"
             :key="proj.title"
             type="button"
             class="atb-proj-item atb-sheen"
@@ -176,18 +176,18 @@
           >
             <div class="atb-proj-top">
               <span class="atb-proj-title" :title="proj.title">《{{ proj.title }}》</span>
-              <strong class="atb-proj-active">{{ proj.active }} 项进行中</strong>
+              <strong class="atb-proj-active">{{ proj.badge }}</strong>
             </div>
             <div class="atb-bar-track">
-              <div class="atb-bar-fill atb-bar-accent" :style="{ width: `${Math.round((proj.active / Math.max(1, totalActive)) * 100)}%` }" />
+              <div class="atb-bar-fill atb-bar-accent" :style="{ width: `${proj.percent}%` }" />
             </div>
             <div class="atb-proj-sub">
               <span>执行 <strong>{{ proj.running }}</strong> · 排队 <strong>{{ proj.queued }}</strong></span>
-              <span>今日已完 <strong>{{ proj.todayDone }}</strong></span>
+              <span>{{ proj.doneLabel }} <strong>{{ proj.doneCount }}</strong><template v-if="proj.failedCount"> · 失败 {{ proj.failedCount }}</template></span>
             </div>
           </button>
         </div>
-        <div v-else class="atb-empty-mini">当前所有项目均处于空闲状态</div>
+        <div v-else class="atb-empty-mini">{{ isHistoryView ? '所选时间范围内暂无项目记录' : '当前所有项目均处于空闲状态' }}</div>
       </section>
     </div>
   </div>
@@ -201,10 +201,12 @@ import {
   formatTaskElapsed,
   type ActiveTasksBoardSnapshot,
   type ActiveTaskType,
+  type ActiveTaskViewTab,
 } from '~/utils/activeTasksBoard'
 
 const props = defineProps<{
   board: ActiveTasksBoardSnapshot
+  viewTab?: ActiveTaskViewTab
   selectedType: ActiveTaskType | 'all'
   selectedProject: string | 'all'
 }>()
@@ -214,12 +216,59 @@ const emit = defineEmits<{
   'update:selectedProject': [value: string | 'all']
 }>()
 
-const totalActive = computed(() => props.board.summary.activeTotal)
+const isHistoryView = computed(() => props.viewTab === 'history')
+const rangeSummary = computed(() =>
+  props.board.rangeSummary ?? {
+    completed: props.board.summary.todayCompleted,
+    failed: props.board.summary.todayFailed,
+    successRate: props.board.summary.todaySuccessRate,
+    label: '今日',
+  },
+)
+const latencyHint = computed(() =>
+  props.board.range && props.board.range.preset !== 'today' ? props.board.range.label : '近 24h',
+)
+
+const displayTypeCounts = computed(() =>
+  isHistoryView.value && props.board.historyTypeCounts ? props.board.historyTypeCounts : props.board.typeCounts,
+)
+const displayTypeTotal = computed(() =>
+  ACTIVE_TASK_TYPES.reduce((acc, k) => acc + (displayTypeCounts.value[k] ?? 0), 0),
+)
+
+const displayProjects = computed(() => {
+  if (isHistoryView.value) {
+    const list = props.board.historyProjects ?? []
+    const maxVal = Math.max(1, ...list.map(p => p.rangeDone + p.rangeFailed))
+    return list.map(p => ({
+      title: p.title,
+      badge: `${p.rangeDone + p.rangeFailed} 条记录`,
+      percent: Math.round(((p.rangeDone + p.rangeFailed) / maxVal) * 100),
+      running: p.running,
+      queued: p.queued,
+      doneLabel: `${rangeSummary.value.label}已完`,
+      doneCount: p.rangeDone,
+      failedCount: p.rangeFailed,
+    }))
+  }
+  const total = Math.max(1, props.board.summary.activeTotal)
+  return props.board.projects.map(p => ({
+    title: p.title,
+    badge: `${p.active} 项进行中`,
+    percent: Math.round((p.active / total) * 100),
+    running: p.running,
+    queued: p.queued,
+    doneLabel: '今日已完',
+    doneCount: p.todayDone,
+    failedCount: 0,
+  }))
+})
+
 const ringLabel = computed(() =>
-  props.board.summary.todaySuccessRate !== null ? `${Math.round(props.board.summary.todaySuccessRate)}%` : '—',
+  rangeSummary.value.successRate !== null ? `${Math.round(rangeSummary.value.successRate)}%` : '—',
 )
 const ringDashOffset = computed(() => {
-  const rate = props.board.summary.todaySuccessRate
+  const rate = rangeSummary.value.successRate
   if (rate === null) return 150.8
   return Number((150.8 * (1 - Math.max(0, Math.min(100, rate)) / 100)).toFixed(2))
 })

@@ -20,6 +20,7 @@ function createPickers(configs, listConfigs = async () => configs.value) {
     if (name === 'vue') return {...vue, onMounted: fn => currentHooks.mounted.push(fn), onBeforeUnmount: fn => currentHooks.unmount.push(fn)}
     if (name === '~/composables/useApi') return {aiConfigAPI:{list:async type => { assert.equal(type, 'video'); requests++; return listConfigs() }}}
     if (name.endsWith('/script-video-capabilities')) return {scriptVideoCapabilities: (_provider, model) => model === 'unsupported' ? null : {minDuration:1, maxDuration:10, wholeSeconds:true, maxAudioReferences:0, maxAudioDuration:0}}
+    if (name.endsWith('/updream-video-models')) return {updreamVideoModel: () => undefined}
     throw Error(name)
   }, useSettingsPanel: () => ({revision}), useSiteSession: () => ({account}),
   useActiveGroup: () => ({ activeGroup, revision: groupRevision, loaded: vue.ref(true), ensureLoaded: async () => {} }),

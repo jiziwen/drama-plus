@@ -269,7 +269,9 @@ const args = process.argv.slice(2);
 fs.appendFileSync(path.join(__dirname, 'commands.jsonl'), JSON.stringify(args) + '\n');
 const counterPath = path.join(__dirname, 'counter.json');
 const state = JSON.parse(fs.readFileSync(counterPath, 'utf8'));
-if (args[0] === 'project') {
+if (args[0] === 'account' && args[1] === 'info') {
+  console.log(JSON.stringify({ user: { uuid: 'fixture-platform-account' } }));
+} else if (args[0] === 'project') {
   console.log(JSON.stringify({ uuid: args[1] }));
 } else if (args[0] === 'upload') {
   console.log(JSON.stringify({ nodeKey: 'media-node-shared' }));

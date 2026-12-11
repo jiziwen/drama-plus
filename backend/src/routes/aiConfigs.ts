@@ -19,6 +19,10 @@ import { libtvVideoModels } from '../services/libtv-video-models.js'
 import { createVideoCliAccount, listVideoCliAccounts, removeVideoCliAccount, resolveVideoCliAccountId, VideoCliAccountError, type VideoCliAccountProvider } from '../services/video-cli-accounts.js'
 import { assertVideoCliNotDisconnecting } from '../services/video-cli-tasks.js'
 import { hasLoopbackAccess, hasPrivateGatewayAccess } from '../utils/private-access.js'
+import { readUpdreamApiKey, readUpdreamProjectId } from '../services/updream-config.js'
+import { parseUpdreamProjectId } from '../services/updream-project-settings.js'
+import { isUpdreamModelList } from '../services/updream-video-job.js'
+import { denyUpdreamRemoteAccess, testUpdreamConfig, updreamConfigRoutes } from './updream-config.js'
 import { trustedSiteLoginScope } from './site-session.js'
 import {
   AccessControlError,
@@ -36,6 +40,7 @@ import { getAiConfigGroupIds, getAiConfigGroupIdsMap, setAiConfigGroupIds } from
 
 const app = new Hono()
 const libtvPrivateAccess = (c: Parameters<typeof hasLoopbackAccess>[0]) => hasLoopbackAccess(c) || hasPrivateGatewayAccess(c)
+app.route('/updream', updreamConfigRoutes)
 const denyLibTVAccess = (c: Parameters<typeof hasLoopbackAccess>[0]) => c.json({ code: 403, message: '请通过私有站点设置 LibTV 官方 CLI 服务' }, 403)
 const isLibTVModelList = (models: unknown) =>
   Array.isArray(models) && models.length > 0 && models.every(model => libtvVideoModels.includes(model))
@@ -138,6 +143,11 @@ function withParsedFields(r: any, ctx?: AccessContext, ownerGroupIds?: string[])
     delete result.api_key
     result.access_key = credentials?.accessKey || ''
     result.has_secret_key = !!credentials?.secretKey
+  }
+  if (String(r.provider).toLowerCase() === 'updream') {
+    result.api_key = ''
+    result.has_api_key = !!r.apiKey
+    result.updream_project_id = parseUpdreamProjectId(r.settings) ?? null
   }
   return result
 }
@@ -369,6 +379,21 @@ app.post('/', async (c) => {
   const jimeng = String(body.provider).toLowerCase() === 'jimeng'
   const jimengAgent = String(body.provider).toLowerCase() === 'jimeng-agent'
   const libtv = String(body.provider).toLowerCase() === 'libtv'
+  const updream = String(body.provider).toLowerCase() === 'updream'
+  let updreamKey: string | undefined
+  let updreamProjectId: string | undefined
+  if (updream) {
+    if (!hasLoopbackAccess(c)) return denyUpdreamRemoteAccess(c)
+    if (!isUpdreamModelList(body.model ?? [])) return badRequest(c, '请填写有效的 Updream 模型 ID')
+    try {
+      updreamKey = readUpdreamApiKey(body.api_key)
+      updreamProjectId = readUpdreamProjectId(body.updream_project_id)
+    } catch (error) {
+      const handled = respondAccessError(c, error)
+      if (handled) return handled
+      throw error
+    }
+  }
   const agentCredentials = jimengAgent ? parseJimengAgentCredentials(body.api_key) : null
   if (jimengAgent && (!agentCredentials || !validJimengAgentBaseUrl(body.base_url))) {
     return badRequest(c, '即梦 API 需要有效的 Access Key、Secret Key 和官方地址')
@@ -397,16 +422,17 @@ app.post('/', async (c) => {
   const settings = {
     ...(temperature !== null && { temperature }),
     ...(comfyui && { comfyui }),
+    ...(updreamProjectId && { updreamProjectId }),
   }
 
   const rowValues = {
     serviceType: body.service_type,
-    provider: jimeng ? 'jimeng' : jimengAgent ? 'jimeng-agent' : libtv ? 'libtv' : body.provider,
+    provider: jimeng ? 'jimeng' : jimengAgent ? 'jimeng-agent' : libtv ? 'libtv' : updream ? 'updream' : body.provider,
     name: body.name || `${body.provider}-${body.service_type}`,
     ownerUsername: owner.ownerUsername,
     ownerGroupId: owner.ownerGroupId,
-    baseUrl: jimengAgent ? JIMENG_AGENT_BASE_URL : jimeng || libtv ? '' : body.base_url || '',
-    apiKey: jimengAgent ? JSON.stringify(agentCredentials) : jimeng || libtv ? '' : body.api_key || '',
+    baseUrl: jimengAgent ? JIMENG_AGENT_BASE_URL : jimeng || libtv || updream ? '' : body.base_url || '',
+    apiKey: jimengAgent ? JSON.stringify(agentCredentials) : updream ? updreamKey || '' : jimeng || libtv ? '' : body.api_key || '',
     model: JSON.stringify(body.model || []),
     priority: body.priority || 0,
     isActive: true,
@@ -432,6 +458,9 @@ app.post('/', async (c) => {
 // POST /ai-configs/test
 app.post('/test', async (c) => {
   const body = await c.req.json()
+  if (body.service_type === 'video' && String(body.provider).toLowerCase() === 'updream') {
+    return testUpdreamConfig(c, body)
+  }
   if (String(body.provider).toLowerCase() === 'jimeng-agent') {
     return badRequest(c, '即梦 API 暂不支持连接测试')
   }
@@ -641,6 +670,25 @@ app.put('/:id', async (c) => {
     updates.apiKey = ''
   }
   const libtv = String(provider).toLowerCase() === 'libtv'
+  const updream = String(provider).toLowerCase() === 'updream'
+  const updateUpdreamProject = updream ? 'updream_project_id' in body : existing.provider === 'updream'
+  let updreamProjectId: string | undefined
+  if ((updream || existing.provider === 'updream') && !hasLoopbackAccess(c)) return denyUpdreamRemoteAccess(c)
+  if (updream) {
+    const models = 'model' in body ? body.model : JSON.parse(existing.model || '[]')
+    if (!isUpdreamModelList(models)) return badRequest(c, '请填写有效的 Updream 模型 ID')
+    try {
+      const key = readUpdreamApiKey(body.api_key) ?? (existing.provider === 'updream' ? existing.apiKey : '')
+      if (updateUpdreamProject) updreamProjectId = readUpdreamProjectId(body.updream_project_id)
+      Object.assign(updates, { provider: 'updream', baseUrl: '', apiKey: key })
+    } catch (error) {
+      const handled = respondAccessError(c, error)
+      if (handled) return handled
+      throw error
+    }
+  } else if (existing.provider === 'updream' && !body.api_key) {
+    updates.apiKey = ''
+  }
   if ((libtv || existing.provider === 'libtv') && !libtvPrivateAccess(c)) return denyLibTVAccess(c)
   if (libtv) {
     const models = 'model' in body ? body.model : JSON.parse(existing.model || '[]')
@@ -651,7 +699,7 @@ app.put('/:id', async (c) => {
   }
   if ('priority' in body) updates.priority = body.priority
   if ('is_active' in body) updates.isActive = body.is_active
-  if ('temperature' in body || 'comfyui' in body) {
+  if ('temperature' in body || 'comfyui' in body || updateUpdreamProject) {
     let settings: Record<string, unknown> = {}
     try {
       const saved = JSON.parse(existing.settings || '{}')
@@ -669,6 +717,10 @@ app.put('/:id', async (c) => {
         if (body.comfyui == null) delete settings.comfyui
         else settings.comfyui = validateComfySettings(body.comfyui)
       } catch (error: any) { return badRequest(c, error.message) }
+    }
+    if (updateUpdreamProject) {
+      if (updreamProjectId) settings.updreamProjectId = updreamProjectId
+      else delete settings.updreamProjectId
     }
     updates.settings = Object.keys(settings).length ? JSON.stringify(settings) : null
   }
@@ -727,6 +779,7 @@ app.delete('/:id', async (c) => {
     try { requireJimengPrivateAccess(c) } catch { return denyJimengPrivateAccess(c) }
   }
   if (provider === 'libtv' && !hasLoopbackAccess(c) && !trustedSiteLoginScope(c)) return denyLibTVAccess(c)
+  if (provider === 'updream' && !hasLoopbackAccess(c)) return denyUpdreamRemoteAccess(c)
   if (!existing.accountId && serviceType === 'video' && (provider === 'jimeng' || provider === 'libtv')) {
     const other = db.select({ id: configs.id }).from(configs).where(and(
       eq(configs.provider, provider), eq(configs.serviceType, serviceType), ne(configs.id, id),

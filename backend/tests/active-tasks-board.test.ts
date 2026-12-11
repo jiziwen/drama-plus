@@ -159,3 +159,82 @@ test('buildActiveTasksBoard 聚合生视频/生图/生分镜/生资产/配音并
     await fs.rm(dir, { recursive: true, force: true })
   }
 })
+
+test('buildActiveTasksBoard 支持按昨天 / 近7天 / 自定义日期查询历史任务并隔离权限', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'active-tasks-board-hist-'))
+  const store = new ScriptVideoStore(dir)
+  const insertedTaskIds: number[] = []
+
+  const now = new Date()
+  const threeDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 3, 14, 30, 0)
+  const threeDaysAgoStart = new Date(threeDaysAgo.getTime() - 95_000)
+  const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  const targetYmd = ymd(threeDaysAgo)
+
+  try {
+    const project = await store.create('历史回溯测试剧', undefined, { ownerUsername: 'alice', ownerGroupId: null })
+    const projectId = project.id
+    const episodeId = project.episodes[0]!.id
+
+    const [pastOkTask] = db
+      .insert(schema.sysTask)
+      .values({
+        type: 'image',
+        status: 'completed',
+        stage: 'completed',
+        provider: 'jimeng',
+        model: 'jimeng-3.0',
+        ownerUsername: 'alice',
+        params: JSON.stringify({ scriptVideoAsset: { projectId, assetId: 'a1', assetName: '历史角色图' } }),
+        createdAt: threeDaysAgoStart.toISOString(),
+        updatedAt: threeDaysAgo.toISOString(),
+        completedAt: threeDaysAgo.toISOString(),
+      })
+      .returning({ id: schema.sysTask.id })
+      .all()
+    insertedTaskIds.push(pastOkTask!.id)
+
+    await store.mutateEpisode(projectId, episodeId, (record) => {
+      record.jobs.push({
+        id: 'job-sb-past-fail',
+        projectId,
+        episodeId,
+        action: 'storyboard',
+        status: 'failed',
+        error: '历史测试模型超时',
+        createdAt: threeDaysAgoStart.toISOString(),
+        updatedAt: threeDaysAgo.toISOString(),
+      })
+      return { result: null, recordChanged: true }
+    })
+
+    // 1. 今日范围不包含 3 天前的历史任务
+    const todayBoard = await buildActiveTasksBoard(adminCtx, store, { range: 'today' })
+    assert.equal(todayBoard.historyItems.filter((i) => i.projectId === projectId).length, 0)
+
+    // 2. 近 7 天范围应包含这 2 条 3 天前的历史任务（1 成功 + 1 失败）
+    const weekBoard = await buildActiveTasksBoard(adminCtx, store, { range: '7d' })
+    const weekHist = weekBoard.historyItems.filter((i) => i.projectId === projectId)
+    assert.equal(weekHist.length, 2)
+    assert.ok(weekHist.some((i) => i.type === 'image' && i.ok && i.title.includes('历史角色图') && i.targetRoute?.includes(projectId)))
+    assert.ok(weekHist.some((i) => i.type === 'storyboard' && !i.ok && i.reason?.includes('历史测试模型超时')))
+    assert.equal(weekBoard.range.preset, '7d')
+    assert.ok(weekBoard.historyProjects.some((p) => p.title === '历史回溯测试剧' && p.rangeDone === 1 && p.rangeFailed === 1))
+
+    // 3. 自定义单日精确命中 3 天前
+    const customBoard = await buildActiveTasksBoard(adminCtx, store, { range: 'custom', from: targetYmd, to: targetYmd })
+    assert.equal(customBoard.range.from, targetYmd)
+    assert.equal(customBoard.range.to, targetYmd)
+    assert.equal(customBoard.historyItems.filter((i) => i.projectId === projectId).length, 2)
+
+    // 4. 无权用户 bob 看不到 alice 的历史任务
+    const bobCustom = await buildActiveTasksBoard(otherUserCtx, store, { range: 'custom', from: targetYmd, to: targetYmd })
+    assert.equal(bobCustom.historyItems.filter((i) => i.projectId === projectId).length, 0)
+  } finally {
+    for (const id of insertedTaskIds) {
+      db.delete(schema.sysTask).where(eq(schema.sysTask.id, id)).run()
+    }
+    store.queue.close()
+    await fs.rm(dir, { recursive: true, force: true })
+  }
+})

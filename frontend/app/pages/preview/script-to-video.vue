@@ -2042,6 +2042,7 @@ import { usesJimengVideo } from '~/utils/jimengVideo'
 import { splitScriptVideoDeliveryPrefix } from '../../../../backend/src/services/script-video-final-prompt-edit'
 import { formatJimengScriptPrompt } from '../../../../backend/src/services/jimeng-reference-labels'
 import { LIBTV_VIDEO_RATIOS, libtvVideoModel } from '../../../../backend/src/services/libtv-video-models'
+import { updreamVideoModel } from '../../../../backend/src/services/updream-video-models'
 import {
   SCRIPT_VIDEO_DEFAULT_STYLE_ID,
   SCRIPT_VIDEO_STYLE_PRESETS,
@@ -3894,6 +3895,8 @@ const usesAicost = computed(() => currentEpisode.value.modelProvider === 'aicost
 const usesJimeng = computed(() => usesJimengVideo(currentEpisode.value.modelProvider, currentEpisode.value.modelName))
 const selectedLibTV = computed(() => currentEpisode.value.modelProvider === 'libtv'
   ? libtvVideoModel(currentEpisode.value.modelName || '') : undefined)
+const selectedUpdream = computed(() => currentEpisode.value.modelProvider === 'updream'
+  ? updreamVideoModel(currentEpisode.value.modelName || '') : undefined)
 const selectedAicost = computed(() => usesAicost.value ? aicostVideoModelCapabilities(currentEpisode.value.modelName || '') : null)
 const modelResolutions = computed(() => scriptVideoModelResolutions(currentEpisode.value.modelProvider, currentEpisode.value.modelName))
 function effectiveVideoResolution(episode: PreviewEpisode, project: PreviewProject, cardId: string | undefined) {
@@ -3905,7 +3908,8 @@ function effectiveVideoResolution(episode: PreviewEpisode, project: PreviewProje
   })
 }
 const modelAspectRatios = computed<readonly string[]>(() =>
-  usesAicost.value ? selectedAicost.value?.ratios ?? AICOST_VIDEO_RATIOS
+  selectedUpdream.value ? selectedUpdream.value.ratios
+    : usesAicost.value ? selectedAicost.value?.ratios ?? AICOST_VIDEO_RATIOS
     : selectedLibTV.value ? LIBTV_VIDEO_RATIOS
     : usesJimeng.value ? ['16:9', '9:16', '1:1', '4:3', '3:4', '21:9']
     : selectedSeedance.value?.version === '2.5' ? ['16:9', '9:16', '1:1', '4:3', '3:4', '21:9', 'adaptive'] : ['16:9', '9:16', '1:1', '4:3', '3:4'],
@@ -6673,7 +6677,7 @@ function videoDurationIssue(episode: PreviewEpisode, duration: number) {
   const max = Math.min(30, episode.modelMaxDuration)
   const min = episode.modelMinDuration ?? 0
   const seconds = scriptVideoModelDuration(duration, episode.modelWholeSeconds)
-  if (seconds > max) return `当前模型单次最多 ${max} 秒，请调整生成时长。`
+  if (seconds > max) return `当前模型单次最多 ${max} 秒，请调整生成时长，或在镜头切点拆分本段。`
   if (!Number.isFinite(seconds) || seconds <= 0 || seconds < min) return `当前模型的最短生成时长为 ${Math.max(1, min)} 秒。`
   return ''
 }

@@ -44,6 +44,8 @@ import { previousScriptVideoRender } from './script-video-predecessor.js'
 import { isScriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { scriptVideoAssetImagePrompt } from './script-video-asset-image-prompt.js'
 import { resolveCustomSegmentTitle } from './script-video-custom-template.js'
+import { DATA_ROOT } from '../utils/paths.js'
+import { isTestProcess, testStoragePath } from '../utils/test-storage.js'
 
 export const OUTLINE_DURATION_POLICY = '30-except-tail-v1' as const
 
@@ -1342,6 +1344,10 @@ export function makeScriptVideoEpisode(id = `episode-${randomUUID()}`) {
   }
 }
 export function defaultScriptVideoStoreDirectory() {
+  if (isTestProcess) {
+    const sqlite = process.env.SQLITE_PATH === ':memory:' ? undefined : testStoragePath(process.env.SQLITE_PATH)
+    return path.join(sqlite ? path.dirname(sqlite) : DATA_ROOT, SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY)
+  }
   const repoRoot = path.resolve(
     path.dirname(fileURLToPath(import.meta.url)),
     '../../..',

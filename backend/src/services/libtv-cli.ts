@@ -12,7 +12,7 @@ import { libtvWebAssistant } from './libtv-web-assistant.js'
 import { STORAGE_ROOT } from '../utils/paths.js'
 import type { GenerateVideoParams } from './generation.js'
 import { libtvVideoModel, LIBTV_SEEDANCE_20_MINI_MODEL, LIBTV_VIDEO_RATIOS } from './libtv-video-models.js'
-import { activeLibTVCanvas, configuredLibTVCanvas, ensureLibTVCanvas, libtvAccountIdentifier, libtvProjectIdPattern as availableProject } from './libtv-project.js'
+import { activeLibTVCanvas, configuredLibTVCanvas, ensureLibTVCanvas, libtvAccountIdentifier, libtvProjectIdPattern as availableProject, parseLibTVCanvasLocation, withLibTVVideoCanvas } from './libtv-project.js'
 import { whileVideoCliDisconnecting } from './video-cli-tasks.js'
 
 type CliObject = Record<string, unknown>
@@ -37,6 +37,12 @@ export async function libtvProjectId() {
   const canvas = activeLibTVCanvas(accountId)
   if (!canvas) throw new LibTVCliError('请在「设置 → AI 服务」连接 LibTV 并等待画布准备完成')
   return canvas.id
+}
+
+export async function withLibTVGenerationCanvas<T>(work: (id: string, markUsed: () => void) => Promise<T>, signal?: AbortSignal) {
+  return withLibTVVideoCanvas(await getLibTVAuthenticatedAccountId(), runLibTVCli,
+    async id => parseLibTVCanvasLocation(await libtvReadonlyRequest(`/api/canvas/project/detail?uuid=${encodeURIComponent(id)}`)),
+    work, signal)
 }
 
 function outputObject(stdout: string) {
@@ -706,7 +712,7 @@ function assertNode(node: LibTVNode) {
 
 const libtvMediaCache = new CanvasMediaCache(500)
 
-export async function createLibTVVideoNode(params: GenerateVideoParams, taskId: number, resolvedProject?: string): Promise<LibTVNode> {
+export async function createLibTVVideoNode(params: GenerateVideoParams, taskId: number, resolvedProject?: string, beforeCreate?: () => void): Promise<LibTVNode> {
   const input = validateLibTVVideo(params)
   const project = resolvedProject ?? await libtvProjectId()
   const profileId = currentProfileId()
@@ -742,6 +748,7 @@ export async function createLibTVVideoNode(params: GenerateVideoParams, taskId: 
     { maxAttempts: 2, shouldRetry: isTransientLibTVTimeout },
   )
   const media = await uploadAll(false)
+  beforeCreate?.()
   let output: CliObject
   try {
     output = await createNodeWithMedia(media)

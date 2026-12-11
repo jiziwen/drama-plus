@@ -1,11 +1,16 @@
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
 import { activeTasksBoardAPI } from '~/composables/useApi'
-import { formatClockTime, type ActiveTaskItem, type ActiveTasksBoardSnapshot } from '~/utils/activeTasksBoard'
+import {
+  formatClockTime,
+  type ActiveTaskItem,
+  type ActiveTasksBoardQuery,
+  type ActiveTasksBoardSnapshot,
+} from '~/utils/activeTasksBoard'
 
 const POLL_INTERVAL_MS = 5_000
 const TICK_INTERVAL_MS = 1_000
 
-export function useActiveTasksBoard() {
+export function useActiveTasksBoard(queryRef?: Ref<ActiveTasksBoardQuery>) {
   const board = ref<ActiveTasksBoardSnapshot | null>(null)
   const loading = ref(false)
   const error = ref('')
@@ -17,12 +22,26 @@ export function useActiveTasksBoard() {
 
   let pollTimer: ReturnType<typeof setInterval> | undefined
   let tickTimer: ReturnType<typeof setInterval> | undefined
-  let inFlight = false
+  let requestSeq = 0
+  let pollInFlight = false
   let alive = true
 
-  async function load(manual = false) {
-    if (inFlight || !alive) return
-    inFlight = true
+  function buildParams(): URLSearchParams | undefined {
+    const q = queryRef?.value
+    if (!q) return undefined
+    const params = new URLSearchParams({ range: q.range })
+    if (q.range === 'custom') {
+      if (q.from) params.set('from', q.from)
+      if (q.to) params.set('to', q.to)
+    }
+    return params
+  }
+
+  async function load(manual = false, force = false) {
+    if (!alive) return
+    if (!force && !manual && pollInFlight) return
+    const seq = ++requestSeq
+    pollInFlight = true
     loading.value = true
     if (manual) {
       refreshSpin.value = false
@@ -30,18 +49,20 @@ export function useActiveTasksBoard() {
       setTimeout(() => { refreshSpin.value = false }, 600)
     }
     try {
-      const res = await activeTasksBoardAPI.get() as ActiveTasksBoardSnapshot
-      if (!alive) return
+      const res = await activeTasksBoardAPI.get(buildParams()) as ActiveTasksBoardSnapshot
+      if (!alive || seq !== requestSeq) return
       board.value = res
       tickSec.value = 0
       lastFetchedAt.value = res.generatedAt || new Date().toISOString()
       error.value = ''
     } catch (err: any) {
-      if (!alive) return
-      error.value = err?.message || '读取进行中任务失败'
+      if (!alive || seq !== requestSeq) return
+      error.value = err?.message || '读取任务看板失败'
     } finally {
-      inFlight = false
-      loading.value = false
+      if (seq === requestSeq) {
+        pollInFlight = false
+        loading.value = false
+      }
     }
   }
 
@@ -85,6 +106,15 @@ export function useActiveTasksBoard() {
   )
 
   watch(autoRefresh, () => startPoll())
+
+  if (queryRef) {
+    watch(
+      () => `${queryRef.value.range}|${queryRef.value.from ?? ''}|${queryRef.value.to ?? ''}`,
+      () => {
+        void load(false, true)
+      },
+    )
+  }
 
   onMounted(() => {
     void load(false)

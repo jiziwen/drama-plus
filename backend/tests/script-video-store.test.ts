@@ -5,18 +5,20 @@ import { mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync } from 'nod
 import { join } from 'node:path'
 import Database from 'better-sqlite3'
 import { tmpdir } from 'node:os'
-import { OUTLINE_DURATION_POLICY, refreshScriptVideoAssetPlan, ScriptVideoStore, ScriptVideoStoreError } from '../src/services/script-video-store'
-import { getScriptVideoStylePreset, scriptVideoPromptStylePrefix, SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT } from '../src/services/script-video-style'
-import { getCurrentScriptVideoStylePreset } from '../src/services/script-video-style-source'
-import { diffScriptVideoChanges } from '../src/services/script-video-sync'
-import { buildScriptVideoDelivery } from '../src/services/script-video-delivery'
 import type { ScriptVideoGenerationStatus } from '../src/services/script-video-generation'
-import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../src/services/script-video-resolution'
 
 const isolatedDbDir = mkdtempSync(join(tmpdir(), 'script-video-store-db-'))
 process.env.SQLITE_PATH = join(isolatedDbDir, 'test.sqlite3')
 process.env.HUOBAO_DATA_DIR = isolatedDbDir
+process.env.STORAGE_PATH = join(isolatedDbDir, 'static')
 process.env.MYSQL_AUTO_IMPORT = 'false'
+const { OUTLINE_DURATION_POLICY, refreshScriptVideoAssetPlan, ScriptVideoStore, ScriptVideoStoreError } = await import('../src/services/script-video-store.js')
+const { getScriptVideoStylePreset, scriptVideoPromptStylePrefix, SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT } = await import('../src/services/script-video-style.js')
+const { getCurrentScriptVideoStylePreset } = await import('../src/services/script-video-style-source.js')
+const { diffScriptVideoChanges } = await import('../src/services/script-video-sync.js')
+const { buildScriptVideoDelivery } = await import('../src/services/script-video-delivery.js')
+const { resolveScriptVideoResolution, scriptVideoModelResolutions } = await import('../src/services/script-video-resolution.js')
+type ScriptVideoStore = InstanceType<typeof ScriptVideoStore>
 after(async () => {
   const [{ db }, { scriptVideoStore }] = await Promise.all([
     import('../src/db/index.js'),

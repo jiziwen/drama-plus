@@ -199,7 +199,10 @@ export const apiCallLogAPI = {
 }
 
 export const activeTasksBoardAPI = {
-  get: () => api.get('/active-tasks-board'),
+  get: (query?: URLSearchParams) => {
+    const qs = query?.toString()
+    return api.get(qs ? `/active-tasks-board?${qs}` : '/active-tasks-board')
+  },
 }
 
 export type FeedbackStatus = 'open' | 'in_progress' | 'resolved'
@@ -441,6 +444,10 @@ export const aiConfigAPI = {
   setDefault: (serviceType: 'text' | 'image' | 'video', selection: { configId: number; model: string }) => api.put(`/ai-configs/default/${serviceType}`, selection),
   del: (id: number) => api.del(`/ai-configs/${id}`),
   test: (d: any) => api.post('/ai-configs/test', d),
+  updreamModels: (d: { api_key?: string; config_id?: number }) =>
+    api.post<{ models: { id: string; name: string }[] }>('/ai-configs/updream/models', d),
+  updreamProjects: (d: { api_key?: string; config_id?: number }) =>
+    api.post<{ projects: { id: string; name: string }[] }>('/ai-configs/updream/projects', d),
 }
 
 export const promptAPI = {

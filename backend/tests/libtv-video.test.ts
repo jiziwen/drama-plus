@@ -10,6 +10,7 @@ test('LibTV keeps the original canvas node through referenced generation and rec
   const root = await fs.mkdtemp(path.join(tmpdir(), 'drama-libtv-'))
   const storage = path.join(root, 'static')
   const project = randomUUID()
+  const replacement = randomUUID()
   const cli = path.join(root, 'libtv')
   const log = path.join(root, 'commands.jsonl')
   const state = path.join(root, 'state')
@@ -34,7 +35,7 @@ test('LibTV keeps the original canvas node through referenced generation and rec
   Object.assign(process.env, variables)
   globalThis.fetch = async input => {
     if (String(input).startsWith('https://api.liblib.tv/api/canvas/project/detail?')) {
-      return Response.json({ code: 0, data: { projectMeta: { teamId: 0 } } })
+      return Response.json({ code: 0, data: { projectMeta: { teamId: 17, projectSpaceId: 23 } } })
     }
     assert.equal(String(input), url, 'only download the result referenced by the original CLI node')
     return new Response(video as BodyInit, { headers: { 'content-type': 'video/mp4' } })
@@ -51,7 +52,10 @@ const state = fs.readFileSync(path.join(__dirname, 'state'), 'utf8');
 fs.appendFileSync(path.join(__dirname, 'commands.jsonl'), JSON.stringify({ args, accountDirectory: process.env.LIBTV_CONFIG_DIR }) + '\\n');
 const url = ${JSON.stringify(url)};
 let payload;
-if (args[0] === 'project') payload = {uuid: args[1]};
+if (args[0] === 'account' && args[1] === 'info') payload = {user: {uuid: 'fixture-platform-account'}};
+else if (args[0] === 'project' && args[1] === 'list') payload = {projectMetaList: []};
+else if (args[0] === 'project' && args[1] === 'create') payload = {uuid: ${JSON.stringify(replacement)}};
+else if (args[0] === 'project') payload = {uuid: args[1]};
 else if (args[0] === 'upload') payload = {nodeKey: args.includes('audio') ? 'voice-node' : 'image-node'};
 else if (args[1] === 'create') payload = {newNodeKey: 'video-node'};
 else if (args.includes('--run')) {
@@ -103,7 +107,7 @@ if (payload) console.log(JSON.stringify(payload));
   assert.equal(completed.taskId, 'video-node')
   assert.deepEqual(await fs.readFile(path.join(root, completed.localPath!)), video)
   const commands = async (): Promise<{ args: string[]; accountDirectory?: string }[]> => (await fs.readFile(log, 'utf8')).trim().split('\n').map(line => JSON.parse(line))
-  const calls = (await commands()).map(call => call.args)
+  const calls = (await commands()).map(call => call.args).filter(args => args[0] !== 'account')
   assert.deepEqual(calls[0], ['project', project])
   assert.deepEqual(calls[1].slice(2, 6), ['--project', project, '--type', 'image'])
   assert.deepEqual(calls[2].slice(2, 6), ['--project', project, '--type', 'audio'])
@@ -148,6 +152,20 @@ if (payload) console.log(JSON.stringify(payload));
   assert.equal(rateLimited.errorCode, 'submission_unknown')
   assert.match(rateLimited.errorMsg!, /账号并发额度已满/u)
   assert.match(rateLimited.errorMsg!, /429/u)
+
+  process.env.LIBTV_PROJECT_ID = project
+  await fs.writeFile(path.join(storedDirectory!, 'credentials.json'), JSON.stringify({ usertoken: 'test-token', webid: 'test-web-id' }))
+  const quotaKey = `video-canvas.quota.libtv.${project.replace(/-/gu, '')}`
+  db.update(schema.appSettings).set({ value: JSON.stringify({ used: 200, reservations: {} }) })
+    .where(eq(schema.appSettings.key, quotaKey)).run()
+  await fs.writeFile(state, 'success')
+  const rotated = await waitForDone(await generateVideo({ ...params, allowLibTV: true }))
+  assert.equal(rotated.status, 'completed', rotated.errorMsg ?? undefined)
+  assert.equal(JSON.parse(rotated.params!).libtv.projectId, replacement)
+  assert.equal(JSON.parse(recovered.params!).libtv.projectId, project)
+  const rotations = (await commands()).map(call => call.args).filter(args => args[0] === 'project' && args[1] === 'create')
+  assert.equal(rotations.length, 1)
+  assert.deepEqual(rotations[0].slice(3), ['--team-id', '17', '--workspace', '23'])
 })
 
 test('LibTV binds real delivery prompts in both video prompt layouts without mixing image and voice nodes', async () => {

@@ -10,14 +10,16 @@
  */
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { defaultTestStorageDirectory, isTestProcess, testStoragePath } from './test-storage.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // src/utils → 上三级为仓库根
 const repoRoot = path.resolve(__dirname, '../../..')
 
-export const DATA_ROOT = process.env.HUOBAO_DATA_DIR
-  ?? (process.env.STORAGE_PATH
-    ? path.dirname(path.resolve(process.env.STORAGE_PATH))
-    : path.join(repoRoot, 'data'))
+const configuredDataRoot = process.env.HUOBAO_DATA_DIR
+const configuredStorageRoot = process.env.STORAGE_PATH
+const storageRoot = isTestProcess ? testStoragePath(configuredStorageRoot) : configuredStorageRoot
+export const DATA_ROOT = (isTestProcess ? testStoragePath(configuredDataRoot) : configuredDataRoot)
+  ?? (storageRoot ? path.dirname(path.resolve(storageRoot)) : isTestProcess ? defaultTestStorageDirectory() : path.join(repoRoot, 'data'))
 
-export const STORAGE_ROOT = process.env.STORAGE_PATH ?? path.join(DATA_ROOT, 'static')
+export const STORAGE_ROOT = storageRoot ?? path.join(DATA_ROOT, 'static')

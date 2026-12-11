@@ -2301,6 +2301,8 @@ export function createScriptVideoRoutes(
         if (config && !canAccessAiConfigRow(config, resolveAccessContext(c))) {
           throw new ScriptVideoStoreError('所选视频模型配置不存在或无权使用', 404, 'NOT_FOUND')
         }
+        if (config?.provider === 'updream' && !hasLoopbackAccess(c))
+          throw new ScriptVideoStoreError('Updream 仅可从本机使用', 403, 'FORBIDDEN')
         const wholeSeconds = config?.provider ? scriptVideoCapabilities(config.provider, body.model.trim())?.wholeSeconds : undefined
         if (config?.provider === 'jimeng') {
           try { requireJimengPrivateAccess(c) }
@@ -2489,6 +2491,7 @@ export function createScriptVideoRoutes(
           allowMissingReferences,
           allowJimeng: config?.provider === 'jimeng',
           allowLibTV: hasLoopbackAccess(c) || hasPrivateGatewayAccess(c),
+          allowUpdream: config?.provider === 'updream' && hasLoopbackAccess(c),
           videoCliAccountId,
           continuationSource: prepared.continuationSource,
           lightingRanges: lighting.ranges.map(({ source, sceneKey, ...range }) => range),

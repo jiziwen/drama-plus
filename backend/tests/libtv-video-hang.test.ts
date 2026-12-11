@@ -38,6 +38,7 @@ fs.appendFileSync(path.join(__dirname,'commands'),JSON.stringify(a)+'\\n');
 if(a.includes('--run')){setInterval(()=>{},1000)}
 else if(a[1]==='create')console.log(JSON.stringify({newNodeKey:'original-node'}));
 else if(a[0]==='node')console.log(JSON.stringify({nodeKey:'original-node',data:{type:'video',url:[],taskInfo:{taskId:fs.existsSync(path.join(__dirname,'overwritten'))?'another-upstream':'original-upstream',status:1,progressPercent:5}}}));
+else if(a[0]==='account' && a[1]==='info')console.log(JSON.stringify({user:{uuid:'fixture-user'}}));
 else if(a[0]==='project')console.log(JSON.stringify({uuid:a[1],teamId:0}));`)
   let remoteStatus = 2
   let checks = 0

@@ -55,6 +55,7 @@ const catalogMaxAge = 5 * 60_000
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { aiConfigAPI } from '~/composables/useApi'
 import { scriptVideoCapabilities } from '../../../backend/src/services/script-video-capabilities'
+import { updreamVideoModel } from '../../../backend/src/services/updream-video-models'
 
 type Selection = Omit<CatalogOption, 'provider' | 'serviceName'> & { label: string; provider?: string }
 type Config = {
@@ -135,6 +136,11 @@ const hint = computed(() => {
   if (loadFailed.value) return '未能读取模型配置，请检查服务连接'
   if (!selected.value) return selectedKey.value ? '已选模型不可用，请重新选择视频模型'
     : globalKey.value ? '全局默认模型不支持当前剧本转视频流程，请选择其他模型或修改全局默认。' : '请在设置中启用支持的视频模型'
+  const updream = selected.value.provider === 'updream' ? updreamVideoModel(selected.value.model) : undefined
+  if (updream) {
+    const total = updream.maxTotalReferences === null ? '' : `，合计最多 ${updream.maxTotalReferences} 项`
+    return `${updream.minDuration}–${updream.maxDuration} 秒，最多 ${updream.maxImages} 张参考图、${updream.maxVideos} 段参考视频和 ${updream.maxAudios} 段参考音频${total}。`
+  }
   if (selected.value.maxAudioReferences === null) return '本流程单段最长 30 秒，实际时长和参考素材限制以所选模型为准。'
   const imageLimit = selected.value.maxReferences !== null ? `最多 ${selected.value.maxReferences} 张参考图，` : ''
   const audioDuration = selected.value.maxAudioDuration > 0 ? `，合计不超过 ${selected.value.maxAudioDuration} 秒` : ''

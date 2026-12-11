@@ -1,6 +1,22 @@
 export type ActiveTaskType = 'video' | 'image' | 'storyboard' | 'asset' | 'voice'
 export type ActiveTaskStatus = 'running' | 'queued'
 export type ActiveTaskFilterStatus = 'all' | 'running' | 'queued' | 'slow'
+export type ActiveTaskHistoryFilterStatus = 'all' | 'ok' | 'fail'
+export type ActiveTaskViewTab = 'active' | 'history'
+export type ActiveTasksBoardRangePreset = 'today' | 'yesterday' | '7d' | '30d' | 'custom'
+
+export type ActiveTasksBoardQuery = {
+  range: ActiveTasksBoardRangePreset
+  from?: string
+  to?: string
+}
+
+export type ActiveTasksBoardRangeInfo = {
+  preset: ActiveTasksBoardRangePreset
+  from: string
+  to: string
+  label: string
+}
 
 export type ActiveTaskItem = {
   id: string
@@ -37,8 +53,40 @@ export type ActiveTaskRecentItem = {
   reason?: string
 }
 
+export type ActiveTaskHistoryItem = {
+  id: string
+  type: ActiveTaskType
+  title: string
+  projectId: string | null
+  projectTitle: string
+  episodeLabel: string
+  episodeId: string | null
+  cardId: string | null
+  provider: string
+  model: string
+  durationSec: number | null
+  startedAt: string
+  finishedAt: string
+  ok: boolean
+  reason?: string
+  upstreamId: string
+  owner: string
+  targetRoute: string | null
+}
+
+export type ActiveTaskHistoryProject = {
+  projectId: string | null
+  title: string
+  active: number
+  running: number
+  queued: number
+  rangeDone: number
+  rangeFailed: number
+}
+
 export type ActiveTasksBoardSnapshot = {
   generatedAt: string
+  range?: ActiveTasksBoardRangeInfo
   summary: {
     activeTotal: number
     runningCount: number
@@ -47,6 +95,12 @@ export type ActiveTasksBoardSnapshot = {
     todayCompleted: number
     todayFailed: number
     todaySuccessRate: number | null
+  }
+  rangeSummary?: {
+    completed: number
+    failed: number
+    successRate: number | null
+    label: string
   }
   avgLatencySec: {
     video: number | null
@@ -62,6 +116,7 @@ export type ActiveTasksBoardSnapshot = {
     type: ActiveTaskType
   }>
   typeCounts: Record<ActiveTaskType, number>
+  historyTypeCounts?: Record<ActiveTaskType, number>
   projects: Array<{
     projectId: string | null
     title: string
@@ -70,7 +125,10 @@ export type ActiveTasksBoardSnapshot = {
     queued: number
     todayDone: number
   }>
+  historyProjects?: ActiveTaskHistoryProject[]
   items: ActiveTaskItem[]
+  historyItems?: ActiveTaskHistoryItem[]
+  historyTotal?: number
   recentFinished: ActiveTaskRecentItem[]
 }
 
@@ -112,6 +170,72 @@ export function formatRelativeTime(iso?: string | null, nowMs = Date.now()): str
   const min = Math.floor(diffSec / 60)
   if (min < 60) return `${min} 分钟前`
   return `${Math.floor(min / 60)} 小时前`
+}
+
+export function formatLocalDateInput(ms = Date.now()): string {
+  const d = new Date(ms)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+export function formatHistoryTime(iso?: string | null, nowMs = Date.now()): string {
+  if (!iso) return '—'
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return '—'
+  const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  const today = new Date(nowMs)
+  const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1)
+  if (d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() && d.getDate() === today.getDate()) {
+    return `今天 ${hm}`
+  }
+  if (d.getFullYear() === yesterday.getFullYear() && d.getMonth() === yesterday.getMonth() && d.getDate() === yesterday.getDate()) {
+    return `昨天 ${hm}`
+  }
+  const md = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  return d.getFullYear() === today.getFullYear() ? `${md} ${hm}` : `${d.getFullYear()}-${md} ${hm}`
+}
+
+/** 保持当前界面版本（新版 cinematic / 旧版 classic）生成跳转链接，防止跳回旧版主题。 */
+export function resolveTaskTargetRoute(
+  targetRoute: string | null | undefined,
+  currentInterface: 'cinematic' | 'classic',
+): string | null {
+  if (!targetRoute) return null
+  const url = new URL(targetRoute, 'http://studio.local')
+  url.searchParams.delete('preview')
+  url.searchParams.set('interface', currentInterface)
+  return `${url.pathname}${url.search}${url.hash}`
+}
+
+export function filterHistoryTasks(
+  items: readonly ActiveTaskHistoryItem[],
+  filters: {
+    type: ActiveTaskType | 'all'
+    project: string | 'all'
+    status: ActiveTaskHistoryFilterStatus
+    search: string
+  },
+): ActiveTaskHistoryItem[] {
+  const q = filters.search.trim().toLowerCase()
+  return items.filter((item) => {
+    if (filters.type !== 'all' && item.type !== filters.type) return false
+    if (filters.project !== 'all' && item.projectTitle !== filters.project) return false
+    if (filters.status === 'ok' && !item.ok) return false
+    if (filters.status === 'fail' && item.ok) return false
+    if (q) {
+      const hay = [
+        item.title,
+        item.projectTitle,
+        item.episodeLabel,
+        item.provider,
+        item.model,
+        item.reason ?? '',
+        item.upstreamId,
+        ACTIVE_TASK_TYPE_META[item.type].label,
+      ].join(' ').toLowerCase()
+      if (!hay.includes(q)) return false
+    }
+    return true
+  })
 }
 
 export function filterActiveTasks(

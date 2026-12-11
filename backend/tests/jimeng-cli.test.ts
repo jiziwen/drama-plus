@@ -60,7 +60,7 @@ switch (cmd) {
     } else ok({command:'dreamina-canvas model ls'});
     break;
   case 'node create': ok({node:{nodeId}}); break;
-  case 'node show': ok({nodes: [{result: 'FOUND', node}]}); break;
+  case 'node show': ok({nodes: [{result: 'FOUND', node: {...node, resources: state.nodeOutputs}}]}); break;
   case 'node quote': ok({consumptionSubject: subject, items: [{nodeId,maxCredits:state.credits}], totalMaxCredits: state.credits, confirmable: true, draftVersion: 2}); break;
   case 'node confirm': ok({consumptionSubject: subject, creditCeiling:Number(flag('credit-ceiling')), creditConfirmationToken:'test-in-memory-token'}); break;
   case 'node run':
@@ -71,7 +71,10 @@ switch (cmd) {
       ok({items:[{nodeId,submitId:flag('submit-id'),state:'ACCEPTED'}]});
     }
     break;
-  case 'operation status': ok(state.operation || {state:'succeeded', resources:[{resourceId:'resource_1', state:'succeeded'}]}); break;
+  case 'operation status':
+    if (state.operationError) { console.error(JSON.stringify({ok:false,error:{code:state.operationError,message:'not yet found'}})); process.exitCode = 20; }
+    else ok(state.operation || {state:'succeeded', resources:[{resourceId:'resource_1', state:'succeeded'}]});
+    break;
   case 'resource get': ok({resourceId:'resource_1', type:'video', status:'succeeded', video:{durationSeconds:4}}); break;
   case 'resource download': {
     const media = Buffer.concat([Buffer.from([0, 0, 0, 12]), Buffer.from('ftypmp42')]);
@@ -169,6 +172,31 @@ switch (cmd) {
   await reset({ operation: { state: 'failed', resources: [] } })
   const noDetail = await inspectJimengVideo(runInput.projectId, runInput.submitId)
   assert.equal(noDetail.message, '即梦视频生成失败（平台未提供具体原因）')
+  for (const state of ['running', 'unknown']) {
+    await reset({ operation: { state, resources: [{ state: 'failed', serviceCode: 22001, message: '音频审核失败' }] } })
+    const failedResource = await inspectJimengVideo(runInput.projectId, runInput.submitId)
+    assert.equal(failedResource.state, 'failed', `operation ${state} with only a failed resource`)
+    assert.match(failedResource.message!, /音频审核失败/u)
+  }
+  await reset({ operation: { state: 'running', resources: [{ state: 'running' }] } })
+  assert.equal((await inspectJimengVideo(runInput.projectId, runInput.submitId)).state, 'pending')
+  await reset({ operation: { state: 'running', resources: [{ state: 'failed' }, { state: 'running' }] } })
+  assert.notEqual((await inspectJimengVideo(runInput.projectId, runInput.submitId)).state, 'failed', 'a viable output may still finish')
+  for (const operation of [{ submissionOutcome: 'rejected' }, { submission: { state: 'rejected' } }]) {
+    await reset({ operation })
+    assert.equal((await inspectJimengVideo(runInput.projectId, runInput.submitId)).state, 'failed')
+  }
+  await reset({ operationError: 40012 })
+  assert.equal((await inspectJimengVideo(runInput.projectId, runInput.submitId)).state, 'unknown')
+  await reset({ operation: {} })
+  assert.equal((await inspectJimengVideo(runInput.projectId, runInput.submitId)).state, 'unknown')
+  const inspectOriginalNode = () => inspectJimengVideo(runInput.projectId, runInput.submitId, 'default', { nodeId: runInput.nodeId })
+  await reset({ operationError: 40012, nodeOutputs: [{ type: 'video', status: 'failed', submitId: 'older-submission', errorCode: 22001 }] })
+  assert.equal((await inspectOriginalNode()).state, 'unknown')
+  await reset({ operationError: 40012, nodeOutputs: [{ type: 'video', status: 'failed', submitId: runInput.submitId, errorCode: 22001 }] })
+  const confirmedNodeFailure = await inspectOriginalNode()
+  assert.equal(confirmedNodeFailure.state, 'failed')
+  if (confirmedNodeFailure.state === 'failed') assert.match(confirmedNodeFailure.message, /22001/u)
   const destination = path.join(folder, 'result.mp4')
   await downloadJimengVideo(runInput.projectId, 'resource_1', destination)
   assert.equal((await fs.stat(destination)).size, 12)

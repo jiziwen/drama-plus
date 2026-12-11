@@ -43,7 +43,7 @@ switch (command) {
   case 'node quote': ok({ consumptionSubject: subject, totalMaxCredits: 22, items: [{ nodeId: 'video-node', maxCredits: 22 }], confirmable: true, draftVersion: 1 }); break;
   case 'node confirm': ok({ consumptionSubject: subject, creditCeiling: Number(flag('credit-ceiling')), creditConfirmationToken: 'fixture-only' }); break;
   case 'node run': ok({ items: [{ nodeId: 'video-node', submitId: flag('submit-id'), state: 'ACCEPTED' }] }); break;
-  case 'operation status': ok({ state: 'succeeded', resources: [{ resourceId: 'video-output', state: 'succeeded' }] }); break;
+  case 'operation status': ok(fs.existsSync(path.join(folder, 'operation.json')) ? JSON.parse(fs.readFileSync(path.join(folder, 'operation.json'))) : { state: 'succeeded', resources: [{ resourceId: 'video-output', state: 'succeeded' }] }); break;
   case 'resource get': ok({ resourceId: 'video-output', type: 'video', status: 'succeeded', video: { durationSeconds: JSON.parse(fs.readFileSync(nodeFile)).generation.durationSeconds } }); break;
   case 'resource download': {
     const video = Buffer.from('0000000c667479706d703432', 'hex');
@@ -77,7 +77,8 @@ test('script-to-video authorizes Jimeng once and restores an overnight task usin
   const binary = path.join(root, 'fake-dreamina-canvas')
   const storage = path.join(root, 'static')
   const environment = {
-    SQLITE_PATH: path.join(root, 'test.sqlite3'), HUOBAO_DATA_DIR: root, STORAGE_PATH: storage,
+    NODE_ENV: 'test', SQLITE_PATH: path.join(root, 'test.sqlite3'), HUOBAO_DATA_DIR: root, STORAGE_PATH: storage,
+    VIDEO_CLI_ACCOUNTS_DIR: path.join(root, 'accounts'),
     MYSQL_AUTO_IMPORT: 'false', DREAMINA_CANVAS_STATE_DIR: root, JIMENG_CLI_BIN: binary,
     FFMPEG_BIN: path.join(root, 'ffmpeg-not-needed'),
   }
@@ -97,9 +98,12 @@ test('script-to-video authorizes Jimeng once and restores an overnight task usin
   await fs.writeFile(binary, fakeCli, { mode: 0o700 })
   const log = path.join(root, 'commands.jsonl')
   await fs.writeFile(log, '')
-  const { db, schema } = await import('../src/db/index.js')
+  const { db, dbPath, schema } = await import('../src/db/index.js')
+  assert.equal(dbPath, environment.SQLITE_PATH)
   closeDatabase = () => db.$client.close()
-  const { isGenerationTaskActive, resumeRecoverableVideoTask } = await import('../src/services/generation.js')
+  const { isGenerationTaskActive, resumeRecoverableVideoTask, recoverVideoTask } = await import('../src/services/generation.js')
+  const { runWithAccessContext } = await import('../src/services/user-access.js')
+  const admin = { username: 'admin', isAdmin: true, enforce: true, groups: [], groupIds: new Set<string>() }
   const { default: routes } = await import('../src/routes/script-video.js')
   const { renderScriptVideoPrompt } = await import('../src/services/script-video-format.js')
   server = serve({ fetch: routes.fetch, hostname: '127.0.0.1', port: 0, overrideGlobalObjects: false })
@@ -119,6 +123,7 @@ test('script-to-video authorizes Jimeng once and restores an overnight task usin
   }
   const isMoneyCommand = (entry: { command: string }) => entry.command === 'node confirm' || entry.command === 'node run'
   const timestamp = new Date().toISOString()
+  db.insert(schema.appSettings).values({ key: 'video_black_reference_over_10s', value: 'false', updatedAt: timestamp }).run()
   const config = db.insert(schema.aiServiceConfigs).values({ createdAt: timestamp, updatedAt: timestamp, serviceType: 'video',
     provider: 'jimeng', name: 'Fake CLI', baseUrl: '', apiKey: '', model: '["jimeng-seedance-2.5"]' }).returning().get()
   const created = await request('/projects', 'POST', { title: 'Fixture' })
@@ -183,7 +188,8 @@ test('script-to-video authorizes Jimeng once and restores an overnight task usin
   const original = JSON.parse(staleTask.params!).jimeng
   assert.equal(original.submitId, staleTask.taskId)
   await fs.unlink(path.join(root, localVideo.replace(/^\//, '')))
-  assert.equal((await resumeRecoverableVideoTask(staleTask)).status, 'processing')
+  assert.equal((await resumeRecoverableVideoTask(staleTask)).status, 'failed', 'a timed-out task must remain visible until explicitly queried')
+  await runWithAccessContext(admin, () => recoverVideoTask(taskId))
   const recoveryDeadline = Date.now() + 4_000
   while (isGenerationTaskActive(taskId) && Date.now() < recoveryDeadline) await delay(20)
   assert.equal(isGenerationTaskActive(taskId), false)
@@ -201,4 +207,65 @@ test('script-to-video authorizes Jimeng once and restores an overnight task usin
   const paid = calls.filter(isMoneyCommand)
   assert.deepEqual(paid.map(entry => entry.command), ['node confirm', 'node run'])
   assert.ok(paid[0].args.includes('--credit-ceiling=22'))
+
+  // The provider can report an unknown operation with its only output explicitly failed.
+  // Exercise actual submission, polling, script status synchronization and task board.
+  await fs.writeFile(path.join(root, 'operation.json'), JSON.stringify({ state: 'unknown', resources: [
+    { state: 'failed', serviceCode: 22001, message: '音频审核失败' },
+  ] }))
+  const current = (await request(projectUrl)).payload.data.episodes[0].cards[0]
+  const failingStart = await request(videoUrl, 'POST', { ...body, expectedCardVersion: current.version })
+  assert.equal(failingStart.status, 201, failingStart.payload.message)
+  const failedId = failingStart.payload.data.taskId as number
+  const failedUrl = `${projectUrl}/video/${failedId}`
+  const failedDeadline = Date.now() + 4_000
+  let failedStatus = await request(failedUrl)
+  while (failedStatus.payload.data?.status === 'processing' && Date.now() < failedDeadline) {
+    await delay(20)
+    failedStatus = await request(failedUrl)
+  }
+  assert.equal(failedStatus.payload.data.status, 'failed')
+  assert.equal(failedStatus.payload.data.code, 'VIDEO_FAILED')
+  assert.match(failedStatus.payload.data.error, /音频审核失败/u)
+  const persisted = db.select().from(schema.sysTask).where(eq(schema.sysTask.id, failedId)).get()!
+  assert.equal(persisted.status, 'failed')
+  assert.equal(persisted.errorCode, 'generation_failed')
+  assert.match(persisted.errorMsg!, /音频审核失败/u)
+  const episodeAfterFailure = (await request(projectUrl)).payload.data.episodes[0]
+  assert.equal(episodeAfterFailure.tasks.find((task: { taskId: number }) => task.taskId === failedId)?.status, 'failed')
+  const { ScriptVideoStore } = await import('../src/services/script-video-store.js')
+  const { buildActiveTasksBoard } = await import('../src/services/active-tasks-board.js')
+  const boardStore = new ScriptVideoStore()
+  try {
+    const board = await buildActiveTasksBoard(admin, boardStore)
+    assert.ok(!board.items.some(item => item.id === `sys-${failedId}`))
+    assert.ok(board.historyItems.some(item => item.id === `sys-hist-${failedId}` && !item.ok))
+  } finally { await boardStore.close() }
+  const finalCommands = await commands()
+  assert.equal(finalCommands.filter(entry => entry.command === 'node run').length, 2, 'status checks must never resubmit')
+
+  // An old task receives one bounded original-submission check and remains recoverable
+  // when its result is still unknown, without sleeping for the real 50-minute budget.
+  await fs.writeFile(path.join(root, 'operation.json'), JSON.stringify({ state: 'unknown', resources: [] }))
+  const oldTask = db.insert(schema.sysTask).values({
+    type: 'video', provider: 'jimeng', configId: persisted.configId, configBaseUrl: persisted.configBaseUrl, model: persisted.model,
+    status: 'failed', stage: 'polling', errorCode: 'poll_timeout', errorMsg: '等待结果',
+    taskId: persisted.taskId, params: persisted.params, createdAt: overnight, updatedAt: overnight,
+  }).returning().get()
+  await runWithAccessContext(admin, () => recoverVideoTask(oldTask.id))
+  const oldDeadline = Date.now() + 4_000
+  while (isGenerationTaskActive(oldTask.id) && Date.now() < oldDeadline) await delay(20)
+  assert.equal(isGenerationTaskActive(oldTask.id), false)
+  const unconfirmed = db.select().from(schema.sysTask).where(eq(schema.sysTask.id, oldTask.id)).get()!
+  assert.equal(unconfirmed.status, 'failed')
+  assert.equal(unconfirmed.errorCode, 'poll_timeout')
+  assert.equal(unconfirmed.taskId, persisted.taskId)
+  assert.equal(JSON.parse(unconfirmed.params!).jimeng.submitId, persisted.taskId)
+  const { getScriptVideoGeneration } = await import('../src/services/script-video-generation.js')
+  const unknownStatus = await getScriptVideoGeneration(oldTask.id)
+  assert.equal(unknownStatus.status, 'failed')
+  assert.equal(unknownStatus.canRecover, true)
+  assert.equal(unknownStatus.code, 'SUBMISSION_UNKNOWN')
+  assert.equal((await resumeRecoverableVideoTask(unconfirmed)).status, 'failed')
+  assert.equal((await commands()).filter(entry => entry.command === 'node run').length, 2)
 })

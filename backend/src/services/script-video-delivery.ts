@@ -1187,7 +1187,7 @@ export function scriptVideoDeliveryTags(options: Pick<ScriptVideoDeliveryOptions
   const wan = options.provider === 'aliyun' || (usesAicost && /^wan3\.0-/iu.test(model)) || (!options.provider && /^wan3\.0-video/iu.test(model))
   const imageTag = (index: number) => minimax ? `<Picture ${index}>` : wan ? `图${index}` : `@图片${index}`
   const videoTag = (index: number) => `@视频${index}`
-  const audioTag = (index: number) => minimax ? `<Audio ${index}>` : jimeng || options.provider === 'libtv' || seedance25 ? `@音频${index}` : `音频${index}`
+  const audioTag = (index: number) => minimax ? `<Audio ${index}>` : jimeng || options.provider === 'libtv' || options.provider === 'updream' || seedance25 ? `@音频${index}` : `音频${index}`
   return { aicostSeedance20: aicost?.version === '2.0', seedance25, minimax, imageTag, videoTag, audioTag }
 }
 

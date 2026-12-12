@@ -249,9 +249,10 @@ test('资产画廊的火灵灵配置提交绘图、轮询任务并保存图片',
       const prepared = await prepare()
       assert.equal(prepared.status, 200)
       const { prompt } = (await prepared.json()).data
-      assert.match(prompt, /2×2/u)
+      assert.match(prompt, /左一右二三宫格/u)
       assert.ok(prompt.includes(rewritten))
-      assert.doesNotMatch(prompt, /建筑骨架|旧版机位标签|庭院里铺满晨光|--no [^\n]*\btext\b/u)
+      assert.doesNotMatch(prompt, /建筑骨架|旧版机位标签|庭院里铺满晨光/u)
+      assert.match(prompt, /--no text, labels, captions, people, watermarks/u)
       assert.match(prompt, /--raw .*--ar 16:9$/u)
       assert.match(receivedDescription, /青石庭院.*东侧白玉门/u)
       assert.doesNotMatch(receivedDescription, /旧版机位标签|--raw/u)
@@ -275,7 +276,7 @@ test('资产画廊的火灵灵配置提交绘图、轮询任务并保存图片',
       const existingRatio = await prepare()
       assert.equal(existingRatio.status, 200)
       const ratioPrompt = (await existingRatio.json()).data.prompt
-      assert.equal(ratioPrompt.match(/同一空景的 2×2 场景设定图/gu)?.length, 1)
+      assert.equal(ratioPrompt.match(/同一空景的 16:9 左一右二三宫格场景设定图/gu)?.length, 1)
       assert.match(ratioPrompt, /--aspect 3:2/u)
       assert.doesNotMatch(ratioPrompt, /--ar 16:9/u)
       const savedPrompt = ` ${editedPrompt}\n`

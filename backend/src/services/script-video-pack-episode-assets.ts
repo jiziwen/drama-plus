@@ -137,7 +137,10 @@ export function reconcileImportedPackEpisodeAssets(input: {
   const hasExplicitNames = Array.isArray(explicitAssetNames) && explicitAssetNames.length > 0
 
   if (hasSegments || hasExplicitNames) {
-    if (resolvedAssetIds.length > 0 || hasSegments) {
+    // A finished storyboard can precede extraction. An empty allowlist would
+    // also hide every asset extracted from this script later.
+    const ready = resolvedAssetIds.length > 0 || (hasSegments && !scriptText)
+    if (ready) {
       episode.allowedAssetIds = [...resolvedAssetIds]
     } else {
       delete episode.allowedAssetIds
@@ -153,8 +156,8 @@ export function reconcileImportedPackEpisodeAssets(input: {
     if (!hasSegments && scriptText && matchedAssets.length) {
       attachStructuredHeaderOccurrences(scriptText, episode, matchedAssets)
     }
-    episode.assetSourceDigest = scriptText ? episodeAssetSourceDigest(scriptText) : undefined
-    episode.assetExtractionReady = Boolean(scriptText) || hasSegments || resolvedAssetIds.length > 0
+    episode.assetSourceDigest = scriptText && ready ? episodeAssetSourceDigest(scriptText) : undefined
+    episode.assetExtractionReady = ready
     refreshScriptVideoAssetPlan(episode, projectAssets)
     if (!hasSegments && resolvedAssetIds.length > 0) {
       unionEpisodePlanAssetIds(episode, resolvedAssetIds)

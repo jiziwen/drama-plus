@@ -1407,6 +1407,7 @@ export class ScriptVideoStore {
       }
     }
     this.migrateAssetImagePrompts()
+    this.migrateStoryboardOnlyPacks()
     // Submitted video tasks survive restarts. Unsubmitted work has no live worker.
     const interrupted = db.prepare<[], { project_id: string }>(`
       SELECT DISTINCT project_id FROM jobs WHERE status IN ('queued','running') AND (action<>'video' OR task_id IS NULL)
@@ -1459,6 +1460,36 @@ export class ScriptVideoStore {
         updateProject.run(JSON.stringify(after), id)
       }
       db.pragma('user_version = 1')
+    }).immediate()
+  }
+
+  private migrateStoryboardOnlyPacks() {
+    const db = this.catalog.db
+    if (db.pragma('user_version', { simple: true }) !== 1) return
+    db.transaction(() => {
+      if (db.pragma('user_version', { simple: true }) !== 1) return
+      // Older pack imports wrote both a script digest and an empty allowlist
+      // for episodes with segments but no assets. Keep real extraction results.
+      const rows = db.prepare<[], { project_id: string; id: string }>(`
+        SELECT project_id, id FROM episodes
+        WHERE json_valid(document) AND json_type(document, '$.allowedAssetIds') = 'array'
+          AND json_array_length(document, '$.allowedAssetIds') = 0
+          AND json_array_length(document, '$.cards') > 0
+          AND json_type(document, '$.assetSourceDigest') = 'text'
+      `).all()
+      const changed = new Set<string>()
+      for (const { project_id, id } of rows) {
+        const episode = this.catalog.episode(project_id, id)?.episode
+        if (!episode || !scriptVideoEpisodeAssetScript(episode) || episode.assetPlan?.assetIds?.length) continue
+        delete episode.allowedAssetIds
+        delete episode.assetSourceDigest
+        episode.assetExtractionReady = false
+        this.catalog.putEpisode(project_id, episode)
+        changed.add(project_id)
+      }
+      const bump = db.prepare('UPDATE projects SET revision=revision+1,version=version+1 WHERE id=?')
+      for (const id of changed) bump.run(id)
+      db.pragma('user_version = 2')
     }).immediate()
   }
 

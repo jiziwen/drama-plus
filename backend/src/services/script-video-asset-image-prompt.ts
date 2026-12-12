@@ -18,9 +18,9 @@ const characterLayout = [
   '保持各栏服装的颜色、材质、纹样和配饰一致。肤色干净自然，不参考明星或真实网红面容。画面无文字、标签、水印、官方徽章标志或其他人物。' + characterLayoutClosing,
 ].join('\n')
 
-const sceneLayoutHeading = '[5.四宫格多机位排版]'
+const sceneLayoutHeading = '[5.三宫格多机位排版]'
 const sceneDetailHeadings = /\[(?:0[.．]\s*画风与光影|1[.．]\s*空间档案|2[.．]\s*建筑骨架|3[.．]\s*五方十字坐标陈设|4[.．]\s*光影与色彩)\][ \t]*[:：]?/gu
-const sceneLayoutStart = /\[5[.．]\s*四宫格多机位排版\]/u
+const sceneLayoutStart = /\[5[.．]\s*(?:四宫格|三宫格|三视角|三视图)?多机位排版\]/u
 const explicitOutdoorTypePattern = /类型\s*[:：]\s*(?:室外|户外|露天|自然环境|半开放|庭院|广场|街道|山林)/u
 const explicitIndoorTypePattern = /类型\s*[:：]\s*[^；。\n]*?(?:室内|殿内|房内|舱内|密室|地宫|牢房|死牢)/u
 const outdoorSceneCuePattern = /(?:室外|户外|露天|大殿外|殿外|宫外|府外|城外|广场|校场|外长廊|长廊|庭院|院落|花园|御道|街道|街巷|山林|山谷|荒野|渡口|码头|竹林|城门外)/u
@@ -39,12 +39,26 @@ export function isIndoorScenePrompt(prompt: string, name?: string): boolean {
   return /(?:四壁|围墙内|高顶|殿门|房门|宫殿内|殿内)/u.test(prompt) && !outdoorSceneCuePattern.test(name ?? '')
 }
 const midjourneyParameterStart = /(?:^|\s)(?=--[a-z][a-z-]*(?:\s|$))/iu
-const midjourneySceneLayout = '同一空景的 2×2 场景设定图，等格、相同布局与光照，以入口或主通道为轴。'
+const previousMidjourneySceneLayout = '同一空景的 2×2 场景设定图，等格、相同布局与光照，以入口或主通道为轴。'
   + '四格短标题：左上入口向内正视 "FRONT"，右上从左侧 90° 平视 "SIDE"，左下朝入口 180° 反打 "REVERSE"，右下 45° 全局俯视 "OVERVIEW"。'
+const midjourneySceneLayoutOutdoor = '同一空景的 16:9 左一右二三宫格场景设定图，细线分隔、相同布局与光照，以入口或主通道为轴，画内无任何角标或文字说明。'
+  + '左侧通高格约占 50% 宽，为入口一侧高空约 45° 斜俯瞰；右上格为入口向内平视正视；右下格为从深处朝入口 180° 平拍反打。'
+const midjourneySceneLayoutIndoor = '同一空景的 16:9 左一右二三宫格场景设定图，细线分隔、相同布局与光照，以唯一入口为主轴，画内无任何角标或文字说明。'
+  + '左侧通高格约占 50% 宽，为室内入口侧顶棚与横梁下方高位约 35°–45° 广角斜俯拍（完整封闭室内空间，严禁掀屋顶、剖顶或露出房梁与墙顶断面）；右上格为入口向内平视正视；右下格为从深处朝入口 180° 平拍反打。'
+const knownMidjourneySceneLayouts = [
+  midjourneySceneLayoutIndoor,
+  midjourneySceneLayoutOutdoor,
+  previousMidjourneySceneLayout,
+] as const
 
 export function scriptVideoMidjourneySceneDescription(prompt: string): string {
   prompt = prompt.trimStart()
-  if (prompt.startsWith(midjourneySceneLayout)) prompt = prompt.slice(midjourneySceneLayout.length).trimStart()
+  for (const layout of knownMidjourneySceneLayouts) {
+    if (prompt.startsWith(layout)) {
+      prompt = prompt.slice(layout.length).trimStart()
+      break
+    }
+  }
   const parameterStart = prompt.search(midjourneyParameterStart)
   const description = parameterStart === -1 ? prompt : prompt.slice(0, parameterStart)
   return description.split(sceneLayoutStart, 1)[0].trim()
@@ -65,9 +79,11 @@ function compactMidjourneySceneDescription(description: string): string {
 export function scriptVideoMidjourneyScenePrompt(prompt: string, rewrittenDescription?: string): string {
   const parameterStart = prompt.search(midjourneyParameterStart)
   const parameters = parameterStart === -1 ? '' : prompt.slice(parameterStart).trim().replace(/\s+/gu, ' ')
-  const details = rewrittenDescription?.trim() || compactMidjourneySceneDescription(scriptVideoMidjourneySceneDescription(prompt))
-  const exclusions = /(?:^|\s)--no(?:\s|$)/iu.test(parameters) ? '' : '--no people, watermarks'
-  return [midjourneySceneLayout, details, parameters, exclusions].filter(Boolean).join(' ')
+  const rawDescription = scriptVideoMidjourneySceneDescription(prompt)
+  const details = rewrittenDescription?.trim() || compactMidjourneySceneDescription(rawDescription)
+  const layout = isIndoorScenePrompt(rawDescription) ? midjourneySceneLayoutIndoor : midjourneySceneLayoutOutdoor
+  const exclusions = /(?:^|\s)--no(?:\s|$)/iu.test(parameters) ? '' : '--no text, labels, captions, people, watermarks'
+  return [layout, details, parameters, exclusions].filter(Boolean).join(' ')
 }
 
 export function scriptVideoAssetImagePrompt(kind: string, prompt: string, name?: string): string {
@@ -82,27 +98,23 @@ export function scriptVideoAssetImagePrompt(kind: string, prompt: string, name?:
       + prompt
   }
   if (kind === 'scene') {
-    if (prompt.includes(sceneLayoutHeading)) return prompt
-    const frontLabel = name ? `${name}-正视（朝内）` : '正视（朝内）'
+    if (sceneLayoutStart.test(prompt)) return prompt
     const indoor = isIndoorScenePrompt(prompt, name)
     return [
       prompt,
       '',
       sceneLayoutHeading,
-      '一张横向场景设定图，等分为 2×2 四宫格，四幅都是同一三维空间的固定机位空镜。以场景档案定义的入口、空间主轴和固定地标为准。开放空间以主要通道的进入方向作为入口基准。',
+      '一张 16:9 横向场景设定图，分为「左一右二」三宫格（仅用细线分隔），三幅都是同一三维空间的固定机位空镜。以场景档案定义的入口、空间主轴和固定地标为准；开放空间以主要通道的进入方向作为入口基准。',
       indoor
-        ? `左上【${frontLabel}】。从唯一入口内侧沿主轴向内平视，前景交代中轴动线，中景交代核心空间，远景正对深处主墙与主景，左右交代两侧立面。`
-        : `左上【${frontLabel}】。从入口或主通道沿主轴向内平视，前景交代通道和动线，中景交代核心空间，远景交代边界或地标。`,
+        ? '左侧通高格（约占画幅左半 50% 宽、通高，接近 1:1 画幅）：室内高位斜俯拍。机位严格位于完整封闭的室内入口侧上方、低于天花板与横梁下沿的室内空间内部，以广角向下约 35°–45° 斜俯拍，完整呈现深处主墙、中央动线与左右两侧立面；画面上方若带到顶面仅呈现正常的完整室内天花板与吊灯，严禁剖顶、掀屋顶、建筑模型剖切视角或微缩沙盘感，严禁露出墙体顶断面、屋顶外沿或裸露房梁结构；唯一入口大门位于机位正下方背后不入画，左右两侧墙严禁开设额外门洞或通道口。'
+        : '左侧通高格（约占画幅左半 50% 宽、通高，接近 1:1 画幅）：高空斜俯拍。从入口一侧或东南高空约 45° 斜俯瞰，完整呈现整体地形边界、核心结构、中轴动线与出入口方位，各区空间关系保持一致。',
       indoor
-        ? '右上【90°侧视】。机位与主轴垂直平拍侧墙立面，完整展示正前方侧墙陈设与空间进深，画面边缘仅可隐约带出深处主墙一角；正前方侧墙保持完整连贯，严禁在侧墙上开设入口门洞，切勿在此格强行塞入正门。'
-        : '右上【90°侧视】。机位与主轴垂直平拍侧面立面或地形边界，展示侧面结构、进深和实际有的高差，不把主入口强行挪到侧边。',
+        ? '右上格（约占右半宽上半高，标准 16:9 横屏）：入口向内平视正视。从唯一入口内侧沿主轴向内平视，前景交代中轴动线，中景交代核心空间，远景正对深处主墙与主景，左右交代两侧立面。'
+        : '右上格（约占右半宽上半高，标准 16:9 横屏）：入口向内平视正视。从入口或主通道沿主轴向内平视，前景交代通道和动线，中景交代核心空间，远景交代边界或地标。',
       indoor
-        ? '左下【180°反打（朝入口）】。从场景深处主景前沿主轴朝唯一入口反拍，正前清晰交代入口大门全貌，画面左右由机位自然换位，建筑、地标和通道的实际位置一致。'
-        : '左下【180°反打（朝入口）】。从场景深处沿主轴朝入口反拍，画面左右由机位自然换位，建筑、地标和通道的实际位置一致。',
-      indoor
-        ? '右下【45°全局俯视】。机位架于入口墙正上方高位朝场景深处约 45° 斜俯瞰，完整呈现深处主墙、中央动线与左右两侧立面；唯一入口大门位于机位正下方背后不入画，左右两侧墙严禁开设额外门洞或通道口。'
-        : '右下【45°全局俯视】。从入口一侧或东南高空约 45° 斜俯瞰，展示整体地形边界、核心结构、中轴动线与出入口方位，各区空间关系保持一致。',
-      '四格沿用同一地点、同一时刻，唯一出入口方位、结构、尺度、陈设位置、材质、光源方向和天气严格一致，只变化机位。四格用细线分隔，各格左上角仅标注对应机位标签。全场为纯空镜，无人物、人体、剪影、镜面人影、人像照片、人形雕像、动物、可辨文字、标志和水印。',
+        ? '右下格（约占右半宽下半高，标准 16:9 横屏）：朝入口 180° 平拍反打。从场景深处主景前方向唯一入口沿主轴 180° 反拍，正前清晰交代入口大门全貌与中轴地面，画面左右由机位自然换位，不重复复制深处主景陈设，建筑、地标和通道的实际位置一致。'
+        : '右下格（约占右半宽下半高，标准 16:9 横屏）：朝入口 180° 平拍反打。从场景深处沿主轴朝入口反拍，画面左右由机位自然换位，建筑、地标和通道的实际位置一致。',
+      '三格沿用同一地点、同一时刻，唯一出入口方位、结构、尺度、陈设位置、材质、光源方向和天气严格一致，只变化机位。画面为纯净无字空镜，严禁在任何格内或左上角添加机位标签、场景名、文字说明、标题条、边框标注或可辨文字；全场无人物、人体、剪影、镜面人影、人像照片、人形雕像、动物、标志和水印。',
     ].join('\n')
   }
   if (kind !== 'character' || prompt.startsWith(characterLayout)) return prompt

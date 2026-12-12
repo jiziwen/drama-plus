@@ -80,6 +80,7 @@ test('extractScriptVideoAssets uses custom template instructions and skips built
   assert.equal(character?.imagePrompt, '国漫厚涂单人全身定妆照，青衫少年沈舟，雨夜灯火暖光。')
   assert.ok(!character?.imagePrompt.includes('角色设定参考图（正脸特写＋服装三视图＋细节特写）'))
   assert.equal(scene?.imagePrompt, '国漫厚涂单机位雨夜旧书肆空镜，木架书卷与昏黄油灯。')
+  assert.ok(!scene?.imagePrompt.includes('[5.三宫格多机位排版]'))
   assert.ok(!scene?.imagePrompt.includes('[5.四宫格多机位排版]'))
   assert.equal(prop?.imagePrompt, '国漫厚涂青铜罗盘特写，铜绿包浆与细密八卦刻度。')
   assert.ok(!prop?.imagePrompt.includes('道具单体参考图'))

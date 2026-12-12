@@ -63,7 +63,7 @@
                 <strong>内置标准资产提取</strong>
                 <span v-if="activeMode === 'builtin'" class="sv-tpl-badge">使用中</span>
               </div>
-              <small>人物三视图、场景四宫格、道具/生物白底单体与角色音色规范</small>
+              <small>人物三视图、场景左一右二三宫格、道具/生物白底单体与角色音色规范</small>
             </button>
           </div>
         </div>
@@ -74,7 +74,7 @@
           <div class="sv-tpl-builtin-card">
             <h3>内置标准资产提取模板</h3>
             <p>
-              使用内置 <code>资产提取.md</code> 规范逐场提取人物、场景、道具与生物，自动补齐角色正脸特写＋服装三视图＋细节特写、场景 2×2 四宫格空镜、道具/生物纯白底单体构图以及角色/生物试音标签。
+              使用内置 <code>资产提取.md</code> 规范逐场提取人物、场景、道具与生物，自动补齐角色正脸特写＋服装三视图＋细节特写、场景 16:9 左一右二三宫格无字空镜、道具/生物纯白底单体构图以及角色/生物试音标签。
               适用于希望保持标准设定图规范的常规短剧项目。
             </p>
             <div class="sv-tpl-builtin-actions">
@@ -96,7 +96,7 @@
 
         <template v-else>
           <div class="sv-tpl-notice" role="note">
-            自定义资产提取模板对<strong>单集提取、批量并发提取及分镜前自动提取</strong>统一生效。系统仅保留 JSON 结构、增量复用、原文证据与音色字段协议，其余提取范围、命名规则与 <code>imagePrompt</code> 写法均以本模板为准，且不会强制追加内置三视图/四宫格前后缀。
+            自定义资产提取模板对<strong>单集提取、批量并发提取及分镜前自动提取</strong>统一生效。系统仅保留 JSON 结构、增量复用、原文证据与音色字段协议，其余提取范围、命名规则与 <code>imagePrompt</code> 写法均以本模板为准，且不会强制追加内置三视图/三宫格前后缀。
           </div>
 
           <div class="sv-tpl-fields">

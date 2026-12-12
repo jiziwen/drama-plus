@@ -3,6 +3,11 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
+import { setTimeout as pause } from 'node:timers/promises'
+import Database from 'better-sqlite3'
+import { Hono } from 'hono'
+import { registerScriptVideoAssetExtractionRoutes } from '../src/routes/script-video-asset-extraction.js'
+import { episodeAssetSourceDigest } from '../src/services/script-video-episode-assets.js'
 import { ZipFile } from 'yazl'
 import {
   commitDramaPackImport,
@@ -94,6 +99,62 @@ function samplePack(withImage = false): DramaPack {
   }
 }
 
+for (const legacy of [false, true]) {
+  test(`${legacy ? '旧版已导入' : '新导入'}无资产分镜包可批量提取并关联资产，保留原分镜`, async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'pack-extract-'))
+    let store = new ScriptVideoStore(dir)
+    try {
+      const project = await store.create('先分镜后资产')
+      const pack = samplePack()
+      pack.assets = []
+      pack.episodes.push({ ...structuredClone(pack.episodes[0]!), number: 2, title: '第二集' })
+      const { project: imported } = await commitDramaPackImport(store, project.id, parseDramaPackJsonInput(pack))
+      const original = imported.episodes.map(ep => [ep.id, ep.cards[0].id, ep.cards[0].prompt])
+      if (legacy) {
+        // Reproduce the persisted document and the cached list entry written by older imports.
+        await store.mutate(project.id, record => {
+          for (const ep of record.project.episodes) {
+            ep.allowedAssetIds = []
+            ep.assetSourceDigest = episodeAssetSourceDigest(ep.script)
+            ep.assetExtractionReady = true
+          }
+          return { result: undefined, documentChanged: true }
+        })
+        await store.close()
+        const db = new Database(path.join(dir, 'workspace.sqlite3'))
+        try { db.pragma('user_version = 1') } finally { db.close() }
+        store = new ScriptVideoStore(dir)
+      }
+      const readiness = async () => (await store.summary(project.id)).episodes.map(ep => !!ep.assetExtractionReady)
+      assert.deepEqual(await readiness(), [false, false])
+      for (const ep of (await store.get(project.id)).episodes) {
+        assert.equal(ep.assetExtractionReady, false)
+        assert.equal(ep.allowedAssetIds, undefined)
+        assert.equal(ep.stage, 'production')
+      }
+      const app = new Hono()
+      registerScriptVideoAssetExtractionRoutes(app, store, (_c, err) => { throw err }, async ({ sources }) => [{
+        kind: 'character', name: '元宝', assetIdentity: '元宝', aliases: [], imagePrompt: '虎斑猫',
+        sourceTitles: [sources[0]!.title], sourceEpisodes: [sources[0]!.episodeNumber!],
+      }])
+      const batch = () => app.request(`/projects/${project.id}/assets/extract/batch`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
+      })
+      assert.equal((await (await batch()).json()).data.started, 2)
+      for (let i = 0; i < 100 && !(await readiness()).every(Boolean); i++) await pause(20)
+      assert.deepEqual(await readiness(), [true, true])
+      const saved = await store.get(project.id)
+      assert.deepEqual(saved.episodes.map(ep => [ep.id, ep.cards[0].id, ep.cards[0].prompt]), original)
+      assert.equal(saved.assets.length, 1)
+      for (const ep of saved.episodes) assert.ok(ep.assetPlan.assetIds.includes(saved.assets[0].id))
+      assert.equal((await (await batch()).json()).data.status, 'up-to-date')
+    } finally {
+      await store.close()
+      await fs.rm(dir, { recursive: true, force: true })
+    }
+  })
+}
+
 test('imports pure JSON drama-pack directly into production stage with formal video readiness', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'drama-pack-json-'))
   const store = new ScriptVideoStore(dir)
@@ -122,6 +183,7 @@ test('imports pure JSON drama-pack directly into production stage with formal vi
     assert.equal(ep.cards[0]!.duration, 15)
     assert.equal(ep.cards[0]!.shots.length, 2)
     assert.equal(ep.allowedAssetIds.length, 3)
+    assert.equal(ep.assetExtractionReady, true)
 
     const yuanbao = saved.assets.find((a: any) => a.name === '元宝')
     assert.equal(yuanbao.image, '')

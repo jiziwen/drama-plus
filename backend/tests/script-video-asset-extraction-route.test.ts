@@ -29,7 +29,7 @@ test('场景日夜资产分别复用旧版本 ID，丢弃错时段的复用建�
   assert.deepEqual(assets.map(item => item.occurrences?.map((occurrence: { sceneId: string }) => occurrence.sceneId)), [['3-02'], ['3-01']])
 })
 
-test('一键提取把场景四宫格写入项目资产，保留已有角色的编辑和跨集来源', async () => {
+test('一键提取把场景三宫格写入项目资产，保留已有角色的编辑和跨集来源', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'script-video-asset-extract-'))
   const store = new ScriptVideoStore(directory)
   try {
@@ -98,8 +98,9 @@ test('一键提取把场景四宫格写入项目资产，保留已有角色的�
     assert.equal(scene.image, '')
     assert.equal(scene.imageStatus, 'pending')
     assert.match(scene.imagePrompt, /广角空场/u)
-    assert.match(scene.imagePrompt, /\[5\.四宫格多机位排版\]/u)
-    assert.match(scene.imagePrompt, /左上【医院诊室-正视（朝内）】/u)
+    assert.match(scene.imagePrompt, /\[5\.三宫格多机位排版\]/u)
+    assert.match(scene.imagePrompt, /右上格（约占右半宽上半高，标准 16:9 横屏）：入口向内平视正视/u)
+    assert.doesNotMatch(scene.imagePrompt, /90°侧视|左上角仅标注/u)
     assert.equal((await store.get(project.id)).episodes.length, 1)
   } finally {
     await store.close()

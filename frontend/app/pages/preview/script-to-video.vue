@@ -736,7 +736,7 @@
     />
     <Teleport to="body"
       ><div
-        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'pack-import' || dialog === 'pack-export' || dialog === 'project-settings' || dialog === 'style' || dialog === 'storyboard-templates' || dialog === 'combat-templates' || dialog === 'asset-extraction-templates')"
+        v-if="dialog && (episodeOpen || dialog === 'project' || dialog === 'project-video-export' || dialog === 'script-import' || dialog === 'pack-import' || dialog === 'pack-export' || dialog === 'asset-pack-import' || dialog === 'asset-pack-export' || dialog === 'project-settings' || dialog === 'style' || dialog === 'storyboard-templates' || dialog === 'combat-templates' || dialog === 'asset-extraction-templates')"
         class="vp-modal-overlay"
         @keydown.esc="onWorkspaceDialogEsc"
       >
@@ -781,7 +781,7 @@
                 ref="modalClose"
                 class="btn btn-icon"
                 aria-label="关闭对话框"
-                :disabled="scriptImportCommitting"
+                :disabled="scriptImportCommitting || assetTransferBusy"
                 @click="closeWorkspaceDialog"
               >
                 <X :size="17" />
@@ -796,6 +796,18 @@
             :existing-episodes="existingScriptEpisodes"
             :current-episode-id="episodeOpen ? currentEpisode.id : undefined"
             @commit="commitScriptImport"
+            @close="closeWorkspaceDialog"
+          />
+          <ScriptVideoAssetTransferModal
+            v-else-if="dialog === 'asset-pack-import' || dialog === 'asset-pack-export'"
+            :key="currentProject.id"
+            :importing="dialog === 'asset-pack-import'"
+            :project-id="currentProject.id"
+            :project-title="currentProject.title"
+            :episodes="exportablePackEpisodes"
+            :assets="assets"
+            @imported="handlePackImported"
+            @busy="assetTransferBusy = $event"
             @close="closeWorkspaceDialog"
           />
           <ScriptVideoPackImportModal
@@ -866,6 +878,7 @@
             @update:character-appearance-notes="episodeCharacterAppearanceNotes = $event"
             @open-project-dialog="openProjectDialog()"
             @open-script-import="openScriptImport(undefined, workspaceActionsTrigger)"
+            @open-asset-transfer="openAssetTransfer"
             @open-pack-import="dialog = 'pack-import'"
             @open-pack-export="dialog = 'pack-export'"
             @open-style-dialog="openStyleDialog()"
@@ -2024,6 +2037,7 @@ import { toast } from 'vue-sonner'
 import { onBeforeRouteLeave } from 'vue-router'
 import AssetImagePreview from '~/components/AssetImagePreview.vue'
 import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.vue'
+import ScriptVideoAssetTransferModal from '~/components/ScriptVideoAssetTransferModal.vue'
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoAssetImageReplaceDialog from '~/components/ScriptVideoAssetImageReplaceDialog.vue'
@@ -3500,6 +3514,8 @@ const dialog = ref<
     | 'style'
     | 'pack-import'
     | 'pack-export'
+    | 'asset-pack-export'
+    | 'asset-pack-import'
     | 'storyboard-templates'
     | 'combat-templates'
     | 'asset-extraction-templates'
@@ -3716,6 +3732,8 @@ const dialogTitle = computed(
       'script-import': '导入剧本',
       'pack-import': '导入制作包',
       'pack-export': '导出制作包',
+      'asset-pack-import': '导入资产数据包',
+      'asset-pack-export': '导出资产数据包',
       project: '新建剧本转视频项目',
       'project-settings': '项目设置',
       style: '项目统一风格',
@@ -3768,8 +3786,19 @@ function openScriptImport(event?: MouseEvent, returnFocus?: HTMLElement | null) 
   workspaceActionsOpen.value = false
   dialog.value = 'script-import'
 }
+const assetTransferBusy = ref(false)
+async function openAssetTransfer(mode: 'asset-pack-import' | 'asset-pack-export') {
+  if (mode === 'asset-pack-import' && !requireSharedProjectEdit()) return
+  const id = currentProject.value.id
+  try {
+    if (writeStatus(id) || savingProjects.value.has(id)) await saveProjectNow(id)
+    if (currentProject.value.id === id && dialog.value === 'project-settings') dialog.value = mode
+  } catch {
+    toast.error('项目尚未同步，请保存后重试')
+  }
+}
 function closeWorkspaceDialog() {
-  if (!scriptImportCommitting.value) dialog.value = null
+  if (!scriptImportCommitting.value && !assetTransferBusy.value) dialog.value = null
 }
 function onWorkspaceDialogEsc() {
   if (dialog.value === 'assets' && creatingManagedAsset.value) {
@@ -3863,7 +3892,7 @@ function openProjectVideoExport() {
   workspaceActionsOpen.value = false
   dialog.value = 'project-video-export'
 }
-const focusTrappedDialogs = ['video-export', 'segment-delete', 'storyboard-restart', 'project-video-export', 'script-import']
+const focusTrappedDialogs = ['asset-pack-import', 'asset-pack-export', 'video-export', 'segment-delete', 'storyboard-restart', 'project-video-export', 'script-import']
 watch(dialog, async (next, previous) => {
   if (next && focusTrappedDialogs.includes(next)) {
     await nextTick()

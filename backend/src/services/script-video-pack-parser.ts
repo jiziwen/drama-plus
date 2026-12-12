@@ -36,6 +36,7 @@ const packVoiceDescriptionSchema = z.union([
 const packConfirmedVoiceAgeSchema = z.enum(['child', 'teen', 'adult', 'older_adult'])
 
 const packAssetSchema = z.object({
+  episodeNumbers: z.array(z.number().int().min(1).max(10000)).max(2000).optional(),
   name: z.string().trim().min(1, '资产名称不能为空').max(120),
   kind: z.enum(['character', 'scene', 'prop', 'creature', 'audio']),
   assetIdentity: z.string().trim().min(1).max(180).optional(),
@@ -106,6 +107,13 @@ const packEpisodeSchema = z.object({
 
 export const dramaPackSchema = z.object({
   schema: z.literal('drama-pack-v1'),
+  assetTransfer: z.object({
+    ready: z.array(z.object({
+      number: z.number().int().min(1).max(10000),
+      digest: z.string().regex(/^[a-f0-9]{64}$/),
+      members: z.array(z.string().length(64)).max(1000),
+    })).max(2000),
+  }).optional(),
   project: z.object({
     title: z.string().trim().min(1).max(180).optional(),
     stylePreset: z.union([z.string().trim().min(1).max(120), packStylePresetObjectSchema]).optional(),

@@ -211,6 +211,19 @@
             </div>
           </button>
 
+          <button type="button" class="sv-ps-action-btn"
+            :disabled="noProjects || loadingProjects || episodeNavigationBusy || !!loadError"
+            @click="emit('open-asset-transfer', 'asset-pack-import')">
+            <Package :size="15" aria-hidden="true" />
+            <div><strong>导入资产数据包</strong><small>补齐图片、音色与分集关联，可逐项覆盖</small></div>
+          </button>
+          <button type="button" class="sv-ps-action-btn"
+            :disabled="noProjects || loadingProjects || episodeNavigationBusy || !!loadError"
+            @click="emit('open-asset-transfer', 'asset-pack-export')">
+            <Download :size="15" aria-hidden="true" />
+            <div><strong>导出资产数据包</strong><small>导出全部资产，或按分集、资产选择</small></div>
+          </button>
+
           <button
             v-if="episodeOpen"
             type="button"
@@ -500,6 +513,7 @@ const emit = defineEmits<{
   'open-script-import': []
   'open-pack-import': []
   'open-pack-export': []
+  'open-asset-transfer': [mode: 'asset-pack-import' | 'asset-pack-export']
   'open-style-dialog': []
   'open-script-view': []
   'open-project-video-export': []

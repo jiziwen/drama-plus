@@ -1,3 +1,4 @@
+import { applyTransferLinks } from './script-video-asset-transfer.js'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -57,6 +58,7 @@ export type DramaPackPreview = {
       baseAssetName?: string
       isPlaceholder?: boolean
       action: 'create' | 'reuse'
+      existingId?: string
       hasExistingImage: boolean
       hasBundledImage: boolean
       hasBundledAudio: boolean
@@ -75,6 +77,7 @@ export type DramaPackPreview = {
 }
 
 export type DramaPackCommitSummary = {
+  linkedEpisodes?: number
   createdAssets: number
   reusedAssets: number
   uploadedImages: number
@@ -178,6 +181,7 @@ export function previewDramaPackImport(
       ...(incoming.baseAssetName && { baseAssetName: incoming.baseAssetName }),
       ...(isPlaceholder && { isPlaceholder: true }),
       action: matched ? ('reuse' as const) : ('create' as const),
+      existingId: matched?.id,
       hasExistingImage: Boolean(matched?.image || matched?.voiceAudio?.url),
       hasBundledImage: Boolean(incoming.imageFile),
       hasBundledAudio: Boolean(incoming.audioFile),
@@ -226,10 +230,17 @@ export async function commitDramaPackImport(
   store: ScriptVideoStore,
   projectId: string,
   parsed: ParsedDramaPack,
-  options: { conflictPolicy?: DramaPackConflictPolicy; overwriteExistingMedia?: boolean } = {},
+  options: {
+    conflictPolicy?: DramaPackConflictPolicy
+    overwriteExistingMedia?: boolean
+    transfer?: { overwriteIds: Set<string>; restoreLinks: boolean }
+  } = {},
 ): Promise<{ project: ScriptVideoProject; summary: DramaPackCommitSummary }> {
   const conflictPolicy: DramaPackConflictPolicy = options.conflictPolicy === 'skip' ? 'skip' : 'update'
-  const overwriteExistingMedia = options.overwriteExistingMedia === true
+  const transfer = options.transfer
+  if (transfer && (parsed.pack.episodes.length || !parsed.pack.assets.length)) {
+    throw new ScriptVideoStoreError('请选择仅含资产的 ZIP 数据包')
+  }
   const warnings = validateDramaPackSemantics(parsed)
 
   const uploadedPaths: string[] = []
@@ -237,38 +248,41 @@ export async function commitDramaPackImport(
   const savedAudios = new Map<string, { url: string; name: string; mimeType?: string }>()
 
   try {
-    for (const asset of parsed.pack.assets) {
-      if (asset.imageFile) {
-        const key = normalizeZipPath(asset.imageFile)
-        if (!savedImages.has(key)) {
-          const media = parsed.mediaFiles.get(key)!
-          const rel = await saveUploadedFile(media.data, 'uploads', media.fileName)
-          uploadedPaths.push(rel)
-          savedImages.set(key, `/${rel}`)
-        }
-      }
-      if (asset.audioFile) {
-        const key = normalizeZipPath(asset.audioFile)
-        if (!savedAudios.has(key)) {
-          const media = parsed.mediaFiles.get(key)!
-          const ext = path.extname(media.fileName).toLowerCase()
-          const rel = await saveUploadedFile(media.data, 'uploads', media.fileName)
-          uploadedPaths.push(rel)
-          savedAudios.set(key, {
-            url: `/${rel}`,
-            name: media.fileName,
-            ...(PACK_AUDIO_MIME[ext] && { mimeType: PACK_AUDIO_MIME[ext] }),
-          })
-        }
-      }
-    }
-
-    return await store.mutate(projectId, record => {
+    return await store.mutate(projectId, async record => {
       const { project, jobs } = record
+      const targets = new Map<DramaPackAsset, ScriptVideoProject['assets'][number]>()
+      for (const asset of parsed.pack.assets) {
+        const current = transfer && findMatchingAsset(project.assets, asset)
+        const keep = current && !transfer?.overwriteIds.has(current.id)
+        if (asset.imageFile && !(keep && current.image)) {
+          const key = normalizeZipPath(asset.imageFile)
+          if (!savedImages.has(key)) {
+            const media = parsed.mediaFiles.get(key)!
+            const rel = await saveUploadedFile(media.data, 'uploads', media.fileName)
+            uploadedPaths.push(rel)
+            savedImages.set(key, `/${rel}`)
+          }
+        }
+        if (asset.audioFile && !(keep && current.voiceAudio)) {
+          const key = normalizeZipPath(asset.audioFile)
+          if (!savedAudios.has(key)) {
+            const media = parsed.mediaFiles.get(key)!
+            const ext = path.extname(media.fileName).toLowerCase()
+            const rel = await saveUploadedFile(media.data, 'uploads', media.fileName)
+            uploadedPaths.push(rel)
+            savedAudios.set(key, {
+              url: `/${rel}`,
+              name: media.fileName,
+              ...(PACK_AUDIO_MIME[ext] && { mimeType: PACK_AUDIO_MIME[ext] }),
+            })
+          }
+        }
+      }
+
       const starter = isEmptyStarterEpisode(project)
 
       const packStylePreset = resolvePackStylePreset(parsed.pack.project?.stylePreset)
-      if (packStylePreset) {
+      if (!transfer && packStylePreset) {
         project.settings = { ...(project.settings || {}), stylePreset: packStylePreset }
       }
 
@@ -297,9 +311,17 @@ export async function commitDramaPackImport(
         const kindNameKey = `${incoming.kind}:${nameKey}`
 
         if (existing) {
+          const overwriteExistingMedia = transfer ? transfer.overwriteIds.has(existing.id) : options.overwriteExistingMedia === true
+          if (transfer && overwriteExistingMedia) {
+            if (incoming.voiceDescription) delete existing.voiceDescription
+            if (incoming.voiceProfile) delete existing.voiceProfile
+            if (incoming.confirmedVoiceAge) delete existing.confirmedVoiceAge
+            if (incoming.voiceMode && !existing.voiceAudio) delete existing.voiceMode
+          }
+          targets.set(incoming, existing)
           reusedAssets++
           if (incoming.kind !== 'audio') {
-            if (incoming.imagePrompt?.trim() && (!existing.imagePrompt || !existing.image)) {
+            if (incoming.imagePrompt?.trim() && (!existing.imagePrompt || (transfer ? overwriteExistingMedia : !existing.image))) {
               existing.imagePrompt = incoming.imagePrompt.trim()
             }
             if (bundledImageUrl && (!existing.image || overwriteExistingMedia)) {
@@ -348,13 +370,19 @@ export async function commitDramaPackImport(
             uploadedAudios++
           }
           project.assets.push(created)
+          targets.set(incoming, created)
           packNameToId.set(nameKey, id)
           packNameToId.set(kindNameKey, id)
         }
       }
 
       // Second pass: resolve cross-asset baseAssetName -> baseAssetId links.
-      linkPackBaseAssets(parsed.pack.assets, packNameToId, project.assets, warnings)
+      const baseRows = transfer ? parsed.pack.assets.filter(row => {
+        const target = targets.get(row)
+        return target && (!target.baseAssetId || transfer.overwriteIds.has(target.id))
+      }) : parsed.pack.assets
+      linkPackBaseAssets(baseRows, packNameToId, project.assets, warnings)
+      const linkedEpisodes = transfer?.restoreLinks ? applyTransferLinks(project, parsed.pack, targets) : 0
 
       const resolveAssetIdsByNames = (names?: readonly string[]) => {
         const ids: string[] = []
@@ -437,10 +465,11 @@ export async function commitDramaPackImport(
         importedEpisodeIds.push(target.id)
       }
 
-      project.episodes.sort((a, b) => (Number(a.number) || 0) - (Number(b.number) || 0))
+      if (!transfer) project.episodes.sort((a, b) => (Number(a.number) || 0) - (Number(b.number) || 0))
       if (importedEpisodeIds.length) project.episodeId = importedEpisodeIds[0]
 
       const summary: DramaPackCommitSummary = {
+        ...(transfer && { linkedEpisodes }),
         createdAssets,
         reusedAssets,
         uploadedImages,

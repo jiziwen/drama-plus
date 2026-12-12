@@ -26,6 +26,7 @@ export type DramaPackExportOptions = {
   format?: DramaPackExportFormat
   episodeIds?: readonly string[]
   includeAllAssets?: boolean
+  requireLocalMedia?: boolean
 }
 
 export type DramaPackExportMedia = {
@@ -177,7 +178,7 @@ export async function buildDramaPackExport(
   const includeAllAssets = options.includeAllAssets !== false
 
   let selectedEpisodes: any[]
-  if (options.episodeIds?.length) {
+  if (options.episodeIds !== undefined) {
     const wanted = new Set(options.episodeIds)
     selectedEpisodes = project.episodes.filter(ep => wanted.has(ep.id))
     if (selectedEpisodes.length !== wanted.size) {
@@ -208,7 +209,10 @@ export async function buildDramaPackExport(
   const bundleMedia = async (source: unknown, kind: 'image' | 'audio', assetName: string, index: number): Promise<string | undefined> => {
     if (format !== 'zip') return undefined
     const resolved = await resolveStoredPackMedia(source, kind)
-    if (!resolved) return undefined
+    if (!resolved) {
+      if (source && options.requireLocalMedia) throw new ScriptVideoStoreError(`「${assetName}」的${kind === 'image' ? '图片' : '音频'}无法读取，请检查本地文件或取消选择该项`)
+      return undefined
+    }
     const existing = mediaPathByRealPath.get(resolved.input)
     if (existing) return existing
     const folder = kind === 'image' ? 'images' : 'audio'

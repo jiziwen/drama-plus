@@ -138,7 +138,7 @@ export function linkPackBaseAssets(
       ?? packNameToId.get(normalizePackKey(incoming.name))
     const target = targetId ? projectAssets.find(item => item.id === targetId) : undefined
     if (!target || target.kind === 'audio') continue
-    const baseId = resolveAssetIdByNameOrIdentity(incoming.baseAssetName, packNameToId, projectAssets)
+    const baseId = resolveAssetIdByNameOrIdentity(incoming.baseAssetName, packNameToId, projectAssets, incoming.kind)
     if (!baseId) {
       warnings.push(`资产「${incoming.name}」的关联底图「${incoming.baseAssetName}」未找到，已忽略底图关联`)
       continue

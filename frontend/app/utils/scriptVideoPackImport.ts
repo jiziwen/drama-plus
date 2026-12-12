@@ -11,6 +11,7 @@ export interface DramaPackPreviewItem {
   baseAssetName?: string
   isPlaceholder?: boolean
   action: 'create' | 'reuse'
+  existingId?: string
   hasExistingImage: boolean
   hasBundledImage: boolean
   hasBundledAudio: boolean
@@ -117,7 +118,31 @@ export async function exportScriptVideoPack(
   projectId: string,
   options: { format: PackExportFormat; episodeIds?: string[]; includeAllAssets: boolean },
 ): Promise<PackExportResult> {
-  const response = await fetch(`/api/v1/script-video/projects/${encodeURIComponent(projectId)}/export-pack`, {
+  return downloadPack(projectId, 'export-pack', options, 'drama-pack.' + options.format)
+}
+
+export type TransferScope = { scope: 'all' } | { scope: 'episodes' | 'assets'; ids: string[] }
+export type TransferPlan = { revision: string; parts: { filename: string; assetCount: number; imageCount: number; audioCount: number }[] }
+export type TransferPreview = Pick<DramaPackPreview, 'assets' | 'warnings'> & { matched: number[]; missing: number[] }
+
+export function planAssetTransfer(id: string, selection: TransferScope) {
+  return api.post<TransferPlan>(`/script-video/projects/${encodeURIComponent(id)}/export-asset-pack`, selection)
+}
+export function downloadAssetTransfer(id: string, selection: TransferScope, revision: string, part: number) {
+  return downloadPack(id, 'export-asset-pack', { ...selection, revision, part }, 'assets-' + (part + 1) + '.zip')
+}
+export function previewAssetTransfer(id: string, file: File) {
+  return api.post<TransferPreview>(`/script-video/projects/${encodeURIComponent(id)}/import-asset-pack/preview`, buildPackForm(file, 'skip', false))
+}
+export function commitAssetTransfer(id: string, file: File, ids: string[], restore: boolean) {
+  const form = buildPackForm(file, 'skip', false)
+  for (const value of ids) form.append('overwriteId', value)
+  form.append('restoreLinks', String(restore))
+  return api.post<PackCommitSummary & { linkedEpisodes: number }>(`/script-video/projects/${encodeURIComponent(id)}/import-asset-pack`, form)
+}
+
+async function downloadPack(projectId: string, route: string, options: object, fallback: string): Promise<PackExportResult> {
+  const response = await fetch(`/api/v1/script-video/projects/${encodeURIComponent(projectId)}/${route}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...activeGroupHeaders() },
     body: JSON.stringify(options),
@@ -127,7 +152,6 @@ export async function exportScriptVideoPack(
     throw new Error(apiErrorMessage(payload, response.status))
   }
   const blob = await response.blob()
-  const fallback = `drama-pack.${options.format}`
   const filename = parseDownloadFilename(response.headers.get('Content-Disposition'), fallback)
   const url = URL.createObjectURL(blob)
   try {

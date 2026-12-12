@@ -1,3 +1,4 @@
+import { assetOnlyPack, assetTransferSelection, buildAssetTransfer, transferEpisodeLinks } from '../services/script-video-asset-transfer.js'
 import type { Context, Hono } from 'hono'
 import {
   commitDramaPackImport,
@@ -25,6 +26,8 @@ async function readIncomingPack(c: Context): Promise<{
   parsed: ParsedDramaPack
   conflictPolicy: DramaPackConflictPolicy
   overwriteExistingMedia: boolean
+  overwriteIds?: string[]
+  restoreLinks?: boolean
 }> {
   const contentType = (c.req.header('content-type') || '').toLowerCase()
   if (contentType.includes('multipart/form-data')) {
@@ -42,6 +45,8 @@ async function readIncomingPack(c: Context): Promise<{
     const parsed = await parseDramaPackUpload(buffer, upload.name || 'drama-pack.json')
     return {
       parsed,
+      overwriteIds: form.getAll('overwriteId').filter((v): v is string => typeof v === 'string'),
+      restoreLinks: form.get('restoreLinks') === 'true',
       conflictPolicy: parseConflictPolicy(form.get('conflictPolicy')),
       overwriteExistingMedia: form.get('overwriteExistingMedia') === 'true',
     }
@@ -64,6 +69,47 @@ export function registerScriptVideoPackImportRoutes(
   store: ScriptVideoStore,
   respondError: (c: Context, error: unknown) => Response,
 ) {
+  app.post('/projects/:id/export-asset-pack', async c => {
+    try {
+      const body = await c.req.json().catch(() => null)
+      const selection = assetTransferSelection.safeParse(body)
+      if (!selection.success) throw new ScriptVideoStoreError('请选择导出范围')
+      const project = await store.get(c.req.param('id'))
+      const { parts, revision } = await buildAssetTransfer(project, selection.data)
+      if (body.part === undefined) {
+        return success(c, { revision, parts: parts.map(p => ({ ...p.stats, filename: p.filename })) })
+      }
+      if (body.revision !== revision || !Number.isInteger(body.part) || !parts[body.part]) {
+        throw new ScriptVideoStoreError('资产已变更，请重新打包', 409, 'STALE_PACK')
+      }
+      return await buildDramaPackDownloadResponse(parts[body.part]!)
+    } catch (error) {
+      return respondError(c, error)
+    }
+  })
+
+  for (const preview of [true, false]) {
+    const path = preview ? '/projects/:id/import-asset-pack/preview' : '/projects/:id/import-asset-pack'
+    app.post(path, async c => {
+      try {
+        const id = c.req.param('id')
+        const { parsed, overwriteIds, restoreLinks } = await readIncomingPack(c)
+        parsed.pack = assetOnlyPack(parsed.pack)
+        if (preview) {
+          const project = await store.get(id)
+          const { assets, warnings } = previewDramaPackImport(project, parsed)
+          return success(c, { assets, warnings, ...transferEpisodeLinks(project, parsed.pack) })
+        }
+        const { summary } = await commitDramaPackImport(store, id, parsed, {
+          transfer: { overwriteIds: new Set(overwriteIds), restoreLinks: !!restoreLinks },
+        })
+        return success(c, summary)
+      } catch (error) {
+        return respondError(c, error)
+      }
+    })
+  }
+
   app.post('/projects/:id/import-pack/preview', async (c) => {
     try {
       const id = c.req.param('id')
@@ -101,7 +147,7 @@ export function registerScriptVideoPackImportRoutes(
       const project = await store.get(id)
       const exported = await buildDramaPackExport(project, {
         format,
-        ...(episodeIds?.length ? { episodeIds } : {}),
+        ...(episodeIds ? { episodeIds } : {}),
         includeAllAssets,
       })
       return await buildDramaPackDownloadResponse(exported)

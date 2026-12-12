@@ -34,7 +34,7 @@
         </div>
 
         <div v-if="!episodes.length" class="sv-pack-export-empty">
-          当前项目暂无分集；导出将仅打包项目资产与画风快照。
+          当前项目暂无分集，将仅打包项目资产与画风快照。
         </div>
         <div v-else class="sv-pack-export-list">
           <label
@@ -58,6 +58,7 @@
         </div>
       </section>
 
+      <p v-if="episodes.length && !selectedIds.size">已清空分集，仅导出资产和项目画风。需要保留分集关联时，请使用「导出资产数据包」。</p>
       <div class="sv-pack-export-note card">
         <Package :size="15" aria-hidden="true" />
         <div>
@@ -133,9 +134,6 @@ watch(
   (list) => {
     const valid = new Set(list.map(ep => ep.id))
     const next = new Set([...selectedIds.value].filter(id => valid.has(id)))
-    if (!next.size && list.length) {
-      for (const ep of list) next.add(ep.id)
-    }
     selectedIds.value = next
   },
 )

@@ -589,14 +589,21 @@
       <section class="vp-rail vp-panel">
         <div class="vp-rail-head">
           <div class="vp-rail-summary">
-            <strong>分镜片段</strong
-            ><span>{{ cards.length }} 段 / {{ totalDuration }} 秒</span
-            ><span class="vp-rail-ready"
-              >{{
-                officialVideoCount
-              }}
-              段已就绪</span
-            >
+            <strong>分镜片段</strong>
+            <span>{{ cards.length }} 段 / {{ totalDuration }} 秒</span>
+            <span class="vp-rail-ready">{{ officialVideoCount }} 段已就绪</span>
+            <template v-if="canScrollLeft || canScrollRight">
+              <button
+                type="button" class="btn vp-rail-arrow" :aria-controls="segmentTrackId"
+                aria-label="向左翻页查看分镜片段" title="向左翻页" :disabled="!canScrollLeft"
+                @click="pageSegmentRail(-1)"
+              ><ChevronLeft :size="16" aria-hidden="true" /></button>
+              <button
+                type="button" class="btn vp-rail-arrow" :aria-controls="segmentTrackId"
+                aria-label="向右翻页查看分镜片段" title="向右翻页" :disabled="!canScrollRight"
+                @click="pageSegmentRail(1)"
+              ><ChevronRight :size="16" aria-hidden="true" /></button>
+            </template>
           </div>
           <div class="vp-rail-actions">
             <button type="button" class="btn vp-segment-export" :disabled="!cards.length" @click="episodePreview?.open()">
@@ -618,7 +625,10 @@
             >缩略图</button>
           </div>
         </div>
-        <div :id="segmentTrackId" ref="segmentTrack" class="vp-card-track" :class="{ 'vp-card-track--compact': segmentRailCompact }">
+        <div
+          :id="segmentTrackId" ref="segmentTrack" class="vp-card-track" :class="{ 'vp-card-track--compact': segmentRailCompact }"
+          @scroll.passive="updateSegmentRailEdges" @wheel="onSegmentRailWheel"
+        >
           <div v-for="{ card, number, status, label, cover, description, playable } in segmentRailItems" :key="card.id" class="vp-segment-item" :class="{ 'vp-segment-item--playable': playable }">
             <button
               type="button"
@@ -643,7 +653,7 @@
                 <strong v-if="!segmentRailCompact">{{ card.title }}</strong>
                 <small class="vp-segment-status">
                   <span class="vp-segment-state">
-                    <Check v-if="status === 'ready'" :size="11" :stroke-width="3" />
+                    <Check v-if="status === 'ready' || status === 'previous'" :size="11" :stroke-width="3" />
                     <i v-else :class="status" />
                     <span>{{ label }}</span>
                   </span>
@@ -1984,6 +1994,7 @@ definePageMeta({ alias: ['/script-to-video'] })
 import {
   Check,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Clapperboard,
   Copy,
@@ -3478,7 +3489,7 @@ const statusLabel = (status: string) =>
     ready: '视频已生成',
     failed: '生成失败',
     canceled: '已取消',
-    previous: '有上一版成片',
+    previous: '已完成',
   })[status] || '待生成'
 const dialog = ref<
     | 'script'
@@ -6240,6 +6251,38 @@ const segmentRailItems = computed(() => cards.value.map((card, index) => {
     description: `第 ${number} 段 ${card.title}，${card.duration} 秒，${card.shots.length} 镜，${label}`,
   }
 }))
+const canScrollLeft = ref(false)
+const canScrollRight = ref(false)
+function updateSegmentRailEdges() {
+  const track = segmentTrack.value
+  if (!track) return
+  canScrollLeft.value = track.scrollLeft > 1
+  canScrollRight.value = track.scrollWidth - track.clientWidth - track.scrollLeft > 1
+}
+watch(segmentTrack, (track, _, onCleanup) => {
+  if (!track) return
+  const observer = new ResizeObserver(updateSegmentRailEdges)
+  observer.observe(track)
+  onCleanup(() => observer.disconnect())
+}, { flush: 'post' })
+watch(() => segmentTrack.value && segmentRailItems.value, updateSegmentRailEdges, { flush: 'post' })
+function pageSegmentRail(direction: -1 | 1) {
+  const track = segmentTrack.value
+  if (!track) return
+  track.scrollBy({
+    left: direction * track.clientWidth * 0.85,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  })
+}
+function onSegmentRailWheel(event: WheelEvent) {
+  const track = segmentTrack.value
+  if (!track || event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
+  const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+    : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? track.clientWidth : 1
+  const before = track.scrollLeft
+  track.scrollLeft += event.deltaY * unit
+  if (track.scrollLeft !== before) event.preventDefault()
+}
 onMounted(() => {
   try { segmentRailCompact.value = sessionStorage.getItem(segmentRailStorageKey) === '1' } catch { /* The rail remains usable without browser storage. */ }
 })
@@ -9024,7 +9067,14 @@ onBeforeUnmount(() => {
   justify-content: flex-start;
   gap: 6px;
 }
-.vp-rail-summary { white-space: nowrap; }
+.vp-rail-summary { white-space: nowrap; flex-wrap: wrap; }
+.vp-rail-arrow {
+  width: 32px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: var(--vp-corner-radius, 7px);
+  color: var(--accent-text);
+}
 .vp-rail-actions {
   min-width: 0;
   max-width: 100%;
@@ -9120,6 +9170,9 @@ onBeforeUnmount(() => {
   overscroll-behavior-x: contain;
   padding: 2px;
 }
+.vp-card-track::-webkit-scrollbar { height: 12px; }
+.vp-card-track::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb-hover); }
+.vp-card-track::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 .vp-segment-item {
   --vp-segment-action-size: 24px;
   --vp-segment-actions-width: var(--vp-segment-action-size);
@@ -9304,7 +9357,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.vp-segment-card[data-status='ready'] .vp-segment-state {
+.vp-segment-card:is([data-status='ready'], [data-status='previous']) .vp-segment-state {
   color: #b9fbd7;
   font-weight: 700;
   text-shadow: 0 1px 2px #071524;
@@ -9319,7 +9372,7 @@ onBeforeUnmount(() => {
 .vp-segment-status i.generating {
   background: var(--vp-segment-running-edge);
 }
-.vp-segment-status :is(i.queued, i.awaitingResult, i.previous) {
+.vp-segment-status :is(i.queued, i.awaitingResult) {
   background: var(--warning);
 }
 .vp-segment-status :is(i.failed, i.canceled) {

@@ -5,9 +5,10 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { Hono } from 'hono'
 import { eq } from 'drizzle-orm'
+import './helpers/cli-node-fixtures.mjs'
 
 test('Updream credentials are masked, scoped, retained on blank edits and cleared on provider switch', {
-  skip: process.platform === 'win32' && 'The fake CLI requires a POSIX executable', timeout: 15_000,
+  timeout: 15_000,
 }, async t => {
   const root = await mkdtemp(path.join(tmpdir(), 'updream-config-route-'))
   const executable = path.join(root, 'fake-updream'), log = path.join(root, 'commands.jsonl')
@@ -17,12 +18,10 @@ test('Updream credentials are masked, scoped, retained on blank edits and cleare
     MYSQL_AUTO_IMPORT: 'false', UPDREAM_CLI_PATH: executable, UPDREAM_PROJECT: 'legacy-test-project', UPDREAM_BASE_URL: '', UPDREAM_API_KEY: 'sk-fixture-environment',
   }
   const previous = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]))
-  const platform = Object.getOwnPropertyDescriptor(process, 'platform')!
   let closeDb: (() => void) | undefined
   Object.assign(process.env, env)
   t.after(async () => {
     closeDb?.()
-    Object.defineProperty(process, 'platform', platform)
     for (const [key, value] of Object.entries(previous)) {
       if (value === undefined) delete process.env[key]
       else process.env[key] = value
@@ -53,8 +52,6 @@ console.log(JSON.stringify({schema:'updream.cli/v1',ok:true,data:{code:0,type:'v
   {value:'../invalid',label:'invalid model'}, {unexpected:'invalid'}
 ]}}))
 `, { mode: 0o700 })
-  if (process.platform !== 'darwin') Object.defineProperty(process, 'platform', { value: 'darwin' })
-
   // Establish isolated paths before importing any application code that opens the database.
   const { db, dbPath, schema } = await import('../src/db/index.js')
   closeDb = () => db.$client.close()

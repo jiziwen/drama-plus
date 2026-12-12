@@ -20,6 +20,7 @@
         :disabled="disabled"
         :placeholder="t(hasApiKey ? 'settings.updream.keepKey' : 'settings.updream.enterKey')"
       />
+      <span v-if="missingApiKey" class="field-hint">{{ t('settings.updream.keyRequired') }}</span>
     </label>
     <label class="field">
       <span class="field-label">{{ t('settings.updream.projectId') }}</span>
@@ -27,7 +28,7 @@
       <span class="field-hint">{{ t('settings.updream.projectHint') }}</span>
     </label>
     <div class="catalog-actions">
-      <button type="button" class="btn btn-sm" :disabled="disabled || catalogs.projects.loading" @click="loadCatalog('projects')">
+      <button type="button" class="btn btn-sm" :disabled="disabled || missingApiKey || catalogs.projects.loading" @click="loadCatalog('projects')">
         <Loader2 v-if="catalogs.projects.loading" :size="13" class="animate-spin" aria-hidden="true" />
         {{ t(catalogs.projects.loading ? 'settings.updream.loadingProjects' : 'settings.updream.loadProjects') }}
       </button>
@@ -45,7 +46,7 @@
     <span v-if="catalogs.projects.error" class="field-hint" role="alert">{{ catalogs.projects.error }}</span>
     <span v-else-if="catalogs.projects.items?.length === 0" class="field-hint" role="status">{{ t('settings.updream.noProjects') }}</span>
     <div class="catalog-actions">
-      <button type="button" class="btn btn-sm" :disabled="disabled || catalogs.models.loading" @click="loadCatalog('models')">
+      <button type="button" class="btn btn-sm" :disabled="disabled || missingApiKey || catalogs.models.loading" @click="loadCatalog('models')">
         <Loader2 v-if="catalogs.models.loading" :size="13" class="animate-spin" aria-hidden="true" />
         {{ t(catalogs.models.loading ? 'settings.updream.loadingModels' : 'settings.updream.loadModels') }}
       </button>
@@ -81,6 +82,7 @@ const projectId = defineModel<string>('projectId', { required: true })
 const props = defineProps<{
   configId: number | null
   hasApiKey: boolean
+  missingApiKey: boolean
   selectedModels: readonly string[]
   disabled: boolean
 }>()
@@ -117,7 +119,7 @@ function addModel(id: string | number) {
 
 async function loadCatalog(kind: CatalogKind) {
   const state = catalogs[kind]
-  if (props.disabled || state.loading) return
+  if (props.disabled || props.missingApiKey || state.loading) return
   const version = requestVersion
   const key = apiKey.value.trim()
   const configId = props.configId

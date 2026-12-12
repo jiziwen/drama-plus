@@ -40,6 +40,7 @@ jobs:
           npm ci --no-audit --no-fund --registry=https://registry.npmjs.org
           npm run typecheck
           node --import tsx --test tests/video-cli-config-bindings.test.ts tests/jimeng-multi-account.test.ts tests/libtv-multi-account-web.test.ts tests/script-video-store.test.ts
+          node --import tsx --test tests/updream*.test.ts
           git show HEAD:backend/package-lock.json > package-lock.json
       - name: Sign in to the private registry
         env:
@@ -121,6 +122,7 @@ jobs:
             then
               docker exec release-smoke /usr/bin/ffmpeg -version >/dev/null
               docker exec release-smoke test -x /usr/local/bin/dreamina-canvas
+              docker exec release-smoke updream --version
               exit 0
             fi
             sleep 3

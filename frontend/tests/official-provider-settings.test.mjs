@@ -104,9 +104,9 @@ test('settings page offers official default model IDs', () => {
   assert.doesNotMatch(settingsPage, /speech-2\.8-hd/)
 })
 
-test('CLI video configs expose account details and text, ComfyUI, AICost and 302.AI offer a connection test', () => {
-  assert.match(settingsPage, /v-if="isServerVideoCli\(c\.provider\)" class="btn btn-ghost btn-sm" @click="startEditCfg\(c\)">\{\{ t\('settings\.jimeng\.viewAccount'\) \}\}/)
-  assert.match(settingsPage, /v-else-if="st\.type === 'text' \|\| \['comfyui', 'aicost', '302ai'\]\.includes\(c\.provider\)" class="btn btn-ghost btn-sm" @click="testExistingCfg\(c\)">\{\{ t\('settings\.ai\.test'\) \}\}/)
+test('可管理的服务显示对应的账号或连接测试入口，包括 Updream', () => {
+  assert.match(settingsPage, /v-if="isServerVideoCli\(c\.provider\) && c\.can_manage !== false" class="btn btn-ghost btn-sm" @click="startEditCfg\(c\)">\{\{ t\('settings\.jimeng\.viewAccount'\) \}\}/)
+  assert.match(settingsPage, /v-else-if="!isServerVideoCli\(c\.provider\) && c\.can_manage !== false && \(st\.type === 'text' \|\| \['comfyui', 'aicost', '302ai', 'updream'\]\.includes\(c\.provider\)\)" class="btn btn-ghost btn-sm" @click="testExistingCfg\(c\)">\{\{ t\('settings\.ai\.test'\) \}\}/)
 })
 
 test('settings page offers the supported official provider presets', () => {

@@ -6,17 +6,21 @@ import * as vue from 'vue'
 import ts from 'typescript'
 import { parse, compileScript } from '@vue/compiler-sfc'
 import { useVideoCliAccount } from '../app/composables/useVideoCliAccount'
-const filename = 'SettingsContent.vue'
-const { descriptor } = parse(readFileSync(new URL('../app/components/SettingsContent.vue', import.meta.url), 'utf8'), { filename })
-const compiled = compileScript(descriptor, { id: 'cli-actions', inlineTemplate: true })
-const { outputText } = ts.transpileModule(compiled.content, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } })
+import { aiConfigAPI } from '../app/composables/useApi'
+function compileComponent(filename: string) {
+ const { descriptor } = parse(readFileSync(new URL(`../app/components/${filename}`, import.meta.url), 'utf8'), { filename })
+ const compiled = compileScript(descriptor, { id: 'cli-actions', inlineTemplate: true })
+ return ts.transpileModule(compiled.content, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
+}
+const settingsScript = compileComponent('SettingsContent.vue')
+const updreamScript = compileComponent('UpdreamVideoConfigFields.vue')
 type Host = EventTarget & { tag: string; text: string; children: Host[]; props: Record<string, any>; parent?: Host }
 const node = (tag: string, text = '') => Object.assign(new EventTarget(), { tag, text, children: [] as Host[], props: {} as Record<string, any> })
 const all = (root: Host): Host[] => [root, ...root.children.flatMap(all)]
 const text = (root: Host): string => root.text + root.children.map(text).join('')
 const settle = async () => { for (let i = 0; i < 35; i++) await vue.nextTick() }
 const click = (button: Host) => button.props.onClick?.({ target: button, currentTarget: button, preventDefault() {}, stopPropagation() {} })
-async function mount(t: any, provider: 'jimeng' | 'libtv', accountState: Record<string, unknown>, openExisting = true, configOverrides: Record<string, unknown> = {}, promptOptions: { mode?: 'reference-guide' | 'inline'; initialTab?: string; readError?: string; saveError?: string } = {}) {
+async function mount(t: any, provider: 'jimeng' | 'libtv' | 'updream', accountState: Record<string, unknown>, openExisting = true, configOverrides: Record<string, unknown> = {}, promptOptions: { mode?: 'reference-guide' | 'inline'; initialTab?: string; readError?: string; saveError?: string; hostname?: string } = {}) {
  const previousFetch = globalThis.fetch
  for (const name of ['Document', 'ShadowRoot']) {
   if (name in globalThis) continue
@@ -31,6 +35,11 @@ async function mount(t: any, provider: 'jimeng' | 'libtv', accountState: Record<
  let cli: ReturnType<typeof useVideoCliAccount>
  const calls: { method: string; path: string }[] = []
  const writes: { method: string; id?: number; payload: Record<string, unknown> }[] = []
+ const updreamCalls: { method: string; payload: Record<string, unknown> }[] = []
+ const updreamRequest = (method: string, result: unknown) => async (payload: Record<string, unknown>) => {
+  updreamCalls.push({ method, payload: structuredClone(payload) })
+  return result
+ }
  const modeCalls: { method: string; mode?: string }[] = []
  const modeState = { mode: promptOptions.mode || 'reference-guide', readError: promptOptions.readError || '', saveError: promptOptions.saveError || '' }
  const notifications: string[] = []
@@ -57,6 +66,9 @@ async function mount(t: any, provider: 'jimeng' | 'libtv', accountState: Record<
   'vue-i18n': { useI18n: () => ({ t: (key: string) => key }) },
   '~/composables/useApi': { aiConfigAPI: {
    list: async () => [...configs],
+   updreamProjects: updreamRequest('projects', { projects: [] }),
+   updreamModels: updreamRequest('models', { models: [] }),
+   test: updreamRequest('test', { ok: true }),
    create: async (payload: Omit<(typeof configs)[number], 'id' | 'is_active' | 'video_cli_account_id'>) => {
     assert.equal(payload.provider, provider)
     writes.push({ method: 'POST', payload: structuredClone(payload) })
@@ -83,19 +95,23 @@ async function mount(t: any, provider: 'jimeng' | 'libtv', accountState: Record<
     modeState.mode = mode
     return { mode }
    },
-  }, api: {}, promptAPI: readApi, skillsAPI: readApi, storageAPI: readApi, stylePresetAPI: readApi, releaseNotesAPI: { access: async () => ({ canPublish: false }) } },
+  }, api: {}, activeTasksBoardAPI: readApi, promptAPI: readApi, skillsAPI: readApi, storageAPI: readApi, stylePresetAPI: readApi, releaseNotesAPI: { access: async () => ({ canPublish: false }) } },
   '~/composables/useVideoCliAccount': { useVideoCliAccount: (...args: Parameters<typeof useVideoCliAccount>) => {
    cli = useVideoCliAccount(...args)
    return cli
   } },
   '~/composables/useDesktopBridge': { useDesktopBridge: () => null }, '~/composables/useMigrateState': { useMigrateState: () => ({}) },
   '~/composables/useSiteSession': { useSiteSession: () => ({ account: vue.ref(null) }) },
+  '~/composables/useActiveGroup': { useActiveGroup: () => ({ revision: vue.ref(0) }) },
   '~/composables/useTheme': { useTheme: () => ({ themeMode: vue.ref('dark'), setThemeMode() {} }) },
   '~/composables/useProviderIcon': { providerIconUrl: () => '' }, '~/composables/useTour': { startTour() {}, autoTour() {} },
   '../../../backend/src/services/libtv-video-models': { libtvVideoModels: [] },
  }
- const exported: { default?: vue.Component } = {}
- runInNewContext(outputText, { ...vue, exports: exported, require(id: string) { assert.ok(id in imports, id); return imports[id] }, useRoute: () => ({ query: {} }), useModelLabel: () => (value: unknown) => value, setTimeout, clearTimeout, setInterval, clearInterval }, { filename })
+ const context = { ...vue, window: { location: { hostname: promptOptions.hostname || 'shuiqing.tech' } }, require(id: string) { assert.ok(id in imports, id); return imports[id] }, useRoute: () => ({ query: {} }), useModelLabel: () => (value: unknown) => value, setTimeout, clearTimeout, setInterval, clearInterval }
+ const updream = {}, exported: { default?: vue.Component } = {}
+ runInNewContext(updreamScript, { ...context, exports: updream }, { filename: 'UpdreamVideoConfigFields.vue' })
+ imports['~/components/UpdreamVideoConfigFields.vue'] = updream
+ runInNewContext(settingsScript, { ...context, exports: exported }, { filename: 'SettingsContent.vue' })
  const host = node('root')
  const renderer = vue.createRenderer<Host, Host>({
   createElement: tag => Object.assign(node(tag), { tagName: tag.toUpperCase(), value: '', type: 'text', setAttribute() {}, removeAttribute() {}, getRootNode: () => host }),
@@ -119,8 +135,8 @@ async function mount(t: any, provider: 'jimeng' | 'libtv', accountState: Record<
  t.after(() => { app.unmount(); globalThis.fetch = previousFetch })
  await settle()
  const section = () => all(host).find(element => element.props['aria-labelledby'] === 'video-cli-account-label')!
- if (openExisting) assert.ok(section(), '真实设置组件应打开账号面板')
- return { host, calls, writes, configs, modeCalls, modeState, notifications, section, get cli() { return cli! },
+ if (openExisting && provider !== 'updream') assert.ok(section(), '真实设置组件应打开账号面板')
+ return { host, calls, writes, updreamCalls, configs, modeCalls, modeState, notifications, section, get cli() { return cli! },
   submit: async () => {
    const dialog = all(host).find(element => element.tag === 'form' && element.props.onSubmit)!
    assert.ok(dialog)
@@ -131,6 +147,89 @@ async function mount(t: any, provider: 'jimeng' | 'libtv', accountState: Record<
 }
 
 const promptMode = (host: Host) => all(host).find(element => element.tag === 'select' && element.props['aria-label'] === 'settings.promptMode.mode')
+const findButton = (host: Host, label: string) => {
+ const button = all(host).find(el => el.tag === 'button' && text(el).trim() === label)
+ assert.ok(button, `应显示按钮 ${label}`)
+ return button
+}
+
+test('Updream 密钥仅发送给后端，不写入浏览器日志', async t => {
+ const key = { api_key: 'sk-fixture-not-logged' }
+ const log = t.mock.method(console, 'log', () => {})
+ const requests = t.mock.method(globalThis, 'fetch', async (_input: unknown, init: RequestInit) => {
+  assert.equal(JSON.parse(String(init.body)).api_key, key.api_key)
+  return Response.json({ data: {} })
+ })
+ await aiConfigAPI.create(key)
+ await aiConfigAPI.update(1, key)
+ await aiConfigAPI.test(key)
+ await aiConfigAPI.updreamModels(key)
+ await aiConfigAPI.updreamProjects(key)
+ assert.equal(requests.mock.callCount(), 5)
+ assert.ok(!JSON.stringify(log.mock.calls.map(call => call.arguments)).includes(key.api_key))
+})
+
+test('线上新增视频服务显示 Updream 模板和服务商，拉取、测试和保存都使用草稿密钥', async t => {
+ const component = await mount(t, 'updream', {}, false)
+ const button = (label: string) => findButton(component.host, label)
+ click(button('common.serviceType.video'))
+ await settle()
+ button('Updream')
+ const provider = all(component.host).find(element => element.tag === 'select' && element.children.some(child => child.props.value === 'updream'))
+ assert.ok(provider, '服务商下拉应包含 Updream')
+ provider.props.onChange({ target: { value: 'updream' } })
+ await settle()
+ assert.equal(provider.props.value, 'updream')
+ assert.match(text(component.host), /settings\.updream\.keyRequired/u)
+ assert.equal(button('settings.updream.loadProjects').props.disabled, true)
+ assert.equal(button('settings.updream.loadModels').props.disabled, true)
+ await click(button('settings.cfg.test'))
+ await component.submit()
+ assert.deepEqual(component.updreamCalls, [])
+ assert.deepEqual(component.writes, [])
+ const key = all(component.host).find(el => el.props.placeholder === 'settings.updream.enterKey')!
+ Object.assign(key, { value: ' sk-fixture-key ' })
+ key.dispatchEvent(new Event('input'))
+ await settle()
+ for (const label of ['settings.updream.loadProjects', 'settings.updream.loadModels', 'settings.cfg.test']) {
+  assert.notEqual(button(label).props.disabled, true)
+  await click(button(label))
+  await settle()
+ }
+ assert.deepEqual(component.updreamCalls.map(c => [c.method, c.payload.api_key]), [['projects', 'sk-fixture-key'], ['models', 'sk-fixture-key'], ['test', 'sk-fixture-key']])
+ assert.match(text(component.host), /settings\.cfg\.reachable/u, '成功的命令行检查没有 HTTP 状态码，仍应显示成功')
+ await component.submit()
+ assert.equal(component.writes[0]?.payload.provider, 'updream')
+ assert.equal(component.writes[0]?.payload.api_key, 'sk-fixture-key')
+})
+
+test('线上编辑 Updream 时，已有密钥可留空，拉取和测试使用原配置', async t => {
+ const component = await mount(t, 'updream', {}, true, { has_api_key: true })
+ assert.doesNotMatch(text(component.host), /settings\.updream\.keyRequired/u)
+ for (const label of ['settings.updream.loadProjects', 'settings.updream.loadModels', 'settings.cfg.test']) {
+  const button = findButton(component.host, label)
+  assert.notEqual(button.props.disabled, true)
+  await click(button)
+  await settle()
+ }
+ assert.deepEqual(component.updreamCalls.map(c => [c.method, c.payload.config_id, 'api_key' in c.payload]), [['projects', 1, false], ['models', 1, false], ['test', 1, false]])
+ await component.submit()
+ assert.equal(component.writes[0]?.id, 1)
+ assert.ok(!('api_key' in component.writes[0]!.payload))
+})
+
+test('本机新增 Updream 可沿用本机登录', async t => {
+ const component = await mount(t, 'updream', {}, false, {}, { hostname: 'localhost' })
+ for (const label of ['common.serviceType.video', 'Updream', 'settings.cfg.test']) {
+  await click(findButton(component.host, label))
+  await settle()
+ }
+ assert.doesNotMatch(text(component.host), /settings\.updream\.keyRequired/u)
+ assert.equal(component.updreamCalls[0]?.method, 'test')
+ await component.submit()
+ assert.equal(component.writes[0]?.payload.provider, 'updream')
+ assert.ok(!('api_key' in component.writes[0]!.payload))
+})
 
 test('LibTV 已有网页授权链接时再次点击仍向服务端确认当前挑战', async t => {
  const component = await mount(t, 'libtv', { authenticated: false, status: 'pending',

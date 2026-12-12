@@ -439,15 +439,15 @@ export const uploadAPI = {
 }
 export const aiConfigAPI = {
   list: (t?: string) => api.get(`/ai-configs${t ? `?service_type=${t}` : ''}`),
-  create: (d: any) => api.post('/ai-configs', d),
-  update: (id: number, d: any) => api.put(`/ai-configs/${id}`, d),
+  create: (d: any) => req('POST', '/ai-configs', d, false),
+  update: (id: number, d: any) => req('PUT', `/ai-configs/${id}`, d, false),
   setDefault: (serviceType: 'text' | 'image' | 'video', selection: { configId: number; model: string }) => api.put(`/ai-configs/default/${serviceType}`, selection),
   del: (id: number) => api.del(`/ai-configs/${id}`),
-  test: (d: any) => api.post('/ai-configs/test', d),
+  test: (d: any) => req('POST', '/ai-configs/test', d, false),
   updreamModels: (d: { api_key?: string; config_id?: number }) =>
-    api.post<{ models: { id: string; name: string }[] }>('/ai-configs/updream/models', d),
+    req<{ models: { id: string; name: string }[] }>('POST', '/ai-configs/updream/models', d, false),
   updreamProjects: (d: { api_key?: string; config_id?: number }) =>
-    api.post<{ projects: { id: string; name: string }[] }>('/ai-configs/updream/projects', d),
+    req<{ projects: { id: string; name: string }[] }>('POST', '/ai-configs/updream/projects', d, false),
 }
 
 export const promptAPI = {

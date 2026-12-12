@@ -29,6 +29,15 @@ COPY --from=backend-build /build/backend/node_modules /build/backend/node_module
 COPY --from=backend-build /build/backend/workspace/skills/script-to-video/scripts /build/backend/workspace/skills/script-to-video/scripts
 RUN npm run generate
 
+# ===== Updream：固定发行版本，只把校验通过的 Node.js 脚本带入运行镜像 =====
+FROM node:22-bookworm-slim AS updream-build
+WORKDIR /build
+COPY docker/install-updream.mjs ./
+RUN node install-updream.mjs /build/updream
+COPY docker/check-updream.mjs ./
+RUN --network=none test "$(/build/updream --version)" = "updream-cli 0.2.0" \
+  && node check-updream.mjs /build/updream
+
 # ===== 运行时 =====
 FROM node:22-bookworm-slim
 ARG HUOBAO_VERSION=dev
@@ -48,6 +57,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
+COPY --from=updream-build /build/updream /usr/local/bin/updream
 COPY --from=backend-build /build/backend/src ./backend/src
 COPY --from=backend-build /build/backend/node_modules ./backend/node_modules
 COPY --from=backend-build /build/backend/package.json ./backend/package.json

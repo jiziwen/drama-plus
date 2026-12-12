@@ -46,6 +46,8 @@ import { assertUpdreamVideoModelAccess, prepareUpdreamVideo, updreamAvailable, U
 import { reserveUpdreamProject } from './updream-project-rotation.js'
 import { commitUpdreamSubmission } from './updream-project-quota.js'
 import { pollUpdreamVideoJob, submitUpdreamVideoJob, updreamSubmissionFailure } from './updream-video-job.js'
+import { updreamApiKeyRequired } from './updream-config.js'
+import { getCurrentAccessContext } from './user-access.js'
 
 type TaskType = 'image' | 'video'
 
@@ -203,8 +205,10 @@ export async function generateVideo(params: GenerateVideoParams, control?: Video
     }
     const config = await resolveMediaConfig('video', params, voice ? isScriptVideoVoiceModel : undefined)
     if (config.provider === 'updream') {
-      if (!params.allowUpdream) throw new UpdreamCliError('请通过本机的「剧本转视频」使用 Updream', 'PERMISSION_DENIED')
-      if (!updreamAvailable()) throw new UpdreamCliError('请检查本机 Updream 官方 CLI 的安装及路径', 'UPDREAM_UNAVAILABLE')
+      if (!params.allowUpdream) throw new UpdreamCliError('请通过本机或私有站点的「剧本转视频」使用 Updream', 'PERMISSION_DENIED')
+      if (!getCurrentAccessContext()?.isLoopback && !config.apiKey?.trim())
+        throw new UpdreamCliError(updreamApiKeyRequired, 'UPDREAM_API_KEY_REQUIRED')
+      if (!updreamAvailable()) throw new UpdreamCliError('请检查后端 Updream 官方 CLI 的安装及路径', 'UPDREAM_UNAVAILABLE')
       validateUpdreamVideo(params, config.model)
       await assertUpdreamVideoModelAccess(config.model, config.apiKey)
     }
@@ -279,6 +283,7 @@ function videoTaskInputs(params: GenerateVideoParams, provider: string) {
     referenceLinkUrl, generateAudio: generateAudio === false ? 0 : 1, duration, aspectRatio,
     resolution: normalizeStoredVideoResolution(resolution, provider), seed, promptExtend, watermark,
     ...(params.videoCliAccountId && { videoCliAccountId: params.videoCliAccountId }),
+    ...(provider === 'updream' && !getCurrentAccessContext()?.isLoopback && { updreamRequiresApiKey: true }),
     ...(params.scriptVideoVoice && { scriptVideoVoice: params.scriptVideoVoice }),
   }
 }
@@ -747,6 +752,9 @@ async function pollTask(record: SysTaskRecord, config: AIConfig, taskId: string,
 async function pollTaskResponse(record: SysTaskRecord, config: AIConfig, taskId: string, recover: boolean) {
   if (config.provider === 'updream') {
     const params = parseTaskParams(record.params)
+    // 服务重启后没有请求上下文，仍不能用主机默认账号恢复站点任务。
+    if ((params.updreamRequiresApiKey || getCurrentAccessContext()?.isLoopback === false) && !config.apiKey?.trim())
+      throw new UpdreamCliError(updreamApiKeyRequired, 'UPDREAM_API_KEY_REQUIRED')
     return pollUpdreamVideoJob(taskId, params.updreamProject, {
       canceled: () => db.select({ status: schema.sysTask.status }).from(schema.sysTask)
         .where(eq(schema.sysTask.id, record.id)).get()?.status === 'canceled',

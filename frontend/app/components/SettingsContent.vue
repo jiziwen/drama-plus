@@ -533,6 +533,7 @@
             v-model:project-id="updreamProjectId"
             :config-id="updreamConfigId"
             :has-api-key="savedUpdreamApiKey"
+            :missing-api-key="missingUpdreamApiKey"
             :selected-models="cfgForm.models"
             :disabled="cfgOperationPending"
             @add-model="cfgForm.models = [...new Set([...cfgForm.models, $event])]"
@@ -642,7 +643,7 @@
           </div>
           <div v-if="cfgTestResult" class="test-result" :class="{ ok: cfgTestResult.ok, bad: !cfgTestResult.ok }">
             <div class="test-result-head">
-              <span class="tag" :class="cfgTestResult.ok ? 'tag-success' : 'tag-error'">{{ cfgTestResult.status || 'ERROR' }}</span>
+              <span class="tag" :class="cfgTestResult.ok ? 'tag-success' : 'tag-error'">{{ cfgTestResult.status || t(cfgTestResult.ok ? 'settings.cfg.reachable' : 'settings.cfg.unreachable') }}</span>
               <span>{{ cfgTestResult.message }}</span>
             </div>
             <div class="mono test-result-url">{{ cfgTestResult.method }} {{ cfgTestResult.url }}</div>
@@ -999,6 +1000,8 @@ const originalUpdreamProjectId = ref('')
 const updreamProjectPatch = computed(() => updreamProjectId.value.trim() === originalUpdreamProjectId.value
   ? {} : { updream_project_id: updreamProjectId.value.trim() })
 const savedUpdreamApiKey = ref(false)
+const localUpdream = typeof window !== 'undefined' && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+const missingUpdreamApiKey = computed(() => cfgForm.provider === 'updream' && !localUpdream && !savedUpdreamApiKey.value && !updreamApiKey.value.trim())
 const updreamConfigId = computed(() => cfgAccountBinding.value?.provider === 'updream' ? cfgEditId.value : null)
 watch(cfgDialog, open => { if (!open) updreamApiKey.value = '' })
 watch(() => cfgForm.provider, (provider, previous) => {
@@ -1150,9 +1153,6 @@ const serviceTypes = computed(() => [
   { type: 'video', label: t('common.serviceType.video') },
 ])
 const providers = ['gemini', 'openai', 'volcengine', 'minimax', 'aliyun', 'comfyui']
-function isLocalUpdreamSettings() {
-  return typeof window !== 'undefined' && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
-}
 const providerSelectOptions = computed(() => {
   const available = providers.filter(provider => provider !== 'comfyui' || cfgForm.service_type !== 'text')
     .map(provider => ({ label: provider === 'comfyui' ? 'ComfyUI' : provider, value: provider }))
@@ -1160,10 +1160,8 @@ const providerSelectOptions = computed(() => {
   if (['text', 'video'].includes(cfgForm.service_type)) available.push({ label: 'AICost', value: 'aicost' })
   if (cfgForm.service_type === 'image') available.push({ label: '火灵灵 · Midjourney', value: 'midjourney' })
   if (cfgForm.service_type === 'video') {
-    available.push({ label: '即梦积分', value: 'jimeng' }, { label: '即梦 API', value: 'jimeng-agent' }, { label: 'LibTV', value: 'libtv' })
-    if (isLocalUpdreamSettings()) {
-      available.push({ label: 'Updream', value: 'updream' })
-    }
+    available.push({ label: '即梦积分', value: 'jimeng' }, { label: '即梦 API', value: 'jimeng-agent' },
+      { label: 'LibTV', value: 'libtv' }, { label: 'Updream', value: 'updream' })
   }
   return available
 })
@@ -1205,9 +1203,7 @@ function countActive(t) { return byType(t).filter(c => c.is_active).length }
 function fmtModel(m) { return Array.isArray(m) ? m.join(', ') : m || '—' }
 function presetsByType(type) {
   const group = providerPresets[type] || {}
-  return Object.entries(group)
-    .filter(([key]) => key !== 'updream' || isLocalUpdreamSettings())
-    .map(([key, preset]) => ({ key, provider: key, ...preset }))
+  return Object.entries(group).map(([key, preset]) => ({ key, provider: key, ...preset }))
 }
 function selectCfgProvider(provider) {
   if (cfgOperationPending.value || cfgForm.provider === provider) return
@@ -1377,6 +1373,7 @@ async function testCfgPayload(payload) {
 }
 async function testDraftCfg() {
   if (cfgForm.provider === 'updream') {
+    if (missingUpdreamApiKey.value) { toast.warning(t('settings.updream.keyRequired')); return }
     const apiKey = updreamApiKey.value.trim()
     return testCfgPayload({ service_type: 'video', provider: 'updream', model: [...cfgForm.models], ...updreamProjectPatch.value,
       ...(apiKey && { api_key: apiKey }), ...(updreamConfigId.value && { config_id: updreamConfigId.value }) })
@@ -1409,6 +1406,7 @@ async function testExistingCfg(c) {
 async function saveCfg() {
   if (cfgOperationPending.value) return
   if (!cfgForm.provider) { toast.warning(t('settings.cfg.providerRequired')); return }
+  if (missingUpdreamApiKey.value) { toast.warning(t('settings.updream.keyRequired')); return }
   if (cfgForm.provider === 'jimeng-agent' && (!cfgForm.access_key || (!cfgEditId.value && !cfgForm.secret_key))) {
     toast.warning('请填写即梦 API 的 Access Key 和 Secret Key'); return
   }

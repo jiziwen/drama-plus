@@ -5,9 +5,9 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { eq } from 'drizzle-orm'
+import './helpers/cli-node-fixtures.mjs'
 
 test('Updream retries safely, chooses a project and rotates once for concurrent submissions', {
-  skip: process.platform === 'win32' && 'The fake CLI uses a POSIX script executable',
   timeout: 25_000,
 }, async t => {
   const root = await mkdtemp(path.join(tmpdir(), 'drama-updream-'))
@@ -34,11 +34,9 @@ test('Updream retries safely, chooses a project and rotates once for concurrent 
     MYSQL_AUTO_IMPORT: 'false', UPDREAM_CLI_PATH: cli, UPDREAM_PROJECT: legacyProject, UPDREAM_API_KEY: 'sk-test-other-account',
   }
   const previousEnvironment = Object.entries(environment).map(([name]) => [name, process.env[name]] as const)
-  const platform = Object.getOwnPropertyDescriptor(process, 'platform')!
   let closeDatabase: (() => void) | undefined
   t.after(async () => {
     closeDatabase?.()
-    Object.defineProperty(process, 'platform', platform)
     for (const [name, value] of previousEnvironment) {
       if (value === undefined) delete process.env[name]
       else process.env[name] = value
@@ -110,8 +108,6 @@ console.log(JSON.stringify({ schema: 'updream.cli/v1', ok: true, data }))
   assert.equal(dbPath, databasePath)
   closeDatabase = () => db.$client.close()
   const { generateVideo, isGenerationTaskActive } = await import('../src/services/generation.js')
-  // Exercise the CLI path on Linux CI with a fake executable and the macOS availability branch.
-  if (process.platform !== 'darwin') Object.defineProperty(process, 'platform', { value: 'darwin' })
 
   const model = 'test-video-model'
   const now = new Date().toISOString()

@@ -22,7 +22,7 @@ import { hasLoopbackAccess, hasPrivateGatewayAccess } from '../utils/private-acc
 import { readUpdreamApiKey, readUpdreamProjectId } from '../services/updream-config.js'
 import { parseUpdreamProjectId } from '../services/updream-project-settings.js'
 import { isUpdreamModelList } from '../services/updream-video-job.js'
-import { denyUpdreamRemoteAccess, testUpdreamConfig, updreamConfigRoutes } from './updream-config.js'
+import { denyUpdreamAccess, hasUpdreamAccess, testUpdreamConfig, updreamConfigRoutes } from './updream-config.js'
 import { trustedSiteLoginScope } from './site-session.js'
 import {
   AccessControlError,
@@ -383,10 +383,10 @@ app.post('/', async (c) => {
   let updreamKey: string | undefined
   let updreamProjectId: string | undefined
   if (updream) {
-    if (!hasLoopbackAccess(c)) return denyUpdreamRemoteAccess(c)
+    if (!hasUpdreamAccess(c)) return denyUpdreamAccess(c)
     if (!isUpdreamModelList(body.model ?? [])) return badRequest(c, '请填写有效的 Updream 模型 ID')
     try {
-      updreamKey = readUpdreamApiKey(body.api_key)
+      updreamKey = readUpdreamApiKey(ctx, body.api_key)
       updreamProjectId = readUpdreamProjectId(body.updream_project_id)
     } catch (error) {
       const handled = respondAccessError(c, error)
@@ -673,12 +673,12 @@ app.put('/:id', async (c) => {
   const updream = String(provider).toLowerCase() === 'updream'
   const updateUpdreamProject = updream ? 'updream_project_id' in body : existing.provider === 'updream'
   let updreamProjectId: string | undefined
-  if ((updream || existing.provider === 'updream') && !hasLoopbackAccess(c)) return denyUpdreamRemoteAccess(c)
+  if ((updream || existing.provider === 'updream') && !hasUpdreamAccess(c)) return denyUpdreamAccess(c)
   if (updream) {
     const models = 'model' in body ? body.model : JSON.parse(existing.model || '[]')
     if (!isUpdreamModelList(models)) return badRequest(c, '请填写有效的 Updream 模型 ID')
     try {
-      const key = readUpdreamApiKey(body.api_key) ?? (existing.provider === 'updream' ? existing.apiKey : '')
+      const key = readUpdreamApiKey(ctx, body.api_key, existing.provider === 'updream' ? existing.apiKey : undefined) ?? ''
       if (updateUpdreamProject) updreamProjectId = readUpdreamProjectId(body.updream_project_id)
       Object.assign(updates, { provider: 'updream', baseUrl: '', apiKey: key })
     } catch (error) {
@@ -779,7 +779,7 @@ app.delete('/:id', async (c) => {
     try { requireJimengPrivateAccess(c) } catch { return denyJimengPrivateAccess(c) }
   }
   if (provider === 'libtv' && !hasLoopbackAccess(c) && !trustedSiteLoginScope(c)) return denyLibTVAccess(c)
-  if (provider === 'updream' && !hasLoopbackAccess(c)) return denyUpdreamRemoteAccess(c)
+  if (provider === 'updream' && !hasUpdreamAccess(c)) return denyUpdreamAccess(c)
   if (!existing.accountId && serviceType === 'video' && (provider === 'jimeng' || provider === 'libtv')) {
     const other = db.select({ id: configs.id }).from(configs).where(and(
       eq(configs.provider, provider), eq(configs.serviceType, serviceType), ne(configs.id, id),

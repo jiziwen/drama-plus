@@ -5,12 +5,14 @@ import { resolveAccessContext, respondAccessError } from '../services/user-acces
 import { updreamConfigForRequest } from '../services/updream-config.js'
 import { checkUpdreamConnection, listUpdreamProjects, listUpdreamVideoModels, UpdreamCliError } from '../services/updream-cli.js'
 import { isUpdreamModelList } from '../services/updream-video-job.js'
+import { trustedSiteLoginScope } from './site-session.js'
 
 export const updreamConfigRoutes = new Hono()
-export const denyUpdreamRemoteAccess = (c: Context) => c.json({ code: 403, message: 'Updream 仅可从本机使用' }, 403)
+export const hasUpdreamAccess = (c: Context) => hasLoopbackAccess(c) || !!trustedSiteLoginScope(c)
+export const denyUpdreamAccess = (c: Context) => c.json({ code: 403, message: '请从本机访问或登录私有站点使用 Updream' }, 403)
 
 updreamConfigRoutes.use('*', async (c, next) => {
-  if (!hasLoopbackAccess(c)) return denyUpdreamRemoteAccess(c)
+  if (!hasUpdreamAccess(c)) return denyUpdreamAccess(c)
   await next()
 })
 
@@ -31,7 +33,7 @@ updreamConfigRoutes.post('/projects', c => readUpdreamCatalog(c,
   async apiKey => ({ projects: await listUpdreamProjects(apiKey) }), 'Updream 项目列表读取失败'))
 
 export async function testUpdreamConfig(c: Context, body: Parameters<typeof updreamConfigForRequest>[1] & { model?: unknown }) {
-  if (!hasLoopbackAccess(c)) return denyUpdreamRemoteAccess(c)
+  if (!hasUpdreamAccess(c)) return denyUpdreamAccess(c)
   const models = body.model == null || body.model === '' ? [] : typeof body.model === 'string' ? [body.model] : body.model
   if (!isUpdreamModelList(models)) return badRequest(c, '请填写有效的 Updream 模型 ID')
   const result = { method: 'CLI', url: '', response_preview: '' }

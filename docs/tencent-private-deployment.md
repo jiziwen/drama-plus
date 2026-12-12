@@ -386,6 +386,16 @@ Caddy会为域名申请证书，不需要搬迁SQLite和媒体文件。这里关
 
 本次后续排查确认：云主机与短剧容器直连`api.openai.com`均超时，本地成功不代表服务器出口可达。首次从管理页面提交Key时，开发者工具可看到应用层内容，实际网络由HTTPS加密；当前配置接口仍会返回完整Key，尚未具备产品级密钥管理和用户权限隔离。完整证据、复查命令和限制见[OpenAI云端接入排查](openai-cloud-connection-debug.md)。
 
+## Updream 视频服务
+
+重新构建并部署应用镜像后，登录私有站点，打开「设置 → AI 服务 → 添加视频服务 → Updream」。填写该配置的 API Key，点击「拉取模型」并选择视频模型，可按需拉取项目。点击「测试配置」通过后保存，在「剧本转视频」里选择这个服务和模型。测试连接不会发起生成任务。
+
+站点复用现有私有网关登录和配置分组权限。每个线上配置都需要独立填写密钥，编辑时留空可保留已保存的密钥。本机直连可继续使用 CLI 登录。多人站点请勿在容器中设置共享的 `UPDREAM_PROJECT`。
+
+Linux 镜像构建会从 [Updream CLI 0.2.0 官方发行包](https://www.bilibili.com/aka/cli/) 取出原始 Node.js 脚本，校验发行包和脚本的 SHA-256，在断网环境下通过模拟接口测试，再将脚本安装到 `/usr/local/bin/updream`。这是本项目的 Linux 兼容方式。升级时请同步核对[官方校验清单](https://boss.hdslb.com/updream/cli/0.2.0/SHA256SUMS)、脚本摘要和命令返回格式。
+
+排查镜像时可在容器里运行 `updream --version`，应显示 `updream-cli 0.2.0`。若在 Linux 上直接运行后端，可用 Node.js 22 执行 `node docker/install-updream.mjs /绝对路径/updream`，然后把 `UPDREAM_CLI_PATH` 指向该文件。安装脚本只写新文件，不覆盖已有程序。
+
 ## LibTV 官方 CLI
 
 从 [LibTV 官方 CLI 1.2.0 文档和安装包](https://liblibai-web-static.liblib.cloud/cli/1.2.0/libtv-cli-skill.zip) 获取安装说明。私有容器部署时，选与服务器架构一致的 Linux 版，把可执行文件放到应用数据目录的 `libtv/libtv`。Compose 默认使用容器内 `/app/data/libtv/libtv`，把登录状态保存在 `/app/data/libtv/state`。本地运行时，应用默认查找 `~/.libtv/libtv`，也可以使用 `LIBTV_CLI_BIN` 指定绝对路径。

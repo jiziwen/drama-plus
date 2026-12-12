@@ -24,6 +24,7 @@ DEPLOY_FILES = (
 REQUIRED_FILES = (
     "Dockerfile", ".dockerignore", "backend/package.json", "backend/package-lock.json",
     "frontend/package.json", "frontend/package-lock.json", "docker/entrypoint.sh",
+    "docker/install-updream.mjs", "docker/check-updream.mjs",
     "deploy/tencent-private/compose.yaml", "scripts/deploy/start-private.sh",
 )
 EXCLUDED_DIRS = {

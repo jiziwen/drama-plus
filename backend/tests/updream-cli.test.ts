@@ -3,8 +3,9 @@ import { mkdtemp, mkdir, readFile, realpath, rm, symlink, writeFile } from 'node
 import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
+import './helpers/cli-node-fixtures.mjs'
 
-test('Updream uses the documented CLI envelope and pins the original project for polling', { skip: process.platform !== 'darwin' }, async t => {
+test('Updream uses the documented CLI envelope and pins the original project for polling', async t => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'updream-cli-test-'))
   const executable = path.join(root, 'mock-updream')
   const log = path.join(root, 'commands.jsonl')
@@ -24,8 +25,10 @@ test('Updream uses the documented CLI envelope and pins the original project for
   await writeFile(firstFrame, image)
   await writeFile(path.join(storage, 'uploads', 'voice.wav'), Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WAVE')]))
   await writeFile(path.join(storage, 'uploads', 'motion.mp4'), Buffer.concat([Buffer.alloc(4), Buffer.from('ftypisom')]))
-  await writeFile(path.join(root, 'outside.png'), image)
-  await symlink(path.join(root, 'outside.png'), path.join(storage, 'uploads', 'outside.png'))
+  const outside = path.join(root, 'outside')
+  await mkdir(outside)
+  await writeFile(path.join(outside, 'image.png'), image)
+  await symlink(outside, path.join(storage, 'uploads', 'outside'), 'junction')
   await writeFile(executable, String.raw`#!/usr/bin/env node
 const args = process.argv.slice(2)
 const auth = process.env.UPDREAM_API_KEY === 'sk-fixture-selected' ? 'selected'
@@ -83,7 +86,7 @@ if (command === 'model get' && ['bad-model', 'key-rejected', 'tier-rejected'].in
   const prepared = await prepareUpdreamVideo(input, 'video-model', undefined, key, projectId)
   assert.equal(prepared.project, projectId)
   assert.doesNotMatch(JSON.stringify(prepared), /sk-fixture/u)
-  await assert.rejects(prepareUpdreamVideo({ ...input, firstFrameUrl: 'static/uploads/outside.png' }, 'video-model'), /首帧文件无法读取/u)
+  await assert.rejects(prepareUpdreamVideo({ ...input, firstFrameUrl: 'static/uploads/outside/image.png' }, 'video-model'), /首帧文件无法读取/u)
   const task = await submitUpdreamVideo(prepared, 'stable-attempt-1', key)
   assert.equal(task, 'upstream-video-1')
   assert.deepEqual(await readUpdreamVideo(task, prepared.project, key), { state: 'completed', url: 'https://8.8.8.8/output.mp4' })

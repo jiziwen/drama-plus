@@ -41,6 +41,8 @@ import { isAgyCliConfigId, isAgyCliUsable, resolveScriptVideoTextSelection } fro
 import { getVideoPromptMode } from '../services/app-settings.js'
 import { isVideoPromptMode, type ScriptVideoPromptMode } from '../services/video-prompt-mode.js'
 import { requireJimengPrivateAccess } from './jimeng.js'
+import { denyUpdreamAccess, hasUpdreamAccess } from './updream-config.js'
+import { readUpdreamApiKey } from '../services/updream-config.js'
 import { hasLoopbackAccess, hasPrivateGatewayAccess, trustedSiteUser } from '../utils/private-access.js'
 import { withApiCallContext } from '../services/api-call-log.js'
 import {
@@ -2293,16 +2295,20 @@ export function createScriptVideoRoutes(
         const config = db.select({
           id: configs.id,
           provider: configs.provider,
+          apiKey: configs.apiKey,
           videoCliAccountId: configs.videoCliAccountId,
           ownerUsername: configs.ownerUsername,
           ownerGroupId: configs.ownerGroupId,
         })
           .from(configs).where(eq(configs.id, body.configId)).get()
-        if (config && !canAccessAiConfigRow(config, resolveAccessContext(c))) {
+        const ctx = resolveAccessContext(c)
+        if (config && !canAccessAiConfigRow(config, ctx)) {
           throw new ScriptVideoStoreError('所选视频模型配置不存在或无权使用', 404, 'NOT_FOUND')
         }
-        if (config?.provider === 'updream' && !hasLoopbackAccess(c))
-          throw new ScriptVideoStoreError('Updream 仅可从本机使用', 403, 'FORBIDDEN')
+        if (config?.provider === 'updream') {
+          if (!hasUpdreamAccess(c)) return denyUpdreamAccess(c)
+          readUpdreamApiKey(ctx, config.apiKey)
+        }
         const wholeSeconds = config?.provider ? scriptVideoCapabilities(config.provider, body.model.trim())?.wholeSeconds : undefined
         if (config?.provider === 'jimeng') {
           try { requireJimengPrivateAccess(c) }
@@ -2491,7 +2497,7 @@ export function createScriptVideoRoutes(
           allowMissingReferences,
           allowJimeng: config?.provider === 'jimeng',
           allowLibTV: hasLoopbackAccess(c) || hasPrivateGatewayAccess(c),
-          allowUpdream: config?.provider === 'updream' && hasLoopbackAccess(c),
+          allowUpdream: config?.provider === 'updream',
           videoCliAccountId,
           continuationSource: prepared.continuationSource,
           lightingRanges: lighting.ranges.map(({ source, sceneKey, ...range }) => range),

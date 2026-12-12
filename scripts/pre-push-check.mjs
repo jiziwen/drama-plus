@@ -86,6 +86,7 @@ if (sqliteAbiCompatible) {
       'tests/jimeng-multi-account.test.ts',
       'tests/libtv-multi-account-web.test.ts',
       'tests/script-video-store.test.ts',
+      'tests/updream*.test.ts',
     ],
     backendDir,
   )

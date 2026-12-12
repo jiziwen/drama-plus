@@ -63,7 +63,7 @@ const cliEnvironment = [
 const cliErrors = new Map<string, string>([
   ['INVALID_ARGUMENT', 'Updream 不接受当前模型或生成参数，请检查配置'],
   ['AUTH_INVALID', 'Updream API Key 无效或未配置，请检查当前密钥或本机 CLI 登录'],
-  ['UPGRADE_REQUIRED', '请更新本机 Updream 官方 CLI'],
+  ['UPGRADE_REQUIRED', '请更新后端的 Updream CLI'],
   ['PERMISSION_DENIED', 'Updream 当前密钥没有所选项目或模型的权限'],
   ['WORKSPACE_MISMATCH', '当前 Updream 密钥无法访问所选项目，请在「设置 → AI 服务」重新选择项目'],
   ['NOT_FOUND', 'Updream 未找到指定的项目、模型或任务'],
@@ -74,10 +74,6 @@ const cliErrors = new Map<string, string>([
   ['INTERRUPTED', 'Updream CLI 调用中断'],
   ['TASK_TIMEOUT', '等待 Updream 响应超时'],
 ])
-
-function supportsCli() {
-  return process.platform === 'darwin' || process.platform === 'win32'
-}
 
 function isExecutable(filename: string): boolean {
   if (!path.isAbsolute(filename)) return false
@@ -102,7 +98,7 @@ function findUpdreamExecutable(): string | undefined {
 }
 
 export function updreamAvailable(): boolean {
-  return supportsCli() && !!findUpdreamExecutable()
+  return !!findUpdreamExecutable()
 }
 
 function selectedProject(projectId?: string | null): string | undefined {
@@ -125,13 +121,12 @@ function checkedProject(project: string) {
 }
 
 function cliRuntime(apiKey?: string) {
-  if (!supportsCli()) throw new UpdreamCliError('Updream 官方 CLI 当前支持 macOS 和 Windows', 'UPDREAM_UNAVAILABLE')
   const configured = process.env.UPDREAM_CLI_PATH?.trim()
   if (configured && !path.isAbsolute(configured)) {
     throw new UpdreamCliError('UPDREAM_CLI_PATH 必须是 Updream 官方 CLI 的绝对路径', 'UPDREAM_UNAVAILABLE')
   }
   const executable = findUpdreamExecutable()
-  if (!executable) throw new UpdreamCliError('本机未找到可执行的 Updream 官方 CLI，请检查安装路径', 'UPDREAM_UNAVAILABLE')
+  if (!executable) throw new UpdreamCliError('后端未找到可执行的 Updream CLI，请检查安装路径', 'UPDREAM_UNAVAILABLE')
   const env: NodeJS.ProcessEnv = {}
   for (const key of cliEnvironment) {
     if (process.env[key] !== undefined) env[key] = process.env[key]
@@ -185,7 +180,7 @@ function runUpdreamCli(args: string[], { project, timeout = 20_000, signal, apiK
         return reject(new UpdreamCliError(permission ?? cliErrors.get(code)!, code))
       }
       if (error?.code === 'ENOENT' || error?.code === 'EACCES') {
-        return reject(new UpdreamCliError('本机未找到可执行的 Updream 官方 CLI，请检查安装路径', 'UPDREAM_UNAVAILABLE'))
+        return reject(new UpdreamCliError('后端未找到可执行的 Updream CLI，请检查安装路径', 'UPDREAM_UNAVAILABLE'))
       }
       if (error?.killed) return reject(new UpdreamCliError(cliErrors.get('TASK_TIMEOUT')!, 'TASK_TIMEOUT'))
       reject(invalidResponse())

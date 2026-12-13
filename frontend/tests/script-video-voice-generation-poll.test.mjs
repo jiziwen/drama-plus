@@ -160,7 +160,7 @@ test('同音色造型只允许一项同时生成，完成后共享已生成状�
   assert.equal(calls.length, 1)
 })
 
-test('批量补音频按音色去重，排除已有、冲突、群众、生物和在途任务，最多两个并行', async () => {
+test('批量补音频按音色去重，排除已有、冲突、群众、生物和在途任务，单个即梦最多四条并行', async () => {
   const profile = {id: 'main'}
   const roles = [
     {id:'hero',voiceProfile:profile}, {id:'outfit',voiceProfile:profile,voiceDescription:{text:'少年'}},
@@ -194,7 +194,84 @@ test('批量补音频按音色去重，排除已有、冲突、群众、生物�
   assert.deepEqual(calls.map(row=>row[0]),['outfit','guard','clerk','elder'])
   assert.ok(calls.every(row=>row[1]===true&&row[2]))
   assert.equal(context.batchForTest.value.done,4)
-  assert.equal(peak,2)
+  assert.equal(peak,4)
+})
+
+async function simulateVoicePool(count, channels, submit, stopAfterFirstWave = false) {
+  const roles = Array.from({length:count}, (_,i) => ({id:'r'+i, kind:'character', name:'角色'+i, voiceDescription:{text:'少年'}}))
+  const calls = [], jobs = new Map(), peakByAccount = new Map()
+  let peak = 0
+  const context = voiceActions({
+    currentProject:{value:{id:'p',assets:roles}}, assets:{value:roles}, voiceProfileGroups:{value:new Map()},
+    voiceStarts:{value:new Set()}, voiceJobs:{value:jobs}, voiceEdits:{value:new Map()}, voiceStartErrors:{value:new Map()},
+    voiceDescriptionLoading:new Set(), alive:true, canEditSharedProject:{value:true}, requireSharedProjectEdit:()=>true,
+    saveProjectNow:async()=>{}, reactive:value=>value, ref:value=>({value}), channels,
+    scriptVideoRequest:async(path,method,input)=>{
+      const asset = path.split('/').at(-2), account = input.accountId
+      const id = calls.push({asset,account})
+      return {id,account,status:'processing',...submit?.(asset,account,id)}
+    },
+    wakeVoicePoll:()=>{
+      const processing = [...jobs.values()].filter(job=>job.status==='processing')
+      peak = Math.max(peak,processing.length)
+      for(const {account} of processing) peakByAccount.set(account,Math.max(peakByAccount.get(account)||0,processing.filter(j=>j.account===account).length))
+    },
+    setTimeout:cb=>setImmediate(()=>{
+      if(stopAfterFirstWave) context.batchForTest.value.stop=true
+      for(const job of jobs.values()) if(job.status==='processing') job.status='completed'
+      cb()
+    }),
+  })
+  const code=source.slice(source.indexOf('const batchVoiceDialog ='),source.indexOf('const styleProjectTitle ='))
+  runInNewContext(ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+
+    "\nbatchVoiceChannels.value=channels;batchVoiceModel.value='all';batchVoiceDialog.value={open:true,close(){}};batchForTest=voiceBatch;freeForTest=selectedVoiceFree.value",context)
+  await context.confirmBatchVoices()
+  return {calls,peak,peakByAccount,batch:context.batchForTest.value,free:context.freeForTest}
+}
+const miniChannels = ['j1','j2','j3','lib'].map((accountId,i)=>({
+  accountId, key:accountId, label:accountId, configId:i+1, resolution:'720p',
+  model:i===3?'star-video2-mini':'jimeng-seedance-2.0-mini',
+}))
+
+test('三个即梦和一个 LibTV 达到 22 并发，自动补位，排除重复账号和积分不足的账号',async()=>{
+  const result = await simulateVoicePool(52,[...miniChannels,{...miniChannels[0],key:'dup',configId:10},
+    {...miniChannels[0],key:'empty',accountId:'empty',disabledReason:'积分不足'}])
+  assert.equal(result.free,22)
+  assert.equal(result.peak,22)
+  assert.deepEqual(Object.fromEntries(result.peakByAccount),{j1:4,j2:4,j3:4,lib:10})
+  assert.equal(result.batch.done,52)
+  assert.equal(new Set(result.calls.map(c=>c.asset)).size,52)
+  assert.equal(result.calls.length,52)
+})
+
+test('已有视频占用和服务端较低上限扣除空位，停止后不派发下一波',async()=>{
+  const result = await simulateVoicePool(25,[{...miniChannels[0],occupied:3},{...miniChannels[3],limit:6,occupied:1}],undefined,true)
+  assert.equal(result.free,6)
+  assert.equal(result.calls.length,6)
+  assert.equal(result.batch.remaining,19)
+})
+
+test('明确未扣费的拒绝可换号，提交不明不重发，其他账号继续',async()=>{
+  const result=await simulateVoicePool(3,miniChannels,(_asset,account)=>{
+    if(account==='j1') return {status:'failed',error:'积分不足',creditFailure:'rejected'}
+    if(account==='j2') return {status:'failed',error:'提交状态不明',creditFailure:'unknown'}
+  })
+  assert.equal(result.batch.done,2)
+  assert.equal(result.batch.failed,1)
+  assert.deepEqual(result.calls.filter(c=>c.asset==='r0').map(c=>c.account),['j1','lib'])
+  assert.equal(result.calls.filter(c=>c.asset==='r1').length,1)
+})
+
+test('并发占满时让其他渠道接手，所有渠道积分不足时保留待提交数量',async()=>{
+  const result=await simulateVoicePool(1,miniChannels,(_asset,account)=>{
+    if(account==='j1') throw Object.assign(new Error('已满'),{code:'VOICE_CHANNEL_BUSY'})
+  })
+  assert.equal(result.batch.done,1)
+  assert.deepEqual(result.calls.map(c=>c.account),['j1','j2'])
+  const empty=await simulateVoicePool(1,miniChannels,()=>({status:'failed',creditFailure:'rejected'}))
+  assert.equal(empty.calls.length,4)
+  assert.equal(empty.batch.remaining,1)
+  assert.equal(empty.batch.stop,true)
 })
 
 test('confirming the age and removing shared audio use targeted mutations and refresh the project', async () => {

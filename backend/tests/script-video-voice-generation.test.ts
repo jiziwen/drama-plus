@@ -35,6 +35,8 @@ const ok = data => console.log(JSON.stringify({ok:true,data}));
 fs.appendFileSync(file('calls.jsonl'),JSON.stringify({cmd,args})+'\n');
 const subject={kind:'personal',userId:'123'};
 switch(cmd) {
+case 'auth status': ok({loggedIn:true}); break;
+case 'auth account': ok({userId:'123',availableCredits:fs.existsSync(file('no-balance'))?0:2}); break;
 case 'space current': ok(subject); break;
 case 'canvas create': ok({project:{projectId:flag('project-id')}}); break;
 case 'model ls': ok({query:'ls',matchKind:'none',matches:[]}); break;
@@ -44,7 +46,10 @@ case 'node create': {
   fs.writeFileSync(file(nodeId+'.json'),JSON.stringify({nodeId,type:'video',generation:gen}));ok({node:{nodeId}});break;
 }
 case 'node show': {const node=JSON.parse(fs.readFileSync(file(flag('node-id')+'.json'),'utf8'));ok({nodes:[{result:'FOUND',node}]});break;}
-case 'node quote': ok({consumptionSubject:subject,items:[{nodeId:flag('node-id'),maxCredits:0}],totalMaxCredits:0,confirmable:true,draftVersion:1});break;
+case 'node quote': {
+  const price=fs.existsSync(file('expensive'))?5:0;
+  ok({consumptionSubject:subject,items:[{nodeId:flag('node-id'),maxCredits:price}],totalMaxCredits:price,confirmable:true,draftVersion:1});break;
+}
 case 'node confirm': ok({consumptionSubject:subject,creditCeiling:0,creditConfirmationToken:'fixture-token'});break;
 case 'node run': {
   const node=JSON.parse(fs.readFileSync(file(flag('node-id')+'.json'),'utf8'));
@@ -396,4 +401,46 @@ test('canceling an in-flight voice generation stops waiting without reporting a 
     await new Promise(resolve => setTimeout(resolve, 20))
   }
   assert.equal((await jobs()).some(job => job.assetId === 'cancelable'), false)
+})
+
+test('批量配音按账号扣除视频和准备中的任务，满额时不会创建草稿', async t => {
+  const { voiceChannelCapacity } = await import('../src/services/generation.js')
+  const { holdVideoCliSubmission } = await import('../src/services/video-cli-tasks.js')
+  const { inArray } = await import('drizzle-orm')
+  const rows = ['default','default','default','another'].map(videoCliAccountId => ({
+    provider:'jimeng', type:'video', status:'processing', params:JSON.stringify({videoCliAccountId}), createdAt:now, updatedAt:now,
+  }))
+  const ids = db.insert(schema.sysTask).values(rows).returning({ id:schema.sysTask.id }).all().map(row=>row.id)
+  const release = holdVideoCliSubmission('jimeng','default')
+  t.after(() => {
+    release()
+    db.delete(schema.sysTask).where(inArray(schema.sysTask.id,ids)).run()
+  })
+  assert.deepEqual(voiceChannelCapacity('jimeng','default'),{limit:4,occupied:4})
+  assert.equal(voiceChannelCapacity('jimeng','another').occupied,1)
+  assert.equal(voiceChannelCapacity('libtv','default').occupied,0)
+  const count = (await calls()).filter(c=>c.cmd==='node create').length
+  const response = await request('saved','沉稳声音',{batchMissingOnly:true})
+  assert.equal(response.status,409,await response.clone().text())
+  assert.equal((await response.json() as any).errorCode,'VOICE_CHANNEL_BUSY')
+  assert.equal((await calls()).filter(c=>c.cmd==='node create').length,count)
+})
+
+test('零积分渠道不可选，报价高于余额时不确认、不执行，允许改用其他账号', async t => {
+  const flag = path.join(root,'no-balance')
+  const price = path.join(root,'expensive')
+  t.after(async () => { await rm(flag,{force:true}); await rm(price,{force:true}) })
+  await writeFile(flag,'')
+  const check = await fetch(`${origin}/projects/${project.id}/assets/voice-generation-models?channels=check`)
+  const options = (await check.json() as any).data.options
+  assert.equal(options.find((o:any)=>o.configId===configId)?.disabledReason,'积分不足')
+  await rm(flag)
+  await writeFile(price,'')
+  const count = (await calls()).filter(c=>['node confirm','node run'].includes(c.cmd)).length
+  const response = await request('saved','沉稳声音',{batchMissingOnly:true,accountId:'default'})
+  assert.equal(response.status,201,await response.clone().text())
+  const job = await waitForJob((await response.json() as any).data.id)
+  assert.equal(job.status,'failed')
+  assert.equal(job.creditFailure,'rejected')
+  assert.equal((await calls()).filter(c=>['node confirm','node run'].includes(c.cmd)).length,count)
 })

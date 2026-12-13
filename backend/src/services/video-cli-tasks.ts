@@ -5,7 +5,10 @@ const disconnecting = new Set<string>()
 const removing = new Set<string>()
 const preparingSubmissions = new Map<string, number>()
 function accountKey(provider: string, accountId = 'default') { return `${provider}:${accountId}` }
-function taskAccount(params: string | null, provider: VideoCliProvider): string {
+export function preparingVideoCount(provider: VideoCliProvider, accountId: string) {
+  return preparingSubmissions.get(accountKey(provider, accountId)) ?? 0
+}
+export function taskAccount(params: string | null, provider: VideoCliProvider): string {
   try {
     const input = JSON.parse(params || '{}')
     return input.videoCliAccountId ?? input[provider]?.profileId ?? 'default'

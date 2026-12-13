@@ -5,7 +5,7 @@
 import { isSeedance25Model } from './seedance-models.js'
 import { inlineSeedanceVoice } from './seedance-reference-media.js'
 import { db, getInsertId, schema } from '../db/index.js'
-import { and, desc, eq, gt, isNull, ne, or } from 'drizzle-orm'
+import { and, desc, eq, gt, inArray, isNull, ne, or } from 'drizzle-orm'
 import fs from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { getAbsolutePath } from '../utils/storage.js'
@@ -36,8 +36,8 @@ import { STORAGE_ROOT } from '../utils/paths.js'
 import { downloadJimengVideo, inspectJimengVideo, JimengCliError, runJimengVideo, withJimengAccount, type JimengVideoRunInput } from './jimeng-cli.js'
 import { JIMENG_VIDEO_WAIT_MS, waitForJimengVideo } from './jimeng-operation-poll.js'
 import { prepareJimengVideo, validateJimengVideo } from './jimeng-video.js'
-import { createLibTVVideoNode, inspectLibTVVideoStatus, LIBTV_GENERATION_TIMEOUT_MS, LIBTV_QUEUE_TIMEOUT_MS, LibTVCliError, libtvProjectId, runLibTVVideo, validateLibTVVideo, withLibTVAccount, withLibTVCanvas, withLibTVGenerationCanvas, withLibTVRunSlot, type LibTVNode } from './libtv-cli.js'
-import { assertVideoCliNotDisconnecting, holdVideoCliSubmission } from './video-cli-tasks.js'
+import { createLibTVVideoNode, inspectLibTVVideoStatus, LIBTV_GENERATION_TIMEOUT_MS, LIBTV_MAX_CONCURRENCY, LIBTV_QUEUE_TIMEOUT_MS, LibTVCliError, libtvProjectId, runLibTVVideo, validateLibTVVideo, withLibTVAccount, withLibTVCanvas, withLibTVGenerationCanvas, withLibTVRunSlot, type LibTVNode } from './libtv-cli.js'
+import { assertVideoCliNotDisconnecting, holdVideoCliSubmission, preparingVideoCount, taskAccount } from './video-cli-tasks.js'
 import { resolveVideoCliAccountId } from './video-cli-accounts.js'
 import { cancelUpstreamVideo } from './video-upstream-cancel.js'
 import { scheduleRetiredUploadCleanup } from './script-video-media-retention.js'
@@ -219,6 +219,7 @@ export async function generateVideo(params: GenerateVideoParams, control?: Video
     if (config.provider === 'jimeng' || config.provider === 'libtv') {
       const accountId = resolveVideoCliAccountId(config.provider, params.videoCliAccountId ?? config.videoCliAccountId)
       params = { ...params, videoCliAccountId: accountId }
+      if (voice?.batchMissingOnly) assertVoiceCapacity(config.provider, accountId)
       releaseCliSubmission = holdVideoCliSubmission(config.provider, params.videoCliAccountId)
     }
     if (config.provider === 'libtv') {
@@ -266,6 +267,22 @@ export async function generateVideo(params: GenerateVideoParams, control?: Video
     if (storyboardId) videoSubmissions.delete(storyboardId)
     releaseVoiceSubmission?.()
   }
+}
+
+export function voiceChannelCapacity(provider: 'jimeng' | 'libtv', accountId: string, transaction?: Pick<typeof db, 'select'>) {
+  const task = schema.sysTask
+  const rows = (transaction ?? db).select({ params: task.params }).from(task).where(and(
+    eq(task.type, 'video'), eq(task.provider, provider), inArray(task.status, ['queued', 'pending', 'processing', 'running']),
+  )).all()
+  // 入库时只统计已落库的任务，避免同时准备的请求相互阻塞。
+  const preparing = transaction ? 0 : preparingVideoCount(provider, accountId)
+  const occupied = preparing + rows.filter(row => taskAccount(row.params, provider) === accountId).length
+  return { limit: provider === 'jimeng' ? 4 : Math.min(10, LIBTV_MAX_CONCURRENCY), occupied }
+}
+
+export function assertVoiceCapacity(provider: 'jimeng' | 'libtv', accountId: string, transaction?: Pick<typeof db, 'select'>) {
+  const { occupied, limit } = voiceChannelCapacity(provider, accountId, transaction)
+  if (occupied >= limit) throw new ScriptVideoStoreError('当前账号并发已满', 409, 'VOICE_CHANNEL_BUSY')
 }
 
 function assertVoiceGenerationAvailable(database: Pick<typeof db, 'select'>, voice: ScriptVideoVoiceRequest) {
@@ -378,6 +395,8 @@ async function createTask(
       }
     }
     if (voice) assertVoiceGenerationAvailable(tx, voice)
+    if (voice?.batchMissingOnly && (config.provider === 'jimeng' || config.provider === 'libtv'))
+      assertVoiceCapacity(config.provider, String(params.videoCliAccountId ?? 'default'), tx)
     if (fields.storyboardId) {
       const shot = tx.select({ id: schema.storyboards.id, deletedAt: schema.storyboards.deletedAt })
         .from(schema.storyboards).where(eq(schema.storyboards.id, fields.storyboardId)).get()
@@ -468,7 +487,7 @@ async function processTask(id: number, config: AIConfig) {
         .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.status, 'processing'))).run()
       if (!stored.changes) return
       try {
-        await runJimengVideo(input, () => beginSubmission())
+        await runJimengVideo(input, () => beginSubmission(), !!params.scriptVideoVoice?.batchMissingOnly)
       } catch (error) {
         const uncertain = !(error instanceof JimengCliError) || error.possiblySubmitted
         await failTask(id, safeTaskError(error), uncertain ? 'submission_unknown' : 'submission_not_sent')
@@ -515,7 +534,8 @@ async function processTask(id: number, config: AIConfig) {
         let submissionFailure: string | undefined
         try { url = await runLibTVVideo(node, Math.max(1, runDeadline - Date.now())) } catch (error) {
           if (error instanceof LibTVCliError && error.terminal) {
-            await failTask(id, safeTaskError(error), 'generation_failed')
+            const rejected = params.scriptVideoVoice?.batchMissingOnly && error.reason === 'insufficient_credits'
+            await failTask(id, safeTaskError(error), rejected ? 'submission_rejected' : 'generation_failed')
             return
           }
           submissionFailure = safeTaskError(error)

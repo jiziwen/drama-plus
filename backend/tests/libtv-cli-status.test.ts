@@ -73,6 +73,10 @@ test('LibTV 生成等待尊重有限期限，官方嵌套成片地址能够直�
   assert.equal(capturedTimeout, 75, '生成任务也必须遵守调用方给出的等待期限')
   const node = { projectId: '01322532-e5de-42a4-9549-5248fb705309', nodeKey: 'video-node', profileId: 'default' }
   assert.equal(await runLibTVVideo(node), 'https://tv-res.newtake.cloud/fixture.mp4')
+  output = { code: 10001, success: false }
+  await assert.rejects(runLibTVVideo(node), error => error instanceof LibTVCliError && error.terminal && error.reason === 'insufficient_credits')
+  output = { code: 10001, success: false, taskId: 'submitted' }
+  await assert.rejects(runLibTVVideo(node), error => error instanceof LibTVCliError && !error.terminal)
   output = { status: 3, data: { type: 'video', taskInfo: { status: 3, failedReason: '参考素材未通过审核' } } }
   await assert.rejects(runLibTVVideo(node), error => error instanceof LibTVCliError && error.terminal && /参考素材未通过审核/u.test(error.message))
 })

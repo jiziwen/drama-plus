@@ -21,7 +21,7 @@ const asObject = (value: unknown): CliObject | undefined =>
 
 export class LibTVCliError extends Error {
   constructor(message: string, readonly terminal = false,
-    readonly reason?: 'unavailable' | 'auth_required' | 'timeout' | 'account_busy') { super(message) }
+    readonly reason?: 'unavailable' | 'auth_required' | 'timeout' | 'account_busy' | 'insufficient_credits') { super(message) }
 }
 
 const usableNodeKey = /^[\w][\w.-]{0,127}$/u
@@ -97,6 +97,8 @@ export async function runLibTVCli(args: readonly string[], generation = false, t
         return reject(new LibTVCliError('请先授权 LibTV 账号', false, 'auth_required'))
       }
       if (error?.killed) return reject(new LibTVCliError('等待 LibTV 官方 CLI 响应超时', false, 'timeout'))
+      if (generation && output && String(output.code) === '10001' && !output.data && !output.taskId)
+        return reject(new LibTVCliError('LibTV 账号积分或算力余额不足', true, 'insufficient_credits'))
       // Raw stderr and child-process error messages can include arguments or credentials.
       return reject(new LibTVCliError(videoCliFailure('libtv', output ?? stderr, generation ? 'LibTV 未返回可确认的生成结果' : 'LibTV 官方 CLI 调用失败，请检查服务端登录与画布权限')))
     })
@@ -139,6 +141,7 @@ type LibTVAuthStatus = 'unauthenticated' | 'authenticated' | 'pending' | 'expire
 export type LibTVAccount = {
   available: boolean
   authenticated: boolean
+  credits?: number
   status: LibTVAuthStatus
   accountId?: string
   canvas_ready: boolean
@@ -293,7 +296,9 @@ async function inspectAuthenticatedAccount() {
   const username = typeof nickname === 'string' && nickname.trim() ? nickname.trim().slice(0, 120) : undefined
   session().authenticated = true
   updateVideoCliAccountNameFromPlatform('libtv', profileId, username)
-  return { accountId, username }
+  const balance = account.availableCredits ?? asObject(account.credits)?.available
+  const credits = typeof balance === 'number' && Number.isFinite(balance) ? balance : undefined
+  return { accountId, username, credits }
 }
 
 export async function getLibTVAuthenticatedAccountId(): Promise<string> {
@@ -303,9 +308,9 @@ export async function getLibTVAuthenticatedAccountId(): Promise<string> {
 async function probeLibTVAccount(): Promise<LibTVAccount> {
   const state = session()
   try {
-    const { accountId, username } = await inspectAuthenticatedAccount()
+    const { accountId, username, credits } = await inspectAuthenticatedAccount()
     state.lastLoginFailure = undefined
-    return { available: true, authenticated: true, accountId, username, status: 'authenticated', canvas_ready: false }
+    return { available: true, authenticated: true, accountId, username, credits, status: 'authenticated', canvas_ready: false }
   } catch (error) {
     if (!(error instanceof LibTVCliError)) return loginError('failed', '无法检查 LibTV 登录状态')
     if (error.reason === 'auth_required') {

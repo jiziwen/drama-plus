@@ -512,10 +512,10 @@ async function createScopedJimengVideoDraft(input: JimengVideoDraftInput, accoun
   return { projectId: input.projectId, nodeId, accountId, profileId: getCurrentJimengAccountId(), draftFingerprint: draftFingerprint(node), submitId: randomUUID() }
 }
 
-export function runJimengVideo(input: JimengVideoRunInput, beforeRun?: () => void): Promise<void> {
-  return withJimengAccount(input.profileId ?? 'default', () => runScopedJimengVideo(input, beforeRun))
+export function runJimengVideo(input: JimengVideoRunInput, beforeRun?: () => void, checkBalance = false): Promise<void> {
+  return withJimengAccount(input.profileId ?? 'default', () => runScopedJimengVideo(input, beforeRun, checkBalance))
 }
-async function runScopedJimengVideo(input: JimengVideoRunInput, beforeRun?: () => void): Promise<void> {
+async function runScopedJimengVideo(input: JimengVideoRunInput, beforeRun?: () => void, checkBalance = false): Promise<void> {
   const { projectId, nodeId, submitId, accountId } = input
   if (input.credits !== undefined && (!Number.isSafeInteger(input.credits) || input.credits < 0)) {
     throw new JimengCliError('已确认的即梦积分上限无效')
@@ -533,6 +533,12 @@ async function runScopedJimengVideo(input: JimengVideoRunInput, beforeRun?: () =
   if (draftFingerprint(current) !== input.draftFingerprint) throw new JimengCliError('即梦视频草稿已变更，请重新提交')
   // The official CLI requires a short-lived token issued under an exact credit ceiling.
   const latest = await quoteNode(projectId, nodeId, accountId)
+  if (checkBalance && latest > 0) {
+    const data = await invoke(['auth', 'account'])
+    const balance = creditAmount(data.availableCredits ?? object(data.credits).available)
+    if (balance !== undefined && balance < latest)
+      throw new JimengCliError('即梦账号积分不足，请充值后重试', 20010, 'insufficient_credits')
+  }
   if (input.credits !== undefined && latest > input.credits) {
     throw new JimengCliError('即梦最新报价超过已确认的积分上限，请重新提交')
   }

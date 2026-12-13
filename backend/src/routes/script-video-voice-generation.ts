@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { db, schema } from '../db/index.js'
 import { checkFfmpegSuite } from '../utils/ffmpeg.js'
 import { created, success } from '../utils/response.js'
-import { cancelVoiceGenerationTask, generateVideo } from '../services/generation.js'
+import { assertVoiceCapacity, cancelVoiceGenerationTask, generateVideo, voiceChannelCapacity } from '../services/generation.js'
 import { getJimengAccount, getJimengVideoModels, withJimengAccount } from '../services/jimeng-cli.js'
 import { JIMENG_SEEDANCE_20_MINI_MODEL } from '../services/jimeng-video-models.js'
 import { getLibTVAccount, libtvHasSeedance20Mini, withLibTVAccount } from '../services/libtv-cli.js'
@@ -59,6 +59,19 @@ function requireVoiceGenerationAccess(c: Context) {
     throw new ScriptVideoStoreError('角色声音生成需通过本机或已配置的 HTTPS 私有网关使用', 403, 'FORBIDDEN')
 }
 
+const modelChecks = new Map<string, Promise<boolean>>()
+function supportsVoiceModel(provider: 'jimeng' | 'libtv', accountId: string) {
+  const key = provider + '/' + accountId
+  const pending = modelChecks.get(key)
+  if (pending) return pending
+  const check = (provider === 'jimeng'
+    ? withJimengAccount(accountId, async () => (await getJimengVideoModels()).some(item => item.id === JIMENG_SEEDANCE_20_MINI_MODEL))
+    : withLibTVAccount(accountId, () => libtvHasSeedance20Mini(voiceDuration, voiceResolution))
+  ).finally(() => modelChecks.delete(key))
+  modelChecks.set(key, check)
+  return check
+}
+
 async function voiceGenerationOption(config: VoiceConfig) {
   const jimeng = config.provider === 'jimeng'
   const provider = jimeng ? 'jimeng' : 'libtv'
@@ -66,9 +79,7 @@ async function voiceGenerationOption(config: VoiceConfig) {
   const resolution = voiceResolution
   const accountId = resolveVideoCliAccountId(provider, config.accountId ?? undefined)
   const model = jimeng ? JIMENG_SEEDANCE_20_MINI_MODEL : LIBTV_SEEDANCE_20_MINI_MODEL
-  const available = jimeng
-    ? await withJimengAccount(accountId, async () => (await getJimengVideoModels()).some(item => item.id === model))
-    : await withLibTVAccount(accountId, () => libtvHasSeedance20Mini(voiceDuration, resolution))
+  const available = await supportsVoiceModel(provider, accountId)
   if (!available) return
   return { configId: config.id, model, label: config.name && config.name !== providerName ? `${providerName} · ${config.name}` : providerName, accountId, resolution }
 }
@@ -92,48 +103,58 @@ function listVoiceChannels(ctx: ReturnType<typeof resolveAccessContext>) {
 }
 
 type VoiceChannel = ReturnType<typeof listVoiceChannels>[number]
-const channelProbes = new Map<string, Promise<string>>()
+type ChannelProbe = { reason: string; identity?: string }
+const channelProbes = new Map<string, Promise<ChannelProbe>>()
 function probeVoiceChannel(channel: VoiceChannel) {
   const { provider, accountId } = channel
   const key = provider + '/' + accountId
   const pending = channelProbes.get(key)
   if (pending) return pending
-  const check = (async () => {
-    const supported = provider === 'jimeng'
-      ? await withJimengAccount(accountId, async () => (await getJimengVideoModels()).some(m => m.id === channel.model))
-      : await withLibTVAccount(accountId, () => libtvHasSeedance20Mini(voiceDuration, channel.resolution))
-    if (!supported) return '不支持 Mini 720p'
+  const check = (async (): Promise<ChannelProbe> => {
+    if (!await supportsVoiceModel(provider, accountId)) return { reason: '不支持 Mini 720p' }
     const status = provider === 'jimeng'
       ? await withJimengAccount(accountId, getJimengAccount)
       : await withLibTVAccount(accountId, () => getLibTVAccount())
-    if (!status.available) return '服务不可用'
-    if ('status' in status && status.status === 'failed') return '登录检查失败'
-    if (!status.authenticated) return '未登录或授权失效'
-    if ('canvas_ready' in status && !status.canvas_ready) return '画布未就绪'
-    return ''
-  })().catch(() => '渠道检查失败').finally(() => channelProbes.delete(key))
+    if (!status.available) return { reason: '服务不可用' }
+    if ('status' in status && status.status === 'failed') return { reason: '登录检查失败' }
+    if (!status.authenticated) return { reason: '未登录或授权失效' }
+    if ('canvas_ready' in status && !status.canvas_ready) return { reason: '画布未就绪' }
+    if (status.credits !== undefined && status.credits <= 0) return { reason: '积分不足' }
+    return { reason: '', identity: status.accountId && provider + '/' + status.accountId }
+  })().catch(() => ({ reason: '渠道检查失败' })).finally(() => channelProbes.delete(key))
   channelProbes.set(key, check)
   return check
 }
 
 async function checkVoiceChannels(channels: VoiceChannel[]) {
   const pending = channels.filter(channel => !channel.disabledReason)
+  const identities = new Map<VoiceChannel, string>()
   const worker = async () => {
     while (pending.length) {
       const channel = pending.shift()!
-      channel.disabledReason = await probeVoiceChannel(channel)
+      const result: ChannelProbe = await probeVoiceChannel(channel)
+      channel.disabledReason = result.reason
+      if (result.identity) identities.set(channel, result.identity)
     }
   }
   await Promise.all(Array.from({ length: Math.min(4, pending.length) }, worker))
+  const seen = new Set<string>()
+  for (const channel of channels) {
+    const identity = identities.get(channel)
+    if (!identity) continue
+    if (seen.has(identity)) channel.disabledReason = '同一账号已列出'
+    seen.add(identity)
+  }
 }
 
 export function registerScriptVideoVoiceGenerationRoutes(
   routes: Hono, store: ScriptVideoStore, respondError: (c: Context, error: unknown) => Response,
 ) {
   const descriptionRequests = new Map<string, Promise<ScriptVideoVoiceDescription>>()
+  let ffmpegCheck: ReturnType<typeof checkFfmpegSuite> | undefined
 
   async function voiceTarget(projectId: string, assetId: string) {
-    const project = await store.summary(projectId)
+    const project = await store.imageAssetSnapshot(projectId)
     const asset = project.assets.find(item => item.id === assetId && !item.isCrowd && isScriptVideoVoiceAssetKind(item.kind))
     if (!asset) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
     const rawProfile: ScriptVideoVoiceProfile | undefined = asset.voiceProfile
@@ -190,11 +211,13 @@ export function registerScriptVideoVoiceGenerationRoutes(
       if (c.req.query('channels') === 'check') {
         const channels = listVoiceChannels(ctx)
         await checkVoiceChannels(channels)
-        const options = channels.filter(channel => !channel.disabledReason || ['未登录或授权失效', '画布未就绪', '登录检查失败', '服务不可用'].includes(channel.disabledReason))
+        const options = channels.filter(channel => !channel.disabledReason || ['未登录或授权失效', '画布未就绪', '登录检查失败', '服务不可用', '积分不足', '同一账号已列出'].includes(channel.disabledReason))
         const unavailable = channels.filter(channel => !options.includes(channel))
         const reasons = [...new Set(unavailable.map(channel => channel.disabledReason))]
         const message = unavailable.length ? `已隐藏 ${unavailable.length} 条无法确认支持 Mini 720p 的渠道（${reasons.join('、')}）` : undefined
-        return success(c, { options, message })
+        return success(c, { options: options.map(channel => ({
+          ...channel, ...voiceChannelCapacity(channel.provider, channel.accountId),
+        })), message })
       }
       const groupMap = getAiConfigGroupIdsMap()
       const rows = db.select(configFields).from(configs).where(enabledVideoCli)
@@ -225,21 +248,30 @@ export function registerScriptVideoVoiceGenerationRoutes(
       await voiceTarget(projectId, assetId)
       const ctx = resolveAccessContext(c)
       const config = db.select(configFields).from(configs).where(and(eq(configs.id, configId), enabledVideoCli)).get()
-      if (!config || !canAccessAiConfigRow(config, ctx) || !isScriptVideoVoiceModel(config.provider ?? '', model))
+      if (!config || !canAccessAiConfigRow(config, ctx) || !isScriptVideoVoiceModel(config.provider ?? '', model)) {
+        if (parsed.data.batchMissingOnly && parsed.data.accountId)
+          throw new ScriptVideoStoreError('所选渠道已变更或不可用，请重新选择', 409, 'VOICE_CHANNEL_CHANGED')
         throw new ScriptVideoStoreError('请选择已启用的即梦积分或 LibTV Seedance 2.0 Mini 服务')
+      }
       const selectedId = parsed.data.accountId
       if (selectedId) {
         const channel = listVoiceChannels(ctx).find(item => item.configId === configId && item.model === model && item.accountId === selectedId)
         if (!parsed.data.batchMissingOnly || !channel || channel.disabledReason)
           throw new ScriptVideoStoreError('所选渠道已变更或不可用，请重新选择', 409, 'VOICE_CHANNEL_CHANGED')
+        assertVoiceCapacity(channel.provider, channel.accountId)
         config.accountId = channel.accountId
       }
-      if (!(await checkFfmpegSuite()).ffmpeg)
+      ffmpegCheck ??= checkFfmpegSuite().finally(() => { ffmpegCheck = undefined })
+      if (!(await ffmpegCheck).ffmpeg)
         throw new ScriptVideoStoreError('服务端 FFmpeg 不可用，无法提取角色声音', 503, 'FFMPEG_UNAVAILABLE')
       const option = await voiceGenerationOption(config).catch(error => {
         throw new ScriptVideoStoreError(safeTaskError(error), 502, 'VOICE_MODEL_LOOKUP_FAILED')
       })
-      if (!option) throw new ScriptVideoStoreError('所选账号当前未提供 Seedance 2.0 Mini')
+      if (!option) {
+        const message = '所选账号当前未提供 Seedance 2.0 Mini'
+        if (selectedId) throw new ScriptVideoStoreError(message, 409, 'VOICE_CHANNEL_CHANGED')
+        throw new ScriptVideoStoreError(message)
+      }
       const { asset, profile, members } = await voiceTarget(projectId, assetId)
       if (parsed.data.batchMissingOnly && (asset.kind !== 'character' || members.some(item =>
         item.kind !== 'character' || item.isCrowd || item.voiceAudio?.url || item.voiceProfile?.ageConflict?.length || item.voiceProfile?.audioConflict))) {
@@ -299,7 +331,8 @@ export function registerScriptVideoVoiceGenerationRoutes(
   routes.get('/projects/:id/assets/voice-generations', async c => {
     try {
       c.header('Cache-Control', 'no-store')
-      const project = await store.summary(c.req.param('id'))
+      const projectId = c.req.param('id')
+      const project = await store.imageAssetSnapshot(projectId)
       const task = schema.sysTask
       const assetIds = new Set<string>()
       const memberIds = new Map<string, string[]>()
@@ -312,9 +345,9 @@ export function registerScriptVideoVoiceGenerationRoutes(
         memberIds.set(asset.voiceProfile.id, members)
       }
       const latest = db.select({ id: max(task.id) }).from(task)
-        .where(and(eq(task.type, 'video'), eq(scriptVideoVoiceParam('projectId'), project.id)))
+        .where(and(eq(task.type, 'video'), eq(scriptVideoVoiceParam('projectId'), projectId)))
         .groupBy(scriptVideoVoiceParam('assetId'), scriptVideoVoiceParam('profileId'))
-      const records = db.select({ id: task.id, status: task.status, params: task.params, localPath: task.localPath, error: task.errorMsg })
+      const records = db.select({ id: task.id, status: task.status, params: task.params, localPath: task.localPath, error: task.errorMsg, errorCode: task.errorCode })
         .from(task).where(inArray(task.id, latest)).orderBy(desc(task.id)).all()
       const seen = new Set<string>()
       return success(c, records.flatMap(record => {
@@ -328,7 +361,10 @@ export function registerScriptVideoVoiceGenerationRoutes(
           if (record.status === 'canceled') return []
           if (record.status === 'completed') return [{ ...job, status: 'completed', voiceAudio: generatedVoiceAudio(owner) }]
           if (record.status === 'processing') return [{ ...job, status: 'processing' }]
-          return [{ ...job, status: 'failed', error: record.error || '角色声音生成失败' }]
+          const insufficient = /积分不足|算力余额不足|insufficient_credits/i.test(record.error ?? '')
+          const rejected = record.errorCode === 'submission_not_sent' || record.errorCode === 'submission_rejected'
+          return [{ ...job, status: 'failed', error: record.error || '角色声音生成失败',
+            ...(owner.batchMissingOnly && insufficient && { creditFailure: rejected ? 'rejected' : 'unknown' }) }]
         })
       }))
     } catch (error) { return respondError(c, error) }

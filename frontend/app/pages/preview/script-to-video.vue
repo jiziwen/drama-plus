@@ -1248,7 +1248,7 @@
                 </div>
                 <p v-if="assetImageModelsError" class="vp-asset-error" role="status">{{ assetImageModelsError }} <button type="button" class="btn btn-ghost btn-sm" @click="loadAssetImageModels">重试</button></p>
                 <div v-if="voiceBatch && voiceBatch.projectId === currentProject.id" class="vp-asset-generation-bar vp-voice-batch-status" role="status">
-                  <span>角色音频 · 成功 {{ voiceBatch.done }} / {{ voiceBatch.total }} · 失败 {{ voiceBatch.failed }} · 跳过 {{ voiceBatch.skipped }} · 待提交 {{ voiceBatch.remaining }}</span>
+                  <span>角色音频 · 成功 {{ voiceBatch.done }} / {{ voiceBatch.total }} · 失败 {{ voiceBatch.failed }} · 跳过 {{ voiceBatch.skipped }} · 待提交 {{ voiceBatch.remaining }}<template v-if="voiceBatch.running"> · 处理中 {{ voiceBatch.inFlight }}<template v-if="!voiceBatch.inFlight && voiceBatch.remaining && !voiceBatch.stop"> · 等待渠道空位</template></template></span>
                   <button v-if="voiceBatch.running && !voiceBatch.stop" class="btn btn-sm" @click="voiceBatch.stop = true">停止后续提交</button>
                   <button v-else-if="!voiceBatch.running" class="btn btn-sm" @click="voiceBatch = undefined">关闭</button>
                   <span v-if="voiceBatch.stop">已停止后续提交，已提交的任务继续运行。</span>
@@ -1882,6 +1882,7 @@
         <label class="vp-batch-primary">生成账号
           <select v-model="batchVoiceModel" class="vp-voice-batch-model" :disabled="!batchVoiceChannels.length">
             <option v-if="!batchVoiceModel" value="" disabled>{{ channelLoading ? '正在读取…' : '暂无可用渠道' }}</option>
+            <option v-if="availableVoiceChannels.length" value="all">全部可用渠道（{{ availableVoiceChannels.length }} 个 · 最高 {{ allVoiceLimit }} 条并发）</option>
             <option v-for="option in batchVoiceChannels" :key="option.key" :value="option.key" :disabled="!!option.disabledReason">{{ option.label }} · 2.0 Mini · 720p{{ option.disabledReason ? '（' + option.disabledReason + '）' : '' }}</option>
           </select>
         </label>
@@ -1891,10 +1892,11 @@
         </p>
         <p v-if="batchVoiceTargets.length">将生成 {{ batchVoiceTargets.length }} 条音频，使用 Seedance 2.0 Mini，每条按 5 秒视频计费。<span v-if="batchVoiceMissingDescriptions">其中 {{ batchVoiceMissingDescriptions }} 条缺少声音描述，将先调用文字模型补齐。</span></p>
         <p v-else>当前没有可批量补生成的角色音频。</p>
-        <p>每次最多进行 2 条。可关闭资产窗口，刷新页面或切换项目会停止后续提交。</p>
+        <p v-if="batchVoiceOptions.length">最多同时生成 {{ selectedVoiceLimit }} 条，当前空位 {{ selectedVoiceFree }} 个。{{ batchVoiceModel === 'all' ? '各账号分别计费，空位自动补上。' : '' }}积分不足的账号会跳过，余额未知时由平台确认。</p>
+        <p>可关闭资产窗口，刷新页面或切换项目会停止后续提交。</p>
         <div class="vp-delete-actions">
           <button type="button" class="btn" @click="batchVoiceDialog?.close()">取消</button>
-          <button type="button" class="btn btn-primary" :disabled="!batchVoiceOption || !batchVoiceTargets.length || voiceBatch?.running || !canEditSharedProject" @click="confirmBatchVoices">
+          <button type="button" class="btn btn-primary" :disabled="!batchVoiceOptions.length || !batchVoiceTargets.length || voiceBatch?.running || !canEditSharedProject" @click="confirmBatchVoices">
             确认生成 {{ batchVoiceTargets.length }} 条
           </button>
         </div>
@@ -3367,7 +3369,7 @@ const voiceProfileGroups = computed(() => {
   }
   return groups
 })
-type VoiceGenerationJob = { id: number; assetId: string; status: 'processing' | 'completed' | 'failed'; error?: string; videoUrl?: string }
+type VoiceGenerationJob = { id: number; assetId: string; status: 'processing' | 'completed' | 'failed'; error?: string; videoUrl?: string; creditFailure?: 'rejected' | 'unknown' }
 type VoiceGenerationOption = { key: string; label: string; configId: number; model: string; resolution: '480p' | '720p' }
 const voiceGenerationOptions = ref<VoiceGenerationOption[]>([])
 const voiceGenerationMessage = ref('')
@@ -3479,13 +3481,29 @@ function pendingAudioEdits(projectId: string) {
 }
 const batchVoiceDialog = ref<HTMLDialogElement>()
 const batchVoiceModel = ref('')
-type BatchVoiceChannel = VoiceGenerationOption & { accountId: string; disabledReason?: string }
+type BatchVoiceChannel = VoiceGenerationOption & { accountId: string; disabledReason?: string; limit?: number; occupied?: number }
 const batchVoiceChannels = ref<BatchVoiceChannel[]>([])
 const channelLoading = ref(false)
 const channelMessage = ref('')
 let channelRequest = 0
-const batchVoiceOption = computed(() => batchVoiceChannels.value.find(option => !option.disabledReason && option.key === batchVoiceModel.value))
-type VoiceBatch = { projectId: string; total: number; remaining: number; failed: number; done: number; skipped: number; stop: boolean; running: boolean; error: string }
+function voiceChannelLimit(option: BatchVoiceChannel) {
+  const cap = option.model === 'star-video2-mini' ? 10 : 4
+  return Math.min(cap, option.limit ?? cap)
+}
+const availableVoiceChannels = computed(() => {
+  const seen = new Set<string>()
+  return batchVoiceChannels.value.filter(option => {
+    const id = option.model + '/' + option.accountId
+    if (option.disabledReason || seen.has(id)) return false
+    seen.add(id)
+    return true
+  })
+})
+const batchVoiceOptions = computed(() => availableVoiceChannels.value.filter(option => batchVoiceModel.value === 'all' || option.key === batchVoiceModel.value))
+const allVoiceLimit = computed(() => availableVoiceChannels.value.reduce((n, o) => n + voiceChannelLimit(o), 0))
+const selectedVoiceLimit = computed(() => batchVoiceOptions.value.reduce((n, o) => n + voiceChannelLimit(o), 0))
+const selectedVoiceFree = computed(() => batchVoiceOptions.value.reduce((n, o) => n + Math.max(0, voiceChannelLimit(o) - (o.occupied ?? 0)), 0))
+type VoiceBatch = { projectId: string; total: number; remaining: number; inFlight: number; failed: number; done: number; skipped: number; stop: boolean; running: boolean; error: string }
 const voiceBatch = ref<VoiceBatch>()
 function canBatchVoice(asset: PreviewAsset) {
   return asset.kind === 'character' && !asset.isCrowd && !voiceIsGenerating(asset) && !voiceEditForAsset(asset) &&
@@ -3528,70 +3546,128 @@ async function openBatchVoiceDialog() {
   }
 }
 async function confirmBatchVoices() {
-  const option = batchVoiceOption.value
-  if (!batchVoiceDialog.value?.open || !option || voiceBatch.value?.running || !requireSharedProjectEdit()) return
+  const channels = batchVoiceOptions.value.map(option => ({
+    option, limit: voiceChannelLimit(option), occupied: option.occupied ?? 0, nextProbe: Date.now() + 5000,
+    running: 0, failures: 0, disabled: false,
+  }))
+  if (!batchVoiceDialog.value?.open || !channels.length || voiceBatch.value?.running || !requireSharedProjectEdit()) return
   const projectId = currentProject.value.id
-  const queue = batchVoiceTargets.value.map(asset => ({ id: asset.id, key: voiceStartKey(projectId, asset) }))
+  const queue = batchVoiceTargets.value.map(asset => ({ id: asset.id, key: voiceStartKey(projectId, asset), description: asset.voiceDescription?.text?.trim() }))
   if (!queue.length) return
   batchVoiceDialog.value.close()
-  const batch = reactive<VoiceBatch>({ projectId, total: queue.length, remaining: queue.length, done: 0, failed: 0, skipped: 0, stop: false, running: true, error: '' })
+  const batch = reactive<VoiceBatch>({ projectId, total: queue.length, remaining: queue.length, inFlight: 0, done: 0, failed: 0, skipped: 0, stop: false, running: true, error: '' })
   voiceBatch.value = batch
   const active = () => alive && !batch.stop && currentProject.value.id === projectId && canEditSharedProject.value
-  let consecutiveFailures = 0
-  const worker = async () => {
-    while (active()) {
-      const entry = queue.shift()
-      if (!entry) break
-      batch.remaining--
-      const asset = assets.value.find(item => item.id === entry.id)
-      if (!asset || !canBatchVoice(asset) || voiceStartKey(projectId, asset) !== entry.key) { batch.skipped++; continue }
-      const path = `/projects/${encodeURIComponent(projectId)}/assets/${encodeURIComponent(entry.id)}`
-      voiceStarts.value.add(entry.key)
-      try {
-        let description = asset.voiceDescription?.text?.trim()
-        if (!description) {
+  type Channel = typeof channels[number]
+  type Entry = typeof queue[number]
+  const tasks = new Set<Promise<void>>()
+  let describing = 0
+  function requeue(entry: Entry) {
+    queue.unshift(entry)
+    batch.remaining++
+  }
+  function disable(channel: Channel, reason: string) {
+    channel.disabled = true
+    batch.error = channel.option.label + ' · ' + reason + '，本批已停用该账号'
+  }
+  function fail(channel: Channel, reason: string) {
+    batch.failed++
+    batch.error = reason
+    if (++channel.failures >= 3) disable(channel, '连续 3 条失败')
+  }
+  async function run(channel: Channel, entry: Entry) {
+    const asset = assets.value.find(item => item.id === entry.id)
+    if (!asset || !canBatchVoice(asset) || voiceStartKey(projectId, asset) !== entry.key) { batch.skipped++; return }
+    const path = '/projects/' + encodeURIComponent(projectId) + '/assets/' + encodeURIComponent(entry.id)
+    const option = channel.option
+    voiceStarts.value.add(entry.key)
+    try {
+      let description = asset.voiceDescription?.text?.trim() || entry.description
+      if (!description) {
+        describing++
+        try {
           const generated = await scriptVideoRequest<NonNullable<PreviewAsset['voiceDescription']>>(path + '/voice-description', 'POST', {})
-          description = generated.text.trim()
+          entry.description = description = generated.text.trim()
           if (active()) asset.voiceDescription = generated
-        }
-        if (!active()) { batch.skipped++; break }
-        const job = await scriptVideoRequest<VoiceGenerationJob>(path + '/voice-generation', 'POST', {
-          configId: option.configId, accountId: option.accountId, model: option.model, description, batchMissingOnly: true,
-        })
-        if (!alive || currentProject.value.id !== projectId) return
-        voiceJobs.value.set(entry.id, job)
-        voiceStartErrors.value.delete(projectId + '/' + entry.id)
-        wakeVoicePoll?.()
-        // 等当前任务完成再补位，避免把数百条请求一次性压给视频账号。
-        while (active() && voiceJobs.value.get(entry.id)?.id === job.id && voiceJobs.value.get(entry.id)?.status === 'processing') {
-          await new Promise(resolve => setTimeout(resolve, 1000))
-        }
-        const result = voiceJobs.value.get(entry.id)
-        if (result?.id !== job.id) batch.skipped++
-        else if (result.status === 'completed') {
-          consecutiveFailures = 0
-          batch.done++
-        }
-        else if (result.status === 'failed') {
-          batch.failed++
-          batch.error = asset.name + ' · ' + voiceFailureDetail(result.error)
-          if (++consecutiveFailures >= 3) {
-            batch.stop = true
-            batch.error += '（连续 3 条失败，已暂停）'
-          }
-        }
-      } catch (error) {
-        batch.failed++
-        batch.error = asset.name + ' · ' + (error instanceof Error ? error.message : '提交失败')
-        batch.stop = true
-      } finally {
-        voiceStarts.value.delete(entry.key)
+        } finally { describing-- }
       }
+      if (!active() || channel.disabled) { requeue(entry); return }
+      const job = await scriptVideoRequest<VoiceGenerationJob>(path + '/voice-generation', 'POST', {
+        configId: option.configId, accountId: option.accountId, model: option.model, description, batchMissingOnly: true,
+      })
+      if (!alive || currentProject.value.id !== projectId) return
+      voiceJobs.value.set(entry.id, job)
+      voiceStartErrors.value.delete(projectId + '/' + entry.id)
+      wakeVoicePoll?.()
+      while (active() && voiceJobs.value.get(entry.id)?.id === job.id && voiceJobs.value.get(entry.id)?.status === 'processing') {
+        await new Promise(resolve => setTimeout(resolve, 1000))
+      }
+      const result = voiceJobs.value.get(entry.id)
+      if (result?.id !== job.id) batch.skipped++
+      else if (result.status === 'completed') {
+        channel.failures = 0
+        batch.done++
+      } else if (result.status === 'failed') {
+        if (result.creditFailure) {
+          disable(channel, '积分不足')
+          // 只有平台明确拒绝或服务端确认尚未提交，才可换账号重试。
+          if (result.creditFailure === 'rejected') { requeue(entry); return }
+        }
+        fail(channel, asset.name + ' · ' + voiceFailureDetail(result.error))
+      }
+    } catch (error) {
+      const code = (error as { code?: string })?.code
+      if (code === 'VOICE_CHANNEL_BUSY') {
+        channel.occupied = Math.max(1, channel.limit - channel.running + 1)
+        channel.nextProbe = Date.now() + 5000
+        requeue(entry)
+      } else if (code === 'VOICE_CHANNEL_CHANGED' || code === 'VOICE_CHANNEL_CREDIT') {
+        disable(channel, code === 'VOICE_CHANNEL_CHANGED' ? '渠道已变更' : '积分不足')
+        requeue(entry)
+      } else if (code === 'VOICE_BATCH_SKIPPED' || code === 'VOICE_GENERATION_ACTIVE') batch.skipped++
+      else fail(channel, asset.name + ' · ' + (error instanceof Error ? error.message : '提交失败'))
+    } finally {
+      voiceStarts.value.delete(entry.key)
     }
   }
   try {
     await saveProjectNow(projectId)
-    await Promise.all([worker(), worker()])
+    let cursor = 0
+    while (active() && (queue.length || tasks.size)) {
+      // 各账号轮流领任务。其他视频占用的空位每次只试探释放一个，服务端再次核验。
+      let idle = 0
+      while (active() && queue.length && idle < channels.length) {
+        const channel = channels[cursor++ % channels.length]!
+        idle++
+        if (channel.disabled) continue
+        if (channel.occupied > 0 && Date.now() >= channel.nextProbe) {
+          channel.occupied--
+          channel.nextProbe = Date.now() + 5000
+        }
+        if (channel.running + channel.occupied >= channel.limit) continue
+        const index = describing < 3 ? 0 : queue.findIndex(item => item.description)
+        if (index < 0) break
+        const entry = queue.splice(index, 1)[0]!
+        idle = 0
+        channel.running++
+        batch.inFlight++
+        batch.remaining--
+        const task = run(channel, entry).finally(() => {
+          channel.running--
+          batch.inFlight--
+          tasks.delete(task)
+        })
+        tasks.add(task)
+      }
+      if (queue.length && !tasks.size && channels.every(channel => channel.disabled)) {
+        batch.stop = true
+        batch.error += '。没有可继续使用的渠道'
+        break
+      }
+      if (tasks.size && (!queue.length || (!describing && !channels.some(c => !c.disabled && c.occupied)))) await Promise.race(tasks)
+      else await new Promise(resolve => setTimeout(resolve, 500))
+    }
+    await Promise.all(tasks)
   } catch (error) {
     batch.error = error instanceof Error ? error.message : '保存失败'
     batch.stop = true

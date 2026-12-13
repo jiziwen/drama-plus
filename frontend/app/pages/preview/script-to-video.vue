@@ -1217,7 +1217,7 @@
                       :disabled="!batchImageCandidates.length || !canEditSharedProject"
                       @click="openBatchImageDialog"
                     >
-                      <Sparkles :size="13" />{{ selectedAssetImages.size ? '生成所选' : '批量生图' }}（{{ batchImageCandidates.length }}）
+                      <Sparkles :size="13" />{{ selectedAssetImages.size ? '生成所选' : crowdBatch ? '群众生图 / 重画' : '批量生图' }}（{{ batchImageCandidates.length }}）
                     </button>
                     <button
                       v-if="assetImageProgress?.running"
@@ -1230,6 +1230,10 @@
                     </button>
                     <button v-if="selectedAssetImages.size" type="button" class="btn btn-ghost btn-sm" @click="selectedAssetImages.clear()">清除选中</button>
                   </template>
+                  <button v-if="assetManageKind === 'character'" type="button" class="btn btn-sm"
+                    :disabled="!canEditSharedProject || voiceBatch?.running" @click="openBatchVoiceDialog">
+                    批量生成角色音频（{{ batchVoiceTargets.length }}）
+                  </button>
                   <button
                     ref="managedAssetCreateTrigger"
                     type="button"
@@ -1242,6 +1246,13 @@
                   </button>
                 </div>
                 <p v-if="assetImageModelsError" class="vp-asset-error" role="status">{{ assetImageModelsError }} <button type="button" class="btn btn-ghost btn-sm" @click="loadAssetImageModels">重试</button></p>
+                <div v-if="voiceBatch && voiceBatch.projectId === currentProject.id" class="vp-asset-generation-bar vp-voice-batch-status" role="status">
+                  <span>角色音频 · 成功 {{ voiceBatch.done }} / {{ voiceBatch.total }} · 失败 {{ voiceBatch.failed }} · 跳过 {{ voiceBatch.skipped }} · 待提交 {{ voiceBatch.remaining }}</span>
+                  <button v-if="voiceBatch.running && !voiceBatch.stop" class="btn btn-sm" @click="voiceBatch.stop = true">停止后续提交</button>
+                  <button v-else-if="!voiceBatch.running" class="btn btn-sm" @click="voiceBatch = undefined">关闭</button>
+                  <span v-if="voiceBatch.stop">已停止后续提交，已提交的任务继续运行。</span>
+                  <span v-if="voiceBatch.error" class="vp-asset-error">{{ voiceBatch.error }}</span>
+                </div>
                 <div class="vp-search">
                   <Search :size="13" /><input
                     v-model="assetManageSearch"
@@ -1678,7 +1689,7 @@
             <div class="vp-asset-edit-meta">
               <BaseSelect
                 v-if="asset.kind !== 'audio'"
-                :model-value="asset.kind"
+                :model-value="asset.isCrowd ? 'crowd' : asset.kind"
                 :options="assetKindOptions"
                 :searchable="false"
                 :teleport-to="managedAssetMenuHost || managedAssetEditor || 'body'"
@@ -1830,7 +1841,7 @@
           </div>
           <p v-if="replacingImageErrors[asset.id]" class="vp-asset-error vp-asset-replace-error" role="alert">{{ replacingImageErrors[asset.id] }}</p>
           <ScriptVideoCharacterVoice
-            v-if="isVoiceAssetKind(asset.kind)"
+            v-if="!asset.isCrowd && isVoiceAssetKind(asset.kind)"
             :key="`${currentProject.id}/${currentEpisode.id}/${asset.id}`"
             class="vp-asset-voice"
             :asset="asset"
@@ -1862,9 +1873,29 @@
         </div>
         <div ref="managedAssetMenuHost" class="vp-managed-asset-menu-host" />
       </dialog>
+      <dialog ref="batchVoiceDialog" class="vp-delete-dialog vp-batch-images" aria-label="批量生成角色音频">
+        <h2>批量生成角色音频</h2>
+        <p>全项目角色 · 仅补缺失的音频。共用音色的造型只生成一次，跳过群众、生物、已有音频、生成中和音色冲突的角色。</p>
+        <label class="vp-batch-primary">生成账号
+          <select v-model="batchVoiceModel" class="vp-voice-batch-model" :disabled="!voiceGenerationOptions.length">
+            <option v-for="option in voiceGenerationOptions" :key="option.key" :value="option.key">{{ option.label }} · {{ option.resolution }}</option>
+          </select>
+        </label>
+        <p v-if="voiceOptionsLoading">正在读取可用账号…</p>
+        <p v-else-if="voiceGenerationMessage || !voiceGenerationOptions.length" class="vp-delete-error">{{ voiceGenerationMessage || '请先配置可用的即梦积分或 LibTV 账号。' }}</p>
+        <p v-if="batchVoiceTargets.length">将生成 {{ batchVoiceTargets.length }} 条音频，使用 Seedance 2.0 Mini，每条按 5 秒视频计费。<span v-if="batchVoiceMissingDescriptions">其中 {{ batchVoiceMissingDescriptions }} 条缺少声音描述，将先调用文字模型补齐。</span></p>
+        <p v-else>当前没有可批量补生成的角色音频。</p>
+        <p>每次最多进行 2 条。可关闭资产窗口，刷新页面或切换项目会停止后续提交。</p>
+        <div class="vp-delete-actions">
+          <button type="button" class="btn" @click="batchVoiceDialog?.close()">取消</button>
+          <button type="button" class="btn btn-primary" :disabled="!batchVoiceOption || !batchVoiceTargets.length || voiceBatch?.running || !canEditSharedProject" @click="confirmBatchVoices">
+            确认生成 {{ batchVoiceTargets.length }} 条
+          </button>
+        </div>
+      </dialog>
       <dialog ref="batchImageDialog" class="vp-delete-dialog vp-batch-images" aria-label="批量生图">
-        <h2>批量生图</h2>
-        <p>{{ selectedAssetImages.size ? '已勾选的资产' : '全项目资产' }} · 跳过正在生成、待取回和没有提示词的资产。</p>
+        <h2>{{ crowdBatch ? '群众生图 / 重画' : '批量生图' }}</h2>
+        <p>{{ selectedAssetImages.size ? '已勾选的资产' : batchCategoryLabel }} · 跳过正在生成、待取回和没有提示词的资产。</p>
         <label v-if="!selectedAssetImages.size" class="vp-batch-primary">
           <input v-model="batchPrimaryOnly" type="checkbox" />仅生成主图，跳过子资产
         </label>
@@ -2146,6 +2177,7 @@ import { AICOST_VIDEO_RATIOS, aicostVideoModelCapabilities } from '../../../../b
 import { seedanceModelLimits } from '../../../../backend/src/services/seedance-models'
 import { scriptVideoAssetBindingIssues } from '../../../../backend/src/services/script-video-asset-bindings'
 import type { ScriptVideoAssetPlan } from '../../../../backend/src/services/script-video-asset-plan'
+import { stripCharacterLayout } from '../../../../backend/src/services/script-video-asset-image-prompt'
 import { buildScriptVideoAssetPackage } from '../../../../backend/src/services/script-video-asset-package'
 import { isScriptVideoEpisodeProgress, SCRIPT_VIDEO_EPISODE_PROGRESS_OPTIONS, type ScriptVideoEpisodeProgress } from '../../../../backend/src/services/script-video-episode-progress'
 import {
@@ -2928,6 +2960,7 @@ const imageQueueStatus = ref<ImageQueueStatus>()
 const batchImageMode = ref<'missing' | 'all'>('missing')
 const batchPrimaryOnly = ref(true)
 const batchImageCandidates = computed(() => assets.value.filter(asset =>
+  (assetManageKind.value === 'all' || (asset.isCrowd ? 'crowd' : asset.kind) === assetManageKind.value) &&
   asset.imageStatus !== 'delivery_pending' && canGenerateAssetImage(asset) &&
   (!selectedAssetImages.value.size || selectedAssetImages.value.has(asset.id))))
 const batchImageScope = computed(() => batchPrimaryOnly.value && !selectedAssetImages.value.size
@@ -2935,9 +2968,11 @@ const batchImageScope = computed(() => batchPrimaryOnly.value && !selectedAssetI
   : batchImageCandidates.value)
 const missingBatchImages = computed(() => batchImageScope.value.filter(asset => !asset.image?.trim()))
 const existingBatchImageCount = computed(() => batchImageScope.value.length - missingBatchImages.value.length)
+const crowdBatch = computed(() => assetManageKind.value === 'crowd')
+const batchCategoryLabel = computed(() => assetManageKind.value === 'all' ? '全项目资产' : '全部' + kindLabel(assetManageKind.value))
 const batchImageOptions = computed(() => [
-  { value: 'missing', label: '批量未生成', count: missingBatchImages.value.length },
-  { value: 'all', label: '批量所有', count: batchImageScope.value.length },
+  { value: 'missing', label: crowdBatch.value ? '补生成缺图' : '批量未生成', count: missingBatchImages.value.length },
+  { value: 'all', label: crowdBatch.value ? (selectedAssetImages.value.size ? '重画所选群众' : '全部重画') : '批量所有', count: batchImageScope.value.length },
 ])
 const batchAssetImageTargets = computed(() => batchImageMode.value === 'missing' ? missingBatchImages.value : batchImageScope.value)
 function openBatchImageDialog() {
@@ -3320,7 +3355,7 @@ function isVoiceAssetKind(kind?: string): kind is 'character' | 'creature' {
 const voiceProfileGroups = computed(() => {
   const groups = new Map<string, PreviewAsset[]>()
   for (const asset of currentProject.value.assets) {
-    if (!isVoiceAssetKind(asset.kind) || !asset.voiceProfile || asset.voiceProfile.ageConflict?.length) continue
+    if (asset.isCrowd || !isVoiceAssetKind(asset.kind) || !asset.voiceProfile || asset.voiceProfile.ageConflict?.length) continue
     const assets = groups.get(asset.voiceProfile.id)
     if (assets) assets.push(asset)
     else groups.set(asset.voiceProfile.id, [asset])
@@ -3437,6 +3472,105 @@ function pendingAudioEdits(projectId: string) {
   const edits = [...voiceEdits.value.values()].filter(edit => edit.projectId === projectId)
   if (edits.length) return Promise.all(edits.map(edit => edit.completion))
 }
+const batchVoiceDialog = ref<HTMLDialogElement>()
+const batchVoiceModel = ref('')
+const batchVoiceOption = computed(() => voiceGenerationOptions.value.find(option => option.key === batchVoiceModel.value))
+type VoiceBatch = { projectId: string; total: number; remaining: number; failed: number; done: number; skipped: number; stop: boolean; running: boolean; error: string }
+const voiceBatch = ref<VoiceBatch>()
+function canBatchVoice(asset: PreviewAsset) {
+  return asset.kind === 'character' && !asset.isCrowd && !voiceIsGenerating(asset) && !voiceEditForAsset(asset) &&
+    voiceProfileAssets(asset).every(member => member.kind === 'character' && !member.isCrowd && !member.voiceAudio?.url &&
+      !member.voiceProfile?.ageConflict?.length && !member.voiceProfile?.audioConflict && !voiceDescriptionLoading.has(member.id))
+}
+const batchVoiceTargets = computed(() => {
+  const targets = new Map<string, PreviewAsset>()
+  for (const asset of assets.value) {
+    if (!canBatchVoice(asset)) continue
+    const key = voiceStartKey(currentProject.value.id, asset)
+    if (!targets.has(key) || (!targets.get(key)?.voiceDescription?.text && asset.voiceDescription?.text)) targets.set(key, asset)
+  }
+  return [...targets.values()]
+})
+const batchVoiceMissingDescriptions = computed(() => batchVoiceTargets.value.filter(asset => !asset.voiceDescription?.text?.trim()).length)
+async function openBatchVoiceDialog() {
+  const id = currentProject.value.id
+  batchVoiceModel.value = ''
+  batchVoiceDialog.value?.showModal()
+  await loadVoiceGenerationOptions()
+  if (id === currentProject.value.id && !batchVoiceModel.value) batchVoiceModel.value = voiceGenerationOptions.value[0]?.key ?? ''
+}
+async function confirmBatchVoices() {
+  const option = batchVoiceOption.value
+  if (!batchVoiceDialog.value?.open || !option || voiceBatch.value?.running || !requireSharedProjectEdit()) return
+  const projectId = currentProject.value.id
+  const queue = batchVoiceTargets.value.map(asset => ({ id: asset.id, key: voiceStartKey(projectId, asset) }))
+  if (!queue.length) return
+  batchVoiceDialog.value.close()
+  const batch = reactive<VoiceBatch>({ projectId, total: queue.length, remaining: queue.length, done: 0, failed: 0, skipped: 0, stop: false, running: true, error: '' })
+  voiceBatch.value = batch
+  const active = () => alive && !batch.stop && currentProject.value.id === projectId && canEditSharedProject.value
+  let consecutiveFailures = 0
+  const worker = async () => {
+    while (active()) {
+      const entry = queue.shift()
+      if (!entry) break
+      batch.remaining--
+      const asset = assets.value.find(item => item.id === entry.id)
+      if (!asset || !canBatchVoice(asset) || voiceStartKey(projectId, asset) !== entry.key) { batch.skipped++; continue }
+      const path = `/projects/${encodeURIComponent(projectId)}/assets/${encodeURIComponent(entry.id)}`
+      voiceStarts.value.add(entry.key)
+      try {
+        let description = asset.voiceDescription?.text?.trim()
+        if (!description) {
+          const generated = await scriptVideoRequest<NonNullable<PreviewAsset['voiceDescription']>>(path + '/voice-description', 'POST', {})
+          description = generated.text.trim()
+          if (active()) asset.voiceDescription = generated
+        }
+        if (!active()) { batch.skipped++; break }
+        const job = await scriptVideoRequest<VoiceGenerationJob>(path + '/voice-generation', 'POST', {
+          configId: option.configId, model: option.model, description, batchMissingOnly: true,
+        })
+        if (!alive || currentProject.value.id !== projectId) return
+        voiceJobs.value.set(entry.id, job)
+        voiceStartErrors.value.delete(projectId + '/' + entry.id)
+        wakeVoicePoll?.()
+        // 等当前任务完成再补位，避免把数百条请求一次性压给视频账号。
+        while (active() && voiceJobs.value.get(entry.id)?.id === job.id && voiceJobs.value.get(entry.id)?.status === 'processing') {
+          await new Promise(resolve => setTimeout(resolve, 1000))
+        }
+        const result = voiceJobs.value.get(entry.id)
+        if (result?.id !== job.id) batch.skipped++
+        else if (result.status === 'completed') {
+          consecutiveFailures = 0
+          batch.done++
+        }
+        else if (result.status === 'failed') {
+          batch.failed++
+          batch.error = asset.name + ' · ' + voiceFailureDetail(result.error)
+          if (++consecutiveFailures >= 3) {
+            batch.stop = true
+            batch.error += '（连续 3 条失败，已暂停）'
+          }
+        }
+      } catch (error) {
+        batch.failed++
+        batch.error = asset.name + ' · ' + (error instanceof Error ? error.message : '提交失败')
+        batch.stop = true
+      } finally {
+        voiceStarts.value.delete(entry.key)
+      }
+    }
+  }
+  try {
+    await saveProjectNow(projectId)
+    await Promise.all([worker(), worker()])
+  } catch (error) {
+    batch.error = error instanceof Error ? error.message : '保存失败'
+    batch.stop = true
+  } finally {
+    batch.running = false
+  }
+}
 const styleProjectTitle = computed(() => projects.value.find(project => project.id === styleProjectId.value)?.title || '')
 const validNewProjectStyle = computed(() =>
   isScriptVideoStylePreset(newProjectStyle.value)
@@ -3533,6 +3667,7 @@ async function openSegmentCheck(cardId: string) {
 const assetKinds = [
   { value: 'all', label: '全部' },
   { value: 'character', label: '角色' },
+  { value: 'crowd', label: '群众' },
   { value: 'scene', label: '场景' },
   { value: 'prop', label: '道具' },
   { value: 'creature', label: '生物' },
@@ -3563,7 +3698,7 @@ function onAssetManageTabKeydown(event: KeyboardEvent, index: number) {
   onAssetTabKeydown(event, index, kind => { assetManageKind.value = kind })
 }
 const kindLabel = (kind: string) =>
-  ({ character: '角色', scene: '背景', prop: '道具', creature: '生物', audio: '音频' })[
+  ({ character: '角色', crowd: '群众', scene: '背景', prop: '道具', creature: '生物', audio: '音频' })[
     kind
   ] || '资产'
 const statusLabel = (status: string) =>
@@ -3670,9 +3805,7 @@ function confirmCreateManagedAsset(payload: { kind: CreatableManagedAssetKind; n
   })
   insertCreatedManagedAsset(project.assets, created)
   creatingManagedAsset.value = false
-  if (assetManageKind.value !== 'all' && assetManageKind.value !== created.kind) {
-    assetManageKind.value = created.kind
-  }
+  if (assetManageKind.value !== 'all') assetManageKind.value = created.isCrowd ? 'crowd' : created.kind
   if (assetManageSearch.value.trim() && !created.name.toLowerCase().includes(assetManageSearch.value.trim().toLowerCase())) {
     assetManageSearch.value = ''
   }
@@ -3772,9 +3905,7 @@ function confirmManagedAssetCopy(payload: { name: string; role: ManagedAssetCopy
     insertCreatedManagedAsset(project.assets, created)
   }
   managedAssetCopyDraft.value = undefined
-  if (assetManageKind.value !== 'all' && assetManageKind.value !== created.kind) {
-    assetManageKind.value = created.kind
-  }
+  if (assetManageKind.value !== 'all') assetManageKind.value = created.isCrowd ? 'crowd' : created.kind
   if (assetManageSearch.value.trim() && !created.name.toLowerCase().includes(assetManageSearch.value.trim().toLowerCase())) {
     assetManageSearch.value = ''
   }
@@ -4245,7 +4376,7 @@ function sameProjectSnapshotQuick(previous: PreviewProject, remote: PreviewProje
   }
   for (let i = 0; i < previous.assets.length; i++) {
     const a = previous.assets[i]!, b = remote.assets[i]!
-    if (a.id !== b.id || a.name !== b.name || a.kind !== b.kind || a.image !== b.image ||
+    if (a.id !== b.id || a.name !== b.name || a.kind !== b.kind || a.isCrowd !== b.isCrowd || a.image !== b.image ||
         a.baseAssetId !== b.baseAssetId ||
         a.voiceMode !== b.voiceMode || a.voiceAudio?.url !== b.voiceAudio?.url ||
         a.assetIdentity !== b.assetIdentity || a.imageGenerationStatus !== b.imageGenerationStatus ||
@@ -5121,7 +5252,8 @@ function editAsset(id: string) {
   aliasInputDraft.value = ''
   editingAssetId.value = id
   assetManageSearch.value = ''
-  assetManageKind.value = assets.value.find(asset => asset.id === id)?.kind || 'all'
+  const targetAsset = assets.value.find(asset => asset.id === id)
+  assetManageKind.value = targetAsset?.isCrowd ? 'crowd' : targetAsset?.kind || 'all'
   dialog.value = 'assets'
   if (typeof syncManagedAssetEditorDialog === 'function') void syncManagedAssetEditorDialog(id)
 }
@@ -7626,8 +7758,13 @@ function applyPickedAudio(assetId: string, choice: PickedAudio) {
   }, '音频替换失败')
 }
 function changeAssetKind(asset: PreviewAsset, kind: string) {
-  if (asset.kind === kind || !['character', 'scene', 'prop', 'creature'].includes(kind) || !requireSharedProjectEdit()) return
-  asset.kind = kind as PreviewAsset['kind']
+  if ((asset.isCrowd ? 'crowd' : asset.kind) === kind || !['character', 'crowd', 'scene', 'prop', 'creature'].includes(kind) || !requireSharedProjectEdit()) return
+  asset.kind = kind === 'crowd' ? 'character' : kind as PreviewAsset['kind']
+  if (kind === 'crowd') {
+    asset.isCrowd = true
+    if (asset.imagePrompt) asset.imagePrompt = stripCharacterLayout(asset.imagePrompt)
+  }
+  else delete asset.isCrowd
   delete asset.subjectId
   if (asset.kind !== 'character' && asset.kind !== 'creature') {
     delete asset.voiceAudio
@@ -7773,7 +7910,7 @@ async function generateAssetVoiceDescription(assetId: string, force = false) {
 async function generateCharacterVoice(assetId: string, input: PreviewVoiceGenerationRequest) {
   const project = currentProject.value
   const asset = project.assets.find(asset => asset.id === assetId && isVoiceAssetKind(asset.kind))
-  if (!asset || !episodeOpen.value || !requireSharedProjectEdit() || voiceIsGenerating(asset) || voiceEditForAsset(asset) ||
+  if (!asset || asset.isCrowd || !episodeOpen.value || !requireSharedProjectEdit() || voiceIsGenerating(asset) || voiceEditForAsset(asset) ||
       !voiceGenerationOptions.value.some(option => option.configId === input.configId && option.model === input.model)) return
   const previousJob = voiceJobs.value.get(assetId)
   const startKey = voiceStartKey(project.id, asset)
@@ -8257,7 +8394,7 @@ watch(videoPromptMode, () => {
 }, { flush: 'sync' })
 
 const finalPromptAssets = computed(() => JSON.stringify(assets.value.map(asset => [
-  asset.id, asset.name, asset.kind, asset.image, asset.voiceMode, asset.voiceAudio, asset.voiceProfile?.id, asset.assetIdentity,
+  asset.id, asset.name, asset.kind, asset.isCrowd, asset.image, asset.voiceMode, asset.voiceAudio, asset.voiceProfile?.id, asset.assetIdentity,
   asset.requiresPromptMention, asset.originalName, asset.sourcePath, asset.versionLabel, asset.aliases, asset.subjectId,
 ])))
 const finalPromptState = computed(() => {
@@ -8398,17 +8535,21 @@ onMounted(() => {
   document.addEventListener('visibilitychange', updatePageVisibility)
   window.addEventListener('focus', refreshVisibleStyles)
 })
+watch(assetManageKind, () => { selectedAssetImages.value.clear() })
 watch([selectedProjectId, assetManageKind, assetManageSearch, () => dialog.value === 'assets'], () => {
   managedAssetLimit.value = assetPageSize
   if (managedAssetsPanel.value) managedAssetsPanel.value.scrollTop = 0
 })
 watch(selectedProjectId, () => {
+  if (voiceBatch.value?.running) voiceBatch.value.stop = true
+  batchVoiceDialog.value?.close()
   batchImageDialog.value?.close()
   selectedAssetImages.value.clear()
   editingAssetImagePromptId.value = ''
 })
 watch(dialog, open => {
   if (open !== 'assets') {
+    batchVoiceDialog.value?.close()
     batchImageDialog.value?.close()
     editingAssetImagePromptId.value = ''
     return
@@ -10555,6 +10696,8 @@ button.vp-asset-preview-trigger {
   justify-content: flex-end;
   gap: 8px;
 }
+.vp-voice-batch-status { font-size: 12px; color: var(--text-2); }
+.vp-voice-batch-model { min-width: 0; flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 7px; background: var(--bg-2); color: var(--text-1); }
 .vp-batch-images label {
   display: flex;
   align-items: center;

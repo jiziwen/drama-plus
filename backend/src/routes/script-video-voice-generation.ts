@@ -33,6 +33,7 @@ const voiceGenerationSchema = z.object({
   model: z.enum([JIMENG_SEEDANCE_20_MINI_MODEL, LIBTV_SEEDANCE_20_MINI_MODEL]),
   description: z.string().trim().min(1).max(500),
   dialogue: z.string().trim().max(80).optional(),
+  batchMissingOnly: z.boolean().optional(),
   confirmVoiceConflict: z.boolean().optional(),
 })
 const voiceAgeSchema = z.object({ ageStage: scriptVideoVoiceAgeStageSchema.exclude(['unknown']) })
@@ -75,7 +76,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
 
   async function voiceTarget(projectId: string, assetId: string) {
     const project = await store.summary(projectId)
-    const asset = project.assets.find(item => item.id === assetId && isScriptVideoVoiceAssetKind(item.kind))
+    const asset = project.assets.find(item => item.id === assetId && !item.isCrowd && isScriptVideoVoiceAssetKind(item.kind))
     if (!asset) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
     const rawProfile: ScriptVideoVoiceProfile | undefined = asset.voiceProfile
     const members = scriptVideoVoiceMembers(project.assets, asset)
@@ -93,7 +94,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
       const assetId = c.req.param('assetId')
       const force = parsed.data.force === true
       const summary = await store.summary(projectId)
-      const summaryAsset = summary.assets.find(item => item.id === assetId && isScriptVideoVoiceAssetKind(item.kind))
+      const summaryAsset = summary.assets.find(item => item.id === assetId && !item.isCrowd && isScriptVideoVoiceAssetKind(item.kind))
       if (!summaryAsset) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
       if (!force && summaryAsset.voiceDescription?.text) return success(c, summaryAsset.voiceDescription)
 
@@ -102,7 +103,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
       if (!pending) {
         pending = (async () => {
           const fullProject = await store.get(projectId)
-          const current = fullProject.assets.find(item => item.id === assetId && isScriptVideoVoiceAssetKind(item.kind))
+          const current = fullProject.assets.find(item => item.id === assetId && !item.isCrowd && isScriptVideoVoiceAssetKind(item.kind))
           if (!current) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
           if (!force && current.voiceDescription?.text) return current.voiceDescription
           const generated = await generateScriptVideoVoiceDescription(fullProject, current, { episodeId: parsed.data.episodeId })
@@ -166,6 +167,10 @@ export function registerScriptVideoVoiceGenerationRoutes(
       })
       if (!option) throw new ScriptVideoStoreError('所选账号当前未提供 Seedance 2.0 Mini')
       const { asset, profile, members } = await voiceTarget(projectId, assetId)
+      if (parsed.data.batchMissingOnly && (asset.kind !== 'character' || members.some(item =>
+        item.kind !== 'character' || item.isCrowd || item.voiceAudio?.url || item.voiceProfile?.ageConflict?.length || item.voiceProfile?.audioConflict))) {
+        throw new ScriptVideoStoreError('仅可批量补生成没有音频且音色无冲突的角色', 409, 'VOICE_BATCH_SKIPPED')
+      }
       const savedDescription = asset.voiceDescription?.text === description
         ? asset.voiceDescription : { text: description, sourceLabel: '手动编辑' }
       if (!profile) await store.saveCharacterVoiceDescription(projectId, assetId, savedDescription)
@@ -175,6 +180,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
         videoCliAccountId: option.accountId, allowJimeng: config.provider === 'jimeng', allowLibTV: config.provider === 'libtv',
         scriptVideoVoice: {
           projectId, assetId, outputId: randomUUID(),
+          ...(parsed.data.batchMissingOnly && { batchMissingOnly: true }),
           name: `${Array.from(asset.name).slice(0, 100).join('')}试音.mp3`,
           expectedUrl: asset.voiceAudio?.url ?? null,
           expectedOutputId: profile?.generatedOutputId ?? null,
@@ -194,7 +200,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
       const projectId = c.req.param('id')
       const assetId = c.req.param('assetId')
       const project = await store.summary(projectId)
-      const asset = project.assets.find(item => item.id === assetId && isScriptVideoVoiceAssetKind(item.kind))
+      const asset = project.assets.find(item => item.id === assetId && !item.isCrowd && isScriptVideoVoiceAssetKind(item.kind))
       if (!asset) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
       const profileId = asset.voiceProfile?.id
       const task = schema.sysTask
@@ -224,7 +230,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
       const assetIds = new Set<string>()
       const memberIds = new Map<string, string[]>()
       for (const asset of project.assets) {
-        if (!isScriptVideoVoiceAssetKind(asset.kind)) continue
+        if (asset.isCrowd || !isScriptVideoVoiceAssetKind(asset.kind)) continue
         assetIds.add(asset.id)
         if (!asset.voiceProfile?.id || asset.voiceProfile.ageConflict?.length) continue
         const members = memberIds.get(asset.voiceProfile.id) ?? []

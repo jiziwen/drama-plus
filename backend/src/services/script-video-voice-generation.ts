@@ -15,6 +15,7 @@ import { isScriptVideoVoiceAssetKind } from './script-video-voice-profile.js'
 export type ScriptVideoVoiceRequest = {
   projectId: string
   assetId: string
+  batchMissingOnly?: boolean
   profileId?: string
   memberAssetIds?: string[]
   description?: ScriptVideoVoiceDescription
@@ -106,9 +107,9 @@ export async function saveGeneratedCharacterVoice(
         return (!priorOutputId || priorOutputId === request.outputId || priorOutputId === request.expectedOutputId)
           && (currentUrl === audio.url || currentUrl === request.expectedUrl)
       }
-      const origin = assets.find(asset => isScriptVideoVoiceAssetKind(asset.kind) && asset.id === request.assetId)
+      const origin = assets.find(asset => !asset.isCrowd && (!request.batchMissingOnly || asset.kind === 'character') && isScriptVideoVoiceAssetKind(asset.kind) && asset.id === request.assetId)
       let linked = request.profileId
-        ? assets.filter(asset => isScriptVideoVoiceAssetKind(asset.kind) && asset.voiceProfile?.id === request.profileId)
+        ? assets.filter(asset => !asset.isCrowd && (!request.batchMissingOnly || asset.kind === 'character') && isScriptVideoVoiceAssetKind(asset.kind) && asset.voiceProfile?.id === request.profileId)
         : origin ? scriptVideoVoiceMembers(assets, origin) : []
       const linkedVoiceMatches = linked.every(matchesExpectedVoice)
       const originProfile = origin?.voiceProfile

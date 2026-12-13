@@ -55,6 +55,7 @@ const kinds = ['character', 'scene', 'prop', 'creature'] as const
 const assetName = z.string().trim().min(1).max(180)
 const assetCandidate = z.object({
   kind: z.enum(kinds),
+  isCrowd: z.boolean().optional(),
   name: assetName,
   assetIdentity: assetName,
   imagePrompt: z.string().trim().min(1).max(8000),
@@ -105,6 +106,7 @@ type ExistingAsset = {
   versionLabel?: string
   sourcePath?: string
   imagePrompt?: string
+  isCrowd?: boolean
   voiceProfile?: ScriptVideoVoiceProfileDraft
   voiceLocked?: boolean
 }
@@ -179,7 +181,7 @@ const instructions = [
   '【零误吞防串台铁律】仅当本段出现的人物、场景、道具或生物与 known 中某项确定为同一主体（主名一致或命中 known 中人工确认的 aliases）且外观版本一致时，才复用其 reuseId。若本段出现的是全新人物、场景、道具或生物（即使剧中有类似“掌柜的”“师傅”“老板”“师兄”“老人”等泛称或相近称呼，只要剧情上不是同一人），严禁复用已有资产的 reuseId，必须独立输出到 assets。不要猜测或编造别名；不同称呼若实为同一人，留待人工在资产面板一键合并。',
   '【纯增量省 Token 铁律】若 known 中已有同一视觉资产、其 hasImagePrompt 为 true、且本段未换新造型/新时段/新天气状态，不要把它放进 assets 重写长篇 imagePrompt！只需放进 reused 数组：{"reuseId":"known 中的 id","occurrences":[...]}（若该 character 或 creature 在 known 中 voice.hasDesign 为 false，必须同时附带 voice 与 voice.design.tag 补齐默认声音描述；若 voice.hasDesign 已为 true 且本段无新声线设定或年龄依据，则省略 voice）。assets 数组只输出：① 本段全新出现的资产；② 已有资产在本段新增的不同视觉版本/形态（换装、战损受伤、男扮女装、女扮男装、童年/老年、夜景、雪夜、雨日、火海、废墟等，省略 reuseId）；③ known 中 hasImagePrompt 为 false、需要首次补齐完整生图词的已有资产（此时填 reuseId）。',
   '【严格逐字原名铁律】castHeadings、crowdHeadings、propHeadings、creatureHeadings 是本段从场头「人物：」「群众：」「道具：」「生物：」标签提取的原始清单。场头已列出的非“无”条目只要在正文中实际出镜或发声，必须按对应类型提取并严格逐字沿用场头原名；正文实际出场但未列入场头的人物也要提取，并严格逐字保留正文里的完整带修饰称呼（如「红衣女子」「红袍女子」「黑衣刺客」「持绳赐酒侍卫」），严禁擅自去掉服饰、外貌或身份定语缩略成「女子」「男子」「刺客」「侍卫」「老人」等泛称！群像同样逐字保留剧本原名称。assetIdentity 使用准确的中文主体名，可复用的主体单用名称，独立版本写为「主体｜版本」。不同版本也必须用不同的展示名称。若剧本正文或人物表已为角色、道具或生物的特定造型写了带分隔符的明确称呼（如「方闲_白袍造型」「楚逸_龙袍」「夏叶_草形本体」「夏叶_二次元Q版」），name 必须直接沿用该剧本原称呼，不要擅自把下划线改成连字符或额外改写加词（外观状态细节写入 imagePrompt 与 assetIdentity 即可）。',
-  '保留全部实际出镜的人物（含单服装人物）；同一人物确有必要换装时，必要服装版本最多保留 3 套，每套都写完整独立可用的中文生图描述 imagePrompt（不能只写服装变化）。【严禁把佩戴/持握独立道具拆成新角色版本】当角色在正文中只是临时拿取、佩戴、试戴或操作某件独立道具（尤其是场头「道具」/ propHeadings 已单独列出的物品，如角色戴上墨镜/面具、持刀剑、端茶盏等），且正文中角色仍使用原造型称呼时，严禁新增如「某某_龙袍（佩戴现代墨镜）」的衍生角色子资产——角色直接复用原造型（放入 reused），该物件单独按 prop 提取！角色描述聚焦样貌、妆造、可辨认的部件或材质细节和项目画风，形象好看且各有辨识度，肤色干净自然不偏黄、不要人人都有痣，不参考明星或真实网红脸，双手空置不持道具，警察/狱警/军警服装不出现肩章、国徽、警徽等标志；群像只做正面全身且各人长相身形明显不同。程序会补入单人正脸特写、服装三视图与局部特写的固定构图。同一角色的新形态（换装、战损受伤、男扮女装等）必须沿用 known 中该角色主体的五官、发型轮廓与体型锚点，只调整服饰、伤妆或伪装要素。不要引用其他资产或使用占位符。',
+  '保留全部实际出镜的人物（含单服装人物）；同一人物确有必要换装时，必要服装版本最多保留 3 套，每套都写完整独立可用的中文生图描述 imagePrompt（不能只写服装变化）。【严禁把佩戴/持握独立道具拆成新角色版本】当角色在正文中只是临时拿取、佩戴、试戴或操作某件独立道具（尤其是场头「道具」/ propHeadings 已单独列出的物品，如角色戴上墨镜/面具、持刀剑、端茶盏等），且正文中角色仍使用原造型称呼时，严禁新增如「某某_龙袍（佩戴现代墨镜）」的衍生角色子资产——角色直接复用原造型（放入 reused），该物件单独按 prop 提取！角色描述聚焦样貌、妆造、可辨认的部件或材质细节和项目画风，形象好看且各有辨识度，肤色干净自然不偏黄、不要人人都有痣，不参考明星或真实网红脸，双手空置不持道具，警察/狱警/军警服装不出现肩章、国徽、警徽等标志；群像只做正面全身且各人长相身形明显不同。程序仅为单人角色补入正脸特写、服装三视图与局部特写的固定构图。同一角色的新形态（换装、战损受伤、男扮女装等）必须沿用 known 中该角色主体的五官、发型轮廓与体型锚点，只调整服饰、伤妆或伪装要素。不要引用其他资产或使用占位符。',
   '即使剧本没有独立「道具：」标签，也必须逐场通读动作描写，提取所有实际可见、被拿取、操作或使用的独立实物（含文件、首饰、器物、武器、法宝、关键家具、车辆、设备、需独立辨认的界面等），名称尽量沿用正文原词；只在对白中提及而未实际出镜的物件严禁计入。道具和生物的 imagePrompt 应可直接用于生图，描述单个独立主体、真实材质与项目画风、纯白无缝背景居中完整展示，不分屏不拼贴，无人物、手部、其他生物、陪衬道具、剧情布景、可辨文字（独立界面除外）、标志和水印。',
   '场景的 imagePrompt 依次写 [0.画风与光影]、[1.空间档案]、[2.建筑骨架]、[3.五方十字坐标陈设]、[4.光影与色彩] 五节。以项目画风与剧本实际空间为依据，写清空间结构、固定陈设、真实材质与生活痕迹、入口到深处的主轴、左右相对方位和光照条件；室内封闭空间须明确唯一入口所在墙面及与主景的正对关系，并注明无门侧墙严禁开设额外门洞；严格纯空镜，不出现人物、人体、剪影、镜面人影、人像照片或人形雕像，无可辨文字、标志和水印。程序会补入同一空间的左一右二三宫格无文字机位要求。',
   'sceneHeadings 是本段已从场次头核对并拆分的地点、日夜与显著状态。若 sceneHeadings 中某项带有 assetName（如「李府_室内_夜」「皇帝寝宫_殿内_白天」），代表原剧本场头已给出规范场景资产名，该场景的 name 必须逐字完全保留 assetName 原名（严禁删掉 _室内 / _室外 / _殿内 或改成 -日 / -夜）！若剧本「场景：」标签用“/”“、”“与”“及”等连接多个物理地点，必须拆成各自独立的物理地点，绝不把多个地点合并成一张图；不同房间、不同建筑、同一建筑的室内与室外分别保留；地点简称需结合上下文补全所属建筑以避免重名；正文无独立场头的内联转场（如“画面转入凤鸾宫内殿”）若对应 known 中已有的同空间场景（如「凤鸾宫_殿内_夜」），直接复用 known 中的已有场景放入 reused，不要另建同义重复场景。未提供 assetName 时，同一地点的日间、夜间分别输出具体场景，name 用“地点-日”或“地点-夜”，assetIdentity 用“地点｜日间”或“地点｜夜间”。若同一地点出现显著改变画面的天气或空间状态（如下雪/大雪、暴雨/雨夜、火海/着火、战损废墟、浓雾等），单独拆出状态子版本，assetIdentity 用“地点｜夜间·雪”“地点｜日间·雨”等。同一地点场头标为清晨、次日清晨、午后等且无特殊天气时仍属日间，在生图词写明原时段。若该地点对应时段/状态版本已在 known 中存在且 hasImagePrompt 为 true，直接放进 reused 即可，无需重写五节生图词。',
@@ -187,7 +189,7 @@ const instructions = [
   '只返回有效 JSON，格式为 {"reused":[{"reuseId":"known 中的 id","occurrences":[{"label":"原文称呼","quote":"简短原文"}]}],"assets":[{"kind":"character|scene|prop|creature 中的一个","name":"资产名","assetIdentity":"主体或主体｜版本","imagePrompt":"完整中文生图词","reuseId":"仅补齐已有资产时填，否则省略"}],"incomplete":false}。没有复用项时 reused 为空数组，没有新增或新形态资产时 assets 为空数组。',
   'reused 和 assets 各条目均可加 occurrences 数组，每项形如 {"label":"剧本中的实际称呼","quote":"包含这个称呼的简短原文"}。label 必须是 script 中逐字使用的名字、主体名或 known 中已确认的别名。quote 从 script 逐字连续复制，最多 160 字，范围限于能确认该造型、拍摄空间、道具或生物实际出现，或角色实际发声的当前场次。仅被谈及、计划、想象或画外提到的对象不要记为出现。每个场次每种称呼选一处不同的完整短句，重句时多取相邻原文让引文能唯一定位；不加集号、场号或编造证据，previous 不能当引文。无法确认时省略。',
   '同一称呼对应多套造型、不同年龄或地点的不同时段时，引文取能区分具体版本的原文，例如换装、伤妆、内外景、日夜或形态变化。只出现通用称呼、没有版本线索时，保留资产条目并省略这条版本出现证据。',
-  'assets 中每项 character 和 creature 都要填 voice，包括主角、生物/妖兽/灵宠以及没有明确嗓音设定的角色或生物；reused 中若 character 或 creature 的 voice.hasDesign 为 false，同样必须填 voice 补齐默认声音描述；只有 hasDesign 已为 true 且本段无新声线设定或年龄线索时才省略 voice。场景与道具资产省略 voice。例 {"character":"全剧稳定的主体名","design":{"tag":"尖细油滑男声（25岁左右青年男声）"}}。',
+  '群众群像填 kind 为 character、isCrowd 为 true，禁止单人构图且不填写 voice。其他 character 和 creature 都要填 voice，包括主角、生物/妖兽/灵宠以及没有明确嗓音设定的角色或生物；reused 中若 character 或 creature 的 voice.hasDesign 为 false，同样必须填 voice 补齐默认声音描述；只有 hasDesign 已为 true 且本段无新声线设定或年龄线索时才省略 voice。场景与道具资产省略 voice。例 {"character":"全剧稳定的主体名","design":{"tag":"尖细油滑男声（25岁左右青年男声）"}}。',
   'voice.design.tag 必填，写填入「名称：【...】」中括号里的简明音色标签（最多 80 字，不加【】中括号、不加换行或竖线），概括该角色或生物的声音特质、性别/物种声线与听感年龄段，例如「尖细油滑男声（25岁左右青年男声）」「清朗沉稳男声（22岁左右青年男声）」「清脆灵动女声（16岁左右少女声）」「低沉沙哑怪兽男声（苍老魔音）」「奶声奶气灵兽童音（幼态）」。优先用剧本明确设定，缺少设定时根据身份、物种、性格、常态对白适配贴合的音色标签，不要照抄示例。程序会自动把 voice.design.tag 套入固定试音视频模板，无需在此写镜头、台词或禁令。同一角色/生物同一年龄的换装、别名和后续出场沿用已知的 voice.design.tag，除非剧本有新的明确设定。',
   'voice.character 默认与 assetIdentity 的「主体」一致，同一人物的绰号和换装使用同一个主体，优先沿用 known.voice.character。确有明确不同年龄的出场版本，例如童年回忆，应给不同的视觉版本并使用同一个声音主体。age.stage 只能填 child、teen、adult、older_adult，青年和普通成年归为 adult。根据本段原文中明确的年龄、人生阶段或年龄版称呼填写 age，外貌推测、变装和年龄未知时省略。',
   '同名的不同人物要使用可区分的主体名。年龄阶段以角色此时实际呈现的年龄为准。修仙角色寿元增加但仍呈现同一年龄时，沿用现有声线。',
@@ -203,7 +205,7 @@ const customTemplateProtocolInstructions = [
   '【增量复用与零误吞】仅当本段出现的资产与 known 中某项确定为同一主体且视觉版本一致时，才复用其 reuseId。若 known 中该项 hasImagePrompt 为 true 且本段外观/时段/状态未变化，请放进 reused 数组（{"reuseId":"known 中的 id","occurrences":[...]}），不要重复重写长篇 imagePrompt；仅当全新资产、新增真实换装/战损/年龄/时段状态版本（省略 reuseId）或 known 中 hasImagePrompt 为 false 需补齐生图词（填 reuseId）时放入 assets。若不是同一主体，严禁复用 reuseId，请独立输出到 assets。',
   '【严格 JSON 输出协议】只返回有效 JSON，格式为 {"reused":[{"reuseId":"known 中的 id","occurrences":[{"label":"原文称呼","quote":"简短原文"}]}],"assets":[{"kind":"character|scene|prop|creature 中的一个","name":"资产名","assetIdentity":"主体或主体｜版本","imagePrompt":"完整生图提示词","reuseId":"仅补齐已有资产时填，否则省略"}],"incomplete":false}。按本次 kinds 字段限定类型，没有复用项时 reused 为空数组，没有新增或新形态时 assets 为空数组；输出空间确实不足时标为 incomplete: true。',
   '【原文证据 occurrences】reused 和 assets 各条目均可附 occurrences 数组，每项形如 {"label":"剧本中的实际称呼","quote":"包含这个称呼的简短逐字原文（≤160字）"}，previous 不能当引文，无法确认时省略。',
-  '【角色与生物音色 voice】assets 中每项 character 和 creature 均填 voice（reused 中若 voice.hasDesign 为 false 也补填 voice，已为 true 且无新线索时省略；scene 与 prop 省略 voice）。形如 {"character":"全剧稳定主体名","design":{"tag":"简明音色标签（≤80字，不含【】、换行或竖线，概括音色特质、性别/物种声线与听感年龄段）"}}；确有明确年龄线索时可加 age（{"stage":"child|teen|adult|older_adult","quote":"原文"}），男扮女装/女扮男装可加 disguise（male_as_female / female_as_male），明确声线习惯可加 clues。',
+  '【角色与生物音色 voice】群众群像填 kind 为 character、isCrowd 为 true，不填写 voice，模板中有关群众音色的要求忽略。其他 character 和 creature 均填 voice（reused 中若 voice.hasDesign 为 false 也补填 voice，已为 true 且无新线索时省略；scene 与 prop 省略 voice）。形如 {"character":"全剧稳定主体名","design":{"tag":"简明音色标签（≤80字，不含【】、换行或竖线，概括音色特质、性别/物种声线与听感年龄段）"}}；确有明确年龄线索时可加 age（{"stage":"child|teen|adult|older_adult","quote":"原文"}），男扮女装/女扮男装可加 disguise（male_as_female / female_as_male），明确声线习惯可加 clues。',
 ].join('\n')
 
 export function formatCustomAssetExtractionPrompt(
@@ -443,7 +445,7 @@ function memoryForChunk(chunk: Chunk, known: KnownAsset[]) {
       assetIdentity: asset.identity,
       ...(confirmedAliases.length ? { aliases: confirmedAliases } : {}),
       hasImagePrompt: Boolean(rawPrompt),
-      ...(isScriptVideoVoiceAssetKind(asset.kind) && { voice: {
+      ...(asset.extracted?.isCrowd || asset.existing?.isCrowd ? { isCrowd: true } : isScriptVideoVoiceAssetKind(asset.kind) && { voice: {
         ...(profile || lastVoice ? {
           character: profile?.character ?? asset.voice.find(observation => observation.character)?.character,
           ageStage: profile?.ageStage ?? lastVoice?.age?.stage,
@@ -1199,7 +1201,8 @@ function addCandidate(
   }
   if (!matched) known.push(asset)
   asset.identity ||= candidate.assetIdentity
-  if (voice) asset.voice.push(voice)
+  const isCrowd = candidate.kind === 'character' && (candidate.isCrowd || asset.existing?.isCrowd || asset.extracted?.isCrowd)
+  if (voice && !isCrowd) asset.voice.push(voice)
   const { source } = chunk
   const prior = asset.extracted
   const occurrences = mergeScriptVideoAssetOccurrences(prior?.occurrences, groundedOccurrences)
@@ -1210,6 +1213,7 @@ function addCandidate(
         ? candidate.imagePrompt
         : prior.imagePrompt)
   asset.extracted = {
+    ...(isCrowd && { isCrowd: true }),
     name: asset.names[0],
     kind: asset.kind,
     assetIdentity: asset.identity,
@@ -1302,7 +1306,7 @@ function extractionFingerprint(input: ExtractionInput, sources: Source[]) {
   for (const asset of input.existingAssets) {
     hash.update(JSON.stringify([
       asset.id, asset.kind, asset.name, asset.assetIdentity, asset.aliases, asset.originalName,
-      asset.sourcePath, asset.imagePrompt, asset.voiceProfile, asset.voiceLocked,
+      asset.sourcePath, asset.imagePrompt, asset.voiceProfile, asset.voiceLocked, ...(asset.isCrowd ? [true] : []),
     ]) + '\n')
   }
   return hash.digest('hex')
@@ -1479,6 +1483,16 @@ export async function extractScriptVideoAssets(
         const expandedReused = expandIncrementalReused(extracted.reused, extracted.assets, known, visible, chunk.kinds)
         const { candidates, grounded } = alignTimedSceneCandidates([...extracted.assets, ...expandedReused], headings, input.style, known)
         const eligibleCandidates = candidates.filter(candidate => chunk.kinds.includes(candidate.kind))
+        const crowdKeys = new Set(crowdHeadings.map(normalize))
+        const castKeys = new Set([...castHeadings, ...manifest.voiceOnlyHeadings].map(normalize))
+        const crowdRefs = new Set(manifestPlan?.items.filter(item => item.role === 'crowd').map(item => item.knownTarget?.lookupId).filter(Boolean))
+        for (const item of eligibleCandidates) {
+          if (item.kind !== 'character') continue
+          const key = normalize(item.name)
+          item.isCrowd = !castKeys.has(key) && (crowdKeys.has(key) || Boolean(item.reuseId && crowdRefs.has(item.reuseId)) ||
+            (!manifest.isStructured && item.isCrowd === true))
+          if (item.isCrowd) delete item.voice
+        }
         const reservedByKind = new Map<AssetKind, Set<string>>()
         for (const item of eligibleCandidates) {
           const set = reservedByKind.get(item.kind) ?? new Set<string>()
@@ -1538,7 +1552,7 @@ export async function extractScriptVideoAssets(
   }
   signal.throwIfAborted()
   const voiceProfiles = reconcileScriptVideoVoiceProfiles(known.flatMap(asset =>
-    isScriptVideoVoiceAssetKind(asset.kind) && (asset.extracted || asset.existing?.voiceProfile) ? [{
+    !asset.extracted?.isCrowd && !asset.existing?.isCrowd && isScriptVideoVoiceAssetKind(asset.kind) && (asset.extracted || asset.existing?.voiceProfile) ? [{
       item: asset, identity: asset.identity, names: asset.names,
       existing: asset.existing?.voiceProfile, existingLocked: asset.existing?.voiceLocked, observations: asset.voice,
     }] : [],
@@ -1553,7 +1567,7 @@ export async function extractScriptVideoAssets(
       imagePrompt: extracted.imagePrompt
         ? (customTemplate
             ? extracted.imagePrompt
-            : scriptVideoAssetImagePrompt(extracted.kind, extracted.imagePrompt, extracted.name))
+            : scriptVideoAssetImagePrompt(extracted.kind, extracted.imagePrompt, extracted.name, extracted.isCrowd))
         : '',
       ...(voiceProfile && { voiceProfile }),
       ...(observedVoiceAge && voiceProfile?.ageStage === observedVoiceAge && { observedVoiceAge }),

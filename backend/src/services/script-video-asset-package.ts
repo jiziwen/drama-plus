@@ -1,7 +1,7 @@
 import { scriptVideoCharacterBase } from './script-video-asset-identity.js'
 
 type AssetName = { name: string; assetIdentity?: string; originalName?: string; versionLabel?: string; sourcePath?: string; aliases?: readonly string[] }
-type PackageAsset = AssetName & { id: string; kind: string; subjectId?: string }
+type PackageAsset = AssetName & { isCrowd?: boolean; id: string; kind: string; subjectId?: string }
 export type ScriptVideoAssetSubject = { id: string; kind: string; name: string; versions: { assetId: string; name: string; label: string }[] }
 export type ScriptVideoSceneTime = '日间' | '夜间'
 export type ScriptVideoSceneLocation = {
@@ -268,13 +268,13 @@ export function buildScriptVideoAssetPackage(assets: readonly PackageAsset[]) {
     included.add(asset.id)
     const [identity, ...state] = (asset.assetIdentity ?? '').split(/[｜|]/u)
     const scene = asset.kind === 'scene' ? scriptVideoSceneAssetLocation(asset) : undefined
-    const character = asset.kind === 'character'
+    const character = asset.kind === 'character' && !asset.isCrowd
       ? (identity && !state.length ? scriptVideoCharacterBase({ name: identity }) : scriptVideoCharacterBase(asset))
       : undefined
     const name = scene?.name || character || identity.trim() || asset.name
     const key = scene ? scriptVideoSceneLocationKey(name)
       : identity.trim() || character ? name.normalize('NFKC').toLowerCase().replace(/\s+/gu, '') : asset.id
-    const id = asset.subjectId?.trim() || `${asset.kind}:${key}`
+    const id = asset.subjectId?.trim() || `${asset.isCrowd ? 'crowd' : asset.kind}:${key}`
     const subject = subjects.get(id) ?? { id, kind: asset.kind, name, versions: [] }
     const sceneLabel = scene?.time && scene?.state ? `${scene.time}·${scene.state}` : scene?.time || scene?.state
     subject.versions.push({

@@ -40,6 +40,7 @@ export type ScriptVideoAssetImageFields = {
   imageBatchId?: string
 }
 export type ScriptVideoAssetExtractionFields = {
+  isCrowd?: boolean
   assetIdentity?: string
   aliases?: string[]
   sourceTitles?: string[]

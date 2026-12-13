@@ -40,6 +40,7 @@ export interface ScriptVideoDeliveryAsset {
   aliases?: string[]
   assetIdentity?: string
   voiceAudio?: { url: string; name: string; duration?: number; mimeType?: string }
+  isCrowd?: boolean
   voiceMode?: ScriptVideoVoiceMode
 }
 
@@ -356,7 +357,7 @@ function voiceReferenceUrl(asset: ScriptVideoDeliveryAsset | undefined) {
 export function scriptVideoVoiceSource(asset: ScriptVideoDeliveryAsset | undefined) {
   if (asset?.kind === 'audio') return voiceReferenceUrl(asset)
   if (!isVoiceAssetKind(asset?.kind)) return undefined
-  return voiceReferenceUrl(asset) ?? (asset.voiceMode === 'model' ? 'model' : 'reference')
+  return voiceReferenceUrl(asset) ?? (asset.isCrowd || asset.voiceMode === 'model' ? 'model' : 'reference')
 }
 
 function usesPickedAudio(mention: AssetMention, audioIds: ReadonlySet<string>, byId: ReadonlyMap<string, ScriptVideoDeliveryAsset>) {

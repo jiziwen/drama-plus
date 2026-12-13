@@ -154,9 +154,23 @@ test('分类与名称、目录搜索同时生效，搜索忽略大小写且允�
   assert.equal(app.managedAssets.value.length, 5)
 })
 
+test('项目及本集的群众按标记分栏，名字含群的单人仍归角色', () => {
+  const app = manager([{ id: 'group', name: '救援小队', kind: 'character', isCrowd: true }])
+  app.assets.value[0].name = '李群'
+  app.episodeAssets.value = app.assets.value
+  assert.equal(tabCounts(app).crowd, 1)
+  assert.equal(tabCounts(app).character, 2)
+  app.assetManageKind.value = 'crowd'
+  app.episodeAssetKind.value = 'crowd'
+  assert.deepEqual(visibleIds(app), ['group'])
+  assert.equal(app.visibleEpisodeAssetPackages.value[0].versions[0].asset.id, 'group')
+  app.assetManageKind.value = 'character'
+  assert.deepEqual(visibleIds(app), ['guard', 'hero'])
+})
+
 test('Tab 数量不受搜索限制，修改资产类型、导入和删除后实时更新', () => {
   const app = manager()
-  const initial = { all: 5, character: 2, scene: 1, prop: 1, creature: 1, audio: 0 }
+  const initial = { all: 5, character: 2, crowd: 0, scene: 1, prop: 1, creature: 1, audio: 0 }
   assert.deepEqual(tabCounts(app), initial)
   app.assetManageSearch.value = '没有匹配的名称'
   app.assetManageKind.value = 'character'
@@ -174,7 +188,7 @@ test('本集分类按本集资产统计与筛选，切集后回到全部且项�
   const app = manager()
   const counts = () => Object.fromEntries(Array.from(app.episodeAssetTabs.value, tab => [tab.value, tab.count]))
   const episodeIds = () => Array.from(app.visibleEpisodeAssetPackages.value.flatMap(subject => subject.versions), version => version.assetId)
-  assert.deepEqual(counts(), { all: 2, character: 1, scene: 1, prop: 0, creature: 0, audio: 0 })
+  assert.deepEqual(counts(), { all: 2, character: 1, crowd: 0, scene: 1, prop: 0, creature: 0, audio: 0 })
 
   app.assetManageKind.value = 'prop'
   app.episodeAssetKind.value = 'character'
@@ -313,7 +327,7 @@ test('分类 Tab 支持左右循环及 Home、End，并把焦点移到新分类'
   const app = manager()
   const focused = []
   let prevented = 0
-  const tabs = Array.from({ length: 6 }, (_, index) => ({ focus: () => focused.push(index) }))
+  const tabs = Array.from({ length: 7 }, (_, index) => ({ focus: () => focused.push(index) }))
   const press = (key, index) => app.onAssetManageTabKeydown({
     key,
     preventDefault() { prevented++ },
@@ -325,22 +339,22 @@ test('分类 Tab 支持左右循环及 Home、End，并把焦点移到新分类'
 
   press('ArrowLeft', 0)
   assert.equal(app.assetManageKind.value, 'audio')
-  press('ArrowRight', 5)
+  press('ArrowRight', 6)
   assert.equal(app.assetManageKind.value, 'all')
   press('ArrowRight', 0)
   assert.equal(app.assetManageKind.value, 'character')
   press('End', 1)
   assert.equal(app.assetManageKind.value, 'audio')
-  press('Home', 5)
+  press('Home', 6)
   assert.equal(app.assetManageKind.value, 'all')
-  assert.deepEqual(focused, [5, 0, 1, 5, 0])
+  assert.deepEqual(focused, [6, 0, 1, 6, 0])
   assert.equal(prevented, 5)
 
   press('Enter', 0)
   press('ArrowDown', 0)
   assert.equal(app.assetManageKind.value, 'all')
   assert.equal(prevented, 5)
-  assert.deepEqual(focused, [5, 0, 1, 5, 0])
+  assert.deepEqual(focused, [6, 0, 1, 6, 0])
 })
 
 test('从引用打开编辑时清空旧搜索并切到目标分类，保证目标资产可见', () => {
@@ -381,10 +395,11 @@ test('批量生图可切换未生成和所有，可限定主图或勾选范围�
     { id: 'hero', kind: 'character', name: '顾凌天', imagePrompt: '顾凌天常服' },
     { id: 'hero-hurt', kind: 'character', name: '顾凌天-战损', assetIdentity: '顾凌天｜战损', versionLabel: '战损', imagePrompt: '顾凌天战损' },
   ])
+  const assetManageKind = ref('all')
   const { batchAssetImageTargets, replacingImages, selectedAssetImages, batchPrimaryOnly, batchImageMode, openBatchImageDialog } = runInNewContext(
     imageGenerationController + '\n;({ batchAssetImageTargets, replacingImages, selectedAssetImages, batchPrimaryOnly, batchImageMode, openBatchImageDialog })',
     { assets, currentProject: computed(() => ({ id: 'project', assets: assets.value })), computed, ref,
-      reactive: vue.reactive, useScriptVideoAssetImageProgress,
+      assetManageKind, reactive: vue.reactive, useScriptVideoAssetImageProgress,
       buildScriptVideoAssetPackage, scriptVideoVisibleAssetPackages, scriptVideoPrimaryAssetIds },
   )
 
@@ -428,6 +443,13 @@ test('批量生图可切换未生成和所有，可限定主图或勾选范围�
   assert.deepEqual(targetIds(), ['hero', 'hero-hurt'])
   batchImageMode.value = 'missing'
   assert.deepEqual(targetIds(), ['hero-hurt'])
+  assets.value.push({ id: 'group', kind: 'character', isCrowd: true, name: '救援小队', image: 'old.png', imagePrompt: '五人' })
+  assetManageKind.value = 'crowd'
+  assert.deepEqual(targetIds(), [])
+  batchImageMode.value = 'all'
+  assert.deepEqual(targetIds(), ['group'])
+  assetManageKind.value = 'character'
+  assert.deepEqual(targetIds(), ['hero', 'hero-hurt'])
 })
 
 test('旧导入图片资产始终有生图入口，音频不显示该按钮', () => {

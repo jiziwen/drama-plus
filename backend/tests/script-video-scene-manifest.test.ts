@@ -5,6 +5,30 @@ import { mergeProjectAssets } from '../src/routes/script-video-asset-extraction.
 import { planScriptVideoEpisodeAssets } from '../src/services/script-video-asset-plan.js'
 import { buildScriptVideoAssetPackage, isScriptVideoSceneQualifier, splitCompoundSceneSegments } from '../src/services/script-video-asset-package.js'
 
+test('内置提取按群众栏套用群像布局，复用不再追加构图和音色，单人仍有三视图', async () => {
+  const script = ['**场次**：1-01', '**场景**：山门_室外_白天', '**人物**：陆群', '**群众**：获救散修小队', '**道具**：无', '**生物**：无', '陆群带着获救散修小队走出山门。'].join('\n')
+  const sources = [{ title: '第一集', episodeNumber: 1, script }]
+  const items = await extractScriptVideoAssets({ sources, existingAssets: [], kinds: ['character'] }, async () =>
+    JSON.stringify({ assets: ['获救散修小队', '陆群'].map(name => ({
+      kind: 'character', name, assetIdentity: name, isCrowd: name === '陆群',
+      imagePrompt: name + '服饰。', voice: { character: name, design: { tag: '青年声线' } },
+    })) }))
+  const group = items.find(i => i.name === '获救散修小队')!
+  assert.equal(group.isCrowd, true)
+  assert.match(group.imagePrompt, /^群众群像参考图.*\n获救散修小队服饰。$/u)
+  assert.equal(group.voiceProfile, undefined)
+  const solo = items.find(i => i.name === '陆群')!
+  assert.match(solo.imagePrompt, /^角色设定参考图/)
+  const first = mergeProjectAssets([], items).assets
+  const next = await extractScriptVideoAssets({ sources, existingAssets: first, kinds: ['character'] }, async () => {
+    throw new Error('复用群众不应要求补音色')
+  })
+  const merged = mergeProjectAssets(first, next).assets
+  assert.equal(merged.filter(i => i.kind === 'character').length, 2)
+  assert.equal(merged.find(i => i.isCrowd).imagePrompt, group.imagePrompt)
+  assert.equal(merged.find(i => i.isCrowd).voiceProfile, undefined)
+})
+
 const CUSTOM_TEMPLATE = {
   id: 'aet-test',
   name: '新版通用测试',
@@ -158,6 +182,12 @@ test('结构化场头白名单：场景完全保留原名并区分室内/室外�
   )
 
   assert.ok(seenPayload.strictManifest, '结构化场头剧本应启用 strictManifest 白名单')
+  const crowd = items.find(item => item.name === '锦衣卫群')!
+  assert.equal(crowd.isCrowd, true)
+  assert.equal(crowd.voiceProfile, undefined)
+  assert.equal(crowd.imagePrompt, '锦衣卫群像。')
+  assert.doesNotMatch(crowd.imagePrompt, /单人|三视图|38%|其他人物/)
+  assert.equal(items.find(item => item.name === '楚逸_龙袍')!.imagePrompt, '楚逸龙袍三视图。')
   const scenes = items.filter(item => item.kind === 'scene')
   assert.deepEqual(
     scenes.map(item => [item.name, item.assetIdentity]),

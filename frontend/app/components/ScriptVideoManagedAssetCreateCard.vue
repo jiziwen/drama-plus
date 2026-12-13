@@ -91,6 +91,7 @@ const emit = defineEmits<{
 
 const kindIcons: Record<CreatableManagedAssetKind, unknown> = {
   character: UserRound,
+  crowd: UserRound,
   scene: MapPin,
   prop: Box,
   creature: PawPrint,

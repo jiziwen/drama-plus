@@ -3,6 +3,7 @@ import test from 'node:test'
 import {
   isIndoorScenePrompt,
   scriptVideoAssetImagePrompt,
+  stripCharacterLayout,
   scriptVideoMidjourneySceneDescription,
   scriptVideoMidjourneyScenePrompt,
 } from '../src/services/script-video-asset-image-prompt.js'
@@ -56,6 +57,10 @@ test('已经写好白底单体构图的道具和生物提示词直接保存', ()
 
 test('人物三栏版式、场景左一右二三宫格与道具白底模板包含品质与无人物/无文字/无标志禁令', () => {
   const character = scriptVideoAssetImagePrompt('character', '红衣女子，冷峻眉眼，朱红暗纹长袍。')
+  assert.equal(stripCharacterLayout(character), '红衣女子，冷峻眉眼，朱红暗纹长袍。')
+  const group = scriptVideoAssetImagePrompt('character', character, '测试小队', true)
+  assert.equal(scriptVideoAssetImagePrompt('character', group, '测试小队', true), group)
+  assert.doesNotMatch(group, /三视图|角色设定参考图|其他人物/)
   assert.match(character, /双手放松空置，不持道具/u)
   assert.match(character, /肤色干净自然，不参考明星或真实网红面容/u)
   assert.match(character, /官方徽章标志/u)

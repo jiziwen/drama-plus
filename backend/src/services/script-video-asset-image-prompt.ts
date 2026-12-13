@@ -86,7 +86,21 @@ export function scriptVideoMidjourneyScenePrompt(prompt: string, rewrittenDescri
   return [layout, details, parameters, exclusions].filter(Boolean).join(' ')
 }
 
-export function scriptVideoAssetImagePrompt(kind: string, prompt: string, name?: string): string {
+const crowdLayout = '群众群像参考图，16:9 横向构图，纯白无缝背景，柔和均匀光线。按描述人数正面全身自然错落站立，头顶至鞋底完整入镜，互不遮挡。每个人的长相、身形和服饰有辨识度，双手空置自然垂落。单幅画面，不分栏，不做局部特写。'
+
+/** 只移除系统生成的固定布局，保留用户或模板写的内容。 */
+export function stripCharacterLayout(prompt: string) {
+  for (const prefix of [characterLayout + '\n', previousCharacterLayout]) {
+    if (prompt.startsWith(prefix)) return prompt.slice(prefix.length)
+  }
+  return prompt
+}
+
+export function scriptVideoAssetImagePrompt(kind: string, prompt: string, name?: string, isCrowd = false): string {
+  if (kind === 'character' && isCrowd) {
+    const body = stripCharacterLayout(prompt)
+    return !body || body.startsWith(crowdLayout) ? body : crowdLayout + '\n' + body
+  }
   if (!prompt.trim()) return prompt
   if (kind === 'prop' || kind === 'creature') {
     if (/白(?:色)?(?:无缝)?背景|白底/u.test(prompt) && /居中/u.test(prompt) && /完整(?:展示|入镜|入画)|(?:全身|本体)完整/u.test(prompt)

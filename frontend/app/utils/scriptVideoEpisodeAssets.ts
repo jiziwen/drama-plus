@@ -2,14 +2,20 @@ import type { buildScriptVideoAssetPackage } from '../../../backend/src/services
 
 type AssetPackage = ReturnType<typeof buildScriptVideoAssetPackage>
 
-export function scriptVideoVisibleAssetPackages<T extends { id: string }>(assetPackage: AssetPackage, assets: readonly T[]) {
+export function scriptVideoVisibleAssetPackages<T extends { id: string; isCrowd?: boolean }>(assetPackage: AssetPackage, assets: readonly T[]) {
   const assetById = new Map(assets.map(asset => [asset.id, asset]))
   return assetPackage.subjects.flatMap(subject => {
     const versions = subject.versions.flatMap(version => {
       const asset = assetById.get(version.assetId)
       return asset ? [{ ...version, asset }] : []
     })
-    return versions.length ? [{ ...subject, versions }] : []
+    if (!versions.length) return []
+    if (subject.kind !== 'character' || !versions.some(v => v.asset.isCrowd)) return [{ ...subject, versions }]
+    const solo = versions.filter(v => !v.asset.isCrowd)
+    return [
+      ...(solo.length ? [{ ...subject, versions: solo }] : []),
+      { ...subject, id: solo.length ? 'crowd:' + subject.id : subject.id, kind: 'crowd', versions: versions.filter(v => v.asset.isCrowd) },
+    ]
   })
 }
 

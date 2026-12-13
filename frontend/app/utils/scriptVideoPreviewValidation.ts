@@ -39,7 +39,7 @@ const cardInspectionCache = new WeakMap<PreviewCard, { sig: string; value: Retur
 function assetsFingerprint(assets: readonly PreviewAsset[]) {
   let out = String(assets.length);
   for (const asset of assets) {
-    out += `\0${asset.id}|${asset.name}|${asset.kind ?? ''}|${asset.image ? '1' : '0'}|${asset.voiceMode ?? ''}|${asset.voiceAudio?.url ? '1' : '0'}|${asset.assetIdentity ?? ''}|${asset.aliases?.join(',') ?? ''}`;
+    out += `\0${asset.id}|${asset.name}|${asset.kind ?? ''}|${asset.isCrowd ? 1 : 0}|${asset.image ? '1' : '0'}|${asset.voiceMode ?? ''}|${asset.voiceAudio?.url ? '1' : '0'}|${asset.assetIdentity ?? ''}|${asset.aliases?.join(',') ?? ''}`;
   }
   return out;
 }

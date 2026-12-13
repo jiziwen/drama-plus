@@ -13,6 +13,7 @@ const script = ts.transpileModule(source.slice(start, end), { compilerOptions: {
 test('uses backend-verified account models and surfaces an availability message', async () => {
   const calls = []
   const context = {
+    AbortSignal, requestController: new AbortController(),
     selectedProjectId: {value:'project'}, loadingProjects: {value:false}, alive: true,
     voiceGenerationOptions: {value:[]}, voiceGenerationMessage: {value:''}, voiceOptionsLoading: {value:false},
     scriptVideoRequest: async path => { calls.push(path); return {options: [
@@ -32,6 +33,7 @@ test('uses backend-verified account models and surfaces an availability message'
 test('ignores model results received after switching project', async () => {
   let resolveRequest
   const context = {
+    AbortSignal, requestController: new AbortController(),
     selectedProjectId: {value:'old'}, loadingProjects: {value:false}, alive: true,
     voiceGenerationOptions: {value:[]}, voiceGenerationMessage: {value:''}, voiceOptionsLoading: {value:false},
     scriptVideoRequest: () => new Promise(resolve => { resolveRequest = resolve }), encodeURIComponent,

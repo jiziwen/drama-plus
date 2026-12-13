@@ -1,6 +1,6 @@
 import type { PreviewAsset } from '~/utils/scriptVideoPreview'
 
-export type CreatableManagedAssetKind = PreviewAsset['kind']
+export type CreatableManagedAssetKind = PreviewAsset['kind'] | 'crowd'
 
 export type ExistingManagedAssetLike = Pick<PreviewAsset, 'id' | 'name' | 'kind'>
 
@@ -9,6 +9,7 @@ export const CREATABLE_MANAGED_ASSET_OPTIONS: ReadonlyArray<{
   label: string
 }> = [
   { value: 'character', label: '角色' },
+  { value: 'crowd', label: '群众' },
   { value: 'scene', label: '场景' },
   { value: 'prop', label: '道具' },
   { value: 'creature', label: '生物' },
@@ -134,7 +135,8 @@ export function createManagedPlaceholderAsset(params: {
     id: params.id,
     subjectId,
     name: validation.name,
-    kind: params.kind,
+    kind: params.kind === 'crowd' ? 'character' : params.kind,
+    ...(params.kind === 'crowd' && { isCrowd: true }),
     image: '',
     imagePrompt: '',
   }
@@ -148,8 +150,9 @@ export function insertCreatedManagedAsset<T extends PreviewAsset>(assets: T[], c
  * 角色与生物生成/添加子资产时，继承主资产的声音配置（参考音频、音色模式、声音描述与共享音色档案）。
  */
 export function inheritPrimaryAssetVoiceFields(
-  primary: Pick<PreviewAsset, 'kind' | 'voiceAudio' | 'voiceMode' | 'voiceDescription' | 'voiceProfile'>,
-): Partial<Pick<PreviewAsset, 'voiceAudio' | 'voiceMode' | 'voiceDescription' | 'voiceProfile'>> {
+  primary: Pick<PreviewAsset, 'kind' | 'isCrowd' | 'voiceAudio' | 'voiceMode' | 'voiceDescription' | 'voiceProfile'>,
+): Partial<Pick<PreviewAsset, 'isCrowd' | 'voiceAudio' | 'voiceMode' | 'voiceDescription' | 'voiceProfile'>> {
+  if (primary.isCrowd) return { isCrowd: true }
   if (primary.kind !== 'character' && primary.kind !== 'creature') return {}
   return {
     ...(primary.voiceAudio && { voiceAudio: { ...primary.voiceAudio } }),

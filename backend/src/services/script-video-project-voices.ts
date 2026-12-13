@@ -21,6 +21,7 @@ export const scriptVideoVoiceProfileSchema = scriptVideoVoiceProfileDraftSchema.
 export type ScriptVideoVoiceProfile = z.infer<typeof scriptVideoVoiceProfileSchema>
 
 type VoiceAsset = {
+  isCrowd?: boolean
   id: string
   kind: string
   voiceAudio?: ScriptVideoVoiceAudio
@@ -34,9 +35,10 @@ export type ScriptVideoVoiceAssignment = {
 }
 
 export function scriptVideoVoiceMembers<T extends VoiceAsset>(assets: T[], asset: T): T[] {
+  if (asset.isCrowd) return []
   const profile = asset.voiceProfile
   return profile && !profile.ageConflict?.length
-    ? assets.filter(item => isScriptVideoVoiceAssetKind(item.kind) && item.voiceProfile?.id === profile.id && !item.voiceProfile?.ageConflict?.length)
+    ? assets.filter(item => !item.isCrowd && item.kind === asset.kind && isScriptVideoVoiceAssetKind(item.kind) && item.voiceProfile?.id === profile.id && !item.voiceProfile?.ageConflict?.length)
     : [asset]
 }
 
@@ -95,6 +97,7 @@ export function mergeScriptVideoProjectVoices<T extends VoiceAsset>(assets: T[],
   const linked = new Map<string, { id: string; drafts: ScriptVideoVoiceProfileDraft[]; members: T[] }>()
   const previousIds = new Map<string, string>()
   for (const asset of assets) {
+    if (asset.isCrowd) continue
     const profile = asset.voiceProfile
     if (profile && !profile.ageConflict?.length && !previousIds.has(profile.key)) previousIds.set(profile.key, profile.id)
   }
@@ -102,6 +105,7 @@ export function mergeScriptVideoProjectVoices<T extends VoiceAsset>(assets: T[],
   // Keep the existing ID and audio for the whole group, provided no other profile already owns that stage.
   const newAges = new Map<string, Map<string, ScriptVideoVoiceProfileDraft>>()
   for (const asset of assets) {
+    if (asset.isCrowd) continue
     const prior = asset.voiceProfile
     const proposed = proposals.get(asset.id)
     if (!prior || prior.ageStage !== 'unknown' || prior.ageConflict?.length || !proposed?.observedAge ||
@@ -121,6 +125,7 @@ export function mergeScriptVideoProjectVoices<T extends VoiceAsset>(assets: T[],
     previousIds.set(draft.key, oldId)
   }
   for (const original of assets) {
+    if (original.isCrowd) continue
     const previousProfile = original.voiceProfile
     const proposed = proposals.get(original.id)?.draft
     const separatedDisguise = previousProfile && !previousProfile.disguise && proposed?.disguise && sameCharacter(previousProfile, proposed)

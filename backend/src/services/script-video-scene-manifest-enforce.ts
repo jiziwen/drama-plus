@@ -106,7 +106,7 @@ export function planStructuredSceneManifest(
   for (const item of items) {
     if (!item.knownTarget || !item.knownTarget.hasImagePrompt) {
       mustGenerate.push({ kind: item.kind, name: item.name, role: item.role })
-    } else if ((item.kind === 'character' || item.kind === 'creature') && !item.knownTarget.hasVoiceDesign) {
+    } else if (item.role !== 'crowd' && (item.kind === 'character' || item.kind === 'creature') && !item.knownTarget.hasVoiceDesign) {
       needsVoiceOnly.push({ kind: item.kind, name: item.name, reuseId: item.knownTarget.lookupId })
     }
   }

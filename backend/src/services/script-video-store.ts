@@ -254,7 +254,7 @@ type RecordFile = ScriptVideoRecord
 function completeLegacyAssetImagePrompts(assets: ScriptVideoProject['assets']) {
   return assets.map(asset => {
     if (typeof asset?.imagePrompt !== 'string' || !asset.imagePrompt.trim()) return asset
-    const imagePrompt = scriptVideoAssetImagePrompt(asset.kind, asset.imagePrompt, asset.name)
+    const imagePrompt = scriptVideoAssetImagePrompt(asset.kind, asset.imagePrompt, asset.name, asset.isCrowd)
     return imagePrompt !== asset.imagePrompt && imagePrompt.length <= 16000 ? { ...asset, imagePrompt } : asset
   })
 }
@@ -364,6 +364,8 @@ function validateAsset(asset: any) {
   if ((asset.subjectId !== undefined && (typeof asset.subjectId !== 'string' || !asset.subjectId.trim() || asset.subjectId.length > 180)) ||
       (asset.versionLabel !== undefined && (typeof asset.versionLabel !== 'string' || !asset.versionLabel.trim() || asset.versionLabel.length > 180)))
     throw new ScriptVideoStoreError('资产主体或版本信息无效')
+  if (asset.isCrowd !== undefined && (asset.kind !== 'character' || typeof asset.isCrowd !== 'boolean'))
+    throw new ScriptVideoStoreError('群众标记无效')
   if (asset.imagePrompt !== undefined && (typeof asset.imagePrompt !== 'string' || asset.imagePrompt.length > 16000))
     throw new ScriptVideoStoreError('资产生图提示词无效或过长')
   if (asset.baseAssetId !== undefined && (asset.kind === 'audio' || !validId(asset.baseAssetId) || asset.baseAssetId === asset.id))

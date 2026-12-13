@@ -1,3 +1,4 @@
+import { stripCharacterLayout } from './script-video-asset-image-prompt.js'
 import { applyTransferLinks } from './script-video-asset-transfer.js'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs/promises'
@@ -318,6 +319,7 @@ export async function commitDramaPackImport(
             if (incoming.confirmedVoiceAge) delete existing.confirmedVoiceAge
             if (incoming.voiceMode && !existing.voiceAudio) delete existing.voiceMode
           }
+          if (existing.kind === 'character' && incoming.isCrowd) existing.isCrowd = true
           targets.set(incoming, existing)
           reusedAssets++
           if (incoming.kind !== 'audio') {
@@ -333,6 +335,7 @@ export async function commitDramaPackImport(
               existing.imageStatus = 'pending'
             }
           }
+          if (existing.isCrowd && existing.imagePrompt) existing.imagePrompt = stripCharacterLayout(existing.imagePrompt)
           if (incoming.assetIdentity && !existing.assetIdentity) existing.assetIdentity = incoming.assetIdentity
           if (identityParts.subjectId && !existing.subjectId) existing.subjectId = identityParts.subjectId
           if (identityParts.versionLabel && !existing.versionLabel) existing.versionLabel = identityParts.versionLabel
@@ -355,9 +358,10 @@ export async function commitDramaPackImport(
             id,
             name: incoming.name,
             kind: incoming.kind,
+            ...(incoming.kind === 'character' && incoming.isCrowd && { isCrowd: true }),
             image: bundledImageUrl || '',
             ...(incoming.kind !== 'audio' && {
-              imagePrompt: incoming.imagePrompt?.trim() ?? '',
+              imagePrompt: incoming.isCrowd && incoming.kind === 'character' ? stripCharacterLayout(incoming.imagePrompt?.trim() ?? '') : incoming.imagePrompt?.trim() ?? '',
               imageStatus: bundledImageUrl ? 'completed' : 'pending',
             }),
             ...(incoming.assetIdentity && { assetIdentity: incoming.assetIdentity }),

@@ -43,6 +43,7 @@ const packAssetSchema = z.object({
   episodeNumbers: z.array(z.number().int().min(1).max(10000)).max(2000).optional(),
   name: z.string().trim().min(1, '资产名称不能为空').max(120),
   kind: z.enum(['character', 'scene', 'prop', 'creature', 'audio']),
+  isCrowd: z.boolean().optional(),
   assetIdentity: z.string().trim().min(1).max(180).optional(),
   aliases: z.array(z.string().trim().min(1).max(120)).max(20).optional(),
   imagePrompt: z.string().trim().max(16000).optional(),

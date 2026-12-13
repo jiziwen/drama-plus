@@ -1,3 +1,4 @@
+import { stripCharacterLayout } from '../services/script-video-asset-image-prompt.js'
 import { randomUUID } from 'node:crypto'
 import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
@@ -75,7 +76,7 @@ export function buildScriptVideoExtractionExistingAssets(assets: ScriptVideoProj
     .map(asset => ({
       id: asset.id, name: asset.name, kind: asset.kind, assetIdentity: asset.assetIdentity,
       aliases: asset.aliases, originalName: asset.originalName, versionLabel: asset.versionLabel,
-      sourcePath: asset.sourcePath, imagePrompt: asset.imagePrompt,
+      sourcePath: asset.sourcePath, imagePrompt: asset.imagePrompt, isCrowd: asset.isCrowd,
       voiceProfile: asset.voiceProfile,
       voiceLocked: Boolean(asset.voiceAudio || asset.voiceProfile?.generatedOutputId || asset.voiceDescription?.sourceLabel === '手动编辑'),
     }))
@@ -157,9 +158,11 @@ export function mergeProjectAssets(current: ScriptVideoProject['assets'], items:
     if (index !== undefined) {
       const previous = assets[index]
       const occurrences = mergeScriptVideoAssetOccurrences(previous.occurrences, item.occurrences)
-      const nextImagePrompt = previous.imagePrompt || (item.imagePrompt || undefined)
+      const isCrowd = previous.isCrowd || item.isCrowd
+      const nextImagePrompt = (isCrowd && previous.imagePrompt ? stripCharacterLayout(previous.imagePrompt) : previous.imagePrompt) || item.imagePrompt || undefined
       assets[index] = {
         ...previous,
+        ...(isCrowd && { isCrowd: true }),
         assetIdentity: previous.assetIdentity ?? item.assetIdentity,
         ...(nextImagePrompt !== undefined && { imagePrompt: nextImagePrompt }),
         // Zero-swallow policy: preserve ONLY user-confirmed aliases on existing assets; never auto-append AI names/aliases.
@@ -168,7 +171,7 @@ export function mergeProjectAssets(current: ScriptVideoProject['assets'], items:
         sourceEpisodes: [...new Set<number>([...(previous.sourceEpisodes ?? []), ...item.sourceEpisodes])].sort((a, b) => a - b),
         ...(occurrences && { occurrences }),
       }
-      if (voiceProfile) voiceProfiles.set(previous.id, { draft: voiceProfile, observedAge: observedVoiceAge })
+      if (!isCrowd && voiceProfile) voiceProfiles.set(previous.id, { draft: voiceProfile, observedAge: observedVoiceAge })
       identities.set(identity, index)
       if (version) sceneVersions.set(version, index)
       if (!added.has(previous.id)) reused.add(previous.id)
@@ -192,7 +195,7 @@ export function mergeProjectAssets(current: ScriptVideoProject['assets'], items:
       ...(siblingSubjectId && { subjectId: siblingSubjectId }),
       ...(name !== item.name && { originalName: item.name }),
     })
-    if (voiceProfile) voiceProfiles.set(id, { draft: voiceProfile, observedAge: observedVoiceAge })
+    if (!item.isCrowd && voiceProfile) voiceProfiles.set(id, { draft: voiceProfile, observedAge: observedVoiceAge })
     added.add(id)
   }
   return { assets: mergeScriptVideoProjectVoices(assets, voiceProfiles), result: { added: added.size, reused: reused.size } }

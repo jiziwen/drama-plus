@@ -242,6 +242,7 @@ export async function buildDramaPackExport(
     const entry: DramaPackAsset = {
       name,
       kind: asset.kind,
+      ...(asset.kind === 'character' && asset.isCrowd && { isCrowd: true }),
       ...(typeof asset.assetIdentity === 'string' && asset.assetIdentity.trim() && { assetIdentity: asset.assetIdentity.trim() }),
       ...(Array.isArray(asset.aliases) && asset.aliases.length > 0 && { aliases: [...new Set<string>(asset.aliases.filter((v: unknown): v is string => typeof v === 'string' && !!v.trim()))] }),
       ...(asset.kind !== 'audio' && typeof asset.imagePrompt === 'string' && asset.imagePrompt.trim() && { imagePrompt: asset.imagePrompt.trim() }),

@@ -99,6 +99,8 @@ function voiceActions(context) {
     source.slice(start, end) + source.slice(actionsStart, actionsEnd),
     {compilerOptions: {target: ts.ScriptTarget.ES2022}},
   )
+  context.isVoiceAssetKind = kind => ['character','creature'].includes(kind)
+  context.computed = read => ({get value() { return read() }})
   runInNewContext(outputText, context)
   return context
 }
@@ -127,7 +129,7 @@ test('keeps an immediate submission failure on the matching character and clears
   assert.equal(context.voiceJobs.value.get('hero').status, 'processing')
 })
 
-test('only one outfit can start a generation for its age group at a time and after completion', async () => {
+test('同音色造型只允许一项同时生成，完成后共享已生成状态', async () => {
   const model = {configId: 7, model: 'jimeng'}
   const request = {...model, description: '沉稳', dialogue: '来了。'}
   const profile = {id: 'hero-adult', ageStage: 'adult'}
@@ -151,12 +153,47 @@ test('only one outfit can start a generation for its age group at a time and aft
   await context.generateCharacterVoice(outfit.id, request)
   assert.equal(calls.length, 1)
   context.voiceJobs.value.get(hero.id).status = 'completed'
-  await context.generateCharacterVoice(outfit.id, request)
-  assert.equal(calls.length, 1)
+  assert.equal(context.voiceWasGenerated(outfit), true)
   context.voiceJobs.value.clear()
   profile.generatedOutputId = 'completed-output'
-  await context.generateCharacterVoice(outfit.id, request)
+  assert.equal(context.voiceWasGenerated(outfit), true)
   assert.equal(calls.length, 1)
+})
+
+test('批量补音频按音色去重，排除已有、冲突、群众、生物和在途任务，最多两个并行', async () => {
+  const profile = {id: 'main'}
+  const roles = [
+    {id:'hero',voiceProfile:profile}, {id:'outfit',voiceProfile:profile,voiceDescription:{text:'少年'}},
+    {id:'crowd',isCrowd:true}, {id:'beast',kind:'creature'}, {id:'audio',kind:'audio'},
+    {id:'busy'}, {id:'recorded',voiceAudio:{url:'voice.mp3'}}, {id:'conflict',voiceProfile:{id:'age',ageConflict:['adult']}},
+    {id:'guard'}, {id:'clerk'}, {id:'elder'},
+  ].map(item => ({kind:'character', ...item}))
+  const calls = []
+  const jobs = new Map([['busy',{id:1,status:'processing'}]])
+  let peak = 0
+  const context = voiceActions({
+    currentProject:{value:{id:'p',assets:roles}}, assets:{value:roles},
+    voiceProfileGroups:{value:new Map([['main',roles.slice(0,2)]])}, voiceStarts:{value:new Set()}, voiceJobs:{value:jobs},
+    voiceEdits:{value:new Map()}, voiceStartErrors:{value:new Map()}, voiceDescriptionLoading:new Set(),
+    voiceGenerationOptions:{value:[{key:'mini',configId:1,model:'m'}]}, alive:true, canEditSharedProject:{value:true},
+    requireSharedProjectEdit:()=>true, saveProjectNow:async()=>{}, reactive:value=>value, ref:value=>({value}),
+    scriptVideoRequest:async(path,method,input)=>{
+      if(path.endsWith('voice-description')) return {text:'自动描述'}
+      const id=path.split('/').at(-2)
+      calls.push([id,input.batchMissingOnly,input.description])
+      return {id:calls.length+1,status:'processing'}
+    },
+    wakeVoicePoll:()=>{peak=Math.max(peak, [...jobs.values()].filter(job=>job.id>1&&job.status==='processing').length)},
+    setTimeout:cb=>setImmediate(()=>{for(const job of jobs.values()) if(job.id>1)job.status='completed';cb()}),
+  })
+  const code=source.slice(source.indexOf('const batchVoiceDialog ='),source.indexOf('const styleProjectTitle ='))
+  runInNewContext(ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+
+    "\nbatchVoiceModel.value='mini';batchVoiceDialog.value={open:true,close(){}};batchForTest=voiceBatch",context)
+  await context.confirmBatchVoices()
+  assert.deepEqual(calls.map(row=>row[0]),['outfit','guard','clerk','elder'])
+  assert.ok(calls.every(row=>row[1]===true&&row[2]))
+  assert.equal(context.batchForTest.value.done,4)
+  assert.equal(peak,2)
 })
 
 test('confirming the age and removing shared audio use targeted mutations and refresh the project', async () => {

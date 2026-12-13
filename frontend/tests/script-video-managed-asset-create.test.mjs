@@ -21,7 +21,7 @@ const readApp = rel => readFileSync(new URL(`../app/${rel}`, import.meta.url), '
 test('手动新增的资产始终为独立主资产（不会因同名角色前缀或场景后缀被吞为子资产），且对主资产和子资产均严格拦截同名', () => {
   assert.deepEqual(
     CREATABLE_MANAGED_ASSET_OPTIONS.map(item => item.value),
-    ['character', 'scene', 'prop', 'creature', 'audio'],
+    ['character', 'crowd', 'scene', 'prop', 'creature', 'audio'],
   )
   assert.equal(resolveInitialManagedAssetKind('all'), 'character')
   assert.equal(resolveInitialManagedAssetKind('prop'), 'prop')

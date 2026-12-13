@@ -160,6 +160,7 @@ export function buildCopiedManagedAsset(params: {
     subjectId,
     name: validation.name,
     kind: params.source.kind,
+    ...(params.source.isCrowd && { isCrowd: true }),
     image: '',
     imagePrompt: params.source.imagePrompt ?? '',
     ...(params.source.baseAssetId && params.source.baseAssetId !== params.id && { baseAssetId: params.source.baseAssetId }),

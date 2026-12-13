@@ -154,10 +154,11 @@ jobs:
             --label "io.fabu.runtime-inputs=$RUNTIME_KEY" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            --tag "$REGISTRY_IMAGE:$GITHUB_SHA"
+            --tag "$REGISTRY_IMAGE:$GITHUB_SHA" 2>&1 | tee "$layer.push.log"
           sha256sum "${files[@]}" | awk '{print "sha256:" $1}' > "$layer.expected"
           crane manifest "$REGISTRY_IMAGE:$GITHUB_SHA" | jq -er '.layers[].digest' | tail -n "${#files[@]}" > "$layer.actual"
           diff -u "$layer.expected" "$layer.actual"
+          python3 -X utf8 scripts/deploy/application_layers.py --summary "$layer.layers" "$layer.push.log" >> "$GITHUB_STEP_SUMMARY"
           crane config "$REGISTRY_IMAGE:$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" --arg version "HUOBAO_VERSION=fabu-${GITHUB_SHA:0:12}" --arg key "$RUNTIME_KEY" \
             '.os == "linux" and .architecture == "amd64" and .config.Labels["org.opencontainers.image.revision"] == $sha and
              .config.Labels["io.fabu.runtime-inputs"] == $key and (.config.Env | index($version) != null)' > /dev/null

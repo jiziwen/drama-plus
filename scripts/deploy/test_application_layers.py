@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from application_layers import pack
+from application_layers import pack, summary
 
 
 class ApplicationLayersTest(unittest.TestCase):
@@ -71,6 +71,18 @@ class ApplicationLayersTest(unittest.TestCase):
         (self.stage / 'app/frontend-dist/media-cos.json').touch()
         with self.assertRaises(ValueError):
             pack(self.stage, self.root / 'blocked')
+
+    def test_summary_counts_only_identified_application_blobs(self):
+        layers = [self.root / (k + '.tar.gz') for k in ('routes', 'static', 'vendor')]
+        for i, layer in enumerate(layers, 1):
+            layer.write_bytes(b'x' * 1024 * i)
+        report = summary(layers, [
+            'existing blob: sha256:' + hashlib.sha256(layers[0].read_bytes()).hexdigest(),
+            'pushed blob: sha256:' + hashlib.sha256(layers[1].read_bytes()).hexdigest(),
+            'pushed blob: sha256:' + '0' * 64,
+        ])
+        self.assertIn('复用 **1.0 KiB**，新上传 **2.0 KiB**', report)
+        self.assertIn('第三方前端资源 | 3.0 | 未识别', report)
 
 
 if __name__ == '__main__':

@@ -1,5 +1,6 @@
 """为 crane 生成有序、可按内容复用的应用层，始终从固定运行时覆盖。"""
 import gzip
+import hashlib
 import sys
 import tarfile
 from pathlib import Path
@@ -65,8 +66,45 @@ def pack(stage, dest):
     return layers
 
 
-if __name__ == '__main__':
-    import hashlib
+LABELS = {
+    '00-reset': '目录与旧文件清理标记', 'routes': '后端接口', 'backend': '后端通用服务',
+    'script-video': '剧本视频服务', 'workspace': '工作区模板', 'nuxt-js': '前端脚本',
+    'nuxt-assets': '前端样式及资源', 'vendor': '第三方前端资源', 'static': '静态素材',
+    'pages': '页面入口', 'runtime-delta': '运行时增量',
+}
 
-    for layer in pack(Path(sys.argv[1]), Path(sys.argv[2])):
-        print(layer.name, layer.stat().st_size, hashlib.sha256(layer.read_bytes()).hexdigest())
+
+def summary(layers, log):
+    # 只统计本次打包的应用层，不把基础镜像或每次必变的版本配置算进去。
+    states = {}
+    for line in log:
+        if 'existing blob: sha256:' in line:
+            states[line.split()[-1]] = '复用'
+        elif 'pushed blob: sha256:' in line:
+            states[line.split()[-1]] = '上传'
+    rows = []
+    uploaded = reused = 0
+    for layer in layers:
+        data = layer.read_bytes()
+        state = states.get('sha256:' + hashlib.sha256(data).hexdigest(), '未识别')
+        if state == '上传':
+            uploaded += len(data)
+        elif state == '复用':
+            reused += len(data)
+        label = LABELS[layer.name.removesuffix('.tar.gz')]
+        rows.append(f'| {label} | {len(data) / 1024:.1f} | {state} |')
+    return '\n'.join([
+        '### 应用镜像层', '',
+        f'复用 **{reused / 1024:.1f} KiB**，新上传 **{uploaded / 1024:.1f} KiB**。'
+        '按已识别的压缩层统计，不含运行时基础镜像和版本配置。', '',
+        '| 内容 | 压缩大小（KiB） | 处理方式 |', '| --- | ---: | --- |', *rows,
+    ])
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == '--summary':
+        with open(sys.argv[3], encoding='utf-8', errors='replace') as log:
+            print(summary(sorted(Path(sys.argv[2]).glob('*.tar.gz')), log))
+    else:
+        for layer in pack(Path(sys.argv[1]), Path(sys.argv[2])):
+            print(layer.name, layer.stat().st_size, hashlib.sha256(layer.read_bytes()).hexdigest())

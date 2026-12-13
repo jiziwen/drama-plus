@@ -722,6 +722,12 @@
       @preview="({ image, name, trigger }) => assetImagePreview?.open(image, name, trigger)"
       @submit="submitAssetReferenceImageGeneration"
     />
+    <ScriptVideoAudioPicker
+      ref="audioPicker"
+      :key="JSON.stringify([groupRevision, currentProject.id, currentEpisode.id, editingAssetId])"
+      :project-id="currentProject.id"
+      @choose="applyPickedAudio"
+    />
     <ScriptVideoAssetImageReplaceDialog
       ref="assetImageReplaceDialog"
       :current-project-id="currentProject.id"
@@ -1770,6 +1776,8 @@
             >
               MJ 出图
             </button>
+            <button v-if="asset.kind === 'audio'" type="button" class="btn btn-sm" aria-haspopup="dialog"
+              :disabled="!canEditSharedProject || voiceEdits.has(asset.id)" @click="openAudioPicker(asset, $event)">项目音频库</button>
             <label v-if="asset.kind === 'audio'" class="btn btn-sm vp-asset-replace" :class="{ 'is-replacing': voiceEdits.has(asset.id) }" :aria-busy="voiceEdits.has(asset.id)">
               <LoaderCircle v-if="voiceEdits.has(asset.id)" :size="13" class="animate-spin" aria-hidden="true" />
               <Upload v-else :size="13" aria-hidden="true" />
@@ -1830,6 +1838,7 @@
             :generation-loading="voiceOptionsLoading"
             :description-loading="voiceDescriptionLoading.has(asset.id)"
             :description-error="voiceDescriptionErrors.get(asset.id) || ''"
+            @choose-audio="openAudioPicker(asset, $event)"
             @upload="uploadCharacterVoice(asset.id, $event)"
             @remove="removeCharacterVoice(asset.id)"
             @model-voice="setCharacterModelVoice(asset.id, $event)"
@@ -2041,6 +2050,8 @@ import ScriptVideoAssetTransferModal from '~/components/ScriptVideoAssetTransfer
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoAssetImageReplaceDialog from '~/components/ScriptVideoAssetImageReplaceDialog.vue'
+import ScriptVideoAudioPicker from '~/components/ScriptVideoAudioPicker.vue'
+import { referenceAudioError, type PickedAudio } from '~/utils/scriptVideoAudioPicker'
 import ScriptVideoManagedAssetCreateCard from '~/components/ScriptVideoManagedAssetCreateCard.vue'
 import ScriptVideoManagedAssetCopyForm from '~/components/ScriptVideoManagedAssetCopyForm.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
@@ -2868,6 +2879,7 @@ const editingAssetImagePromptId = ref('')
 const assetImagePreview = ref<InstanceType<typeof AssetImagePreview>>()
 const assetReferenceDialog = ref<InstanceType<typeof ScriptVideoAssetReferenceDialog>>()
 const assetImageReplaceDialog = ref<InstanceType<typeof ScriptVideoAssetImageReplaceDialog>>()
+const audioPicker = ref<InstanceType<typeof ScriptVideoAudioPicker>>()
 const selectedAssetImages = ref(new Set<string>())
 const assetImageSubmissions = reactive(new Set<string>())
 const midjourneyPromptRequests = reactive(new Set<string>())
@@ -7054,8 +7066,9 @@ function promptAudioName(name: string) {
   return /^(?:音频|图片)\s*\d/u.test(label.normalize('NFKC')) ? `素材-${label}` : label
 }
 function validReferenceAudio(file: File) {
-  if (/\.(?:mp3|wav)$/iu.test(file.name) && file.size > 0 && file.size <= 15 * 1024 * 1024) return true
-  toast.error('请选择不超过 15 MB 的 MP3 或 WAV 音频')
+  const error = referenceAudioError(file)
+  if (!error) return true
+  toast.error(error)
   return false
 }
 async function uploadReferenceAudio(file: File) {
@@ -7517,10 +7530,23 @@ function replacePromptAudio(assetId: string, event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
   input.value = ''
-  if (!file || voiceEdits.value.has(assetId) || !requireSharedProjectEdit() || !validReferenceAudio(file)) return
+  if (file) return applyPickedAudio(assetId, { file })
+}
+function openAudioPicker(asset: PreviewAsset, event: MouseEvent) {
+  if (!requireSharedProjectEdit() || voiceEditForAsset(asset) || voiceIsGenerating(asset)) return
+  const shared = !!asset.voiceProfile && !asset.voiceProfile.audioConflict && voiceProfileAssets(asset).length > 1
+  audioPicker.value?.open(asset, shared, event.currentTarget)
+}
+function applyPickedAudio(assetId: string, choice: PickedAudio) {
+  const target = currentProject.value.assets.find(asset => asset.id === assetId)
+  if (!target || !requireSharedProjectEdit() || voiceEditForAsset(target) || voiceIsGenerating(target)) return
+  if ('file' in choice && !validReferenceAudio(choice.file)) return
+  const next = () => 'file' in choice ? uploadReferenceAudio(choice.file) : choice.audio
+  if (isVoiceAssetKind(target.kind)) return saveCharacterVoiceAudio(assetId, next, 'file' in choice ? 'upload' : 'save')
+  if (target.kind !== 'audio') return
   const projectId = currentProject.value.id
-  return saveAudioEdit(projectId, assetId, 'upload', async () => {
-    const voiceAudio = await uploadReferenceAudio(file)
+  return saveAudioEdit(projectId, assetId, 'file' in choice ? 'upload' : 'save', async () => {
+    const voiceAudio = await next()
     const project = projects.value.find(item => item.id === projectId)
     const asset = project?.assets.find(item => item.id === assetId && item.kind === 'audio')
     if (!alive || !project || !asset) return

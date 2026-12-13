@@ -53,6 +53,7 @@
       <span class="sv-voice-name">{{ asset.voiceAudio.name }}</span>
       <small v-if="sharedVoicePresent && !voiceProfile?.audioConflict">同一年龄阶段的{{ subjectLabel }}造型共用这段声音。</small>
       <audio
+        ref="voicePlayer"
         :src="asset.voiceAudio.url"
         :aria-label="'试听' + asset.name + '的' + subjectLabel + '声音'"
         controls
@@ -60,6 +61,8 @@
       />
     </template>
     <div class="sv-voice-controls">
+      <button type="button" aria-haspopup="dialog" :disabled="disabled || uploading || generating"
+        @click="voicePlayer?.pause(); emit('choose-audio', $event)">项目音频库</button>
       <button type="button" :disabled="disabled || uploading || generating" @click="fileInput?.click()">
         {{ uploading ? '正在上传…' : asset.voiceAudio?.url ? `替换${subjectLabel}声音` : `上传${subjectLabel}声音` }}
       </button>
@@ -166,6 +169,7 @@ const props = defineProps<{
   confirmingAge?: boolean
 }>()
 const emit = defineEmits<{
+  'choose-audio': [event: MouseEvent]
   upload: [file: File]; remove: []; 'model-voice': [enabled: boolean]
   'confirm-age': [ageStage: PreviewVoiceAgeStage]; generate: [request: PreviewVoiceGenerationRequest]
   'cancel-generate': []; 'generate-description': [force?: boolean]
@@ -173,6 +177,7 @@ const emit = defineEmits<{
 const isVoiceAsset = computed(() => props.asset.kind === 'character' || props.asset.kind === 'creature')
 const subjectLabel = computed(() => props.asset.kind === 'creature' ? '生物' : '角色')
 const fileInput = ref<HTMLInputElement>()
+const voicePlayer = ref<HTMLAudioElement>()
 const descriptionInput = ref<HTMLTextAreaElement>()
 const showGenerate = ref(false)
 const showVideo = ref(false)

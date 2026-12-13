@@ -18,7 +18,7 @@ import { annotateScriptVideoInnerOs } from './script-video-inner-os.js'
 import { hasScriptVideoShotHeadings, plainScriptVideoCameraFields, scriptVideoCameraRanges } from './script-video-asset-scope.js'
 import { replaceScriptVideoPromptStyle } from './script-video-format.js'
 import { normalizeScriptVideoFinalPromptEdit, SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT, scriptVideoFinalPromptAssetIds, splitScriptVideoDeliveryPrefix } from './script-video-final-prompt-edit.js'
-import { getScriptVideoOutlineDurationIssues, scriptVideoAssetImageStatuses, scriptVideoVoiceDescriptionSchema, type ScriptVideoCard, type ScriptVideoProduction, type ScriptVideoVoiceAudio, type ScriptVideoVoiceDescription } from './script-video-types.js'
+import { getScriptVideoOutlineDurationIssues, scriptVideoAssetImageStatuses, scriptVideoVoiceAudioSchema, scriptVideoVoiceDescriptionSchema, type ScriptVideoCard, type ScriptVideoProduction, type ScriptVideoVoiceAudio, type ScriptVideoVoiceDescription } from './script-video-types.js'
 import { confirmScriptVideoVoiceAge, scriptVideoVoiceProfileSchema, setScriptVideoProfileAudio } from './script-video-project-voices.js'
 import { isScriptVideoVoiceAssetKind, scriptVideoVoiceAgeStageSchema, type ScriptVideoVoiceAgeStage } from './script-video-voice-profile.js'
 import { scriptVideoAssetBindingRequirementSchema, scriptVideoAssetOccurrenceSchema } from './script-video-asset-scenes.js'
@@ -390,8 +390,7 @@ function validateAsset(asset: any) {
       !scriptVideoVoiceAgeStageSchema.safeParse(asset.confirmedVoiceAge).success))
     throw new ScriptVideoStoreError('角色或生物音色年龄无效')
   if (asset.voiceAudio !== undefined) {
-    const voice = asset.voiceAudio
-    if (!['character', 'creature', 'audio'].includes(asset.kind) || !voice || typeof voice !== 'object' || Array.isArray(voice) || Object.keys(voice).some(key => !['url', 'name', 'mimeType', 'duration'].includes(key)) || typeof voice.url !== 'string' || !/^\/static\/uploads\/[a-z0-9_-]+\.(?:mp3|wav|m4a|aac)$/iu.test(voice.url) || typeof voice.name !== 'string' || !voice.name.trim() || voice.name.length > 255 || (voice.mimeType !== undefined && (typeof voice.mimeType !== 'string' || voice.mimeType.length > 100 || !/^audio\/[a-z0-9.+-]+$/iu.test(voice.mimeType))) || (voice.duration !== undefined && (typeof voice.duration !== 'number' || !Number.isFinite(voice.duration) || voice.duration <= 0 || voice.duration > 86400))) {
+    if (!['character', 'creature', 'audio'].includes(asset.kind) || !scriptVideoVoiceAudioSchema.safeParse(asset.voiceAudio).success) {
       throw new ScriptVideoStoreError('参考音频信息无效，请重新上传音频')
     }
   }

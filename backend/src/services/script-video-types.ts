@@ -17,12 +17,13 @@ import type { ScriptVideoStoryboardMode, ScriptVideoStoryboardTemplate } from '.
 import type { ScriptVideoCombatMode, ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
 import type { ScriptVideoAssetOverride, ScriptVideoAssetPlan } from './script-video-asset-plan.js'
 
-export type ScriptVideoVoiceAudio = {
-  url: string
-  name: string
-  mimeType?: string
-  duration?: number
-}
+export const scriptVideoVoiceAudioSchema = z.strictObject({
+  url: z.string().regex(/^\/static\/uploads\/[a-z0-9_-]+\.(?:mp3|wav|m4a|aac)$/iu),
+  name: z.string().max(255).refine(name => !!name.trim()),
+  mimeType: z.string().max(100).regex(/^audio\/[a-z0-9.+-]+$/iu).optional(),
+  duration: z.number().positive().max(86400).optional(),
+})
+export type ScriptVideoVoiceAudio = z.infer<typeof scriptVideoVoiceAudioSchema>
 export type ScriptVideoVoiceMode = 'model' | 'reference'
 export const scriptVideoVoiceDescriptionSchema = z.strictObject({
   text: z.string().trim().min(1).max(500),

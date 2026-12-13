@@ -12,6 +12,7 @@ import { hasScriptVideoStoryboard } from '../services/script-video-episode-progr
 import { createScriptVideoAssetImages } from './script-video-asset-images.js'
 import { registerScriptVideoVoiceGenerationRoutes } from './script-video-voice-generation.js'
 import { registerScriptVideoCrossProjectImageRoutes } from './script-video-cross-project-images.js'
+import { listCrossProjectAudio } from '../services/script-video-cross-project-audio.js'
 import { listGalleryHomeMediaByScriptProject, resolveGalleryDramaForScriptProject, softDeleteGalleryForScriptProject } from './asset-gallery.js'
 import { Hono } from 'hono'
 import { randomUUID, createHash } from 'node:crypto'
@@ -665,6 +666,12 @@ export function createScriptVideoRoutes(
   registerScriptVideoAssetExtractionRoutes(app, store, respondError, dependencies.extractScriptVideoAssets)
   registerScriptVideoVoiceGenerationRoutes(app, store, respondError)
   registerScriptVideoCrossProjectImageRoutes(app, store, respondError)
+  app.get('/asset-audio-library', async c => {
+    try {
+      c.header('Cache-Control', 'no-store')
+      return success(c, await listCrossProjectAudio(store, resolveAccessContext(c)))
+    } catch (error) { return respondError(c, error) }
+  })
   const assetImages = createScriptVideoAssetImages(store)
   app.route('/', assetImages.routes)
   const videoSubmissions = new Map<string, { controller: AbortController; taskId?: number }>()

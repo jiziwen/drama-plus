@@ -42,6 +42,8 @@ jobs:
           node --import tsx --test tests/video-cli-config-bindings.test.ts tests/jimeng-multi-account.test.ts tests/libtv-multi-account-web.test.ts tests/script-video-store.test.ts
           node --import tsx --test tests/updream*.test.ts
           git show HEAD:backend/package-lock.json > package-lock.json
+      - name: Check incremental packaging
+        run: node --test scripts/deploy/cos-dependency-layer.test.mjs
       - name: Sign in to the private registry
         env:
           TCR_USERNAME: ${{ secrets.FABU_TCR_USERNAME }}
@@ -60,9 +62,19 @@ jobs:
           # Only this exact transition adds a single verified executable to the previous runtime.
           before_updream=974cbb1a454983a20d0ce20dee31ffd653448ec65c7c1ca10fc69d774843aa8e
           with_updream=be6808b53ac8a5b7f9b768b6b3151408301881d27ba92abe19130cd06f1fc683
+          with_cos=35344c6e77f22d3ed04e905d8659ce72d0afc612d8245a87d72271f58c41a292
+          previous=c0038a69dff44b288f0627748a0cf91805cc7801
           expected="$key"
           if digest=$("$tools/crane" digest "$REGISTRY_IMAGE:runtime-$key"); then
             base="$REGISTRY_IMAGE@$digest"
+          elif [[ "$key" == "$with_cos" ]]; then
+            # 上一版已经包含 Updream。仓库故障时保留错误，避免误触发全量推送。
+            digest=$("$tools/crane" digest "$REGISTRY_IMAGE:$previous")
+            base="$REGISTRY_IMAGE@$digest"
+            expected="$with_updream"
+            "$tools/crane" config "$base" | jq -e --arg sha "$previous" --arg source "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              '.config.Labels["org.opencontainers.image.revision"] == $sha and .config.Labels["org.opencontainers.image.source"] == $source' >/dev/null
+            echo "cos_parent=$previous" >> "$GITHUB_OUTPUT"
           elif [[ "$key" == "$with_updream" ]] && digest=$("$tools/crane" digest "$REGISTRY_IMAGE:runtime-$before_updream"); then
             base="$REGISTRY_IMAGE@$digest"
             expected="$before_updream"
@@ -78,6 +90,15 @@ jobs:
               '.os == "linux" and .architecture == "amd64" and .config.Labels["io.fabu.runtime-inputs"] == $key' > /dev/null
           fi
           printf 'base=%s\n' "$base" >> "$GITHUB_OUTPUT"
+      - name: Read the verified pre-COS dependency lock
+        if: steps.runtime.outputs.cos_parent != ''
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ steps.runtime.outputs.cos_parent }}
+          persist-credentials: false
+          path: .fabu-previous
+          sparse-checkout: backend/package-lock.json
+          sparse-checkout-cone-mode: false
       - name: Generate static frontend assets
         if: steps.runtime.outputs.base != ''
         working-directory: frontend
@@ -91,6 +112,7 @@ jobs:
         env:
           RUNTIME_BASE: ${{ steps.runtime.outputs.base }}
           RUNTIME_KEY: ${{ steps.runtime.outputs.key }}
+          COS_PARENT: ${{ steps.runtime.outputs.cos_parent }}
           ADD_UPDREAM: ${{ steps.runtime.outputs.add_updream }}
         run: |
           layer=$(mktemp -d "$RUNNER_TEMP/fabu-layer.XXXXXXXX")
@@ -100,6 +122,14 @@ jobs:
           cp -a backend/workspace/. "$layer/app/workspace-template/"
           # OCI opaque markers replace the old directories, including files deleted by this revision.
           touch "$layer/app/backend/src/.wh..wh..opq" "$layer/app/frontend-dist/.wh..wh..opq" "$layer/app/workspace-template/.wh..wh..opq"
+          if find "$layer/app" -name media-cos.json -print -quit | grep -q .; then
+            echo '检测到媒体凭据文件，停止打包' >&2
+            exit 1
+          fi
+          if [[ -n "$COS_PARENT" ]]; then
+            node scripts/deploy/cos-dependency-layer.mjs .fabu-previous/backend/package-lock.json "$layer/app/backend"
+            (cd backend && node -e 'require("cos-nodejs-sdk-v5")')
+          fi
           entries=(app)
           if [[ "$ADD_UPDREAM" == true ]]; then
             # Reuse the full build's hash checks and offline CLI tests.
@@ -113,6 +143,11 @@ jobs:
           tar --format=posix --numeric-owner --owner=0 --group=0 -C "$layer" -cf "$RUNNER_TEMP/fabu-layer.tar" "${entries[@]}"
           crane mutate "$RUNTIME_BASE" --append "$RUNNER_TEMP/fabu-layer.tar"             --env "HUOBAO_VERSION=fabu-${GITHUB_SHA:0:12}"             --label "io.fabu.runtime-inputs=$RUNTIME_KEY"             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"             --label "org.opencontainers.image.revision=$GITHUB_SHA"             --tag "$REGISTRY_IMAGE:$GITHUB_SHA"
           crane config "$REGISTRY_IMAGE:$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" --arg version "HUOBAO_VERSION=fabu-${GITHUB_SHA:0:12}"             '.os == "linux" and .architecture == "amd64" and .config.Labels["org.opencontainers.image.revision"] == $sha and (.config.Env | index($version) != null)' > /dev/null
+          if [[ -n "$COS_PARENT" ]]; then
+            crane config "$REGISTRY_IMAGE:$GITHUB_SHA" | jq -e --arg key "$RUNTIME_KEY" \
+              '.config.Labels["io.fabu.runtime-inputs"] == $key' >/dev/null
+            crane tag "$REGISTRY_IMAGE:$GITHUB_SHA" "runtime-$RUNTIME_KEY"
+          fi
       - name: Build the production image when runtime inputs change
         if: steps.runtime.outputs.base == ''
         env:

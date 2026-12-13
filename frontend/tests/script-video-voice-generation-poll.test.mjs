@@ -180,6 +180,7 @@ test('批量补音频按音色去重，排除已有、冲突、群众、生物�
     scriptVideoRequest:async(path,method,input)=>{
       if(path.endsWith('voice-description')) return {text:'自动描述'}
       const id=path.split('/').at(-2)
+      assert.equal(input.accountId, 'second')
       calls.push([id,input.batchMissingOnly,input.description])
       return {id:calls.length+1,status:'processing'}
     },
@@ -188,7 +189,7 @@ test('批量补音频按音色去重，排除已有、冲突、群众、生物�
   })
   const code=source.slice(source.indexOf('const batchVoiceDialog ='),source.indexOf('const styleProjectTitle ='))
   runInNewContext(ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+
-    "\nbatchVoiceModel.value='mini';batchVoiceDialog.value={open:true,close(){}};batchForTest=voiceBatch",context)
+    "\nbatchVoiceChannels.value=[{key:'mini',configId:1,model:'jimeng-seedance-2.0-mini',accountId:'second'}];batchVoiceModel.value='mini';batchVoiceDialog.value={open:true,close(){}};batchForTest=voiceBatch",context)
   await context.confirmBatchVoices()
   assert.deepEqual(calls.map(row=>row[0]),['outfit','guard','clerk','elder'])
   assert.ok(calls.every(row=>row[1]===true&&row[2]))

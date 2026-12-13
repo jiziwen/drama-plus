@@ -6,9 +6,9 @@ import { db, schema } from '../db/index.js'
 import { checkFfmpegSuite } from '../utils/ffmpeg.js'
 import { created, success } from '../utils/response.js'
 import { cancelVoiceGenerationTask, generateVideo } from '../services/generation.js'
-import { getJimengVideoModels, withJimengAccount } from '../services/jimeng-cli.js'
+import { getJimengAccount, getJimengVideoModels, withJimengAccount } from '../services/jimeng-cli.js'
 import { JIMENG_SEEDANCE_20_MINI_MODEL } from '../services/jimeng-video-models.js'
-import { libtvHasSeedance20Mini, withLibTVAccount } from '../services/libtv-cli.js'
+import { getLibTVAccount, libtvHasSeedance20Mini, withLibTVAccount } from '../services/libtv-cli.js'
 import { LIBTV_SEEDANCE_20_MINI_MODEL } from '../services/libtv-video-models.js'
 import { scriptVideoVoiceMembers, type ScriptVideoVoiceProfile } from '../services/script-video-project-voices.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
@@ -17,13 +17,16 @@ import { generateScriptVideoVoiceDescription } from '../services/script-video-vo
 import { isScriptVideoVoiceAssetKind, scriptVideoVoiceAgeStageSchema } from '../services/script-video-voice-profile.js'
 import { generatedVoiceAudio, generatedVoiceVideoUrl, isScriptVideoVoiceModel, scriptVideoVoiceParam, scriptVideoVoicePrompt, scriptVideoVoiceRequest } from '../services/script-video-voice-generation.js'
 import { safeTaskError } from '../services/video-download.js'
-import { resolveVideoCliAccountId } from '../services/video-cli-accounts.js'
+import { filterAccessibleVideoCliAccounts } from '../services/video-cli-account-access.js'
+import { voiceChannelsForProvider } from '../services/script-video-voice-channels.js'
+import { listVideoCliAccounts, resolveVideoCliAccountId } from '../services/video-cli-accounts.js'
 import { hasLoopbackAccess, hasPrivateGatewayAccess } from '../utils/private-access.js'
 import { resolveAccessContext } from '../services/user-access.js'
 import { canAccessAiConfigRow, canListAiConfigRow } from '../services/ai.js'
 import { getAiConfigGroupIdsMap } from '../services/ai-config-groups.js'
 
 const voiceDuration = 5
+const voiceResolution = '720p'
 const voiceDescriptionSchema = z.object({
   episodeId: z.string().trim().min(1).max(100).optional(),
   force: z.boolean().optional(),
@@ -33,6 +36,7 @@ const voiceGenerationSchema = z.object({
   model: z.enum([JIMENG_SEEDANCE_20_MINI_MODEL, LIBTV_SEEDANCE_20_MINI_MODEL]),
   description: z.string().trim().min(1).max(500),
   dialogue: z.string().trim().max(80).optional(),
+  accountId: z.string().trim().min(1).max(80).optional(),
   batchMissingOnly: z.boolean().optional(),
   confirmVoiceConflict: z.boolean().optional(),
 })
@@ -59,7 +63,7 @@ async function voiceGenerationOption(config: VoiceConfig) {
   const jimeng = config.provider === 'jimeng'
   const provider = jimeng ? 'jimeng' : 'libtv'
   const providerName = jimeng ? '即梦积分' : 'LibTV'
-  const resolution = jimeng ? '720p' : '480p'
+  const resolution = voiceResolution
   const accountId = resolveVideoCliAccountId(provider, config.accountId ?? undefined)
   const model = jimeng ? JIMENG_SEEDANCE_20_MINI_MODEL : LIBTV_SEEDANCE_20_MINI_MODEL
   const available = jimeng
@@ -67,6 +71,60 @@ async function voiceGenerationOption(config: VoiceConfig) {
     : await withLibTVAccount(accountId, () => libtvHasSeedance20Mini(voiceDuration, resolution))
   if (!available) return
   return { configId: config.id, model, label: config.name && config.name !== providerName ? `${providerName} · ${config.name}` : providerName, accountId, resolution }
+}
+
+function listVoiceChannels(ctx: ReturnType<typeof resolveAccessContext>) {
+  const groups = getAiConfigGroupIdsMap()
+  const rows = db.select({ ...configFields, isActive: configs.isActive }).from(configs)
+    .where(and(eq(configs.serviceType, 'video'), inArray(configs.provider, ['jimeng', 'libtv'])))
+    .orderBy(desc(configs.priority), configs.id).all()
+  return (['jimeng', 'libtv'] as const).flatMap(provider => {
+    const accounts = filterAccessibleVideoCliAccounts(ctx, provider, listVideoCliAccounts(provider))
+    const configs = rows.filter(row => row.provider === provider).map(row => ({
+      ...row, visible: canListAiConfigRow({ ...row, ownerGroupIds: groups.get(row.id) ?? (row.ownerGroupId ? [row.ownerGroupId] : []) }, ctx),
+    }))
+    return voiceChannelsForProvider(provider, accounts, configs).map(channel => ({
+      ...channel,
+      model: provider === 'jimeng' ? JIMENG_SEEDANCE_20_MINI_MODEL : LIBTV_SEEDANCE_20_MINI_MODEL,
+      resolution: voiceResolution,
+    }))
+  })
+}
+
+type VoiceChannel = ReturnType<typeof listVoiceChannels>[number]
+const channelProbes = new Map<string, Promise<string>>()
+function probeVoiceChannel(channel: VoiceChannel) {
+  const { provider, accountId } = channel
+  const key = provider + '/' + accountId
+  const pending = channelProbes.get(key)
+  if (pending) return pending
+  const check = (async () => {
+    const supported = provider === 'jimeng'
+      ? await withJimengAccount(accountId, async () => (await getJimengVideoModels()).some(m => m.id === channel.model))
+      : await withLibTVAccount(accountId, () => libtvHasSeedance20Mini(voiceDuration, channel.resolution))
+    if (!supported) return '不支持 Mini 720p'
+    const status = provider === 'jimeng'
+      ? await withJimengAccount(accountId, getJimengAccount)
+      : await withLibTVAccount(accountId, () => getLibTVAccount())
+    if (!status.available) return '服务不可用'
+    if ('status' in status && status.status === 'failed') return '登录检查失败'
+    if (!status.authenticated) return '未登录或授权失效'
+    if ('canvas_ready' in status && !status.canvas_ready) return '画布未就绪'
+    return ''
+  })().catch(() => '渠道检查失败').finally(() => channelProbes.delete(key))
+  channelProbes.set(key, check)
+  return check
+}
+
+async function checkVoiceChannels(channels: VoiceChannel[]) {
+  const pending = channels.filter(channel => !channel.disabledReason)
+  const worker = async () => {
+    while (pending.length) {
+      const channel = pending.shift()!
+      channel.disabledReason = await probeVoiceChannel(channel)
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(4, pending.length) }, worker))
 }
 
 export function registerScriptVideoVoiceGenerationRoutes(
@@ -129,6 +187,15 @@ export function registerScriptVideoVoiceGenerationRoutes(
       requireVoiceGenerationAccess(c)
       await store.summary(c.req.param('id'))
       const ctx = resolveAccessContext(c)
+      if (c.req.query('channels') === 'check') {
+        const channels = listVoiceChannels(ctx)
+        await checkVoiceChannels(channels)
+        const options = channels.filter(channel => !channel.disabledReason || ['未登录或授权失效', '画布未就绪', '登录检查失败', '服务不可用'].includes(channel.disabledReason))
+        const unavailable = channels.filter(channel => !options.includes(channel))
+        const reasons = [...new Set(unavailable.map(channel => channel.disabledReason))]
+        const message = unavailable.length ? `已隐藏 ${unavailable.length} 条无法确认支持 Mini 720p 的渠道（${reasons.join('、')}）` : undefined
+        return success(c, { options, message })
+      }
       const groupMap = getAiConfigGroupIdsMap()
       const rows = db.select(configFields).from(configs).where(enabledVideoCli)
         .orderBy(desc(eq(configs.provider, 'jimeng')), desc(configs.priority), configs.id).all()
@@ -160,6 +227,13 @@ export function registerScriptVideoVoiceGenerationRoutes(
       const config = db.select(configFields).from(configs).where(and(eq(configs.id, configId), enabledVideoCli)).get()
       if (!config || !canAccessAiConfigRow(config, ctx) || !isScriptVideoVoiceModel(config.provider ?? '', model))
         throw new ScriptVideoStoreError('请选择已启用的即梦积分或 LibTV Seedance 2.0 Mini 服务')
+      const selectedId = parsed.data.accountId
+      if (selectedId) {
+        const channel = listVoiceChannels(ctx).find(item => item.configId === configId && item.model === model && item.accountId === selectedId)
+        if (!parsed.data.batchMissingOnly || !channel || channel.disabledReason)
+          throw new ScriptVideoStoreError('所选渠道已变更或不可用，请重新选择', 409, 'VOICE_CHANNEL_CHANGED')
+        config.accountId = channel.accountId
+      }
       if (!(await checkFfmpegSuite()).ffmpeg)
         throw new ScriptVideoStoreError('服务端 FFmpeg 不可用，无法提取角色声音', 503, 'FFMPEG_UNAVAILABLE')
       const option = await voiceGenerationOption(config).catch(error => {

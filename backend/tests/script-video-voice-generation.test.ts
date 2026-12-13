@@ -25,7 +25,7 @@ execFileSync(ffmpeg, ['-v', 'error', '-f', 'lavfi', '-i', 'color=black:size=32x3
 const sound = await readFile(source)
 await writeFile(process.env.LIBTV_CLI_BIN, String.raw`#!/usr/bin/env node
 if (process.argv[2] !== 'model' || process.argv[3] !== 'star-video2-mini') process.exit(1);
-console.log(JSON.stringify({modelKey:'star-video2-mini',modality:'video',schema:{modelKey:'star-video2-mini',properties:{resolution:{enum:['480p']},duration:{min:4,max:15,step:1},enableSound:{enum:['on','off']}},config:{generateTypes:{text:1}},rules:[{forModeTypes:['text2video'],require:['prompt']}]}}));
+console.log(JSON.stringify({modelKey:'star-video2-mini',modality:'video',schema:{modelKey:'star-video2-mini',properties:{resolution:{enum:['480p','720p']},duration:{min:4,max:15,step:1},enableSound:{enum:['on','off']}},config:{generateTypes:{text:1}},rules:[{forModeTypes:['text2video'],require:['prompt']}]}}));
 `, { mode: 0o700 })
 await writeFile(process.env.JIMENG_CLI_BIN, String.raw`#!/usr/bin/env node
 const fs = require('node:fs'), path = require('node:path'), {randomUUID,createHash} = require('node:crypto');
@@ -130,7 +130,7 @@ test('offers LibTV mini after Jimeng, even when the LibTV config has higher prio
     const result = (await response.json() as any).data
     assert.deepEqual(result.options.map(({ configId, model, resolution }: any) => [configId, model, resolution]), [
       [configId, model, '720p'],
-      [libtvId, 'star-video2-mini', '480p'],
+      [libtvId, 'star-video2-mini', '720p'],
     ])
   } finally {
     const { eq } = await import('drizzle-orm')

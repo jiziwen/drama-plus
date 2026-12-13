@@ -18,14 +18,14 @@ test('uses backend-verified account models and surfaces an availability message'
     voiceGenerationOptions: {value:[]}, voiceGenerationMessage: {value:''}, voiceOptionsLoading: {value:false},
     scriptVideoRequest: async path => { calls.push(path); return {options: [
       {configId: 3, model: 'jimeng-seedance-2.0-mini', label: '即梦', resolution: '720p'},
-      {configId: 7, model: 'libtv-mini', label: 'LibTV', resolution: '480p'},
+      {configId: 7, model: 'star-video2-mini', label: 'LibTV', resolution: '720p'},
     ], message: '部分账号不可用'} }, encodeURIComponent,
   }
   runInNewContext(`let voiceOptionsVersion = 0, voiceOptionsProject = ''; ${script}`, context)
   await context.loadVoiceGenerationOptions()
   assert.deepEqual(calls, ['/projects/project/assets/voice-generation-models'])
-  assert.deepEqual(Array.from(context.voiceGenerationOptions.value, o => o.key), ['3/jimeng-seedance-2.0-mini', '7/libtv-mini'])
-  assert.deepEqual(Array.from(context.voiceGenerationOptions.value, o => o.resolution), ['720p', '480p'])
+  assert.deepEqual(Array.from(context.voiceGenerationOptions.value, o => o.key), ['3/jimeng-seedance-2.0-mini', '7/star-video2-mini'])
+  assert.deepEqual(Array.from(context.voiceGenerationOptions.value, o => o.resolution), ['720p', '720p'])
   assert.equal(context.voiceGenerationMessage.value, '部分账号不可用')
   assert.equal(context.voiceOptionsLoading.value, false)
 })

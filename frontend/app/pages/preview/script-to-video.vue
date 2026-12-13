@@ -1876,13 +1876,17 @@
       <dialog ref="batchVoiceDialog" class="vp-delete-dialog vp-batch-images" aria-label="批量生成角色音频">
         <h2>批量生成角色音频</h2>
         <p>全项目角色 · 仅补缺失的音频。共用音色的造型只生成一次，跳过群众、生物、已有音频、生成中和音色冲突的角色。</p>
+        <p>Seedance 2.0 Mini · 720p · {{ channelLoading ? '正在检查渠道…' : batchVoiceChannels.filter(o => !o.disabledReason).length + ' / ' + batchVoiceChannels.length + ' 个渠道可用' }}</p>
         <label class="vp-batch-primary">生成账号
-          <select v-model="batchVoiceModel" class="vp-voice-batch-model" :disabled="!voiceGenerationOptions.length">
-            <option v-for="option in voiceGenerationOptions" :key="option.key" :value="option.key">{{ option.label }} · {{ option.resolution }}</option>
+          <select v-model="batchVoiceModel" class="vp-voice-batch-model" :disabled="!batchVoiceChannels.length">
+            <option v-if="!batchVoiceModel" value="" disabled>{{ channelLoading ? '正在读取…' : '暂无可用渠道' }}</option>
+            <option v-for="option in batchVoiceChannels" :key="option.key" :value="option.key" :disabled="!!option.disabledReason">{{ option.label }} · 2.0 Mini · 720p{{ option.disabledReason ? '（' + option.disabledReason + '）' : '' }}</option>
           </select>
         </label>
-        <p v-if="voiceOptionsLoading">正在读取可用账号…</p>
-        <p v-else-if="voiceGenerationMessage || !voiceGenerationOptions.length" class="vp-delete-error">{{ voiceGenerationMessage || '请先配置可用的即梦积分或 LibTV 账号。' }}</p>
+        <p v-if="!channelLoading && (channelMessage || batchVoiceChannels.some(o => o.disabledReason) || !batchVoiceChannels.length)">
+          {{ channelMessage || '请检查即梦积分或 LibTV 账号的授权和模型支持。' }}
+          <button type="button" class="btn btn-sm" @click="openBatchVoiceDialog">刷新渠道</button>
+        </p>
         <p v-if="batchVoiceTargets.length">将生成 {{ batchVoiceTargets.length }} 条音频，使用 Seedance 2.0 Mini，每条按 5 秒视频计费。<span v-if="batchVoiceMissingDescriptions">其中 {{ batchVoiceMissingDescriptions }} 条缺少声音描述，将先调用文字模型补齐。</span></p>
         <p v-else>当前没有可批量补生成的角色音频。</p>
         <p>每次最多进行 2 条。可关闭资产窗口，刷新页面或切换项目会停止后续提交。</p>
@@ -3474,7 +3478,12 @@ function pendingAudioEdits(projectId: string) {
 }
 const batchVoiceDialog = ref<HTMLDialogElement>()
 const batchVoiceModel = ref('')
-const batchVoiceOption = computed(() => voiceGenerationOptions.value.find(option => option.key === batchVoiceModel.value))
+type BatchVoiceChannel = VoiceGenerationOption & { accountId: string; disabledReason?: string }
+const batchVoiceChannels = ref<BatchVoiceChannel[]>([])
+const channelLoading = ref(false)
+const channelMessage = ref('')
+let channelRequest = 0
+const batchVoiceOption = computed(() => batchVoiceChannels.value.find(option => !option.disabledReason && option.key === batchVoiceModel.value))
 type VoiceBatch = { projectId: string; total: number; remaining: number; failed: number; done: number; skipped: number; stop: boolean; running: boolean; error: string }
 const voiceBatch = ref<VoiceBatch>()
 function canBatchVoice(asset: PreviewAsset) {
@@ -3494,10 +3503,28 @@ const batchVoiceTargets = computed(() => {
 const batchVoiceMissingDescriptions = computed(() => batchVoiceTargets.value.filter(asset => !asset.voiceDescription?.text?.trim()).length)
 async function openBatchVoiceDialog() {
   const id = currentProject.value.id
+  const request = ++channelRequest
   batchVoiceModel.value = ''
-  batchVoiceDialog.value?.showModal()
-  await loadVoiceGenerationOptions()
-  if (id === currentProject.value.id && !batchVoiceModel.value) batchVoiceModel.value = voiceGenerationOptions.value[0]?.key ?? ''
+  batchVoiceChannels.value = []
+  channelMessage.value = ''
+  channelLoading.value = true
+  if (!batchVoiceDialog.value?.open) batchVoiceDialog.value?.showModal()
+  try {
+    const result = await scriptVideoRequest<{ options: Omit<BatchVoiceChannel, 'key'>[]; message?: string }>(
+      `/projects/${encodeURIComponent(id)}/assets/voice-generation-models?channels=check`, 'GET', undefined,
+      AbortSignal.any([requestController.signal, AbortSignal.timeout(45000)]),
+    )
+    if (!alive || id !== currentProject.value.id || request !== channelRequest) return
+    batchVoiceChannels.value = result.options.filter(o => o.accountId && o.resolution === '720p' &&
+      (o.model === 'jimeng-seedance-2.0-mini' || o.model === 'star-video2-mini'))
+      .map(o => ({ ...o, key: `${o.configId}/${o.model}/${o.accountId}` }))
+    batchVoiceModel.value = batchVoiceChannels.value.find(o => !o.disabledReason)?.key || ''
+    channelMessage.value = result.message ?? ''
+  } catch (error) {
+    if (request === channelRequest) channelMessage.value = error instanceof Error ? error.message : '渠道加载失败'
+  } finally {
+    if (request === channelRequest) channelLoading.value = false
+  }
 }
 async function confirmBatchVoices() {
   const option = batchVoiceOption.value
@@ -3528,7 +3555,7 @@ async function confirmBatchVoices() {
         }
         if (!active()) { batch.skipped++; break }
         const job = await scriptVideoRequest<VoiceGenerationJob>(path + '/voice-generation', 'POST', {
-          configId: option.configId, model: option.model, description, batchMissingOnly: true,
+          configId: option.configId, accountId: option.accountId, model: option.model, description, batchMissingOnly: true,
         })
         if (!alive || currentProject.value.id !== projectId) return
         voiceJobs.value.set(entry.id, job)
@@ -8541,6 +8568,7 @@ watch([selectedProjectId, assetManageKind, assetManageSearch, () => dialog.value
   if (managedAssetsPanel.value) managedAssetsPanel.value.scrollTop = 0
 })
 watch(selectedProjectId, () => {
+  channelRequest++
   if (voiceBatch.value?.running) voiceBatch.value.stop = true
   batchVoiceDialog.value?.close()
   batchImageDialog.value?.close()
@@ -10697,7 +10725,7 @@ button.vp-asset-preview-trigger {
   gap: 8px;
 }
 .vp-voice-batch-status { font-size: 12px; color: var(--text-2); }
-.vp-voice-batch-model { min-width: 0; flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 7px; background: var(--bg-2); color: var(--text-1); }
+.vp-voice-batch-model { max-width: 100%; min-width: 0; flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 7px; background: var(--bg-2); color: var(--text-1); }
 .vp-batch-images label {
   display: flex;
   align-items: center;

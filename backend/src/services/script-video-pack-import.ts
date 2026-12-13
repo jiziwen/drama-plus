@@ -393,6 +393,7 @@ export async function commitDramaPackImport(
         return ids
       }
 
+      const bundledAssetIds = new Set(packNameToId.values())
       let createdEpisodes = 0
       let updatedEpisodes = 0
       let skippedEpisodes = 0
@@ -445,6 +446,13 @@ export async function commitDramaPackImport(
         })
 
         const resolvedAssetIds = [...episodeAssetSet]
+        const referencedNames = [
+          ...(incomingEp.assetNames ?? []),
+          ...incomingEp.segments.flatMap(seg => [
+            ...(seg.assetNames ?? []), ...(seg.manualAssetNames ?? []), ...(seg.manualReferenceAssetNames ?? []),
+            ...(seg.assetOverrides ?? []).map(override => override.assetName),
+          ]),
+        ]
         const epStylePreset = resolvePackStylePreset(incomingEp.stylePreset)
         target.production = hasSegments
           ? buildPackProduction(project, project.assets, resolvedAssetIds, epStylePreset)
@@ -458,6 +466,9 @@ export async function commitDramaPackImport(
           scriptText,
           hasSegments,
           explicitAssetNames: incomingEp.assetNames,
+          sourceDigest: incomingEp.assetSourceDigest,
+          bundledReferences: referencedNames.every(name => packNameToId.has(normalizePackKey(name))),
+          bundledAssetIds,
           resolvedAssetIds,
           projectAssets: project.assets,
         })

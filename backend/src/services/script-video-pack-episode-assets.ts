@@ -13,6 +13,7 @@ import {
   type ManifestKnownAssetRef,
 } from './script-video-scene-manifest-enforce.js'
 import { refreshScriptVideoAssetPlan } from './script-video-store.js'
+import { resolveScriptVideoMentions } from './script-video-types.js'
 
 const VISUAL_MANIFEST_KINDS: readonly ScriptVideoManifestAssetKind[] = ['character', 'scene', 'prop', 'creature']
 
@@ -130,21 +131,19 @@ export function reconcileImportedPackEpisodeAssets(input: {
   scriptText: string
   hasSegments: boolean
   explicitAssetNames?: readonly string[]
+  sourceDigest?: string | null
+  bundledReferences: boolean
+  bundledAssetIds: ReadonlySet<string>
   resolvedAssetIds: readonly string[]
   projectAssets: any[]
 }) {
   const { episode, scriptText, hasSegments, explicitAssetNames, resolvedAssetIds, projectAssets } = input
   const hasExplicitNames = Array.isArray(explicitAssetNames) && explicitAssetNames.length > 0
 
+  // A partial allowlist hides assets added by the next extraction. Keep the
+  // links on the cards and the episode plan independently of completion.
+  delete episode.allowedAssetIds
   if (hasSegments || hasExplicitNames) {
-    // A finished storyboard can precede extraction. An empty allowlist would
-    // also hide every asset extracted from this script later.
-    const ready = resolvedAssetIds.length > 0 || (hasSegments && !scriptText)
-    if (ready) {
-      episode.allowedAssetIds = [...resolvedAssetIds]
-    } else {
-      delete episode.allowedAssetIds
-    }
     const matchedAssets: any[] = []
     for (const assetId of resolvedAssetIds) {
       const asset = projectAssets.find(item => item.id === assetId)
@@ -153,22 +152,37 @@ export function reconcileImportedPackEpisodeAssets(input: {
         matchedAssets.push(asset)
       }
     }
-    if (!hasSegments && scriptText && matchedAssets.length) {
-      attachStructuredHeaderOccurrences(scriptText, episode, matchedAssets)
+    let ready = hasSegments && !scriptText
+    if (scriptText && matchedAssets.length && input.bundledReferences &&
+        resolvedAssetIds.every(id => input.bundledAssetIds.has(id))) {
+      const header = attachStructuredHeaderOccurrences(scriptText, episode, matchedAssets)
+      if (input.sourceDigest !== undefined) {
+        ready = hasExplicitNames && input.sourceDigest === episodeAssetSourceDigest(scriptText)
+      } else if (header) {
+        // A legacy script may omit the crowd/creature headings. Its explicit
+        // cast, props and places still have to be covered by the bundled assets.
+        const known = buildKnownRefsFromProjectAssets(matchedAssets)
+        const plan = planStructuredSceneManifest(header.manifest, known.refs, VISUAL_MANIFEST_KINDS)
+        if (header.manifest.isStructured) {
+          ready = plan.items.length > 0 && plan.mustGenerate.length === 0
+        } else if (hasSegments && !plan.mustGenerate.length) {
+          const discovered = planScriptVideoEpisodeAssets({ script: scriptText, assets: matchedAssets })
+          ready = !discovered.issues.length && episode.cards.every((card: { prompt: string }) =>
+            resolveScriptVideoMentions(card.prompt, matchedAssets).unknown.length === 0)
+        }
+      }
     }
+    if (ready && resolvedAssetIds.length) episode.allowedAssetIds = [...resolvedAssetIds]
     episode.assetSourceDigest = scriptText && ready ? episodeAssetSourceDigest(scriptText) : undefined
     episode.assetExtractionReady = ready
     refreshScriptVideoAssetPlan(episode, projectAssets)
-    if (!hasSegments && resolvedAssetIds.length > 0) {
-      unionEpisodePlanAssetIds(episode, resolvedAssetIds)
-    }
+    unionEpisodePlanAssetIds(episode, resolvedAssetIds)
     return
   }
 
   // Pre-storyboard pack episode without explicit `episode.assetNames`:
   // NEVER lock `allowedAssetIds = []` (which blocks all project assets); infer from structured headers or script text.
-  delete episode.allowedAssetIds
-  if (!scriptText) {
+  if (!scriptText || input.sourceDigest !== undefined) {
     episode.assetSourceDigest = undefined
     episode.assetExtractionReady = false
     refreshScriptVideoAssetPlan(episode, projectAssets)
@@ -188,7 +202,7 @@ export function reconcileImportedPackEpisodeAssets(input: {
   )
 
   if (manifest.isStructured) {
-    const knownMap = buildKnownRefsFromProjectAssets(projectAssets)
+    const knownMap = buildKnownRefsFromProjectAssets(projectAssets.filter(asset => input.bundledAssetIds.has(asset.id)))
     const plan = planStructuredSceneManifest(manifest, knownMap.refs, VISUAL_MANIFEST_KINDS)
     const allSatisfied = plan.items.length > 0 && plan.mustGenerate.length === 0
     if (allSatisfied) {
@@ -222,7 +236,8 @@ export function reconcileImportedPackEpisodeAssets(input: {
     assets: projectAssets,
     cards: [],
   })
-  const ready = discovered.assetIds.length > 0 && discovered.issues.length === 0
+  const ready = discovered.assetIds.length > 0 && discovered.issues.length === 0 &&
+    discovered.assetIds.every(id => input.bundledAssetIds.has(id))
   if (ready) {
     for (const assetId of discovered.assetIds) {
       const asset = projectAssets.find(item => item.id === assetId)

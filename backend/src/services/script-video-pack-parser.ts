@@ -99,6 +99,8 @@ const packEpisodeSchema = z.object({
   number: z.number().int().min(1, '集号必须为正整数').max(10000),
   title: z.string().trim().min(1, '分集标题不能为空').max(180),
   script: z.string().max(200000),
+  // Missing on legacy packs. Null explicitly records a pending extraction.
+  assetSourceDigest: z.string().regex(/^[a-f0-9]{64}$/).nullable().optional(),
   storyboardMode: z.string().trim().min(1).max(120).optional(),
   stylePreset: z.union([z.string().trim().min(1).max(120), packStylePresetObjectSchema]).optional(),
   assetNames: z.array(z.string().trim().min(1).max(180)).max(200).optional(),

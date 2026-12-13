@@ -5,6 +5,7 @@ import { Readable } from 'node:stream'
 import { ZipFile } from 'yazl'
 import { STORAGE_ROOT } from '../utils/paths.js'
 import { collectPackExportEpisodeAssetIds } from './script-video-pack-episode-assets.js'
+import { episodeAssetSourceDigest, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
 import {
   normalizePackKey,
   type DramaPack,
@@ -319,11 +320,17 @@ export async function buildDramaPackExport(
 
     const epAssetIds = collectPackExportEpisodeAssetIds(ep, number, targetAssets)
     const epAssetNames = mapIdsToNames(epAssetIds)
+    const script = String(ep.confirmedScript || ep.script || '').trim()
+    const complete = scriptVideoEpisodeAssetsReady(ep) && ep.assetSourceDigest === episodeAssetSourceDigest(script)
+      && epAssetNames?.length === epAssetIds.length
     const epStylePreset = ep.production?.stylePreset
     return {
       number,
       title: String(ep.title || `第 ${number} 集`).trim(),
-      script: String(ep.confirmedScript || ep.script || '').trim(),
+      script,
+      // Old script-only projects can have a complete structured manifest but no stored status.
+      ...(complete ? { assetSourceDigest: ep.assetSourceDigest }
+        : segments.length || ep.assetSourceDigest || ep.assetExtractionReady === false ? { assetSourceDigest: null } : {}),
       ...(typeof ep.storyboardMode === 'string' && ep.storyboardMode.trim() && { storyboardMode: ep.storyboardMode.trim() }),
       ...(epStylePreset && { stylePreset: { id: epStylePreset.id, name: epStylePreset.name, prefix: epStylePreset.prefix } }),
       ...(epAssetNames && { assetNames: epAssetNames }),

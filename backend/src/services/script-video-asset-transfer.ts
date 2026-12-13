@@ -128,8 +128,9 @@ export function assetOnlyPack(pack: DramaPack): DramaPack {
       matches[0]!.episodeNumbers.push(ep.number)
       members.push(member(matches[0]!))
     }
-    if (ep.assetNames?.length && members.length === refs.size && ep.script.trim()) {
-      ready.push({ number: ep.number, digest: episodeAssetSourceDigest(ep.script), members })
+    if (ep.assetNames?.length && members.length === refs.size && ep.script.trim()
+        && ep.assetSourceDigest === episodeAssetSourceDigest(ep.script)) {
+      ready.push({ number: ep.number, digest: ep.assetSourceDigest, members })
     }
   }
   return { schema: 'drama-pack-v1', assets, episodes: [], assetTransfer: { ready } }

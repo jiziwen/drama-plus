@@ -8,6 +8,8 @@ import Database from 'better-sqlite3'
 import { Hono } from 'hono'
 import { registerScriptVideoAssetExtractionRoutes } from '../src/routes/script-video-asset-extraction.js'
 import { episodeAssetSourceDigest } from '../src/services/script-video-episode-assets.js'
+import { buildDramaPackExport } from '../src/services/script-video-pack-export.js'
+import { assetOnlyPack } from '../src/services/script-video-asset-transfer.js'
 import { ZipFile } from 'yazl'
 import {
   commitDramaPackImport,
@@ -98,6 +100,86 @@ function samplePack(withImage = false): DramaPack {
     ],
   }
 }
+
+test('导入带分镜的分集只匹配部分旧资产时保持待提取，批量补提保留分镜和旧引用', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'pack-partial-'))
+  const store = new ScriptVideoStore(dir)
+  try {
+    const project = await store.create('有旧资产的项目')
+    const first = await commitDramaPackImport(store, project.id, parseDramaPackJsonInput(samplePack()))
+    const original = first.project.episodes[0]!
+    const pack = samplePack()
+    pack.assets = []
+    const next = pack.episodes[0]!
+    next.number = 271
+    next.script = '**场次**：271-01\n**场景**：老张家院落\n**人物**：元宝、程执事\n**道具**：评定记录册\n程执事取出评定记录册。'
+    const { project: imported } = await commitDramaPackImport(store, project.id, parseDramaPackJsonInput(pack))
+    const ep = imported.episodes.find(item => item.number === 271)!
+    assert.equal(ep.assetExtractionReady, false)
+    assert.equal(ep.assetSourceDigest, undefined)
+    assert.equal(ep.allowedAssetIds, undefined)
+    assert.equal(ep.cards[0].assetIds.length, 3)
+    assert.ok(ep.cards[0].assetIds.every((id: string) => ep.assetPlan.assetIds.includes(id)))
+    const states = async () => (await store.summary(project.id)).episodes.map(item => !!item.assetExtractionReady)
+    assert.deepEqual(await states(), [true, false])
+    const exported = await buildDramaPackExport(imported)
+    assert.equal(assetOnlyPack(exported.pack).assetTransfer?.ready.some(r => r.number === 271), false)
+    const dest = await store.create('待提取分集再次导入')
+    const again = await commitDramaPackImport(store, dest.id, parseDramaPackJsonInput(exported.pack))
+    assert.deepEqual(again.project.episodes.map(item => !!item.assetExtractionReady), [true, false])
+    const app = new Hono()
+    registerScriptVideoAssetExtractionRoutes(app, store, (_c, err) => { throw err }, async ({ sources }) => [{
+      kind: 'prop', name: '评定记录册', assetIdentity: '评定记录册', aliases: [], imagePrompt: '册子',
+      sourceTitles: [sources[0]!.title], sourceEpisodes: [sources[0]!.episodeNumber!],
+    }])
+    const response = await app.request('/projects/' + project.id + '/assets/extract/batch', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
+    })
+    assert.equal((await response.json()).data.started, 1)
+    for (let i = 0; i < 100 && !(await states()).every(Boolean); i++) await pause(20)
+    assert.deepEqual(await states(), [true, true])
+    const saved = await store.get(project.id)
+    const updated = saved.episodes.find(item => item.number === 271)!
+    assert.equal(updated.cards[0].prompt, ep.cards[0].prompt)
+    assert.deepEqual(updated.cards[0].assetIds, ep.cards[0].assetIds)
+    assert.ok(updated.assetPlan.assetIds.includes(saved.assets.find(a => a.name === '评定记录册').id))
+    assert.equal(saved.episodes[0]!.assetSourceDigest, original.assetSourceDigest)
+  } finally {
+    await store.close()
+    await fs.rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('制作包带部分资产或过期剧本摘要时不可标记完成，完整包保留已提取状态', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'pack-status-'))
+  const store = new ScriptVideoStore(dir)
+  try {
+    const project = await store.create('验证提取状态')
+    const pack = samplePack()
+    const ep = pack.episodes[0]!
+    ep.assetNames = pack.assets.map(a => a.name)
+    const original = ep.script
+    const check = async () => {
+      const parsed = parseDramaPackJsonInput(pack)
+      return (await commitDramaPackImport(store, project.id, parsed)).project.episodes[0]!
+    }
+    ep.script = '**场次**：1-01\n**场景**：老张家院落\n**人物**：元宝、二球\n**道具**：木箱\n元宝蹲在墙头。'
+    assert.equal((await check()).assetExtractionReady, false)
+    ep.assetSourceDigest = episodeAssetSourceDigest(original)
+    assert.equal((await check()).assetExtractionReady, false)
+    ep.script = original
+    assert.equal((await check()).assetExtractionReady, true)
+    const removed = pack.assets.pop()!
+    assert.equal((await check()).assetExtractionReady, false, '项目中碰巧已有同名资产不能代替缺失的随包资产')
+    pack.assets.push(removed)
+    ep.assetSourceDigest = null
+    assert.equal((await check()).assetExtractionReady, false)
+    assert.equal(assetOnlyPack(pack).assetTransfer?.ready.length, 0)
+  } finally {
+    await store.close()
+    await fs.rm(dir, { recursive: true, force: true })
+  }
+})
 
 for (const legacy of [false, true]) {
   test(`${legacy ? '旧版已导入' : '新导入'}无资产分镜包可批量提取并关联资产，保留原分镜`, async () => {

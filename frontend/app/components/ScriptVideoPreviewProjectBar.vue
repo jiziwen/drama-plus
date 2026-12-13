@@ -3,7 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } fro
 import { ArrowDown, ArrowUp, Check, ChevronDown, Plus, Trash2 } from "lucide-vue-next";
 import BaseSelect from "~/components/BaseSelect.vue";
 import { scriptVideoRequest } from "~/utils/scriptVideoClient";
-import { playbackDurationLabel, type PlaybackDuration } from "~/utils/scriptVideoPlaybackDuration";
+import { playbackDurationLabel, type ProjectPlaybackDuration } from "~/utils/scriptVideoPlaybackDuration";
 import type { ScriptVideoEpisodeProgress } from "~/utils/scriptVideoPreview";
 
 type ProjectOption = { id: string; title: string; revision?: number };
@@ -55,7 +55,7 @@ watch([() => selectedProject.value?.id, () => selectedProject.value?.revision, p
     let timer: ReturnType<typeof setTimeout>;
     const refresh = async () => {
       try {
-        const stats = await scriptVideoRequest<PlaybackDuration>(
+        const stats = await scriptVideoRequest<ProjectPlaybackDuration>(
           `/projects/${encodeURIComponent(id)}/playback-duration`, 'GET', undefined, controller.signal,
         );
         if (controller.signal.aborted) return;
@@ -324,6 +324,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
 .project-picker {
   display: grid;
   flex: 1 1 0;
+  min-width: 208px;
   grid-template-columns: auto minmax(0, 1fr);
 }
 .picker > span {
@@ -388,6 +389,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   line-height: 13px;
 }
 .project-playback-detail {
+  white-space: pre-line;
   padding: 5px 6px 8px;
   margin-bottom: 4px;
   border-bottom: 1px solid var(--border);
@@ -600,7 +602,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
     gap: 6px 8px;
   }
   .project-controls { max-width: none; flex-basis: 100%; }
-  .project-picker { flex: 1 1 105px; }
+  .project-picker { flex: 1 1 208px; }
 }
 @media (max-width: 600px) {
   .project-controls {
@@ -609,7 +611,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
     gap: 5px;
   }
   .project-controls-with-status { grid-template-columns: minmax(0, 1fr) auto auto; }
-  .project-controls-with-status .project-picker { grid-column: 1 / -1; }
+  .project-picker { grid-column: 1 / -1; min-width: 0; }
+  .project-controls:not(.project-controls-with-status) .episode-picker { grid-column: 1 / -2; }
   .project-controls-with-status .episode-picker :deep(.base-select-trigger .episode-progress) { display: none; }
   .picker {
     display: block;

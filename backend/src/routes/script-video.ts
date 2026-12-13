@@ -1019,7 +1019,8 @@ export function createScriptVideoRoutes(
     try {
       const id = c.req.param('id')
       c.header('Cache-Control', 'no-store')
-      return success(c, playbackMeter.read(id, await store.playbackUrls(id)))
+      const { urls, estimatedSeconds } = await store.playbackInputs(id)
+      return success(c, { ...playbackMeter.read(id, urls), estimatedSeconds })
     } catch (e) { return respondError(c, e) }
   })
   app.get('/projects/:id/episodes/:episodeId', async c => {

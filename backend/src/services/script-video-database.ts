@@ -80,8 +80,8 @@ function episodeSummary(episode: ScriptVideoProject['episodes'][number]) {
 
 export class ScriptVideoDatabase {
   readonly db: Database.Database
-  private playbackCache = new Map<string, { revision: number; urls: string[] }>()
-  private assetPackageCache = new Map<string, { assetsJson: string; value: ReturnType<typeof buildScriptVideoAssetPackage> }>()
+  private playbackCache = new Map<string, { revision: number; urls: string[]; estimatedSeconds: number }>()
+  private assetPackageCache = new Map<string, { signature: string; value: ReturnType<typeof buildScriptVideoAssetPackage> }>()
   constructor(directory: string) {
     this.db = new Database(path.join(directory, 'workspace.sqlite3'))
     this.db.pragma('journal_mode = WAL')
@@ -350,15 +350,18 @@ export class ScriptVideoDatabase {
   }
 
   private cachedAssetPackage(row: ProjectRow, assets: ScriptVideoProject['assets']) {
-    const key = `${row.id}:${row.version}`
+    // 每个项目仅缓存一份分组信息，批量生图的每次进度写入都不应缓存整份提示词和原文。
+    const key = row.id
+    const signature = JSON.stringify(assets.map(a => [a.id, a.kind, a.name, a.assetIdentity,
+      a.originalName, a.versionLabel, a.sourcePath, a.aliases, a.subjectId]))
     const cached = this.assetPackageCache.get(key)
-    if (cached && cached.assetsJson === row.assets) {
+    if (cached && cached.signature === signature) {
       this.assetPackageCache.delete(key)
       this.assetPackageCache.set(key, cached)
       return cached.value
     }
     const built = buildScriptVideoAssetPackage(assets)
-    this.assetPackageCache.set(key, { assetsJson: row.assets, value: built })
+    this.assetPackageCache.set(key, { signature, value: built })
     if (this.assetPackageCache.size > 64) {
       const oldest = this.assetPackageCache.keys().next().value
       if (oldest !== undefined) this.assetPackageCache.delete(oldest)
@@ -405,24 +408,34 @@ export class ScriptVideoDatabase {
   }
 
   // 只解析发生变化的分集，避免每次统计都加载全项目的剧本、分镜和历史任务。
-  playbackUrls(projectId: string) {
+  playbackInputs(projectId: string) {
     const episodes = this.db.prepare<[string], Pick<EpisodeRow, 'id' | 'revision'>>(
       'SELECT id,revision FROM episodes WHERE project_id=? ORDER BY id',
     ).all(projectId)
     const read = this.db.prepare<[string, string], { document: string }>(
-      `SELECT document FROM episodes WHERE project_id=? AND id=? AND instr(document, '"videoUrl"')>0`,
+      'SELECT document FROM episodes WHERE project_id=? AND id=?',
     )
-    return episodes.flatMap(({ id, revision }) => {
+    const urls: string[] = []
+    let estimatedSeconds = 0
+    for (const { id, revision } of episodes) {
       const key = JSON.stringify([projectId, id])
-      const cached = this.playbackCache.get(key)
-      if (cached?.revision === revision) return cached.urls
-      const row = read.get(projectId, id)
-      const cards: Parameters<typeof officialScriptVideoUrl>[0][] = row ? JSON.parse(row.document).cards ?? [] : []
-      const urls = cards.flatMap(card => officialScriptVideoUrl(card) ?? [])
-      if (this.playbackCache.size >= 10_000) this.playbackCache.delete(this.playbackCache.keys().next().value!)
-      this.playbackCache.set(key, { revision, urls })
-      return urls
-    })
+      let cached = this.playbackCache.get(key)
+      if (cached?.revision !== revision) {
+        const row = read.get(projectId, id)
+        const cards: (Parameters<typeof officialScriptVideoUrl>[0] & { duration: number })[] =
+          row ? JSON.parse(row.document).cards ?? [] : []
+        cached = {
+          revision, urls: cards.flatMap(card => officialScriptVideoUrl(card) ?? []),
+          estimatedSeconds: cards.reduce((sum, card) =>
+            sum + (Number.isFinite(card.duration) && card.duration > 0 ? card.duration : 0), 0),
+        }
+        if (this.playbackCache.size >= 10_000) this.playbackCache.delete(this.playbackCache.keys().next().value!)
+        this.playbackCache.set(key, cached)
+      }
+      estimatedSeconds += cached.estimatedSeconds
+      urls.push(...cached.urls)
+    }
+    return { urls, estimatedSeconds: Number(estimatedSeconds.toFixed(3)) }
   }
 
   allEpisodes(row: ProjectRow) {

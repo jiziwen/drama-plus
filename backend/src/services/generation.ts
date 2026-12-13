@@ -13,6 +13,8 @@ import { downloadVideo, safeTaskError } from './video-download.js'
 import { getActiveConfig, getConfigById } from './ai.js'
 import { now } from '../utils/response.js'
 import { withImageTaskSubmission } from './image-submission.js'
+import { imageSubmissionLimited, retryAfterTime } from './script-video-image-limit.js'
+import { ConcurrencyLimiter } from './video-cli-resilience.js'
 import { assertImageMode, resolveMediaConfig, validateReferenceImages } from './media-selection.js'
 import { downloadImage, fetchImageAsCompressedDataUrl, generateImageThumb, imageThumbnail, readImageAsCompressedDataUrl, readImageAsDataUrl, saveUploadedFile } from '../utils/storage.js'
 import { imageExtensionFromMetadata } from '../utils/reference-image-format.js'
@@ -560,9 +562,13 @@ async function processTask(id: number, config: AIConfig) {
       const model = record.model || config.model
       const adapter = getImageAdapter(config, model)
       const supportsPublicImage = (url?: string) => !!adapter.supportsReferenceImageUrls?.(config, model, url)
-      const resolvedReferenceImages = isMidjourneyBlend({ ...config, model })
-        ? await resolvePublicMediaUrls(params.referenceImages, 'image', { matchImageExtension: true })
-        : await normalizeReferenceImages(params.referenceImages, publicMedia && supportsPublicImage() ? supportsPublicImage : undefined)
+      const resolveReferences = () => isMidjourneyBlend({ ...config, model })
+        ? resolvePublicMediaUrls(params.referenceImages, 'image', { matchImageExtension: true })
+        : normalizeReferenceImages(params.referenceImages, publicMedia && supportsPublicImage() ? supportsPublicImage : undefined)
+      const resolvedReferenceImages = params.scriptVideoAsset && params.referenceImages?.length
+        ? await withImagePrepareSlot(resolveReferences) : await resolveReferences()
+      if (params.scriptVideoAsset && db.select({ status: schema.sysTask.status }).from(schema.sysTask)
+        .where(eq(schema.sysTask.id, id)).get()?.status !== 'processing') return
       ;({ url, method, headers, body } = adapter.buildGenerateRequest(config, {
         id: record.id,
         model: record.model,
@@ -623,8 +629,17 @@ async function processTask(id: number, config: AIConfig) {
       record.taskId = gatewayTaskId
     }
 
+    const rejectLimitedImage = async () => {
+      const retryAt = retryAfterTime(resp.headers.get('Retry-After'))
+      await failTask(id, '中转服务限制生图并发或请求频率，请稍后重试。', 'image_rate_limited',
+        retryAt ? JSON.stringify({ ...params, imageRetryAt: retryAt }) : undefined)
+    }
     if (!resp.ok) {
       const raw = await resp.text()
+      if (type === 'image' && params.scriptVideoAsset &&
+          imageSubmissionLimited(resp.status, raw.trim().startsWith('{') ? parseTaskParams(raw) : raw, gatewayTaskId)) {
+        return await rejectLimitedImage()
+      }
       if (config.provider === 'jimeng-agent' && resp.status >= 400 && resp.status < 500) {
         throw new JimengAgentResponseError(`即梦 OpenAPI 提交失败（HTTP ${resp.status}）`)
       }
@@ -637,25 +652,32 @@ async function processTask(id: number, config: AIConfig) {
       }
       throw new Error(`API error ${resp.status}: ${raw}`)
     }
-    const result = await resp.json() as any
-    logTaskPayload(label, 'response payload', { id, provider: config.provider, result })
-
     if (type === 'image') {
-      const adapter = getImageAdapter(config, record.model || config.model)
-      const { isAsync, taskId, imageUrl } = adapter.parseGenerateResponse(result)
-
-      if (!isAsync) {
+      // 同步接口可能一次返回数 MB 的 Base64。限制同时解析和保存的份数，异步轮询不占用这些位置。
+      const taskId = await imageResponseSlots.run(async () => {
+        const result = await resp.json() as any
+        logTaskPayload(label, 'response payload', { id, provider: config.provider, result })
+        if (params.scriptVideoAsset && imageSubmissionLimited(resp.status, result, gatewayTaskId)) {
+          await rejectLimitedImage()
+          return
+        }
+        const adapter = getImageAdapter(config, record.model || config.model)
+        const response = adapter.parseGenerateResponse(result)
+        if (response.isAsync) {
+          if (!response.taskId) throw new Error('图片服务未返回任务编号')
+          await markPolling(id, response.taskId)
+          return response.taskId
+        }
         const base64 = adapter.extractImageBase64(result)?.data
-        if (!imageUrl && !base64) throw new Error('No image URL or base64 data in response')
-        await saveImageResult(record, { imageUrl, base64 })
-        return
-      }
-
-      await markPolling(id, taskId)
-      await pollTask(record, config, taskId!)
+        if (!response.imageUrl && !base64) throw new Error('No image URL or base64 data in response')
+        await saveImageResult(record, { imageUrl: response.imageUrl, base64 })
+      })
+      if (taskId) await pollTask(record, config, taskId)
       return
     }
 
+    const result = await resp.json() as any
+    logTaskPayload(label, 'response payload', { id, provider: config.provider, result })
     const adapter = getVideoAdapter(config.provider)
     const { isAsync, taskId, videoUrl, duration } = adapter.parseGenerateResponse(result)
     if (taskId) {
@@ -694,11 +716,12 @@ async function markPolling(id: number, taskId: string | undefined) {
   return updated
 }
 
-async function failTask(id: number, message: string, code?: string) {
+async function failTask(id: number, message: string, code?: string, updatedParams?: string) {
   message = safeTaskError(message)
   logTaskError('SysTask', 'failed', { id, error: message })
   await db.update(schema.sysTask)
-    .set({ status: 'failed', errorMsg: safeTaskError(message), ...(code ? { errorCode: code } : {}), updatedAt: now() })
+    .set({ status: 'failed', errorMsg: safeTaskError(message), ...(code ? { errorCode: code } : {}),
+      ...(updatedParams && { params: updatedParams }), updatedAt: now() })
     .where(and(eq(schema.sysTask.id, id), ne(schema.sysTask.status, 'canceled'), ne(schema.sysTask.status, 'completed')))
   scheduleRetiredUploadCleanup()
 }
@@ -997,14 +1020,15 @@ async function saveImageResult(record: SysTaskRecord, source: {
       let image: Awaited<ReturnType<typeof prepareGeneratedImage>> | undefined
       if (typeof base64 === 'string' && base64) {
         try {
-          image = await prepareGeneratedImage(record, Buffer.from(base64, 'base64'))
+          image = await withImagePrepareSlot(() => prepareGeneratedImageInner(record, Buffer.from(base64, 'base64')))
         } catch (error) {
           if (!(error instanceof InvalidGeneratedImage) || !imageUrl) throw error
         }
       }
       if (!image && imageUrl) {
         if (base64) db.update(task).set({ stage: 'downloading', updatedAt: now() }).where(and(eq(task.id, record.id), ne(task.status, 'canceled'))).run()
-        image = await prepareGeneratedImage(record, await downloadImage(imageUrl, { headers, midjourneyResult: isMidjourneyImageTask(record) }))
+        image = await imageDownloadSlots.run(async () =>
+          prepareGeneratedImage(record, await downloadImage(imageUrl, { headers, midjourneyResult: isMidjourneyImageTask(record) })))
       }
       if (!image) throw new InvalidGeneratedImage('图片服务返回的文件无法读取，请重试或切换图片模型。')
       if (db.select({ status: task.status }).from(task).where(eq(task.id, record.id)).get()?.status === 'canceled') return
@@ -1046,6 +1070,8 @@ function deferImageDelivery(id: number, error: unknown) {
   scheduleRetiredUploadCleanup()
 }
 
+const imageResponseSlots = new ConcurrencyLimiter(6)
+const imageDownloadSlots = new ConcurrencyLimiter(4)
 const MAX_CONCURRENT_IMAGE_PREPARE = 2
 let activeImagePrepares = 0
 const imagePrepareWaiters: Array<() => void> = []

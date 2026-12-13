@@ -38,7 +38,7 @@ test('全项目按选用视频的真实时长累加，切换版本和删除分�
     }
     assert.fail('视频时长统计超时')
   }
-  assert.deepEqual(await read(), { seconds: 0, measured: 0, unavailable: 0, pending: 0 })
+  assert.deepEqual(await read(), { estimatedSeconds: 0, seconds: 0, measured: 0, unavailable: 0, pending: 0 })
   const one = '/static/videos/one.mp4', two = '/static/videos/two.mp4'
   const card = (id: string, videoUrl?: string) => ({
     id, title: id, scene: '样片', version: 1, duration: 15, prompt: '空镜', shots: [], assetIds: [],
@@ -53,16 +53,17 @@ test('全项目按选用视频的真实时长累加，切换版本和删除分�
     first.cards = [{ ...card('a', one), videoVersions: [{ url: one }, { url: two }] }, card('draft')]
     return { documentChanged: true, result: null }
   })
-  assert.deepEqual(await read(), { seconds: 3.75, measured: 2, unavailable: 1, pending: 0 })
+  assert.deepEqual(await read(), { estimatedSeconds: 60, seconds: 3.75, measured: 2, unavailable: 1, pending: 0 })
   await store.mutate(id, ({ project }) => {
     project.episodes[0].cards[0].videoUrl = two
+    project.episodes[0].cards[1].duration = 12.5
     return { documentChanged: true, result: null }
   })
-  assert.equal((await read()).seconds, 5)
+  assert.deepEqual(await read(), { estimatedSeconds: 57.5, seconds: 5, measured: 2, unavailable: 1, pending: 0 })
   await store.mutate(id, ({ project }) => {
     project.episodes.pop()
     return { documentChanged: true, result: null }
   })
-  assert.deepEqual(await read(), { seconds: 2.5, measured: 1, unavailable: 0, pending: 0 })
+  assert.deepEqual(await read(), { estimatedSeconds: 27.5, seconds: 2.5, measured: 1, unavailable: 0, pending: 0 })
   assert.equal((await app.request('/projects/not-here/playback-duration')).status, 404)
 })

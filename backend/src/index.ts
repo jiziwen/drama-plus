@@ -30,6 +30,7 @@ import siteSession, { requireLocalSiteSession } from './routes/site-session.js'
 import { createUserGroupRoutes } from './routes/user-groups.js'
 import { attachRequestOwnerContext } from './services/user-access.js'
 import { requestLogger, errorHandler } from './middleware/logger.js'
+import { imageServerLoad, startImageLoadMonitor } from './services/script-video-image-load.js'
 import { resumeInterruptedTasks } from './services/generation.js'
 import { SIGNED_REFERENCE_MEDIA_PATH, signedReferenceMediaRoutes } from './services/signed-reference-media.js'
 import { DATA_ROOT } from './utils/paths.js'
@@ -52,6 +53,15 @@ app.use('*', cors({
 }))
 app.use('*', requestLogger)
 app.use('*', errorHandler)
+
+// 仅监测本地读接口，排除等待模型、上传及下载的时间。
+app.use('/api/v1/*', async (c, next) => {
+  if (c.req.method !== 'GET' || !/^\/api\/v1\/(?:health|script-video\/projects(?:\/[^/]+\/assets\/image-progress)?)$/.test(c.req.path)) return next()
+  const start = performance.now()
+  await next()
+  const now = performance.now()
+  imageServerLoad.observeRead(now - start, now)
+})
 
 // Health check（version 供部署巡检/更新检查核对当前运行版本）
 app.get('/api/v1/health', (c) => c.json({
@@ -110,5 +120,6 @@ const port = Number(process.env.PORT || 5679)
 console.log(`🚀 Huobao Drama TS server on http://localhost:${port}`)
 
 await resumeInterruptedTasks()
+await startImageLoadMonitor()
 
 serve({ fetch: app.fetch, port, ...(localSiteLogin ? { hostname: '127.0.0.1' } : {}) })

@@ -6,10 +6,225 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { test } from 'node:test'
 import { createScriptVideoAssetImages } from '../src/routes/script-video-asset-images.js'
 import { scriptVideoAssetImagePrompt } from '../src/services/script-video-asset-image-prompt.js'
-import { ScriptVideoStore } from '../src/services/script-video-store.js'
+import { AdaptiveImageLimit, imageSubmissionLimited, retryAfterTime } from '../src/services/script-video-image-limit.js'
+import { ImageServerLoad, linuxImageMetrics } from '../src/services/script-video-image-load.js'
+import { ScriptVideoStore, refreshScriptVideoAssetPlan } from '../src/services/script-video-store.js'
 import type { generateImage } from '../src/services/generation.js'
 
 const imageModel = { configId: 23, model: 'mj_imagine' }
+
+test('服务器保护过滤短暂 CPU 峰值，持续繁忙逐档降低，内存告急暂停，平稳后逐步恢复', () => {
+  const load = new ImageServerLoad()
+  load.sample(0.98, 0.4, 2_000)
+  load.sample(0.5, 0.4, 4_000)
+  for (const time of [6_000, 8_000]) load.sample(0.85, 0.5, time)
+  assert.equal(load.limit, 40)
+  load.sample(0.85, 0.5, 10_000)
+  assert.equal(load.reason, 'cpu')
+  assert.equal(load.limit, 35)
+  load.sample(0.85, 0.5, 12_000)
+  assert.equal(load.limit, 35)
+  load.sample(0.2, 0.81, 16_000)
+  assert.equal(load.limit, 30)
+  assert.equal(load.reason, 'memory')
+  load.sample(0.2, 0.94, 18_000)
+  assert.equal(load.limit, 0)
+  load.sample(0.2, 0.5, 22_000)
+  assert.equal(load.limit, 0)
+  load.sample(0.2, 0.5, 24_000)
+  assert.equal(load.limit, 30)
+  assert.equal(load.reason, 'recovering')
+  load.sample(0.2, 0.5, 28_000)
+  assert.equal(load.limit, 35)
+  load.sample(0.2, 0.5, 38_000)
+  assert.equal(load.limit, 40)
+  assert.equal(load.reason, undefined)
+  load.observeRead(1_200, 40_000)
+  assert.equal(load.limit, 40)
+  load.observeRead(1_500, 43_000)
+  assert.equal(load.limit, 0)
+  assert.equal(load.reason, 'latency')
+})
+
+test('容器按 CPU 配额和去掉可回收缓存的内存工作集估算占用', async () => {
+  const files: Record<string, string> = {
+    '/proc/meminfo': 'MemAvailable:     1234 kB',
+    '/sys/fs/cgroup/cgroup.controllers': 'cpu memory',
+    '/sys/fs/cgroup/cpu.stat': 'usage_usec 123456\nuser_usec 789',
+    '/sys/fs/cgroup/cpu.max': '50000 100000',
+    '/sys/fs/cgroup/memory.max': '1000',
+    '/sys/fs/cgroup/memory.current': '970',
+    '/sys/fs/cgroup/memory.stat': 'anon 620\ninactive_file 350',
+  }
+  assert.deepEqual(await linuxImageMetrics(async path => files[path] ?? ''), {
+    cpuMicros: 123456, cores: 0.5, available: 1234 * 1024, containerMemory: 0.62,
+  })
+  files['/sys/fs/cgroup/memory.max'] = 'max'
+  assert.equal((await linuxImageMetrics(async path => files[path] ?? '')).containerMemory, 0)
+})
+
+test('服务卡顿时在途任务可完成，排队可取消，空闲后无人触发也会恢复且不重发', () => fixture(async (store, id) => {
+  const assetIds = ['first', 'cancel', 'last']
+  await store.mutateAssets(id, () => ({ assets: assetIds.map(id => ({
+    id, name: id, kind: 'prop', imagePrompt: id, image: '',
+  })), result: undefined }))
+  const calls: string[] = []
+  const serverLoad = new ImageServerLoad()
+  const { routes } = createScriptVideoAssetImages(store, {
+    serverLoad, workers: 1, loadRecheckMs: 5, pollIntervalMs: 5,
+    selectTextImageModel: () => imageModel,
+    generateImage: async request => {
+      if (!calls.length) serverLoad.observeLag(550, 0)
+      return calls.push(request.scriptVideoAsset!.assetId)
+    },
+    readImageTask: (_, taskId) => taskId ? {
+      id: taskId, status: 'completed', error: null, localPath: 'static/images/test.png',
+    } : undefined,
+  })
+  const base = `/projects/${id}/assets`
+  const response = await routes.request(base + '/generate', { method: 'POST', body: JSON.stringify({ assetIds }) })
+  assert.equal(response.status, 200)
+  const progress = async () => (await (await routes.request(base + '/image-progress')).json()).data
+  for (let i = 0; i < 100 && (await progress()).active; i++) await delay(5)
+  const paused = await progress()
+  assert.equal(paused.limit, 0)
+  assert.equal(paused.pressure, 'latency')
+  assert.equal(paused.queued, 2)
+  assert.equal(paused.settled[0].imageStatus, 'completed')
+  await routes.request(base + '/generate/cancel', { method: 'POST', body: JSON.stringify({ assetIds: ['cancel'] }) })
+  assert.equal((await progress()).queued, 1)
+  assert.deepEqual(calls, ['first'])
+  serverLoad.sample(0.2, 0.5, 6_000)
+  for (let i = 0; i < 100 && (await progress()).settled; i++) await delay(5)
+  assert.deepEqual(calls, ['first', 'last'])
+  assert.equal((await store.summary(id)).assets.filter(a => a.image).length, 2)
+}))
+
+test('仅明确的提交限流可补发，同一轮拒绝只降一档，稳定后逐步恢复', () => {
+  assert.equal(imageSubmissionLimited(429, 'Too Many Requests'), true)
+  assert.equal(imageSubmissionLimited(503, { error: { message: '已达到并发上限' } }), true)
+  assert.equal(imageSubmissionLimited(200, { code: 429 }), true)
+  assert.equal(imageSubmissionLimited(429, { error: { code: 'insufficient_quota' } }), false)
+  assert.equal(imageSubmissionLimited(429, { task_id: 'accepted' }), false)
+  assert.equal(imageSubmissionLimited(429, {}, 'existing'), false)
+  assert.equal(imageSubmissionLimited(504, 'timeout'), false)
+  assert.equal(retryAfterTime('10', 1000), 11000)
+  const state = new AdaptiveImageLimit(40, 5_000)
+  for (let i = 0; i < 10; i++) state.rejected(0, 0, 11000)
+  assert.equal(state.limit, 35)
+  assert.equal(state.resumeAt, 11000)
+  state.rejected(1, 11000)
+  assert.equal(state.limit, 30)
+  for (let i = 0; i < 30; i++) state.completed(2, 80000)
+  assert.equal(state.limit, 31)
+  state.rejected(state.epoch, 81000)
+  assert.equal(state.limit, 30)
+  for (let i = 0; i < 25; i++) state.rejected(state.epoch, 90000 + i * 6000)
+  assert.equal(state.limit, 1)
+})
+
+test('中转只接受 30 个，先发 40，下一轮只补 5 个，降到 30 后等空位再补，普通超时不重发', () => fixture(async (store, id) => {
+  const assetIds = Array.from({ length: 48 }, (_, i) => 'a' + i)
+  await store.mutateAssets(id, () => ({ assets: assetIds.map(id => ({
+    id, name: id, kind: 'prop', imagePrompt: id, image: '',
+  })), result: undefined }))
+  const attempts: string[] = []
+  const accepted = new Set<string>()
+  let release = false
+  const { routes } = createScriptVideoAssetImages(store, {
+    selectTextImageModel: () => imageModel, pollIntervalMs: 5, cooldownMs: 30,
+    generateImage: async ({ prompt }) => attempts.push(prompt),
+    readImageTask: (owner, taskId) => {
+      if (!taskId) return
+      const task = { id: taskId, localPath: null, status: 'failed', error: null }
+      if (taskId > 30 && !release) return { ...task, errorCode: 'image_rate_limited' }
+      if (!release) return { ...task, status: 'processing' }
+      if (owner.assetId === 'a47') return { ...task, error: 'timeout' }
+      accepted.add(owner.assetId)
+      return { ...task, status: 'completed', localPath: 'static/images/ok.png' }
+    },
+  })
+  const response = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST', body: JSON.stringify({ assetIds }),
+  })
+  assert.equal(response.status, 200)
+  for (let i = 0; i < 120 && attempts.length < 45; i++) await delay(5)
+  await delay(80)
+  assert.equal(attempts.length, 45)
+  assert.equal(new Set(attempts).size, 40)
+  const progress = await (await routes.request(`/projects/${id}/assets/image-progress`)).json()
+  assert.deepEqual(progress.data, { active: 30, limit: 30, queued: 18, cooling: false, settled: [] })
+  release = true
+  for (let i = 0; i < 150 && (await store.summary(id)).assets.some(a => a.imageStatus === 'generating'); i++) await delay(5)
+  assert.equal(attempts.length, 63)
+  assert.equal(accepted.size, 47)
+  assert.equal(attempts.filter(name => name === 'a47').length, 1)
+}))
+
+test('默认同时处理 40 张，复用同批状态查询，未生成模式保护已有图和待取回任务', () => fixture(async (store, id) => {
+  const assets = Array.from({ length: 45 }, (_, i) => ({
+    id: 'p' + i, name: '道具' + i, kind: 'prop' as const, imagePrompt: '道具' + i,
+    image: i === 0 ? '/static/images/original.png' : '',
+    ...(i === 1 && { imageStatus: 'delivery_pending' as const, imageTaskId: 999, imageRequestId: 'old' }),
+  }))
+  await store.mutateAssets(id, () => ({ assets, result: undefined }))
+  let reads = 0, count = 0, release = false
+  const summary = store.summary.bind(store)
+  const snapshot = store.imageAssetSnapshot.bind(store)
+  store.imageAssetSnapshot = async projectId => { reads++; return snapshot(projectId) }
+  const { routes } = createScriptVideoAssetImages(store, {
+    selectTextImageModel: () => imageModel,
+    generateImage: async () => ++count,
+    readImageTask: (_owner, taskId) => taskId ? {
+      id: taskId, status: release ? 'completed' : 'processing', error: null, localPath: 'static/images/test.png',
+    } : undefined,
+    pollIntervalMs: 5,
+  })
+  const response = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST', body: JSON.stringify({ assetIds: assets.map(a => a.id), missingOnly: true }),
+  })
+  assert.equal(response.status, 200)
+  for (let i = 0; i < 150 && count < 40; i++) await delay(5)
+  await delay(25)
+  assert.equal(count, 40)
+  assert.ok(reads <= 4, '并发时重复读取全项目 ' + reads + ' 次')
+  release = true
+  for (let i = 0; i < 150 && (await summary(id)).assets.some(a => a.imageStatus === 'generating'); i++) await delay(5)
+  const result = (await summary(id)).assets
+  assert.equal(count, 43)
+  assert.equal(result[0].image, assets[0].image)
+  assert.equal(result[1].imageStatus, 'delivery_pending')
+  assert.equal(result.filter(a => a.image === '/static/images/test.png').length, 43)
+}))
+
+test('保留格式的分镜到图后与完整重算一致，保留成片且不改无关片段', () => fixture(async (store, id) => {
+  const assets = ['白云', '青山'].map((name, i) => ({ id: 'a' + i, name, kind: 'prop', image: '', imagePrompt: name }))
+  await store.mutate(id, ({ project }) => {
+    project.assets = assets
+    const ep = project.episodes[0]
+    ep.storyboardMode = 'custom:tpl-1'
+    ep.cards = assets.map(({ name, id }, i) => ({
+      id: 'c' + i, title: name, duration: 5, prompt: '@' + name, preservePromptFormat: true, shots: [],
+      assetIds: [id], status: 'ready', version: 1, videoUrl: '/static/videos/' + id + '.mp4',
+    }))
+    refreshScriptVideoAssetPlan(ep, assets)
+    return { result: null, documentChanged: true }
+  })
+  const before = await store.get(id)
+  await store.mutateImageAssets(id, current => ({
+    assets: current.map(a => a.id === 'a0' ? { ...a, image: '/static/images/new.png' } : a), result: null,
+  }))
+  const after = await store.get(id)
+  const ep = after.episodes[0]
+  const expected = structuredClone(ep)
+  refreshScriptVideoAssetPlan(expected, after.assets)
+  assert.deepEqual(ep.assetPlan, expected.assetPlan)
+  assert.deepEqual(ep.cards[0].assetPlan, expected.cards[0].assetPlan)
+  assert.deepEqual(ep.cards[0].assetPlan.imageAssetIds, ['a0'])
+  assert.equal(ep.cards[0].version, before.episodes[0].cards[0].version + 1)
+  assert.equal(ep.cards[0].videoVersions[0].url, '/static/videos/a0.mp4')
+  assert.deepEqual(ep.cards[1], before.episodes[0].cards[1])
+}))
 
 test('生图批次在并发追加、结束和下一轮之间保持可恢复的成员', () => fixture(async (store, id) => {
   await store.mutateAssets(id, () => ({ assets: ['a', 'b', 'c', 'd'].map(name => ({ id: name, name, kind: 'prop', image: '', imagePrompt: name })), result: undefined }))

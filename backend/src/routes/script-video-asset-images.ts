@@ -1,6 +1,9 @@
 import { randomUUID } from 'node:crypto'
+import { AsyncLocalStorage } from 'node:async_hooks'
+import { AdaptiveImageLimit } from '../services/script-video-image-limit.js'
+import { imageServerLoad, MAX_ASSET_IMAGES } from '../services/script-video-image-load.js'
 import { setTimeout as delay } from 'node:timers/promises'
-import { and, eq, sql } from 'drizzle-orm'
+import { and, desc, eq, sql } from 'drizzle-orm'
 import { Hono } from 'hono'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import { z } from 'zod'
@@ -32,13 +35,14 @@ const requestSchema = z.union([
     referenceImages: referenceImagesSchema,
     prompt: z.string().max(16000).optional(),
   }).strict(),
-  projectModelSelection.partial().extend({ assetIds }).strict(),
+  projectModelSelection.partial().extend({ assetIds, missingOnly: z.boolean().optional() }).strict(),
   z.strictObject({ assetIds, mode: z.literal('midjourney') }),
 ])
 
 type ImageOwner = NonNullable<Parameters<typeof generateImage>[0]['scriptVideoAsset']>
 type ImageSelection = Partial<ProjectModelSelection>
-type ImageTask = { id: number; status: string | null; localPath: string | null; error: string | null }
+type ImageTask = { id: number; status: string | null; localPath: string | null; error: string | null
+  errorCode?: string | null; retryAt?: number }
 type ImageAsset = ScriptVideoAssetImageFields & {
   id: string
   name: string
@@ -48,6 +52,8 @@ type ImageAsset = ScriptVideoAssetImageFields & {
 }
 type ImageRequest = {
   owner: ImageOwner
+  context: ReturnType<typeof AsyncLocalStorage.snapshot>
+  retries: number
   prompt: string
   selection: ProjectModelSelection
   aspect: typeof imageAspect[keyof typeof imageAspect]
@@ -91,15 +97,17 @@ async function validateReferenceModel(selection: ProjectModelSelection, referenc
 
 function readImageTask(owner: ImageOwner, id?: number): ImageTask | undefined {
   const task = schema.sysTask
-  const row = db.select({ id: task.id, status: task.status, localPath: task.localPath, error: task.errorMsg, params: task.params })
+  const row = db.select({ id: task.id, status: task.status, localPath: task.localPath, error: task.errorMsg, params: task.params, errorCode: task.errorCode })
     .from(task).where(and(eq(task.type, 'image'), id === undefined
       ? sql`CASE WHEN json_valid(${task.params}) THEN json_extract(${task.params}, '$.scriptVideoAsset.requestId') END = ${owner.requestId}`
-      : eq(task.id, id))).get()
+      : eq(task.id, id))).orderBy(desc(task.id)).get()
   if (!row?.params) return
   const { params, ...result } = row
-  let stored: ImageOwner | undefined
-  try { stored = JSON.parse(params)?.scriptVideoAsset } catch { return }
-  if (stored?.requestId === owner.requestId && stored.projectId === owner.projectId && stored.assetId === owner.assetId) return result
+  let parsed: { scriptVideoAsset?: ImageOwner; imageRetryAt?: number }
+  try { parsed = JSON.parse(params) } catch { return }
+  const stored = parsed?.scriptVideoAsset
+  if (stored?.requestId === owner.requestId && stored.projectId === owner.projectId && stored.assetId === owner.assetId)
+    return { ...result, retryAt: parsed.imageRetryAt }
 }
 
 function trackedOwner(projectId: string, asset: ImageAsset): ImageOwner | undefined {
@@ -135,11 +143,14 @@ const defaults = {
   validateReferenceModel,
   rewriteScriptVideoMidjourneyScene,
   pollIntervalMs: 2000,
-  workers: 3,
-  flushDelayMs: 200,
+  workers: MAX_ASSET_IMAGES,
+  serverLoad: imageServerLoad,
+  loadRecheckMs: 1_000,
+  cooldownMs: 5_000,
+  flushDelayMs: 450,
 }
 
-export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summary' | 'mutateImageAssets'>, overrides: Partial<typeof defaults> = {}) {
+export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summary' | 'imageAssetSnapshot' | 'mutateImageAssets'>, overrides: Partial<typeof defaults> = {}) {
   const dependencies = {
     ...defaults,
     ...overrides,
@@ -149,7 +160,18 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
   const queue: ImageRequest[] = []
   const owned = new Set<string>()
   const controllers = new Map<string, AbortController>()
+  const running = new Set<ImageRequest>()
   let active = 0
+  const limits = new Map<number, AdaptiveImageLimit>()
+  let wake: ReturnType<typeof setTimeout> | undefined
+  function limitFor(configId: number) {
+    let state = limits.get(configId)
+    if (!state) {
+      state = new AdaptiveImageLimit(dependencies.workers, dependencies.cooldownMs)
+      limits.set(configId, state)
+    }
+    return state
+  }
 
   type Publication = { owner: ImageOwner; patch: ImagePatch; resolve: () => void; reject: (error: unknown) => void }
   const publications = new Map<string, Publication[]>()
@@ -192,16 +214,31 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     })
   }
 
-  async function hasPendingRequest(owner: ImageOwner) {
-    const project = await store.summary(owner.projectId)
-    return project.assets.some(asset => asset.id === owner.assetId && asset.imageStatus === 'generating' && asset.imageRequestId === owner.requestId)
+  // 同一轮并发任务只读一次项目。读之前移除缓存，提交后的检查必须看到最新的取消或替换操作。
+  const pendingChecks = new Map<string, Promise<Map<string, string>>>()
+  async function hasPendingRequest({ projectId, assetId, requestId }: ImageOwner) {
+    let check = pendingChecks.get(projectId)
+    if (!check) {
+      check = Promise.resolve().then(async () => {
+        pendingChecks.delete(projectId)
+        const { assets } = await store.imageAssetSnapshot(projectId)
+        const requests = new Map<string, string>()
+        for (const asset of assets) {
+          if (asset.imageStatus === 'generating' && asset.imageRequestId) requests.set(asset.id, asset.imageRequestId)
+        }
+        return requests
+      })
+      pendingChecks.set(projectId, check)
+    }
+    return (await check).get(assetId) === requestId
   }
 
-  async function run({ owner, prompt, selection, aspect, referenceImages }: ImageRequest) {
+  async function run(item: ImageRequest, state: AdaptiveImageLimit, epoch: number) {
+    const { owner, prompt, selection, aspect, referenceImages } = item
     const controller = new AbortController()
     controllers.set(owner.requestId, controller)
     try {
-      if (controller.signal.aborted || !await hasPendingRequest(owner)) return
+      if (!await hasPendingRequest(owner) || controller.signal.aborted) return
       let taskId: number
       try {
         taskId = await dependencies.generateImage({
@@ -217,7 +254,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
         }
         return
       }
-      if (controller.signal.aborted || !await hasPendingRequest(owner)) {
+      if (!await hasPendingRequest(owner) || controller.signal.aborted) {
         try { dependencies.cancelImageTask(taskId) } catch { /* best-effort cancel */ }
         return
       }
@@ -229,6 +266,15 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
         const task = dependencies.readImageTask(owner, taskId)
         if (task?.status === 'canceled') return
         if (task?.status !== 'processing') {
+          if (task?.status === 'failed' && task.errorCode === 'image_rate_limited') {
+            const previous = state.limit
+            state.rejected(epoch, Date.now(), task.retryAt)
+            if (state.limit !== previous) logTaskWarn('ScriptVideoAssetImage', 'rate-limited',
+              { configId: selection.configId, previous, limit: state.limit })
+            // 仍由原预约持有，取消、换图或删除会让下一次提交检查失效。
+            if (item.retries < 12 && !controller.signal.aborted) return 'retry'
+          }
+          if (task?.status === 'completed') state.completed(epoch, Date.now())
           if (!controller.signal.aborted) await publish(owner, imageUpdate(task))
           return
         }
@@ -243,17 +289,52 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     }
   }
 
+  function dispatchLimit() {
+    return Math.min(dependencies.workers, dependencies.serverLoad.limit)
+  }
+
   function drain() {
-    while (active < dependencies.workers && queue.length) {
-      const item = queue.shift()!
+    clearTimeout(wake)
+    const limit = dispatchLimit()
+    while (active < limit && queue.length) {
+      const now = Date.now()
+      let earliest = Infinity
+      const index = queue.findIndex(({ selection }) => {
+        const state = limitFor(selection.configId)
+        if (state.active >= state.limit) return false
+        if (state.resumeAt <= now) return true
+        earliest = Math.min(earliest, state.resumeAt)
+        return false
+      })
+      if (index < 0) {
+        if (Number.isFinite(earliest)) {
+          wake = setTimeout(drain, Math.min(earliest - now, 2_147_483_647))
+          wake.unref?.()
+        }
+        return
+      }
+      const item = queue.splice(index, 1)[0]!
+      const state = limitFor(item.selection.configId)
+      running.add(item)
+      state.active++
       active++
-      void run(item).catch(error => {
+      void item.context(() => run(item, state, state.epoch)).catch(error => {
         logTaskError('ScriptVideoAssetImage', 'sync-failed', { ...item.owner, error: safeTaskError(error) })
-      }).finally(() => {
-        owned.delete(item.owner.requestId)
+      }).then(result => {
+        running.delete(item)
+        if (result === 'retry' && owned.has(item.owner.requestId)) {
+          item.retries++
+          queue.unshift(item)
+        } else owned.delete(item.owner.requestId)
+        state.active--
         active--
         drain()
       })
+    }
+    // 降载时可能没有正在运行的任务触发 drain，恢复后也要自动补位。
+    if (queue.length && limit < dependencies.workers) {
+      wake = setTimeout(drain, dependencies.loadRecheckMs)
+      wake.unref?.()
     }
   }
 
@@ -294,6 +375,26 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       return { assets: next, result: changed }
     })
   }
+
+  // 运行期间只传已结束的图片状态。所有任务结束或服务重启时，由页面重新同步完整项目。
+  routes.get('/projects/:id/assets/image-progress', async c => {
+    c.header('Cache-Control', 'no-store')
+    const projectId = c.req.param('id')
+    const current = [...running].filter(item => item.owner.projectId === projectId)
+    const waiting = queue.filter(item => item.owner.projectId === projectId)
+    if (!current.length && !waiting.length) return success(c, { active: 0, queued: 0 })
+    const configs = new Set([...current, ...waiting].map(item => item.selection.configId))
+    const limitsInUse = [...configs].map(id => limitFor(id))
+    const { assets } = await store.imageAssetSnapshot(projectId)
+    const settled = assets.flatMap(({ id, image, imageBatchId, imageStatus, imageError, imageTaskId }) =>
+      !imageBatchId || imageStatus === 'generating' ? [] : [{ id, image, imageBatchId, imageStatus, imageError, imageTaskId }])
+    return success(c, {
+      active: current.length, queued: waiting.length, settled,
+      limit: Math.min(dispatchLimit(), limitsInUse.reduce((sum, state) => sum + state.limit, 0)),
+      pressure: dependencies.serverLoad.reason,
+      cooling: limitsInUse.some(state => state.resumeAt > Date.now()),
+    })
+  })
 
   routes.get('/asset-image-models', c => {
     const rawMode = c.req.query('mode')
@@ -367,16 +468,19 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
         return badRequest(c, error instanceof Error ? error.message : '参考图无效，请重新上传。')
       }
     }
-    let snapshot: Awaited<ReturnType<ScriptVideoStore['summary']>> | undefined
+    let snapshot: Awaited<ReturnType<ScriptVideoStore['imageAssetSnapshot']>> | undefined
     if (!midjourney && !hasReferences) {
       try {
-        snapshot = await store.summary(projectId)
+        snapshot = await store.imageAssetSnapshot(projectId)
       } catch (error) {
         if (error instanceof ScriptVideoStoreError) return c.json({ code: error.code, message: error.message }, error.status as ContentfulStatusCode)
         return badRequest(c, safeTaskError(error))
       }
     }
     const requestedSet = new Set(input.assetIds)
+    const missingOnly = 'missingOnly' in input && input.missingOnly
+    const skipAsset = (asset: ImageAsset) => asset.imageStatus === 'generating' ||
+      asset.imageStatus === 'delivery_pending' || (missingOnly && !!asset.image?.trim())
     const snapshotAssets = (snapshot?.assets ?? []) as ImageAsset[]
     const snapshotById = new Map(snapshotAssets.map(asset => [asset.id, asset]))
     let needsText = false
@@ -384,7 +488,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     const missingBaseAssets: Array<{ assetId: string; assetName: string; baseName?: string }> = []
     if (snapshot) {
       for (const asset of snapshotAssets) {
-        if (!requestedSet.has(asset.id) || asset.imageStatus === 'generating') continue
+        if (!requestedSet.has(asset.id) || skipAsset(asset)) continue
         if (!Object.hasOwn(imageAspect, asset.kind)) continue
         if (!(asset.imagePrompt ?? '').trim()) continue
         if (asset.baseAssetId) {
@@ -447,6 +551,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     }
 
     const requests = new Map([...new Set(input.assetIds)].map(assetId => [assetId, randomUUID()]))
+    const context = AsyncLocalStorage.snapshot()
     for (const requestId of requests.values()) owned.add(requestId)
     try {
       let missingPromptError = false
@@ -472,7 +577,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
         }
         const resolvedByAssetId = new Map<string, { selection: ProjectModelSelection; refs?: string[] }>()
         const eligible = assets.filter((asset: ImageAsset) => {
-          if (!requests.has(asset.id) || asset.imageStatus === 'generating') return false
+          if (!requests.has(asset.id) || skipAsset(asset)) return false
           if (midjourney && asset.kind !== 'scene') return false
           if (!Object.hasOwn(imageAspect, asset.kind)) return false
           const prompt = resolvePrompt(asset)
@@ -502,6 +607,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
           const aspect = Object.hasOwn(imageAspect, asset.kind) ? imageAspect[asset.kind as keyof typeof imageAspect] : undefined
           if ((!prompt.trim() && !isBlendReference) || !aspect) return asset
           items.push({
+            context, retries: 0,
             owner: { projectId, assetId: asset.id, requestId },
             prompt,
             selection: resolved.selection,
@@ -583,6 +689,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       for (const taskId of result.taskIds) {
         try { dependencies.cancelImageTask(taskId) } catch { /* best-effort cancel */ }
       }
+      drain()
       return success(c, { canceled: result.canceled })
     } catch (error) {
       if (error instanceof ScriptVideoStoreError) return c.json({ code: error.code, message: error.message }, error.status as ContentfulStatusCode)

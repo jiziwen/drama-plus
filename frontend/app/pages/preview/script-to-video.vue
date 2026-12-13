@@ -766,6 +766,11 @@
                   <strong v-if="assetImageProgress.total">{{ assetImageProgress.settled }} / {{ assetImageProgress.total }}</strong>
                 </div>
                 <progress v-if="assetImageProgress.total" :value="assetImageProgress.settled" :max="assetImageProgress.total" aria-label="资产生图总进度" />
+                <template v-if="assetImageProgress.running && imageQueueStatus">
+                  <span>运行 {{ imageQueueStatus.active }} · 排队 {{ imageQueueStatus.queued }}<template v-if="imageQueueStatus.limit"> · 上限 {{ imageQueueStatus.limit }}</template></span>
+                  <span v-if="imageQueueStatus.pressure">{{ imagePressureLabels[imageQueueStatus.pressure] }}{{ imageQueueStatus.limit === 0 ? '，暂停派发' : '' }}</span>
+                  <span v-if="imageQueueStatus.cooling">中转限流，等待重试</span>
+                </template>
                 <div v-if="assetImageProgress.settled" class="vp-asset-image-progress-results">
                   <span v-if="assetImageProgress.succeeded">成功 {{ assetImageProgress.succeeded }}</span>
                   <span v-if="assetImageProgress.failed" class="vp-asset-error">失败 {{ assetImageProgress.failed }}</span>
@@ -1209,10 +1214,10 @@
                     />
                     <button
                       type="button" class="btn btn-sm"
-                      :disabled="!batchAssetImageTargets.length || !canEditSharedProject"
-                      @click="generateAssetImages(batchAssetImageTargets)"
+                      :disabled="!batchImageCandidates.length || !canEditSharedProject"
+                      @click="openBatchImageDialog"
                     >
-                      <Sparkles :size="13" />{{ selectedAssetImages.size ? '生成所选' : '批量生成待出图（主图）' }}<template v-if="!selectedAssetImages.size || batchAssetImageTargets.length">（{{ batchAssetImageTargets.length }}）</template>
+                      <Sparkles :size="13" />{{ selectedAssetImages.size ? '生成所选' : '批量生图' }}（{{ batchImageCandidates.length }}）
                     </button>
                     <button
                       v-if="assetImageProgress?.running"
@@ -1264,6 +1269,7 @@
                 id="vp-managed-assets"
                 ref="managedAssetsPanel"
                 class="vp-managed-assets"
+                @scroll.passive="loadMoreManagedAssets"
                 role="tabpanel"
                 :aria-labelledby="`vp-asset-tab-${assetManageKind}`"
                 tabindex="0"
@@ -1285,7 +1291,7 @@
                     @cancel="cancelCreateManagedAsset"
                   />
                   <section
-                    v-for="subject in managedAssetPackages"
+                    v-for="subject in renderedAssetPackages"
                     :key="subject.id"
                     class="vp-managed-asset-package"
                     :class="{ 'is-generating': !!managedPackageGeneratingLabel(subject) }"
@@ -1369,6 +1375,10 @@
                     </ul>
                   </section>
                 </div>
+                <button v-if="renderedAssetPackages.length < managedAssetPackages.length" type="button" class="btn btn-sm vp-more-assets"
+                  @click="managedAssetLimit += assetPageSize">
+                  加载更多（已显示 {{ renderedAssetPackages.length }} / {{ managedAssetPackages.length }} 个资产包）
+                </button>
                 <div v-if="!managedAssets.length" v-show="!creatingManagedAsset" class="vp-assets-empty" role="status">
                   <Images :size="28" />
                   <strong>{{ assets.length ? '没有匹配的资产' : '还没有资产' }}</strong>
@@ -1378,7 +1388,7 @@
             </div>
             <footer>
               <span class="vp-muted">
-                共 {{ projectAssetPackages.length }} 个资产包 · {{ assets.length }} 项资产<span v-if="managedAssets.length !== assets.length"> · 当前显示 {{ managedAssets.length }} 项</span>
+                共 {{ projectAssetPackages.length }} 个资产包 · {{ assets.length }} 项资产<span v-if="managedAssets.length !== assets.length"> · 匹配 {{ managedAssets.length }} 项</span>
               </span>
               <button class="btn btn-primary" @click="dialog = null">
                 完成<Check :size="14" />
@@ -1851,6 +1861,27 @@
             :key="asset.voiceAudio.url" :src="asset.voiceAudio.url" :aria-label="`试听音频 ${asset.name}`" controls preload="none" />
         </div>
         <div ref="managedAssetMenuHost" class="vp-managed-asset-menu-host" />
+      </dialog>
+      <dialog ref="batchImageDialog" class="vp-delete-dialog vp-batch-images" aria-label="批量生图">
+        <h2>批量生图</h2>
+        <p>{{ selectedAssetImages.size ? '已勾选的资产' : '全项目资产' }} · 跳过正在生成、待取回和没有提示词的资产。</p>
+        <label v-if="!selectedAssetImages.size" class="vp-batch-primary">
+          <input v-model="batchPrimaryOnly" type="checkbox" />仅生成主图，跳过子资产
+        </label>
+        <label v-for="option in batchImageOptions" :key="option.value" class="vp-batch-option" :class="{ chosen: batchImageMode === option.value }">
+          <input v-model="batchImageMode" type="radio" name="batch-image-mode" :value="option.value" />
+          <span>{{ option.label }}</span><strong>{{ option.count }} 张</strong>
+        </label>
+        <p v-if="batchImageMode === 'all' && existingBatchImageCount" class="vp-delete-error">
+          包含 {{ existingBatchImageCount }} 张已有图片（含上传的图片），生成成功后会替换原图并消耗生图额度。
+        </p>
+        <p v-else>{{ batchAssetImageTargets.length ? '按所选模型计费，缺少关联底图的资产将跳过。' : '当前范围没有符合条件的资产。' }}</p>
+        <div class="vp-delete-actions">
+          <button type="button" class="btn" @click="batchImageDialog?.close()">取消</button>
+          <button type="button" class="btn btn-primary" :disabled="!batchAssetImageTargets.length || !canEditSharedProject" @click="confirmBatchImages">
+            确认生成 {{ batchAssetImageTargets.length }} 张
+          </button>
+        </div>
       </dialog>
       <dialog
         ref="episodeDeleteDialog"
@@ -2885,11 +2916,40 @@ const assetImageSubmissions = reactive(new Set<string>())
 const midjourneyPromptRequests = reactive(new Set<string>())
 const assetImageProgress = useScriptVideoAssetImageProgress(currentProject, assetImageSubmissions)
 const primaryAssetImageIds = computed(() => scriptVideoPrimaryAssetIds(projectAssetPackages.value))
-const batchAssetImageTargets = computed(() => assets.value.filter(asset => asset.imageStatus !== 'delivery_pending' && canGenerateAssetImage(asset) && (
-  selectedAssetImages.value.size
-    ? selectedAssetImages.value.has(asset.id)
-    : primaryAssetImageIds.value.has(asset.id) && (!asset.image || asset.imageStatus === 'failed')
-)))
+const batchImageDialog = ref<HTMLDialogElement>()
+const imagePressureLabels = {
+  cpu: '服务器 CPU 繁忙，已降并发',
+  memory: '服务器内存紧张',
+  latency: '服务器响应变慢',
+  recovering: '负载下降，逐步恢复并发',
+}
+type ImageQueueStatus = { active: number; queued: number; limit: number; cooling: boolean; pressure?: keyof typeof imagePressureLabels }
+const imageQueueStatus = ref<ImageQueueStatus>()
+const batchImageMode = ref<'missing' | 'all'>('missing')
+const batchPrimaryOnly = ref(true)
+const batchImageCandidates = computed(() => assets.value.filter(asset =>
+  asset.imageStatus !== 'delivery_pending' && canGenerateAssetImage(asset) &&
+  (!selectedAssetImages.value.size || selectedAssetImages.value.has(asset.id))))
+const batchImageScope = computed(() => batchPrimaryOnly.value && !selectedAssetImages.value.size
+  ? batchImageCandidates.value.filter(asset => primaryAssetImageIds.value.has(asset.id))
+  : batchImageCandidates.value)
+const missingBatchImages = computed(() => batchImageScope.value.filter(asset => !asset.image?.trim()))
+const existingBatchImageCount = computed(() => batchImageScope.value.length - missingBatchImages.value.length)
+const batchImageOptions = computed(() => [
+  { value: 'missing', label: '批量未生成', count: missingBatchImages.value.length },
+  { value: 'all', label: '批量所有', count: batchImageScope.value.length },
+])
+const batchAssetImageTargets = computed(() => batchImageMode.value === 'missing' ? missingBatchImages.value : batchImageScope.value)
+function openBatchImageDialog() {
+  batchPrimaryOnly.value = true
+  batchImageMode.value = 'missing'
+  batchImageDialog.value?.showModal()
+}
+function confirmBatchImages() {
+  if (!batchImageDialog.value?.open || !batchAssetImageTargets.value.length) return
+  batchImageDialog.value.close()
+  void generateAssetImages(batchAssetImageTargets.value, undefined, batchImageMode.value === 'missing')
+}
 const assetManageSearch = ref('')
 const assetManageKind = ref('all')
 type ManagedAssetPackage = (typeof projectAssetPackages.value)[number]
@@ -3560,6 +3620,14 @@ async function syncManagedAssetEditorDialog(expectedId?: string, focusSelector =
 }
 const creatingManagedAsset = ref(false)
 const managedAssetsPanel = ref<HTMLDivElement>()
+const assetPageSize = 60
+const managedAssetLimit = ref(assetPageSize)
+const renderedAssetPackages = computed(() => managedAssetPackages.value.slice(0, managedAssetLimit.value))
+function loadMoreManagedAssets() {
+  const panel = managedAssetsPanel.value
+  if (panel && panel.scrollHeight - panel.scrollTop - panel.clientHeight < 480 && managedAssetLimit.value < managedAssetPackages.value.length)
+    managedAssetLimit.value += assetPageSize
+}
 const managedAssetCreateTrigger = ref<HTMLButtonElement>()
 const managedAssetCreateCard = ref<InstanceType<typeof ScriptVideoManagedAssetCreateCard>>()
 function beginCreateManagedAsset() {
@@ -5328,7 +5396,7 @@ async function requestAssetImageGeneration(asset: PreviewAsset, event: MouseEven
   await nextTick()
   row?.querySelector<HTMLTextAreaElement>('.vp-asset-image-prompt textarea')?.focus()
 }
-async function generateAssetImages(targets: PreviewAsset[], mode?: 'midjourney') {
+async function generateAssetImages(targets: PreviewAsset[], mode?: 'midjourney', missingOnly = false) {
   if (!requireSharedProjectEdit()) return
   const assetIds = targets.filter(canGenerateAssetImage).map(asset => asset.id)
   if (!assetIds.length) return
@@ -5344,6 +5412,7 @@ async function generateAssetImages(targets: PreviewAsset[], mode?: 'midjourney')
     for (let index = 0; index < assetIds.length; index += 1000) {
       const result = await scriptVideoRequest<{ started: string[]; skippedMissingBase?: string[] }>(path, 'POST', {
         assetIds: assetIds.slice(index, index + 1000),
+        ...(missingOnly && { missingOnly: true }),
         ...(mode ? { mode } : { configId: selection?.configId, model: selection?.model }),
       })
       started.push(...result.started)
@@ -8329,26 +8398,62 @@ onMounted(() => {
   document.addEventListener('visibilitychange', updatePageVisibility)
   window.addEventListener('focus', refreshVisibleStyles)
 })
+watch([selectedProjectId, assetManageKind, assetManageSearch, () => dialog.value === 'assets'], () => {
+  managedAssetLimit.value = assetPageSize
+  if (managedAssetsPanel.value) managedAssetsPanel.value.scrollTop = 0
+})
 watch(selectedProjectId, () => {
+  batchImageDialog.value?.close()
   selectedAssetImages.value.clear()
   editingAssetImagePromptId.value = ''
 })
 watch(dialog, open => {
   if (open !== 'assets') {
+    batchImageDialog.value?.close()
     editingAssetImagePromptId.value = ''
     return
   }
   void loadAssetImageModels()
 })
+type SettledImage = Pick<PreviewAsset, 'id' | 'image' | 'imageBatchId' | 'imageStatus' | 'imageTaskId' | 'imageError'>
+async function pollBatchImages(projectId: string, signal: AbortSignal) {
+  const snapshot = serverSnapshots.get(projectId)
+  if (!snapshot) return false
+  const progress = await scriptVideoRequest<ImageQueueStatus & { settled?: SettledImage[] }>(
+    `/projects/${encodeURIComponent(projectId)}/assets/image-progress`, 'GET', undefined, signal)
+  if (signal.aborted || snapshot !== serverSnapshots.get(projectId)) return true
+  if (!progress.settled || !progress.active && !progress.queued) return false
+  const { active, queued, limit, cooling, pressure } = progress
+  imageQueueStatus.value = { active, queued, limit, cooling, pressure }
+  // 只更新同一批次中尚在等待且用户未换图的资产。保留其他草稿，结束后再同步分集。
+  const settled = new Map(progress.settled.map(item => [item.id, item]))
+  const current = new Map(assets.value.map(asset => [asset.id, asset]))
+  for (const original of snapshot.assets) {
+    if (original.imageStatus !== 'generating') continue
+    const result = settled.get(original.id)
+    const asset = current.get(original.id)
+    if (!result || !asset || original.imageBatchId !== result.imageBatchId || asset.imageBatchId !== result.imageBatchId ||
+        asset.imageStatus !== 'generating' || asset.image !== original.image || replacingImages.value.has(asset.id)) continue
+    const { image, imageStatus, imageTaskId, imageError } = result
+    const patch = { image, imageStatus, imageTaskId, imageError }
+    Object.assign(original, patch)
+    Object.assign(asset, patch)
+  }
+  return true
+}
 watch(() => pageVisible.value && dialog.value === 'assets' ? selectedProjectId.value : '',
   (projectId, _, onCleanup) => {
+    imageQueueStatus.value = undefined
     if (!projectId) return
     const controller = new AbortController()
     let timer: ReturnType<typeof setTimeout>
     async function poll() {
       try {
         const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
-        await refreshProject(projectId, undefined, signal)
+        if (!assetImageProgress.value?.running || !await pollBatchImages(projectId, signal)) {
+          imageQueueStatus.value = undefined
+          await refreshProject(projectId, undefined, signal)
+        }
       } catch { /* Leave the current image status visible until the next poll. */ }
       if (!controller.signal.aborted) timer = setTimeout(() => { void poll() }, assetImageProgress.value?.running ? 3500 : 10000)
     }
@@ -9931,10 +10036,16 @@ onBeforeUnmount(() => {
   outline: 2px solid var(--accent);
   outline-offset: -4px;
 }
+.vp-more-assets {
+  display: flex;
+  margin: 16px auto 0;
+}
 .vp-assets-import-report {
   margin-bottom: 16px;
 }
 .vp-managed-asset-package {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 84px;
   padding: 6px;
   border: 1px solid var(--border);
   border-radius: var(--vp-corner-radius, 7px);
@@ -10444,6 +10555,24 @@ button.vp-asset-preview-trigger {
   justify-content: flex-end;
   gap: 8px;
 }
+.vp-batch-images label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.vp-batch-images input { accent-color: var(--accent); }
+.vp-batch-primary { margin-bottom: 14px; color: var(--text-2); }
+.vp-batch-option {
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--vp-corner-radius, 7px);
+}
+.vp-batch-option.chosen { border-color: var(--accent); background: var(--button-bg); }
+.vp-batch-option strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.vp-batch-option.chosen strong { color: var(--accent); }
 .vp-merge-confirm-dialog {
   width: min(520px, calc(100% - 32px));
 }

@@ -7,6 +7,7 @@ import * as vue from 'vue'
 import ts from 'typescript'
 import { buildScriptVideoAssetPackage } from '../../backend/src/services/script-video-asset-package.ts'
 import { useScriptVideoAssetImageProgress } from '../app/composables/useScriptVideoAssetImageProgress.ts'
+import { referenceAudioError } from '../app/utils/scriptVideoAudioPicker.ts'
 import { thumbOf } from '../app/composables/useMedia.ts'
 import {
   scriptVideoPrimaryAssetIds,
@@ -361,10 +362,10 @@ test('从引用打开编辑时清空旧搜索并切到目标分类，保证目�
   assert.equal(app.managedAssets.value.length, 5)
 })
 
-test('资产弹框在已有生图提示词和后台更新出图状态时都能显示批量目标，默认批量只生主图不生子资产', () => {
+test('批量生图可切换未生成和所有，可限定主图或勾选范围，跳过待取回与运行中的任务', () => {
   assert.match(
     source,
-    /@click="generateAssetImages\(batchAssetImageTargets\)"[\s\S]*?selectedAssetImages\.size \? '生成所选' : '批量生成待出图（主图）'[\s\S]*?（\{\{ batchAssetImageTargets\.length \}\}）/u,
+    /@click="openBatchImageDialog"[\s\S]*?v-model="batchImageMode"[\s\S]*?@click="confirmBatchImages"/u,
   )
   const imageGenerationController = ts.transpileModule([
     section('const projectAssetPackage =', 'const episodeAssets ='),
@@ -380,15 +381,19 @@ test('资产弹框在已有生图提示词和后台更新出图状态时都能�
     { id: 'hero', kind: 'character', name: '顾凌天', imagePrompt: '顾凌天常服' },
     { id: 'hero-hurt', kind: 'character', name: '顾凌天-战损', assetIdentity: '顾凌天｜战损', versionLabel: '战损', imagePrompt: '顾凌天战损' },
   ])
-  const { batchAssetImageTargets, replacingImages, selectedAssetImages } = runInNewContext(
-    imageGenerationController + '\n;({ batchAssetImageTargets, replacingImages, selectedAssetImages })',
+  const { batchAssetImageTargets, replacingImages, selectedAssetImages, batchPrimaryOnly, batchImageMode, openBatchImageDialog } = runInNewContext(
+    imageGenerationController + '\n;({ batchAssetImageTargets, replacingImages, selectedAssetImages, batchPrimaryOnly, batchImageMode, openBatchImageDialog })',
     { assets, currentProject: computed(() => ({ id: 'project', assets: assets.value })), computed, ref,
       reactive: vue.reactive, useScriptVideoAssetImageProgress,
       buildScriptVideoAssetPackage, scriptVideoVisibleAssetPackages, scriptVideoPrimaryAssetIds },
   )
 
   const targetIds = () => Array.from(batchAssetImageTargets.value, asset => asset.id)
-  // 默认批量待出图只包含主图（北城门、顾凌天），排除所有子资产（北城门-夜、顾凌天-战损）
+  assert.deepEqual(targetIds(), ['gate', 'hero'])
+  batchPrimaryOnly.value = false
+  assert.deepEqual(targetIds(), ['gate', 'gate-night', 'hero', 'hero-hurt'])
+  openBatchImageDialog()
+  assert.equal(batchPrimaryOnly.value, true)
   assert.deepEqual(targetIds(), ['gate', 'hero'])
   // 主图进入生成中 / delivery_pending / 失败 / 替换中等状态切换
   assets.value = [{ ...assets.value[0], imageStatus: 'generating' }, ...assets.value.slice(1)]
@@ -413,6 +418,16 @@ test('资产弹框在已有生图提示词和后台更新出图状态时都能�
   assert.deepEqual(targetIds(), ['gate-night'])
   selectedAssetImages.value.clear()
   assert.deepEqual(targetIds(), [])
+  batchImageMode.value = 'all'
+  assert.deepEqual(targetIds(), ['gate', 'hero'])
+  batchPrimaryOnly.value = false
+  assert.deepEqual(targetIds(), ['gate', 'gate-night', 'hero', 'hero-hurt'])
+  assets.value[0].imageStatus = 'delivery_pending'
+  assets.value[1].imageStatus = 'generating'
+  assets.value[2].imageStatus = 'failed'
+  assert.deepEqual(targetIds(), ['hero', 'hero-hurt'])
+  batchImageMode.value = 'missing'
+  assert.deepEqual(targetIds(), ['hero-hurt'])
 })
 
 test('旧导入图片资产始终有生图入口，音频不显示该按钮', () => {
@@ -855,7 +870,7 @@ for (const [kind, file, name, url] of [
   const pending = new Promise(resolve => { finishUpload = resolve })
   const saved = []
   const uploadController = ts.transpileModule([
-    section('function updateCard(', 'function summarizeAIError('),
+    section('function updateCard(', 'const findReplace = useScriptVideoFindReplace('),
     section('function uniqueName(', 'async function importAssetFiles('),
   ].join('\n'), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
@@ -863,7 +878,7 @@ for (const [kind, file, name, url] of [
   const upload = runInNewContext(uploadController + '\nuploadPromptMedia', {
     ref, alive: true, currentEpisode, selectedCard, currentProject: ref(project), projects: ref([project]),
     stage: ref('production'), requireSharedProjectEdit: () => true,
-    uploadAPI: { [kind]: () => pending }, previewId: () => 'new-asset',
+    referenceAudioError, uploadAPI: { [kind]: () => pending }, previewId: () => 'new-asset',
     prepareImageUpload: async file => file,
     saveProjectNow: async id => saved.push(id),
     toast: { success() {}, error: assert.fail },

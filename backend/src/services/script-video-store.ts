@@ -1834,9 +1834,14 @@ export class ScriptVideoStore {
     await this.init
     return this.catalog.releasePersonalUngroupedResources(username)
   }
-  async playbackUrls(id: string) {
+  async playbackInputs(id: string) {
     await this.init
-    return this.catalog.db.transaction(() => this.catalog.playbackUrls(id))()
+    return this.catalog.db.transaction(() => this.catalog.playbackInputs(id))()
+  }
+  async imageAssetSnapshot(id: string): Promise<Pick<ScriptVideoProject, 'assets'>> {
+    await this.init
+    // 生图调度只需要资产，不构造资产包或加载分集摘要。
+    return { assets: JSON.parse(this.projectRow(id).assets) }
   }
   async summary(id: string) {
     await this.init
@@ -2288,6 +2293,55 @@ export class ScriptVideoStore {
       return { assets: next, result: description }
     })
   }
+  // 自定义分镜的绑定顺序由提示词和手动选择决定。图片到达只改变可用图片和缺图提示，
+  // 不必重新匹配整剧的角色、场次和台词。其他分镜和旧数据沿用完整校验。
+  private async updateBoundImages(row: ProjectRow, before: ScriptVideoProject['assets'],
+    assets: ScriptVideoProject['assets'], changed: Set<string>, encoded: string) {
+    const available = new Set<string>(assets.filter(a => a.image && a.kind !== 'audio').map(a => a.id))
+    if ([...changed].some(id => !available.has(id))) return false
+    type PlanIssue = NonNullable<ScriptVideoCard['assetPlan']>['issues'][number]
+    const resolved = (issue: PlanIssue) => issue.code === 'ASSET_PLAN_MISSING' &&
+      issue.usage === 'visual' && issue.candidateIds.length === 1 && changed.has(issue.candidateIds[0]!)
+    const updates: ScriptVideoProject['episodes'] = []
+    let deadline = performance.now() + 16
+    for (const episodeId of JSON.parse(row.episode_order) as string[]) {
+      if (performance.now() >= deadline) {
+        await yieldToRequests()
+        deadline = performance.now() + 16
+      }
+      const episode = this.catalog.episode(row.id, episodeId)?.episode
+      if (!episode) return false
+      let dirty = false
+      for (const card of episode.cards as (ScriptVideoCard & { videoUrl?: string; videoVersions?: ScriptVideoVersion[] })[]) {
+        const plan = card.assetPlan
+        if (!card.preservePromptFormat || !plan || !episode.assetPlan) return false
+        if (!scriptVideoReferencedAssetIds(card, assets).some(id => changed.has(id))) continue
+        plan.imageAssetIds = plan.assetIds.filter(id => available.has(id))
+        plan.issues = plan.issues.filter(issue => !resolved(issue))
+        if (card.status === 'ready' && card.videoUrl && !card.videoVersions?.length) card.videoVersions = listScriptVideoVersions(card)
+        card.version++
+        card.status = 'draft'
+        dirty = true
+      }
+      if (dirty) {
+        episode.assetPlan.issues = episode.assetPlan.issues.filter((issue: PlanIssue) => !resolved(issue))
+        updates.push(episode)
+      }
+    }
+    const db = this.catalog.db
+    db.transaction(() => {
+      const saved = db.prepare('UPDATE projects SET assets=?,revision=revision+1,version=version+1 WHERE id=? AND version=?')
+        .run(encoded, row.id, row.version)
+      if (!saved.changes) throw new ScriptVideoStoreError('项目刚刚更新，请重试', 409, 'CONFLICT')
+      for (const episode of updates) this.catalog.putEpisode(row.id, episode)
+      this.media.replaceProjectAssets(row.id, before, assets)
+    }).immediate()
+    const style = this.builtinStyleVersions.get(row.id)
+    if (style?.storage === row.version) style.storage++
+    this.media.scheduleCleanup()
+    return true
+  }
+
   // The image routes change job bookkeeping and image URLs only. Keep the same
   // project lock and storage-version check as ordinary edits. Never hold a SQLite
   // transaction while yielding to HTTP requests between affected episodes.
@@ -2308,17 +2362,20 @@ export class ScriptVideoStore {
             validateAsset(asset)
             if (asset.image !== before[index].image) imageChanges.add(asset.id)
           }
-          if (imageChanges.size) return { result, assets, imageChanges, record: this.readRecord(id) }
+          if (imageChanges.size) return { result, assets, imageChanges, row, before, encoded }
           this.catalog.db.prepare('UPDATE projects SET assets=?,revision=revision+1,version=version+1 WHERE id=?').run(encoded, id)
           const style = this.builtinStyleVersions.get(id)
           if (style?.storage === row.version) style.storage++
           return { result }
         }).immediate()
-        if (!snapshot.record) return snapshot.result
-        const { record, assets, imageChanges } = snapshot
-        record.project = await sanitizeProjectInBatches({ ...record.project, assets }, record.project, false, imageChanges)
-        record.project.revision++
+        if (!snapshot.row) return snapshot.result
+        const { row, before, assets, imageChanges, encoded } = snapshot
         try {
+          if (await this.updateBoundImages(row, before, assets, imageChanges, encoded)) return snapshot.result
+          const record = this.catalog.db.transaction(() => this.readRecord(id))()
+          if (record.storageVersion !== row.version) throw new ScriptVideoStoreError('项目刚刚更新，请重试', 409, 'CONFLICT')
+          record.project = await sanitizeProjectInBatches({ ...record.project, assets }, record.project, false, imageChanges)
+          record.project.revision++
           this.writeRecord(record)
           return snapshot.result
         } catch (error) {

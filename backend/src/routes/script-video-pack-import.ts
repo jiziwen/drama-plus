@@ -15,8 +15,7 @@ import {
 } from '../services/script-video-pack-export.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
 import { success } from '../utils/response.js'
-
-const MAX_UPLOAD_BYTES = 128 * 1024 * 1024
+import { MAX_PACK_UPLOAD_BYTES } from '../services/script-video-pack-parser.js'
 
 function parseConflictPolicy(raw: unknown): DramaPackConflictPolicy {
   return raw === 'skip' ? 'skip' : 'update'
@@ -38,7 +37,7 @@ async function readIncomingPack(c: Context): Promise<{
       throw new ScriptVideoStoreError('请上传 .json 或 .zip 格式的制作包文件', 400, 'INVALID_PACK')
     }
     const upload = file as File
-    if (upload.size <= 0 || upload.size > MAX_UPLOAD_BYTES) {
+    if (upload.size <= 0 || upload.size > MAX_PACK_UPLOAD_BYTES) {
       throw new ScriptVideoStoreError('制作包文件为空或超出 128MB 限制', 400, 'INVALID_PACK')
     }
     const buffer = Buffer.from(await upload.arrayBuffer())

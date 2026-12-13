@@ -42,6 +42,31 @@ function buildZip(entries: Array<{ name: string; data: Buffer | string }>): Prom
   })
 }
 
+test('大型制作包的清单可超过单个媒体上限，完整保留 320 集和 2036 项资产', async () => {
+  const pack = {
+    schema: 'drama-pack-v1',
+    assets: Array.from({ length: 2036 }, (_, i) => ({ name: '道具' + i, kind: 'prop' })),
+    episodes: Array.from({ length: 320 }, (_, i) => ({
+      number: i + 1, title: '第' + (i + 1) + '集', script: '剧本'.repeat(15000), segments: [],
+    })),
+  }
+  const json = Buffer.from(JSON.stringify(pack))
+  assert.ok(json.length > 25 * 1024 * 1024)
+  const zip = await buildZip([{ name: 'drama-pack.json', data: json }])
+  const parsed = await parseDramaPackUpload(zip, 'large.zip')
+  assert.equal(parsed.pack.episodes.length, 320)
+  assert.equal(parsed.pack.assets.length, 2036)
+  assert.equal(parsed.pack.episodes.at(-1)?.script, pack.episodes.at(-1)?.script)
+})
+
+test('放宽清单限制后仍拒绝超出 25 MB 的单个媒体文件，并指出文件名', async () => {
+  const zip = await buildZip([
+    { name: 'drama-pack.json', data: JSON.stringify(samplePack()) },
+    { name: 'images/large.png', data: Buffer.alloc(25 * 1024 * 1024 + 1) },
+  ])
+  await assert.rejects(parseDramaPackUpload(zip, 'media.zip'), /images\/large\.png.*25 MB/)
+})
+
 function samplePack(withImage = false): DramaPack {
   return {
     schema: 'drama-pack-v1',

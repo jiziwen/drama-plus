@@ -8,6 +8,10 @@ import { isScriptVideoVoiceAssetKind } from './script-video-voice-profile.js'
 const MAX_ZIP_ENTRIES = 500
 const MAX_ZIP_UNCOMPRESSED_BYTES = 200 * 1024 * 1024
 const MAX_SINGLE_MEDIA_BYTES = 25 * 1024 * 1024
+// 制作包清单包含整部剧的剧本和分镜，按独立 JSON 上传上限校验。
+export const MAX_PACK_UPLOAD_BYTES = 128 * 1024 * 1024
+const MAX_PACK_ASSETS = 10_000
+const MAX_PACK_EPISODES = 2_000
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp'])
 const AUDIO_EXTS = new Set(['.mp3', '.wav', '.m4a', '.aac', '.ogg', '.flac'])
 export const PACK_AUDIO_MIME: Record<string, string> = {
@@ -120,8 +124,8 @@ export const dramaPackSchema = z.object({
     title: z.string().trim().min(1).max(180).optional(),
     stylePreset: z.union([z.string().trim().min(1).max(120), packStylePresetObjectSchema]).optional(),
   }).optional(),
-  assets: z.array(packAssetSchema).max(1000),
-  episodes: z.array(packEpisodeSchema).max(200),
+  assets: z.array(packAssetSchema).max(MAX_PACK_ASSETS, '制作包资产不能超过 10000 项'),
+  episodes: z.array(packEpisodeSchema).max(MAX_PACK_EPISODES, '制作包分集不能超过 2000 集'),
 }).refine(
   data => data.assets.length > 0 || data.episodes.length > 0,
   { message: '制作包至少需要包含 1 项资产或 1 个分集' },
@@ -219,6 +223,10 @@ function parseRawPackJson(rawText: string, mediaFiles: Map<string, { data: Buffe
   return parsed
 }
 
+function isPackManifest(key: string) {
+  return key.includes('/') ? path.posix.basename(key).toLowerCase() === 'drama-pack.json' : key.toLowerCase().endsWith('.json')
+}
+
 function readZipEntries(buffer: Buffer): Promise<Map<string, Buffer>> {
   return new Promise((resolve, reject) => {
     yauzl.fromBuffer(buffer, { lazyEntries: true }, (openErr, zipfile) => {
@@ -258,6 +266,21 @@ function readZipEntries(buffer: Buffer): Promise<Map<string, Buffer>> {
           fail(err)
           return
         }
+        const manifest = isPackManifest(normalized)
+        const limit = manifest ? MAX_PACK_UPLOAD_BYTES : MAX_SINGLE_MEDIA_BYTES
+        const checkSize = (size: number) => {
+          if (size > limit) {
+            fail(new ScriptVideoStoreError(
+              `ZIP 内${manifest ? '清单' : '文件'}「${normalized}」解压后超过 ${limit / 1024 / 1024} MB 限制`, 400, 'INVALID_PACK'))
+            return false
+          }
+          if (totalBytes + size > MAX_ZIP_UNCOMPRESSED_BYTES) {
+            fail(new ScriptVideoStoreError('ZIP 制作包解压后总体积超过 200 MB 限制', 400, 'INVALID_PACK'))
+            return false
+          }
+          return true
+        }
+        if (!checkSize(entry.uncompressedSize)) return
         zipfile.openReadStream(entry, (streamErr, stream) => {
           if (streamErr || !stream) {
             fail(new ScriptVideoStoreError(`无法读取 ZIP 内文件：${normalized}`, 400, 'INVALID_PACK'))
@@ -267,10 +290,8 @@ function readZipEntries(buffer: Buffer): Promise<Map<string, Buffer>> {
           let entryBytes = 0
           stream.on('data', (chunk: Buffer) => {
             entryBytes += chunk.length
-            totalBytes += chunk.length
-            if (entryBytes > MAX_SINGLE_MEDIA_BYTES || totalBytes > MAX_ZIP_UNCOMPRESSED_BYTES) {
+            if (!checkSize(entryBytes)) {
               stream.destroy()
-              fail(new ScriptVideoStoreError('ZIP 制作包体积超出限制', 400, 'INVALID_PACK'))
               return
             }
             chunks.push(chunk)
@@ -278,6 +299,7 @@ function readZipEntries(buffer: Buffer): Promise<Map<string, Buffer>> {
           stream.on('error', err => fail(new ScriptVideoStoreError(`读取 ZIP 文件出错：${err.message}`, 400, 'INVALID_PACK')))
           stream.on('end', () => {
             if (failed) return
+            totalBytes += entryBytes
             files.set(normalized, Buffer.concat(chunks))
             zipfile.readEntry()
           })
@@ -297,8 +319,8 @@ export async function parseDramaPackUpload(buffer: Buffer, fileName: string): Pr
   const entries = await readZipEntries(buffer)
   const jsonKey = entries.has('drama-pack.json')
     ? 'drama-pack.json'
-    : [...entries.keys()].find(key => key.toLowerCase().endsWith('.json') && !key.includes('/'))
-      ?? [...entries.keys()].find(key => key.toLowerCase().endsWith('drama-pack.json'))
+    : [...entries.keys()].find(key => !key.includes('/') && isPackManifest(key))
+      ?? [...entries.keys()].find(isPackManifest)
   if (!jsonKey) {
     throw new ScriptVideoStoreError('ZIP 制作包内未找到 drama-pack.json', 400, 'INVALID_PACK')
   }

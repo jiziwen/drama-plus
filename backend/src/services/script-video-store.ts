@@ -1834,6 +1834,10 @@ export class ScriptVideoStore {
     await this.init
     return this.catalog.releasePersonalUngroupedResources(username)
   }
+  async playbackUrls(id: string) {
+    await this.init
+    return this.catalog.db.transaction(() => this.catalog.playbackUrls(id))()
+  }
   async summary(id: string) {
     await this.init
     return this.catalog.db.transaction(() => this.catalog.summary(this.syncBuiltinStyles(this.projectRow(id))))()

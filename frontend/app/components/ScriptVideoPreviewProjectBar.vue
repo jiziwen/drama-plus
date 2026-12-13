@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { ArrowDown, ArrowUp, Check, ChevronDown, Plus, Trash2 } from "lucide-vue-next";
 import BaseSelect from "~/components/BaseSelect.vue";
+import { scriptVideoRequest } from "~/utils/scriptVideoClient";
+import { playbackDurationLabel, type PlaybackDuration } from "~/utils/scriptVideoPlaybackDuration";
 import type { ScriptVideoEpisodeProgress } from "~/utils/scriptVideoPreview";
 
-type ProjectOption = { id: string; title: string };
+type ProjectOption = { id: string; title: string; revision?: number };
 
 const props = withDefaults(defineProps<{
   projects: ProjectOption[];
@@ -44,6 +46,29 @@ const deleteTitleId = useId();
 const deleteMessageId = useId();
 const pendingProject = ref<ProjectOption | null>(null);
 const selectedProject = computed(() => props.projects.find(project => project.id === props.projectId));
+const playback = ref<ReturnType<typeof playbackDurationLabel>>();
+watch([() => selectedProject.value?.id, () => selectedProject.value?.revision, projectMenuOpen],
+  ([id, , open], [previousId], onCleanup) => {
+    if (id !== previousId) playback.value = undefined;
+    if (!import.meta.client || !id || id === 'loading') return;
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = async () => {
+      try {
+        const stats = await scriptVideoRequest<PlaybackDuration>(
+          `/projects/${encodeURIComponent(id)}/playback-duration`, 'GET', undefined, controller.signal,
+        );
+        if (controller.signal.aborted) return;
+        playback.value = playbackDurationLabel(stats);
+        if (stats.pending) timer = setTimeout(refresh, 1200);
+      } catch {
+        if (controller.signal.aborted) return;
+        playback.value = { short: '时长暂不可用', detail: '读取项目时长失败，重新打开项目列表可重试' };
+      }
+    };
+    timer = setTimeout(refresh, id !== previousId || open ? 0 : 450);
+    onCleanup(() => { clearTimeout(timer); controller.abort(); });
+  }, { immediate: true });
 const confirmedCount = computed(
   () => props.episodes.filter((episode) => episode.confirmed).length,
 );
@@ -142,15 +167,20 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
           type="button"
           aria-label="选择创作项目"
           :aria-describedby="projectLabelId"
+          :title="playback?.detail"
           :aria-controls="projectMenuId"
           :aria-expanded="projectMenuOpen"
           :disabled="!projects.length"
           @click="projectMenuOpen = !projectMenuOpen"
         >
-          <span :id="projectLabelId">{{ selectedProject?.title || '暂无项目' }}</span>
+          <span :id="projectLabelId" class="project-caption">
+            <span>{{ selectedProject?.title || '暂无项目' }}</span>
+            <small v-if="playback">{{ playback.short }}</small>
+          </span>
           <ChevronDown :size="13" aria-hidden="true" />
         </button>
         <ul v-show="projectMenuOpen" :id="projectMenuId" class="project-options" aria-label="创作项目">
+          <li v-if="playback" class="project-playback-detail">{{ playback.detail }}</li>
           <li v-for="project in projects" :key="project.id" class="project-option">
             <button
               type="button"
@@ -344,6 +374,28 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.project-caption {
+  display: grid;
+  text-align: left;
+  line-height: 15px;
+}
+.project-caption small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--accent);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 13px;
+}
+.project-playback-detail {
+  padding: 5px 6px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
 .episode-picker :deep(.base-select-trigger) {
   min-height: 33px;
   height: 33px;
@@ -373,7 +425,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dismissProject
   z-index: 20;
   grid-column: 2 / 3;
   inset: calc(100% + 4px) 0 auto 0;
-  min-width: 145px;
+  min-width: min(252px, 80vw);
   max-height: min(280px, 38vh);
   overflow-y: auto;
   margin: 0;

@@ -9,7 +9,7 @@ const pending = new Map<string, Promise<string | null>>()
 const allowedFormats = 'mov,mp4,m4a,3gp,3g2,mj2,matroska,webm'
 const localInputOptions = ['-protocol_whitelist file', `-format_whitelist ${allowedFormats}`]
 
-function probePlaybackEnd(input: string): Promise<{ duration: number; videoEnd?: number } | null> {
+export function probePlaybackEnd(input: string): Promise<{ duration: number; videoEnd?: number } | null> {
   return new Promise(resolve => {
     execFile(ffprobePath, ['-v', 'error', '-protocol_whitelist', 'file', '-format_whitelist', allowedFormats,
       '-show_entries', 'format=duration:stream=codec_type,start_time,duration', '-of', 'json', input],

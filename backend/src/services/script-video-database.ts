@@ -5,6 +5,7 @@ import { isScriptVideoCustomStyleId, isScriptVideoStylePreset, type ScriptVideoS
 import { hasScriptVideoStoryboard, scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
+import { officialScriptVideoUrl } from './script-video-versions.js'
 import type { ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
 import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
 import type { ScriptVideoAssetExtractionTemplate } from './script-video-asset-extraction-mode.js'
@@ -79,6 +80,7 @@ function episodeSummary(episode: ScriptVideoProject['episodes'][number]) {
 
 export class ScriptVideoDatabase {
   readonly db: Database.Database
+  private playbackCache = new Map<string, { revision: number; urls: string[] }>()
   private assetPackageCache = new Map<string, { assetsJson: string; value: ReturnType<typeof buildScriptVideoAssetPackage> }>()
   constructor(directory: string) {
     this.db = new Database(path.join(directory, 'workspace.sqlite3'))
@@ -400,6 +402,27 @@ export class ScriptVideoDatabase {
     return this.db.prepare<[string, string], { document: string; revision: number; episodeRevision: number }>(`
       SELECT e.document,e.revision AS episodeRevision,p.revision FROM episodes e JOIN projects p ON p.id=e.project_id
       WHERE e.project_id=? AND e.id=?`).get(id, episodeId)
+  }
+
+  // 只解析发生变化的分集，避免每次统计都加载全项目的剧本、分镜和历史任务。
+  playbackUrls(projectId: string) {
+    const episodes = this.db.prepare<[string], Pick<EpisodeRow, 'id' | 'revision'>>(
+      'SELECT id,revision FROM episodes WHERE project_id=? ORDER BY id',
+    ).all(projectId)
+    const read = this.db.prepare<[string, string], { document: string }>(
+      `SELECT document FROM episodes WHERE project_id=? AND id=? AND instr(document, '"videoUrl"')>0`,
+    )
+    return episodes.flatMap(({ id, revision }) => {
+      const key = JSON.stringify([projectId, id])
+      const cached = this.playbackCache.get(key)
+      if (cached?.revision === revision) return cached.urls
+      const row = read.get(projectId, id)
+      const cards: Parameters<typeof officialScriptVideoUrl>[0][] = row ? JSON.parse(row.document).cards ?? [] : []
+      const urls = cards.flatMap(card => officialScriptVideoUrl(card) ?? [])
+      if (this.playbackCache.size >= 10_000) this.playbackCache.delete(this.playbackCache.keys().next().value!)
+      this.playbackCache.set(key, { revision, urls })
+      return urls
+    })
   }
 
   allEpisodes(row: ProjectRow) {

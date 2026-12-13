@@ -13,6 +13,7 @@ import { createScriptVideoAssetImages } from './script-video-asset-images.js'
 import { registerScriptVideoVoiceGenerationRoutes } from './script-video-voice-generation.js'
 import { registerScriptVideoCrossProjectImageRoutes } from './script-video-cross-project-images.js'
 import { listCrossProjectAudio } from '../services/script-video-cross-project-audio.js'
+import { ProjectPlaybackMeter } from '../services/script-video-playback-duration.js'
 import { listGalleryHomeMediaByScriptProject, resolveGalleryDramaForScriptProject, softDeleteGalleryForScriptProject } from './asset-gallery.js'
 import { Hono } from 'hono'
 import { randomUUID, createHash } from 'node:crypto'
@@ -1012,6 +1013,14 @@ export function createScriptVideoRoutes(
     } catch (e) {
       return respondError(c, e)
     }
+  })
+  const playbackMeter = new ProjectPlaybackMeter()
+  app.get('/projects/:id/playback-duration', async c => {
+    try {
+      const id = c.req.param('id')
+      c.header('Cache-Control', 'no-store')
+      return success(c, playbackMeter.read(id, await store.playbackUrls(id)))
+    } catch (e) { return respondError(c, e) }
   })
   app.get('/projects/:id/episodes/:episodeId', async c => {
     try {

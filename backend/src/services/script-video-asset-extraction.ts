@@ -12,8 +12,7 @@ import {
   scriptVideoSceneAssetLocation,
   scriptVideoSceneAssetVersionKey,
   scriptVideoSceneLocationKey,
-  scriptVideoSceneState,
-  scriptVideoSceneTime,
+  scriptVideoSceneHeaderContext,
   type ScriptVideoSceneTime,
 } from './script-video-asset-package.js'
 import type { MentionAsset } from './script-video-mentions.js'
@@ -656,22 +655,19 @@ function timedSceneHeadings(scenes: SourceScenes, chunk: Pick<Chunk, 'source' | 
     const locations = parseScriptVideoSceneLocations(scene.title)
     if (!locations.length) return []
     const prefix = chunk.source.script.slice(scene.start, Math.min(scene.end, scene.start + 2_400))
-    const lines = [...prefix.matchAll(/[^\r\n]+/gu)].slice(0, 5)
-    const timeLine = lines.find(line => /^[ \t]*(?:\*{1,2})?(?:时间|时段)(?:\*{1,2})?[：:]/u.test(line[0]))
-    const weatherLine = lines.find(line => /^[ \t]*(?:\*{1,2})?(?:天气(?:\/环境)?|环境|气象|状态)(?:\*{1,2})?[：:]/u.test(line[0]))
-    const separateTime = timeLine?.[0].replace(/^[^：:]*[：:]\s*/u, '').trim()
-    const separateWeather = weatherLine?.[0].replace(/^[^：:]*[：:]\s*/u, '').trim()
+    const context = scriptVideoSceneHeaderContext(prefix)
+    const { lines, timeLine } = context
     return locations.flatMap(location => {
       const locationLine = lines.find(line => line[0].includes(location.name))
       if (!locationLine) return []
       const headingOffset = scene.start + locationLine.index
       if (headingOffset < chunk.offset || headingOffset >= chunk.end) return []
-      const sourceTime = location.sourceTime ?? separateTime
-      const time = location.time ?? scriptVideoSceneTime(separateTime)
+      const sourceTime = location.sourceTime ?? context.sourceTime
+      const time = location.time ?? context.time
       if (!time || !sourceTime) return []
       const detectedState = location.state
         ? { state: location.state, sourceState: location.sourceState ?? location.state }
-        : scriptVideoSceneState(separateTime) ?? scriptVideoSceneState(separateWeather)
+        : context.state
       const effectiveLocation = {
         ...location,
         time,

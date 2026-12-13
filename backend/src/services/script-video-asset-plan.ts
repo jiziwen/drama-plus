@@ -136,7 +136,10 @@ function shotUses(shot: Pick<ScriptVideoShot, 'action' | 'dialogue'>, assets: As
 
 function sceneUses(text: string | undefined, scope: Scope | undefined, assets: Asset[], sourceOffset: number): Use[] {
   const places = assets.filter(asset => asset.kind === 'scene')
-  const location = scriptVideoSceneSectionLocation(text, scope?.scene)
+  // A transition makes all listed locations available to the episode. A shot
+  // without a specified location must not inherit a fictional combined place.
+  if (!text && scope && scope.locations.length > 1) return []
+  const location = (!text && scope?.locations[0]) || scriptVideoSceneSectionLocation(text, scope?.scene)
   if (location) {
     const matches = scriptVideoSceneAssetCandidates(places, location)
     if (matches.length || scope?.scene || /^(?:场景|地点)/u.test(text ?? '')) {

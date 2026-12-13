@@ -18,7 +18,7 @@ const placement = /^(?:室内|室外|内景|外景|内|外)$/u
 const outerPlacement = /^(?:内景|外景|内|外)$/u
 const outerSinglePlacement = /^(?:内|外)$/u
 const separator = '[\\s,，、;；|｜:：/／_\\-‐‑‒–—―·・]+'
-const weatherQualifier = '(?:暴雪|大雪|风雪夜|风雪|雪夜|雪日|雪景|雪天|下雪|飘雪|暴雨夜|雷雨夜|暴雨|大雨|雷雨|雨夜|雨日|雨景|雨天|下雨|大火|火海|着火|失火|焚毁|战损废墟|战损|废墟|坍塌|浓雾|大雾|迷雾|血雾|黑雾)'
+const weatherQualifier = '(?:下雪白天|下雨白天|暴雪|大雪|风雪夜|风雪|雪夜|雪日|雪景|雪天|下雪|飘雪|暴雨夜|雷雨夜|暴雨|大雨|雷雨|雨夜|雨日|雨景|雨天|下雨|大火|火海|着火|失火|焚毁|战损废墟|战损|废墟|坍塌|浓雾|大雾|迷雾|血雾|黑雾)'
 const outerQualifier = `(?:(?:次日|翌日|第二天)?(?:清晨|早晨|黎明|拂晓|上午|中午|正午|午后|下午|傍晚|黄昏|白天|日间|日景)|夜间|夜景|夜晚|深夜|午夜|雨夜|雪夜|风雪夜|雷雨夜|暴雨夜|半夜|凌晨|晚上|日内|日外|内日|外日|夜内|夜外|内夜|外夜|${weatherQualifier}|内景|外景|日|夜|内|外)`
 const leadingQualifier = new RegExp('^(' + outerQualifier + ')' + separator, 'u')
 const trailingQualifier = new RegExp('(' + separator + ')(' + outerQualifier + ')$', 'u')
@@ -33,6 +33,7 @@ const weatherStateRules: ReadonlyArray<[RegExp, string]> = [
 ]
 
 function sceneTimeWord(value: string): ScriptVideoSceneTime | undefined {
+  if (/^下[雨雪]白天$/u.test(value)) return '日间'
   if (day.test(value)) return '日间'
   if (night.test(value)) return '夜间'
 }
@@ -66,6 +67,16 @@ export function isScriptVideoSceneQualifier(value?: string): boolean {
   if (sceneQualifierSuffix.test(trimmed)) return true
   const terms = trimmed.split(qualifierList).filter(Boolean)
   return terms.length > 0 && terms.every(term => placement.test(term) || Boolean(sceneTimeWord(term)) || Boolean(sceneStateWord(term)) || sceneQualifierSuffix.test(term))
+}
+
+export function scriptVideoSceneHeaderContext(prefix: string) {
+  const lines = [...prefix.slice(0, 2400).matchAll(/[^\r\n]+/gu)].slice(0, 5)
+  const timeLine = lines.find(line => /^[ \t]*(?:\*{1,2})?(?:时间|时段)(?:\*{1,2})?[：:]/u.test(line[0]))
+  const weatherLine = lines.find(line => /^[ \t]*(?:\*{1,2})?(?:天气(?:\/环境)?|环境|气象|状态)(?:\*{1,2})?[：:]/u.test(line[0]))
+  const separateTime = timeLine?.[0].replace(/^[^：:]*[：:]\s*/u, '').trim()
+  const separateWeather = weatherLine?.[0].replace(/^[^：:]*[：:]\s*/u, '').trim()
+  return { lines, timeLine, sourceTime: separateTime, time: scriptVideoSceneTime(separateTime),
+    state: scriptVideoSceneState(separateTime) ?? scriptVideoSceneState(separateWeather) }
 }
 
 function customSceneState(value?: string): string | undefined {
@@ -118,7 +129,7 @@ function stripOuterSceneQualifiers(raw: string): { name: string; terms: string[]
   return { name, terms }
 }
 
-export function splitCompoundSceneSegments(text: string): string[] {
+export function splitCompoundSceneSegments(text: string, transitionsOnly = false): string[] {
   const parts: string[] = []
   let depth = 0
   let start = 0
@@ -133,8 +144,10 @@ export function splitCompoundSceneSegments(text: string): string[] {
       continue
     }
     if (depth > 0) continue
-    if (ch === '/' || ch === '／' || ch === '、' || ch === '与' || ch === '及') {
+    const arrow = ch === '→' || ch === '⇒' || ch === '➜' || (ch === '-' && text[i + 1] === '>')
+    if (arrow || (!transitionsOnly && '/／、与及'.includes(ch))) {
       parts.push(text.slice(start, i).trim())
+      if (ch === '-') i++
       start = i + 1
     }
   }
@@ -155,9 +168,16 @@ export function parseScriptVideoSceneLocation(value: string): ScriptVideoSceneLo
   }
 }
 
-/** Split compound scene headings joined by "/", "、", "与", or "及" into distinct physical locations. */
+/** A transition separates independent headings. The final place's weather is not a shared qualifier. */
 export function parseScriptVideoSceneLocations(value: string): ScriptVideoSceneLocation[] {
   const stripped = stripScriptVideoSceneHeadingPrefix(value)
+  const transitions = splitCompoundSceneSegments(stripped, true)
+  if (transitions.length > 1) {
+    const places = transitions.flatMap(parseScriptVideoSceneLocations)
+    const last = places.at(-1)
+    return places.map(place => place.time || !last?.time ? place
+      : { ...place, time: last.time, sourceTime: last.sourceTime })
+  }
   const { name: base, terms: outerTerms } = stripOuterSceneQualifiers(stripped)
   const outerJoined = outerTerms.join(' ')
   const outerTime = scriptVideoSceneTime(outerJoined)

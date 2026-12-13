@@ -2,13 +2,55 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { extractScriptVideoAssets, scriptVideoSceneAssetsFromHeadings } from '../src/services/script-video-asset-extraction.js'
 import { mergeProjectAssets } from '../src/routes/script-video-asset-extraction.js'
-import { buildScriptVideoAssetPackage, isScriptVideoSceneQualifier } from '../src/services/script-video-asset-package.js'
+import { planScriptVideoEpisodeAssets } from '../src/services/script-video-asset-plan.js'
+import { buildScriptVideoAssetPackage, isScriptVideoSceneQualifier, splitCompoundSceneSegments } from '../src/services/script-video-asset-package.js'
 
 const CUSTOM_TEMPLATE = {
   id: 'aet-test',
   name: '新版通用测试',
   content: '严格按结构化场头提取资产。',
 }
+
+test('箭头转场按独立地点提取，跨集复用且保留各自的时段和场次证据', async () => {
+  const names = ['陆家后山破木屋_屋外_白天', '青禾谷药田_室外_白天', '陆氏杂货铺_门外_夜']
+  const sources = [' → ', '→'].map((separator, i) => ({
+    title: '第' + (6 + i) + '集', episodeNumber: 6 + i,
+    script: ['**场次**：' + (6 + i) + '-03', '**场景**：' + names.join(separator), '**人物**：陆明', '陆明转身离去。'].join('\n'),
+  }))
+  const offline = scriptVideoSceneAssetsFromHeadings(sources)
+  assert.deepEqual(offline.map(a => a.name), names)
+  for (const asset of offline) {
+    assert.deepEqual(asset.sourceEpisodes, [6, 7])
+    assert.deepEqual(asset.occurrences?.map(o => o.sceneId), ['6-03', '7-03'])
+    assert.ok(!asset.imagePrompt?.includes('→'))
+  }
+  const items = await extractScriptVideoAssets(
+    { sources: [sources[0]!], existingAssets: [], kinds: ['scene'], customTemplate: CUSTOM_TEMPLATE },
+    async () => JSON.stringify({ reused: [], assets: [{
+      kind: 'scene', name: names.join(' → '), assetIdentity: names.join(' → '), imagePrompt: '错误的合并场景',
+    }] }),
+  )
+  assert.deepEqual(items.map(a => a.name).sort(), [...names].sort())
+  assert.deepEqual(splitCompoundSceneSegments('街口（标记甲→乙）→茶馆'), ['街口（标记甲→乙）', '茶馆'])
+})
+
+test('分集计划按转场逐个关联地点，不串用同地的日夜和雪景版本', () => {
+  const script = [
+    '**场次**：6-01', '**场景**：老街_室外_夜 → 山坡_室外_下雪白天',
+    '**场次**：6-02', '**场景**：老街_室外_白天 -> 山坡_室外_白天',
+    '**场次**：6-03', '**场景**：老街_室外_白天 → 老街_室外_夜',
+  ].join('\n')
+  const items = scriptVideoSceneAssetsFromHeadings([{ title: '第6集', episodeNumber: 6, script }])
+  assert.deepEqual(items.map(a => a.assetIdentity).sort(), ['老街_室外｜夜间', '老街_室外｜日间', '山坡_室外｜日间·雪', '山坡_室外｜日间'].sort())
+  // 已有资产可能使用旧的显示名，只能通过地点和版本标识复用。
+  const assets = items.map(a => ({ id: a.name, name: a.assetIdentity, kind: a.kind, assetIdentity: a.assetIdentity }))
+  const plan = planScriptVideoEpisodeAssets({ script, episodeNumber: 6, assets })
+  assert.deepEqual(plan.scenes.map(s => s.assetIds.sort()), [
+    ['老街_室外_夜', '山坡_室外_下雪白天'].sort(),
+    ['老街_室外_白天', '山坡_室外_白天'].sort(),
+    ['老街_室外_白天', '老街_室外_夜'].sort(),
+  ])
+})
 
 test('结构化场头白名单：场景完全保留原名并区分室内/室外，且正文简称不误杀场头已列出的道具与生物', async () => {
   assert.equal(isScriptVideoSceneQualifier('室内'), true)

@@ -1,6 +1,9 @@
 import { scriptVideoCharacterBase } from './script-video-asset-identity.js'
 import {
   parseScriptVideoSceneLocation,
+  parseScriptVideoSceneLocations,
+  scriptVideoSceneHeaderContext,
+  splitCompoundSceneSegments,
   scriptVideoSceneAssetLocation,
   scriptVideoSceneLocationKey,
   scriptVideoSceneState,
@@ -136,6 +139,15 @@ function sourceLocation(scene?: Scene) {
   return scene && parseScriptVideoSceneLocation(sceneLabel(scene))
 }
 
+function sourceLocations(scene: Scene | undefined, text: string): Location[] {
+  if (!scene) return []
+  const title = sceneLabel(scene)
+  const locations = splitCompoundSceneSegments(title, true).length > 1
+    ? parseScriptVideoSceneLocations(title) : [sourceLocation(scene)].filter((item): item is Location => !!item)
+  const context = scriptVideoSceneHeaderContext(text)
+  return locations.map(place => ({ ...place, time: place.time ?? context.time, state: place.state ?? context.state?.state }))
+}
+
 function evidenceScene(script: string, scenes: Scene[], quote: string, offset: number, recorded?: string) {
   if (script.slice(offset, offset + quote.length) !== quote) {
     offset = script.indexOf(quote)
@@ -151,7 +163,7 @@ export function scriptVideoSourceAssetMap(input: Pick<ScriptVideoInput, 'script'
   const scenes = scriptVideoAssetSourceScenes(script)
   const scopes = (scenes.length ? scenes : [undefined]).map(scene => {
     const text = scene ? script.slice(scene.start, scene.end) : script
-    return { scene, text, scan: scanScriptVideoSourceEvidence(text, input.assets) }
+    return { scene, text, locations: sourceLocations(scene, text), scan: scanScriptVideoSourceEvidence(text, input.assets) }
   })
   const byScene = new Map(scopes.map(scope => [scope.scene?.id, scope]))
   const sourceAssets = new Map(input.assets.filter(asset => kinds.has(asset.kind)).map(asset => [asset.id, asset]))
@@ -178,20 +190,18 @@ export function scriptVideoSourceAssetMap(input: Pick<ScriptVideoInput, 'script'
       const matched = evidenceScene(script, scenes, evidence.quote, evidence.offset, evidence.sceneId)
       if (!matched) continue
       const scope = byScene.get(matched.scene?.id)
-      const location = sourceLocation(matched.scene)
-      if (asset.kind === 'scene' && location && matchesLocation(asset, location.name)) continue
+      if (asset.kind === 'scene' && scope?.locations.some(place => matchesLocation(asset, place.name))) continue
       const source = scope?.text ?? script
       if (untrustedSourceLabel(asset, evidence.label) && !scriptVideoSourceDeclaresCharacter(asset, evidence.label, source, scope?.scan)) continue
       if (!scriptVideoSourceQuoteSupportsAsset(source, { ...evidence, offset: matched.offset - (matched.scene?.start ?? 0) }, asset, scope?.scan)) continue
       record(asset, evidence.label, matched.scene, evidence.quote)
     }
   }
-  for (const { scene, text, scan } of scopes) {
-    const location = sourceLocation(scene)
+  for (const { scene, text, scan, locations } of scopes) {
     const recordUse = (id: string, label: string) => {
       const asset = sourceAssets.get(id)
       label = label.replace(/^@/u, '').trim()
-      if (asset?.kind === 'scene' && location && matchesLocation(asset, location.name)) return
+      if (asset?.kind === 'scene' && locations.some(place => matchesLocation(asset, place.name))) return
       if (asset && label && (!untrustedSourceLabel(asset, label) || scriptVideoSourceDeclaresCharacter(asset, label, text, scan))) record(asset, label, scene)
     }
     for (const hit of scan.mentions) {
@@ -200,7 +210,7 @@ export function scriptVideoSourceAssetMap(input: Pick<ScriptVideoInput, 'script'
     for (const problem of scan.problems) {
       for (const id of problem.candidateIds ?? []) recordUse(id, text.slice(problem.start, problem.end))
     }
-    if (location) for (const asset of scriptVideoSceneAssetCandidates(input.assets, location)) {
+    for (const location of locations) for (const asset of scriptVideoSceneAssetCandidates(input.assets, location)) {
       record(asset, location.name, scene)
     }
   }

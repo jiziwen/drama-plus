@@ -24,6 +24,9 @@ export function publicMediaBaseUrl(): string | null {
   return base.href.replace(/\/+$/, '')
 }
 
+// 同一张图可能在一个批次中重复引用，避免并发替换同一文件和重复上传。
+const preparingImages = new Map<string, Promise<void>>()
+
 async function imageWithMatchingExtension(root: string, local: string, relative: string, size: number, mtimeMs: number) {
   const extension = path.extname(relative).toLowerCase()
   const actualExtension = await matchReferenceImageExtension(local, extension)
@@ -32,13 +35,22 @@ async function imageWithMatchingExtension(root: string, local: string, relative:
   const hash = createHash('sha256').update(JSON.stringify([relative, size, mtimeMs])).digest('hex')
   const cached = 'reference-images/' + hash + actualExtension
   const output = path.join(root, cached)
-  if ((await fs.stat(output).catch(() => null))?.size === size) return cached
+  let pending = preparingImages.get(output)
+  if (!pending) {
+    pending = cacheImage(local, output, size).finally(() => { preparingImages.delete(output) })
+    preparingImages.set(output, pending)
+  }
+  await pending
+  return cached
+}
+
+async function cacheImage(local: string, output: string, size: number) {
+  if ((await fs.stat(output).catch(() => null))?.size === size) return
   await fs.mkdir(path.dirname(output), { recursive: true })
   const temporary = output + '.' + randomUUID() + '.tmp'
   try {
     await fs.copyFile(local, temporary)
     await fs.rename(temporary, output)
-    return cached
   } finally {
     await fs.rm(temporary, { force: true }).catch(() => {})
   }

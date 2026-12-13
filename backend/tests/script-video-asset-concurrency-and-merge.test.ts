@@ -27,9 +27,10 @@ const isolatedDbDir = mkdtempSync(join(tmpdir(), 'sv-concurrent-db-'))
 process.env.SQLITE_PATH = join(isolatedDbDir, 'test.sqlite3')
 process.env.HUOBAO_DATA_DIR = isolatedDbDir
 process.env.MYSQL_AUTO_IMPORT = 'false'
-const { createScriptVideoRoutes } = await import('../src/routes/script-video.js')
+const { createScriptVideoRoutes, scriptVideoStore } = await import('../src/routes/script-video.js')
 after(async () => {
   const { db } = await import('../src/db/index.js')
+  await scriptVideoStore.close()
   db.$client.close()
   rmSync(isolatedDbDir, { recursive: true, force: true })
 })
@@ -38,14 +39,22 @@ const errHandler = (c: any, error: unknown) =>
   c.json({ message: String(error), errorCode: error instanceof ScriptVideoStoreError ? error.code : 'ERROR' },
     error instanceof ScriptVideoStoreError ? error.status : 500)
 
-test('默认 5 路并发批量提取：峰值正好 5 路并发、后浪读取前浪最新资产、全集标记就绪', async () => {
+for (const limit of [5, 10]) test(`批量提取峰值 ${limit} 路，排队分集读取最新资产并合并关联`, async t => {
+  const previous = process.env.SCRIPT_VIDEO_ASSET_EXTRACTION_CONCURRENCY
+  t.after(() => {
+    if (previous === undefined) delete process.env.SCRIPT_VIDEO_ASSET_EXTRACTION_CONCURRENCY
+    else process.env.SCRIPT_VIDEO_ASSET_EXTRACTION_CONCURRENCY = previous
+  })
+  if (limit === 5) delete process.env.SCRIPT_VIDEO_ASSET_EXTRACTION_CONCURRENCY
+  else process.env.SCRIPT_VIDEO_ASSET_EXTRACTION_CONCURRENCY = String(limit)
+  const count = limit + 2
   const dir = await mkdtemp(join(tmpdir(), 'sv-concurrent-batch-'))
   const store = new ScriptVideoStore(dir)
   try {
-    const project = await store.create('七集并发测试')
+    const project = await store.create('分集并发测试')
     const baseEp = project.episodes[0]
     baseEp.script = '第1集剧本：方闲在客栈现身。'
-    for (let num = 2; num <= 7; num++) {
+    for (let num = 2; num <= count; num++) {
       project.episodes.push({
         ...structuredClone(baseEp),
         id: `ep-${num}`,
@@ -65,7 +74,7 @@ test('默认 5 路并发批量提取：峰值正好 5 路并发、后浪读取�
       peak = Math.max(peak, active)
       const epNum = input.sources[0].episodeNumber!
       seenExistingByEp.set(epNum, input.existingAssets.map(a => a.name))
-      await pause(epNum <= 5 ? 60 : 20)
+      await pause(epNum <= limit ? 60 : 20)
       active--
       return [
         {
@@ -89,6 +98,12 @@ test('默认 5 路并发批量提取：峰值正好 5 路并发、后浪读取�
       ]
     })
 
+    const rejected = await app.request(`/projects/${project.id}/assets/extract/batch`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ concurrency: Math.max(8, limit) + 1 }),
+    })
+    assert.equal(rejected.status, 400)
     const res = await app.request(`/projects/${project.id}/assets/extract/batch`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -96,29 +111,28 @@ test('默认 5 路并发批量提取：峰值正好 5 路并发、后浪读取�
     })
     assert.equal(res.status, 201)
     const body = (await res.json()).data
-    assert.equal(body.started, 7)
-    assert.equal(body.concurrency, DEFAULT_ASSET_EXTRACTION_CONCURRENCY)
+    assert.equal(body.started, count)
+    assert.equal(body.concurrency, limit)
     assert.equal(DEFAULT_ASSET_EXTRACTION_CONCURRENCY, 5)
 
     for (let i = 0; i < 120; i++) {
       const jobsRes = await app.request(`/projects/${project.id}/assets/extract/jobs`)
-      const { jobs } = (await jobsRes.json()).data
+      const { jobs, concurrency } = (await jobsRes.json()).data
+      assert.equal(concurrency, limit)
       if (jobs.every((j: any) => j.status !== 'running')) break
       await pause(15)
     }
 
-    assert.equal(peak, 5)
-    // Wave 2 episodes (6 & 7) should have observed Wave 1's freshly merged '方闲'
-    assert.ok(seenExistingByEp.get(6)?.includes('方闲'))
-    assert.ok(seenExistingByEp.get(7)?.includes('方闲'))
-
+    assert.equal(peak, limit)
+    for (let num = limit + 1; num <= count; num++) {
+      assert.ok(seenExistingByEp.get(num)?.includes('方闲'))
+    }
     const saved = await store.get(project.id)
-    assert.deepEqual(saved.episodes.map(e => e.assetExtractionReady), [true, true, true, true, true, true, true])
+    assert.deepEqual(saved.episodes.map(e => e.assetExtractionReady), Array(count).fill(true))
     const fangXian = saved.assets.filter(a => a.name === '方闲')
     assert.equal(fangXian.length, 1)
-    assert.deepEqual(fangXian[0].sourceEpisodes, [1, 2, 3, 4, 5, 6, 7])
-    // 1 shared 方闲 + 7 unique episode characters = 8
-    assert.equal(saved.assets.length, 8)
+    assert.deepEqual(fangXian[0].sourceEpisodes, Array.from({ length: count }, (_, i) => i + 1))
+    assert.equal(saved.assets.length, count + 1)
   } finally {
     await store.close()
     await rm(dir, { recursive: true, force: true })

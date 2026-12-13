@@ -1149,10 +1149,12 @@ test('资产生成中时在顶栏、本集资产卡与项目资产列表外部�
   ).outputText
   const replacingImages = ref(new Set())
   const voiceRunningIds = new Set(['hero-1', 'hero-2'])
+  const imageQueueStatus = ref({ savingIds: ['saved'] })
   const ctx = runInNewContext(
     workSource + '\n;({ assetActiveWorkLabel, subjectActiveWorkLabel, managedPackageGeneratingLabel, countGeneratingAssets })',
     {
       currentProject: ref({ id: 'p1' }),
+      imageQueueStatus,
       replacingImages,
       assetImageRunning: asset => asset.imageStatus === 'generating',
       voiceIsGenerating: asset => voiceRunningIds.has(asset.id),
@@ -1166,12 +1168,21 @@ test('资产生成中时在顶栏、本集资产卡与项目资产列表外部�
   const idle = { id: 'a2' }
 
   assert.equal(ctx.assetActiveWorkLabel(imgBusy), '生成中')
+  const saving = { ...imgBusy, id: 'saved', image: '/static/images/old.png' }
+  assert.equal(ctx.managedPackageGeneratingLabel({ primary: { asset: saving }, children: [] }), '已生成，等待保存')
+  assert.equal(ctx.assetActiveWorkLabel({ ...saving, imageStatus: 'completed' }), '')
+  imageQueueStatus.value = undefined
+  assert.equal(ctx.assetActiveWorkLabel(saving), '生成中')
   assert.equal(ctx.assetActiveWorkLabel(voiceShared1), '声音生成中')
   assert.equal(ctx.assetActiveWorkLabel(idle), '')
   assert.equal(ctx.subjectActiveWorkLabel([{ asset: imgBusy }, { asset: idle }]), '生成中')
   assert.equal(ctx.managedPackageGeneratingLabel({ primary: { asset: idle }, children: [{ asset: imgBusy }] }), '生成中')
   assert.equal(ctx.managedPackageGeneratingLabel({ primary: { asset: imgBusy }, children: [{ asset: voiceShared1 }] }), '生成中（2）')
   // 同一个共享声线在多个造型上只计 1 项，不重复翻倍
+  assert.equal(ctx.managedPackageGeneratingLabel({ primary: { asset: voiceShared1 }, children: [{ asset: voiceShared2 }] }), '声音生成中')
+  assert.equal(ctx.subjectActiveWorkLabel([{ asset: voiceShared1 }, { asset: voiceShared2 }]), '声音生成中')
+  assert.equal(ctx.managedPackageGeneratingLabel({ primary: { asset: imgBusy }, children: [{ asset: voiceShared1 }, { asset: voiceShared2 }] }), '生成中（2）')
+  assert.equal(ctx.subjectActiveWorkLabel([{ asset: voiceShared1 }, { asset: { ...voiceShared2, voiceProfile: { id: 'vp-other' } } }]), '生成中（2）')
   assert.equal(ctx.countGeneratingAssets([imgBusy, voiceShared1, voiceShared2, idle]), 2)
 
   assert.match(source, /class="btn btn-sm vp-project-assets"[\s\S]*?生成中 \{\{ projectGeneratingAssetsCount \}\}/u)

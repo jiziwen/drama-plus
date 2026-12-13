@@ -7,6 +7,7 @@ import sharp from 'sharp'
 import { Agent } from 'undici'
 import { v4 as uuid } from 'uuid'
 import { STORAGE_ROOT } from './paths.js'
+import { mirrorStoredMedia } from '../services/media-cos-mirror.js'
 import { recordedFetch as fetch } from '../services/api-call-log.js'
 
 const IMAGE_DOWNLOAD_TIMEOUT_MS = 120_000
@@ -84,6 +85,7 @@ export async function saveUploadedFile(data: ArrayBuffer | Buffer, subDir: strin
     await fs.promises.rm(filePath, { force: true }).catch(() => {})
     throw error
   }
+  mirrorStoredMedia(filePath)
   return `static/${subDir}/${filename}`
 }
 
@@ -112,6 +114,7 @@ export async function generateImageThumb(relativePath: string, thumbnail?: Buffe
     const destination = getAbsolutePath(thumbRel)
     if (thumbnail) await fs.promises.writeFile(destination, thumbnail)
     else await imageThumbnail(getAbsolutePath(relativePath)).toFile(destination)
+    mirrorStoredMedia(destination)
     return thumbRel
   } catch (err) {
     console.warn(`[storage] 缩略图生成失败 ${relativePath}:`, (err as Error).message)
@@ -136,6 +139,7 @@ export function scheduleImageThumb(relativePath: string, sourceBuffer?: Buffer):
     try {
       await fs.promises.writeFile(temp, thumbnail, { flag: 'wx' })
       await fs.promises.rename(temp, destination)
+      mirrorStoredMedia(destination)
     } catch {
       await fs.promises.rm(temp, { force: true }).catch(() => {})
     }
@@ -177,6 +181,7 @@ export async function readStoredImageThumbnail(urlPath: string): Promise<Buffer 
       try {
         await fs.promises.writeFile(temp, thumbnail, { flag: 'wx' })
         await fs.promises.rename(temp, destination)
+        mirrorStoredMedia(destination)
       } catch {
         // Return the generated preview even if the disk cache is unavailable.
         await fs.promises.rm(temp, { force: true }).catch(() => {})

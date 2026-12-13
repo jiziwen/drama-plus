@@ -26,7 +26,7 @@ import { completeScriptVideoSceneReferences } from './script-video-asset-binding
 import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { planScriptVideoEpisodeAssets } from './script-video-asset-plan.js'
 import { episodeAssetSourceDigest, scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
-import { getScriptVideoVoiceInputs, scriptVideoVoiceSource, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from './script-video-delivery.js'
+import { createScriptVideoVoiceInputReader, getScriptVideoVoiceInputs, scriptVideoVoiceSource, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from './script-video-delivery.js'
 import { sceneGradedStyle } from './script-video-lighting-delivery.js'
 import { buildScriptVideoEpisodeLightingPlan } from './script-video-lighting-plan.js'
 import type { ScriptVideoStoryboardCheckpoint, ScriptVideoStoryboardProgress } from './script-video-ai.js'
@@ -1361,7 +1361,14 @@ let defaultStore: ScriptVideoStore | undefined
 export function getDefaultScriptVideoStore(): ScriptVideoStore {
   return defaultStore ??= new ScriptVideoStore()
 }
+type VoiceWrite = {
+  apply: (assets: ScriptVideoProject['assets']) => { assets?: ScriptVideoProject['assets']; result: unknown }
+  resolve: (result: unknown) => void
+  reject: (error: unknown) => void
+}
+
 export class ScriptVideoStore {
+  private voiceWrites = new Map<string, VoiceWrite[]>()
   private locks = new Map<string, Promise<void>>()
   private builtinStyleVersions = new Map<string, { source: string; storage: number; hasBuiltin: boolean }>()
   private normalizedEpisodeCache = new Map<string, { rawDocument: string; assetsJson: string; sharedJson: string; normalizedJson: string }>()
@@ -2283,7 +2290,7 @@ export class ScriptVideoStore {
   async saveCharacterVoiceDescription(
     projectId: string, assetId: string, description: ScriptVideoVoiceDescription,
   ): Promise<ScriptVideoVoiceDescription> {
-    return this.mutateAssets(projectId, assets => {
+    return this.mutateVoiceAssets(projectId, assets => {
       const index = assets.findIndex(asset => asset.id === assetId && isScriptVideoVoiceAssetKind(asset.kind))
       const asset = assets[index]
       if (!asset) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
@@ -2295,6 +2302,110 @@ export class ScriptVideoStore {
       return { assets: next, result: description }
     })
   }
+  // 仅供服务端音频、音色描述回填。回调不得修改原数组，版本冲突时会基于最新资产重算。
+  mutateVoiceAssets<T>(id: string, apply: (assets: ScriptVideoProject['assets']) => {
+    assets?: ScriptVideoProject['assets']; result: T
+  }): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+      let queue = this.voiceWrites.get(id)
+      if (!queue) {
+        this.voiceWrites.set(id, queue = [])
+        setTimeout(() => void this.flushVoiceWrites(id), 180)
+      }
+      queue.push({ apply, resolve: value => resolve(value as T), reject })
+    })
+  }
+
+  private async flushVoiceWrites(id: string) {
+    const queue = this.voiceWrites.get(id)!
+    while (queue.length) {
+      const batch = queue.splice(0)
+      try {
+        await this.init
+        const save = async (locked: boolean) => {
+          const row = this.projectRow(id)
+          const before = JSON.parse(row.assets) as ScriptVideoProject['assets']
+          let assets = before
+          const deliver = batch.map(item => {
+            try {
+              const next = item.apply(assets)
+              if (next.assets) {
+                for (const [index, asset] of next.assets.entries()) {
+                  if (asset !== assets[index]) validateAsset(asset)
+                }
+                assets = next.assets
+              }
+              return () => item.resolve(next.result)
+            } catch (error) {
+              // 角色被删除或用户已换音，只拒绝这一条。
+              return () => item.reject(error)
+            }
+          })
+          const encoded = JSON.stringify(assets)
+          if (encoded !== row.assets) {
+            const updates = await this.changedVoiceEpisodes(row, before, assets)
+            const commit = () => this.commitMediaAssets(row, before, assets, encoded, updates)
+            if (locked) commit()
+            else await this.exclusive(id, async () => commit())
+          }
+          for (const finish of deliver) finish()
+        }
+        // 耗时的分镜比对不占项目锁，让图片先保存。只在连续冲突后才串行重算，避免饿死。
+        for (let attempt = 0; ; attempt++) {
+          try {
+            if (attempt < 2) await save(false)
+            else await this.exclusive(id, () => save(true))
+            break
+          } catch (error) {
+            if (!(error instanceof ScriptVideoStoreError) || error.code !== 'CONFLICT' || attempt >= 3) throw error
+          }
+        }
+      } catch (error) {
+        for (const item of batch) item.reject(error)
+      }
+    }
+    this.voiceWrites.delete(id)
+  }
+
+  private async changedVoiceEpisodes(row: ProjectRow, before: ScriptVideoProject['assets'], assets: ScriptVideoProject['assets']) {
+    const updates: ScriptVideoProject['episodes'] = []
+    const ids = changedVoiceAssetIds(before, assets)
+    if (!ids.length) return updates
+    const changed = new Set(ids)
+    const readBefore = createScriptVideoVoiceInputReader(before)
+    const readAfter = createScriptVideoVoiceInputReader(assets)
+    const style = JSON.parse(row.shared).settings?.stylePreset
+    const names = assets.filter(a => changed.has(a.id)).flatMap(a =>
+      [a.name, ...(a.aliases ?? [])].map((name: string) => name.trim()).filter(Boolean))
+    let deadline = performance.now() + 12
+    for (const episodeId of JSON.parse(row.episode_order) as string[]) {
+      const episode = this.catalog.episode(row.id, episodeId)?.episode
+      if (!episode) throw new ScriptVideoStoreError('分集刚刚更新，请重试', 409, 'CONFLICT')
+      const options = { model: episode.modelName, provider: episode.modelProvider,
+        cast: episode.production?.characters, stylePreset: episode.production?.stylePreset || style }
+      let dirty = false
+      for (const card of episode.cards) {
+        if (performance.now() >= deadline) {
+          await yieldToRequests()
+          deadline = performance.now() + 12
+        }
+        if (card.status === 'ready' && card.videoUrl) continue
+        // 原样提示词只从明示名称、音色和手选素材取声。编辑稿及旧格式保留完整解析。
+        if (card.preservePromptFormat && !card.finalPromptEdit && !card.manuallyAdded &&
+            !card.manualAssetIds?.some((id: string) => changed.has(id)) &&
+            !names.some(name => card.prompt?.includes(name))) continue
+        const previous = readBefore(card, options)
+        const next = readAfter(card, options)
+        if (!ids.some(id => previous.get(id) !== next.get(id))) continue
+        card.version = (Number(card.version) || 0) + 1
+        card.status = 'draft'
+        dirty = true
+      }
+      if (dirty) updates.push(episode)
+    }
+    return updates
+  }
+
   // 自定义分镜的绑定顺序由提示词和手动选择决定。图片到达只改变可用图片和缺图提示，
   // 不必重新匹配整剧的角色、场次和台词。其他分镜和旧数据沿用完整校验。
   private async updateBoundImages(row: ProjectRow, before: ScriptVideoProject['assets'],
@@ -2330,6 +2441,12 @@ export class ScriptVideoStore {
         updates.push(episode)
       }
     }
+    this.commitMediaAssets(row, before, assets, encoded, updates)
+    return true
+  }
+
+  private commitMediaAssets(row: ProjectRow, before: ScriptVideoProject['assets'], assets: ScriptVideoProject['assets'],
+    encoded: string, updates: ScriptVideoProject['episodes']) {
     const db = this.catalog.db
     db.transaction(() => {
       const saved = db.prepare('UPDATE projects SET assets=?,revision=revision+1,version=version+1 WHERE id=? AND version=?')
@@ -2341,7 +2458,6 @@ export class ScriptVideoStore {
     const style = this.builtinStyleVersions.get(row.id)
     if (style?.storage === row.version) style.storage++
     this.media.scheduleCleanup()
-    return true
   }
 
   // The image routes change job bookkeeping and image URLs only. Keep the same

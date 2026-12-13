@@ -32,8 +32,10 @@ import { attachRequestOwnerContext } from './services/user-access.js'
 import { requestLogger, errorHandler } from './middleware/logger.js'
 import { imageServerLoad, startImageLoadMonitor } from './services/script-video-image-load.js'
 import { resumeInterruptedTasks } from './services/generation.js'
-import { SIGNED_REFERENCE_MEDIA_PATH, signedReferenceMediaRoutes } from './services/signed-reference-media.js'
-import { DATA_ROOT } from './utils/paths.js'
+import { SIGNED_REFERENCE_MEDIA_PATH, createSignedReferenceMediaRoutes } from './services/signed-reference-media.js'
+import { createMissingCosMediaReader } from './services/media-cos-read.js'
+import { createCosReadAccess } from './services/media-cos-read-access.js'
+import { registerStaticMediaRoutes } from './routes/static-media.js'
 import { localSiteCredentials } from './utils/private-access.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -72,8 +74,9 @@ app.get('/api/v1/health', (c) => c.json({
 
 // API routes
 const api = new Hono()
+const readMissingMedia = createMissingCosMediaReader(createCosReadAccess(id => scriptVideoStore.projectMeta(id)))
 api.route('/site-session', siteSession)
-api.route(SIGNED_REFERENCE_MEDIA_PATH, signedReferenceMediaRoutes)
+api.route(SIGNED_REFERENCE_MEDIA_PATH, createSignedReferenceMediaRoutes(readMissingMedia))
 api.route('/libtv', libtvCallbackRoutes)
 api.use('*', requireLocalSiteSession)
 api.use('*', attachRequestOwnerContext)
@@ -101,15 +104,8 @@ api.route('/agy-cli', agyCli)
 
 app.route('/api/v1', api)
 
-// Serve static files (storage)
-// 生成的图片/视频按 uuid 命名、内容不变，标记为 immutable 让浏览器长缓存
-app.use('/static/*', requireLocalSiteSession, async (c, next) => {
-  await next()
-  if (c.res.ok) c.header('Cache-Control', localSiteLogin ? 'private, no-store' : 'public, max-age=31536000, immutable')
-})
-app.use('/static/*', serveStatic({ root: DATA_ROOT }))
-// 缺失的素材应返回 404，避免把前端页面当图片缓存。
-app.get('/static/*', c => c.text('素材不存在', 404, { 'Cache-Control': 'no-store' }))
+app.use('/static/*', requireLocalSiteSession)
+registerStaticMediaRoutes(app, localSiteLogin, readMissingMedia)
 
 // Serve frontend (production build) — 桌面版由主进程注入 FRONTEND_DIST（resources/frontend）
 const distPath = process.env.FRONTEND_DIST || path.join(projectRoot, 'frontend', 'dist')

@@ -52,6 +52,7 @@ type ImageAsset = ScriptVideoAssetImageFields & {
 }
 type ImageRequest = {
   owner: ImageOwner
+  taskId?: number
   context: ReturnType<typeof AsyncLocalStorage.snapshot>
   retries: number
   prompt: string
@@ -259,6 +260,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
         return
       }
 
+      item.taskId = taskId
       await publish(owner, { imageTaskId: taskId })
       const deadline = Date.now() + 14 * 60_000
       do {
@@ -285,6 +287,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
         }
       } while (Date.now() < deadline)
     } finally {
+      delete item.taskId
       if (controllers.get(owner.requestId) === controller) controllers.delete(owner.requestId)
     }
   }
@@ -386,10 +389,19 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     const configs = new Set([...current, ...waiting].map(item => item.selection.configId))
     const limitsInUse = [...configs].map(id => limitFor(id))
     const { assets } = await store.imageAssetSnapshot(projectId)
+    // 任务号的写回也可能在等待项目锁。用本次请求的实际任务判断，不能把重画前的旧图当作新结果。
+    const pending = new Map(assets.filter(asset => asset.imageStatus === 'generating')
+      .map(asset => [asset.imageRequestId, asset.id]))
+    const savingIds = current.flatMap(({ owner, taskId }) => {
+      if (!taskId || pending.get(owner.requestId) !== owner.assetId) return []
+      const task = dependencies.readImageTask(owner, taskId)
+      return task?.status === 'completed' && imageUpdate(task).imageStatus === 'completed' ? [owner.assetId] : []
+    })
     const settled = assets.flatMap(({ id, image, imageBatchId, imageStatus, imageError, imageTaskId }) =>
       !imageBatchId || imageStatus === 'generating' ? [] : [{ id, image, imageBatchId, imageStatus, imageError, imageTaskId }])
     return success(c, {
       active: current.length, queued: waiting.length, settled,
+      ...(savingIds.length && { savingIds }),
       limit: Math.min(dispatchLimit(), limitsInUse.reduce((sum, state) => sum + state.limit, 0)),
       pressure: dependencies.serverLoad.reason,
       cooling: limitsInUse.some(state => state.resumeAt > Date.now()),

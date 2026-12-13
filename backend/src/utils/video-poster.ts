@@ -7,6 +7,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { STORAGE_ROOT } from './paths.js'
 import { ffmpeg, checkFfmpegSuite } from './ffmpeg.js'
 import { downloadVideo } from '../services/video-download.js'
+import { mirrorStoredMedia } from '../services/media-cos-mirror.js'
 import { writeStableTailFrame, type TailShotRange } from './video-tail-frame.js'
 
 /** 由视频相对路径推导海报帧路径：static/videos/x.mp4 → static/videos/x_poster.jpg */
@@ -79,6 +80,7 @@ export async function extractVideoTailFrame(source: string, range?: TailShotRang
       try {
         if (!await writeStableTailFrame(input, folder, temporary, range) || !await hasJpeg(temporary)) return null
         await fs.rename(temporary, output)
+        mirrorStoredMedia(output)
         return relative
       } finally {
         await fs.rm(folder, { recursive: true, force: true }).catch(() => {})
@@ -123,6 +125,7 @@ export async function extractVideoPoster(source: string): Promise<string | null>
         try { await extractFrame(input, temporary, seek) } catch { /* try first frame */ }
         if (await hasJpeg(temporary)) {
           await fs.rename(temporary, posterAbs)
+          mirrorStoredMedia(posterAbs)
           return posterRel
         }
       }

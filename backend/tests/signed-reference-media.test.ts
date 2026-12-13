@@ -80,14 +80,23 @@ test('signed URL authorization is scoped to its path and expiration', async t =>
 })
 
 test('signed media does not expose missing files, directories, dot-files, or files outside the static root', async () => {
-  await fs.writeFile(path.join(root, 'private.txt'), 'private')
-  await fs.writeFile(path.join(storage, 'uploads', 'other.txt'), 'temporary')
-  const link = path.join(storage, 'uploads', 'other.txt')
-  const signed = createSignedReferenceMediaUrl(base, '/static/uploads/other.txt')
+  // Windows 普通用户可创建目录联接，创建文件符号链接则需要额外权限。
+  const outside = path.join(root, 'outside')
+  const folder = path.join(storage, 'uploads', 'linked')
+  await fs.mkdir(outside)
+  await fs.mkdir(folder)
+  const link = path.join(folder, 'other.txt')
+  await fs.writeFile(path.join(outside, 'other.txt'), 'private')
+  await fs.writeFile(link, 'temporary')
+  const source = '/static/uploads/linked/other.txt'
+  const signed = createSignedReferenceMediaUrl(base, source)
   await fs.rm(link)
-  await fs.symlink(path.join(root, 'private.txt'), link)
+  if (process.platform === 'win32') {
+    await fs.rmdir(folder)
+    await fs.symlink(outside, folder, 'junction')
+  } else await fs.symlink(path.join(outside, 'other.txt'), link)
   assert.equal((await app.request(signed)).status, 404)
-  assert.throws(() => createSignedReferenceMediaUrl(base, '/static/uploads/other.txt'))
+  assert.throws(() => createSignedReferenceMediaUrl(base, source))
   assert.throws(() => createSignedReferenceMediaUrl(base, '/static/uploads/../..'))
   assert.throws(() => createSignedReferenceMediaUrl(base, '/static/uploads'))
   assert.throws(() => createSignedReferenceMediaUrl(base, '/static/uploads/.hidden.png'))

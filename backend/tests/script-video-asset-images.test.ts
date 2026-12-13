@@ -100,6 +100,38 @@ test('服务卡顿时在途任务可完成，排队可取消，空闲后无人�
   assert.equal((await store.summary(id)).assets.filter(a => a.image).length, 2)
 }))
 
+test('出图后即使任务号仍在排队写回，进度也会显示等待保存，保存后正常结束', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: [
+    { id: 'crowd', name: '群众', kind: 'character', imagePrompt: '多人', image: '/static/images/old.png' },
+  ], result: undefined }))
+  const blocked = Promise.withResolvers<void>()
+  const ready = Promise.withResolvers<void>()
+  const original = store.mutateImageAssets.bind(store)
+  let submitted = false
+  store.mutateImageAssets = async (pid, update) => {
+    if (submitted) { ready.resolve(); await blocked.promise }
+    return original(pid, update)
+  }
+  const { routes } = createScriptVideoAssetImages(store, {
+    pollIntervalMs: 5, selectTextImageModel: () => imageModel,
+    generateImage: async () => { submitted = true; return 31 },
+    readImageTask: (_, id) => id === 31
+      ? { id, status: 'completed', error: null, localPath: 'static/images/new.png' } : undefined,
+  })
+  const base = `/projects/${id}/assets`
+  const progress = async () => (await (await routes.request(base + '/image-progress')).json()).data
+  const start = await routes.request(base + '/generate', { method: 'POST', body: JSON.stringify({ assetIds: ['crowd'] }) })
+  assert.equal(start.status, 200)
+  await ready.promise
+  const waiting = await progress()
+  blocked.resolve()
+  for (let n = 0; n < 100 && (await progress()).active; n++) await delay(5)
+  assert.deepEqual(waiting.savingIds, ['crowd'])
+  assert.equal(waiting.settled.length, 0)
+  assert.equal((await progress()).active, 0)
+  assert.equal((await store.summary(id)).assets[0].image, '/static/images/new.png')
+}))
+
 test('仅明确的提交限流可补发，同一轮拒绝只降一档，稳定后逐步恢复', () => {
   assert.equal(imageSubmissionLimited(429, 'Too Many Requests'), true)
   assert.equal(imageSubmissionLimited(503, { error: { message: '已达到并发上限' } }), true)

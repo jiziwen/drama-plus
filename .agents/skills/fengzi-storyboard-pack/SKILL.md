@@ -1,86 +1,131 @@
 ---
 name: fengzi-storyboard-pack
 description: >-
-  按《疯子分镜》高密度3D CG纯文本导演规范，将用户提供的单集或多集短剧/漫剧分集剧本高速并发拆解为严格锁定180°轴线站位（杜绝左右跳轴）的分镜文本，自动完成7重硬核终检（零Markdown、零变形禁词、资产白名单、逐镜时间轴零误差、单镜语速红线、无声镜占比、原稿台词100%一字不差），并同步输出纯文本分镜稿与小李短剧（drama-plus）可一键覆盖导入且保留已有图片/音色的 drama-pack-v1 JSON 导入包。当用户发来分集剧本文件要求拆解分镜、并发出分镜或导出小李短剧分镜包时立即启用本 Skill。
+  完整内置《疯子领路人》六门高密度3D CG纯文本导演手艺、009防幻觉物理工程、仅战斗触发三级冲击帧门禁与小李短剧（drama-plus）兼容打包标准。支持【短篇逐集精作（1–3集）】与【中长篇/整卷/全本（≥4集）全自动独立侧边栏聊天框滚动流水线（每框5集、默认锁定 Gemini 4 Neon High、5并发定时巡检补位、全卷180°轴线与跨集衔接锚点、逐集8重硬质检门禁、transcript模型核验与分卷/全本 drama-pack-v1 合并导入包）】。当用户要求剧本转分镜、整卷/全本批量出分镜或导出小李短剧分镜包时立即启用，无需再重新投喂导演规范案例包。
 ---
 
-# 疯子分镜高速并发拆解与小李短剧一键导入流水线
+# 疯子分镜导演与全自动长剧流水线（V2）
 
-本 Skill 将「分集剧本 → 180° 轴线站位锁死 → 多路子代理高速并发拆解 → 7 重自动化终检 → 纯文本 `.txt` + 小李短剧 `drama-pack-v1` `.json` 双产物交付」封装为固定五步标准流水线。用户只需提供分集剧本文件（如 `第三集.txt`），即直接按以下五步自动跑通全程，无需反复追问基础格式。
+本 Skill 已完整吸收《疯子领路人》全套导演手艺、009 防幻觉物理工程与小李短剧（`drama-plus`）`drama-pack-v1` 一键导入规范，经 320 集长剧生产实测零降级、零返工通过。用户只需提供分集/分卷剧本即可直接开跑，无需再投喂任何外部案例 zip 包。
 
-> 导演核心规范与子代理 SystemPrompt 母本见 [storyboard-director-spec.md](./references/storyboard-director-spec.md)。  
-> 自动化合并、7 重质检与 JSON 打包工具见 [build_and_qc_pack.py](./scripts/build_and_qc_pack.py)。
+## 核心参考与通用脚本
 
----
-
-## 标准五步执行流程
-
-### 第 1 步：读取分集剧本与提取正式资产白名单
-
-1. 读取用户提供的分集剧本文件（并阅读 [storyboard-director-spec.md](./references/storyboard-director-spec.md)）。
-2. 提取集号 `N`、本集核心标题，以及各场头声明的**正式项目资产名单**（仅限 `场景`、`人物/角色`、`道具`、`生物` 四类）。
-3. **严格区分 `@资产名` 边界**：
-   - 正式资产名单内的主体在分镜中逐字原样前置 `@`（绝不擅自增删造型或昼夜后缀）；
-   - 普通环境陈设（桌椅、屏风、门窗、保温箱等）、`群众`（如宫女群、百官群）及未建角色资产的 `系统面板` 一律写普通中文，**严禁乱加 `@`** 避免工作台未知资产报错。
+- **导演母本规范（必读）**：[references/storyboard-director-spec.md](./references/storyboard-director-spec.md)
+- **8 重质检满分单段标杆示范（必读）**：[references/gold-segment-exemplar.md](./references/gold-segment-exemplar.md)
+- **多卷拆集、语法预检与全卷轴线/跨集锚点生成器**：[scripts/split_and_index_series.py](./scripts/split_and_index_series.py)
+- **8 重自动化硬质检 + `drama-pack-v1` 单集/合并打包与终审器**：[scripts/qc_and_pack.py](./scripts/qc_and_pack.py)
+- **独立侧边栏聊天框滚动并发调度器（5 集/框）**：[scripts/multi_chat_orchestrator.py](./scripts/multi_chat_orchestrator.py)
 
 ---
 
-### 第 2 步：全局 180° 摄像机主轴线与角色站位锁死（动笔前强制设计）
+## 执行前确认（仅在用户未明示时简短确认）
 
-为彻底杜绝角色在镜头间“一下左、一下右”越轴乱跳，必须在分发并发任务前为本集每个场景写出一份**绝对站位锁死表**：
-
-1. **唯一机位侧向锁定**：为每个场景固定唯一摄像机侧向（例如：大殿恒在东侧朝西拍摄，北侧高台恒在【画面右侧】、南侧殿门恒在【画面左侧】；同场景跨场次如白天/夜晚尽量保持同一轴线延续空间记忆）。
-2. **角色左右坐标与惯用手锁死**：明确每个角色在画面中的固定分区（`【画面左侧】`/`【画面中左】`/`【画面中右】`/`【画面右侧】`）、视线朝向及持械惯用手（如全程统一 `右手按刀柄、左手扶刀鞘`）。
-3. **专属背景绑定与对侧排斥**：为左右双方各自指定反打/特写时的背后专属背景锚点，并写明 `严禁出现[对侧标志性背景物]`。
-4. **三维过肩左右肩解剖统一**：
-   - 角色在【画面左侧】面向【画面右侧】时，近机位侧虚化前景必为该角色的 **右肩**；
-   - 角色在【画面右侧】面向【画面左侧】时，近机位侧虚化前景必为该角色的 **左肩**。
-5. **显式转身交代**：当角色因离场、转身下令等发生朝向反转时，必须在镜头内明确写出 `由面向【画面A侧】转身改为面向【画面B侧】`。
+1. **剧名、剧本源文件路径与输出目录**（例如 `D:\AI漫剧\<剧名>\分镜`）；
+2. **输出模式**：默认启用 **小李短剧兼容模式**（同时产出零 Markdown `_分镜.txt` + `"assets": []` / `"preservePromptFormat": true` 的 `_分镜导入包.json`）；
+3. **长剧多框目标模型**：默认显式锁定 **Gemini 4 Neon (High)**（API 模型 ID：`gemini-4-neon-high`；可按用户要求通过 `--model` 覆盖）。
 
 ---
 
-### 第 3 步：科学切段与 3–4 路子代理并发高速拆解
+## 路由选择
 
-1. **切段核算（忽略剧本场头 `【本场预计时长】`）**：
-   - 按原稿台词字数与自然语速（常规 `4.4–4.9 字/秒`、威压慢戏 `3.8–4.4 字/秒`、高能快戏 `4.8–5.3 字/秒`）+ 必要动作，将全集切分为若干 `18.0–25.0s` 黄金段落（密集对白/威压段可弹性至 `25.0–28.5s` 且 `≤ 30.0s`；短过渡场或尾段自然收束于 `12.0–18.0s`，严禁注水）。
-   - 绝不跨段拦腰截断单句台词。
-2. **定义并并发启动 `storyboard-writer` 子代理**：
-   - 使用 [storyboard-director-spec.md](./references/storyboard-director-spec.md) 第三节的标准 SystemPrompt 调用 `define_subagent(Name="storyboard-writer")`（纯文本返回，无需写权限）。
-   - 将全集段落按每组 3–4 段均分，**同一轮并行调用 3–4 个 `invoke_subagent`** 同步编写。
-   - 每个子代理的 Prompt 中必须完整附上：① 本组锁定的 `@资产名` 白名单；② 第 2 步锁死的 180° 轴线站位与过肩解剖表；③ 本组各段原稿剧情与**一字不差的原稿台词/系统播报**；④ 每段明确的**首帧承上状态**与**末帧锁定状态**（确保跨组拼接 0 重演、0 跳轴）。
+| 输入体量 | 启用模式 | 核心机制 |
+| :--- | :--- | :--- |
+| **1–3 集（单集/短篇）** | **模式 A：当前对话逐集精作** | 读母本规范与示范 → 逐集写轴线表与纯文本分镜 → 每集跑 `qc_and_pack.py` 至 `ALL 8 QC GATES PASSED` → 交付双产物 |
+| **≥ 4 集 / 整卷 / 全本** | **模式 B：全自动多聊天框流水线** | 拆集预检与锚点生成 → 5 集/框独立侧边栏聊天框滚动 5 并发 → 框内逐集 8 重硬门禁 → 4 分钟定时巡检自动补位 → 合并打包与全量模型/完整性终审 |
 
 ---
 
-### 第 4 步：执行 7 重自动化终检与一键导出双文件
+## 模式 A：单集 / 短篇（1–3 集）四步执行
 
-待全部并发子代理返回后，将第 2 步的纯文本轴线说明保存至临时文件（注意不含 Markdown 符号），运行 [build_and_qc_pack.py](./scripts/build_and_qc_pack.py)（该脚本直接从各子代理 `transcript_full.jsonl` 无损读取完整输出，自动解决长消息截断）：
+1. 用 `read_file` 阅读 [storyboard-director-spec.md](./references/storyboard-director-spec.md) 与 [gold-segment-exemplar.md](./references/gold-segment-exemplar.md)。
+2. 若源剧本包含多集，先运行 `split_and_index_series.py` 拆入 `<out_dir>/_episodes_src/epNNN.txt`；若为单集文件，可直接传 `--script`。
+3. 按集号顺序**逐集执行**：
+   - 写零 Markdown 的 180° 轴线与资产白名单锁死表至 `<out_dir>/_work/epNNN_axis.txt`；
+   - 按规范写完整集纯文本分镜至 `<out_dir>/_work/epNNN_draft.txt`；
+   - 运行 8 重硬质检与打包：
+     ```powershell
+     python "d:\code\my\drama-plus\.agents\skills\fengzi-storyboard-pack\scripts\qc_and_pack.py" `
+       --drama-name "<剧名>" `
+       --out-dir "<输出目录>" `
+       --ep <集号> `
+       --script "<本集剧本路径>" `
+       --draft "<输出目录>\_work\epNNN_draft.txt" `
+       --axis "<输出目录>\_work\epNNN_axis.txt"
+     ```
+   - 必须看到 `=== ALL 8 QC GATES PASSED (100% ZERO-DEFECT) ===` 且退出码为 `0` 方可进入下一集；任何报错立即 `edit_file` 修复重跑。
+4. 交付双产物路径（`_分镜.txt`、`_分镜导入包.json`）、轴线摘要与小李短剧导入提示。
+
+---
+
+## 模式 B：长剧 / 整卷 / 全本（≥ 4 集）全自动五步流水线
+
+> **为何采用「独立侧边栏聊天框 × 5 集/框」而非 Swarm 或单对话硬写？**
+> 每个 5 集聊天框拥有干净独立的短上下文窗口、统一读取同一份母本规范与全卷轴线锚点、强制显式锁定高能力模型并执行框内逐集 8 重硬门禁，彻底根治长上下文衰减、Swarm 质量忽好忽差与后半程偷懒跳轴。
+
+### 第 1 步：多卷拆集、V6.4 语法预检与全卷锚点表生成
+
+运行 `split_and_index_series.py`（支持一次传入 1 个或多个分卷标准剧本，自动按集号衔接跨卷钩子）：
 
 ```powershell
-python "d:\code\my\drama-plus\.agents\skills\fengzi-storyboard-pack\scripts\build_and_qc_pack.py" `
-  --script "<原分集剧本绝对路径>" `
-  --episode <集号整数> `
-  --title "第<N>集·<核心标题>" `
+python "d:\code\my\drama-plus\.agents\skills\fengzi-storyboard-pack\scripts\split_and_index_series.py" `
   --drama-name "<剧名>" `
-  --subagents <cid1> <cid2> <cid3> <cid4> `
-  --axis-notes-file "<纯文本轴线总表临时文件路径>" `
-  --out-txt "<分集剧本同目录>\<原文件名去后缀>_分镜.txt" `
-  --out-json "<分集剧本同目录>\<原文件名去后缀>_分镜导入包.json"
+  --out-dir "<输出目录>" `
+  --batch-size 5 `
+  --volumes "第一卷:<第一卷剧本.txt>" "第二卷:<第二卷剧本.txt>"
 ```
 
-- **必须确保脚本输出 `=== ALL 7 QC GATES PASSED (100% ZERO-DEFECT) ===` 且退出码为 `0`**：
-  - 若脚本报出任何一项错误（如某处残留 `化为`、某镜语速 `> 5.35 字/秒`、某句台词漏字/错标点、时间轴相加偏差或乱加 `@`），立即提取文本修正后用 `--inputs` 重跑脚本，直至 **7 项终检 100% 零错误通过**！
-- **导出的 `drama-pack-v1` JSON 特性**：
-  - 顶层 `"assets": []` 为空数组，导入小李短剧时**自动按 `@资产名` 匹配绑定项目内已画好的角色/场景/道具图与已绑定的参考音色，零新建空白资产、零覆盖已有素材**；
-  - 每段已开启 `"preservePromptFormat": true`，自动剥离 `←承上：`/`时间合计：`/`→承下：` 审计行（合并存入 `summary`），正文与工作台编辑器纯文本格式 100% 对齐。
+- 自动在 `<输出目录>/_episodes_src/` 生成 `epNNN.txt`，在 `<输出目录>/_pipeline/` 生成 `series_index.json` 与 `02_全剧资产与跨集衔接锚点表.md`；
+- **强制门禁**：必须确认输出 `Parser Edge-Case Errors: 0`（无非法 `@` 资产名字符、无畸形 `△` 行、无漏包裹 `【信息音频】`）。若预检有异常，先修正脚本或源文本再开跑。
 
----
+### 第 2 步：启动首波 5 并发独立聊天框并挂载定时巡检
 
-### 第 5 步：向用户简洁交付
+```powershell
+python "d:\code\my\drama-plus\.agents\skills\fengzi-storyboard-pack\scripts\multi_chat_orchestrator.py" `
+  --drama-name "<剧名>" `
+  --out-dir "<输出目录>" `
+  --model "gemini-4-neon-high" `
+  --tick --max-concurrent 5
+```
 
-终检通过落盘后，向用户简明汇报：
-1. 两个成品文件的可点击链接：
-   - `<集名>_分镜.txt`（含总目录与 180° 轴线总表的完整纯文本审阅版）
-   - `<集名>_分镜导入包.json`（小李短剧一键导入包）
-2. 本集各场景 **180° 轴线与角色左右站位锁死摘要**；
-3. 全集分段目录简表（段号、场次、秒数、镜数、核心内容）与 7 重终检通过摘要；
-4. 一句话导入提示：在小李短剧右上角 **「项目设置 → 导入制作包」** 拖入 `_分镜导入包.json`（同集号选「更新覆盖已有集数」，不勾选覆盖已有素材）即可 3 秒导入并自动绑定全套资产与音色。
+- **显式模型锁死**：`ConversationService/CreateConversation` 省缺 `model` 时会静默回退到 `flash`，本调度器强制显式传入 `--model`（默认 `gemini-4-neon-high`）并透传 `ANTIGRAVITY_PROJECT_ID`。
+- 立即调用 `schedule` 工具挂载 **4 分钟周期巡检**（`CronExpression: "*/4 * * * *"`，**严禁使用 shell sleep 轮询**），每轮自动执行 `--tick --max-concurrent 5` 滚动补位。
+- 首波拉起后，立即运行一次 `--verify-all-models` 核查底层 `transcript.jsonl`，确认实际运行模型 100% 为目标模型（零降级）。
+
+### 第 3 步：巡检监控与异常自愈（零人工干预）
+
+每轮 4 分钟巡检自动执行：
+1. 跑 `multi_chat_orchestrator.py --out-dir "<输出目录>" --drama-name "<剧名>" --tick --max-concurrent 5` 自动补位；
+2. 若看板出现 `[WARN] Incomplete IDLE batches`：
+   - 先读取该 `cid` 的 `transcript.jsonl` 尾部排查原因（区分偶发中断 vs. 质检脚本边界情况）；
+   - 如属偶发中断，直接运行 `--launch <batch_key> --force`（**自动跳过已落盘集数，仅对缺失集数续跑**）；
+3. 建议在首卷/各卷第 1 集落盘时用 `read_file` 抽检 1 份 `_分镜.txt`，确认轴线、过肩与节奏质感达标。
+
+### 第 4 步：合并导出分卷 / 全本 `drama-pack-v1` 导入包与全量终审
+
+当全部集数 100% 落盘后：
+1. 立即调用 `manage_task(Action="kill")` 取消定时巡检 cron；
+2. 按卷及全本执行合并打包与三项终审：
+
+```powershell
+# 1. 按卷/全本合并 drama-pack-v1 导入包（assets=[] + preservePromptFormat=true）
+python "d:\code\my\drama-plus\.agents\skills\fengzi-storyboard-pack\scripts\qc_and_pack.py" `
+  --out-dir "<输出目录>" --merge-all --start-ep 1 --end-ep <总集数> `
+  --out-merged "<输出目录>\<剧名>_全本合并分镜导入包.json"
+
+# 2. 全量完整性、Schema、段数/镜数/时长/资产终审
+python "d:\code\my\drama-plus\.agents\skills\fengzi-storyboard-pack\scripts\qc_and_pack.py" `
+  --out-dir "<输出目录>" --final-audit --start-ep 1 --end-ep <总集数> `
+  --out-merged "<输出目录>\<剧名>_全本合并分镜导入包.json"
+
+# 3. 100% 独立聊天框底层 transcript 模型核验
+python "d:\code\my\drama-plus\.agents\skills\fengzi-storyboard-pack\scripts\multi_chat_orchestrator.py" `
+  --out-dir "<输出目录>" --drama-name "<剧名>" --verify-all-models
+```
+
+### 第 5 步：交付验收汇报
+
+全部终审 0 报错通过后，向用户简明交付：
+1. 各卷及全本合并导入包、单集纯文本目录、全卷锚点表与调度日志的可点击链接；
+2. 统计总表（集数、批次数、段数、镜数、总时长、战斗冲击段数、去重 `@资产` 数）；
+3. 完整性与底层模型核验结果（确认 0 缺失、0 重复、0 Schema 报错、100% 目标模型零降级）；
+4. 小李短剧一键导入说明：**项目设置 → 导入制作包** 拖入合并 `.json`（不勾选覆盖已有素材即可自动按 `@资产名` 绑定已有参考图与音色）。

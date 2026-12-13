@@ -1,0 +1,23 @@
+[Unit]
+Description=Drama Plus private COS media
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=4
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/drama-plus-cos-20261213
+UMask=0077
+ExecStart=/usr/bin/python3 -IBu /var/lib/drama-plus-cos-20261213/bin/volume.py /var/lib/drama-plus-cos-20261213/live-state /var/lib/drama-plus-cos-20261213/live-view
+ExecStartPost=/usr/bin/python3 -IB /var/lib/drama-plus-cos-20261213/bin/ready.py
+ExecStopPost=-/usr/bin/fusermount3 -u /var/lib/drama-plus-cos-20261213/live-view
+Restart=on-failure
+RestartSec=4
+TimeoutStartSec=90
+TimeoutStopSec=90
+MemoryMax=1300M
+LimitNOFILE=16384
+
+[Install]
+WantedBy=multi-user.target

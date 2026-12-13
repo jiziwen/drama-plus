@@ -646,16 +646,7 @@ function collectBracketedDialogueSpeakerRanges(content: string, contentStart: nu
   return ranges
 }
 
-/** 匹配规则：以正文显式 @ 引用为本段唯一资产来源（跳过引号内台词原文）；
- *  已在本段显式 @ 过的资产，其同段内漏掉 @ 的精确全名也会自动补齐匹配，未在本段 @ 的资产绝不匹配；
- *  角色音频在【配音指令】、【台词】、【信息音频】和对白说话人处匹配。 */
-function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
-  body: string,
-  allAssets: readonly A[],
-  preferredIds: ReadonlySet<string>,
-  excluded: ReadonlySet<string>,
-  namedSpans: readonly NamedSpan[] = [],
-) {
+function buildMentionIndex<A extends ScriptVideoDeliveryAsset>(allAssets: readonly A[], body: string) {
   const byId = new Map(allAssets.map(asset => [asset.id, asset]))
   const audioNames = scriptVideoAudioReferences(allAssets, body)
   const visualByName = new Map<string, A[]>()
@@ -674,6 +665,26 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
 
   const allNames = [...new Set([...audioNames.keys(), ...visualByName.keys()])]
     .sort((a, b) => b.length - a.length)
+  const nameAlternation = allNames.length ? allNames.map(escapeRegExp).join('|') + '|' : ''
+  const longerNames = new Map<string, string[]>()
+  const promptUploadIds = new Set(allAssets.filter(isScriptVideoPromptUpload).map(asset => asset.id))
+  return { byId, audioNames, visualByName, nameAlternation, longerNames, promptUploadIds }
+}
+
+/** 匹配规则：以正文显式 @ 引用为本段唯一资产来源（跳过引号内台词原文）；
+ *  已在本段显式 @ 过的资产，其同段内漏掉 @ 的精确全名也会自动补齐匹配，未在本段 @ 的资产绝不匹配；
+ *  角色音频在【配音指令】、【台词】、【信息音频】和对白说话人处匹配。 */
+function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
+  body: string,
+  allAssets: readonly A[],
+  preferredIds: ReadonlySet<string>,
+  excluded: ReadonlySet<string>,
+  namedSpans: readonly NamedSpan[] = [],
+  index?: ReturnType<typeof buildMentionIndex<A>>,
+) {
+  // 显式音色名由当前正文决定，不能沿用其他片段的音色列表。
+  const cached = index && !body.includes('@音色[') ? index : undefined
+  const { byId, audioNames, visualByName, nameAlternation } = cached ?? buildMentionIndex(allAssets, body)
   const quoted = quotedDialogueSpans(body)
   const spanByStart = new Map(namedSpans.map(span => [span.start, span]))
   const mentions: ExplicitMention[] = []
@@ -690,7 +701,6 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     }
   }
 
-  const nameAlternation = allNames.length ? allNames.map(escapeRegExp).join('|') + '|' : ''
   const matcher = new RegExp(`(?<![A-Za-z0-9_.-])@(${nameAlternation}${UNKNOWN_AT_TOKEN.source.slice(1)})`, 'gu')
   for (let match: RegExpExecArray | null; (match = matcher.exec(body));) {
     const start = match.index
@@ -808,7 +818,17 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     const minBoundLen = Math.min(...boundNames.map(name => name.length))
     // 把项目中更长的其他资产名也放入最长优先正则，避免短名截断未绑定的更长造型名
     const blockingNames = new Set<string>()
-    for (const asset of allAssets) {
+    if (cached) {
+      for (const name of boundNames) {
+        let longer = cached.longerNames.get(name)
+        if (!longer) {
+          longer = allAssets.flatMap(a => [a.name, ...(a.aliases ?? [])])
+            .map(s => s.trim()).filter(s => s.length > name.length && s.includes(name))
+          cached.longerNames.set(name, longer)
+        }
+        for (const candidate of longer) if (!uniqueBoundByName.has(candidate)) blockingNames.add(candidate)
+      }
+    } else for (const asset of allAssets) {
       for (const candidate of [asset.name, ...(asset.aliases ?? [])]) {
         const trimmed = candidate?.trim()
         if (!trimmed || trimmed.length <= minBoundLen || uniqueBoundByName.has(trimmed)) continue
@@ -1001,10 +1021,11 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
 
 function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   card: ScriptVideoDeliveryCard, allAssets: readonly A[], options: ScriptVideoDeliveryOptions,
+  index?: ReturnType<typeof buildMentionIndex<A>>,
 ) {
-  const byId = new Map(allAssets.map(asset => [asset.id, asset]))
+  const byId = index?.byId ?? new Map(allAssets.map(asset => [asset.id, asset]))
   const excluded = new Set(card.excludedAssetIds)
-  const promptUploadIds = new Set(allAssets.filter(isScriptVideoPromptUpload).map(asset => asset.id))
+  const promptUploadIds = index?.promptUploadIds ?? new Set(allAssets.filter(isScriptVideoPromptUpload).map(asset => asset.id))
   const style = options.stylePreset ? scriptVideoPromptStylePrefix(options.stylePreset) : ''
   const preferredIds = new Set<string>([
     ...(card.manualAssetIds ?? []),
@@ -1050,7 +1071,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     }
   }
 
-  const scan = scanExplicitAtMentions(body, allAssets, preferredIds, excluded, namedSpans)
+  const scan = scanExplicitAtMentions(body, allAssets, preferredIds, excluded, namedSpans, index)
   const explicitImageIds = [...new Set(
     scan.mentions
       .filter(hit => hit.usage !== 'audio' && byId.get(hit.id)?.kind !== 'audio' && !excluded.has(hit.id))
@@ -1103,8 +1124,9 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
 function inspectScriptVideoDeliveryWithEdit<A extends ScriptVideoDeliveryAsset>(
   card: ScriptVideoDeliveryCard, assets: readonly A[], options: ScriptVideoDeliveryOptions,
   _includeEditedSpeakers = true,
+  index?: ReturnType<typeof buildMentionIndex<A>>,
 ) {
-  return inspectScriptVideoDelivery(card, assets, options)
+  return inspectScriptVideoDelivery(card, assets, options, index)
 }
 
 export function getScriptVideoMaterialUse(
@@ -1150,10 +1172,18 @@ function voiceAssetIds(
     : [...automatic]
 }
 
+// 仅在一次不可变资产快照的扫描期内复用，避免每个分镜都为整剧重新编排名称。
+export function createScriptVideoVoiceInputReader(assets: readonly ScriptVideoDeliveryAsset[]) {
+  const index = buildMentionIndex(assets, '')
+  return (card: ScriptVideoDeliveryCard, options: ScriptVideoDeliveryOptions) =>
+    getScriptVideoVoiceInputs(card, assets, options, true, index)
+}
+
 /** Compare provider voice inputs. Legacy render digests omit speakers added in the final prompt. */
 export function getScriptVideoVoiceInputs(
   card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions,
   includeEditedSpeakers = true,
+  index?: ReturnType<typeof buildMentionIndex<ScriptVideoDeliveryAsset>>,
 ) {
   // Old outline cards can be missing shots and bindings.
   const source = {
@@ -1164,7 +1194,7 @@ export function getScriptVideoVoiceInputs(
       : [],
   }
   const { byId, body, imageIds, referenceOnlyImages, talking, audioIds, scan } =
-    inspectScriptVideoDeliveryWithEdit(source, assets, options, includeEditedSpeakers)
+    inspectScriptVideoDeliveryWithEdit(source, assets, options, includeEditedSpeakers, index)
   const inputByAsset = new Map<string, string>()
   const automatic = automaticSpeakers(talking, scan.mentions, audioIds, byId)
   const { seedance25 } = scriptVideoDeliveryTags(options)

@@ -41,7 +41,7 @@ class SourcePackageTest(unittest.TestCase):
         self.write("frontend/app/components/NewPanel.vue", "<template>新功能</template>\n")
         self.write("backend/ignored.ts", "ignored\n")
         self.write("backend/data/upload.ts", "local data\n")
-        unsafe = ["backend/.env.production", "backend/.npmrc", "backend/keys/private.pem",
+        unsafe = ["backend/.env.production", "backend/.npmrc", "backend/keys/private.pem", "backend/media-cos.json",
                   "backend/private.key", "backend/state.sqlite3-wal", "frontend/local.mp4",
                   "frontend/local.wav", "frontend/.nuxt/generated.ts", "frontend/.output/public/index.html",
                   "frontend/dist/index.html", "backend/node_modules/package/index.js"]
@@ -76,6 +76,13 @@ class SourcePackageTest(unittest.TestCase):
         self.assertTrue(pathlib.Path(result["archive"] + ".sha256").read_text().startswith(result["sha256"] + "  "))
         with self.assertRaisesRegex(ValueError, "拒绝覆盖"):
             package.write_bundle(self.root, self.root / "out", "private-test-r3")
+
+    def test_linux_scripts_remain_executable_after_windows_checkout(self):
+        for name in ("scripts/deploy/start-private.sh", "docker/entrypoint.sh"):
+            (self.root / name).write_bytes(b"#!/bin/sh\r\nexit 0\r\n")
+        _, payloads = package.source_plan(self.root)
+        for name in ("scripts/deploy/start-private.sh", "docker/entrypoint.sh"):
+            self.assertEqual(payloads[name], b"#!/bin/sh\nexit 0\n")
 
     def test_symlink_never_adds_files_outside_repository(self):
         target = self.root / "backend/src/linked.ts"

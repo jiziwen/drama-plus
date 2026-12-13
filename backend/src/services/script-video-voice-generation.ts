@@ -100,7 +100,7 @@ export async function saveGeneratedCharacterVoice(
       await rename(temporary, output)
       wroteOutput = true
     }
-    await store.mutateAssets(request.projectId, assets => {
+    await store.mutateVoiceAssets(request.projectId, assets => {
       const matchesExpectedVoice = (asset: typeof assets[number]) => {
         const currentUrl = asset.voiceAudio?.url ?? null
         const priorOutputId = asset.voiceProfile?.generatedOutputId

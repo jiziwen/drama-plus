@@ -17,6 +17,7 @@ dist/
 # Environment
 .env
 .env.local
+media-cos.json
 .reference-media-signing-key*
 # Optional server proxy credentials: never commit subscription/node configuration.
 /deploy/tencent-private/proxy/

@@ -46,7 +46,7 @@ IndexedDB `script-video-local-edits` 的 `project-drafts` 保存尚未确认的�
 
 ## 存储迁移与回退
 
-数据仍位于原数据卷的 `script-video/projects/`。`workspace.sqlite3` 分表存放共享项目、分集正文与任务；`video-queue.sqlite3` 存放等待提交的预约。WAL 文件属于数据库工作文件，备份运行中的数据库应使用 SQLite 备份方式或停机后复制完整数据目录。
+当前版本默认在[主库所在目录](../backend/src/services/script-video-store.ts#L1347)下使用 [`script-video/storyboards/`](../backend/src/services/script-video-database.ts#L24)。旧版 `script-video/projects/` 可能另有项目，备份和[媒体迁移](cos-media-migration-plan.md)时应分别核对。`workspace.sqlite3` 分表存放共享项目、分集正文与任务，`video-queue.sqlite3` 存放等待提交的预约。WAL 文件属于数据库工作文件。生产已切换到 COS，目录库位于站点外。按[六库恢复步骤](cos-production.md#六库恢复点)同时保全路径和对象映射，仅复制站点目录将漏掉新增媒体的索引。
 
 首次启动事务导入旧 `<project-id>.json`，记录已导入标志并原样保留源文件。新编辑只写 SQLite，不双写旧 JSON。旧 JSON 因而是迁移时快照，直接回退旧程序不会包含迁移后的编辑；需要带回最新内容时，应先从新数据库导出旧格式。原文件保留不等于素材历史备份，已退休素材会按上述规则清理。
 

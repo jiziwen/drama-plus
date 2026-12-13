@@ -767,7 +767,8 @@
                 </div>
                 <progress v-if="assetImageProgress.total" :value="assetImageProgress.settled" :max="assetImageProgress.total" aria-label="资产生图总进度" />
                 <template v-if="assetImageProgress.running && imageQueueStatus">
-                  <span>运行 {{ imageQueueStatus.active }} · 排队 {{ imageQueueStatus.queued }}<template v-if="imageQueueStatus.limit"> · 上限 {{ imageQueueStatus.limit }}</template></span>
+                  <span>运行 {{ imageQueueStatus.active - (imageQueueStatus.savingIds?.length || 0) }} · 排队 {{ imageQueueStatus.queued }}<template v-if="imageQueueStatus.limit"> · 上限 {{ imageQueueStatus.limit }}</template></span>
+                  <span v-if="imageQueueStatus.savingIds?.length">已生成，等待保存 {{ imageQueueStatus.savingIds.length }} 张</span>
                   <span v-if="imageQueueStatus.pressure">{{ imagePressureLabels[imageQueueStatus.pressure] }}{{ imageQueueStatus.limit === 0 ? '，暂停派发' : '' }}</span>
                   <span v-if="imageQueueStatus.cooling">中转限流，等待重试</span>
                 </template>
@@ -1380,7 +1381,8 @@
                           role="status"
                           :title="assetActiveWorkLabel(asset)"
                         >
-                          <LoaderCircle :size="10" class="animate-spin" aria-hidden="true" />生成中
+                          <LoaderCircle :size="10" class="animate-spin" aria-hidden="true" />
+                          <template v-if="assetImageSaving(asset)">待保存</template><template v-else>生成中</template>
                         </span>
                       </li>
                     </ul>
@@ -1767,7 +1769,7 @@
               <LoaderCircle v-if="assetImageRunning(asset) && !canRetryAssetImageDelivery(asset)" :size="13" class="animate-spin" />
               <RefreshCw v-else-if="asset.image || asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending'" :size="13" />
               <Sparkles v-else :size="13" />
-              {{ assetImageRunning(asset) && !canRetryAssetImageDelivery(asset) ? '生成中…' : asset.image || asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending' ? '重新生成图片' : '生成图片' }}
+              {{ assetImageRunning(asset) && !canRetryAssetImageDelivery(asset) ? (assetImageSaving(asset) ? '等待保存…' : '生成中…') : asset.image || asset.imageStatus === 'failed' || asset.imageStatus === 'delivery_pending' ? '重新生成图片' : '生成图片' }}
             </button>
             <button
               v-if="asset.kind !== 'audio'"
@@ -2712,7 +2714,6 @@ const episodeCharacterAppearanceNotes = computed({
     currentEpisode.value.characterAppearanceNotes = value || undefined
   },
 })
-const DEFAULT_BATCH_EXTRACTION_CONCURRENCY = 5
 const assetExtractionJobs = reactive(new Map<string, EpisodeExtractionJob[]>())
 const assetExtractionCanceling = ref(false)
 const projectExtractionJobs = computed(() => assetExtractionJobs.get(currentProject.value.id) ?? [])
@@ -2959,7 +2960,7 @@ const imagePressureLabels = {
   latency: '服务器响应变慢',
   recovering: '负载下降，逐步恢复并发',
 }
-type ImageQueueStatus = { active: number; queued: number; limit: number; cooling: boolean; pressure?: keyof typeof imagePressureLabels }
+type ImageQueueStatus = { active: number; queued: number; savingIds?: string[]; limit: number; cooling: boolean; pressure?: keyof typeof imagePressureLabels }
 const imageQueueStatus = ref<ImageQueueStatus>()
 const batchImageMode = ref<'missing' | 'all'>('missing')
 const batchPrimaryOnly = ref(true)
@@ -5516,7 +5517,7 @@ function canRetryAssetImageDelivery(asset: PreviewAsset) {
 function assetImageStatusLabel(asset: PreviewAsset) {
   if (replacingImages.value.has(asset.id)) return '替换中…'
   if (asset.imageStatus === 'delivery_pending') return assetImageRunning(asset) ? '正在取回' : '已生成，待取回'
-  if (assetImageRunning(asset)) return '生成中'
+  if (assetImageRunning(asset)) return assetImageSaving(asset) ? '已生成，等待保存' : '生成中'
   if (asset.imageStatus === 'failed') return '生成失败'
   return asset.image ? '图片已就绪' : '待生成'
 }
@@ -6046,7 +6047,6 @@ async function extractAllPendingAssets(options?: { restartJobId?: string; episod
       'POST',
       {
         ...(options?.episodeIds?.length ? { episodeIds: options.episodeIds } : {}),
-        concurrency: DEFAULT_BATCH_EXTRACTION_CONCURRENCY,
         ...textRequestOptions(project),
         assetExtractionMode: projectAssetExtractionMode.value,
       },
@@ -7860,24 +7860,30 @@ function voiceWasGenerated(asset: PreviewAsset) {
 function assetActiveWorkLabel(asset: PreviewAsset) {
   const imageBusy = assetImageRunning(asset)
   const voiceBusy = voiceIsGenerating(asset)
+  if (imageBusy && assetImageSaving(asset)) return voiceBusy ? '图片待保存，声音生成中' : '已生成，等待保存'
   if (imageBusy && voiceBusy) return '图/声音生成中'
   if (imageBusy) return asset.imageStatus === 'delivery_pending' ? '取回中' : '生成中'
   if (voiceBusy) return '声音生成中'
   if (replacingImages.value.has(asset.id)) return '替换中'
   return ''
 }
+function assetImageSaving(asset: PreviewAsset) {
+  return asset.imageStatus === 'generating' && !!imageQueueStatus.value?.savingIds?.includes(asset.id)
+}
 function subjectActiveWorkLabel(versions: ReadonlyArray<{ asset: PreviewAsset }>) {
-  const active = versions.map(item => ({ asset: item.asset, label: assetActiveWorkLabel(item.asset) })).filter(item => item.label)
-  if (!active.length) return ''
-  if (active.length === 1) return active[0]!.label
-  return `生成中（${active.length}）`
+  const assets = versions.map(item => item.asset)
+  const count = countGeneratingAssets(assets)
+  if (count > 1) return `生成中（${count}）`
+  if (count === 1) {
+    for (const asset of assets) {
+      const label = assetActiveWorkLabel(asset)
+      if (label) return label
+    }
+  }
+  return ''
 }
 function managedPackageGeneratingLabel(subject: { primary: { asset: PreviewAsset }; children: ReadonlyArray<{ asset: PreviewAsset }> }) {
-  const primaryLabel = assetActiveWorkLabel(subject.primary.asset)
-  const activeChildren = subject.children.filter(item => !!assetActiveWorkLabel(item.asset))
-  if (primaryLabel && activeChildren.length) return `生成中（${activeChildren.length + 1}）`
-  if (primaryLabel) return primaryLabel
-  return subjectActiveWorkLabel(subject.children)
+  return subjectActiveWorkLabel([subject.primary, ...subject.children])
 }
 function countGeneratingAssets(list: ReadonlyArray<PreviewAsset>) {
   const projectId = currentProject.value.id
@@ -8592,8 +8598,8 @@ async function pollBatchImages(projectId: string, signal: AbortSignal) {
     `/projects/${encodeURIComponent(projectId)}/assets/image-progress`, 'GET', undefined, signal)
   if (signal.aborted || snapshot !== serverSnapshots.get(projectId)) return true
   if (!progress.settled || !progress.active && !progress.queued) return false
-  const { active, queued, limit, cooling, pressure } = progress
-  imageQueueStatus.value = { active, queued, limit, cooling, pressure }
+  const { active, queued, savingIds, limit, cooling, pressure } = progress
+  imageQueueStatus.value = { active, queued, savingIds, limit, cooling, pressure }
   // 只更新同一批次中尚在等待且用户未换图的资产。保留其他草稿，结束后再同步分集。
   const settled = new Map(progress.settled.map(item => [item.id, item]))
   const current = new Map(assets.value.map(asset => [asset.id, asset]))

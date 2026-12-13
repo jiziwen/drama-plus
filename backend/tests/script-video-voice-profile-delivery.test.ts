@@ -63,6 +63,28 @@ test('task lookup shares profile IDs and only associates legacy tasks for matchi
   }
 })
 
+test('同时到达的音频只提交一次，手工换音冲突只影响自己，不重建整个项目', async () => {
+  const project = await store.create('批量音频写回')
+  const third = { ...profile, id: randomUUID() }
+  const assets = [character('one'), character('two', youngerProfile), { ...character('three', third), voiceAudio: manual }]
+  await store.mutateAssets(project.id, () => ({ assets, result: undefined }))
+  const requests = await Promise.all(assets.map(a => existingOutput(project.id, a.id, a.voiceProfile)))
+  const before = await store.summary(project.id)
+  const catalog = (store as any).catalog
+  const original = catalog.allEpisodes
+  catalog.allEpisodes = () => assert.fail('音频回填不应加载整剧')
+  try {
+    const results = await Promise.allSettled(requests.map(r => saveGeneratedCharacterVoice(r, 'static/videos/task-1.mp4', store)))
+    assert.deepEqual(results.map(r => r.status), ['fulfilled', 'fulfilled', 'rejected'])
+    assert.match(String((results[2] as PromiseRejectedResult).reason), /声音已更改/)
+    const after = await store.summary(project.id)
+    assert.equal(after.revision, before.revision + 1)
+    assert.deepEqual(after.assets.map(a => a.voiceAudio.url), [
+      ...requests.slice(0, 2).map(r => '/static/uploads/' + r.outputId + '.mp3'), manual.url,
+    ])
+  } finally { catalog.allEpisodes = original }
+})
+
 test('completed voice binds current profile members after the originating asset is removed', async () => {
   const project = await store.create('同龄角色音色')
   const assets = [character('costume'), character('new-costume'), { ...character('young', youngerProfile), voiceAudio: manual }]

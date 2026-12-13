@@ -31,17 +31,19 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
   delete process.env.DRAMA_LOCAL_SITE_ADMIN_PASSWORD
   delete process.env.DRAMA_LOCAL_SITE_MEMBER_PASSWORD
 
+  let closeStore: (() => Promise<void>) | undefined
   t.after(async () => {
     delete process.env.JIMENG_PRIVATE_ORIGIN
     delete process.env.JIMENG_PRIVATE_PROXY_SECRET
     delete process.env.RELEASE_NOTES_ADMIN_USER
+    await closeStore?.()
     await rm(root, { recursive: true, force: true })
   })
 
   const [
     { db, schema },
     { ScriptVideoStore },
-    { createScriptVideoRoutes },
+    { createScriptVideoRoutes, scriptVideoStore },
     { createAssetGalleryRoutes },
     { createUserGroupRoutes },
     { createNovelStoryboardRoutes },
@@ -68,6 +70,11 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
 
   resetSiteUserTouchCache()
   const store = new ScriptVideoStore(join(root, 'storyboards'))
+  closeStore = async () => {
+    await store.close()
+    await scriptVideoStore.close()
+    db.$client.close()
+  }
   const api = new Hono()
   api.use('*', attachRequestOwnerContext)
   api.route('/user-groups', createUserGroupRoutes(store))

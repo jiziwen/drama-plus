@@ -455,6 +455,56 @@ test('手选音色在录音替换、角色改名和同名音频加入后仍对�
   assert.match(delivery.prompt, /@音频1/u)
 }))
 
+test('配音分析期间允许图片先提交，合并后仅变更实际引用配音且尚未出片的片段', async () => fixture(async store => {
+  const project = await store.create('图片优先')
+  const lead = { ...voiceAsset('lead', '阿宁'), aliases: ['宁儿'] }
+  const other = voiceAsset('other', '小禾')
+  project.assets = [lead, other]
+  const episode = project.episodes[0]
+  episode.modelName = 'seedance2.5-ae-480p'
+  episode.modelProvider = 'aicost'
+  episode.cards = [
+    voiceCard('talk', lead, '@阿宁：“走吧。”'),
+    voiceCard('silent', lead, '无对白。'),
+    voiceCard('other', other, '@小禾：“走吧。”'),
+    voiceCard('finished', lead, '@阿宁：“走吧。”'),
+    voiceCard('alias', { ...lead, name: '宁儿' }, '@宁儿：“走吧。”'),
+  ].map(card => ({ ...card, preservePromptFormat: true }))
+  await store.update(project.id, project, project.revision)
+  await store.mutate(project.id, ({ project }) => {
+    Object.assign(project.episodes[0].cards[3], { status: 'ready', videoUrl: '/static/videos/task-42.mp4' })
+    return { result: null, documentChanged: true }
+  })
+  const before = await store.get(project.id)
+  const catalog = (store as any).catalog
+  const read = catalog.episode.bind(catalog)
+  const order: string[] = []
+  let image: Promise<void> | undefined
+  catalog.episode = (id: string, eid: string) => {
+    if (!image) image = store.mutateImageAssets(id, assets => ({
+      assets: assets.map(a => a.id === other.id ? { ...a, imageTaskId: 81, imageStatus: 'generating' } : a),
+      result: undefined,
+    })).then(() => { order.push('image') })
+    return read(id, eid)
+  }
+  try {
+    await store.mutateVoiceAssets(project.id, assets => ({
+      assets: assets.map(a => a.id === lead.id ? { ...a, voiceAudio: { ...a.voiceAudio, url: '/static/uploads/next.wav' } } : a),
+      result: undefined,
+    }))
+    order.push('audio')
+    await image
+  } finally { catalog.episode = read }
+  const after = await store.get(project.id)
+  assert.deepEqual(order, ['image', 'audio'])
+  assert.equal(after.assets[1].imageTaskId, 81)
+  assert.equal(after.assets[0].voiceAudio.url, '/static/uploads/next.wav')
+  assert.equal(after.revision, before.revision + 2)
+  const cards = after.episodes[0].cards
+  assert.deepEqual(cards.map((c: any, i: number) => c.version - before.episodes[0].cards[i].version), [1, 0, 0, 0, 1])
+  assert.deepEqual(cards[3], before.episodes[0].cards[3])
+}))
+
 test('更新角色声音设置只让实际声音来源变动的未出片分镜升版', async () => fixture(async store => {
   const project = await store.create('只更新受影响的分镜')
   const lead = voiceAsset('lead', '阿宁')

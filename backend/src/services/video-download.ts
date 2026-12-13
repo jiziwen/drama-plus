@@ -3,6 +3,7 @@ import path from 'node:path'
 import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { STORAGE_ROOT } from '../utils/paths.js'
+import { mirrorStoredMedia } from './media-cos-mirror.js'
 import { recordedFetch as fetch } from './api-call-log.js'
 
 export class VideoDownloadError extends Error {
@@ -57,7 +58,10 @@ export async function downloadVideo(url: string, taskId: number, options: {
       const webm = head.length >= 4 && head.readUInt32BE(0) === 0x1a45dfa3
       if (!mp4 && !webm) throw new VideoDownloadError('download_format', 'Response is not an MP4 or WebM video')
       const name = `task-${taskId}.${webm ? 'webm' : 'mp4'}`
-      await fs.promises.rename(partial, path.join(dir, name))
+      const destination = path.join(dir, name)
+      await fs.promises.rename(partial, destination)
+      // 海报提取也使用此下载器，但其短期缓存不能进入正式媒体桶。
+      if (options.root === undefined) mirrorStoredMedia(destination)
       return `static/videos/${name}`
     } catch (error) {
       await fs.promises.rm(partial, { force: true })

@@ -1,0 +1,13 @@
+# 私有部署仅绑定媒体目录。应用不持有 COS 密钥。
+services:
+  app:
+    command:
+      - /bin/sh
+      - -ec
+      - 'test "$$(stat -f -c %t /app/data/static)" = 65735546 && test -d /app/data/static/videos && exec /app/entrypoint.sh'
+    volumes:
+      - type: bind
+        source: /var/lib/drama-plus-cos-20261213/live-view
+        target: /app/data/static
+        bind:
+          create_host_path: false

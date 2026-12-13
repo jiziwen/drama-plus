@@ -15,6 +15,7 @@ data
 
 # 本地环境
 .env
+**/media-cos.json
 *.log
 .DS_Store
 

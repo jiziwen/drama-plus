@@ -40,7 +40,15 @@ import { resolveScriptVideoTextSelection } from '../services/agy-cli-access.js'
 
 const MAX_SCRIPT_BYTES = 16 * 1024 * 1024
 export const DEFAULT_ASSET_EXTRACTION_CONCURRENCY = 5
-const MAX_ASSET_EXTRACTION_CONCURRENCY = 8
+// 本地配置在路由注册后加载，首次请求时再读取。
+function defaultExtractionConcurrency() {
+  const value = Number(process.env.SCRIPT_VIDEO_ASSET_EXTRACTION_CONCURRENCY)
+  return Number.isInteger(value) && value >= 1 && value <= 10 ? value : DEFAULT_ASSET_EXTRACTION_CONCURRENCY
+}
+
+function maxExtractionConcurrency() {
+  return Math.max(8, defaultExtractionConcurrency())
+}
 
 const modelOptions = z.object({
   configId: z.number().int().positive().optional(),
@@ -59,7 +67,7 @@ const extractionInput = modelOptions.extend({
 const batchExtractionInput = modelOptions.extend({
   assetExtractionMode: z.string().trim().min(1).max(120).optional(),
   episodeIds: z.array(z.string().regex(/^[A-Za-z0-9_-]{1,100}$/u)).max(2000).optional(),
-  concurrency: z.number().int().min(1).max(MAX_ASSET_EXTRACTION_CONCURRENCY).optional(),
+  concurrency: z.number().int().min(1).refine(n => n <= maxExtractionConcurrency()).optional(),
   force: z.boolean().optional(),
   restartFailed: z.boolean().optional(),
 })
@@ -203,11 +211,11 @@ export function mergeProjectAssets(current: ScriptVideoProject['assets'], items:
 
 class ProjectConcurrencyPool {
   private running = 0
-  private limit = DEFAULT_ASSET_EXTRACTION_CONCURRENCY
+  private limit = defaultExtractionConcurrency()
   private readonly waiters: Array<{ grant: () => void; cancel: () => void }> = []
 
   setLimit(limit?: number) {
-    if (limit !== undefined && Number.isInteger(limit) && limit >= 1 && limit <= MAX_ASSET_EXTRACTION_CONCURRENCY) {
+    if (limit !== undefined && Number.isInteger(limit) && limit >= 1 && limit <= maxExtractionConcurrency()) {
       this.limit = limit
       this.drain()
     }
@@ -398,7 +406,7 @@ export function registerScriptVideoAssetExtractionRoutes(
       const id = c.req.param('id')
       const jobs = await store.assetExtractionJobsFor(id)
       c.header('Cache-Control', 'no-store')
-      return success(c, { jobs: jobs.list(id), concurrency: DEFAULT_ASSET_EXTRACTION_CONCURRENCY })
+      return success(c, { jobs: jobs.list(id), concurrency: defaultExtractionConcurrency() })
     } catch (error) { return handleError(c, error) }
   })
 
@@ -451,7 +459,7 @@ export function registerScriptVideoAssetExtractionRoutes(
       const id = c.req.param('id')
       const jobs = await store.assetExtractionJobsFor(id)
       const project = await store.get(id)
-      const concurrency = parsed.data.concurrency ?? DEFAULT_ASSET_EXTRACTION_CONCURRENCY
+      const concurrency = parsed.data.concurrency ?? defaultExtractionConcurrency()
       const { model: rawModel, configId: rawConfigId, episodeIds, force, restartFailed, assetExtractionMode } = parsed.data
       const { model, configId } = resolveScriptVideoTextSelection({ configId: rawConfigId, model: rawModel })
       const customTemplate = await resolveExtractionCustomTemplate(c, project, assetExtractionMode)

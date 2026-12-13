@@ -24,7 +24,10 @@ await fs.mkdir(storage, { recursive: true })
 for (const name of ['first.png', 'second image.png', 'motion.mp4', 'voice.mp3', 'story.pdf', 'page.html']) {
   await fs.writeFile(path.join(storage, name), 'fixture')
 }
-after(() => fs.rm(directory, { recursive: true, force: true }))
+after(async () => {
+  db.$client.close()
+  await fs.rm(directory, { recursive: true, force: true })
+})
 
 const host = 'https://assets.example.test'
 const first = `${host}/static/uploads/first.png`
@@ -94,6 +97,19 @@ test('public references reject missing and traversing local paths, and preserve 
   assert.equal(await resolvePublicMediaUrl('/static/uploads/second image.png', 'image'), second)
   await assert.rejects(resolvePublicMediaUrl('/static/uploads/missing.png', 'image'), /不存在/)
   await assert.rejects(resolvePublicMediaUrl('/static/uploads/%2e%2e/first.png', 'image'), /路径无效/)
+})
+
+test('并发请求同一份改后缀的参考图只生成一份缓存', async t => {
+  const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+  const jpeg = await fs.readFile(path.join(repo, 'docs/screenshots/tencent-private/01-server.jpg'))
+  await fs.writeFile(path.join(storage, 'parallel.png'), jpeg)
+  const copies = t.mock.method(fs, 'copyFile')
+  const refs = await Promise.all(Array.from({ length: 8 }, () =>
+    resolvePublicMediaUrl('/static/uploads/parallel.png', 'image', { matchImageExtension: true })))
+  assert.equal(copies.mock.callCount(), 1)
+  assert.equal(new Set(refs).size, 1)
+  assert.match(refs[0]!, /\.jpg$/)
+  assert.deepEqual(await fs.readFile(path.join(directory, new URL(refs[0]!).pathname)), jpeg)
 })
 
 test('AICost public video references expose mismatched JPEG files with matching extensions and unchanged bytes', async t => {

@@ -41,7 +41,7 @@ EXCLUDED_SUFFIXES = {
 }
 EXCLUDED_NAMES = {
     ".npmrc", ".pypirc", "credentials.json", "credential.json", "auth.json",
-    "token.json", "tokens.json", "cookies.json", "cookie.txt", "cookies.txt",
+    "token.json", "tokens.json", "cookies.json", "cookie.txt", "cookies.txt", "media-cos.json",
     "id_rsa", "id_ed25519", "id_ecdsa", "thumbs.db", ".ds_store",
 }
 
@@ -89,6 +89,9 @@ def source_plan(root):
         if not source.resolve().is_relative_to(root):
             raise ValueError("拒绝越界文件：" + name)
         data = source.read_bytes()
+        if source.suffix.lower() == ".sh":
+            # Windows 检出后仍需让 Linux 内核和 Bash 正确识别脚本，清单按交付字节计算。
+            data = data.replace(b"\r\n", b"\n")
         mode = 0o755 if source.suffix.lower() == ".sh" else 0o644
         sha256 = hashlib.sha256(data).hexdigest()
         digest.update(name.encode("utf-8") + b"\0" + str(mode).encode() + b"\0" + sha256.encode() + b"\0")

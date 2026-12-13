@@ -4,6 +4,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { checkFfmpegSuite, ffmpeg, ffprobePath } from './ffmpeg.js'
 import { hasJpeg, resolveStoredVideo } from './video-poster.js'
+import { mirrorStoredMedia } from '../services/media-cos-mirror.js'
 
 const pending = new Map<string, Promise<string | null>>()
 const allowedFormats = 'mov,mp4,m4a,3gp,3g2,mj2,matroska,webm'
@@ -95,6 +96,7 @@ export async function extractVideoReferenceFrame(videoUrl: string, seconds: numb
         if (now.ino !== stat.ino || now.dev !== stat.dev || now.size !== stat.size ||
             now.mtimeMs !== stat.mtimeMs || now.ctimeMs !== stat.ctimeMs) return null
         await fs.rename(temporary, output)
+        mirrorStoredMedia(output)
         return url
       } finally { await fs.rm(temporary, { force: true }) }
     })().catch(() => null).finally(() => { pending.delete(output) })

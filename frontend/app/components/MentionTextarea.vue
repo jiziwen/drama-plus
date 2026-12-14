@@ -1,5 +1,5 @@
 <template>
-  <div class="mention-textarea" :class="{ 'mention-hover-preview': previewOnHover }">
+  <div class="mention-textarea" :class="{ 'mention-hover-preview': previewOnHover, 'mention-textarea--readonly': readonly }">
     <!-- 高亮镜像层：渲染与 textarea 完全相同的文本，@引用 着彩色；textarea 文字透明、仅显示光标 -->
     <div ref="backdropEl" :class="[inputClass, 'mention-backdrop']" aria-hidden="true">
       <div class="mention-backdrop-content" v-html="highlightedHtml"></div>
@@ -9,6 +9,7 @@
       :class="[inputClass, 'mention-input']"
       :rows="rows"
       :placeholder="placeholder"
+      :readonly="readonly"
       :value="text"
       :aria-description="hasResolutionRanges ? '在待确认素材标记内按 Alt + Enter 打开选择。' : hasAudioPreviews ? '在参考音频标记内按 Alt + Enter 打开试听。' : undefined"
       :aria-keyshortcuts="searchable && mention.open ? 'Alt+ArrowDown' : undefined"
@@ -160,6 +161,7 @@ const props = defineProps({
   resolvePreviewRanges: { type: Function, default: null },
   searchHighlights: { type: Array, default: () => [] },
   pickMentionOnClick: { type: Boolean, default: false },
+  readonly: { type: Boolean, default: false },
 })
 const emit = defineEmits(['update:modelValue', 'commit', 'focus', 'compositionstart', 'compositionend', 'history', 'mention-click'])
 

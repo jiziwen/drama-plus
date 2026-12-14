@@ -1003,8 +1003,13 @@ export function createScriptVideoRoutes(
     try {
       const id = c.req.param('id')
       if (c.req.query('view') === 'summary') {
-        const summary = await store.summary(id)
-        return success(c, await assetImages.refresh(id, summary) ? await store.summary(id) : summary)
+        const { summary, assetsDigest } = await store.summaryWithDigest(id)
+        const refreshed = await assetImages.refresh(id, summary) ? await store.summaryWithDigest(id) : { summary, assetsDigest }
+        c.header('X-Script-Video-Assets-Digest', refreshed.assetsDigest)
+        if (c.req.query('includeAssetsDigest') === '1') {
+          return success(c, { ...refreshed.summary, assetsDigest: refreshed.assetsDigest })
+        }
+        return success(c, refreshed.summary)
       }
       const project = await store.get(id)
       const imagesChanged = await assetImages.refresh(id, project)
@@ -1027,9 +1032,13 @@ export function createScriptVideoRoutes(
     try {
       c.header('Cache-Control', 'no-store')
       const id = c.req.param('id'), eid = c.req.param('episodeId')
+      const view = c.req.query('view')
+      const background = c.req.query('refresh') === 'background'
       // The workbench reads the saved episode and tracks recovered jobs via activity.
-      if (c.req.query('view') !== 'snapshot') await refreshEpisodeVideos(id, eid)
-      return success(c, await store.episode(id, eid))
+      if (view !== 'snapshot' && !background) await refreshEpisodeVideos(id, eid)
+      const data = await store.episode(id, eid)
+      if (background && view !== 'snapshot') void refreshEpisodeVideos(id, eid, true)
+      return success(c, data)
     } catch (e) { return respondError(c, e) }
   })
   app.get('/projects/:id/episodes/:episodeId/activity', async c => {
@@ -1187,7 +1196,9 @@ export function createScriptVideoRoutes(
           Object.keys(body).some(key => !['kind', 'startShot', 'seconds', 'expectedVideoUrl', 'sourceCardId', 'sourceEpisodeId'].includes(key)))) {
         throw new ScriptVideoStoreError('无效的参考帧或时间点')
       }
-      const project = selectedOnly ? (await store.episodeSnapshot(id, episodeId, true)).project : await store.get(id)
+      const project = selectedOnly
+        ? (await store.episodeSnapshot(id, episodeId, true)).project
+        : await store.referenceFrameCatalogSnapshot(id, episodeId)
       const episode = episodeOf(project, episodeId)
       const card = episode.cards.find((item: ScriptVideoCard) => item.id === cardId)
       if (!card) throw new ScriptVideoStoreError('分镜不存在', 404, 'NOT_FOUND')

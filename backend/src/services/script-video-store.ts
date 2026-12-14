@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { setImmediate as yieldToRequests } from 'node:timers/promises'
 import { ScriptVideoDatabase, SCRIPT_VIDEO_WORKSPACE_SUBDIRECTORY, type ScriptVideoRecord, type ProjectRow } from './script-video-database.js'
+import { ScriptVideoLockManager } from './script-video-locks.js'
+import { buildReferenceFrameCatalogProject } from './script-video-reference-catalog.js'
 import { ScriptVideoAssetExtractionJobs } from './script-video-asset-extraction-jobs.js'
 import type { ScriptVideoAssetExtractionCheckpoint } from './script-video-asset-extraction.js'
 import { ScriptVideoQueue } from './script-video-queue.js'
@@ -742,21 +744,26 @@ function* sanitizeProjectSteps(
   }
   input = syncBuiltinStyleSnapshots({ ...input, settings })
   settings = input.settings
+  const reuseValidatedAssets = partialWrite && !!previous && input.assets === previous.assets
   const assetIds = new Set<string>()
-  for (const asset of input.assets) {
-    validateAsset(asset)
-    if (assetIds.has(asset.id)) throw new ScriptVideoStoreError('资产标识重复')
-    assetIds.add(asset.id)
+  if (reuseValidatedAssets) {
+    for (const asset of input.assets) assetIds.add(asset.id)
+  } else {
+    for (const asset of input.assets) {
+      validateAsset(asset)
+      if (assetIds.has(asset.id)) throw new ScriptVideoStoreError('资产标识重复')
+      assetIds.add(asset.id)
+    }
   }
   const episodes = new Set<string>()
-  const oldAssetIds = new Set(previous?.assets.map(asset => asset.id))
+  const oldAssetIds = reuseValidatedAssets ? assetIds : new Set(previous?.assets.map(asset => asset.id))
   const assets = input.assets as ScriptVideoDeliveryAsset[]
-  const changedAssets = changedVisualAssetIds(previous?.assets || [], assets)
-  const changedVoices = previous ? changedVoiceAssetIds(previous.assets, assets) : []
+  const changedAssets = reuseValidatedAssets ? new Set<string>() : changedVisualAssetIds(previous?.assets || [], assets)
+  const changedVoices = reuseValidatedAssets ? [] : (previous ? changedVoiceAssetIds(previous.assets, assets) : [])
   const assetPlanInputs = (items: ScriptVideoProject['assets']) => items.map(({ id, kind, name, originalName, sourcePath,
     assetIdentity, aliases, sourceEpisodes, occurrences, subjectId, versionLabel, image }: any) =>
     [id, kind, name, originalName, sourcePath, assetIdentity, aliases, sourceEpisodes, occurrences, subjectId, versionLabel, Boolean(image)])
-  const matchingAssetsChanged = previous && !sameJson(assetPlanInputs(previous.assets), assetPlanInputs(assets))
+  const matchingAssetsChanged = reuseValidatedAssets ? false : (previous && !sameJson(assetPlanInputs(previous.assets), assetPlanInputs(assets)))
   const assetNameCache = changedVoices.length ? new WeakMap<MentionAsset, string[]>() : undefined
   const sanitizedEpisodes = []
   for (const episode of input.episodes) {
@@ -998,7 +1005,7 @@ function* sanitizeProjectSteps(
     title: input.title,
     settings,
     assets: input.assets,
-    assetPackage: buildScriptVideoAssetPackage(input.assets),
+    assetPackage: reuseValidatedAssets && previous?.assetPackage ? previous.assetPackage : buildScriptVideoAssetPackage(input.assets),
     episodes: sanitizedEpisodes,
     episodeId: input.episodeId || '',
     revision: previous?.revision || 0,
@@ -1369,9 +1376,9 @@ type VoiceWrite = {
 
 export class ScriptVideoStore {
   private voiceWrites = new Map<string, VoiceWrite[]>()
-  private locks = new Map<string, Promise<void>>()
+  private lockManager = new ScriptVideoLockManager()
   private builtinStyleVersions = new Map<string, { source: string; storage: number; hasBuiltin: boolean }>()
-  private normalizedEpisodeCache = new Map<string, { rawDocument: string; assetsJson: string; sharedJson: string; normalizedJson: string }>()
+  private normalizedEpisodeCache = new Map<string, { rawDocument: string; assetsToken: number; sharedToken: number; normalizedJson: string }>()
   private init: Promise<void>
   private generationQueue?: ScriptVideoQueue
   get queue() { return this.generationQueue ??= new ScriptVideoQueue(this.directory) }
@@ -1539,9 +1546,9 @@ export class ScriptVideoStore {
     return row
   }
 
-  private readRecord(id: string, scope?: string, trackChanges = true, includePrevious = false): RecordFile {
+  private readRecord(id: string, scope?: string, trackChanges = true, includePrevious = false, readonlyShared = false): RecordFile {
     const row = this.syncBuiltinStyles(this.projectRow(id))
-    const project = this.catalog.shared(row)
+    const project = readonlyShared ? this.catalog.sharedReadonly(row) : this.catalog.shared(row)
     let episodeRevision: number | undefined
     if (scope) {
       const episode = this.catalog.episode(id, scope)
@@ -1549,7 +1556,7 @@ export class ScriptVideoStore {
       episodeRevision = episode.episodeRevision
       project.episodes = [episode.episode]
       if (includePrevious) {
-        const order: string[] = JSON.parse(row.episode_order)
+        const order: string[] = this.catalog.cache.getOrder(row.id, row.episode_order)
         const previousId = order[order.indexOf(scope) - 1]
         const requested = new Set([scope, ...(previousId ? [previousId] : [])])
         const legacyCardIds = new Set<string>()
@@ -1580,7 +1587,8 @@ export class ScriptVideoStore {
     const originalEpisodes = trackChanges ? new Map(project.episodes.map(episode => [episode.id, JSON.stringify(episode)])) : undefined
     restoreSavedPromptReferences(project)
     const jobs = scope && includePrevious ? project.episodes.flatMap(episode => this.catalog.jobs(id, episode.id)) : this.catalog.jobs(id, scope)
-    return { project, jobs, storageVersion: row.version, scope, episodeRevision, originalEpisodes }
+    const priorRow = { shared: row.shared, assets: row.assets, episode_order: row.episode_order, revision: row.revision }
+    return { project, jobs, storageVersion: row.version, scope, episodeRevision, originalEpisodes, priorRow }
   }
 
   private normalizeRecord(record: RecordFile, episodes: ScriptVideoProject['episodes']) {
@@ -1631,8 +1639,17 @@ export class ScriptVideoStore {
     const db = this.catalog.db
     const cleanupNeeded = db.transaction(() => {
       const prior = this.catalog.project(project.id)
-      if (record.storageVersion !== undefined && record.storageVersion !== prior?.version)
-        throw new ScriptVideoStoreError('项目刚刚更新，请重试', 409, 'CONFLICT')
+      if (record.storageVersion !== undefined && record.storageVersion !== prior?.version) {
+        const episodeStillFresh = Boolean(
+          record.scope && prior && record.priorRow && record.episodeRevision !== undefined &&
+          prior.assets === record.priorRow.assets &&
+          prior.shared === record.priorRow.shared &&
+          prior.episode_order === record.priorRow.episode_order &&
+          this.catalog.episodeRaw(project.id, record.scope)?.episodeRevision === record.episodeRevision,
+        )
+        if (!episodeStillFresh) throw new ScriptVideoStoreError('项目刚刚更新，请重试', 409, 'CONFLICT')
+        project.revision = project.revision > record.priorRow!.revision ? prior!.revision + 1 : prior!.revision
+      }
       if (onCommit && onCommit() === false) return false
       const writableEpisodes = record.scope ? project.episodes.filter(episode => episode.id === record.scope) : project.episodes
       const changedEpisodes = record.originalEpisodes ? writableEpisodes.filter(episode => record.originalEpisodes!.get(episode.id) !== JSON.stringify(episode)) : writableEpisodes
@@ -1670,20 +1687,17 @@ export class ScriptVideoStore {
   ): Promise<T> {
     assertId(id)
     await this.init
-    const prior = this.locks.get(id) || Promise.resolve()
-    let release!: () => void
-    const gate = new Promise<void>((resolve) => {
-      release = resolve
-    })
-    const queued = prior.catch(() => {}).then(() => gate)
-    this.locks.set(id, queued)
-    await prior.catch(() => {})
-    try {
-      return await operation()
-    } finally {
-      release()
-      if (this.locks.get(id) === queued) this.locks.delete(id)
-    }
+    return this.lockManager.exclusiveProject(id, operation)
+  }
+  private async exclusiveEpisode<T>(
+    id: string,
+    episodeId: string,
+    operation: () => Promise<T>,
+  ): Promise<T> {
+    assertId(id)
+    assertId(episodeId)
+    await this.init
+    return this.lockManager.exclusiveEpisode(id, episodeId, operation)
   }
   private readProject(id: string) {
     const row = this.syncBuiltinStyles(this.projectRow(id))
@@ -1849,12 +1863,20 @@ export class ScriptVideoStore {
   }
   async imageAssetSnapshot(id: string): Promise<Pick<ScriptVideoProject, 'assets'>> {
     await this.init
-    // 生图调度只需要资产，不构造资产包或加载分集摘要。
-    return { assets: JSON.parse(this.projectRow(id).assets) }
+    // 生图调度只需要资产，直接复用只读解析缓存。
+    const row = this.projectRow(id)
+    return { assets: this.catalog.cache.getAssetsEntry(row.id, row.assets).assets }
   }
   async summary(id: string) {
     await this.init
     return this.catalog.db.transaction(() => this.catalog.summary(this.syncBuiltinStyles(this.projectRow(id))))()
+  }
+  async summaryWithDigest(id: string) {
+    await this.init
+    return this.catalog.db.transaction(() => {
+      const row = this.syncBuiltinStyles(this.projectRow(id))
+      return { summary: this.catalog.summary(row), assetsDigest: this.catalog.assetsDigest(row) }
+    })()
   }
   async episode(id: string, episodeId: string) {
     await this.init
@@ -1864,23 +1886,24 @@ export class ScriptVideoStore {
       const row = this.syncBuiltinStyles(this.projectRow(id))
       const raw = this.catalog.episodeRaw(id, episodeId)
       if (!raw) throw new ScriptVideoStoreError('分集不存在', 404, 'NOT_FOUND')
+      const { assetsToken, sharedToken } = this.catalog.cache.getTokens(row)
       const cacheKey = `${id}:${episodeId}`
       const cached = this.normalizedEpisodeCache.get(cacheKey)
-      if (cached && cached.rawDocument === raw.document && cached.assetsJson === row.assets && cached.sharedJson === row.shared) {
+      if (cached && cached.rawDocument === raw.document && cached.assetsToken === assetsToken && cached.sharedToken === sharedToken) {
         this.normalizedEpisodeCache.delete(cacheKey)
         this.normalizedEpisodeCache.set(cacheKey, cached)
         return { episode: JSON.parse(cached.normalizedJson), episodeRevision: raw.episodeRevision, revision: raw.revision }
       }
       const episode = JSON.parse(raw.document)
-      restoreSavedPromptReferences(this.catalog.shared(row), [episode])
+      restoreSavedPromptReferences(this.catalog.sharedReadonly(row), [episode])
       if (episode.assetSourceDigest) episode.assetExtractionReady = scriptVideoEpisodeAssetsReady(episode)
       this.normalizedEpisodeCache.set(cacheKey, {
         rawDocument: raw.document,
-        assetsJson: row.assets,
-        sharedJson: row.shared,
+        assetsToken,
+        sharedToken,
         normalizedJson: JSON.stringify(episode),
       })
-      if (this.normalizedEpisodeCache.size > 32) {
+      if (this.normalizedEpisodeCache.size > 64) {
         const oldest = this.normalizedEpisodeCache.keys().next().value
         if (oldest !== undefined) this.normalizedEpisodeCache.delete(oldest)
       }
@@ -1986,6 +2009,7 @@ export class ScriptVideoStore {
         this.assertRemovalsAllowed(project, [])
         this.media.replaceProjectAssets(id, project.assets, [])
         this.catalog.db.prepare('DELETE FROM projects WHERE id=?').run(id)
+        this.catalog.cache.invalidate(id)
       }).immediate()
       this.media.scheduleCleanup()
     })
@@ -2034,7 +2058,12 @@ export class ScriptVideoStore {
       return project
     })
   }
-  async applyChanges(id: string, body: { clientId: string; sequence: number; changes: ScriptVideoChange[]; loadedEpisodeIds?: string[] }, user = '', _session: string | null = null) {
+  async applyChanges(
+    id: string,
+    body: { clientId: string; sequence: number; changes: ScriptVideoChange[]; loadedEpisodeIds?: string[]; knownAssetsDigest?: string },
+    user = '',
+    _session: string | null = null,
+  ) {
     if (!body || !validId(body.clientId) || !Number.isSafeInteger(body.sequence) || body.sequence < 1)
       throw new ScriptVideoStoreError('保存请求标识无效')
     if (body.loadedEpisodeIds !== undefined && (!Array.isArray(body.loadedEpisodeIds) || !body.loadedEpisodeIds.every(validId)))
@@ -2065,18 +2094,36 @@ export class ScriptVideoStore {
       return change.target === 'project' && fields.some(field =>
         field === 'settings' || field === 'settings.stylePreset' || field.startsWith('settings.stylePreset.'))
     })
-    return this.exclusive(id, async () => {
+    const touchesProjectOrAsset = changes.some(change => change.target === 'project' || change.target === 'asset')
+    const touchesEpisodeStructureOrNumber = changes.some(change => change.target === 'episode' && (
+      change.order || change.remove || change.value ||
+      Boolean(change.fields && Object.hasOwn(change.fields, 'number')) ||
+      Boolean(change.unset?.includes('number'))
+    ))
+    const isSingleEpisodeEdit = !whole && !voiceModesOnly && !imageFieldsOnly && !removingEpisode &&
+      !touchesProjectOrAsset && !touchesEpisodeStructureOrNumber && edits.size === 1
+    const singleEpisodeId = isSingleEpisodeEdit ? [...edits][0]! : undefined
+    const runApply = async () => {
       const db = this.catalog.db
       const lastWrite = db.prepare<[string, string], { sequence: number }>('SELECT sequence FROM client_writes WHERE project_id=? AND client_id=?')
       const acknowledge = db.prepare('INSERT INTO client_writes VALUES(?,?,?) ON CONFLICT(project_id,client_id) DO UPDATE SET sequence=excluded.sequence')
       const result = () => {
-        const project = this.catalog.summary(this.projectRow(id))
+        const latestRow = this.projectRow(id)
+        const currentAssetsDigest = this.catalog.assetsDigest(latestRow)
+        const omitAssets = typeof body.knownAssetsDigest === 'string' && body.knownAssetsDigest === currentAssetsDigest
+        const project = this.catalog.summary(latestRow, { omitAssets })
         const episodes = [...requested].map(eid => this.catalog.episode(id, eid)?.episode).filter(Boolean)
-        restoreSavedPromptReferences(project, episodes)
+        restoreSavedPromptReferences(omitAssets ? this.catalog.sharedReadonly(latestRow) : project, episodes)
         for (const episode of episodes) {
           if (episode.assetSourceDigest) episode.assetExtractionReady = scriptVideoEpisodeAssetsReady(episode)
         }
-        return { project, episodes, revision: project.revision, sequence }
+        return {
+          project,
+          episodes,
+          revision: project.revision,
+          sequence,
+          ...(body.knownAssetsDigest !== undefined && { assetsDigest: currentAssetsDigest }),
+        }
       }
       for (let attempt = 0; attempt < 4; attempt++) {
         const snapshot = db.transaction(() => {
@@ -2086,7 +2133,8 @@ export class ScriptVideoStore {
             if (!previous || sequence > previous.sequence) acknowledge.run(id, client, sequence)
             return { saved: result() }
           }
-          const before = this.catalog.shared(row)
+          const before = isSingleEpisodeEdit ? this.catalog.sharedReadonly(row) : this.catalog.shared(row)
+          const priorEpisodeRevision = singleEpisodeId ? this.catalog.episodeRaw(id, singleEpisodeId)?.episodeRevision : undefined
           for (const change of changes) {
             if (change.target === 'episode' && change.id && change.value) this.assertEpisodeNotDeleted(id, change.id)
           }
@@ -2114,10 +2162,18 @@ export class ScriptVideoStore {
           }
           const voiceEpisodes = voiceModesOnly ? this.catalog.allEpisodes(row) : []
           const allEpisodesForRemoval = removingEpisode ? (whole ? before.episodes : this.catalog.allEpisodes(row)) : []
-          return { row, before, order: JSON.parse(row.episode_order) as string[], voiceEpisodes, allEpisodesForRemoval, imageChangeIds }
+          return {
+            row,
+            before,
+            order: this.catalog.cache.getOrder(row.id, row.episode_order),
+            voiceEpisodes,
+            allEpisodesForRemoval,
+            imageChangeIds,
+            priorEpisodeRevision,
+          }
         }).immediate()
         if (snapshot.saved) return snapshot.saved
-        const { row, before, order, imageChangeIds } = snapshot
+        const { row, before, order, imageChangeIds, priorEpisodeRevision } = snapshot
         const beforeEpisodeJson = (whole || imageFieldsOnly)
           ? new Map(before.episodes.map(episode => [episode.id, JSON.stringify(episode)]))
           : undefined
@@ -2133,8 +2189,16 @@ export class ScriptVideoStore {
           if (whole) await yieldToRequests()
         }
         let next: ScriptVideoProject
-        try { next = applyScriptVideoChanges(before, changes) }
-        catch (error) { throw new ScriptVideoStoreError((error as Error).message, 409, 'CHANGE_CONFLICT') }
+        try {
+          if (isSingleEpisodeEdit) {
+            const applied = applyScriptVideoChanges({ ...before, assets: [] }, changes)
+            next = { ...applied, assets: before.assets }
+          } else {
+            next = applyScriptVideoChanges(before, changes)
+          }
+        } catch (error) {
+          throw new ScriptVideoStoreError((error as Error).message, 409, 'CHANGE_CONFLICT')
+        }
         for (const episode of next.episodes) if (!before.episodes.some(prior => prior.id === episode.id))
           Object.assign(episode, { ...makeScriptVideoEpisode(), ...episode })
         if (whole) await propagateSharedEdits(before, next, reapplyStyle)
@@ -2149,7 +2213,8 @@ export class ScriptVideoStore {
           else if (change.value && change.id && !nextOrder.includes(change.id)) nextOrder = [...nextOrder, change.id]
         }
         next.episodeId = ''
-        next = await sanitizeProjectInBatches(preserveServerAssetFields(next, before), before, true, imageChangeIds)
+        const sanitizedInput = isSingleEpisodeEdit ? next : preserveServerAssetFields(next, before)
+        next = await sanitizeProjectInBatches(sanitizedInput, before, true, imageChangeIds)
         if (voiceModesOnly) {
           // A persisted toggle only affects speakers that actually use the
           // fallback. With an uploaded recording there is no episode work.
@@ -2222,17 +2287,25 @@ export class ScriptVideoStore {
             })
           }
         }
-        const assetsChanged = !isDeepStrictEqual(before.assets, next.assets)
+        const assetsChanged = next.assets !== before.assets && !isDeepStrictEqual(before.assets, next.assets)
         const saved = db.transaction(() => {
-          // The project lock serializes this process; recheck the version before
-          // writing in case another process committed while this one yielded.
-          if (this.projectRow(id).version !== row.version) return
+          const currentRow = this.projectRow(id)
+          if (currentRow.version !== row.version) {
+            const episodeStillFresh = Boolean(
+              isSingleEpisodeEdit && singleEpisodeId &&
+              currentRow.assets === row.assets &&
+              currentRow.shared === row.shared &&
+              currentRow.episode_order === row.episode_order &&
+              this.catalog.episodeRaw(id, singleEpisodeId)?.episodeRevision === priorEpisodeRevision,
+            )
+            if (!episodeStillFresh) return
+          }
           if ((lastWrite.get(id, client)?.sequence ?? 0) >= sequence) return result()
           assertChangedReferenceSources(next, before, nextOrder, eid => this.catalog.episode(id, eid)?.episode)
           this.assertEpisodeDeletionAllowed(id, removed)
           this.assertRemovalsAllowed(before, next.episodes)
-          next.revision = row.revision + 1
-          this.catalog.putProject(next, nextOrder, row)
+          next.revision = currentRow.revision + 1
+          this.catalog.putProject(next, nextOrder, currentRow, undefined, { assetsUnchanged: !assetsChanged })
           for (const eid of removed) this.catalog.deleteEpisode(id, eid)
           if (removed.length) this.assetExtractionJobs.deleteForEpisodes(id, removed)
           for (const episode of next.episodes) {
@@ -2248,7 +2321,8 @@ export class ScriptVideoStore {
         return saved
       }
       throw new ScriptVideoStoreError('项目刚刚更新，请重试', 409, 'CONFLICT')
-    })
+    }
+    return singleEpisodeId ? this.exclusiveEpisode(id, singleEpisodeId, runApply) : this.exclusive(id, runApply)
   }
   async updateCharacterVoice(
     id: string, episodeId: string, assetId: string, session: string | null,
@@ -2544,10 +2618,10 @@ export class ScriptVideoStore {
         : { result, recordChanged: false, onCommit }
     })
   }
-  /** Server-only mutation under the project lock. Document changes bump revision;
+  /** Server-only mutation under the project or episode lock. Document changes bump revision;
    * pass recordChanged: false when a conditional mutation found nothing to write. */
   async mutate<T>(id: string, fn: MutateRecord<T>, episodeId?: string, includePrevious = false): Promise<T> {
-    return this.exclusive(id, async () => {
+    const run = async () => {
       const commit = (record: RecordFile, change: Mutation<T>) => {
         if (change.documentChanged) record.project.revision++
         if (change.documentChanged || change.recordChanged !== false) this.writeRecord(record, change.onCommit)
@@ -2566,7 +2640,8 @@ export class ScriptVideoStore {
       // Their storageVersion check prevents a stale snapshot from being committed.
       if (state.pending) return commit(state.record, await state.pending)
       return state.result as T
-    })
+    }
+    return episodeId ? this.exclusiveEpisode(id, episodeId, run) : this.exclusive(id, run)
   }
   mutateEpisode<T>(id: string, episodeId: string, fn: MutateRecord<T>, includePrevious = false) {
     assertId(episodeId)
@@ -2576,7 +2651,19 @@ export class ScriptVideoStore {
   async episodeSnapshot(id: string, episodeId: string, includePrevious = false) {
     await this.init
     assertId(episodeId)
-    return this.catalog.db.transaction(() => this.readRecord(id, episodeId, false, includePrevious))()
+    return this.catalog.db.transaction(() => this.readRecord(id, episodeId, false, includePrevious, true))()
+  }
+
+  async referenceFrameCatalogSnapshot(id: string, episodeId: string): Promise<ScriptVideoProject> {
+    await this.init
+    assertId(id)
+    assertId(episodeId)
+    return this.catalog.db.transaction(() => {
+      const row = this.syncBuiltinStyles(this.projectRow(id))
+      const project = buildReferenceFrameCatalogProject(this.catalog, row, episodeId, restoreSavedPromptReferences)
+      if (!project) throw new ScriptVideoStoreError('分集不存在', 404, 'NOT_FOUND')
+      return project
+    })()
   }
 
   // sys_task has committed its exact input URLs before this synchronous callback.

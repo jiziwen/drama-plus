@@ -1,7 +1,6 @@
 import 'dotenv/config'
 import { config as loadEnv } from 'dotenv'
 import { serve } from '@hono/node-server'
-import { serveStatic } from '@hono/node-server/serve-static'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import path from 'path'
@@ -36,6 +35,7 @@ import { SIGNED_REFERENCE_MEDIA_PATH, createSignedReferenceMediaRoutes } from '.
 import { createMissingCosMediaReader } from './services/media-cos-read.js'
 import { createCosReadAccess } from './services/media-cos-read-access.js'
 import { registerStaticMediaRoutes } from './routes/static-media.js'
+import { registerFrontendDistRoutes } from './routes/frontend-dist.js'
 import { localSiteCredentials } from './utils/private-access.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -109,8 +109,7 @@ registerStaticMediaRoutes(app, localSiteLogin, readMissingMedia)
 
 // Serve frontend (production build) — 桌面版由主进程注入 FRONTEND_DIST（resources/frontend）
 const distPath = process.env.FRONTEND_DIST || path.join(projectRoot, 'frontend', 'dist')
-app.use('*', serveStatic({ root: distPath }))
-app.get('*', serveStatic({ root: distPath, path: 'index.html' }))
+registerFrontendDistRoutes(app, distPath)
 
 const port = Number(process.env.PORT || 5679)
 console.log(`🚀 Huobao Drama TS server on http://localhost:${port}`)

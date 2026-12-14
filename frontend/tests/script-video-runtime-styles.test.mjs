@@ -140,24 +140,28 @@ test('预设接口不可用或响应无效时保留已有预设和草稿', async
   }
 })
 
-test('窗口回到前台和页面重新可见时刷新预设，后台保持静默', () => {
+test('回到窗口时刷新任务和预设，后台保持静默', () => {
+  let activityRequests = 0
   const documentListeners = new Map(), windowListeners = new Map()
   const pageVisible = ref(false)
   let requests = 0
   const document = { visibilityState: 'visible', addEventListener: (name, callback) => documentListeners.set(name, callback) }
   const window = { addEventListener: (name, callback) => windowListeners.set(name, callback) }
-  const visibilityScript = ts.transpileModule(section('function refreshVisibleStyles()', 'watch(selectedProjectId'),
+  const visibilityScript = ts.transpileModule(section('function refreshVisibleStyles()', 'watch(assetManageKind,'),
     { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
   runInNewContext(visibilityScript, {
+    requestActivityRefresh: () => { activityRequests++ },
     document, window, pageVisible, loadStylePresets: () => { requests++; return Promise.resolve() },
     onMounted: callback => callback(),
   })
   assert.equal(requests, 1)
   windowListeners.get('focus')()
+  assert.equal(activityRequests, 1)
   assert.equal(requests, 2)
   document.visibilityState = 'hidden'
   documentListeners.get('visibilitychange')()
   windowListeners.get('focus')()
+  assert.equal(activityRequests, 1)
   assert.equal(requests, 2)
   document.visibilityState = 'visible'
   documentListeners.get('visibilitychange')()

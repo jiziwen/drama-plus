@@ -1232,8 +1232,11 @@
                     <button v-if="selectedAssetImages.size" type="button" class="btn btn-ghost btn-sm" @click="selectedAssetImages.clear()">清除选中</button>
                   </template>
                   <button v-if="assetManageKind === 'character'" type="button" class="btn btn-sm"
-                    :disabled="!canEditSharedProject || voiceBatch?.running" @click="openBatchVoiceDialog">
-                    批量生成角色音频（{{ batchVoiceTargets.length }}）
+                    :disabled="!canEditSharedProject || voiceBatch?.running || !batchVoiceTargets.length" @click="openBatchVoiceDialog">
+                    <template v-if="voiceBatch?.running || (voiceWorkSummary && !batchVoiceTargets.length)">
+                      <LoaderCircle :size="13" class="animate-spin" aria-hidden="true" />角色音频处理中
+                    </template>
+                    <template v-else>批量生成角色音频（{{ batchVoiceTargets.length }}）</template>
                   </button>
                   <button
                     ref="managedAssetCreateTrigger"
@@ -1247,9 +1250,10 @@
                   </button>
                 </div>
                 <p v-if="assetImageModelsError" class="vp-asset-error" role="status">{{ assetImageModelsError }} <button type="button" class="btn btn-ghost btn-sm" @click="loadAssetImageModels">重试</button></p>
+                <div v-if="voiceWorkSummary" class="vp-asset-generation-bar" role="status">{{ voiceWorkSummary }} · 已从批量生成中排除</div>
                 <div v-if="voiceBatch && voiceBatch.projectId === currentProject.id" class="vp-asset-generation-bar vp-voice-batch-status" role="status">
                   <span>角色音频 · 成功 {{ voiceBatch.done }} / {{ voiceBatch.total }} · 失败 {{ voiceBatch.failed }} · 跳过 {{ voiceBatch.skipped }} · 待提交 {{ voiceBatch.remaining }}<template v-if="voiceBatch.running"> · 处理中 {{ voiceBatch.inFlight }}<template v-if="!voiceBatch.inFlight && voiceBatch.remaining && !voiceBatch.stop"> · 等待渠道空位</template></template></span>
-                  <button v-if="voiceBatch.running && !voiceBatch.stop" class="btn btn-sm" @click="voiceBatch.stop = true">停止后续提交</button>
+                  <button v-if="voiceBatch.running && !voiceBatch.stop" class="btn btn-sm" @click="voiceBatch.stop = true; projectVoices.stop()">停止后续提交</button>
                   <button v-else-if="!voiceBatch.running" class="btn btn-sm" @click="voiceBatch = undefined">关闭</button>
                   <span v-if="voiceBatch.stop">已停止后续提交，已提交的任务继续运行。</span>
                   <span v-if="voiceBatch.error" class="vp-asset-error">{{ voiceBatch.error }}</span>
@@ -1382,7 +1386,7 @@
                           :title="assetActiveWorkLabel(asset)"
                         >
                           <LoaderCircle :size="10" class="animate-spin" aria-hidden="true" />
-                          <template v-if="assetImageSaving(asset)">待保存</template><template v-else>生成中</template>
+                          <template v-if="assetImageSaving(asset)">待保存</template><template v-else-if="projectVoices.lookup(asset)?.state === 'queued' && !assetImageRunning(asset)">排队中</template><template v-else>生成中</template>
                         </span>
                       </li>
                     </ul>
@@ -1851,6 +1855,7 @@
             :uploading="voiceEditForAsset(asset)?.operation === 'upload'"
             :confirming-age="voiceEdits.get(asset.id)?.operation === 'age'"
             :generating="voiceIsGenerating(asset)"
+            :pending-state="projectVoices.lookup(asset)?.state"
             :canceling="voiceCanceling.has(asset.id)"
             :shared-voice-present="sharedVoicePresent(asset)"
             :already-generated="voiceWasGenerated(asset)"
@@ -1890,6 +1895,7 @@
           {{ channelMessage || '请检查即梦积分或 LibTV 账号的授权和模型支持。' }}
           <button type="button" class="btn btn-sm" @click="openBatchVoiceDialog">刷新渠道</button>
         </p>
+        <p v-if="voiceWorkSummary" role="status">{{ voiceWorkSummary }}，已跳过这些音色。</p>
         <p v-if="batchVoiceTargets.length">将生成 {{ batchVoiceTargets.length }} 条音频，使用 Seedance 2.0 Mini，每条按 5 秒视频计费。<span v-if="batchVoiceMissingDescriptions">其中 {{ batchVoiceMissingDescriptions }} 条缺少声音描述，将先调用文字模型补齐。</span></p>
         <p v-else>当前没有可批量补生成的角色音频。</p>
         <p v-if="batchVoiceOptions.length">最多同时生成 {{ selectedVoiceLimit }} 条，当前空位 {{ selectedVoiceFree }} 个。{{ batchVoiceModel === 'all' ? '各账号分别计费，空位自动补上。' : '' }}积分不足的账号会跳过，余额未知时由平台确认。</p>
@@ -2217,6 +2223,7 @@ import {
 
 import { aiConfigAPI, galleryAssetAPI, uploadAPI } from '~/composables/useApi'
 import { prepareImageUpload } from '~/utils/prepareImageUpload'
+import { useProjectVoiceWork, type VoiceWorkItem } from '~/composables/useProjectVoiceWork'
 import { resolveTextModelSelection } from '~/utils/text-model-selection'
 import { fetchAgyCliTextOptions } from '~/utils/agyCliClient'
 import type { ExistingScriptEpisode, PlannedScriptImportItem } from '~/utils/scriptVideoScriptImport'
@@ -3393,6 +3400,8 @@ function notifyVoiceGenerationFailure(name: string | undefined, detail: string) 
   toast.error(name ? `${name}的角色声音生成失败` : '角色声音生成失败', { description: detail, duration: 5000 })
 }
 let wakeVoicePoll: (() => void) | undefined
+const projectVoices = useProjectVoiceWork(selectedProjectId, () => wakeVoicePoll?.())
+const voiceWorkSummary = projectVoices.summary
 const { revision: voiceSettingsRevision } = useSettingsPanel()
 watch(voiceSettingsRevision, () => { void loadTextModelOptions() })
 let voiceOptionsVersion = 0
@@ -3505,8 +3514,8 @@ const selectedVoiceLimit = computed(() => batchVoiceOptions.value.reduce((n, o) 
 const selectedVoiceFree = computed(() => batchVoiceOptions.value.reduce((n, o) => n + Math.max(0, voiceChannelLimit(o) - (o.occupied ?? 0)), 0))
 type VoiceBatch = { projectId: string; total: number; remaining: number; inFlight: number; failed: number; done: number; skipped: number; stop: boolean; running: boolean; error: string }
 const voiceBatch = ref<VoiceBatch>()
-function canBatchVoice(asset: PreviewAsset) {
-  return asset.kind === 'character' && !asset.isCrowd && !voiceIsGenerating(asset) && !voiceEditForAsset(asset) &&
+function canBatchVoice(asset: PreviewAsset, reserved = false) {
+  return asset.kind === 'character' && !asset.isCrowd && !voiceIsGenerating(asset, reserved) && !voiceEditForAsset(asset) &&
     voiceProfileAssets(asset).every(member => member.kind === 'character' && !member.isCrowd && !member.voiceAudio?.url &&
       !member.voiceProfile?.ageConflict?.length && !member.voiceProfile?.audioConflict && !voiceDescriptionLoading.has(member.id))
 }
@@ -3522,6 +3531,7 @@ const batchVoiceTargets = computed(() => {
 const batchVoiceMissingDescriptions = computed(() => batchVoiceTargets.value.filter(asset => !asset.voiceDescription?.text?.trim()).length)
 async function openBatchVoiceDialog() {
   const id = currentProject.value.id
+  void projectVoices.refresh(id)
   const request = ++channelRequest
   batchVoiceModel.value = ''
   batchVoiceChannels.value = []
@@ -3557,6 +3567,7 @@ async function confirmBatchVoices() {
   batchVoiceDialog.value.close()
   const batch = reactive<VoiceBatch>({ projectId, total: queue.length, remaining: queue.length, inFlight: 0, done: 0, failed: 0, skipped: 0, stop: false, running: true, error: '' })
   voiceBatch.value = batch
+  let reservation: Awaited<ReturnType<typeof projectVoices.reserve>> | undefined
   const active = () => alive && !batch.stop && currentProject.value.id === projectId && canEditSharedProject.value
   type Channel = typeof channels[number]
   type Entry = typeof queue[number]
@@ -3577,7 +3588,7 @@ async function confirmBatchVoices() {
   }
   async function run(channel: Channel, entry: Entry) {
     const asset = assets.value.find(item => item.id === entry.id)
-    if (!asset || !canBatchVoice(asset) || voiceStartKey(projectId, asset) !== entry.key) { batch.skipped++; return }
+    if (!asset || !canBatchVoice(asset, true) || voiceStartKey(projectId, asset) !== entry.key) { batch.skipped++; return }
     const path = '/projects/' + encodeURIComponent(projectId) + '/assets/' + encodeURIComponent(entry.id)
     const option = channel.option
     voiceStarts.value.add(entry.key)
@@ -3586,14 +3597,14 @@ async function confirmBatchVoices() {
       if (!description) {
         describing++
         try {
-          const generated = await scriptVideoRequest<NonNullable<PreviewAsset['voiceDescription']>>(path + '/voice-description', 'POST', {})
+          const generated = await scriptVideoRequest<NonNullable<PreviewAsset['voiceDescription']>>(path + '/voice-description', 'POST', { batchToken: reservation!.token })
           entry.description = description = generated.text.trim()
           if (active()) asset.voiceDescription = generated
         } finally { describing-- }
       }
       if (!active() || channel.disabled) { requeue(entry); return }
       const job = await scriptVideoRequest<VoiceGenerationJob>(path + '/voice-generation', 'POST', {
-        configId: option.configId, accountId: option.accountId, model: option.model, description, batchMissingOnly: true,
+        configId: option.configId, accountId: option.accountId, model: option.model, description, batchMissingOnly: true, batchToken: reservation!.token,
       })
       if (!alive || currentProject.value.id !== projectId) return
       voiceJobs.value.set(entry.id, job)
@@ -3617,7 +3628,10 @@ async function confirmBatchVoices() {
       }
     } catch (error) {
       const code = (error as { code?: string })?.code
-      if (code === 'VOICE_CHANNEL_BUSY') {
+      if (code === 'VOICE_BATCH_EXPIRED') {
+        batch.stop = true
+        batch.error = '配音排队已过期，请刷新后重新选择剩余角色'
+      } else if (code === 'VOICE_CHANNEL_BUSY') {
         channel.occupied = Math.max(1, channel.limit - channel.running + 1)
         channel.nextProbe = Date.now() + 5000
         requeue(entry)
@@ -3632,6 +3646,15 @@ async function confirmBatchVoices() {
   }
   try {
     await saveProjectNow(projectId)
+    if (!active()) return
+    reservation = await projectVoices.reserve(batch, queue.map(entry => entry.id))
+    for (let i = queue.length - 1; i >= 0; i--) {
+      if (reservation.pending.has(queue[i]!.id)) continue
+      queue.splice(i, 1)
+      batch.remaining--
+      batch.skipped++
+    }
+    if (batch.skipped) wakeVoicePoll?.()
     let cursor = 0
     while (active() && (queue.length || tasks.size)) {
       // 各账号轮流领任务。其他视频占用的空位每次只试探释放一个，服务端再次核验。
@@ -3653,6 +3676,7 @@ async function confirmBatchVoices() {
         batch.inFlight++
         batch.remaining--
         const task = run(channel, entry).finally(() => {
+          if (!queue.includes(entry)) reservation?.settle(entry.id)
           channel.running--
           batch.inFlight--
           tasks.delete(task)
@@ -3672,6 +3696,7 @@ async function confirmBatchVoices() {
     batch.error = error instanceof Error ? error.message : '保存失败'
     batch.stop = true
   } finally {
+    reservation?.finish()
     batch.running = false
   }
 }
@@ -4031,7 +4056,11 @@ function confirmManagedAssetCopy(payload: { name: string; role: ManagedAssetCopy
 }
 watch(selectedProjectId, () => { creatingManagedAsset.value = false; editingAssetId.value = ''; managedAssetChildDraft.value = undefined; managedAssetCopyDraft.value = undefined; managedAssetReturnFocus = undefined })
 watch(dialog, (value, previous) => {
-  if (value === 'assets') { wakeVoicePoll?.(); void loadVoiceGenerationOptions() }
+  if (value === 'assets') {
+    wakeVoicePoll?.()
+    void projectVoices.refresh(selectedProjectId.value)
+    void loadVoiceGenerationOptions()
+  }
   else if (previous === 'assets' || value !== null) {
     creatingManagedAsset.value = false
     editingAssetId.value = ''
@@ -7925,8 +7954,8 @@ function voiceEditForAsset(asset: PreviewAsset) {
 function voiceStartKey(projectId: string, asset: PreviewAsset) {
   return asset.voiceProfile ? `${projectId}/voice/${asset.voiceProfile.id}` : `${projectId}/asset/${asset.id}`
 }
-function voiceIsGenerating(asset: PreviewAsset) {
-  return voiceStarts.value.has(voiceStartKey(currentProject.value.id, asset)) ||
+function voiceIsGenerating(asset: PreviewAsset, reserved = false) {
+  return (!reserved && !!projectVoices.lookup(asset)) || voiceStarts.value.has(voiceStartKey(currentProject.value.id, asset)) ||
     voiceProfileAssets(asset).some(member => voiceJobs.value.get(member.id)?.status === 'processing')
 }
 function voiceWasGenerated(asset: PreviewAsset) {
@@ -7939,7 +7968,7 @@ function assetActiveWorkLabel(asset: PreviewAsset) {
   if (imageBusy && assetImageSaving(asset)) return voiceBusy ? '图片待保存，声音生成中' : '已生成，等待保存'
   if (imageBusy && voiceBusy) return '图/声音生成中'
   if (imageBusy) return asset.imageStatus === 'delivery_pending' ? '取回中' : '生成中'
-  if (voiceBusy) return '声音生成中'
+  if (voiceBusy) return projectVoices.lookup(asset)?.state === 'queued' ? '声音排队中' : '声音生成中'
   if (replacingImages.value.has(asset.id)) return '替换中'
   return ''
 }
@@ -7995,7 +8024,7 @@ function confirmCharacterVoiceAge(assetId: string, ageStage: PreviewVoiceAgeStag
 async function generateAssetVoiceDescription(assetId: string, force = false) {
   const project = currentProject.value
   const asset = project.assets.find(item => item.id === assetId && isVoiceAssetKind(item.kind))
-  if (!asset || !episodeOpen.value || voiceDescriptionLoading.has(assetId)) return
+  if (!asset || !episodeOpen.value || voiceIsGenerating(asset) || voiceDescriptionLoading.has(assetId)) return
   voiceDescriptionLoading.add(assetId)
   voiceDescriptionErrors.delete(assetId)
   try {
@@ -8021,6 +8050,7 @@ async function generateCharacterVoice(assetId: string, input: PreviewVoiceGenera
   const asset = project.assets.find(asset => asset.id === assetId && isVoiceAssetKind(asset.kind))
   if (!asset || asset.isCrowd || !episodeOpen.value || !requireSharedProjectEdit() || voiceIsGenerating(asset) || voiceEditForAsset(asset) ||
       !voiceGenerationOptions.value.some(option => option.configId === input.configId && option.model === input.model)) return
+  const expectedAudio = asset.voiceAudio?.url ?? null
   const previousJob = voiceJobs.value.get(assetId)
   const startKey = voiceStartKey(project.id, asset)
   const errorKey = `${project.id}/${assetId}`
@@ -8028,12 +8058,17 @@ async function generateCharacterVoice(assetId: string, input: PreviewVoiceGenera
   voiceStartErrors.value.delete(errorKey)
   try {
     await saveProjectNow(project.id)
-    const job = await scriptVideoRequest<VoiceGenerationJob>(`/projects/${encodeURIComponent(project.id)}/assets/${encodeURIComponent(assetId)}/voice-generation`, 'POST', input)
+    const job = await scriptVideoRequest<VoiceGenerationJob>(`/projects/${encodeURIComponent(project.id)}/assets/${encodeURIComponent(assetId)}/voice-generation`, 'POST', { ...input, expectedAudio })
     if (!alive) return
     if (currentProject.value.id === project.id) voiceJobs.value.set(assetId, job)
     if (job.status === 'failed') notifyVoiceGenerationFailure(asset.name, voiceFailureDetail(job.error))
   } catch (error) {
     if (alive) {
+      if (['VOICE_GENERATION_ACTIVE', 'VOICE_CHANGED'].includes((error as ScriptVideoRequestError)?.code ?? '')) {
+        toast.info((error as Error).message)
+        void projectVoices.refresh(project.id)
+        return
+      }
       const detail = voiceFailureDetail(error instanceof Error ? error.message : undefined)
       voiceStartErrors.value.set(errorKey, { detail, previousJobId: previousJob?.id })
       notifyVoiceGenerationFailure(asset.name, detail)
@@ -8633,7 +8668,9 @@ watch([finalPromptKey, editingVideoPrompt], ([key, editing], _previous, onCleanu
   })
 }, { immediate: true, flush: 'post' })
 function refreshVisibleStyles() {
-  if (document.visibilityState === 'visible') void loadStylePresets()
+  if (document.visibilityState !== 'visible') return
+  void loadStylePresets()
+  requestActivityRefresh?.()
 }
 function updatePageVisibility() {
   pageVisible.value = document.visibilityState === 'visible'
@@ -8714,6 +8751,7 @@ watch(() => pageVisible.value && dialog.value === 'assets' ? selectedProjectId.v
 )
 let requestActivityRefresh: (() => void) | undefined
 type EpisodeActivity = {
+  voiceWork?: VoiceWorkItem[]
   revision: number
   episodeRevision: number
   jobs: ScriptVideoClientJob[]
@@ -8741,6 +8779,7 @@ watch(() => pageVisible.value && episodeOpen.value ? episodeKey.value : '', (sco
       const signal = AbortSignal.any([ctrl.signal, AbortSignal.timeout(8000)])
       const status = await scriptVideoRequest<unknown>(`/projects/${projectId}/episodes/${episodeId}/activity?refresh=background`, 'GET', undefined, signal)
       if (ctrl.signal.aborted || episodeKey.value !== scope || !isEpisodeActivity(status)) return
+      if (status.voiceWork) projectVoices.accept(projectId, status.voiceWork)
       sharedActivity.value = { scope, activeCardIds: status.activeCardIds, queuedCardIds: status.queuedCardIds || [] }
       const episode = currentEpisode.value
       const bodyChanged = status.episodeRevision > (episode._episodeRevision ?? -1)

@@ -99,6 +99,10 @@ function voiceActions(context) {
     source.slice(start, end) + source.slice(actionsStart, actionsEnd),
     {compilerOptions: {target: ts.ScriptTarget.ES2022}},
   )
+  context.projectVoices ??= {
+    lookup: () => undefined,
+    reserve: async (_, ids) => ({token:'test-token',pending:new Set(ids),finish(){},settle(){}}),
+  }
   context.isVoiceAssetKind = kind => ['character','creature'].includes(kind)
   context.computed = read => ({get value() { return read() }})
   runInNewContext(outputText, context)
@@ -197,7 +201,7 @@ test('批量补音频按音色去重，排除已有、冲突、群众、生物�
   assert.equal(peak,4)
 })
 
-async function simulateVoicePool(count, channels, submit, stopAfterFirstWave = false) {
+async function simulateVoicePool(count, channels, submit, stopAfterFirstWave = false, projectVoices) {
   const roles = Array.from({length:count}, (_,i) => ({id:'r'+i, kind:'character', name:'角色'+i, voiceDescription:{text:'少年'}}))
   const calls = [], jobs = new Map(), peakByAccount = new Map()
   let peak = 0
@@ -205,10 +209,10 @@ async function simulateVoicePool(count, channels, submit, stopAfterFirstWave = f
     currentProject:{value:{id:'p',assets:roles}}, assets:{value:roles}, voiceProfileGroups:{value:new Map()},
     voiceStarts:{value:new Set()}, voiceJobs:{value:jobs}, voiceEdits:{value:new Map()}, voiceStartErrors:{value:new Map()},
     voiceDescriptionLoading:new Set(), alive:true, canEditSharedProject:{value:true}, requireSharedProjectEdit:()=>true,
-    saveProjectNow:async()=>{}, reactive:value=>value, ref:value=>({value}), channels,
+    saveProjectNow:async()=>{}, reactive:value=>value, ref:value=>({value}), channels, projectVoices,
     scriptVideoRequest:async(path,method,input)=>{
       const asset = path.split('/').at(-2), account = input.accountId
-      const id = calls.push({asset,account})
+      const id = calls.push({asset,account,batchToken:input.batchToken})
       return {id,account,status:'processing',...submit?.(asset,account,id)}
     },
     wakeVoicePoll:()=>{
@@ -297,4 +301,23 @@ test('confirming the age and removing shared audio use targeted mutations and re
     ['/projects/project/episodes/episode/assets/hero/voice', 'PATCH', {field: 'voiceAudio', expected: audio, value: null}],
     ['refresh', 'project'],
   ])
+})
+
+test('确认前排除组内任务，确认瞬间被其他人领走的音色也不会调用生成', async () => {
+  let requested, finished = false
+  const settled = []
+  const work = {
+    lookup: asset => asset.id === 'r0' ? { state:'processing' } : undefined,
+    reserve: async (_, ids) => {
+      requested = [...ids]
+      return { token: 'mine', pending: new Set(['r2']), settle:id => settled.push(id), finish:() => { finished = true } }
+    },
+  }
+  const {calls,batch} = await simulateVoicePool(3,miniChannels,undefined,false,work)
+  assert.deepEqual(requested,['r1','r2'])
+  assert.deepEqual(calls,[{asset:'r2',account:'j1',batchToken:'mine'}])
+  assert.deepEqual(settled,['r2'])
+  assert.equal(batch.skipped,1)
+  assert.equal(batch.done,1)
+  assert.equal(finished,true)
 })

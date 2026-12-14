@@ -665,7 +665,7 @@ export function createScriptVideoRoutes(
   registerScriptVideoProjectExportRoutes(app, store, respondError)
   registerScriptVideoPackImportRoutes(app, store, respondError)
   registerScriptVideoAssetExtractionRoutes(app, store, respondError, dependencies.extractScriptVideoAssets)
-  registerScriptVideoVoiceGenerationRoutes(app, store, respondError)
+  const voiceWork = registerScriptVideoVoiceGenerationRoutes(app, store, respondError)
   registerScriptVideoCrossProjectImageRoutes(app, store, respondError)
   app.get('/asset-audio-library', async c => {
     try {
@@ -1041,7 +1041,7 @@ export function createScriptVideoRoutes(
       const activity = await store.activity(id, eid)
       if (background) void refreshEpisodeVideos(id, eid, true)
       const queuedCardIds = queue.list(id, eid).map(item => item.cardId)
-      return success(c, { ...activity, queuedCardIds, activeCardIds: [...new Set([...activity.activeCardIds, ...queuedCardIds])] })
+      return success(c, { ...activity, voiceWork: voiceWork.snapshot(id), queuedCardIds, activeCardIds: [...new Set([...activity.activeCardIds, ...queuedCardIds])] })
     } catch (e) { return respondError(c, e) }
   })
   app.patch('/projects/:id/changes', async c => {

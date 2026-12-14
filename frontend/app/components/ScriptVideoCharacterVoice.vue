@@ -67,9 +67,9 @@
         {{ uploading ? '正在上传…' : asset.voiceAudio?.url ? `替换${subjectLabel}声音` : `上传${subjectLabel}声音` }}
       </button>
       <button type="button" :disabled="disabled || uploading || generating" @click="showGenerate = !showGenerate">
-        {{ generating ? '正在生成声音…' : `生成${subjectLabel}声音` }}
+        {{ waiting ? '组内排队中…' : generating ? '正在生成声音…' : `生成${subjectLabel}声音` }}
       </button>
-      <button v-if="generating" type="button" :disabled="canceling" @click="$emit('cancel-generate')">
+      <button v-if="generating && !waiting" type="button" :disabled="canceling" @click="$emit('cancel-generate')">
         {{ canceling ? '正在取消…' : '取消生成声音' }}
       </button>
       <button v-if="videoUrl" type="button" :aria-expanded="showVideo" :aria-controls="videoId" @click="showVideo = !showVideo">
@@ -128,9 +128,9 @@
       <small v-else-if="asset.voiceDescription?.sourceLabel && voiceDescription.trim() === savedDescription">描述来源：{{ asset.voiceDescription.sourceLabel }}</small>
       <div class="sv-voice-generate-actions">
         <button type="button" class="btn btn-primary btn-sm" :disabled="!canSubmitVoiceGeneration" @click="generateVoice">
-          {{ generating ? '正在生成…' : generationError ? '重新生成' : '开始生成' }}
+          {{ waiting ? '组内排队中…' : generating ? '正在生成…' : generationError ? '重新生成' : '开始生成' }}
         </button>
-        <button v-if="generating" type="button" class="btn btn-sm" :disabled="canceling" @click="$emit('cancel-generate')">
+        <button v-if="generating && !waiting" type="button" class="btn btn-sm" :disabled="canceling" @click="$emit('cancel-generate')">
           {{ canceling ? '正在取消…' : '取消生成' }}
         </button>
         <button v-else type="button" class="btn btn-sm" @click="showGenerate = false">取消</button>
@@ -156,6 +156,7 @@ const props = defineProps<{
   disabled?: boolean
   uploading?: boolean
   generating?: boolean
+  pendingState?: 'queued' | 'preparing' | 'processing'
   canceling?: boolean
   videoUrl?: string
   generationError?: string
@@ -212,6 +213,7 @@ const voiceProfileLabel = computed(() => {
 })
 const selectedAge = ref<PreviewVoiceAgeStage | ''>('')
 watch(ageChoices, choices => { if (selectedAge.value && !choices.includes(selectedAge.value)) selectedAge.value = '' })
+const waiting = computed(() => props.pendingState === 'queued' || props.pendingState === 'preparing')
 const canConfirmAge = computed(() => !props.disabled && !props.uploading && !props.generating && !props.confirmingAge && !props.asset.voiceAudio?.url &&
   !!selectedAge.value && ageChoices.value.includes(selectedAge.value))
 function confirmAge() {

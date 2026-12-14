@@ -278,6 +278,7 @@ export const sqliteSchemaStatements = [
     updated_at TEXT NOT NULL,
     completed_at TEXT
   )`,
+  `CREATE INDEX IF NOT EXISTS idx_sys_task_status_type ON sys_task (status, type)`,
   `CREATE INDEX IF NOT EXISTS idx_sys_task_type ON sys_task (type)`,
   `CREATE INDEX IF NOT EXISTS idx_sys_task_drama_id ON sys_task (drama_id)`,
   `CREATE INDEX IF NOT EXISTS idx_sys_task_storyboard_id ON sys_task (storyboard_id)`,

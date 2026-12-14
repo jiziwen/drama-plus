@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { serve } from '@hono/node-server'
+import { once } from 'node:events'
 import { after, test, type TestContext } from 'node:test'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs/promises'
@@ -172,4 +174,53 @@ test('canceling one browser batch leaves another batch in the same episode runni
   const activity = (await (await f.request(f.b, `${suffix}/activity`, undefined, 'GET')).json()).data
   assert.equal(activity.tasks.find((task: any) => task.cardId === 'one').status, 'canceled')
   assert.equal(activity.tasks.find((task: any) => task.cardId === 'two').status, 'processing')
+})
+
+test('跨页面可见配音排队，无法从另一页重复提交，停止后可重新领取', async t => {
+  const f = await fixture(t)
+  const projectId = f.url.split('/').at(-1)!
+  const server = serve({ fetch: f.app.fetch, hostname: '127.0.0.1', port: 0, overrideGlobalObjects: false })
+  await once(server, 'listening')
+  t.after(() => new Promise<void>(resolve => server.close(() => resolve())))
+  const addr = server.address()
+  assert.ok(addr && typeof addr !== 'string')
+  const request = (session: string, path: string, body?: unknown) =>
+    fetch(`http://127.0.0.1:${addr.port}/projects/${projectId}${path}`, {
+      method: body ? 'POST' : 'GET', body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', 'X-Script-Video-Session': session },
+    })
+  await f.store.mutateAssets(projectId, assets => ({
+    assets: [...assets, { id: 'hero', name: '主角', kind: 'character', image: '/static/uploads/hero.png' }], result: undefined,
+  }))
+  const reserve = async (session: string) =>
+    (await (await request(session, '/assets/voice-batch', { assetIds: ['hero'] })).json()).data
+  const claim = await reserve(f.a)
+  assert.deepEqual(claim.assetIds, ['hero'])
+  const activity = (await (await request(f.b, `/episodes/${f.eid}/activity?refresh=background`)).json()).data
+  assert.deepEqual(activity.voiceWork, [{ assetId: 'hero', state: 'queued' }])
+  assert.deepEqual((await reserve(f.b)).assetIds, [])
+  const release = await request(f.a, '/assets/voice-batch', { assetIds: [], token: claim.token })
+  assert.equal(release.status, 200)
+  assert.deepEqual((await reserve(f.b)).assetIds, ['hero'])
+})
+
+test('排队保留范围限定项目和发起人，旧页面失联过期后不能继续发单', async () => {
+  const { ScriptVideoVoiceWork } = await import('../src/services/script-video-voice-work.js')
+  let now = 100
+  const work = new ScriptVideoVoiceWork(() => now)
+  const hero = { id: 'hero', name: '甲', kind: 'character' }
+  const claim = work.reserve('p', 'a', [hero], ['hero'])
+  assert.deepEqual(work.snapshot('other'), [])
+  assert.throws(() => work.renew('p', 'b', claim.token, []), /过期/)
+  assert.throws(() => work.begin('other', 'a', claim.token, hero, [hero]), /过期/)
+  now += 100000
+  work.renew('p', 'a', claim.token, ['hero'])
+  now += 30000
+  const done = work.begin('p', 'a', claim.token, hero, [hero])
+  assert.equal(work.snapshot('p')[0].state, 'preparing')
+  now += 120001
+  assert.deepEqual(work.reserve('p', 'b', [hero], ['hero']).assetIds, [])
+  done()
+  assert.deepEqual(work.reserve('p', 'b', [hero], ['hero']).assetIds, ['hero'])
+  assert.throws(() => work.begin('p', 'a', claim.token, hero, [hero]), /过期/)
 })

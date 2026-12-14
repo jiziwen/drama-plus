@@ -12,7 +12,7 @@ import { getLibTVAccount, libtvHasSeedance20Mini, withLibTVAccount } from '../se
 import { LIBTV_SEEDANCE_20_MINI_MODEL } from '../services/libtv-video-models.js'
 import { scriptVideoVoiceMembers, type ScriptVideoVoiceProfile } from '../services/script-video-project-voices.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
-import type { ScriptVideoVoiceDescription } from '../services/script-video-types.js'
+import { ScriptVideoVoiceWork } from '../services/script-video-voice-work.js'
 import { generateScriptVideoVoiceDescription } from '../services/script-video-voice-description.js'
 import { isScriptVideoVoiceAssetKind, scriptVideoVoiceAgeStageSchema } from '../services/script-video-voice-profile.js'
 import { generatedVoiceAudio, generatedVoiceVideoUrl, isScriptVideoVoiceModel, scriptVideoVoiceParam, scriptVideoVoicePrompt, scriptVideoVoiceRequest } from '../services/script-video-voice-generation.js'
@@ -28,6 +28,7 @@ import { getAiConfigGroupIdsMap } from '../services/ai-config-groups.js'
 const voiceDuration = 5
 const voiceResolution = '720p'
 const voiceDescriptionSchema = z.object({
+  batchToken: z.uuid().optional(),
   episodeId: z.string().trim().min(1).max(100).optional(),
   force: z.boolean().optional(),
 })
@@ -38,6 +39,8 @@ const voiceGenerationSchema = z.object({
   dialogue: z.string().trim().max(80).optional(),
   accountId: z.string().trim().min(1).max(80).optional(),
   batchMissingOnly: z.boolean().optional(),
+  batchToken: z.uuid().optional(),
+  expectedAudio: z.string().nullable().optional(),
   confirmVoiceConflict: z.boolean().optional(),
 })
 const voiceAgeSchema = z.object({ ageStage: scriptVideoVoiceAgeStageSchema.exclude(['unknown']) })
@@ -150,7 +153,28 @@ async function checkVoiceChannels(channels: VoiceChannel[]) {
 export function registerScriptVideoVoiceGenerationRoutes(
   routes: Hono, store: ScriptVideoStore, respondError: (c: Context, error: unknown) => Response,
 ) {
-  const descriptionRequests = new Map<string, Promise<ScriptVideoVoiceDescription>>()
+  const work = new ScriptVideoVoiceWork()
+  const queueSchema = z.object({ token: z.uuid().optional(), assetIds: z.array(z.string().min(1).max(200)).max(10000) })
+  routes.get('/projects/:id/assets/voice-work', c => {
+    c.header('Cache-Control', 'no-store')
+    return success(c, work.snapshot(c.req.param('id')))
+  })
+  routes.post('/projects/:id/assets/voice-batch', async c => {
+    try {
+      requireVoiceGenerationAccess(c)
+      const parsed = queueSchema.safeParse(await c.req.json().catch(() => null))
+      if (!parsed.success) throw new ScriptVideoStoreError('配音队列参数无效')
+      const { token, assetIds } = parsed.data
+      const projectId = c.req.param('id')
+      const { username } = resolveAccessContext(c)
+      if (token) {
+        work.renew(projectId, username, token, assetIds)
+        return success(c, { ok: true })
+      }
+      const { assets } = await store.imageAssetSnapshot(projectId)
+      return success(c, work.reserve(projectId, username, assets, assetIds))
+    } catch (error) { return respondError(c, error) }
+  })
   let ffmpegCheck: ReturnType<typeof checkFfmpegSuite> | undefined
 
   async function voiceTarget(projectId: string, assetId: string) {
@@ -172,25 +196,17 @@ export function registerScriptVideoVoiceGenerationRoutes(
       const projectId = c.req.param('id')
       const assetId = c.req.param('assetId')
       const force = parsed.data.force === true
-      const summary = await store.summary(projectId)
-      const summaryAsset = summary.assets.find(item => item.id === assetId && !item.isCrowd && isScriptVideoVoiceAssetKind(item.kind))
-      if (!summaryAsset) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
-      if (!force && summaryAsset.voiceDescription?.text) return success(c, summaryAsset.voiceDescription)
-
-      const key = `${projectId}/${assetId}/${force ? 'force' : 'default'}`
-      let pending = descriptionRequests.get(key)
-      if (!pending) {
-        pending = (async () => {
-          const fullProject = await store.get(projectId)
-          const current = fullProject.assets.find(item => item.id === assetId && !item.isCrowd && isScriptVideoVoiceAssetKind(item.kind))
-          if (!current) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
-          if (!force && current.voiceDescription?.text) return current.voiceDescription
-          const generated = await generateScriptVideoVoiceDescription(fullProject, current, { episodeId: parsed.data.episodeId })
-          return store.saveCharacterVoiceDescription(projectId, assetId, generated)
-        })().finally(() => { descriptionRequests.delete(key) })
-        descriptionRequests.set(key, pending)
-      }
-      return success(c, await pending)
+      const { asset, members } = await voiceTarget(projectId, assetId)
+      if (!force && asset.voiceDescription?.text) return success(c, asset.voiceDescription)
+      const release = work.begin(projectId, resolveAccessContext(c).username, parsed.data.batchToken, asset, members)
+      try {
+        const fullProject = await store.get(projectId)
+        const current = fullProject.assets.find(item => item.id === assetId && !item.isCrowd && isScriptVideoVoiceAssetKind(item.kind))
+        if (!current) throw new ScriptVideoStoreError('角色或生物资产不存在', 404, 'NOT_FOUND')
+        if (!force && current.voiceDescription?.text) return success(c, current.voiceDescription)
+        const generated = await generateScriptVideoVoiceDescription(fullProject, current, { episodeId: parsed.data.episodeId })
+        return success(c, await store.saveCharacterVoiceDescription(projectId, assetId, generated))
+      } finally { release() }
     } catch (error) { return respondError(c, error) }
   })
 
@@ -237,6 +253,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
   })
 
   routes.post('/projects/:id/assets/:assetId/voice-generation', async c => {
+    let release: (() => void) | undefined
     try {
       requireVoiceGenerationAccess(c)
       const parsed = voiceGenerationSchema.safeParse(await c.req.json().catch(() => null))
@@ -245,8 +262,9 @@ export function registerScriptVideoVoiceGenerationRoutes(
       const projectId = c.req.param('id')
       const assetId = c.req.param('assetId')
       const { configId, model, description, dialogue } = parsed.data
-      await voiceTarget(projectId, assetId)
+      const initial = await voiceTarget(projectId, assetId)
       const ctx = resolveAccessContext(c)
+      release = work.begin(projectId, ctx.username, parsed.data.batchToken, initial.asset, initial.members)
       const config = db.select(configFields).from(configs).where(and(eq(configs.id, configId), enabledVideoCli)).get()
       if (!config || !canAccessAiConfigRow(config, ctx) || !isScriptVideoVoiceModel(config.provider ?? '', model)) {
         if (parsed.data.batchMissingOnly && parsed.data.accountId)
@@ -273,6 +291,9 @@ export function registerScriptVideoVoiceGenerationRoutes(
         throw new ScriptVideoStoreError(message)
       }
       const { asset, profile, members } = await voiceTarget(projectId, assetId)
+      if (initial.asset.voiceProfile?.id !== asset.voiceProfile?.id ||
+          (parsed.data.expectedAudio !== undefined && parsed.data.expectedAudio !== (asset.voiceAudio?.url ?? null)))
+        throw new ScriptVideoStoreError('角色声音已更新，请刷新后确认', 409, 'VOICE_CHANGED')
       if (parsed.data.batchMissingOnly && (asset.kind !== 'character' || members.some(item =>
         item.kind !== 'character' || item.isCrowd || item.voiceAudio?.url || item.voiceProfile?.ageConflict?.length || item.voiceProfile?.audioConflict))) {
         throw new ScriptVideoStoreError('仅可批量补生成没有音频且音色无冲突的角色', 409, 'VOICE_BATCH_SKIPPED')
@@ -298,6 +319,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
       })
       return created(c, { id, assetId, status: 'processing' })
     } catch (error) { return respondError(c, error) }
+    finally { release?.() }
   })
 
   routes.post('/projects/:id/assets/:assetId/voice-generation/cancel', async c => {
@@ -369,4 +391,5 @@ export function registerScriptVideoVoiceGenerationRoutes(
       }))
     } catch (error) { return respondError(c, error) }
   })
+  return work
 }

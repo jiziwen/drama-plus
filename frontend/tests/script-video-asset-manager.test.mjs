@@ -1157,6 +1157,7 @@ test('资产生成中时在顶栏、本集资产卡与项目资产列表外部�
       imageQueueStatus,
       replacingImages,
       assetImageRunning: asset => asset.imageStatus === 'generating',
+      projectVoices: {lookup: asset => asset.id === 'hero-2' ? {state: 'queued'} : undefined},
       voiceIsGenerating: asset => voiceRunningIds.has(asset.id),
       voiceStartKey: (pid, asset) => asset.voiceProfile ? `${pid}/voice/${asset.voiceProfile.id}` : `${pid}/asset/${asset.id}`,
     },
@@ -1174,6 +1175,7 @@ test('资产生成中时在顶栏、本集资产卡与项目资产列表外部�
   imageQueueStatus.value = undefined
   assert.equal(ctx.assetActiveWorkLabel(saving), '生成中')
   assert.equal(ctx.assetActiveWorkLabel(voiceShared1), '声音生成中')
+  assert.equal(ctx.assetActiveWorkLabel(voiceShared2), '声音排队中')
   assert.equal(ctx.assetActiveWorkLabel(idle), '')
   assert.equal(ctx.subjectActiveWorkLabel([{ asset: imgBusy }, { asset: idle }]), '生成中')
   assert.equal(ctx.managedPackageGeneratingLabel({ primary: { asset: idle }, children: [{ asset: imgBusy }] }), '生成中')

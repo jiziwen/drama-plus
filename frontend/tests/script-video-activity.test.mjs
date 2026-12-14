@@ -22,7 +22,7 @@ test('资产弹窗空闲时也会发现另一个页面提交的生图任务', as
   const refreshes = []
   let scheduled, cleanup, signal
   runInNewContext(poll, {
-    AbortController, AbortSignal, assetImageProgress, pageVisible: ref(true), dialog: ref('assets'), selectedProjectId: ref('project'),
+    AbortController, AbortSignal, assetImageProgress, imageQueueStatus: ref(), pollBatchImages: async () => true, pageVisible: ref(true), dialog: ref('assets'), selectedProjectId: ref('project'),
     watch: (scope, callback) => callback(scope(), undefined, value => { cleanup = value }),
     refreshProject: async (projectId, _, currentSignal) => {
       refreshes.push(projectId)
@@ -46,7 +46,9 @@ test('资产弹窗空闲时也会发现另一个页面提交的生图任务', as
 })
 
 test('分集活动轮询保留有效状态并在收到无效响应后继续同步', async () => {
-  const activity = { revision: 1, episodeRevision: 1, jobs: [], activeCardIds: ['active'], queuedCardIds: ['queued'] }
+  const work = [{ assetId: 'hero', state: 'queued' }]
+  const received = []
+  const activity = { voiceWork: work, revision: 1, episodeRevision: 1, jobs: [], activeCardIds: ['active'], queuedCardIds: ['queued'] }
   const responses = [
     activity,
     { message: '服务返回了无法识别的结果' },
@@ -62,6 +64,7 @@ test('分集活动轮询保留有效状态并在收到无效响应后继续同�
   let cleanup
   runInNewContext(poll, {
     AbortController, AbortSignal, sharedActivity, episodeKey,
+    projectVoices: {accept: (id, items) => received.push([id, items])},
     pageVisible: ref(true), episodeOpen: ref(true),
     currentProject: ref({ id: 'project' }),
     currentEpisode: ref({ id: 'episode', _episodeRevision: 1 }),
@@ -84,6 +87,7 @@ test('分集活动轮询保留有效状态并在收到无效响应后继续同�
 
   await flush()
   assert.deepEqual(requests, ['/projects/project/episodes/episode/activity?refresh=background'])
+  assert.deepEqual(received, [['project', work]])
   const lastValid = sharedActivity.value
   assert.ok(lastValid.activeCardIds.includes('active'))
   assert.ok(lastValid.queuedCardIds.includes('queued'))
@@ -110,7 +114,7 @@ test('冷进入分集用已保存的详情，画风预设请求未完成也能�
   const requests = [], accepted = []
   const project = { id: 'project', revision: 1, episodes: [{ id: 'episode', _loaded: false }] }
   const refreshProject = runInNewContext(refresh + '\nrefreshProject', {
-    alive: true, sharedLoaded: new Map(), serverSnapshots: new Map([[project.id, project]]),
+    AbortSignal, requestController: new AbortController(), alive: true, sharedLoaded: new Map(), serverSnapshots: new Map([[project.id, project]]),
     loadStylePresets: () => presets.promise,
     acceptProject: value => accepted.push(value), materialize: () => project,
     scriptVideoRequest: async path => {

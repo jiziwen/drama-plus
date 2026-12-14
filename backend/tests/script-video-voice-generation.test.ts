@@ -152,6 +152,37 @@ test('private endpoints reject cross-origin requests', async () => {
   })).status, 403)
 })
 
+async function batch(assetIds: string[], token?: string) {
+  return fetch(`${origin}/projects/${project.id}/assets/voice-batch`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, assetIds }),
+  })
+}
+async function sharedWork() {
+  const response = await fetch(`${origin}/projects/${project.id}/assets/voice-work`)
+  assert.equal(response.status, 200)
+  return (await response.json() as any).data
+}
+
+test('两端同时确认只接收一次，排队时拦截单条、描述和过期令牌，不调用付费渠道', async () => {
+  const before = (await calls()).length
+  const replies = await Promise.all([batch(['saved', 'saved']), batch(['saved'])])
+  const results = await Promise.all(replies.map(async r => (await r.json() as any).data))
+  assert.equal(results.flatMap(r => r.assetIds).length, 1)
+  const { token } = results.find(r => r.assetIds.length)
+  assert.deepEqual(await sharedWork(), [{ assetId: 'saved', state: 'queued' }])
+  assert.equal((await request('saved')).status, 409)
+  const description = await fetch(`${origin}/projects/${project.id}/assets/saved/voice-description`, {
+    method: 'POST', body: JSON.stringify({ force: true }),
+  })
+  assert.equal(description.status, 409)
+  assert.equal((await batch(['saved', 'manual'], token)).status, 200)
+  assert.equal((await sharedWork()).length, 1)
+  assert.equal((await batch([], token)).status, 200)
+  assert.deepEqual(await sharedWork(), [])
+  assert.equal((await request('saved', '旧页面', { batchToken: token, batchMissingOnly: true })).status, 409)
+  assert.equal((await calls()).length, before)
+})
+
 test('automatic voice-description endpoint returns saved description without starting video generation', async () => {
   const before = (await calls()).length
   const response = await fetch(`${origin}/projects/${project.id}/assets/saved/voice-description`, {
@@ -189,16 +220,21 @@ test('does not submit when the selected account no longer lists mini', async () 
 test('generates a character voice using the exact mini model and prevents duplicate jobs', async t => {
   await writeFile(path.join(root, 'hold'), '')
   t.after(() => rm(path.join(root, 'hold'), { force: true }))
-  const response = await request('success')
+  const claim = (await (await batch(['success'])).json() as any).data
+  const response = await request('success', '沉稳声音', { batchToken: claim.token, batchMissingOnly: true })
   assert.equal(response.status, 201, await response.clone().text())
   const { id } = (await response.json() as any).data
   assert.deepEqual((await store.summary(project.id)).assets.find(asset => asset.id === 'success')?.voiceDescription,
     { text: '沉稳声音', sourceLabel: '第 2 集' })
   assert.equal((await jobs()).find(job => job.id === id)?.status, 'processing')
+  assert.equal((await batch([], claim.token)).status, 200)
+  assert.deepEqual(await sharedWork(), [{ assetId: 'success', state: 'processing', taskId: id }])
   assert.equal((await request('success')).status, 409)
   await rm(path.join(root, 'hold'))
   const job = await waitForJob(id)
   assert.equal(job.status, 'completed', job.error)
+  assert.deepEqual(await sharedWork(), [])
+  assert.equal((await request('success', '旧页面', { expectedAudio: null })).status, 409)
   assert.match(job.videoUrl, /^\/static\/videos\/jimeng-[\da-f-]+\.mp4$/)
   assert.deepEqual(await readFile(path.join(root, job.videoUrl.slice(1))), sound)
   const created = (await calls()).filter(call => call.cmd === 'node create')
@@ -269,6 +305,10 @@ test('one generated voice serves every outfit of an age and a child may have a s
     })),
   ], result: undefined }))
 
+  const claim = (await (await batch(['daily', 'formal'])).json() as any).data
+  assert.deepEqual(claim.assetIds, ['daily'])
+  assert.equal((await request('formal')).status, 409)
+  assert.equal((await batch([], claim.token)).status, 200)
   // Unrestricted voice generation: conflicting/age-uncertain/already-generated/already-voiced assets can all generate freely
   const conflictingSubmit = await request('conflicting', '沙哑浑厚')
   assert.equal(conflictingSubmit.status, 201, await conflictingSubmit.clone().text())
@@ -280,6 +320,8 @@ test('one generated voice serves every outfit of an age and a child may have a s
   const submissions = await Promise.all([request('daily', '低沉清晰'), request('formal', '低沉清晰')])
   assert.deepEqual(submissions.map(response => response.status).sort(), [201, 409], await Promise.all(submissions.map(response => response.clone().text())).then(String))
   const { id } = (await submissions.find(response => response.status === 201)!.json() as any).data
+  assert.equal((await sharedWork()).find((item: any) => item.profileId === adult.id)?.taskId, id)
+  assert.deepEqual((await (await batch(['formal', 'daily'])).json() as any).data.assetIds, [])
   assert.deepEqual((await jobs()).filter(job => job.id === id).map(job => job.assetId).sort(), ['daily', 'formal'])
   await rm(path.join(root, 'hold'))
   const completed = await waitForJob(id)

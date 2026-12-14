@@ -390,3 +390,10 @@ test('已有可用视频服务时后台刷新不禁用开始生成，粘贴多�
   assert.equal(current.find(n => n.type === 'button' && n.children === '开始生成').props.disabled, true)
   assert.ok(current.some(n => n.type === 'small' && typeof n.children === 'string' && n.children.includes('声音描述最多 500 字（当前 501 字）')))
 })
+
+test('组内排队期间单个角色生成按钮置灰，不显示无效的取消操作', () => {
+  const {nodes} = render({asset: character, generating: true, pendingState: 'queued'})
+  const button = nodes.find(n => n.type === 'button' && n.children === '组内排队中…')
+  assert.equal(button.props.disabled, true)
+  assert.equal(nodes.some(n => n.children === '取消生成声音'), false)
+})

@@ -29,11 +29,12 @@ import { buildComfyWorkflow, comfyHeaders, submitComfyWorkflow, pollComfyWorkflo
 import { getCurrentCallOwner, recordedFetch as fetch, withApiCallContext } from './api-call-log.js'
 import { resolvePublicMediaUrl, resolvePublicMediaUrls } from './public-media.js'
 import { isPreTlsConnectionReset } from '../utils/network-error.js'
-import { mkdir, mkdtemp, rename, rm, stat } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
 import { STORAGE_ROOT } from '../utils/paths.js'
 import { downloadJimengVideo, inspectJimengVideo, JimengCliError, runJimengVideo, withJimengAccount, type JimengVideoRunInput } from './jimeng-cli.js'
+import { deliverJimengVideoToStorage } from './jimeng-video-delivery.js'
 import { JIMENG_VIDEO_WAIT_MS, waitForJimengVideo } from './jimeng-operation-poll.js'
 import { prepareJimengVideo, validateJimengVideo } from './jimeng-video.js'
 import { createLibTVVideoNode, inspectLibTVVideoStatus, LIBTV_GENERATION_TIMEOUT_MS, LIBTV_MAX_CONCURRENCY, LIBTV_QUEUE_TIMEOUT_MS, LibTVCliError, libtvProjectId, runLibTVVideo, validateLibTVVideo, withLibTVAccount, withLibTVCanvas, withLibTVGenerationCanvas, withLibTVRunSlot, type LibTVNode } from './libtv-cli.js'
@@ -973,13 +974,8 @@ async function pollJimengTask(record: SysTaskRecord, input: JimengVideoRunInput)
     await mkdir(folder, { recursive: true })
     await db.update(schema.sysTask).set({ stage: 'downloading', updatedAt: now() }).where(eq(schema.sysTask.id, record.id))
     if (!fs.existsSync(getAbsolutePath(localPath))) {
-      const temporary = await mkdtemp(path.join(folder, '.jimeng-'))
-      try {
-        const output = path.join(temporary, 'result.mp4')
-        await downloadJimengVideo(input.projectId, operation.resourceId, output, input.profileId)
-        if (!(await stat(output)).size) throw new Error('即梦返回了空视频文件')
-        await rename(output, getAbsolutePath(localPath))
-      } finally { await rm(temporary, { recursive: true, force: true }).catch(() => {}) }
+      await deliverJimengVideoToStorage(getAbsolutePath(localPath), output =>
+        downloadJimengVideo(input.projectId, operation.resourceId, output, input.profileId))
     }
     await saveCompletedVideo(record, localPath, duration)
   } catch (error) {

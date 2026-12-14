@@ -1,10 +1,38 @@
 import { execFile } from 'node:child_process'
 import fs from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { checkFfmpegSuite, ffmpegPath } from './ffmpeg.js'
 
 const maxBytes = 128 * 1024
 const formats = 'mov,mp4,m4a,3gp,3g2,mj2,matroska,webm'
+
+// The COS volume publishes uploads/<uuid>.part on close. Keep FFmpeg's empty
+// reservation off that mount and promote only a complete, checked MP3.
+export async function deliverVoiceAudio(inputPath: string, outputPath: string) {
+  const scratch = await fs.mkdtemp(path.join(tmpdir(), 'drama-voice-'))
+  try {
+    const local = path.join(scratch, 'voice.mp3')
+    await extractVideoAudio(inputPath, local)
+    const audio = await fs.readFile(local)
+    const staged = path.join(path.dirname(outputPath), `.${path.basename(scratch)}.part`)
+    const handle = await fs.open(staged, 'wx', 0o600)
+    try {
+      try {
+        await handle.writeFile(audio)
+      } finally {
+        await handle.close()
+      }
+      if ((await fs.stat(staged)).size !== audio.length) throw new Error('角色声音文件写入不完整')
+      await fs.rename(staged, outputPath)
+    } catch (error) {
+      await fs.rm(staged, { force: true }).catch(() => {})
+      throw error
+    }
+  } finally {
+    await fs.rm(scratch, { recursive: true, force: true }).catch(() => {})
+  }
+}
 
 /** Extract a short mono MP3 from a downloaded local video. The output must be a new file. */
 export async function extractVideoAudio(inputPath: string, outputPath: string): Promise<void> {

@@ -1,10 +1,9 @@
-import { randomUUID } from 'node:crypto'
-import { lstat, mkdir, rename, rm } from 'node:fs/promises'
+import { lstat, mkdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm'
 import { schema } from '../db/index.js'
 import { STORAGE_ROOT } from '../utils/paths.js'
-import { extractVideoAudio } from '../utils/video-audio.js'
+import { deliverVoiceAudio } from '../utils/video-audio.js'
 import { JIMENG_SEEDANCE_20_MINI_MODEL } from './jimeng-video-models.js'
 import { LIBTV_SEEDANCE_20_MINI_MODEL } from './libtv-video-models.js'
 import { scriptVideoVoiceMembers } from './script-video-project-voices.js'
@@ -86,7 +85,6 @@ export async function saveGeneratedCharacterVoice(
   const audio = generatedVoiceAudio(request)
   const dir = path.join(STORAGE_ROOT, 'uploads')
   const output = path.join(dir, `${request.outputId}.mp3`)
-  const temporary = path.join(dir, `${randomUUID()}.part`)
   let wroteOutput = false
   try {
     // Reuse the same output after interruption between storage and database writes.
@@ -96,8 +94,7 @@ export async function saveGeneratedCharacterVoice(
     if (existing && (!existing.isFile() || !existing.size)) throw new Error('已生成的角色声音文件无效')
     if (!existing) {
       await mkdir(dir, { recursive: true })
-      await extractVideoAudio(path.join(STORAGE_ROOT, videoPath.slice('static/'.length)), temporary)
-      await rename(temporary, output)
+      await deliverVoiceAudio(path.join(STORAGE_ROOT, videoPath.slice('static/'.length)), output)
       wroteOutput = true
     }
     await store.mutateVoiceAssets(request.projectId, assets => {
@@ -141,7 +138,5 @@ export async function saveGeneratedCharacterVoice(
   } catch (error) {
     if (wroteOutput) await rm(output, { force: true }).catch(() => {})
     throw error
-  } finally {
-    await rm(temporary, { force: true }).catch(() => {})
   }
 }

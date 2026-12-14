@@ -48,6 +48,19 @@ class VolumeTest(unittest.TestCase):
         self.vol.flush(f)
         self.assertEqual(list(self.store.data.values()), [b"audio"])
 
+    def test_voice_staging_only_publishes_on_rename(self):
+        folder = self.vol.create(1, "uploads", True)["id"]
+        name = ".drama-voice-abc123.part"
+        inode = self.vol.create(folder, name)["id"]
+        self.vol.flush(inode)
+        self.vol.write(inode, 0, b"audio")
+        self.vol.flush(inode)
+        self.assertFalse(self.store.data)
+        self.vol.rename(folder, name, folder, "voice.mp3")
+        self.assertEqual(list(self.store.data.values()), [b"audio"])
+        self.assertFalse(list(self.vol.stage.iterdir()))
+        self.assertIsNone(self.vol.get(inode)["stage"])
+
     def test_unsafe_staging_name_is_never_opened(self):
         f = self.vol.create(1, "a.png")["id"]
         with self.vol.sql:

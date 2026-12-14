@@ -82,17 +82,13 @@
       'sv-body-preview': tab === 'preview' && previewVideoUrl,
     }">
       <template v-if="tab === 'prompt'">
-        <div v-if="waitingForFinalPrompt" class="sv-prompt-loading" role="status" aria-live="polite">
-          <LoaderCircle :size="18" class="animate-spin" aria-hidden="true" />
-          <span>正在加载提示词…</span>
-        </div>
         <MentionTextarea
-          v-else
           ref="promptInput"
           :model-value="promptDisplayText"
           :options="promptDisplayOptions"
           :search-highlights="findReplace?.activeCardHighlights.value"
           :pick-mention-on-click="Boolean(findReplace?.open.value)"
+          :readonly="waitingForFinalPrompt"
           searchable
           manage-history
           :preview-on-hover="true"
@@ -2104,6 +2100,7 @@ async function undoPromptFromToolbar() {
 }
 
 function beginPromptEdit() {
+  if (waitingForFinalPrompt.value) return
   if (props.finalPrompt) emit('update:editingPrompt', true)
   const direct = directFinalPrompt.value
   if (direct) {
@@ -2137,8 +2134,14 @@ watch(() => props.card.id, () => {
 })
 
 function editPrompt(display: string, input: HTMLTextAreaElement, previousSelection?: PromptSelection, option?: { binding?: ScriptVideoFinalPromptBinding }) {
+  if (waitingForFinalPrompt.value) return
   const direct = directFinalPrompt.value
   if (direct) {
+    if (props.finalPrompt && focusedFinalCardId.value !== props.card.id) {
+      emit('update:editingPrompt', true)
+      focusedFinalCardId.value = props.card.id
+      finalDraft.value = direct
+    }
     editDirectPrompt(direct, display, previousSelection, option?.binding)
     return
   }

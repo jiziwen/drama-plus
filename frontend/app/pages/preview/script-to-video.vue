@@ -4156,7 +4156,7 @@ async function handlePackImported(summary: { importedEpisodeIds: string[]; impor
   dialog.value = null
   const targetEpisodeId = summary.importedEpisodeIds[0]
   try {
-    await refreshProject(projectId, targetEpisodeId, undefined, true)
+    await refreshProject(projectId, targetEpisodeId, undefined, true, 'snapshot')
     if (targetEpisodeId) {
       selectedEpisodeId.value = targetEpisodeId
       if ((summary.importedSegments ?? 0) > 0 || hasStoryboard.value) {
@@ -4453,8 +4453,8 @@ const episodeNavigationBusy = computed(() => selectingEpisode.value || scriptImp
 const canEditSharedProject = computed(() => episodeOpen.value)
 type EpisodeSummary = Pick<PreviewEpisode, 'id' | 'number' | 'title' | 'stage' | 'confirmed' | 'outlineConfirmed' | 'progressOverride' | 'assetExtractionReady' | 'hasScript' | 'hasStoryboard' | 'cardCount'> &
   { progress?: PreviewEpisode['progress']; revision?: number }
-type ProjectSummary = Omit<PreviewProject, 'assets' | 'episodes'> & { assets?: PreviewAsset[]; episodes: EpisodeSummary[] }
-type SavedChanges = { project: ProjectSummary; episodes: PreviewEpisode[]; revision: number; sequence: number }
+type ProjectSummary = Omit<PreviewProject, 'assets' | 'episodes'> & { assets?: PreviewAsset[]; episodes: EpisodeSummary[]; assetsDigest?: string }
+type SavedChanges = { project: ProjectSummary; episodes: PreviewEpisode[]; revision: number; sequence: number; assetsDigest?: string }
 type Draft = ScriptVideoDraft<PreviewProject>
 type Writer = Pick<Draft, 'clientId' | 'sequence' | 'sending'>
 const writers = new Map<string, Writer>()
@@ -4462,6 +4462,7 @@ const diskQueues = new Map<string, Promise<void>>()
 const draftTimers = new Map<string, ReturnType<typeof setTimeout>>()
 const timersForRetry = new Map<string, ReturnType<typeof setTimeout>>()
 const sharedLoaded = new Map<string, number>()
+const projectAssetsDigests = new Map<string, string>()
 let draftAccount = ''
 let tabId = ''
 let canSend = true
@@ -4493,7 +4494,15 @@ function materialize(summary: ProjectSummary, bodies: PreviewEpisode[], old?: Pr
       ? prior : { ...prior, ...row }
     return { ...placeholderEpisode, ...row, _loaded: false }
   })
-  return { ...directory, revision: Math.max(summary.revision, old?.revision ?? -1), assets: directory.assets ?? old?.assets ?? [], episodes }
+  const { assetsDigest: _ignoredDigest, ...directoryWithoutDigest } = directory as ProjectSummary
+  const assetPackage = directoryWithoutDigest.assetPackage ?? (directoryWithoutDigest.assets ? undefined : old?.assetPackage)
+  return {
+    ...directoryWithoutDigest,
+    ...(assetPackage !== undefined ? { assetPackage } : {}),
+    revision: Math.max(summary.revision, old?.revision ?? -1),
+    assets: directoryWithoutDigest.assets ?? old?.assets ?? [],
+    episodes,
+  }
 }
 function sameProjectSnapshotQuick(previous: PreviewProject, remote: PreviewProject): boolean {
   if (previous.revision !== remote.revision || previous.title !== remote.title || previous.episodeId !== remote.episodeId) return false
@@ -4576,13 +4585,19 @@ async function refreshProject(projectId: string, episodeId?: string, signal?: Ab
   const readShared = withShared || !sharedLoaded.has(projectId)
   if (readShared) void loadStylePresets()
   const [summary, detail] = await Promise.all([
-    readShared ? scriptVideoRequest<ProjectSummary>(`${basePath}?view=summary`, 'GET', undefined, signal) : undefined,
+    readShared ? scriptVideoRequest<ProjectSummary>(`${basePath}?view=summary&includeAssetsDigest=1`, 'GET', undefined, signal) : undefined,
     episodeId ? scriptVideoRequest<{ episode: PreviewEpisode; revision: number; episodeRevision: number }>(
       `${basePath}/episodes/${encodeURIComponent(episodeId)}${view ? '?view=' + view : ''}`, 'GET', undefined, signal) : undefined,
   ])
   if (!alive || signal?.aborted) return
   const base = serverSnapshots.get(projectId)
-  if (summary) acceptProject(materialize(summary, [], base))
+  if (summary) {
+    if (typeof summary.assetsDigest === 'string') {
+      projectAssetsDigests.set(projectId, summary.assetsDigest)
+      delete summary.assetsDigest
+    }
+    acceptProject(materialize(summary, [], base))
+  }
   const updated = serverSnapshots.get(projectId)
   if (detail && updated) {
     const index = updated.episodes.findIndex(ep => ep.id === episodeId)
@@ -4640,10 +4655,12 @@ async function syncProject(projectId: string) {
     }
     // 在线时与 PATCH 并发落盘本机草稿，避免大项目 JSON 深拷贝与 IndexedDB 写入阻塞图片替换/上传保存响应
     const draftWrite = persistDraft(projectId, true).catch(() => { locallySaved.value.delete(projectId) })
+    const knownAssetsDigest = base.assets.length > 0 ? projectAssetsDigests.get(projectId) : undefined
     const syncPayload = {
       clientId: state.clientId, sequence: batch.sequence, changes: batch.changes,
       expectedUser: draftAccount,
       loadedEpisodeIds: selectedProjectId.value === projectId && selectedEpisodeId.value ? [selectedEpisodeId.value] : [],
+      ...(knownAssetsDigest ? { knownAssetsDigest } : {}),
     }
     const syncTimeoutMs = Math.min(120_000, Math.max(30_000, 30_000 + batch.changes.length * 4_000))
     const sendSyncBatch = () => scriptVideoRequest<SavedChanges>(
@@ -4676,6 +4693,7 @@ async function syncProject(projectId: string) {
       throw error
     })
     if (saved.sequence !== batch.sequence) throw new Error('未收到本次保存确认，修改已保留')
+    if (typeof saved.assetsDigest === 'string') projectAssetsDigests.set(projectId, saved.assetsDigest)
     const latest = serverSnapshots.get(projectId)
     acceptProject(materialize(saved.project, saved.episodes, latest), batch.submitted)
     state.sending = undefined
@@ -8853,7 +8871,7 @@ watch(() => pageVisible.value && !loadingProjects.value && selectedProjectId.val
         }
       }
       if (newlyCompleted.length) {
-        await refreshProject(projectId, selectedEpisodeId.value || undefined, ctrl.signal).catch(() => {})
+        await refreshProject(projectId, selectedEpisodeId.value || undefined, ctrl.signal, true, 'snapshot').catch(() => {})
         const totalAdded = newlyCompleted.reduce((sum, item) => sum + (item.added ?? 0), 0)
         const totalReused = newlyCompleted.reduce((sum, item) => sum + (item.reused ?? 0), 0)
         toast.success(
@@ -8915,7 +8933,7 @@ watch(() => pageVisible.value && !loadingProjects.value && selectedProjectId.val
         }
       }
       if (newlyCompleted.length) {
-        await refreshProject(projectId, selectedEpisodeId.value || undefined, ctrl.signal).catch(() => {})
+        await refreshProject(projectId, selectedEpisodeId.value || undefined, ctrl.signal, true, 'snapshot').catch(() => {})
         const nonSelected = newlyCompleted.filter(job => job.episodeId !== selectedEpisodeId.value)
         if (nonSelected.length === 1) {
           const ep = currentProject.value.episodes.find(item => item.id === nonSelected[0]!.episodeId)

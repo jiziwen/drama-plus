@@ -3,9 +3,9 @@ import path from 'node:path'
 import type { ScriptVideoJob, ScriptVideoProject } from './script-video-store.js'
 import { isScriptVideoCustomStyleId, isScriptVideoStylePreset, type ScriptVideoStylePreset } from './script-video-style.js'
 import { hasScriptVideoStoryboard, scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
-import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
 import { officialScriptVideoUrl } from './script-video-versions.js'
+import { ScriptVideoProjectCache } from './script-video-project-cache.js'
 import type { ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
 import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
 import type { ScriptVideoAssetExtractionTemplate } from './script-video-asset-extraction-mode.js'
@@ -30,6 +30,7 @@ export type ScriptVideoRecord = {
   episodeRevision?: number
   scope?: string
   originalEpisodes?: Map<string, string>
+  priorRow?: Pick<ProjectRow, 'shared' | 'assets' | 'episode_order' | 'revision'>
 }
 export type ProjectRow = {
   id: string
@@ -80,8 +81,8 @@ function episodeSummary(episode: ScriptVideoProject['episodes'][number]) {
 
 export class ScriptVideoDatabase {
   readonly db: Database.Database
+  readonly cache = new ScriptVideoProjectCache()
   private playbackCache = new Map<string, { revision: number; urls: string[]; estimatedSeconds: number }>()
-  private assetPackageCache = new Map<string, { signature: string; value: ReturnType<typeof buildScriptVideoAssetPackage> }>()
   constructor(directory: string) {
     this.db = new Database(path.join(directory, 'workspace.sqlite3'))
     this.db.pragma('journal_mode = WAL')
@@ -306,30 +307,13 @@ export class ScriptVideoDatabase {
       }
     }
     return projects.map(row => {
-      let shared: Record<string, any> = {}
-      let assets: ScriptVideoProject['assets'] = []
-      let order: string[] = []
-      try { shared = JSON.parse(row.shared) || {} } catch {}
-      try { assets = JSON.parse(row.assets) || [] } catch {}
-      try { order = JSON.parse(row.episode_order) || [] } catch {}
+      const shared = this.cache.getSharedEntry(row.id, row.shared).shared
+      const order = this.cache.getOrder(row.id, row.episode_order)
+      const { characters, scenes, propsCount } = this.cache.getHomeAssets(row.id, row.assets)
       const byId = epMap.get(row.id)
       const episodes = order
         .map((id, index) => byId?.get(id) ?? { id, number: index + 1, title: '' })
         .filter(Boolean)
-      const characters: ScriptVideoHomeProject['characters'] = []
-      const scenes: ScriptVideoHomeProject['scenes'] = []
-      let propsCount = 0
-      for (const asset of assets) {
-        if (!asset) continue
-        const imageUrl = asset.kind === 'image' && typeof asset.url === 'string' ? asset.url : ''
-        if (asset.category === 'scene') {
-          scenes.push({ id: asset.id, location: asset.name, name: asset.name, imageUrl })
-        } else if (asset.category === 'prop') {
-          propsCount++
-        } else if (asset.category === 'character' || asset.category === 'creature') {
-          characters.push({ id: asset.id, name: asset.name, imageUrl })
-        }
-      }
       const stylePreset = shared.settings?.stylePreset ?? null
       return {
         id: row.id,
@@ -340,8 +324,8 @@ export class ScriptVideoDatabase {
         createdAt: typeof shared.createdAt === 'string' ? shared.createdAt : '',
         updatedAt: typeof shared.updatedAt === 'string' ? shared.updatedAt : (typeof shared.createdAt === 'string' ? shared.createdAt : ''),
         episodes,
-        characters,
-        scenes,
+        characters: characters.slice(),
+        scenes: scenes.slice(),
         propsCount,
         ownerUsername: row.owner_username ?? null,
         ownerGroupId: row.owner_group_id ?? null,
@@ -349,32 +333,19 @@ export class ScriptVideoDatabase {
     }).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || '') || a.id.localeCompare(b.id))
   }
 
-  private cachedAssetPackage(row: ProjectRow, assets: ScriptVideoProject['assets']) {
-    // 每个项目仅缓存一份分组信息，批量生图的每次进度写入都不应缓存整份提示词和原文。
-    const key = row.id
-    const signature = JSON.stringify(assets.map(a => [a.id, a.kind, a.name, a.assetIdentity,
-      a.originalName, a.versionLabel, a.sourcePath, a.aliases, a.subjectId]))
-    const cached = this.assetPackageCache.get(key)
-    if (cached && cached.signature === signature) {
-      this.assetPackageCache.delete(key)
-      this.assetPackageCache.set(key, cached)
-      return cached.value
-    }
-    const built = buildScriptVideoAssetPackage(assets)
-    this.assetPackageCache.set(key, { signature, value: built })
-    if (this.assetPackageCache.size > 64) {
-      const oldest = this.assetPackageCache.keys().next().value
-      if (oldest !== undefined) this.assetPackageCache.delete(oldest)
-    }
-    return built
+  assetsDigest(row: Pick<ProjectRow, 'id' | 'assets'>): string {
+    return this.cache.getAssetsDigest(row.id, row.assets)
+  }
+
+  sharedReadonly(row: ProjectRow): ScriptVideoProject {
+    return this.cache.sharedReadonly(row)
   }
 
   shared(row: ProjectRow): ScriptVideoProject {
-    const assets = JSON.parse(row.assets)
-    return { ...JSON.parse(row.shared), assets, assetPackage: this.cachedAssetPackage(row, assets), revision: row.revision, episodes: [] }
+    return this.cache.sharedMutable(row)
   }
 
-  summary(row: ProjectRow) {
+  summary(row: ProjectRow, options?: { omitAssets?: boolean }) {
     const rows = this.db.prepare<[string], { id: string; summary: string; revision: number }>(
       'SELECT id,summary,revision FROM episodes WHERE project_id=?',
     ).all(row.id)
@@ -391,8 +362,13 @@ export class ScriptVideoDatabase {
         revision: item.revision,
       }]
     }))
-    const project = this.shared(row)
-    project.episodes = JSON.parse(row.episode_order).map((id: string) => byId.get(id))
+    const episodes = this.cache.getOrder(row.id, row.episode_order).map((id: string) => byId.get(id))
+    if (options?.omitAssets) {
+      const shared = this.cache.getSharedEntry(row.id, row.shared).shared
+      return { ...shared, revision: row.revision, episodes } as ScriptVideoProject
+    }
+    const project = this.sharedReadonly(row)
+    project.episodes = episodes
     return project
   }
 
@@ -518,9 +494,12 @@ export class ScriptVideoDatabase {
     order: string[],
     prior?: ProjectRow,
     owner?: { ownerUsername?: string | null; ownerGroupId?: string | null },
+    options?: { assetsUnchanged?: boolean },
   ) {
     const { episodes: _episodes, assetPackage: _assetPackage, revision, assets, ...shared } = project
-    const sharedJson = JSON.stringify(shared), assetJson = JSON.stringify(assets), orderJson = JSON.stringify(order)
+    const sharedJson = JSON.stringify(shared)
+    const assetJson = options?.assetsUnchanged && prior ? prior.assets : JSON.stringify(assets)
+    const orderJson = JSON.stringify(order)
     if (prior && prior.shared === sharedJson && prior.assets === assetJson && prior.episode_order === orderJson) {
       this.db.prepare('UPDATE projects SET revision=?,version=version+1 WHERE id=?').run(revision, project.id)
       return

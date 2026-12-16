@@ -354,7 +354,7 @@ function requirePersonalSubject(subject: CliData, accountId: string) {
   }
 }
 
-function isTransientJimengPreRunError(error: unknown): boolean {
+export function isTransientJimengPreRunError(error: unknown): boolean {
   return error instanceof JimengCliError && (
     error.code === 40012 || error.code === 40008 || error.code === 502 || error.code === 503 || error.code === 504 ||
     error.reason === 'timeout' || error.reason === 'network_timeout'

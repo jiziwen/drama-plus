@@ -31,12 +31,24 @@ test('counts saved milestones when the episode is open on an earlier step', () =
   assert.equal(scriptVideoEpisodeProgress({ ...episode, cards: [storyboard] }), '制作中-视频制作')
 })
 
-test('marks completion only when every current segment has a ready video', () => {
-  const ready = { ...storyboard, status: 'ready' as const, videoUrl: '/video.mp4' }
+test('marks completion whenever every current segment has a generated video unless manually overridden', () => {
+  const ready = { ...storyboard, id: 'card-1', status: 'ready' as const, videoUrl: '/video.mp4' }
   const episode = { confirmed: true, outlineConfirmed: true, cards: [ready, ready] }
   assert.equal(scriptVideoEpisodeProgress(episode), '已完成')
-  assert.equal(scriptVideoEpisodeProgress({ ...episode, cards: [ready, { ...ready, status: 'draft' }] }), '制作中-视频制作')
+  // 编辑提示词回退为 draft、重生成中或失败，但已生成过成片时，仍判定为已完成
+  assert.equal(scriptVideoEpisodeProgress({ ...episode, cards: [ready, { ...ready, status: 'draft' }] }), '已完成')
+  assert.equal(scriptVideoEpisodeProgress({ ...episode, cards: [ready, { ...ready, status: 'failed' }] }), '已完成')
+  assert.equal(scriptVideoEpisodeProgress({ ...episode, cards: [ready, { ...storyboard, id: 'card-2', status: 'draft', videoUrl: undefined, videoVersions: [{ url: '/old.mp4' }] }] }), '已完成')
+  assert.equal(scriptVideoEpisodeProgress({
+    ...episode,
+    cards: [ready, { ...storyboard, id: 'card-3', status: 'draft', videoUrl: undefined }],
+    tasks: [{ cardId: 'card-3', status: 'completed', videoUrl: '/task-v1.mp4' }],
+  }), '已完成')
+  // 任意一段从未生成过视频则保持「制作中-视频制作」
   assert.equal(scriptVideoEpisodeProgress({ ...episode, cards: [{ ...ready, videoUrl: undefined }] }), '制作中-视频制作')
+  // 手动改状态优先于自动判断
+  assert.equal(scriptVideoEpisodeProgress({ ...episode, progressOverride: '制作中-视频制作' }), '制作中-视频制作')
+  assert.equal(scriptVideoEpisodeProgress({ ...episode, cards: [{ ...ready, videoUrl: undefined }], progressOverride: '已完成' }), '已完成')
 })
 
 test('editing the source draft does not move a saved storyboard or completed episode backward', () => {

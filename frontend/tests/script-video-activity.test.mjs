@@ -125,10 +125,36 @@ test('冷进入分集用已保存的详情，画风预设请求未完成也能�
   const loaded = refreshProject('project', 'episode', undefined, false, 'snapshot')
   try {
     await new Promise(resolve => setImmediate(resolve))
-    assert.deepEqual(requests, ['/projects/project?view=summary', '/projects/project/episodes/episode?view=snapshot'])
+    assert.deepEqual(requests, ['/projects/project?view=summary&includeAssetsDigest=1', '/projects/project/episodes/episode?view=snapshot'])
     assert.equal(accepted.at(-1)?.episodes[0]._loaded, true)
   } finally {
     presets.resolve()
     await loaded
   }
+})
+
+test('refreshProject 已知资产摘要时携带 assetsDigest 以省略重复资产载荷', async () => {
+  const start = source.indexOf('async function refreshProject(')
+  const end = source.indexOf('function persistDraft(', start)
+  const refresh = ts.transpileModule(source.slice(start, end), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  const requests = []
+  const project = { id: 'project', revision: 1, assets: [{ id: 'a1' }], episodes: [] }
+  const projectAssetsDigests = new Map([['project', 'digest-abc']])
+  const refreshProject = runInNewContext(refresh + '\nrefreshProject', {
+    AbortSignal, requestController: new AbortController(), alive: true,
+    sharedLoaded: new Map([['project', 1]]),
+    serverSnapshots: new Map([[project.id, project]]),
+    projectAssetsDigests,
+    loadStylePresets: () => Promise.resolve(),
+    acceptProject: () => {},
+    materialize: summary => ({ ...project, ...summary }),
+    scriptVideoRequest: async path => {
+      requests.push(path)
+      return { id: 'project', revision: 2, episodes: [], assetsDigest: 'digest-abc' }
+    },
+  })
+  await refreshProject('project', undefined, undefined, true, 'snapshot')
+  assert.deepEqual(requests, ['/projects/project?view=summary&includeAssetsDigest=1&assetsDigest=digest-abc'])
 })

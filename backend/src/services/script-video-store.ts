@@ -1871,11 +1871,13 @@ export class ScriptVideoStore {
     await this.init
     return this.catalog.db.transaction(() => this.catalog.summary(this.syncBuiltinStyles(this.projectRow(id))))()
   }
-  async summaryWithDigest(id: string) {
+  async summaryWithDigest(id: string, knownAssetsDigest?: string) {
     await this.init
     return this.catalog.db.transaction(() => {
       const row = this.syncBuiltinStyles(this.projectRow(id))
-      return { summary: this.catalog.summary(row), assetsDigest: this.catalog.assetsDigest(row) }
+      const assetsDigest = this.catalog.assetsDigest(row)
+      const assetsOmitted = Boolean(knownAssetsDigest && knownAssetsDigest === assetsDigest)
+      return { summary: this.catalog.summary(row, { omitAssets: assetsOmitted }), assetsDigest, assetsOmitted }
     })()
   }
   async episode(id: string, episodeId: string) {
@@ -2685,6 +2687,21 @@ export class ScriptVideoStore {
     const row = this.catalog.db.prepare<[string, number], { document: string }>("SELECT document FROM jobs WHERE project_id=? AND task_id=? AND action='video'").get(projectId, taskId)
     if (!row) throw new ScriptVideoStoreError('任务不属于此项目', 404, 'NOT_FOUND')
     return JSON.parse(row.document)
+  }
+  async hasPendingVideoJobs(projectId: string) {
+    await this.init
+    assertId(projectId)
+    return Boolean(this.catalog.db.prepare<[string]>(
+      "SELECT 1 FROM jobs WHERE project_id=? AND action='video' AND task_id IS NOT NULL AND status IN ('queued','running') LIMIT 1",
+    ).get(projectId))
+  }
+  async findVideoJobLocation(taskId: number): Promise<{ projectId: string; episodeId: string } | null> {
+    await this.init
+    if (!Number.isSafeInteger(taskId) || taskId <= 0) return null
+    const row = this.catalog.db.prepare<[number], { project_id: string; episode_id: string }>(
+      "SELECT project_id, episode_id FROM jobs WHERE action='video' AND task_id=? ORDER BY rowid DESC LIMIT 1",
+    ).get(taskId)
+    return row ? { projectId: row.project_id, episodeId: row.episode_id } : null
   }
   async listPendingVideoJobs(projectId: string, episodeId?: string, includeFailed = false) {
     await this.init

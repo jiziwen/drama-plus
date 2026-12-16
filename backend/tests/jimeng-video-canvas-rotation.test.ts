@@ -77,6 +77,7 @@ test('Jimeng reuses its legacy canvas through the 200th video draft and rotates 
   }
   await fs.mkdir(path.join(storage, 'uploads'), { recursive: true })
   await fs.writeFile(path.join(storage, 'uploads', 'first.png'), 'fixture upload')
+  await fs.writeFile(path.join(storage, 'uploads', 'second.png'), 'fixture upload 2')
   const config = { provider: 'jimeng', model: 'jimeng-seedance-2.5', baseUrl: '', apiKey: '' }
   const input = { prompt: '@图片1 入镜', videoCliAccountId: 'default', referenceImageUrls: ['/static/uploads/first.png'] }
   await assert.rejects(prepareJimengVideo({ ...input, referenceImageUrls: ['/static/uploads/absent.png'] }, config), /参考素材无法读取/u)
@@ -92,7 +93,7 @@ test('Jimeng reuses its legacy canvas through the 200th video draft and rotates 
       async (id, markUsed) => { assert.equal(id, legacyCanvas); markUsed() })
   }
   uploadRejected = true
-  await assert.rejects(prepareJimengVideo(input, config))
+  await assert.rejects(prepareJimengVideo({ ...input, referenceImageUrls: ['/static/uploads/second.png'] }, config))
   uploadRejected = false
   modelMissing = true
   await assert.rejects(prepareJimengVideo(input, config), /未返回唯一可用/u)

@@ -2,7 +2,7 @@ import Database from 'better-sqlite3'
 import path from 'node:path'
 import type { ScriptVideoJob, ScriptVideoProject } from './script-video-store.js'
 import { isScriptVideoCustomStyleId, isScriptVideoStylePreset, type ScriptVideoStylePreset } from './script-video-style.js'
-import { hasScriptVideoStoryboard, scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
+import { hasScriptVideoStoryboard, reconcileStoredEpisodeProgressSummaries, scriptVideoEpisodeProgress } from './script-video-episode-progress.js'
 import { scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
 import { officialScriptVideoUrl } from './script-video-versions.js'
 import { ScriptVideoProjectCache } from './script-video-project-cache.js'
@@ -163,6 +163,7 @@ export class ScriptVideoDatabase {
           AND json_valid(document) = 1
       `)
     }
+    reconcileStoredEpisodeProgressSummaries(this.db)
   }
 
   project(id: string) {

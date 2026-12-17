@@ -7,7 +7,7 @@ const JIMENG_CODE_REASONS: Record<string, string> = {
   '20001': '即梦请求参数校验失败，请检查提示词、时长、画幅或参考素材',
   '20002': '即梦画布或参考资源不存在，请重新提交',
   '20005': '即梦账号积分不足或会员权益受限，请检查账户余额',
-  '20010': '即梦账号积分不足，请充值后重试',
+  '20010': '即梦视频生成失败（上游渲染异常，非积分不足），请重试',
   '20011': '当前即梦账号会员等级暂不支持该模型或清晰度',
   '20020': '内容未通过即梦平台安全审核，请调整提示词或参考素材',
   '20021': '提示词未通过即梦内容安全审核，请修改后重试',
@@ -83,6 +83,7 @@ const LIBTV_REASON_MAP: Record<string, string> = {
 }
 
 const ENGLISH_MESSAGE_TRANSLATIONS: readonly { provider?: VideoCliProvider; pattern: RegExp; text: string }[] = [
+  { provider: 'jimeng', pattern: /^Video generation failed\.?$/iu, text: '即梦视频生成失败（上游渲染异常，可重试）' },
   { provider: 'jimeng', pattern: /^The operation outcome could not be confirmed\.?$/iu, text: JIMENG_CODE_REASONS['40012'] },
   { provider: 'jimeng', pattern: /^Generated video copyright verification failed\.?$/iu, text: '生成视频版权校验未通过' },
   { provider: 'jimeng', pattern: /^This operation does not have the required approval\.?$/iu, text: '即梦积分授权未通过或缺少有效确认凭证' },

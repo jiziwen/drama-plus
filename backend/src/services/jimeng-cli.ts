@@ -537,7 +537,7 @@ async function runScopedJimengVideo(input: JimengVideoRunInput, beforeRun?: () =
     const data = await invoke(['auth', 'account'])
     const balance = creditAmount(data.availableCredits ?? object(data.credits).available)
     if (balance !== undefined && balance < latest)
-      throw new JimengCliError('即梦账号积分不足，请充值后重试', 20010, 'insufficient_credits')
+      throw new JimengCliError('即梦账号积分不足，请充值后重试', 20005, 'insufficient_credits')
   }
   if (input.credits !== undefined && latest > input.credits) {
     throw new JimengCliError('即梦最新报价超过已确认的积分上限，请重新提交')

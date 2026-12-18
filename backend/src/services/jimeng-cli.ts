@@ -354,7 +354,7 @@ function requirePersonalSubject(subject: CliData, accountId: string) {
   }
 }
 
-function isTransientJimengPreRunError(error: unknown): boolean {
+export function isTransientJimengPreRunError(error: unknown): boolean {
   return error instanceof JimengCliError && (
     error.code === 40012 || error.code === 40008 || error.code === 502 || error.code === 503 || error.code === 504 ||
     error.reason === 'timeout' || error.reason === 'network_timeout'
@@ -537,7 +537,7 @@ async function runScopedJimengVideo(input: JimengVideoRunInput, beforeRun?: () =
     const data = await invoke(['auth', 'account'])
     const balance = creditAmount(data.availableCredits ?? object(data.credits).available)
     if (balance !== undefined && balance < latest)
-      throw new JimengCliError('即梦账号积分不足，请充值后重试', 20010, 'insufficient_credits')
+      throw new JimengCliError('即梦账号积分不足，请充值后重试', 20005, 'insufficient_credits')
   }
   if (input.credits !== undefined && latest > input.credits) {
     throw new JimengCliError('即梦最新报价超过已确认的积分上限，请重新提交')

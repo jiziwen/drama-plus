@@ -3105,12 +3105,17 @@ function refreshStyleDraft(
   const latest = next.find(preset => preset.id === draft.value.id && preset.name === draft.value.name)
   if (latest && !sameStylePreset(draft.value, latest)) draft.value = { ...latest }
 }
-function loadStylePresets(): Promise<void> {
+let stylePresetsLoadedAt = 0
+function loadStylePresets(options?: { minIntervalMs?: number }): Promise<void> {
   if (stylePresetRequest) return stylePresetRequest
+  if (options?.minIntervalMs && stylePresetsLoadedAt > 0 && Date.now() - stylePresetsLoadedAt < options.minIntervalMs) {
+    return Promise.resolve()
+  }
   stylePresetRequest = (async () => {
     const response = await scriptVideoRequest<ScriptVideoStylePreset[]>('/style-presets', 'GET', undefined,
       AbortSignal.any([requestController.signal, AbortSignal.timeout(8000)]))
     if (!alive || !Array.isArray(response)) return
+    stylePresetsLoadedAt = Date.now()
     const previous = stylePresets.value
     const builtinNames = { cool: '冷色调', warm: '暖色调', empty: '空模板' } as const
     const latestCore = (['cool', 'warm'] as const).map(id => response.find(preset =>
@@ -4514,7 +4519,7 @@ function sameProjectSnapshotQuick(previous: PreviewProject, remote: PreviewProje
         a.confirmed !== b.confirmed || a.outlineConfirmed !== b.outlineConfirmed ||
         a.assetExtractionReady !== b.assetExtractionReady || a.hasScript !== b.hasScript ||
         a.hasStoryboard !== b.hasStoryboard || a.progressOverride !== b.progressOverride ||
-        a.progress?.key !== b.progress?.key || a.progress?.label !== b.progress?.label) return false
+        a.progress !== b.progress) return false
   }
   for (let i = 0; i < previous.assets.length; i++) {
     const a = previous.assets[i]!, b = remote.assets[i]!
@@ -4583,9 +4588,16 @@ async function refreshProject(projectId: string, episodeId?: string, signal?: Ab
   if (view === 'snapshot') signal = AbortSignal.any([signal ?? requestController.signal, AbortSignal.timeout(30_000)])
   const basePath = `/projects/${encodeURIComponent(projectId)}`
   const readShared = withShared || !sharedLoaded.has(projectId)
-  if (readShared) void loadStylePresets()
+  if (readShared) void loadStylePresets({ minIntervalMs: 60_000 })
+  const knownAssetsDigest = typeof projectAssetsDigests !== 'undefined' &&
+    (serverSnapshots.get(projectId)?.assets?.length ?? 0) > 0
+    ? projectAssetsDigests.get(projectId)
+    : undefined
+  const summaryPath = knownAssetsDigest
+    ? `${basePath}?view=summary&includeAssetsDigest=1&assetsDigest=${encodeURIComponent(knownAssetsDigest)}`
+    : `${basePath}?view=summary&includeAssetsDigest=1`
   const [summary, detail] = await Promise.all([
-    readShared ? scriptVideoRequest<ProjectSummary>(`${basePath}?view=summary&includeAssetsDigest=1`, 'GET', undefined, signal) : undefined,
+    readShared ? scriptVideoRequest<ProjectSummary>(summaryPath, 'GET', undefined, signal) : undefined,
     episodeId ? scriptVideoRequest<{ episode: PreviewEpisode; revision: number; episodeRevision: number }>(
       `${basePath}/episodes/${encodeURIComponent(episodeId)}${view ? '?view=' + view : ''}`, 'GET', undefined, signal) : undefined,
   ])
@@ -8687,12 +8699,12 @@ watch([finalPromptKey, editingVideoPrompt], ([key, editing], _previous, onCleanu
 }, { immediate: true, flush: 'post' })
 function refreshVisibleStyles() {
   if (document.visibilityState !== 'visible') return
-  void loadStylePresets()
+  void loadStylePresets({ minIntervalMs: 60_000 })
   requestActivityRefresh?.()
 }
 function updatePageVisibility() {
   pageVisible.value = document.visibilityState === 'visible'
-  if (pageVisible.value) void loadStylePresets()
+  if (pageVisible.value) void loadStylePresets({ minIntervalMs: 60_000 })
 }
 onMounted(() => {
   updatePageVisibility()

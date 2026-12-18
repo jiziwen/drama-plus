@@ -95,12 +95,15 @@ test('打开弹窗刷新预设，更新未改动的旧内置快照，保留自�
   assert.equal(app.newProjectStyle.value.prefix, '未提交的内置草稿改动。')
 })
 
-test('共享版本刷新才并行加载预设，单分集刷新不新增预设或全量项目请求', async () => {
+test('共享版本刷新才并行加载预设，短时间内连续共享刷新节流预设请求', async () => {
   const app = setup(path => path === '/style-presets' ? latestPresets() : { id: 'project', revision: 2, episodes: [] })
   await app.refreshProject('project', undefined, undefined, false)
   assert.deepEqual(app.calls, [])
   await app.refreshProject('project', undefined, undefined, true)
-  assert.deepEqual(new Set(app.calls), new Set(['/style-presets', '/projects/project?view=summary']))
+  assert.deepEqual(new Set(app.calls), new Set(['/style-presets', '/projects/project?view=summary&includeAssetsDigest=1']))
+  app.calls.length = 0
+  await app.refreshProject('project', undefined, undefined, true)
+  assert.deepEqual(app.calls, ['/projects/project?view=summary&includeAssetsDigest=1'])
 })
 
 test('项目风格草稿可取消，保存时同时提交自定义列表和所选风格并保留其他页面新增的项', async () => {

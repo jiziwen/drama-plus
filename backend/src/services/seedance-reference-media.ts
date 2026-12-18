@@ -74,9 +74,10 @@ export async function prepareSeedanceReferenceImage(local: string, originalUrl: 
 
 /** Local voices can go directly to Seedance 2.5 without a publicly hosted audio URL. */
 export async function inlineSeedanceVoice(url: string): Promise<string> {
-  if (!/^\/?static\/uploads\/[\w-]+\.(?:mp3|wav)$/iu.test(url)) throw new Error('本地声音须是已上传的 MP3 或 WAV')
-  const root = await fs.realpath(path.join(STORAGE_ROOT, 'uploads'))
-  const local = await fs.realpath(path.join(root, path.basename(url)))
+  const match = /^\/?static\/(uploads|seedance-refs)\/([\w-]+\.(?:mp3|wav))$/iu.exec(url)
+  if (!match) throw new Error('本地声音须是已上传的 MP3 或 WAV')
+  const root = await fs.realpath(path.join(STORAGE_ROOT, match[1]!))
+  const local = await fs.realpath(path.join(root, match[2]!))
   if (!local.startsWith(root + path.sep)) throw new Error('角色声音文件路径无效')
   const stat = await fs.stat(local)
   if (!stat.isFile() || stat.size <= 0 || stat.size > 15 * 1024 * 1024) throw new Error('角色声音文件大小须在 15 MB 以内')

@@ -1,6 +1,7 @@
 import { isSeedance25Model, seedanceModelLimits } from './seedance-models.js'
 import { AICOST_VIDEO_RATIOS, aicostVideoModelCapabilities, isAicostMiniMaxH3Model } from './aicost-video-models.js'
 import { prepareSeedanceReferenceImage } from './seedance-reference-media.js'
+import { fitReferenceVoicesToDurationLimit, type CheckedVoiceAudioRef } from './script-video-voice-trim.js'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { and, eq, isNull } from 'drizzle-orm'
@@ -161,7 +162,7 @@ async function checkedVoiceSource(asset: Asset) {
   return { local, ext, voice }
 }
 
-async function checkedVoiceAudio(asset: Asset): Promise<{ url: string; duration: number }> {
+async function checkedVoiceAudio(asset: Asset): Promise<CheckedVoiceAudioRef> {
   const { local, ext, voice } = await checkedVoiceSource(asset)
   const metadata = await new Promise<any>((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error('声音文件检测超时')), 10_000)
@@ -176,7 +177,7 @@ async function checkedVoiceAudio(asset: Asset): Promise<{ url: string; duration:
   if (!audio || !formats.includes(ext.slice(1))) throw new Error(`@${asset.name} 的文件内容与音频格式不符`)
   const duration = Number(metadata.format?.duration || audio.duration)
   if (!Number.isFinite(duration) || duration <= 0) throw new Error(`@${asset.name} 的声音文件时长不可读取`)
-  return { url: voice.url, duration }
+  return { url: voice.url, local, ext, duration, name: asset.name }
 }
 
 export function scriptVideoOpeningImage(source: ScriptVideoContinuationSource) {
@@ -580,12 +581,13 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   for (const { url, category } of supplements) {
     urls.push(category === 'continuation' ? url : await checkedReference({ image: url, name: '同场影调参考' }, config.provider, config.model, size))
   }
-  const references = await Promise.all(delivery.voices.map(item => checkedVoiceAudio(item.asset)))
-  if (capabilities.maxAudioDuration > 0) {
-    const minAudioDuration = config.provider === 'aliyun' ? 1 : 2
-    if (references.some(item => item.duration < minAudioDuration || item.duration > capabilities.maxAudioDuration)) throw new Error(`所选模型要求每段参考音频为 ${minAudioDuration}–${capabilities.maxAudioDuration} 秒`)
-    if (references.reduce((sum, item) => sum + item.duration, 0) > capabilities.maxAudioDuration + 1e-6) throw new Error(`所选模型要求参考音频总时长不超过 ${capabilities.maxAudioDuration} 秒`)
-  }
+  const rawReferences = await Promise.all(delivery.voices.map(item => checkedVoiceAudio(item.asset)))
+  const references = capabilities.maxAudioDuration > 0
+    ? await fitReferenceVoicesToDurationLimit(rawReferences, {
+        minDuration: config.provider === 'aliyun' ? 1 : 2,
+        maxTotalDuration: capabilities.maxAudioDuration,
+      })
+    : rawReferences.map(item => ({ url: item.url, duration: item.duration, trimmed: false }))
   if (references.length && !urls.length && !videoUrls.length && !firstFrameUrl &&
       (updream || seedance?.version === '2.0' || config.provider === 'minimax' || usesAicost && isAicostMiniMaxH3Model(model))) {
     throw new Error('参考音频需要至少一张参考图片或视频')

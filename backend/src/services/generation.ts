@@ -35,6 +35,7 @@ import sharp from 'sharp'
 import { STORAGE_ROOT } from '../utils/paths.js'
 import { downloadJimengVideo, inspectJimengVideo, JimengCliError, runJimengVideo, withJimengAccount, type JimengVideoRunInput } from './jimeng-cli.js'
 import { deliverJimengVideoToStorage } from './jimeng-video-delivery.js'
+import { emitVideoTaskSettled } from './video-task-events.js'
 import { JIMENG_VIDEO_WAIT_MS, waitForJimengVideo } from './jimeng-operation-poll.js'
 import { prepareJimengVideo, validateJimengVideo } from './jimeng-video.js'
 import { createLibTVVideoNode, inspectLibTVVideoStatus, LIBTV_GENERATION_TIMEOUT_MS, LIBTV_MAX_CONCURRENCY, LIBTV_QUEUE_TIMEOUT_MS, LibTVCliError, libtvProjectId, runLibTVVideo, validateLibTVVideo, withLibTVAccount, withLibTVCanvas, withLibTVGenerationCanvas, withLibTVRunSlot, type LibTVNode } from './libtv-cli.js'
@@ -744,6 +745,7 @@ async function failTask(id: number, message: string, code?: string, updatedParam
     .set({ status: 'failed', errorMsg: safeTaskError(message), ...(code ? { errorCode: code } : {}),
       ...(updatedParams && { params: updatedParams }), updatedAt: now() })
     .where(and(eq(schema.sysTask.id, id), ne(schema.sysTask.status, 'canceled'), ne(schema.sysTask.status, 'completed')))
+  emitVideoTaskSettled(id)
   scheduleRetiredUploadCleanup()
 }
 
@@ -765,7 +767,10 @@ export async function cancelVoiceGenerationTask(id: number) {
     .set({ status: 'canceled', stage: 'canceled', errorCode: null, errorMsg: null, updatedAt: now() })
     .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.type, 'video'),
       eq(schema.sysTask.status, 'processing'))).run().changes > 0
-  if (canceled) scheduleRetiredUploadCleanup()
+  if (canceled) {
+    emitVideoTaskSettled(id)
+    scheduleRetiredUploadCleanup()
+  }
   return canceled
 }
 
@@ -773,7 +778,10 @@ export function cancelUnsubmittedVideoTask(id: number) {
   const canceled = db.update(schema.sysTask).set({ status: 'canceled', stage: 'canceled', updatedAt: now() })
     .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.type, 'video'),
       eq(schema.sysTask.status, 'processing'), eq(schema.sysTask.stage, 'preparing'))).run().changes > 0
-  if (canceled) scheduleRetiredUploadCleanup()
+  if (canceled) {
+    emitVideoTaskSettled(id)
+    scheduleRetiredUploadCleanup()
+  }
   return canceled
 }
 
@@ -785,7 +793,10 @@ export async function cancelDispatchedVideoTask(id: number) {
   if (!config || !await cancelUpstreamVideo(config, record.taskId)) return false
   const canceled = db.update(schema.sysTask).set({ status: 'canceled', stage: 'canceled', errorCode: null, errorMsg: null, updatedAt: now() })
     .where(and(eq(schema.sysTask.id, id), ne(schema.sysTask.status, 'completed'))).run().changes > 0
-  if (canceled) scheduleRetiredUploadCleanup()
+  if (canceled) {
+    emitVideoTaskSettled(id)
+    scheduleRetiredUploadCleanup()
+  }
   return canceled
 }
 
@@ -1213,6 +1224,7 @@ async function saveCompletedVideo(record: SysTaskRecord, localPath: string, dura
     return true
   })
   if (!completed) return
+  emitVideoTaskSettled(record.id)
   scheduleRetiredUploadCleanup()
 }
 

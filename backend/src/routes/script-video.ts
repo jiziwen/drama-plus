@@ -9,6 +9,7 @@ import {
 import { extractScriptVideoAssets } from '../services/script-video-asset-extraction.js'
 import { episodeAssetSourceDigest, scriptVideoAssetBelongsToEpisode, scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from '../services/script-video-episode-assets.js'
 import { hasScriptVideoStoryboard } from '../services/script-video-episode-progress.js'
+import { onVideoTaskSettled } from '../services/video-task-events.js'
 import { createScriptVideoAssetImages } from './script-video-asset-images.js'
 import { registerScriptVideoVoiceGenerationRoutes } from './script-video-voice-generation.js'
 import { registerScriptVideoCrossProjectImageRoutes } from './script-video-cross-project-images.js'
@@ -633,6 +634,7 @@ function needsVideoReconciliation({ job, state }: VideoCheck) {
 export function createScriptVideoRoutes(
   store = new ScriptVideoStore(),
   dependencies: ScriptVideoDependencies = defaultDependencies,
+  options: { listenForSettledVideos?: boolean } = {},
 ) {
   const app = new Hono()
   const queue = store.queue
@@ -885,6 +887,36 @@ export function createScriptVideoRoutes(
     return refresh
   }
 
+  const projectVideoRefreshes = new Map<string, Promise<ScriptVideoGenerationStatus[]>>()
+  const projectVideoRefreshAt = new Map<string, number>()
+  function refreshProjectPendingVideos(projectId: string) {
+    const existing = projectVideoRefreshes.get(projectId)
+    if (existing) return existing
+    const last = projectVideoRefreshAt.get(projectId) ?? 0
+    if (Date.now() - last < 2000) return Promise.resolve([])
+    const refresh = (async () => {
+      if (!await store.hasPendingVideoJobs(projectId)) return []
+      projectVideoRefreshAt.set(projectId, Date.now())
+      return await refreshPendingVideos(projectId, undefined, false)
+    })().finally(() => {
+      projectVideoRefreshes.delete(projectId)
+    })
+    projectVideoRefreshes.set(projectId, refresh)
+    return refresh
+  }
+
+  if (options.listenForSettledVideos) {
+    onVideoTaskSettled(taskId => {
+      void store.findVideoJobLocation(taskId).then(location => {
+        if (!location) return
+        projectVideoRefreshAt.delete(location.projectId)
+        return refreshEpisodeVideos(location.projectId, location.episodeId, true)
+      }).catch(error => {
+        logTaskWarn('ScriptVideo', 'settled-video-reconcile', { taskId, error: safeTaskError(error) })
+      })
+    })
+  }
+
   const legacySeedStyleValues = new Set(stylePresetSeeds.map(item => item.value))
   function settingsStylePresetId(value: string): `custom-${string}` {
     const hex = createHash('sha256').update(`settings-style-preset:${value}`).digest('hex')
@@ -1003,8 +1035,13 @@ export function createScriptVideoRoutes(
     try {
       const id = c.req.param('id')
       if (c.req.query('view') === 'summary') {
-        const { summary, assetsDigest } = await store.summaryWithDigest(id)
-        const refreshed = await assetImages.refresh(id, summary) ? await store.summaryWithDigest(id) : { summary, assetsDigest }
+        await refreshProjectPendingVideos(id).catch(() => {})
+        const knownAssetsDigest = c.req.query('assetsDigest')?.trim() || undefined
+        const first = await store.summaryWithDigest(id, knownAssetsDigest)
+        const assetSnapshot = first.assetsOmitted ? await store.imageAssetSnapshot(id) : first.summary
+        const refreshed = await assetImages.refresh(id, assetSnapshot)
+          ? await store.summaryWithDigest(id, knownAssetsDigest)
+          : first
         c.header('X-Script-Video-Assets-Digest', refreshed.assetsDigest)
         if (c.req.query('includeAssetsDigest') === '1') {
           return success(c, { ...refreshed.summary, assetsDigest: refreshed.assetsDigest })
@@ -3053,4 +3090,4 @@ export function createScriptVideoRoutes(
 }
 
 export const scriptVideoStore = getDefaultScriptVideoStore()
-export default createScriptVideoRoutes(scriptVideoStore)
+export default createScriptVideoRoutes(scriptVideoStore, defaultDependencies, { listenForSettledVideos: true })

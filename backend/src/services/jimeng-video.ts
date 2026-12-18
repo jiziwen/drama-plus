@@ -5,16 +5,20 @@ import { STORAGE_ROOT } from '../utils/paths.js'
 import type { AIConfig } from './adapters/types.js'
 import type { GenerateVideoParams } from './generation.js'
 import {
-  createJimengCanvas, createJimengVideoDraft, getJimengPersonalSpaceAccountId, getCurrentJimengAccountId, JimengCliError, uploadJimengReference, withJimengAccount,
+  createJimengCanvas, createJimengVideoDraft, getJimengPersonalSpaceAccountId, getCurrentJimengAccountId, isTransientJimengPreRunError, JimengCliError, uploadJimengReference, withJimengAccount,
 } from './jimeng-cli.js'
 import { JIMENG_SEEDANCE_20_MINI_MODEL, jimengVideoModel } from './jimeng-video-models.js'
 import { formatJimengReferenceLabel } from './jimeng-reference-labels.js'
 import { findLegacyJimengCanvas } from './jimeng-canvas-binding.js'
 import { withRotatingVideoCanvas } from './video-canvas-rotation.js'
-import { ConcurrencyLimiter, resolvePositiveIntEnv } from './video-cli-resilience.js'
+import { CanvasMediaCache, ConcurrencyLimiter, hashLocalMediaFile, resolvePositiveIntEnv } from './video-cli-resilience.js'
 
 export { jimengVideoModels } from './jimeng-video-models.js'
 export const JIMENG_MAX_PREPARE_CONCURRENCY = resolvePositiveIntEnv('JIMENG_MAX_PREPARE_CONCURRENCY', 10, 20)
+const jimengMediaCache = new CanvasMediaCache(500)
+export function clearJimengMediaCache() {
+  jimengMediaCache.clear()
+}
 const maxReferenceBytes = 100 * 1024 * 1024
 const mediaExtensions = {
   image: ['.png', '.jpg', '.jpeg', '.webp', '.bmp', '.gif'],
@@ -115,6 +119,7 @@ async function prepareScopedJimengVideo(params: GenerateVideoParams, config: AIC
       const draft = draftInput(params, config)
       scratch = await mkdtemp(path.join(tmpdir(), 'drama-jimeng-'))
       const files = await Promise.all(draft.references.map((ref, index) => resolveReference(ref, scratch!, index)))
+      const hashes = await Promise.all(files.map(hashLocalMediaFile))
       signal?.throwIfAborted()
       const accountId = await getJimengPersonalSpaceAccountId()
       const profile = process.env.JIMENG_CLI_PROFILE?.trim() || 'drama-plus'
@@ -127,16 +132,38 @@ async function prepareScopedJimengVideo(params: GenerateVideoParams, config: AIC
           return (await createJimengCanvas(title, id)).projectId
         },
       }, async (projectId, markUsed) => {
-        const references = []
-        for (const [index, ref] of draft.references.entries()) {
-          signal?.throwIfAborted()
-          const displayName = formatJimengReferenceLabel(ref.kind, index + 1)
-          references.push({ kind: ref.kind, resourceId: await uploadJimengReference(projectId, files[index], ref.kind, displayName) })
+        const uploadAll = async (skipCache: boolean) => {
+          const uploaded: { kind: Reference['kind']; resourceId: string; cacheKey: string; fromCache: boolean }[] = []
+          const seenInShot = new Set<string>()
+          for (const [index, ref] of draft.references.entries()) {
+            signal?.throwIfAborted()
+            const displayName = formatJimengReferenceLabel(ref.kind, index + 1)
+            const cacheKey = `${profile}:${profileId}:${accountId}:${projectId}:${ref.kind}:${hashes[index]}`
+            const uploadOnce = () => uploadJimengReference(projectId, files[index], ref.kind, displayName)
+            const canUseCache = !skipCache && !seenInShot.has(cacheKey)
+            seenInShot.add(cacheKey)
+            const fromCache = canUseCache && jimengMediaCache.has(cacheKey)
+            const resourceId = canUseCache ? await jimengMediaCache.getOrUpload(cacheKey, uploadOnce) : await uploadOnce()
+            uploaded.push({ kind: ref.kind, resourceId, cacheKey, fromCache })
+          }
+          return uploaded
         }
-        signal?.throwIfAborted()
         const { references: _references, ...input } = draft
-        return createJimengVideoDraft({ ...input, projectId, prompt: bindJimengPrompt(input.prompt, references), references }, accountId,
-          () => { signal?.throwIfAborted(); markUsed() })
+        const createDraftWith = (uploaded: readonly { kind: Reference['kind']; resourceId: string }[]) => {
+          signal?.throwIfAborted()
+          const references = uploaded.map(({ kind, resourceId }) => ({ kind, resourceId }))
+          return createJimengVideoDraft({ ...input, projectId, prompt: bindJimengPrompt(input.prompt, references), references }, accountId,
+            () => { signal?.throwIfAborted(); markUsed() })
+        }
+        const uploaded = await uploadAll(false)
+        try {
+          return await createDraftWith(uploaded)
+        } catch (error) {
+          // 若同画布复用的缓存资源已被删除，清空对应缓存并重新上传重试一次。
+          if (!uploaded.some(item => item.fromCache) || isTransientJimengPreRunError(error) || signal?.aborted) throw error
+          jimengMediaCache.evict(uploaded.filter(item => item.fromCache).map(item => item.cacheKey))
+          return await createDraftWith(await uploadAll(true))
+        }
       }, signal)
     } finally {
       if (scratch) await rm(scratch, { recursive: true, force: true }).catch(() => {})

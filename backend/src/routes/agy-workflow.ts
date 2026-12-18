@@ -24,9 +24,16 @@ import {
   cancelAgyJob,
   computeProjectReadiness,
   createAgyJob,
+  finishAgyJob,
   getAgyJob,
   listAgyJobs,
+  reopenAgyJobForResume,
 } from '../services/agy-workflow-jobs.js'
+import {
+  loadCustodyJobMeta,
+  loadNovelJobMeta,
+  resolveNovelResumeText,
+} from '../services/agy-workflow-resume.js'
 import { agyWorkflowPool } from '../services/agy-workflow-runner.js'
 import {
   getAgyWorkflowSkill,
@@ -191,7 +198,7 @@ export function createAgyWorkflowRoutes(store: ScriptVideoStore) {
 
     void executeNovelToScriptJob({
       job, workDir, signal: controller.signal,
-      dramaName: data.dramaName, novelText,
+      dramaName: data.dramaName, novelText, novelUploadId: data.novelUploadId,
       chapterStart: data.chapterStart, chapterEnd: data.chapterEnd,
       episodeHint: data.episodeHint, adaptationNotes: mergedNotes, skill,
     })
@@ -263,7 +270,7 @@ export function createAgyWorkflowRoutes(store: ScriptVideoStore) {
       return badRequest(c, err instanceof Error ? err.message : '项目不存在')
     }
     const scopeLabel = data.episodeNumbers?.length ? `第 ${data.episodeNumbers.join(',')} 集` : '全部含剧本分集'
-    const { job, controller } = createAgyJob({
+    const { job, workDir, controller } = createAgyJob({
       kind: 'assets',
       title: `Agy 提取资产 · ${scopeLabel}`,
       projectId,
@@ -281,6 +288,7 @@ export function createAgyWorkflowRoutes(store: ScriptVideoStore) {
     void executeAgyAssetsJob({
       store,
       job,
+      workDir,
       signal: controller.signal,
       projectId,
       episodeNumbers: data.episodeNumbers ?? [],
@@ -385,6 +393,62 @@ export function createAgyWorkflowRoutes(store: ScriptVideoStore) {
 
   app.post('/jobs/:jobId/cancel', (c) => {
     return success(c, { cancelled: cancelAgyJob(c.req.param('jobId')) })
+  })
+
+  // Unified Checkpoint Resume across all 4 stages (novel / assets / storyboard / custody)
+  app.post('/jobs/:jobId/resume', async (c) => {
+    const jobId = c.req.param('jobId')
+    let reopened: ReturnType<typeof reopenAgyJobForResume>
+    try {
+      reopened = reopenAgyJobForResume(jobId)
+    } catch (err) {
+      return badRequest(c, err instanceof Error ? err.message : '无法续跑该任务')
+    }
+    const { job, workDir, controller } = reopened
+    try {
+      if (job.kind === 'novel-to-script') {
+        const meta = loadNovelJobMeta(workDir, job)
+        const novelText = resolveNovelResumeText(workDir, meta)
+        if (!novelText) throw new Error('该历史任务未保留原文切片，无法续跑，请重新提交')
+        const skill = getAgyWorkflowSkill('novel', job.skillId)
+        void executeNovelToScriptJob({
+          job, workDir, signal: controller.signal,
+          dramaName: meta.dramaName, novelText, novelUploadId: meta.novelUploadId,
+          chapterStart: meta.chapterStart, chapterEnd: meta.chapterEnd,
+          episodeHint: meta.episodeHint, adaptationNotes: meta.adaptationNotes, skill,
+        })
+      } else if (job.kind === 'assets') {
+        if (!job.projectId) throw new Error('任务缺少项目 ID，无法续跑')
+        void executeAgyAssetsJob({
+          store, job, workDir, signal: controller.signal,
+          projectId: job.projectId, episodeNumbers: job.episodeNumbers ?? [],
+        })
+      } else if (job.kind === 'storyboard') {
+        if (!job.projectId) throw new Error('任务缺少项目 ID，无法续跑')
+        const skill = getAgyWorkflowSkill('storyboard', job.skillId)
+        void executeStoryboardJob({
+          store, job, workDir, signal: controller.signal,
+          projectId: job.projectId, episodeNumbers: job.episodeNumbers ?? [], skill,
+        })
+      } else if (job.kind === 'custody') {
+        if (!job.projectId) throw new Error('任务缺少项目 ID，无法续跑')
+        const skill = getAgyWorkflowSkill('custody', job.skillId)
+        const { mode } = loadCustodyJobMeta(workDir)
+        void executeCustodyJob({
+          store, job, workDir, signal: controller.signal,
+          projectId: job.projectId, episodeNumbers: job.episodeNumbers ?? [], mode, skill,
+          localCookieHeader: c.req.header('Cookie') || undefined,
+          localOrigin: c.req.header('Origin') || undefined,
+        })
+      } else {
+        throw new Error('暂不支持续跑此任务类型')
+      }
+      return success(c, job)
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      finishAgyJob(job, 'failed', { error: msg })
+      return badRequest(c, msg)
+    }
   })
 
   return app

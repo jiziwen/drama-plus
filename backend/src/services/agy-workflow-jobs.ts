@@ -225,6 +225,23 @@ export function finishAgyJob(
   persistJob(job)
 }
 
+function reconcileOrphanRunningJob(parsed: AgyWorkflowJob): AgyWorkflowJob {
+  const ts = parsed.finishedAt || parsed.updatedAt || new Date().toISOString()
+  parsed.status = 'cancelled'
+  parsed.error = parsed.error || '后端重启后中断'
+  parsed.finishedAt = ts
+  for (const s of parsed.steps ?? []) {
+    if (s.status === 'running') s.status = 'failed'
+  }
+  for (const a of parsed.agents ?? []) {
+    if (a.status === 'running' || a.status === 'cooldown') {
+      a.status = 'failed'
+      a.endedAt = a.endedAt || ts
+    }
+  }
+  return parsed
+}
+
 export function getAgyJob(jobId: string): AgyWorkflowJob | null {
   const cached = activeJobs.get(jobId)
   if (cached) return cached
@@ -233,8 +250,8 @@ export function getAgyJob(jobId: string): AgyWorkflowJob | null {
   try {
     const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8')) as AgyWorkflowJob
     if (parsed.status === 'running') {
-      parsed.status = 'cancelled'
-      parsed.error = '后端重启后中断'
+      reconcileOrphanRunningJob(parsed)
+      persistJob(parsed)
     }
     return parsed
   } catch {
@@ -251,7 +268,8 @@ export function listAgyJobs(filter?: { kind?: AgyJobKind; projectId?: string; li
       try {
         const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8')) as AgyWorkflowJob
         if (parsed.status === 'running' && !activeControllers.has(parsed.id)) {
-          parsed.status = 'cancelled'
+          reconcileOrphanRunningJob(parsed)
+          persistJob(parsed)
         }
         map.set(parsed.id, parsed)
       } catch {
@@ -274,6 +292,44 @@ export function cancelAgyJob(jobId: string): boolean {
   controller.abort()
   finishAgyJob(job, 'cancelled', { error: '已手动停止' })
   return true
+}
+
+export function reopenAgyJobForResume(jobId: string): { job: AgyWorkflowJob; workDir: string; controller: AbortController } {
+  if (activeControllers.has(jobId)) {
+    throw new Error('该任务当前仍在运行中，无需续跑')
+  }
+  const job = getAgyJob(jobId)
+  if (!job) throw new Error('任务不存在')
+  if (job.status !== 'cancelled' && job.status !== 'failed') {
+    throw new Error('仅支持对已中断或失败的任务执行断点续跑')
+  }
+  const now = new Date().toISOString()
+  job.status = 'running'
+  delete job.error
+  delete job.finishedAt
+  job.updatedAt = now
+  for (const s of job.steps ?? []) {
+    if (s.status === 'failed' || s.status === 'running') s.status = 'pending'
+  }
+  const master = job.agents.find(a => a.role === 'master')
+  if (master) {
+    master.status = 'running'
+    delete master.endedAt
+    delete master.error
+  }
+  job.events.push({
+    ts: now,
+    label: '断点续跑',
+    kind: 'info',
+    detail: '已从中断点恢复任务，自动跳过磁盘中已完成的规划窗 / 批次 / 分集',
+  })
+  if (job.events.length > MAX_EVENTS) job.events.shift()
+
+  const controller = new AbortController()
+  activeJobs.set(job.id, job)
+  activeControllers.set(job.id, controller)
+  persistJob(job)
+  return { job, workDir: jobDir(job.id), controller }
 }
 
 export function computeProjectReadiness(project: ScriptVideoProject): ProjectReadinessReport {

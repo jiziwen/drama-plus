@@ -1,4 +1,3 @@
-import { execFile } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import {
@@ -9,17 +8,21 @@ import {
 import {
   appendAgyJobEvent,
   finishAgyJob,
-  startSubAgentRecord,
   updateAgyJobStep,
   updateSubAgentRecord,
   type AgyWorkflowAgentRecord,
   type AgyWorkflowJob,
 } from './agy-workflow-jobs.js'
 import {
+  isEpisodeScriptReady,
+  loadCompletedWindowPlan,
+  runPythonScript,
+  runTrackedSubAgent,
+  saveNovelJobMeta,
+} from './agy-workflow-resume.js'
+import {
   agyWorkflowPool,
   shouldRotateAgyContext,
-  type AgyAgentRunOptions,
-  type AgyAgentRunResult,
   type AgyWorkflowUsage,
 } from './agy-workflow-runner.js'
 import {
@@ -43,108 +46,10 @@ export {
   parseStandardScriptAssets,
   parseStandardScriptEpisodes,
   pushStandardScriptToProject,
+  runPythonScript,
+  runTrackedSubAgent,
   type ParsedScriptAssetPreview,
   type ParsedScriptEpisode,
-}
-
-export function runPythonScript(args: string[], cwd?: string): Promise<{ code: number; stdout: string; stderr: string }> {
-  const bin = process.platform === 'win32' ? 'python' : 'python3'
-  return new Promise((resolve) => {
-    execFile(bin, args, { cwd: cwd ?? REPO_ROOT, timeout: 120_000, maxBuffer: 12 * 1024 * 1024 }, (err, stdout, stderr) => {
-      const code = err && typeof (err as { code?: unknown }).code === 'number' ? (err as { code: number }).code : err ? 1 : 0
-      resolve({ code, stdout: String(stdout ?? ''), stderr: String(stderr ?? '') })
-    })
-  })
-}
-
-function mergeUsage(prev: AgyWorkflowUsage | undefined, next: AgyWorkflowUsage | undefined): AgyWorkflowUsage | undefined {
-  if (!next) return prev
-  if (!prev) return next
-  return {
-    inputTokens: (prev.inputTokens ?? 0) + (next.inputTokens ?? 0),
-    outputTokens: (prev.outputTokens ?? 0) + (next.outputTokens ?? 0),
-    thinkingTokens: (prev.thinkingTokens ?? 0) + (next.thinkingTokens ?? 0),
-    cacheReadTokens: (prev.cacheReadTokens ?? 0) + (next.cacheReadTokens ?? 0),
-    totalTokens: (prev.totalTokens ?? 0) + (next.totalTokens ?? 0),
-    contextTokens: next.contextTokens ?? prev.contextTokens,
-    contextRatio: next.contextRatio ?? prev.contextRatio,
-  }
-}
-
-export async function runTrackedSubAgent(
-  job: AgyWorkflowJob,
-  options: Omit<AgyAgentRunOptions, 'onEvent' | 'onDelta' | 'onTool' | 'onUsage'> & {
-    reuseRecord?: AgyWorkflowAgentRecord
-    keepRunningAfterTurn?: boolean
-    promptPreview?: string
-    onFirstActivity?: () => void
-  },
-): Promise<AgyAgentRunResult & { record: AgyWorkflowAgentRecord }> {
-  const { reuseRecord, keepRunningAfterTurn, promptPreview, onFirstActivity, ...runOpts } = options
-  const rec = reuseRecord ?? startSubAgentRecord(job, {
-    label: runOpts.label,
-    model: runOpts.model || job.model,
-    prompt: promptPreview ?? runOpts.prompt,
-    conversationId: runOpts.conversationId,
-  })
-  if (reuseRecord) {
-    updateSubAgentRecord(job, rec, { status: 'running', endedAt: undefined })
-  }
-  const baseUsage = reuseRecord?.usage
-  let activityFired = false
-  const fireActivity = () => {
-    if (activityFired) return
-    activityFired = true
-    onFirstActivity?.()
-  }
-  try {
-    const res = await agyWorkflowPool.run({
-      ...runOpts,
-      onEvent(ev) {
-        appendAgyJobEvent(job, ev)
-        if (ev.conversationId && !rec.conversationId) {
-          updateSubAgentRecord(job, rec, { conversationId: ev.conversationId })
-        }
-        if (ev.kind === 'cooldown') {
-          updateSubAgentRecord(job, rec, { status: 'cooldown' })
-        }
-      },
-      onDelta(delta, cid) {
-        fireActivity()
-        rec.responseText += delta
-        updateSubAgentRecord(job, rec, { status: 'running', ...(cid ? { conversationId: cid } : {}) })
-      },
-      onTool(trace, cid) {
-        fireActivity()
-        rec.tools.push(trace)
-        if (rec.tools.length > 80) rec.tools.shift()
-        updateSubAgentRecord(job, rec, { status: 'running', ...(cid ? { conversationId: cid } : {}) })
-      },
-      onUsage(usage, cid) {
-        fireActivity()
-        const merged = usage.inputTokens !== undefined
-          ? mergeUsage(baseUsage, usage)
-          : { ...(rec.usage ?? {}), contextTokens: usage.contextTokens, contextRatio: usage.contextRatio }
-        updateSubAgentRecord(job, rec, { usage: merged, ...(cid ? { conversationId: cid } : {}) })
-      },
-    })
-    fireActivity()
-    updateSubAgentRecord(job, rec, {
-      status: keepRunningAfterTurn ? 'running' : 'done',
-      conversationId: res.conversationId || rec.conversationId,
-      responseText: reuseRecord
-        ? `${rec.responseText ? `${rec.responseText}\n---\n` : ''}${res.response || ''}`
-        : (res.response || rec.responseText),
-      usage: mergeUsage(baseUsage, res.usage),
-      ...(keepRunningAfterTurn ? {} : { endedAt: new Date().toISOString() }),
-    })
-    return { ...res, record: rec }
-  } catch (err) {
-    fireActivity()
-    const msg = err instanceof Error ? err.message : String(err)
-    updateSubAgentRecord(job, rec, { status: 'failed', error: msg, endedAt: new Date().toISOString() })
-    throw err
-  }
 }
 
 export async function executeNovelToScriptJob(params: {
@@ -153,16 +58,18 @@ export async function executeNovelToScriptJob(params: {
   signal: AbortSignal
   dramaName: string
   novelText: string
+  novelUploadId?: string
   chapterStart?: number
   chapterEnd?: number
   episodeHint?: string
   adaptationNotes?: string
   skill: AgyWorkflowSkill
 }): Promise<void> {
-  const { job, workDir, signal, dramaName, novelText, chapterStart, chapterEnd, episodeHint, adaptationNotes, skill } = params
+  const { job, workDir, signal, dramaName, novelText, novelUploadId, chapterStart, chapterEnd, episodeHint, adaptationNotes, skill } = params
 
   try {
     agyWorkflowPool.setMaxConcurrency(job.concurrency)
+    saveNovelJobMeta(workDir, { dramaName, novelUploadId, chapterStart, chapterEnd, episodeHint, adaptationNotes }, novelText)
     const registriesPath = path.join(workDir, 'registries.json')
     const planPath = path.join(workDir, 'episode_plan.json')
     const outScriptPath = path.join(workDir, `${dramaName}_标准剧本.md`)
@@ -222,6 +129,28 @@ export async function executeNovelToScriptJob(params: {
 
       const winDeltaRegPath = windows.length === 1 ? registriesPath : path.join(workDir, `win_${win.windowIndex}_reg_delta.json`)
       const winPlanPath = windows.length === 1 ? planPath : path.join(workDir, `win_${win.windowIndex}_plan.json`)
+      const cachedWinPlan = loadCompletedWindowPlan({
+        winPlanPath,
+        winDeltaRegPath,
+        registriesPath,
+        isMultiWindow: windows.length > 1,
+      })
+
+      if (cachedWinPlan) {
+        if (winDeltaRegPath !== registriesPath) mergeGlobalRegistries(registriesPath, winDeltaRegPath)
+        const normalizedCached = cachedWinPlan.map((ep, idx) => ({ ...ep, episode: nextEpisodeNumber + idx }))
+        const sliceMap = materializeEpisodeSourceSlices({ lines, window: win, episodes: normalizedCached, workDir })
+        for (const ep of normalizedCached) allPlannedEpisodes.push({ ...ep, sourceFile: sliceMap.get(ep.episode) })
+        nextEpisodeNumber += normalizedCached.length
+        appendAgyJobEvent(job, {
+          ts: new Date().toISOString(),
+          label: '断点续跑',
+          kind: 'info',
+          detail: `第 ${win.windowIndex}/${windows.length} 窗已落盘（${normalizedCached.length} 集），0-Token 自动跳过`,
+        })
+        continue
+      }
+
       const isWarm = Boolean(phase1Cid)
       const label = windows.length === 1
         ? '子代理 · 主会话（注册表 + 短篇复用）'
@@ -324,6 +253,16 @@ export async function executeNovelToScriptJob(params: {
           const ep = batch[i]!
           const targetFile = path.join(workDir, `ep${String(ep.episode).padStart(3, '0')}.md`)
           files.push(targetFile)
+
+          if (await isEpisodeScriptReady(targetFile, hasValidatePy ? skillValidatePy : undefined)) {
+            appendAgyJobEvent(job, {
+              ts: new Date().toISOString(),
+              label: batchLabel,
+              kind: 'info',
+              detail: `断点续跑：第 ${ep.episode} 集已写盘并通过校验，0-Token 自动跳过`,
+            })
+            continue
+          }
 
           if (cid && shouldRotateAgyContext(lastUsage)) {
             const pct = Math.round((lastUsage?.contextRatio ?? 0.6) * 100)

@@ -29,6 +29,14 @@
         <button v-if="job?.status === 'running'" type="button" class="btn btn-danger btn-sm" @click="$emit('cancel', job.id)">
           <Square :size="12" /> 停止
         </button>
+        <button
+          v-else-if="resumable && job && (job.status === 'cancelled' || job.status === 'failed')"
+          type="button"
+          class="btn btn-primary btn-sm"
+          @click="$emit('resume', job.id)"
+        >
+          <RotateCcw :size="12" /> 断点续跑
+        </button>
       </div>
     </header>
 
@@ -142,16 +150,17 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { AlertCircle, CheckCircle2, Circle, Clock, LoaderCircle, Square } from 'lucide-vue-next'
+import { AlertCircle, CheckCircle2, Circle, Clock, LoaderCircle, RotateCcw, Square } from 'lucide-vue-next'
 import BaseSegmentedControl from '~/components/BaseSegmentedControl.vue'
 import type { AgyWorkflowAgentRecord, AgyWorkflowJob } from '~/composables/useAgyWorkflow'
 
 const props = defineProps<{
   job: AgyWorkflowJob | null
   pool?: { activeWorkers: number; maxConcurrency: number; cooldownUntil?: string } | null
+  resumable?: boolean
 }>()
 
-defineEmits<{ cancel: [jobId: string] }>()
+defineEmits<{ cancel: [jobId: string]; resume: [jobId: string] }>()
 
 const activeView = ref<'agents' | 'events'>('agents')
 const selectedAgentId = ref<string>('')

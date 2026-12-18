@@ -186,4 +186,6 @@ export const agyWorkflowAPI = {
     ),
   cancelJob: (jobId: string) =>
     api.post<{ cancelled: boolean }>(`/agy-workflow/jobs/${encodeURIComponent(jobId)}/cancel`, {}),
+  resumeJob: (jobId: string) =>
+    api.post<AgyWorkflowJob>(`/agy-workflow/jobs/${encodeURIComponent(jobId)}/resume`, {}),
 }

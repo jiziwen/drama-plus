@@ -159,7 +159,7 @@
             />
           </section>
 
-          <AgyJobConsole :job="activeJob" :pool="poolSnapshot" @cancel="cancelActiveJob" />
+          <AgyJobConsole :job="activeJob" :pool="poolSnapshot" resumable @cancel="cancelActiveJob" @resume="resumeActiveJob" />
         </div>
       </div>
     </div>
@@ -248,20 +248,15 @@ const jobOptions = computed(() => recentJobs.value.map(j => ({
   label: `${j.status === 'done' ? '✓' : j.status === 'running' ? '●' : '✕'} ${j.title} (${formatShortTime(j.createdAt)})`,
 })))
 
-const stageDescription = computed(() => {
-  if (activeStage.value === 'assets') {
-    return '独立使用本机 Agy 温会话提取全部角色/场景/道具/生物生图词与音色，自动写入当前项目资产库（不干扰站内传统模型设置）。'
-  }
-  if (activeStage.value === 'storyboard') {
-    return '自动注入当前项目真实资产库（含群众与外观锚点），调用项目分镜 Skill 过 12 重硬门禁后免导入直写分镜卡。'
-  }
-  return '新分镜默认走「极速直抽」（0-Token 终检绿灯即 N×4 开抽 + 2×3 实景审帧）；老分镜可切「全量精修+开抽」兜底。'
-})
+const stageDescription = computed(() => (
+  activeStage.value === 'assets'
+    ? '独立使用本机 Agy 温会话提取全部角色/场景/道具/生物生图词与音色，自动写入当前项目资产库（不干扰站内传统模型设置）。'
+    : activeStage.value === 'storyboard'
+      ? '自动注入当前项目真实资产库（含群众与外观锚点），调用项目分镜 Skill 过 12 重硬门禁后免导入直写分镜卡。'
+      : '新分镜默认走「极速直抽」（0-Token 终检绿灯即 N×4 开抽 + 2×3 实景审帧）；老分镜可切「全量精修+开抽」兜底。'
+))
 
-const hasProjectStyle = computed(() => {
-  const name = readiness.value?.stylePresetName?.trim() || ''
-  return Boolean(name) && name !== '空模板'
-})
+const hasProjectStyle = computed(() => Boolean(readiness.value?.stylePresetName?.trim()) && readiness.value?.stylePresetName?.trim() !== '空模板')
 
 const launchBlockReason = computed(() => {
   if (!readiness.value) return '正在加载项目分集状态…'
@@ -282,9 +277,7 @@ const launchButtonLabel = computed(() => {
   if (activeStage.value === 'assets') return `启动 Agy 提取资产（已选 ${n} 集）`
   if (activeStage.value === 'storyboard') return `启动 Agy 生成分镜并直写（已选 ${n} 集）`
   if (custodyMode.value === 'fast-draw') return `启动 Agy 极速直抽与审帧（已选 ${n} 集）`
-  return custodyMode.value === 'polish-and-draw'
-    ? `启动 Agy 全量精修并开抽（已选 ${n} 集）`
-    : `启动 Agy 精修与盲听写回（已选 ${n} 集）`
+  return custodyMode.value === 'polish-and-draw' ? `启动 Agy 全量精修并开抽（已选 ${n} 集）` : `启动 Agy 精修与盲听写回（已选 ${n} 集）`
 })
 
 function formatShortTime(iso?: string) {
@@ -299,16 +292,10 @@ function defaultEpisodesForStage(stage: WorkbenchStage): number[] {
   if (stage === 'storyboard') return eps.filter(e => e.hasScript && e.cardCount === 0).map(e => e.number)
   return eps.filter(e => e.cardCount > 0 && e.readyCardCount < e.cardCount).map(e => e.number)
 }
-
-function syncDefaultSelection() {
-  selectedEpisodes.value = defaultEpisodesForStage(activeStage.value)
-}
+const syncDefaultSelection = () => { selectedEpisodes.value = defaultEpisodesForStage(activeStage.value) }
 
 async function loadSkills() {
-  const [sb, cu] = await Promise.all([
-    agyWorkflowAPI.listSkills('storyboard'),
-    agyWorkflowAPI.listSkills('custody'),
-  ])
+  const [sb, cu] = await Promise.all([agyWorkflowAPI.listSkills('storyboard'), agyWorkflowAPI.listSkills('custody')])
   sbSkills.value = sb
   custodySkills.value = cu
   if (!sb.some(s => s.id === selectedSbSkillId.value) && sb[0]) selectedSbSkillId.value = sb[0].id
@@ -452,12 +439,19 @@ async function cancelActiveJob(jobId: string) {
   try {
     await agyWorkflowAPI.cancelJob(jobId)
     stopPolling()
-    const res = await agyWorkflowAPI.getJob(jobId)
-    activeJob.value = res.job
+    activeJob.value = (await agyWorkflowAPI.getJob(jobId)).job
     toast.info('已停止当前 Agy 任务')
-  } catch (err) {
-    toastError(err, '停止任务失败')
-  }
+  } catch (err) { toastError(err, '停止任务失败') }
+}
+async function resumeActiveJob(jobId: string) {
+  try {
+    const job = await agyWorkflowAPI.resumeJob(jobId)
+    activeJob.value = job
+    selectedJobId.value = job.id
+    recentJobs.value = [job, ...recentJobs.value.filter(j => j.id !== job.id)]
+    startPolling(job.id)
+    toast.success('已从断点续跑，自动跳过已落盘进度')
+  } catch (err) { toastError(err, '断点续跑失败') }
 }
 
 onBeforeUnmount(stopPolling)

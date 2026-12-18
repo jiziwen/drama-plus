@@ -162,7 +162,7 @@
           />
         </section>
 
-        <AgyJobConsole :job="activeJob" :pool="poolSnapshot" @cancel="cancelActiveJob" />
+        <AgyJobConsole :job="activeJob" :pool="poolSnapshot" resumable @cancel="cancelActiveJob" @resume="resumeActiveJob" />
 
         <!-- Script & Asset Output Preview -->
         <section class="card agy-panel">
@@ -299,7 +299,7 @@ async function loadInitial() {
       stylePresets.value = presets
       recentJobs.value = await agyWorkflowAPI.listJobs({ kind: 'novel-to-script' })
       if (recentJobs.value[0]) {
-        applyJob(recentJobs.value[0])
+        applyJob(recentJobs.value[0], true)
         if (recentJobs.value[0].status === 'running') startPolling(recentJobs.value[0].id)
       }
     }
@@ -308,26 +308,32 @@ async function loadInitial() {
   }
 }
 
-function applyJob(job: AgyWorkflowJob) {
+function extractJobDramaName(job: AgyWorkflowJob): string {
+  if (typeof job.result?.dramaName === 'string' && job.result.dramaName.trim()) return job.result.dramaName.trim()
+  return job.title.replace(/^小说转剧本\s*[·:：]\s*/u, '').trim()
+}
+
+function applyJob(job: AgyWorkflowJob, syncForm = false) {
+  const switched = activeJob.value?.id !== job.id
   activeJob.value = job
   selectedJobId.value = job.id
-  if (job.stylePreset?.id && stylePresets.value.some(p => p.id === job.stylePreset!.id)) {
-    selectedStyleId.value = job.stylePreset.id
+  if (job.stylePreset?.id && stylePresets.value.some(p => p.id === job.stylePreset!.id)) selectedStyleId.value = job.stylePreset.id
+  if (syncForm) {
+    if (job.skillId && skills.value.some(s => s.id === job.skillId)) selectedSkillId.value = job.skillId
+    if (job.model) selectedModel.value = job.model
+    if (job.concurrency >= 1 && job.concurrency <= 8) concurrency.value = job.concurrency
   }
-  if (typeof job.result?.scriptText === 'string' && job.result.scriptText.trim()) {
-    outputScriptText.value = job.result.scriptText
-  }
-  if (!dramaName.value && typeof job.result?.dramaName === 'string') {
-    dramaName.value = job.result.dramaName
-  }
+  const jobDrama = extractJobDramaName(job)
+  if (jobDrama && (syncForm || !dramaName.value.trim())) dramaName.value = jobDrama
+  if (typeof job.result?.scriptText === 'string' && job.result.scriptText.trim()) outputScriptText.value = job.result.scriptText
+  else if (switched) outputScriptText.value = ''
 }
 
 function selectRecentJob(id: string | number) {
   const found = recentJobs.value.find(j => j.id === String(id))
-  if (found) {
-    applyJob(found)
-    if (found.status === 'running') startPolling(found.id)
-  }
+  if (!found) return
+  applyJob(found, true)
+  if (found.status === 'running') startPolling(found.id)
 }
 
 async function onFileSelected(file: File) {
@@ -339,29 +345,17 @@ async function onFileSelected(file: File) {
     chapterStartInput.value = '1'
     chapterEndInput.value = String(summary.totalChapters)
     novelText.value = ''
-    if (!dramaName.value.trim()) {
-      dramaName.value = file.name.replace(/\.[^.]+$/u, '')
-    }
+    if (!dramaName.value.trim()) dramaName.value = file.name.replace(/\.[^.]+$/u, '')
     toast.success(`已上传「${summary.fileName}」：共 ${summary.totalChars.toLocaleString()} 字 / ${summary.totalChapters} 章`)
-  } catch (err) {
-    toastError(err, '上传小说文件失败')
-  } finally {
-    uploadingNovel.value = false
-  }
+  } catch (err) { toastError(err, '上传小说文件失败') } finally { uploadingNovel.value = false }
 }
 
 function clearUploadedFile() {
-  uploadedFileName.value = ''
-  uploadedNovel.value = null
-  chapterStartInput.value = '1'
-  chapterEndInput.value = ''
+  uploadedFileName.value = ''; uploadedNovel.value = null; chapterStartInput.value = '1'; chapterEndInput.value = ''
 }
 
 function stopPolling() {
-  if (pollTimer) {
-    clearInterval(pollTimer)
-    pollTimer = null
-  }
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null }
 }
 
 function startPolling(jobId: string) {
@@ -421,12 +415,19 @@ async function cancelActiveJob(jobId: string) {
   try {
     await agyWorkflowAPI.cancelJob(jobId)
     stopPolling()
-    const res = await agyWorkflowAPI.getJob(jobId)
-    applyJob(res.job)
+    applyJob((await agyWorkflowAPI.getJob(jobId)).job)
     toast.info('已停止当前 Agy 任务')
-  } catch (err) {
-    toastError(err, '停止任务失败')
-  }
+  } catch (err) { toastError(err, '停止任务失败') }
+}
+
+async function resumeActiveJob(jobId: string) {
+  try {
+    const job = await agyWorkflowAPI.resumeJob(jobId)
+    applyJob(job)
+    recentJobs.value = [job, ...recentJobs.value.filter(j => j.id !== job.id)]
+    startPolling(job.id)
+    toast.success('已从断点续跑，自动跳过已落盘进度')
+  } catch (err) { toastError(err, '断点续跑失败') }
 }
 
 async function pushToScriptVideo() {

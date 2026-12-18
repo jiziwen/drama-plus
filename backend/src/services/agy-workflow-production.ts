@@ -10,6 +10,7 @@ import {
   type AgyWorkflowJob,
 } from './agy-workflow-jobs.js'
 import { runPythonScript, runTrackedSubAgent } from './agy-workflow-novel.js'
+import { isValidGenericStoryboardPack, saveCustodyJobMeta } from './agy-workflow-resume.js'
 import { agyWorkflowPool, shouldRotateAgyContext, type AgyWorkflowUsage } from './agy-workflow-runner.js'
 import { REPO_ROOT, type AgyWorkflowSkill } from './agy-workflow-skills.js'
 import {
@@ -92,17 +93,13 @@ export async function executeStoryboardJob(params: {
     const prefixSummaryTag = `[跨会话共享前缀已内联 ${Math.round(sharedStoryboardPrefix.totalBytes / 1024)}KB（${sharedStoryboardPrefix.inlinedFiles.join(' + ')}）]`
 
     if (fs.existsSync(splitIndexPy) && fs.existsSync(qcPackPy)) {
-      updateAgyJobStep(
-        job,
-        'index',
-        'running',
-        `运行 ${skill.id} 拆集与全卷 180° 轴线锚点（画风：${styleProfile.name} · 真实资产 ${exportedAssets.count} 项）`,
-      )
-      const splitRes = await runPythonScript([
-        splitIndexPy, '--drama-name', project.title, '--out-dir', outDir, '--batch-size', '2', '--volumes', `正文:${combinedScriptPath}`,
-      ])
-      if (splitRes.code !== 0) throw new Error(`剧本预检/拆集失败：${(splitRes.stderr || splitRes.stdout).slice(0, 400)}`)
-      const indexData = JSON.parse(fs.readFileSync(path.join(outDir, '_pipeline/series_index.json'), 'utf8')) as {
+      const seriesIndexFile = path.join(outDir, '_pipeline/series_index.json')
+      if (!fs.existsSync(seriesIndexFile)) {
+        updateAgyJobStep(job, 'index', 'running', `运行 ${skill.id} 拆集与全卷 180° 轴线锚点（画风：${styleProfile.name} · 真实资产 ${exportedAssets.count} 项）`)
+        const splitRes = await runPythonScript([splitIndexPy, '--drama-name', project.title, '--out-dir', outDir, '--batch-size', '2', '--volumes', `正文:${combinedScriptPath}`])
+        if (splitRes.code !== 0) throw new Error(`剧本预检/拆集失败：${(splitRes.stderr || splitRes.stdout).slice(0, 400)}`)
+      }
+      const indexData = JSON.parse(fs.readFileSync(seriesIndexFile, 'utf8')) as {
         anchor_path: string
         episodes: Array<{ episode: number; title: string; file: string; scene_count: number }>
         batches: Array<{ key: string; episodes: number[] }>
@@ -123,6 +120,11 @@ export async function executeStoryboardJob(params: {
       const warmupGate = createCacheWarmupGate(signal)
 
       await Promise.all(indexData.batches.map(async (batch, batchIdx) => {
+        if (batch.episodes.every(epNum => hasPack(epNum))) {
+          if (batchIdx === 0) warmupGate.markWarm()
+          appendAgyJobEvent(job, { ts: new Date().toISOString(), label: '断点续跑', kind: 'info', detail: `分镜批次 ${batch.key}（第 ${batch.episodes.join(',')} 集）已通过 12 重质检，0-Token 跳过` })
+          return
+        }
         await warmupGate.waitForWarmup(batchIdx)
         let cid: string | undefined
         let activeRecord: AgyWorkflowAgentRecord | undefined
@@ -132,7 +134,10 @@ export async function executeStoryboardJob(params: {
         try {
           for (let i = 0; i < batch.episodes.length; i++) {
             const epNum = batch.episodes[i]!
-            if (hasPack(epNum)) continue
+            if (hasPack(epNum)) {
+              appendAgyJobEvent(job, { ts: new Date().toISOString(), label: `分镜 ${batch.key}`, kind: 'info', detail: `断点续跑：第 ${epNum} 集分镜包已落盘通过，0-Token 跳过` })
+              continue
+            }
             const epInfo = epByNum.get(epNum)
             if (!epInfo) continue
 
@@ -233,8 +238,13 @@ export async function executeStoryboardJob(params: {
       updateAgyJobStep(job, 'generate', 'running', `并发调度 ${genericBatches.length} 路分镜子代理（跨会话前缀缓存 + 2 集/批温会话）`)
 
       await Promise.all(genericBatches.map(async (batch, bIdx) => {
-        await genericWarmup.waitForWarmup(bIdx)
         const batchKey = `B${String(bIdx + 1).padStart(2, '0')}_ep${batch[0]!.padEp}-${batch[batch.length - 1]!.padEp}`
+        if (batch.every(item => isValidGenericStoryboardPack(item.filePath))) {
+          if (bIdx === 0) genericWarmup.markWarm()
+          appendAgyJobEvent(job, { ts: new Date().toISOString(), label: '断点续跑', kind: 'info', detail: `通用分镜批次 ${batchKey} 已落盘，0-Token 跳过` })
+          return
+        }
+        await genericWarmup.waitForWarmup(bIdx)
         let cid: string | undefined
         let activeRecord: AgyWorkflowAgentRecord | undefined
         let lastUsage: AgyWorkflowUsage | undefined
@@ -243,6 +253,10 @@ export async function executeStoryboardJob(params: {
         try {
           for (let i = 0; i < batch.length; i++) {
             const item = batch[i]!
+            if (isValidGenericStoryboardPack(item.filePath)) {
+              appendAgyJobEvent(job, { ts: new Date().toISOString(), label: `分镜 ${batchKey}`, kind: 'info', detail: `断点续跑：第 ${item.episodeNumber} 集分镜包已落盘，0-Token 跳过` })
+              continue
+            }
             if (cid && shouldRotateAgyContext(lastUsage)) {
               const pct = Math.round((lastUsage?.contextRatio ?? 0.6) * 100)
               appendAgyJobEvent(job, {
@@ -333,6 +347,7 @@ export async function executeCustodyJob(params: {
 
   try {
     agyWorkflowPool.setMaxConcurrency(job.concurrency)
+    saveCustodyJobMeta(workDir, { mode })
     const project = await store.get(projectId)
     const readiness = computeProjectReadiness(project)
     const willDraw = mode === 'fast-draw' || mode === 'polish-and-draw'
@@ -382,45 +397,40 @@ export async function executeCustodyJob(params: {
       fs.mkdirSync(epWorkDir, { recursive: true })
       const summaryPath = path.join(epWorkDir, 'custody-summary.json')
 
-      const authInstruction = mode === 'fast-draw'
-        ? '【极速直抽模式（已左移 12 重分镜门禁）】：先执行 0-Token `pull`（自动确定性预清洗）与 `gate` 体检；若 `preflight/gate` 无阻断级报错（无断链/无配额超限/无段尾截断/无缺音色），**直接跳过整集 Pass 1 重写与 Pass 2 盲听，立即规划 Wave 1 并执行动态 N×4 发片 → 静默轮询 → 2×3 接触表实景审帧与防站位污染锁帧 → Wave 2 发片**；仅当 `gate` 报出零星错误时，只对报错分段做最小定向修复后立即开抽！'
-        : mode === 'polish-and-draw'
-          ? '完整执行「拉取预清洗 → Pass 1 导演精修 ↔ Pass 2 独立盲听子代理闭环 → 6 重硬门禁 → 写回 → 动态 N×4 发片（Wave 1）→ 静默轮询 → 2×3 接触表实景审帧与锁帧 → Wave 2 发片」'
-          : '仅精修与写回模式：执行「拉取预清洗 → Pass 1 导演精修 ↔ Pass 2 独立盲听子代理闭环 → 6 重硬门禁 → 写回」，**严禁提交生视频或消耗积分**！'
-
-      const prompt = [
-        `你是《${project.title}》第 ${episodeNumber} 集的全自动托管总控 Agent。请**100% 严格按项目 Skill 与下方授权模式执行**，绝不跳过必要硬门禁！`,
-        ``,
-        `【项目 Skill】：\`${skill.skillMdPath}\`（目录：\`${skill.sourceDir}\`）`,
-        `【目标本机服务】：\`${localBaseUrl}\`（严禁操作线上域名）`,
-        `【本机临时会话凭证】：\`${sessionFile}\`（传给 \`--cookie-file "${sessionFile}" --base-url "${localBaseUrl}"\`）`,
-        `【目标项目】：projectId = \`${projectId}\` | episodeId = \`${episode.id}\` | 第 ${episodeNumber} 集（共 ${pendingCards.length} 段待处理）`,
-        `【任务工作目录】：\`${epWorkDir}\``,
-        `【授权范围】：${authInstruction}`,
-        ``,
-        ...(hasNativeCli ? [
-          `【本机 CLI 调用方式（严禁使用 pnpm，必须使用 npm --prefix）】：`,
-          `\`npm --prefix "${backendDir}" exec -- tsx "${cliTs}" <command> --base-url "${localBaseUrl}" --cookie-file "${sessionFile}" ...\``,
-          `重要提示：请直接读取 \`${skill.skillMdPath}\` 按 V3.1 混合托管流水线依次执行 pull → ${mode === 'fast-draw' ? '0-Token 终检（仅对报错段最小修复）' : '导演精修/独立盲听子代理'} → gate（0 Error）→ apply${willDraw ? ' → submit / poll / sheet / 实景读图审帧 / lock-frame / Wave 2 submit' : ''}。`,
-        ] : [
-          `请先完整读取 \`${skill.skillMdPath}\` 及其配套脚本，并按规范完整执行本集任务。`,
-        ]),
-        ``,
-        `【上下文与缓存纪律】：拉取/预清洗/6重硬门禁/写回/N×4发片/轮询/拼2×3接触表一律走 0-Token 本地 CLI；本代理及拉起的子代理严控上下文不超过 60%，同角色修复务必续接原会话复用缓存。`,
-        `【收尾汇报文件】：全部完成后，把结构化汇总写入 \`${summaryPath}\`（JSON）：`,
-        `{"updatedCards":0,"submittedVideos":0,"dialogueDiff":[{"cardIndex":1,"before":"原句","after":"改后","reason":"原因"}]}`,
-      ].join('\n')
-
-      await runTrackedSubAgent(job, {
-        label: `Agy Agent · ${skill.id} (第${episodeNumber}集)`,
-        prompt,
-        cwd: epWorkDir,
-        model: job.model,
-        mode: 'auto',
-        addDirs: [epWorkDir, workDir, skill.sourceDir, REPO_ROOT],
-        timeoutSec: willDraw ? 2400 : 1200,
-        signal,
-      })
+      if (mode === 'polish-only' && fs.existsSync(summaryPath)) {
+        appendAgyJobEvent(job, { ts: new Date().toISOString(), label: '断点续跑', kind: 'info', detail: `第 ${episodeNumber} 集精修汇总已落盘，0-Token 跳过` })
+      } else {
+        const authInstruction = mode === 'fast-draw'
+          ? '【极速直抽模式（已左移 12 重分镜门禁）】：先执行 0-Token `pull`（自动确定性预清洗）与 `gate` 体检；若 `preflight/gate` 无阻断级报错（无断链/无配额超限/无段尾截断/无缺音色），**直接跳过整集 Pass 1 重写与 Pass 2 盲听，立即规划 Wave 1 并执行动态 N×4 发片 → 静默轮询 → 2×3 接触表实景审帧与防站位污染锁帧 → Wave 2 发片**；仅当 `gate` 报出零星错误时，只对报错分段做最小定向修复后立即开抽！'
+          : mode === 'polish-and-draw'
+            ? '完整执行「拉取预清洗 → Pass 1 导演精修 ↔ Pass 2 独立盲听子代理闭环 → 6 重硬门禁 → 写回 → 动态 N×4 发片（Wave 1）→ 静默轮询 → 2×3 接触表实景审帧与锁帧 → Wave 2 发片」'
+            : '仅精修与写回模式：执行「拉取预清洗 → Pass 1 导演精修 ↔ Pass 2 独立盲听子代理闭环 → 6 重硬门禁 → 写回」，**严禁提交生视频或消耗积分**！'
+        const prompt = [
+          `你是《${project.title}》第 ${episodeNumber} 集的全自动托管总控 Agent。请**100% 严格按项目 Skill 与下方授权模式执行**，绝不跳过必要硬门禁！`,
+          `【项目 Skill】：\`${skill.skillMdPath}\`（目录：\`${skill.sourceDir}\`）`,
+          `【目标本机服务】：\`${localBaseUrl}\`（严禁操作线上域名）`,
+          `【本机临时会话凭证】：\`${sessionFile}\`（传给 \`--cookie-file "${sessionFile}" --base-url "${localBaseUrl}"\`）`,
+          `【目标项目】：projectId = \`${projectId}\` | episodeId = \`${episode.id}\` | 第 ${episodeNumber} 集（共 ${pendingCards.length} 段待处理）`,
+          `【任务工作目录】：\`${epWorkDir}\``,
+          `【授权范围】：${authInstruction}`,
+          ...(hasNativeCli ? [
+            `【本机 CLI 调用方式（严禁使用 pnpm，必须使用 npm --prefix）】：\`npm --prefix "${backendDir}" exec -- tsx "${cliTs}" <command> --base-url "${localBaseUrl}" --cookie-file "${sessionFile}" ...\``,
+            `重要提示：请直接读取 \`${skill.skillMdPath}\` 按 V3.1 混合托管流水线依次执行 pull → ${mode === 'fast-draw' ? '0-Token 终检（仅对报错段最小修复）' : '导演精修/独立盲听子代理'} → gate（0 Error）→ apply${willDraw ? ' → submit / poll / sheet / 实景读图审帧 / lock-frame / Wave 2 submit' : ''}。`,
+          ] : [`请先完整读取 \`${skill.skillMdPath}\` 及其配套脚本，并按规范完整执行本集任务。`]),
+          `【上下文与缓存纪律】：拉取/预清洗/6重硬门禁/写回/N×4发片/轮询/拼2×3接触表一律走 0-Token 本地 CLI；本代理及拉起的子代理严控上下文不超过 60%，同角色修复务必续接原会话复用缓存。`,
+          `【收尾汇报文件】：全部完成后，把结构化汇总写入 \`${summaryPath}\`（JSON）：{"updatedCards":0,"submittedVideos":0,"dialogueDiff":[{"cardIndex":1,"before":"原句","after":"改后","reason":"原因"}]}`,
+        ].join('\n')
+        await runTrackedSubAgent(job, {
+          label: `Agy Agent · ${skill.id} (第${episodeNumber}集)`,
+          prompt,
+          cwd: epWorkDir,
+          model: job.model,
+          mode: 'auto',
+          addDirs: [epWorkDir, workDir, skill.sourceDir, REPO_ROOT],
+          timeoutSec: willDraw ? 2400 : 1200,
+          signal,
+        })
+      }
 
       if (fs.existsSync(summaryPath)) {
         try {

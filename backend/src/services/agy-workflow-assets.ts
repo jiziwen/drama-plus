@@ -15,6 +15,7 @@ import {
 } from './agy-workflow-jobs.js'
 import { agyWorkflowPool, type AgyWorkflowUsage } from './agy-workflow-runner.js'
 import { createCacheWarmupGate, partitionByWorkerSlots } from './agy-prompt-cache.js'
+import { loadCachedAssetBatch, saveCachedAssetBatch } from './agy-workflow-resume.js'
 import { resolveLatestProjectStylePreset } from './agy-workflow-style.js'
 import { extractScriptVideoAssets, type ScriptVideoExtractedAsset } from './script-video-asset-extraction.js'
 import {
@@ -55,11 +56,12 @@ async function resolveProjectTemplate(
 export async function executeAgyAssetsJob(params: {
   store: ScriptVideoStore
   job: AgyWorkflowJob
+  workDir: string
   signal: AbortSignal
   projectId: string
   episodeNumbers: number[]
 }): Promise<void> {
-  const { store, job, signal, projectId, episodeNumbers } = params
+  const { store, job, workDir, signal, projectId, episodeNumbers } = params
 
   try {
     agyWorkflowPool.setMaxConcurrency(job.concurrency)
@@ -105,10 +107,23 @@ export async function executeAgyAssetsJob(params: {
     const allExtracted: ScriptVideoExtractedAsset[] = []
 
     await Promise.all(batches.map(async (batch, batchIdx) => {
-      await warmupGate.waitForWarmup(batchIdx)
+      const batchEpNums = batch.map(s => s.episodeNumber)
       const epRangeLabel = batch.length === 1
         ? `第${batch[0]!.episodeNumber}集`
         : `第${batch[0]!.episodeNumber}-${batch[batch.length - 1]!.episodeNumber}集`
+      const cachedItems = loadCachedAssetBatch(workDir, batchEpNums)
+      if (cachedItems) {
+        if (batchIdx === 0) warmupGate.markWarm()
+        allExtracted.push(...cachedItems)
+        appendAgyJobEvent(job, {
+          ts: new Date().toISOString(),
+          label: '断点续跑',
+          kind: 'info',
+          detail: `资产批次（${epRangeLabel}）已落盘（${cachedItems.length} 项），0-Token 自动跳过`,
+        })
+        return
+      }
+      await warmupGate.waitForWarmup(batchIdx)
       const baseLabel = batches.length === 1
         ? `子代理 · Agy 资产提取（${epRangeLabel}）`
         : `子代理 · 资产批次${batchIdx + 1}（${epRangeLabel}）`
@@ -195,6 +210,7 @@ export async function executeAgyAssetsJob(params: {
           ({ instructions, message, signal: chunkSignal }) =>
             warmRunner({ instructions, message, signal: chunkSignal }),
         )
+        saveCachedAssetBatch(workDir, batchEpNums, items)
         allExtracted.push(...items)
         updateSubAgentRecord(job, activeRecord, {
           status: 'done',

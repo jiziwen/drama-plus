@@ -116,6 +116,21 @@ test('different shot cells merge by stable shot ID and concurrent duration edits
   assert.equal(card.duration, 10)
 })
 
+test('recomputed segment totals keep the decimal value instead of float addition drift', () => {
+  const base: any = fixture()
+  const durations = [3.8, 4.6, 3.9, 4.2, 3.7, 3.9, 3.7]
+  assert.notEqual(durations.reduce((sum, value) => sum + value, 0), 27.8, 'fixture must reproduce the float drift')
+  base.episodes[0].cards[0].shots = durations.map((duration, i) => ({ id: `shot-${i}`, camera: '近景', dialogue: '', duration }))
+  base.episodes[0].cards[0].duration = 27.8
+  const next = structuredClone(base)
+  next.episodes[0].cards[0].shots[0].duration = 3.9
+  const edited = applyScriptVideoChanges(base, diffScriptVideoChanges(base, next))
+  assert.equal(edited.episodes[0]!.cards[0]!.duration, 27.9)
+  const restored = structuredClone(edited)
+  restored.episodes[0]!.cards[0]!.shots[0]!.duration = 3.8
+  assert.equal(applyScriptVideoChanges(edited, diffScriptVideoChanges(edited, restored)).episodes[0]!.cards[0]!.duration, 27.8)
+})
+
 test('rejects injected paths and server-owned fields without modifying the source', () => {
   const base = fixture()
   for (const field of ['__proto__.polluted', 'settings.constructor.prototype', 'revision', 'episodes']) {

@@ -10,11 +10,11 @@ const characterLayoutTitle = '角色设定参考图（正脸特写＋服装三�
 const characterLayoutClosing = '构图采用上述布局，以下描述用于角色设定和画风。'
 const characterLayout = [
   characterLayoutTitle + '16:9 横向构图，纯白无缝背景，柔和均匀的棚拍光。',
-  '左侧约占 38%，为超大正面头部与上半身肖像。重点展示面容、发型、已有发饰和服装真实的领口层次，角色表情中性。',
-  '中部约占 50%，从左到右排列严格正面、严格 90 度侧面、严格 180 度背面三个服装视图。正面和侧面从颈根展示至鞋底，以干净的服装资产展示方式省略头部。颈根以上留白，头部与发丝不进入这两格。背面从头顶到鞋底完整入镜，保留完整头部、发型、衣装和鞋靴，后脑朝向镜头。',
-  '三个服装视图采用同一比例，鞋底基线对齐，双臂自然垂落，双手放松空置，不持道具。同一角色的体型、服装和配饰在不同视角保持一致。',
-  '正面、90 度侧面和 180 度背面的肩点位于同一条水平线上。以共享的肩线和鞋底基线定位三个视图，背面完整的头部向肩线上方延伸。',
-  '最右侧约占 12%，从上到下排列三个矩形细节特写，格间以窄白色留白分隔。依次优先展示发型或发饰、肩部或领口的结构与工艺、腰部结构或配饰。按角色已有设定选取辨识细节。',
+  '左侧约占 32%，为正面头部与肩胸肖像特写。完整展示头顶、面容、发型、已有发饰和服装真实领口层次，角色表情中性。',
+  '中部约占 54%，从左到右并排展示严格正面、严格 90 度侧面、严格 180 度背面三个完整全身视图。三个视图均从头顶到鞋底完整入镜，完整保留头部、面容、发型、服装与鞋靴。',
+  '三个全身视图严格遵循经典 0.618 黄金人体解剖比例（约 7.5–8 头身影视演员挺拔身姿）：肩宽自然适中（约两头至两头半宽，头肩比例协调）；腰线/腰带位于全身黄金分割点（头顶至腰线占总身高约 38%，腰线至鞋底占总身高约 62%）；胯部/裆线位于全身总高度正中 50%（上半身与下肢等长）；自然垂臂时手腕齐平胯部、指尖落在大腿中上段（明显高于膝盖），大腿与小腿修长匀称有力。',
+  '三个全身视图上下预留充足纯白留白（人物总高约占画布高度的 75%–80%，头顶与鞋底均不贴画布边缘），三幅全身严格等比例同身高，发髻顶端、肩线与鞋底基线齐平于同一水平线；自然放松站姿，双臂自然垂落，双手放松空置，不持道具。同一角色的五官、体型、服装和配饰（古装交领统一传统右衽，穿着者左襟压右襟，从观众视角呈小写 y 字形向右腋掩合）在不同视角完全一致。',
+  '最右侧约占 14%，从上到下排列三个矩形细节特写，格间以窄白色留白分隔。依次优先展示发型或发饰、肩部或领口的结构与工艺、腰部结构或配饰。按角色已有设定选取辨识细节。',
   '保持各栏服装的颜色、材质、纹样和配饰一致。肤色干净自然，不参考明星或真实网红面容。画面无文字、标签、水印、官方徽章标志或其他人物。' + characterLayoutClosing,
 ].join('\n')
 
@@ -86,14 +86,24 @@ export function scriptVideoMidjourneyScenePrompt(prompt: string, rewrittenDescri
   return [layout, details, parameters, exclusions].filter(Boolean).join(' ')
 }
 
-const crowdLayout = '群众群像参考图，16:9 横向构图，纯白无缝背景，柔和均匀光线。按描述人数正面全身自然错落站立，头顶至鞋底完整入镜，互不遮挡。每个人的长相、身形和服饰有辨识度，双手空置自然垂落。单幅画面，不分栏，不做局部特写。'
+const crowdLayout = '群众群像参考图，16:9 横向构图，纯白无缝背景，柔和均匀光线。按描述人数正面全身自然错落站立，头顶至鞋底完整入镜，真实自然 6.5–7 头身比例，互不遮挡。每个人的长相、身形和服饰有辨识度，双手空置自然垂落。单幅画面，不分栏，不做局部特写。'
 
 /** 只移除系统生成的固定布局，保留用户或模板写的内容。 */
 export function stripCharacterLayout(prompt: string) {
   for (const prefix of [characterLayout + '\n', previousCharacterLayout]) {
     if (prompt.startsWith(prefix)) return prompt.slice(prefix.length)
   }
+  if (prompt.startsWith(characterLayoutTitle)) {
+    const layoutEnd = prompt.indexOf(characterLayoutClosing)
+    if (layoutEnd !== -1) return prompt.slice(layoutEnd + characterLayoutClosing.length).trimStart()
+  }
   return prompt
+}
+
+export function upgradeLegacyCharacterLayout(kind: string, prompt: string, isCrowd = false): string {
+  if (kind !== 'character' || isCrowd) return prompt
+  if (!prompt.startsWith(characterLayoutTitle) && !prompt.startsWith(previousCharacterLayout)) return prompt
+  return scriptVideoAssetImagePrompt(kind, prompt, undefined, false)
 }
 
 export function scriptVideoAssetImagePrompt(kind: string, prompt: string, name?: string, isCrowd = false): string {
@@ -132,12 +142,6 @@ export function scriptVideoAssetImagePrompt(kind: string, prompt: string, name?:
     ].join('\n')
   }
   if (kind !== 'character' || prompt.startsWith(characterLayout)) return prompt
-  let description = prompt
-  if (prompt.startsWith(previousCharacterLayout)) {
-    description = prompt.slice(previousCharacterLayout.length)
-  } else if (prompt.startsWith(characterLayoutTitle)) {
-    const layoutEnd = prompt.indexOf(characterLayoutClosing)
-    if (layoutEnd !== -1) description = prompt.slice(layoutEnd + characterLayoutClosing.length).trimStart()
-  }
+  const description = stripCharacterLayout(prompt)
   return characterLayout + '\n' + description
 }

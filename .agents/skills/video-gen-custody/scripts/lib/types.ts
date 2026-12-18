@@ -248,6 +248,9 @@ export type ContactSheetCandidate = {
   index: number
   seconds: number
   meanLuma: number
+  /** Present on multi-source style sheets; single-source sheets use the manifest's sourceCardId. */
+  sourceCardId?: string
+  sourceLabel?: string
   label: string
 }
 

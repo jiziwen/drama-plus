@@ -7,6 +7,7 @@ export const AGY_CLI_PROVIDER = 'agy-cli'
 export const AGY_CLI_VIRTUAL_CONFIG_ID = 900_000_001
 export const AGY_CLI_CONFIG_NAME = 'Antigravity CLI'
 export const DEFAULT_AGY_CLI_MODEL = 'gemini-4-neon-high'
+export const DEFAULT_AGY_ASSET_MODEL = 'gemini-4-neon-medium'
 
 const DEFAULT_MAX_CONCURRENCY = 4
 const MIN_CONCURRENCY = 1

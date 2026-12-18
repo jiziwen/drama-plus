@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 import 'dotenv/config'
 import { SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT, isScriptVideoCustomStyleId, isScriptVideoStylePreset, replaceScriptVideoFinalPromptStyle, scriptVideoPromptStylePrefix, styleVisualSpecs, type ScriptVideoStylePreset } from './script-video-style.js'
+import { isGlobalSettingsStylePresetId } from './agy-workflow-style.js'
 import { getCurrentScriptVideoStyleRevision, resolveBuiltinStyleSnapshot } from './script-video-style-source.js'
 import { annotateScriptVideoAssets, isScriptVideoGenericCharacterRole, scriptVideoAudioReferences, scriptVideoMaterialIds, withoutCameraOnlyScriptVideoAssets, withoutContradictedScriptVideoAssets, type MentionAsset } from './script-video-mentions.js'
 import { annotateScriptVideoInnerOs } from './script-video-inner-os.js'
@@ -342,6 +343,7 @@ function validateProjectStyles(settings: Record<string, unknown>) {
       throw new ScriptVideoStoreError('自定义风格无效，请检查名称和风格前缀')
   }
   if (stylePreset && isScriptVideoCustomStyleId(stylePreset.id) &&
+      !isGlobalSettingsStylePresetId(stylePreset.id) &&
       !isDeepStrictEqual(stylePreset, (customStylePresets as Record<string, unknown> | undefined)?.[stylePreset.id]))
     throw new ScriptVideoStoreError('所选自定义风格已更新或删除，请重新选择后保存', 409, 'STYLE_PRESET_CHANGED')
 }
@@ -350,7 +352,7 @@ function initialProjectStyle(stylePreset?: ScriptVideoStylePreset) {
   if (stylePreset === undefined) return {}
   return {
     stylePreset,
-    ...(isScriptVideoCustomStyleId(stylePreset?.id) && { customStylePresets: { [stylePreset.id]: stylePreset } }),
+    ...(isScriptVideoCustomStyleId(stylePreset?.id) && !isGlobalSettingsStylePresetId(stylePreset.id) && { customStylePresets: { [stylePreset.id]: stylePreset } }),
   }
 }
 function validateAsset(asset: any) {

@@ -100,7 +100,7 @@ test('手选风格参考保留场次光线，后续同场片段无须等正在�
   assert.equal(promptResponse.headers.get('Cache-Control'), 'no-store')
   const { data: preview } = await promptResponse.json()
   assert.equal(preview.source, 'preview')
-  assert.match(preview.prompt, /@图片1此帧只做站位和光线参考/u)
+  assert.match(preview.prompt, /用@图片1参考同场人物的受光方向、阴影、曝光与色调；机位、构图、人物站位和动作全部按本镜分镜。/u)
   assert.deepEqual(preview.images.map(({ name, index, tag }) => [name, index, tag]), [['外廊光线参考图', 1, '@图片1']])
   assert.equal(observer.pragma('data_version', { simple: true }), snapshot)
   assert.equal((await finalPrompt({ cardId: 'two', cardVersion: 1 })).status, 409)

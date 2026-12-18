@@ -168,18 +168,22 @@ class CliRunner:
         self,
         project_id: str,
         episode_id: str,
-        card_id: str,
+        card_id: str | None,
         out_dir: str,
         mode: str = "tail",
+        card_ids: list[str] | None = None,
+        for_card: str | None = None,
     ) -> dict[str, Any]:
-        return await self.run([
-            "sheet",
-            "--project-id", project_id,
-            "--episode-id", episode_id,
-            "--card-id", card_id,
-            "--out-dir", out_dir,
-            "--mode", mode,
-        ], timeout=240)
+        args = ["sheet", "--project-id", project_id, "--episode-id", episode_id, "--out-dir", out_dir, "--mode", mode]
+        if card_ids:
+            args += ["--card-ids", ",".join(card_ids)]
+            if for_card:
+                args += ["--for-card", for_card]
+        elif card_id:
+            args += ["--card-id", card_id]
+        else:
+            raise ValueError("sheet requires card_id or card_ids")
+        return await self.run(args, timeout=240 + 120 * max(0, len(card_ids or []) - 1))
 
     async def lock_frame(
         self,
@@ -193,18 +197,24 @@ class CliRunner:
         style_shot: int | None = None,
         style_card: str | None = None,
         style_sec: float | None = None,
+        tail_manifest: str | None = None,
+        style_manifest: str | None = None,
     ) -> dict[str, Any]:
         args = ["lock-frame", "--project-id", project_id, "--episode-id", episode_id, "--card-id", card_id]
         if tail_off:
             args.append("--tail-off")
         elif tail_card and tail_sec is not None:
             args += ["--tail-card", tail_card, "--tail-sec", f"{tail_sec:.3f}"]
+            if tail_manifest:
+                args += ["--tail-manifest", tail_manifest]
         if style_shot is not None:
             args += ["--style-shot", str(style_shot)]
             if style_off:
                 args.append("--style-off")
             elif style_card and style_sec is not None:
                 args += ["--style-card", style_card, "--style-sec", f"{style_sec:.3f}"]
+                if style_manifest:
+                    args += ["--style-manifest", style_manifest]
         return await self.run(args)
 
 

@@ -62,8 +62,17 @@ test('人物三栏版式、场景左一右二三宫格与道具白底模板包�
   assert.equal(scriptVideoAssetImagePrompt('character', group, '测试小队', true), group)
   assert.doesNotMatch(group, /三视图|角色设定参考图|其他人物/)
   assert.match(character, /双手放松空置，不持道具/u)
+  assert.match(character, /0\.618 黄金人体解剖比例/u)
+  assert.match(character, /三个视图均从头顶到鞋底完整入镜/u)
+  assert.doesNotMatch(character, /省略头部/u)
   assert.match(character, /肤色干净自然，不参考明星或真实网红面容/u)
   assert.match(character, /官方徽章标志/u)
+
+  const legacyNoHead = '角色设定参考图（正脸特写＋服装三视图＋细节特写）。正面和侧面省略头部。构图采用上述布局，以下描述用于角色设定和画风。\n旧角色描述。'
+  assert.equal(stripCharacterLayout(legacyNoHead), '旧角色描述。')
+  const upgraded = scriptVideoAssetImagePrompt('character', legacyNoHead)
+  assert.match(upgraded, /0\.618 黄金人体解剖比例/u)
+  assert.ok(upgraded.endsWith('\n旧角色描述。'))
 
   const scene = scriptVideoAssetImagePrompt('scene', '[0.画风与光影] 写实古风。\n[1.空间档案] 山林洞府。', '山林洞府-夜')
   assert.match(scene, /\[5\.三宫格多机位排版\]/u)

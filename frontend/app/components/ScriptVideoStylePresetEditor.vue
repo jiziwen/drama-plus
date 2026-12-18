@@ -1,6 +1,9 @@
 <template>
   <section class="sv-style-editor" :aria-labelledby="headingId">
-    <h3 :id="headingId">项目统一风格</h3>
+    <div class="sv-style-head-row">
+      <h3 :id="headingId">项目统一风格</h3>
+      <span class="sv-style-source-hint">同步自全局「设置 → 风格预设」</span>
+    </div>
     <div class="sv-style-toolbar">
       <div class="sv-style-options" role="radiogroup" :aria-labelledby="headingId">
         <div
@@ -36,10 +39,6 @@
           </button>
         </div>
       </div>
-      <button v-if="customPresets" type="button" class="btn btn-sm sv-style-add" :disabled="disabled || customLimitReached" @click="addCustomPreset">
-        <span aria-hidden="true">＋</span> 新增自定义风格
-      </button>
-      <small v-if="customLimitReached">已达到本项目的自定义风格数量上限。</small>
     </div>
     <div v-if="latestPreset" class="sv-style-update">
       <span>已保存的前缀与当前预设内容不同。</span>
@@ -99,17 +98,15 @@ const nameInput = ref<HTMLInputElement>()
 const options = computed(() => [...props.presets, ...Object.values(props.customPresets ?? {})])
 const customLimitReached = computed(() => Object.keys(props.customPresets ?? {}).length >= SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT)
 const editingCustomPreset = computed(() => !!props.customPresets && Object.hasOwn(props.customPresets, props.modelValue.id))
-const canDeleteSelectedSavedPreset = computed(() => !!props.allowDeleteSaved && props.modelValue.id.startsWith('custom-') && !editingCustomPreset.value)
+const canDeleteSelectedSavedPreset = computed(() => false)
 const prefix = computed(() => formatScriptVideoStylePreset(props.modelValue))
 const latestPreset = computed(() => {
-  if (props.modelValue.id !== 'cool' && props.modelValue.id !== 'warm') return
   const preset = props.presets.find(item => item.id === props.modelValue.id)
   return preset && preset.prefix !== props.modelValue.prefix ? preset : undefined
 })
 function canDeletePreset(preset: ScriptVideoStylePreset) {
   if (isScriptVideoBuiltinStyleId(preset.id)) return false
-  if (props.customPresets && Object.hasOwn(props.customPresets, preset.id)) return true
-  return !!props.allowDeleteSaved && preset.id.startsWith('custom-')
+  return Boolean(props.customPresets && Object.hasOwn(props.customPresets, preset.id))
 }
 function selectPreset(preset: ScriptVideoStylePreset) {
   emit('update:modelValue', { ...preset })
@@ -152,12 +149,14 @@ function removeCustomPreset(target: ScriptVideoStylePreset = props.modelValue) {
 
 <style scoped>
 .sv-style-editor { min-width: 0; color: var(--text-1); }
+.sv-style-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 0 9px; }
 .sv-style-editor h3 {
-  margin: 0 0 9px;
+  margin: 0;
   color: var(--text-0);
   font-size: 13px;
   font-weight: 600;
 }
+.sv-style-source-hint { font-size: 11.5px; color: var(--text-3); }
 .sv-style-toolbar, .sv-style-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .sv-style-option-wrap {
   position: relative;

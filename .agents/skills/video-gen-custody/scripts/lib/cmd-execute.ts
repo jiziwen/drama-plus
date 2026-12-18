@@ -8,6 +8,7 @@ import { buildJimengAccountPool, isTransientJimengError, pickNextAccount } from 
 import type { DramaClient } from './client.js'
 import { cmdGate } from './cmd-inspect.js'
 import { generateContactSheet } from './contact-sheet.js'
+import { assertFrameChoice, readFrameManifest } from './frame-candidates.js'
 import { isAudioDurationLimitError, submitCardWithAudioFallback } from './voice-fallback.js'
 import type { DirectorPatchFile, EpisodeCard } from './types.js'
 
@@ -371,8 +372,9 @@ export async function cmdSheet(
   const mode = opts.mode || 'tail'
   const outSheetPath = path.join(opts.outDir, `${opts.cardId || 'frame'}-${mode}-sheet.jpg`)
   const result = await generateContactSheet({ videoPath: localVideo, outSheetPath, mode })
-  const manifest = { ...result, sourceCardId: opts.cardId, sourceEpisodeId: opts.episodeId, sourceVideoUrl }
-  writeFileSync(path.join(opts.outDir, `${opts.cardId || 'frame'}-${mode}-sheet.json`), JSON.stringify(manifest, null, 2))
+  const manifestPath = path.join(opts.outDir, `${opts.cardId || 'frame'}-${mode}-sheet.json`)
+  const manifest = { ...result, sourceCardId: opts.cardId, sourceEpisodeId: opts.episodeId, sourceVideoUrl, manifestPath }
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2))
   return manifest
 }
 
@@ -391,8 +393,19 @@ export async function cmdLockFrame(
     styleSourceCardId?: string
     styleSourceEpisodeId?: string
     styleSeconds?: number
+    /** Contact-sheet manifests: when given, the chosen second must be one of their candidates. */
+    tailManifestPath?: string
+    styleManifestPath?: string
   },
 ) {
+  if (!opts.tailOff && opts.tailSourceCardId && opts.tailSeconds !== undefined) {
+    assertFrameChoice('tail', opts.tailSourceCardId, opts.tailSeconds,
+      opts.tailManifestPath ? readFrameManifest(opts.tailManifestPath) : undefined)
+  }
+  if (opts.styleShot !== undefined && !opts.styleOff && opts.styleSourceCardId && opts.styleSeconds !== undefined) {
+    assertFrameChoice('style', opts.styleSourceCardId, opts.styleSeconds,
+      opts.styleManifestPath ? readFrameManifest(opts.styleManifestPath) : undefined)
+  }
   const epRes = await client.getEpisode(opts.projectId, opts.episodeId)
   const targetCard = epRes.episode.cards.find(c => c.id === opts.cardId)
   if (!targetCard) throw new Error(`未找到目标分段: ${opts.cardId}`)

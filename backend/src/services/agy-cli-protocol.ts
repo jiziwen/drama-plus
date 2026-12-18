@@ -11,6 +11,8 @@ export interface AgyCliUsage {
   thinkingTokens?: number
   cacheReadTokens?: number
   totalTokens?: number
+  contextTokens?: number
+  contextRatio?: number
 }
 
 export interface AgyCliStreamResult {

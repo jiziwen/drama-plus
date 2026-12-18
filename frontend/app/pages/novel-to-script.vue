@@ -5,16 +5,31 @@
         <span class="novel-mark"><BookOpen :size="23" aria-hidden="true" /></span>
         <div>
           <h1>小说转剧本</h1>
-          <p>把小说编排成短剧分镜，再从全书分镜提取生图资产。</p>
+          <p>{{ novelMode === 'agy-skill' ? '按自定义 Skill 经本机 Agy Agent 生成 V6.4 标准剧本，一键推送至剧本转视频。' : '把小说编排成短剧分镜，再从全书分镜提取生图资产。' }}</p>
         </div>
       </div>
-      <NuxtLink v-if="projectId" class="btn" :to="{ query: directoryQuery }">
-        <ArrowLeft :size="16" /> 返回项目列表
-      </NuxtLink>
-      <button v-else-if="projects.length && !showImport" class="btn" type="button" :disabled="sending || loading" @click="showImport = true">
-        <Plus :size="16" /> 导入新小说
-      </button>
+      <div class="novel-actions">
+        <BaseSegmentedControl
+          v-if="!projectId"
+          v-model="novelMode"
+          :options="[
+            { value: 'agy-skill', label: 'Agy Skill 标准剧本' },
+            { value: 'classic', label: '经典拆章分镜' },
+          ]"
+          aria-label="小说转剧本模式切换"
+        />
+        <NuxtLink v-if="projectId" class="btn" :to="{ query: directoryQuery }">
+          <ArrowLeft :size="16" /> 返回项目列表
+        </NuxtLink>
+        <button v-else-if="novelMode === 'classic' && projects.length && !showImport" class="btn" type="button" :disabled="sending || loading" @click="showImport = true">
+          <Plus :size="16" /> 导入新小说
+        </button>
+      </div>
     </header>
+
+    <AgyNovelScriptWorkspace v-if="novelMode === 'agy-skill' && !projectId" />
+
+    <template v-else>
 
     <div v-if="error" class="novel-notice novel-error" role="alert">
       <CircleAlert :size="17" /> {{ error }}
@@ -291,6 +306,7 @@
         </button>
       </div>
     </dialog>
+    </template>
   </div>
 </template>
 
@@ -298,6 +314,8 @@
 import { ArrowLeft, ArrowRight, BookOpen, Check, CircleAlert, Clapperboard, Download, Images, LoaderCircle, Plus, RotateCcw, Sparkles, Trash2, Upload } from 'lucide-vue-next'
 import type { NovelAssetKind, NovelChapter, NovelCommand, NovelPace, NovelProject, NovelProjectSummary } from '../../../backend/src/services/novel-storyboard-types'
 import type { ProjectModelKind, ProjectModelOption, ProjectModelSelection } from '../../../backend/src/services/project-model-options'
+import AgyNovelScriptWorkspace from '~/components/AgyNovelScriptWorkspace.vue'
+import BaseSegmentedControl from '~/components/BaseSegmentedControl.vue'
 import { novelStoryboardAPI, taskAPI } from '~/composables/useApi'
 import { thumbOf } from '~/composables/useMedia'
 
@@ -306,6 +324,7 @@ const router = useRouter()
 const { open: openSettings, revision: settingsRevision } = useSettingsPanel()
 const modelLabel = useModelLabel()
 const projectId = computed(() => typeof route.query.project === 'string' ? route.query.project : '')
+const novelMode = ref<'agy-skill' | 'classic'>('agy-skill')
 const directoryQuery = computed(() => {
   const { project: _selected, ...query } = route.query
   return query

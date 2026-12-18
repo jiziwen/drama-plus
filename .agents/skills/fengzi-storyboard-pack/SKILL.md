@@ -1,5 +1,6 @@
 ---
 name: fengzi-storyboard-pack
+category: storyboard
 description: >-
   完整内置《疯子领路人》六门高密度3D CG纯文本导演手艺、009防幻觉物理工程、仅战斗触发三级冲击帧门禁与小李短剧（drama-plus）兼容打包标准。支持【短篇逐集精作（1–3集）】与【中长篇/整卷/全本（≥4集）全自动独立侧边栏聊天框滚动流水线（每框5集、默认锁定 Gemini 4 Neon High、5并发定时巡检补位、全卷180°轴线与跨集衔接锚点、逐集8重硬质检门禁、transcript模型核验与分卷/全本 drama-pack-v1 合并导入包）】。当用户要求剧本转分镜、整卷/全本批量出分镜或导出小李短剧分镜包时立即启用，无需再重新投喂导演规范案例包。
 ---
@@ -10,11 +11,13 @@ description: >-
 
 ## 核心参考与通用脚本
 
-- **导演母本规范（必读）**：[references/storyboard-director-spec.md](./references/storyboard-director-spec.md)
-- **8 重质检满分单段标杆示范（必读）**：[references/gold-segment-exemplar.md](./references/gold-segment-exemplar.md)
+- **导演格式与 12 重硬门禁规范（必读）**：[references/storyboard-director-spec.md](./references/storyboard-director-spec.md)
+- **009 导演肌理、电影级运镜库与物理防幻觉正反例（必读 · 原包无损精华）**：[references/009-director-craft-and-camera.md](./references/009-director-craft-and-camera.md)
+- **三大核心类型实战标杆集（必读 · 文戏轻喜剧 / 高压对峙反转 / 高燃打斗四步大招）**：[references/gold-segment-exemplar.md](./references/gold-segment-exemplar.md)
+- **原包完整源文件归档库（按需局部检索，日常 2 集/批勿全文通读）**：`references/source-pack/`（含原版 510 行 009 底座、导演总规范、片头与第 1–2 集 16 万字实战成品及 5 张视觉参考图，遇高能片头或顶级 BOSS 大场面时可按需查阅局部段落）
 - **多卷拆集、语法预检与全卷轴线/跨集锚点生成器**：[scripts/split_and_index_series.py](./scripts/split_and_index_series.py)
-- **8 重自动化硬质检 + `drama-pack-v1` 单集/合并打包与终审器**：[scripts/qc_and_pack.py](./scripts/qc_and_pack.py)
-- **独立侧边栏聊天框滚动并发调度器（5 集/框）**：[scripts/multi_chat_orchestrator.py](./scripts/multi_chat_orchestrator.py)
+- **12 重自动化硬质检 + `drama-pack-v1` 单集/合并打包与终审器**：[scripts/qc_and_pack.py](./scripts/qc_and_pack.py)（支持 `--project-assets` 对齐小李短剧真实项目资产库含群众 `@` 白名单，内置段尾留白、声画闭嘴、单人镜禁“谁看谁”、特效栏禁人物面部血丝词、音效清洗与 0 出场幽灵资产拦截）
+- **独立侧边栏聊天框滚动并发调度器**：[scripts/multi_chat_orchestrator.py](./scripts/multi_chat_orchestrator.py)
 
 ---
 
@@ -37,7 +40,7 @@ description: >-
 
 ## 模式 A：单集 / 短篇（1–3 集）四步执行
 
-1. 用 `read_file` 阅读 [storyboard-director-spec.md](./references/storyboard-director-spec.md) 与 [gold-segment-exemplar.md](./references/gold-segment-exemplar.md)。
+1. 用 `read_file` 阅读 [storyboard-director-spec.md](./references/storyboard-director-spec.md)、[009-director-craft-and-camera.md](./references/009-director-craft-and-camera.md) 与 [gold-segment-exemplar.md](./references/gold-segment-exemplar.md)（复杂大场面可按需局部查阅 `references/source-pack/`）。
 2. 若源剧本包含多集，先运行 `split_and_index_series.py` 拆入 `<out_dir>/_episodes_src/epNNN.txt`；若为单集文件，可直接传 `--script`。
 3. 按集号顺序**逐集执行**：
    - 写零 Markdown 的 180° 轴线与资产白名单锁死表至 `<out_dir>/_work/epNNN_axis.txt`；
@@ -52,7 +55,7 @@ description: >-
        --draft "<输出目录>\_work\epNNN_draft.txt" `
        --axis "<输出目录>\_work\epNNN_axis.txt"
      ```
-   - 必须看到 `=== ALL 8 QC GATES PASSED (100% ZERO-DEFECT) ===` 且退出码为 `0` 方可进入下一集；任何报错立即 `edit_file` 修复重跑。
+   - 必须看到 `QC GATES PASSED (100% ZERO-DEFECT)` 且退出码为 `0` 方可进入下一集；任何报错立即 `edit_file` 修复重跑。
 4. 交付双产物路径（`_分镜.txt`、`_分镜导入包.json`）、轴线摘要与小李短剧导入提示。
 
 ---

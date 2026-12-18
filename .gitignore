@@ -48,6 +48,7 @@ data/static/
 data/local-runtime/
 data/storage/
 data/libtv/
+data/workspace/
 
 # Config
 configs/config.yaml

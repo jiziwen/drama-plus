@@ -72,3 +72,5 @@ desktop/release/
 desktop/resources/
 # Imported scripts, asset bindings, AI candidates and video task state are local project data.
 data/script-video/
+
+deliverables/*

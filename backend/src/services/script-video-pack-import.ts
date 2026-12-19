@@ -5,6 +5,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { getAbsolutePath, saveUploadedFile } from '../utils/storage.js'
 import { reconcileImportedPackEpisodeAssets } from './script-video-pack-episode-assets.js'
+import { createPackVideoImporter } from './script-video-pack-videos.js'
 import {
   applyPackVoiceFields,
   buildImportedPackCard,
@@ -245,6 +246,7 @@ export async function commitDramaPackImport(
   const warnings = validateDramaPackSemantics(parsed)
 
   const uploadedPaths: string[] = []
+  const restoreVideos = createPackVideoImporter(parsed, uploadedPaths)
   const savedImages = new Map<string, string>()
   const savedAudios = new Map<string, { url: string; name: string; mimeType?: string }>()
 
@@ -435,7 +437,8 @@ export async function commitDramaPackImport(
         target.storyboardMode = incomingEp.storyboardMode || target.storyboardMode || 'original'
 
         const episodeAssetSet = new Set<string>(resolveAssetIdsByNames(incomingEp.assetNames))
-        const cards: ScriptVideoCard[] = incomingEp.segments.map((seg, idx) => {
+        const cards: ScriptVideoCard[] = []
+        for (const [idx, seg] of incomingEp.segments.entries()) {
           const card = buildImportedPackCard(
             seg,
             idx,
@@ -445,9 +448,10 @@ export async function commitDramaPackImport(
             resolveAssetIdsByNames,
             warnings,
           )
+          await restoreVideos(seg, card)
           for (const id of card.assetIds) episodeAssetSet.add(id)
-          return card
-        })
+          cards.push(card)
+        }
 
         const resolvedAssetIds = [...episodeAssetSet]
         const referencedNames = [

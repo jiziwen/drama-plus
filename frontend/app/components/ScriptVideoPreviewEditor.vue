@@ -440,7 +440,7 @@
             </button>
           </div>
         </div>
-        <p v-else class="sv-empty">本片段尚无可用参考素材</p>
+        <p v-else-if="!card.referenceVideos?.length" class="sv-empty">本片段尚无可用参考素材</p>
         <button v-if="selectedAssets.length > collapsedReferenceAssets" type="button" class="sv-button sv-quiet sv-reference-more"
           :aria-expanded="referenceAssetsExpanded" :aria-controls="referenceAssetsId" @click="referenceAssetsExpanded = !referenceAssetsExpanded">
           {{ referenceAssetsExpanded ? '收起素材' : `展开全部 ${selectedAssets.length} 项素材` }}
@@ -448,16 +448,22 @@
         <div class="sv-reference-uploads">
           <input ref="promptImageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden @change="pickPromptMedia($event, 'image')" />
           <input ref="promptAudioInput" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" hidden @change="pickPromptMedia($event, 'audio')" />
-          <button class="sv-button sv-quiet" type="button" :disabled="!!uploadingPromptMedia || !canUploadPromptMedia" @click="promptImageInput?.click()">
+          <button class="sv-button sv-quiet" type="button" :disabled="uploadingVideos || !!uploadingPromptMedia || !canUploadPromptMedia" @click="promptImageInput?.click()">
             <Upload :size="13" aria-hidden="true" />{{ uploadingPromptMedia === 'image' ? '上传中…' : '上传图片' }}
           </button>
-          <button class="sv-button sv-quiet" type="button" :disabled="!!uploadingPromptMedia || !canUploadPromptMedia" @click="promptAudioInput?.click()">
+          <button class="sv-button sv-quiet" type="button" :disabled="uploadingVideos || !!uploadingPromptMedia || !canUploadPromptMedia" @click="promptAudioInput?.click()">
             <Headphones :size="13" aria-hidden="true" />{{ uploadingPromptMedia === 'audio' ? '上传中…' : '上传音频' }}
           </button>
         </div>
-        <div v-if="directFinalDelivery?.videos?.length" class="sv-assets sv-system-references" aria-label="自动附带的参考视频">
+        <ScriptVideoReferenceVideos
+          :model="videoModel" :provider="videoProvider" :references="card.referenceVideos" :delivery="directFinalDelivery?.videos"
+          :disabled="isGenerating || !!uploadingPromptMedia || !canUploadPromptMedia"
+          @update="emit('update', { ...card, referenceVideos: $event })" @uploading="uploadingVideos = $event"
+          @preview="(name, url) => openMediaPreview('video', name, url)"
+        />
+        <div v-if="!card.referenceVideos?.length && directFinalDelivery?.videos?.length" class="sv-assets sv-system-references" aria-label="自动附带的参考视频">
           <div
-            v-for="video in directFinalDelivery.videos"
+            v-for="video in directFinalDelivery.videos.filter(item => item.key === SCRIPT_VIDEO_BLACK_REFERENCE_KEY)"
             :key="video.key || video.tag || video.index"
             class="sv-asset selected sv-asset-system"
             :title="`${video.tag || `@视频${video.index}`} ${video.name}`"
@@ -487,7 +493,7 @@
             </button>
           </div>
         </div>
-        <div v-else-if="card.excludeBlackVideoReference" class="sv-system-reference-excluded">
+        <div v-else-if="!card.referenceVideos?.length && card.excludeBlackVideoReference" class="sv-system-reference-excluded">
           <span>本段已移除黑屏占位视频</span>
           <button type="button" class="sv-system-reference-restore" :disabled="isGenerating" @click="restoreBlackVideoReference">恢复</button>
         </div>
@@ -558,7 +564,7 @@
               v-if="videoFailure?.canRecover"
               type="button"
               class="sv-button sv-quiet"
-              :disabled="isGenerating || !!frameEditor?.changing.value || !!actionWarnings.length"
+              :disabled="isGenerating || uploadingVideos || !!frameEditor?.changing.value || !!actionWarnings.length"
               :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
               @click="$emit('regenerate')"
             >
@@ -567,7 +573,7 @@
             <button
               type="button"
               class="sv-button sv-primary"
-              :disabled="isGenerating || !!frameEditor?.changing.value || !!actionWarnings.length"
+              :disabled="isGenerating || uploadingVideos || !!frameEditor?.changing.value || !!actionWarnings.length"
               :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
               @click="$emit('generate')"
             >
@@ -770,7 +776,8 @@ import type { useScriptVideoReferenceFrames } from '~/composables/useScriptVideo
 import { getPreviewMaterialUse, inspectPreviewCardAssets, inspectPreviewPromptEdit, previewAssetsInEpisode, validatePreviewCards } from '~/utils/scriptVideoPreviewValidation'
 import { editScriptVideoPromptVoiceView, scriptVideoPromptVoiceView } from '~/utils/scriptVideoPromptVoiceView'
 import { getScriptVideoPromptVoices, sortScriptVideoReferenceAssets, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
-import { SCRIPT_VIDEO_BLACK_REFERENCE_KEY, SCRIPT_VIDEO_BLACK_REFERENCE_URL } from '../../../backend/src/services/script-video-black-reference'
+import { SCRIPT_VIDEO_BLACK_REFERENCE_KEY } from '../../../backend/src/services/script-video-black-reference'
+import { videoReferenceOptions, videoReferenceUrl } from '~/utils/scriptVideoReferenceVideos'
 import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds, splitScriptVideoDeliveryPrefix, stripUnboundScriptVideoVoiceGuideRows, syncScriptVideoFinalPromptEditDisplay, type ScriptVideoFinalPromptBinding } from '../../../backend/src/services/script-video-final-prompt-edit'
 import { resolveScriptVideoAssetBinding, scriptVideoAssetBindingIssues, scriptVideoSceneReferenceProblems } from '../../../backend/src/services/script-video-asset-bindings'
 import { isScriptVideoPromptUpload, scriptVideoAudioReferences, type ScriptVideoReferenceProblem } from '../../../backend/src/services/script-video-mentions'
@@ -997,7 +1004,7 @@ const finalPromptModalParts = computed<Array<{ text: string; kind?: string; medi
     if (!video.tag) continue
     byToken.set(video.tag, {
       mediaKind: 'video',
-      url: video.url,
+      url: videoReferenceUrl(video, props.card.referenceVideos),
       label: `${video.tag} · ${video.name}`,
       assetKind: 'video',
     })
@@ -1156,6 +1163,7 @@ const totalDuration = computed(() =>
   ),
 )
 const overLimit = computed(() => totalDuration.value > 30)
+const uploadingVideos = ref(false)
 const isGenerating = computed(
   () =>
     props.running ||
@@ -1647,7 +1655,7 @@ const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
     if (kind === 'audio') {
       if (asset?.voiceAudio?.url) audios.push({ ...reference, index, url: asset.voiceAudio.url })
     } else if (kind === 'video') {
-      videos.push({ ...reference, index, url: reference.key === SCRIPT_VIDEO_BLACK_REFERENCE_KEY ? SCRIPT_VIDEO_BLACK_REFERENCE_URL : '' })
+      videos.push({ ...reference, index, url: videoReferenceUrl(reference, props.card.referenceVideos) })
     } else {
       const url = kind === 'continuation' ? frames?.tail?.imageUrl
         : kind === 'lighting' ? frames?.lighting.find(range => range.startShot === Number(id))?.imageUrl : asset?.image
@@ -1735,10 +1743,8 @@ const finalReferenceOptions = computed(() => {
   return [...delivery.images.flatMap((reference, i) => reference.tag ? [{
     id: `final-image-${i}`, value: reference.tag, label: reference.name,
     kind: finalPromptImageKind(reference, props.assets) ?? 'prop', image: reference.url, previewOnly: true,
-  }] : []), ...(delivery.videos ?? []).flatMap((reference, i) => reference.tag ? [{
-    id: `final-video-${i}`, value: reference.tag, label: reference.name,
-    kind: 'video', group: '占位视频（不参与制作）', videoUrl: reference.url, previewOnly: true,
-  }] : []), ...delivery.audios.flatMap((reference, i) => reference.tag ? [{
+  }] : []), ...(delivery.videos ?? []).flatMap((reference, i) => videoReferenceOptions(reference, i, props.card.referenceVideos)),
+  ...delivery.audios.flatMap((reference, i) => reference.tag ? [{
     id: `final-audio-${i}`, value: reference.tag, label: reference.name, kind: 'audio', audioUrl: reference.url, previewOnly: true,
   }] : [])]
 })
@@ -1763,7 +1769,7 @@ const promptDisplayOptions = computed(() => {
     taken.add(binding.tag)
     return { ...option, binding, value: binding.tag.slice(1),
       ...('audioUrl' in option && { audioNumber: audioNumbers.get(option.audioUrl ?? '') }) }
-  }), ...finalReferenceOptions.value]
+  }), ...finalReferenceOptions.value.map(option => option.previewOnly ? option : { ...option, value: option.value.replace(/^@/u, '') })]
 })
 const finalReferenceMatcher = computed(() => {
   const byToken = new Map(finalReferenceOptions.value.map(option => [option.value, option.id]))

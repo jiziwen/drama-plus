@@ -11,6 +11,7 @@ import type { ScriptVideoVoiceProfile } from '../../../backend/src/services/scri
 import type { ScriptVideoAssetBindingRequirement } from '../../../backend/src/services/script-video-asset-scenes'
 import type { ScriptVideoAssetOverride, ScriptVideoAssetPlan } from '../../../backend/src/services/script-video-asset-plan'
 import type { ScriptVideoReferenceSettings } from '../../../backend/src/services/script-video-reference-settings'
+import type { ScriptVideoReferenceVideo } from '../../../backend/src/services/script-video-reference-videos'
 import type { ScriptVideoFinalPromptEdit } from '../../../backend/src/services/script-video-final-prompt-edit'
 import type { ScriptVideoVersion } from '../../../backend/src/services/script-video-versions'
 export { listScriptVideoVersions, selectScriptVideoPlayback as scriptVideoCardPlayback } from '../../../backend/src/services/script-video-versions'
@@ -116,6 +117,7 @@ export type PreviewCard = {
   referenceFrameSettings?: ScriptVideoReferenceSettings
   excludedAssetIds?: string[]
   excludeBlackVideoReference?: true
+  referenceVideos?: ScriptVideoReferenceVideo[]
 }
 
 export function scriptVideoClipFilename(episodeNumber = 1, segmentNumber = 1) {
@@ -417,9 +419,16 @@ export function exportMarkdown(
           '', `本段共 ${voiceSummary.length} 个配音角色，口头对白 ${voiceSummary.reduce((sum, role) => sum + role.dialogue, 0)} 条，心声 ${voiceSummary.reduce((sum, role) => sum + role.innerVoice, 0)} 条。`)
       } else lines.push('本段无口头对白或心声。')
     }
+    const imageCount = delivery
+      ? delivery.images.length + Number(!!delivery.openingFrame?.imageIndex) + delivery.lightingImages.length : 0
+    if (delivery?.videos.length) {
+      const offset = context.delivery?.provider === 'jimeng' ? imageCount : 0
+      lines.push('', '参考视频顺序', '', ...delivery.videos.map(({ name }, index) =>
+        `- @视频${offset + index + 1}　${name.replace(/[\\`*_[\]<>!]/gu, '\\$&')}`))
+    }
     const storedPrompt = delivery?.prompt || card.prompt || buildCardPrompt(card, assets)
     const prompt = delivery && context.delivery?.provider === 'jimeng'
-      ? formatJimengScriptPrompt(delivery.prompt, delivery.images.length + Number(!!delivery.openingFrame?.imageIndex) + delivery.lightingImages.length, delivery.voices.length)
+      ? formatJimengScriptPrompt(delivery.prompt, imageCount, delivery.voices.length, delivery.videos.length)
       : renderScriptVideoCultivationTimeline(storedPrompt) ?? storedPrompt
     const fence = '`'.repeat(
       Math.max(

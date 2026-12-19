@@ -2001,11 +2001,12 @@ export function createScriptVideoRoutes(
       const previous = target.cards.find(
         (item: any) => item.id === card.id,
       )
-      const { manuallyAdded: _manualOrigin, referenceFrameSettings: _snapshotFrames, ...generated } = card
+      const { manuallyAdded: _manualOrigin, referenceFrameSettings: _snapshotFrames, referenceVideos: _snapshotVideos, ...generated } = card
       const videoVersions = previous ? listScriptVideoVersions(previous) : []
       return {
         ...generated,
         ...(previous?.referenceFrameSettings && { referenceFrameSettings: previous.referenceFrameSettings }),
+        ...(previous?.referenceVideos && { referenceVideos: previous.referenceVideos }),
         promptNeedsSync: false,
         videoUrl: retimed && (previous?.duration !== card.duration || previous?.prompt !== card.prompt)
           ? undefined : previous?.videoUrl,

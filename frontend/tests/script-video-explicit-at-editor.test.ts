@@ -13,6 +13,8 @@ import * as finalPromptEditModule from '../../backend/src/services/script-video-
 import * as mentionsModule from '../../backend/src/services/script-video-mentions'
 import * as styleModule from '../../backend/src/services/script-video-style'
 import * as voiceViewModule from '../app/utils/scriptVideoPromptVoiceView'
+import * as referenceVideos from '../app/utils/scriptVideoReferenceVideos'
+import * as blackReference from '../../backend/src/services/script-video-black-reference'
 import * as checkMessagesModule from '../app/utils/scriptVideoCheckMessages'
 import * as bindingsModule from '../../backend/src/services/script-video-asset-bindings'
 
@@ -32,6 +34,8 @@ const modules: Record<string, unknown> = {
   '~/utils/scriptVideoPreview': preview,
   '~/utils/scriptVideoPreviewValidation': validation,
   '~/utils/scriptVideoPromptVoiceView': voiceViewModule,
+  '~/utils/scriptVideoReferenceVideos': referenceVideos,
+  '../../../backend/src/services/script-video-black-reference': blackReference,
   '~/utils/scriptVideoCheckMessages': checkMessagesModule,
   '~/utils/scriptVideoClient': { finalPromptImageKind },
   '../../../backend/src/services/script-video-delivery': deliveryModule,
@@ -191,6 +195,44 @@ test('最终提示词弹窗移入 @图片/@音频/@视频 可预览图片、音�
   assert.ok(restoreBtn)
   restoreBtn.props.onClick()
   assert.equal(props.card.excludeBlackVideoReference, undefined)
+})
+
+for (const [videoProvider, videoModel, slot] of [['jimeng', 'jimeng-seedance-2.6', 2], ['libtv', 'star-video2.6', 1]] as const)
+test(`${videoProvider} 手动视频可从 @ 菜单引用，保存及恢复草稿按上传标识预览，不显示黑屏按钮`, () => {
+  const id = '26a8b010-7777-4456-9900-111111111111'
+  const video = { name: '走位.mov', url: `/static/uploads/${id}.mov` }
+  const binding = { tag: `@视频${slot}`, key: `video:${id}`, name: video.name }
+  const delivery: FinalPromptDelivery = {
+    source: 'preview', prompt: '参考走位。', images: [], audios: [], missingVoices: [],
+    videos: [{ ...video, ...binding, index: slot }],
+  }
+  const card: preview.PreviewCard = {
+    id: 'c4', title: '片段4', summary: '', duration: 12, assetIds: [], referenceVideos: [video],
+    shots: [], prompt: delivery.prompt, status: 'draft', version: 1, combat: false,
+  }
+  const props = vue.reactive({ card, assets: [], tab: 'prompt', finalPrompt: { delivery } as { delivery?: FinalPromptDelivery },
+    videoProvider, videoModel })
+  function renderEditor() {
+    const draw = component.default.setup(props, {
+      expose() {},
+      emit(event: string, next: preview.PreviewCard) { if (event === 'update') props.card = next },
+    })
+    return flatten(draw({}, []))
+  }
+  const nodes = renderEditor()
+  assert.ok(!nodes.some(node => node.props?.class === 'sv-assets sv-system-references'))
+  const field = nodes.find(node => node.type === menu)
+  const option = field.props.options.find((o: any) => o.kind === 'video')
+  assert.equal(option.group, '参考视频')
+  assert.equal(option.previewOnly, false)
+  assert.equal(option.value, '视频' + slot)
+  const text = `参考@${option.value} 的走位。`
+  field.props['onUpdate:modelValue'](text, { value: text }, undefined, option)
+  assert.deepEqual({ ...props.card.finalPromptEdit?.references[0] }, binding)
+  delete props.finalPrompt.delivery
+  const local = renderEditor().find(node => node.type === menu)
+  assert.equal(local.props.options.find((o: any) => o.kind === 'video').videoUrl, video.url)
+  assert.equal(local.props['resolve-preview-ranges'](text)[0].id, 'final-video-0')
 })
 
 test('本段参考素材支持移入浮层预览、点击缩略图看大图/试听以及点击名称或弹窗直达资产详情', async () => {

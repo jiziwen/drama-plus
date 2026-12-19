@@ -25,7 +25,7 @@ import {
   SCRIPT_VIDEO_BLACK_REFERENCE_URL,
   shouldAttachScriptVideoBlackReference,
 } from './script-video-black-reference.js'
-import { ensureScriptVideoBlackReferenceFile } from './script-video-black-reference-file.js'
+import { prepareScriptVideoReferenceVideos } from './script-video-reference-video-files.js'
 import type { ScriptVideoPromptMode } from './video-prompt-mode.js'
 import { resolveScriptVideoCardDuration, scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration, type ScriptVideoCapabilities } from './script-video-capabilities.js'
 import { buildScriptVideoDelivery, scriptVideoDeliveryTags, type ScriptVideoContinuation, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard, type ScriptVideoDeliveryOptions, type ScriptVideoLightingRange } from './script-video-delivery.js'
@@ -332,7 +332,8 @@ function formatScriptVideoPrompt(
   const jimeng = options.provider === 'jimeng'
   const render = options.provider === 'updream' && updreamVideoModel(options.model)
     ? formatUpdreamReferenceTags : (value: string) => value
-  const text = jimeng ? formatJimengScriptPrompt(prompt, images.length, audios.length, videos.length)
+  const jimengText = (value: string) => formatJimengScriptPrompt(value, images.length, audios.length, videos.length)
+  const text = jimeng ? jimengText(prompt)
     : options.provider === 'aliyun' ? aliyunWanVideoPrompt(prompt) : prompt
   const { style, prefix } = splitScriptVideoPromptStyle(text, stylePreset, value => {
     const graded = sceneGradedStyle(value, lightingRanges)
@@ -347,7 +348,7 @@ function formatScriptVideoPrompt(
   })
   return {
     prompt: render(text),
-    ...(editableBody !== undefined && { editableBody: render(editableBody) }),
+    ...(editableBody !== undefined && { editableBody: jimeng && videos.length ? jimengText(editableBody) : render(editableBody) }),
     ...(deliveryPrefix.bodyStart > 0 && { bodyStart: render(text.slice(0, deliveryPrefix.bodyStart)).length }),
     ...(style && { style: { ...style, bodyStart: render(prefix).length } }),
     images: images.map((image, i) => ({ ...image, index: i + 1, tag: render(imageTag(i + 1)) })),
@@ -457,7 +458,7 @@ export async function previewScriptVideoPrompt(input: PromptPreviewInput) {
   const { delivery } = await prepareCardDelivery(card, assets, options, continuationSource, baseline)
   for (const warning of delivery.warnings ?? []) warnings.add(warning)
   const { images, videos, audios } = deliveryReferences(delivery)
-  if (videos.length) await ensureScriptVideoBlackReferenceFile()
+  await prepareScriptVideoReferenceVideos(delivery.videos, options).catch(error => warnings.add(safeTaskError(error)))
   const firstFrame = delivery.openingFrame?.mode === 'first-frame' ? delivery.openingFrame.imageUrl : undefined
   if (limits) for (const message of referenceLimitWarnings(limits, images.length, audios.length, !!delivery.openingFrame?.imageIndex, videos.length)) warnings.add(message)
   return { ...formatScriptVideoPrompt(delivery.prompt, options, images, audios, firstFrame, stylePreset, delivery.lightingRanges, videos, card.preservePromptFormat === true, delivery.editableBody),
@@ -573,7 +574,7 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   const firstFrameUrl = continuation?.mode === 'first-frame' ? continuation.imageUrl : undefined
   const supplements = supplementaryImageReferences(delivery)
   const imageCount = delivery.images.length + supplements.length
-  const videoUrls = delivery.videos.length ? [await ensureScriptVideoBlackReferenceFile()] : []
+  const videoUrls = await prepareScriptVideoReferenceVideos(delivery.videos, options)
   const limitIssue = referenceLimitWarnings(capabilities, imageCount, delivery.voices.length, !!delivery.openingFrame?.imageIndex, videoUrls.length)[0]
   if (limitIssue) throw new Error(limitIssue)
   const urls = await Promise.all(delivery.images.map(asset => checkedReference(asset, config.provider, config.model, size)))

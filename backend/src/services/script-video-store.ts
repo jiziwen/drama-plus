@@ -21,6 +21,7 @@ import { annotateScriptVideoInnerOs } from './script-video-inner-os.js'
 import { hasScriptVideoShotHeadings, plainScriptVideoCameraFields, scriptVideoCameraRanges } from './script-video-asset-scope.js'
 import { replaceScriptVideoPromptStyle } from './script-video-format.js'
 import { normalizeScriptVideoFinalPromptEdit, SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT, scriptVideoFinalPromptAssetIds, splitScriptVideoDeliveryPrefix } from './script-video-final-prompt-edit.js'
+import { normalizeScriptVideoReferenceVideos } from './script-video-reference-videos.js'
 import { getScriptVideoOutlineDurationIssues, scriptVideoAssetImageStatuses, scriptVideoVoiceAudioSchema, scriptVideoVoiceDescriptionSchema, type ScriptVideoCard, type ScriptVideoProduction, type ScriptVideoVoiceAudio, type ScriptVideoVoiceDescription } from './script-video-types.js'
 import { confirmScriptVideoVoiceAge, scriptVideoVoiceProfileSchema, setScriptVideoProfileAudio } from './script-video-project-voices.js'
 import { isScriptVideoVoiceAssetKind, scriptVideoVoiceAgeStageSchema, type ScriptVideoVoiceAgeStage } from './script-video-voice-profile.js'
@@ -843,7 +844,7 @@ function* sanitizeProjectSteps(
       // Only a new card added to an existing video-production episode can use
       // a free-form prompt. A snapshot edit cannot change a saved card's origin.
       const { manuallyAdded, preservePromptFormat: _incomingPreserve, storyboardTemplateId: _incomingTemplateId, videoVersions: _incomingVersions, assetPlan: _incomingAssetPlan,
-        manualReferenceAssetIds: _incomingManualReferences, referenceFrameSettings, manualAssetIds, finalPromptEdit, excludeBlackVideoReference, ...cardContent } = card
+        manualReferenceAssetIds: _incomingManualReferences, referenceFrameSettings, manualAssetIds, finalPromptEdit, excludeBlackVideoReference, referenceVideos, ...cardContent } = card
       if (excludeBlackVideoReference === true) cardContent.excludeBlackVideoReference = true as const
       const manualImages = (manualAssetIds ?? (partialWrite ? undefined : prior?.manualAssetIds))?.filter((id: string) =>
         card.assetIds?.includes(id) && !card.excludedAssetIds?.includes(id))
@@ -857,6 +858,8 @@ function* sanitizeProjectSteps(
         throw new ScriptVideoStoreError('分镜参考帧设置无效')
       }
       try {
+        const videos = normalizeScriptVideoReferenceVideos(referenceVideos === undefined && !partialWrite ? prior?.referenceVideos : referenceVideos)
+        if (videos.length) cardContent.referenceVideos = videos
         const edit = normalizeScriptVideoFinalPromptEdit(finalPromptEdit === undefined && !partialWrite ? prior?.finalPromptEdit : finalPromptEdit)
         if (edit && (normalizedPrompt === normalizedPriorPrompt || !sameJson(prior?.finalPromptEdit, edit)))
           cardContent.finalPromptEdit = edit

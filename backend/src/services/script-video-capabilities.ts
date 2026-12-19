@@ -131,6 +131,7 @@ export function scriptVideoCapabilities(provider: string, model: string, comfy?:
     case 'libtv': {
       const spec = provider.toLowerCase() === 'jimeng' ? jimengVideoModel(model) : libtvVideoModel(model)
       return spec ? { minDuration: 4, maxDuration: spec.maxDuration, maxReferences: spec.images,
+        ...('videoDuration' in spec && { maxVideoReferences: spec.videos }),
         maxAudioReferences: spec.audios, maxAudioDuration: spec.audioDuration,
         maxTotalReferences: Math.min(spec.maxReferences, spec.images + spec.videos + spec.audios), wholeSeconds: true } : null
     }

@@ -7,6 +7,7 @@ import ts from 'typescript'
 import { parse, compileScript } from '@vue/compiler-sfc'
 import { useVideoCliAccount } from '../app/composables/useVideoCliAccount'
 import { aiConfigAPI } from '../app/composables/useApi'
+import { libtvVideoModels } from '../../backend/src/services/libtv-video-models'
 function compileComponent(filename: string) {
  const { descriptor } = parse(readFileSync(new URL(`../app/components/${filename}`, import.meta.url), 'utf8'), { filename })
  const compiled = compileScript(descriptor, { id: 'cli-actions', inlineTemplate: true })
@@ -105,7 +106,7 @@ async function mount(t: any, provider: 'jimeng' | 'libtv' | 'updream', accountSt
   '~/composables/useActiveGroup': { useActiveGroup: () => ({ revision: vue.ref(0) }) },
   '~/composables/useTheme': { useTheme: () => ({ themeMode: vue.ref('dark'), setThemeMode() {} }) },
   '~/composables/useProviderIcon': { providerIconUrl: () => '' }, '~/composables/useTour': { startTour() {}, autoTour() {} },
-  '../../../backend/src/services/libtv-video-models': { libtvVideoModels: [] },
+  '../../../backend/src/services/libtv-video-models': { libtvVideoModels },
  }
  const context = { ...vue, window: { location: { hostname: promptOptions.hostname || 'shuiqing.tech' } }, require(id: string) { assert.ok(id in imports, id); return imports[id] }, useRoute: () => ({ query: {} }), useModelLabel: () => (value: unknown) => value, setTimeout, clearTimeout, setInterval, clearInterval }
  const updream = {}, exported: { default?: vue.Component } = {}
@@ -339,6 +340,20 @@ test('非视频配置不展示或提交即梦提示词模式', async t => {
  await component.submit()
  assert.ok(!Object.hasOwn(component.writes[0]!.payload, 'jimeng_prompt_mode'))
 })
+
+for (const [provider, base] of [['jimeng', 'jimeng-seedance-'], ['libtv', 'star-video']] as const)
+test(`已授权 ${provider} 账号可追加 Seedance 2.6，不改变原有首选模型`, async t => {
+ const models = [base + '2.5', base + '2.6', base + '2.6-flash']
+ const component = await mount(t, provider, { authenticated: true, models }, true, { model: [models[0]] })
+ for (const model of models.slice(1)) {
+  click(findButton(component.host, model))
+  await settle()
+  assert.ok(!all(component.host).some(el => el.tag === 'button' && text(el).trim() === model))
+ }
+ await component.submit()
+ assert.deepEqual(component.writes[0]!.payload.model, models)
+})
+
 for (const provider of ['jimeng', 'libtv'] as const) {
  for (const [name, state] of [
   ['CLI不可用', { available: false, can_authorize: false, message: '服务端尚未安装官方 CLI' }],
@@ -379,6 +394,9 @@ for (const provider of ['jimeng', 'libtv'] as const) {
   assert.ok(dialog)
   await dialog.props.onSubmit({ preventDefault() {} })
   await settle()
+  if (provider === 'jimeng') assert.deepEqual(component.writes[0]!.payload.model,
+    ['jimeng-seedance-2.5', 'jimeng-seedance-2.6', 'jimeng-seedance-2.6-flash'])
+  else assert.deepEqual(component.writes[0]!.payload.model, libtvVideoModels)
   assert.match(text(component.section()), /新账号/u)
   assert.doesNotMatch(text(component.section()), /未授权账号|另一个账号|settings\.cliAccount\.(?:add|selected)/u)
   assert.deepEqual(component.cli.accounts.value.map(account => account.id), ['new-slot'])

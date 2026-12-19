@@ -404,7 +404,7 @@ app.post('/', async (c) => {
   }
   if (libtv) {
     if (!libtvPrivateAccess(c)) return denyLibTVAccess(c)
-    if (!isLibTVModelList(body.model)) return badRequest(c, '请选择 LibTV 支持的 Seedance 2.5 模型')
+    if (!isLibTVModelList(body.model)) return badRequest(c, '请选择 LibTV 支持的 Seedance 模型')
   }
 
   let temperature: number | null = null
@@ -692,7 +692,7 @@ app.put('/:id', async (c) => {
   if ((libtv || existing.provider === 'libtv') && !libtvPrivateAccess(c)) return denyLibTVAccess(c)
   if (libtv) {
     const models = 'model' in body ? body.model : JSON.parse(existing.model || '[]')
-    if (!isLibTVModelList(models)) return badRequest(c, '请选择 LibTV 支持的 Seedance 2.5 模型')
+    if (!isLibTVModelList(models)) return badRequest(c, '请选择 LibTV 支持的 Seedance 模型')
     updates.provider = 'libtv'
     updates.baseUrl = ''
     updates.apiKey = ''

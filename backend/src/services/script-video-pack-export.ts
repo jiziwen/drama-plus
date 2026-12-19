@@ -5,6 +5,7 @@ import { Readable } from 'node:stream'
 import { ZipFile } from 'yazl'
 import { STORAGE_ROOT } from '../utils/paths.js'
 import { collectPackExportEpisodeAssetIds } from './script-video-pack-episode-assets.js'
+import { bundlePackVideos, serializePackVideos } from './script-video-pack-videos.js'
 import { episodeAssetSourceDigest, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
 import {
   normalizePackKey,
@@ -48,6 +49,7 @@ export type BuiltDramaPackExport = {
     segmentCount: number
     imageCount: number
     audioCount: number
+    videoCount?: number
   }
 }
 
@@ -265,6 +267,7 @@ export async function buildDramaPackExport(
     return names.length ? names : undefined
   }
 
+  const videos = await bundlePackVideos(format === 'zip' ? selectedEpisodes.flatMap(ep => ep.cards ?? []) : [], mediaFiles)
   let segmentCount = 0
   const usedEpisodeNumbers = new Set<number>()
   const packEpisodes: DramaPackEpisode[] = selectedEpisodes.map((ep, epIdx) => {
@@ -289,7 +292,8 @@ export async function buildDramaPackExport(
               scope: ov.scope,
             }]
           })
-        const finalPromptEdit = serializeCardFinalPromptEdit(card.finalPromptEdit, assetIdToName)
+        const { referenceVideos, edit } = serializePackVideos(card, videos)
+        const finalPromptEdit = serializeCardFinalPromptEdit(edit, assetIdToName)
         const duration = typeof card.duration === 'number' && Number.isFinite(card.duration) && card.duration > 0
           ? Math.min(30, card.duration)
           : 15
@@ -307,6 +311,7 @@ export async function buildDramaPackExport(
           ...(manualAssetNames && { manualAssetNames }),
           ...(manualReferenceAssetNames && { manualReferenceAssetNames }),
           ...(excludedAssetNames && { excludedAssetNames }),
+          ...(referenceVideos.length && { referenceVideos }),
           ...(card.excludeBlackVideoReference && { excludeBlackVideoReference: true }),
           ...(card.manuallyAdded && { manuallyAdded: true }),
           ...(card.preservePromptFormat !== true && { preservePromptFormat: false }),
@@ -368,6 +373,7 @@ export async function buildDramaPackExport(
       segmentCount,
       imageCount,
       audioCount,
+      videoCount: videos.size,
     },
   }
 }
@@ -381,7 +387,7 @@ export async function buildDramaPackDownloadResponse(exported: BuiltDramaPackExp
     'X-Drama-Pack-Assets': String(exported.stats.assetCount),
     'X-Drama-Pack-Episodes': String(exported.stats.episodeCount),
     'X-Drama-Pack-Segments': String(exported.stats.segmentCount),
-    'X-Drama-Pack-Media': String(exported.stats.imageCount + exported.stats.audioCount),
+    'X-Drama-Pack-Media': String(exported.mediaFiles.length),
   }
   const jsonBuffer = Buffer.from(JSON.stringify(exported.pack, null, 2), 'utf8')
 

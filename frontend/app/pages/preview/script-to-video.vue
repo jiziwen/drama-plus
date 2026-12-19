@@ -7210,8 +7210,8 @@ async function generateCard(
     return
   }
   if (episode.modelMaxTotalReferences !== null && episode.modelMaxTotalReferences !== undefined &&
-      imageCount + voiceCount > episode.modelMaxTotalReferences) {
-    reportVideoError(projectId, episodeId, `当前模型最多支持 ${episode.modelMaxTotalReferences} 项图片与音频参考素材，请调整本段资产或模型`)
+      imageCount + voiceCount + (card.referenceVideos?.length ?? 0) > episode.modelMaxTotalReferences) {
+    reportVideoError(projectId, episodeId, `当前模型最多支持 ${episode.modelMaxTotalReferences} 项参考素材，请调整本段资产或模型`)
     return
   }
   if (card.manuallyAdded) {
@@ -7328,10 +7328,11 @@ function draftFinalPrompt(project: PreviewProject, episode: PreviewEpisode, card
   if (!card.finalPromptEdit && !hasScriptVideoPromptBody(card.prompt, options.stylePreset)) throw new Error('本段还没有视频提示词')
   const effectiveDuration = scriptVideoModelDuration(duration ?? card.duration, episode.modelWholeSeconds)
   const delivery = buildScriptVideoDelivery(card, project.assets, { ...options, duration: effectiveDuration || undefined, preview: true })
-  const { imageTag, audioTag } = scriptVideoDeliveryTags(options)
+  const { imageTag, audioTag, videoTag } = scriptVideoDeliveryTags(options)
   const imageOffset = options.provider === 'jimeng' ? delivery.images.length : 0
+  const videos = delivery.videos ?? []
   const prompt = options.provider === 'jimeng'
-    ? formatJimengScriptPrompt(delivery.prompt, imageOffset, delivery.voices.length)
+    ? formatJimengScriptPrompt(delivery.prompt, imageOffset, delivery.voices.length, videos.length)
     : delivery.prompt
   const { prefix, style } = splitScriptVideoPromptStyle(prompt, options.stylePreset)
   const { bodyStart } = splitScriptVideoDeliveryPrefix(prompt, { stylePreset: options.stylePreset })
@@ -7344,8 +7345,12 @@ function draftFinalPrompt(project: PreviewProject, episode: PreviewEpisode, card
     ...(bodyStart > 0 && { bodyStart }),
     ...(style && { style: { ...style, bodyStart: prefix.length } }),
     images: delivery.images.map((asset, i) => ({ ...reference(i + 1, imageTag(i + 1), asset.name, asset.image), key: `image:${asset.id}` })),
-    audios: delivery.voices.map(({ asset, roles }, i) => {
+    ...(videos.length && { videos: videos.map(({ key, name, url }, i) => {
       const index = imageOffset + i + 1
+      return { ...reference(index, videoTag(index), name, url), key }
+    }) }),
+    audios: delivery.voices.map(({ asset, roles }, i) => {
+      const index = imageOffset + (options.provider === 'jimeng' ? videos.length : 0) + i + 1
       return reference(index, audioTag(index), roles.map(role => role.name).join('、'), asset.voiceAudio!.url)
     }),
     missingVoices: delivery.missingVoices,
@@ -8627,7 +8632,7 @@ const finalPromptState = computed(() => {
       row.imageUrl, row.videoUrl, row.seconds, row.sourceCardId, row.sourceEpisodeId])
   const coreKey = JSON.stringify([
     project.id, episode.id, card.id, card.version, card.prompt, card.finalPromptEdit, card.referenceFrameSettings,
-    card.assetIds, card.manualAssetIds, card.excludedAssetIds, card.excludeBlackVideoReference, card.assetOverrides,
+    card.assetIds, card.manualAssetIds, card.excludedAssetIds, card.excludeBlackVideoReference, card.referenceVideos, card.assetOverrides,
     style, episode.production?.characters, episode.modelConfigId, episode.modelName, episode.modelProvider,
     episode.aspectRatio, effectiveVideoResolution(episode, project, card.id), episode.videoDurations?.[card.id],
     videoPromptMode.value, voiceSettingsRevision.value, finalPromptAssets.value, finalPromptRefresh.value,

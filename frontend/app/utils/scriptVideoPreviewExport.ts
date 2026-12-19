@@ -30,22 +30,25 @@ function header(size: number, values: Array<[number, number, number]>) {
   return bytes
 }
 
-// ZIP STORE keeps image files untouched and works without a new client dependency.
-function zip(files: Array<{ name: string; bytes: Uint8Array }>) {
+type ZipEntry = { name: string } & ({ bytes: Uint8Array } | { blob: Blob; checksum: number })
+
+// Keep large video attachments as Blobs instead of duplicating all of them in the JS heap.
+function zip(files: ZipEntry[]) {
   const chunks: BlobPart[] = [],
     directory: BlobPart[] = []
   let offset = 0,
     directorySize = 0
   for (const file of files) {
-    const name = encoder.encode(file.name),
-      checksum = crc32(file.bytes)
+    const name = encoder.encode(file.name)
+    const checksum = 'blob' in file ? file.checksum : crc32(file.bytes)
+    const size = 'blob' in file ? file.blob.size : file.bytes.length
     const local = header(30, [
       [0, 0x04034b50, 4],
       [4, 20, 2],
       [6, 0x800, 2],
       [14, checksum, 4],
-      [18, file.bytes.length, 4],
-      [22, file.bytes.length, 4],
+      [18, size, 4],
+      [22, size, 4],
       [26, name.length, 2],
     ])
     const central = header(46, [
@@ -54,15 +57,18 @@ function zip(files: Array<{ name: string; bytes: Uint8Array }>) {
       [6, 20, 2],
       [8, 0x800, 2],
       [16, checksum, 4],
-      [20, file.bytes.length, 4],
-      [24, file.bytes.length, 4],
+      [20, size, 4],
+      [24, size, 4],
       [28, name.length, 2],
       [42, offset, 4],
     ])
-    chunks.push(local, name, new Uint8Array(file.bytes).buffer)
+    chunks.push(local, name, 'blob' in file ? file.blob : new Uint8Array(file.bytes).buffer)
     directory.push(central, name)
-    offset += local.length + name.length + file.bytes.length
+    offset += local.length + name.length + size
     directorySize += central.length + name.length
+    if (offset + directorySize + 22 >= 0xffffffff || files.length >= 0xffff) {
+      throw new Error('交付文件超过 ZIP 容量限制，请分批导出片段')
+    }
   }
   const end = header(22, [
     [0, 0x06054b50, 4],
@@ -89,21 +95,46 @@ async function assetBlob(asset: PreviewAsset, url: string): Promise<Blob> {
   return response.blob()
 }
 
-export function portableDeliveryCard(card: PreviewCard, assets: PreviewAsset[], options: ScriptVideoDeliveryOptions) {
-  const { prompt, images, voices, imageBindings, openingFrame, lightingRanges, lightingImages } = buildScriptVideoDelivery(card, assets, options)
+function prepareDelivery(card: PreviewCard, assets: PreviewAsset[], options: ScriptVideoDeliveryOptions) {
+  const delivery = buildScriptVideoDelivery(card, assets, options)
+  const { prompt, images, videos, voices, imageBindings, openingFrame, lightingRanges, lightingImages } = delivery
   const referenceVoices = voices.map(({asset, roles}) => ({ url: asset.voiceAudio!.url, assetIds: roles.map(role => role.id) }))
   const assetIds = [...new Set([...imageBindings.map(item => item.assetId), ...referenceVoices.flatMap(voice => voice.assetIds)])]
   const referenceImageCount = images.length + Number(!!openingFrame?.imageIndex) + lightingImages.length
-  return {
-    ...card, editorPrompt: card.prompt,
-    prompt: options.provider === 'jimeng' ? formatJimengScriptPrompt(prompt, referenceImageCount, voices.length) : prompt,
+  const jimeng = options.provider === 'jimeng'
+  const voiceOffset = jimeng ? referenceImageCount + videos.length : 0
+  const videoFiles = videos.map(({ name, url }, index) => {
+    const label = formatJimengReferenceLabel('video', (jimeng ? referenceImageCount : 0) + index + 1)
+    const extension = url.match(/\.(mp4|mov)$/iu)?.[1]?.toLowerCase()
+    if (!extension) throw new Error(`参考视频格式无效：${name}`)
+    const clean = name.replace(/\.(mp4|mov)$/iu, '').replace(/[/\\:*?"<>|\u0000-\u001f]/gu, '-').trim()
+    const base = Array.from(clean).slice(0, 55).join('') || '参考视频'
+    return { name, key: `video:${index + 1}`, tag: '@' + label, file: `${label}-${base}.${extension}` }
+  })
+  // Export stable, package-local references instead of the upload URLs and their UUIDs.
+  const { referenceVideos: _uploads, finalPromptEdit, ...content } = card
+  const references = finalPromptEdit?.references.flatMap(ref => {
+    if (!ref.key.startsWith('video:')) return [ref]
+    const index = videos.findIndex(video => video.key === ref.key)
+    return index < 0 ? [] : [{ ...ref, key: videoFiles[index]!.key }]
+  }) ?? []
+  const portable = {
+    ...content, editorPrompt: card.prompt,
+    ...(finalPromptEdit && { finalPromptEdit: { ...finalPromptEdit, references } }),
+    prompt: jimeng ? formatJimengScriptPrompt(prompt, referenceImageCount, voices.length, videos.length) : prompt,
     assetIds, imageBindings,
     referenceImages: images.map(asset => asset.id),
+    ...(videoFiles.length && { referenceVideos: videoFiles }),
     referenceVoices,
     ...(lightingRanges.length && { lightingRanges }),
     ...(lightingImages.length && { lightingImages: lightingImages.map((url, i) => ({ url, file: lightingFrameFile(images.length + Number(!!openingFrame?.imageIndex) + i + 1) })) }),
     ...(openingFrame && { openingFrame: { ...openingFrame, file: openingFrameFile(openingFrame.imageIndex) } }),
   }
+  return { delivery, portable, videoFiles, voiceOffset }
+}
+
+export function portableDeliveryCard(card: PreviewCard, assets: PreviewAsset[], options: ScriptVideoDeliveryOptions) {
+  return prepareDelivery(card, assets, options).portable
 }
 
 function openingFrameFile(imageIndex?: number) {
@@ -124,7 +155,8 @@ export async function exportPreviewPackage(
     ...options, continuation: context.continuations?.[card.id] ?? options.continuation,
     lightingRanges: context.lightingRanges?.[card.id] ?? options.lightingRanges,
   })
-  const files: Array<{ name: string; bytes: Uint8Array }> = [
+  const prepared = cards.map(card => prepareDelivery(card, assets, cardOptions(card)))
+  const files: ZipEntry[] = [
     {
       name: '分镜脚本.md',
       bytes: encoder.encode(exportMarkdown(cards, assets, { ...context, delivery: options })),
@@ -137,7 +169,7 @@ export async function exportPreviewPackage(
             workflow: 'script-to-video',
             schemaVersion: 2,
             production: context.production,
-            cards: cards.map(card => portableDeliveryCard(card, assets, cardOptions(card))),
+            cards: prepared.map(item => item.portable),
             assets: assets.map(({ image, ...asset }) => asset),
           },
           null,
@@ -146,14 +178,12 @@ export async function exportPreviewPackage(
       ),
     },
   ]
-  for (const [cardIndex, card] of cards.entries()) {
+  for (const [cardIndex, { delivery, portable, videoFiles, voiceOffset }] of prepared.entries()) {
     const folder = `片段${String(cardIndex + 1).padStart(2, '0')}`
-    const delivery = buildScriptVideoDelivery(card, assets, cardOptions(card))
     const jimeng = options.provider === 'jimeng'
-    const voiceOffset = jimeng ? delivery.images.length + Number(!!delivery.openingFrame?.imageIndex) + delivery.lightingImages.length : 0
     files.push({
       name: `${folder}/视频提示词.txt`,
-      bytes: encoder.encode(jimeng ? formatJimengScriptPrompt(delivery.prompt, voiceOffset, delivery.voices.length) : delivery.prompt),
+      bytes: encoder.encode(portable.prompt),
     })
     for (const [index, asset] of delivery.images.entries()) {
       const url = context.referenceImages?.[asset.image] || asset.image
@@ -177,6 +207,14 @@ export async function exportPreviewPackage(
       if (!response.ok) throw new Error('场景光线参考图读取失败')
       const index = delivery.images.length + Number(!!delivery.openingFrame?.imageIndex) + i + 1
       files.push({ name: `${folder}/${lightingFrameFile(index)}`, bytes: new Uint8Array(await response.arrayBuffer()) })
+    }
+    for (const [index, video] of delivery.videos.entries()) {
+      const response = await fetch(video.url)
+      if (!response.ok) throw new Error(`参考视频读取失败：${video.name}`)
+      const blob = await response.blob()
+      if (!blob.size) throw new Error(`参考视频为空：${video.name}`)
+      const checksum = crc32(new Uint8Array(await blob.arrayBuffer()))
+      files.push({ name: `${folder}/${videoFiles[index]!.file}`, blob, checksum })
     }
     const voiceFiles = new Map<string, { file: string; roles: string[] }>()
     for (const { asset, roles } of delivery.voices) {

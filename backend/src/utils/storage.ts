@@ -89,6 +89,20 @@ export async function saveUploadedFile(data: ArrayBuffer | Buffer, subDir: strin
   return `static/${subDir}/${filename}`
 }
 
+/** Only hand decoders and ZIP writers regular files directly under the uploads directory. */
+export async function resolveUploadedFile(url: string, maxBytes: number) {
+  const name = /^\/static\/uploads\/([^/\\:?#\u0000-\u001f]+)$/u.exec(url)?.[1]
+  if (!name || name.startsWith('.')) return
+  try {
+    const root = await fs.promises.realpath(STORAGE_ROOT)
+    const input = path.join(root, 'uploads', name)
+    const stat = await fs.promises.lstat(input)
+    if (stat.isFile() && stat.size > 0 && stat.size <= maxBytes && await fs.promises.realpath(input) === input) {
+      return { input, stat }
+    }
+  } catch { return }
+}
+
 /**
  * 获取本地文件的绝对路径
  */

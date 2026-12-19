@@ -17,13 +17,20 @@ export function isAgyCliConfigId(configId?: number | null): boolean {
   return configId === AGY_CLI_VIRTUAL_CONFIG_ID
 }
 
+function isAgyCliDisabled(): boolean {
+  return process.env.AGY_CLI_DISABLED?.trim() === '1'
+    || (process.env.NODE_ENV === 'production' && process.env.HUOBAO_DESKTOP !== '1')
+}
+
 export function resolveAgyCliBinary(): string {
+  if (isAgyCliDisabled()) throw new AccessControlError('此环境已禁用 Agy CLI', 403, 'AGY_CLI_FORBIDDEN')
   const configured = process.env.AGY_CLI_BIN?.trim()
   if (configured) return configured
   return path.join(os.homedir(), '.local', 'bin', process.platform === 'win32' ? 'agy.exe' : 'agy')
 }
 
 export function isAgyCliBinaryAvailable(): boolean {
+  if (isAgyCliDisabled()) return false
   const binary = resolveAgyCliBinary()
   if (!path.isAbsolute(binary)) return false
   try {
@@ -44,7 +51,7 @@ export function getAgyCliMaxConcurrency(): number {
 
 /**
  * Single-owner access gate for local Antigravity CLI usage:
- * - AGY_CLI_DISABLED=1 disables unconditionally.
+ * - Production servers and AGY_CLI_DISABLED=1 always deny access, including the owner.
  * - AGY_OWNER_USER=<username>:
  *   - Under enforced multi-account mode: ONLY that exact username is allowed.
  *   - Under unenforced local/desktop single-user mode: allowed on loopback.
@@ -53,7 +60,7 @@ export function getAgyCliMaxConcurrency(): number {
  *   - Remote/public multi-user gateway requests are always denied.
  */
 export function isAgyCliAllowed(ctx: AccessContext | undefined = getCurrentAccessContext()): boolean {
-  if (process.env.AGY_CLI_DISABLED?.trim() === '1') return false
+  if (isAgyCliDisabled()) return false
   if (!ctx) return false
 
   const ownerUser = process.env.AGY_OWNER_USER?.trim()

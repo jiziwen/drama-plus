@@ -59,6 +59,7 @@ function select(val: string | number) {
   background: transparent; color: var(--text-3); font-size: 12px; font-weight: 500;
   cursor: pointer; transition: all .16s ease; text-align: center;
 }
+.base-segmented:not(.is-disabled) .base-seg-item:disabled { opacity: .45; cursor: not-allowed; }
 .base-seg-item:hover:not(:disabled):not(.is-active) {
   color: var(--text-1); background: var(--bg-hover);
 }

@@ -112,7 +112,6 @@ export function createAgyWorkflowRoutes(store: ScriptVideoStore) {
   })
 
   app.use('*', async (c, next) => {
-    if (c.req.path.endsWith('/status')) return next()
     try {
       assertAgyCliAllowed(resolveAccessContext(c))
       return await next()

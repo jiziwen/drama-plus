@@ -79,6 +79,8 @@
             v-if="selectedProjectId"
             type="button"
             class="btn btn-sm vp-agy-workbench-btn"
+            :disabled="!agyLocal"
+            :title="agyLocal ? undefined : 'Agy Agent 工作台仅限本机使用'"
             aria-haspopup="dialog"
             @click="agyWorkbenchOpen = true"
           >
@@ -2094,6 +2096,7 @@
       </dialog>
     </Teleport>
     <ScriptVideoAgyWorkbenchModal
+      v-if="agyLocal"
       :open="agyWorkbenchOpen"
       :project-id="selectedProjectId"
       :current-episode-number="currentEpisode?.number || 1"
@@ -2245,6 +2248,7 @@ import { aiConfigAPI, galleryAssetAPI, uploadAPI } from '~/composables/useApi'
 import { prepareImageUpload } from '~/utils/prepareImageUpload'
 import { useProjectVoiceWork, type VoiceWorkItem } from '~/composables/useProjectVoiceWork'
 import { resolveTextModelSelection } from '~/utils/text-model-selection'
+import { agyLocal } from '~/utils/agyAvailability'
 import { fetchAgyCliTextOptions } from '~/utils/agyCliClient'
 import type { ExistingScriptEpisode, PlannedScriptImportItem } from '~/utils/scriptVideoScriptImport'
 import type { ProjectSettingsTab } from '~/components/ScriptVideoProjectSettingsModal.vue'

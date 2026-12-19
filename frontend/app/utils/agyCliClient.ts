@@ -1,3 +1,4 @@
+import { agyLocal } from './agyAvailability'
 import { api } from '~/composables/useApi'
 
 export interface AgyCliTextModelChoice {
@@ -24,6 +25,7 @@ export interface AgyCliStatus {
 }
 
 export async function fetchAgyCliStatus(): Promise<AgyCliStatus> {
+  if (!agyLocal) return { enabled: false, models: [] }
   try {
     const data = await api.get<AgyCliStatus>('/agy-cli/status')
     if (!data?.enabled || !data.configId || !Array.isArray(data.models)) {

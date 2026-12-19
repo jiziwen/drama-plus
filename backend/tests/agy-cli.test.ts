@@ -16,6 +16,8 @@ const {
   getAgyCliMaxConcurrency,
   isAgyCliAllowed,
   isAgyCliConfigId,
+  isAgyCliBinaryAvailable,
+  resolveAgyCliBinary,
   parseTextSelectionKey,
   resolveScriptVideoTextSelection,
 } = await import('../src/services/agy-cli-access.js')
@@ -34,6 +36,8 @@ const { runWithAccessContext } = await import('../src/services/user-access.js')
 const agyCliRoute = (await import('../src/routes/agy-cli.js')).default
 
 const savedEnv = {
+  NODE_ENV: process.env.NODE_ENV,
+  HUOBAO_DESKTOP: process.env.HUOBAO_DESKTOP,
   AGY_OWNER_USER: process.env.AGY_OWNER_USER,
   AGY_CLI_DISABLED: process.env.AGY_CLI_DISABLED,
   AGY_CLI_BIN: process.env.AGY_CLI_BIN,
@@ -106,6 +110,37 @@ test('isAgyCliAllowed enforces single-owner and local-loopback isolation', () =>
     { configId: 42, model: 'gpt-6.2-sol', fellBackFromAgy: false },
   )
   restoreEnv()
+})
+
+test('production blocks Agy for the owner and rejects workflow calls before any work', async () => {
+  const { createAgyWorkflowRoutes } = await import('../src/routes/agy-workflow.js')
+  const workflow = createAgyWorkflowRoutes({} as Parameters<typeof createAgyWorkflowRoutes>[0])
+  const owner = makeCtx({ enforce: true, username: 'owner' })
+  try {
+    process.env.NODE_ENV = 'production'
+    delete process.env.HUOBAO_DESKTOP
+    process.env.AGY_CLI_DISABLED = '0'
+    process.env.AGY_OWNER_USER = 'owner'
+    process.env.AGY_CLI_BIN = process.execPath
+    assert.equal(isAgyCliAllowed(owner), false)
+    assert.equal(isAgyCliBinaryAvailable(), false)
+    assert.throws(() => resolveAgyCliBinary(), /禁用/)
+    for (const route of [agyCliRoute, workflow]) {
+      const status = await route.request('/status')
+      assert.equal(status.status, 200)
+      assert.equal((await status.json()).data.enabled, false)
+    }
+    assert.equal((await agyCliRoute.request('/refresh-models', { method: 'POST' })).status, 403)
+    assert.equal((await workflow.request('/novel-to-script', { method: 'POST' })).status, 403)
+    assert.equal((await workflow.request('/jobs/status')).status, 403)
+    process.env.HUOBAO_DESKTOP = '1'
+    assert.equal(isAgyCliAllowed(owner), true)
+    assert.equal(isAgyCliBinaryAvailable(), true)
+    process.env.AGY_CLI_DISABLED = '1'
+    assert.equal(isAgyCliAllowed(owner), false)
+  } finally {
+    restoreEnv()
+  }
 })
 
 test('protocol parsers handle models, macOS scutil proxy, selection keys, and error classes', () => {

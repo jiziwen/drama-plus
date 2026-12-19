@@ -13,7 +13,7 @@
           v-if="!projectId"
           v-model="novelMode"
           :options="[
-            { value: 'agy-skill', label: 'Agy Skill 标准剧本' },
+            { value: 'agy-skill', label: agyLocal ? 'Agy Skill 标准剧本' : 'Agy Skill 标准剧本（仅本机）', disabled: !agyLocal },
             { value: 'classic', label: '经典拆章分镜' },
           ]"
           aria-label="小说转剧本模式切换"
@@ -27,7 +27,7 @@
       </div>
     </header>
 
-    <AgyNovelScriptWorkspace v-if="novelMode === 'agy-skill' && !projectId" />
+    <AgyNovelScriptWorkspace v-if="agyLocal && novelMode === 'agy-skill' && !projectId" />
 
     <template v-else>
 
@@ -314,6 +314,7 @@
 import { ArrowLeft, ArrowRight, BookOpen, Check, CircleAlert, Clapperboard, Download, Images, LoaderCircle, Plus, RotateCcw, Sparkles, Trash2, Upload } from 'lucide-vue-next'
 import type { NovelAssetKind, NovelChapter, NovelCommand, NovelPace, NovelProject, NovelProjectSummary } from '../../../backend/src/services/novel-storyboard-types'
 import type { ProjectModelKind, ProjectModelOption, ProjectModelSelection } from '../../../backend/src/services/project-model-options'
+import { agyLocal } from '~/utils/agyAvailability'
 import AgyNovelScriptWorkspace from '~/components/AgyNovelScriptWorkspace.vue'
 import BaseSegmentedControl from '~/components/BaseSegmentedControl.vue'
 import { novelStoryboardAPI, taskAPI } from '~/composables/useApi'
@@ -324,7 +325,7 @@ const router = useRouter()
 const { open: openSettings, revision: settingsRevision } = useSettingsPanel()
 const modelLabel = useModelLabel()
 const projectId = computed(() => typeof route.query.project === 'string' ? route.query.project : '')
-const novelMode = ref<'agy-skill' | 'classic'>('agy-skill')
+const novelMode = ref<'agy-skill' | 'classic'>(agyLocal ? 'agy-skill' : 'classic')
 const directoryQuery = computed(() => {
   const { project: _selected, ...query } = route.query
   return query

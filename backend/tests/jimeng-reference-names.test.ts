@@ -54,7 +54,12 @@ switch (command) {
     ok({ resourceId: resource.resourceId, mediaType: resource.kind })
     break
   }
-  case 'model list': ok({ items: [{ model: 'seedance_2.5', displayName: 'Seedance 2.5' }] }); break
+  case 'model ls':
+  case 'model list': ok({ items: [
+    { model: 'seedance_2.5', displayName: 'Seedance 2.5' },
+    { model: 'seedance_2.6', displayName: '即梦 Seedance 2.6' },
+    { model: 'seedance_2.6_flash', displayName: '即梦 Seedance 2.6 Flash' },
+  ] }); break
   case 'node create': {
     const references = args.filter(arg => arg.startsWith('--ref=res:')).map(arg => {
       const id = arg.slice('--ref=res:'.length)
@@ -76,7 +81,7 @@ switch (command) {
   default: throw Error('Unexpected mock command: ' + command)
 }
 `, { mode: 0o700 })
-  const { prepareJimengVideo } = await import('../src/services/jimeng-video.js')
+  const { prepareJimengVideo, clearJimengMediaCache } = await import('../src/services/jimeng-video.js')
   const { runJimengVideo, uploadJimengReference } = await import('../src/services/jimeng-cli.js')
   const config: AIConfig = { provider: 'jimeng', model: 'jimeng-seedance-2.5', baseUrl: '', apiKey: '' }
   const images = Array.from({ length: 8 }, () => `/static/uploads/${randomUUID()}.png`)
@@ -87,6 +92,7 @@ switch (command) {
   const originalNames = await fs.readdir(uploads)
   const originalHashes = await Promise.all(originalNames.map(async name => createHash('sha256').update(await fs.readFile(path.join(uploads, name))).digest('hex')))
   const reset = async (state: Record<string, unknown> = {}) => {
+    clearJimengMediaCache()
     await fs.writeFile(stateFile, JSON.stringify({ uploads: [], ...state }))
     await fs.writeFile(logFile, '')
   }
@@ -133,6 +139,25 @@ switch (command) {
     const saved = await state()
     assert.deepEqual(saved.uploads.map((resource: any) => resource.name), ['图片1', '图片2', '视频3', '音频4'])
     assert.equal(saved.generation.prompt, `参考{{res:${saved.uploads[1].resourceId}}}和{{res:${saved.uploads[2].resourceId}}}，使用{{res:${saved.uploads[3].resourceId}}}。`)
+  })
+
+  for (const [model, canonical, resolution] of [
+    ['jimeng-seedance-2.6', 'seedance_2.6', '4K'],
+    ['jimeng-seedance-2.6-flash', 'seedance_2.6_flash', '1080P'],
+  ]) await t.test(`${model} 使用准确的 CLI 模型名，按附件顺序绑定 30 秒多模态草稿`, async () => {
+    await reset()
+    await prepareJimengVideo(input('让@图片1按@视频2移动，参考@音频1。', {
+      duration: 30, resolution, aspectRatio: '21:9',
+      referenceImageUrls: images.slice(0, 1), referenceVideoUrls: [video, video], referenceAudioUrls: audios.slice(0, 1),
+    }), { ...config, model })
+    const { uploads, generation } = await state()
+    assert.deepEqual(uploads.map((resource: any) => resource.name), ['图片1', '视频2', '视频3', '音频4'])
+    assert.equal(generation.model, canonical)
+    assert.equal(generation.mode, 'm2v')
+    assert.equal(generation.durationSeconds, 30)
+    assert.equal(generation.resolution, resolution)
+    assert.equal(generation.ratio, '21:9')
+    assert.equal(generation.prompt, `让{{res:${uploads[0].resourceId}}}按{{res:${uploads[2].resourceId}}}移动，参考{{res:${uploads[3].resourceId}}}。`)
   })
 
   await t.test('首尾帧命名、官方提示词重建与已保存任务恢复不改变引用身份', async () => {

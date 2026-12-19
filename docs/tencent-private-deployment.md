@@ -413,6 +413,8 @@ Linux 镜像构建会从 [Updream CLI 0.2.0 官方发行包](https://www.bilibil
 
 如 LibTV 要求人机验证，按官方安装包的 `commands/login.md` 完成验证。需要在终端登录时，使用运行应用的系统用户和同一个 `LIBTV_CONFIG_DIR`。登录后回到设置刷新账号，点击「准备画布」。也可以在服务端通过 `LIBTV_PROJECT_ID` 指定已有画布。
 
-`libtv model search 'Seedance 2.5' --type video` 可查模型，`libtv project <画布 UUID>` 可验登录和画布权限，两条命令都不提交生成。视频生成由登录该 LibTV CLI 的账号结算，生成任务会复用既有的任务列表和成片回填。
+`libtv model search 'Seedance 2.6' --type video` 可查模型，`libtv project <画布 UUID>` 可验登录和画布权限，两条命令都不提交生成。视频生成由登录该 LibTV CLI 的账号结算，生成任务会复用既有的任务列表和成片回填。
+
+已有 LibTV 服务可在「查看账号」中添加 Seedance 2.6 和 Seedance 2.6 Flash 后保存。两款均支持 4–30 秒，参考视频和参考音频各自总长最多 30 秒。标准版支持最多 30 张图片、10 段视频、10 段音频，最高 4K，参考视频时长计入计费总时长。Flash 支持最多 10 张图片、5 段视频、5 段音频，最高 1080P。可用 `libtv model star-video2.6` 和 `libtv model star-video2.6-flash` 分别核对参数。
 
 LibTV 的 CLI 生成等待及同画布排队均设有时限。超时后保留原画布和任务编号，可点「查询原任务」获取平台真实状态及已完成的视频；该操作不再次提交生成。画布快照可能停留在旧状态，应用会用原账号查询官方任务进度接口。平台确认失败时显示具体原因，未确认时保留查询入口。

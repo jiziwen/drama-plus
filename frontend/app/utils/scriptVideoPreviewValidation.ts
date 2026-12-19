@@ -64,6 +64,7 @@ function cardInspectionSignature(card: PreviewCard, assets: readonly PreviewAsse
     card.manualReferenceAssetIds?.join(',') ?? '',
     card.excludedAssetIds?.join(',') ?? '',
     card.excludeBlackVideoReference ? '1' : '0',
+    card.referenceVideos?.map(video => video.url).join(',') ?? '',
     card.characters ?? '',
     card.promptNeedsSync ? '1' : '0',
     card.manuallyAdded ? '1' : '0',

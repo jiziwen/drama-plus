@@ -48,6 +48,7 @@ import {
 import { isTextModelInputLimit } from './text-model-input-limit.js'
 import { isUnbilledEmptyUpstreamError } from './script-video-model-error.js'
 import type { ScriptVideoAssetExtractionTemplate } from './script-video-asset-extraction-mode.js'
+import { createAgyWarmAssetExtractionRunner } from './agy-asset-extraction-session.js'
 import { isAgyCliConfigId } from './agy-cli-access.js'
 import { textModelJsonOptions } from './text-model-structured-output.js'
 
@@ -235,6 +236,11 @@ async function createRunner(input: ExtractionInput): Promise<ScriptVideoAssetExt
     throw new Error('所选文字模型不可用，请核对项目模型和服务配置。', { cause })
   })
   const isAgyCli = isAgyCliConfigId(input.configId)
+  if (isAgyCli) {
+    const warmRun = createAgyWarmAssetExtractionRunner(resolved.model.modelId)
+    return ({ instructions, message, signal }) =>
+      warmRun({ instructions, message, signal, responseFormat: extractionJsonOptions.responseFormat })
+  }
   return async ({ instructions, message, signal }) => {
     const timeout = AbortSignal.timeout(isAgyCli ? AGY_CLI_TEXT_TIMEOUT_MS : SCRIPT_VIDEO_TEXT_TIMEOUT_MS)
     const controller = new AbortController()

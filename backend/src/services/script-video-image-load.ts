@@ -1,3 +1,4 @@
+import { execFile } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { availableParallelism, cpus, freemem, totalmem } from 'node:os'
 
@@ -81,14 +82,34 @@ export async function linuxImageMetrics(read = readMetric) {
   return { cpuMicros, cores, available, containerMemory }
 }
 
+// macOS 的 os.freemem() 仅含完全未用页，忽略了可随时回收的 inactive/speculative/purgeable 缓存页。
+export function parseDarwinVmStatAvailable(output: string): number {
+  const pageSize = Number(/page size of (\d+) bytes/u.exec(output)?.[1] ?? 0)
+  if (!Number.isFinite(pageSize) || pageSize <= 0) return 0
+  const pages = (label: string) => Number(new RegExp(`^Pages ${label}:\\s+(\\d+)`, 'mu').exec(output)?.[1] ?? 0)
+  const reclaimable = pages('free') + pages('inactive') + pages('speculative') + pages('purgeable')
+  return reclaimable > 0 ? reclaimable * pageSize : 0
+}
+
+async function darwinAvailableMemory(): Promise<number> {
+  return new Promise(resolve => {
+    execFile('/usr/bin/vm_stat', { timeout: 1_500 }, (err, stdout) => {
+      if (err || !stdout) return resolve(0)
+      resolve(parseDarwinVmStatAvailable(stdout))
+    })
+  })
+}
+
 async function readResources() {
   const linux = process.platform === 'linux' ? await linuxImageMetrics() : undefined
+  const darwinAvailable = process.platform === 'darwin' ? await darwinAvailableMemory() : 0
   let total = 0, idle = 0
   for (const { times } of cpus()) {
     total += times.user + times.nice + times.sys + times.irq + times.idle
     idle += times.idle
   }
-  const memory = Math.max(1 - (linux?.available || freemem()) / totalmem(), linux?.containerMemory || 0)
+  const available = linux?.available || Math.max(darwinAvailable, freemem())
+  const memory = Math.max(1 - available / totalmem(), linux?.containerMemory || 0)
   return { total, idle, memory, linux, time: performance.now() }
 }
 

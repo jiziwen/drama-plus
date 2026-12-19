@@ -49,10 +49,14 @@ FRAME_AUDIT_SCHEMA = {
     "properties": {
         "cardId": {"type": "string"},
         "tailOff": {"type": "boolean"},
+        # Candidate number (#1..#6) on the tail sheet; seconds/source are derived from it.
+        "tailIndex": {"type": ["integer", "null"]},
         "tailSourceCardId": {"type": ["string", "null"]},
         "tailSec": {"type": ["number", "null"]},
         "styleOff": {"type": "boolean"},
         "styleShot": {"type": ["integer", "null"]},
+        # Candidate number (#1..#6) on the style sheet; seconds/source are derived from it.
+        "styleIndex": {"type": ["integer", "null"]},
         "styleSourceCardId": {"type": ["string", "null"]},
         "styleSec": {"type": ["number", "null"]},
         "reason": {"type": "string"},
@@ -158,9 +162,14 @@ def build_frame_audit_prompt(
         "请用 `read_file` 真实查看以下 2×3 接触表图片，结合目标段首镜与全段提示词，决定最稳妥的「尾帧锁定」与「风格光影参考」配置：",
         "",
         "## 核心审帧铁律",
-        "1. **尾帧锁定（tail）**：仅当目标段首镜与上段末镜为【同场同景直接续接】且 2×3 接触表中有构图清晰、无运动糊脸、无转场黑屏、光线/人物一致的帧时才锁定；若切场、切大景别、或接触表里人物/光线/站位与首镜冲突，坚决 `tailOff: true`。",
-        "2. **防夜景/暗光串染（style）**：绝不从暗洞/室内/夜戏画面取风格参考给明亮白天室外段！仅在需要统一明亮室外或同空间色调且接触表中有干净清晰代表帧时开启 `styleOff: false`（`styleShot: 1`），否则 `styleOff: true`。",
-        "3. **严守精准时间戳**：若开启锁定，必须严格填写对应 manifest JSON 中的候选 `seconds` 数值（禁止自己编造时间）。",
+        "1. **只能从候选里选**：接触表每格左上角印有 `#编号`。开启锁定时必须填 `tailIndex` / `styleIndex`（即候选清单里的 `index`），秒数与来源段由调度器按编号自动反查。禁止自己编造秒数，禁止填 `0` 或 `0.00` 秒；不在候选清单里的选择会被直接丢弃并按不垫处理。",
+        "2. **尾帧锁定（tail）**：仅当目标段首镜与上段末镜为【同场同景直接续接】且接触表中有构图清晰、无运动糊脸、无转场黑屏、人物未闭眼/大张嘴的帧时才锁定；切场、切大景别、或人物/光线/站位与首镜冲突，坚决 `tailOff: true`。",
+        "3. **风格参考（style）只借光线影调，选帧顺序**：",
+        "   - 最优先：人物最少、环境最完整的全景/大中景（建筑空间、日光方向与色温一目了然）；候选来自同场多段时，在所有段里挑这样的一张；",
+        "   - 其次：出场人物、站位、朝向、服饰都与目标段一致的清晰中景；",
+        "   - 不选：过肩前景、强方向双人/多人对峙中近景、含目标段不出场的显眼人物、闭眼/大张嘴/运动模糊/穿帮帧；",
+        "   - 绝不从暗洞/室内/夜戏画面取参考给明亮白天室外段；全部候选都不合格时 `styleOff: true`（宁可不垫）。",
+        "4. 在 `reason` 里写明所选编号的画面：景别、画面里有哪些人、为什么合格（或为什么全部不垫）。",
         "",
     ]
     if tail_sheet_path:

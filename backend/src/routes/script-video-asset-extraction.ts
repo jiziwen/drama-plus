@@ -1,4 +1,5 @@
 import { stripCharacterLayout } from '../services/script-video-asset-image-prompt.js'
+import { resolveLatestProjectStylePreset } from '../services/agy-workflow-style.js'
 import { randomUUID } from 'node:crypto'
 import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
@@ -442,7 +443,7 @@ export function registerScriptVideoAssetExtractionRoutes(
       const { job, run } = jobs.start(id, {
         sources, model, configId,
         existingAssets: buildScriptVideoExtractionExistingAssets(project.assets),
-        style: project.settings?.stylePreset?.prefix,
+        style: resolveLatestProjectStylePreset(project.settings?.stylePreset)?.prefix,
         ...(customTemplate && { customTemplate }),
       }, restartJobId, { scopeKey })
       if (!run) return success(c, job)
@@ -478,7 +479,7 @@ export function registerScriptVideoAssetExtractionRoutes(
         return success(c, { status: 'up-to-date' as const, started: 0, concurrency, jobs: jobs.list(id) })
       }
       const existingAssets = buildScriptVideoExtractionExistingAssets(project.assets)
-      const style = project.settings?.stylePreset?.prefix
+      const style = resolveLatestProjectStylePreset(project.settings?.stylePreset)?.prefix
       let startedCount = 0
       for (const episode of targets) {
         const script = scriptVideoEpisodeAssetScript(episode)

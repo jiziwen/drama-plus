@@ -643,7 +643,7 @@ export function validateLibTVVideo(params: GenerateVideoParams) {
   if (params.referenceFileUrl || params.referenceLinkUrl) throw new LibTVCliError('LibTV Seedance 参考素材须为项目内图片、视频或音频')
   const duration = params.duration ?? 5
   const resolution = (params.resolution || model.defaultResolution).toLowerCase()
-  const ratio = params.aspectRatio || '16:9'
+  let ratio = params.aspectRatio || '16:9'
   if (!Number.isInteger(duration) || duration < model.minDuration || duration > model.maxDuration) {
     throw new LibTVCliError(`LibTV 所选模型支持 ${model.minDuration}–${model.maxDuration} 秒的整数时长`)
   }
@@ -666,6 +666,7 @@ export function validateLibTVVideo(params: GenerateVideoParams) {
     refs.push({ kind: 'image', source: params.firstFrameUrl })
     if (params.lastFrameUrl) refs.push({ kind: 'image', source: params.lastFrameUrl })
     mode = 'frames2video'
+    if ('frameRatio' in model && model.frameRatio) ratio = model.frameRatio
   }
   if (images.length > model.images || videos.length > model.videos || audios.length > model.audios || refs.length > model.maxReferences) {
     throw new LibTVCliError('参考素材数量超过所选 LibTV 模型的限制')
@@ -731,12 +732,14 @@ export async function createLibTVVideoNode(params: GenerateVideoParams, taskId: 
     const media: { kind: MediaKind; key: string; cacheKey: string; fromCache: boolean }[] = []
     for (const [index, ref] of input.refs.entries()) {
       const cacheKey = `${profileId}:${project}:${ref.kind}:${hashes[index]}`
-      const fromCache = !skipCache && libtvMediaCache.has(cacheKey)
+      // Each --left attachment in one shot needs its own node, even for identical uploads.
+      const canReuse = !skipCache && !media.some(item => item.cacheKey === cacheKey)
+      const fromCache = canReuse && libtvMediaCache.has(cacheKey)
       const uploadOnce = () => retryTransientVideoCli(
         async () => returnedNode(await runLibTVCli(['upload', `${name}-${index + 1}`, '--project', project, '--type', ref.kind, '--file', files[index]])),
         { maxAttempts: 2, shouldRetry: isTransientLibTVTimeout },
       )
-      const key = skipCache ? await uploadOnce() : await libtvMediaCache.getOrUpload(cacheKey, uploadOnce)
+      const key = canReuse ? await libtvMediaCache.getOrUpload(cacheKey, uploadOnce) : await uploadOnce()
       media.push({ kind: ref.kind, key, cacheKey, fromCache })
     }
     return media

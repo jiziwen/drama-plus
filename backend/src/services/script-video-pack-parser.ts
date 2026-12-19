@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { ScriptVideoStoreError } from './script-video-store.js'
 import { scriptVideoVoiceProfileSchema } from './script-video-project-voices.js'
 import { isScriptVideoVoiceAssetKind } from './script-video-voice-profile.js'
+import { isPackVideo, MAX_PACK_VIDEO_BYTES, packReferenceVideosSchema, validatePackVideos } from './script-video-pack-videos.js'
 
 const MAX_ZIP_ENTRIES = 500
 const MAX_ZIP_UNCOMPRESSED_BYTES = 200 * 1024 * 1024
@@ -90,6 +91,7 @@ const packSegmentSchema = z.object({
   manualAssetNames: z.array(z.string().trim().min(1).max(180)).max(80).optional(),
   manualReferenceAssetNames: z.array(z.string().trim().min(1).max(180)).max(80).optional(),
   excludedAssetNames: z.array(z.string().trim().min(1).max(180)).max(80).optional(),
+  referenceVideos: packReferenceVideosSchema.optional(),
   excludeBlackVideoReference: z.boolean().optional(),
   manuallyAdded: z.boolean().optional(),
   preservePromptFormat: z.boolean().optional(),
@@ -197,6 +199,7 @@ export function validateDramaPackSemantics(parsed: ParsedDramaPack): string[] {
     }
     seenEpisodes.add(ep.number)
     for (const seg of ep.segments) {
+      validatePackVideos(seg, parsed.mediaFiles)
       const declared = /总时长[：:]\s*(\d+(?:\.\d+)?)\s*[秒s]/u.exec(seg.prompt)
       if (declared && Math.abs(Number(declared[1]) - seg.duration) > 0.01) {
         warnings.push(`第${ep.number}集「${seg.title}」正文声明总时长（${declared[1]}秒）与卡片时长（${seg.duration}秒）不一致`)
@@ -268,7 +271,7 @@ function readZipEntries(buffer: Buffer): Promise<Map<string, Buffer>> {
           return
         }
         const manifest = isPackManifest(normalized)
-        const limit = manifest ? MAX_PACK_UPLOAD_BYTES : MAX_SINGLE_MEDIA_BYTES
+        const limit = manifest ? MAX_PACK_UPLOAD_BYTES : isPackVideo(normalized) ? MAX_PACK_VIDEO_BYTES : MAX_SINGLE_MEDIA_BYTES
         const checkSize = (size: number) => {
           if (size > limit) {
             fail(new ScriptVideoStoreError(

@@ -25,6 +25,7 @@ def _load_mod(name: str, file_path: Path):
 wf_cli = _load_mod("wf_cli", SCRIPTS_DIR / "wf_cli.py")
 wf_prompts = _load_mod("wf_prompts", SCRIPTS_DIR / "wf_prompts.py")
 wf_state = _load_mod("wf_state", SCRIPTS_DIR / "wf_state.py")
+wf_frame_audit = _load_mod("wf_frame_audit", SCRIPTS_DIR / "wf_frame_audit.py")
 
 PROJECT_ID = args.get("projectId", "project-50afac8e-2cd4-47e8-8191-1d8340e7a00d")
 SCRATCH_ROOT = args.get(
@@ -66,61 +67,19 @@ async def run_agent_with_retry(make_coro, label: str, max_attempts: int = 4):
 
 async def audit_and_enqueue_card(ep: wf_state.EpisodeRun, card: wf_state.CardItem) -> None:
     card.status = "auditing"
-    sheets_dir = str(Path(ep.work_dir) / "sheets")
-    Path(sheets_dir).mkdir(parents=True, exist_ok=True)
-    try:
-        tail_sheet_path, tail_manifest_json = None, None
-        if card.needs_tail_from and card.needs_tail_from in ep.ready_card_ids:
-            m = await cli.sheet(PROJECT_ID, ep.episode_id, card.needs_tail_from, sheets_dir, mode="tail")
-            tail_sheet_path = m.get("sheetPath")
-            tail_manifest_json = json.dumps(m, ensure_ascii=False, indent=2)
 
-        style_sheet_path, style_manifest_json = None, None
-        if card.needs_style_from and card.needs_style_from in ep.ready_card_ids:
-            m = await cli.sheet(PROJECT_ID, ep.episode_id, card.needs_style_from, sheets_dir, mode="style")
-            style_sheet_path = m.get("sheetPath")
-            style_manifest_json = json.dumps(m, ensure_ascii=False, indent=2)
-
-        if not tail_sheet_path and not style_sheet_path:
-            state.enqueue_card(card, priority=1)
-            return
-
-        prompt = wf_prompts.build_frame_audit_prompt(
-            ep_num=ep.episode_num,
-            target_card_id=card.card_id,
-            target_card_index=card.card_index,
-            target_prompt=ep.prompts_by_card.get(card.card_id, ""),
-            tail_sheet_path=tail_sheet_path,
-            tail_manifest_json=tail_manifest_json,
-            style_sheet_path=style_sheet_path,
-            style_manifest_json=style_manifest_json,
-        )
+    async def run_audit_agent(prompt: str, role: str) -> dict:
         async with audit_sem:
-            decision = await run_agent_with_retry(
-                lambda: agent(
-                    prompt,
-                    schema=wf_prompts.FRAME_AUDIT_SCHEMA,
-                    role=f"Ep{ep.episode_num} FrameAudit C{card.card_index}",
-                    model="inherit",
-                ),
-                f"Ep{ep.episode_num} FrameAudit C{card.card_index}",
+            return await run_agent_with_retry(
+                lambda: agent(prompt, schema=wf_prompts.FRAME_AUDIT_SCHEMA, role=role, model="inherit"),
+                role,
             )
 
-        await cli.lock_frame(
-            PROJECT_ID, ep.episode_id, card.card_id,
-            tail_off=bool(decision.get("tailOff", True)),
-            tail_card=decision.get("tailSourceCardId") or card.needs_tail_from,
-            tail_sec=decision.get("tailSec"),
-            style_off=bool(decision.get("styleOff", True)),
-            style_shot=decision.get("styleShot") or card.style_shot or 1,
-            style_card=decision.get("styleSourceCardId") or card.needs_style_from,
-            style_sec=decision.get("styleSec"),
-        )
-        card.locked_note = decision.get("reason", "")[:120]
-        log(
-            f"[Ep{ep.episode_num} C{card.card_index}] 审帧锁帧完成: "
-            f"tail={'OFF' if decision.get('tailOff') else str(decision.get('tailSec')) + 's'}, "
-            f"style={'OFF' if decision.get('styleOff') else str(decision.get('styleSec')) + 's'}"
+    try:
+        # Candidate-only locking: an answer that is not on the contact sheet degrades to "no reference".
+        await wf_frame_audit.audit_and_lock(
+            ep, card, cli=cli, project_id=PROJECT_ID, prompts=wf_prompts,
+            run_audit_agent=run_audit_agent, log=log,
         )
         state.enqueue_card(card, priority=1)
     except Exception as exc:

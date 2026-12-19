@@ -250,7 +250,7 @@ test('续接和光线帧编号与专用语义集中在正文前，语音和素�
   assert.match(guide.prompt, /@图片5 是续接参考图。/u)
   assert.match(guide.prompt, /@图片6 是北城门的光线与影调参考图。/u)
   assert.match(guide.prompt, /以@图片5作为本段首帧.*手动选取的续接画面/u)
-  assert.match(guide.prompt, /用@图片6参考同场人物受光、阴影、曝光与色调/u)
+  assert.match(guide.prompt, /用@图片6参考同场人物的受光方向、阴影、曝光与色调/u)
   assert.ok(guide.prompt.indexOf('以@图片5') < guide.prompt.indexOf('暖色电影光线'))
   assert.ok(guide.prompt.indexOf('用@图片6') < guide.prompt.indexOf('暖色电影光线'))
   assert.doesNotMatch(bodyOf(guide.prompt), /@图片\d+/u)

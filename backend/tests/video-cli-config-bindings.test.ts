@@ -102,4 +102,13 @@ test('new configuration gets a dedicated account and editing leaves other creden
   assert.equal((await call(`/${b.id}`, 'DELETE')).status, 200)
   assert.deepEqual((await (await call('/', 'GET')).json()).data.map((row: { id: number }) => row.id), [a.id])
   assert.ok(listVideoCliAccounts('jimeng').some(account => account.id === b.video_cli_account_id))
+
+  const libtv = await call('/', 'POST', { service_type: 'video', provider: 'libtv', name: 'LibTV', model: ['star-video2.6'] })
+  assert.equal(libtv.status, 201)
+  const saved = (await libtv.json()).data
+  const models = ['star-video2.6', 'star-video2.6-flash']
+  const updated = await call('/' + saved.id, 'PUT', { model: models })
+  assert.equal(updated.status, 200)
+  assert.deepEqual((await updated.json()).data.model, models)
+  assert.equal((await call('/' + saved.id, 'PUT', { model: ['jimeng-seedance-2.6'] })).status, 400)
 })

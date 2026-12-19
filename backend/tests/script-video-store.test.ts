@@ -831,14 +831,30 @@ test('视频制作预检按保留的片段校验，允许主动删去原稿的�
   assert.ok(!missing.some(message => message.includes('乔安')), JSON.stringify(missing))
 }))
 
+test('风格预设接口按全局设置顺序返回预设，并将空模板放在末尾', async () => fixture(async store => {
+  const { createScriptVideoRoutes } = await import('../src/routes/script-video.js')
+  const { stylePresetSeeds } = await import('../src/db/sqlite-schema.js')
+  const { agySettingsStylePresetId } = await import('../src/services/agy-workflow-style.js')
+  const app = createScriptVideoRoutes(store)
+  const response = await app.request('http://localhost/style-presets')
+  assert.equal(response.status, 200)
+  const { data } = await response.json() as { data: unknown }
+  const expected = [...stylePresetSeeds]
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map(({ value, name, prompt }) => ({ id: agySettingsStylePresetId(value), name, prefix: prompt }))
+  assert.ok(expected.length > 0 && expected.every(preset => preset.prefix.trim().length > 0))
+  assert.deepEqual(data, [...expected, { id: 'empty', name: '空模板', prefix: '' }])
+}))
+
 // Real Hono endpoints, with delayed provider calls to expose races deterministically.
 test('AI and paid video jobs reject stale writes and prevent duplicate submission', async () => {
+  // 先在套件的隔离目录中初始化共享路由，避免它持有本用例临时目录中的数据库。
+  const { createScriptVideoRoutes } = await import('../src/routes/script-video.js')
   const dir = mkdtempSync(join(tmpdir(), 'script-video-routes-'))
   const previousDb = process.env.SQLITE_PATH, previousData = process.env.HUOBAO_DATA_DIR
   process.env.SQLITE_PATH = join(dir, 'test.sqlite3'); process.env.HUOBAO_DATA_DIR = dir
   const stores: ScriptVideoStore[] = []
   try {
-    const { createScriptVideoRoutes } = await import('../src/routes/script-video')
     const store = new ScriptVideoStore(join(dir, 'projects'))
     stores.push(store)
     let project = await store.create('并发测试', STYLE)
@@ -899,12 +915,6 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
     assert.equal(starts, 0)
     await store.mutate(project.id, record => { record.project.episodes[0].cards[0].promptNeedsSync = false; return { result: null, documentChanged: true } })
     assert.equal((await post(`${root}/validate`, { cardIds: ['missing'] })).status, 404)
-    const presets = await app.request('http://localhost/style-presets')
-    assert.equal(presets.status, 200)
-    const presetRows = ((await presets.json()) as any).data
-    assert.deepEqual(presetRows.map((row: any) => row.id), ['cool', 'warm', 'empty'])
-    assert.ok(presetRows.slice(0, 2).every((row: any) => typeof row.prefix === 'string' && row.prefix.length > 0))
-    assert.deepEqual(presetRows[2], { id: 'empty', name: '空模板', prefix: '' })
     const started = await post(`${root}/outline`, { stylePreset: STYLE_TWO })
     assert.equal(started.status, 201)
     const jobId = ((await started.json()) as any).data.id

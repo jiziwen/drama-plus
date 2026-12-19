@@ -56,6 +56,7 @@ def parse_standard_script(script_raw: str):
             ep_title = m0.group(2).strip()
 
     whitelist = set()
+    char_assets = set()
     orig_spoken = []  # Ordered list of (kind, speaker, exact_text)
     in_info_block = False
 
@@ -63,10 +64,13 @@ def parse_standard_script(script_raw: str):
         ln = raw_ln.strip()
         if not ln:
             continue
-        m_meta = re.match(r"^\*{0,2}(场景|人物|角色|道具|生物)\*{0,2}[：:]\s*(.+)$", ln)
+        m_meta = re.match(r"^\*{0,2}(场景|人物|角色|道具|生物|群众)\*{0,2}[：:]\s*(.+)$", ln)
         if m_meta:
+            kind_cn = m_meta.group(1)
             for item in split_meta_items(m_meta.group(2).strip()):
                 whitelist.add(item)
+                if kind_cn in ("人物", "角色", "群众"):
+                    char_assets.add(item)
             continue
 
         if ln.startswith("【信息音频："):
@@ -86,7 +90,39 @@ def parse_standard_script(script_raw: str):
                 txt = m_tri.group(4).strip()
                 orig_spoken.append(("DLG", spk, txt))
 
-    return ep_title, whitelist, orig_spoken
+    return ep_title, whitelist, char_assets, orig_spoken
+
+
+def load_project_assets_whitelist(json_path: pathlib.Path):
+    data = json.loads(json_path.read_text(encoding="utf-8-sig"))
+    items = data.get("assets", data) if isinstance(data, dict) else data
+    style_profile = data.get("styleProfile") if isinstance(data, dict) and isinstance(data.get("styleProfile"), dict) else None
+    whitelist = set()
+    char_assets = set()
+    scene_assets = set()
+    if isinstance(items, list):
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            name = str(item.get("name", "")).strip()
+            kind = str(item.get("kind", "")).strip().lower()
+            if not name:
+                continue
+            whitelist.add(name)
+            if kind in ("character", "crowd", "人物", "角色", "群众"):
+                char_assets.add(name)
+            elif kind in ("scene", "场景"):
+                scene_assets.add(name)
+    return whitelist, char_assets, scene_assets, style_profile
+
+
+def normalize_asset_pipe_spacing(text: str, known_names):
+    """Ensure `@AssetName｜` has a single ASCII space before `｜` so drama-plus mention parser never collides."""
+    names = sorted({n for n in known_names if n}, key=len, reverse=True)
+    if not names:
+        return text
+    pat = re.compile(r"@(" + "|".join(re.escape(n) for n in names) + r")([｜|])")
+    return pat.sub(r"@\1 \2", text)
 
 
 def strip_quoted_dialogue(ln: str) -> str:
@@ -106,9 +142,48 @@ def qc_and_build_episode(args):
         sys.exit(f"[FATAL] Script file not found: {script_path}")
 
     script_raw = script_path.read_text(encoding="utf-8-sig")
-    parsed_title, whitelist, orig_spoken = parse_standard_script(script_raw)
+    parsed_title, script_whitelist, char_assets, orig_spoken = parse_standard_script(script_raw)
     ep_title = args.title or parsed_title or f"第{ep_num}集"
     full_title = f"第{ep_num}集·{ep_title}" if not ep_title.startswith(f"第{ep_num}集") else ep_title
+
+    using_project_assets = False
+    scene_assets = set()
+    style_profile = None
+    if args.project_assets:
+        pa_path = pathlib.Path(args.project_assets)
+        if not pa_path.exists():
+            sys.exit(f"[FATAL] --project-assets file not found: {pa_path}")
+        proj_wl, proj_chars, proj_scenes, style_profile = load_project_assets_whitelist(pa_path)
+        if proj_wl:
+            using_project_assets = True
+            whitelist = set(proj_wl)
+            char_assets = set(proj_chars)
+            scene_assets = set(proj_scenes)
+        else:
+            whitelist = set(script_whitelist)
+    else:
+        whitelist = set(script_whitelist)
+
+    active_quality_sig = (
+        str(style_profile.get("qualitySignature", "")).strip()
+        if isinstance(style_profile, dict) and style_profile.get("qualitySignature")
+        else QUALITY_SIG
+    )
+    active_style_name = (
+        str(style_profile.get("name", "3D 漫剧")).strip()
+        if isinstance(style_profile, dict)
+        else "3D 漫剧"
+    )
+    allow_comic_impact = (
+        bool(style_profile.get("allowComicImpactFrames", True))
+        if isinstance(style_profile, dict)
+        else True
+    )
+    forbidden_style_terms = (
+        [str(t).strip() for t in style_profile.get("forbiddenTerms", []) if str(t).strip()]
+        if isinstance(style_profile, dict) and isinstance(style_profile.get("forbiddenTerms"), list)
+        else []
+    )
 
     for ea in args.extra_assets:
         whitelist.add(ea.strip().lstrip("@"))
@@ -149,7 +224,11 @@ def qc_and_build_episode(args):
         if axis_notes and re.findall(pat, axis_notes, re.M):
             errors.append(f"[Gate1-Markdown] Found '{label}' in axis-notes file.")
 
-    # --- GATE 2: Anti-Hallucination & Forbidden Vocabulary ---
+    # --- GATE 2: Anti-Hallucination, Anti-Blood-Tear / Glow-Eye & Forbidden Vocabulary ---
+    EYE_TEAR_GLOW_RE = re.compile(
+        r"眼底血丝|眼中血丝|红血丝|眼眶泛红|眼眶发红|面部汗珠|晶莹汗珠|眼角生理泪光|眼角泪光|热泪盈眶|"
+        r"双目放光|瞳孔骤燃|眼中精光|眼睛一亮|眼底寒芒|瞳孔亮起|瞳孔反光"
+    )
     for i, ln in enumerate(body.splitlines(), 1):
         chk = strip_quoted_dialogue(ln)
         if re.search(r"化作|化为|变成", chk):
@@ -162,16 +241,31 @@ def qc_and_build_episode(args):
             errors.append(f"[Gate2-RelativeDir] Line {i} has forbidden relative direction word: {ln[:90]}")
         if re.search(r"(?<![自非])主角|对手", chk):
             errors.append(f"[Gate2-PronounAlias] Line {i} uses forbidden alias '主角/对手': {ln[:90]}")
+        m_eye = EYE_TEAR_GLOW_RE.search(chk)
+        if m_eye:
+            errors.append(
+                f"[Gate2-EyeTearGlow] Line {i} has Seedance blood-tear/glow-eye trigger '{m_eye.group(0)}': {ln[:90]}"
+            )
+        if forbidden_style_terms:
+            # Strip negative prohibition clauses like '零3D建模/不使用漫画冲击帧/禁用...' before checking drift
+            pos_chk = re.sub(r"(?:不使用|严禁出现|禁用|禁止|绝不|无|零)[^，。；；\n]{0,18}", "", chk)
+            for term in forbidden_style_terms:
+                if term in pos_chk:
+                    errors.append(
+                        f"[Gate2-StyleViolation] Line {i} violates locked style '{active_style_name}' with forbidden term '{term}': {ln[:90]}"
+                    )
+                    break
 
-    # --- GATE 3: @Asset Whitelist Check ---
+    # --- GATE 3 & 12: @Asset Whitelist Check (Project Real Assets if provided, else Script Whitelist) ---
     found_assets = []
     for a in re.findall(r"@([^\s，。、；：！？（）()【】「」｜·\n]+)", body):
         if a not in found_assets:
             found_assets.append(a)
     unknown = [a for a in found_assets if a not in whitelist]
     if unknown:
+        src_label = "project asset library (--project-assets)" if using_project_assets else f"ep{ep_num:03d} script whitelist"
         errors.append(
-            f"[Gate3-UnknownAsset] Found @assets not in ep{ep_num:03d} script whitelist: {unknown} | Allowed: {sorted(whitelist)}"
+            f"[Gate3-UnknownAsset] Found @assets not in {src_label}: {unknown} | Allowed: {sorted(whitelist)}"
         )
 
     # --- GATE 4, 5, 6, 8: Segments, Timestamps, Fields, Speed, Density, Impact-Frame Integrity ---
@@ -199,8 +293,10 @@ def qc_and_build_episode(args):
             errors.append(f"[Gate4-Order] Expected segment {expected_num}, got {snum}.")
         if sdur < 10.0 or sdur > 30.0:
             errors.append(f"[Gate4-DurationLimit] Seg {snum} duration {sdur}s outside [10.0, 30.0]s.")
-        if QUALITY_SIG not in raw:
-            errors.append(f"[Gate4-QualityLine] Seg {snum} missing mandatory 8K 3D CG technical quality block.")
+        if active_quality_sig not in raw:
+            errors.append(
+                f"[Gate4-QualityLine] Seg {snum} missing mandatory '{active_style_name}' quality header signature '{active_quality_sig}'."
+            )
 
         for req_hdr in ("场景：", "人物：", "道具：", "特效基准："):
             if not re.search(rf"^{re.escape(req_hdr)}", raw, re.M):
@@ -243,6 +339,37 @@ def qc_and_build_episode(args):
         total_dur += sdur
 
         shot_blocks = re.split(r"(?=^\[镜头\d+\])", raw, flags=re.M)[1:]
+        seg_last_spoken_end = None
+        seg_shots_body = "\n".join(shot_blocks)
+        VFX_FACE_LEAK_RE = re.compile(
+            r"眼底|眼眶|血丝|红血丝|泪光|泪痕|泪水|汗珠|黑眼圈|疲惫神态|神态|表情|面色|脸色|苍白|发红|泛红|青筋|眼神光|瞳孔反光|眼角"
+        )
+        SILENT_MOUTH_RE = re.compile(r"沉声开口|张口喊|高声宣读|开口说道|低声说道|开口道|脱口而出|张嘴喊")
+        MOUTH_CLOSED_RE = re.compile(r"双唇紧闭|闭唇|紧闭双唇|不开口")
+        OS_OPEN_MOUTH_RE = re.compile(r"张了张嘴|嘴唇微颤|微张双唇|张口")
+        SFX_FAKE_RE = re.compile(r"补刀声|吐槽声|挑衅声|打脸声|震撼声")
+        SINGLE_LOOK_AT_RE = re.compile(
+            r"(?:看向|望向|锁向|瞪向|扫向|盯向|转向|瞄向|瞥向|凝视|注视|朝向)[^，。；\n]{0,36}@([^\s，。、；：！？（）()【】「」｜·\n]+)"
+        )
+
+        # Gate 11-GhostHeaderAsset: every header 人物/道具 @asset must appear in at least one [镜头]
+        header_part = raw.split("[镜头1]", 1)[0]
+        header_char_prop_lines = [
+            ln for ln in header_part.splitlines()
+            if ln.startswith(("人物：", "道具："))
+        ]
+        header_declared = []
+        for hln in header_char_prop_lines:
+            for a in re.findall(r"@([^\s，。、；：！？（）()【】「」｜·\n]+)", hln):
+                if a not in header_declared and a not in scene_assets:
+                    header_declared.append(a)
+        shots_assets_set = set(re.findall(r"@([^\s，。、；：！？（）()【】「」｜·\n]+)", seg_shots_body))
+        for ha in header_declared:
+            if ha not in shots_assets_set:
+                errors.append(
+                    f"[Gate11-GhostHeaderAsset] Seg {snum}: header declares '@{ha}' with 0 appearances in [镜头1..N] (remove unused ghost asset)."
+                )
+
         for sb in shot_blocks:
             ms = re.match(r"^\[镜头(\d+)\]\s*([\d.]+)[–-]([\d.]+)s｜([\d.]+)s", sb)
             if not ms:
@@ -253,24 +380,69 @@ def qc_and_build_episode(args):
                 if rf not in sb:
                     errors.append(f"[Gate4-ShotField] Seg {snum} Shot {sn} missing required field '{rf}'.")
 
+            m_cam = re.search(r"^【复合运镜】：([^\n]+)", sb, re.M)
+            cam_txt = m_cam.group(1).strip() if m_cam else ""
             m_act = re.search(r"^【极速动势与拆招】：([^\n]+)", sb, re.M)
-            if m_act and len(m_act.group(1).strip()) < 28:
+            act_txt = m_act.group(1).strip() if m_act else ""
+            if m_act and len(act_txt) < 28:
                 errors.append(
-                    f"[Gate6-ThinAction] Seg {snum} Shot {sn} action description too short ({len(m_act.group(1).strip())} chars < 28)."
+                    f"[Gate6-ThinAction] Seg {snum} Shot {sn} action description too short ({len(act_txt)} chars < 28)."
                 )
 
-            # Gate 8: Impact-frame verbatim signature integrity
+            # Gate 8 & Gate 11-VfxFaceLeak: Impact-frame verbatim signature + VFX field purity
             m_vfx = re.search(r"^【锚定特效与碰撞】：([^\n]+)", sb, re.M)
             if m_vfx:
                 vfx_txt = m_vfx.group(1)
-                if "触发轻碰撞" in vfx_txt and IMPACT_SIGNATURES["轻碰撞"] not in vfx_txt:
-                    errors.append(f"[Gate8-ImpactFmt] Seg {snum} Shot {sn}: 轻碰撞 triggered without full mandatory parameters.")
-                if "触发重碰撞" in vfx_txt and IMPACT_SIGNATURES["重碰撞"] not in vfx_txt:
-                    errors.append(f"[Gate8-ImpactFmt] Seg {snum} Shot {sn}: 重碰撞 triggered without full mandatory parameters.")
-                if "触发大招" in vfx_txt and IMPACT_SIGNATURES["大招爆发"] not in vfx_txt:
-                    errors.append(f"[Gate8-ImpactFmt] Seg {snum} Shot {sn}: 大招爆发 triggered without full mandatory parameters.")
+                if not allow_comic_impact:
+                    if re.search(r"冲击帧\+|触发轻碰撞|触发重碰撞|触发大招", vfx_txt):
+                        errors.append(
+                            f"[Gate8-LiveActionNoComicImpact] Seg {snum} Shot {sn}: locked style '{active_style_name}' forbids comic impact frames; use real-camera shake/slow-mo/physical debris."
+                        )
+                else:
+                    if "触发轻碰撞" in vfx_txt and IMPACT_SIGNATURES["轻碰撞"] not in vfx_txt:
+                        errors.append(f"[Gate8-ImpactFmt] Seg {snum} Shot {sn}: 轻碰撞 triggered without full mandatory parameters.")
+                    if "触发重碰撞" in vfx_txt and IMPACT_SIGNATURES["重碰撞"] not in vfx_txt:
+                        errors.append(f"[Gate8-ImpactFmt] Seg {snum} Shot {sn}: 重碰撞 triggered without full mandatory parameters.")
+                    if "触发大招" in vfx_txt and IMPACT_SIGNATURES["大招爆发"] not in vfx_txt:
+                        errors.append(f"[Gate8-ImpactFmt] Seg {snum} Shot {sn}: 大招爆发 triggered without full mandatory parameters.")
+                m_vfx_leak = VFX_FACE_LEAK_RE.search(vfx_txt)
+                if m_vfx_leak:
+                    errors.append(
+                        f"[Gate11-VfxFaceLeak] Seg {snum} Shot {sn}: 【锚定特效与碰撞】 must only describe pure lighting/particles/combat impact, forbidden face/eye/expression term '{m_vfx_leak.group(0)}'."
+                    )
+
+            # Gate 11-SfxDirty: SFX line must be pure physical audio (no @asset, quotes, or literary buzzwords)
+            m_sfx = re.search(r"^【音效】：([^\n]+)", sb, re.M)
+            if m_sfx:
+                sfx_txt = m_sfx.group(1)
+                if re.search(r"@[^\s，。、；：！？（）()【】「」｜·\n]+", sfx_txt):
+                    errors.append(f"[Gate11-SfxDirty] Seg {snum} Shot {sn}: 【音效】 must not contain @asset tag: {sfx_txt[:80]}")
+                if re.search(r'[「」“”"]', sfx_txt):
+                    errors.append(f"[Gate11-SfxDirty] Seg {snum} Shot {sn}: 【音效】 must not contain quotes: {sfx_txt[:80]}")
+                m_fake = SFX_FAKE_RE.search(sfx_txt)
+                if m_fake:
+                    errors.append(f"[Gate11-SfxDirty] Seg {snum} Shot {sn}: 【音效】 has non-physical term '{m_fake.group(0)}'.")
+
+            # Gate 11-SingleShotOffscreenLook: forbid "A looks at offscreen @B" in single-subject close/medium-close shots
+            shot_hdr_line = sb.splitlines()[0] if sb else ""
+            cam_scope = f"{shot_hdr_line} {cam_txt}"
+            is_single_close = bool(re.search(r"单人|面部近景|特写|中近景|近景", cam_scope)) and not bool(
+                re.search(r"过肩|前景|双人|三人|多人|同框|全景|中景|对峙|群像|双主", cam_scope)
+            )
+            if is_single_close and act_txt:
+                cam_chars = [a for a in re.findall(r"@([^\s，。、；：！？（）()【】「」｜·\n]+)", cam_txt) if a in char_assets]
+                act_chars = [a for a in re.findall(r"@([^\s，。、；：！？（）()【】「」｜·\n]+)", act_txt) if a in char_assets]
+                primary_char = cam_chars[0] if cam_chars else (act_chars[0] if act_chars else None)
+                for m_look in SINGLE_LOOK_AT_RE.finditer(act_txt):
+                    target_a = m_look.group(1)
+                    if target_a in char_assets and target_a != primary_char:
+                        errors.append(
+                            f"[Gate11-SingleShotOffscreenLook] Seg {snum} Shot {sn}: single-subject shot must not reference off-screen '@{target_a}' via gaze/look; use pure screen direction like '【画面右侧】方向'."
+                        )
 
             has_dlg = False
+            has_live_dlg = False
+            has_os_dlg = False
             has_info = False
             shot_spoken = []
             for ln in sb.splitlines():
@@ -283,6 +455,12 @@ def qc_and_build_episode(args):
                         errors.append(f"[Gate5-DialogueFmt] Seg {snum} Shot {sn}: malformed 【台词】 line: {ln}")
                         continue
                     t1, t2, spk, dtxt = float(mt.group(1)), float(mt.group(2)), mt.group(3), mt.group(4)
+                    if re.search(r"内心独白|OS|画外音|旁白", spk):
+                        has_os_dlg = True
+                    else:
+                        has_live_dlg = True
+                    if seg_last_spoken_end is None or t2 > seg_last_spoken_end:
+                        seg_last_spoken_end = t2
                     shot_spoken.append((t1, t2, snum, sn, "DLG", spk, dtxt))
                     if t1 < sh_st - 0.05 or t2 > sh_en + 0.05 or t2 <= t1:
                         errors.append(f"[Gate5-AudioBounds] Seg {snum} Shot {sn}: dialogue {t1}-{t2}s outside shot {sh_st}-{sh_en}s.")
@@ -301,6 +479,8 @@ def qc_and_build_episode(args):
                         errors.append(f"[Gate5-InfoFmt] Seg {snum} Shot {sn}: malformed 【信息音频】 line: {ln}")
                         continue
                     t1, t2, spk, dtxt = float(mt.group(1)), float(mt.group(2)), mt.group(3), mt.group(4)
+                    if seg_last_spoken_end is None or t2 > seg_last_spoken_end:
+                        seg_last_spoken_end = t2
                     shot_spoken.append((t1, t2, snum, sn, "INFO", spk, dtxt))
                     if t1 < sh_st - 0.05 or t2 > sh_en + 0.05 or t2 <= t1:
                         errors.append(f"[Gate5-AudioBounds] Seg {snum} Shot {sn}: info audio {t1}-{t2}s outside shot {sh_st}-{sh_en}s.")
@@ -311,6 +491,28 @@ def qc_and_build_episode(args):
                             f"[Gate5-Speed] Seg {snum} Shot {sn}: {han_count} chars / {t2-t1:.1f}s = {spd:.2f} c/s (>{args.max_speed}) | 「{dtxt}」"
                         )
 
+            # Gate 10: Audio-visual mouth-closed consistency
+            if not has_dlg and not has_info:
+                m_sm = SILENT_MOUTH_RE.search(act_txt)
+                if m_sm:
+                    errors.append(
+                        f"[Gate10-SilentMouth] Seg {snum} Shot {sn}: silent shot action contains speaking verb '{m_sm.group(0)}'."
+                    )
+            elif not has_live_dlg and (has_os_dlg or has_info):
+                shot_has_char = any(
+                    a in char_assets for a in re.findall(r"@([^\s，。、；：！？（）()【】「」｜·\n]+)", f"{cam_txt} {act_txt}")
+                )
+                if shot_has_char:
+                    if not MOUTH_CLOSED_RE.search(act_txt):
+                        errors.append(
+                            f"[Gate10-OSMouthClosed] Seg {snum} Shot {sn}: OS/off-screen/info-audio shot with visible character must explicitly state '双唇紧闭不开口说话' in 【极速动势与拆招】."
+                        )
+                    m_om = OS_OPEN_MOUTH_RE.search(act_txt)
+                    if m_om:
+                        errors.append(
+                            f"[Gate10-OSMouthClosed] Seg {snum} Shot {sn}: OS/info-audio shot must not contain open-mouth phrase '{m_om.group(0)}'."
+                        )
+
             # Chronological sort ensures 【信息音频】 playing before 【台词】 in the same shot keeps exact original order
             shot_spoken.sort(key=lambda x: (x[0], x[1]))
             for item in shot_spoken:
@@ -318,6 +520,13 @@ def qc_and_build_episode(args):
 
             if not has_dlg and not has_info:
                 total_silent += sh_du
+
+        # Gate 9: Segment ending hold >= 0.5s after last spoken/info audio
+        if seg_last_spoken_end is not None and (sdur - seg_last_spoken_end) < 0.49:
+            errors.append(
+                f"[Gate9-EndingHold] Seg {snum}: segment ends at {sdur:.1f}s while last audio ends at {seg_last_spoken_end:.1f}s "
+                f"(hold={sdur - seg_last_spoken_end:.2f}s < 0.50s; extend last shot or trim last audio end by >=0.5s)."
+            )
 
         m_up = re.search(r"^←承上：([^\n]+)", raw, re.M)
         m_dn = re.search(r"^→承下：([^\n]+)", raw, re.M)
@@ -331,7 +540,7 @@ def qc_and_build_episode(args):
             ln for ln in raw.splitlines()
             if not (ln.startswith("←承上：") or ln.startswith("时间合计：") or ln.startswith("→承下："))
         ]
-        clean_prompt = "\n".join(clean_prompt_lines).strip()
+        clean_prompt = normalize_asset_pipe_spacing("\n".join(clean_prompt_lines).strip(), whitelist)
         if len(clean_prompt) > 20000:
             errors.append(f"[Gate4-PromptLen] Seg {snum} prompt length {len(clean_prompt)} exceeds 20000.")
 
@@ -339,6 +548,10 @@ def qc_and_build_episode(args):
         for a in re.findall(r"@([^\s，。、；：！？（）()【】「」｜·\n]+)", clean_prompt):
             if a not in seg_assets:
                 seg_assets.append(a)
+        if len(seg_assets) > 30:
+            errors.append(
+                f"[Gate12-ImageQuota] Seg {snum} references {len(seg_assets)} unique @assets (>30 Seedance 2.5 max)."
+            )
 
         has_impact = "冲击帧+" in clean_prompt
         pack_segments.append({
@@ -400,7 +613,7 @@ def qc_and_build_episode(args):
         "",
     ]
     out_txt_path.parent.mkdir(parents=True, exist_ok=True)
-    out_txt_path.write_text("\n".join(header_lines) + body + "\n", encoding="utf-8")
+    out_txt_path.write_text("\n".join(header_lines) + normalize_asset_pipe_spacing(body, whitelist) + "\n", encoding="utf-8")
 
     pack_obj = {
         "schema": "drama-pack-v1",
@@ -418,7 +631,7 @@ def qc_and_build_episode(args):
     out_json_path.parent.mkdir(parents=True, exist_ok=True)
     out_json_path.write_text(json.dumps(pack_obj, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print("=== ALL 8 QC GATES PASSED (100% ZERO-DEFECT) ===")
+    print("=== ALL 12 QC GATES PASSED (100% ZERO-DEFECT) ===")
     print(f"Episode        : #{ep_num:03d} ({full_title})")
     print(f"Segments/Shots : {len(pack_segments)} segments | {total_shots} shots | {total_dur:.1f}s total")
     print(f"Silent Ratio   : {total_silent:.1f}s / {total_dur:.1f}s ({silent_pct:.1f}%)")
@@ -532,6 +745,7 @@ def main():
     ap.add_argument("--script", default="", help="Optional override script file path")
     ap.add_argument("--title", default="", help="Optional override episode title")
     ap.add_argument("--extra-assets", nargs="*", default=[], help="Extra allowed @assets")
+    ap.add_argument("--project-assets", default="", help="Optional JSON file exporting real drama-plus project assets whitelist")
     ap.add_argument("--max-speed", type=float, default=5.35, help="Max speaking speed chars/sec")
     ap.add_argument("--out-txt", default="", help="Optional override out txt")
     ap.add_argument("--out-json", default="", help="Optional override out json")

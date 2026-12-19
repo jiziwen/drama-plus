@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { DATA_ROOT } from '../utils/paths.js'
 import { logTaskError, logTaskProgress, logTaskWarn } from '../utils/task-logger.js'
+import { AGY_CONTEXT_WINDOW_TOKENS } from './agy-workflow-runner.js'
 import { DEFAULT_AGY_CLI_MODEL, resolveAgyCliBinary } from './agy-cli-access.js'
 import {
   AGY_PROCESS_ENV_KEYS,
@@ -32,9 +33,12 @@ export {
 export interface AgyCliRunOptions {
   model: string
   prompt: string
+  conversationId?: string
   signal?: AbortSignal
   timeoutMs?: number
+  onInit?: (conversationId: string) => void
   onDelta?: (delta: string) => void
+  onUsage?: (usage: AgyCliUsage) => void
   onStepReset?: () => void
 }
 
@@ -141,6 +145,9 @@ async function runAgyCliOnce(options: AgyCliRunOptions): Promise<AgyCliStreamRes
     '--sandbox',
     '--print-timeout', `${timeoutSeconds}s`,
   ]
+  if (options.conversationId) {
+    args.push('--conversation', options.conversationId)
+  }
 
   logTaskProgress('AgyCLI', 'run-start', {
     model,
@@ -159,6 +166,7 @@ async function runAgyCliOnce(options: AgyCliRunOptions): Promise<AgyCliStreamRes
     let emittedAnyDelta = false
     let activeStepIndex: number | undefined
     let resetBeforeNextDelta = false
+    let latestContextTokens = 0
     let lineBuffer = ''
     let stderrText = ''
     let deltaChunks: string[] = []
@@ -227,6 +235,15 @@ async function runAgyCliOnce(options: AgyCliRunOptions): Promise<AgyCliStreamRes
       } catch {
         return
       }
+      if (parsed.event === 'init') {
+        const initCid = typeof parsed.conversation_id === 'string'
+          ? parsed.conversation_id
+          : (parsed.init && typeof parsed.init === 'object' && typeof (parsed.init as Record<string, unknown>).conversation_id === 'string'
+            ? (parsed.init as Record<string, unknown>).conversation_id as string
+            : '')
+        if (initCid) options.onInit?.(initCid)
+        return
+      }
       if (parsed.event === 'step_update' && parsed.step_update && typeof parsed.step_update === 'object') {
         const update = parsed.step_update as Record<string, unknown>
         const stepType = typeof update.step_type === 'string' ? update.step_type : ''
@@ -234,6 +251,25 @@ async function runAgyCliOnce(options: AgyCliRunOptions): Promise<AgyCliStreamRes
         if (stepType === 'error_message' || state === 'ERROR' || state === 'CANCELED') {
           resetBeforeNextDelta = true
           return
+        }
+        if (update.usage && typeof update.usage === 'object') {
+          const suU = update.usage as Record<string, unknown>
+          const turnCtx =
+            (toNumber(suU.input_tokens) ?? 0) +
+            (toNumber(suU.cache_read_tokens) ?? 0) +
+            (toNumber(suU.output_tokens) ?? 0)
+          if (turnCtx > 0) {
+            latestContextTokens = turnCtx
+            options.onUsage?.({
+              inputTokens: toNumber(suU.input_tokens),
+              outputTokens: toNumber(suU.output_tokens),
+              thinkingTokens: toNumber(suU.thinking_tokens),
+              cacheReadTokens: toNumber(suU.cache_read_tokens),
+              totalTokens: toNumber(suU.total_tokens),
+              contextTokens: turnCtx,
+              contextRatio: Math.min(1, turnCtx / AGY_CONTEXT_WINDOW_TOKENS),
+            })
+          }
         }
         if (stepType === 'agent_response') {
           const stepIndex = toNumber(update.step_index)
@@ -256,6 +292,9 @@ async function runAgyCliOnce(options: AgyCliRunOptions): Promise<AgyCliStreamRes
       if (parsed.event === 'result' && parsed.result && typeof parsed.result === 'object') {
         const res = parsed.result as Record<string, unknown>
         const rawUsage = res.usage && typeof res.usage === 'object' ? res.usage as Record<string, unknown> : {}
+        const fallbackCtx = (toNumber(rawUsage.input_tokens) ?? 0) + (toNumber(rawUsage.cache_read_tokens) ?? 0)
+        const contextTokens = latestContextTokens > 0 ? latestContextTokens : (fallbackCtx > 0 ? fallbackCtx : undefined)
+        const contextRatio = contextTokens !== undefined ? Math.min(1, contextTokens / AGY_CONTEXT_WINDOW_TOKENS) : undefined
         finalResult = {
           conversationId: typeof res.conversation_id === 'string' ? res.conversation_id : '',
           status: typeof res.status === 'string' ? res.status : '',
@@ -270,6 +309,8 @@ async function runAgyCliOnce(options: AgyCliRunOptions): Promise<AgyCliStreamRes
             thinkingTokens: toNumber(rawUsage.thinking_tokens),
             cacheReadTokens: toNumber(rawUsage.cache_read_tokens),
             totalTokens: toNumber(rawUsage.total_tokens),
+            contextTokens,
+            contextRatio,
           },
         }
       }

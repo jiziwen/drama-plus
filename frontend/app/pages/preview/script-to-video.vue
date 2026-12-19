@@ -76,6 +76,16 @@
             <em v-else-if="projectGeneratingAssetsCount" class="vp-project-assets-status" role="status">生成中 {{ projectGeneratingAssetsCount }}</em>
           </button>
           <button
+            v-if="selectedProjectId"
+            type="button"
+            class="btn btn-sm vp-agy-workbench-btn"
+            aria-haspopup="dialog"
+            @click="agyWorkbenchOpen = true"
+          >
+            <Sparkles :size="14" aria-hidden="true" />
+            <span>Agy Agent 工作台</span>
+          </button>
+          <button
             ref="workspaceActionsTrigger"
             type="button"
             class="btn btn-sm vp-project-settings-btn"
@@ -2083,6 +2093,15 @@
         </div>
       </dialog>
     </Teleport>
+    <ScriptVideoAgyWorkbenchModal
+      :open="agyWorkbenchOpen"
+      :project-id="selectedProjectId"
+      :current-episode-number="currentEpisode?.number || 1"
+      @close="agyWorkbenchOpen = false"
+      @open-assets="agyWorkbenchOpen = false; dialog = 'assets'"
+      @open-style="openStyleFromAgyWorkbench"
+      @updated="refreshProject(selectedProjectId, selectedEpisodeId)"
+    />
   </div>
 </template>
 
@@ -2131,6 +2150,7 @@ import { referenceAudioError, type PickedAudio } from '~/utils/scriptVideoAudioP
 import ScriptVideoManagedAssetCreateCard from '~/components/ScriptVideoManagedAssetCreateCard.vue'
 import ScriptVideoManagedAssetCopyForm from '~/components/ScriptVideoManagedAssetCopyForm.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
+import ScriptVideoAgyWorkbenchModal from '~/components/ScriptVideoAgyWorkbenchModal.vue'
 import {
   createManagedPlaceholderAsset,
   inheritPrimaryAssetVoiceFields,
@@ -3117,18 +3137,14 @@ function loadStylePresets(options?: { minIntervalMs?: number }): Promise<void> {
     if (!alive || !Array.isArray(response)) return
     stylePresetsLoadedAt = Date.now()
     const previous = stylePresets.value
-    const builtinNames = { cool: '冷色调', warm: '暖色调', empty: '空模板' } as const
-    const latestCore = (['cool', 'warm'] as const).map(id => response.find(preset =>
-      isScriptVideoStylePreset(preset) && preset.id === id && preset.name === builtinNames[id]))
-    if (latestCore.some(preset => !preset)) return
-    const emptyPreset = response.find(preset =>
-      isScriptVideoStylePreset(preset) && preset.id === 'empty' && preset.name === builtinNames.empty)
-      ?? getScriptVideoStylePreset('empty')!
-    const latest = [...latestCore, emptyPreset]
-    const next = latest.map(preset => previous.find(saved => sameStylePreset(saved, preset)) || { ...preset! })
+    const valid = response.filter(isScriptVideoStylePreset)
+    if (valid.length === 0) return
+    const next = valid.map(preset => previous.find(saved => sameStylePreset(saved, preset)) || { ...preset })
     refreshStyleDraft(newProjectStyle, previous, next)
     refreshStyleDraft(projectStyleDraft, previous, next, projectStyleBaseline)
-    if (next.some((preset, index) => preset !== previous[index])) stylePresets.value = next
+    if (next.length !== previous.length || next.some((preset, index) => preset !== previous[index])) {
+      stylePresets.value = next
+    }
   })().catch(() => {
     // Keep the current presets and local drafts available while offline.
   }).finally(() => { stylePresetRequest = undefined })
@@ -3870,7 +3886,7 @@ const dialog = ref<
     | null
   >(null),
   editingAssetId = ref('')
-async function syncManagedAssetEditorDialog(expectedId?: string, focusSelector = '.vp-asset-edit-fields input') {
+async function syncManagedAssetEditorDialog(expectedId?: string, focusSelector = '.vp-asset-edit-row') {
   await nextTick()
   const editor = managedAssetEditor.value
   const currentId = editingManagedAsset.value?.assetId
@@ -3884,8 +3900,8 @@ async function syncManagedAssetEditorDialog(expectedId?: string, focusSelector =
     try { editor.showModal() } catch { /* ignore if already open */ }
   }
   const target = editor.querySelector<HTMLElement>(focusSelector)
-    ?? editor.querySelector<HTMLElement>('.vp-asset-edit-fields input')
-  target?.focus()
+    ?? editor.querySelector<HTMLElement>('.vp-asset-edit-row')
+  target?.focus({ preventScroll: true })
 }
 const creatingManagedAsset = ref(false)
 const managedAssetsPanel = ref<HTMLDivElement>()
@@ -4467,6 +4483,8 @@ const diskQueues = new Map<string, Promise<void>>()
 const draftTimers = new Map<string, ReturnType<typeof setTimeout>>()
 const timersForRetry = new Map<string, ReturnType<typeof setTimeout>>()
 const sharedLoaded = new Map<string, number>()
+const agyWorkbenchOpen = ref(false)
+const reopenAgyWorkbenchAfterStyle = ref(false)
 const projectAssetsDigests = new Map<string, string>()
 let draftAccount = ''
 let tabId = ''
@@ -5759,6 +5777,18 @@ function openProjectDialog() {
   void loadStylePresets()
   if (typeof loadSavedCustomStylePresets === 'function') void loadSavedCustomStylePresets()
 }
+function openStyleFromAgyWorkbench() {
+  agyWorkbenchOpen.value = false
+  reopenAgyWorkbenchAfterStyle.value = true
+  openStyleDialog()
+  if (dialog.value !== 'style') reopenAgyWorkbenchAfterStyle.value = false
+}
+watch(dialog, (next, prev) => {
+  if (prev === 'style' && next === null && reopenAgyWorkbenchAfterStyle.value) {
+    reopenAgyWorkbenchAfterStyle.value = false
+    agyWorkbenchOpen.value = true
+  }
+})
 function openStyleDialog() {
   if (!requireSharedProjectEdit()) return
   styleProjectId.value = currentProject.value.id
@@ -5766,8 +5796,9 @@ function openStyleDialog() {
   const active = { ...(settings?.stylePreset || stylePresets.value.find(preset => preset.id === SCRIPT_VIDEO_DEFAULT_STYLE_ID) || stylePresets.value[0]!) }
   projectCustomStylesBaseline = { ...settings?.customStylePresets }
   projectCustomStylesDraft.value = { ...projectCustomStylesBaseline }
+  const globalIds = new Set(stylePresets.value.map(p => p.id))
   if (active.id === 'custom') active.id = `custom-${createScriptVideoUuid()}`
-  if (active.id.startsWith('custom-')) projectCustomStylesDraft.value[active.id] ??= active
+  if (active.id.startsWith('custom-') && !globalIds.has(active.id)) projectCustomStylesDraft.value[active.id] ??= active
   projectStyleDraft.value = active
   projectStyleBaseline = { ...projectStyleDraft.value }
   dialog.value = 'style'
@@ -5797,8 +5828,9 @@ async function saveProjectStyle() {
   if (selected.id.startsWith('custom-') && !customStylePresets[selected.id] && reusable) {
     customStylePresets[selected.id] = { ...selected, name: selected.name.trim() }
   }
+  const isGlobalPreset = stylePresets.value.some(preset => preset.id === selected.id)
   const style = customStylePresets[selected.id] ??
-    (selected.id.startsWith('custom-') ? { ...(project.settings?.stylePreset || stylePresets.value[0]!) } : { ...selected })
+    (isGlobalPreset ? { ...selected } : selected.id.startsWith('custom-') ? { ...(project.settings?.stylePreset || stylePresets.value[0]!) } : { ...selected })
   project.settings = {
     ...project.settings, stylePreset: style,
     ...((existing || Object.keys(customStylePresets).length > 0) && { customStylePresets }),
@@ -7178,8 +7210,8 @@ async function generateCard(
     return
   }
   if (episode.modelMaxTotalReferences !== null && episode.modelMaxTotalReferences !== undefined &&
-      imageCount + voiceCount > episode.modelMaxTotalReferences) {
-    reportVideoError(projectId, episodeId, `当前模型最多支持 ${episode.modelMaxTotalReferences} 项图片与音频参考素材，请调整本段资产或模型`)
+      imageCount + voiceCount + (card.referenceVideos?.length ?? 0) > episode.modelMaxTotalReferences) {
+    reportVideoError(projectId, episodeId, `当前模型最多支持 ${episode.modelMaxTotalReferences} 项参考素材，请调整本段资产或模型`)
     return
   }
   if (card.manuallyAdded) {
@@ -7296,10 +7328,11 @@ function draftFinalPrompt(project: PreviewProject, episode: PreviewEpisode, card
   if (!card.finalPromptEdit && !hasScriptVideoPromptBody(card.prompt, options.stylePreset)) throw new Error('本段还没有视频提示词')
   const effectiveDuration = scriptVideoModelDuration(duration ?? card.duration, episode.modelWholeSeconds)
   const delivery = buildScriptVideoDelivery(card, project.assets, { ...options, duration: effectiveDuration || undefined, preview: true })
-  const { imageTag, audioTag } = scriptVideoDeliveryTags(options)
+  const { imageTag, audioTag, videoTag } = scriptVideoDeliveryTags(options)
   const imageOffset = options.provider === 'jimeng' ? delivery.images.length : 0
+  const videos = delivery.videos ?? []
   const prompt = options.provider === 'jimeng'
-    ? formatJimengScriptPrompt(delivery.prompt, imageOffset, delivery.voices.length)
+    ? formatJimengScriptPrompt(delivery.prompt, imageOffset, delivery.voices.length, videos.length)
     : delivery.prompt
   const { prefix, style } = splitScriptVideoPromptStyle(prompt, options.stylePreset)
   const { bodyStart } = splitScriptVideoDeliveryPrefix(prompt, { stylePreset: options.stylePreset })
@@ -7312,8 +7345,12 @@ function draftFinalPrompt(project: PreviewProject, episode: PreviewEpisode, card
     ...(bodyStart > 0 && { bodyStart }),
     ...(style && { style: { ...style, bodyStart: prefix.length } }),
     images: delivery.images.map((asset, i) => ({ ...reference(i + 1, imageTag(i + 1), asset.name, asset.image), key: `image:${asset.id}` })),
-    audios: delivery.voices.map(({ asset, roles }, i) => {
+    ...(videos.length && { videos: videos.map(({ key, name, url }, i) => {
       const index = imageOffset + i + 1
+      return { ...reference(index, videoTag(index), name, url), key }
+    }) }),
+    audios: delivery.voices.map(({ asset, roles }, i) => {
+      const index = imageOffset + (options.provider === 'jimeng' ? videos.length : 0) + i + 1
       return reference(index, audioTag(index), roles.map(role => role.name).join('、'), asset.voiceAudio!.url)
     }),
     missingVoices: delivery.missingVoices,
@@ -8595,7 +8632,7 @@ const finalPromptState = computed(() => {
       row.imageUrl, row.videoUrl, row.seconds, row.sourceCardId, row.sourceEpisodeId])
   const coreKey = JSON.stringify([
     project.id, episode.id, card.id, card.version, card.prompt, card.finalPromptEdit, card.referenceFrameSettings,
-    card.assetIds, card.manualAssetIds, card.excludedAssetIds, card.excludeBlackVideoReference, card.assetOverrides,
+    card.assetIds, card.manualAssetIds, card.excludedAssetIds, card.excludeBlackVideoReference, card.referenceVideos, card.assetOverrides,
     style, episode.production?.characters, episode.modelConfigId, episode.modelName, episode.modelProvider,
     episode.aspectRatio, effectiveVideoResolution(episode, project, card.id), episode.videoDurations?.[card.id],
     videoPromptMode.value, voiceSettingsRevision.value, finalPromptAssets.value, finalPromptRefresh.value,

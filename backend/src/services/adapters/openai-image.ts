@@ -40,7 +40,7 @@ export class OpenAIImageAdapter implements ImageProviderAdapter {
       throw new Error('302.AI 图片服务目前支持 GPT Image 系列模型')
     }
     const isGptImage = model.startsWith('gpt-image-')
-    const isGptImage2 = /^gpt-image-2(?:-\d{4}-\d{2}-\d{2}|\.(?:5|6)-(?:sunburst|flare)(?:-\d{4}-\d{2}-\d{2})?)?$/i.test(model)
+    const isGptImage2 = /^gpt-image-2(?:-\d{4}-\d{2}-\d{2}|\.(?:5|6)-(?:sunburst|flare)(?:-max)?(?:-\d{4}-\d{2}-\d{2})?)?$/i.test(model)
     const size = isGptImage2
       ? this.normalizeGptImage2Size(record.size)
       : isGptImage

@@ -1192,7 +1192,7 @@ const providerPresets = {
     minimax: { label: 'MiniMax H3 官方', baseUrl: 'https://api.minimaxi.com', models: ['MiniMax-H3'] },
     '302ai': { label: '302.AI', baseUrl: 'https://api.302ai.com', models: [] },
     aicost: { label: 'AICost', baseUrl: 'https://www.aicost.me', models: [] },
-    jimeng: { label: '即梦积分 · 官方 CLI', baseUrl: '', models: ['jimeng-seedance-2.5'] },
+    jimeng: { label: '即梦积分 · 官方 CLI', baseUrl: '', models: ['jimeng-seedance-2.5', 'jimeng-seedance-2.6', 'jimeng-seedance-2.6-flash'] },
     'jimeng-agent': { label: '即梦 API', baseUrl: 'https://jimeng.jianying.com', models: ['seedance25', 'seedance25_flash', 'seedance20', 'seedance20_fast', 'seedance20_mini'] },
     libtv: { label: 'LibTV · 官方 CLI', baseUrl: '', models: libtvVideoModels },
     updream: { label: 'Updream', baseUrl: '', models: [] },

@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { DramaClient, loginWithBasicCredentials, resolveAuthConfig, saveAuthConfig } from './lib/client.js'
 import { cmdApply, cmdLockFrame, cmdPoll, cmdSheet, cmdStatus, cmdSubmit } from './lib/cmd-execute.js'
+import { cmdMultiSourceStyleSheet } from './lib/frame-candidates.js'
 import { cmdAccounts, cmdBoard, cmdGate, cmdPull, cmdPullFromBundle, cmdScan } from './lib/cmd-inspect.js'
 import { extractEpisodeDialogues, precleanCardPrompt } from './lib/dialogue-and-clean.js'
 import { resolveModelQuota, runSixHardGates } from './lib/hard-gate.js'
@@ -128,7 +129,8 @@ async function main() {
       '  submit     --project-id ID --episode-id EID --card-ids c1,c2 [--dry-run]',
       '  poll       --project-id ID --episode-id EID --card-ids c1,c2 [--interval 20 --timeout 600]',
       '  sheet      (--video PATH | --project-id ID --episode-id EID --card-id CID) --out-dir DIR [--mode tail|style]',
-      '  lock-frame --project-id ID --episode-id EID --card-id CID [--tail-card SRC --tail-sec S | --tail-off] [--style-shot 1 --style-card SRC --style-sec S | --style-off]',
+      '             style 多段候选: --project-id ID --episode-id EID --card-ids SRC1,SRC2 --mode style [--for-card TARGET] --out-dir DIR',
+      '  lock-frame --project-id ID --episode-id EID --card-id CID [--tail-card SRC --tail-sec S [--tail-manifest F] | --tail-off] [--style-shot 1 --style-card SRC --style-sec S [--style-manifest F] | --style-off]',
     ].join('\n'))
     return
   }
@@ -254,6 +256,17 @@ async function main() {
   if (command === 'sheet') {
     const outDir = str(flags, 'out-dir') || path.resolve('.')
     const localVideo = str(flags, 'video')
+    const sourceCardIds = csv(flags, 'card-ids')
+    if (sourceCardIds?.length) {
+      const projectId = str(flags, 'project-id')
+      const episodeId = str(flags, 'episode-id')
+      if (!projectId || !episodeId) throw new Error('多段候选缺少 --project-id / --episode-id')
+      if (str(flags, 'mode') !== 'style') throw new Error('--card-ids 只用于 --mode style 的风格参考候选')
+      console.log(JSON.stringify(await cmdMultiSourceStyleSheet(client, {
+        projectId, episodeId, cardIds: sourceCardIds, outDir, forCardId: str(flags, 'for-card'),
+      }), null, 2))
+      return
+    }
     if (localVideo && !existsSync(localVideo)) throw new Error(`视频文件不存在: ${localVideo}`)
     console.log(JSON.stringify(await cmdSheet(localVideo ? null : client, {
       videoPath: localVideo,
@@ -283,6 +296,8 @@ async function main() {
       styleSourceCardId: str(flags, 'style-card'),
       styleSourceEpisodeId: str(flags, 'style-episode'),
       styleSeconds: num(flags, 'style-sec'),
+      tailManifestPath: str(flags, 'tail-manifest'),
+      styleManifestPath: str(flags, 'style-manifest'),
     }), null, 2))
     return
   }

@@ -12,7 +12,7 @@ import { isMidjourneyBlend } from '../services/adapters/midjourney-image.js'
 import { cancelImageTask, generateImage, recoverImageTask } from '../services/generation.js'
 import { assertImageMode, resolveMediaConfig, validateReferenceImages } from '../services/media-selection.js'
 import { projectModelOptions, projectModelSelection, type ProjectModelSelection } from '../services/project-model-options.js'
-import { scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt } from '../services/script-video-asset-image-prompt.js'
+import { scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt, upgradeLegacyCharacterLayout } from '../services/script-video-asset-image-prompt.js'
 import { rewriteScriptVideoMidjourneyScene } from '../services/script-video-midjourney-scene-rewrite.js'
 import { parseTextSelectionKey, resolveScriptVideoTextSelection } from '../services/agy-cli-access.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
@@ -47,6 +47,7 @@ type ImageAsset = ScriptVideoAssetImageFields & {
   id: string
   name: string
   kind: string
+  isCrowd?: boolean
   image: string
   imageRequestId?: string
 }
@@ -571,7 +572,11 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       const work = await store.mutateImageAssets(projectId, assets => {
         const items: ImageRequest[] = []
         const byId = new Map((assets as ImageAsset[]).map(asset => [asset.id, asset]))
-        const resolvePrompt = (asset: ImageAsset) => (overridePrompt !== undefined ? overridePrompt : (asset.imagePrompt ?? ''))
+        const resolvePrompt = (asset: ImageAsset) => (
+          overridePrompt !== undefined
+            ? overridePrompt
+            : upgradeLegacyCharacterLayout(asset.kind, asset.imagePrompt ?? '', asset.isCrowd)
+        )
         const resolveGeneration = (asset: ImageAsset): { selection: ProjectModelSelection; refs?: string[] } | 'missing-base' | undefined => {
           if (hasReferences) return { selection: referenceSelection!, refs: referenceImages }
           if (midjourney) return { selection: textSelection! }

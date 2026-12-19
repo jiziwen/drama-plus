@@ -18,6 +18,7 @@
     "check:backend": "node scripts/pre-push-check.mjs",
     "check:ci": "node scripts/pre-push-check.mjs --with-frontend",
     "install:hooks": "node scripts/pre-push-check.mjs --install-hook",
+    "orchestrator": "npm --prefix backend exec -- tsx ../scripts/agy-orchestrator/cli.ts",
     "dist": "cd desktop && npm run dist"
   },
   "devDependencies": {

@@ -146,8 +146,12 @@ export function applyScriptVideoChanges<T extends Document>(project: T, changes:
     }
   }
   for (const card of retime) {
-    if (card.shots.length && card.shots.every((shot: Document) => Number.isFinite(shot.duration) && shot.duration > 0))
-      card.duration = card.shots.reduce((total: number, shot: Document) => total + shot.duration, 0)
+    if (card.shots.length && card.shots.every((shot: Document) => Number.isFinite(shot.duration) && shot.duration > 0)) {
+      // Binary float addition drifts (3.8 + 4.6 + … = 27.799999999999997); the exact-decimal
+      // storyboard check would then reject the card, so keep the decimal total.
+      const total = card.shots.reduce((sum: number, shot: Document) => sum + shot.duration, 0)
+      card.duration = Number(total.toFixed(6))
+    }
   }
   return result
 }

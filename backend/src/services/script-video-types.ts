@@ -13,6 +13,7 @@ import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem } from '
 import { scriptVideoAssetSourceScenes, type ScriptVideoAssetBindingRequirement, type ScriptVideoAssetOccurrence } from './script-video-asset-scenes.js'
 import type { ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 import type { ScriptVideoFinalPromptEdit } from './script-video-final-prompt-edit.js'
+import type { ScriptVideoReferenceVideo } from './script-video-reference-videos.js'
 import type { ScriptVideoStoryboardMode, ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
 import type { ScriptVideoCombatMode, ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
 import type { ScriptVideoAssetOverride, ScriptVideoAssetPlan } from './script-video-asset-plan.js'
@@ -142,6 +143,7 @@ export type ScriptVideoCard = z.infer<typeof outlineFields> &
   Partial<z.infer<typeof formalContext>> & {
     excludedAssetIds?: string[]
     excludeBlackVideoReference?: true
+    referenceVideos?: ScriptVideoReferenceVideo[]
     manualAssetIds?: string[]
     manualReferenceAssetIds?: string[]
     assetBindingRequirements?: ScriptVideoAssetBindingRequirement[]

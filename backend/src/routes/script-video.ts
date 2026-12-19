@@ -923,31 +923,42 @@ export function createScriptVideoRoutes(
     return `custom-${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`
   }
 
+  function loadGlobalSettingsStylePresets(): ScriptVideoStylePreset[] {
+    const rows = db.select().from(schema.stylePresets).all()
+      .filter(row => row.isActive)
+      .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0) || a.id - b.id)
+    const list: ScriptVideoStylePreset[] = []
+    const seen = new Set<string>()
+    for (const row of rows) {
+      const candidate: ScriptVideoStylePreset = {
+        id: settingsStylePresetId(row.value),
+        name: row.name.trim(),
+        prefix: row.prompt ?? '',
+      }
+      if (isScriptVideoStylePreset(candidate) && !seen.has(candidate.id)) {
+        seen.add(candidate.id)
+        list.push(candidate)
+      }
+    }
+    const emptyPreset = getCurrentScriptVideoStylePresets().find(p => p.id === 'empty')
+    if (emptyPreset) list.push(emptyPreset)
+    return list
+  }
+
   app.get('/style-presets', (c) => {
     c.header('Cache-Control', 'no-store')
-    return success(c, getCurrentScriptVideoStylePresets())
+    return success(c, loadGlobalSettingsStylePresets())
   })
   app.get('/custom-style-presets', async (c) => {
     c.header('Cache-Control', 'no-store')
     try {
       const ctx = resolveAccessContext(c)
+      const globalIds = new Set(loadGlobalSettingsStylePresets().map(p => p.id))
       const byId = new Map<string, ScriptVideoStylePreset>()
       for (const item of await store.listCustomStylePresets()) {
         if (!canListResource(ctx, item)) continue
+        if (globalIds.has(item.preset.id)) continue
         if (!byId.has(item.preset.id)) byId.set(item.preset.id, item.preset)
-      }
-      const settingsRows = db.select().from(schema.stylePresets).all()
-        .filter(row => row.isActive && !legacySeedStyleValues.has(row.value))
-        .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0) || a.id - b.id)
-      for (const row of settingsRows) {
-        const candidate: ScriptVideoStylePreset = {
-          id: settingsStylePresetId(row.value),
-          name: row.name.trim(),
-          prefix: row.prompt ?? '',
-        }
-        if (isScriptVideoStylePreset(candidate) && !byId.has(candidate.id)) {
-          byId.set(candidate.id, candidate)
-        }
       }
       return success(c, [...byId.values()])
     } catch (e) {
@@ -957,26 +968,20 @@ export function createScriptVideoRoutes(
   app.delete('/custom-style-presets/:presetId', async (c) => {
     try {
       const presetId = c.req.param('presetId')
-      if (!isScriptVideoCustomStyleId(presetId)) {
-        throw new ScriptVideoStoreError('内置风格预设不可删除')
+      const globalIds = new Set(loadGlobalSettingsStylePresets().map(p => p.id))
+      if (!isScriptVideoCustomStyleId(presetId) || globalIds.has(presetId)) {
+        throw new ScriptVideoStoreError('全局风格预设请前往「设置 → 风格预设」统一管理')
       }
       const ctx = resolveAccessContext(c)
       const { removedFromProjects, updatedProjectIds } = await store.deleteCustomStylePreset(
         presetId,
         owner => canAccessResource(ctx, owner),
       )
-      let removedFromSettings = 0
-      const settingsRows = db.select().from(schema.stylePresets).all()
-        .filter(row => !legacySeedStyleValues.has(row.value) && settingsStylePresetId(row.value) === presetId)
-      for (const row of settingsRows) {
-        db.delete(schema.stylePresets).where(eq(schema.stylePresets.id, row.id)).run()
-        removedFromSettings++
-      }
       return success(c, {
         deleted: true,
         id: presetId,
         removedFromProjects,
-        removedFromSettings,
+        removedFromSettings: 0,
         updatedProjectIds,
       })
     } catch (e) {
@@ -1996,11 +2001,12 @@ export function createScriptVideoRoutes(
       const previous = target.cards.find(
         (item: any) => item.id === card.id,
       )
-      const { manuallyAdded: _manualOrigin, referenceFrameSettings: _snapshotFrames, ...generated } = card
+      const { manuallyAdded: _manualOrigin, referenceFrameSettings: _snapshotFrames, referenceVideos: _snapshotVideos, ...generated } = card
       const videoVersions = previous ? listScriptVideoVersions(previous) : []
       return {
         ...generated,
         ...(previous?.referenceFrameSettings && { referenceFrameSettings: previous.referenceFrameSettings }),
+        ...(previous?.referenceVideos && { referenceVideos: previous.referenceVideos }),
         promptNeedsSync: false,
         videoUrl: retimed && (previous?.duration !== card.duration || previous?.prompt !== card.prompt)
           ? undefined : previous?.videoUrl,

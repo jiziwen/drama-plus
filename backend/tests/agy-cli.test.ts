@@ -49,6 +49,8 @@ function restoreEnv() {
 
 after(async () => {
   restoreEnv()
+  const { db } = await import('../src/db/index.js')
+  db.$client.close()
   await fs.rm(tmpRoot, { recursive: true, force: true })
 })
 

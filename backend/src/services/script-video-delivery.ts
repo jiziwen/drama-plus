@@ -18,6 +18,7 @@ import {
 } from './script-video-black-reference.js'
 import { isSeedance25Model, seedanceModelLimits } from './seedance-models.js'
 import { jimengVideoModel } from './jimeng-video-models.js'
+import { scriptVideoEditedVideoTag, scriptVideoManualVideos, type ScriptVideoReferenceVideo } from './script-video-reference-videos.js'
 import { libtvVideoModel, LIBTV_SEEDANCE_20_MINI_MODEL } from './libtv-video-models.js'
 import { aicostVideoModelCapabilities, isAicostMiniMaxH3Model, isAicostSeedance25Model } from './aicost-video-models.js'
 import { resolveScriptVideoMentions, type ScriptVideoVoiceMode } from './script-video-types.js'
@@ -61,6 +62,7 @@ export interface ScriptVideoDeliveryCard {
   characters?: string
   excludedAssetIds?: string[]
   excludeBlackVideoReference?: true
+  referenceVideos?: ScriptVideoReferenceVideo[]
   manuallyAdded?: true
   preservePromptFormat?: true
   referenceFrameSettings?: ScriptVideoReferenceSettings
@@ -494,6 +496,7 @@ function normalizeBodyFromFinalPromptEdit<A extends ScriptVideoDeliveryAsset>(
   savedEdit: ScriptVideoFinalPromptEdit,
   assets: readonly A[],
   options: ScriptVideoDeliveryOptions,
+  videos?: ScriptVideoReferenceVideo[],
 ): { body: string; namedSpans: NamedSpan[]; isEmpty: boolean } {
   const byId = new Map(assets.map(asset => [asset.id, asset]))
   const rawText = removeLegacyReferenceNotes(savedEdit.text)
@@ -527,7 +530,10 @@ function normalizeBodyFromFinalPromptEdit<A extends ScriptVideoDeliveryAsset>(
     const sep = binding.key.indexOf(':')
     const kind = sep >= 0 ? binding.key.slice(0, sep) : ''
     const id = sep >= 0 ? binding.key.slice(sep + 1) : ''
-    if (kind === 'video') continue
+    if (kind === 'video') {
+      bodyBuilder += scriptVideoEditedVideoTag(videos, binding.key)
+      continue
+    }
     if (named) {
       if (kind === 'image' && id) {
         const cleanTag = `@${byId.get(id)?.name ?? binding.name}`
@@ -1039,7 +1045,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   let isEditedBody = false
   if (card.finalPromptEdit) {
     isEditedBody = true
-    const normalized = normalizeBodyFromFinalPromptEdit(card.finalPromptEdit, allAssets, options)
+    const normalized = normalizeBodyFromFinalPromptEdit(card.finalPromptEdit, allAssets, options, card.referenceVideos)
     if (normalized.isEmpty) {
       const emptyScan = scanExplicitAtMentions('', allAssets, preferredIds, excluded)
       return {
@@ -1071,7 +1077,9 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     }
   }
 
-  const scan = scanExplicitAtMentions(body, allAssets, preferredIds, excluded, namedSpans, index)
+  // Numbered video tags are already bound to attachments, not project asset names.
+  const scanBody = card.referenceVideos?.length ? body.replace(/@(?=视频\d+)/gu, ' ') : body
+  const scan = scanExplicitAtMentions(scanBody, allAssets, preferredIds, excluded, namedSpans, index)
   const explicitImageIds = [...new Set(
     scan.mentions
       .filter(hit => hit.usage !== 'audio' && byId.get(hit.id)?.kind !== 'audio' && !excluded.has(hit.id))
@@ -1593,11 +1601,13 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   ).size
   const usedBase = images.length + Number(!!openingFrame?.imageIndex) + voices.length
   const maxTotal = limits?.maxTotalReferences ?? Infinity
-  const includeBlackVideo = Boolean(options.blackVideoReference) && card.excludeBlackVideoReference !== true && usedBase + manualLightingSlots + 1 <= maxTotal
-  if (options.blackVideoReference && card.excludeBlackVideoReference !== true && !includeBlackVideo) warnings.add(SCRIPT_VIDEO_BLACK_REFERENCE_QUOTA_WARNING)
+  const manualVideos = scriptVideoManualVideos(card.referenceVideos, options, warnings)
+  const wantsBlackVideo = !manualVideos.length && options.blackVideoReference && card.excludeBlackVideoReference !== true
+  const includeBlackVideo = wantsBlackVideo && usedBase + manualLightingSlots + 1 <= maxTotal
+  if (wantsBlackVideo && !includeBlackVideo) warnings.add(SCRIPT_VIDEO_BLACK_REFERENCE_QUOTA_WARNING)
   const videos = includeBlackVideo
     ? [{ key: SCRIPT_VIDEO_BLACK_REFERENCE_KEY, name: SCRIPT_VIDEO_BLACK_REFERENCE_NAME, url: SCRIPT_VIDEO_BLACK_REFERENCE_URL }]
-    : []
+    : manualVideos
   const lighting = bindScriptVideoLighting(options.lightingRanges ?? [], isEditedBody ? originalShotCount : card.shots.length, images, voices.length + videos.length, openingFrame, limits, imageTag, card.referenceFrameSettings)
   const frameGuideRows = referenceGuide ? [
     ...(openingFrame?.imageIndex ? [{ tag: imageTag(openingFrame.imageIndex), text: `${imageTag(openingFrame.imageIndex)} 是续接参考图。` }] : []),
@@ -1609,10 +1619,10 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   ] : []
   const blackVideoTag = videoTag(1)
   const blackVideoNote = scriptVideoBlackReferenceNote(blackVideoTag)
-  const blackVideoGuideRows = includeBlackVideo ? [{ tag: blackVideoTag, text: blackVideoNote }] : []
+  const videoGuide = includeBlackVideo ? blackVideoNote : manualVideos.map((_, i) => `${videoTag(i + 1)} 是本段参考视频。`).join('\n')
   const styleInstructions = style && sceneGradedStyle(style, lighting.lightingRanges)
   const hasRealGuide = Boolean(header || frameGuideRows.length || voiceText)
-  const guide = [header, ...frameGuideRows.map(row => row.text), voiceText, ...blackVideoGuideRows.map(row => row.text)].filter(Boolean).join('\n')
+  const guide = [header, ...frameGuideRows.map(row => row.text), voiceText, videoGuide].filter(Boolean).join('\n')
   const prefix = referenceGuide
     ? [guide && '参考素材：\n' + guide,
       hasRealGuide && '请同时参考以上素材，保持人物形象、人物音色、场景、道具和画面的连续性。',

@@ -58,6 +58,24 @@ test('Updream Seedance 2.0 使用模型画幅，超长分镜需选择有效出�
   assert.equal(view.selectedCard.value.duration, 19.1)
 })
 
+test('即梦和 LibTV 的 Seedance 2.6 与 Flash 按各自的参考额度和分辨率切换，均可选 4–30 秒', () => {
+  const view = editor()
+  const episode = view.currentEpisode.value
+  const values = (items: { value: unknown }[]) => Array.from(items.slice(1), option => option.value)
+  for (const [provider, model, images, audios, total, resolutions] of [
+    ['jimeng', 'jimeng-seedance-2.6', 30, 10, 50, ['720P', '1080P', '4K']],
+    ['jimeng', 'jimeng-seedance-2.6-flash', 10, 5, 20, ['720P', '1080P']],
+    ['libtv', 'star-video2.6', 30, 10, 50, ['720P', '1080P', '4K']],
+    ['libtv', 'star-video2.6-flash', 10, 5, 20, ['720P', '1080P']],
+  ] as const) {
+    view.select(model, provider)
+    assert.equal(view.inheritedVideoResolution.value, '720P')
+    assert.deepEqual(values(view.videoResolutionOptions.value), resolutions)
+    assert.deepEqual(values(view.videoDurationOptions.value), Array.from({ length: 27 }, (_, index) => index + 4))
+    assert.deepEqual([episode.modelMaxReferences, episode.modelMaxAudioReferences, episode.modelMaxTotalReferences], [images, audios, total])
+  }
+})
+
 test('未设置项目分辨率时保持已存分集兼容值和新模型初始化规则', () => {
   const view = editor()
   assert.equal(view.currentEpisode.value.resolution, '480P')

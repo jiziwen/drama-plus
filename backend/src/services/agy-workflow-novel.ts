@@ -52,6 +52,10 @@ export {
   type ParsedScriptEpisode,
 }
 
+function repairPrompt(file: string, report: string): string {
+  return `后台校验未通过。仅用文件工具修复 \`${file}\` 的报错内容，保存后结束，后台会自动复检。禁止调用终端。\n\n${report.slice(0, 3500)}`
+}
+
 export async function executeNovelToScriptJob(params: {
   job: AgyWorkflowJob
   workDir: string
@@ -76,12 +80,18 @@ export async function executeNovelToScriptJob(params: {
 
     const skillValidatePy = path.join(skill.sourceDir, 'scripts', 'validate_script.py')
     const hasValidatePy = fs.existsSync(skillValidatePy)
+    // 内联规范可能含手工执行示例。工作流自行校验时，代理只需读写目标文件。
+    const scriptInstructions = hasValidatePy
+      ? ['本任务仅使用文件读写工具。下文的脚本操作由后台负责，禁止运行终端命令或查找 Python。写完指定文件即结束本轮。']
+      : skill.scripts.length
+        ? [`配套脚本目录（按 SKILL.md 指示直接运行）：\`${path.join(skill.sourceDir, 'scripts')}\`（${skill.scripts.join(' / ')}）`]
+        : []
     const phase1SharedPrefix = buildSharedSkillPrefix({
       headerLines: [
-        `你是《${dramaName}》小说转标准剧本项目专属代理。请严格遵守下方已完整内联的项目 Skill 与核心参考规范（严禁重复 read_file 上述已内联文档，严禁阅读整本小说、scripts/* 源码或 job.json；若需运行脚本直接通过终端执行）。`,
+        `你是《${dramaName}》小说转标准剧本项目专属代理。请严格遵守下方已完整内联的项目 Skill 与核心参考规范（严禁重复 read_file 上述已内联文档，严禁阅读整本小说、scripts/* 源码或 job.json）。`,
         ...(episodeHint ? [`分集要求：${episodeHint}`] : ['分集要求：按剧情自然高潮切分（约每 1,500–2,200 字原文 1 集，每集 4–7 个 30 秒场次）']),
         ...(adaptationNotes ? [`额外改编要求：${adaptationNotes}`] : []),
-        ...(skill.scripts.length ? [`配套脚本目录（按 SKILL.md 指示直接运行）：\`${path.join(skill.sourceDir, 'scripts')}\`（${skill.scripts.join(' / ')}）`] : []),
+        ...scriptInstructions,
       ],
       skill,
     })
@@ -172,6 +182,7 @@ export async function executeNovelToScriptJob(params: {
 
       const res = await runTrackedSubAgent(job, {
         label,
+        disableCommands: hasValidatePy,
         prompt,
         promptPreview: isWarm ? prompt : `[跨会话共享前缀已内联 ${Math.round(phase1SharedPrefix.totalBytes / 1024)}KB（${phase1SharedPrefix.inlinedFiles.join(' + ')}）]\n${p1Dynamic}`,
         cwd: workDir,
@@ -224,7 +235,7 @@ export async function executeNovelToScriptJob(params: {
       headerLines: [
         `你是《${dramaName}》标准剧本写盘子代理。下方已完整内联项目 Skill、核心规范与全局注册表（严禁重复 read_file 上述已内联文档，严禁阅读整本小说、scripts/* 源码或 job.json）。`,
         ...(adaptationNotes ? [`额外改编要求：${adaptationNotes}`] : []),
-        ...(skill.scripts.length ? [`配套脚本目录（按 SKILL.md 指示直接运行）：\`${path.join(skill.sourceDir, 'scripts')}\`（${skill.scripts.join(' / ')}）`] : []),
+        ...scriptInstructions,
       ],
       skill,
       extraDocs: [{ title: '全局资产与锁定音色注册表（registries.json）', filePath: registriesPath, maxBytes: 40_000 }],
@@ -284,22 +295,23 @@ export async function executeNovelToScriptJob(params: {
           const hasMoreInBatch = i < batch.length - 1
           const subLabel = rotationIdx > 1 ? `${batchLabel} (轮换#${rotationIdx})` : batchLabel
 
+          let correction = ''
           for (let round = 1; round <= 3; round++) {
             const epSourceFile = ep.sourceFile || windows[0]!.filePath
             const epDynamic = [
               `【本批写盘任务】当前负责第 ${batch[0]!.episode}–${batch[batch.length - 1]!.episode} 集，先写 **第${ep.episode}集《${ep.title}》**：`,
               `- 本集独立原文切片（只需读这一小份切片）：\`${epSourceFile}\``,
               ...(ep.notes ? [`- 剧情要点：${ep.notes}`] : []),
-              `- 严格复用全局注册表（\`${registriesPath}\`）中的资产名与锁定音色，控制思考深度，按 Skill 九条硬红线与每场 60–130 字台词一次定稿写入 \`${targetFile}\`（以 \`第${ep.episode}集：${ep.title}\` 开头）${hasValidatePy ? `，并运行 \`python3 "${skillValidatePy}" "${targetFile}"\` 修至 0 Error` : ''}。`,
+              `- 严格复用全局注册表（\`${registriesPath}\`）中的资产名与锁定音色，控制思考深度，按 Skill 九条硬红线与每场 60–130 字台词一次定稿写入 \`${targetFile}\`（以 \`第${ep.episode}集：${ep.title}\` 开头）。`,
+              ...(hasValidatePy ? ['写入后立即结束，由后台校验，禁止调用终端。'] : []),
             ].join('\n')
-            const prompt = round > 1
-              ? `校验脚本 \`${skillValidatePy}\` 对 \`${targetFile}\` 仍有报错，请精准修复报错行并重跑校验直至退出码为 0。`
-              : isWarmReuse
-                ? `请**复用当前会话已有规范与全局注册表**（无需重读 SKILL.md 和资产规范），继续写本批下一集：\n${epDynamic}`
-                : `${phase2SharedPrefix.text}\n\n${epDynamic}`
+            const prompt = correction || (isWarmReuse
+              ? `请**复用当前会话已有规范与全局注册表**（无需重读 SKILL.md 和资产规范），继续写本批下一集：\n${epDynamic}`
+              : `${phase2SharedPrefix.text}\n\n${epDynamic}`)
 
             const res = await runTrackedSubAgent(job, {
               label: subLabel,
+              disableCommands: hasValidatePy,
               prompt,
               promptPreview: (round > 1 || isWarmReuse)
                 ? prompt
@@ -319,13 +331,18 @@ export async function executeNovelToScriptJob(params: {
             activeRecord = res.record
             lastUsage = res.usage ?? lastUsage
 
-            if (!fs.existsSync(targetFile)) continue
+            if (!fs.existsSync(targetFile)) {
+              correction = ''
+              continue
+            }
             if (!hasValidatePy) break
             const check = await runPythonScript([skillValidatePy, targetFile])
             if (check.code === 0) break
+            const report = `${check.stdout}\n${check.stderr}`.trim()
             if (round === 3) {
-              throw new Error(`第 ${ep.episode} 集经 3 轮校验仍未通过：\n${(check.stdout || check.stderr).slice(0, 500)}`)
+              throw new Error(`第 ${ep.episode} 集经 3 轮校验仍未通过：\n${report.slice(0, 500)}`)
             }
+            correction = repairPrompt(targetFile, report)
             appendAgyJobEvent(job, {
               ts: new Date().toISOString(),
               label: subLabel,
@@ -378,13 +395,14 @@ export async function executeNovelToScriptJob(params: {
     if (hasValidatePy) {
       updateAgyJobStep(job, 'validate', 'running', '跨集总表 9 重硬校验终审')
       let cid: string | undefined
-      let passed = false
-      for (let round = 1; round <= 2; round++) {
+      const maxRepairs = 2
+      for (let round = 1; ; round++) {
         const check = await runPythonScript([skillValidatePy, outScriptPath])
         lastValidation = `${check.stdout}\n${check.stderr}`.trim()
-        if (check.code === 0) {
-          passed = true
-          break
+        if (check.code === 0) break
+        if (round > maxRepairs) {
+          updateAgyJobStep(job, 'validate', 'failed', '跨集 9 重校验未通过')
+          throw new Error(`项目 Skill 跨集校验未通过：\n${lastValidation.slice(0, 600)}`)
         }
         appendAgyJobEvent(job, {
           ts: new Date().toISOString(),
@@ -395,7 +413,8 @@ export async function executeNovelToScriptJob(params: {
         })
         const fixRes = await runTrackedSubAgent(job, {
           label: `子代理 · 跨集终审修复 R${round}`,
-          prompt: `合并后的总剧本 \`${outScriptPath}\` 在运行 \`python3 "${skillValidatePy}" "${outScriptPath}"\` 时报以下错误，请精准修复并重跑校验直至退出码为 0：\n\n${lastValidation.slice(0, 3500)}`,
+          disableCommands: true,
+          prompt: repairPrompt(outScriptPath, lastValidation),
           cwd: workDir,
           model: job.model,
           mode: 'auto',
@@ -405,10 +424,6 @@ export async function executeNovelToScriptJob(params: {
           signal,
         })
         cid = fixRes.conversationId || cid
-      }
-      if (!passed) {
-        updateAgyJobStep(job, 'validate', 'failed', '跨集 9 重校验未通过')
-        throw new Error(`项目 Skill 跨集校验未通过：\n${lastValidation.slice(0, 600)}`)
       }
     }
 

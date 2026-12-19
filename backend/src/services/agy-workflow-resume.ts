@@ -34,10 +34,20 @@ export interface CustodyResumeMeta {
 
 export function runPythonScript(args: string[], cwd?: string): Promise<{ code: number; stdout: string; stderr: string }> {
   const bin = process.platform === 'win32' ? 'python' : 'python3'
-  return new Promise((resolve) => {
-    execFile(bin, args, { cwd: cwd ?? REPO_ROOT, timeout: 120_000, maxBuffer: 12 * 1024 * 1024 }, (err, stdout, stderr) => {
-      const code = err && typeof (err as { code?: unknown }).code === 'number' ? (err as { code: number }).code : err ? 1 : 0
-      resolve({ code, stdout: String(stdout ?? ''), stderr: String(stderr ?? '') })
+  return new Promise((resolve, reject) => {
+    execFile(bin, args, {
+      cwd: cwd ?? REPO_ROOT,
+      windowsHide: true,
+      env: { ...process.env, PYTHONUTF8: '1' },
+      timeout: 120_000,
+      maxBuffer: 12 * 1024 * 1024,
+    }, (err, stdout, stderr) => {
+      // 启动失败、超时或输出溢出时没有有效校验结果，不能当成剧本错误重试。
+      if (err && (err.killed || typeof err.code !== 'number')) {
+        reject(new Error(`Python 脚本执行失败：${err.killed ? '运行超时' : err.message}`))
+        return
+      }
+      resolve({ code: err && typeof err.code === 'number' ? err.code : 0, stdout, stderr })
     })
   })
 }

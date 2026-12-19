@@ -42,6 +42,7 @@ export interface AgyAgentRunOptions {
   cwd: string
   model?: string
   mode?: 'auto' | 'accept-edits' | 'plan'
+  disableCommands?: boolean
   addDirs?: string[]
   conversationId?: string
   timeoutSec?: number
@@ -191,7 +192,9 @@ class GlobalAgyWorkflowPool {
           ...options,
           ...(resumeCid ? { conversationId: resumeCid } : {}),
           ...(isResumingAfterRetry
-            ? { prompt: '刚才上游连接中断。你已完成前序阅读，请不要重复读取文件或冗长推演，直接把目标产物写入指定文件并执行校验脚本！' }
+            ? { prompt: options.disableCommands
+              ? '连接中断，请继续上一轮的文件编辑任务。写入指定文件后结束，后台自动校验，禁止执行终端命令。'
+              : '刚才上游连接中断。你已完成前序阅读，请不要重复读取文件或冗长推演，直接把目标产物写入指定文件并执行校验脚本！' }
             : {}),
           onConversationId(cid) {
             if (cid) resumeCid = cid
@@ -240,7 +243,9 @@ class GlobalAgyWorkflowPool {
     const args = [
       '--model', model,
       '--mode', options.mode ?? 'auto',
-      '--dangerously-skip-permissions',
+      ...(options.disableCommands
+        ? ['--settings', JSON.stringify({ permissions: { deny: ['command(*)'] } })]
+        : ['--dangerously-skip-permissions']),
       '--output-format', 'stream-json',
       '--print-timeout', `${timeoutSec}s`,
     ]
@@ -251,7 +256,7 @@ class GlobalAgyWorkflowPool {
     this.emit(options, 'init', `启动本机 agy (${model}${options.conversationId ? `, 续接 ${options.conversationId.slice(0, 8)}` : ''})`)
 
     return await new Promise<AgyAgentRunResult>((resolve, reject) => {
-      const child = spawn(binary, args, { cwd: options.cwd, env, stdio: ['ignore', 'pipe', 'pipe'] })
+      const child = spawn(binary, args, { cwd: options.cwd, env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
       let settled = false
       let buf = ''
       let stderr = ''

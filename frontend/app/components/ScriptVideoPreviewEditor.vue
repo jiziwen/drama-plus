@@ -2174,10 +2174,19 @@ function completeImageMentions(before: string, text: string, selectionStart: num
   if (!hits.length) return unchanged
   let completed = '', cursor = 0
   for (const hit of hits) {
-    completed += text.slice(cursor, hit.start) + '@'
-    cursor = hit.start
+    completed += text.slice(cursor, hit.start) + '@' + hit.name
+    cursor = hit.end
   }
-  const moved = (pos: number) => pos + hits.filter(hit => hit.start < pos).length
+  // 清单里的别名（如省略「（群众）」）可能比项目全名短，光标和主动删除的位置要一起平移。
+  const moved = (pos: number) => {
+    let delta = 0
+    for (const hit of hits) {
+      if (pos <= hit.start) break
+      if (pos < hit.end) return delta + hit.start + 1 + Math.min(pos - hit.start, hit.name.length)
+      delta += 1 + hit.name.length - (hit.end - hit.start)
+    }
+    return pos + delta
+  }
   omittedMarkers = new Set([...omittedMarkers].map(moved))
   return { text: completed + text.slice(cursor), selectionStart: moved(selectionStart), selectionEnd: moved(selectionEnd) }
 }

@@ -358,6 +358,145 @@ test('正文显式 @引用了未生图资产（即使不在本集白名单中）
   assert.equal(cardsAfter.length, 2)
 })
 
+test('手贴分镜按项目全名补齐本集外场景、角色造型、群众、道具和生物，编辑框、右栏和交付一致', () => {
+  const assets: preview.PreviewAsset[] = [
+    { id: 'gate', name: '云州城门募兵处·外景·日', kind: 'scene', image: '/gate.png' },
+    { id: 'camp', name: '云州城外流民窝棚区·外景·日', kind: 'scene', image: '/camp.png' },
+    { id: 'armor', name: '苏夜_黑金重甲染血黑披风', kind: 'character', image: '/armor.png' },
+    { id: 'shirt', name: '苏夜_破旧单衣', kind: 'character', image: '/shirt.png' },
+    { id: 'linen', name: '苏夜_破烂麻衣', kind: 'character', image: '/linen.png' },
+    { id: 'brother', name: '苏小弟_破旧薄袄', kind: 'character', image: '/brother.png' },
+    { id: 'crowd', name: '流民恶徒两名（群众）', kind: 'character', isCrowd: true, image: '/crowd.png' },
+    { id: 'mat', name: '破草席', kind: 'prop', image: '/mat.png' },
+    { id: 'fox', name: '白狐', kind: 'creature', image: '/fox.png' },
+    { id: 'pole', name: '木桩', kind: 'prop', image: '/pole.png' },
+  ]
+  const episodeAssetIds = ['gate', 'armor', 'brother']
+  const pasted = [
+    '分镜1-02-1 | 场次1-02（上） | 24秒 | 云州城外流民窝棚区·外景·日 · 苏夜_破烂麻衣、@苏小弟_破旧薄袄 | 雪泥',
+    '场景：云州城外流民窝棚区·外景·日（初冬早雪，木桩，180°主轴线：苏夜_破烂麻衣与@苏小弟_破旧薄袄在画面左侧）',
+    '人物：苏夜_破烂麻衣、@苏小弟_破旧薄袄、流民恶徒两名（前景核心严格≤4人，远处虚化）',
+    '道具：破草席（破旧，半埋雪中）',
+    '【生物】：白狐(雪地里)',
+    '【复合运镜】：苏夜_破烂麻衣走近破草席，白狐跳开。苏夜回头。',
+    '【台词】：「苏夜_破烂麻衣、白狐、破草席。」',
+  ].join('\n')
+  const expected = pasted.replace(/云州城外流民窝棚区·外景·日|苏夜_破烂麻衣|破草席|白狐/gu,
+    (name, offset) => offset < pasted.indexOf('【台词】') ? '@' + name : name)
+    .replace('流民恶徒两名', '@流民恶徒两名（群众）')
+  const wanted = ['camp', 'linen', 'brother', 'crowd', 'mat', 'fox']
+  for (const mode of ['source', 'inline', 'reference-guide'] as const) {
+    const card: preview.PreviewCard = { id: 'manual', title: '新的片段', summary: '', duration: 5, manuallyAdded: true,
+      assetIds: [], shots: [], prompt: '', status: 'draft', version: 1, combat: false }
+    const promptMode = mode === 'source' ? 'inline' : mode
+    const delivery: FinalPromptDelivery = { source: 'preview', prompt: '旧稿', editableBody: '旧稿',
+      images: [], audios: [], missingVoices: [] }
+    const props = vue.reactive({ card, assets, episodeAssetIds, tab: 'prompt', promptMode,
+      finalPrompt: mode === 'source' ? undefined : { delivery } })
+    const draw = component.default.setup(props, {
+      expose() {},
+      emit(event: string, next: any) { if (event === 'update') props.card = next },
+    })
+    const nodes = () => flatten(draw({}, []))
+    const field = () => nodes().find(n => n.type === menu)
+    const syncCalls: unknown[][] = []
+    field().ref.r.value = { syncDisplay: (...args: unknown[]) => syncCalls.push(args), editingPosition() {}, focusEditor() {} }
+    field().props.onFocus()
+    field().props['onUpdate:modelValue'](pasted, { selectionStart: pasted.length, selectionEnd: pasted.length, selectionDirection: 'none' })
+    assert.equal(field().props['model-value'], expected, mode)
+    assert.deepEqual(syncCalls.at(-1), [expected, expected.length, expected.length, 'none'])
+    const ranges = field().props['resolve-preview-ranges'](expected) as { start: number; end: number; id: string }[]
+    for (const asset of assets.filter(asset => wanted.includes(asset.id))) {
+      const tag = '@' + asset.name
+      assert.equal(ranges.filter(hit => hit.id === asset.id && expected.slice(hit.start, hit.end) === tag).length,
+        expected.split(tag).length - 1, mode + ' 高亮 ' + tag)
+    }
+    field().props.onCommit(expected, true)
+    // 源稿失焦后还会按本镜已绑定的唯一造型展开角色简称。
+    if (mode === 'source') assert.equal(props.card.prompt, expected.replace('苏夜回头', '@苏夜_破烂麻衣回头'))
+    else assert.equal(props.card.finalPromptEdit?.text, expected)
+    const labels = nodes().map(n => n.props?.['aria-label'])
+    for (const asset of assets) assert.equal(labels.includes('移除参考素材 ' + asset.name), wanted.includes(asset.id), mode + asset.id)
+    const result = deliveryModule.buildScriptVideoDelivery(props.card, assets, { promptMode, episodeAssetIds })
+    assert.deepEqual(result.images.map(item => item.id).sort(), [...wanted].sort(), mode)
+    assert.ok(result.prompt.includes('「苏夜_破烂麻衣、白狐、破草席。」'))
+  }
+})
+
+test('清单匹配保留名称括号、嵌套说明、全角符号和唯一别名，已有 @ 和长名不重复标注', () => {
+  const assets: preview.PreviewAsset[] = [
+    { id: 'lane', name: '北街·外景·夜', kind: 'scene', image: '/night.png' },
+    { id: 'day', name: '北街·外景·日', kind: 'scene', image: '/day.png' },
+    { id: 'fox', name: '白狐（幼年）', kind: 'creature', image: '/fox.png' },
+    { id: 'fox2', name: '白狐', kind: 'creature', image: '/adult.png' },
+    { id: 'lead', name: '苏夜_破烂麻衣', kind: 'character', image: '/linen.png' },
+    { id: 'mat', name: '破草席', aliases: ['旧草席'], kind: 'prop', image: '/mat.png' },
+    { id: 'tea', name: '茶盏', kind: 'prop', image: '/tea.png' },
+    { id: 'snow', name: '雪花', kind: 'prop', image: '/snow.png' },
+  ]
+  const text = [
+    '- **背景**: 北街·外景·夜（风雪（远景），雪花，路人）',
+    '【角色】：苏夜－破烂麻衣（左侧）',
+    '生物: 白狐(幼年)（躲在街角）',
+    '道具：旧草席、@茶盏、破草席',
+    '【动作】：苏夜_破烂麻衣端起茶盏，走过破草席。白狐藏在北街·外景·日的画里。',
+    '【台词】：「苏夜_破烂麻衣，旧草席和茶盏。」',
+  ].join('\r\n')
+  const card = { prompt: '', assetIds: [], duration: 5, shots: [], manuallyAdded: true as const }
+  const hits = deliveryModule.repeatedScriptVideoImageMentions(text, card, assets, { episodeAssetIds: [] }, true)
+  assert.deepEqual(hits.map(hit => [text.slice(hit.start, hit.end), hit.id]), [
+    ['北街·外景·夜', 'lane'], ['苏夜－破烂麻衣', 'lead'], ['白狐(幼年)', 'fox'], ['旧草席', 'mat'],
+    ['破草席', 'mat'], ['苏夜_破烂麻衣', 'lead'], ['茶盏', 'tea'], ['破草席', 'mat'],
+  ])
+})
+
+test('清单匹配支持只有首行列明场景与造型的长分镜，反复编辑不重复加 @，不从故事梗概取素材', () => {
+  const assets: preview.PreviewAsset[] = [
+    { id: 'camp', name: '云州城外流民窝棚区·外景·日', kind: 'scene', image: '/camp.png' },
+    { id: 'lead', name: '苏夜_破烂麻衣', kind: 'character', image: '/linen.png' },
+    { id: 'other', name: '苏夜_黑甲', kind: 'character', image: '/armor.png' },
+    { id: 'mat', name: '破草席', kind: 'prop', image: '/mat.png' },
+  ]
+  const text = [
+    '分镜1-02-1｜场次1-02（上）｜24秒｜云州城外流民窝棚区_外景_日 · 苏夜_破烂麻衣｜破草席',
+    ...Array.from({ length: 3 }, () => '【复合运镜】：云州城外流民窝棚区·外景·日。'),
+    ...Array.from({ length: 35 }, () => '【动作】：苏夜_破烂麻衣抬头。' + '寒风吹过。'.repeat(55)),
+  ].join('\n')
+  const card = { prompt: '', assetIds: [], duration: 5, shots: [], manuallyAdded: true as const }
+  const hits = deliveryModule.repeatedScriptVideoImageMentions(text, card, assets, { episodeAssetIds: ['other'] }, true)
+  assert.equal(hits.filter(hit => hit.id === 'camp').length, 4)
+  assert.equal(hits.filter(hit => hit.id === 'lead').length, 36)
+  assert.equal(hits.length, 40)
+  const saved = hits.reduceRight((body, hit) => body.slice(0, hit.start) + '@' + hit.name + body.slice(hit.end), text)
+  assert.deepEqual(deliveryModule.repeatedScriptVideoImageMentions(saved, card, assets, {}, true), [])
+  const delivered = deliveryModule.buildScriptVideoDelivery({ ...card, prompt: saved }, assets, { promptMode: 'inline' })
+  assert.deepEqual(delivered.images.map(item => item.id).sort(), ['camp', 'lead'])
+})
+
+test('清单匹配不猜重名和短名，不恢复排除项、不误绑上传图、音频、旁白和括号中的词', () => {
+  const assets: preview.PreviewAsset[] = [
+    { id: 'one', name: '木剑', kind: 'prop', image: '/one.png' },
+    { id: 'two', name: '木剑', kind: 'prop', image: '/two.png' },
+    { id: 'minus', name: '破草席', kind: 'prop', image: '/minus.png' },
+    { id: 'audio', name: '风声', kind: 'audio', image: '' },
+    { id: 'upload', name: '截图', kind: 'prop', image: '/upload.png', requiresPromptMention: true },
+    { id: 'a', name: '苏夜_黑甲', aliases: ['将军', '苏夜'], kind: 'character', image: '/a.png' },
+    { id: 'b', name: '苏夜_麻衣', aliases: ['将军'], kind: 'character', image: '/b.png' },
+    { id: 'note', name: '木门', kind: 'prop', image: '/note.png' },
+    { id: 'gate', name: '城门·外景·日', kind: 'scene', image: '/gate.png' },
+    { id: 'base', name: '城门', kind: 'scene', image: '/base.png' },
+  ]
+  const text = [
+    '人物：苏夜、将军、苏夜_铁甲、木门',
+    '场景：城门·外景·夜、城门（夜）',
+    '道具：木剑、截图、风声、破草席、泥雪（远景、木门、暗处）',
+    '【旁白】：「苏夜_麻衣就在城门·外景·日。」',
+    '有人经过木门。',
+  ].join('\n')
+  const card = { prompt: '', assetIds: [], excludedAssetIds: ['minus'], duration: 5, shots: [], manuallyAdded: true as const }
+  assert.deepEqual(deliveryModule.repeatedScriptVideoImageMentions(text, card, assets, { episodeAssetIds: ['one'] }, true), [])
+})
+
 test('粘贴、编辑自动补全同段道具 @，光标和撤销正确，不改台词、长名或未引用素材', async () => {
   const prop: preview.PreviewAsset = { id: 'cake', name: '半块黑糖饼', kind: 'prop', image: '/static/cake.png' }
   const assets = [prop, { ...prop, id: 'bag', name: '半块黑糖饼包装' }, { ...prop, id: 'mat', name: '破草席' }]

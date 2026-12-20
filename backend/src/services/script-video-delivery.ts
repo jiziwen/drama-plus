@@ -4,6 +4,8 @@ import { annotateScriptVideoInnerOs, hasExplicitScriptVideoInnerOs, hasScriptVid
 import { mapScriptVideoSoundLine, scriptVideoSpeakerSeparator, speechClosers, unquotedSpeaker, withoutScriptVideoVoiceCues } from './script-video-foley.js'
 import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem, isScriptVideoPromptUpload, scriptVideoAudioReferences, type AssetMention, type MentionAsset, type ScriptVideoReferenceProblem } from './script-video-mentions.js'
 import { type ScriptVideoAssetBindingRequirement } from './script-video-asset-scenes.js'
+import { scriptVideoCharacterBase } from './script-video-asset-identity.js'
+import { isScriptVideoSceneQualifier } from './script-video-asset-package.js'
 import { scriptVideoShotHeadings, splitScriptVideoHandoff } from './script-video-asset-scope.js'
 import { declaredScriptVideoSceneName } from './script-video-scene-continuity.js'
 import { bindScriptVideoLighting, manualScriptVideoLightingRanges, sceneGradedStyle, type ScriptVideoLightingRange, type ScriptVideoReferenceLimits } from './script-video-lighting-delivery.js'
@@ -593,7 +595,7 @@ const SILENT_DUBBING = /^(?:无台词|无对白|无对话|无声|沉默|静默|�
 const LEADING_TIME_RANGE_TOKEN = /^\d+(?:\.\d+)?\s*(?:s|秒)?(?:\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:s|秒)?)?$/iu
 const UNKNOWN_AT_TOKEN = /^[^\s@，,。.!！？?；;：:（）()【】\[\]「」『』“”"'|｜]+/u
 
-function splitTopLevelDialogueSegments(
+function splitTopLevelSegments(
   text: string,
   isDelimiter: (ch: string) => boolean,
 ): Array<{ start: number; end: number; text: string }> {
@@ -624,11 +626,11 @@ function splitTopLevelDialogueSegments(
 
 function collectBracketedDialogueSpeakerRanges(content: string, contentStart: number): Array<[number, number]> {
   const ranges: Array<[number, number]> = []
-  const clauses = splitTopLevelDialogueSegments(content, ch => ch === '；' || ch === ';')
+  const clauses = splitTopLevelSegments(content, ch => ch === '；' || ch === ';')
   for (const clause of clauses) {
     const trimmed = clause.text.trim()
     if (!trimmed || SILENT_DUBBING.test(trimmed)) continue
-    const pipes = splitTopLevelDialogueSegments(clause.text, ch => ch === '｜' || ch === '|')
+    const pipes = splitTopLevelSegments(clause.text, ch => ch === '｜' || ch === '|')
     if (pipes.length >= 2) {
       const firstTrimmed = pipes[0]!.text.trim()
       const speakerSeg = LEADING_TIME_RANGE_TOKEN.test(firstTrimmed) ? pipes[1]! : pipes[0]!
@@ -638,7 +640,7 @@ function collectBracketedDialogueSpeakerRanges(content: string, contentStart: nu
       ])
       continue
     }
-    const colonParts = splitTopLevelDialogueSegments(clause.text, ch => ch === '：' || ch === ':')
+    const colonParts = splitTopLevelSegments(clause.text, ch => ch === '：' || ch === ':')
     const headEnd = colonParts.length >= 2
       ? colonParts[0]!.end
       : (() => {
@@ -687,7 +689,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
   excluded: ReadonlySet<string>,
   namedSpans: readonly NamedSpan[] = [],
   index?: ReturnType<typeof buildMentionIndex<A>>,
-  declaredImages: readonly A[] = [],
+  declaredImages: readonly { asset: A; spelling: string }[] = [],
 ) {
   // 显式音色名由当前正文决定，不能沿用其他片段的音色列表。
   const cached = index && !body.includes('@音色[') ? index : undefined
@@ -804,9 +806,9 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
 
   // 发送时只补齐本段显式 @ 的全名。仅编辑时还允许从手写素材清单建立首次引用。
   const explicitBoundByExactName = new Map<string, A | 'ambiguous'>()
-  const registerExplicitBound = (asset: A | undefined) => {
-    if (!asset || asset.kind === 'audio' || excluded.has(asset.id)) return
-    const trimmed = asset.name.trim()
+  const registerExplicitBound = (asset: A | undefined, spelling = asset?.name) => {
+    if (!asset || !spelling || asset.kind === 'audio' || excluded.has(asset.id)) return
+    const trimmed = spelling.trim()
     if ([...trimmed].length < 2) return
     const prior = explicitBoundByExactName.get(trimmed)
     if (!prior) explicitBoundByExactName.set(trimmed, asset)
@@ -816,7 +818,10 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     const asset = byId.get(hit.id)
     if (hit.usage !== 'audio') registerExplicitBound(asset)
   }
-  for (const asset of declaredImages) registerExplicitBound(asset)
+  for (const { asset, spelling } of declaredImages) {
+    registerExplicitBound(asset)
+    if (spelling !== asset.name) registerExplicitBound(asset, spelling)
+  }
   const uniqueBoundByName = new Map<string, A>()
   for (const [name, entry] of explicitBoundByExactName) {
     if (entry !== 'ambiguous') uniqueBoundByName.set(name, entry)
@@ -921,7 +926,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
       const content = dubbingMatch[1]!
       if (SILENT_DUBBING.test(content.trim())) continue
       const contentStart = lineStart + line.length - content.length
-      const pipes = splitTopLevelDialogueSegments(content, ch => ch === '｜' || ch === '|')
+      const pipes = splitTopLevelSegments(content, ch => ch === '｜' || ch === '|')
       const speakerSeg = pipes.length >= 2 && LEADING_TIME_RANGE_TOKEN.test(pipes[0]!.text.trim())
         ? pipes[1]!
         : pipes[0]!
@@ -1030,7 +1035,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
 function scanCardMentions<A extends ScriptVideoDeliveryAsset>(
   body: string, card: ScriptVideoDeliveryCard, assets: readonly A[], options: ScriptVideoDeliveryOptions,
   excluded: ReadonlySet<string>, { namedSpans, index, declaredImages }: {
-    namedSpans?: readonly NamedSpan[]; index?: ReturnType<typeof buildMentionIndex<A>>; declaredImages?: readonly A[]
+    namedSpans?: readonly NamedSpan[]; index?: ReturnType<typeof buildMentionIndex<A>>; declaredImages?: readonly { asset: A; spelling: string }[]
   } = {},
 ) {
   const preferredIds = new Set([
@@ -1043,21 +1048,102 @@ function scanCardMentions<A extends ScriptVideoDeliveryAsset>(
   return { scan, preferredIds }
 }
 
-// 手写清单仅接受本集可用、名称唯一且种类吻合的完整条目，不把普通叙述中的同名词当作首次引用。
-function declaredImageAssets(text: string, assets: readonly ScriptVideoDeliveryAsset[], card: ScriptVideoDeliveryCard,
-  episodeAssetIds?: readonly string[]) {
-  const fields = { 道具: 'prop', 人物: 'character', 角色: 'character', 场景: 'scene', 生物: 'creature' } as const
-  const names = new Map<string, string>()
-  for (const line of text.matchAll(/^[ \t]*【?(道具|人物|角色|场景|生物)】?[ \t]*[：:]([^\r\n]*)/gmu)) {
-    for (const item of line[2].split(/[、，,；;｜|]/u)) {
-      const name = item.trim().replace(/[。.]$/u, '')
-      if (name && !name.startsWith('@')) names.set(name, fields[line[1] as keyof typeof fields])
+const declarationKinds = new Map([
+  ['道具', 'prop'], ['人物', 'character'], ['角色', 'character'], ['群众', 'crowd'], ['群演', 'crowd'],
+  ['场景', 'scene'], ['背景', 'scene'], ['生物', 'creature'],
+])
+
+function imageDeclarations(text: string) {
+  const items = new Map<string, string>()
+  const collect = (value: string, kind: string) => {
+    for (const item of splitTopLevelSegments(value, ch => /[、，,；;｜|]/u.test(ch))) {
+      const label = item.text.trim().replace(/[。.]$/u, '').trimEnd()
+      if (label && !label.startsWith('@')) items.set(label, kind)
     }
   }
-  if (!names.size) return []
-  const scope = episodeAssetIds && new Set([...episodeAssetIds, ...card.assetIds, ...(card.manualAssetIds ?? [])])
-  return assets.filter(asset => (!scope || scope.has(asset.id)) && names.has(asset.name) &&
-    names.get(asset.name) === asset.kind && !isScriptVideoPromptUpload(asset))
+  for (const line of text.split(/\r?\n/u)) {
+    const plain = line.trimStart().replace(/^(?:[-*+][ \t]+)?\*{0,2}/u, '')
+    const field = /^[【\[]?([\p{Script=Han}]{2})[】\]]?\*{0,2}[ \t]*[：:][ \t]*\*{0,2}(.*)$/u.exec(plain)
+    if (field) {
+      const kind = declarationKinds.get(field[1]!)
+      if (kind) collect(field[2]!, kind)
+      continue
+    }
+    // 「分镜编号 | 场次 | 时长 | 场景 · 人物清单 | 事件」，不把剧情概述当成清单。
+    if (!/^(?:分镜|片段|第\s*\d+\s*段)/u.test(plain)) continue
+    const columns = splitTopLevelSegments(plain, ch => ch === '|' || ch === '｜')
+    const duration = columns.findIndex(col => /^\s*\d+(?:\.\d+)?\s*(?:秒|s)\s*$/iu.test(col.text))
+    const names = duration > 0 && columns[duration + 1]?.text.trim()
+    if (!names) continue
+    const pair = names.split(/[ \t]+·[ \t]+/u)
+    if (pair.length === 2) {
+      collect(pair[0]!, 'scene')
+      collect(pair[1]!, 'character')
+    }
+  }
+  return items
+}
+
+// 从右往左剥离完整的括号说明。先尝试「白狐（幼年）（远景）」，再尝试「白狐（幼年）」。
+function* declarationSpellings(label: string, kind: string) {
+  yield label
+  let depth = 0, close = 0
+  for (let i = label.length - 1; i > 0; i--) {
+    const ch = label[i]
+    if (ch === '）' || ch === ')') {
+      if (!depth) close = i
+      depth++
+    } else if (!depth) {
+      if (ch !== ' ' && ch !== '\t') break
+    } else if (ch === '（' || ch === '(') {
+      depth--
+      if (depth) continue
+      const prefix = label.slice(0, i).trimEnd()
+      // 「城门（夜）」不能退化成「城门」，以免选中白天的底图。
+      if (kind === 'scene' && isScriptVideoSceneQualifier(label.slice(i + 1, close))) return
+      yield prefix
+    }
+  }
+}
+
+// 手写清单等价于在「添加素材」里按全名选择。尚未关联本集的造型也可以选，
+// 但不能用本集的另一套造型代替，或从重名素材里猜一个。
+function declaredImageAssets(text: string, assets: readonly ScriptVideoDeliveryAsset[]) {
+  const items = imageDeclarations(text)
+  if (!items.size) return []
+
+  const exact = new Map<string, ScriptVideoDeliveryAsset | null>()
+  const variants = new Map<string, ScriptVideoDeliveryAsset | null>()
+  const roles = new Map<string, ScriptVideoDeliveryAsset | null>()
+  const key = (name: string) => name.normalize('NFKC').replace(/[-·](?!\d+$)/gu, '_')
+  const add = (map: typeof exact, name: string, asset: ScriptVideoDeliveryAsset) => {
+    if (!name) return
+    const prior = map.get(name)
+    map.set(name, prior === undefined || prior?.id === asset.id ? asset : null)
+  }
+  for (const asset of assets) {
+    const name = asset.name.trim()
+    add(exact, name, asset)
+    add(variants, key(name), asset)
+    if (asset.kind === 'character') add(roles, key(scriptVideoCharacterBase(asset)), asset)
+    for (const alias of asset.aliases ?? []) add(variants, key(alias.trim()), asset)
+    if (asset.isCrowd) add(variants, key(name).replace(/\(群众\)$/u, ''), asset)
+  }
+  const matches: { asset: ScriptVideoDeliveryAsset; spelling: string }[] = []
+  for (const [label, kind] of items) {
+    for (const spelling of declarationSpellings(label, kind)) {
+      const normalized = key(spelling)
+      const asset = exact.has(spelling) ? exact.get(spelling) : variants.get(normalized)
+      if (asset === undefined) continue
+      // 旧造型可能把角色本名记作别名。已有多个造型时，不能仅凭本名选中它。
+      if (!exact.has(spelling) && roles.has(normalized) && roles.get(normalized) !== asset) break
+      if (asset && (asset.kind === kind || kind === 'crowd' && asset.kind === 'character' && asset.isCrowd) &&
+          exact.get(asset.name.trim()) === asset && !isScriptVideoPromptUpload(asset))
+        matches.push({ asset, spelling })
+      break
+    }
+  }
+  return matches
 }
 
 // 用与发送视频相同的精确全名规则扫描编辑框原文，保留原始偏移，不作风格、音色或镜头格式转换。
@@ -1065,7 +1151,7 @@ export function repeatedScriptVideoImageMentions(
   text: string, card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
   includeDeclarations = false,
 ) {
-  const declared = includeDeclarations ? declaredImageAssets(text, assets, card, options.episodeAssetIds) : []
+  const declared = includeDeclarations ? declaredImageAssets(text, assets) : []
   if (!declared.length && !text.includes('@')) return []
   const { scan } = scanCardMentions(text, card, assets, options, new Set(card.excludedAssetIds), { declaredImages: declared })
   return scan.mentions.filter(hit => !hit.explicit && !hit.literal && hit.usage !== 'audio')

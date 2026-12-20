@@ -11,12 +11,13 @@ import * as preview from '../app/utils/scriptVideoPreview'
 import * as promptVoiceView from '../app/utils/scriptVideoPromptVoiceView'
 import * as validation from '../app/utils/scriptVideoPreviewValidation'
 import * as assetBindings from '../../backend/src/services/script-video-asset-bindings'
-import { buildScriptVideoDelivery, getScriptVideoPromptVoices, sortScriptVideoReferenceAssets } from '../../backend/src/services/script-video-delivery'
+import * as deliveryModule from '../../backend/src/services/script-video-delivery'
 import * as finalPromptEdit from '../../backend/src/services/script-video-final-prompt-edit'
 import { isScriptVideoPromptUpload, scriptVideoAudioReferences } from '../../backend/src/services/script-video-mentions'
 import { getScriptVideoStylePreset, scriptVideoPromptStylePrefix, splitScriptVideoPromptStyle } from '../../backend/src/services/script-video-style'
 import { officialScriptVideoUrl } from '../../backend/src/services/script-video-versions'
 
+const { buildScriptVideoDelivery } = deliveryModule
 const filename = 'ScriptVideoPreviewEditor.vue'
 const source = readFileSync(new URL('../app/components/' + filename, import.meta.url), 'utf8')
 const script = compileScript(parse(source, {filename}).descriptor, {id: 'editor', inlineTemplate: true})
@@ -34,7 +35,7 @@ const modules: Record<string, unknown> = {
   '~/utils/scriptVideoPreview': preview,
   '~/utils/scriptVideoPromptVoiceView': promptVoiceView,
   '~/utils/scriptVideoPreviewValidation': validation,
-  '../../../backend/src/services/script-video-delivery': { getScriptVideoPromptVoices, sortScriptVideoReferenceAssets },
+  '../../../backend/src/services/script-video-delivery': deliveryModule,
   '../../../backend/src/services/script-video-final-prompt-edit': finalPromptEdit,
   '../../../backend/src/services/script-video-asset-bindings': assetBindings,
   '../../../backend/src/services/script-video-mentions': { isScriptVideoPromptUpload, scriptVideoAudioReferences },

@@ -578,8 +578,10 @@ export async function createJimengImageDraft(input: {
   const { projectId, model, prompt, ratio, resolution, references } = input
   const mode = references.length ? 'i2i' : 't2i'
   const nodeId = randomJimengNodeId()
+  // 先保存再报价时，CLI 要求显式标题。使用节点编号，避免把长提示词写入标题。
+  const title = `小李短剧 · ${references.length ? '图生图' : '文生图'} ${nodeId.slice(5)}`
   const saved = await invoke(['node', 'create', 'image', `--project-id=${projectId}`, `--node-id=${nodeId}`,
-    `--update-id=${randomUUID()}`, `--mode=${mode}`, `--model=${model}`, `--prompt=${prompt}`,
+    `--update-id=${randomUUID()}`, `--title=${title}`, `--mode=${mode}`, `--model=${model}`, `--prompt=${prompt}`,
     `--ratio=${ratio}`, `--resolution=${resolution}`, '--count=1', ...references.map(id => `--ref=res:${id}`)], 60_000)
   if (object(saved.node).nodeId !== nodeId) throw new JimengCliError('即梦未返回对应的图片草稿')
   const node = await showVideoNode(projectId, nodeId, undefined, 'image')

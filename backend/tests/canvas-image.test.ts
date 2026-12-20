@@ -42,8 +42,13 @@ test('画布生图按所选账号、模型和参考图提交，恢复时只取�
     else if (command === 'space current') respond(account)
     else if (command === 'canvas create') respond({ project: { projectId: flag('project-id') } })
     else if (command === 'node create' && jimeng) {
+      assert.equal(args[2], 'image')
+      assert.ok(!args.includes('--run'), '保存草稿时不能直接触发生成')
+      const title = flag('title')?.trim()
+      assert.ok(title && title.length <= 512, 'title is required when creating an image node.')
+      const references = args.filter(a => a.startsWith('--ref=res:')).map(a => ({ kind: 'resource', type: 'image', id: a.slice('--ref=res:'.length) }))
       draft = { nodeId, type: 'image', generation: { prompt: flag('prompt'), model: flag('model'), mode: flag('mode'),
-        outputCount: 1, ratio: flag('ratio'), resolution: flag('resolution'), references: [] } }
+        outputCount: 1, ratio: flag('ratio'), resolution: flag('resolution'), references } }
       respond({ node: draft })
     } else if (command === 'node show') respond({ nodes: [{ result: 'FOUND', node: draft }] })
     else if (command === 'node quote') respond({ consumptionSubject: account, totalMaxCredits: 0, draftVersion: 1, items: [{ nodeId, maxCredits: 0 }] })
@@ -143,6 +148,14 @@ test('画布生图按所选账号、模型和参考图提交，恢复时只取�
   await completed()
   assert.equal(calls.filter(a => a[1] === 'run').length, 1)
   assert.equal(calls.filter(a => a[1] === 'download').length, 2)
+  const { createJimengImageDraft } = await import('../src/services/jimeng-cli.js')
+  await createJimengImageDraft({
+    projectId: 'project', model: 'jm_image_model_lib_26_s', ratio: '16:9', resolution: '2K',
+    prompt: '参考图片'.repeat(200), references: ['ref1'],
+  }, account.userId)
+  const creations = calls.filter(a => a.slice(0, 3).join(' ') === 'node create image')
+  assert.deepEqual(creations.map(args => args.find(a => a.startsWith('--mode='))), ['--mode=t2i', '--mode=i2i'])
+  assert.equal(calls.filter(a => a[1] === 'run').length, 1)
   const request = { provider: 'libtv-image' as const, profileId: 'default', model: 'qwen-edit', prompt: '编辑 @图片1',
     size: '1:1', referenceImages: ['data:image/png;base64,' + png.toString('base64')] }
   const original = { provider: request.provider, profileId: 'default', projectId: process.env.LIBTV_PROJECT_ID!, taskId: 'result1' }

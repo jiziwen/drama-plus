@@ -14,6 +14,15 @@ test('mode filters unsupported workflows and providers before submission', () =>
   assert.equal(assetModelOptions(configs, 'text').some(o => o.model === 'wf-qwen-image'), false)
   assert.deepEqual(assetModelOptions(configs, 'text', true).map(o => o.key), ['1/wf-image', '2/gpt-image-2', '3/gpt-image-2'])
 })
+test('画布图片模型按账号区分，保留平台名称，只在有参考图时提供编辑模型', () => {
+  const canvas = [
+    { id: 7, is_active: true, provider: 'jimeng-image', model: ['v1'], image_model_labels: { v1: '即梦 ImageMax' } },
+    { id: 8, is_active: true, provider: 'libtv-image', model: ['v1', 'qwen-edit'] },
+  ]
+  assert.deepEqual(assetModelOptions(canvas).map(o => o.key), ['7/v1', '8/v1'])
+  assert.equal(assetModelOptions(canvas)[0].label, '即梦 ImageMax')
+  assert.deepEqual(assetModelOptions(canvas, 'reference').map(o => o.key), ['7/v1', '8/v1', '8/qwen-edit'])
+})
 test('eligible image menus put the exact global model before another config or a service’s first model', () => {
   const mixed = configs.map(config => config.id === 2 ? { ...config, global_default_model: 'dall-e-3' } : config)
   assert.equal(assetModelOptions(mixed)[0].key, '2/dall-e-3')

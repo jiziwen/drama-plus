@@ -52,6 +52,7 @@ export interface JimengVideoDraftInput {
 }
 
 export interface JimengVideoRunInput {
+  mediaType?: 'image' | 'video'
   projectId: string
   nodeId: string
   accountId: string
@@ -347,6 +348,28 @@ export async function getJimengVideoModels({ allowCached = false } = {}): Promis
   })
 }
 
+export async function readJimengImageModels() {
+  let data = await invoke(['model', 'list', '--type=image']).catch(error => {
+    if (error instanceof JimengCliError && error.code === 2) return invoke(['model', 'ls', '--type=image'])
+    throw error
+  })
+  if (!Array.isArray(data.items) && data.query === 'list') data = await invoke(['model', 'ls', '--type=image'])
+  return list(data.items).flatMap(item => {
+    const id = string(item.model)
+    if (!id || item.type !== 'image') return []
+    const modes = list(item.modes).map(mode => {
+      const flags = list(mode.flags)
+      const values = (flag: string) => {
+        const value = flags.find(f => f.flag === flag)?.values
+        return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []
+      }
+      return { name: string(mode.name), ratios: values('--ratio'), resolutions: values('--resolution'),
+        maxReferences: creditAmount(object(mode.references).max) }
+    })
+    return [{ id, name: string(item.displayName) || id, modes }]
+  })
+}
+
 async function readJimengVideoModels(): Promise<JimengVideoModel[]> {
   let data: CliData | undefined
   try {
@@ -440,17 +463,18 @@ export async function uploadJimengReference(projectId: string, filePath: string,
 
 function draftFingerprint(node: CliData): string {
   const gen = object(node.generation)
-  if (node.type !== 'video' || !string(gen.model) || !string(gen.mode)) throw new JimengCliError('即梦未返回可核对的视频草稿')
+  if (!['video', 'image'].includes(String(node.type)) || !string(gen.model) || !string(gen.mode)) throw new JimengCliError('即梦未返回可核对的生成草稿')
   const references = list(gen.references).map(ref => [ref.kind, ref.id, ref.type])
   const fields = [gen.mode, gen.model, gen.prompt, gen.durationSeconds, gen.ratio, gen.resolution, gen.outputCount, references]
+  if (node.type === 'image') fields.push('image', gen.quality)
   return createHash('sha256').update(JSON.stringify(fields)).digest('hex')
 }
 
-async function showVideoNode(projectId: string, nodeId: string, signal?: AbortSignal) {
+async function showVideoNode(projectId: string, nodeId: string, signal?: AbortSignal, type = 'video') {
   const data = await invoke(['node', 'show', `--project-id=${projectId}`, `--node-id=${nodeId}`], undefined, signal)
   const item = list(data.nodes).find(entry => String(entry.result).toUpperCase() === 'FOUND' && object(entry.node).nodeId === nodeId)
   const node = object(item?.node)
-  if (node.type !== 'video') throw new JimengCliError('即梦未返回可核对的视频草稿')
+  if (node.type !== type) throw new JimengCliError('即梦未返回可核对的生成草稿')
   return node
 }
 
@@ -548,6 +572,41 @@ async function createScopedJimengVideoDraft(input: JimengVideoDraftInput, accoun
   return { projectId: input.projectId, nodeId, accountId, profileId: getCurrentJimengAccountId(), draftFingerprint: draftFingerprint(node), submitId: randomUUID() }
 }
 
+export async function createJimengImageDraft(input: {
+  projectId: string; model: string; prompt: string; ratio: string; resolution: string; references: string[]
+}, accountId: string): Promise<JimengVideoRunInput> {
+  const { projectId, model, prompt, ratio, resolution, references } = input
+  const mode = references.length ? 'i2i' : 't2i'
+  const nodeId = randomJimengNodeId()
+  const saved = await invoke(['node', 'create', 'image', `--project-id=${projectId}`, `--node-id=${nodeId}`,
+    `--update-id=${randomUUID()}`, `--mode=${mode}`, `--model=${model}`, `--prompt=${prompt}`,
+    `--ratio=${ratio}`, `--resolution=${resolution}`, '--count=1', ...references.map(id => `--ref=res:${id}`)], 60_000)
+  if (object(saved.node).nodeId !== nodeId) throw new JimengCliError('即梦未返回对应的图片草稿')
+  const node = await showVideoNode(projectId, nodeId, undefined, 'image')
+  const generation = object(node.generation)
+  const refs = list(generation.references)
+  if (generation.model !== model || generation.mode !== mode || generation.outputCount !== 1 ||
+      generation.ratio !== ratio || String(generation.resolution).toUpperCase() !== resolution.toUpperCase() ||
+      refs.length !== references.length || refs.some((ref, i) => ref.type !== 'image' || ref.kind !== 'resource' || ref.id !== references[i])) {
+    throw new JimengCliError('即梦保存的图片参数与请求不一致，已停止提交')
+  }
+  return { mediaType: 'image', projectId, nodeId, submitId: randomUUID(), draftFingerprint: draftFingerprint(node),
+    profileId: getCurrentJimengAccountId(), accountId }
+}
+
+export async function inspectJimengImage(projectId: string, submitId: string, destination: string) {
+  const context = `--project-id=${projectId}`
+  const operation = await invoke(['operation', 'status', context, '--', submitId])
+  const status = await inspectJimengOperation(operation, id => invoke(['resource', 'get', context, '--', id]), 'image')
+  if (status.state === 'failed') throw new JimengCliError(status.message.replaceAll('视频', '图片'), undefined, 'image_failed')
+  if (status.state !== 'completed') return
+  const result = await invoke(['resource', 'download', context, `--output=${destination}`, '--', status.resourceId], 120_000)
+  const { size } = await fs.stat(destination)
+  if (result.resourceId !== status.resourceId || result.size !== size || !size || size > 64 * 1024 * 1024)
+    throw new JimengCliError('即梦返回的图片文件无效或超过 64 MB')
+  return fs.readFile(destination)
+}
+
 export function runJimengVideo(input: JimengVideoRunInput, beforeRun?: () => void, checkBalance = false): Promise<void> {
   return withJimengAccount(input.profileId ?? 'default', () => runScopedJimengVideo(input, beforeRun, checkBalance))
 }
@@ -563,7 +622,7 @@ async function runScopedJimengVideo(input: JimengVideoRunInput, beforeRun?: () =
   if (currentAccountId !== accountId) throw new JimengCliError('即梦授权账号已变更，请重新提交')
   const context = [`--project-id=${projectId}`, `--node-id=${nodeId}`]
   const current = await retryTransientVideoCli(
-    () => showVideoNode(projectId, nodeId),
+    () => showVideoNode(projectId, nodeId, undefined, input.mediaType),
     { maxAttempts: 2, shouldRetry: isTransientJimengPreRunError },
   )
   if (draftFingerprint(current) !== input.draftFingerprint) throw new JimengCliError('即梦视频草稿已变更，请重新提交')

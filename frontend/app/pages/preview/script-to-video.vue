@@ -3445,7 +3445,13 @@ let wakeVoicePoll: (() => void) | undefined
 const projectVoices = useProjectVoiceWork(selectedProjectId, () => wakeVoicePoll?.())
 const voiceWorkSummary = projectVoices.summary
 const { revision: voiceSettingsRevision } = useSettingsPanel()
-watch(voiceSettingsRevision, () => { void loadTextModelOptions() })
+watch(voiceSettingsRevision, () => {
+  void loadTextModelOptions()
+  if (dialog.value === 'assets') {
+    void loadAssetImageModels()
+    void loadAssetReferenceImageModels()
+  }
+})
 let voiceOptionsVersion = 0
 let voiceOptionsProject = ''
 async function loadVoiceGenerationOptions() {

@@ -43,7 +43,7 @@ export function parseConfigTemperature(settingsRaw: string | null | undefined): 
 
 export const officialProviders: Record<ServiceType, readonly string[]> = {
   text: ['openai', 'gemini', 'volcengine', '302ai', 'aicost'],
-  image: ['openai', 'gemini', 'volcengine', 'comfyui', 'midjourney', '302ai'],
+  image: ['openai', 'gemini', 'volcengine', 'comfyui', 'midjourney', '302ai', 'jimeng-image', 'libtv-image'],
   video: ['volcengine', 'minimax', 'aliyun', 'comfyui', 'aicost', 'jimeng', 'jimeng-agent', 'libtv', '302ai', 'updream'],
 }
 
@@ -244,6 +244,7 @@ export async function getActiveConfig(serviceType: ServiceType): Promise<AIConfi
     provider: active.provider || '',
     baseUrl: active.baseUrl,
     apiKey: active.apiKey,
+    videoCliAccountId: active.videoCliAccountId ?? undefined,
     model: selected.model,
     temperature: parseConfigTemperature(active.settings),
     comfyui: parseComfySettings(active.settings),

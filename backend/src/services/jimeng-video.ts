@@ -73,7 +73,7 @@ function draftInput(params: GenerateVideoParams, config: AIConfig) {
   return { model, mode, prompt, duration, aspectRatio, resolution, references }
 }
 
-async function resolveReference(ref: Reference, scratch: string, index: number) {
+export async function resolveReference(ref: Reference, scratch: string, index: number) {
   const data = ref.kind === 'image' && /^data:image\/(png|jpeg|webp);base64,([A-Za-z\d+/]+={0,2})$/u.exec(ref.source)
   if (data && Buffer.byteLength(data[2], 'base64') <= maxReferenceBytes) {
     const filename = path.join(scratch, `${index}.${data[1] === 'jpeg' ? 'jpg' : data[1]}`)

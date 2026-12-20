@@ -36,6 +36,7 @@ function completedVideo(resource: Data, resourceId: string): JimengVideoStatus {
 export async function inspectJimengOperation(
   operation: Data,
   readResource: (resourceId: string) => Promise<Data>,
+  mediaType: 'video' | 'image' = 'video',
 ): Promise<JimengVideoStatus> {
   const operationState = state(operation.state)
   const outputs = resources(operation.resources)
@@ -58,7 +59,7 @@ export async function inspectJimengOperation(
     const id = item.resourceId
     if (typeof id !== 'string' || !id) continue
     const resource = await readResource(id)
-    if (resource.resourceId !== id || state(resource.type) !== 'video') continue
+    if (resource.resourceId !== id || state(resource.type) !== mediaType) continue
     const resourceState = state(resource.status)
     if (ready.has(resourceState)) return completedVideo(resource, id)
     if (failed.has(resourceState)) failures.push(resource)

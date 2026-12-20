@@ -36,6 +36,9 @@ export function validateReferenceImages(value: unknown, required = false): strin
 }
 
 export function assertImageMode(config: Pick<AIConfig, 'provider' | 'baseUrl' | 'model' | 'comfyui'>, mode: 'text' | 'reference', referenceCount?: number) {
+  if (config.provider === 'libtv-image' && config.model === 'qwen-edit' && (mode === 'text' || (referenceCount ?? 1) > 2)) {
+    throw new Error('LibTV Qwen Edit 需要 1–2 张参考图')
+  }
   if (isMidjourneyBlend(config)) {
     if (mode === 'text' || (referenceCount !== undefined && referenceCount !== 2)) {
       throw new Error('Midjourney 图片融合需要两张参考图，纯提示词绘图请选择 mj_imagine')

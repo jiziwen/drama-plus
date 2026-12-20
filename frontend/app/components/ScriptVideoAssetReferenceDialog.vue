@@ -336,7 +336,7 @@ const modelSelectOptions = computed(() => [
   { value: '', label: '默认（自动选择支持垫图的模型）' },
   ...props.models.map(option => ({
     value: option.key,
-    label: `${option.model} · ${option.configName}`,
+    label: `${option.label || option.model} · ${option.configName}`,
   })),
 ])
 

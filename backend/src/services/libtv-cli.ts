@@ -692,7 +692,7 @@ async function localMediaFile(reference: Media) {
   } catch { throw new LibTVCliError('LibTV 参考素材无法读取，请重新上传') }
 }
 
-function returnedNode(output: CliObject) {
+export function returnedNode(output: CliObject) {
   const key = output.newNodeKey ?? output.nodeKey
   if (typeof key === 'string' && usableNodeKey.test(key)) return key
   throw new LibTVCliError('LibTV 官方 CLI 未返回有效画布节点编号')
@@ -779,6 +779,24 @@ function videoUrl(source: unknown) {
         /(?:^|\.)(?:liblib\.art|liblib\.cloud|liblib\.tv|newtake\.cloud)$/iu.test(url.hostname)) return url.href
     } catch {}
   }
+}
+
+export async function readLibTVImage(node: LibTVNode, run = false) {
+  assertNode(node)
+  const output = await runLibTVCli(['node', node.nodeKey, '--project', node.projectId, ...(run ? ['--run'] : [])], run)
+  const focus = asObject(output.node) ?? asObject(output.focus) ?? output
+  const data = asObject(focus.data) ?? focus
+  const task = asObject(data.taskInfo) ?? asObject(focus.taskInfo) ?? asObject(output.taskInfo)
+  const status = normalizeLibTVStatus(task?.status ?? output.status ?? data.status ?? focus.status)
+  if (status === 3 || status === 4) throw new LibTVCliError('LibTV 图片生成失败或已取消', true)
+  if (status !== undefined && status !== 2) return
+  const raw = task?.taskResult ?? data.taskResult ?? data
+  const result = typeof raw === 'string' ? outputObject(raw) : asObject(raw)
+  const images = Array.isArray(result?.images) ? result.images : []
+  return videoUrl([...images.flatMap(value => {
+    const image = asObject(value)
+    return image ? [image.originalPath, image.imageUrl, image.url, image.storagePath, image.previewPath] : [value]
+  }), result?.imageUrl, result?.url, data.imageUrl, output.imageUrl, data.url, output.url])
 }
 
 export async function runLibTVVideo(node: LibTVNode, timeout = LIBTV_GENERATION_TIMEOUT_MS): Promise<string | undefined> {

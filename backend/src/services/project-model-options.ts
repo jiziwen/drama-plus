@@ -13,7 +13,7 @@ export const projectModelSelection = z.object({
 })
 export type ProjectModelKind = z.infer<typeof projectModelKind>
 export type ProjectModelSelection = z.infer<typeof projectModelSelection>
-export type ProjectModelOption = ProjectModelSelection & { kind: ProjectModelKind; configName: string }
+export type ProjectModelOption = ProjectModelSelection & { kind: ProjectModelKind; configName: string; label?: string }
 
 export function projectModelOptions(filters: { configId?: number; imageMode?: 'text' | 'reference'; midjourneyImagineOnly?: boolean } = {}): ProjectModelOption[] {
   const configs = schema.aiServiceConfigs
@@ -36,6 +36,10 @@ export function projectModelOptions(filters: { configId?: number; imageMode?: 't
     try { models = JSON.parse(row.model ?? '[]') } catch { return [] }
     if (!Array.isArray(models)) return []
     const comfyui = kind === 'image' && filters.imageMode ? parseComfySettings(row.settings) : undefined
+    let labels: Record<string, string> | undefined
+    if (provider === 'jimeng-image' || provider === 'libtv-image') {
+      try { labels = JSON.parse(row.settings || '{}').imageModelLabels } catch { /* 保留原模型 ID */ }
+    }
     return [...new Set(models)].flatMap(model => {
       if (typeof model !== 'string' || !model.trim()) return []
       if (filters.midjourneyImagineOnly && !isMidjourneyImagine({ provider, baseUrl: row.baseUrl, model })) return []
@@ -43,7 +47,7 @@ export function projectModelOptions(filters: { configId?: number; imageMode?: 't
         try { assertImageMode({ provider, baseUrl: row.baseUrl, model, comfyui }, filters.imageMode) }
         catch { return [] }
       }
-      return [{ kind, configId: row.id, model, configName: row.name }]
+      return [{ kind, configId: row.id, model, configName: row.name, ...(labels?.[model] && { label: labels[model] }) }]
     })
   })
   const defaults = { text: getGlobalDefaultModel('text'), image: getGlobalDefaultModel('image') }

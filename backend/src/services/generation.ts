@@ -13,6 +13,8 @@ import { downloadVideo, safeTaskError } from './video-download.js'
 import { getActiveConfig, getConfigById } from './ai.js'
 import { now } from '../utils/response.js'
 import { withImageTaskSubmission } from './image-submission.js'
+import { canvasAccountProvider, checkCanvasImageTask, isCanvasImageProvider, sourceForCanvasImage } from './canvas-image-models.js'
+import { CanvasImagePending, pollCanvasImage, submitCanvasImage } from './canvas-image.js'
 import { imageSubmissionLimited, retryAfterTime } from './script-video-image-limit.js'
 import { ConcurrencyLimiter } from './video-cli-resilience.js'
 import { assertImageMode, resolveMediaConfig, validateReferenceImages } from './media-selection.js'
@@ -141,6 +143,11 @@ async function enqueueImage(params: GenerateImageParams): Promise<number> {
   const config = await resolveMediaConfig('image', params)
   const referenceImages = params.referenceImages === undefined ? [] : validateReferenceImages(params.referenceImages)
   assertImageMode(config, referenceImages.length ? 'reference' : 'text', referenceImages.length)
+  if (isCanvasImageProvider(config.provider)) {
+    if (!config.videoCliAccountId) throw new Error('生图账号未关联，请重新同步图片模型')
+    sourceForCanvasImage(config.provider, config.videoCliAccountId)
+    assertVideoCliNotDisconnecting(canvasAccountProvider(config.provider), config.videoCliAccountId)
+  }
   const size = params.galleryAspect ? galleryRequestSize(config, params.galleryAspect) : params.size
 
   const id = await createTask('image', config, {
@@ -153,6 +160,7 @@ async function enqueueImage(params: GenerateImageParams): Promise<number> {
     model: config.model,
   }, {
     size: size || (config.provider === 'comfyui' ? undefined : '1920x1080'),
+    ...(isCanvasImageProvider(config.provider) && { videoCliAccountId: config.videoCliAccountId }),
     ...(params.galleryAspect && { galleryAspect: params.galleryAspect }),
     ...(params.requireLandscape16x9 && { requireLandscape16x9: true }),
     frameType: params.frameType,
@@ -468,6 +476,26 @@ async function processTask(id: number, config: AIConfig) {
       const dispatched = db.update(schema.sysTask).set({ stage, updatedAt: now() })
         .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.status, 'processing'), eq(schema.sysTask.stage, 'preparing'))).run()
       if (!dispatched.changes) throw new DOMException('视频生成已取消', 'AbortError')
+    }
+    if (type === 'image' && isCanvasImageProvider(config.provider)) {
+      const provider = config.provider
+      const task = schema.sysTask
+      const references = await Promise.all((params.referenceImages as string[]).map(async source =>
+        /^https?:/i.test(source) ? (await normalizeReferenceImages([source]))[0] : source))
+      await deliverCanvasImage(record, () => submitCanvasImage({
+        provider, profileId: params.videoCliAccountId, model: record.model || config.model,
+        prompt: record.prompt || '', size: params.size, referenceImages: references,
+      }, {
+        canceled: () => imageCanceled(id),
+        remember(original) {
+          checkCanvasImageTask(provider, original.profileId, config.id!, record.model || config.model)
+          const saved = db.update(task).set({ taskId: original.taskId, stage: 'polling', updatedAt: now(),
+            params: JSON.stringify({ ...params, canvasProjectId: original.projectId }),
+          }).where(and(eq(task.id, id), eq(task.status, 'processing'), isNull(task.taskId))).run()
+          if (!saved.changes) throw new Error('图片任务已取消或已提交')
+        },
+      }))
+      return
     }
     if (type === 'video' && config.provider === 'updream') {
       const project = await reserveUpdreamProject(id, { id: config.id!, apiKey: config.apiKey })
@@ -1030,6 +1058,24 @@ class InvalidGeneratedImage extends Error {
   constructor(message: string, public aspectMismatch = false) { super(message) }
 }
 
+function imageCanceled(id: number) {
+  const task = schema.sysTask
+  return db.select({ status: task.status }).from(task).where(eq(task.id, id)).get()?.status !== 'processing'
+}
+
+async function deliverCanvasImage(record: SysTaskRecord, generate: () => Promise<{ imageUrl?: string; base64?: string } | undefined>) {
+  try {
+    const source = await generate()
+    if (source) await saveImageResult(record, source)
+  } catch (error) {
+    if (error instanceof CanvasImagePending) {
+      const task = schema.sysTask
+      db.update(task).set({ status: 'delivery_pending', errorCode: 'image_delivery_pending', errorMsg: error.message, updatedAt: now() })
+        .where(and(eq(task.id, record.id), eq(task.status, 'processing'))).run()
+    } else await failTask(record.id, safeTaskError(error).replaceAll('视频', '图片'), 'generation_failed')
+  }
+}
+
 async function saveImageResult(record: SysTaskRecord, source: {
   imageUrl?: string | null; base64?: string; headers?: Record<string, string>
 }) {
@@ -1260,6 +1306,17 @@ export async function recoverImageTask(id: number): Promise<void> {
   }
   const hasLocalFile = record.localPath && fs.existsSync(getAbsolutePath(record.localPath))
   if (!record.resultUrl && !hasLocalFile) {
+    if (isCanvasImageProvider(record.provider) && record.taskId) {
+      const { provider, taskId } = record
+      const { canvasProjectId: projectId, videoCliAccountId: profileId } = parseTaskParams(record.params)
+      if (!profileId || !record.configId || !projectId) throw new Error('原图片任务的账号或画布不可用')
+      checkCanvasImageTask(provider, profileId, record.configId)
+      runBackground(id, async () => {
+        if (await markPolling(id, taskId)) await deliverCanvasImage(record,
+          () => pollCanvasImage({ provider, taskId, profileId, projectId }, () => imageCanceled(id)))
+      })
+      return
+    }
     const taskId = midjourneyTaskId(record)
     if (!taskId) throw new Error('此任务未保留可取回的原图')
     const config = await recoveryConfig(record)
@@ -1405,7 +1462,7 @@ export async function resumeInterruptedTasks() {
   for (const task of tasks) {
     if (task.type === 'image' && (task.resultUrl || task.localPath || task.stage === 'saving')) {
       try { await recoverImageTask(task.id) } catch (error) { deferImageDelivery(task.id, error) }
-    } else if (task.type === 'image' && midjourneyTaskId(task)) {
+    } else if (task.type === 'image' && (midjourneyTaskId(task) || (isCanvasImageProvider(task.provider) && task.taskId))) {
       try { await recoverImageTask(task.id) } catch (error) { await failTask(task.id, safeTaskError(error), 'recovery_failed') }
     } else if (task.type === 'image' && task.provider === 'comfyui' && task.taskId) {
       runBackground(task.id, async () => {

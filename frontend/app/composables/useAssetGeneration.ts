@@ -1,5 +1,5 @@
 export type AssetGenerationMode = 'text' | 'reference'
-export interface AssetModelOption { key: string; model: string; configId: number; provider: string; configName: string; blend?: true }
+export interface AssetModelOption { key: string; model: string; configId: number; provider: string; configName: string; label?: string; blend?: true }
 
 function models(config: any): string[] {
   if (Array.isArray(config.model)) return config.model.filter((x: unknown) => typeof x === 'string' && x)
@@ -15,6 +15,8 @@ function isMidjourneyModel(config: any, model: string): boolean {
 
 function supportsAssetMode(config: any, model: string, mode: AssetGenerationMode, withReferences: boolean): boolean {
   const needsReferences = mode === 'reference' || withReferences
+  if (config.provider === 'jimeng-image') return true
+  if (config.provider === 'libtv-image') return model !== 'qwen-edit' || needsReferences
   if (config.provider !== 'comfyui') return !needsReferences || (['openai', 'gemini', '302ai'].includes(config.provider) && !/^dall-e/i.test(model))
   const settings = config.comfyui || {}
   if (settings.workflow) return !needsReferences || !!(settings.referenceNode && settings.referencePrefix && settings.maxReferences !== 0)
@@ -34,6 +36,7 @@ export function assetModelOptions(configs: any[], mode: AssetGenerationMode = 't
       if (!midjourney && !supportsAssetMode(config, model, mode, withReferences)) return []
       return [{
         key: `${config.id}/${model}`, model, configId: Number(config.id),
+        ...(config.image_model_labels?.[model] && { label: config.image_model_labels[model] }),
         provider: config.provider, configName: config.name || config.provider, ...(blend && { blend: true as const }),
       }]
     }))

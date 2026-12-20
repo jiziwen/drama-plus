@@ -37,6 +37,7 @@ import {
   type AccessContext,
 } from '../services/user-access.js'
 import { getAiConfigGroupIds, getAiConfigGroupIdsMap, setAiConfigGroupIds } from '../services/ai-config-groups.js'
+import { editCanvasImage, imagePreferences, isCanvasImageProvider, listCanvasImageModels, syncCanvasImage, unlinkCanvasImage } from '../services/canvas-image-models.js'
 
 const app = new Hono()
 const libtvPrivateAccess = (c: Parameters<typeof hasLoopbackAccess>[0]) => hasLoopbackAccess(c) || hasPrivateGatewayAccess(c)
@@ -137,6 +138,13 @@ function withParsedFields(r: any, ctx?: AccessContext, ownerGroupIds?: string[])
     model: r.model ? JSON.parse(r.model) : [],
     temperature: parseConfigTemperature(r.settings),
     comfyui: parseComfySettings(r.settings) || null,
+  }
+  if (isCanvasImageProvider(r.provider)) {
+    const prefs = imagePreferences(r.settings)
+    result.image_model_labels = result.can_manage ? prefs.imageModelLabels
+      : Object.fromEntries(result.model.map((id: string) => [id, prefs.imageModelLabels[id]]))
+    result.image_source_active = prefs.imageSourceActive !== false
+    delete result.settings
   }
   if (String(r.provider).toLowerCase() === 'jimeng-agent') {
     const credentials = parseJimengAgentCredentials(r.apiKey)
@@ -308,6 +316,36 @@ function buildProbe(serviceType: string, provider: string, baseUrl: string, mode
   }
 }
 
+app.post('/canvas-image-models', async c => {
+  if (!libtvPrivateAccess(c) || c.req.header('Sec-Fetch-Site') === 'cross-site') return denyJimengPrivateAccess(c)
+  const ctx = resolveAccessContext(c)
+  const configs = schema.aiServiceConfigs
+  function allowed(row: typeof configs.$inferSelect) {
+    const owner = { ...row, ownerGroupIds: getAiConfigGroupIds(row.id, row.ownerGroupId) }
+    return row.serviceType === 'video' && row.isActive && canListResource(ctx, owner) && canManageSharedAiConfig(ctx, owner)
+  }
+  const synced: { provider: string; count: number }[] = []
+  const errors: string[] = []
+  for (const source of db.select().from(configs).where(eq(configs.serviceType, 'video')).all()) {
+    const { provider, videoCliAccountId } = source
+    if ((provider !== 'jimeng' && provider !== 'libtv') || !videoCliAccountId || !allowed(source)) continue
+    try {
+      const models = await listCanvasImageModels(provider, videoCliAccountId)
+      db.transaction(() => {
+        const current = db.select().from(configs).where(eq(configs.id, source.id)).get()
+        if (!current || current.provider !== provider || current.videoCliAccountId !== videoCliAccountId || !allowed(current))
+          throw new Error('账号已变更')
+        syncCanvasImage(current, models)
+      })
+      synced.push({ provider, count: models.length })
+    } catch {
+      errors.push((source.name || provider) + ' 同步失败，请检查视频服务账号和网络。已保留原目录。')
+    }
+  }
+  if (!synced.length && !errors.length) return badRequest(c, '请先在视频服务中登录并启用即梦或 LibTV 账号')
+  return success(c, { synced, errors })
+})
+
 // GET /ai-configs?service_type=text
 app.get('/', async (c) => {
   const ctx = resolveAccessContext(c)
@@ -351,6 +389,7 @@ app.put('/default/:serviceType', async c => {
 app.post('/', async (c) => {
   const ctx = resolveAccessContext(c)
   const body = await c.req.json()
+  if (isCanvasImageProvider(String(body.provider).trim().toLowerCase())) return badRequest(c, '请通过同步图片模型关联画布账号')
   let owner: { ownerUsername: string | null; ownerGroupId: string | null }
   let ownerGroupIds: string[] = []
   try {
@@ -458,6 +497,7 @@ app.post('/', async (c) => {
 // POST /ai-configs/test
 app.post('/test', async (c) => {
   const body = await c.req.json()
+  if (isCanvasImageProvider(String(body.provider).trim().toLowerCase())) return badRequest(c, '请通过同步图片模型检查账号')
   if (body.service_type === 'video' && String(body.provider).toLowerCase() === 'updream') {
     return testUpdreamConfig(c, body)
   }
@@ -611,11 +651,22 @@ app.put('/:id', async (c) => {
   const body = await c.req.json()
   const existing = db.select().from(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, id)).get()
   if (!existing) return notFound(c)
+  if (isCanvasImageProvider(String(body.provider).trim().toLowerCase()))
+    return badRequest(c, '图片模型关联原账号，请通过视频服务管理')
   const existingGroupIds = getAiConfigGroupIds(existing.id, existing.ownerGroupId)
   const existingOwner = { ownerUsername: existing.ownerUsername, ownerGroupId: existing.ownerGroupId, ownerGroupIds: existingGroupIds }
   if (!canAccessResource(ctx, existingOwner)) return notFound(c)
   if (!canManageSharedAiConfig(ctx, existingOwner)) {
     return c.json({ code: 403, message: '该 AI 服务配置已跨分组共享，仅管理员可修改' }, 403)
+  }
+  if (isCanvasImageProvider(existing.provider)) {
+    if (!libtvPrivateAccess(c) || c.req.header('Sec-Fetch-Site') === 'cross-site') return denyJimengPrivateAccess(c)
+    try {
+      const row = db.transaction(() => editCanvasImage(existing, body))
+      return success(c, withParsedFields(row, ctx))
+    } catch (error) {
+      return badRequest(c, error instanceof Error ? error.message : '生图配置保存失败')
+    }
   }
   const hasGroupIdsUpdate = body && typeof body === 'object' && ('owner_group_ids' in body || 'ownerGroupIds' in body)
   let nextGroupIds: string[] | undefined
@@ -737,6 +788,7 @@ app.put('/:id', async (c) => {
     }
     if (!cliProvider) {
       const row = write(null)
+      unlinkCanvasImage(existing)
       const finalGroupIds = nextGroupIds !== undefined ? setAiConfigGroupIds(id, nextGroupIds) : existingGroupIds
       return success(c, withParsedFields(row, ctx, finalGroupIds))
     }
@@ -744,6 +796,8 @@ app.put('/:id', async (c) => {
     if (retained && accountId && accountId !== retained) return badRequest(c, '请在独立的视频服务配置中添加其他账号')
     const row = retained ? write(retained) : bindVideoCliAccount(cliProvider, accountId, write)
     const finalGroupIds = nextGroupIds !== undefined ? setAiConfigGroupIds(id, nextGroupIds) : existingGroupIds
+    if (!retained) unlinkCanvasImage(existing)
+    syncCanvasImage(row)
     return success(c, withParsedFields(row, ctx, finalGroupIds))
   } catch (error) {
     if (!(error instanceof VideoCliAccountError)) throw error
@@ -760,13 +814,7 @@ app.delete('/:id', async (c) => {
   const ctx = resolveAccessContext(c)
   const id = Number(c.req.param('id'))
   const configs = schema.aiServiceConfigs
-  const existing = db.select({
-    provider: configs.provider,
-    serviceType: configs.serviceType,
-    accountId: configs.videoCliAccountId,
-    ownerUsername: configs.ownerUsername,
-    ownerGroupId: configs.ownerGroupId,
-  }).from(configs).where(eq(configs.id, id)).get()
+  const existing = db.select().from(configs).where(eq(configs.id, id)).get()
   if (!existing) return success(c)
   const existingGroupIds = getAiConfigGroupIds(id, existing.ownerGroupId)
   const existingOwner = { ownerUsername: existing.ownerUsername, ownerGroupId: existing.ownerGroupId, ownerGroupIds: existingGroupIds }
@@ -780,7 +828,7 @@ app.delete('/:id', async (c) => {
   }
   if (provider === 'libtv' && !hasLoopbackAccess(c) && !trustedSiteLoginScope(c)) return denyLibTVAccess(c)
   if (provider === 'updream' && !hasUpdreamAccess(c)) return denyUpdreamAccess(c)
-  if (!existing.accountId && serviceType === 'video' && (provider === 'jimeng' || provider === 'libtv')) {
+  if (!existing.videoCliAccountId && serviceType === 'video' && (provider === 'jimeng' || provider === 'libtv')) {
     const other = db.select({ id: configs.id }).from(configs).where(and(
       eq(configs.provider, provider), eq(configs.serviceType, serviceType), ne(configs.id, id),
     )).get()
@@ -796,6 +844,7 @@ app.delete('/:id', async (c) => {
       }
     }
   }
+  unlinkCanvasImage(existing)
   db.delete(schema.aiServiceConfigGroups).where(eq(schema.aiServiceConfigGroups.configId, id)).run()
   db.delete(configs).where(and(eq(configs.id, id), eq(configs.serviceType, serviceType),
     provider === null ? isNull(configs.provider) : eq(configs.provider, provider),

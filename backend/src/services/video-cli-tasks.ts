@@ -25,8 +25,9 @@ export async function assertVideoCliAccountRemovable(provider: VideoCliProvider,
   }
   const { db, schema: { sysTask } } = await import('../db/index.js')
   const tasks = db.select({ params: sysTask.params, status: sysTask.status }).from(sysTask).where(and(
-    eq(sysTask.type, 'video'), eq(sysTask.provider, provider), or(
-      inArray(sysTask.status, ['queued', 'pending', 'processing', 'running']),
+    or(and(eq(sysTask.type, 'video'), eq(sysTask.provider, provider)),
+      and(eq(sysTask.type, 'image'), eq(sysTask.provider, provider + '-image'))), or(
+      inArray(sysTask.status, ['queued', 'pending', 'processing', 'running', 'delivery_pending']),
       and(eq(sysTask.status, 'failed'),
         inArray(sysTask.errorCode, ['submission_unknown', 'poll_timeout', 'delivery_failed', 'recovery_failed']),
         isNotNull(sysTask.taskId), ne(sysTask.taskId, ''), or(isNull(sysTask.localPath), eq(sysTask.localPath, ''))),
@@ -67,7 +68,8 @@ export async function whileVideoCliDisconnecting(provider: VideoCliProvider, bus
   try {
     const { db, schema: { sysTask } } = await import('../db/index.js')
     if (preparingSubmissions.has(key) || db.select({ params: sysTask.params }).from(sysTask).where(and(
-      eq(sysTask.type, 'video'), eq(sysTask.provider, provider),
+      or(and(eq(sysTask.type, 'video'), eq(sysTask.provider, provider)),
+        and(eq(sysTask.type, 'image'), eq(sysTask.provider, provider + '-image'))),
       inArray(sysTask.status, ['queued', 'pending', 'processing', 'running']),
     )).all().some(task => taskAccount(task.params, provider) === accountId)) throw busy
     return await action()

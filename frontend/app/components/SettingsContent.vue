@@ -111,7 +111,10 @@
                   <div class="svc-group-sub">{{ serviceMeta[st.type].desc }}</div>
                 </div>
                 <span v-if="countActive(st.type)" class="tag tag-accent">{{ t('settings.ai.activeCount', { n: countActive(st.type) }) }}</span>
-                <button class="btn btn-ghost btn-sm ml-auto" @click="startAddCfg(st.type)"><Plus :size="13" /> {{ t('common.add') }}</button>
+                <button v-if="st.type === 'image'" class="btn btn-ghost btn-sm ml-auto" :disabled="syncingImages" @click="syncCanvasImages">
+                  {{ syncingImages ? '正在同步模型…' : '同步即梦和 LibTV' }}
+                </button>
+                <button class="btn btn-ghost btn-sm" :class="{ 'ml-auto': st.type !== 'image' }" @click="startAddCfg(st.type)"><Plus :size="13" /> {{ t('common.add') }}</button>
               </div>
               <div class="global-default-picker">
                 <label class="field-label" :for="`global-default-${st.type}`">{{ t('settings.ai.globalDefault') }}</label>
@@ -123,12 +126,13 @@
               <div v-for="c in byType(st.type)" :key="c.id" class="config-row">
                 <div class="provider-badge" :class="{ 'has-icon': !!providerIconUrl(c.provider) }" :data-provider="c.provider">
                   <img v-if="providerIconUrl(c.provider)" class="provider-badge-icon" :src="providerIconUrl(c.provider)" alt="" loading="lazy" decoding="async" />
-                  <template v-else>{{ c.provider === 'jimeng' ? '即' : c.provider.slice(0, 1).toUpperCase() }}</template>
+                  <template v-else>{{ c.provider === 'jimeng' || c.provider === 'jimeng-image' ? '即' : c.provider.slice(0, 1).toUpperCase() }}</template>
                 </div>
                 <div class="config-main">
                   <div class="config-line">
                     <span class="config-name">{{ c.name || `${c.provider}-${c.service_type}` }}</span>
-                    <span v-if="isServerVideoCli(c.provider) || c.provider === 'updream'" class="tag tag-accent">{{ t('settings.jimeng.cli') }}</span>
+                    <span v-if="isCanvasImage(c.provider)" class="tag tag-accent">显示 {{ c.model.length }} / {{ Object.keys(c.image_model_labels || {}).length }}</span>
+                    <span v-else-if="isServerVideoCli(c.provider) || c.provider === 'updream'" class="tag tag-accent">{{ t('settings.jimeng.cli') }}</span>
                     <span v-else :class="['tag', c.api_key || c.has_secret_key || c.provider === 'comfyui' ? 'tag-success' : 'tag-error']">{{ c.provider === 'comfyui' ? t('settings.comfyui.localService') : c.api_key || c.has_secret_key ? t('settings.ai.hasKey') : t('settings.ai.noKey') }}</span>
                     <span v-if="!c.is_active" class="tag">{{ t('settings.common.disabled') }}</span>
                     <span v-if="c.can_manage === false" class="tag" title="该服务由管理员跨分组共享，仅管理员可修改或删除">跨组共享</span>
@@ -146,20 +150,25 @@
                         <Star :size="9" class="cfg-model-star" />
                         <span>{{ t('settings.ai.globalDefault') }}</span>
                       </template>
-                      {{ modelLabel(m) }}
+                      {{ c.image_model_labels?.[m] || modelLabel(m) }}
                     </span>
                   </div>
-                  <div v-if="c.provider === 'updream'" class="config-sub truncate">{{ t('settings.updream.description') }}</div>
+                  <div v-if="isCanvasImage(c.provider)" class="config-sub">
+                    {{ c.image_source_active === false ? '关联账号已停用，请先在视频服务中启用' : '点击铅笔选择生图时显示的模型' }}
+                  </div>
+                  <div v-else-if="c.provider === 'updream'" class="config-sub truncate">{{ t('settings.updream.description') }}</div>
                   <div v-else class="config-sub truncate" :class="{ mono: !isServerVideoCli(c.provider) }">{{ c.provider === 'jimeng' ? t('settings.jimeng.billing') : c.provider === 'libtv' ? t('settings.libtv.description') : c.base_url || t('settings.ai.noBaseUrl') }}</div>
                 </div>
                 <div class="config-actions">
                 <button v-if="isServerVideoCli(c.provider) && c.can_manage !== false" class="btn btn-ghost btn-sm" @click="startEditCfg(c)">{{ t('settings.jimeng.viewAccount') }}</button>
                 <button v-else-if="!isServerVideoCli(c.provider) && c.can_manage !== false && (st.type === 'text' || ['comfyui', 'aicost', '302ai', 'updream'].includes(c.provider))" class="btn btn-ghost btn-sm" @click="testExistingCfg(c)">{{ t('settings.ai.test') }}</button>
                 <label v-if="c.can_manage !== false" class="config-switch">
-                  <input type="checkbox" class="sr-only" :checked="c.is_active" @change="toggleCfg(c)">
+                  <input type="checkbox" class="sr-only" :checked="c.is_active" :aria-label="'启用' + c.name"
+                    :disabled="toggling.has(c.id) || c.image_source_active === false || (isCanvasImage(c.provider) && !c.model.length)"
+                    @change="toggleCfg(c, $event)">
                   <span class="switch" :class="{ on: c.is_active }"></span>
                 </label>
-                <button v-if="c.can_manage !== false" class="btn btn-ghost btn-icon btn-sm" @click="startEditCfg(c)"><Pencil :size="13" /></button>
+                <button v-if="c.can_manage !== false" class="btn btn-ghost btn-icon btn-sm" :aria-label="'编辑' + c.name" :title="isCanvasImage(c.provider) ? '选择显示的生图模型' : '编辑'" @click="startEditCfg(c)"><Pencil :size="13" /></button>
                 <button v-if="c.can_manage !== false" class="btn btn-danger btn-icon btn-sm" :title="t('common.delete')" :aria-label="t('common.delete')" :disabled="deletingCfg" @click="requestCfgDeletion(c)"><Trash2 :size="13" /></button>
                 </div>
               </div>
@@ -409,6 +418,46 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div v-if="imageEditor" class="overlay" @click.self="closeImageEditor">
+      <form class="dialog config-dialog" role="dialog" aria-modal="true" aria-labelledby="image-editor-title"
+        @submit.prevent="saveImageEditor" @keydown.esc.stop.prevent="closeImageEditor">
+        <div class="dialog-head">
+          <div>
+            <div id="image-editor-title" class="dialog-title">{{ imageEditor.platform }} 生图模型</div>
+            <div class="dialog-sub">只在生图菜单中显示勾选的模型。同步目录会保留你的选择。</div>
+          </div>
+          <span class="tag tag-accent ml-auto">已选 {{ imageEditor.selected.length }} / {{ imageEditor.models.length }}</span>
+        </div>
+        <div class="dialog-body config-dialog-body">
+          <label class="field">
+            <span class="field-label">服务名称</span>
+            <input v-model="imageEditor.name" class="input" maxlength="80" required />
+          </label>
+          <div class="image-filter">
+            <input v-model="imageEditor.query" type="search" class="input" placeholder="搜索模型名称或编号" aria-label="搜索模型名称或编号" @keydown.enter.prevent />
+            <button type="button" class="btn btn-sm btn-ghost" @click="selectFilteredImages(true)">{{ imageEditor.query.trim() ? '选中结果' : '全选' }}</button>
+            <button type="button" class="btn btn-sm btn-ghost" @click="selectFilteredImages(false)">{{ imageEditor.query.trim() ? '取消结果' : '清空' }}</button>
+          </div>
+          <div class="image-choices">
+            <label v-for="model in filteredImages" :key="model.id" class="image-choice" :class="{ chosen: imageEditor.selected.includes(model.id) }">
+              <input type="checkbox" v-model="imageEditor.selected" :value="model.id" />
+              <span><strong>{{ model.name }}</strong><small class="mono">{{ model.id }}</small></span>
+              <Star v-if="model.id === imageEditor.defaultModel" :size="13" aria-label="全局默认" />
+            </label>
+            <span v-if="!filteredImages.length" class="field-hint">没有匹配的模型</span>
+          </div>
+          <span v-if="!imageEditor.selected.length" class="field-hint">请至少选择一个模型。如需停用整个服务，请使用列表右侧的开关。</span>
+          <span v-else-if="imageEditor.defaultModel && !imageEditor.selected.includes(imageEditor.defaultModel)" class="field-hint">隐藏当前默认模型后，系统会使用其他可用模型。</span>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn btn-ghost" :disabled="savingImageEditor" @click="closeImageEditor">{{ t('common.cancel') }}</button>
+          <button type="submit" class="btn btn-primary" :disabled="savingImageEditor || !imageEditor.selected.length || !imageEditor.name.trim()">
+            {{ savingImageEditor ? '正在保存…' : t('common.save') }}
+          </button>
+        </div>
+      </form>
     </div>
 
     <!-- AI Config Dialog -->
@@ -992,6 +1041,22 @@ const deletingCfg = ref(false)
 const cfgForm = reactive({ name: '', provider: '', api_key: '', access_key: '', secret_key: '', base_url: '', models: [], service_type: 'text', temperature: '', comfy_timeout: 120, comfy_resolution: 'auto', comfy_width: 1024, comfy_height: 1024, comfy_json: '', owner_group_ids: [] })
 const savedJimengAccessKey = ref('')
 const isServerVideoCli = provider => provider === 'jimeng' || provider === 'libtv'
+const isCanvasImage = provider => provider === 'jimeng-image' || provider === 'libtv-image'
+const syncingImages = ref(false)
+const toggling = reactive(new Set())
+async function syncCanvasImages() {
+  if (syncingImages.value) return
+  syncingImages.value = true
+  try {
+    const { synced, errors } = await aiConfigAPI.syncCanvasImages()
+    if (synced.length) {
+      await loadCfgs()
+      toast.success('生图模型已同步，' + synced.map(item => (item.provider === 'jimeng' ? '即梦' : 'LibTV') + ' ' + item.count + ' 个').join('，'))
+    }
+    if (errors.length) toast.warning(errors.join(' '))
+  } catch (e) { toastError(e) }
+  finally { syncingImages.value = false }
+}
 const activeVideoCli = computed(() => cfgDialog.value && isServerVideoCli(cfgForm.provider) ? cfgForm.provider : undefined)
 const cfgAccountBinding = ref(null)
 const updreamApiKey = ref('')
@@ -1252,7 +1317,7 @@ function globalDefaultOptions(type) {
     const name = c.name || c.provider
     const suffix = configs.filter(other => (other.name || other.provider) === name).length > 1 ? ` #${c.id}` : ''
     return [...new Set(c.model.filter(m => typeof m === 'string' && m.trim()))].map(model => ({
-      value: `${c.id}/${model}`, label: `${name}${suffix} · ${modelLabel(model)}`, configId: c.id, model,
+      value: `${c.id}/${model}`, label: `${name}${suffix} · ${c.image_model_labels?.[model] || modelLabel(model)}`, configId: c.id, model,
     }))
   })
 }
@@ -1279,7 +1344,49 @@ async function setDefaultModel(type, key) {
     defaultSaving.value = false
   }
 }
-async function toggleCfg(c) { await aiConfigAPI.update(c.id, { is_active: !c.is_active }); loadCfgs() }
+async function toggleCfg(c, event) {
+  if (toggling.has(c.id)) return
+  const input = event?.target
+  toggling.add(c.id)
+  try {
+    await aiConfigAPI.update(c.id, { is_active: !c.is_active })
+    await loadCfgs()
+  } catch (e) {
+    if (input) input.checked = c.is_active
+    toastError(e)
+  } finally { toggling.delete(c.id) }
+}
+const imageEditor = ref(null)
+const savingImageEditor = ref(false)
+const filteredImages = computed(() => {
+  const editor = imageEditor.value
+  if (!editor) return []
+  const query = editor.query.trim().toLowerCase()
+  return editor.models.filter(m => (m.name + ' ' + m.id).toLowerCase().includes(query))
+})
+function selectFilteredImages(selected) {
+  const ids = new Set(imageEditor.value.selected)
+  for (const { id } of filteredImages.value) {
+    if (selected) ids.add(id)
+    else ids.delete(id)
+  }
+  imageEditor.value.selected = [...ids]
+}
+function closeImageEditor() {
+  if (!savingImageEditor.value) imageEditor.value = null
+}
+async function saveImageEditor() {
+  const editor = imageEditor.value
+  if (!editor || savingImageEditor.value || !editor.selected.length || !editor.name.trim()) return
+  savingImageEditor.value = true
+  try {
+    await aiConfigAPI.update(editor.id, { name: editor.name.trim(), model: editor.selected })
+    await loadCfgs()
+    imageEditor.value = null
+    toast.success('已更新生图模型')
+  } catch (e) { toastError(e) }
+  finally { savingImageEditor.value = false }
+}
 function requestCfgDeletion(config) {
   if (deletingCfg.value) return
   if (config.service_type === 'video' && isServerVideoCli(config.provider)) cfgToDelete.value = config
@@ -1328,6 +1435,14 @@ function startAddCfg(t) {
   cfgDialog.value = true
 }
 function startEditCfg(c) {
+  if (isCanvasImage(c.provider)) {
+    imageEditor.value = {
+      id: c.id, name: c.name, query: '', platform: c.provider === 'jimeng-image' ? '即梦' : 'LibTV',
+      models: Object.entries(c.image_model_labels || {}).map(([id, name]) => ({ id, name })),
+      selected: [...c.model], defaultModel: c.global_default_model,
+    }
+    return
+  }
   comfyConfigError.value = ''
   cfgEditId.value = c.id
   updreamApiKey.value = ''
@@ -2010,6 +2125,23 @@ onBeforeUnmount(stopUsagePoll)
 .config-empty { font-size: 12px; color: var(--text-3); padding: 14px 20px; }
 .config-switch { display: inline-flex; flex-shrink: 0; cursor: pointer; }
 .config-switch input:focus-visible + .switch { box-shadow: 0 0 0 3.5px var(--button-focus); }
+.config-switch input:disabled + .switch { opacity: .55; cursor: not-allowed; }
+.image-filter { display: flex; gap: 8px; align-items: center; }
+.image-filter .input { min-width: 0; flex: 1; }
+.image-choices {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); gap: 8px;
+  overflow-y: auto; min-height: 110px; max-height: 41vh; flex: 0 1 auto; padding-right: 4px;
+}
+.image-choice {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 9px; min-width: 0;
+}
+.image-choice.chosen { border-color: var(--accent); background: var(--accent-bg); }
+.image-choice input { accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; }
+.image-choice span { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.image-choice strong { font-size: 13px; font-weight: 600; }
+.image-choice small { font-size: 11px; color: var(--text-3); }
+.image-choice svg { color: var(--accent); fill: currentColor; margin-left: auto; }
 .btn-icon.btn-sm { width: 30px; min-width: 30px; height: 30px; min-height: 30px; }
 
 /* Agent */

@@ -438,6 +438,7 @@ export const uploadAPI = {
   audio: (f: File) => uploadReq<{ url: string; path: string }>('/upload/audio', f),
 }
 export const aiConfigAPI = {
+  syncCanvasImages: () => req<{ synced: { provider: string; count: number }[]; errors: string[] }>('POST', '/ai-configs/canvas-image-models', {}, false),
   list: (t?: string) => api.get(`/ai-configs${t ? `?service_type=${t}` : ''}`),
   create: (d: any) => req('POST', '/ai-configs', d, false),
   update: (id: number, d: any) => req('PUT', `/ai-configs/${id}`, d, false),

@@ -135,8 +135,8 @@
               </fieldset>
               <label>生图模型
                 <select v-model="editor.modelKey" class="input" :disabled="saving || loadingModels || !models.length">
-                  <option value="">{{ loadingModels ? '正在加载模型…' : models[0] ? `默认生图模型 · ${models[0].model} · ${models[0].configName}` : '请选择生图模型' }}</option>
-                  <option v-for="model in models" :key="modelKey(model)" :value="modelKey(model)">{{ model.model }} · {{ model.configName }}</option>
+                  <option value="">{{ loadingModels ? '正在加载模型…' : models[0] ? `默认生图模型 · ${models[0].label || models[0].model} · ${models[0].configName}` : '请选择生图模型' }}</option>
+                  <option v-for="model in models" :key="modelKey(model)" :value="modelKey(model)">{{ model.label || model.model }} · {{ model.configName }}</option>
                 </select>
               </label>
             </div>

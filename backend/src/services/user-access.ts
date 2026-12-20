@@ -34,6 +34,7 @@ export interface AccessContext {
   isAdmin: boolean
   /** True when the HTTP request originated directly from loopback (localhost / 127.0.0.1 / ::1). */
   isLoopback?: boolean
+  isPrivateGateway?: boolean
   groups: AccessGroup[]
   groupIds: Set<string>
   /**
@@ -184,6 +185,7 @@ export function resolveAccessContext(c: Context): AccessContext {
       username,
       isAdmin,
       isLoopback: false,
+      isPrivateGateway: true,
       groups,
       groupIds: new Set(groups.map(g => g.id)),
       activeGroupHeader,

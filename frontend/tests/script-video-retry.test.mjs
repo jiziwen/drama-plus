@@ -96,7 +96,7 @@ function controller(initialTasks = [], {
     getScriptVideoContinuationScene: (previous, next) => connections.includes(`${previous.id}/${next.id}`),
     buildScriptVideoEpisodeLightingPlan: () => Object.fromEntries(Object.entries(lightingScenes).map(([id, scenes]) =>
       [id, (Array.isArray(scenes) ? scenes : [scenes]).map((sceneKey, i) => ({ sceneKey, firstShot: i + 1 }))])),
-    currentProject, currentEpisode, projects, tasks,
+    currentProject, currentEpisode, projects, tasks, recordTextEdit: () => {},
     DEFAULT_VIDEO_PROMPT_MODE, isVideoPromptMode, canEditSharedProject: ref(true), exporting: ref(false),
     exportPreviewPackage: async (...args) => { await onExport?.(...args) },
     cards: computed(() => currentEpisode.value.cards), assets: computed(() => currentProject.value.assets),

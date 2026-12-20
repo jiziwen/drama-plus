@@ -34,7 +34,7 @@
       <template #actions>
         <div class="vp-workspace-actions">
           <div v-if="episodeOpen" class="vp-preview-notice"
-            :class="{ 'vp-preview-notice--running': noticeMotionKey, 'vp-preview-notice--error': currentAIError && !currentTextRun }">
+            :class="{ 'vp-preview-notice--running': noticeMotionKey, 'vp-preview-notice--error': currentSaveError || draftWarning || (currentAIError && !currentTextRun) }">
             <LoaderCircle v-if="loadingProjects || savingProjects.has(currentProject.id) || busy || currentTextRun"
               :size="13" class="animate-spin" aria-hidden="true" />
             <ShieldCheck v-else :size="13" aria-hidden="true" />
@@ -119,18 +119,25 @@
           <div>
             <h2>第 {{ currentEpisode.number }} 集剧本</h2>
           </div>
-          <button
-            type="button"
-            class="btn btn-sm"
-            :disabled="busy || episodeNavigationBusy"
-            aria-haspopup="dialog"
-            @click="openScriptImport"
-          >
-            <FileText :size="13" aria-hidden="true" />导入剧本
-          </button>
+          <div class="vp-material-head-actions">
+            <button type="button" class="btn btn-sm"
+              :disabled="episodeNavigationBusy || savingProjects.has(currentProject.id)"
+              @click="retrySave">
+              {{ savingProjects.has(currentProject.id) ? '正在同步…' : '立即保存' }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm"
+              :disabled="busy || episodeNavigationBusy"
+              aria-haspopup="dialog"
+              @click="openScriptImport"
+            >
+              <FileText :size="13" aria-hidden="true" />导入剧本
+            </button>
+          </div>
         </div>
         <input
-          v-model="currentEpisode.title"
+          v-model="episodeTitle"
           class="input vp-project-title"
           aria-label="分集标题"
         /><textarea
@@ -2273,7 +2280,7 @@ import {
 } from '~/utils/scriptVideoClient'
 import { applyScriptVideoChanges, diffScriptVideoChanges } from '../../../../backend/src/services/script-video-sync'
 import { normalizeScriptVideoResolution, resolveScriptVideoResolution, SCRIPT_VIDEO_DEFAULT_RESOLUTIONS, scriptVideoModelResolutions } from '../../../../backend/src/services/script-video-resolution'
-import { readScriptVideoDrafts, writeScriptVideoDraft, type ScriptVideoDraft } from '~/utils/scriptVideoDrafts'
+import { openScriptVideoTextDrafts, readScriptVideoDrafts, writeScriptVideoDraft, type ScriptVideoDraft } from '~/utils/scriptVideoDrafts'
 import { readSiteAccount } from '~/utils/siteSession'
 import { useActiveGroup } from '~/composables/useActiveGroup'
 import { mergeScriptVideoProject } from '~/utils/scriptVideoStateMerge'
@@ -2849,16 +2856,26 @@ watch(stage, next => {
 function scriptComparisonText(value: string) {
   return value.replace(/\r\n?/g, '\n').trim()
 }
+function applyScriptText(episode: PreviewEpisode, value: string) {
+  const draft = scriptComparisonText(value)
+  if (draft !== scriptComparisonText(episode.script)) episode.assetExtractionReady = false
+  episode.script = value
+  episode.confirmed = !!draft && draft === scriptComparisonText(episode.confirmedScript)
+}
 const script = computed({
   get: () => currentEpisode.value.script,
   set: (value: string) => {
-    const previousDraft = scriptComparisonText(currentEpisode.value.script)
-    currentEpisode.value.script = value
-    const draft = scriptComparisonText(value)
-    if (draft !== previousDraft) {
-      currentEpisode.value.assetExtractionReady = false
-    }
-    currentEpisode.value.confirmed = !!draft && draft === scriptComparisonText(currentEpisode.value.confirmedScript)
+    if (value === currentEpisode.value.script) return
+    applyScriptText(currentEpisode.value, value)
+    recordTextEdit('script', value)
+  },
+})
+const episodeTitle = computed({
+  get: () => currentEpisode.value.title,
+  set: (value: string) => {
+    if (value === currentEpisode.value.title) return
+    currentEpisode.value.title = value
+    recordTextEdit('title', value)
   },
 })
 const confirmedScript = computed(() => currentEpisode.value.confirmedScript)
@@ -4441,8 +4458,9 @@ const saveTimers = new Map<string, ReturnType<typeof setTimeout>>()
 const saveQueues = new Map<string, Promise<void>>()
 const locallySaved = ref(new Set<string>())
 const pendingEdits = ref(new Set<string>())
+const draftWarning = ref('')
 const workspaceStatus = computed(() =>
-  loadError.value || currentSaveError.value || currentTextStatus.value ||
+  loadError.value || currentSaveError.value || (loadingProjects.value ? '正在加载项目…' : '') || currentTextStatus.value ||
   (currentExtractionJob.value?.status === 'running'
     ? `正在提取资产${currentExtractionJob.value.total ? `（${currentExtractionJob.value.completed}/${currentExtractionJob.value.total}）` : ''}…`
     : '') ||
@@ -4450,7 +4468,7 @@ const workspaceStatus = computed(() =>
   (savingProjects.value.has(currentProject.value.id) ? '正在同步…'
     : pendingEdits.value.has(currentProject.value.id)
       ? (locallySaved.value.has(currentProject.value.id) ? '已保存到本机，等待同步' : '正在保存本机草稿…')
-      : '项目已同步'),
+      : draftWarning.value || '项目已同步'),
 )
 const noticeMotionKey = computed(() => {
   const run = currentTextRun.value
@@ -4493,6 +4511,57 @@ const projectAssetsDigests = new Map<string, string>()
 let draftAccount = ''
 let tabId = ''
 let canSend = true
+let textDrafts: ReturnType<typeof openScriptVideoTextDrafts> | undefined
+let draftReadFailed = false
+const textVersions = new Map<string, number>()
+const unprotectedText = new Set<string>()
+function recordTextEdit(field: 'script' | 'title', value: string) {
+  const id = currentProject.value.id
+  pendingEdits.value.add(id)
+  locallySaved.value.delete(id)
+  delete saveErrors.value[id]
+  textVersions.set(id, (textVersions.get(id) ?? 0) + 1)
+  try {
+    if (!textDrafts) throw new Error('临时草稿不可用')
+    textDrafts.write(id, currentEpisode.value.id, field, value)
+    unprotectedText.delete(id)
+  } catch {
+    unprotectedText.add(id)
+    saveErrors.value[id] = '临时草稿保存失败，请勿刷新'
+  }
+}
+function warnBeforeLosingText(event: BeforeUnloadEvent) {
+  for (const id of unprotectedText) {
+    if (!pendingEdits.value.has(id) || locallySaved.value.has(id)) continue
+    event.preventDefault()
+    event.returnValue = true
+    return
+  }
+}
+async function restoreTextDrafts() {
+  if (!textDrafts) return
+  for (const row of textDrafts.rows()) {
+    const project = localProject(row.projectId)
+    if (!project) continue
+    let episode = project.episodes.find(ep => ep.id === row.episodeId)
+    // 目录摘要不含正文，加载详情后才能生成字段增量。
+    if (!episode || episode._loaded === false) {
+      await refreshProject(row.projectId, row.episodeId, undefined, true, 'snapshot')
+      if (!alive) return
+      episode = project.episodes.find(ep => ep.id === row.episodeId)
+    }
+    if (!episode || episode._loaded === false) throw new Error('未能恢复本机剧本，请重新加载')
+    if (row.script !== undefined && episode.script !== row.script) {
+      applyScriptText(episode, row.script)
+      locallySaved.value.delete(row.projectId)
+    }
+    if (row.title !== undefined && episode.title !== row.title) {
+      episode.title = row.title
+      locallySaved.value.delete(row.projectId)
+    }
+    pendingEdits.value.add(row.projectId)
+  }
+}
 function copy<T>(value: T): T { return JSON.parse(JSON.stringify(value)) }
 function localProject(id: string) { return projects.value.find(project => project.id === id) }
 function writer(id: string): Writer {
@@ -4645,14 +4714,25 @@ async function refreshProject(projectId: string, episodeId?: string, signal?: Ab
 function persistDraft(id: string, dirty: boolean): Promise<void> {
   const project = localProject(id), base = serverSnapshots.get(id)
   if (!project || !base) return Promise.resolve()
+  const version = textVersions.get(id)
   const record = dirty ? copy<Draft>({ account: draftAccount, tabId, projectId: id, ...writer(id), base, local: project }) : undefined
   const prior = diskQueues.get(id) ?? Promise.resolve()
-  const next = prior.catch(() => {}).then(() => {
-    if (alive) return writeScriptVideoDraft(draftAccount, tabId, id, record)
-  }).then(() => {
-    if (diskQueues.get(id) !== next) return
-    if (dirty) locallySaved.value.add(id)
-    else locallySaved.value.delete(id)
+  // 写盘期间可能又粘贴了新稿，旧事务不能确认或清除最新输入。
+  const isLatest = (): boolean => alive && diskQueues.get(id) === next && textVersions.get(id) === version
+  const next = prior.catch(() => {}).then(async () => {
+    if (!alive) return
+    try {
+      // 读取失败时不要覆盖或删除尚未读到的旧草稿。
+      if (!draftReadFailed) await writeScriptVideoDraft(draftAccount, tabId, id, record)
+      else if (dirty) throw new Error('本机草稿读取失败')
+      if (dirty && isLatest()) locallySaved.value.add(id)
+    } finally {
+      // 服务器已确认或用户撤回改动。即使 IndexedDB 不可用也要停止重放旧正文。
+      if (!dirty && isLatest()) {
+        locallySaved.value.delete(id)
+        textDrafts?.clear(id)
+      }
+    }
   })
   diskQueues.set(id, next)
   return next
@@ -4665,12 +4745,17 @@ function writeStatus(id: string) {
   else pendingEdits.value.delete(id)
   return dirty
 }
-async function keepDraft(id: string) {
-  if (writeStatus(id)) await persistDraft(id, true)
-}
 async function retrySave() {
+  const id = currentProject.value.id
   if (!canSend && navigator.onLine) await reconnect()
-  await saveProjectNow().catch(error => toast.error(error.message))
+  try {
+    await saveProjectNow(id)
+    if (alive && currentProject.value.id === id && !pendingEdits.value.has(id)) {
+      toast.success(draftWarning.value ? '当前修改已同步，请检查本机草稿' : '项目已同步')
+    }
+  } catch (error: any) {
+    toast.error(error.message)
+  }
 }
 async function syncProject(projectId: string) {
   const state = writer(projectId)
@@ -4736,7 +4821,7 @@ async function syncProject(projectId: string) {
     // Leave the durable sequence for that instance to acknowledge idempotently.
     if (!alive) return
   }
-  if (pendingEdits.value.has(projectId) || locallySaved.value.has(projectId)) {
+  if (alive && (pendingEdits.value.has(projectId) || locallySaved.value.has(projectId))) {
     pendingEdits.value.delete(projectId)
     await persistDraft(projectId, false).catch(() => {})
   }
@@ -4766,7 +4851,10 @@ function syncProjectDraftState(projectId: string, scheduleServerSave = true) {
   if (loadingProjects.value || syncing.value || !alive || projectId === deletingProjectId.value) return
   const wasDirty = pendingEdits.value.has(projectId)
   if (!writeStatus(projectId)) {
-    if (wasDirty) void persistDraft(projectId, false).catch(() => {})
+    if (wasDirty) {
+      delete saveErrors.value[projectId]
+      void persistDraft(projectId, false).catch(() => {})
+    }
     return
   }
   locallySaved.value.delete(projectId)
@@ -4812,8 +4900,13 @@ async function reconnect() {
   for (const id of pendingEdits.value) void saveProjectNow(id).catch(() => {})
 }
 async function persistBeforeNavigation(id = currentProject.value.id) {
-  if (!writeStatus(id)) return
-  try { await keepDraft(id) }
+  if (loadingProjects.value) return
+  const wasDirty = pendingEdits.value.has(id)
+  if (!writeStatus(id)) {
+    if (wasDirty) await persistDraft(id, false)
+    return
+  }
+  try { await persistDraft(id, true) }
   catch { await saveProjectNow(id); return }
   void saveProjectNow(id).catch(() => {})
 }
@@ -4921,15 +5014,19 @@ onMounted(async () => {
     ? { projectId: requestedProject, episodeId: requestedEpisode }
     : readScriptVideoViewPosition()
   window.addEventListener('pagehide', saveViewOnPageHide, true)
+  window.addEventListener('beforeunload', warnBeforeLosingText)
   window.addEventListener('online', reconnect)
   await ensureGroupLoaded?.()
   if (!alive) return
+  // 初始化分组也可能触发 revision，下面的目录请求已经使用当前分组。
+  pendingGroupReload = false
   void loadStylePresets()
   void loadAssetExtractionTemplates()
   void loadStoryboardTemplates()
   void loadCombatTemplates()
   void loadSavedCustomStylePresets()
   void loadTextModelOptions()
+  let resumeDraftSync = false
   try {
     const [identity, session, directory] = await Promise.all([
       readSiteAccount(), scriptVideoSession(), scriptVideoRequest<Pick<PreviewProject, 'id' | 'title' | 'revision'>[]>('/projects?view=summary')
@@ -4948,7 +5045,16 @@ onMounted(async () => {
         canSend = false
       } else sessionStorage.setItem('script-video-draft-account', draftAccount)
     } catch { /* Tab identity is still isolated when storage is blocked. */ }
-    const drafts = await readScriptVideoDrafts<PreviewProject>(draftAccount, tabId).catch(() => [])
+    try {
+      textDrafts = openScriptVideoTextDrafts(sessionStorage, draftAccount, tabId)
+    } catch {
+      draftWarning.value = '临时草稿读取失败，请确认同步后再离开'
+    }
+    const drafts = await readScriptVideoDrafts<PreviewProject>(draftAccount, tabId).catch(() => {
+      draftReadFailed = true
+      draftWarning.value = '本机草稿读取失败，请勿覆盖原稿'
+      return []
+    })
     if (!alive) return
     syncing.value = true
     for (const draft of drafts) {
@@ -5004,16 +5110,21 @@ onMounted(async () => {
     } else {
       await enterFirstEpisode()
     }
-    if (canSend && !directory.error) for (const id of pendingEdits.value) void saveProjectNow(id).catch(() => {})
+    if (!alive) return
+    await restoreTextDrafts()
+    resumeDraftSync = !directory.error && !pendingGroupReload
   } catch (error) {
     syncing.value = false
     loadError.value = error instanceof Error ? error.message : '项目加载失败'
-    loadingProjects.value = false
   } finally {
     loadingProjects.value = false
     restoringView = false
     if (alive && episodeOpen.value) keepViewPosition()
     if (alive && pendingGroupReload) void reloadForActiveGroup()
+  }
+  // saveProjectNow 在加载期间会直接返回。等分集及本机最新输入都恢复后再补传。
+  if (alive && resumeDraftSync && canSend && navigator.onLine) {
+    for (const id of pendingEdits.value) void saveProjectNow(id).catch(() => {})
   }
 })
 watch(groupRevision, () => { void reloadForActiveGroup() })
@@ -5350,6 +5461,9 @@ async function deleteProject(projectId: string) {
     writers.delete(projectId)
     await diskQueues.get(projectId)?.catch(() => {})
     await writeScriptVideoDraft(draftAccount, tabId, projectId).catch(() => {})
+    textDrafts?.clear(projectId)
+    textVersions.delete(projectId)
+    unprotectedText.delete(projectId)
     serverSnapshots.delete(projectId)
     sharedLoaded.delete(projectId)
     diskQueues.delete(projectId)
@@ -9022,6 +9136,7 @@ onBeforeUnmount(() => {
   alive = false
   for (const run of activeVideoRequests.values()) run.controller.abort()
   window.removeEventListener('pagehide', saveViewOnPageHide, true)
+  window.removeEventListener('beforeunload', warnBeforeLosingText)
   window.removeEventListener('online', reconnect)
   window.removeEventListener('focus', refreshVisibleStyles)
   for (const timer of timersForRetry.values()) clearTimeout(timer)

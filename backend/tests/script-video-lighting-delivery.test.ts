@@ -2,6 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { buildScriptVideoDelivery, type ScriptVideoLightingRange } from '../src/services/script-video-delivery.js'
 import { getScriptVideoStylePreset, scriptVideoPromptStylePrefix } from '../src/services/script-video-style.js'
+import { DEFAULT_FRAME_INSTRUCTION, scriptVideoReferenceSettings } from '../src/services/script-video-reference-settings.js'
+import { splitScriptVideoDeliveryPrefix } from '../src/services/script-video-final-prompt-edit.js'
 
 const frame = '/static/videos/court-lighting.jpg'
 const tail = { previousCardId: 'two', previousTaskId: 17, imageUrl: '/static/videos/tail.jpg', mode: 'reference' as const }
@@ -20,6 +22,37 @@ const ranges: ScriptVideoLightingRange[] = [
   { startShot: 1, endShot: 2, sceneName: '北院', imageUrl: frame, lighting: '巳时，人物站在廊下。' },
   { startShot: 3, endShot: 3, sceneName: '大殿', transitionIn: true, lighting: '侧窗天光。' },
 ]
+
+test('多帧用途按实际图片序号进入前缀，重复图片只上传一次且保留每条用途', () => {
+  const choice = { mode: 'manual', videoUrl: '/static/videos/source.mp4', seconds: 1 }
+  const referenceFrameSettings = scriptVideoReferenceSettings({ frames: {
+    'frame-a': choice, 'frame-b': { ...choice, seconds: 2, instruction: '参考服装。\n\n尤其是袖口。' },
+    'frame-c': { ...choice, instruction: '也参考道具。' },
+  } })
+  assert.equal(referenceFrameSettings?.frames?.['frame-a']?.instruction, DEFAULT_FRAME_INSTRUCTION)
+  const lightingRanges = [frame, tail.imageUrl, frame].map((imageUrl, i) => ({
+    startShot: 1, endShot: 3, sceneName: '参考帧 ' + (i + 1), frameId: ['frame-a', 'frame-b', 'frame-c'][i], imageUrl,
+  }))
+  for (const promptMode of ['inline', 'reference-guide'] as const) {
+    const result = buildScriptVideoDelivery({ ...card, referenceFrameSettings }, assets, { ...options, promptMode, lightingRanges })
+    assert.equal(result.openingFrame, undefined)
+    assert.deepEqual(result.lightingImages, [frame, tail.imageUrl])
+    assert.equal(result.lightingRanges.length, 3)
+    assert.ok(result.prompt.includes('连续性参考：\n@图片3 ' + DEFAULT_FRAME_INSTRUCTION + '\n@图片4 参考服装。\n尤其是袖口。\n@图片3 也参考道具。'))
+    assert.doesNotMatch(result.prompt, /作为本段首帧|光线与影调参考图/u)
+    const split = splitScriptVideoDeliveryPrefix(result.prompt)
+    assert.ok(split.prefix.includes('也参考道具。'))
+    assert.ok(!split.body.includes('连续性参考'))
+    assert.ok(split.body.includes('云袖'))
+  }
+  const limited = buildScriptVideoDelivery({ ...card, referenceFrameSettings }, assets, {
+    ...options, lightingRanges, referenceLimits: { maxReferences: 3, maxTotalReferences: 4 },
+  })
+  assert.deepEqual(limited.lightingImages, [frame])
+  assert.doesNotMatch(limited.prompt, /@图片4|参考服装/u)
+  assert.throws(() => scriptVideoReferenceSettings({ frames: { 'frame-a': { ...choice, instruction: 3 } } }))
+  assert.throws(() => scriptVideoReferenceSettings({ frames: { 'frame-a': { ...choice, videoUrl: 'https://example.com/v.mp4' } } }))
+})
 
 test('同场换机位把光线图作为额外的普通图，给转场精确划定范围', () => {
   const { prompt, images, voices, openingFrame, lightingImages, lightingRanges } = buildScriptVideoDelivery(card, assets, { ...options, lightingRanges: ranges })

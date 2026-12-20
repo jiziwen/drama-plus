@@ -7,13 +7,31 @@ type Request = (path: string, body: object, signal: AbortSignal) => Promise<Scri
 export type FrameSelection = 'clear' | 'manual'
 export type FrameSource = NonNullable<ScriptVideoReferenceFrames['projectSources']>[number]
 
+function choiceOf(settings: ScriptVideoReferenceSettings | undefined, row: ScriptVideoReferenceFrameRow) {
+  if (row.kind === 'frame') return row.frameId ? settings?.frames?.[row.frameId] : undefined
+  return row.kind === 'tail' ? settings?.tail : settings?.lighting?.[String(row.startShot)]
+}
+
+function newFrameId() {
+  return 'frame-' + Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('-')
+}
+
 export function useScriptVideoReferenceFrames(
   current: () => Scope | undefined, sourceRevision: () => string,
   save: (projectId: string) => Promise<void>, request: Request,
 ) {
   const rows = shallowRef<ScriptVideoReferenceFrames>()
   const catalog = shallowRef<Pick<ScriptVideoReferenceFrames, 'projectSources' | 'previousPlayableSource'>>()
-  const frames = computed(() => rows.value && (catalog.value ? { ...rows.value, ...catalog.value } : rows.value))
+  const frames = computed(() => {
+    const state = rows.value
+    if (!state) return
+    const local = current()?.card.referenceFrameSettings?.frames
+    const custom = state.frames?.map(row => {
+      const choice = row.frameId && local?.[row.frameId]
+      return choice && choice.instruction !== row.instruction ? { ...row, instruction: choice.instruction } : row
+    })
+    return { ...state, ...catalog.value, ...(custom && { frames: custom }) }
+  })
   const loading = ref(false), changing = ref(false), error = ref('')
   let reader: AbortController | undefined, writer: AbortController | undefined
   let catalogReader: AbortController | undefined
@@ -102,7 +120,9 @@ export function useScriptVideoReferenceFrames(
   }
   watch(path, reset, { flush: 'sync' })
   watch(sourceRevision, () => { sourceVersion++ }, { flush: 'sync' })
-  watch([path, sourceRevision, () => current()?.card.version, () => JSON.stringify(current()?.card.referenceFrameSettings)], ([next], [prior]) => {
+  // 用途随项目自动保存，单独编辑文字不需要重新截帧。
+  watch([path, sourceRevision, () => current()?.card.version, () => JSON.stringify(current()?.card.referenceFrameSettings,
+    (key, value) => key === 'instruction' ? undefined : value)], ([next], [prior]) => {
     if (!next) return
     if (next !== prior) { void refresh(); return }
     queueRefresh()
@@ -116,17 +136,45 @@ export function useScriptVideoReferenceFrames(
         (!source.sourceEpisodeId || item.sourceEpisodeId === source.sourceEpisodeId))
   }
 
+  function setInstruction(row: ScriptVideoReferenceFrameRow, instruction: string) {
+    const card = current()?.card, state = rows.value
+    if (!card || !state?.frames || changing.value) return
+    const settings = card.referenceFrameSettings
+    const choice = choiceOf(settings, row)
+    if (choice?.mode !== 'manual') return
+    if (row.kind === 'frame') {
+      if (!row.frameId || !state.frames.some(item => item.frameId === row.frameId)) return
+      card.referenceFrameSettings = updateScriptVideoReferenceChoice(settings, { ...row, instruction }, choice)
+      return
+    }
+    // 旧帧只有在用户改变用途时才解除首帧或镜头范围约束。
+    const frameId = newFrameId()
+    const next = updateScriptVideoReferenceChoice(settings, row, undefined)
+    card.referenceFrameSettings = updateScriptVideoReferenceChoice(next, { kind: 'frame', frameId, instruction }, choice)
+    rows.value = { ...state,
+      tail: row.kind === 'tail' ? undefined : state.tail,
+      lighting: state.lighting.filter(item => row.kind !== 'lighting' || item.startShot !== row.startShot),
+      frames: [...state.frames, { ...row, kind: 'frame', frameId, instruction }],
+    }
+    return frameId
+  }
+
   async function choose(row: ScriptVideoReferenceFrameRow, mode: FrameSelection, seconds?: number, source?: FrameSource) {
     const scope = current(), endpoint = path.value, available = frames.value
     if (!scope || !available || changing.value || loading.value) return false
-    const selectedRow = (state: ScriptVideoReferenceFrames) => row.kind === 'tail' ? state.tail : state.lighting.find(item => item.startShot === row.startShot)
+    const selectedRow = (state: ScriptVideoReferenceFrames) => {
+      if (row.kind === 'frame') return row.frameId ? state.frames?.find(item => item.frameId === row.frameId) : row
+      return row.kind === 'tail' ? state.tail : state.lighting.find(item => item.startShot === row.startShot)
+    }
     const selected = selectedRow(available)
     if (!selected || toRaw(selected) !== toRaw(row) || (row.kind === 'lighting' && !row.startShot)) return false
+    if (row.kind === 'frame' && (!available.frames || (mode === 'manual' ? !source : !row.frameId))) return false
+    const frameId = row.kind === 'frame' ? row.frameId ?? newFrameId() : undefined
     const videoUrl = source?.videoUrl ?? row.videoUrl
     if (mode === 'manual' && (!videoUrl || !validScriptVideoFrameTime(seconds) || (source && !matchesSource(available, selected, source)))) return false
     const controller = writer = new AbortController()
     const version = sourceVersion
-    const original = row.kind === 'tail' ? scope.card.referenceFrameSettings?.tail : scope.card.referenceFrameSettings?.lighting?.[String(row.startShot)]
+    const original = choiceOf(scope.card.referenceFrameSettings, row)
     const originalChoice = JSON.stringify(original)
     changing.value = true
     if (reader || timer) refreshQueued = true
@@ -137,7 +185,7 @@ export function useScriptVideoReferenceFrames(
       let choice: ScriptVideoFrameChoice | undefined
       if (mode === 'manual') {
         const result = await request(endpoint, {
-          kind: row.kind, ...(row.kind === 'lighting' && { startShot: row.startShot }), seconds, expectedVideoUrl: videoUrl,
+          kind: row.kind, ...(frameId && { frameId }), ...(row.kind === 'lighting' && { startShot: row.startShot }), seconds, expectedVideoUrl: videoUrl,
           ...(source && { sourceCardId: source.cardId, ...(source.sourceEpisodeId && { sourceEpisodeId: source.sourceEpisodeId }) }),
         }, controller.signal)
         if (controller.signal.aborted) return false
@@ -159,9 +207,12 @@ export function useScriptVideoReferenceFrames(
       const card = current()?.card
       if (!card || controller.signal.aborted) return false
       const prior = card.referenceFrameSettings
-      const latest = row.kind === 'tail' ? prior?.tail : prior?.lighting?.[String(row.startShot)]
+      const latest = choiceOf(prior, row)
       if (JSON.stringify(latest) !== originalChoice) throw new Error('这张参考帧的设置已更新，请刷新后重试。')
-      const settings = updateScriptVideoReferenceChoice(prior, row, choice)
+      const migrate = available.frames && choice && row.kind !== 'frame'
+      const settings = migrate
+        ? updateScriptVideoReferenceChoice(updateScriptVideoReferenceChoice(prior, row, undefined), { kind: 'frame', frameId: newFrameId() }, choice)
+        : updateScriptVideoReferenceChoice(prior, { ...row, frameId, instruction: undefined }, choice)
       if (settings) card.referenceFrameSettings = settings
       else delete card.referenceFrameSettings
       await save(scope.projectId)
@@ -178,5 +229,5 @@ export function useScriptVideoReferenceFrames(
     }
     return saved
   }
-  return { frames, loading, changing, error, refresh, loadSources, choose }
+  return { frames, loading, changing, error, refresh, loadSources, choose, setInstruction }
 }

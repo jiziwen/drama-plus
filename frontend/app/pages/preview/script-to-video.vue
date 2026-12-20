@@ -7436,7 +7436,7 @@ function deliveryOptions(project: PreviewProject, episode: PreviewEpisode, promp
   }
 }
 function manualVideoReferenceChoices(card: PreviewCard) {
-  return [card.referenceFrameSettings?.tail, ...Object.values(card.referenceFrameSettings?.lighting ?? {})]
+  return [card.referenceFrameSettings?.tail, ...Object.values(card.referenceFrameSettings?.lighting ?? {}), ...Object.values(card.referenceFrameSettings?.frames ?? {})]
     .flatMap(choice => choice?.mode === 'manual' ? [choice] : [])
 }
 async function deliveryContinuations(project: PreviewProject, episode: PreviewEpisode, cards: PreviewCard[], promptMode: ScriptVideoPromptMode) {
@@ -8756,7 +8756,7 @@ const finalPromptState = computed(() => {
   }
 
   const frames = frameEditor.frames.value
-  const activeFrames = [frames?.tail, ...(frames?.lighting || [])]
+  const activeFrames = [frames?.tail, ...(frames?.lighting || []), ...(frames?.frames || [])]
     .filter(row => row?.mode === 'manual' && row.state === 'ready')
     .map(row => row && [row.kind, row.state, row.startShot, row.endShot, row.sceneName,
       row.imageUrl, row.videoUrl, row.seconds, row.sourceCardId, row.sourceEpisodeId])

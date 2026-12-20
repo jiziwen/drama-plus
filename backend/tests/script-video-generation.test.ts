@@ -781,6 +781,47 @@ test('黑屏尾帧回退至末镜稳定画面，按所选服务商协议提交�
     chosen.images.map(({ index, tag, name }) => [index, tag, name]))
 })
 
+test('连续性参考帧按各自用途提交到本地模拟服务，超过模型配额时预览提示并阻止提交', async t => {
+  const priorBase = process.env.PUBLIC_BASE_URL
+  const count = submissions.length, priorPolls = polls
+  process.env.PUBLIC_BASE_URL = 'https://media.example.test'
+  t.after(() => {
+    if (priorBase === undefined) delete process.env.PUBLIC_BASE_URL
+    else process.env.PUBLIC_BASE_URL = priorBase
+    submissions.length = count
+    polls = priorPolls
+  })
+  const makeInput = (size: number) => {
+    const lightingRanges = Array.from({ length: size }, (_, i) => ({
+      frameId: 'frame-' + i, startShot: 1, endShot: 1, sceneName: '参考帧 ' + (i + 1),
+      imageUrl: assets[i]?.image ?? '/static/videos/extra-' + i + '.jpg',
+    }))
+    const frames = Object.fromEntries(lightingRanges.map(({ frameId }, i) => [frameId, {
+      mode: 'manual', videoUrl: '/static/videos/source.mp4', seconds: i, instruction: i ? '仅参考手势。' : '仅参考背景。',
+    }]))
+    const card = { ...input.card, manuallyAdded: true, assetIds: [], shots: [], prompt: '人物站在北廊。', referenceFrameSettings: { frames } }
+    return { ...input, card, assets: [], lightingRanges }
+  }
+  const options = makeInput(2)
+  const preview = await previewScriptVideoPrompt({ ...options, selection: options })
+  const actual = await startScriptVideoGeneration(options)
+  assert.equal((await finish(actual.taskId)).status, 'completed')
+  const sent = submissions.at(-1)!.content
+  assert.deepEqual(sent.filter(item => item.image_url).map(item => [item.role, item.image_url!.url]),
+    assets.map(item => ['reference_image', 'https://media.example.test' + item.image]))
+  assert.match(preview.prompt, /@图片1 仅参考背景。\n@图片2 仅参考手势。/u)
+  assert.equal(sent.find(item => item.text)?.text, preview.prompt)
+  const snapshot = getScriptVideoSubmissionPrompt(actual.taskId, [], actual.referenceNames, actual.continuation, actual.lightingRanges)!
+  assert.equal(snapshot.prompt, preview.prompt)
+  assert.deepEqual(snapshot.images.map(row => row.key), ['frame:frame-0', 'frame:frame-1'])
+  const over = makeInput(11)
+  const rejected = /连续性参考帧.*参考帧 10.*参考帧 11/u
+  assert.ok((await previewScriptVideoPrompt({ ...over, selection: over })).warnings?.some(warning => rejected.test(warning)))
+  await assert.rejects(startScriptVideoGeneration(over), rejected)
+  await assert.rejects(prepareScriptVideoDeliveryReferences([{ card: over.card }], [], over), rejected)
+  assert.equal(submissions.length, count + 1)
+})
+
 test('供应商参考图不足时预览提示缺少的手选镜头，提交及导出均阻止静默降级', async () => {
   const sourceUrl = '/static/videos/earlier.mp4'
   const ranges = Array.from({ length: 11 }, (_, n) => ({ startShot: n + 1, endShot: n + 1,

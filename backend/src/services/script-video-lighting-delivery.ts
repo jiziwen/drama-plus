@@ -1,6 +1,7 @@
-import type { ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
+import { DEFAULT_FRAME_INSTRUCTION, type ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 
 export interface ScriptVideoLightingRange {
+  frameId?: string
   /** One-based storyboard shot numbers, inclusive. */
   startShot: number
   endShot: number
@@ -12,7 +13,7 @@ export interface ScriptVideoLightingRange {
 
 export function manualScriptVideoLightingRanges(ranges: readonly ScriptVideoLightingRange[] | undefined, settings?: ScriptVideoReferenceSettings) {
   return (ranges ?? []).filter((range): range is ScriptVideoLightingRange & { imageUrl: string } =>
-    !!range.imageUrl && settings?.lighting?.[range.startShot]?.mode === 'manual')
+    !!range.imageUrl && (range.frameId ? !!settings?.frames?.[range.frameId] : settings?.lighting?.[range.startShot]?.mode === 'manual'))
 }
 
 export interface ScriptVideoReferenceLimits {
@@ -32,8 +33,13 @@ export function bindScriptVideoLighting(
   const remaining = Math.min(limits?.maxReferences ?? Infinity, (limits?.maxTotalReferences ?? Infinity) - voiceCount) - used
   const reserved = new Set(manualScriptVideoLightingRanges(ranges, settings).map(range => range.imageUrl).filter(url => !referenceByUrl.has(url)))
   const lightingImages: string[] = [], lightingRanges: ScriptVideoLightingRange[] = [], instructions: string[] = []
-  for (const range of [...ranges].sort((a, b) => a.startShot - b.startShot)) {
-    const wholeClip = shotCount === 0 && range.startShot === 1 && range.endShot === 1 && settings?.lighting?.[1]?.mode === 'manual'
+  const frameNotes: string[] = []
+  const ordered = [...ranges].sort((a, b) => a.frameId || b.frameId
+    ? Number(!!a.frameId) - Number(!!b.frameId) : a.startShot - b.startShot)
+  for (const range of ordered) {
+    const frame = range.frameId ? settings?.frames?.[range.frameId] : undefined
+    if (range.frameId && !frame) continue
+    const wholeClip = !!frame || shotCount === 0 && range.startShot === 1 && range.endShot === 1 && settings?.lighting?.[1]?.mode === 'manual'
     if (!Number.isInteger(range.startShot) || !Number.isInteger(range.endShot) || range.startShot < 1 ||
         range.endShot < range.startShot || (!wholeClip && range.endShot > shotCount) || !range.sceneName.trim()) continue
     const { imageUrl, ...description } = range
@@ -43,6 +49,14 @@ export function bindScriptVideoLighting(
       lightingImages.push(imageUrl)
       tag = imageTag(used + lightingImages.length)
       referenceByUrl.set(imageUrl, tag)
+    }
+    if (frame) {
+      if (tag) {
+        lightingRanges.push(range)
+        const instruction = frame.instruction.trim().replace(/\r?\n(?:[ \t]*\r?\n)+/gu, '\n') || DEFAULT_FRAME_INSTRUCTION
+        frameNotes.push(`${tag} ${instruction}`)
+      }
+      continue
     }
     if (!tag && !range.lighting?.trim()) continue
     lightingRanges.push(tag ? range : description)
@@ -54,7 +68,8 @@ export function bindScriptVideoLighting(
   const prompt = instructions.length
     ? ['分镜光线与影调（各条仅用于标明的镜头，场景素材图用于建筑和空间布局）：', ...instructions].join('\n')
     : ''
-  return { lightingImages, lightingRanges, prompt }
+  const references = frameNotes.length ? ['连续性参考：', ...frameNotes].join('\n') : ''
+  return { lightingImages, lightingRanges, prompt: [prompt, references].filter(Boolean).join('\n\n') }
 }
 
 // Match only standalone global grading directives. A dark costume, a patch of
@@ -80,7 +95,7 @@ function hasGradeCue(text: string, cue: RegExp) {
 /** Reconcile the submitted style prefix only. The editable preset and the
  * original shot directions/dialogue never pass through this filter. */
 export function sceneGradedStyle(style: string, ranges: readonly ScriptVideoLightingRange[]): string {
-  if (!ranges.length || !style) return style
+  if (!style || !ranges.some(range => !range.frameId)) return style
   const scene = ranges.map(range => range.lighting ?? '').join('\n')
   const grade = /^影调[：:]([^\r\n]*)/mu.exec(style)?.[1] ?? ''
   const remove: RegExp[] = []

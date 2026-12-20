@@ -141,9 +141,9 @@ function scanFiles(root: string, hash: boolean) {
 
 // 输出清单使用业务键名和数组下标。自定义键（例如角色名）只记录其在对象中的序号。
 const safeKeys = new Set(('project assets episodes tasks jobs cards image url videoVersions videoUrl voiceAudio ' +
-  'referenceFrameSettings tail lighting imageUrl referenceImageUrls referenceVideoUrls referenceAudioUrls ' +
+  'referenceFrameSettings tail lighting frames imageUrl referenceImageUrls referenceVideoUrls referenceAudioUrls ' +
   'firstFrameUrl lastFrameUrl referenceImages referenceLinkUrl referenceFileUrl sourceUploadUrls').split(' '))
-const textFields = new Set(['sourcePath', 'script', 'confirmedScript', 'prompt', 'imagePrompt', 'videoPrompt',
+const textFields = new Set(['sourcePath', 'script', 'confirmedScript', 'prompt', 'imagePrompt', 'videoPrompt', 'instruction',
   'description', 'title', 'name', 'text', 'ownerUsername', 'ownerGroupId', 'username', 'password', 'token', 'apiKey'])
 
 function collectReferences() {

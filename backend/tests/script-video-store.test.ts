@@ -310,6 +310,27 @@ test('参考帧按片段和素材独立保存，恢复自动不清掉其他帧�
   forged.episodes[0].cards[1].referenceFrameSettings.lighting['1'].videoUrl = '/static/videos/../outside.mp4'
   await assert.rejects(patch(restored, forged), /参考帧设置无效/u)
   assert.deepEqual(await store.get(project.id), restored)
+
+  const custom = structuredClone(restored)
+  const reference = { ...manual, sourceCardId: 'source', sourceEpisodeId: project.episodes[0].id, instruction: '参考服饰。' }
+  const frames = { 'frame-a': reference, 'frame-b': { ...reference, seconds: 2, instruction: '参考光线。' } }
+  custom.episodes[0].cards[1].referenceFrameSettings = { frames }
+  await patch(restored, custom)
+  const reloaded = await store.get(project.id)
+  assert.deepEqual(reloaded.episodes[0].cards[1].referenceFrameSettings, { frames })
+  const edit = structuredClone(reloaded)
+  edit.episodes[0].cards[1].referenceFrameSettings.frames['frame-b'].instruction = '参考走位。'
+  delete edit.episodes[0].cards[1].referenceFrameSettings.frames['frame-a']
+  await patch(reloaded, edit)
+  const edited = await store.get(project.id)
+  assert.deepEqual(edited.episodes[0].cards[1].referenceFrameSettings, { frames: { 'frame-b': { ...frames['frame-b'], instruction: '参考走位。' } } })
+  const badSource = structuredClone(edited)
+  badSource.episodes[0].cards[1].referenceFrameSettings.frames['frame-b'].sourceCardId = 'other'
+  await assert.rejects(patch(edited, badSource), /参考来源成片已更新/u)
+  const clear = structuredClone(edited)
+  delete clear.episodes[0].cards[1].referenceFrameSettings
+  await patch(edited, clear)
+  assert.equal((await store.get(project.id)).episodes[0].cards[1].referenceFrameSettings, undefined)
 }))
 
 test('editing an unused project asset preserves completed and pending card versions', async () => fixture(async store => {

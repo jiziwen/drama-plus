@@ -259,10 +259,10 @@ async function prepareCardDelivery(
   })
   const delivery = continuation ? buildScriptVideoDelivery(card, assets, { ...options, continuation }) : baseline
   const missing = manualLights.filter(light => !delivery.lightingRanges.some(range =>
-    range.startShot === light.startShot && range.imageUrl === light.imageUrl))
+    range.frameId === light.frameId && range.startShot === light.startShot && range.imageUrl === light.imageUrl))
   if (missing.length) {
-    const shots = missing.map(range => '镜头' + range.startShot).join('、')
-    const message = '当前模型的参考图配额无法容纳手选光线参考图（' + shots + '），请减少参考图或更换模型。'
+    const shots = missing.map(range => range.frameId ? range.sceneName : '镜头' + range.startShot).join('、')
+    const message = '当前模型的参考图配额无法容纳' + (missing.some(range => range.frameId) ? '连续性参考帧' : '手选光线参考图') + '（' + shots + '），请减少参考图或更换模型。'
     if (!options.preview) throw new Error(message)
     delivery.warnings = [...(delivery.warnings ?? []), message]
   }
@@ -292,7 +292,9 @@ function promptReference(url: string, name: string, category?: PromptReferenceCa
 const tailFrameName = '上一段成片尾帧'
 
 function lightingReferenceName(ranges: readonly ScriptVideoLightingRange[], url: string) {
-  const scene = ranges.find(range => range.imageUrl === url)?.sceneName
+  const reference = ranges.find(range => range.imageUrl === url)
+  if (reference?.frameId) return reference.sceneName
+  const scene = reference?.sceneName
   return scene ? `${scene}光线参考图` : '同场光线参考图'
 }
 
@@ -303,7 +305,7 @@ function supplementaryImageReferences(delivery: CardDelivery): (PromptReference 
     ...delivery.lightingImages.map(url => {
       const range = delivery.lightingRanges.find(range => range.imageUrl === url)
       return { url, name: lightingReferenceName(delivery.lightingRanges, url), category: 'style' as const,
-        ...(range && { key: `lighting:${range.startShot}` }) }
+        ...(range && { key: range.frameId ? 'frame:' + range.frameId : `lighting:${range.startShot}` }) }
     }),
   ]
 }
@@ -579,8 +581,8 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   if (limitIssue) throw new Error(limitIssue)
   const urls = await Promise.all(delivery.images.map(asset => checkedReference(asset, config.provider, config.model, size)))
   const sourceUploadUrls = delivery.images.flatMap((asset, i) => asset.image !== urls[i] ? [asset.image] : [])
-  for (const { url, category } of supplements) {
-    urls.push(category === 'continuation' ? url : await checkedReference({ image: url, name: '同场影调参考' }, config.provider, config.model, size))
+  for (const { url, category, name } of supplements) {
+    urls.push(category === 'continuation' ? url : await checkedReference({ image: url, name }, config.provider, config.model, size))
   }
   const rawReferences = await Promise.all(delivery.voices.map(item => checkedVoiceAudio(item.asset)))
   const references = capabilities.maxAudioDuration > 0

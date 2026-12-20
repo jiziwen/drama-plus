@@ -5,6 +5,7 @@ import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
 import { computed, effectScope, nextTick, ref, watch } from 'vue'
 import { useScriptVideoReferenceFrames } from '../app/composables/useScriptVideoReferenceFrames.ts'
+import { DEFAULT_FRAME_INSTRUCTION } from '../../backend/src/services/script-video-reference-settings.ts'
 
 const clip = '/static/videos/source.mp4'
 const next = () => new Promise(resolve => setImmediate(resolve))
@@ -487,12 +488,71 @@ test('选帧列表中已选历史版本跟随所属分集，分集不在列表�
   ])
 })
 
+test('连续添加、单独编辑、换帧和移除后，保留每张参考帧的用途与顺序', async t => {
+  const source = { cardId: 'a', sourceEpisodeId: 'e', videoUrl: clip, sourceLabel: '上段' }
+  let active
+  const read = () => ({
+    lighting: [], projectSources: [source], previousPlayableSource: source,
+    frames: Object.entries(active?.value.card.referenceFrameSettings?.frames ?? {}).map(([frameId, frame]) => ({
+      ...frame, frameId, kind: 'frame', state: 'ready', imageUrl: '/static/' + frame.seconds + '.jpg',
+    })),
+  })
+  const { app, selected, calls } = await setup(t, body => ({ ...read(), candidate: {
+    videoUrl: clip, sourceEpisodeId: 'e', sourceCardId: 'a', seconds: body.seconds, imageUrl: '/static/test.jpg',
+  } }), read)
+  active = selected
+  const picker = framePlayer(t, () => app.frames.value, [])
+  assert.equal(picker.rows.value.length, 0)
+  const blank = { kind: 'frame', state: 'off', mode: 'off' }
+  picker.openPicker(blank)
+  assert.equal(picker.pickedSource.value, clip)
+  assert.equal(picker.rows.value.length, 1)
+  assert.ok(picker.canPick(blank))
+  for (const time of [1, 2, 3, 4]) assert.ok(await app.choose(blank, 'manual', time, source))
+  const frames = () => app.frames.value.frames
+  const ids = frames().map(row => row.frameId)
+  assert.equal(new Set(ids).size, 4)
+  assert.deepEqual(calls.filter(call => call.body.kind).map(call => call.body.frameId), ids)
+  assert.equal(DEFAULT_FRAME_INSTRUCTION, '本帧不参与任何画面生成，只用于参考同场人物的受光方向、阴影、曝光与色调；机位、构图、人物站位和动作全部按本镜分镜。')
+  assert.ok(frames().every(row => row.instruction === DEFAULT_FRAME_INSTRUCTION))
+  app.setInstruction(frames()[2], '只参考手部动作。')
+  app.setInstruction(frames()[0], '只参考运镜。')
+  assert.equal(frames()[2].instruction, '只参考手部动作。')
+  assert.ok(await app.choose(frames()[2], 'manual', 5, source))
+  assert.ok(await app.choose(frames()[1], 'clear'))
+  await app.refresh()
+  assert.deepEqual(frames().map(row => [row.frameId, row.seconds, row.instruction]), [
+    [ids[0], 1, '只参考运镜。'], [ids[2], 5, '只参考手部动作。'], [ids[3], 4, DEFAULT_FRAME_INSTRUCTION],
+  ])
+  while (frames().length) assert.ok(await app.choose(frames()[0], 'clear'))
+  assert.equal(selected.value.card.referenceFrameSettings, undefined)
+})
+
+test('打开旧项目不改旧帧，修改某一帧用途才转为独立普通参考图', async t => {
+  const manual = { mode: 'manual', videoUrl: clip, seconds: 1 }
+  const { app, selected } = await setup(t, undefined, () => ({
+    ...rows(), frames: [], tail: { ...rows().tail, ...manual }, lighting: [{ ...rows().lighting[0], ...manual }],
+  }))
+  selected.value.card.referenceFrameSettings = { tail: manual, lighting: { 2: manual } }
+  const picker = framePlayer(t, () => app.frames.value, [])
+  assert.equal(picker.rows.value.length, 2)
+  const id = app.setInstruction(picker.rows.value[0], '只看服饰。')
+  assert.ok(id)
+  assert.deepEqual(selected.value.card.referenceFrameSettings, {
+    lighting: { 2: manual }, frames: { [id]: { ...manual, instruction: '只看服饰。' } },
+  })
+  assert.deepEqual(Array.from(picker.rows.value, row => row.kind), ['lighting', 'frame'])
+  app.setInstruction(picker.rows.value[1], '只看鞋子。')
+  assert.equal(selected.value.card.referenceFrameSettings.frames[id].instruction, '只看鞋子。')
+})
+
 test('应用旧的AI正文或历史文本时沿用当前片段的参考帧设置', () => {
   const page = readFileSync(new URL('../app/pages/preview/script-to-video.vue', import.meta.url), 'utf8')
-  const body = page.slice(page.indexOf('function updateCard('), page.indexOf('function summarizeAIError('))
+  const start = page.indexOf('function updateCard(')
+  const body = page.slice(start, page.indexOf('\n}', start) + 2)
   const script = ts.transpileModule(body, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
   const current = { tail: { mode: 'off' } }, stale = { lighting: { 1: { mode: 'off' } } }
-  for (const setting of [undefined, current]) {
+  for (const setting of [undefined, current, { frames: { 'frame-a': { mode: 'manual', videoUrl: clip, seconds: 1, instruction: '参考衣服。' } } }]) {
     const currentEpisode = ref({ cards: [{ id: 'b', version: 1, referenceFrameSettings: setting }] })
     const apply = runInNewContext(script + '\nupdateCard', { currentEpisode, stage: ref('production') })
     apply({ id: 'b', prompt: '新正文', referenceFrameSettings: stale })

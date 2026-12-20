@@ -12,6 +12,24 @@ function fixture() {
   }
 }
 
+test('不同页面独立保存参考帧，修改用途和移除只影响对应的一帧', () => {
+  const base = fixture()
+  const withFrames = (frames: object) => {
+    const project = fixture()
+    Object.assign(project.episodes[0]!.cards[0]!, { referenceFrameSettings: { frames } })
+    return project
+  }
+  const frame = { mode: 'manual', seconds: 2, videoUrl: '/static/videos/one.mp4', instruction: '参考光线' }
+  const first = withFrames({ 'frame-one': frame }), other = withFrames({ 'frame-two': frame })
+  const added = applyScriptVideoChanges(first, diffScriptVideoChanges(base, other))
+  const edit = { ...frame, instruction: '参考表情' }
+  const changes = diffScriptVideoChanges(first, withFrames({ 'frame-one': edit }))
+  validateScriptVideoChanges(changes)
+  assert.deepEqual(changes[0]?.fields, { 'referenceFrameSettings.frames.frame-one': edit })
+  const result = applyScriptVideoChanges(applyScriptVideoChanges(added, changes), diffScriptVideoChanges(other, base))
+  assert.deepEqual(result.episodes[0]!.cards[0], withFrames({ 'frame-one': edit }).episodes[0]!.cards[0])
+})
+
 test('stale pages save only actual fields and episodes, with the later write winning the same field', () => {
   const base = fixture(), a = structuredClone(base), b = structuredClone(base)
   a.episodes[0]!.cards[0]!.prompt = '甲改提示词'

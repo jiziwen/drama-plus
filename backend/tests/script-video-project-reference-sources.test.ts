@@ -49,7 +49,12 @@ test('分集局部保存和生成快照可使用远集手选来源，同时保�
   Object.assign(process.env, { HUOBAO_DATA_DIR: root, SQLITE_PATH: path.join(root, 'test.sqlite3'), MYSQL_AUTO_IMPORT: 'false' })
   const { ScriptVideoStore } = await import('../src/services/script-video-store.js')
   const store = new ScriptVideoStore(path.join(root, 'projects'))
-  t.after(async () => { await store.close(); await fs.rm(root, { recursive: true, force: true }) })
+  t.after(async () => {
+    await store.close()
+    const { db } = await import('../src/db/index.js')
+    db.$client.close()
+    await fs.rm(root, { recursive: true, force: true })
+  })
   const { id } = await store.create('全项目手选来源')
   await store.mutate(id, record => {
     const base = record.project.episodes[0]
@@ -73,6 +78,12 @@ test('分集局部保存和生成快照可使用远集手选来源，同时保�
   }
   const save = (value: unknown) => store.applyChanges(id, { clientId: randomUUID(), sequence: 1,
     loadedEpisodeIds: ['current'], changes: [{ target: 'card', episodeId: 'current', id: 'target', fields: { referenceFrameSettings: value } }] })
+  await save({ frames: {
+    'frame-future': { ...settings.tail, instruction: '参考服装。' },
+    'frame-first': { ...settings.lighting['1'], instruction: '参考手势。' },
+  } })
+  const framesOnly = await store.episodeSnapshot(id, 'current', true)
+  assert.deepEqual(framesOnly.project.episodes.map(ep => ep.id), ['first', 'previous', 'current', 'future'])
   await save(settings)
   const initial = await store.get(id)
   const snapshot = await store.episodeSnapshot(id, 'current', true)

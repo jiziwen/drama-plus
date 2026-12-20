@@ -127,7 +127,9 @@ function prepareDelivery(card: PreviewCard, assets: PreviewAsset[], options: Scr
     ...(videoFiles.length && { referenceVideos: videoFiles }),
     referenceVoices,
     ...(lightingRanges.length && { lightingRanges }),
-    ...(lightingImages.length && { lightingImages: lightingImages.map((url, i) => ({ url, file: lightingFrameFile(images.length + Number(!!openingFrame?.imageIndex) + i + 1) })) }),
+    ...(lightingImages.length && { lightingImages: lightingImages.map((url, i) => ({
+      url, file: lightingFrameFile(images.length + Number(!!openingFrame?.imageIndex) + i + 1, lightingRanges.find(range => range.imageUrl === url)?.frameId),
+    })) }),
     ...(openingFrame && { openingFrame: { ...openingFrame, file: openingFrameFile(openingFrame.imageIndex) } }),
   }
   return { delivery, portable, videoFiles, voiceOffset }
@@ -140,8 +142,8 @@ export function portableDeliveryCard(card: PreviewCard, assets: PreviewAsset[], 
 function openingFrameFile(imageIndex?: number) {
   return `${imageIndex ? `图${imageIndex}` : '首帧'}-上一段视频尾帧.jpg`
 }
-function lightingFrameFile(index: number) {
-  return `图${index}-场景光线参考.jpg`
+function lightingFrameFile(index: number, frameId?: string) {
+  return `图${index}-${frameId ? '连续性参考' : '场景光线参考'}.jpg`
 }
 
 export async function exportPreviewPackage(
@@ -204,9 +206,10 @@ export async function exportPreviewPackage(
     }
     for (const [i, url] of delivery.lightingImages.entries()) {
       const response = await fetch(url)
-      if (!response.ok) throw new Error('场景光线参考图读取失败')
+      if (!response.ok) throw new Error('参考帧读取失败')
       const index = delivery.images.length + Number(!!delivery.openingFrame?.imageIndex) + i + 1
-      files.push({ name: `${folder}/${lightingFrameFile(index)}`, bytes: new Uint8Array(await response.arrayBuffer()) })
+      const frameId = delivery.lightingRanges.find(range => range.imageUrl === url)?.frameId
+      files.push({ name: `${folder}/${lightingFrameFile(index, frameId)}`, bytes: new Uint8Array(await response.arrayBuffer()) })
     }
     for (const [index, video] of delivery.videos.entries()) {
       const response = await fetch(video.url)

@@ -110,7 +110,7 @@ import { getScriptVideoContinuationScene } from '../services/script-video-scene-
 import { manualScriptVideoContinuationSource, previousScriptVideoCard, previousScriptVideoEpisode, previousScriptVideoRender } from '../services/script-video-predecessor.js'
 import { fallbackScriptVideoLightingRange, planScriptVideoLighting, prepareScriptVideoLighting, reviewScriptVideoLighting, selectedScriptVideoRenders, type RenderLightingRange } from '../services/script-video-lighting.js'
 import { extractVideoReferenceFrame } from '../utils/video-reference-frame.js'
-import { scriptVideoReferenceSourceUrl, validScriptVideoFrameTime, validScriptVideoReferenceCardId, type ScriptVideoReferenceFrameRow, type ScriptVideoReferenceFrames } from '../services/script-video-reference-settings.js'
+import { scriptVideoReferenceSourceUrl, validScriptVideoFrameId, validScriptVideoFrameTime, validScriptVideoReferenceCardId, type ScriptVideoReferenceFrameRow, type ScriptVideoReferenceFrames } from '../services/script-video-reference-settings.js'
 import { safeTaskError } from '../services/video-download.js'
 import { holdVideoCliSubmission } from '../services/video-cli-tasks.js'
 import { resolveVideoCliAccountId } from '../services/video-cli-accounts.js'
@@ -1229,13 +1229,14 @@ export function createScriptVideoRoutes(
       const fields = Object.keys(body)
       const selectedOnly = fields.length === 1 && (body.scope === 'selected' || body.scope === 'automatic')
       const seek = fields.length > 0 && !selectedOnly
-      if (seek && (!['tail', 'lighting'].includes(body.kind) || !validScriptVideoFrameTime(body.seconds) ||
+      if (seek && (!['tail', 'lighting', 'frame'].includes(body.kind) || !validScriptVideoFrameTime(body.seconds) ||
+          (body.kind === 'frame' ? !validScriptVideoFrameId(body.frameId) || !body.sourceCardId : body.frameId !== undefined) ||
           (body.kind === 'lighting' ? !Number.isSafeInteger(body.startShot) || body.startShot < 1 : body.startShot !== undefined) ||
           (body.expectedVideoUrl !== undefined && typeof body.expectedVideoUrl !== 'string') ||
           (body.sourceCardId !== undefined && (!validScriptVideoReferenceCardId(body.sourceCardId) ||
             !scriptVideoReferenceSourceUrl(body.expectedVideoUrl))) ||
           (body.sourceEpisodeId !== undefined && (!body.sourceCardId || !validScriptVideoReferenceCardId(body.sourceEpisodeId))) ||
-          Object.keys(body).some(key => !['kind', 'startShot', 'seconds', 'expectedVideoUrl', 'sourceCardId', 'sourceEpisodeId'].includes(key)))) {
+          Object.keys(body).some(key => !['kind', 'frameId', 'startShot', 'seconds', 'expectedVideoUrl', 'sourceCardId', 'sourceEpisodeId'].includes(key)))) {
         throw new ScriptVideoStoreError('无效的参考帧或时间点')
       }
       const project = selectedOnly
@@ -1292,7 +1293,8 @@ export function createScriptVideoRoutes(
       const plans = planScriptVideoLighting(project, episodeId)[cardId] || []
       const tailChoice = card.referenceFrameSettings?.tail
       const selectedTail = manualScriptVideoContinuationSource(project, episodeId, cardId, tailChoice)
-      const result: ScriptVideoReferenceFrames = { lighting: [] }
+      const frames: ScriptVideoReferenceFrameRow[] = []
+      const result: ScriptVideoReferenceFrames = { lighting: [], frames }
       if (!selectedOnly) {
         const projectSources = await Promise.all(sourceCards.map(async source => {
           const info = await playableSource(sourceVersions(source).map(url => sourceInfo(source.card.id, url, source.episode.id)))
@@ -1313,9 +1315,10 @@ export function createScriptVideoRoutes(
         result.previousEpisodeSources = sources.filter(source => source !== undefined)
       }
       type EditablePlan = Pick<(typeof plans)[number], 'range' | 'choice' | 'source'>
-      const editablePlans: EditablePlan[] = plans.length ? plans : [{
+      const editablePlans: EditablePlan[] = [...plans]
+      if (!plans.some(plan => !plan.range.frameId)) editablePlans.unshift({
         range: fallbackScriptVideoLightingRange(card.shots?.length ?? 0),
-      }]
+      })
       for (const plan of editablePlans) {
         const { startShot, endShot, sceneName } = plan.range
         const { source } = plan
@@ -1323,6 +1326,12 @@ export function createScriptVideoRoutes(
         const info = mode === 'manual'
           ? await playableSource([sourceInfo(source?.cardId, source?.videoUrl, source?.sourceEpisodeId)])
           : adjacentCandidate
+        const frameId = plan.range.frameId
+        if (frameId) {
+          frames.push({ kind: 'frame', frameId, mode, state: 'missing', ...info,
+            seconds: source?.manualSeconds, instruction: card.referenceFrameSettings?.frames?.[frameId]?.instruction })
+          continue
+        }
         result.lighting.push({ kind: 'lighting', startShot, ...(card.shots?.length && { endShot }), sceneName, mode,
           state: mode === 'off' ? 'off' : 'missing',
           ...info, ...(info && { seconds: source?.manualSeconds }) })
@@ -1333,8 +1342,11 @@ export function createScriptVideoRoutes(
         : adjacentCandidate
       result.tail = { kind: 'tail', mode: tailMode, state: tailMode === 'off' ? 'off' : 'missing',
         ...tailInfo, ...(tailInfo && { seconds: selectedTail?.manualSeconds }) }
+      const framesById = new Map(frames.map(row => [row.frameId, row]))
       if (seek) {
         const row: ScriptVideoReferenceFrameRow | undefined = body.kind === 'tail' ? result.tail :
+          body.kind === 'frame' ? framesById.get(body.frameId) ??
+            { kind: 'frame', mode: 'off', state: 'off' } :
           result.lighting.find(range => range.startShot === body.startShot)
         const explicit = body.sourceCardId !== undefined
         const listed = result.projectSources?.find(source => source.cardId === body.sourceCardId && source.videoUrl === body.expectedVideoUrl &&
@@ -1361,7 +1373,8 @@ export function createScriptVideoRoutes(
       ])
       for (const range of prepared.ranges) {
         if (!range.imageUrl) continue
-        const row = result.lighting.find(item => item.startShot === range.startShot)
+        const row = range.frameId ? framesById.get(range.frameId)
+          : result.lighting.find(item => item.startShot === range.startShot)
         if (row) { row.imageUrl = range.imageUrl; row.state = 'ready' }
       }
       if (result.tail && tailImage) { result.tail.imageUrl = tailImage; result.tail.state = 'ready' }
@@ -2596,7 +2609,7 @@ export function createScriptVideoRoutes(
             if (submitted.continuation) task.continuation = submitted.continuation
             if (submitted.lightingRanges?.length) {
               task.lightingRanges = submitted.lightingRanges.map(range => {
-                const planned = lighting.ranges.find(item => item.startShot === range.startShot && item.endShot === range.endShot)!
+                const planned = lighting.ranges.find(item => item.frameId === range.frameId && item.startShot === range.startShot && item.endShot === range.endShot)!
                 return { ...range, sceneKey: planned.sceneKey, ...(range.imageUrl && { source: planned.source }) }
               })
             }

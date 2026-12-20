@@ -1,12 +1,16 @@
 <template>
-  <section class="sv-frame-list" :class="{ 'sv-frame-list-compact': compact }" aria-label="成片参考帧">
-    <h3 v-if="compact" class="sv-frame-heading">连续性参考</h3>
+  <section ref="section" class="sv-frame-list" :class="{ 'sv-frame-list-compact': compact }" aria-label="成片参考帧">
+    <div class="sv-frame-header">
+      <h3 class="sv-frame-heading">连续性参考</h3>
+      <button v-if="frames?.frames" type="button" class="btn btn-sm btn-ghost sv-frame-add"
+        :disabled="busy || pickedKey === keyOf(newFrame)" @click="openPicker(newFrame)">＋ 添加参考帧</button>
+    </div>
     <p v-if="loading" class="sv-frame-status" role="status">正在准备参考帧…</p>
     <p v-if="loadingSources" class="sv-frame-status" role="status">正在读取来源成片…</p>
     <p v-if="error" class="sv-frame-error" role="alert">{{ error }}
       <button type="button" class="btn btn-sm btn-ghost" :disabled="busy" @click="$emit('retry')">重新读取</button>
     </p>
-    <div v-for="row in rows" :key="keyOf(row)" class="sv-frame-row">
+    <div v-for="(row, index) in rows" :key="editKeys.get(keyOf(row)) ?? keyOf(row)" class="sv-frame-row">
       <button v-if="row.mode === 'manual' && row.imageUrl" type="button" class="sv-frame-preview" :aria-label="`查看${label(row)}图片`"
         aria-haspopup="dialog" title="点击查看大图" @click="previewFrame(row)">
         <img :src="thumbOf(row.imageUrl)" :alt="label(row)" class="sv-frame-thumb" loading="lazy" decoding="async" />
@@ -17,8 +21,20 @@
         <span>{{ frameStatus(row) }}<template v-if="row.sourceLabel"> · 来源 {{ row.sourceLabel }}</template><template v-if="row.state === 'ready' && row.seconds !== undefined"> · {{ row.seconds.toFixed(2) }} 秒</template></span>
       </div>
       <div class="sv-frame-actions">
-        <button type="button" class="btn btn-sm btn-ghost" :aria-label="`为${label(row)}选帧`" :disabled="busy || !canPick(row)" @click="openPicker(row)">选帧</button>
+        <button v-if="row !== newFrame" type="button" class="btn btn-sm btn-ghost" :aria-label="`为${label(row)}选帧`" :disabled="busy || !canPick(row)" @click="openPicker(row)">{{ row.mode === 'manual' ? '换帧' : '选帧' }}</button>
         <button v-if="row.mode === 'manual'" type="button" class="btn btn-sm btn-ghost" :aria-label="`移除${label(row)}`" :disabled="busy" @click="change(row, 'clear')">移除</button>
+      </div>
+      <div v-if="frames?.frames && row.mode === 'manual'" class="sv-frame-instruction">
+        <div>
+          <label :for="`frame-instruction-${keyOf(row)}`">本帧用途</label>
+          <button type="button" :disabled="changing || row.instruction === DEFAULT_FRAME_INSTRUCTION"
+            @click="editInstruction(row, DEFAULT_FRAME_INSTRUCTION)">{{ row.kind === 'frame' ? '恢复默认' : '使用默认用途' }}</button>
+        </div>
+        <textarea :id="`frame-instruction-${keyOf(row)}`" :aria-label="`第 ${index + 1} 张参考帧用途`"
+          :rows="row.kind === 'frame' ? 4 : 2" :value="row.instruction ?? (row.kind === 'frame' ? DEFAULT_FRAME_INSTRUCTION : '')"
+          :placeholder="row.kind === 'frame' ? '留空时使用默认用途' : '沿用旧版规则。输入用途或换帧后转为普通参考图。'"
+          :readonly="changing" @input="editInstruction(row, ($event.target as HTMLTextAreaElement).value)"
+          @blur="restoreEmpty(row, $event)" />
       </div>
       <div v-if="pickedKey === keyOf(row)" class="sv-frame-picker">
         <div v-if="sourceOptions.length" class="sv-frame-source">
@@ -44,6 +60,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { thumbOf } from '~/composables/useMedia'
+import { DEFAULT_FRAME_INSTRUCTION } from '../../../backend/src/services/script-video-reference-settings'
 import type { ScriptVideoReferenceFrameRow as Row, ScriptVideoReferenceFrames } from '../../../backend/src/services/script-video-reference-settings'
 import type { FrameSelection, FrameSource } from '~/composables/useScriptVideoReferenceFrames'
 
@@ -55,19 +72,41 @@ const props = defineProps<{
   error: string
   loadSources?: () => Promise<ScriptVideoReferenceFrames | undefined>
   choose: (row: Row, mode: FrameSelection, seconds?: number, source?: FrameSource) => Promise<boolean>
+  setInstruction?: (row: Row, instruction: string) => string | undefined
 }>()
 const emit = defineEmits<{ retry: []; preview: [name: string, url: string] }>()
 const emptyTail: Row = { kind: 'tail', mode: 'off', state: 'off' }
 const emptyStyle: Row = { kind: 'lighting', mode: 'off', state: 'off' }
-const rows = computed(() => [props.frames?.tail ?? emptyTail, ...(props.frames?.lighting.length
-  ? [...props.frames.lighting].sort((a, b) => (a.startShot ?? Infinity) - (b.startShot ?? Infinity)) : [emptyStyle])])
+const newFrame: Row = { kind: 'frame', mode: 'off', state: 'off' }
+const rows = computed(() => {
+  if (!props.frames) return []
+  const legacy = [props.frames.tail ?? emptyTail, ...(props.frames.lighting.length
+    ? [...props.frames.lighting].sort((a, b) => (a.startShot ?? Infinity) - (b.startShot ?? Infinity)) : [emptyStyle])]
+  if (!props.frames.frames) return legacy
+  return [...legacy.filter(row => row.mode === 'manual'), ...props.frames.frames,
+    ...(pickedKey.value === keyOf(newFrame) ? [newFrame] : [])]
+})
 const loadingSources = ref(false)
+const section = ref<HTMLElement>()
 const busy = computed(() => props.loading || props.changing || loadingSources.value)
 const pickedKey = ref(''), pickedSource = ref(''), ready = ref(false), seconds = ref<number>(), playbackError = ref('')
 const pickedSourceCardId = ref<string>()
 const pickedSourceEpisodeId = ref<string>()
 const videos = ref<HTMLVideoElement[]>([])
-const keyOf = (row: Row) => row.kind === 'tail' ? 'tail' : 'lighting-' + row.startShot
+watch(pickedKey, key => {
+  if (key) section.value?.querySelector('.sv-frame-picker')?.scrollIntoView({ block: 'nearest' })
+}, { flush: 'post' })
+const keyOf = (row: Row) => row.kind === 'frame' ? row.frameId ?? 'add-frame' : row.kind === 'tail' ? 'tail' : 'lighting-' + row.startShot
+const frameNumbers = computed(() => new Map(props.frames?.frames?.map((row, i) => [row.frameId, i + 1])))
+// 首次修改旧帧时复用原来的输入框，避免丢失光标与输入法状态。
+const editKeys = new Map<string, string>()
+function editInstruction(row: Row, instruction: string) {
+  const id = props.setInstruction?.(row, instruction)
+  if (id) editKeys.set(id, keyOf(row))
+}
+function restoreEmpty(row: Row, event: FocusEvent) {
+  if (row.kind === 'frame' && !(event.target as HTMLTextAreaElement).value.trim()) editInstruction(row, DEFAULT_FRAME_INSTRUCTION)
+}
 const manualSources = computed(() => props.frames?.projectSources ?? props.frames?.previousEpisodeSources ?? [])
 const pickerRow = computed(() => rows.value.find(row => keyOf(row) === pickedKey.value))
 const sourceKey = (videoUrl: string, cardId?: string, sourceEpisodeId?: string) =>
@@ -100,10 +139,11 @@ const selectedSource = computed(() => pickerSources.value.find(source =>
   source.sourceEpisodeId === pickedSourceEpisodeId.value))
 function canPick(row: Row) {
   if (row.videoUrl) return true
-  if (row.kind !== 'tail' && row.startShot === undefined) return false
+  if (row.kind === 'lighting' && row.startShot === undefined) return false
   return manualSources.value.length > 0 || (!!props.frames && !!props.loadSources)
 }
 function label(row: Row) {
+  if (row.kind === 'frame') return row.frameId ? '参考帧 ' + frameNumbers.value.get(row.frameId) : '添加参考帧'
   if (row.kind === 'tail') return props.frames?.previousEpisodeSources?.length ? '续接参考帧' : '上一段尾帧'
   const span = row.endShot && row.endShot !== row.startShot ? `${row.startShot}–${row.endShot}` : row.startShot
   return ['风格参考', row.sceneName, row.endShot && span && `镜头 ${span}`].filter(Boolean).join(' · ')
@@ -137,7 +177,9 @@ async function openPicker(row: Row) {
     if (!state) return
   }
   if (state?.projectSources) {
-    const source = state.previousPlayableSource
+    const source = row.kind === 'frame' && row.videoUrl && row.sourceCardId
+      ? { videoUrl: row.videoUrl, cardId: row.sourceCardId, sourceEpisodeId: row.sourceEpisodeId }
+      : state.previousPlayableSource
     showSource(source?.videoUrl ?? '', source?.cardId, source?.sourceEpisodeId)
     pickedKey.value = key
     return
@@ -167,7 +209,7 @@ function metadata(event: Event, row: Row) {
     (!row.sourceEpisodeId || row.sourceEpisodeId === pickedSourceEpisodeId.value) ? row.seconds : undefined
   const hasDuration = Number.isFinite(video.duration) && video.duration > 0
   if (savedTime !== undefined) video.currentTime = hasDuration ? Math.min(savedTime, video.duration) : savedTime
-  else if (row.kind === 'tail') {
+  else if (row.kind === 'tail' || row.kind === 'frame') {
     if (!hasDuration) return
     // The frame capture uses the exact media endpoint to select the last displayed picture.
     video.currentTime = video.duration
@@ -181,7 +223,13 @@ function readTime(event: Event) {
 }
 async function change(row: Row, mode: FrameSelection, time?: number, source?: FrameSource) {
   const saved = source ? await props.choose(row, mode, time, source) : await props.choose(row, mode, time)
-  if (saved) pickedKey.value = ''
+  if (saved) {
+    pickedKey.value = ''
+    if (row === newFrame) {
+      const inputs = section.value?.querySelectorAll('.sv-frame-instruction')
+      inputs?.[inputs.length - 1]?.scrollIntoView({ block: 'nearest' })
+    }
+  }
 }
 function useFrame(row: Row) {
   const video = videos.value[0]
@@ -193,7 +241,17 @@ function useFrame(row: Row) {
 </script>
 
 <style scoped>
-.sv-frame-list { display: grid; gap: 8px; margin-top: 10px; }
+.sv-frame-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
+.sv-frame-header, .sv-frame-instruction > div { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.sv-frame-add { padding: 3px 7px; font-size: 12px; }
+.sv-frame-instruction { flex-basis: 100%; grid-column: 1 / -1; min-width: 0; display: grid; gap: 4px; margin: 3px 0; font-size: 12px; }
+.sv-frame-instruction button { font-size: 11px; border: 0; padding: 2px 0; background: none; color: var(--accent); cursor: pointer; }
+.sv-frame-instruction button:disabled { color: var(--text-3); cursor: default; }
+.sv-frame-instruction textarea {
+  box-sizing: border-box; width: 100%; min-width: 0; resize: vertical; padding: 6px 8px; font: inherit; line-height: 1.55;
+  color: var(--text-1); border: 1px solid var(--border); border-radius: var(--vp-corner-radius, 7px); background: var(--surface-input);
+}
+.sv-frame-instruction textarea:focus { outline: 1px solid var(--accent); }
 .sv-frame-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--vp-corner-radius, 7px); }
 .sv-frame-preview { display: block; flex-shrink: 0; padding: 0; border: 0; border-radius: var(--vp-corner-radius, 7px); background: transparent; cursor: zoom-in; }
 .sv-frame-preview:is(:hover, :focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }

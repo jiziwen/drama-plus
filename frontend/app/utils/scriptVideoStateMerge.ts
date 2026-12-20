@@ -152,6 +152,13 @@ export function mergeScriptVideoProject<T>(
       }
       const tail = choice(settings, 'tail', join(path, 'tail'))
       if (tail !== missing) result.tail = tail
+      const lists = settings.map(value => object(value.frames) ? value.frames : {})
+      const frames: ObjectValue = {}
+      for (const id of new Set(lists.flatMap(value => Object.keys(value)))) {
+        const frame = choice(lists, id, join(path, `frames.${id}`))
+        if (frame !== missing) frames[id] = frame
+      }
+      if (Object.keys(frames).length) result.frames = frames
       for (const shot of new Set(maps.flatMap(value => Object.keys(value)))) {
         const frame = choice(maps, shot, join(path, `lighting.${shot}`))
         if (frame !== missing) lighting[shot] = frame

@@ -397,7 +397,10 @@ export function exportMarkdown(
         '',
         ...refs.map((asset, i) => `${i + 1}. ${asset.name}`),
         ...(delivery?.openingFrame?.imageIndex ? [`${delivery.openingFrame.imageIndex}. 上一段视频尾帧`] : []),
-        ...(delivery?.lightingImages.map((url, i) => `${refs.length + Number(!!delivery.openingFrame?.imageIndex) + i + 1}. ${delivery.lightingRanges.find(range => range.imageUrl === url)?.sceneName || ''}光线参考图`) || []),
+        ...(delivery?.lightingImages.map((url, i) => {
+          const range = delivery.lightingRanges.find(item => item.imageUrl === url)
+          return `${refs.length + Number(!!delivery.openingFrame?.imageIndex) + i + 1}. ${range?.sceneName || ''}${range?.frameId ? '' : '光线参考图'}`
+        }) || []),
         '',
       )
     if (delivery?.openingFrame?.mode === 'first-frame') lines.push('首帧：上一段视频尾帧', '')

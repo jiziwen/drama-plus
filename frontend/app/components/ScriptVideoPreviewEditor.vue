@@ -498,8 +498,9 @@
           <button type="button" class="sv-system-reference-restore" :disabled="isGenerating" @click="restoreBlackVideoReference">恢复</button>
         </div>
         <ScriptVideoReferenceFrames
-          v-if="frameEditor" compact :frames="frameEditor.frames.value" :loading="frameEditor.loading.value" :changing="frameEditor.changing.value"
-          :error="frameEditor.error.value" :load-sources="frameEditor.loadSources" :choose="frameEditor.choose" @retry="frameEditor.refresh"
+          v-if="frameEditor" :key="card.id" compact :frames="frameEditor.frames.value" :loading="frameEditor.loading.value" :changing="frameEditor.changing.value"
+          :error="frameEditor.error.value" :load-sources="frameEditor.loadSources" :choose="frameEditor.choose"
+          :set-instruction="frameEditor.setInstruction" @retry="frameEditor.refresh"
           @preview="(name, url) => openMediaPreview('image', name, url)"
         />
         <ScriptVideoPromptStyle
@@ -1674,6 +1675,7 @@ const storedFinalDelivery = computed<FinalPromptDelivery | undefined>(() => {
       videos.push({ ...reference, index, url: videoReferenceUrl(reference, props.card.referenceVideos) })
     } else {
       const url = kind === 'continuation' ? frames?.tail?.imageUrl
+        : kind === 'frame' ? frames?.frames?.find(row => row.frameId === id)?.imageUrl
         : kind === 'lighting' ? frames?.lighting.find(range => range.startShot === Number(id))?.imageUrl : asset?.image
       images.push({ ...reference, index, url: url ?? '' })
     }

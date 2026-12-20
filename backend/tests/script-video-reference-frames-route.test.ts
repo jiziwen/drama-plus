@@ -62,6 +62,8 @@ test('手选参考帧按时间替换、移除后预览、提交及无模型导�
     assertScriptVideoFormal() {},
     async startScriptVideoGeneration(input) {
       accepted.push(input)
+      if (!input.continuationSource)
+        return { taskId: 202, status: 'processing', lightingRanges: input.lightingRanges?.slice() }
       const { extractVideoReferenceFrame } = await import('../src/utils/video-reference-frame.js')
       const source = input.continuationSource!
       const imageUrl = await extractVideoReferenceFrame(source.videoUrl, source.manualSeconds!)
@@ -234,4 +236,45 @@ test('手选参考帧按时间替换、移除后预览、提交及无模型导�
   const freeformPreview = await read('/final-prompt', { cardId: 'target', cardVersion: 2 })
   assert.match(freeformPreview.prompt, /全段「本片段」/u)
   assert.ok(freeformPreview.images.some((item: { url: string }) => item.url === manualStyle.imageUrl))
+
+  // 同一来源不同时间的多帧不依赖正式分镜，也不强制把第一张用作首帧。
+  const source = { sourceCardId: 'prior', sourceEpisodeId: episodeId }
+  const customSeek = { ...seek, ...source, expectedVideoUrl: newerUrl, kind: 'frame', frameId: 'frame-a' }
+  assert.equal((await post(framesRoute, { ...customSeek, frameId: 'invalid.id' })).status, 400)
+  assert.equal((await post(framesRoute, { ...customSeek, sourceCardId: 'after-gap' })).status, 409)
+  const candidate = (await read(framesRoute, customSeek)).candidate
+  assert.equal(candidate.imageUrl, manualTail.imageUrl)
+  const makeFrame = (seconds: number, instruction: string) => ({ mode: 'manual' as const, ...source, videoUrl: newerUrl, seconds, instruction })
+  await settings({ frames: {
+    'frame-a': makeFrame(0.25, '只参考人物的服装。'), 'frame-b': makeFrame(0.5, '只参考背景的色调。'),
+    'frame-c': makeFrame(2, '人物动作接到下一镜。'),
+  } })
+  const list = (await read(framesRoute, { scope: 'selected' })).frames
+  assert.deepEqual(list.map((row: any) => [row.frameId, row.seconds, row.state, row.instruction]), [
+    ['frame-a', 0.25, 'ready', '只参考人物的服装。'], ['frame-b', 0.5, 'ready', '只参考背景的色调。'], ['frame-c', 2, 'ready', '人物动作接到下一镜。'],
+  ])
+  assert.equal(list[0].imageUrl, manualTail.imageUrl)
+  assert.equal(list[1].imageUrl, manualStyle.imageUrl)
+  const custom = await read('/final-prompt', { cardId: 'target', cardVersion: 2 })
+  assert.equal(custom.firstFrame, undefined)
+  assert.doesNotMatch(custom.prompt, /作为本段首帧|参考同场人物受光/u)
+  assert.ok(custom.prompt.slice(0, custom.bodyStart).includes('连续性参考：'))
+  assert.equal(custom.images.length, 3)
+  for (const [index, row] of list.entries()) {
+    const image = custom.images[index]
+    assert.equal(image.url, row.imageUrl)
+    assert.equal(image.key, 'frame:' + row.frameId)
+    assert.ok(custom.prompt.includes(image.tag + ' ' + row.instruction))
+  }
+  const customExport = await read('/continuations', { cardIds: ['target'] })
+  assert.deepEqual(customExport.continuations, {})
+  assert.deepEqual(customExport.lightingRanges.target.map((row: any) => row.imageUrl), list.map((row: any) => row.imageUrl))
+  const customSubmission = await submit()
+  assert.equal(customSubmission.status, 201, await customSubmission.text())
+  const sent = accepted.at(-1)!
+  assert.equal(sent.continuationSource, undefined)
+  assert.deepEqual(sent.lightingRanges, customExport.lightingRanges.target)
+  assert.equal(sent.card.referenceFrameSettings?.frames?.['frame-b']?.instruction, '只参考背景的色调。')
+  const submittedTask = (await store.get(id)).episodes[0].tasks.find(item => item.taskId === 202)
+  assert.deepEqual(submittedTask?.lightingRanges.map((range: any) => range.source.manualSeconds), [0.25, 0.5, 2])
 })

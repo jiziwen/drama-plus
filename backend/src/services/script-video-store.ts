@@ -295,7 +295,7 @@ function assertChangedReferenceSources(
 ) {
   const currentEpisodes = new Map(next.episodes.map(episode => [episode.id, episode]))
   const priorEpisodes = new Map(before.episodes.map(episode => [episode.id, episode]))
-  const frameChoices = (settings?: ScriptVideoReferenceSettings) => ({ ...settings?.lighting, tail: settings?.tail })
+  const frameChoices = (settings?: ScriptVideoReferenceSettings) => ({ ...settings?.lighting, ...settings?.frames, tail: settings?.tail })
   for (const episode of next.episodes) {
     const priorCards = new Map<string, { referenceFrameSettings?: ScriptVideoReferenceSettings }>(
       priorEpisodes.get(episode.id)?.cards.map((card: { id: string }) => [card.id, card]),
@@ -1603,7 +1603,7 @@ export class ScriptVideoStore {
         const legacyCardIds = new Set<string>()
         for (const card of episode.episode.cards) {
           const settings: ScriptVideoReferenceSettings | undefined = card.referenceFrameSettings
-          for (const choice of [settings?.tail, ...Object.values(settings?.lighting ?? {})]) {
+          for (const choice of [settings?.tail, ...Object.values(settings?.lighting ?? {}), ...Object.values(settings?.frames ?? {})]) {
             if (choice?.mode !== 'manual' || !choice.sourceCardId) continue
             if (choice.sourceEpisodeId) requested.add(choice.sourceEpisodeId)
             else legacyCardIds.add(choice.sourceCardId)

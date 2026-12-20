@@ -91,6 +91,14 @@ export function planScriptVideoLighting(project: ScriptVideoProject, episodeId: 
       result[card.id].push({ range: fallbackScriptVideoLightingRange(card.shots?.length ?? 0), sceneKey: card.id,
         choice: fallbackChoice, source: manualLightingSource(project, episodeId, card.id, fallbackChoice) })
     }
+    // 通用参考帧复用同一套来源校验、截帧缓存和任务快照，不依赖场景或正式镜头数。
+    const frames = Object.entries(card.referenceFrameSettings?.frames ?? {}) as [string, ScriptVideoFrameChoice][]
+    for (const [i, [frameId, choice]] of frames.entries()) {
+      result[card.id].push({
+        range: { ...fallbackScriptVideoLightingRange(card.shots?.length ?? 0), frameId, sceneName: '参考帧 ' + (i + 1) },
+        sceneKey: frameId, choice, source: manualLightingSource(project, episodeId, card.id, choice),
+      })
+    }
   }
   return result
 }
@@ -113,7 +121,7 @@ export async function prepareScriptVideoLighting(
       imageUrl = await frame
     }
     if (choice?.mode === 'manual' && !imageUrl)
-      warnings.push('镜头' + range.startShot + '的手选光线参考帧不可用，请重新选帧或移除该参考。')
+      warnings.push((range.frameId ? range.sceneName : '镜头' + range.startShot + '的手选光线参考帧') + '不可用，请重新选帧或移除该参考。')
     ranges.push({ ...range, sceneKey, ...(imageUrl && { source, imageUrl }) })
   }
   return { ranges, warnings }

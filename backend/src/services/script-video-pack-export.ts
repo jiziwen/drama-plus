@@ -154,7 +154,7 @@ function serializeCardFinalPromptEdit(
     }
     const kind = ref.key === 'continuation'
       ? ('continuation' as const)
-      : ref.key.startsWith('lighting:')
+      : ref.key.startsWith('lighting:') || ref.key.startsWith('frame:')
         ? ('lighting' as const)
         : ('video' as const)
     references.push({

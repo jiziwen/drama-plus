@@ -75,6 +75,11 @@ test('参考帧按单张合并，双端的不同参考图不会互相覆盖，�
     withSettings({ tail: { ...manual, videoUrl: '/static/videos/b.mp4', seconds: 2 } }))
   assert.ok(changed.conflicts.includes('episodes.e1.cards.a.referenceFrameSettings.tail'))
   assert.deepEqual(changed.project.episodes[0]!.cards[0]!.referenceFrameSettings, { tail: { mode: 'off' } })
+  const a = { ...manual, instruction: '参考运镜' }, b = { ...manual, seconds: 2, instruction: '参考场景' }
+  const combined = mergeScriptVideoProject(withSettings(), withSettings({ frames: { 'frame-a': a } }),
+    withSettings({ frames: { 'frame-b': b } }))
+  assert.deepEqual(combined.conflicts, [])
+  assert.deepEqual(combined.project.episodes[0]!.cards[0]!.referenceFrameSettings?.frames, { 'frame-a': a, 'frame-b': b })
 })
 
 test('preserves local selections, busy state, additions and deletions', () => {

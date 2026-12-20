@@ -12,7 +12,7 @@ export const SCRIPT_VIDEO_FINAL_PROMPT_TEXT_LIMIT = 50_000
 
 type ResolvedPart = { text: string; binding?: Pick<ScriptVideoFinalPromptBinding, 'key' | 'name'>; named?: boolean }
 
-const referenceKey = /^(?:(?:image|video|audio):[A-Za-z0-9_-]{1,100}|continuation|lighting:[1-9]\d{0,3})$/u
+const referenceKey = /^(?:(?:image|video|audio):[A-Za-z0-9_-]{1,100}|continuation|lighting:[1-9]\d{0,3}|frame:frame-[A-Za-z0-9_-]{1,80})$/u
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value)
@@ -218,6 +218,7 @@ const BLACK_VIDEO_BOILERPLATE = /^(?:@?视频\d+|@?图\d+|<Video \d+>) 为纯黑
 const OPENING_FRAME_BOILERPLATE = /^(?:以(?:\[@图片\d+\]|@?图片\d+|@?图\d+|图\d+|<Picture \d+>)作为(?:本段首帧，这是从上一段成片[^\n]+开场保持该帧的构图、机位、角色站位和道具状态，接着完成当前动作，再按本段分镜继续。|尾帧参考。)|本次提交的首帧是从上一段成片[^\n]+开场保持该帧的构图、机位、角色站位和道具状态，接着完成当前动作，再按本段分镜继续。)[ \t]*(?:\n|$)/u
 const SPACE_CONTINUITY_BOILERPLATE = /^本段全程在[^\n]+，机位和景别随分镜变化，拍摄空间保持一致。[ \t]*(?:\n|$)/u
 const LIGHTING_PLAN_HEADING = /^分镜光线与影调（[^）\n]+）[：:][ \t]*\n/u
+const FRAME_INSTRUCTIONS_HEADING = /^连续性参考：\n(?=(?:\[@图片\d+\]|@?图片\d+|@?图\d+|<Picture \d+>|本次提交的首帧) )/u
 const INLINE_IMAGE_HEADER_PARAGRAPH = /^(?:(?:\[@图片\d+\]|@?图片\d+|@?图\d+|图\d+|<Picture \d+>)(?:\s+[^\n（）]+（[^（）\n]+）|\s+是\s+[^\n。]+参考图(?:（[^（）\n]+）)?。))(?:，(?:\[@图片\d+\]|@?图片\d+|@?图\d+|图\d+|<Picture \d+>)(?:\s+[^\n（）]+（[^（）\n]+）|\s+是\s+[^\n。]+参考图(?:（[^（）\n]+）)?。))*$/u
 const INLINE_VOICE_LINE = /^[^\n]+的(?:角色|对白|配音)音色参考(?:\[@音频\d+\]|@?音频\d+|@?图\d+|<Audio \d+>)，只参考音色，不照搬音频中的内容。[ \t]*$/u
 
@@ -247,7 +248,7 @@ export function splitScriptVideoDeliveryPrefix(
   }
   for (let guard = 0; guard < 16 && cursor < normalized.length; guard++) {
     const remaining = normalized.slice(cursor)
-    if (REFERENCE_GUIDE_HEADING.test(remaining) || LIGHTING_PLAN_HEADING.test(remaining)) {
+    if (REFERENCE_GUIDE_HEADING.test(remaining) || LIGHTING_PLAN_HEADING.test(remaining) || FRAME_INSTRUCTIONS_HEADING.test(remaining)) {
       cursor += consumeParagraph(remaining).nextIndex
       continue
     }

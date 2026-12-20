@@ -1,3 +1,5 @@
+export const DEFAULT_FRAME_INSTRUCTION = '本帧不参与任何画面生成，只用于参考同场人物的受光方向、阴影、曝光与色调；机位、构图、人物站位和动作全部按本镜分镜。'
+
 export type ScriptVideoFrameChoice = { mode: 'off' } | {
   mode: 'manual'
   videoUrl: string
@@ -6,14 +8,20 @@ export type ScriptVideoFrameChoice = { mode: 'off' } | {
   sourceEpisodeId?: string
 }
 
+export type ScriptVideoCustomFrame = Extract<ScriptVideoFrameChoice, { mode: 'manual' }> & { instruction: string }
+
 export type ScriptVideoReferenceSettings = {
+  /** 独立编号防止删除或替换一帧时，其他帧的用途发生错位。 */
+  frames?: Record<string, ScriptVideoCustomFrame>
   tail?: ScriptVideoFrameChoice
   /** One entry per light range, keyed by its one-based starting shot. */
   lighting?: Record<string, ScriptVideoFrameChoice>
 }
 
 export type ScriptVideoReferenceFrameRow = {
-  kind: 'tail' | 'lighting'
+  kind: 'tail' | 'lighting' | 'frame'
+  frameId?: string
+  instruction?: string
   startShot?: number
   endShot?: number
   sceneName?: string
@@ -30,6 +38,7 @@ export type ScriptVideoReferenceFrameRow = {
 export type ScriptVideoReferenceFrameSource = { cardId: string; videoUrl: string; sourceLabel: string; sourceEpisodeId?: string }
 
 export type ScriptVideoReferenceFrames = {
+  frames?: ScriptVideoReferenceFrameRow[]
   tail?: ScriptVideoReferenceFrameRow
   lighting: ScriptVideoReferenceFrameRow[]
   previousEpisodeSources?: ScriptVideoReferenceFrameSource[]
@@ -55,7 +64,7 @@ export function scriptVideoReferenceSourceUrl(value: unknown) {
 export function scriptVideoReferenceSettings(input: unknown): ScriptVideoReferenceSettings | undefined {
   if (input === undefined) return undefined
   const invalid = () => { throw new Error('分镜参考帧设置无效') }
-  if (!object(input) || Object.keys(input).some(key => key !== 'tail' && key !== 'lighting')) return invalid()
+  if (!object(input) || Object.keys(input).some(key => !['tail', 'lighting', 'frames'].includes(key))) return invalid()
 
   const choice = (value: unknown): ScriptVideoFrameChoice => {
     if (!object(value)) return invalid()
@@ -81,8 +90,23 @@ export function scriptVideoReferenceSettings(input: unknown): ScriptVideoReferen
       lighting[shot] = choice(value)
     }
   }
-  if (!tail && !Object.keys(lighting).length) return undefined
-  return { ...(tail && { tail }), ...(Object.keys(lighting).length && { lighting }) }
+  const frames: Record<string, ScriptVideoCustomFrame> = {}
+  if (input.frames !== undefined) {
+    if (!object(input.frames)) return invalid()
+    for (const [id, value] of Object.entries(input.frames)) {
+      if (!validScriptVideoFrameId(id) || !object(value)) return invalid()
+      const { instruction = DEFAULT_FRAME_INSTRUCTION, ...source } = value
+      const frame = choice(source)
+      if (frame.mode !== 'manual' || typeof instruction !== 'string') return invalid()
+      frames[id] = { ...frame, instruction }
+    }
+  }
+  if (!tail && !Object.keys(lighting).length && !Object.keys(frames).length) return undefined
+  return { ...(tail && { tail }), ...(Object.keys(lighting).length && { lighting }), ...(Object.keys(frames).length && { frames }) }
+}
+
+export function validScriptVideoFrameId(id: unknown): id is string {
+  return typeof id === 'string' && /^frame-[a-zA-Z0-9_-]{1,80}$/u.test(id)
 }
 
 export function validScriptVideoReferenceCardId(id: unknown): id is string {
@@ -91,11 +115,20 @@ export function validScriptVideoReferenceCardId(id: unknown): id is string {
 
 export function updateScriptVideoReferenceChoice(
   settings: ScriptVideoReferenceSettings | undefined,
-  reference: Pick<ScriptVideoReferenceFrameRow, 'kind' | 'startShot'>,
+  reference: Pick<ScriptVideoReferenceFrameRow, 'kind' | 'startShot' | 'frameId' | 'instruction'>,
   choice: ScriptVideoFrameChoice | undefined,
 ): ScriptVideoReferenceSettings | undefined {
   const next = { ...settings }
-  if (reference.kind === 'tail') {
+  if (reference.kind === 'frame') {
+    const id = reference.frameId
+    if (!validScriptVideoFrameId(id)) throw new Error('参考帧编号无效')
+    const frames = { ...settings?.frames }
+    if (choice?.mode === 'manual') frames[id] = { ...choice,
+      instruction: reference.instruction ?? frames[id]?.instruction ?? DEFAULT_FRAME_INSTRUCTION }
+    else delete frames[id]
+    if (Object.keys(frames).length) next.frames = frames
+    else delete next.frames
+  } else if (reference.kind === 'tail') {
     if (choice) next.tail = choice
     else delete next.tail
   } else if (reference.startShot !== undefined) {
@@ -105,5 +138,5 @@ export function updateScriptVideoReferenceChoice(
     if (Object.keys(lighting).length) next.lighting = lighting
     else delete next.lighting
   }
-  return next.tail || next.lighting ? next : undefined
+  return next.tail || next.lighting || next.frames ? next : undefined
 }

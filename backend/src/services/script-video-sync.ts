@@ -201,6 +201,8 @@ function fieldsChanged(target: ScriptVideoChange['target'], before: Document, af
       if (target === 'card' && name === 'referenceFrameSettings') {
         const prev = a[key], next = b[key]
         setChoice(`${name}.tail`, prev?.tail, next?.tail)
+        for (const id of new Set([...Object.keys(prev?.frames || {}), ...Object.keys(next?.frames || {})]))
+          setChoice(`${name}.frames.${id}`, prev?.frames?.[id], next?.frames?.[id])
         for (const shot of new Set([...Object.keys(prev?.lighting || {}), ...Object.keys(next?.lighting || {})])) {
           setChoice(`${name}.lighting.${shot}`, prev?.lighting?.[shot], next?.lighting?.[shot])
         }

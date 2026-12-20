@@ -46,7 +46,7 @@ export function buildReferenceFrameCatalogProject(
   const missingExplicit = new Set<string>()
   for (const card of targetEpisode.cards || []) {
     const settings = card?.referenceFrameSettings
-    for (const choice of [settings?.tail, ...Object.values(settings?.lighting ?? {})] as Array<{ mode?: string; sourceEpisodeId?: string } | undefined>) {
+    for (const choice of [settings?.tail, ...Object.values(settings?.lighting ?? {}), ...Object.values(settings?.frames ?? {})] as Array<{ mode?: string; sourceEpisodeId?: string } | undefined>) {
       if (choice?.mode === 'manual' && choice.sourceEpisodeId && !loadedById.has(choice.sourceEpisodeId)) {
         missingExplicit.add(choice.sourceEpisodeId)
       }

@@ -1859,8 +1859,10 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const lighting = bindScriptVideoLighting(options.lightingRanges ?? [], isEditedBody ? originalShotCount : card.shots.length, images, voices.length + videos.length, openingFrame, limits, imageTag, card.referenceFrameSettings)
   const frameGuideRows = referenceGuide ? [
     ...(openingFrame?.imageIndex ? [{ tag: imageTag(openingFrame.imageIndex), text: `${imageTag(openingFrame.imageIndex)} 是续接参考图。` }] : []),
-    ...lighting.lightingImages.map((url, index) => {
-      const sceneName = lighting.lightingRanges.find(range => range.imageUrl === url)?.sceneName
+    ...lighting.lightingImages.flatMap((url, index) => {
+      const range = lighting.lightingRanges.find(range => range.imageUrl === url)
+      if (range?.frameId) return []
+      const sceneName = range?.sceneName
       const tag = imageTag(images.length + Number(!!openingFrame?.imageIndex) + index + 1)
       return { tag, text: `${tag} 是${sceneName || '同场'}的光线与影调参考图。` }
     }),

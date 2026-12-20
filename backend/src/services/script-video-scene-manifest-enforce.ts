@@ -6,6 +6,7 @@ import {
 import {
   manifestLookupKey,
   normalizeManifestHandle,
+  splitManifestList,
   type ScriptVideoChunkSceneManifest,
   type ScriptVideoManifestAssetKind,
   type ScriptVideoManifestRole,
@@ -166,11 +167,14 @@ function matchCandidateToPlanItem(
   const sameKind = planItems.filter(item => item.kind === candidate.kind)
   if (!sameKind.length) return undefined
   const candKey = normalizeManifestHandle(candidate.name)
-  const exact = sameKind.find(item =>
-    normalizeManifestHandle(item.name) === candKey ||
-    (item.knownTarget && item.knownTarget.lookupId === candidate.reuseId),
-  )
+  const exact = sameKind.find(item => normalizeManifestHandle(item.name) === candKey)
   if (exact) return exact
+  // 多人合写的描述不属于其中任何一人，不能沿用首个人物的底名或复用标识。
+  if (candidate.kind === 'character' && splitManifestList(candidate.name).length > 1) return undefined
+  if (candidate.reuseId) {
+    const known = sameKind.find(item => item.knownTarget?.lookupId === candidate.reuseId)
+    if (known) return known
+  }
 
   if (candidate.kind === 'scene') {
     const byVersion = sameKind.filter(item =>
@@ -200,27 +204,24 @@ function matchCandidateToPlanItem(
   return undefined
 }
 
-export function enforceStructuredSceneManifest<
-  TAsset extends CandidateShape,
-  TReused extends ReusedShape,
->(input: {
-  assets: readonly TAsset[]
-  reused: readonly TReused[]
+export function enforceStructuredSceneManifest(input: {
+  assets: readonly CandidateShape[]
+  reused: readonly ReusedShape[]
   plan: StructuredManifestPlan
   visibleIds: Set<string>
-}): { assets: TAsset[]; reused: TReused[] } {
+}): { assets: CandidateShape[]; reused: ReusedShape[] } {
   const { assets, reused, plan, visibleIds } = input
   const allowedReuseIds = new Set(
     plan.items.flatMap(item => item.knownTarget ? [item.knownTarget.lookupId] : []),
   )
-  const nextReusedMap = new Map<string, TReused>()
+  const nextReusedMap = new Map<string, ReusedShape>()
   for (const entry of reused) {
     if (!allowedReuseIds.has(entry.reuseId)) continue
     visibleIds.add(entry.reuseId)
     nextReusedMap.set(entry.reuseId, { ...entry })
   }
 
-  const nextAssetsByPlanKey = new Map<string, TAsset>()
+  const nextAssetsByPlanKey = new Map<string, CandidateShape>()
   for (const candidate of assets) {
     const planItem = matchCandidateToPlanItem(candidate, plan.items)
     if (!planItem) continue
@@ -251,7 +252,7 @@ export function enforceStructuredSceneManifest<
           reuseId,
           ...(cleanedOccurrences !== undefined && { occurrences: cleanedOccurrences }),
           ...(candidate.voice !== undefined && { voice: candidate.voice }),
-        } as TReused)
+        })
       }
       continue
     }
@@ -275,11 +276,27 @@ export function enforceStructuredSceneManifest<
   }
 
   for (const item of plan.items) {
-    if (!item.knownTarget?.hasImagePrompt) continue
+    if (!item.knownTarget?.hasImagePrompt) {
+      // 场头明确列出的实体不能因模型漏答而消失。空提示词允许后续分段继续补全。
+      // 场景由时段对齐逻辑补齐，音色栏的发声者不单独推断为出镜人物。
+      const key = manifestLookupKey(item.kind, item.name)
+      if (item.kind === 'scene' || item.role === 'voice_only' || nextAssetsByPlanKey.has(key)) continue
+      if (item.knownTarget) visibleIds.add(item.knownTarget.lookupId)
+      nextAssetsByPlanKey.set(key, {
+        kind: item.kind,
+        name: item.name,
+        assetIdentity: item.knownTarget?.identity ?? (item.kind === 'character'
+          ? canonicalCharacterIdentity(item.name, item.role, item.name)
+          : item.name),
+        imagePrompt: '',
+        reuseId: item.knownTarget?.lookupId,
+      })
+      continue
+    }
     const reuseId = item.knownTarget.lookupId
     visibleIds.add(reuseId)
     if (!nextReusedMap.has(reuseId)) {
-      nextReusedMap.set(reuseId, { reuseId } as TReused)
+      nextReusedMap.set(reuseId, { reuseId })
     }
   }
 

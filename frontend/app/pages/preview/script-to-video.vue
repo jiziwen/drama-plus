@@ -374,6 +374,7 @@
                     <span v-if="subjectActiveWorkLabel(subject.versions)" class="vp-asset-generating-pill" role="status">
                       <LoaderCircle :size="11" class="animate-spin" aria-hidden="true" />{{ subjectActiveWorkLabel(subject.versions) }}
                     </span>
+                    <small v-else-if="subject.versions.some(v => needsAssetImagePrompt(v.asset))">待补提示词</small>
                   </span>
                   <ChevronRight :size="14" class="vp-asset-package-chevron" aria-hidden="true" />
                 </button>
@@ -398,7 +399,7 @@
                     <span v-if="assetActiveWorkLabel(asset)" class="vp-asset-generating-pill" role="status">
                       <LoaderCircle :size="11" class="animate-spin" aria-hidden="true" />{{ assetActiveWorkLabel(asset) }}
                     </span>
-                    <small v-else-if="asset.imageStatus === 'delivery_pending' || (asset.imagePrompt && !asset.image)">{{ assetImageStatusLabel(asset) }}</small>
+                    <small v-else-if="needsAssetImagePrompt(asset) || asset.imageStatus === 'delivery_pending' || (asset.imagePrompt && !asset.image)">{{ assetImageStatusLabel(asset) }}</small>
                   </button>
                 </div>
               </div>
@@ -5791,11 +5792,16 @@ function canGenerateAssetImage(asset: PreviewAsset) {
 function canRetryAssetImageDelivery(asset: PreviewAsset) {
   return asset.kind !== 'audio' && asset.imageStatus === 'delivery_pending' && !!asset.imageTaskId
 }
+function needsAssetImagePrompt(asset: PreviewAsset) {
+  return asset.kind !== 'audio' && asset.imageStatus === 'pending' && !!asset.sourceEpisodes?.length &&
+    !asset.image && !asset.imagePrompt?.trim()
+}
 function assetImageStatusLabel(asset: PreviewAsset) {
   if (replacingImages.value.has(asset.id)) return '替换中…'
   if (asset.imageStatus === 'delivery_pending') return assetImageRunning(asset) ? '正在取回' : '已生成，待取回'
   if (assetImageRunning(asset)) return assetImageSaving(asset) ? '已生成，等待保存' : '生成中'
   if (asset.imageStatus === 'failed') return '生成失败'
+  if (needsAssetImagePrompt(asset)) return '待补提示词'
   return asset.image ? '图片已就绪' : '待生成'
 }
 async function prepareMidjourneyAssetPrompt(asset: PreviewAsset) {

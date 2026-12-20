@@ -48,7 +48,7 @@ const voiceHeadingLine = /^[ \t]*(?:#{1,6}[ \t]+|[△▲▸][ \t]*|[-*][ \t]+)?(
 
 const MAX_HEADER_SCAN_LINES = 16
 
-function splitListBody(rawBody: string): string[] {
+export function splitManifestList(rawBody: string): string[] {
   const body = rawBody.replace(/\*{1,2}/gu, '').trim()
   const entries: string[] = []
   for (const raw of body.split(/[、，,；;｜|](?![^（(【\[]*[）)】\]])/u)) {
@@ -203,7 +203,7 @@ export function extractChunkSceneManifest(
       const castMatch = castHeadingLine.exec(line)
       if (castMatch) {
         hasCast = true
-        const items = splitListBody(castMatch[1]!)
+        const items = splitManifestList(castMatch[1]!)
         if (chunk.kinds.includes('character')) {
           pushUnique(castHeadings, seenCast, items)
           recordOccurrences('character', items, block.scene, lineOffset, line)
@@ -213,7 +213,7 @@ export function extractChunkSceneManifest(
       const crowdMatch = crowdHeadingLine.exec(line)
       if (crowdMatch) {
         hasAuxCategory = true
-        const items = splitListBody(crowdMatch[1]!)
+        const items = splitManifestList(crowdMatch[1]!)
         if (chunk.kinds.includes('character')) {
           pushUnique(crowdHeadings, seenCrowd, items)
           recordOccurrences('character', items, block.scene, lineOffset, line)
@@ -223,7 +223,7 @@ export function extractChunkSceneManifest(
       const propMatch = propHeadingLine.exec(line)
       if (propMatch) {
         hasProp = true
-        const items = splitListBody(propMatch[1]!)
+        const items = splitManifestList(propMatch[1]!)
         if (chunk.kinds.includes('prop')) {
           pushUnique(propHeadings, seenProp, items)
           recordOccurrences('prop', items, block.scene, lineOffset, line)
@@ -233,7 +233,7 @@ export function extractChunkSceneManifest(
       const creatureMatch = creatureHeadingLine.exec(line)
       if (creatureMatch) {
         hasAuxCategory = true
-        const items = splitListBody(creatureMatch[1]!)
+        const items = splitManifestList(creatureMatch[1]!)
         if (chunk.kinds.includes('creature')) {
           pushUnique(creatureHeadings, seenCreature, items)
           recordOccurrences('creature', items, block.scene, lineOffset, line)

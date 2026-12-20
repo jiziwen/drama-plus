@@ -35,6 +35,70 @@ const CUSTOM_TEMPLATE = {
   content: '严格按结构化场头提取资产。',
 }
 
+test('场头明确列出两个人时，模型只返回一个也要在本集保留两人的原名和场次', async () => {
+  const script = [
+    '**场次**：1-01',
+    '**场景**：地牢牢房_室内_夜',
+    '**人物**：十七_黑衣_带血迹、安渔_粗布常服',
+    '**道具**：无',
+    '**群众**：无',
+  ].join('\n')
+  const items = await extractScriptVideoAssets({
+    sources: [{ title: '第一集', script, episodeNumber: 1 }], existingAssets: [],
+  }, async () => JSON.stringify({
+    assets: [{ kind: 'character', name: '十七_黑衣_带血迹', assetIdentity: '十七｜黑衣_带血迹', imagePrompt: '十七身穿染血黑袍。' }],
+    incomplete: false,
+  }))
+  const { assets } = mergeProjectAssets([], items)
+  const cast = assets.filter(a => a.kind === 'character')
+  assert.deepEqual(cast.map(a => a.name).sort(), ['十七_黑衣_带血迹', '安渔_粗布常服'])
+  const anyu = cast.find(a => a.name === '安渔_粗布常服')!
+  assert.equal(anyu.assetIdentity, '安渔｜粗布常服')
+  assert.ok(!anyu.imagePrompt, '不可把十七的描述套给安渔')
+  assert.ok(anyu.occurrences?.some(o => o.sceneId === '1-01' && o.label === anyu.name))
+  const plan = planScriptVideoEpisodeAssets({ script, episodeNumber: 1, assets })
+  assert.ok(cast.every(a => plan.assetIds.includes(a.id)))
+})
+
+test('结构化场头只补漏掉的资产，保留已得到的描述并拒绝补提时混入的人物', async () => {
+  const script = [
+    '**场次**：1-01', '**场景**：地牢牢房_室内_夜',
+    '**人物**：十七_黑衣_带血迹、安渔_粗布常服', '**道具**：油灯', '**群众**：无',
+  ].join('\n')
+  const character = (name: string, imagePrompt: string) => ({ kind: 'character', name, assetIdentity: name, imagePrompt })
+  const requests: string[][] = []
+  const items = await extractScriptVideoAssets({
+    sources: [{ title: '第一集', script, episodeNumber: 1 }], existingAssets: [], customTemplate: CUSTOM_TEMPLATE,
+  }, async ({ message }) => {
+    requests.push(JSON.parse(message).strictManifest.mustGenerate.map((a: { name: string }) => a.name))
+    return JSON.stringify({ assets: requests.length === 1
+      ? [character('十七_黑衣_带血迹', '染血黑袍')]
+      : [character('安渔_粗布常服', '粗布衣裙'), character('十七_黑衣_带血迹', '错误覆盖'),
+          character('陌生人', '不在场头'), { kind: 'prop', name: '油灯', assetIdentity: '油灯', imagePrompt: '黄铜油灯' }],
+    })
+  })
+  assert.deepEqual(requests.slice(1), [['安渔_粗布常服', '油灯']])
+  assert.deepEqual(Object.fromEntries(items.filter(a => a.kind !== 'scene').map(a => [a.name, a.imagePrompt])), {
+    '十七_黑衣_带血迹': '染血黑袍', '安渔_粗布常服': '粗布衣裙', '油灯': '黄铜油灯',
+  })
+})
+
+test('把场头双人误写成一条时不能把双人描述挂到第一个人，补提失败也保留两项', async () => {
+  const pair = '十七_黑衣_带血迹、安渔_粗布常服'
+  const script = ['场景：地牢_室内_夜', '人物：' + pair, '道具：无', '生物：无'].join('\n')
+  let calls = 0
+  const items = await extractScriptVideoAssets({
+    sources: [{ title: '第一集', script, episodeNumber: 1 }], existingAssets: [],
+  }, async () => {
+    if (++calls > 1) throw new Error('补提失败')
+    return JSON.stringify({ assets: [{ kind: 'character', name: pair, assetIdentity: pair, imagePrompt: '双人合照' }] })
+  })
+  const cast = items.filter(a => a.kind === 'character')
+  assert.deepEqual(cast.map(a => a.name).sort(), ['十七_黑衣_带血迹', '安渔_粗布常服'])
+  assert.ok(cast.every(a => !a.imagePrompt))
+  assert.equal(calls, 2)
+})
+
 test('箭头转场按独立地点提取，跨集复用且保留各自的时段和场次证据', async () => {
   const names = ['陆家后山破木屋_屋外_白天', '青禾谷药田_室外_白天', '陆氏杂货铺_门外_夜']
   const sources = [' → ', '→'].map((separator, i) => ({

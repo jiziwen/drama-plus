@@ -30,6 +30,7 @@ import {
   collapsePropInteractionCharacterCandidates,
   enforceStructuredSceneManifest,
   planStructuredSceneManifest,
+  type StructuredManifestPlan,
 } from './script-video-scene-manifest-enforce.js'
 import { loadScriptVideoAssetSkill } from './script-video-skill.js'
 import { receiveScriptVideoModelStream, ScriptVideoInterruptedStreamError } from './script-video-model-stream.js'
@@ -546,9 +547,10 @@ async function ask(
   prompt: string,
   message: string,
   signal: AbortSignal,
+  maxAttempts = 2,
 ) {
   let invalidJson = false
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     signal.throwIfAborted()
     let raw: string
     try {
@@ -559,7 +561,7 @@ async function ask(
     } catch (error) {
       signal.throwIfAborted()
       const retryDelayMs = extractionFailure(error).retryDelayMs
-      if (attempt || isTextModelInputLimit(error) || retryDelayMs === undefined) throw error
+      if (attempt + 1 >= maxAttempts || isTextModelInputLimit(error) || retryDelayMs === undefined) throw error
       await delay(retryDelayMs, undefined, { signal })
       continue
     }
@@ -577,6 +579,36 @@ async function ask(
     return { reused: result.data.reused, assets: result.data.assets }
   }
   throw new Error('文字模型没有返回可用的资产清单，请重试或更换文字模型。')
+}
+
+async function fillMissingManifestAssets(
+  assets: AssetCandidate[],
+  plan: StructuredManifestPlan,
+  context: Record<string, unknown>,
+  run: ScriptVideoAssetExtractionRunner,
+  prompt: string,
+  signal: AbortSignal,
+) {
+  const missing = new Map(assets.filter(a => !a.imagePrompt).map(a => [manifestLookupKey(a.kind, a.name), a]))
+  if (!missing.size) return
+  const mustGenerate = plan.mustGenerate.filter(a => missing.has(manifestLookupKey(a.kind, a.name)))
+  // 每段只补一次，不重发已经成功的任务，也不让补提修改已有资产或复用关系。
+  const message = JSON.stringify({
+    ...context, kinds: [...new Set(mustGenerate.map(a => a.kind))], strictManifest: { mustGenerate },
+  })
+  const result = await ask(run, prompt + '\n仅补全 strictManifest.mustGenerate 里的缺项，逐字沿用各项的种类和名称。每项独立输出到 assets，不输出其他资产。', message, signal, 1)
+    .catch(() => {
+      signal.throwIfAborted()
+      // 补提失败保留原名和场次，之后可在资产面板填写或重新提取。
+      return undefined
+    })
+  for (const candidate of result?.assets ?? []) {
+    const target = missing.get(manifestLookupKey(candidate.kind, candidate.name))
+    if (!target || target.imagePrompt) continue
+    target.imagePrompt = candidate.imagePrompt
+    target.voice = candidate.voice
+    target.occurrences = candidate.occurrences
+  }
 }
 
 function variant(identity: string) {
@@ -1446,16 +1478,17 @@ export async function extractScriptVideoAssets(
         ? planStructuredSceneManifest(manifest, knownRefs, chunk.kinds)
         : undefined
       try {
+        const context = {
+          title: chunk.source.title, episode: chunk.source.episodeNumber, style: input.style,
+          known: memory, previous: chunk.previous, script: chunk.text,
+        }
+        const extractionPrompt = manifestPlan && !customTemplate
+          ? prompt + '\n当前分段以 strictManifest 为准。mustGenerate 中每一项都要在 assets 中单独返回，逐字沿用名称，不得合并不同人物。needsVoiceOnly 中的已有资产仅在 reused 中补音色。'
+          : prompt
         const rawExtracted = manifestPlan?.canSkipModelCall
           ? { assets: [] as AssetCandidate[], reused: [] as ReusedCandidate[] }
-          : await ask(run, prompt, JSON.stringify({
-              title: chunk.source.title,
-              episode: chunk.source.episodeNumber,
-              style: input.style,
-              kinds: chunk.kinds,
-              known: memory,
-              previous: chunk.previous,
-              script: chunk.text,
+          : await ask(run, extractionPrompt, JSON.stringify({
+              ...context, kinds: chunk.kinds,
               ...(castHeadings.length && { castHeadings }),
               ...(crowdHeadings.length && { crowdHeadings }),
               ...(propHeadings.length && { propHeadings }),
@@ -1486,6 +1519,7 @@ export async function extractScriptVideoAssets(
               chunkText: chunk.text,
               manifest,
             })
+        if (manifestPlan) await fillMissingManifestAssets(extracted.assets, manifestPlan, context, run, prompt, signal)
         const expandedReused = expandIncrementalReused(extracted.reused, extracted.assets, known, visible, chunk.kinds)
         const { candidates, grounded } = alignTimedSceneCandidates([...extracted.assets, ...expandedReused], headings, input.style, known)
         const eligibleCandidates = candidates.filter(candidate => chunk.kinds.includes(candidate.kind))

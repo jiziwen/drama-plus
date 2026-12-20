@@ -591,6 +591,18 @@ test('整理 MJ 只回填当前场景的完整可编辑提示词，保留改写�
   }
 })
 
+test('场头补录的空描述资产显示待补提示词，填入后才显示待生成', () => {
+  const status = ts.transpileModule(section('function assetImageRunning(', 'async function prepareMidjourneyAssetPrompt('),
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText
+  const label = runInNewContext(status + '\n;assetImageStatusLabel', {
+    currentProject: ref({ id: 'project' }), assetImageSubmissions: new Set(), replacingImages: ref(new Set()),
+  })
+  const asset = { id: 'anyu', kind: 'character', imageStatus: 'pending', sourceEpisodes: [1], image: '' }
+  assert.equal(label(asset), '待补提示词')
+  assert.equal(label({ ...asset, imagePrompt: '粗布常服' }), '待生成')
+  assert.equal(label({ ...asset, image: 'anyu.png' }), '图片已就绪')
+})
+
 test('待取回的场景显示重试入口，点击只请求取回原图', async () => {
   const assetManager = section('class="vp-managed-asset-editor"', 'ref="assetDeleteDialog"')
   assert.match(assetManager, /v-if="canRetryAssetImageDelivery\(asset\)"[\s\S]*?@click="retryAssetImageDelivery\(asset\)"[\s\S]*?重试取图/u)

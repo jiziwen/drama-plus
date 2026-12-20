@@ -358,6 +358,60 @@ test('正文显式 @引用了未生图资产（即使不在本集白名单中）
   assert.equal(cardsAfter.length, 2)
 })
 
+test('手粘分镜的道具全名在后续动作中沿用同一配图，可补全 @，不改台词和未引用的素材', async () => {
+  const prop: preview.PreviewAsset = { id: 'cake', name: '半块黑糖饼', kind: 'prop', image: '/static/cake.png' }
+  const assets = [prop, { ...prop, id: 'bag', name: '半块黑糖饼包装' }, { ...prop, id: 'mat', name: '破草席' }]
+  const body = [
+    '场景：泥雪路面',
+    '道具：@半块黑糖饼、泥雪',
+    '',
+    '【环境反馈】：半块黑糖饼剧烈晃动。',
+    '【台词】：「半块黑糖饼，别掉！」',
+    '[镜头5] 11.4–14.4s',
+    '【复合运镜】：贴雪跟拍脱手滚落的半块黑糖饼停在泥雪间。',
+    '破草席旁是半块黑糖饼包装。',
+  ].join('\n')
+  for (const mode of ['source', 'reference-guide', 'inline'] as const) {
+    const card: preview.PreviewCard = { id: 'manual', title: '新的片段', summary: '', duration: 5, manuallyAdded: true,
+      assetIds: ['cake'], shots: [], prompt: body, status: 'draft', version: 1, combat: false }
+    const promptMode = mode === 'source' ? 'inline' : mode
+    const generated = deliveryModule.buildScriptVideoDelivery(card, assets, { promptMode })
+    assert.deepEqual(generated.images.map(a => a.id), ['cake'])
+    if (promptMode === 'inline') assert.equal(generated.prompt.match(/@图片1半块黑糖饼/g)?.length, 3)
+    const delivery: FinalPromptDelivery = { source: 'preview', prompt: generated.prompt, editableBody: generated.editableBody,
+      images: [{ index: 1, key: 'image:cake', tag: '@图片1', name: prop.name, url: prop.image }], audios: [], missingVoices: [] }
+    const props = vue.reactive({ card, assets, tab: 'prompt', promptMode, finalPrompt: mode === 'source' ? undefined : { delivery } })
+    const draw = component.default.setup(props, {
+      expose() {},
+      emit(event: string, next: any) { if (event === 'update') props.card = next },
+    })
+    const nodes = () => flatten(draw({}, []))
+    const field = () => nodes().find(n => n.type === menu)
+    if (mode === 'source') {
+      props.card = { ...card, prompt: '', assetIds: [] }
+      field().props.onFocus()
+      field().props['onUpdate:modelValue'](body, { selectionStart: body.length, selectionEnd: body.length })
+    }
+    assert.equal(field().props['model-value'], body)
+    const hits = Array.from(field().props['resolve-preview-ranges'](body) as { start: number; end: number; id: string }[])
+    assert.deepEqual(hits.filter(hit => hit.id === prop.id).map(hit => body.slice(hit.start, hit.end)),
+      ['@半块黑糖饼', '半块黑糖饼', '半块黑糖饼'], mode)
+    assert.equal(props.card.prompt, body)
+    const complete = nodes().find(n => n.type === 'button' && textOf(n).includes('补全 @'))
+    assert.ok(complete)
+    complete.props.onClick()
+    const expected = body.replace('半块黑糖饼剧烈', '@半块黑糖饼剧烈').replace('半块黑糖饼停在', '@半块黑糖饼停在')
+    assert.equal(field().props['model-value'], expected)
+    assert.equal(mode === 'source' ? props.card.prompt : props.card.finalPromptEdit?.text, expected)
+    const after = deliveryModule.buildScriptVideoDelivery(props.card, assets, { promptMode })
+    assert.deepEqual(after.images.map(a => a.id), ['cake'])
+    assert.equal(after.prompt, generated.prompt)
+    assert.ok(!nodes().some(n => n.type === 'button' && textOf(n).includes('补全 @')))
+    await nodes().find(n => n.type === 'button' && textOf(n) === '撤销').props.onClick()
+    assert.equal(field().props['model-value'], body)
+  }
+})
+
 test('编辑区删除资产名前的 @ 后不会自动补回 @ 或强制跳光标，且同步移出右侧参考素材', () => {
   const gate: preview.PreviewAsset = { id: 'gate', kind: 'scene', name: '洞门', image: '/static/gate.png' }
   const card: preview.PreviewCard = {

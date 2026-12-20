@@ -1025,6 +1025,29 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
   }
 }
 
+function scanCardMentions<A extends ScriptVideoDeliveryAsset>(
+  body: string, card: ScriptVideoDeliveryCard, assets: readonly A[], options: ScriptVideoDeliveryOptions,
+  excluded: ReadonlySet<string>, namedSpans?: readonly NamedSpan[], index?: ReturnType<typeof buildMentionIndex<A>>,
+) {
+  const preferredIds = new Set([
+    ...(card.manualAssetIds ?? []), ...(card.manualReferenceAssetIds ?? []),
+    ...(card.assetIds ?? []), ...(options.episodeAssetIds ?? []),
+  ])
+  // Numbered video tags are already bound to attachments, not project asset names.
+  const scanBody = card.referenceVideos?.length ? body.replace(/@(?=视频\d+)/gu, ' ') : body
+  const scan = scanExplicitAtMentions(scanBody, assets, preferredIds, excluded, namedSpans, index)
+  return { scan, preferredIds }
+}
+
+// 用与发送视频相同的精确全名规则扫描编辑框原文，保留原始偏移，不作风格、音色或镜头格式转换。
+export function repeatedScriptVideoImageMentions(
+  text: string, card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
+) {
+  if (!text.includes('@')) return []
+  const { scan } = scanCardMentions(text, card, assets, options, new Set(card.excludedAssetIds))
+  return scan.mentions.filter(hit => !hit.explicit && !hit.literal && hit.usage !== 'audio')
+}
+
 function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   card: ScriptVideoDeliveryCard, allAssets: readonly A[], options: ScriptVideoDeliveryOptions,
   index?: ReturnType<typeof buildMentionIndex<A>>,
@@ -1033,12 +1056,6 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const excluded = new Set(card.excludedAssetIds)
   const promptUploadIds = index?.promptUploadIds ?? new Set(allAssets.filter(isScriptVideoPromptUpload).map(asset => asset.id))
   const style = options.stylePreset ? scriptVideoPromptStylePrefix(options.stylePreset) : ''
-  const preferredIds = new Set<string>([
-    ...(card.manualAssetIds ?? []),
-    ...(card.manualReferenceAssetIds ?? []),
-    ...(card.assetIds ?? []),
-    ...(options.episodeAssetIds ?? []),
-  ])
 
   let body = ''
   let namedSpans: NamedSpan[] = []
@@ -1047,7 +1064,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     isEditedBody = true
     const normalized = normalizeBodyFromFinalPromptEdit(card.finalPromptEdit, allAssets, options, card.referenceVideos)
     if (normalized.isEmpty) {
-      const emptyScan = scanExplicitAtMentions('', allAssets, preferredIds, excluded)
+      const { scan: emptyScan } = scanCardMentions('', card, allAssets, options, excluded)
       return {
         card: { ...card, assetPlan: undefined, shots: [], openingAssetIds: undefined, assetIds: [] },
         byId, body: '', style, scan: emptyScan,
@@ -1077,9 +1094,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     }
   }
 
-  // Numbered video tags are already bound to attachments, not project asset names.
-  const scanBody = card.referenceVideos?.length ? body.replace(/@(?=视频\d+)/gu, ' ') : body
-  const scan = scanExplicitAtMentions(scanBody, allAssets, preferredIds, excluded, namedSpans, index)
+  const { scan, preferredIds } = scanCardMentions(body, card, allAssets, options, excluded, namedSpans, index)
   const explicitImageIds = [...new Set(
     scan.mentions
       .filter(hit => hit.usage !== 'audio' && byId.get(hit.id)?.kind !== 'audio' && !excluded.has(hit.id))

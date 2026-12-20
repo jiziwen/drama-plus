@@ -33,6 +33,10 @@
         <p v-else class="sv-prompt-guide" :title="promptGuide">{{ promptGuide }}</p>
         <div class="sv-prompt-actions">
           <span class="sv-caption">{{ promptDisplayText.length }} 字</span>
+          <button v-if="repeatedImages.length && !waitingForFinalPrompt" type="button" class="sv-button sv-quiet"
+            title="这些同名素材已关联参考图。点击在正文中补上 @，可撤销。" @mousedown.prevent @click="completeImageMentions">
+            补全 @（{{ repeatedImages.length }}）
+          </button>
           <button
             v-if="findReplace"
             class="sv-button sv-quiet sv-find-trigger"
@@ -775,7 +779,7 @@ import { mergeScriptVideoCheckMessages } from '~/utils/scriptVideoCheckMessages'
 import type { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
 import { getPreviewMaterialUse, inspectPreviewCardAssets, inspectPreviewPromptEdit, previewAssetsInEpisode, validatePreviewCards } from '~/utils/scriptVideoPreviewValidation'
 import { editScriptVideoPromptVoiceView, scriptVideoPromptVoiceView } from '~/utils/scriptVideoPromptVoiceView'
-import { getScriptVideoPromptVoices, sortScriptVideoReferenceAssets, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
+import { getScriptVideoPromptVoices, repeatedScriptVideoImageMentions, sortScriptVideoReferenceAssets, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
 import { SCRIPT_VIDEO_BLACK_REFERENCE_KEY } from '../../../backend/src/services/script-video-black-reference'
 import { videoReferenceOptions, videoReferenceUrl } from '~/utils/scriptVideoReferenceVideos'
 import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds, splitScriptVideoDeliveryPrefix, stripUnboundScriptVideoVoiceGuideRows, syncScriptVideoFinalPromptEditDisplay, type ScriptVideoFinalPromptBinding } from '../../../backend/src/services/script-video-final-prompt-edit'
@@ -1857,7 +1861,15 @@ function computePreviewRanges(text: string) {
   return [...offsetMentions(mentions, offset), ...referenceRanges(problems, scenes, offset)]
     .sort((a, b) => a.start - b.start)
 }
+const repeatedImages = computed(() => repeatedScriptVideoImageMentions(
+  promptDisplayText.value, props.card, props.assets, assetContext.value,
+))
 function previewRanges(text: string) {
+  const ranges = explicitPreviewRanges(text)
+  if (text !== promptDisplayText.value || !repeatedImages.value.length) return ranges
+  return [...ranges, ...repeatedImages.value].sort((a, b) => a.start - b.start)
+}
+function explicitPreviewRanges(text: string) {
   if (directFinalDelivery.value) {
     const { byToken, matcher } = finalReferenceMatcher.value
     if (!matcher) return []
@@ -2036,6 +2048,35 @@ function movePromptHistory(action: 'undo' | 'redo') {
   promptInput.value?.syncDisplay(updated.text, updated.displayOffset(normalize(source.start.source), source.start.beforeCue),
     updated.displayOffset(normalize(source.end.source), source.end.beforeCue), source.direction)
   return true
+}
+
+function completeImageMentions() {
+  const hits = repeatedImages.value
+  if (!hits.length || waitingForFinalPrompt.value) return
+  const direct = directFinalPrompt.value
+  const view = direct ? undefined : promptVoiceView.value
+  const source = view?.source ?? promptDisplayText.value
+  let next = '', previous = 0
+  for (const hit of hits) {
+    const start = view ? view.sourceOffset(hit.start) : hit.start
+    if (start < previous || !source.startsWith(hit.name.trim(), start)) continue
+    next += source.slice(previous, start) + '@'
+    previous = start
+  }
+  next += source.slice(previous)
+  if (next === source) return
+  const selection = promptInput.value?.editingPosition()
+  if (direct) {
+    editDirectPrompt(direct, next, selection)
+    return
+  }
+  const snapshot = promptSnapshot(promptVoiceView.value, selection)
+  const updated = updatePrompt(joinPrompt(promptProjection.value.prefix, next))
+  if (promptDraft.value?.id === props.card.id) {
+    promptDraft.value = updated
+    lastEdit = { display: activePrompt.value.view.text, source: next, changed: true }
+  }
+  recordPromptEdit({ kind: 'source', snapshot, expected: next })
 }
 
 function openFindReplaceFromToolbar() {

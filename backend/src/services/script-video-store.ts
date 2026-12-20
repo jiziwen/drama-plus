@@ -30,7 +30,7 @@ import { completeScriptVideoSceneReferences } from './script-video-asset-binding
 import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { planScriptVideoEpisodeAssets } from './script-video-asset-plan.js'
 import { episodeAssetSourceDigest, scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
-import { createScriptVideoVoiceInputReader, getScriptVideoVoiceInputs, scriptVideoVoiceSource, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from './script-video-delivery.js'
+import { createScriptVideoVoiceInputReader, getScriptVideoVoiceInputs, recoverManualCostumeReferences, scriptVideoVoiceSource, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from './script-video-delivery.js'
 import { sceneGradedStyle } from './script-video-lighting-delivery.js'
 import { buildScriptVideoEpisodeLightingPlan } from './script-video-lighting-plan.js'
 import type { ScriptVideoStoryboardCheckpoint, ScriptVideoStoryboardProgress } from './script-video-ai.js'
@@ -561,6 +561,11 @@ function restoreSavedPromptReferences(project: ScriptVideoProject, episodes = pr
         if (resolvedTitle !== card.title) card.title = resolvedTitle
       }
       if (card.assetPlan || card.preservePromptFormat) continue
+      if (card.manuallyAdded && card.status === 'draft' && !card.videoUrl && !card.videoVersions?.length) {
+        const restored = recoverManualCostumeReferences(card, project.assets)
+        if (restored && card.finalPromptEdit) card.finalPromptEdit = { ...card.finalPromptEdit, text: restored }
+        else if (restored) card.prompt = restored
+      }
       const { prompt: savedPrompt } = card
       if (typeof savedPrompt !== 'string' || !savedPrompt.trim()) continue
       const referenceAudioNames = [...scriptVideoAudioReferences(project.assets, savedPrompt).keys()]

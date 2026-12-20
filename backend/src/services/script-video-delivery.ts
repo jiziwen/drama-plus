@@ -1053,24 +1053,30 @@ const declarationKinds = new Map([
   ['场景', 'scene'], ['背景', 'scene'], ['生物', 'creature'],
 ])
 
-function imageDeclarations(text: string) {
+function imageDeclarations(text: string, misplaced: Set<number>) {
   const items = new Map<string, string>()
-  const collect = (value: string, kind: string) => {
+  const collect = (value: string, kind: string, offset?: number) => {
     for (const item of splitTopLevelSegments(value, ch => /[、，,；;｜|]/u.test(ch))) {
-      const label = item.text.trim().replace(/[。.]$/u, '').trimEnd()
+      let label = item.text.trim().replace(/[。.]$/u, '').trimEnd()
+      // 「人物：造型名@、下一位」的 @ 落在了名字后面。仅记录清单内紧贴分隔符的位置，
+      // 等完整名称唯一匹配后再移动，保留行尾正在输入的 @ 和未识别的条目。
+      if (offset !== undefined && item.end < value.length && item.text.endsWith('@') && !label.startsWith('@')) {
+        misplaced.add(offset + item.end - 1)
+        label = label.slice(0, -1)
+      }
       if (label && !label.startsWith('@')) items.set(label, kind)
     }
   }
-  for (const line of text.split(/\r?\n/u)) {
+  for (const { 0: line, index } of text.matchAll(/[^\r\n]+/gu)) {
     const plain = line.trimStart().replace(/^(?:[-*+][ \t]+)?\*{0,2}/u, '')
     const field = /^[【\[]?([\p{Script=Han}]{2})[】\]]?\*{0,2}[ \t]*[：:][ \t]*\*{0,2}(.*)$/u.exec(plain)
     if (field) {
       const kind = declarationKinds.get(field[1]!)
-      if (kind) collect(field[2]!, kind)
+      if (kind) collect(field[2]!, kind, index + line.length - field[2]!.length)
       continue
     }
     // 「分镜编号 | 场次 | 时长 | 场景 · 人物清单 | 事件」，不把剧情概述当成清单。
-    if (!/^(?:分镜|片段|第\s*\d+\s*段)/u.test(plain)) continue
+    if (!/^(?:分镜|片段|(?:第\s*\d+\s*集[ \t·.\-—]*)?第\s*\d+\s*段)/u.test(plain)) continue
     const columns = splitTopLevelSegments(plain, ch => ch === '|' || ch === '｜')
     const duration = columns.findIndex(col => /^\s*\d+(?:\.\d+)?\s*(?:秒|s)\s*$/iu.test(col.text))
     const names = duration > 0 && columns[duration + 1]?.text.trim()
@@ -1108,8 +1114,8 @@ function* declarationSpellings(label: string, kind: string) {
 
 // 手写清单等价于在「添加素材」里按全名选择。尚未关联本集的造型也可以选，
 // 但不能用本集的另一套造型代替，或从重名素材里猜一个。
-function declaredImageAssets(text: string, assets: readonly ScriptVideoDeliveryAsset[]) {
-  const items = imageDeclarations(text)
+function declaredImageAssets(text: string, assets: readonly ScriptVideoDeliveryAsset[], misplaced: Set<number>) {
+  const items = imageDeclarations(text, misplaced)
   if (!items.size) return []
 
   const exact = new Map<string, ScriptVideoDeliveryAsset | null>()
@@ -1151,10 +1157,38 @@ export function repeatedScriptVideoImageMentions(
   text: string, card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
   includeDeclarations = false,
 ) {
-  const declared = includeDeclarations ? declaredImageAssets(text, assets) : []
+  const misplaced = new Set<number>()
+  const declared = includeDeclarations ? declaredImageAssets(text, assets, misplaced) : []
   if (!declared.length && !text.includes('@')) return []
   const { scan } = scanCardMentions(text, card, assets, options, new Set(card.excludedAssetIds), { declaredImages: declared })
-  return scan.mentions.filter(hit => !hit.explicit && !hit.literal && hit.usage !== 'audio')
+  const hits = scan.mentions.filter(hit => !hit.explicit && !hit.literal && hit.usage !== 'audio')
+  for (const hit of hits) if (misplaced.has(hit.end)) hit.end++
+  return hits
+}
+
+// 旧手写片段可能已保存原稿和一份独立的最终正文。只恢复清单中明确写出的唯一造型全名，
+// 不根据角色简称猜造型，也不把已在原稿引用、后来在最终稿删掉的引用补回去。
+export function recoverManualCostumeReferences(card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[]) {
+  const edit = card.finalPromptEdit
+  if (!card.manuallyAdded || card.assetPlan || card.preservePromptFormat || typeof card.prompt !== 'string' ||
+      (edit && (!edit.bodyOnly || edit.references?.length))) return
+  const text = edit?.text ?? card.prompt
+  if (!text || !/(?:人物|角色|分镜|片段|第\s*\d+\s*段)/u.test(text)) return
+  const misplaced = new Set<number>()
+  const declaredImages = declaredImageAssets(text, assets, misplaced).filter(({ asset, spelling }) =>
+    asset.kind === 'character' && !asset.isCrowd && spelling === asset.name &&
+    scriptVideoCharacterBase(asset) !== spelling && !text.includes('@' + spelling) &&
+    (!edit || (card.prompt.includes(spelling) && !card.prompt.includes('@' + spelling))))
+  if (!declaredImages.length) return
+  const missing = new Set(declaredImages.map(item => item.asset.id))
+  const { scan } = scanCardMentions(text, card, assets, {}, new Set(card.excludedAssetIds), { declaredImages })
+  let cursor = 0, output = ''
+  for (const hit of scan.mentions) {
+    if (hit.explicit || hit.literal || hit.usage === 'audio' || !missing.has(hit.id)) continue
+    output += text.slice(cursor, hit.start) + '@' + hit.name
+    cursor = hit.end + Number(misplaced.has(hit.end))
+  }
+  if (cursor) return output + text.slice(cursor)
 }
 
 function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(

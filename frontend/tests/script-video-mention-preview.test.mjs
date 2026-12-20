@@ -12,6 +12,19 @@ const rect = (left, top, right, bottom) => ({ left, top, right, bottom })
 const token = (index, ...rects) => ({ dataset: { mentionIndex: String(index) }, getClientRects: () => rects })
 const role = (value, image = '/' + value + '.png') => ({ value, label: value, image, kind: 'character', group: '角色' })
 
+test('管理历史的分镜框原样粘贴也通知父组件复核引用，普通相同输入保持去重', () => {
+  const app = controller({ modelValue: '人物：苏夜_破烂麻衣', manageHistory: true })
+  const target = app.taEl.value
+  target.value = app.props.modelValue
+  target.selectionStart = target.selectionEnd = target.value.length
+  app.onInput({ target, inputType: 'insertFromPaste' })
+  app.onInput({ target, inputType: 'insertText' })
+  const updates = app.events.filter(([name]) => name === 'update:modelValue')
+  assert.equal(updates.length, 1)
+  assert.equal(updates[0][1], target.value)
+  app.dispose()
+})
+
 function controller(overrides = {}) {
   const props = { modelValue: '@侍卫长_礼服回头。@侍卫抬手。', options: [role('侍卫'), role('侍卫长_礼服')], previewOnHover: true, ...overrides }
   const events = [], mounted = [], unmounted = [], listeners = new Map()

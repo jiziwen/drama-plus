@@ -1832,6 +1832,45 @@ test('保存回顾和独立生成中的人物正式引用，同时保留对白�
   assert.deepEqual(reloaded.assetIds, card.assetIds)
 }))
 
+test('手写旧稿重开时按人物清单找回缺失子造型，预览与生成一致，不覆盖手动排除或历史成片', async () => fixture(async (store, directory) => {
+  const project = await store.create('手写造型')
+  const name = '苏夜_破烂麻衣'
+  project.assets = [
+    { id: 'armor', name: '苏夜_黑金重甲染血黑披风', kind: 'character', image: '/static/uploads/armor.png' },
+    { id: 'shirt', name: '苏夜_破旧单衣', kind: 'character', assetIdentity: '苏夜｜子资产', image: '/static/uploads/shirt.png' },
+    { id: 'linen', name, kind: 'character', assetIdentity: '苏夜｜子资产 2', image: '/static/uploads/linen.png' },
+  ]
+  await store.update(project.id, project, project.revision)
+  const text = '人物：苏夜_破烂麻衣、苏小弟\n【动作】：苏夜_破烂麻衣抬头。\n【台词】：「苏夜_破烂麻衣。」'
+  const expected = text.replace('人物：苏夜', '人物：@苏夜').replace('【动作】：苏夜', '【动作】：@苏夜')
+  const base = { id: 'manual', manuallyAdded: true, version: 4, duration: 5, status: 'draft', prompt: text,
+    assetIds: [], shots: [], finalPromptEdit: { text, bodyOnly: true, references: [] } }
+  const db = new Database(join(directory, 'workspace.sqlite3'))
+  try {
+    db.prepare("UPDATE episodes SET document=json_set(document,'$.cards',json(?)) WHERE project_id=?").run(JSON.stringify([
+      base, { ...base, id: 'removed', excludedAssetIds: ['linen'] },
+      { ...base, id: 'history', status: 'ready', videoUrl: '/static/uploads/history.mp4' },
+      { ...base, id: 'manual-removal', prompt: expected },
+      { ...base, id: 'source', finalPromptEdit: undefined },
+    ]), project.id)
+    const disk = () => db.prepare('SELECT document FROM episodes WHERE project_id=?').pluck().get(project.id)
+    const original = disk()
+    const episodeId = project.episodes[0].id
+    const episode = (await store.episode(project.id, episodeId)).episode
+    const snapshot = (await store.episodeSnapshot(project.id, episodeId, true)).project.episodes[0]
+    for (const { cards } of [episode, snapshot]) {
+      assert.equal(cards[0].finalPromptEdit?.text, expected)
+      assert.equal(cards[0].version, 4)
+      assert.deepEqual(buildScriptVideoDelivery(cards[0], project.assets).images.map(a => a.id), ['linen'])
+      assert.equal(cards[1].finalPromptEdit?.text, text)
+      assert.equal(cards[2].finalPromptEdit?.text, text)
+      assert.equal(cards[3].finalPromptEdit?.text, text)
+      assert.equal(cards[4].prompt, expected)
+    }
+    assert.equal(disk(), original)
+  } finally { db.close() }
+}))
+
 test('读取 SQLite 旧稿补齐人物正式引用和参考绑定，保留版本、历史与磁盘原文', async () => fixture(async (store, directory) => {
   const project = await store.create('旧稿完整人物参考')
   project.assets = [

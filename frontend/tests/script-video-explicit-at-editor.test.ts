@@ -423,6 +423,68 @@ test('手贴分镜按项目全名补齐本集外场景、角色造型、群众�
   }
 })
 
+test('同文重贴第1集-第1段的旧稿，在源稿和最终编辑稿中都能找回第31项角色子资产', () => {
+  const name = '苏夜_破烂麻衣'
+  const assets: preview.PreviewAsset[] = [
+    ...Array.from({ length: 28 }, (_, i) => ({ id: 'p' + i, name: '其他道具' + i, kind: 'prop' as const, image: '/p.png' })),
+    { id: 'armor', name: '苏夜_黑金重甲染血黑披风', kind: 'character', image: '/armor.png' },
+    { id: 'shirt', name: '苏夜_破旧单衣', kind: 'character', assetIdentity: '苏夜｜子资产', image: '/shirt.png' },
+    { id: 'linen', name, kind: 'character', assetIdentity: '苏夜｜子资产 2', image: '/linen.png' },
+  ]
+  const title = '第1集-第1段 | 23秒 | 云州城外流民窝棚区·外景·日 · 苏夜_破烂麻衣、苏小弟 | 雪地'
+  const body = Array.from({ length: 27 }, () => '【动作】：苏夜_破烂麻衣抬头。').join('\n')
+  for (const mode of ['source', 'direct', 'trailing', 'header'] as const) {
+    const original = [title, mode === 'header' ? '【主轴线】：' + name : '人物：' + name + (mode === 'trailing' ? '@' : '') + '、苏小弟', body].join('\n')
+    const card: preview.PreviewCard = { id: 'manual', title: '新的片段', summary: '', duration: 5, manuallyAdded: true,
+      assetIds: [], shots: [], prompt: original, status: 'draft', version: 1, combat: false,
+      ...(mode !== 'source' && { finalPromptEdit: { text: original, bodyOnly: true as const, references: [] } }) }
+    const props = vue.reactive({ card, assets, episodeAssetIds: ['armor'], tab: 'prompt', promptMode: 'inline' })
+    const draw = component.default.setup(props, {
+      expose() {},
+      emit(event: string, next: any) { if (event === 'update') props.card = next },
+    })
+    const field = () => flatten(draw({}, [])).find(n => n.type === menu)
+    field().ref.r.value = { syncDisplay() {}, editingPosition() {}, focusEditor() {} }
+    field().props.onFocus()
+    field().props['onUpdate:modelValue'](original, { selectionStart: original.length, selectionEnd: original.length })
+    const expected = original.replace('衣@、', '衣、').replaceAll(name, '@' + name)
+    assert.equal(field().props['model-value'], expected, mode)
+    field().props.onCommit(expected, true)
+    assert.equal((props.card.finalPromptEdit?.text ?? props.card.prompt).split('@' + name).length - 1, 29, mode)
+    const delivered = deliveryModule.buildScriptVideoDelivery(props.card, assets, { promptMode: 'inline' })
+    assert.deepEqual(delivered.images.map(item => item.id), ['linen'], mode)
+  }
+})
+
+test('手写分镜主动删除清单中最后一个造型 @ 后重开不补回，重新输入 @ 后恢复', () => {
+  const name = '苏夜_破烂麻衣'
+  const assets: preview.PreviewAsset[] = [{ id: 'linen', name, kind: 'character', assetIdentity: '苏夜｜子资产 2', image: '/linen.png' }]
+  const text = '人物：' + name
+  const marked = '人物：@' + name
+  for (const direct of [false, true]) {
+    const card: preview.PreviewCard = { id: 'manual', title: '新的片段', summary: '', duration: 5, manuallyAdded: true,
+      assetIds: [], shots: [], prompt: direct ? text : marked, status: 'draft', version: 1, combat: false,
+      ...(direct && { finalPromptEdit: { text: marked, bodyOnly: true as const, references: [] } }) }
+    const props = vue.reactive({ card, assets, tab: 'prompt', promptMode: 'inline' })
+    const draw = component.default.setup(props, {
+      expose() {},
+      emit(event: string, next: any) { if (event === 'update') props.card = next },
+    })
+    const field = () => flatten(draw({}, [])).find(n => n.type === menu)
+    field().ref.r.value = { syncDisplay() {}, editingPosition() {}, focusEditor() {} }
+    field().props.onFocus()
+    field().props['onUpdate:modelValue'](text, { selectionStart: 3, selectionEnd: 3 })
+    field().props.onCommit(text, true)
+    assert.equal(props.card.finalPromptEdit?.text ?? props.card.prompt, text)
+    assert.equal(deliveryModule.recoverManualCostumeReferences(props.card, assets), undefined, direct ? '编辑稿' : '原稿')
+    field().props.onFocus()
+    field().props['onUpdate:modelValue'](marked, { selectionStart: 4, selectionEnd: 4 })
+    field().props.onCommit(marked, true)
+    assert.ok(!props.card.excludedAssetIds?.includes('linen'))
+    assert.deepEqual(deliveryModule.buildScriptVideoDelivery(props.card, assets).images.map(item => item.id), ['linen'])
+  }
+})
+
 test('清单匹配保留名称括号、嵌套说明、全角符号和唯一别名，已有 @ 和长名不重复标注', () => {
   const assets: preview.PreviewAsset[] = [
     { id: 'lane', name: '北街·外景·夜', kind: 'scene', image: '/night.png' },

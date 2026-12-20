@@ -1812,6 +1812,7 @@ function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: Dire
     next.excludedAssetIds = next.excludedAssetIds.filter(id => !restored.has(id))
     if (!next.excludedAssetIds.length) delete next.excludedAssetIds
   }
+  rememberRemovedCharacter(next, draft.text, text)
   emit('update', next)
   return directPromptStateKey(next)
 }
@@ -2152,7 +2153,7 @@ watch(() => props.card.id, () => {
 let omittedMarkers = new Set<number>()
 function completeImageMentions(before: string, text: string, selectionStart: number, selectionEnd: number) {
   const unchanged = { text, selectionStart, selectionEnd }
-  if (text === before) return unchanged
+  // 相同正文也可能是一次重新粘贴。保留主动删除的位置，只补齐真正缺失的引用。
   if (omittedMarkers.size || before.length > text.length) {
     let left = 0, right = 0
     while (left < Math.min(before.length, text.length) && before[left] === text[left]) left++
@@ -2215,7 +2216,7 @@ function editPrompt(display: string, input: HTMLTextAreaElement, previousSelecti
   // Save authored edits as usual. A save acknowledgement may normalize the
   // stored prompt, but should not replace the active textarea under its caret.
   if (changed) {
-    promptDraft.value = updatePrompt(joinPrompt(prefix, edit.text))
+    promptDraft.value = updatePrompt(joinPrompt(prefix, edit.text), edit.text)
     recordPromptEdit({ kind: 'source', snapshot: promptSnapshot(view, previousSelection), expected: activePrompt.value.view.source })
   }
   else if (promptDraft.value?.id !== cardId) promptDraft.value = { ...props.card }
@@ -2293,18 +2294,33 @@ function promptMentionBoundIds(mentions: readonly { id: string; literal: boolean
     .map(hit => hit.id))
 }
 
-function reconcilePromptAssetIds(
-  previousCard: PreviewCard,
-  nextCard: PreviewCard,
-  nextBoundIds: ReadonlySet<string>,
-) {
-  const preservedIds = new Set<string>([
+function preservedPromptAssetIds(nextCard: PreviewCard) {
+  return new Set<string>([
     ...(nextCard.manualAssetIds ?? []),
     ...(nextCard.manualReferenceAssetIds ?? []),
     ...(nextCard.openingAssetIds ?? []),
     ...nextCard.shots.flatMap(shot => [...(shot.visualAssetIds ?? []), ...(shot.speakerAssetIds ?? [])]),
     ...(nextCard.assetBindingRequirements ?? []).flatMap(item => item.confirmed && item.assetId ? [item.assetId] : []),
   ])
+}
+// 删掉最后一个 @ 后，重开旧稿也要尊重这次取消。仍有其他引用或单独选定的素材不受影响。
+function rememberRemovedCharacter(next: PreviewCard, before: string, text: string) {
+  if (!next.manuallyAdded || !omittedMarkers.size || before.length !== text.length + 1) return
+  const pos = [...omittedMarkers].find(i => before[i] === '@' && before.slice(0, i) + before.slice(i + 1) === text)
+  if (pos === undefined) return
+  const hit = repeatedScriptVideoImageMentions(text, next, props.assets, assetContext.value, true).find(h => h.start === pos)
+  if (!hit || text.includes('@' + hit.name) || preservedPromptAssetIds(next).has(hit.id) ||
+      !props.assets.some(a => a.id === hit.id && a.kind === 'character' && !a.isCrowd)) return
+  const edit = next.finalPromptEdit ?? { text, references: [] }
+  if (resolveScriptVideoFinalPromptEdit(edit, props.assets).keys.has('image:' + hit.id)) return
+  next.excludedAssetIds = [...new Set([...(next.excludedAssetIds ?? []), hit.id])]
+}
+function reconcilePromptAssetIds(
+  previousCard: PreviewCard,
+  nextCard: PreviewCard,
+  nextBoundIds: ReadonlySet<string>,
+) {
+  const preservedIds = preservedPromptAssetIds(nextCard)
   const kept = previousCard.assetIds.filter(id => nextBoundIds.has(id) || preservedIds.has(id) || !sessionPromptAssetIds.has(id))
   const merged = [...new Set([...kept, ...nextBoundIds])]
   for (const id of nextBoundIds) {
@@ -2316,7 +2332,7 @@ function reconcilePromptAssetIds(
   return merged
 }
 
-function updatePrompt(prompt: string): PreviewCard {
+function updatePrompt(prompt: string, editedBody?: string): PreviewCard {
   const { mentions, pendingReferenceIds } = analyzePrompt(prompt)
   pendingPromptReferenceIds.value = pendingReferenceIds
   const characters = new Set(props.assets.filter(asset => asset.kind === 'character' || asset.kind === 'creature').map(asset => asset.id))
@@ -2330,6 +2346,7 @@ function updatePrompt(prompt: string): PreviewCard {
     next.excludedAssetIds = next.excludedAssetIds.filter(id => !assetIds.has(id))
     if (!next.excludedAssetIds.length) delete next.excludedAssetIds
   }
+  if (editedBody !== undefined) rememberRemovedCharacter(next, promptProjection.value.view.source, editedBody)
   const checked = checkedPromptUpdate(next)
   emit('update', checked)
   return checked

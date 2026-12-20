@@ -763,7 +763,8 @@ function onInput(e) {
   syncBackdropMetrics()
   if (e.isComposing) hasComposingInput = true
   if (hasComposingInput) return
-  if (text.value !== lastEmittedText) {
+  // 用户重新粘贴相同分镜时，项目的可用造型可能已经不同，仍交给编辑器复核一次。
+  if (text.value !== lastEmittedText || (props.manageHistory && e.inputType === 'insertFromPaste')) {
     lastEmittedText = text.value
     emitEdit(text.value, e.target, beforeEdit)
   }

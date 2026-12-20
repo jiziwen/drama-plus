@@ -2193,6 +2193,76 @@ test('confirmed video rejections repair stale unknown failures on status and ret
   }
 }))
 
+test('空剧本直接新增片段，保存后可预览最终提示词并提交手写分镜', async () => fixture(async store => {
+  const { createScriptVideoRoutes } = await import('../src/routes/script-video')
+  const { db, schema } = await import('../src/db/index')
+  const { id, episodeId } = await store.create('直接制作视频')
+  // 新片段应直接存下手写标记，无需依赖旧版编辑器的 ID 格式。
+  const cardId = 'manual-direct'
+  const prompt = '夕阳落在山路上，镜头缓慢推近。'
+  const clientId = randomUUID()
+  await store.applyChanges(id, { clientId, sequence: 1, changes: [
+    { target: 'card', episodeId, id: cardId, value: {
+      id: cardId, title: '新的片段', duration: 5, assetIds: [], manuallyAdded: true, prompt: '',
+      shots: [{ id: cardId + '-shot', duration: 5, camera: '', action: '', dialogue: '' }],
+    } },
+  ] })
+  await store.applyChanges(id, { clientId, sequence: 2, changes: [
+    { target: 'card', episodeId, id: cardId, fields: { prompt } },
+  ] })
+  const episode = (await store.get(id)).episodes[0]
+  const card = episode.cards[0]
+  assert.equal(episode.confirmedScript, '')
+  const now = new Date().toISOString()
+  const model = 'star-video2.5'
+  const { id: configId } = db.insert(schema.aiServiceConfigs).values({
+    name: '手写分镜测试', provider: 'libtv', serviceType: 'video', model: JSON.stringify([model]),
+    baseUrl: '', apiKey: '', isActive: true, createdAt: now, updatedAt: now,
+  }).returning().get()
+  const submitted: string[] = []
+  const app = createScriptVideoRoutes(store, {
+    async startScriptVideoGeneration(input) {
+      submitted.push(input.card.prompt)
+      return { taskId: 13001, status: 'processing' }
+    },
+  })
+  const selection = { configId, model, aspectRatio: '16:9', resolution: '480p' }
+  const post = (suffix: string, body: object) => app.request(`/projects/${id}/episodes/${episodeId}/${suffix}`, {
+    method: 'POST', headers: { 'content-type': 'application/json', 'X-Script-Video-Session': clientId },
+    body: JSON.stringify(body),
+  })
+  try {
+    const preview = await post('final-prompt', { ...selection, cardId, cardVersion: card.version })
+    assert.equal(preview.status, 200, await preview.clone().text())
+    assert.ok((await preview.json() as any).data.prompt.includes(prompt))
+    assert.equal(card.manuallyAdded, true)
+    assert.equal((await post('lock', {})).status, 200)
+    const result = await post(`cards/${cardId}/video`, { ...selection, expectedCardVersion: card.version })
+    assert.equal(result.status, 201, await result.clone().text())
+    assert.deepEqual(submitted, [card.prompt])
+  } finally {
+    const { eq } = await import('drizzle-orm')
+    db.delete(schema.aiServiceConfigs).where(eq(schema.aiServiceConfigs.id, configId)).run()
+  }
+}))
+
+test('旧版只恢复编辑器手动新增的空剧本片段，不改变普通分镜来源', async () => fixture(async store => {
+  const { id } = await store.create('旧手写片段')
+  const makeCard = (id: string, shotId = id + '-shot') => ({
+    id, title: '改过的标题', duration: 5, assetIds: [], prompt: '远山隐入薄雾。', version: 1, status: 'draft',
+    shots: [{ id: shotId, duration: 5, camera: '', action: '', dialogue: '' }],
+  })
+  await store.mutate(id, record => {
+    record.project.episodes[0].cards = [
+      makeCard('card-1797745062000-1-abcd1234'), makeCard('card-1797745062000-2-abcd1234', 'shot-1'), makeCard('formal'),
+    ]
+    return { result: null, documentChanged: true }
+  })
+  const saved = (await store.get(id)).episodes[0]
+  assert.deepEqual(saved.cards.map(card => card.manuallyAdded), [true, undefined, undefined])
+  assert.equal(saved.cards[0].prompt, '远山隐入薄雾。')
+}))
+
 test('only a new manual production card can submit a free-form prompt without formal validation', async () => fixture(async (store, directory) => {
   const { createScriptVideoRoutes } = await import('../src/routes/script-video')
   const { ScriptVideoAIError } = await import('../src/services/script-video-types')

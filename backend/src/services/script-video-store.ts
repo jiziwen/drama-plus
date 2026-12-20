@@ -535,17 +535,27 @@ function missingExplicitCardAssets(card: ScriptVideoDeliveryCard, prompt: string
   return [...new Set([...imageIds, ...speakerIds, ...audioIds, ...characterReferenceIds])].filter(id => explicit.has(id))
 }
 
+// 旧版在空剧本直接进入视频制作时丢失了手动标记。只认编辑器 addCard
+// 生成的片段和初始镜头的配对 ID，不能仅凭标题或缺少剧本推断来源。
+function isLegacyManualCard(card: ScriptVideoCard) {
+  return !card.manuallyAdded && !card.preservePromptFormat && !card.storyboardTemplateId &&
+    /^card-\d{13}-\d+-[a-z0-9]{1,8}$/.test(card.id) &&
+    Array.isArray(card.shots) && card.shots.some(shot => shot?.id === `${card.id}-shot`)
+}
+
 // Old drafts can already contain a valid @ token that was saved without its
 // binding. Expose the same effective bindings to reads and edits.
 function restoreSavedPromptReferences(project: ScriptVideoProject, episodes = project.episodes) {
   const characters = new Map(project.assets.filter(asset => asset.kind === 'character').map(asset => [asset.id, asset]))
   const assetNameCache = new WeakMap<MentionAsset, string[]>()
   for (const episode of episodes) {
+    const directEntry = !episode.production && !episode.outlineConfirmed && !episode.storyboardMode && !episode.confirmedScript?.trim()
     const style = episode.production?.stylePreset || project.settings?.stylePreset
     const prefix = validStyle(style) ? scriptVideoPromptStylePrefix(style) : undefined
     const speakers = project.assets.filter(asset => isScriptVideoVoiceAssetKind(asset.kind)).map(asset => asset.name)
       .concat(episode.production?.characters?.map((role: { name: string }) => role.name) ?? [])
     for (const card of episode.cards || []) {
+      if (directEntry && isLegacyManualCard(card)) card.manuallyAdded = true
       if (card.preservePromptFormat && !card.manuallyAdded && typeof card.title === 'string') {
         const resolvedTitle = resolveCustomSegmentTitle(card.title, card.prompt, card.summary)
         if (resolvedTitle !== card.title) card.title = resolvedTitle
@@ -798,6 +808,9 @@ function* sanitizeProjectSteps(
     if (outlineDurationPolicy === OUTLINE_DURATION_POLICY && !old?.outlineConfirmed && episode.outlineConfirmed)
       assertOutlineDurationPolicy(episode.cards)
     const production = episode.production ?? old?.production
+    // “直接进入视频制作”只改变前端视图，不会确认大纲或把分集 stage 改为 production。
+    const directEntry = !old?.outlineConfirmed && !episode.outlineConfirmed && !old?.storyboardMode && !production
+    const productionEntry = old?.outlineConfirmed === true && (old.stage === 'production' || episode.stage === 'production' || !!old.production)
     const style = production?.stylePreset || settings.stylePreset
     const previousStyle = old?.production?.stylePreset || previous?.settings?.stylePreset
     const ids = new Set<string>()
@@ -841,8 +854,7 @@ function* sanitizeProjectSteps(
       const normalizedPriorPrompt = !preserveFormat && style && typeof prior?.prompt === 'string' && prior.prompt.trim()
         ? replaceScriptVideoPromptStyle(prior.prompt, style, previousStyle, production)
         : prior?.prompt
-      // Only a new card added to an existing video-production episode can use
-      // a free-form prompt. A snapshot edit cannot change a saved card's origin.
+      // 已保存的片段沿用原有来源，不允许通过修改标记将正式分镜改成手写片段。
       const { manuallyAdded, preservePromptFormat: _incomingPreserve, storyboardTemplateId: _incomingTemplateId, videoVersions: _incomingVersions, assetPlan: _incomingAssetPlan,
         manualReferenceAssetIds: _incomingManualReferences, referenceFrameSettings, manualAssetIds, finalPromptEdit, excludeBlackVideoReference, referenceVideos, ...cardContent } = card
       if (excludeBlackVideoReference === true) cardContent.excludeBlackVideoReference = true as const
@@ -866,8 +878,7 @@ function* sanitizeProjectSteps(
       } catch (error) {
         throw new ScriptVideoStoreError(error instanceof Error ? error.message : '最终提示词编辑内容无效')
       }
-      const manual = prior?.manuallyAdded === true || !prior && manuallyAdded === true &&
-        old?.outlineConfirmed === true && (old.stage === 'production' || episode.stage === 'production' || !!old.production)
+      const manual = prior?.manuallyAdded === true || !prior && manuallyAdded === true && (directEntry || productionEntry)
       const resolvedTitle = preserveFormat && !manual && typeof cardContent.title === 'string'
         ? resolveCustomSegmentTitle(cardContent.title, normalizedPrompt, cardContent.summary)
         : cardContent.title

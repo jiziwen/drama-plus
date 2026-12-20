@@ -13,11 +13,17 @@ process.env.HUOBAO_DATA_DIR = directory
 process.env.MYSQL_AUTO_IMPORT = 'false'
 const { ScriptVideoStore, refreshScriptVideoAssetPlan } = await import('../src/services/script-video-store.js')
 const { assertScriptVideoFormal } = await import('../src/services/script-video-types.js')
-const { createScriptVideoRoutes } = await import('../src/routes/script-video.js')
-after(() => fs.rm(directory, { recursive: true, force: true }))
+const { createScriptVideoRoutes, scriptVideoStore } = await import('../src/routes/script-video.js')
+after(async () => {
+  const { db } = await import('../src/db/index.js')
+  await scriptVideoStore.close()
+  db.$client.close()
+  await fs.rm(directory, { recursive: true, force: true })
+})
 
-async function fixture(_t: TestContext) {
+async function fixture(t: TestContext) {
   const store = new ScriptVideoStore(path.join(directory, randomUUID()))
+  t.after(() => store.close())
   const project = await store.create('共享账号多页面')
   const eid = project.episodeId
   await store.mutate(project.id, record => {

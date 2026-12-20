@@ -123,6 +123,10 @@ test('offers the current official mini model even if the saved config only lists
   assert.equal(response.status, 200)
   const result = (await response.json() as any).data
   assert.ok(result.options.some((option: any) => option.configId === configId && option.model === model), 'mini must be selectable from the saved 2.5-only configuration')
+  const before = (await calls()).length
+  const repeat = await fetch(`${origin}/projects/${project.id}/assets/voice-generation-models`)
+  assert.deepEqual((await repeat.json() as any).data, result)
+  assert.equal((await calls()).length, before)
 })
 
 test('offers LibTV mini after Jimeng, even when the LibTV config has higher priority', async () => {
@@ -206,13 +210,15 @@ test('older clients saving a project without descriptions preserve server-owned 
 })
 
 test('does not submit when the selected account no longer lists mini', async () => {
+  const url = `${origin}/projects/${project.id}/assets/voice-generation-models`
+  assert.equal((await (await fetch(url)).json() as any).data.options[0].model, model)
   await writeFile(path.join(root, 'no-mini'), '')
   try {
-    const result = (await (await fetch(`${origin}/projects/${project.id}/assets/voice-generation-models`)).json() as any).data
-    assert.deepEqual(result.options, [])
+    // 提交时即使预览已有缓存，也要核对当前目录并更新随后的预览。
     const response = await request('success')
     assert.equal(response.status, 400)
     assert.match(await response.text(), /未提供 Seedance 2.0 Mini/)
+    assert.deepEqual((await (await fetch(url)).json() as any).data.options, [])
     assert.ok(!(await calls()).some(call => call.cmd === 'node create'))
   } finally { await rm(path.join(root, 'no-mini'), { force: true }) }
 })

@@ -138,6 +138,9 @@ function invoke(args: readonly string[], timeout = 30_000, signal?: AbortSignal)
   const profile = id === 'default' ? baseProfile : `${baseProfile}-${id}`
   if (args.some(arg => arg.includes('\0'))) throw new JimengCliError('即梦请求参数含有无效字符')
   const env = Object.fromEntries(processEnvironment.map(key => [key, process.env[key]]))
+  // windowsHide 只约束直接启动的进程。画布 CLI 会从 PATH 找 powershell.exe 查询系统信息。
+  // CLI 本身使用绝对路径，只向它提供 Windows 系统工具目录，保留 curl 等依赖。
+  if (process.platform === 'win32') env.PATH = path.join(env.SYSTEMROOT || 'C:\\Windows', 'System32')
   if (id !== 'default') env.DREAMINA_CANVAS_STATE_DIR = videoCliAccountDirectory('jimeng', id)
   return new Promise((resolve, reject) => {
     const child = execFile(binary, [
@@ -156,7 +159,11 @@ function invoke(args: readonly string[], timeout = 30_000, signal?: AbortSignal)
             list(info.diagnostics).some(item => item.detail === 'The requested command path is not available in this CLI schema.')) {
           return reject(new JimengCliError('当前即梦 CLI 不支持 model ls', 2, 'unsupported_cli_command'))
         }
-        return reject(cliError({ ...info, diagnostics: info.diagnostics ?? failure.diagnostics }))
+        const failureError = cliError({ ...info, diagnostics: info.diagnostics ?? failure.diagnostics })
+        if (failureError.reason === 'auth_required' || failureError.reason === 'account_changed') {
+          authorizationScope().catalog = undefined
+        }
+        return reject(failureError)
       }
       if (error?.code === 'ENOENT' || error?.code === 'EACCES') {
         return reject(new JimengCliError('当前服务环境无法运行即梦官方画布 CLI，请检查安装及执行权限', undefined, 'unavailable'))
@@ -181,6 +188,7 @@ function officialVerificationUrl(value: unknown) {
 
 interface AuthorizationScope {
   authenticated?: boolean
+  catalog?: { source: string; result: Promise<JimengVideoModel[]>; expiresAt?: number }
   starting?: Promise<JimengAuthorization>
   active?: { state: JimengAuthorization; controller: AbortController; finished: Promise<void> }
   message?: string
@@ -205,6 +213,7 @@ async function getScopedJimengAccount(): Promise<JimengAccount> {
     authenticated = status.loggedIn === true
     scope.authenticated = authenticated
     if (!authenticated) {
+      scope.catalog = undefined
       return { available: true, authenticated, authorizationPending: !!scope.active, message: scope.message }
     }
     const data = await invoke(['auth', 'account'])
@@ -240,6 +249,7 @@ async function beginAuthorization(): Promise<JimengAuthorization> {
   const scope = authorizationScope()
   scope.message = undefined
   const data = await invoke(['auth', 'login', '--no-browser'])
+  scope.catalog = undefined
   if (data.status === 'reused' || data.status === 'logged_in') return { authenticated: true }
   const challenge = object(data.challenge)
   const deviceCode = string(challenge.deviceCode)
@@ -257,7 +267,7 @@ async function beginAuthorization(): Promise<JimengAuthorization> {
     .catch(error => {
       if (!controller.signal.aborted) scope.message = error instanceof JimengCliError ? error.message : '即梦账号授权未完成或已过期，请重新发起授权'
     })
-    .finally(() => { scope.active = undefined })
+    .finally(() => { scope.active = undefined; scope.catalog = undefined })
   scope.active = { state, controller, finished }
   return state
 }
@@ -306,12 +316,38 @@ function disconnectScopedJimengAccount(options: { removeIfUnauthenticated?: bool
       }
     }
     scope.authenticated = false
+    scope.catalog = undefined
     scope.message = undefined
   }, getCurrentJimengAccountId()).finally(() => { scope.disconnecting = undefined })
   return scope.disconnecting
 }
 
-export async function getJimengVideoModels(): Promise<JimengVideoModel[]> {
+const modelCacheTtl = 5 * 60_000
+
+// 仅被动展示允许使用已完成的缓存。提交、授权检查和手动刷新仍读取最新目录。
+export async function getJimengVideoModels({ allowCached = false } = {}): Promise<JimengVideoModel[]> {
+  return withJimengAccount(undefined, async () => {
+    const scope = authorizationScope()
+    const source = JSON.stringify([cliBinary(), process.env.JIMENG_CLI_PROFILE,
+      process.env.DREAMINA_CANVAS_STATE_DIR, process.env.VIDEO_CLI_ACCOUNTS_DIR])
+    let entry = scope.catalog
+    if (!entry || entry.source !== source || (entry.expiresAt !== undefined && (!allowCached || entry.expiresAt <= Date.now()))) {
+      entry = { source, result: readJimengVideoModels() }
+      scope.catalog = entry
+    }
+    try {
+      const models = await entry.result
+      entry.expiresAt ??= Date.now() + modelCacheTtl
+      if (!models.length && scope.catalog === entry) scope.catalog = undefined
+      return models.map(model => ({ ...model }))
+    } catch (error) {
+      if (scope.catalog === entry) scope.catalog = undefined
+      throw error
+    }
+  })
+}
+
+async function readJimengVideoModels(): Promise<JimengVideoModel[]> {
   let data: CliData | undefined
   try {
     data = await invoke(['model', 'ls', '--type=video'])

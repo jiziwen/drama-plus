@@ -62,27 +62,30 @@ function requireVoiceGenerationAccess(c: Context) {
     throw new ScriptVideoStoreError('角色声音生成需通过本机或已配置的 HTTPS 私有网关使用', 403, 'FORBIDDEN')
 }
 
-const modelChecks = new Map<string, Promise<boolean>>()
-function supportsVoiceModel(provider: 'jimeng' | 'libtv', accountId: string) {
-  const key = provider + '/' + accountId
-  const pending = modelChecks.get(key)
+const libtvModelChecks = new Map<string, Promise<boolean>>()
+function supportsVoiceModel(provider: 'jimeng' | 'libtv', accountId: string, allowCached = false) {
+  if (provider === 'jimeng') {
+    return withJimengAccount(accountId, async () => {
+      const models = await getJimengVideoModels({ allowCached })
+      return models.some(item => item.id === JIMENG_SEEDANCE_20_MINI_MODEL)
+    })
+  }
+  const pending = libtvModelChecks.get(accountId)
   if (pending) return pending
-  const check = (provider === 'jimeng'
-    ? withJimengAccount(accountId, async () => (await getJimengVideoModels()).some(item => item.id === JIMENG_SEEDANCE_20_MINI_MODEL))
-    : withLibTVAccount(accountId, () => libtvHasSeedance20Mini(voiceDuration, voiceResolution))
-  ).finally(() => modelChecks.delete(key))
-  modelChecks.set(key, check)
+  const check = withLibTVAccount(accountId, () => libtvHasSeedance20Mini(voiceDuration, voiceResolution))
+    .finally(() => libtvModelChecks.delete(accountId))
+  libtvModelChecks.set(accountId, check)
   return check
 }
 
-async function voiceGenerationOption(config: VoiceConfig) {
+async function voiceGenerationOption(config: VoiceConfig, allowCached = false) {
   const jimeng = config.provider === 'jimeng'
   const provider = jimeng ? 'jimeng' : 'libtv'
   const providerName = jimeng ? '即梦积分' : 'LibTV'
   const resolution = voiceResolution
   const accountId = resolveVideoCliAccountId(provider, config.accountId ?? undefined)
   const model = jimeng ? JIMENG_SEEDANCE_20_MINI_MODEL : LIBTV_SEEDANCE_20_MINI_MODEL
-  const available = await supportsVoiceModel(provider, accountId)
+  const available = await supportsVoiceModel(provider, accountId, allowCached)
   if (!available) return
   return { configId: config.id, model, label: config.name && config.name !== providerName ? `${providerName} · ${config.name}` : providerName, accountId, resolution }
 }
@@ -239,7 +242,7 @@ export function registerScriptVideoVoiceGenerationRoutes(
       const rows = db.select(configFields).from(configs).where(enabledVideoCli)
         .orderBy(desc(eq(configs.provider, 'jimeng')), desc(configs.priority), configs.id).all()
         .filter(row => canListAiConfigRow({ ...row, ownerGroupIds: groupMap.get(row.id) ?? (row.ownerGroupId ? [row.ownerGroupId] : []) }, ctx))
-      const checks = await Promise.allSettled(rows.map(voiceGenerationOption))
+      const checks = await Promise.allSettled(rows.map(row => voiceGenerationOption(row, true)))
       const options = checks.flatMap(check => {
         if (check.status !== 'fulfilled' || !check.value) return []
         const { configId, model, label, resolution } = check.value

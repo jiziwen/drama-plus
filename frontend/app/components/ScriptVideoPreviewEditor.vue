@@ -33,10 +33,6 @@
         <p v-else class="sv-prompt-guide" :title="promptGuide">{{ promptGuide }}</p>
         <div class="sv-prompt-actions">
           <span class="sv-caption">{{ promptDisplayText.length }} 字</span>
-          <button v-if="repeatedImages.length && !waitingForFinalPrompt" type="button" class="sv-button sv-quiet"
-            title="这些同名素材已关联参考图。点击在正文中补上 @，可撤销。" @mousedown.prevent @click="completeImageMentions">
-            补全 @（{{ repeatedImages.length }}）
-          </button>
           <button
             v-if="findReplace"
             class="sv-button sv-quiet sv-find-trigger"
@@ -2050,35 +2046,6 @@ function movePromptHistory(action: 'undo' | 'redo') {
   return true
 }
 
-function completeImageMentions() {
-  const hits = repeatedImages.value
-  if (!hits.length || waitingForFinalPrompt.value) return
-  const direct = directFinalPrompt.value
-  const view = direct ? undefined : promptVoiceView.value
-  const source = view?.source ?? promptDisplayText.value
-  let next = '', previous = 0
-  for (const hit of hits) {
-    const start = view ? view.sourceOffset(hit.start) : hit.start
-    if (start < previous || !source.startsWith(hit.name.trim(), start)) continue
-    next += source.slice(previous, start) + '@'
-    previous = start
-  }
-  next += source.slice(previous)
-  if (next === source) return
-  const selection = promptInput.value?.editingPosition()
-  if (direct) {
-    editDirectPrompt(direct, next, selection)
-    return
-  }
-  const snapshot = promptSnapshot(promptVoiceView.value, selection)
-  const updated = updatePrompt(joinPrompt(promptProjection.value.prefix, next))
-  if (promptDraft.value?.id === props.card.id) {
-    promptDraft.value = updated
-    lastEdit = { display: activePrompt.value.view.text, source: next, changed: true }
-  }
-  recordPromptEdit({ kind: 'source', snapshot, expected: next })
-}
-
 function openFindReplaceFromToolbar() {
   if (!props.findReplace) return
   const selected = promptInput.value?.getSelectedText()
@@ -2177,8 +2144,43 @@ watch([() => props.promptMode, () => props.videoModel, () => props.videoProvider
 watch(() => props.card.id, () => {
   pendingPromptReferenceIds.value = []
   sessionPromptAssetIds.clear()
+  omittedMarkers.clear()
   lastPreviewRangesCache = undefined
 })
+
+// 删除 @ 是有意编辑。按原文字位置保留该处，后续编辑其他位置时不把它重新补回。
+let omittedMarkers = new Set<number>()
+function completeImageMentions(before: string, text: string, selectionStart: number, selectionEnd: number) {
+  const unchanged = { text, selectionStart, selectionEnd }
+  if (text === before) return unchanged
+  if (omittedMarkers.size || before.length > text.length) {
+    let left = 0, right = 0
+    while (left < Math.min(before.length, text.length) && before[left] === text[left]) left++
+    while (right < Math.min(before.length, text.length) - left &&
+      before[before.length - right - 1] === text[text.length - right - 1]) right++
+    const kept = new Set<number>()
+    for (const pos of omittedMarkers) {
+      if (pos < left) kept.add(pos)
+      else if (pos >= before.length - right) kept.add(pos + text.length - before.length)
+    }
+    omittedMarkers = kept
+    if (before.length === text.length + 1 && before[left] === '@' && left + right === text.length) {
+      omittedMarkers.add(left)
+      return unchanged
+    }
+  }
+  const hits = repeatedScriptVideoImageMentions(text, props.card, props.assets, assetContext.value, true)
+    .filter(hit => !omittedMarkers.has(hit.start))
+  if (!hits.length) return unchanged
+  let completed = '', cursor = 0
+  for (const hit of hits) {
+    completed += text.slice(cursor, hit.start) + '@'
+    cursor = hit.start
+  }
+  const moved = (pos: number) => pos + hits.filter(hit => hit.start < pos).length
+  omittedMarkers = new Set([...omittedMarkers].map(moved))
+  return { text: completed + text.slice(cursor), selectionStart: moved(selectionStart), selectionEnd: moved(selectionEnd) }
+}
 
 function editPrompt(display: string, input: HTMLTextAreaElement, previousSelection?: PromptSelection, option?: { binding?: ScriptVideoFinalPromptBinding }) {
   if (waitingForFinalPrompt.value) return
@@ -2189,12 +2191,15 @@ function editPrompt(display: string, input: HTMLTextAreaElement, previousSelecti
       focusedFinalCardId.value = props.card.id
       finalDraft.value = direct
     }
-    editDirectPrompt(direct, display, previousSelection, option?.binding)
+    const edit = completeImageMentions(promptDisplayText.value, display, input.selectionStart, input.selectionEnd)
+    editDirectPrompt(direct, edit.text, previousSelection, option?.binding)
+    if (display !== edit.text) promptInput.value?.syncDisplay(edit.text, edit.selectionStart, edit.selectionEnd, input.selectionDirection)
     return
   }
   const cardId = props.card.id
   const { view, prefix } = promptProjection.value
-  const edit = editScriptVideoPromptVoiceView(view, display, input.selectionStart, input.selectionEnd, previousSelection)
+  const authored = editScriptVideoPromptVoiceView(view, display, input.selectionStart, input.selectionEnd, previousSelection)
+  const edit = completeImageMentions(view.source, authored.text, authored.selectionStart, authored.selectionEnd)
   const direction = input.selectionDirection
   const changed = edit.text !== view.source
   lastEdit = { display, source: edit.text, changed: changed || lastEdit?.changed === true }
@@ -2208,8 +2213,8 @@ function editPrompt(display: string, input: HTMLTextAreaElement, previousSelecti
   const { view: updated, normalizedOffset: normalize } = activePrompt.value
   // Write the normalized display and selection together before Vue updates the native field.
   if (display !== updated.text) {
-    promptInput.value?.syncDisplay(updated.text, updated.displayOffset(normalize(edit.selectionStart), edit.beforeCue),
-      updated.displayOffset(normalize(edit.selectionEnd), edit.beforeCue), direction)
+    promptInput.value?.syncDisplay(updated.text, updated.displayOffset(normalize(edit.selectionStart), authored.beforeCue),
+      updated.displayOffset(normalize(edit.selectionEnd), authored.beforeCue), direction)
   }
 }
 const actionWarningId = useId()
@@ -2347,7 +2352,7 @@ function finishPromptEdit(text: string, blurred = false) {
     (!!result.text && savedText.endsWith('\n\n' + result.text))
   // Accept server normalization after editing only if the saved text contains this edit.
   const currentText = textareaText(props.card.prompt)
-  const nextText = props.card.assetPlan ? authoredPrompt : result.text
+  const nextText = props.card.assetPlan || omittedMarkers.size ? authoredPrompt : result.text
   const prompt = blurred && nextText === joinPrompt(prefix, view.source) && (!edited || savedIncludesEdit) ? saved.normalizedText
     : nextText === currentText ? props.card.prompt : nextText
   const after = prompt === authoredPrompt ? result.mentions : analyzePrompt(textareaText(prompt)).mentions

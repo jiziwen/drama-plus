@@ -358,7 +358,7 @@ test('正文显式 @引用了未生图资产（即使不在本集白名单中）
   assert.equal(cardsAfter.length, 2)
 })
 
-test('手粘分镜的道具全名在后续动作中沿用同一配图，可补全 @，不改台词和未引用的素材', async () => {
+test('粘贴、编辑自动补全同段道具 @，光标和撤销正确，不改台词、长名或未引用素材', async () => {
   const prop: preview.PreviewAsset = { id: 'cake', name: '半块黑糖饼', kind: 'prop', image: '/static/cake.png' }
   const assets = [prop, { ...prop, id: 'bag', name: '半块黑糖饼包装' }, { ...prop, id: 'mat', name: '破草席' }]
   const body = [
@@ -387,28 +387,46 @@ test('手粘分镜的道具全名在后续动作中沿用同一配图，可补�
     })
     const nodes = () => flatten(draw({}, []))
     const field = () => nodes().find(n => n.type === menu)
-    if (mode === 'source') {
-      props.card = { ...card, prompt: '', assetIds: [] }
-      field().props.onFocus()
-      field().props['onUpdate:modelValue'](body, { selectionStart: body.length, selectionEnd: body.length })
-    }
     assert.equal(field().props['model-value'], body)
     const hits = Array.from(field().props['resolve-preview-ranges'](body) as { start: number; end: number; id: string }[])
     assert.deepEqual(hits.filter(hit => hit.id === prop.id).map(hit => body.slice(hit.start, hit.end)),
       ['@半块黑糖饼', '半块黑糖饼', '半块黑糖饼'], mode)
     assert.equal(props.card.prompt, body)
-    const complete = nodes().find(n => n.type === 'button' && textOf(n).includes('补全 @'))
-    assert.ok(complete)
-    complete.props.onClick()
-    const expected = body.replace('半块黑糖饼剧烈', '@半块黑糖饼剧烈').replace('半块黑糖饼停在', '@半块黑糖饼停在')
+    assert.ok(!nodes().some(n => n.type === 'button' && textOf(n).includes('补全 @')))
+    const original = mode === 'source' ? '' : body
+    if (mode === 'source') props.card = { ...card, prompt: '', assetIds: [] }
+    const syncCalls: unknown[][] = []
+    field().ref.r.value = { syncDisplay: (...args: unknown[]) => syncCalls.push(args), editingPosition() {}, focusEditor() {} }
+    field().props.onFocus()
+    const pasted = mode === 'source' ? body.replace('@半块黑糖饼', '半块黑糖饼')
+      : mode === 'inline' ? body.replace('剧烈', '轻轻') : body + '半块黑糖饼静止。'
+    const caret = mode === 'inline' ? pasted.indexOf('轻轻') + 2 : pasted.length
+    field().props['onUpdate:modelValue'](pasted, { selectionStart: caret, selectionEnd: caret, selectionDirection: 'none' })
+    const expected = pasted.replace(/(?<!@)半块黑糖饼(?=、|剧烈|轻轻|停在|静止)/gu, '@半块黑糖饼')
     assert.equal(field().props['model-value'], expected)
+    const moved = mode === 'inline' ? expected.indexOf('轻轻') + 2 : expected.length
+    assert.deepEqual(syncCalls.at(-1), [expected, moved, moved, 'none'])
     assert.equal(mode === 'source' ? props.card.prompt : props.card.finalPromptEdit?.text, expected)
     const after = deliveryModule.buildScriptVideoDelivery(props.card, assets, { promptMode })
     assert.deepEqual(after.images.map(a => a.id), ['cake'])
-    assert.equal(after.prompt, generated.prompt)
-    assert.ok(!nodes().some(n => n.type === 'button' && textOf(n).includes('补全 @')))
+    assert.equal(after.prompt, deliveryModule.buildScriptVideoDelivery({ ...card, prompt: expected, finalPromptEdit: undefined }, assets, { promptMode }).prompt)
     await nodes().find(n => n.type === 'button' && textOf(n) === '撤销').props.onClick()
-    assert.equal(field().props['model-value'], body)
+    assert.equal(field().props['model-value'], original)
+    // 单独去掉一个同名引用后，编辑别处再失焦也不应补回这个 @。
+    field().props['onUpdate:modelValue'](expected, { selectionStart: expected.length, selectionEnd: expected.length })
+    const removed = expected.replace('@半块黑糖饼停在', '半块黑糖饼停在')
+    const position = removed.indexOf('半块黑糖饼停在')
+    field().props['onUpdate:modelValue'](removed, { selectionStart: position, selectionEnd: position })
+    assert.equal(field().props['model-value'], removed)
+    const longer = removed.replace('泥雪路面', '积满泥雪的路面')
+    field().props['onUpdate:modelValue'](longer, { selectionStart: 10, selectionEnd: 10 })
+    assert.equal(field().props['model-value'], longer)
+    const more = longer + '半块黑糖饼落地。'
+    const saved = more.replace('半块黑糖饼落地', '@半块黑糖饼落地')
+    field().props['onUpdate:modelValue'](more, { selectionStart: more.length, selectionEnd: more.length })
+    assert.equal(field().props['model-value'], saved)
+    field().props.onCommit(saved, true)
+    assert.equal(mode === 'source' ? props.card.prompt : props.card.finalPromptEdit?.text, saved)
   }
 })
 

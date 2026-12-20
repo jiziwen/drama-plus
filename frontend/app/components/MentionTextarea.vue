@@ -736,7 +736,8 @@ function setText(next, caret, option) {
   closeMention()
   closePreview()
   emitEdit(next, ta, previous, option)
-  emit('commit', next)
+  // 父组件可在本次编辑中同步补齐同名引用，提交补齐后的正文。
+  emit('commit', text.value)
 }
 
 function emitEdit(value, target, previous, option) {

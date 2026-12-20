@@ -687,6 +687,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
   excluded: ReadonlySet<string>,
   namedSpans: readonly NamedSpan[] = [],
   index?: ReturnType<typeof buildMentionIndex<A>>,
+  declaredImages: readonly A[] = [],
 ) {
   // 显式音色名由当前正文决定，不能沿用其他片段的音色列表。
   const cached = index && !body.includes('@音色[') ? index : undefined
@@ -801,7 +802,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     matcher.lastIndex = Math.max(end, tokenEnd)
   }
 
-  // 补齐本段已显式 @ 过的资产在同段内漏掉 @ 的精确全名（绝不匹配本段未 @ 的其他资产）
+  // 发送时只补齐本段显式 @ 的全名。仅编辑时还允许从手写素材清单建立首次引用。
   const explicitBoundByExactName = new Map<string, A | 'ambiguous'>()
   const registerExplicitBound = (asset: A | undefined) => {
     if (!asset || asset.kind === 'audio' || excluded.has(asset.id)) return
@@ -815,6 +816,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     const asset = byId.get(hit.id)
     if (hit.usage !== 'audio') registerExplicitBound(asset)
   }
+  for (const asset of declaredImages) registerExplicitBound(asset)
   const uniqueBoundByName = new Map<string, A>()
   for (const [name, entry] of explicitBoundByExactName) {
     if (entry !== 'ambiguous') uniqueBoundByName.set(name, entry)
@@ -1027,7 +1029,9 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
 
 function scanCardMentions<A extends ScriptVideoDeliveryAsset>(
   body: string, card: ScriptVideoDeliveryCard, assets: readonly A[], options: ScriptVideoDeliveryOptions,
-  excluded: ReadonlySet<string>, namedSpans?: readonly NamedSpan[], index?: ReturnType<typeof buildMentionIndex<A>>,
+  excluded: ReadonlySet<string>, { namedSpans, index, declaredImages }: {
+    namedSpans?: readonly NamedSpan[]; index?: ReturnType<typeof buildMentionIndex<A>>; declaredImages?: readonly A[]
+  } = {},
 ) {
   const preferredIds = new Set([
     ...(card.manualAssetIds ?? []), ...(card.manualReferenceAssetIds ?? []),
@@ -1035,16 +1039,35 @@ function scanCardMentions<A extends ScriptVideoDeliveryAsset>(
   ])
   // Numbered video tags are already bound to attachments, not project asset names.
   const scanBody = card.referenceVideos?.length ? body.replace(/@(?=视频\d+)/gu, ' ') : body
-  const scan = scanExplicitAtMentions(scanBody, assets, preferredIds, excluded, namedSpans, index)
+  const scan = scanExplicitAtMentions(scanBody, assets, preferredIds, excluded, namedSpans, index, declaredImages)
   return { scan, preferredIds }
+}
+
+// 手写清单仅接受本集可用、名称唯一且种类吻合的完整条目，不把普通叙述中的同名词当作首次引用。
+function declaredImageAssets(text: string, assets: readonly ScriptVideoDeliveryAsset[], card: ScriptVideoDeliveryCard,
+  episodeAssetIds?: readonly string[]) {
+  const fields = { 道具: 'prop', 人物: 'character', 角色: 'character', 场景: 'scene', 生物: 'creature' } as const
+  const names = new Map<string, string>()
+  for (const line of text.matchAll(/^[ \t]*【?(道具|人物|角色|场景|生物)】?[ \t]*[：:]([^\r\n]*)/gmu)) {
+    for (const item of line[2].split(/[、，,；;｜|]/u)) {
+      const name = item.trim().replace(/[。.]$/u, '')
+      if (name && !name.startsWith('@')) names.set(name, fields[line[1] as keyof typeof fields])
+    }
+  }
+  if (!names.size) return []
+  const scope = episodeAssetIds && new Set([...episodeAssetIds, ...card.assetIds, ...(card.manualAssetIds ?? [])])
+  return assets.filter(asset => (!scope || scope.has(asset.id)) && names.has(asset.name) &&
+    names.get(asset.name) === asset.kind && !isScriptVideoPromptUpload(asset))
 }
 
 // 用与发送视频相同的精确全名规则扫描编辑框原文，保留原始偏移，不作风格、音色或镜头格式转换。
 export function repeatedScriptVideoImageMentions(
   text: string, card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
+  includeDeclarations = false,
 ) {
-  if (!text.includes('@')) return []
-  const { scan } = scanCardMentions(text, card, assets, options, new Set(card.excludedAssetIds))
+  const declared = includeDeclarations ? declaredImageAssets(text, assets, card, options.episodeAssetIds) : []
+  if (!declared.length && !text.includes('@')) return []
+  const { scan } = scanCardMentions(text, card, assets, options, new Set(card.excludedAssetIds), { declaredImages: declared })
   return scan.mentions.filter(hit => !hit.explicit && !hit.literal && hit.usage !== 'audio')
 }
 
@@ -1094,7 +1117,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     }
   }
 
-  const { scan, preferredIds } = scanCardMentions(body, card, allAssets, options, excluded, namedSpans, index)
+  const { scan, preferredIds } = scanCardMentions(body, card, allAssets, options, excluded, { namedSpans, index })
   const explicitImageIds = [...new Set(
     scan.mentions
       .filter(hit => hit.usage !== 'audio' && byId.get(hit.id)?.kind !== 'audio' && !excluded.has(hit.id))

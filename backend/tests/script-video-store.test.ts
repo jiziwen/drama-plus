@@ -12,7 +12,7 @@ process.env.SQLITE_PATH = join(isolatedDbDir, 'test.sqlite3')
 process.env.HUOBAO_DATA_DIR = isolatedDbDir
 process.env.STORAGE_PATH = join(isolatedDbDir, 'static')
 process.env.MYSQL_AUTO_IMPORT = 'false'
-const { OUTLINE_DURATION_POLICY, refreshScriptVideoAssetPlan, ScriptVideoStore, ScriptVideoStoreError } = await import('../src/services/script-video-store.js')
+const { OUTLINE_DURATION_POLICY, normalizeStoredScriptVideoCard, refreshScriptVideoAssetPlan, ScriptVideoStore, ScriptVideoStoreError } = await import('../src/services/script-video-store.js')
 const { getScriptVideoStylePreset, scriptVideoPromptStylePrefix, SCRIPT_VIDEO_CUSTOM_STYLE_LIMIT } = await import('../src/services/script-video-style.js')
 const { getCurrentScriptVideoStylePreset } = await import('../src/services/script-video-style-source.js')
 const { diffScriptVideoChanges } = await import('../src/services/script-video-sync.js')
@@ -1868,6 +1868,115 @@ test('手写旧稿重开时按人物清单找回缺失子造型，预览与生�
       assert.equal(cards[4].prompt, expected)
     }
     assert.equal(disk(), original)
+  } finally { db.close() }
+}))
+
+test('手写分镜保存原稿和独立编辑稿时补齐各类清单，重开和发送引用同一批素材', async () => fixture(async (store, directory) => {
+  const project = await store.create('分镜清单')
+  project.assets = [
+    { id: 'scene', name: '云州城外流民窝棚区·外景·日', kind: 'scene', image: '/static/scene.png' },
+    { id: 'hero', name: '苏夜_破烂麻衣', kind: 'character', assetIdentity: '苏夜｜子资产 2', image: '/static/hero.png' },
+    { id: 'crowd', name: '流民（群众）', kind: 'character', isCrowd: true, image: '/static/crowd.png' },
+    { id: 'stake', name: '断裂尖木桩', kind: 'prop', image: '/static/stake.png' },
+    { id: 'cake', name: '半块黑糠饼', kind: 'prop', image: '/static/cake.png' },
+    { id: 'fox', name: '雪狐', kind: 'creature', image: '/static/fox.png' },
+    { id: 'wind', name: '寒风实录', kind: 'audio', image: '', voiceAudio: { name: '寒风实录.wav', url: '/static/uploads/wind.wav' } },
+    { id: 'other', name: '半块黑糖饼', kind: 'prop', image: '/static/other.png' },
+  ]
+  const prompt = [
+    '背景：云州城外流民窝棚区·外景·日', '人物：苏夜_破烂麻衣、流民（群众）',
+    '道具：断裂尖木桩、半块黑糠饼', '生物：雪狐', '音频：寒风实录',
+    '【动作】：半块黑糠饼落地。半块黑糠饼被抢走。', '【台词】：「半块黑糖饼呢？」',
+  ].join('\n')
+  const episodeId = project.episodeId
+  project.episodes[0].cards = ['source', 'body', 'removed'].map(id => ({
+    id, manuallyAdded: true, assetIds: [], duration: 5, shots: [], prompt: '',
+  }))
+  await store.update(project.id, project, project.revision)
+  const saved = await store.applyChanges(project.id, { clientId: randomUUID(), sequence: 1, changes: [
+    { target: 'card', episodeId, id: 'source', fields: { prompt } },
+    { target: 'card', episodeId, id: 'body', fields: { finalPromptEdit: { text: prompt, bodyOnly: true, references: [] } } },
+    { target: 'card', episodeId, id: 'removed', fields: { prompt, excludedAssetIds: ['cake'] } },
+  ] })
+  const reopened = new ScriptVideoStore(directory)
+  try {
+    const read = await reopened.episode(project.id, episodeId)
+    const snapshot = await reopened.episodeSnapshot(project.id, episodeId, true)
+    const db = new Database(join(directory, 'workspace.sqlite3'), { readonly: true })
+    let stored
+    try {
+      stored = JSON.parse(db.prepare('SELECT document FROM episodes WHERE project_id=?').pluck().get(project.id) as string)
+    } finally { db.close() }
+    for (const { cards } of [saved.episodes[0], stored, read.episode, snapshot.project.episodes[0]]) {
+      assert.equal(cards.length, 3)
+      for (const card of cards) {
+        const body = card.finalPromptEdit?.text ?? card.prompt
+        const removed = card.id === 'removed'
+        const imageIds = ['scene', 'hero', 'crowd', 'stake', ...(removed ? [] : ['cake']), 'fox']
+        assert.equal(body.split('@半块黑糠饼').length - 1, removed ? 0 : 3, card.id)
+        assert.match(body, /音频：@寒风实录/u)
+        assert.match(body, /【台词】：「半块黑糖饼呢？」/u)
+        assert.deepEqual([...card.assetIds].sort(), [...imageIds, 'wind'].sort())
+        const delivery = buildScriptVideoDelivery(card, project.assets, { promptMode: 'inline' })
+        assert.deepEqual(delivery.images.map(asset => asset.id).sort(), imageIds.sort())
+        assert.deepEqual(delivery.voices.map(voice => voice.asset.id), ['wind'])
+      }
+    }
+  } finally { await reopened.close() }
+}))
+
+test('手贴第二段的裸道具在旧稿读取和分集范围内规范化时可恢复，保留排除、历史与磁盘原文', async () => fixture(async (store, directory) => {
+  const project = await store.create('旧稿道具')
+  project.assets = [
+    { id: 'stake', name: '断裂尖木桩', kind: 'prop', image: '/static/stake.png' },
+    { id: 'cake', name: '半块黑糠饼', kind: 'prop', image: '/static/cake.png' },
+  ]
+  await store.update(project.id, project, project.revision)
+  const prompt = '分镜1-02-2 | 场次1-02（下） | 25秒\n场景：地上散落半截@断裂尖木桩。\n道具：断裂尖木桩、半块黑糠饼、远处云州高大城门\n【动作】：半块黑糠饼落地。半块黑糠饼被抢走。'
+  const card = { id: 'source', title: '新的片段', summary: '', combat: false, manuallyAdded: true as const,
+    version: 4, duration: 5, status: 'draft' as const, prompt,
+    assetIds: ['stake'], shots: [{ id: 'shot', duration: 5, camera: '', action: '', dialogue: '' }] }
+  const edit = { text: prompt, bodyOnly: true, references: [] }
+  const db = new Database(join(directory, 'workspace.sqlite3'))
+  try {
+    db.prepare("UPDATE episodes SET document=json_set(document,'$.cards',json(?)) WHERE project_id=?").run(JSON.stringify([
+      card, { ...card, id: 'edited', finalPromptEdit: edit },
+      { ...card, id: 'removed', excludedAssetIds: ['cake'] },
+      { ...card, id: 'history', status: 'ready', videoUrl: '/static/history.mp4' },
+      { ...card, id: 'prior-version', videoVersions: [{ url: '/static/earlier.mp4' }] },
+      { ...card, id: 'explicit-removal', prompt: prompt.replaceAll('半块黑糠饼', '@半块黑糠饼'), finalPromptEdit: edit },
+    ]), project.id)
+    const disk = () => db.prepare('SELECT document FROM episodes WHERE project_id=?').pluck().get(project.id)
+    const original = disk()
+    const read = await store.episode(project.id, project.episodeId)
+    const snapshot = await store.episodeSnapshot(project.id, project.episodeId, true)
+    const scoped = structuredClone(card)
+    normalizeStoredScriptVideoCard(scoped, project.assets, undefined, undefined, new Set(['stake']))
+    const history = { ...card, status: 'ready' as const, videoUrl: '/static/history.mp4' }
+    normalizeStoredScriptVideoCard(history, project.assets)
+    assert.equal(history.prompt, prompt)
+    for (const cards of [read.episode.cards, snapshot.project.episodes[0].cards, [scoped]]) {
+      for (const current of cards) {
+        const body = current.finalPromptEdit?.text ?? current.prompt
+        const expected = ['source', 'edited'].includes(current.id)
+        assert.equal(body.split('@半块黑糠饼').length - 1, expected ? 3 : 0, current.id)
+        assert.equal(current.version, 4)
+        if (expected) assert.deepEqual(current.assetIds, ['stake', 'cake'])
+        const delivery = buildScriptVideoDelivery(current, project.assets, { promptMode: 'inline' })
+        assert.equal(delivery.images.filter(asset => asset.id === 'cake').length, expected ? 1 : 0, current.id)
+      }
+    }
+    assert.equal(disk(), original)
+    const clientId = randomUUID(), episodeId = project.episodeId
+    const rename = await store.applyChanges(project.id, { clientId, sequence: 1, changes: [
+      { target: 'card', episodeId, id: 'history', fields: { title: '换标题' } },
+    ] })
+    assert.equal(rename.episodes[0].cards[3].prompt, prompt)
+    const edited = await store.applyChanges(project.id, { clientId, sequence: 2, changes: [
+      { target: 'card', episodeId, id: 'history', fields: { prompt: prompt + '\n【动作】：半块黑糠饼滚落。' } },
+    ] })
+    assert.equal(edited.episodes[0].cards[3].prompt.split('@半块黑糠饼').length - 1, 4)
+    assert.equal(edited.episodes[0].cards[3].videoUrl, '/static/history.mp4')
   } finally { db.close() }
 }))
 

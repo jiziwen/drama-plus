@@ -4,6 +4,8 @@ import {
   buildScriptVideoDelivery,
   getScriptVideoMaterialUse,
   getScriptVideoVoiceInputs,
+  recoverManualAssetReferences,
+  repeatedScriptVideoImageMentions,
   type ScriptVideoDeliveryAsset,
   type ScriptVideoDeliveryCard,
 } from '../src/services/script-video-delivery.js'
@@ -38,6 +40,78 @@ const assets: ScriptVideoDeliveryAsset[] = [
 ]
 
 const options = { provider: 'jimeng', model: 'jimeng-seedance-2.5' }
+
+test('手写分镜未在前端标注时，清单、正文和两种生成方式使用同一组项目资产', () => {
+  const catalog: ScriptVideoDeliveryAsset[] = [
+    { id: 'camp', name: '窝棚区·外景·日', kind: 'scene', image: '/camp.jpg' },
+    { id: 'clothes', name: '阿青_旧衣', kind: 'character', image: '/clothes.jpg' },
+    { id: 'coat', name: '阿青_棉袍', kind: 'character', image: '/coat.jpg' },
+    { id: 'group', name: '饥民（群众）', kind: 'character', isCrowd: true, image: '/group.jpg' },
+    { id: 'stake', name: '断裂尖木桩', kind: 'prop', image: '/stake.jpg' },
+    { id: 'cake', name: '半块黑糠饼', kind: 'prop', image: '/cake.jpg' },
+    { id: 'puppy', name: '黄犬', kind: 'creature', image: '/puppy.jpg' },
+    { id: 'sound', name: '寒风实录', kind: 'audio', image: '', voiceAudio: { url: '/wind.mp3', name: '风声' } },
+  ]
+  const prompt = [
+    '场景：窝棚区·外景·日（地上散落半截@断裂尖木桩）',
+    '人物：阿青_旧衣、饥民',
+    '道具：断裂尖木桩、半块黑糠饼、远处云州高大城门',
+    '生物：黄犬',
+    '音频：寒风实录',
+    '【复合运镜】：飞快摸出那半块黑糠饼。',
+    '【锚定特效与碰撞】：半块黑糠饼砸落积雪。',
+    '【台词】：「半块黑糠饼。」',
+  ].join('\r\n')
+  const source = { manuallyAdded: true as const, assetIds: ['coat'], duration: 5, shots: [], prompt }
+  const expected = ['camp', 'clothes', 'group', 'stake', 'cake', 'puppy'].sort()
+  for (const card of [source, { ...source, prompt: '', finalPromptEdit: { bodyOnly: true as const, text: prompt,
+    references: [{ key: 'image:stake', name: '断裂尖木桩', tag: '@断裂尖木桩', named: true as const }] } }]) {
+    for (const promptMode of ['inline', 'reference-guide'] as const) {
+      const opts = { promptMode, episodeAssetIds: ['coat'] }
+      const result = buildScriptVideoDelivery(card, catalog, opts)
+      assert.deepEqual(result.images.map(item => item.id).sort(), expected)
+      assert.deepEqual(result.voices.map(item => item.asset.id), ['sound'])
+      assert.deepEqual(getScriptVideoMaterialUse(card, catalog, opts).imageIds.sort(), expected)
+      assert.equal(result.editableBody.match(/@半块黑糠饼/gu)?.length, 3)
+      assert.ok(result.editableBody.includes('「半块黑糠饼。」'))
+      assert.equal((card.finalPromptEdit?.text ?? card.prompt), prompt)
+    }
+  }
+  const restored = recoverManualAssetReferences(source, catalog)!
+  assert.equal(recoverManualAssetReferences({ ...source, prompt: restored }, catalog), undefined)
+  assert.equal(repeatedScriptVideoImageMentions(prompt, source, catalog, {}, true).filter(m => m.id === 'cake').length, 3)
+})
+
+test('手贴分镜明确框出的完整转场场景和紧跟其后的造型都参与匹配，不把普通承下说明当成清单', () => {
+  const catalog: ScriptVideoDeliveryAsset[] = [
+    { id: 'gate', name: '城门募兵处·外景·日', kind: 'scene', image: '/gate.jpg' },
+    { id: 'base', name: '校尉', kind: 'character', image: '/base.jpg' },
+    { id: 'official', name: '校尉_铁甲', kind: 'character', image: '/official.jpg' },
+    { id: 'city', name: '高大城门', kind: 'prop', image: '/city.jpg' },
+  ]
+  const card = { manuallyAdded: true as const, assetIds: [], duration: 5, shots: [],
+    prompt: '→承下：镜头推向高大城门，直接切入【城门募兵处·外景·日】校尉_铁甲跨出城门。' }
+  assert.equal(recoverManualAssetReferences(card, catalog), '→承下：镜头推向高大城门，直接切入【@城门募兵处·外景·日】@校尉_铁甲跨出城门。')
+  assert.deepEqual(buildScriptVideoDelivery(card, catalog).images.map(a => a.id).sort(), ['gate', 'official'])
+  assert.equal(recoverManualAssetReferences({ ...card, prompt: '【台词】：「切入【城门募兵处·外景·日】校尉_铁甲。」' }, catalog), undefined)
+})
+
+test('手写分镜未列清单的画面也识别唯一全名，保留排除、对白和已绑定的长名称', () => {
+  const catalog: ScriptVideoDeliveryAsset[] = [
+    { id: 'cake', name: '半块黑糠饼', kind: 'prop', image: '/cake.jpg' },
+    { id: 'box', name: '半块黑糠饼包装', kind: 'prop', image: '/box.jpg' },
+    { id: 'flute', name: '旧竹笛', kind: 'prop', image: '/flute.jpg' },
+    { id: 'dog', name: '黄犬', kind: 'creature', image: '/dog.jpg' },
+    { id: 'crowd', name: '山民（群众）', kind: 'character', isCrowd: true, image: '/crowd.jpg' },
+    { id: 'sword', name: '木剑', kind: 'prop', image: '/sword.jpg' },
+    { id: 'sword2', name: '木剑', kind: 'prop', image: '/sword2.jpg' },
+  ]
+  const prompt = '【画面】：山民（群众）带着黄犬。\n【动作】：他放下半块黑糠饼，拿起@半块黑糠饼包装。\n道具：木剑\n【台词】：「看旧竹笛。」'
+  const card = { prompt, duration: 5, manuallyAdded: true as const, shots: [], assetIds: [], excludedAssetIds: ['dog'] }
+  assert.equal(recoverManualAssetReferences(card, catalog), prompt.replace('山民', '@山民').replace('放下半块', '放下@半块'))
+  assert.deepEqual(buildScriptVideoDelivery(card, catalog, { promptMode: 'inline' }).images.map(a => a.id).sort(), ['box', 'cake', 'crowd'])
+  assert.equal(recoverManualAssetReferences({ ...card, preservePromptFormat: true }, catalog), undefined)
+})
 const stylePreset = { id: 'custom' as const, name: '暗调', prefix: '暗调\n\n蓝灰电影质感，禁止字幕。' }
 
 test('两种模式统一只认显式 @，裸名绝不瞎匹配，音频只在【配音指令】里匹配', () => {

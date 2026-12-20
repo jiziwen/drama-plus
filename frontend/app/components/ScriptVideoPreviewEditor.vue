@@ -775,7 +775,7 @@ import { mergeScriptVideoCheckMessages } from '~/utils/scriptVideoCheckMessages'
 import type { useScriptVideoReferenceFrames } from '~/composables/useScriptVideoReferenceFrames'
 import { getPreviewMaterialUse, inspectPreviewCardAssets, inspectPreviewPromptEdit, previewAssetsInEpisode, validatePreviewCards } from '~/utils/scriptVideoPreviewValidation'
 import { editScriptVideoPromptVoiceView, scriptVideoPromptVoiceView } from '~/utils/scriptVideoPromptVoiceView'
-import { getScriptVideoPromptVoices, repeatedScriptVideoImageMentions, sortScriptVideoReferenceAssets, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
+import { getScriptVideoPromptVoices, recoverableManualAssetMentions, repeatedScriptVideoImageMentions, sortScriptVideoReferenceAssets, type ScriptVideoPromptMode } from '../../../backend/src/services/script-video-delivery'
 import { SCRIPT_VIDEO_BLACK_REFERENCE_KEY } from '../../../backend/src/services/script-video-black-reference'
 import { videoReferenceOptions, videoReferenceUrl } from '~/utils/scriptVideoReferenceVideos'
 import { resolveScriptVideoFinalPromptEdit, scriptVideoFinalPromptAssetIds, splitScriptVideoDeliveryPrefix, stripUnboundScriptVideoVoiceGuideRows, syncScriptVideoFinalPromptEditDisplay, type ScriptVideoFinalPromptBinding } from '../../../backend/src/services/script-video-final-prompt-edit'
@@ -1351,7 +1351,20 @@ const assetContext = computed(() => ({
   episodeAssetIds: props.episodeAssetIds,
   assetNameCache: editorAssetNameCache,
 }))
-const editedAssetIds = computed(() => props.card.finalPromptEdit ? scriptVideoFinalPromptAssetIds(props.card.finalPromptEdit, props.assets) : [])
+// 旧稿或资产晚到时，只为展示和参考栏构建同一份正文。打开、切换片段不会触发保存。
+const displayedCard = computed<PreviewCard>(() => {
+  const card = props.card
+  if (!card.manuallyAdded || props.videoVersions?.length || props.completedTaskVideoUrl) return card
+  const hits = recoverableManualAssetMentions(card, props.assets)
+  if (!hits.length) return card
+  const edit = card.finalPromptEdit
+  const { text } = applyMentionEdits(edit?.text ?? card.prompt, hits)
+  return edit ? { ...card, finalPromptEdit: { ...edit, text } } : { ...card, prompt: text }
+})
+const editedAssetIds = computed(() => {
+  const edit = displayedCard.value.finalPromptEdit
+  return edit ? scriptVideoFinalPromptAssetIds(edit, props.assets) : []
+})
 const boundAssetIds = computed(() => {
   const card = props.card
   const ids = getPreviewCardBoundAssetIds(card)
@@ -1615,10 +1628,13 @@ function projectPrompt(card: PreviewCard) {
 function offsetMentions<T extends { start: number; end: number }>(mentions: readonly T[], offset: number) {
   return mentions.filter(hit => hit.start >= offset).map(hit => ({ ...hit, start: hit.start - offset, end: hit.end - offset }))
 }
-const savedPrompt = computed(() => projectPrompt(props.card))
+const savedPrompt = computed(() => projectPrompt(displayedCard.value))
 const promptDraft = shallowRef<PreviewCard>()
-const activePrompt = computed(() => promptDraft.value?.id === props.card.id
-  ? projectPrompt(promptDraft.value) : savedPrompt.value)
+const activePrompt = computed(() => {
+  const draft = promptDraft.value
+  if (draft?.id !== props.card.id) return savedPrompt.value
+  return displayedCard.value !== props.card && draft.prompt === props.card.prompt ? savedPrompt.value : projectPrompt(draft)
+})
 // The textarea still contains the previous display while an IME composes.
 const compositionProjection = shallowRef<ReturnType<typeof projectPrompt>>()
 const promptProjection = computed(() => compositionProjection.value ?? activePrompt.value)
@@ -1691,7 +1707,7 @@ function splitDirectPromptPrefix(text: string, delivery: FinalPromptDelivery, kn
 const finalDraft = shallowRef<DirectPromptDraft>()
 const focusedFinalCardId = ref<string>()
 const lastKnownDirectPrefix = new Map<string, string>()
-const directFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
+const preparedFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
   const cardId = props.card.id
   if (props.card.promptNeedsSync || promptDraft.value?.id === cardId) return
   const delivery = verifiedFinalPrompt.value
@@ -1721,6 +1737,18 @@ const directFinalPrompt = computed<DirectPromptDraft | undefined>(() => {
     return { cardId, delivery: current, text, prefix,
       mentions: edit?.references.filter(reference => reference.named) ?? [] }
   }
+})
+const directFinalPrompt = computed(() => {
+  const draft = preparedFinalPrompt.value
+  const card = displayedCard.value
+  if (!draft || card === props.card) return draft
+  const before = textareaText(props.card.finalPromptEdit?.text ?? props.card.prompt)
+  const after = textareaText(card.finalPromptEdit?.text ?? card.prompt)
+  if (draft.text === before) return { ...draft, text: after }
+  // 已核对过的最终正文可能不含原稿的风格前缀。只更新和底稿相符的内容。
+  if (!card.finalPromptEdit && draft.text === editablePrompt(before).body.trim())
+    return { ...draft, text: editablePrompt(after).body.trim() }
+  return draft
 })
 const directPromptSplit = computed(() => {
   const direct = directFinalPrompt.value
@@ -1812,7 +1840,7 @@ function saveDirectPrompt(draft: DirectPromptDraft, text: string, mentions: Dire
     next.excludedAssetIds = next.excludedAssetIds.filter(id => !restored.has(id))
     if (!next.excludedAssetIds.length) delete next.excludedAssetIds
   }
-  rememberRemovedCharacter(next, draft.text, text)
+  rememberRemovedAsset(next, draft.text, text)
   emit('update', next)
   return directPromptStateKey(next)
 }
@@ -1969,7 +1997,8 @@ function trackedReferenceAssetIds(entry: Extract<PromptHistoryEntry, { kind: 're
 function canApplyPromptEdit(entry?: PromptHistoryEntry) {
   if (!entry) return false
   if (entry.kind === 'direct') return !!directFinalPrompt.value && directPromptStateKey(props.card) === entry.expected
-  if (entry.kind === 'source') return !directFinalPrompt.value && activePrompt.value.view.source === entry.expected
+  if (entry.kind === 'source') return !directFinalPrompt.value && (activePrompt.value.view.source === entry.expected ||
+    displayedCard.value !== props.card && editablePrompt(textareaText(props.card.prompt)).body === entry.expected)
   const tracked = trackedReferenceAssetIds(entry)
   const current = new Set(props.card.assetIds.filter(id => tracked.has(id)))
   return projectAssetsById.value.has(entry.assetId) &&
@@ -2120,7 +2149,8 @@ function beginPromptEdit() {
   const direct = directFinalPrompt.value
   if (direct) {
     focusedFinalCardId.value = props.card.id
-    finalDraft.value = direct
+    // 保留原稿，分批载入的资产可以继续投影到同一份正文。
+    finalDraft.value = preparedFinalPrompt.value
     return
   }
   if (promptDraft.value?.id === props.card.id) return
@@ -2162,10 +2192,15 @@ function completeImageMentions(before: string, text: string, selectionStart: num
     const kept = new Set<number>()
     for (const pos of omittedMarkers) {
       if (pos < left) kept.add(pos)
-      else if (pos >= before.length - right) kept.add(pos + text.length - before.length)
+      else if (pos >= before.length - right) {
+        const moved = pos + text.length - before.length
+        if (text[moved - 1] !== '@') kept.add(moved)
+      }
     }
     omittedMarkers = kept
-    if (before.length === text.length + 1 && before[left] === '@' && left + right === text.length) {
+    // 整段重贴也可能只差一个 @，只有删除后光标停在标记处才是取消引用。
+    if (selectionStart === left && selectionEnd === left && before.length === text.length + 1 &&
+        before[left] === '@' && left + right === text.length) {
       omittedMarkers.add(left)
       return unchanged
     }
@@ -2173,6 +2208,12 @@ function completeImageMentions(before: string, text: string, selectionStart: num
   const hits = repeatedScriptVideoImageMentions(text, props.card, props.assets, assetContext.value, true)
     .filter(hit => !omittedMarkers.has(hit.start))
   if (!hits.length) return unchanged
+  const { text: completed, moved } = applyMentionEdits(text, hits)
+  omittedMarkers = new Set([...omittedMarkers].map(moved))
+  return { text: completed, selectionStart: moved(selectionStart), selectionEnd: moved(selectionEnd) }
+}
+
+function applyMentionEdits(text: string, hits: readonly { start: number; end: number; name: string }[]) {
   let completed = '', cursor = 0
   for (const hit of hits) {
     completed += text.slice(cursor, hit.start) + '@' + hit.name
@@ -2188,9 +2229,21 @@ function completeImageMentions(before: string, text: string, selectionStart: num
     }
     return pos + delta
   }
-  omittedMarkers = new Set([...omittedMarkers].map(moved))
-  return { text: completed + text.slice(cursor), selectionStart: moved(selectionStart), selectionEnd: moved(selectionEnd) }
+  return { text: completed + text.slice(cursor), moved }
 }
+
+// 资产在输入之后才加载完成时，按当前屏幕上的原文移动光标，不覆盖正在输入的内容。
+watch(promptDisplayText, (text, previous) => {
+  if (displayedCard.value === props.card || !promptInput.value?.remapDisplay) return
+  const edit = props.card.finalPromptEdit
+  const previousCard = edit ? { ...props.card, finalPromptEdit: { ...edit, text: previous } } : { ...props.card, prompt: previous }
+  const hits = recoverableManualAssetMentions(previousCard, props.assets)
+  if (!hits.length) return
+  const next = applyMentionEdits(previous, hits)
+  if (text !== next.text) return
+  omittedMarkers = new Set([...omittedMarkers].map(next.moved))
+  promptInput.value.remapDisplay(previous, text, next.moved)
+})
 
 function editPrompt(display: string, input: HTMLTextAreaElement, previousSelection?: PromptSelection, option?: { binding?: ScriptVideoFinalPromptBinding }) {
   if (waitingForFinalPrompt.value) return
@@ -2199,10 +2252,12 @@ function editPrompt(display: string, input: HTMLTextAreaElement, previousSelecti
     if (props.finalPrompt && focusedFinalCardId.value !== props.card.id) {
       emit('update:editingPrompt', true)
       focusedFinalCardId.value = props.card.id
-      finalDraft.value = direct
+      finalDraft.value = preparedFinalPrompt.value
     }
     const edit = completeImageMentions(promptDisplayText.value, display, input.selectionStart, input.selectionEnd)
-    editDirectPrompt(direct, edit.text, previousSelection, option?.binding)
+    if (displayedCard.value !== props.card && edit.text === direct.text && !option?.binding) {
+      saveDirectPrompt(direct, edit.text, direct.mentions)
+    } else editDirectPrompt(direct, edit.text, previousSelection, option?.binding)
     if (display !== edit.text) promptInput.value?.syncDisplay(edit.text, edit.selectionStart, edit.selectionEnd, input.selectionDirection)
     return
   }
@@ -2211,13 +2266,14 @@ function editPrompt(display: string, input: HTMLTextAreaElement, previousSelecti
   const authored = editScriptVideoPromptVoiceView(view, display, input.selectionStart, input.selectionEnd, previousSelection)
   const edit = completeImageMentions(view.source, authored.text, authored.selectionStart, authored.selectionEnd)
   const direction = input.selectionDirection
-  const changed = edit.text !== view.source
+  const changed = edit.text !== view.source || displayedCard.value !== props.card
   lastEdit = { display, source: edit.text, changed: changed || lastEdit?.changed === true }
   // Save authored edits as usual. A save acknowledgement may normalize the
   // stored prompt, but should not replace the active textarea under its caret.
   if (changed) {
     promptDraft.value = updatePrompt(joinPrompt(prefix, edit.text), edit.text)
-    recordPromptEdit({ kind: 'source', snapshot: promptSnapshot(view, previousSelection), expected: activePrompt.value.view.source })
+    if (edit.text !== view.source)
+      recordPromptEdit({ kind: 'source', snapshot: promptSnapshot(view, previousSelection), expected: activePrompt.value.view.source })
   }
   else if (promptDraft.value?.id !== cardId) promptDraft.value = { ...props.card }
   const { view: updated, normalizedOffset: normalize } = activePrompt.value
@@ -2304,15 +2360,15 @@ function preservedPromptAssetIds(nextCard: PreviewCard) {
   ])
 }
 // 删掉最后一个 @ 后，重开旧稿也要尊重这次取消。仍有其他引用或单独选定的素材不受影响。
-function rememberRemovedCharacter(next: PreviewCard, before: string, text: string) {
+function rememberRemovedAsset(next: PreviewCard, before: string, text: string) {
   if (!next.manuallyAdded || !omittedMarkers.size || before.length !== text.length + 1) return
   const pos = [...omittedMarkers].find(i => before[i] === '@' && before.slice(0, i) + before.slice(i + 1) === text)
   if (pos === undefined) return
   const hit = repeatedScriptVideoImageMentions(text, next, props.assets, assetContext.value, true).find(h => h.start === pos)
-  if (!hit || text.includes('@' + hit.name) || preservedPromptAssetIds(next).has(hit.id) ||
-      !props.assets.some(a => a.id === hit.id && a.kind === 'character' && !a.isCrowd)) return
+  if (!hit || preservedPromptAssetIds(next).has(hit.id)) return
   const edit = next.finalPromptEdit ?? { text, references: [] }
-  if (resolveScriptVideoFinalPromptEdit(edit, props.assets).keys.has('image:' + hit.id)) return
+  const keys = resolveScriptVideoFinalPromptEdit(edit, props.assets).keys
+  if (keys.has('image:' + hit.id) || keys.has('audio:' + hit.id)) return
   next.excludedAssetIds = [...new Set([...(next.excludedAssetIds ?? []), hit.id])]
 }
 function reconcilePromptAssetIds(
@@ -2346,7 +2402,7 @@ function updatePrompt(prompt: string, editedBody?: string): PreviewCard {
     next.excludedAssetIds = next.excludedAssetIds.filter(id => !assetIds.has(id))
     if (!next.excludedAssetIds.length) delete next.excludedAssetIds
   }
-  if (editedBody !== undefined) rememberRemovedCharacter(next, promptProjection.value.view.source, editedBody)
+  if (editedBody !== undefined) rememberRemovedAsset(next, promptProjection.value.view.source, editedBody)
   const checked = checkedPromptUpdate(next)
   emit('update', checked)
   return checked
@@ -2370,6 +2426,7 @@ function finishPromptEdit(text: string, blurred = false) {
     if (props.finalPrompt) emit('update:editingPrompt', false)
   }
   const authoredPrompt = joinPrompt(prefix, source)
+  if (blurred && displayedCard.value !== props.card && authoredPrompt === textareaText(displayedCard.value.prompt)) return
   const result = analyzePrompt(authoredPrompt)
   pendingPromptReferenceIds.value = result.pendingReferenceIds
   const saved = savedPrompt.value

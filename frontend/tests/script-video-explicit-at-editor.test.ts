@@ -456,12 +456,97 @@ test('同文重贴第1集-第1段的旧稿，在源稿和最终编辑稿中都�
   }
 })
 
-test('手写分镜主动删除清单中最后一个造型 @ 后重开不补回，重新输入 @ 后恢复', () => {
-  const name = '苏夜_破烂麻衣'
-  const assets: preview.PreviewAsset[] = [{ id: 'linen', name, kind: 'character', assetIdentity: '苏夜｜子资产 2', image: '/linen.png' }]
-  const text = '人物：' + name
-  const marked = '人物：@' + name
+test('手贴第 2 段旧稿和延后加载的道具自动进入编辑区与参考栏，不改原文、不另发保存', async () => {
+  const name = '半块黑糠饼'
+  const stake = { id: 'stake', name: '断裂尖木桩', kind: 'prop' as const, image: '/stake.png' }
+  const cake = { id: 'cake', name, kind: 'prop' as const, image: '/cake.png' }
+  const original = [
+    '分镜1-02-2｜场次1-02（下）｜25秒｜云州城外',
+    '场景：地上散落半截@断裂尖木桩。',
+    '道具：断裂尖木桩、半块黑糠饼、远处云州高大城门',
+    '【动作】：半块黑糠饼掉落。手伸向半块黑糠饼。',
+  ].join('\n')
+  const expected = original.replaceAll(name, '@' + name)
+  for (const mode of ['source', 'body', 'preview'] as const) for (const late of [false, true]) {
+    const card: preview.PreviewCard = { id: 'manual', title: '新的片段', summary: '', duration: 5, manuallyAdded: true,
+      assetIds: ['stake'], shots: [], prompt: original, status: 'draft', version: 1, combat: false,
+      ...(mode === 'body' && { finalPromptEdit: { text: original, bodyOnly: true as const, references: [] } }) }
+    const delivery: FinalPromptDelivery = { source: 'preview', prompt: original, editableBody: original,
+      images: [], audios: [], missingVoices: [] }
+    const props = vue.reactive({ card, assets: late ? [stake] : [stake, cake], episodeAssetIds: ['stake'],
+      tab: 'prompt', promptMode: 'inline', finalPrompt: mode === 'preview' ? { delivery } : undefined })
+    const updates: any[] = []
+    const draw = component.default.setup(props, {
+      expose() {},
+      emit(event: string, next: any) { if (event === 'update') updates.push(next) },
+    })
+    const nodes = () => flatten(draw({}, []))
+    const field = () => nodes().find(n => n.type === menu)
+    const remaps: number[] = []
+    field().ref.r.value = {
+      remapDisplay(from: string, to: string, move: (pos: number) => number) {
+        if (from === original && to === expected) remaps.push(move(original.indexOf('掉落')))
+      },
+      syncDisplay() {}, editingPosition() {}, focusEditor() {},
+    }
+    if (late) assert.equal(field().props['model-value'], original)
+    field().props.onFocus()
+    if (late) {
+      props.assets.push(cake)
+      await vue.nextTick()
+      assert.deepEqual(remaps, [expected.indexOf('掉落')], mode)
+    }
+    assert.equal(field().props['model-value'], expected, mode)
+    assert.ok(nodes().some(node => node.props?.['aria-label'] === '移除参考素材 ' + name), mode)
+    field().props.onCommit(expected, true)
+    assert.equal(field().props['model-value'], expected, mode)
+    assert.equal(card.finalPromptEdit?.text ?? card.prompt, original, mode)
+    assert.equal(updates.length, 0, mode)
+  }
+})
+
+test('粘贴后才加载的道具不打断原稿与最终正文的撤销和重做', async () => {
+  const cake: preview.PreviewAsset = { id: 'cake', name: '半块黑糠饼', kind: 'prop', image: '/cake.png' }
+  const original = '道具：半块黑糠饼'
+  const marked = '道具：@半块黑糠饼'
   for (const direct of [false, true]) {
+    const card: preview.PreviewCard = { id: 'manual', title: '新的片段', summary: '', duration: 5, manuallyAdded: true,
+      assetIds: [], shots: [], prompt: '', status: 'draft', version: 1, combat: false,
+      ...(direct && { finalPromptEdit: { text: '', bodyOnly: true as const, references: [] } }) }
+    const props = vue.reactive({ card, assets: [] as preview.PreviewAsset[], tab: 'prompt', promptMode: 'inline' })
+    const draw = component.default.setup(props, {
+      expose() {},
+      emit(event: string, next: any) { if (event === 'update') props.card = next },
+    })
+    const field = () => flatten(draw({}, [])).find(n => n.type === menu)
+    field().ref.r.value = { syncDisplay() {}, editingPosition() {}, focusEditor() {}, remapDisplay() {} }
+    field().props.onFocus()
+    field().props['onUpdate:modelValue'](original, { selectionStart: original.length, selectionEnd: original.length })
+    await vue.nextTick()
+    assert.equal(field().props['model-value'], original)
+    props.assets.push(cake)
+    await vue.nextTick()
+    assert.equal(field().props['model-value'], marked)
+    assert.equal(field().props.onHistory('undo'), true)
+    assert.equal(field().props['model-value'], '')
+    assert.equal(field().props.onHistory('redo'), true)
+    assert.equal(field().props['model-value'], marked)
+  }
+})
+
+test('手写分镜主动删除清单中最后一个 @ 后重开不补回，重新输入 @ 后恢复', () => {
+  const examples: [string, preview.PreviewAsset][] = [
+    ['人物', { id: 'linen', name: '苏夜_破烂麻衣', kind: 'character', assetIdentity: '苏夜｜子资产 2', image: '/linen.png' }],
+    ['道具', { id: 'cake', name: '半块黑糠饼', kind: 'prop', image: '/cake.png' }],
+    ['人物', { id: 'crowd', name: '流民（群众）', kind: 'character', isCrowd: true, image: '/crowd.png' }],
+    ['场景', { id: 'gate', name: '城门·外景·日', kind: 'scene', image: '/gate.png' }],
+    ['生物', { id: 'fox', name: '雪原白狐', kind: 'creature', image: '/fox.png' }],
+    ['音频', { id: 'wind', name: '寒风实录', kind: 'audio', image: '', voiceAudio: { name: '寒风.wav', url: '/wind.wav' } }],
+  ]
+  for (const [kind, asset] of examples) for (const direct of [false, true]) {
+    const assets = [asset]
+    const text = kind + '：' + asset.name
+    const marked = kind + '：@' + asset.name
     const card: preview.PreviewCard = { id: 'manual', title: '新的片段', summary: '', duration: 5, manuallyAdded: true,
       assetIds: [], shots: [], prompt: direct ? text : marked, status: 'draft', version: 1, combat: false,
       ...(direct && { finalPromptEdit: { text: marked, bodyOnly: true as const, references: [] } }) }
@@ -476,12 +561,21 @@ test('手写分镜主动删除清单中最后一个造型 @ 后重开不补回�
     field().props['onUpdate:modelValue'](text, { selectionStart: 3, selectionEnd: 3 })
     field().props.onCommit(text, true)
     assert.equal(props.card.finalPromptEdit?.text ?? props.card.prompt, text)
-    assert.equal(deliveryModule.recoverManualCostumeReferences(props.card, assets), undefined, direct ? '编辑稿' : '原稿')
+    assert.ok(props.card.excludedAssetIds?.includes(asset.id), asset.name)
+    assert.equal(deliveryModule.recoverManualAssetReferences(props.card, assets), undefined, direct ? '编辑稿' : '原稿')
     field().props.onFocus()
     field().props['onUpdate:modelValue'](marked, { selectionStart: 4, selectionEnd: 4 })
     field().props.onCommit(marked, true)
-    assert.ok(!props.card.excludedAssetIds?.includes('linen'))
-    assert.deepEqual(deliveryModule.buildScriptVideoDelivery(props.card, assets).images.map(item => item.id), ['linen'])
+    assert.ok(!props.card.excludedAssetIds?.includes(asset.id), asset.name)
+    const delivered = deliveryModule.buildScriptVideoDelivery(props.card, assets)
+    const ids = asset.kind === 'audio' ? delivered.voices.map(item => item.asset.id) : delivered.images.map(item => item.id)
+    assert.deepEqual(ids, [asset.id])
+    // 整段粘贴原文只差一个 @ 时不能被当成用户删除引用。
+    field().props.onFocus()
+    const beforePaste = field().props['model-value']
+    field().props['onUpdate:modelValue'](text, { selectionStart: text.length, selectionEnd: text.length },
+      { selectionStart: 0, selectionEnd: beforePaste.length })
+    assert.equal(field().props['model-value'], beforePaste, asset.name)
   }
 })
 

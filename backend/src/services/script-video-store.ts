@@ -30,7 +30,7 @@ import { completeScriptVideoSceneReferences } from './script-video-asset-binding
 import { buildScriptVideoAssetPackage } from './script-video-asset-package.js'
 import { planScriptVideoEpisodeAssets } from './script-video-asset-plan.js'
 import { episodeAssetSourceDigest, scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from './script-video-episode-assets.js'
-import { createScriptVideoVoiceInputReader, getScriptVideoVoiceInputs, recoverManualCostumeReferences, scriptVideoVoiceSource, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from './script-video-delivery.js'
+import { createScriptVideoVoiceInputReader, getScriptVideoMaterialUse, getScriptVideoVoiceInputs, recoverManualAssetReferences, scriptVideoVoiceSource, type ScriptVideoDeliveryAsset, type ScriptVideoDeliveryCard } from './script-video-delivery.js'
 import { sceneGradedStyle } from './script-video-lighting-delivery.js'
 import { buildScriptVideoEpisodeLightingPlan } from './script-video-lighting-plan.js'
 import type { ScriptVideoStoryboardCheckpoint, ScriptVideoStoryboardProgress } from './script-video-ai.js'
@@ -543,6 +543,25 @@ function isLegacyManualCard(card: ScriptVideoCard) {
     Array.isArray(card.shots) && card.shots.some(shot => shot?.id === `${card.id}-shot`)
 }
 
+// 通用的自动标注也会补 @，不能让它在重新保存时改写已有成片的手写片段。
+function preserveManualReferences(card?: ScriptVideoDeliveryCard) {
+  return !!(card?.manuallyAdded && (card.videoUrl || card.videoVersions?.length))
+}
+
+// 手贴清单按整个项目查找。先修复实际发送的正文，再同步本段绑定，不能只把图加到原稿。
+function restoreManualAssetReferences(card: ScriptVideoCard, assets: readonly ScriptVideoDeliveryAsset[], edited = false) {
+  if (!card.manuallyAdded || !assets.length || !Array.isArray(card.assetIds)) return
+  // 直接编辑已出片的正文时，新的内容按草稿匹配，旧视频和版本留在原片段上。
+  const restored = recoverManualAssetReferences(edited ? { ...card, status: 'draft', videoUrl: undefined, videoVersions: undefined } : card, assets)
+  if (!restored) return
+  if (card.finalPromptEdit) card.finalPromptEdit = { ...card.finalPromptEdit, text: restored }
+  else card.prompt = restored
+  const { imageIds, audioIds } = getScriptVideoMaterialUse(
+    Array.isArray(card.shots) ? card : { ...card, shots: [] }, assets,
+  )
+  card.assetIds = [...new Set([...card.assetIds, ...imageIds, ...audioIds])]
+}
+
 // Old drafts can already contain a valid @ token that was saved without its
 // binding. Expose the same effective bindings to reads and edits.
 function restoreSavedPromptReferences(project: ScriptVideoProject, episodes = project.episodes) {
@@ -560,12 +579,8 @@ function restoreSavedPromptReferences(project: ScriptVideoProject, episodes = pr
         const resolvedTitle = resolveCustomSegmentTitle(card.title, card.prompt, card.summary)
         if (resolvedTitle !== card.title) card.title = resolvedTitle
       }
-      if (card.assetPlan || card.preservePromptFormat) continue
-      if (card.manuallyAdded && card.status === 'draft' && !card.videoUrl && !card.videoVersions?.length) {
-        const restored = recoverManualCostumeReferences(card, project.assets)
-        if (restored && card.finalPromptEdit) card.finalPromptEdit = { ...card.finalPromptEdit, text: restored }
-        else if (restored) card.prompt = restored
-      }
+      if (card.assetPlan || card.preservePromptFormat || preserveManualReferences(card)) continue
+      restoreManualAssetReferences(card, project.assets)
       const { prompt: savedPrompt } = card
       if (typeof savedPrompt !== 'string' || !savedPrompt.trim()) continue
       const referenceAudioNames = [...scriptVideoAudioReferences(project.assets, savedPrompt).keys()]
@@ -637,9 +652,10 @@ function cardReferences(card: any, assets: MentionAsset[], production: any, styl
 
 export function normalizeStoredScriptVideoCard(card: ScriptVideoCard, assets: ScriptVideoProject['assets'],
   production?: ScriptVideoProduction, style?: ScriptVideoStylePreset, allowedAssetIds?: ReadonlySet<string>) {
-  if (card.preservePromptFormat) return
+  if (card.preservePromptFormat || preserveManualReferences(card)) return
   if (validStyle(style) && typeof card.prompt === 'string' && card.prompt.trim())
     card.prompt = replaceScriptVideoPromptStyle(card.prompt, style, style, production)
+  restoreManualAssetReferences(card, assets)
   if (allowedAssetIds) {
     // Only intentional bindings may extend a formal episode's reference scope.
     const manualIds = new Set([
@@ -895,6 +911,10 @@ function* sanitizeProjectSteps(
         ...(storyboardTemplateId && { storyboardTemplateId }),
         prompt: normalizedPrompt,
       }
+      const hasHistory = preserveManualReferences(prior)
+      const keepReferences = old?.storyboardMode || preserveFormat || (hasHistory &&
+        normalizedPrompt === normalizedPriorPrompt && sameJson(prior.finalPromptEdit, normalizedCard.finalPromptEdit))
+      if (manual && !keepReferences) restoreManualAssetReferences(normalizedCard, assets, hasHistory)
       if (previous) {
         const oldReferences = new Set(scriptVideoReferencedAssetIds(prior, previous.assets))
         if (scriptVideoReferencedAssetIds(normalizedCard, assets).some(id => !assetIds.has(id) && (!oldReferences.has(id) || oldAssetIds.has(id))))
@@ -914,7 +934,7 @@ function* sanitizeProjectSteps(
         const shotIds = new Set((card.shots || []).map((shot: any) => shot.id))
         normalizedCard.assetOverrides = normalizedCard.assetOverrides.filter((item: any) => shotIds.has(item.shotId))
       }
-      const annotated = old?.storyboardMode || preserveFormat ? normalizedCard : cardReferences(normalizedCard, input.assets, production, style)
+      const annotated = keepReferences ? normalizedCard : cardReferences(normalizedCard, input.assets, production, style)
       const shotsChanged = prior && !sameJson(
         { shots: withoutShotReferences(prior.shots) },
         { shots: withoutShotReferences(card.shots) },

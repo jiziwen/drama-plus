@@ -6,7 +6,7 @@ import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem, isScrip
 import { type ScriptVideoAssetBindingRequirement } from './script-video-asset-scenes.js'
 import { scriptVideoCharacterBase } from './script-video-asset-identity.js'
 import { isScriptVideoSceneQualifier } from './script-video-asset-package.js'
-import { scriptVideoShotHeadings, splitScriptVideoHandoff } from './script-video-asset-scope.js'
+import { isScriptVideoNonvisualMention, scriptVideoAssetScopeRanges, scriptVideoShotHeadings, splitScriptVideoHandoff } from './script-video-asset-scope.js'
 import { declaredScriptVideoSceneName } from './script-video-scene-continuity.js'
 import { bindScriptVideoLighting, manualScriptVideoLightingRanges, sceneGradedStyle, type ScriptVideoLightingRange, type ScriptVideoReferenceLimits } from './script-video-lighting-delivery.js'
 import { extractScriptVideoPromptDuration, resolveScriptVideoCardDuration, scriptVideoCapabilities } from './script-video-capabilities.js'
@@ -49,6 +49,9 @@ export interface ScriptVideoDeliveryAsset {
 
 export interface ScriptVideoDeliveryCard {
   prompt: string
+  status?: string
+  videoUrl?: string
+  videoVersions?: readonly unknown[]
   finalPromptEdit?: ScriptVideoFinalPromptEdit
   duration: number
   assetIds: string[]
@@ -679,8 +682,8 @@ function buildMentionIndex<A extends ScriptVideoDeliveryAsset>(allAssets: readon
   return { byId, audioNames, visualByName, nameAlternation, longerNames, promptUploadIds }
 }
 
-/** 匹配规则：以正文显式 @ 引用为本段唯一资产来源（跳过引号内台词原文）；
- *  已在本段显式 @ 过的资产，其同段内漏掉 @ 的精确全名也会自动补齐匹配，未在本段 @ 的资产绝不匹配；
+/** 统一扫描显式 @ 以及已绑定的完整名称（跳过引号内的台词原文）。
+ *  手写分镜可以通过 declaredImages 传入已核对的清单和画面素材。
  *  角色音频在【配音指令】、【台词】、【信息音频】和对白说话人处匹配。 */
 function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
   body: string,
@@ -804,7 +807,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     matcher.lastIndex = Math.max(end, tokenEnd)
   }
 
-  // 发送时只补齐本段显式 @ 的全名。仅编辑时还允许从手写素材清单建立首次引用。
+  // 新建的手写引用和已有显式引用共用引号、词界与最长名称保护。
   const explicitBoundByExactName = new Map<string, A | 'ambiguous'>()
   const registerExplicitBound = (asset: A | undefined, spelling = asset?.name) => {
     if (!asset || !spelling || asset.kind === 'audio' || excluded.has(asset.id)) return
@@ -1050,11 +1053,12 @@ function scanCardMentions<A extends ScriptVideoDeliveryAsset>(
 
 const declarationKinds = new Map([
   ['道具', 'prop'], ['人物', 'character'], ['角色', 'character'], ['群众', 'crowd'], ['群演', 'crowd'],
-  ['场景', 'scene'], ['背景', 'scene'], ['生物', 'creature'],
+  ['场景', 'scene'], ['背景', 'scene'], ['生物', 'creature'], ['动物', 'creature'],
+  ['音频', 'audio'], ['参考音频', 'audio'], ['音频素材', 'audio'], ['音效', 'audio'],
 ])
 
-function imageDeclarations(text: string, misplaced: Set<number>) {
-  const items = new Map<string, string>()
+function assetDeclarations(text: string, misplaced: Set<number>) {
+  const items: { label: string; kind: string; start?: number }[] = []
   const collect = (value: string, kind: string, offset?: number) => {
     for (const item of splitTopLevelSegments(value, ch => /[、，,；;｜|]/u.test(ch))) {
       let label = item.text.trim().replace(/[。.]$/u, '').trimEnd()
@@ -1064,12 +1068,13 @@ function imageDeclarations(text: string, misplaced: Set<number>) {
         misplaced.add(offset + item.end - 1)
         label = label.slice(0, -1)
       }
-      if (label && !label.startsWith('@')) items.set(label, kind)
+      if (label && !label.startsWith('@')) items.push({ label, kind,
+        start: offset === undefined ? undefined : offset + item.start + item.text.indexOf(label) })
     }
   }
   for (const { 0: line, index } of text.matchAll(/[^\r\n]+/gu)) {
     const plain = line.trimStart().replace(/^(?:[-*+][ \t]+)?\*{0,2}/u, '')
-    const field = /^[【\[]?([\p{Script=Han}]{2})[】\]]?\*{0,2}[ \t]*[：:][ \t]*\*{0,2}(.*)$/u.exec(plain)
+    const field = /^[【\[]?([\p{Script=Han}]{2,4})[】\]]?\*{0,2}[ \t]*[：:][ \t]*\*{0,2}(.*)$/u.exec(plain)
     if (field) {
       const kind = declarationKinds.get(field[1]!)
       if (kind) collect(field[2]!, kind, index + line.length - field[2]!.length)
@@ -1084,7 +1089,7 @@ function imageDeclarations(text: string, misplaced: Set<number>) {
     const pair = names.split(/[ \t]+·[ \t]+/u)
     if (pair.length === 2) {
       collect(pair[0]!, 'scene')
-      collect(pair[1]!, 'character')
+      collect(pair[1]!.replace(/[ \t]+vs[ \t]+|[&＆]/giu, '、'), 'character')
     }
   }
   return items
@@ -1112,11 +1117,44 @@ function* declarationSpellings(label: string, kind: string) {
   }
 }
 
-// 手写清单等价于在「添加素材」里按全名选择。尚未关联本集的造型也可以选，
-// 但不能用本集的另一套造型代替，或从重名素材里猜一个。
-function declaredImageAssets(text: string, assets: readonly ScriptVideoDeliveryAsset[], misplaced: Set<number>) {
-  const items = imageDeclarations(text, misplaced)
-  if (!items.size) return []
+// 手写分镜中，独立的画面或动作行可以补充清单中没列出的资产。跳过梗概、说明、声音和对白。
+function manualVisualRanges(text: string, assets: readonly ScriptVideoDeliveryAsset[]): [number, number][] {
+  const ranges: [number, number][] = []
+  const scopes = scriptVideoAssetScopeRanges(text)
+  const structured = STRUCTURED_STORYBOARD_LINE.test(text.trimStart()) || /(?:^|\n)\s*(?:【[^】]+】|[\p{Script=Han}]{2,6})[：:]/u.test(text)
+  for (const { 0: line, index } of text.matchAll(/[^\r\n]+/gu)) {
+    // 转场说明只认「切入【完整场景名】角色造型」这样的明确标注，不扫描下一段故事概述。
+    if (/^\s*→?(?:承下|衔接|转场)/u.test(line)) {
+      for (const match of line.matchAll(/【@?([^】\r\n]+)】/gu)) {
+        const scene = match[1]!
+        if (!assets.some(a => a.kind === 'scene' && a.name === scene)) continue
+        const end = index + match.index + match[0].length
+        const actorLength = assets.reduce((length, asset) =>
+          asset.kind === 'character' && asset.name.length > length && text.startsWith(asset.name, end)
+            ? asset.name.length : length, 0)
+        ranges.push([end - scene.length - 1, end + actorLength])
+      }
+      continue
+    }
+    const visual = /^\s*(?:[-*+]\s+)?\**(?:[【\[]?(?:画面与动作|画面|动作|运镜|复合运镜|极速动势与拆招|锚定特效与碰撞|环境反馈|开场画面|补充镜头指示)[】\]]?\**\s*[：:]|[【\[]?镜头\s*\d+[】\]]?)/u.exec(line)
+    if (!visual && (structured || /^\s*(?:[←→]|分镜|片段|第\s*\d+\s*[集段]|[^：:\r\n]{1,12}[：:])/u.test(line))) continue
+    const start = index + (visual?.[0].length ?? 0)
+    const end = index + line.length
+    if (start < end && !scopes.some(span => span.start <= start && start < span.end)) ranges.push([start, end])
+  }
+  return ranges
+}
+
+// 清单按类型和全名选择项目资产，不限本集。画面只接受唯一的原名，不以角色简称推断造型。
+function manualAssetCandidates(text: string, assets: readonly ScriptVideoDeliveryAsset[], includeBody: boolean) {
+  const misplaced = new Set<number>()
+  const items = assetDeclarations(text, misplaced)
+  const visualRanges = includeBody ? manualVisualRanges(text, assets) : []
+  const declaredImages: { asset: ScriptVideoDeliveryAsset; spelling: string }[] = []
+  const exactFields: ExplicitMention[] = []
+  const bodyOnlyIds = new Set<string>()
+  const result = { declaredImages, exactFields, bodyOnlyIds, visualRanges, misplaced }
+  if (!items.length && !visualRanges.length) return result
 
   const exact = new Map<string, ScriptVideoDeliveryAsset | null>()
   const variants = new Map<string, ScriptVideoDeliveryAsset | null>()
@@ -1135,8 +1173,7 @@ function declaredImageAssets(text: string, assets: readonly ScriptVideoDeliveryA
     for (const alias of asset.aliases ?? []) add(variants, key(alias.trim()), asset)
     if (asset.isCrowd) add(variants, key(name).replace(/\(群众\)$/u, ''), asset)
   }
-  const matches: { asset: ScriptVideoDeliveryAsset; spelling: string }[] = []
-  for (const [label, kind] of items) {
+  for (const { label, kind, start } of items) {
     for (const spelling of declarationSpellings(label, kind)) {
       const normalized = key(spelling)
       const asset = exact.has(spelling) ? exact.get(spelling) : variants.get(normalized)
@@ -1144,49 +1181,98 @@ function declaredImageAssets(text: string, assets: readonly ScriptVideoDeliveryA
       // 旧造型可能把角色本名记作别名。已有多个造型时，不能仅凭本名选中它。
       if (!exact.has(spelling) && roles.has(normalized) && roles.get(normalized) !== asset) break
       if (asset && (asset.kind === kind || kind === 'crowd' && asset.kind === 'character' && asset.isCrowd) &&
-          exact.get(asset.name.trim()) === asset && !isScriptVideoPromptUpload(asset))
-        matches.push({ asset, spelling })
+          exact.get(asset.name.trim()) === asset && !isScriptVideoPromptUpload(asset)) {
+        // 音频和单字只在明确的清单位置建立引用，不把它们扩大到叙述中的普通词。
+        if (kind === 'audio' || [...spelling].length < 2) {
+          if (start !== undefined) exactFields.push({
+            id: asset.id, name: asset.name, start, end: start + spelling.length, explicit: false,
+            spoken: false, literal: false, usage: kind === 'audio' ? 'audio' : 'visual',
+          })
+        } else declaredImages.push({ asset, spelling })
+      }
       break
     }
   }
-  return matches
+  if (visualRanges.length) {
+    const listed = declaredImages.map(item => item.asset)
+    const declared = new Set(listed.map(asset => asset.id))
+    const visual = visualRanges.map(([start, end]) => text.slice(start, end)).join('\n')
+    for (const [spelling, asset] of exact) {
+      if (!asset || declared.has(asset.id) || asset.kind === 'audio' || !visual.includes(spelling) ||
+          [...spelling].length < 2 || isScriptVideoPromptUpload(asset)) continue
+      // 清单明确指定了另一种形态，不能用省略修饰的词再引入同一主体的默认形态。
+      if (listed.some(other => other.kind === asset.kind &&
+          other.name.startsWith(spelling) && /^[（(_·-]/u.test(other.name.slice(spelling.length)))) continue
+      declaredImages.push({ asset, spelling })
+      bodyOnlyIds.add(asset.id)
+    }
+  }
+  return result
 }
 
-// 用与发送视频相同的精确全名规则扫描编辑框原文，保留原始偏移，不作风格、音色或镜头格式转换。
+function missingAssetMentions(
+  text: string, card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions,
+  includeDeclarations: boolean, recovering: boolean,
+) {
+  const candidates = includeDeclarations ? manualAssetCandidates(text, assets, !!card.manuallyAdded) : undefined
+  if (!candidates?.declaredImages.length && !candidates?.exactFields.length && (recovering || !text.includes('@'))) return []
+  const excluded = new Set(card.excludedAssetIds)
+  const { scan } = scanCardMentions(text, card, assets, options, excluded, { declaredImages: candidates?.declaredImages })
+  const bound = new Set(scan.mentions.filter(hit => hit.explicit && hit.usage !== 'audio').map(hit => hit.id))
+  const hits = scan.mentions.filter(hit => {
+    if (hit.explicit || hit.literal || hit.usage === 'audio') return false
+    if (bound.has(hit.id)) return !recovering
+    if (!candidates?.bodyOnlyIds.has(hit.id)) return true
+    return isInsideSpans(hit.start, candidates.visualRanges) && !isScriptVideoNonvisualMention(text, hit.start, hit.end) &&
+      !/^(?:的)?(?:画里|画中|画像|照片里|照片中)/u.test(text.slice(hit.end))
+  })
+  if (candidates?.exactFields.length) {
+    const quoted = quotedDialogueSpans(text)
+    for (const hit of candidates.exactFields) {
+      if (excluded.has(hit.id) || isInsideSpans(hit.start, quoted) ||
+          scan.mentions.some(m => m.start < hit.end && m.end > hit.start)) continue
+      hits.push(hit)
+    }
+    hits.sort((a, b) => a.start - b.start)
+  }
+  for (const hit of hits) if (candidates?.misplaced.has(hit.end)) hit.end++
+  return hits
+}
+
+// 编辑时保留原始偏移，不作风格或镜头格式转换。预览着色时仅查已绑定的重复项。
 export function repeatedScriptVideoImageMentions(
   text: string, card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[], options: ScriptVideoDeliveryOptions = {},
   includeDeclarations = false,
 ) {
-  const misplaced = new Set<number>()
-  const declared = includeDeclarations ? declaredImageAssets(text, assets, misplaced) : []
-  if (!declared.length && !text.includes('@')) return []
-  const { scan } = scanCardMentions(text, card, assets, options, new Set(card.excludedAssetIds), { declaredImages: declared })
-  const hits = scan.mentions.filter(hit => !hit.explicit && !hit.literal && hit.usage !== 'audio')
-  for (const hit of hits) if (misplaced.has(hit.end)) hit.end++
-  return hits
+  return missingAssetMentions(text, card, assets, options, includeDeclarations, false)
 }
 
-// 旧手写片段可能已保存原稿和一份独立的最终正文。只恢复清单中明确写出的唯一造型全名，
-// 不根据角色简称猜造型，也不把已在原稿引用、后来在最终稿删掉的引用补回去。
-export function recoverManualCostumeReferences(card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[]) {
+// 原稿和最终正文独立保存。恢复只补缺失的首次绑定，保留已绑定素材有意省掉的个别 @，
+// 也不把原稿已引用而在最终正文中取消的素材加回去。
+export function recoverableManualAssetMentions(card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[]) {
   const edit = card.finalPromptEdit
-  if (!card.manuallyAdded || card.assetPlan || card.preservePromptFormat || typeof card.prompt !== 'string' ||
-      (edit && (!edit.bodyOnly || edit.references?.length))) return
+  if (!card.manuallyAdded || card.assetPlan || card.preservePromptFormat || !assets.length ||
+      (card.status && card.status !== 'draft') || card.videoUrl || card.videoVersions?.length ||
+      typeof card.prompt !== 'string' || (edit && !edit.bodyOnly)) return []
   const text = edit?.text ?? card.prompt
-  if (!text || !/(?:人物|角色|分镜|片段|第\s*\d+\s*段)/u.test(text)) return
-  const misplaced = new Set<number>()
-  const declaredImages = declaredImageAssets(text, assets, misplaced).filter(({ asset, spelling }) =>
-    asset.kind === 'character' && !asset.isCrowd && spelling === asset.name &&
-    scriptVideoCharacterBase(asset) !== spelling && !text.includes('@' + spelling) &&
-    (!edit || (card.prompt.includes(spelling) && !card.prompt.includes('@' + spelling))))
-  if (!declaredImages.length) return
-  const missing = new Set(declaredImages.map(item => item.asset.id))
-  const { scan } = scanCardMentions(text, card, assets, {}, new Set(card.excludedAssetIds), { declaredImages })
+  if (!text?.trim()) return []
+  const hits = missingAssetMentions(text, card, assets, {}, true, true)
+  if (!edit || !hits.length) return hits
+  const protectedKeys = new Set(edit.references?.map(ref => ref.key))
+  if (card.prompt.includes('@')) {
+    const { scan } = scanCardMentions(card.prompt, card, assets, {}, new Set(card.excludedAssetIds))
+    for (const hit of scan.mentions) if (hit.explicit)
+      protectedKeys.add((hit.usage === 'audio' ? 'audio:' : 'image:') + hit.id)
+  }
+  return hits.filter(hit => !protectedKeys.has((hit.usage === 'audio' ? 'audio:' : 'image:') + hit.id))
+}
+
+export function recoverManualAssetReferences(card: ScriptVideoDeliveryCard, assets: readonly ScriptVideoDeliveryAsset[]) {
+  const text = card.finalPromptEdit?.text ?? card.prompt
   let cursor = 0, output = ''
-  for (const hit of scan.mentions) {
-    if (hit.explicit || hit.literal || hit.usage === 'audio' || !missing.has(hit.id)) continue
+  for (const hit of recoverableManualAssetMentions(card, assets)) {
     output += text.slice(cursor, hit.start) + '@' + hit.name
-    cursor = hit.end + Number(misplaced.has(hit.end))
+    cursor = hit.end
   }
   if (cursor) return output + text.slice(cursor)
 }
@@ -1195,6 +1281,10 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   card: ScriptVideoDeliveryCard, allAssets: readonly A[], options: ScriptVideoDeliveryOptions,
   index?: ReturnType<typeof buildMentionIndex<A>>,
 ) {
+  const restored = recoverManualAssetReferences(card, allAssets)
+  if (restored) card = card.finalPromptEdit
+    ? { ...card, finalPromptEdit: { ...card.finalPromptEdit, text: restored } }
+    : { ...card, prompt: restored }
   const byId = index?.byId ?? new Map(allAssets.map(asset => [asset.id, asset]))
   const excluded = new Set(card.excludedAssetIds)
   const promptUploadIds = index?.promptUploadIds ?? new Set(allAssets.filter(isScriptVideoPromptUpload).map(asset => asset.id))

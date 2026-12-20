@@ -4,7 +4,9 @@ import path from 'node:path'
 
 // Node's test workers set NODE_TEST_CONTEXT before evaluating ESM imports.
 export const isTestProcess = process.env.NODE_TEST_CONTEXT !== undefined ||
-  process.execArgv.includes('--test') || process.env.NODE_ENV === 'test'
+  process.execArgv.includes('--test') || process.env.NODE_ENV === 'test' ||
+  // 直接用 tsx 或 node 执行测试文件时不会产生 NODE_TEST_CONTEXT。
+  /\.(?:test|spec)\.[cm]?[jt]s$/i.test(process.argv[1] ?? '')
 
 /** Ignore ambient database/storage paths that point outside the test temp directory. */
 export function testStoragePath(value: string | undefined): string | undefined {

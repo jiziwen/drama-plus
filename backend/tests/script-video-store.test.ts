@@ -1276,6 +1276,8 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
 
     const { db, schema } = await import('../src/db/index')
     const now = new Date().toISOString()
+    assert.ok(db.$client.memory || [isolatedDbDir, dir].some(root => db.$client.name === join(root, 'test.sqlite3')),
+      '写入测试模型前必须确认使用本套测试的临时库')
     const [aicost, other, native302, legacy302Ai, legacy302Com] = db.insert(schema.aiServiceConfigs).values([
       { serviceType: 'text', provider: 'openai', name: 'AICost fixture', baseUrl: 'https://www.aicost.me/v1', apiKey: 'fixture', model: '["model-a"]', priority: 1000, createdAt: now, updatedAt: now },
       { serviceType: 'text', provider: 'openai', name: 'Other fixture', baseUrl: 'https://api.example.test/v1', apiKey: 'fixture', model: '["model-a"]', createdAt: now, updatedAt: now },

@@ -9,6 +9,7 @@ import { initSqliteSchema } from './sqlite-schema.js'
 import { maybeAutoImportMysql } from './mysql-import.js'
 import { bindLegacyVideoCliConfigs } from './video-cli-config-bindings.js'
 import { isTestProcess, testStoragePath } from '../utils/test-storage.js'
+import { protectLiveConfigs } from './protect-live-configs.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // src/db → 上三级为仓库根（与 utils/paths.ts 的推断层级一致）
@@ -35,6 +36,7 @@ export function initDb() {
 }
 
 initDb()
+if (!isTestProcess) protectLiveConfigs(sqlite)
 
 // MySQL 老用户一次性自动迁移：仅在显式配置 MySQL + 空库 + 无标记时触发（详见 mysql-import.ts 头注释）
 if (!isTestProcess) await maybeAutoImportMysql(sqlite, dbPath)

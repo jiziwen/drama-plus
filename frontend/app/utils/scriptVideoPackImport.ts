@@ -104,6 +104,18 @@ export function commitScriptVideoPack(projectId: string, file: File, conflictPol
   )
 }
 
+export function createProjectFromScriptVideoPack(
+  file: File,
+  options?: { projectTitle?: string; conflictPolicy?: PackConflictPolicy; overwriteExistingMedia?: boolean },
+) {
+  const form = buildPackForm(file, options?.conflictPolicy ?? 'update', options?.overwriteExistingMedia ?? false)
+  if (options?.projectTitle?.trim()) form.append('projectTitle', options.projectTitle.trim())
+  return api.post<{ project: { id: string; title: string }; summary: PackCommitSummary }>(
+    '/script-video/import-pack/create-project',
+    form,
+  )
+}
+
 function parseDownloadFilename(header: string | null, fallback: string): string {
   if (!header) return fallback
   const utf8Match = /filename\*=UTF-8''([^;]+)/iu.exec(header)

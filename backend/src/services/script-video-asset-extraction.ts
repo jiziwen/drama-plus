@@ -35,7 +35,7 @@ import {
 import { loadScriptVideoAssetSkill } from './script-video-skill.js'
 import { receiveScriptVideoModelStream, ScriptVideoInterruptedStreamError } from './script-video-model-stream.js'
 import { scanScriptVideoSourceEvidence, scriptVideoSourceQuoteSupportsAsset } from './script-video-source-evidence.js'
-import { AGY_CLI_TEXT_TIMEOUT_MS, SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
+import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
 import {
   isScriptVideoVoiceAssetKind,
   readScriptVideoVoiceObservation,
@@ -49,8 +49,6 @@ import {
 import { isTextModelInputLimit } from './text-model-input-limit.js'
 import { isUnbilledEmptyUpstreamError } from './script-video-model-error.js'
 import type { ScriptVideoAssetExtractionTemplate } from './script-video-asset-extraction-mode.js'
-import { createAgyWarmAssetExtractionRunner } from './agy-asset-extraction-session.js'
-import { isAgyCliConfigId } from './agy-cli-access.js'
 import { textModelJsonOptions } from './text-model-structured-output.js'
 
 const kinds = ['character', 'scene', 'prop', 'creature'] as const
@@ -236,14 +234,8 @@ async function createRunner(input: ExtractionInput): Promise<ScriptVideoAssetExt
   const resolved = await resolveScriptVideoTextModel(input.model, input.configId, false).catch((cause) => {
     throw new Error('所选文字模型不可用，请核对项目模型和服务配置。', { cause })
   })
-  const isAgyCli = isAgyCliConfigId(input.configId)
-  if (isAgyCli) {
-    const warmRun = createAgyWarmAssetExtractionRunner(resolved.model.modelId)
-    return ({ instructions, message, signal }) =>
-      warmRun({ instructions, message, signal, responseFormat: extractionJsonOptions.responseFormat })
-  }
   return async ({ instructions, message, signal }) => {
-    const timeout = AbortSignal.timeout(isAgyCli ? AGY_CLI_TEXT_TIMEOUT_MS : SCRIPT_VIDEO_TEXT_TIMEOUT_MS)
+    const timeout = AbortSignal.timeout(SCRIPT_VIDEO_TEXT_TIMEOUT_MS)
     const controller = new AbortController()
     const deadline = AbortSignal.any([signal, timeout, controller.signal])
     try {
@@ -256,7 +248,7 @@ async function createRunner(input: ExtractionInput): Promise<ScriptVideoAssetExt
         abortSignal: deadline,
         ...extractionJsonOptions,
       } satisfies Parameters<typeof resolved.model.doGenerate>[0]
-      const useNonStreaming = Boolean(resolved.preferNonStreaming || isAgyCli)
+      const useNonStreaming = Boolean(resolved.preferNonStreaming)
       const result = useNonStreaming
         ? await resolved.model.doGenerate(options)
         : await receiveScriptVideoModelStream(resolved.model, options)
@@ -300,7 +292,6 @@ function chunkText(pointer: ChunkPointer, source: Source): Chunk {
 }
 
 const INITIAL_SCENE_CHUNK_CHARS = 1_800
-const AGY_CLI_INITIAL_SCENE_CHUNK_CHARS = 10_000
 const DEFAULT_STREAM_RETRY_DELAYS_MS: readonly number[] = [2_000, 5_000]
 const SLOW_STREAM_SPLIT_THRESHOLD_CHARS = 1_500
 
@@ -1399,8 +1390,7 @@ export async function extractScriptVideoAssets(
   const signal = input.signal ?? new AbortController().signal
   signal.throwIfAborted()
   const sources = input.sources.map(source => ({ ...source, script: source.script.trim() }))
-  const chunkLimit = isAgyCliConfigId(input.configId) ? AGY_CLI_INITIAL_SCENE_CHUNK_CHARS : INITIAL_SCENE_CHUNK_CHARS
-  const initial = initialChunks(sources, chunkLimit)
+  const initial = initialChunks(sources, INITIAL_SCENE_CHUNK_CHARS)
   if (!initial.length && !input.checkpoint) return []
   const known = input.existingAssets.flatMap<KnownAsset>((asset) => {
     if (!kinds.includes(asset.kind as AssetKind)) return []

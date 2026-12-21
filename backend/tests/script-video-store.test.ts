@@ -855,14 +855,14 @@ test('视频制作预检按保留的片段校验，允许主动删去原稿的�
 test('风格预设接口按全局设置顺序返回预设，并将空模板放在末尾', async () => fixture(async store => {
   const { createScriptVideoRoutes } = await import('../src/routes/script-video.js')
   const { stylePresetSeeds } = await import('../src/db/sqlite-schema.js')
-  const { agySettingsStylePresetId } = await import('../src/services/agy-workflow-style.js')
+  const { globalSettingsStylePresetId } = await import('../src/services/script-video-global-style.js')
   const app = createScriptVideoRoutes(store)
   const response = await app.request('http://localhost/style-presets')
   assert.equal(response.status, 200)
   const { data } = await response.json() as { data: unknown }
   const expected = [...stylePresetSeeds]
     .sort((a, b) => a.sortOrder - b.sortOrder)
-    .map(({ value, name, prompt }) => ({ id: agySettingsStylePresetId(value), name, prefix: prompt }))
+    .map(({ value, name, prompt }) => ({ id: globalSettingsStylePresetId(value), name, prefix: prompt }))
   assert.ok(expected.length > 0 && expected.every(preset => preset.prefix.trim().length > 0))
   assert.deepEqual(data, [...expected, { id: 'empty', name: '空模板', prefix: '' }])
 }))

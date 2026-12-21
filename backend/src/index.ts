@@ -24,8 +24,6 @@ import { createNovelStoryboardRoutes } from './routes/novel-storyboard.js'
 import aiChat from './routes/ai-chat.js'
 import jimeng from './routes/jimeng.js'
 import libtv, { libtvCallbackRoutes } from './routes/libtv.js'
-import agyCli from './routes/agy-cli.js'
-import { createAgyWorkflowRoutes } from './routes/agy-workflow.js'
 import siteSession, { requireLocalSiteSession } from './routes/site-session.js'
 import { createUserGroupRoutes } from './routes/user-groups.js'
 import { attachRequestOwnerContext } from './services/user-access.js'
@@ -101,8 +99,6 @@ api.route('/novel-storyboard', createNovelStoryboardRoutes())
 api.route('/ai-chat', aiChat)
 api.route('/jimeng', jimeng)
 api.route('/libtv', libtv)
-api.route('/agy-cli', agyCli)
-api.route('/agy-workflow', createAgyWorkflowRoutes(scriptVideoStore))
 
 app.route('/api/v1', api)
 

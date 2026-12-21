@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { scriptVideoCharacterBase, scriptVideoCharacterName } from './script-video-asset-identity.js'
 import type { ScriptVideoProject } from './script-video-store.js'
 import { SCRIPT_VIDEO_TEXT_TIMEOUT_MS } from './script-video-text-timeout.js'
-import { parseTextSelectionKey, resolveScriptVideoTextSelection } from './agy-cli-access.js'
+import { parseTextSelectionKey, resolveScriptVideoTextSelection } from './script-video-text-selection.js'
 import type { ScriptVideoVoiceDescription } from './script-video-types.js'
 import {
   formatScriptVideoVoiceDescription,

@@ -14,7 +14,9 @@ import {
   type DramaPackExportFormat,
 } from '../services/script-video-pack-export.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
-import { success } from '../utils/response.js'
+import { resolvePackStylePreset } from '../services/script-video-pack-fields.js'
+import { resolveAccessContext, resolveCreateOwner } from '../services/user-access.js'
+import { created, success } from '../utils/response.js'
 import { MAX_PACK_UPLOAD_BYTES } from '../services/script-video-pack-parser.js'
 
 function parseConflictPolicy(raw: unknown): DramaPackConflictPolicy {
@@ -23,6 +25,8 @@ function parseConflictPolicy(raw: unknown): DramaPackConflictPolicy {
 
 async function readIncomingPack(c: Context): Promise<{
   parsed: ParsedDramaPack
+  projectTitle?: string
+  ownerGroupId?: string
   conflictPolicy: DramaPackConflictPolicy
   overwriteExistingMedia: boolean
   overwriteIds?: string[]
@@ -42,8 +46,12 @@ async function readIncomingPack(c: Context): Promise<{
     }
     const buffer = Buffer.from(await upload.arrayBuffer())
     const parsed = await parseDramaPackUpload(buffer, upload.name || 'drama-pack.json')
+    const rawTitle = form.get('projectTitle')
+    const rawGroup = form.get('ownerGroupId')
     return {
       parsed,
+      ...(typeof rawTitle === 'string' && rawTitle.trim() ? { projectTitle: rawTitle.trim() } : {}),
+      ...(typeof rawGroup === 'string' && rawGroup.trim() ? { ownerGroupId: rawGroup.trim() } : {}),
       overwriteIds: form.getAll('overwriteId').filter((v): v is string => typeof v === 'string'),
       restoreLinks: form.get('restoreLinks') === 'true',
       conflictPolicy: parseConflictPolicy(form.get('conflictPolicy')),
@@ -55,11 +63,14 @@ async function readIncomingPack(c: Context): Promise<{
   if (!body || typeof body !== 'object') {
     throw new ScriptVideoStoreError('请提供有效的制作包 JSON 数据', 400, 'INVALID_PACK')
   }
-  const rawPack = 'pack' in body ? (body as Record<string, unknown>).pack : body
+  const obj = body as Record<string, unknown>
+  const rawPack = 'pack' in obj ? obj.pack : body
   return {
     parsed: parseDramaPackJsonInput(rawPack),
-    conflictPolicy: parseConflictPolicy((body as Record<string, unknown>).conflictPolicy),
-    overwriteExistingMedia: (body as Record<string, unknown>).overwriteExistingMedia === true,
+    ...(typeof obj.projectTitle === 'string' && obj.projectTitle.trim() ? { projectTitle: obj.projectTitle.trim() } : {}),
+    ...(typeof obj.ownerGroupId === 'string' && obj.ownerGroupId.trim() ? { ownerGroupId: obj.ownerGroupId.trim() } : {}),
+    conflictPolicy: parseConflictPolicy(obj.conflictPolicy),
+    overwriteExistingMedia: obj.overwriteExistingMedia === true,
   }
 }
 
@@ -68,6 +79,25 @@ export function registerScriptVideoPackImportRoutes(
   store: ScriptVideoStore,
   respondError: (c: Context, error: unknown) => Response,
 ) {
+  // One-click create a brand-new project directly from any Stage 1/2/3 drama-pack (.json or .zip)
+  app.post('/import-pack/create-project', async (c) => {
+    try {
+      const ctx = resolveAccessContext(c)
+      const { parsed, projectTitle, ownerGroupId, conflictPolicy, overwriteExistingMedia } = await readIncomingPack(c)
+      const owner = resolveCreateOwner(ctx, ownerGroupId)
+      const title = projectTitle || parsed.pack.project?.title?.trim() || '新建导入短剧项目'
+      const initialStyle = resolvePackStylePreset(parsed.pack.project?.stylePreset)
+      const createdProject = await store.create(title, initialStyle, owner)
+      const result = await commitDramaPackImport(store, createdProject.id, parsed, {
+        conflictPolicy,
+        overwriteExistingMedia,
+      })
+      return created(c, result)
+    } catch (error) {
+      return respondError(c, error)
+    }
+  })
+
   app.post('/projects/:id/export-asset-pack', async c => {
     try {
       const body = await c.req.json().catch(() => null)

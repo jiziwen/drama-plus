@@ -1,10 +1,5 @@
 import { z } from 'zod'
-import { isAgyCliConfigId } from './agy-cli-access.js'
 import { ScriptVideoAIError } from './script-video-types.js'
-
-export const AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE = 2
-const MIN_AGY_CUSTOM_STORYBOARD_BATCH_SIZE = 1
-const MAX_AGY_CUSTOM_STORYBOARD_BATCH_SIZE = 4
 
 const nonEmptyText = z.string().trim().min(1)
 const dialogueBoundarySchema = z.object({
@@ -38,13 +33,8 @@ export type CustomRollingBatchResult = {
   episodeCompleted: boolean
 }
 
-export function resolveCustomTemplateBatchSize(configId?: number): number {
-  if (!isAgyCliConfigId(configId)) return 1
-  const raw = process.env.AGY_STORYBOARD_BATCH_SIZE?.trim()
-  if (!raw) return AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE
-  const parsed = Number.parseInt(raw, 10)
-  if (!Number.isFinite(parsed)) return AGY_CLI_CUSTOM_STORYBOARD_BATCH_SIZE
-  return Math.min(MAX_AGY_CUSTOM_STORYBOARD_BATCH_SIZE, Math.max(MIN_AGY_CUSTOM_STORYBOARD_BATCH_SIZE, parsed))
+export function resolveCustomTemplateBatchSize(_configId?: number): number {
+  return 1
 }
 
 export function nextCustomBatchSizeAfterFailure(

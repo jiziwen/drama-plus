@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { getAbsolutePath, saveUploadedFile } from '../utils/storage.js'
+import { episodeAssetSourceDigest } from './script-video-episode-assets.js'
 import { reconcileImportedPackEpisodeAssets } from './script-video-pack-episode-assets.js'
 import { createPackVideoImporter } from './script-video-pack-videos.js'
 import {
@@ -388,7 +389,10 @@ export async function commitDramaPackImport(
         return target && (!target.baseAssetId || transfer.overwriteIds.has(target.id))
       }) : parsed.pack.assets
       linkPackBaseAssets(baseRows, packNameToId, project.assets, warnings)
-      const linkedEpisodes = transfer?.restoreLinks ? applyTransferLinks(project, parsed.pack, targets) : 0
+      const isPureAssetStagePack = !transfer && parsed.pack.episodes.length === 0 && parsed.pack.assets.length > 0
+      const linkedEpisodes = (transfer?.restoreLinks || isPureAssetStagePack)
+        ? applyTransferLinks(project, parsed.pack, targets)
+        : 0
 
       const resolveAssetIdsByNames = (names?: readonly string[]) => {
         const ids: string[] = []
@@ -413,6 +417,7 @@ export async function commitDramaPackImport(
           skippedEpisodes++
           continue
         }
+        const isExistingUpdate = Boolean(target)
         if (target) {
           updatedEpisodes++
         } else if (starter && !starterConsumed) {
@@ -425,29 +430,30 @@ export async function commitDramaPackImport(
           createdEpisodes++
         }
 
-        const scriptText = incomingEp.script.trim()
+        const incomingScript = incomingEp.script.trim()
+        const prevScript = isExistingUpdate ? String(target.script || '').trim() : ''
+        const preserveExistingScript = isExistingUpdate && !incomingScript && Boolean(prevScript)
+        const scriptText = preserveExistingScript ? prevScript : incomingScript
         const hasSegments = incomingEp.segments.length > 0
+        const preserveExistingCards = isExistingUpdate && !hasSegments && Array.isArray(target.cards) && target.cards.length > 0
+        const prevAssetDigest = isExistingUpdate ? target.assetSourceDigest : undefined
+        const prevAssetReady = Boolean(prevScript && prevAssetDigest && prevAssetDigest === episodeAssetSourceDigest(prevScript))
+
         target.number = incomingEp.number
-        target.title = incomingEp.title
+        target.title = incomingEp.title.trim() || target.title
         target.script = scriptText
         target.confirmedScript = scriptText
-        target.confirmed = Boolean(scriptText) || hasSegments
-        target.outlineConfirmed = hasSegments
-        target.stage = hasSegments ? 'production' : 'materials'
+        target.confirmed = Boolean(scriptText) || hasSegments || preserveExistingCards
+        if (!preserveExistingCards) {
+          target.outlineConfirmed = hasSegments
+          target.stage = hasSegments ? 'production' : 'materials'
+        }
         target.storyboardMode = incomingEp.storyboardMode || target.storyboardMode || 'original'
 
         const episodeAssetSet = new Set<string>(resolveAssetIdsByNames(incomingEp.assetNames))
         const cards: ScriptVideoCard[] = []
         for (const [idx, seg] of incomingEp.segments.entries()) {
-          const card = buildImportedPackCard(
-            seg,
-            idx,
-            incomingEp.number,
-            packNameToId,
-            project.assets,
-            resolveAssetIdsByNames,
-            warnings,
-          )
+          const card = buildImportedPackCard(seg, idx, incomingEp.number, packNameToId, project.assets, resolveAssetIdsByNames, warnings)
           await restoreVideos(seg, card)
           for (const id of card.assetIds) episodeAssetSet.add(id)
           cards.push(card)
@@ -465,14 +471,16 @@ export async function commitDramaPackImport(
         target.production = hasSegments
           ? buildPackProduction(project, project.assets, resolvedAssetIds, epStylePreset)
           : (epStylePreset ? { ...(target.production || {}), stylePreset: epStylePreset } : target.production)
-        target.cards = cards
-        target.selectedCardId = cards[0]?.id || ''
-        target.tasks = []
+        if (!preserveExistingCards) {
+          target.cards = cards
+          target.selectedCardId = cards[0]?.id || ''
+          target.tasks = []
+        }
 
         reconcileImportedPackEpisodeAssets({
           episode: target,
           scriptText,
-          hasSegments,
+          hasSegments: hasSegments || preserveExistingCards,
           explicitAssetNames: incomingEp.assetNames,
           sourceDigest: incomingEp.assetSourceDigest,
           bundledReferences: referencedNames.every(name => packNameToId.has(normalizePackKey(name))),
@@ -480,6 +488,10 @@ export async function commitDramaPackImport(
           resolvedAssetIds,
           projectAssets: project.assets,
         })
+        if (preserveExistingScript && prevAssetReady && parsed.pack.assets.length === 0) {
+          target.assetExtractionReady = true
+          if (prevAssetDigest) target.assetSourceDigest = prevAssetDigest
+        }
         importedSegments += cards.length
         importedEpisodeIds.push(target.id)
       }

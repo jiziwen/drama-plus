@@ -92,3 +92,11 @@ python3 .agents/skills/novel-to-standard-script/scripts/export_bundle.py \
 ```
 
 若 `validate_script.py` 报告任何错误（如场头未换行、漏加 `△`、口播混入 `_服装`、场景出现第 4 段或非法时段、台词字数偏差、残留 `** **` 或时长字样），**必须立即修复至 0 Error 后再向用户交付汇总文件**。
+
+---
+
+## 原生三段独立包桥接（阶段 1：`01_剧本包.drama-pack.json`）
+
+在 `drama-plus` 仓库内执行小说转剧本时，优先配合 `.agents/skills/drama-plus-bridge/SKILL.md` 的 0-Token CLI 执行：
+1. 开工前先运行 `npm --prefix backend exec -- tsx .agents/skills/drama-plus-bridge/scripts/cli.ts styles` 确认用户所选画风预设，并运行 `status --drama "<剧名>"` 检查断点；长篇小说用 `chunk-novel` + `slice-windows` 零 Token 拆章切片，子代理委派严控 **≤ 2 路温和并发** 与 **≤ 60% 上下文**。
+2. 全部 `epNNN.md` 通过 `validate_script.py`（0 Error）后，运行 `pack-stage1 --drama "<剧名>" --style "<画风>"` 生成标准 `<剧名>_01_剧本包.drama-pack.json`（网页可直拖建项，或按用户要求运行 `push-pack --create` 一键直推小李短剧）。

@@ -49,6 +49,7 @@ data/local-runtime/
 data/storage/
 data/libtv/
 data/workspace/
+data/agy-studio/
 
 # Config
 configs/config.yaml

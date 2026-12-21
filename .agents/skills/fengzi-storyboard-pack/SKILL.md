@@ -132,3 +132,10 @@ python "d:\code\my\drama-plus\.agents\skills\fengzi-storyboard-pack\scripts\mult
 2. 统计总表（集数、批次数、段数、镜数、总时长、战斗冲击段数、去重 `@资产` 数）；
 3. 完整性与底层模型核验结果（确认 0 缺失、0 重复、0 Schema 报错、100% 目标模型零降级）；
 4. 小李短剧一键导入说明：**项目设置 → 导入制作包** 拖入合并 `.json`（不勾选覆盖已有素材即可自动按 `@资产名` 绑定已有参考图与音色）。
+
+## 原生三段独立包桥接（阶段 3：`03_分镜包.drama-pack.json`）
+
+当小李短剧中已完成阶段 1（剧本）与阶段 2（资产生图与配音）后，在官方 Antigravity 内配合 `.agents/skills/drama-plus-bridge/SKILL.md` 执行：
+1. 先运行 `npm --prefix backend exec -- tsx .agents/skills/drama-plus-bridge/scripts/cli.ts pull-project --project "<projectId或剧名>" --work-dir "data/agy-studio/<剧名>"`，0-Token 导出项目定稿剧本 `episodes-input.md` 与真实资产白名单 `storyboard-out/_pipeline/project_assets_whitelist.json` + `project_assets_brief.md`（自动携带项目锁定画风画质头与群演白名单）。
+2. 在官方 Antigravity 内按 **≤ 2 路温和并发、单子代理 2–3 集（≤60% 上下文）** 生成分镜（已存在的 `epNNN_*_分镜导入包.json` 断点续跑自动跳过），逐集运行 `qc_and_pack.py --project-assets` 过 12 重硬门禁并合并 `merged-pack.json`。
+3. 运行 `pack-stage3 --drama "<剧名>" --merged "data/agy-studio/<剧名>/storyboard-out/merged-pack.json"` 生成标准 `<剧名>_03_分镜包.drama-pack.json`（网页可直拖无损导入，或运行 `push-pack --project "<projectId>"` 一键直推，100% 保留原剧本、已生资产图与角色配音）。

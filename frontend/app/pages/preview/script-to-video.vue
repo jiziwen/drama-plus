@@ -78,14 +78,13 @@
           <button
             v-if="selectedProjectId"
             type="button"
-            class="btn btn-sm vp-agy-workbench-btn"
-            :disabled="!agyLocal"
-            :title="agyLocal ? undefined : 'Agy Agent 工作台仅限本机使用'"
+            class="btn btn-sm"
             aria-haspopup="dialog"
-            @click="agyWorkbenchOpen = true"
+            title="增量导入 01 剧本包 / 02 资产包 / 03 分镜包（自动保留已生图片、配音与剧本）"
+            @click="dialog = 'pack-import'"
           >
-            <Sparkles :size="14" aria-hidden="true" />
-            <span>Agy Agent 工作台</span>
+            <Package :size="14" aria-hidden="true" />
+            <span>导入制作包</span>
           </button>
           <button
             ref="workspaceActionsTrigger"
@@ -2103,16 +2102,6 @@
         </div>
       </dialog>
     </Teleport>
-    <ScriptVideoAgyWorkbenchModal
-      v-if="agyLocal"
-      :open="agyWorkbenchOpen"
-      :project-id="selectedProjectId"
-      :current-episode-number="currentEpisode?.number || 1"
-      @close="agyWorkbenchOpen = false"
-      @open-assets="agyWorkbenchOpen = false; dialog = 'assets'"
-      @open-style="openStyleFromAgyWorkbench"
-      @updated="refreshProject(selectedProjectId, selectedEpisodeId)"
-    />
   </div>
 </template>
 
@@ -2161,7 +2150,6 @@ import { referenceAudioError, type PickedAudio } from '~/utils/scriptVideoAudioP
 import ScriptVideoManagedAssetCreateCard from '~/components/ScriptVideoManagedAssetCreateCard.vue'
 import ScriptVideoManagedAssetCopyForm from '~/components/ScriptVideoManagedAssetCopyForm.vue'
 import ScriptVideoEpisodePreview from '~/components/ScriptVideoEpisodePreview.vue'
-import ScriptVideoAgyWorkbenchModal from '~/components/ScriptVideoAgyWorkbenchModal.vue'
 import {
   createManagedPlaceholderAsset,
   inheritPrimaryAssetVoiceFields,
@@ -2256,8 +2244,6 @@ import { aiConfigAPI, galleryAssetAPI, uploadAPI } from '~/composables/useApi'
 import { prepareImageUpload } from '~/utils/prepareImageUpload'
 import { useProjectVoiceWork, type VoiceWorkItem } from '~/composables/useProjectVoiceWork'
 import { resolveTextModelSelection } from '~/utils/text-model-selection'
-import { agyLocal } from '~/utils/agyAvailability'
-import { fetchAgyCliTextOptions } from '~/utils/agyCliClient'
 import type { ExistingScriptEpisode, PlannedScriptImportItem } from '~/utils/scriptVideoScriptImport'
 import type { ProjectSettingsTab } from '~/components/ScriptVideoProjectSettingsModal.vue'
 import type {
@@ -2613,17 +2599,14 @@ async function loadTextModelOptions() {
   const version = ++textOptionsVersion
   const pending = (async () => {
     try {
-      const [configs, agyOptions] = await Promise.all([
-        aiConfigAPI.list('text').catch(() => []) as Promise<Array<{
-          id: number
-          name: string
-          provider: string
-          is_active?: boolean
-          model: string | string[]
-          global_default_model?: string | null
-        }>>,
-        fetchAgyCliTextOptions(),
-      ])
+      const configs = await (aiConfigAPI.list('text').catch(() => []) as Promise<Array<{
+        id: number
+        name: string
+        provider: string
+        is_active?: boolean
+        model: string | string[]
+        global_default_model?: string | null
+      }>>)
       if (!alive || version !== textOptionsVersion) return
       const options: TextModelChoice[] = []
       let defaultKey = ''
@@ -2641,9 +2624,6 @@ async function loadTextModelOptions() {
       if (defaultKey) {
         const index = options.findIndex(option => option.key === defaultKey)
         if (index > 0) options.unshift(...options.splice(index, 1))
-      }
-      for (const option of agyOptions) {
-        if (!options.some(existing => existing.key === option.key)) options.push(option)
       }
       textOptions.value = options
     } catch { /* Keep previous options if config endpoint is temporarily unreachable. */ }
@@ -4512,8 +4492,6 @@ const diskQueues = new Map<string, Promise<void>>()
 const draftTimers = new Map<string, ReturnType<typeof setTimeout>>()
 const timersForRetry = new Map<string, ReturnType<typeof setTimeout>>()
 const sharedLoaded = new Map<string, number>()
-const agyWorkbenchOpen = ref(false)
-const reopenAgyWorkbenchAfterStyle = ref(false)
 const projectAssetsDigests = new Map<string, string>()
 let draftAccount = ''
 let tabId = ''
@@ -5907,18 +5885,6 @@ function openProjectDialog() {
   void loadStylePresets()
   if (typeof loadSavedCustomStylePresets === 'function') void loadSavedCustomStylePresets()
 }
-function openStyleFromAgyWorkbench() {
-  agyWorkbenchOpen.value = false
-  reopenAgyWorkbenchAfterStyle.value = true
-  openStyleDialog()
-  if (dialog.value !== 'style') reopenAgyWorkbenchAfterStyle.value = false
-}
-watch(dialog, (next, prev) => {
-  if (prev === 'style' && next === null && reopenAgyWorkbenchAfterStyle.value) {
-    reopenAgyWorkbenchAfterStyle.value = false
-    agyWorkbenchOpen.value = true
-  }
-})
 function openStyleDialog() {
   if (!requireSharedProjectEdit()) return
   styleProjectId.value = currentProject.value.id

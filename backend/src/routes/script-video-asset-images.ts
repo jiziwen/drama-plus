@@ -14,7 +14,7 @@ import { assertImageMode, resolveMediaConfig, validateReferenceImages } from '..
 import { projectModelOptions, projectModelSelection, type ProjectModelSelection } from '../services/project-model-options.js'
 import { scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt, upgradeLegacyCharacterLayout } from '../services/script-video-asset-image-prompt.js'
 import { rewriteScriptVideoMidjourneyScene } from '../services/script-video-midjourney-scene-rewrite.js'
-import { parseTextSelectionKey, resolveScriptVideoTextSelection } from '../services/agy-cli-access.js'
+import { parseTextSelectionKey, resolveScriptVideoTextSelection } from '../services/script-video-text-selection.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
 import type { ScriptVideoAssetImageFields } from '../services/script-video-types.js'
 import { safeTaskError } from '../services/video-download.js'

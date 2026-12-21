@@ -1,5 +1,5 @@
 import { stripCharacterLayout } from '../services/script-video-asset-image-prompt.js'
-import { resolveLatestProjectStylePreset } from '../services/agy-workflow-style.js'
+import { resolveLatestProjectStylePreset } from '../services/script-video-global-style.js'
 import { randomUUID } from 'node:crypto'
 import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
@@ -37,7 +37,7 @@ import { isSameScriptVideoSceneAssetVersion, scriptVideoSceneAssetVersionKey } f
 import { ScriptVideoStoreError, type ScriptVideoProject, type ScriptVideoStore } from '../services/script-video-store.js'
 import { scriptVideoEpisodeAssetScript, scriptVideoEpisodeAssetsReady } from '../services/script-video-episode-assets.js'
 import { safeTaskError } from '../services/video-download.js'
-import { resolveScriptVideoTextSelection } from '../services/agy-cli-access.js'
+import { resolveScriptVideoTextSelection } from '../services/script-video-text-selection.js'
 
 const MAX_SCRIPT_BYTES = 16 * 1024 * 1024
 export const DEFAULT_ASSET_EXTRACTION_CONCURRENCY = 5

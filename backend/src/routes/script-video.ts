@@ -40,7 +40,7 @@ import {
 } from '../services/script-video-store.js'
 import { cancelDispatchedVideoTask, cancelUnsubmittedVideoTask, recoverVideoTask } from '../services/generation.js'
 import { canAccessAiConfigRow, getActiveConfig, getConfigById, getGlobalDefaultModel, getTextProviderBaseUrl } from '../services/ai.js'
-import { isAgyCliConfigId, isAgyCliUsable, resolveScriptVideoTextSelection } from '../services/agy-cli-access.js'
+import { resolveScriptVideoTextSelection } from '../services/script-video-text-selection.js'
 import { getVideoPromptMode } from '../services/app-settings.js'
 import { isVideoPromptMode, type ScriptVideoPromptMode } from '../services/video-prompt-mode.js'
 import { requireJimengPrivateAccess } from './jimeng.js'
@@ -527,11 +527,7 @@ async function storyboardBatchSize(configId: number | undefined, job: ScriptVide
     checkpoint.reviewRepairs || checkpoint.repairIssues?.length || checkpoint.reviewDrafts?.length || checkpoint.reviewed
   )) return progress?.batchSize
 
-  let effectiveBatchConfigId = configId
-  if (isAgyCliConfigId(effectiveBatchConfigId)) {
-    if (isAgyCliUsable()) return
-    effectiveBatchConfigId = undefined
-  }
+  const effectiveBatchConfigId = resolveScriptVideoTextSelection({ configId }).configId
   const config = effectiveBatchConfigId == null
     ? await getActiveConfig('text')
     : Number.isSafeInteger(effectiveBatchConfigId) && effectiveBatchConfigId > 0 ? await getConfigById(effectiveBatchConfigId) : undefined
@@ -2096,9 +2092,6 @@ export function createScriptVideoRoutes(
             configId: body.configId ?? ep.textConfigId,
             model: body.model ?? ep.textModel,
           })
-          if (extractSelection.fellBackFromAgy) {
-            logTaskWarn('AgyCLI', 'stale-text-config-fallback', { stage: 'storyboard-extract', episodeId: ep.id })
-          }
           const extracted = await extract({
             sources: [{ episodeId: ep.id, title: (ep.title || `第${ep.number}集`).slice(0, 400), script: ep.confirmedScript, episodeNumber: ep.number }],
             existingAssets: buildScriptVideoExtractionExistingAssets(project.assets),
@@ -2207,9 +2200,6 @@ export function createScriptVideoRoutes(
         configId: body.configId ?? ep.textConfigId,
         model: body.model ?? ep.textModel,
       })
-      if (jobTextSelection.fellBackFromAgy) {
-        logTaskWarn('AgyCLI', 'stale-text-config-fallback', { stage: job.action, episodeId: ep.id })
-      }
       const input: ScriptVideoInput = {
         projectTitle: project.title,
         episodeNumber: ep.number,

@@ -16,6 +16,7 @@ import {
   isScriptVideoStylePreset,
   type ScriptVideoStylePreset,
 } from './script-video-style.js'
+import { listGlobalSettingsStylePresets } from './script-video-global-style.js'
 import type { ScriptVideoAssetOverride } from './script-video-asset-plan.js'
 import {
   resolveScriptVideoMentions,
@@ -29,9 +30,17 @@ export function resolvePackStylePreset(
   raw: NonNullable<DramaPack['project']>['stylePreset'],
 ): ScriptVideoStylePreset | undefined {
   if (!raw) return undefined
+  const globals = listGlobalSettingsStylePresets()
   if (typeof raw === 'string') {
-    const preset = getScriptVideoStylePreset(raw.trim())
+    const key = raw.trim()
+    const hit = globals.find(g => g.id === key || g.value === key || g.name === key)
+    if (hit) return { id: hit.id, name: hit.name, prefix: hit.prefix }
+    const preset = getScriptVideoStylePreset(key)
     return preset ? { ...preset } : undefined
+  }
+  const byIdOrName = globals.find(g => g.id === raw.id || (raw.name?.trim() && g.name === raw.name.trim()))
+  if (byIdOrName) {
+    return { id: byIdOrName.id, name: byIdOrName.name, prefix: raw.prefix?.trim() || byIdOrName.prefix }
   }
   if (isScriptVideoStylePreset(raw)) {
     return { id: raw.id, name: raw.name, prefix: raw.prefix }

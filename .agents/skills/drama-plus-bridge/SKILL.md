@@ -17,6 +17,13 @@ npm --prefix backend exec -- tsx .agents/skills/drama-plus-bridge/scripts/cli.ts
 - **直连线上 `https://shuiqing.tech`**：在 `styles`、`projects`、`pull-project`、`push-pack` 命令后加 **`--online`**，脚本会自动复用本机 `~/.cache/drama-plus-custody/session.json` 登录态，并自动向前兼容线上现存接口（阶段 1 自动建项导剧本、阶段 2 自动走 `/import-asset-pack` 关联分集、阶段 3 自动补齐线上已有剧本无损导分镜）。
 - **直连本机**：不加 `--online` 默认直读写本地 SQLite。
 - 默认工作目录统一存放在 `data/agy-studio/<剧名>/`（已被 `.gitignore` 忽略，天然持久化支持随时断点续跑）。
+- **固定小说原著仓**：`data/agy-studio/novels/`（网页「导入小说」上传的小说固定落盘于此；跑阶段 1 时直接从此目录自动匹配读取小说原文路径）。
+- **整套流派预设配置**：`.agents/skills/suites.json`（记录整套三步 Skill 组合预设，支持整套跑或跨列混搭）。
+- **三阶段分类目录（已在 `.agents/skills.json` 原生注册）**：
+  - 阶段 1 剧本 Skill：`.agents/skills/01-script/*`
+  - 阶段 2 资产 Skill：`.agents/skills/02-assets/*`
+  - 阶段 3 分镜 Skill：`.agents/skills/03-storyboard/*`
+  - 执行任意阶段 Skill 时必读其同目录下的 `TUNING.md`（`- [x]` 置顶优先生效）；即使该 Skill 为无自带脚本的纯规则外部包，也统一使用本底座的 `pack-stage1 / pack-stage2 / pack-stage3` 完成标准打包与推送。
 
 ## 二、合规与上下文纪律（必守）
 

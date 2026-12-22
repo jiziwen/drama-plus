@@ -15,6 +15,11 @@ import {
   type DramaPackAsset,
 } from '../../../../../backend/src/services/script-video-pack-parser.js'
 import { parseStandardScriptEpisodes } from './novel.js'
+import {
+  validateStage1EpisodesGate,
+  validateStage2AssetsGate,
+  validateStage3StoryboardsGate,
+} from './pack-gates.js'
 
 export interface StoryboardStyleProfile {
   mode: 'live-action' | '3d-cg' | 'custom'
@@ -137,6 +142,7 @@ export function buildStage1ScriptPack(params: {
     })),
   }
   const validated = dramaPackSchema.parse(pack)
+  validateStage1EpisodesGate(validated.episodes)
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)
     : path.join(params.workDir, `${params.dramaName}_01_剧本包.drama-pack.json`)
@@ -152,7 +158,9 @@ export interface RawAssetSpecItem {
   aliases?: string[]
   episodeNumbers?: number[]
   baseAssetName?: string
-  visualDescription: string
+  visualDescription?: string
+  /** 若该资产 Skill 自带专属拼版结构（如小苏记五色色卡定妆板、韩系八格拼版），填此字段即原样保留其构图模板，不再重复套三视图外框 */
+  fullImagePrompt?: string
   voiceTag?: string
   voiceDescription?: string
   confirmedVoiceAge?: 'child' | 'teen' | 'adult' | 'older_adult'
@@ -196,8 +204,9 @@ export function buildStage2AssetPack(params: {
   for (const item of rawItems) {
     const name = String(item.name || '').trim()
     if (!name) continue
-    const desc = String(item.visualDescription || (item as unknown as { imagePrompt?: string }).imagePrompt || '').trim()
-    if (!desc) violations.push(`资产「${name}」缺少 visualDescription 外观描述`)
+    const customFull = String(item.fullImagePrompt || '').trim()
+    const desc = customFull || String(item.visualDescription || (item as unknown as { imagePrompt?: string }).imagePrompt || '').trim()
+    if (!desc) violations.push(`资产「${name}」缺少 visualDescription 或 fullImagePrompt 描述`)
     const goreHit = GORE_400_RE.exec(desc)
     if (goreHit) violations.push(`资产「${name}」含易触发 400 内容策略拦截词「${goreHit[0]}」，请改用中性影视战损妆造词（如：衣料局部磨损、暗褐色干涸污迹）`)
     if (styleProfile.mode === 'live-action') {
@@ -218,8 +227,15 @@ export function buildStage2AssetPack(params: {
     }
 
     const isCrowd = Boolean(item.isCrowd)
-    const bodyWithStyle = style.prefix.trim() ? `${style.prefix.trim()}\n${desc}` : desc
-    const formattedPrompt = scriptVideoAssetImagePrompt(item.kind, bodyWithStyle, name, isCrowd)
+    let formattedPrompt: string
+    if (customFull) {
+      formattedPrompt = style.prefix.trim() && !customFull.includes(style.prefix.trim())
+        ? `${style.prefix.trim()}\n${customFull}`
+        : customFull
+    } else {
+      const bodyWithStyle = style.prefix.trim() ? `${style.prefix.trim()}\n${desc}` : desc
+      formattedPrompt = scriptVideoAssetImagePrompt(item.kind, bodyWithStyle, name, isCrowd)
+    }
     const key = `${item.kind}:${normalizePackKey(name)}`
     const prev = byKey.get(key)
     const eps = [...new Set([...(prev?.episodeNumbers ?? []), ...(item.episodeNumbers ?? [])])].sort((a, b) => a - b)
@@ -277,6 +293,7 @@ export function buildStage2AssetPack(params: {
     episodes: [],
   }
   const validated = dramaPackSchema.parse(pack)
+  validateStage2AssetsGate(validated.assets)
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)
     : path.join(params.workDir, `${params.dramaName}_02_资产包.drama-pack.json`)
@@ -291,8 +308,56 @@ export function buildStage3StoryboardPack(params: {
   styleQuery?: string
   outPackPath?: string
 }): { packPath: string; episodeCount: number; segmentCount: number } {
-  const raw = JSON.parse(fs.readFileSync(path.resolve(params.mergedStoryboardPath), 'utf8')) as Record<string, unknown>
+  const targetAbs = path.resolve(params.mergedStoryboardPath)
+  let raw: Record<string, unknown>
+  if (fs.statSync(targetAbs).isDirectory()) {
+    const epFiles = fs.readdirSync(targetAbs).filter(f => f.endsWith('.json')).sort()
+    const episodes: unknown[] = []
+    for (const f of epFiles) {
+      const item = JSON.parse(fs.readFileSync(path.join(targetAbs, f), 'utf8')) as Record<string, unknown>
+      if (Array.isArray(item.episodes)) episodes.push(...item.episodes)
+      else if (typeof item.number === 'number' && Array.isArray(item.segments)) episodes.push(item)
+    }
+    raw = { episodes }
+  } else {
+    raw = JSON.parse(fs.readFileSync(targetAbs, 'utf8')) as Record<string, unknown>
+  }
+
+  const whitelistPath = path.join(params.workDir, 'storyboard-out', '_pipeline', 'project_assets_whitelist.json')
+  let whitelistNames: string[] | null = null
+  if (fs.existsSync(whitelistPath)) {
+    try {
+      const wl = JSON.parse(fs.readFileSync(whitelistPath, 'utf8')) as { allNames?: string[]; assets?: Array<{ name?: string }> }
+      const names = Array.isArray(wl.allNames)
+        ? wl.allNames
+        : (Array.isArray(wl.assets) ? wl.assets.map(a => String(a?.name || '')) : [])
+      if (names.filter(Boolean).length > 0) {
+        whitelistNames = names.filter(Boolean)
+      }
+    } catch { /* ignore */ }
+  }
+
+  const normalizedEpisodes = (Array.isArray(raw.episodes) ? raw.episodes : []).map((epRaw) => {
+    const ep = epRaw as Record<string, unknown>
+    const segments = (Array.isArray(ep.segments) ? ep.segments : []).map((segRaw, idx) => {
+      const seg = segRaw as Record<string, unknown>
+      const assetNames = Array.isArray(seg.assetNames) ? seg.assetNames.map(String).filter(Boolean) : undefined
+      return {
+        ...seg,
+        title: String(seg.title || `片段 ${idx + 1}`),
+        preservePromptFormat: seg.preservePromptFormat ?? true,
+        ...(assetNames ? { assetNames } : {}),
+      }
+    })
+    return {
+      ...ep,
+      script: typeof ep.script === 'string' ? ep.script : '',
+      segments,
+    }
+  })
+
   const style = params.styleQuery ? resolveStylePresetByQuery(params.styleQuery) : undefined
+  const styleProfile = style ? deriveStoryboardStyleProfile(style) : null
   const packObj = {
     ...raw,
     schema: 'drama-pack-v1',
@@ -301,8 +366,10 @@ export function buildStage3StoryboardPack(params: {
       ...(style ? { stylePreset: { id: style.id, name: style.name, prefix: style.prefix } } : (raw.project as object ?? {})),
     },
     assets: [],
+    episodes: normalizedEpisodes,
   }
   const validated = dramaPackSchema.parse(packObj)
+  validateStage3StoryboardsGate(validated.episodes, { whitelistNames, styleProfile })
   const segCount = validated.episodes.reduce((s, e) => s + e.segments.length, 0)
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)

@@ -1,0 +1,40 @@
+{
+  "suites": [
+    {
+      "id": "fengzi-full",
+      "name": "疯子高燃 · 全套",
+      "description": "男频/高燃通用：V6.4 标准 30s 剧本 + 0.618 三视图资产 + 疯子 12 重质检分镜",
+      "builtin": true,
+      "novelSkillId": "novel-to-standard-script",
+      "assetsSkillId": "drama-asset-pack",
+      "storyboardSkillId": "fengzi-storyboard-pack"
+    },
+    {
+      "id": "female-full",
+      "name": "女频 · 全套",
+      "description": "女频高保真情感拉扯：女频细腻心理戏剧本 + 标准 0.618 三视图提资产 + 女频专属心动特写分镜",
+      "builtin": true,
+      "novelSkillId": "female-novel-to-script",
+      "assetsSkillId": "drama-asset-pack",
+      "storyboardSkillId": "female-storyboard-pack"
+    },
+    {
+      "id": "xiaosuji-full",
+      "name": "小苏记唯美 · 全套",
+      "description": "女性向高氛围：小苏记节点情感改编 + 五色色卡资产 + 5500K 穿堂风动态光影分镜",
+      "builtin": true,
+      "novelSkillId": "xiaosuji-script",
+      "assetsSkillId": "xiaosuji-assets",
+      "storyboardSkillId": "xiaosuji-aesthetic-asset-storyboard"
+    },
+    {
+      "id": "korean-cinema-full",
+      "name": "韩系电影感 · 全套",
+      "description": "院线实拍质感：五阶门控戏剧对白 + 韩系浓颜定妆资产 + ARRI 动态树影实拍分镜",
+      "builtin": true,
+      "novelSkillId": "korean-cinema-script",
+      "assetsSkillId": "korean-cinema-assets",
+      "storyboardSkillId": "short-drama-director-custom"
+    }
+  ]
+}

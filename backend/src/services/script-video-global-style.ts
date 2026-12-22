@@ -18,6 +18,8 @@ export function isGlobalSettingsStylePresetId(id: string): boolean {
 
 export function resolveLatestProjectStylePreset(preset?: ScriptVideoStylePreset | null): ScriptVideoStylePreset | undefined {
   if (!preset) return undefined
+  const nativeHit = SKILL_NATIVE_STYLE_PRESETS.find(p => p.id === preset.id || p.name === preset.name)
+  if (nativeHit) return { id: nativeHit.id, name: nativeHit.name, prefix: nativeHit.prefix }
   try {
     const rows = db.select().from(schema.stylePresets).all()
     const hit = rows.find(row => row.isActive && globalSettingsStylePresetId(row.value) === preset.id)
@@ -38,6 +40,30 @@ export interface GlobalStylePresetOption extends ScriptVideoStylePreset {
   description?: string
   value?: string
 }
+
+export const SKILL_NATIVE_STYLE_PRESETS: readonly GlobalStylePresetOption[] = [
+  {
+    id: globalSettingsStylePresetId('skill-native-live'),
+    value: 'skill-native-live',
+    name: '套装自带画风 · 真人实拍',
+    prefix: '',
+    description: '使用当前 Skill 自带原装风格词（不额外叠加外部预设），全剧统一锁定真人实拍防 3D/动漫串台',
+  },
+  {
+    id: globalSettingsStylePresetId('skill-native-3d'),
+    value: 'skill-native-3d',
+    name: '套装自带画风 · 3D CG',
+    prefix: '',
+    description: '使用当前 Skill 自带原装风格词（不额外叠加外部预设），全剧统一锁定 3D CG 防实拍/2D 串台',
+  },
+  {
+    id: globalSettingsStylePresetId('skill-native-2d'),
+    value: 'skill-native-2d',
+    name: '套装自带画风 · 2D 动漫',
+    prefix: '',
+    description: '使用当前 Skill 自带原装风格词（不额外叠加外部预设），全剧统一锁定 2D 动漫防实拍/3D 串台',
+  },
+]
 
 export function listGlobalSettingsStylePresets(): GlobalStylePresetOption[] {
   const result: GlobalStylePresetOption[] = []

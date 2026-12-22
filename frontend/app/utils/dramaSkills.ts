@@ -3,6 +3,7 @@ import { activeGroupHeaders } from '~/utils/activeGroup'
 import type { PackCommitSummary } from '~/utils/scriptVideoPackImport'
 
 export type DramaSkillStage = 'novel' | 'assets' | 'storyboard'
+export type DramaScriptWorkflowMode = 'direct' | 'co-create'
 
 export interface DramaSkillRule {
   text: string
@@ -203,71 +204,40 @@ export function importDetectedLocalPackApi(relPath: string, targetProjectId?: st
   })
 }
 
-function formatRunScopeAndDest(
-  scopeMode: 'all' | 'trial' | 'custom',
-  customScope: string,
-  destination: 'local' | 'online' | 'pack',
-) {
-  const scopeText = scopeMode === 'trial'
-    ? '先试跑第 1-3 集验收效果'
-    : scopeMode === 'custom'
-      ? (customScope.trim() || '指定集数')
-      : '处理全部未完成集数（先检查断点自动跳过已完成部分）'
-
-  const deliveryText = destination === 'online'
-    ? '每步完成后通过 drama-plus-bridge 的 push-pack --online 直推到线上项目'
-    : destination === 'local'
-      ? '每步完成后通过 drama-plus-bridge 的 push-pack 直推到本机项目'
-      : '完成后打包产出对应的 .drama-pack.json'
-
-  return { scopeText, deliveryText }
+export interface DramaBridgeTokenStatus {
+  username: string
+  activeGroup: string | null
+  activeCount: number
+  latestPrefix: string | null
+  defaultGroupId: string | null
+  createdAt: string | null
+  lastUsedAt: string | null
 }
 
-export function buildDramaSkillRunPrompt(opts: {
-  skill: DramaSkillItem
-  dramaTitle: string
-  novelRelPath?: string
-  styleName: string
-  scopeMode: 'all' | 'trial' | 'custom'
-  customScope: string
-  destination: 'local' | 'online' | 'pack'
-}): string {
-  const title = opts.dramaTitle.trim() || '未命名短剧'
-  const style = opts.styleName.trim() || '待选画风'
-  const stageName = dramaSkillStageLabel(opts.skill.stage)
-  const { scopeText, deliveryText } = formatRunScopeAndDest(opts.scopeMode, opts.customScope, opts.destination)
-  const novelClause = opts.skill.stage === 'novel' && opts.novelRelPath
-    ? `，小说原文读取固定路径 ${opts.novelRelPath}`
-    : ''
-
-  return `请使用 Skill【${opts.skill.displayName}】（${opts.skill.relDir}/SKILL.md，并优先遵守同目录 TUNING.md 启用项）配合 drama-plus-bridge 执行《${title}》的【${stageName}】${novelClause}：锁定画风「${style}」，范围：${scopeText}，${deliveryText}。`
+export function fetchDramaBridgeTokenStatusApi() {
+  return api.get<DramaBridgeTokenStatus>('/drama-skills/bridge/token-status')
 }
 
-export function buildDramaSuiteRunPrompt(opts: {
-  suiteName: string
-  novelSkill: DramaSkillItem
-  assetsSkill: DramaSkillItem
-  storyboardSkill: DramaSkillItem
-  dramaTitle: string
-  novelRelPath?: string
-  styleName: string
-  scopeMode: 'all' | 'trial' | 'custom'
-  customScope: string
-  destination: 'local' | 'online' | 'pack'
-}): string {
-  const title = opts.dramaTitle.trim() || '未命名短剧'
-  const style = opts.styleName.trim() || '待选画风'
-  const { scopeText, deliveryText } = formatRunScopeAndDest(opts.scopeMode, opts.customScope, opts.destination)
-  const novelLine = opts.novelRelPath
-    ? `- 小说原文路径：${opts.novelRelPath}\n`
-    : '- 小说原文：自动从固定目录 data/agy-studio/novels/ 按书名匹配读取\n'
-
-  return [
-    `请按整套预设【${opts.suiteName}】配合 drama-plus-bridge 推进短剧《${title}》（锁定画风「${style}」，范围：${scopeText}，${deliveryText}）：`,
-    novelLine.trimEnd(),
-    `1. 转剧本：${opts.novelSkill.displayName}（${opts.novelSkill.relDir}/SKILL.md）`,
-    `2. 提资产：${opts.assetsSkill.displayName}（${opts.assetsSkill.relDir}/SKILL.md，入库后提醒我抽图与配音）`,
-    `3. 转分镜：${opts.storyboardSkill.displayName}（${opts.storyboardSkill.relDir}/SKILL.md，先 pull-project 拉取真实资产白名单）`,
-    '请先从当前未完成的第一步开始执行（严格遵守各目录 TUNING.md 启用项）。',
-  ].join('\n')
+export function rotateDramaBridgePersonalTokenApi(revokeExisting = false) {
+  return api.post<{
+    token: string
+    tokenPrefix: string
+    expiresAt: string
+    username: string
+    defaultGroupId: string | null
+  }>('/drama-skills/bridge/token-rotate', { revokeExisting })
 }
+
+export function issueDramaBridgeBindCodeApi() {
+  return api.post<{
+    code: string
+    expiresAt: string
+    ttlSeconds: number
+  }>('/drama-skills/bridge/bind-code', {})
+}
+
+export {
+  buildDramaSkillRunPrompt,
+  buildDramaSuiteRunPrompt,
+  type DramaWorkspaceMode,
+} from '~/utils/dramaSkillPrompts'

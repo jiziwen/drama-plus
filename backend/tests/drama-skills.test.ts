@@ -8,11 +8,17 @@ import { ZipFile } from 'yazl'
 import { createDramaSkillsRoutes } from '../src/routes/drama-skills.js'
 import { DEFAULT_REPO_ROOT, listDramaSkills } from '../src/services/drama-skill-catalog.js'
 import { listDramaSkillSuites } from '../src/services/drama-skill-suites-novels.js'
+import {
+  adaptStylePrefixForAsset,
+  mergeAdaptedStyleIntoAssetPrompt,
+} from '../src/services/script-video-asset-style-filter.js'
 import { ScriptVideoStore } from '../src/services/script-video-store.js'
 import {
   assertPackPassesAllGatesBeforePush,
   validateStage3StoryboardsGate,
 } from '../../.agents/skills/drama-plus-bridge/scripts/lib/pack-gates.js'
+import { buildStage2AssetPack } from '../../.agents/skills/drama-plus-bridge/scripts/lib/packs.js'
+import { compileAndBuildStandardThreeViewAssetPack } from '../../.agents/skills/02-assets/drama-asset-pack/scripts/compile_and_pack.js'
 
 function buildTestZip(entries: Record<string, string>): Promise<Buffer> {
   return new Promise((resolve, reject) => {
@@ -301,4 +307,140 @@ test('pack-gates hard-blocks malformed Stage 1/2/3 packs and unreplaced external
     ),
     /未在项目资产白名单建档的 @提及/u,
   )
+
+  // 4. Universal Stage 2 gate blocks extreme API-400 gore across all skills, without false-blocking external skill moonlit/compass terms
+  assert.throws(
+    () => assertPackPassesAllGatesBeforePush({
+      schema: 'drama-pack-v1',
+      assets: [{
+        name: '反派刺客',
+        kind: 'character',
+        imagePrompt: '黑衣蒙面刺客全身照，伤口血肉模糊皮肉翻卷，手持短刃。',
+      }],
+      episodes: [],
+    }),
+    /API-400 高危血腥违禁词/u,
+  )
+})
+
+test('generic pack-stage2 passes external Skill prompts (Korean gray 8-grid / Xiaosuji G5 cold moonlight) 100% untouched, while drama-asset-pack owns its 0.618 compiler & gates', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'stage2-decouple-test-'))
+  try {
+    // A. External Skill pure pass-through: neutral-gray 8-grid + G5 cold moonlight + compass term "南侧" pass verbatim with ZERO code prompt injection
+    const koreanEightGridPrompt = '【角色形象参考图 · 八格拼版】中性灰渐变底，左58%带头正/侧/背全身 + 右42%五格细节特写，韩系院线写实定妆质感，无任何白底三视图壳。'
+    const xiaosujiNightPrompt = '【场景参考图 · 小苏记五色HEX色卡 #1B263B】G5 深夜单灯 × 冷白月光，书桌南侧摆放旧台灯，雨夜清冷唯美氛围。'
+    const rawExternalPath = path.join(tmpDir, 'external-assets.json')
+    await fs.writeFile(
+      rawExternalPath,
+      JSON.stringify({
+        assets: [
+          { name: '姜书意_风衣', kind: 'character', episodeNumbers: [1], imagePrompt: koreanEightGridPrompt, voiceTag: '清冷知性青年女声（26岁左右）' },
+          { name: '顶楼书房_夜', kind: 'scene', episodeNumbers: [1], imagePrompt: xiaosujiNightPrompt },
+        ],
+      }),
+      'utf8',
+    )
+
+    const passthroughRes = buildStage2AssetPack({
+      workDir: tmpDir,
+      dramaName: '外部流派兼容测试剧',
+      styleQuery: 'photoreal-live',
+      assetsInputPath: rawExternalPath,
+    })
+    const passthroughPack = JSON.parse(await fs.readFile(passthroughRes.packPath, 'utf8')) as {
+      assets: Array<{ name: string; imagePrompt: string }>
+    }
+    assert.equal(
+      passthroughPack.assets[0]?.imagePrompt,
+      koreanEightGridPrompt,
+      'Generic pack-stage2 must NOT inject 0.618 white-BG 3-view wrapper or global style.prefix onto external skills',
+    )
+    assert.equal(
+      passthroughPack.assets[1]?.imagePrompt,
+      xiaosujiNightPrompt,
+      'Generic pack-stage2 must NOT false-reject external skill G5 cold moonlight or compass terms',
+    )
+
+    // B. In-house `drama-asset-pack` compiler: enforces its own compass/night gates AND wraps 0.618 3-view + smart-filtered style
+    const badStdPath = path.join(tmpDir, 'bad-std.json')
+    await fs.writeFile(
+      badStdPath,
+      JSON.stringify({
+        assets: [{ name: '牢房_室内_夜', kind: 'scene', visualDescription: '[1.空间档案]类型：室内；东墙挂铁链，银白月光均匀洒满地面。' }],
+      }),
+      'utf8',
+    )
+    assert.throws(
+      () => compileAndBuildStandardThreeViewAssetPack({
+        workDir: tmpDir,
+        dramaName: '标准三视图剧',
+        styleQuery: 'photoreal-live',
+        assetsInputPath: badStdPath,
+      }),
+      /标准 0\.618 三视图流派门禁拦截/u,
+    )
+
+    const goodStdPath = path.join(tmpDir, 'good-std.json')
+    await fs.writeFile(
+      goodStdPath,
+      JSON.stringify({
+        assets: [{
+          name: '十七_黑衣',
+          kind: 'character',
+          episodeNumbers: [1],
+          visualDescription: '22岁清瘦古装暗卫青年男子，炭黑粗麻交领右衽短打（观者视角左襟压右襟呈y字形），双手自然空置。',
+        }],
+      }),
+      'utf8',
+    )
+    const stdRes = compileAndBuildStandardThreeViewAssetPack({
+      workDir: tmpDir,
+      dramaName: '标准三视图剧',
+      styleQuery: 'photoreal-live',
+      assetsInputPath: goodStdPath,
+    })
+    const stdPack = JSON.parse(await fs.readFile(stdRes.packPath, 'utf8')) as {
+      assets: Array<{ name: string; imagePrompt: string }>
+    }
+    assert.match(stdPack.assets[0]?.imagePrompt || '', /角色设定参考图（正脸特写＋服装三视图＋细节特写）/u)
+    assert.match(stdPack.assets[0]?.imagePrompt || '', /真人实拍摄影质感/u)
+    assert.doesNotMatch(stdPack.assets[0]?.imagePrompt || '', /白平衡|漫反射散射光/u)
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true })
+  }
+})
+
+test('adaptStylePrefixForAsset strips 4200K/5500K/white-balance/daylight and portrait skin tokens by asset kind & night time', () => {
+  const mixedStyle = '8K 东方古装真人实拍摄影质感，全画幅电影定焦实景拍摄，白平衡 4200K，5500K 正午清澈浅暖白日光，自然柔和漫反射散射光，曝光均匀克制，高光轻柔收束，暗部黑位扎实，白平衡中性微暖，f/1.4 大光圈，超浅景深，保留人物与服化道固有色，人物皮肤覆薄层哑光定妆散粉感、呈干爽雾面自然哑光真实肌理与清晰细微毛孔，干燥略毛躁自然黑发与真实微表情，粗麻斜纹织物、哑光皮毛与做旧哑光黄铜器物质感朴实厚重，未修图古装剧组单反定妆照与实拍纪实电影氛围。'
+
+  // 1. Night scene: keeps 8K & camera medium & material texture, removes 4200K/5500K/WB/daylight/scatter-light/shallow-DOF AND human skin/pores/hair/portrait
+  const nightScenePrompt = mergeAdaptedStyleIntoAssetPrompt(mixedStyle, {
+    kind: 'scene',
+    name: '地牢最里间牢房_室内_夜',
+    description: '[1.空间档案]类型：室内；古代地下密闭青砖牢房，深夜。\n[4.光影与色彩]深夜地下极低照度深靛蓝昏暗色调。',
+  })
+  assert.match(nightScenePrompt, /\[0\.画风与光影\] 8K 东方古装真人实拍摄影质感/u)
+  assert.match(nightScenePrompt, /保留建筑与环境器物固有色/u)
+  assert.doesNotMatch(nightScenePrompt, /4200K|5500K|白平衡|正午|漫反射散射光|曝光均匀|超浅景深|f\/1\.4/iu)
+  assert.doesNotMatch(nightScenePrompt, /人物皮肤|细微毛孔|自然黑发|微表情|单反定妆照/u)
+
+  // 2. Character 3-view: keeps 8K & matte skin/hair/fabric texture, strips 4200K/5500K/WB/daylight/f1.4 shallow bokeh
+  const charStyle = adaptStylePrefixForAsset(mixedStyle, {
+    kind: 'character',
+    name: '十七_黑衣_带血迹',
+  })
+  assert.match(charStyle, /8K 东方古装真人实拍摄影质感/u)
+  assert.match(charStyle, /人物皮肤覆薄层哑光定妆散粉感/u)
+  assert.match(charStyle, /保留人物与服化道固有色/u)
+  assert.doesNotMatch(charStyle, /4200K|5500K|白平衡|正午|漫反射散射光|曝光均匀|超浅景深|f\/1\.4/iu)
+
+  // 3. Prop white-BG isolated item: keeps medium & aged brass/material texture, strips skin/hair AND environment/daylight/Kelvin
+  const propStyle = adaptStylePrefixForAsset(mixedStyle, {
+    kind: 'prop',
+    name: '安渔的铜钥匙',
+  })
+  assert.match(propStyle, /8K 东方古装真人实拍摄影质感/u)
+  assert.match(propStyle, /保留器物固有色/u)
+  assert.match(propStyle, /做旧哑光黄铜器物质感朴实厚重/u)
+  assert.doesNotMatch(propStyle, /4200K|5500K|白平衡|人物皮肤|细微毛孔|自然黑发|暗部黑位扎实|实拍纪实电影氛围/iu)
 })

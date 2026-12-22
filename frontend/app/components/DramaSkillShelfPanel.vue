@@ -8,10 +8,14 @@
     <template v-else>
       <DramaSkillSuiteBar
         :suites="suites"
+        :style-presets="stylePresets"
+        :selected-style-name="selectedPageStyleName"
+        :style-attention="styleAttention"
         :active-suite-id="activeSuite?.id || null"
         :has-complete-selection="hasCompleteSelection"
         :can-run-suite="Boolean(currentSuiteBundle)"
         :selected-by-stage="selectedByStage"
+        @update:selected-style-name="onPageStyleChange"
         @apply-suite="applySuite"
         @suite-saved="s => suites = [...suites, s]"
         @suite-deleted="id => suites = suites.filter(s => s.id !== id)"
@@ -61,6 +65,9 @@
                     </button>
                   </div>
                 </div>
+                <div class="dss-skill-id-row">
+                  <code class="dss-skill-id" :title="item.relDir">{{ item.id }}</code>
+                </div>
                 <p class="dss-skill-desc">{{ item.summary }}</p>
               </div>
 
@@ -104,10 +111,11 @@
       :mode="runMode"
       :skill="activeSkill"
       :suite-bundle="currentSuiteBundle"
+      :page-style-name="selectedPageStyleName"
       :preselected-novel="preselectedNovel"
       :novels="novels"
       :projects="projects"
-      :style-presets="stylePresets"
+      @sync-page-style="onPageStyleChange"
       @close="runOpen = false; preselectedNovel = null"
       @open-novels="runOpen = false; emit('update:novelsOpen', true)"
     />
@@ -171,6 +179,7 @@ import DramaSkillAddModal from '~/components/DramaSkillAddModal.vue'
 import DramaSkillRunModal, { type SuiteRunBundle } from '~/components/DramaSkillRunModal.vue'
 import DramaSkillSuiteBar from '~/components/DramaSkillSuiteBar.vue'
 import DramaSkillTuneModal from '~/components/DramaSkillTuneModal.vue'
+import { useSettingsPanel } from '~/composables/useSettingsPanel'
 import { toastError } from '~/composables/useToast'
 import {
   DRAMA_SKILL_COLUMNS,
@@ -219,6 +228,9 @@ const activeSkill = ref<DramaSkillItem | null>(null)
 const preselectedNovel = ref<StoredNovelItem | null>(null)
 const pendingDeleteSkill = ref<DramaSkillItem | null>(null)
 const deletingSkill = ref(false)
+const selectedPageStyleName = ref('')
+const styleAttention = ref(false)
+const { revision: settingsRevision } = useSettingsPanel()
 
 function skillsByStage(stage: DramaSkillStage): DramaSkillItem[] {
   return skills.value.filter(s => s.stage === stage)
@@ -323,7 +335,24 @@ function openTune(item: DramaSkillItem) {
   tuneOpen.value = true
 }
 
+function onPageStyleChange(val: string) {
+  selectedPageStyleName.value = val
+  if (val.trim()) styleAttention.value = false
+}
+
+function requirePageStyleSelected(): boolean {
+  const valid = Boolean(
+    selectedPageStyleName.value.trim()
+    && stylePresets.value.some(s => s.name === selectedPageStyleName.value),
+  )
+  if (valid) return true
+  styleAttention.value = true
+  toast.error('请先在页面顶部选择「本剧画风定调」，未选择画风不允许执行处理')
+  return false
+}
+
 function openSingleRun(item: DramaSkillItem) {
+  if (!requirePageStyleSelected()) return
   activeSkill.value = item
   runMode.value = 'single'
   preselectedNovel.value = null
@@ -331,6 +360,7 @@ function openSingleRun(item: DramaSkillItem) {
 }
 
 function openSuiteRun(novel?: StoredNovelItem) {
+  if (!requirePageStyleSelected()) return
   runMode.value = 'suite'
   preselectedNovel.value = novel || null
   runOpen.value = true
@@ -399,8 +429,8 @@ function onWindowFocus() {
   void loadOverview(true)
 }
 
-watch(() => [props.importOpen, props.novelsOpen], ([imp, nov]) => {
-  if (imp || nov) void loadOverview(true)
+watch(() => [props.importOpen, props.novelsOpen, settingsRevision.value], ([imp, nov], prev) => {
+  if (imp || nov || settingsRevision.value !== prev?.[2]) void loadOverview(true)
 })
 
 onMounted(() => {
@@ -436,6 +466,9 @@ onUnmounted(() => {
 .dss-card-del { width: 24px; height: 24px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--text-3); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: color .15s ease, background .15s ease, border-color .15s ease; }
 .dss-card-del:hover:not(:disabled) { color: var(--action-danger, #ef4444); background: var(--action-danger-bg, rgba(239, 68, 68, 0.12)); border-color: var(--action-danger, #ef4444); }
 .dss-card-del:disabled { opacity: 0.3; cursor: not-allowed; }
+.dss-skill-id-row { display: flex; align-items: center; }
+.dss-skill-id { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11px; line-height: 1.35; padding: 1px 6px; border-radius: 5px; background: var(--surface-raised, var(--bg-0)); color: var(--text-2); border: 1px solid var(--border); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dss-skill-card.is-selected .dss-skill-id { color: var(--accent-text, var(--accent)); border-color: var(--accent); }
 .dss-skill-desc { margin: 0; font-size: 12px; color: var(--text-2); line-height: 1.55; }
 .dss-skill-actions { display: flex; align-items: center; gap: 8px; }
 .dss-btn { flex: 1; justify-content: center; }

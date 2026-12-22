@@ -6,6 +6,7 @@ import tarfile
 from pathlib import Path
 
 ROOTS = ('app/backend/src', 'app/frontend-dist', 'app/workspace-template')
+OPTIONAL_ROOTS = ('app/agents-template',)
 
 
 def group(name):
@@ -17,6 +18,8 @@ def group(name):
         return 'backend'
     if name.startswith('app/workspace-template/'):
         return 'workspace'
+    if name.startswith('app/agents-template/'):
+        return 'agents'
     if name.startswith('app/frontend-dist/'):
         if name.startswith('app/frontend-dist/_nuxt/'):
             return 'nuxt-js' if name.endswith('.js') else 'nuxt-assets'
@@ -60,7 +63,8 @@ def pack(stage, dest):
                 tar.add(stage / name, arcname=name, recursive=False, filter=canonical)
             if key == '00-reset':
                 # 必须先清空旧目录，再叠加所有分组，不能让后续层遮住本次写入。
-                for root in ROOTS:
+                active_roots = (*ROOTS, *(r for r in OPTIONAL_ROOTS if (stage / r).is_dir()))
+                for root in active_roots:
                     tar.addfile(tarfile.TarInfo(root + '/.wh..wh..opq'))
         layers.append(target)
     return layers
@@ -68,9 +72,9 @@ def pack(stage, dest):
 
 LABELS = {
     '00-reset': '目录与旧文件清理标记', 'routes': '后端接口', 'backend': '后端通用服务',
-    'script-video': '剧本视频服务', 'workspace': '工作区模板', 'nuxt-js': '前端脚本',
-    'nuxt-assets': '前端样式及资源', 'vendor': '第三方前端资源', 'static': '静态素材',
-    'pages': '页面入口', 'runtime-delta': '运行时增量',
+    'script-video': '剧本视频服务', 'workspace': '工作区模板', 'agents': '创作技能与桥接器',
+    'nuxt-js': '前端脚本', 'nuxt-assets': '前端样式及资源', 'vendor': '第三方前端资源',
+    'static': '静态素材', 'pages': '页面入口', 'runtime-delta': '运行时增量',
 }
 
 

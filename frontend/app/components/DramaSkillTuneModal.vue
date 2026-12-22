@@ -10,7 +10,10 @@
       >
         <div class="dialog-head dt-head">
           <div>
-            <div class="dialog-title">调优 · {{ skill.displayName }}</div>
+            <div class="dialog-title dt-title-row">
+              <span>调优 · {{ skill.displayName }}</span>
+              <code class="dt-skill-id">{{ skill.id }}</code>
+            </div>
             <div class="dialog-sub">手动添加或跟 Agy 聊天沉淀的规则均汇总于此（置顶生效，改文字失焦自动保存）。</div>
           </div>
           <div class="dt-head-actions">
@@ -334,6 +337,8 @@ async function confirmDelete() {
 <style scoped>
 .dt-modal { width: 560px; max-width: calc(100vw - 32px); max-height: 88vh; display: flex; flex-direction: column; }
 .dt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dt-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dt-skill-id { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11.5px; font-weight: 500; padding: 1px 7px; border-radius: 6px; background: var(--surface-soft, var(--bg-1)); color: var(--text-2); border: 1px solid var(--border); }
 .dt-head-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .dt-head-del { color: var(--text-2); }
 .dt-head-del:hover:not(:disabled) { color: var(--action-danger, #ef4444); background: var(--action-danger-bg, rgba(239, 68, 68, 0.12)); }

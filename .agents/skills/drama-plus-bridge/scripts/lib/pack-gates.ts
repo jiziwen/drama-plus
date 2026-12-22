@@ -4,7 +4,7 @@ import {
   type DramaPackEpisode,
   normalizePackKey,
 } from '../../../../../backend/src/services/script-video-pack-parser.js'
-import type { StoryboardStyleProfile } from './packs.js'
+import { deriveStoryboardStyleProfile, resolveStylePresetByQuery, type StoryboardStyleProfile } from './packs.js'
 
 const PLACEHOLDER_JUNK_RE = /(?:\bTODO\b|待补充|此处省略|【略】|\{\{[^{}]{1,60}\}\})/iu
 const EXTERNAL_TEMPLATE_LEAK_RE = /(?:@(?:CHR|SCN|PRP|AUD)-[A-Za-z0-9_\u4e00-\u9fa5-]+|<node\b|&lt;node&gt;|\{\{[^{}]{1,60}\}\})/gu
@@ -12,6 +12,8 @@ const EXTERNAL_TEMPLATE_LEAK_RE = /(?:@(?:CHR|SCN|PRP|AUD)-[A-Za-z0-9_\u4e00-\u9
 const STRAY_LATIN_TAIL_ON_CJK_RE = /[\u4e00-\u9fa5][\u00c0-\u024f]+$/u
 const ILLEGAL_ASSET_NAME_CHAR_RE = /[@`"'\r\n\t]/u
 const DIALOGUE_COSTUME_LEAK_RE = /^△[^：\n]+_[^：\n]+[：:]\s*[“"「]?[^”"」\n]*[\u4e00-\u9fa5]{1,12}_[\u4e00-\u9fa5]{1,12}/gmu
+// Universal platform HTTP-400 gore ban only (genre-agnostic; aesthetic rules live inside individual Skills)
+const UNIVERSAL_GORE_400_RE = /血肉模糊|皮肉翻卷|残肢|断肢|内脏|开膛|脑浆|割喉/u
 
 export function validateStage1EpisodesGate(episodes: readonly DramaPackEpisode[]): void {
   const errors: string[] = []
@@ -49,11 +51,28 @@ export function validateStage1EpisodesGate(episodes: readonly DramaPackEpisode[]
   }
 }
 
-export function validateStage2AssetsGate(assets: readonly DramaPackAsset[]): void {
+function findUnnegatedForbiddenTerm(prompt: string, forbiddenTerms: readonly string[]): string | undefined {
+  for (const term of forbiddenTerms) {
+    const idx = prompt.indexOf(term)
+    if (idx === -1) continue
+    const before = prompt.slice(Math.max(0, idx - 14), idx)
+    if (/(?:avoid\s+|禁止|拒绝|严禁|无|不含|不要)\s*$/iu.test(before)) continue
+    return term
+  }
+  return undefined
+}
+
+export function validateStage2AssetsGate(
+  assets: readonly DramaPackAsset[],
+  opts?: { styleProfile?: StoryboardStyleProfile | null },
+): void {
   const errors: string[] = []
   if (!assets.length) {
     errors.push('资产包为空：未提取到任何资产')
   }
+  const forbiddenTerms = (opts?.styleProfile?.forbiddenTerms ?? []).filter(
+    t => t !== '漫画冲击帧' && t !== '黑白红高反差',
+  )
   for (const asset of assets) {
     const name = asset.name.trim()
     if (ILLEGAL_ASSET_NAME_CHAR_RE.test(name)) {
@@ -67,9 +86,20 @@ export function validateStage2AssetsGate(assets: readonly DramaPackAsset[]): voi
       if (prompt.length < 20) {
         errors.push(`资产「${name}」生图提示词过短（${prompt.length} 字）`)
       }
-      const junk = PLACEHOLDER_JUNK_RE.exec(prompt)
+      const junk = PLACEHOLDER_JUNK_RE.exec(prompt) || EXTERNAL_TEMPLATE_LEAK_RE.exec(prompt)
+      EXTERNAL_TEMPLATE_LEAK_RE.lastIndex = 0
       if (junk) {
         errors.push(`资产「${name}」生图提示词残留未替换模板占位符「${junk[0]}」`)
+      }
+      const goreHit = UNIVERSAL_GORE_400_RE.exec(prompt)
+      if (goreHit) {
+        errors.push(`资产「${name}」含平台通用 API-400 高危血腥违禁词「${goreHit[0]}」，请改用安全影视伤妆描述`)
+      }
+      if (forbiddenTerms.length) {
+        const hitTerm = findUnnegatedForbiddenTerm(prompt, forbiddenTerms)
+        if (hitTerm) {
+          errors.push(`资产「${name}」与本剧锁定画风「${opts?.styleProfile?.name}」串台（混入冲突媒介词「${hitTerm}」）`)
+        }
       }
     }
   }
@@ -155,10 +185,10 @@ export function validateStage3StoryboardsGate(
         errors.push(`${segLabel} 残留未转换的外部 Skill 模板标记（${[...new Set(leaks)].slice(0, 3).join('、')}），必须替换为项目真实 @资产名`)
       }
 
-      if (opts?.styleProfile?.mode === 'live-action' && opts.styleProfile.forbiddenTerms.length) {
-        const badTerm = opts.styleProfile.forbiddenTerms.find(t => prompt.includes(t))
+      if (opts?.styleProfile?.forbiddenTerms.length) {
+        const badTerm = findUnnegatedForbiddenTerm(prompt, opts.styleProfile.forbiddenTerms)
         if (badTerm) {
-          errors.push(`${segLabel} 当前项目锁定为实拍画风「${opts.styleProfile.name}」，禁止混入 3D/漫画词「${badTerm}」`)
+          errors.push(`${segLabel} 与本剧锁定画风「${opts.styleProfile.name}」串台（禁止混入冲突媒介词「${badTerm}」）`)
         }
       }
 
@@ -190,13 +220,25 @@ export function assertPackPassesAllGatesBeforePush(pack: DramaPack): void {
   const hasEpisodes = pack.episodes.length > 0
   const hasSegments = pack.episodes.some(ep => ep.segments.length > 0)
 
+  let styleProfile: StoryboardStyleProfile | null = null
+  const rawStyle = pack.project?.stylePreset
+  if (typeof rawStyle === 'string' && rawStyle.trim()) {
+    try {
+      styleProfile = deriveStoryboardStyleProfile(resolveStylePresetByQuery(rawStyle))
+    } catch {
+      styleProfile = deriveStoryboardStyleProfile({ name: rawStyle, prefix: '' })
+    }
+  } else if (rawStyle && typeof rawStyle === 'object') {
+    styleProfile = deriveStoryboardStyleProfile(rawStyle)
+  }
+
   if (hasAssets) {
-    validateStage2AssetsGate(pack.assets)
+    validateStage2AssetsGate(pack.assets, { styleProfile })
   }
   if (hasEpisodes && !hasSegments) {
     validateStage1EpisodesGate(pack.episodes)
   }
   if (hasSegments) {
-    validateStage3StoryboardsGate(pack.episodes)
+    validateStage3StoryboardsGate(pack.episodes, { styleProfile })
   }
 }

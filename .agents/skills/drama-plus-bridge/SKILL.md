@@ -8,14 +8,21 @@ description: 小李短剧（drama-plus）原生 Antigravity 零 Token 桥接与�
 
 本 Skill 完全运行在官方原生 Antigravity 工作区内，**零外部进程包装、零 Token 消耗完成所有拆章、切行、排版拼装、白名单同步与 `drama-pack-v1` 打包推送**。
 
-## 一、统一调用命令
+## 一、统一纯 Node 零依赖调用命令
 
 ```bash
-npm --prefix backend exec -- tsx .agents/skills/drama-plus-bridge/scripts/cli.ts <command> [flags]
+# 团队零源码工作区（已自举拉取 drama-bridge.mjs 至当前目录）：
+node drama-bridge.mjs <command> [flags]
+
+# 本仓库内直接调用（零 npm install / 零 Python 依赖）：
+node .agents/skills/drama-plus-bridge/runtime/drama-bridge.mjs <command> [flags]
 ```
 
-- **直连线上 `https://shuiqing.tech`**：在 `styles`、`projects`、`pull-project`、`push-pack` 命令后加 **`--online`**，脚本会自动复用本机 `~/.cache/drama-plus-custody/session.json` 登录态，并自动向前兼容线上现存接口（阶段 1 自动建项导剧本、阶段 2 自动走 `/import-asset-pack` 关联分集、阶段 3 自动补齐线上已有剧本无损导分镜）。
-- **直连本机**：不加 `--online` 默认直读写本地 SQLite。
+- **团队零源码自举与双向同步**：
+  - 首次绑定与拉取最新规则：`node drama-bridge.mjs sync --server <站点URL> --code <一次性绑定码>`（自动将长效凭证保存至 `.drama-bridge.json`，后续运行 `node drama-bridge.mjs sync` 自动增量拉取线上最新 Skill、`TUNING.md` 与画风预设）。
+  - 拉取网页上传的小说：`node drama-bridge.mjs pull-novel --novel "<书名或文件名>"`（自动落盘到 `data/agy-studio/novels/`；`chunk-novel` 发现本地无该小说时也会自动从已绑定的线上库拉取）。
+  - 将本地改好的 Skill / `TUNING.md` 写回网页：`node drama-bridge.mjs push-skill --stage <novel|assets|storyboard> --id <skillId> [--as-copy --name "<个人副本名>"]`（覆盖团队公用 Skill 前应先向用户确认“直接更新团队共用规则，还是另存为个人专属副本”）。
+- **直连线上或本机**：已通过 `.drama-bridge.json` 绑定站点时，所有命令默认直连该站点与对应团队分组；在本仓库开发未配置 `.drama-bridge.json` 时，自动探测本机运行中的服务端口（如 `3013` / `5679`）或加 `--online` 连接线上。
 - 默认工作目录统一存放在 `data/agy-studio/<剧名>/`（已被 `.gitignore` 忽略，天然持久化支持随时断点续跑）。
 - **固定小说原著仓**：`data/agy-studio/novels/`（网页「导入小说」上传的小说固定落盘于此；跑阶段 1 时直接从此目录自动匹配读取小说原文路径）。
 - **整套流派预设配置**：`.agents/skills/suites.json`（记录整套三步 Skill 组合预设，支持整套跑或跨列混搭）。
@@ -31,6 +38,7 @@ npm --prefix backend exec -- tsx .agents/skills/drama-plus-bridge/scripts/cli.ts
 2. **严控上下文 ≤ 60%（规划阶段 ≤ 50%）& 温和并发**：
    - 在官方 Antigravity 内委派 `invoke_subagent` 时，**最多串行或 2 路温和并行**（每子代理写 4–6 集剧本或 2–3 集分镜后自然结束返回），严禁一次性拉起 5–8 路高并发轰炸。
 3. **随时断点续跑**：开始或恢复任务前先运行 `status --drama "<剧名>"`，磁盘上已存在的 `win_N_plan.json`、`epNNN.md`、资产批次 JSON、`epNNN_*_分镜导入包.json` 一律 **0-Token 直接跳过**，只补跑剩余未完成项。
+4. **整套预设分步暂停铁律（必守）**：当用户发送整套三步（1. 转剧本 / 2. 提资产 / 3. 转分镜）推进指令时，**每次对话回合只执行当前未完成的那一个阶段**（例如当前还没有剧本，就只执行阶段 1 转剧本并打包/推送，完成后立即停下请用户先审看剧本；阶段 2 提资产推送后也必须停下等用户抽图与配音），**严禁未经用户明确回复“继续下一步”就一口气连跑完三步**。
 
 ## 三、三段独立包标准流水线
 
@@ -39,25 +47,26 @@ npm --prefix backend exec -- tsx .agents/skills/drama-plus-bridge/scripts/cli.ts
 2. **0-Token 拆章建窗**：`... cli.ts chunk-novel --novel "<小说.txt>" --drama "<剧名>"`
 3. **按窗滚动规划**：逐窗读取 `windows/win_NNN.txt`，写出 `win_N_reg_delta.json` 与 `win_N_plan.json`，然后运行：
    `... cli.ts slice-windows --drama "<剧名>"`（自动锁定首见角色音色合并 `registries.json`，并物理切出单集几千字原文 `episodes_src/epNNNN.txt`）。
-4. **分集写盘与 9 重校验**：按 `episodes_src/epNNNN.txt` 写出 `ep001.md ...`，逐集跑 `validate_script.py` 至 0 Error。
+4. **分集写盘与 9 重校验**：按 `episodes_src/epNNNN.txt` 写出 `ep001.md ...`，逐集跑纯 Node `validate-script ep001.md ...`（或 `validate_script.mjs`）至 0 Error。
 5. **打包与交付（双模式）**：
    - 打包：`... cli.ts pack-stage1 --drama "<剧名>" --style "<画风名或value>"` → 产出 `<剧名>_01_剧本包.drama-pack.json`（可直接在网页拖入）；
    - 如用户要求直接推入本机/线上项目：`... cli.ts push-pack --pack "<01_剧本包路径>" --create --title "<剧名>"`。
 
-### 阶段 2：标准剧本 → `02_资产包.drama-pack.json`（配合 `drama-asset-pack` Skill）
-1. 按 `drama-asset-pack` 规范提取角色、群演（`isCrowd: true`）、场景、道具、生物的外观描述与锁定音色，落盘至 `data/agy-studio/<剧名>/assets-raw/`。
-2. **打包与双门禁硬校验**：
-   `... cli.ts pack-stage2 --drama "<剧名>" --style "<画风>" --assets "data/agy-studio/<剧名>/assets-raw"`
-   - 自动套用站内同款 **0.618 黄金比例全身三视图 + 右衽 `y` 字领** / 场景左一右二三机位 / 道具白底单体模板；
-   - 自动拦截易致 API 400 的血腥受刑词与实拍反向激活油光词；
-   - 自动计算 `assetTransfer.ready` 摘要，产出 `<剧名>_02_资产包.drama-pack.json`。
-3. 用户可在网页拖入该包，或运行 `push-pack --pack "<02_资产包路径>" --project "<projectId>"` 无损增量导入（保留阶段 1 全部剧本），随后在网页可视化抽图与配角色音色。
+### 阶段 2：标准剧本 → `02_资产包.drama-pack.json`（公共层零塞词直通 · 各 Skill 自治）
+1. **任意外部/自定义资产 Skill**（如韩系灰底八格、小苏记五色色卡或用户新增资产 Skill）：
+   - 按该 Skill 自身排版与美学体系直接将完整 `imagePrompt` 写入 `data/agy-studio/<剧名>/assets-raw/`；
+   - 运行纯净直通打包（**0 代码提示词注入、0 三视图外框篡改、0 流派词误拦**，仅做数据结构与平台通用防 400 校验及 `assetTransfer.ready` 计算）：
+     `... cli.ts pack-stage2 --drama "<剧名>" --assets "data/agy-studio/<剧名>/assets-raw" [--style "<画风>"]`
+2. **若选用站内原装 `drama-asset-pack`（标准 0.618 三视图提资产）**：
+   - 调用纯 Node `compile-assets`（或 `.agents/skills/02-assets/drama-asset-pack/scripts/compile_and_pack.mjs`）完成按资产裁剪画风、0.618 三视图/入口相对坐标三宫格组装与专属门禁后打包：
+     `node drama-bridge.mjs compile-assets --drama "<剧名>" --style "<画风>" --assets "data/agy-studio/<剧名>/assets-raw"`
+3. 用户可在网页拖入产出的 `<剧名>_02_资产包.drama-pack.json`，或运行 `push-pack --pack "<02_资产包路径>" --project "<projectId>"` 无损增量导入（保留阶段 1 全部剧本），随后在网页可视化抽图与配角色音色。
 
 ### 阶段 3：定稿剧本 + 真实资产白名单 → `03_分镜包.drama-pack.json`（配合 `fengzi-storyboard-pack` / 小苏记 / 韩系 Skill）
 1. **0-Token 拉取项目定稿剧本与真实资产白名单**：
    `... cli.ts pull-project --project "<projectId或剧名>" --work-dir "data/agy-studio/<剧名>"`
    - 自动导出 `episodes-input.md` 与 `storyboard-out/_pipeline/project_assets_whitelist.json` + `project_assets_brief.md`（含画风画质头锁定规则与群演白名单）。
-2. 按所选分镜 Skill 生成分镜并通过 `qc_and_pack.py --project-assets` 12 重硬质检合出 `merged-pack.json`。
+2. 按所选分镜 Skill 生成分镜并通过纯 Node `qc-storyboard --project-assets ...`（或 `qc_and_pack.mjs`）硬质检合出 `merged-pack.json`。
 3. **打包与交付**：
    `... cli.ts pack-stage3 --drama "<剧名>" --merged "data/agy-studio/<剧名>/storyboard-out/merged-pack.json" --style "<画风>"`
    - 产出 `<剧名>_03_分镜包.drama-pack.json`；网页拖入或 `push-pack --project "<projectId>"` 无损增量导入（100% 保留阶段 1 剧本与阶段 2 已生好的资产图片和角色配音）。

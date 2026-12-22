@@ -84,6 +84,17 @@ class ApplicationLayersTest(unittest.TestCase):
         self.assertIn('复用 **1.0 KiB**，新上传 **2.0 KiB**', report)
         self.assertIn('第三方前端资源 | 3.0 | 未识别', report)
 
+    def test_optional_agents_template_layer_and_whiteout(self):
+        agents_file = self.stage / 'app/agents-template/skills/drama-plus-bridge/runtime/drama-bridge.mjs'
+        agents_file.parent.mkdir(parents=True, exist_ok=True)
+        agents_file.write_text('export default 1\n', encoding='utf-8')
+        layers = {p.name: p for p in pack(self.stage, self.root / 'with-agents')}
+        self.assertIn('agents.tar.gz', layers)
+        with tarfile.open(layers['00-reset.tar.gz']) as reset_tar:
+            self.assertIn('app/agents-template/.wh..wh..opq', reset_tar.getnames())
+        with tarfile.open(layers['agents.tar.gz']) as agents_tar:
+            self.assertIn('app/agents-template/skills/drama-plus-bridge/runtime/drama-bridge.mjs', agents_tar.getnames())
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -741,6 +741,18 @@
       @preview="({ image, name, trigger }) => assetImagePreview?.open(image, name, trigger)"
       @submit="submitAssetReferenceImageGeneration"
     />
+    <ScriptVideoAssetPrimaryReferenceDialog
+      ref="assetPrimaryReferenceDialog"
+      :models="assetReferenceImageModels"
+      :models-loading="assetReferenceImageModelsLoading"
+      :models-error="assetReferenceImageModelsError"
+      :default-model-key="assetImageModelKey"
+      :submitting="assetPrimaryReferenceSubmitting"
+      :project-assets="projectImageAssetsForPrimaryReference"
+      @reload-models="loadAssetReferenceImageModels"
+      @preview="({ image, name, trigger }) => assetImagePreview?.open(image, name, trigger)"
+      @submit="submitAssetPrimaryReferenceImageGeneration"
+    />
     <ScriptVideoAudioPicker
       ref="audioPicker"
       :key="JSON.stringify([groupRevision, currentProject.id, currentEpisode.id, editingAssetId])"
@@ -1799,6 +1811,17 @@
               type="button"
               class="btn btn-sm"
               aria-haspopup="dialog"
+              :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id) || preparingMidjourneyPrompt(asset) || canRetryAssetImageDelivery(asset)"
+              @click="openAssetPrimaryReferenceDialog(asset, $event)"
+            >
+              <ImagePlus :size="13" />
+              主图垫图
+            </button>
+            <button
+              v-if="asset.kind !== 'audio'"
+              type="button"
+              class="btn btn-sm"
+              aria-haspopup="dialog"
               :disabled="!canEditSharedProject || assetImageRunning(asset) || replacingImages.has(asset.id) || preparingMidjourneyPrompt(asset)"
               @click="openAssetReferenceDialog(asset, $event)"
             >
@@ -2144,6 +2167,8 @@ import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.
 import ScriptVideoAssetTransferModal from '~/components/ScriptVideoAssetTransferModal.vue'
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
+import ScriptVideoAssetPrimaryReferenceDialog, { type PrimaryReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetPrimaryReferenceDialog.vue'
+import { runPrimaryAssetReferenceGenerate } from '~/utils/scriptVideoPrimaryReferenceGenerate'
 import ScriptVideoAssetImageReplaceDialog from '~/components/ScriptVideoAssetImageReplaceDialog.vue'
 import ScriptVideoAudioPicker from '~/components/ScriptVideoAudioPicker.vue'
 import { referenceAudioError, type PickedAudio } from '~/utils/scriptVideoAudioPicker'
@@ -2974,9 +2999,11 @@ const assetReferenceImageModels = shallowRef<(ProjectModelOption & { key: string
 const assetReferenceImageModelsLoading = ref(false)
 const assetReferenceImageModelsError = ref('')
 const assetReferenceSubmitting = ref(false)
+const assetPrimaryReferenceSubmitting = ref(false)
 const editingAssetImagePromptId = ref('')
 const assetImagePreview = ref<InstanceType<typeof AssetImagePreview>>()
 const assetReferenceDialog = ref<InstanceType<typeof ScriptVideoAssetReferenceDialog>>()
+const assetPrimaryReferenceDialog = ref<InstanceType<typeof ScriptVideoAssetPrimaryReferenceDialog>>()
 const assetImageReplaceDialog = ref<InstanceType<typeof ScriptVideoAssetImageReplaceDialog>>()
 const audioPicker = ref<InstanceType<typeof ScriptVideoAudioPicker>>()
 const selectedAssetImages = ref(new Set<string>())
@@ -5635,6 +5662,57 @@ async function loadAssetReferenceImageModels() {
     assetReferenceImageModelsError.value = error instanceof Error ? error.message : '读取垫图模型失败'
   } finally {
     assetReferenceImageModelsLoading.value = false
+  }
+}
+const projectImageAssetsForPrimaryReference = computed(() =>
+  assets.value
+    .filter(item => item.kind !== 'audio' && !!item.image?.trim())
+    .map(item => ({ id: item.id, name: item.name, kind: item.kind, image: item.image })),
+)
+function openAssetPrimaryReferenceDialog(asset: PreviewAsset, event: MouseEvent) {
+  if (asset.kind === 'audio' || !requireSharedProjectEdit()) return
+  void loadAssetReferenceImageModels()
+  void assetPrimaryReferenceDialog.value?.open(
+    { id: asset.id, name: asset.name, kind: asset.kind, image: asset.image, imagePrompt: asset.imagePrompt },
+    event.currentTarget,
+  )
+}
+async function submitAssetPrimaryReferenceImageGeneration(payload: PrimaryReferenceImageSubmitPayload) {
+  if (assetPrimaryReferenceSubmitting.value || !requireSharedProjectEdit()) return
+  const project = currentProject.value
+  const projectId = project.id
+  const target = project.assets.find(item => item.id === payload.assetId)
+  if (!target || target.kind === 'audio') {
+    toast.error('当前资产不存在，无法垫图生成')
+    return
+  }
+  const key = `${projectId}/${target.id}`
+  assetPrimaryReferenceSubmitting.value = true
+  assetImageSubmissions.add(key)
+  let startedCount = 0
+  try {
+    const res = await runPrimaryAssetReferenceGenerate({
+      projectId,
+      asset: target,
+      payload,
+      saveProjectNow,
+      requestGenerate: body => scriptVideoRequest<{ started: string[] }>(`/projects/${encodeURIComponent(projectId)}/assets/generate`, 'POST', body),
+    })
+    startedCount = res.startedCount
+    assetPrimaryReferenceDialog.value?.close()
+  } catch (error) {
+    toast.error(error instanceof Error ? error.message : '提交主图垫图生成失败，请重试')
+  } finally {
+    assetPrimaryReferenceSubmitting.value = false
+    if (alive && currentProject.value.id === projectId) {
+      if (startedCount) {
+        selectedAssetImages.value.delete(target.id)
+        toast.success(`已为「${target.name}」提交主图垫图生成`)
+      }
+      await refreshProject(projectId).catch(() => {})
+      requestActivityRefresh?.()
+    }
+    assetImageSubmissions.delete(key)
   }
 }
 function openAssetReferenceDialog(asset: PreviewAsset, event: MouseEvent) {

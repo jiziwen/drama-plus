@@ -28,6 +28,7 @@ const invalidLocalSite = { mode: 'invalid' } as const
 declare module 'hono' {
   interface ContextVariableMap {
     localSiteIdentity: { username: string; administrator: boolean; canManageFeedback: boolean } | undefined
+    bridgeIdentity: { username: string; administrator: boolean; defaultGroupId?: string | null; bootstrapOnly?: boolean } | undefined
   }
 }
 
@@ -101,6 +102,10 @@ function verifiedPrivateGateway(c: Context) {
   if (marker && secret && validProxySecret(marker, secret)) return { origin: gateway.origin, secret }
 }
 
+export function hasVerifiedPrivateProxySecret(c: Context) {
+  return Boolean(verifiedPrivateGateway(c))
+}
+
 export function hasPrivateGatewayAccess(c: Context) {
   const gateway = verifiedPrivateGateway(c)
   if (!gateway) return false
@@ -127,7 +132,7 @@ export function trustedGatewayUser(c: Context) {
 }
 
 export function trustedSiteUser(c: Context) {
-  return c.get('localSiteIdentity')?.username ?? trustedGatewayUser(c)
+  return c.get('localSiteIdentity')?.username ?? c.get('bridgeIdentity')?.username ?? trustedGatewayUser(c)
 }
 
 function hasLocalSettingsAccess(c: Context) {

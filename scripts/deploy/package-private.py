@@ -12,7 +12,7 @@ import subprocess
 import tarfile
 
 
-SOURCE_ROOTS = ("backend", "frontend", "docker")
+SOURCE_ROOTS = ("backend", "frontend", "docker", ".agents")
 DEPLOY_FILES = (
     "Dockerfile", ".dockerignore",
     "deploy/tencent-private/compose.yaml", "deploy/tencent-private/compose.proxy.yaml",

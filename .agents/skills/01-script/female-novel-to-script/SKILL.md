@@ -18,7 +18,7 @@ description: 将女频小说（或初稿剧本）转化为小李短剧（drama-p
 
 1. **[references/novel-adaptation-and-assets.md](references/novel-adaptation-and-assets.md)**：阶段一小说转高保真剧本初稿规则、四类资产（人物/场景/道具/生物状态）+ 群众 + 全剧锁定音色硬规则、可选真实实体虚拟化规则、单场标准样板。
 2. **[references/v64-splitting-timing-rules.md](references/v64-splitting-timing-rules.md)**：阶段二 V6.4 固定 30 秒拆分计时完整规范（保留原版全部因果闭合、沉降尾、语义归属五问、同人接缝重装箱、第八-C 节 `【信息音频：……】`、独立渲染校验、反向回排与 18 个强制回归判例）。
-3. **[scripts/validate_script.py](scripts/validate_script.py)** 与 **[scripts/export_bundle.py](scripts/export_bundle.py)**：自动化格式/资产/计字/禁令硬校验器，以及多批次合并导出 `.md`、`.txt`、`.docx` 与 `全剧资产总表.md` 的交付脚本。
+3. **[scripts/validate_script.mjs](scripts/validate_script.mjs)** 与 **[scripts/export_bundle.mjs](scripts/export_bundle.mjs)**：纯 Node 自动化格式/资产/计字/禁令硬校验器，以及多批次合并导出 `.md`、`.txt`、`.docx` 与 `全剧资产总表.md` 的交付脚本。
 
 ---
 
@@ -90,22 +90,22 @@ description: 将女频小说（或初稿剧本）转化为小李短剧（drama-p
 对每个批次及最终目录运行校验与汇总脚本（零报错方可交付）：
 
 ```bash
-# 1. 单文件或单批次硬校验（检查场头10行、零时长、零场头外**、△台词行、四类资产格式、音色跨集一致性、台词字数复算与口播后缀零泄露）
-python3 .agents/skills/01-script/female-novel-to-script/scripts/validate_script.py output/novel-to-script/<项目名>/batches/batch_01.md
+# 1. 单文件或单批次硬校验（纯 Node 零依赖：检查场头10行、零时长、零场头外**、△台词行、四类资产格式、音色跨集一致性、台词字数复算与口播后缀零泄露）
+node .agents/skills/01-script/female-novel-to-script/scripts/validate_script.mjs output/novel-to-script/<项目名>/batches/batch_01.md
 
 # 2. 多批次全量校验 + 一键汇总导出（生成汇总 .md、.txt、站内兼容 .docx 与 全剧资产总表.md）
-python3 .agents/skills/01-script/female-novel-to-script/scripts/export_bundle.py \
+node .agents/skills/01-script/female-novel-to-script/scripts/export_bundle.mjs \
   --input-dir output/novel-to-script/<项目名>/batches \
   --output-dir output/novel-to-script/<项目名>/final \
   --title "<剧名>"
 ```
 
-若 `validate_script.py` 报告任何错误（如场头未换行、漏加 `△`、口播混入 `_服装`、场景出现第 4 段或非法时段、台词字数偏差、残留 `** **` 或时长字样），**必须立即修复至 0 Error 后再向用户交付汇总文件**。
+若 `validate_script.mjs` 报告任何错误（如场头未换行、漏加 `△`、口播混入 `_服装`、场景出现第 4 段或非法时段、台词字数偏差、残留 `** **` 或时长字样），**必须立即修复至 0 Error 后再向用户交付汇总文件**。
 
 ---
 
 ## 原生三段独立包桥接（阶段 1：`01_剧本包.drama-pack.json`）
 
-在 `drama-plus` 仓库内执行女频小说转剧本时，优先配合 `.agents/skills/drama-plus-bridge/SKILL.md` 的 0-Token CLI 执行：
-1. 开工前先运行 `npm --prefix backend exec -- tsx .agents/skills/drama-plus-bridge/scripts/cli.ts styles` 确认用户所选画风预设，并运行 `status --drama "<剧名>"` 检查断点；长篇小说用 `chunk-novel` + `slice-windows` 零 Token 拆章切片，子代理委派严控 **≤ 2 路温和并发** 与 **≤ 60% 上下文**。
-2. 全部 `epNNN.md` 通过 `validate_script.py`（0 Error）后，运行 `pack-stage1 --drama "<剧名>" --style "<画风>"` 生成标准 `<剧名>_01_剧本包.drama-pack.json`（网页可直拖建项，或按用户要求运行 `push-pack --create` 一键直推小李短剧）。
+执行女频小说转剧本时，优先配合 `.agents/skills/drama-plus-bridge/SKILL.md` 的纯 Node 0-Token CLI（远程工作区 `node drama-bridge.mjs` / 本仓库 `node .agents/skills/drama-plus-bridge/runtime/drama-bridge.mjs`）：
+1. 开工前先运行 `styles` 确认用户所选画风预设，并运行 `status --drama "<剧名>"` 检查断点；长篇小说用 `chunk-novel` + `slice-windows` 零 Token 拆章切片，子代理委派严控 **≤ 2 路温和并发** 与 **≤ 60% 上下文**。
+2. 全部 `epNNN.md` 通过 `validate_script.mjs`（0 Error）后，运行 `pack-stage1 --drama "<剧名>" --style "<画风>"` 生成标准 `<剧名>_01_剧本包.drama-pack.json`（网页可直拖建项，或按用户要求运行 `push-pack --create` 一键直推小李短剧）。

@@ -129,7 +129,7 @@ const wayOptions = computed(() => [
 ])
 
 const sourceOptions = computed(() =>
-  props.sameStageSkills.map(s => ({ value: s.id, label: s.displayName })),
+  props.sameStageSkills.map(s => ({ value: s.id, label: `${s.displayName} (${s.id})` })),
 )
 
 const canSubmit = computed(() => {

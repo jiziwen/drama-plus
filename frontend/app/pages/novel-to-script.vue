@@ -16,6 +16,14 @@
           v-if="novelMode === 'pack-import' && !projectId"
           class="btn btn-sm"
           type="button"
+          @click="bridgeAccessOpen = true"
+        >
+          <Terminal :size="14" /> 团队 Agent 接入
+        </button>
+        <button
+          v-if="novelMode === 'pack-import' && !projectId"
+          class="btn btn-sm"
+          type="button"
           @click="novelsLibraryOpen = true"
         >
           <BookText :size="14" /> 导入小说<template v-if="storedNovelsCount > 0"> ({{ storedNovelsCount }})</template>
@@ -331,13 +339,19 @@
       </div>
     </dialog>
     </template>
+
+    <DramaBridgeAccessModal
+      :open="bridgeAccessOpen"
+      @close="bridgeAccessOpen = false"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ArrowLeft, ArrowRight, BookOpen, BookText, Check, CircleAlert, Clapperboard, Download, Images, LoaderCircle, Package, Plus, RotateCcw, Sparkles, Trash2, Upload } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, BookOpen, BookText, Check, CircleAlert, Clapperboard, Download, Images, LoaderCircle, Package, Plus, RotateCcw, Sparkles, Terminal, Trash2, Upload } from 'lucide-vue-next'
 import type { NovelAssetKind, NovelChapter, NovelCommand, NovelPace, NovelProject, NovelProjectSummary } from '../../../backend/src/services/novel-storyboard-types'
 import type { ProjectModelKind, ProjectModelOption, ProjectModelSelection } from '../../../backend/src/services/project-model-options'
+import DramaBridgeAccessModal from '~/components/DramaBridgeAccessModal.vue'
 import DramaSkillShelfPanel from '~/components/DramaSkillShelfPanel.vue'
 import BaseSegmentedControl from '~/components/BaseSegmentedControl.vue'
 import { novelStoryboardAPI, taskAPI } from '~/composables/useApi'
@@ -351,6 +365,7 @@ const projectId = computed(() => typeof route.query.project === 'string' ? route
 const novelMode = ref<'pack-import' | 'classic'>('pack-import')
 const manualImportOpen = ref(false)
 const novelsLibraryOpen = ref(false)
+const bridgeAccessOpen = ref(false)
 const storedNovelsCount = ref(0)
 const directoryQuery = computed(() => {
   const { project: _selected, ...query } = route.query

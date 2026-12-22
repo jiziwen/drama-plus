@@ -3654,8 +3654,11 @@ p {
   font-size: 13px;
 }
 .sv-final-prompt-dialog {
-  width: min(860px, calc(100vw - 24px));
-  max-height: calc(100dvh - 28px);
+  box-sizing: border-box;
+  width: 80vw;
+  max-width: 80vw;
+  height: 80dvh;
+  max-height: 80dvh;
   padding: 0;
   margin: auto;
   overflow: hidden;
@@ -3664,13 +3667,23 @@ p {
   background: var(--surface-raised);
   color: var(--text-0);
 }
+@media (max-width: 720px) {
+  .sv-final-prompt-dialog {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    height: auto;
+    max-height: calc(100dvh - 28px);
+    margin: auto;
+  }
+}
 .sv-final-prompt-dialog::backdrop {
   background: rgb(0 0 0 / 56%);
 }
 .sv-final-prompt-dialog-content {
   display: flex;
   flex-direction: column;
-  max-height: calc(100dvh - 28px);
+  height: 100%;
+  max-height: 100%;
 }
 .sv-final-prompt-dialog-content > header {
   display: flex;
@@ -3706,12 +3719,13 @@ p {
   flex-shrink: 0;
 }
 .sv-final-prompt-dialog-body {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 16px 18px 20px;
   overflow: auto;
-  min-height: 200px;
+  min-height: 0;
 }
 .sv-final-prompt-dialog-hint {
   margin: 0;

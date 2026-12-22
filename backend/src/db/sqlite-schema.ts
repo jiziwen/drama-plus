@@ -28,6 +28,17 @@ export const sqliteSchemaStatements = [
   )`,
   `CREATE INDEX IF NOT EXISTS idx_site_sessions_expires ON site_sessions(expires_at)`,
   `CREATE INDEX IF NOT EXISTS idx_site_sessions_username ON site_sessions(username)`,
+  `CREATE TABLE IF NOT EXISTS site_bridge_tokens (
+    token_hash TEXT PRIMARY KEY NOT NULL,
+    token_prefix TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    username TEXT NOT NULL,
+    default_group_id TEXT,
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER,
+    last_used_at INTEGER
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_site_bridge_tokens_user_kind ON site_bridge_tokens(username, kind)`,
   `CREATE TABLE IF NOT EXISTS site_users (
     username TEXT PRIMARY KEY NOT NULL,
     password_hash TEXT,

@@ -4,6 +4,8 @@ import { Hono, type Context } from 'hono'
 import { z } from 'zod'
 import { DATA_ROOT } from '../utils/paths.js'
 import { badRequest, created, notFound, serverError, success } from '../utils/response.js'
+import { createDramaSkillsBridgeRoutes } from './drama-skills-bridge.js'
+import { resolveDramaSkillsRuntimeRoot } from '../services/drama-skill-agents-root.js'
 import { scanDetectedStudioPacks } from '../services/drama-skill-archive.js'
 import {
   DEFAULT_REPO_ROOT,
@@ -26,7 +28,11 @@ import {
   saveDramaSkillSuite,
   saveUploadedNovel,
 } from '../services/drama-skill-suites-novels.js'
-import { listGlobalSettingsStylePresets, resolveLatestProjectStylePreset } from '../services/script-video-global-style.js'
+import {
+  listGlobalSettingsStylePresets,
+  resolveLatestProjectStylePreset,
+  SKILL_NATIVE_STYLE_PRESETS,
+} from '../services/script-video-global-style.js'
 import { commitDramaPackImport, parseDramaPackUpload } from '../services/script-video-pack-import.js'
 import { resolvePackStylePreset } from '../services/script-video-pack-fields.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
@@ -79,8 +85,26 @@ export function createDramaSkillsRoutes(
   options?: { rootDir?: string; dataRoot?: string },
 ) {
   const app = new Hono()
-  const rootDir = options?.rootDir ?? DEFAULT_REPO_ROOT
   const dataRoot = options?.dataRoot ?? DATA_ROOT
+  const runtimeRoot = resolveDramaSkillsRuntimeRoot({
+    explicitRootDir: options?.rootDir,
+    repoRoot: DEFAULT_REPO_ROOT,
+    dataRoot,
+  })
+  const rootDir = runtimeRoot.rootDir
+
+  app.use('*', async (c, next) => {
+    if (c.get('bridgeIdentity')?.bootstrapOnly) {
+      const p = c.req.path
+      if (!p.endsWith('/bridge.mjs') && !p.endsWith('/bridge/exchange')) {
+        return c.json({ code: 401, message: '短期绑定码仅用于自举兑换，请先兑换正式令牌' }, 401)
+      }
+    }
+    await runtimeRoot.ensureReady()
+    return next()
+  })
+
+  app.route('/', createDramaSkillsBridgeRoutes({ rootDir, dataRoot }))
 
   app.get('/', async (c) => {
     c.header('Cache-Control', 'no-store')
@@ -106,7 +130,7 @@ export function createDramaSkillsRoutes(
             styleName: resolvedStyle?.name || '',
           }
         })
-      const stylePresets = listGlobalSettingsStylePresets().map(p => ({
+      const stylePresets = [...listGlobalSettingsStylePresets(), ...SKILL_NATIVE_STYLE_PRESETS].map(p => ({
         id: p.id,
         name: p.name,
         value: p.value || p.id,

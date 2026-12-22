@@ -16,9 +16,9 @@ description: >-
 - **三大核心类型实战标杆集（必读 · 文戏轻喜剧 / 高压对峙反转 / 高燃打斗四步大招）**：[references/gold-segment-exemplar.md](./references/gold-segment-exemplar.md)
 - **女频心动特写与情绪化镜头手艺（必读 · 女频专属）**：[references/female-romance-closeup-craft.md](./references/female-romance-closeup-craft.md)——不经意接触/情感拉扯必给脸红、耳尖红、眼神特写，含心动三拍结构、男女反应分轨、安全词典与标杆镜头，由 `qc_and_pack.py` Gate 13 自动校验。
 - **原包完整源文件归档库（按需局部检索，日常 2 集/批勿全文通读）**：`references/source-pack/`（含原版 510 行 009 底座、导演总规范、片头与第 1–2 集 16 万字实战成品及 5 张视觉参考图，遇高能片头或顶级 BOSS 大场面时可按需查阅局部段落）
-- **多卷拆集、语法预检与全卷轴线/跨集锚点生成器**：[scripts/split_and_index_series.py](./scripts/split_and_index_series.py)
-- **12 重自动化硬质检 + `drama-pack-v1` 单集/合并打包与终审器**：[scripts/qc_and_pack.py](./scripts/qc_and_pack.py)（支持 `--project-assets` 对齐小李短剧真实项目资产库含群众 `@` 白名单，内置段尾留白、声画闭嘴、单人镜禁“谁看谁”、特效栏禁人物面部血丝词、音效清洗与 0 出场幽灵资产拦截）
-- **独立侧边栏聊天框滚动并发调度器**：[scripts/multi_chat_orchestrator.py](./scripts/multi_chat_orchestrator.py)
+- **多卷拆集、语法预检与全卷轴线/跨集锚点生成器（纯 Node）**：[scripts/split_and_index_series.mjs](./scripts/split_and_index_series.mjs)
+- **14 重自动化硬质检 + `drama-pack-v1` 单集/合并打包与终审器（纯 Node）**：[scripts/qc_and_pack.mjs](./scripts/qc_and_pack.mjs)（支持 `--project-assets` 对齐小李短剧真实项目资产库含群众 `@` 白名单，内置段尾留白、声画闭嘴、单人镜禁“谁看谁”、特效栏禁人物面部血丝词、音效清洗、女频心动特写与机位相对坐标门禁）
+- **独立侧边栏聊天框滚动并发调度器（纯 Node）**：[scripts/multi_chat_orchestrator.mjs](./scripts/multi_chat_orchestrator.mjs)
 
 ---
 
@@ -46,15 +46,15 @@ description: >-
 3. 按集号顺序**逐集执行**：
    - 写零 Markdown 的 180° 轴线与资产白名单锁死表至 `<out_dir>/_work/epNNN_axis.txt`；
    - 按规范写完整集纯文本分镜至 `<out_dir>/_work/epNNN_draft.txt`；
-   - 运行 8 重硬质检与打包：
-     ```powershell
-     python "d:\code\my\drama-plus\.agents\skills\female-storyboard-pack\scripts\qc_and_pack.py" `
-       --drama-name "<剧名>" `
-       --out-dir "<输出目录>" `
-       --ep <集号> `
-       --script "<本集剧本路径>" `
-       --draft "<输出目录>\_work\epNNN_draft.txt" `
-       --axis "<输出目录>\_work\epNNN_axis.txt"
+   - 运行纯 Node 14 重硬质检与打包：
+     ```bash
+     node .agents/skills/03-storyboard/female-storyboard-pack/scripts/qc_and_pack.mjs \
+       --drama-name "<剧名>" \
+       --out-dir "<输出目录>" \
+       --ep <集号> \
+       --script "<本集剧本路径>" \
+       --draft "<输出目录>/_work/epNNN_draft.txt" \
+       --axis "<输出目录>/_work/epNNN_axis.txt"
      ```
    - 必须看到 `QC GATES PASSED (100% ZERO-DEFECT)` 且退出码为 `0` 方可进入下一集；任何报错立即 `edit_file` 修复重跑。
 4. 交付双产物路径（`_分镜.txt`、`_分镜导入包.json`）、轴线摘要与小李短剧导入提示。
@@ -68,13 +68,13 @@ description: >-
 
 ### 第 1 步：多卷拆集、V6.4 语法预检与全卷锚点表生成
 
-运行 `split_and_index_series.py`（支持一次传入 1 个或多个分卷标准剧本，自动按集号衔接跨卷钩子）：
+运行 `split_and_index_series.mjs`（支持一次传入 1 个或多个分卷标准剧本，自动按集号衔接跨卷钩子）：
 
-```powershell
-python "d:\code\my\drama-plus\.agents\skills\female-storyboard-pack\scripts\split_and_index_series.py" `
-  --drama-name "<剧名>" `
-  --out-dir "<输出目录>" `
-  --batch-size 5 `
+```bash
+node .agents/skills/03-storyboard/female-storyboard-pack/scripts/split_and_index_series.mjs \
+  --drama-name "<剧名>" \
+  --out-dir "<输出目录>" \
+  --batch-size 5 \
   --volumes "第一卷:<第一卷剧本.txt>" "第二卷:<第二卷剧本.txt>"
 ```
 
@@ -83,11 +83,11 @@ python "d:\code\my\drama-plus\.agents\skills\female-storyboard-pack\scripts\spli
 
 ### 第 2 步：启动首波 5 并发独立聊天框并挂载定时巡检
 
-```powershell
-python "d:\code\my\drama-plus\.agents\skills\female-storyboard-pack\scripts\multi_chat_orchestrator.py" `
-  --drama-name "<剧名>" `
-  --out-dir "<输出目录>" `
-  --model "gemini-4-neon-high" `
+```bash
+node .agents/skills/03-storyboard/female-storyboard-pack/scripts/multi_chat_orchestrator.mjs \
+  --drama-name "<剧名>" \
+  --out-dir "<输出目录>" \
+  --model "gemini-4-neon-high" \
   --tick --max-concurrent 5
 ```
 
@@ -110,19 +110,19 @@ python "d:\code\my\drama-plus\.agents\skills\female-storyboard-pack\scripts\mult
 1. 立即调用 `manage_task(Action="kill")` 取消定时巡检 cron；
 2. 按卷及全本执行合并打包与三项终审：
 
-```powershell
+```bash
 # 1. 按卷/全本合并 drama-pack-v1 导入包（assets=[] + preservePromptFormat=true）
-python "d:\code\my\drama-plus\.agents\skills\female-storyboard-pack\scripts\qc_and_pack.py" `
-  --out-dir "<输出目录>" --merge-all --start-ep 1 --end-ep <总集数> `
-  --out-merged "<输出目录>\<剧名>_全本合并分镜导入包.json"
+node .agents/skills/03-storyboard/female-storyboard-pack/scripts/qc_and_pack.mjs \
+  --out-dir "<输出目录>" --merge-all --start-ep 1 --end-ep <总集数> \
+  --out-merged "<输出目录>/<剧名>_全本合并分镜导入包.json"
 
 # 2. 全量完整性、Schema、段数/镜数/时长/资产终审
-python "d:\code\my\drama-plus\.agents\skills\female-storyboard-pack\scripts\qc_and_pack.py" `
-  --out-dir "<输出目录>" --final-audit --start-ep 1 --end-ep <总集数> `
-  --out-merged "<输出目录>\<剧名>_全本合并分镜导入包.json"
+node .agents/skills/03-storyboard/female-storyboard-pack/scripts/qc_and_pack.mjs \
+  --out-dir "<输出目录>" --final-audit --start-ep 1 --end-ep <总集数> \
+  --out-merged "<输出目录>/<剧名>_全本合并分镜导入包.json"
 
 # 3. 100% 独立聊天框底层 transcript 模型核验
-python "d:\code\my\drama-plus\.agents\skills\female-storyboard-pack\scripts\multi_chat_orchestrator.py" `
+node .agents/skills/03-storyboard/female-storyboard-pack/scripts/multi_chat_orchestrator.mjs \
   --out-dir "<输出目录>" --drama-name "<剧名>" --verify-all-models
 ```
 
@@ -136,7 +136,7 @@ python "d:\code\my\drama-plus\.agents\skills\female-storyboard-pack\scripts\mult
 
 ## 原生三段独立包桥接（阶段 3：`03_分镜包.drama-pack.json`）
 
-当小李短剧中已完成阶段 1（剧本）与阶段 2（资产生图与配音）后，在官方 Antigravity 内配合 `.agents/skills/drama-plus-bridge/SKILL.md` 执行：
-1. 先运行 `npm --prefix backend exec -- tsx .agents/skills/drama-plus-bridge/scripts/cli.ts pull-project --project "<projectId或剧名>" --work-dir "data/agy-studio/<剧名>"`，0-Token 导出项目定稿剧本 `episodes-input.md` 与真实资产白名单 `storyboard-out/_pipeline/project_assets_whitelist.json` + `project_assets_brief.md`（自动携带项目锁定画风画质头与群演白名单）。
-2. 在官方 Antigravity 内按 **≤ 2 路温和并发、单子代理 2–3 集（≤60% 上下文）** 生成分镜（已存在的 `epNNN_*_分镜导入包.json` 断点续跑自动跳过），逐集运行 `qc_and_pack.py --project-assets` 过 12 重硬门禁并合并 `merged-pack.json`。
+当小李短剧中已完成阶段 1（剧本）与阶段 2（资产生图与配音）后，配合 `.agents/skills/drama-plus-bridge/SKILL.md` 纯 Node CLI 执行：
+1. 先运行 `pull-project --project "<projectId或剧名>" --work-dir "data/agy-studio/<剧名>"`，0-Token 导出项目定稿剧本 `episodes-input.md` 与真实资产白名单 `storyboard-out/_pipeline/project_assets_whitelist.json` + `project_assets_brief.md`（自动携带项目锁定画风画质头与群演白名单）。
+2. 按 **≤ 2 路温和并发、单子代理 2–3 集（≤60% 上下文）** 生成分镜（已存在的 `epNNN_*_分镜导入包.json` 断点续跑自动跳过），逐集运行 `node .agents/skills/03-storyboard/female-storyboard-pack/scripts/qc_and_pack.mjs --project-assets ...` 过 14 重硬门禁并合并 `merged-pack.json`。
 3. 运行 `pack-stage3 --drama "<剧名>" --merged "data/agy-studio/<剧名>/storyboard-out/merged-pack.json"` 生成标准 `<剧名>_03_分镜包.drama-pack.json`（网页可直拖无损导入，或运行 `push-pack --project "<projectId>"` 一键直推，100% 保留原剧本、已生资产图与角色配音）。

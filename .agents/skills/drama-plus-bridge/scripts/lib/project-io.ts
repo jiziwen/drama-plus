@@ -8,6 +8,7 @@ import { commitDramaPackImport, parseDramaPackJsonInput } from '../../../../../b
 import { getDefaultScriptVideoStore, type ScriptVideoProject } from '../../../../../backend/src/services/script-video-store.js'
 import { resolvePackStylePreset } from '../../../../../backend/src/services/script-video-pack-fields.js'
 import { localSiteCredentials } from '../../../../../backend/src/utils/private-access.js'
+import { assertPackPassesAllGatesBeforePush } from './pack-gates.js'
 import { deriveStoryboardStyleProfile } from './packs.js'
 
 export const DEFAULT_ONLINE_URL = 'https://shuiqing.tech'
@@ -248,6 +249,10 @@ export async function pushDramaPackToProject(params: {
     assets?: unknown[]
     episodes?: Array<Record<string, unknown>>
   }
+  // Hard pre-flight gate: validate full DramaPack schema + stage semantic gates BEFORE creating or mutating any local/online project!
+  const preflightParsed = parseDramaPackJsonInput(rawObj)
+  assertPackPassesAllGatesBeforePush(preflightParsed.pack)
+
   const auth = resolveRemoteAuth(params) ?? await detectLiveLocalAuth()
 
   if (auth) {

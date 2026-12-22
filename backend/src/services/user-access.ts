@@ -5,12 +5,14 @@ import { db, schema } from '../db/index.js'
 import {
   hasLoopbackAccess,
   hasPrivateGatewayAccess,
+  hasVerifiedPrivateProxySecret,
   isReleaseNotesAdministrator,
   isSiteAdministratorUsername,
   localSiteCredentials,
   trustedGatewayUser,
 } from '../utils/private-access.js'
 import { withApiCallContext } from './api-call-log.js'
+import { verifyBridgeTokenFromRequest } from './bridge-token-auth.js'
 
 export const ACTIVE_GROUP_HEADER = 'X-Drama-Active-Group'
 export const UNGROUPED_FILTER = 'ungrouped'
@@ -145,8 +147,37 @@ function normalizeActiveGroupHeader(raw: string | undefined): string | undefined
 }
 
 export function resolveAccessContext(c: Context): AccessContext {
-  const activeGroupHeader = normalizeActiveGroupHeader(c.req.header(ACTIVE_GROUP_HEADER))
+  const explicitGroupHeader = normalizeActiveGroupHeader(c.req.header(ACTIVE_GROUP_HEADER))
   const isLoopback = hasLoopbackAccess(c)
+  const bridge = c.get('bridgeIdentity') ?? verifyBridgeTokenFromRequest(c)
+  if (bridge && !bridge.bootstrapOnly) {
+    const activeGroupHeader = explicitGroupHeader ?? normalizeActiveGroupHeader(bridge.defaultGroupId ?? undefined)
+    if (!bridge.username) {
+      return {
+        enforce: false,
+        username: '',
+        isAdmin: true,
+        isLoopback,
+        groups: [],
+        groupIds: new Set(),
+        activeGroupHeader,
+      }
+    }
+    touchSiteUser(bridge.username)
+    const groups = bridge.administrator ? [] : listUserGroups(bridge.username)
+    return {
+      enforce: true,
+      username: bridge.username,
+      isAdmin: bridge.administrator,
+      isLoopback,
+      ...(hasVerifiedPrivateProxySecret(c) ? { isPrivateGateway: true } : {}),
+      groups,
+      groupIds: new Set(groups.map(g => g.id)),
+      activeGroupHeader,
+    }
+  }
+
+  const activeGroupHeader = explicitGroupHeader
   const localIdentity = c.get('localSiteIdentity')
   if (localIdentity) {
     touchSiteUser(localIdentity.username)

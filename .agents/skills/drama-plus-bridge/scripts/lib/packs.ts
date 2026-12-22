@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-import { scriptVideoAssetImagePrompt } from '../../../../../backend/src/services/script-video-asset-image-prompt.js'
 import { episodeAssetSourceDigest } from '../../../../../backend/src/services/script-video-episode-assets.js'
 import { formatScriptVideoVoiceTemplate } from '../../../../../backend/src/services/script-video-voice-profile.js'
 import {
   listGlobalSettingsStylePresets,
+  SKILL_NATIVE_STYLE_PRESETS,
   type GlobalStylePresetOption,
 } from '../../../../../backend/src/services/script-video-global-style.js'
 import {
@@ -15,9 +15,14 @@ import {
   type DramaPackAsset,
 } from '../../../../../backend/src/services/script-video-pack-parser.js'
 import { parseStandardScriptEpisodes } from './novel.js'
+import {
+  validateStage1EpisodesGate,
+  validateStage2AssetsGate,
+  validateStage3StoryboardsGate,
+} from './pack-gates.js'
 
 export interface StoryboardStyleProfile {
-  mode: 'live-action' | '3d-cg' | 'custom'
+  mode: 'live-action' | '3d-cg' | '2d-anime' | 'custom'
   name: string
   qualityHeader: string
   combatQualityHeader: string
@@ -31,15 +36,10 @@ const DRAMA_3D_COMBAT_HEADER = '8K 3D CG 写实，超精致 3D 建模人物，PB
 const LIVE_HEADER = '8K 影视级仿真人实拍，超写实真人皮肤纹理与自然毛孔细节，全画幅电影摄影机实景拍摄，16:9 画幅，60 帧全程无背景音乐，无字幕，无水印，纯画面输出电影级自然光影与色彩分级，35mm Kodak 5219 胶片颗粒，色彩空间 Rec.2020，真实发丝动态与面部微表情，面部干爽无泪痕无多余水渍，真实布料垂坠与器物旧化质感。'
 const LIVE_COMBAT_HEADER = '8K 影视级仿真人实拍，超写实真人皮肤纹理与自然毛孔细节，全画幅电影摄影机实景拍摄，16:9 画幅，60 帧全程无背景音乐，无字幕，无水印，纯画面输出电影级自然光影与色彩分级，35mm Kodak 5219 胶片颗粒，色彩空间 Rec.2020，真实发丝动态、汗渍/血渍自然附着与面部微表情，真实布料垂坠与金属兵刃使用划痕质感。'
 
-const GORE_400_RE = /血肉模糊|皮肉翻卷|受刑|酷刑|皮鞭抽打|鲜血淋漓|残肢|断肢|内脏|开膛|脑浆|血泊|割喉/u
-const PINK_ELEPHANT_OIL_RE = /禁用油光|拒绝油光|禁止磨皮|拒绝3D|禁止CG|无油光反光/u
-const SCENE_COMPASS_RE = /(?:东侧|西侧|南侧|北侧|东墙|西墙|南墙|北墙|东北角|东南角|西北角|西南角|东北侧|东南侧|西北侧|西南侧)/u
-const SCENE_NIGHT_BRIGHT_RE = /(?:银白月光|冷白月光|清亮月色|银白色月光|均匀洒满)/u
-
 export function resolveStylePresetByQuery(query?: string): GlobalStylePresetOption {
-  const all = listGlobalSettingsStylePresets()
+  const all = [...listGlobalSettingsStylePresets(), ...SKILL_NATIVE_STYLE_PRESETS]
   if (!query?.trim()) {
-    throw new Error(`必须通过 --style 指定画风预设！可选画风：${all.map(s => `${s.name}(${s.value})`).join(' / ')}`)
+    throw new Error(`必须通过 --style 指定画风定调！可选画风：${all.map(s => `${s.name}(${s.value})`).join(' / ')}`)
   }
   const q = query.trim().toLowerCase()
   const hit = all.find(s =>
@@ -58,30 +58,48 @@ export function deriveStoryboardStyleProfile(preset?: { name?: string; prefix?: 
   const name = preset?.name?.trim() || '3D 漫剧'
   const prefix = preset?.prefix?.trim() || ''
   const combined = `${name} ${prefix}`
-  const isLive = /仿真人|真人实拍|实拍写实|影视实拍|古装实拍|实拍电影|live-action|photoreal/iu.test(combined)
+  const is2dAnime = /2D\s*动漫|日漫|赛璐璐|吉卜力|水彩绘本|cel\s*shading|anime\s*style|Ghibli|watercolor/iu.test(combined)
+    && !/真人实拍|3D\s*CG|3D\s*漫剧/iu.test(name)
+  const isLive = !is2dAnime
+    && /仿真人|真人实拍|实拍写实|影视实拍|古装实拍|实拍电影|live-action|photoreal/iu.test(combined)
     && !/3D\s*CG|3D\s*漫剧|3D\s*建模|UE5/iu.test(name)
 
   if (isLive) {
+    const isNative = /套装自带画风/u.test(name)
     const isDefault = !prefix || prefix.includes('8K 影视级仿真人实拍')
     return {
       mode: 'live-action',
       name,
-      qualityHeader: isDefault ? LIVE_HEADER : `${prefix.replace(/[。.]$/u, '')}，16:9 画幅，60 帧全程无背景音乐，无字幕，无水印，面部干爽无泪痕无多余水渍。`,
-      combatQualityHeader: isDefault ? LIVE_COMBAT_HEADER : `${prefix.replace(/[。.]$/u, '')}，16:9 画幅，60 帧全程无背景音乐，无字幕，无水印，真实汗渍/血渍附着。`,
+      qualityHeader: isNative ? '（沿用当前套装/Skill 自带真人实拍画质头）' : (isDefault ? LIVE_HEADER : `${prefix.replace(/[。.]$/u, '')}，16:9 画幅，60 帧全程无背景音乐，无字幕，无水印，面部干爽无泪痕无多余水渍。`),
+      combatQualityHeader: isNative ? '（沿用当前套装/Skill 自带真人实拍战损画质头）' : (isDefault ? LIVE_COMBAT_HEADER : `${prefix.replace(/[。.]$/u, '')}，16:9 画幅，60 帧全程无背景音乐，无字幕，无水印，真实汗渍/血渍附着。`),
       allowComicImpactFrames: false,
-      forbiddenTerms: ['3D 建模人物', '3D建模人物', '3D CG', 'UE5 Path Tracing', 'Lumen 全局光照', 'Nanite', 'PBR 物理材质', '漫画冲击帧', '黑白红高反差'],
-      vfxDirective: '纯电影实拍光影与真实物理特效体系（零 3D 建模词、零水墨、完全禁用黑白红漫画冲击帧）；打斗改用实拍高速手持震动、升格慢动作、真实物理火星与碎石尘爆。',
+      forbiddenTerms: ['3D 建模人物', '3D建模人物', '3D CG', 'UE5 Path Tracing', '虚幻引擎', 'Lumen 全局光照', 'Nanite', 'PBR 物理材质', '赛璐璐', 'cel shading', '漫画冲击帧', '黑白红高反差'],
+      vfxDirective: '纯电影实拍光影与真实物理特效体系（零 3D 建模词、零动漫赛璐璐、完全禁用黑白红漫画冲击帧）；打斗改用实拍高速手持震动、升格慢动作、真实物理火星与碎石尘爆。',
     }
   }
-  if (!prefix || /3D\s*漫剧|3D\s*CG|UE5|冷色调|暖色调/iu.test(name) || prefix.includes('8K 3D CG 写实')) {
+  if (is2dAnime) {
+    const clean = prefix.replace(/\s+/gu, ' ').trim().replace(/[。.]$/u, '')
+    const header = clean ? `${clean}，16:9 画幅，全程无背景音乐，无字幕，无水印。` : '（沿用当前套装/Skill 自带 2D 动漫风格头）'
+    return {
+      mode: '2d-anime',
+      name,
+      qualityHeader: header,
+      combatQualityHeader: header,
+      allowComicImpactFrames: true,
+      forbiddenTerms: ['真人实拍摄影', '单反定妆照', '全画幅电影定焦实景拍摄', '3D 建模人物', '3D建模人物', 'UE5 Path Tracing', '虚幻引擎', 'Nanite'],
+      vfxDirective: '全程保持统一 2D 动漫/手绘美术体系，严禁混入真人单反实拍或 UE5 3D 建模词。',
+    }
+  }
+  if (/3D\s*漫剧|3D\s*CG|UE5|冷色调|暖色调/iu.test(name) || (!prefix && !/套装自带画风/u.test(name)) || prefix.includes('8K 3D CG 写实')) {
+    const isNative = /套装自带画风/u.test(name)
     return {
       mode: '3d-cg',
       name,
-      qualityHeader: DRAMA_3D_HEADER,
-      combatQualityHeader: DRAMA_3D_COMBAT_HEADER,
+      qualityHeader: isNative ? '（沿用当前套装/Skill 自带 3D CG 画质头）' : DRAMA_3D_HEADER,
+      combatQualityHeader: isNative ? '（沿用当前套装/Skill 自带 3D CG 战斗画质头）' : DRAMA_3D_COMBAT_HEADER,
       allowComicImpactFrames: true,
-      forbiddenTerms: [],
-      vfxDirective: '写实 3D CG 电影光影体系（零水墨）；文戏不使用冲击帧，仅正式战斗碰撞按三级写出冲击帧参数。',
+      forbiddenTerms: ['真人实拍摄影', '单反定妆照', '全画幅电影定焦实景拍摄', '赛璐璐', 'cel shading'],
+      vfxDirective: '写实 3D CG 电影光影体系（零真人单反实拍词、零 2D 赛璐璐）；文戏不使用冲击帧，仅正式战斗碰撞按三级写出冲击帧参数。',
     }
   }
   const clean = prefix.replace(/\s+/gu, ' ').trim().replace(/[。.]$/u, '')
@@ -137,6 +155,7 @@ export function buildStage1ScriptPack(params: {
     })),
   }
   const validated = dramaPackSchema.parse(pack)
+  validateStage1EpisodesGate(validated.episodes)
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)
     : path.join(params.workDir, `${params.dramaName}_01_剧本包.drama-pack.json`)
@@ -152,7 +171,10 @@ export interface RawAssetSpecItem {
   aliases?: string[]
   episodeNumbers?: number[]
   baseAssetName?: string
-  visualDescription: string
+  /** 完整生图提示词：公共 pack-stage2 100% 原样直通入库，绝不掺入任何代码三视图模板或全局画风词 */
+  imagePrompt?: string
+  fullImagePrompt?: string
+  visualDescription?: string
   voiceTag?: string
   voiceDescription?: string
   confirmedVoiceAge?: 'child' | 'teen' | 'adult' | 'older_adult'
@@ -162,16 +184,20 @@ export interface RawAssetSpecItem {
 const memberHash = (a: { kind: string; name: string; assetIdentity?: string }) =>
   createHash('sha256').update(`${a.kind}:${normalizePackKey(a.assetIdentity || a.name)}`).digest('hex')
 
+/**
+ * Pure pass-through Stage 2 asset pack builder (100% prompt-neutral).
+ * Preserves whatever `imagePrompt` each Asset Skill produced without injecting any hardcoded
+ * layout templates, style prefixes, or genre-specific aesthetic restrictions.
+ */
 export function buildStage2AssetPack(params: {
   workDir: string
   dramaName: string
-  styleQuery: string
+  styleQuery?: string
   assetsInputPath: string
   scriptPath?: string
   outPackPath?: string
 }): { packPath: string; assetCount: number; readyEpisodes: number; styleName: string } {
-  const style = resolveStylePresetByQuery(params.styleQuery)
-  const styleProfile = deriveStoryboardStyleProfile(style)
+  const style = params.styleQuery?.trim() ? resolveStylePresetByQuery(params.styleQuery) : undefined
   const absInput = path.resolve(params.assetsInputPath)
 
   const rawItems: RawAssetSpecItem[] = []
@@ -196,30 +222,19 @@ export function buildStage2AssetPack(params: {
   for (const item of rawItems) {
     const name = String(item.name || '').trim()
     if (!name) continue
-    const desc = String(item.visualDescription || (item as unknown as { imagePrompt?: string }).imagePrompt || '').trim()
-    if (!desc) violations.push(`资产「${name}」缺少 visualDescription 外观描述`)
-    const goreHit = GORE_400_RE.exec(desc)
-    if (goreHit) violations.push(`资产「${name}」含易触发 400 内容策略拦截词「${goreHit[0]}」，请改用中性影视战损妆造词（如：衣料局部磨损、暗褐色干涸污迹）`)
-    if (styleProfile.mode === 'live-action') {
-      const oilHit = PINK_ELEPHANT_OIL_RE.exec(desc)
-      if (oilHit) violations.push(`实拍资产「${name}」含反向激活油光词「${oilHit[0]}」，请改为纯正向哑光肤质词`)
-    }
-    if (item.kind === 'scene') {
-      const compassHit = SCENE_COMPASS_RE.exec(desc)
-      if (compassHit) {
-        violations.push(`场景「${name}」含生图模型难以理解的绝对罗盘词「${compassHit[0]}」，请换算为以主入口面朝深处为准的相对坐标（深处正墙 / 左手墙 / 右手墙 / 入口墙（机位身后） / 左后墙角 / 右前墙角）`)
-      }
-      if (/夜|凌晨/u.test(name)) {
-        const brightHit = SCENE_NIGHT_BRIGHT_RE.exec(desc)
-        if (brightHit) {
-          violations.push(`夜戏场景「${name}」含易提亮成清晨的月光词「${brightHit[0]}」，请改用深靛蓝/深蓝黑极低照度暗夜压暗表述`)
-        }
-      }
+    const passthroughPrompt = String(
+      item.imagePrompt
+      || item.fullImagePrompt
+      || item.visualDescription
+      || (item as unknown as { prompt?: string }).prompt
+      || '',
+    ).trim()
+    if (!passthroughPrompt) {
+      violations.push(`资产「${name}」缺少生图提示词 imagePrompt`)
+      continue
     }
 
     const isCrowd = Boolean(item.isCrowd)
-    const bodyWithStyle = style.prefix.trim() ? `${style.prefix.trim()}\n${desc}` : desc
-    const formattedPrompt = scriptVideoAssetImagePrompt(item.kind, bodyWithStyle, name, isCrowd)
     const key = `${item.kind}:${normalizePackKey(name)}`
     const prev = byKey.get(key)
     const eps = [...new Set([...(prev?.episodeNumbers ?? []), ...(item.episodeNumbers ?? [])])].sort((a, b) => a - b)
@@ -238,7 +253,7 @@ export function buildStage2AssetPack(params: {
       ...(aliases.length ? { aliases } : {}),
       ...(eps.length ? { episodeNumbers: eps } : {}),
       ...(item.baseAssetName || prev?.baseAssetName ? { baseAssetName: item.baseAssetName || prev?.baseAssetName } : {}),
-      imagePrompt: prev?.imagePrompt || formattedPrompt,
+      imagePrompt: prev?.imagePrompt || passthroughPrompt,
       ...(resolvedVoiceDesc || prev?.voiceDescription ? { voiceDescription: resolvedVoiceDesc || prev?.voiceDescription } : {}),
       ...(item.confirmedVoiceAge || prev?.confirmedVoiceAge ? { confirmedVoiceAge: item.confirmedVoiceAge || prev?.confirmedVoiceAge } : {}),
       ...(item.voiceMode || prev?.voiceMode ? { voiceMode: item.voiceMode || prev?.voiceMode } : {}),
@@ -246,7 +261,7 @@ export function buildStage2AssetPack(params: {
   }
 
   if (violations.length) {
-    throw new Error(`资产包硬门禁拦截（共 ${violations.length} 处）：\n- ${violations.join('\n- ')}`)
+    throw new Error(`资产包字段校验未通过（共 ${violations.length} 处）：\n- ${violations.join('\n- ')}`)
   }
 
   const assets = [...byKey.values()]
@@ -271,17 +286,22 @@ export function buildStage2AssetPack(params: {
 
   const pack: DramaPack = {
     schema: 'drama-pack-v1',
-    project: { title: params.dramaName, stylePreset: { id: style.id, name: style.name, prefix: style.prefix } },
+    project: {
+      title: params.dramaName,
+      ...(style ? { stylePreset: { id: style.id, name: style.name, prefix: style.prefix } } : {}),
+    },
     ...(ready.length ? { assetTransfer: { ready } } : {}),
     assets,
     episodes: [],
   }
   const validated = dramaPackSchema.parse(pack)
+  const styleProfile = style ? deriveStoryboardStyleProfile(style) : null
+  validateStage2AssetsGate(validated.assets, { styleProfile })
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)
     : path.join(params.workDir, `${params.dramaName}_02_资产包.drama-pack.json`)
   fs.writeFileSync(packPath, JSON.stringify(validated, null, 2), 'utf8')
-  return { packPath, assetCount: assets.length, readyEpisodes: ready.length, styleName: style.name }
+  return { packPath, assetCount: assets.length, readyEpisodes: ready.length, styleName: style?.name || '' }
 }
 
 export function buildStage3StoryboardPack(params: {
@@ -291,8 +311,56 @@ export function buildStage3StoryboardPack(params: {
   styleQuery?: string
   outPackPath?: string
 }): { packPath: string; episodeCount: number; segmentCount: number } {
-  const raw = JSON.parse(fs.readFileSync(path.resolve(params.mergedStoryboardPath), 'utf8')) as Record<string, unknown>
+  const targetAbs = path.resolve(params.mergedStoryboardPath)
+  let raw: Record<string, unknown>
+  if (fs.statSync(targetAbs).isDirectory()) {
+    const epFiles = fs.readdirSync(targetAbs).filter(f => f.endsWith('.json')).sort()
+    const episodes: unknown[] = []
+    for (const f of epFiles) {
+      const item = JSON.parse(fs.readFileSync(path.join(targetAbs, f), 'utf8')) as Record<string, unknown>
+      if (Array.isArray(item.episodes)) episodes.push(...item.episodes)
+      else if (typeof item.number === 'number' && Array.isArray(item.segments)) episodes.push(item)
+    }
+    raw = { episodes }
+  } else {
+    raw = JSON.parse(fs.readFileSync(targetAbs, 'utf8')) as Record<string, unknown>
+  }
+
+  const whitelistPath = path.join(params.workDir, 'storyboard-out', '_pipeline', 'project_assets_whitelist.json')
+  let whitelistNames: string[] | null = null
+  if (fs.existsSync(whitelistPath)) {
+    try {
+      const wl = JSON.parse(fs.readFileSync(whitelistPath, 'utf8')) as { allNames?: string[]; assets?: Array<{ name?: string }> }
+      const names = Array.isArray(wl.allNames)
+        ? wl.allNames
+        : (Array.isArray(wl.assets) ? wl.assets.map(a => String(a?.name || '')) : [])
+      if (names.filter(Boolean).length > 0) {
+        whitelistNames = names.filter(Boolean)
+      }
+    } catch { /* ignore */ }
+  }
+
+  const normalizedEpisodes = (Array.isArray(raw.episodes) ? raw.episodes : []).map((epRaw) => {
+    const ep = epRaw as Record<string, unknown>
+    const segments = (Array.isArray(ep.segments) ? ep.segments : []).map((segRaw, idx) => {
+      const seg = segRaw as Record<string, unknown>
+      const assetNames = Array.isArray(seg.assetNames) ? seg.assetNames.map(String).filter(Boolean) : undefined
+      return {
+        ...seg,
+        title: String(seg.title || `片段 ${idx + 1}`),
+        preservePromptFormat: seg.preservePromptFormat ?? true,
+        ...(assetNames ? { assetNames } : {}),
+      }
+    })
+    return {
+      ...ep,
+      script: typeof ep.script === 'string' ? ep.script : '',
+      segments,
+    }
+  })
+
   const style = params.styleQuery ? resolveStylePresetByQuery(params.styleQuery) : undefined
+  const styleProfile = style ? deriveStoryboardStyleProfile(style) : null
   const packObj = {
     ...raw,
     schema: 'drama-pack-v1',
@@ -301,8 +369,10 @@ export function buildStage3StoryboardPack(params: {
       ...(style ? { stylePreset: { id: style.id, name: style.name, prefix: style.prefix } } : (raw.project as object ?? {})),
     },
     assets: [],
+    episodes: normalizedEpisodes,
   }
   const validated = dramaPackSchema.parse(packObj)
+  validateStage3StoryboardsGate(validated.episodes, { whitelistNames, styleProfile })
   const segCount = validated.episodes.reduce((s, e) => s + e.segments.length, 0)
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)

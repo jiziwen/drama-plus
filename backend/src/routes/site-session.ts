@@ -5,9 +5,14 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { db } from '../db/index.js'
 import { siteSessions } from '../db/schema.js'
 import {
-  hasLocalSiteAccess, hasPrivateGatewayAccess, isReleaseNotesAdministrator, localSiteCredentials,
-  siteSessionSigningKey, trustedGatewayUser, type LocalSiteCredentials,
+  hasLocalSiteAccess, hasPrivateGatewayAccess, hasVerifiedPrivateProxySecret, isReleaseNotesAdministrator,
+  localSiteCredentials, siteSessionSigningKey, trustedGatewayUser, type LocalSiteCredentials,
 } from '../utils/private-access.js'
+import {
+  BRIDGE_TOKEN_HEADER,
+  verifyBootstrapBindCodeForGateway,
+  verifyBridgeTokenFromRequest,
+} from '../services/bridge-token-auth.js'
 import { touchSiteUser } from '../services/user-access.js'
 import {
   clearLoginRateLimit,
@@ -117,6 +122,21 @@ async function authenticateCredentials(
 }
 
 export const requireLocalSiteSession: MiddlewareHandler = async (c, next) => {
+  if (c.req.header(BRIDGE_TOKEN_HEADER)?.trim()) {
+    const bridge = verifyBridgeTokenFromRequest(c) ?? verifyBootstrapBindCodeForGateway(c)
+    if (!bridge) {
+      return c.json({ code: 401, message: '桥接接入码无效、已过期或仅限自举兑换使用。' }, 401)
+    }
+    if (bridge.username) touchSiteUser(bridge.username)
+    c.set('bridgeIdentity', bridge)
+    return next()
+  }
+  const bootstrap = verifyBootstrapBindCodeForGateway(c)
+  if (bootstrap) {
+    if (bootstrap.username) touchSiteUser(bootstrap.username)
+    c.set('bridgeIdentity', bootstrap)
+    return next()
+  }
   const credentials = localSiteCredentials()
   if (!credentials) return next()
   if (!hasLocalSiteAccess(c)) return unauthorized(c)
@@ -206,6 +226,13 @@ app.post('/login', async c => {
 })
 
 app.get('/check', c => {
+  if (hasVerifiedPrivateProxySecret(c)) {
+    const bridge = verifyBridgeTokenFromRequest(c) ?? verifyBootstrapBindCodeForGateway(c)
+    if (bridge && bridge.username) {
+      c.header(identityHeader, bridge.username)
+      return c.body(null, 204)
+    }
+  }
   const key = siteSessionSigningKey(c)
   if (!key) return unauthorized(c)
   const active = currentSession(c, key)

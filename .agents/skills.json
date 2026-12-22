@@ -1,0 +1,7 @@
+{
+  "entries": [
+    { "path": ".agents/skills/01-script" },
+    { "path": ".agents/skills/02-assets" },
+    { "path": ".agents/skills/03-storyboard" }
+  ]
+}

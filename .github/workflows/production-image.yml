@@ -43,6 +43,7 @@ jobs:
           node --import tsx --test tests/video-cli-config-bindings.test.ts tests/jimeng-multi-account.test.ts tests/libtv-multi-account-web.test.ts tests/script-video-store.test.ts
           node --import tsx --test tests/updream*.test.ts
           node --import tsx --test tests/jimeng-video-delivery.test.ts tests/video-audio.test.ts
+          node --import tsx --test tests/drama-skills.test.ts tests/drama-bridge-standalone.test.ts
           wait "$types_pid"
           git show HEAD:backend/package-lock.json > package-lock.json
       - name: Check incremental packaging
@@ -129,10 +130,12 @@ jobs:
         shell: bash
         run: |
           layer=$(mktemp -d "$RUNNER_TEMP/fabu-layer.XXXXXXXX")
-          install -d "$layer/app/backend/src" "$layer/app/frontend-dist" "$layer/app/workspace-template"
+          install -d "$layer/app/backend/src" "$layer/app/frontend-dist" "$layer/app/workspace-template" "$layer/app/agents-template"
           cp -a backend/src/. "$layer/app/backend/src/"
           cp -a frontend/.output/public/. "$layer/app/frontend-dist/"
           cp -a backend/workspace/. "$layer/app/workspace-template/"
+          cp -a .agents/. "$layer/app/agents-template/"
+          find "$layer/app/agents-template" \( -name '__pycache__' -o -name '*.pyc' -o -name '.backup.json' -o -name '.DS_Store' -o -name 'node_modules' \) -exec rm -rf {} +
           if [[ -n "$COS_PARENT" ]]; then
             node scripts/deploy/cos-dependency-layer.mjs .fabu-previous/backend/package-lock.json "$layer/app/backend"
             (cd backend && node -e 'require("cos-nodejs-sdk-v5")')

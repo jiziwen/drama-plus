@@ -4,17 +4,44 @@
       <div class="novel-identity">
         <span class="novel-mark"><BookOpen :size="23" aria-hidden="true" /></span>
         <div>
-          <h1>小说转剧本</h1>
-          <p>{{ novelMode === 'pack-import' ? '将外部生成的三段式制作包（01 剧本包 / 02 资产包 / 03 分镜包）一键建项或无损增量导入。' : '把小说编排成短剧分镜，再从全书分镜提取生图资产。' }}</p>
+          <div class="novel-title-row">
+            <h1>小说转剧本</h1>
+            <span v-if="novelMode === 'pack-import' && !projectId" class="novel-sync-pill">⇄ 与 Agy 对话实时同步</span>
+          </div>
+          <p>{{ novelMode === 'pack-import' ? '按三步管理与调优创作 Skill；平时在 Agy 聊完可直接自动写回对应 Skill。' : '把小说编排成短剧分镜，再从全书分镜提取生图资产。' }}</p>
         </div>
       </div>
       <div class="novel-actions">
+        <button
+          v-if="novelMode === 'pack-import' && !projectId"
+          class="btn btn-sm"
+          type="button"
+          @click="bridgeAccessOpen = true"
+        >
+          <Terminal :size="14" /> 团队 Agent 接入
+        </button>
+        <button
+          v-if="novelMode === 'pack-import' && !projectId"
+          class="btn btn-sm"
+          type="button"
+          @click="novelsLibraryOpen = true"
+        >
+          <BookText :size="14" /> 导入小说<template v-if="storedNovelsCount > 0"> ({{ storedNovelsCount }})</template>
+        </button>
+        <button
+          v-if="novelMode === 'pack-import' && !projectId"
+          class="btn btn-sm"
+          type="button"
+          @click="manualImportOpen = true"
+        >
+          <Package :size="14" /> 手动导入包
+        </button>
         <BaseSegmentedControl
           v-if="!projectId"
           v-model="novelMode"
           :options="[
-            { value: 'pack-import', label: '三段制作包导入' },
-            { value: 'classic', label: '经典拆章分镜' },
+            { value: 'pack-import', label: '三段 Skill' },
+            { value: 'classic', label: '经典拆章' },
           ]"
           aria-label="小说转剧本模式切换"
         />
@@ -27,7 +54,12 @@
       </div>
     </header>
 
-    <DramaPackQuickStartPanel v-if="novelMode === 'pack-import' && !projectId" />
+    <DramaSkillShelfPanel
+      v-if="novelMode === 'pack-import' && !projectId"
+      v-model:import-open="manualImportOpen"
+      v-model:novels-open="novelsLibraryOpen"
+      @novels-count="storedNovelsCount = $event"
+    />
 
     <template v-else>
 
@@ -307,14 +339,20 @@
       </div>
     </dialog>
     </template>
+
+    <DramaBridgeAccessModal
+      :open="bridgeAccessOpen"
+      @close="bridgeAccessOpen = false"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ArrowLeft, ArrowRight, BookOpen, Check, CircleAlert, Clapperboard, Download, Images, LoaderCircle, Plus, RotateCcw, Sparkles, Trash2, Upload } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, BookOpen, BookText, Check, CircleAlert, Clapperboard, Download, Images, LoaderCircle, Package, Plus, RotateCcw, Sparkles, Terminal, Trash2, Upload } from 'lucide-vue-next'
 import type { NovelAssetKind, NovelChapter, NovelCommand, NovelPace, NovelProject, NovelProjectSummary } from '../../../backend/src/services/novel-storyboard-types'
 import type { ProjectModelKind, ProjectModelOption, ProjectModelSelection } from '../../../backend/src/services/project-model-options'
-import DramaPackQuickStartPanel from '~/components/DramaPackQuickStartPanel.vue'
+import DramaBridgeAccessModal from '~/components/DramaBridgeAccessModal.vue'
+import DramaSkillShelfPanel from '~/components/DramaSkillShelfPanel.vue'
 import BaseSegmentedControl from '~/components/BaseSegmentedControl.vue'
 import { novelStoryboardAPI, taskAPI } from '~/composables/useApi'
 import { thumbOf } from '~/composables/useMedia'
@@ -325,6 +363,10 @@ const { open: openSettings, revision: settingsRevision } = useSettingsPanel()
 const modelLabel = useModelLabel()
 const projectId = computed(() => typeof route.query.project === 'string' ? route.query.project : '')
 const novelMode = ref<'pack-import' | 'classic'>('pack-import')
+const manualImportOpen = ref(false)
+const novelsLibraryOpen = ref(false)
+const bridgeAccessOpen = ref(false)
+const storedNovelsCount = ref(0)
 const directoryQuery = computed(() => {
   const { project: _selected, ...query } = route.query
   return query
@@ -713,6 +755,8 @@ onBeforeUnmount(() => {
 .novel-workbench h3 { font-size: 15px; color: var(--text-0); }
 .novel-workbench p { line-height: 1.65; color: var(--text-2); overflow-wrap: anywhere; }
 .novel-header, .novel-identity, .novel-actions, .novel-project-top { display: flex; align-items: center; gap: 12px; }
+.novel-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.novel-sync-pill { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--accent-bg); color: var(--accent-text, var(--accent)); }
 .novel-header, .novel-project-top { justify-content: space-between; flex-wrap: wrap; }
 .novel-header { margin-bottom: 20px; }
 .novel-identity p, .novel-project-top p { margin-top: 4px; }

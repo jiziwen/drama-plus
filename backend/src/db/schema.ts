@@ -42,6 +42,17 @@ export const siteSessions = sqliteTable('site_sessions', {
   expiresAt: integer('expires_at').notNull(),
 })
 
+export const siteBridgeTokens = sqliteTable('site_bridge_tokens', {
+  tokenHash: text('token_hash').primaryKey().notNull(),
+  tokenPrefix: text('token_prefix').notNull(),
+  kind: text('kind', { enum: ['token', 'bind_code'] }).notNull(),
+  username: text('username').notNull(),
+  defaultGroupId: text('default_group_id'),
+  createdAt: integer('created_at').notNull(),
+  expiresAt: integer('expires_at'),
+  lastUsedAt: integer('last_used_at'),
+})
+
 export const siteUsers = sqliteTable('site_users', {
   username: text('username').primaryKey().notNull(),
   passwordHash: text('password_hash'),

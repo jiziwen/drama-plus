@@ -1870,7 +1870,11 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const blackVideoTag = videoTag(1)
   const blackVideoNote = scriptVideoBlackReferenceNote(blackVideoTag)
   const videoGuide = includeBlackVideo ? blackVideoNote : manualVideos.map((_, i) => `${videoTag(i + 1)} 是本段参考视频。`).join('\n')
-  const styleInstructions = style && sceneGradedStyle(style, lighting.lightingRanges)
+  const bodyAlreadyHasStyleHeader = preserveFormat && (
+    Boolean(style && body.includes(style.slice(0, Math.min(24, style.length)).trim()))
+    || /(?:【画面质量】|【画质与风格】|【全局\s*LOOK|画风与画质[：:]|8K\s*(?:3D\s*CG|影视级仿真人)|ARRI\s+ALEXA|真人实拍摄影质感|东方古装真人实拍摄影质感)/iu.test(body.slice(0, 600))
+  )
+  const styleInstructions = !bodyAlreadyHasStyleHeader && style ? sceneGradedStyle(style, lighting.lightingRanges) : ''
   const hasRealGuide = Boolean(header || frameGuideRows.length || voiceText)
   const guide = [header, ...frameGuideRows.map(row => row.text), voiceText, videoGuide].filter(Boolean).join('\n')
   const prefix = referenceGuide

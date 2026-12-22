@@ -33,6 +33,8 @@ const LIVE_COMBAT_HEADER = '8K 影视级仿真人实拍，超写实真人皮肤�
 
 const GORE_400_RE = /血肉模糊|皮肉翻卷|受刑|酷刑|皮鞭抽打|鲜血淋漓|残肢|断肢|内脏|开膛|脑浆|血泊|割喉/u
 const PINK_ELEPHANT_OIL_RE = /禁用油光|拒绝油光|禁止磨皮|拒绝3D|禁止CG|无油光反光/u
+const SCENE_COMPASS_RE = /(?:东侧|西侧|南侧|北侧|东墙|西墙|南墙|北墙|东北角|东南角|西北角|西南角|东北侧|东南侧|西北侧|西南侧)/u
+const SCENE_NIGHT_BRIGHT_RE = /(?:银白月光|冷白月光|清亮月色|银白色月光|均匀洒满)/u
 
 export function resolveStylePresetByQuery(query?: string): GlobalStylePresetOption {
   const all = listGlobalSettingsStylePresets()
@@ -201,6 +203,18 @@ export function buildStage2AssetPack(params: {
     if (styleProfile.mode === 'live-action') {
       const oilHit = PINK_ELEPHANT_OIL_RE.exec(desc)
       if (oilHit) violations.push(`实拍资产「${name}」含反向激活油光词「${oilHit[0]}」，请改为纯正向哑光肤质词`)
+    }
+    if (item.kind === 'scene') {
+      const compassHit = SCENE_COMPASS_RE.exec(desc)
+      if (compassHit) {
+        violations.push(`场景「${name}」含生图模型难以理解的绝对罗盘词「${compassHit[0]}」，请换算为以主入口面朝深处为准的相对坐标（深处正墙 / 左手墙 / 右手墙 / 入口墙（机位身后） / 左后墙角 / 右前墙角）`)
+      }
+      if (/夜|凌晨/u.test(name)) {
+        const brightHit = SCENE_NIGHT_BRIGHT_RE.exec(desc)
+        if (brightHit) {
+          violations.push(`夜戏场景「${name}」含易提亮成清晨的月光词「${brightHit[0]}」，请改用深靛蓝/深蓝黑极低照度暗夜压暗表述`)
+        }
+      }
     }
 
     const isCrowd = Boolean(item.isCrowd)

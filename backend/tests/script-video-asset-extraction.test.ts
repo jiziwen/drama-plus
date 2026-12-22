@@ -62,7 +62,7 @@ test('资产分段提取记住前段，用人工确认别名和项目已存在�
     assert.match(instructions, /最右侧约占 12%.+三个矩形细节特写/u)
     assert.doesNotMatch(instructions, /隐形模特|空袖口/u)
     assert.match(instructions, /模型只需返回人物要素和画风，不要重复输出版式或构图要求/u)
-    for (const section of ['0.画风与光影', '1.空间档案', '2.建筑骨架', '3.五方十字坐标陈设', '4.光影与色彩']) {
+    for (const section of ['0.画风与光影', '1.空间档案', '2.空间坐标系', '3.陈设锚点', '4.光影与色彩', '5.三宫格多机位排版']) {
       assert.ok(instructions.includes(`[${section}]`))
     }
     const { episode, known } = JSON.parse(message)
